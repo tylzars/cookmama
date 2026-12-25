@@ -20,7 +20,7 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0203fac4.h"
 #include "main/code_0204028c.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"

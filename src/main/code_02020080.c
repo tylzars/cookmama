@@ -13,7 +13,7 @@
 #include "main/code_02027e0c.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 
 s32 gPourPotRunning;
 s32 gPourPotRemaining;

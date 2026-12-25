@@ -3,16 +3,16 @@
 #include "main/code_0202ae20.h"
 #include "main/code_0202c648.h"
 #include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_02053788.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_0201f1a4.h"
-#include "main/code_02037b8c.h"
 #include "code_020015b0.h"
 #include "main/code_020194b8.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_02053080.h"
 
 s16 gRecipeTable[81];
 s32 gFirstMixRecipe;

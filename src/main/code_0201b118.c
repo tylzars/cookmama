@@ -5,7 +5,7 @@
 #include "main/code_0201aac4.h"
 #include "main/code_0201f1a4.h"
 #include "main/code_0202d308.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 
 char gPercentText[4] = {0x25, 0, 0, 0};
 

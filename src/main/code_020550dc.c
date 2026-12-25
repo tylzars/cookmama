@@ -1,0 +1,230 @@
+#include "main/code_020550dc.h"
+#include "code_020775bc.h"
+#include "main/code_0201d884.h"
+#include "main/code_02027e0c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_0206da6c.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_02020080.h"
+#include "main/code_02020d60.h"
+
+struct MashPotatoPosition gMashPotatoPiecePositions[16] = {
+    {0x7f, 0x70}, {0x8b, 0x63}, {0x91, 0x78}, {0x7f, 0x85}, {0x6e, 0x7b}, {0x6b, 0x67}, {0x78, 0x59}, {0x9d, 0x68},
+    {0x94, 0x54}, {0x9f, 0x89}, {0x66, 0x8f}, {0x5b, 0x73}, {0x60, 0x5c}, {0x8e, 0x8b}, {0x75, 0x90}, {0xa8, 0x78}};
+
+// [0] sp00
+// [1] font
+// [2] ksp01
+struct PictureFiles gMashPotatoFiles[3];
+
+void MashPotatoInit(void) {
+    struct Unk0202f834Z *task;
+
+    task = GetCurrentTask();
+    gMashPotatoNextScene = NULL;
+    MashPotatoLoadScreen();
+    MashPotatoLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    AddTask(MashPotatoStart, 0x10);
+    task->mUpdateCallback = MashPotatoUpdate;
+    task->mExitCallback = MashPotatoExit;
+    SetDisplaysOn(1);
+}
+
+void MashPotatoUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gMashPotatoNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gMashPotatoNextScene = NULL;
+    }
+}
+
+void MashPotatoExit(void) {
+    DeleteAllTexts();
+    FreeAllPictures();
+    MashPotatoRelease();
+}
+
+s32 MashPotatoLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
+        {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+        0,
+        0,
+        1};
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    LoadCookUBackgrounds();
+    LoadBackground(&background, NULL);
+    LoadPaletteRange(0, 1, 5, 5, "data/com/bg/MG_bg01_b00b.NCLR");
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void MashPotatoLoad(void) {
+    struct PictureFileNames fileNames[2] = {
+        {{0, 0, "data/yama/sp/MG007_sp00.NCBR", "data/yama/sp/MG007_sp00.NCER", 0, "data/yama/sp/MG007_sp00.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
+    };
+
+    LoadPictureFiles(&fileNames[0], &gMashPotatoFiles[0]);
+    LoadPictureFiles(&fileNames[1], &gMashPotatoFiles[2]);
+    CreateCookUPictures(0);
+    LoadYaji();
+    LoadFontFiles(FONT_SCREEN_SUB, &gMashPotatoFiles[1]);
+}
+
+void MashPotatoRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gMashPotatoFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
+}
+
+void MashPotatoStart(void) {
+    void (**update)();
+
+    update = GetCurrentTask();
+    PrintStepTitle(&gMashPotatoFiles[1]);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x4b0);
+    MashPotatoCreatePictures();
+    *update = MashPotatoWaitStart;
+}
+
+void MashPotatoCreatePictures(void) {
+    struct MashPotatoWork *work;
+    struct Picture *backPicture;
+    s32 i;
+
+    work = GetCurrentTask();
+    backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMashPotatoFiles[2], 0, -1, 0);
+    backPicture->mX = 0x80;
+    backPicture->mY = 0x60;
+    backPicture->mPriority = 0x3f;
+    for (i = 0; i < 0x10; i++) {
+        work->mPieces[i] = (struct MashPotatoPieceWork *) AddTask(MashPotatoPieceInit, 0x10);
+        work->mPieces[i]->mX = gMashPotatoPiecePositions[i].mX;
+        work->mPieces[i]->mY = gMashPotatoPiecePositions[i].mY - 0x10;
+        work->mPieces[i]->mPriority = i + 0xa;
+    }
+}
+
+void MashPotatoPieceInit(void) {
+    struct MashPotatoPieceWork *work;
+    struct RandomState *random;
+
+    work = GetCurrentTask();
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    work->mBaseCell = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10) * 5;
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMashPotatoFiles[0], work->mBaseCell, -1, 0);
+    work->mPicture->mX = work->mX;
+    work->mPicture->mY = work->mY;
+    work->mPicture->mPriority = work->mPriority;
+    work->mMashedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMashPotatoFiles[0], work->mBaseCell + 4, -1, 0);
+    work->mMashedPicture->mX = work->mX;
+    work->mMashedPicture->mY = work->mY;
+    work->mMashedPicture->mPriority = 0x3e;
+    work->mMashedPicture->mAlpha = 0;
+    work->mUpdateCallback = NopMashPotatoPiece;
+}
+
+void (*gMashPotatoNextScene)();
+
+void NopMashPotatoPiece(void) {
+    GetCurrentTask();
+}
+
+void MashPotatoWaitStart(void) {
+    void (**update)();
+
+    update = GetCurrentTask();
+    if (IsIntroPlaying() != 0) {
+        return;
+    }
+    SetClockState(CLOCK_RUNNING);
+    ShowYajiAnim0(0x80, 0x60);
+    *update = MashPotatoPlay;
+}
+
+void MashPotatoPlay(void) {
+    struct MashPotatoWork *work;
+
+    work = GetCurrentTask();
+    MashPotatoMashPiece();
+    if (GetClockState() != CLOCK_TIME_UP && work->mMashCount != 0x30) {
+        return;
+    }
+    SetClockState(CLOCK_STOPPED);
+    work->mUpdateCallback = MashPotatoWaitEnd;
+}
+
+void MashPotatoWaitEnd(void) {
+    struct MashPotatoWork *work;
+    s32 mashCount;
+
+    work = GetCurrentTask();
+    if (work->mEndFrames == 0) {
+        mashCount = work->mMashCount;
+        if (mashCount >= 0x30) {
+            RecordStepResult(0);
+        } else if (mashCount >= 0x26) {
+            RecordStepResult(1);
+        } else {
+            RecordStepResult(2);
+        }
+    }
+    work->mEndFrames = work->mEndFrames + 1;
+    if (GetStepStatus() == 3) {
+        gMashPotatoNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
+    }
+}
+
+// Mashes one touched piece, the least mashed ones first.
+void MashPotatoMashPiece(void) {
+    struct MashPotatoWork *work;
+    s32 j;
+    s32 i;
+
+    work = GetCurrentTask();
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 0x10; j++) {
+            if (i == work->mPieces[j]->mMashLevel && IsPicturePressed(work->mPieces[j]->mPicture, 0) != 0) {
+                SetYajiState(YAJI_STATE_HIDE4);
+                PlaySoundEffect(0x4b);
+                work->mPieces[j]->mMashLevel++;
+                work->mMashCount++;
+                SetPictureCell(work->mPieces[j]->mPicture, work->mPieces[j]->mBaseCell + work->mPieces[j]->mMashLevel);
+                work->mPieces[j]->mPicture->mPriority += 0xa;
+                if (work->mPieces[j]->mMashLevel == 3) {
+                    work->mPieces[j]->mMashedPicture->mAlpha = 0x1f;
+                }
+                return;
+            }
+        }
+    }
+}

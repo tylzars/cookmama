@@ -10,7 +10,7 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 #include "main/code_0206e6a4.h"
 
 struct PictureFiles gResultFoodFiles;

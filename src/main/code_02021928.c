@@ -3,7 +3,7 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 
 // The files of each element:
 // 0: info_U01_oj00*

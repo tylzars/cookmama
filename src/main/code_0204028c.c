@@ -15,7 +15,7 @@
 #include "main/code_02036f34.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0203fac4.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 #define COOK_AMOUNT_DRAGGING 1
 #define COOK_AMOUNT_SECOND_ANIM 2
 #define COOK_AMOUNT_SWITCHED_ON 4

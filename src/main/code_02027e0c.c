@@ -13,7 +13,7 @@
 #include "code_020015b0.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 
 void (*gInfoMenuSceneFuncs[4])() = {OpeningInit, 0, 0, InitInfoPages};
 s16 gSingleStepTable[81];

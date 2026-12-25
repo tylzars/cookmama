@@ -19,8 +19,6 @@
 #include "main/code_020312f0.h"
 #include "main/code_02033f08.h"
 #include "main/code_02037b8c.h"
-#include "main/code_020552c0.h"
-#include "main/code_02055e74.h"
 #include "main/code_02066cf4.h"
 #include "main/code_02067940.h"
 #include "main/code_020692b4.h"

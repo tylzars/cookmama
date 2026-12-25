@@ -10,7 +10,7 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202c648.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02053080.h"
+#include "main/code_02053788.h"
 #include "main/code_0206e6a4.h"
 
 #define TEXT_CHAR_BOUNCE_DONE 4
