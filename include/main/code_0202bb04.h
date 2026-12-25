@@ -47,9 +47,9 @@ struct Unk0207755cZ {
 
 extern struct Unk0202c610 *data_020e82a0;
 
-s32 func_0202bb04(s32 a0);
+void func_0202bb04(s32 a0);
 void func_0202bb50(struct Unk0210bc6c *a0, s32 a1);
-NNSG2dCellDataWithBR *func_0202bbc0(struct Unk0210bc6c *a0);
+void func_0202bbc0(struct Unk0210bc6c *a0);
 struct Unk0210bc6c *func_0202bc44(struct Unk0210bc6c *a0, s32 a1);
 void func_0202bc4c(struct Unk0210bc6c *a0, s32 a1);
 void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2);
@@ -62,7 +62,7 @@ void func_0202bea8(struct Unk0210bc6c *a0, s32 a1);
 void func_0202beb4(struct Unk0210bc6c *a0);
 void func_0202bf38(struct Unk0210bc6c *a0, s32 a1);
 void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1);
-s32 func_0202c03c(struct Unk0210bc6c *a0, s32 a1);
+void func_0202c03c(struct Unk0210bc6c *a0, s32 a1);
 void func_0202c0ac(s32 a0, struct Unk0210bc6c *a1, void *a2, s32 a3, s32 a4, u16 a5);
 s32 func_0202c15c(void);
 s32 func_0202c1a0(s32 a0);

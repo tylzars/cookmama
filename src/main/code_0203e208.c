@@ -232,7 +232,6 @@ void func_0203e768(void) {
     } while (v8 < v7);
 }
 
-// non-matching: sched: 2 words differ (first +0x214): ldr r0 then moveq r2 vs moveq r2 then ldr r0
 void func_0203e42c(void) {
     struct Unk0203e42cY *v1;
     struct Unk0211399c *v2;
@@ -292,7 +291,7 @@ void func_0203e42c(void) {
     v1->mUnk_1c &= 0xfffb;
     data_0210db5a[v1->mUnk_28].mUnk_00 = v2->mUnk_00 <= v1->mUnk_2a - 5 ? 1 : 0;
     n = (s16) v1->mUnk_28;
-    v6 = n != 0 ? 8 : 0;
+    v6 = n == 0 ? 0 : 8;
     v3 = data_0210db54[n].mUnk_00;
     if (v3->mUnk_06 <= 0x76) {
         v7 = v6 + (data_0210db58[n].mUnk_00 + 4);

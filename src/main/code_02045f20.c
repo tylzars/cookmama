@@ -216,7 +216,6 @@ void func_020465b8(void) {
     func_0202e38c(3);
 }
 
-// non-matching: size: 4 bytes larger (0x70 vs 0x6c); 11 words differ (first +0x2c)
 void func_0204654c(void) {
     struct Unk0204654cY *v1;
     s32 v2;
@@ -259,7 +258,6 @@ s32 func_0204642c(void) {
     return func_02019b4c(data_0210f10c);
 }
 
-// non-matching: regs: 6 words differ (first +0xf4)
 void func_0204624c(void) {
     struct Unk0210bc6c *v1;
     struct Unk0210bc6c *v2;

@@ -22,55 +22,45 @@ void func_0200ca50(void (*a0)()) {
     OS_WakeupThreadDirect(&v1->mThread);
 }
 
-// non-matching: size: 4 bytes smaller (0x98 vs 0x9c); 7 words differ (first +0x3c)
 void func_0200c9b4(u32 a0, u32 a1) {
-    struct Unk0200c9b4Y *v1;
-    s32 v2;
-    struct Unk0200c9b4Z *v3;
+    CARDiCommon *const p = &gAccessState;
+    u32 v1 = OS_DisableInterrupts();
 
-    v1 = (struct Unk0200c9b4Y *) (&gAccessState);
-    v2 = OS_DisableInterrupts();
-    if (v1->mUnk_08 == a0) {
-        if (v1->mUnk_18 != a1) {
+    if (p->mLockOwner == a0) {
+        if (p->mLockTarget != a1) {
             func_02006440();
         }
     } else {
-        if (v1->mUnk_08 != -3) {
-            v3 = &v1->mUnk_10;
-            do {
-                OS_SleepThread((OSThreadQueue *) v3);
-            } while (v1->mUnk_08 != -3);
+        while (p->mLockOwner != -3) {
+            OS_SleepThread(&p->mLockQueue);
         }
-        v1->mUnk_08 = a0;
-        v1->mUnk_18 = a1;
+        p->mLockOwner = a0;
+        p->mLockTarget = a1;
     }
-    v1->mUnk_0c = v1->mUnk_0c + 1;
-    *v1->mUnk_00 = 0;
-    OS_RestoreInterrupts(v2);
+    p->mLockRef++;
+    p->mCmd->mResult = 0;
+    OS_RestoreInterrupts(v1);
 }
 
-// non-matching: size: 4 bytes smaller (0xa0 vs 0xa4); 11 words differ (first +0x18)
 void func_0200c910(u32 a0, u32 a1) {
-    struct Unk0200c910Z *v1;
-    s32 v2;
+    CARDiCommon *p = &gAccessState;
+    u32 v1 = OS_DisableInterrupts();
 
-    v1 = (struct Unk0200c910Z *) (&gAccessState);
-    v2 = OS_DisableInterrupts();
-    if (v1->mUnk_08 == a0 && v1->mUnk_0c != 0) {
-        if (v1->mUnk_18 != a1) {
+    if (p->mLockOwner != a0 || p->mLockRef == 0) {
+        func_02006440();
+    } else {
+        if (p->mLockTarget != a1) {
             func_02006440();
         }
-        v1->mUnk_0c = v1->mUnk_0c - 1;
-        if (v1->mUnk_0c == 0) {
-            v1->mUnk_08 = -3;
-            v1->mUnk_18 = 0;
-            OS_WakeupThread((OSThreadQueue *) ((struct Unk020054b8 *) v1->mUnk_10));
+        p->mLockRef--;
+        if (p->mLockRef == 0) {
+            p->mLockOwner = -3;
+            p->mLockTarget = 0;
+            OS_WakeupThread(&p->mLockQueue);
         }
-    } else {
-        func_02006440();
     }
-    *v1->mUnk_00 = 0;
-    OS_RestoreInterrupts(v2);
+    p->mCmd->mResult = 0;
+    OS_RestoreInterrupts(v1);
 }
 
 void func_0200c810(void) {

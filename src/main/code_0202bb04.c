@@ -47,19 +47,14 @@ void func_0202c5e4(struct Unk0202c610 **a0) {
     *a0 = 0;
 }
 
-// non-matching: regs, order: 6 words differ (first +0xc)
 void func_0202c59c(void) {
-    s32 v1;
-    struct Unk0202c610 **v2;
+    s32 i;
     struct Unk0202c610 *b0;
 
-    v1 = 0;
-    v2 = &b0;
-    do {
-        b0 = &data_020e82a0[v1];
-        func_0202c5e4(v2);
-        v1++;
-    } while (v1 < 4);
+    for (i = 0; i < 4; i++) {
+        b0 = &data_020e82a0[i];
+        func_0202c5e4(&b0);
+    }
 }
 
 void func_0202c570(void) {
@@ -203,37 +198,15 @@ void func_0202c0ac(s32 a0, struct Unk0210bc6c *a1, void *a2, s32 a3, s32 a4, u16
     func_0202bb50(a1, 1);
 }
 
-// non-matching: regs, order: 15 words differ (first +0x20)
-s32 func_0202c03c(struct Unk0210bc6c *a0, s32 a1) {
+void func_0202c03c(struct Unk0210bc6c *a0, s32 a1) {
     struct Unk0202bf38 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
 
     a0->mUnk_18 = a1 & 0xff;
     v1 = &((struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18))->mUnk_08;
-    v2 = v1->mUnk_04;
-    v3 = v1->mUnk_00;
-    if (v2 < 0) {
-        v2 = -v2;
-    }
-    if (v3 < 0) {
-        v3 = -v3;
-    }
-    a0->mUnk_14 = (v3 + v2) & 0xff;
-    v4 = v1->mUnk_06;
-    v5 = v1->mUnk_02;
-    if (v4 < 0) {
-        v4 = -v4;
-    }
-    if (v5 < 0) {
-        v5 = -v5;
-    }
-    v6 = (v5 + v4) & 0xff;
-    a0->mUnk_16 = v6;
-    return v6;
+    a0->mUnk_14 =
+        ((v1->mUnk_00 < 0 ? -v1->mUnk_00 : v1->mUnk_00) + (v1->mUnk_04 < 0 ? -v1->mUnk_04 : v1->mUnk_04)) & 0xff;
+    a0->mUnk_16 =
+        ((v1->mUnk_02 < 0 ? -v1->mUnk_02 : v1->mUnk_02) + (v1->mUnk_06 < 0 ? -v1->mUnk_06 : v1->mUnk_06)) & 0xff;
 }
 
 void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1) {
@@ -249,13 +222,8 @@ void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1) {
     func_0202bf38(a0, a1);
 }
 
-// non-matching: regs, order: 15 words differ (first +0x58)
 void func_0202bf38(struct Unk0210bc6c *a0, s32 a1) {
     struct Unk0202bf38 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
 
     func_020789b4((NNSG2dCellAnimation *) (a0->mUnk_28),
                   NNS_G2dGetAnimSequenceByIdx((AnimBank *) a0->mUnk_20->mUnk_24, (u16) a1));
@@ -263,24 +231,10 @@ void func_0202bf38(struct Unk0210bc6c *a0, s32 a1) {
     a0->mUnk_28->mUnk_08 = 1;
     a0->mUnk_18 = a1 & 0xff;
     v1 = &a0->mUnk_28->mUnk_2c->mUnk_08;
-    v2 = v1->mUnk_04;
-    v3 = v1->mUnk_00;
-    if (v2 < 0) {
-        v2 = -v2;
-    }
-    if (v3 < 0) {
-        v3 = -v3;
-    }
-    a0->mUnk_14 = (v3 + v2) & 0xff;
-    v4 = v1->mUnk_06;
-    v5 = v1->mUnk_02;
-    if (v4 < 0) {
-        v4 = -v4;
-    }
-    if (v5 < 0) {
-        v5 = -v5;
-    }
-    a0->mUnk_16 = (v5 + v4) & 0xff;
+    a0->mUnk_14 =
+        ((v1->mUnk_00 < 0 ? -v1->mUnk_00 : v1->mUnk_00) + (v1->mUnk_04 < 0 ? -v1->mUnk_04 : v1->mUnk_04)) & 0xff;
+    a0->mUnk_16 =
+        ((v1->mUnk_02 < 0 ? -v1->mUnk_02 : v1->mUnk_02) + (v1->mUnk_06 < 0 ? -v1->mUnk_06 : v1->mUnk_06)) & 0xff;
 }
 
 void func_0202beb4(struct Unk0210bc6c *a0) {
@@ -390,14 +344,11 @@ void func_0202bd2c(struct Unk0210bc6c *a0) {
     } while (v3 < v1->mUnk_00);
 }
 
-// non-matching: regs: 22 words differ (first +0x8)
 void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
-    s32 v6;
-    s32 v5;
-    s32 v4;
+    s32 i;
+    s32 v1;
     struct Unk0202bb50 *v3;
     struct Unk02076e58 *v2;
-    s32 v1;
 
     v1 = 1;
     if (a0->mUnk_00 == 1) {
@@ -411,15 +362,9 @@ void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
     }
     v2 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v3 = v2->mUnk_04;
-    v4 = 0;
-    v5 = v2->mUnk_00;
-    if (v5 > 0) {
-        v6 = v1 << 0xc;
-        do {
-            v4++;
-            v3->mUnk_00 = (v3->mUnk_00 & ~0x1000) | v6;
-            v3++;
-        } while (v4 < v2->mUnk_00);
+    for (i = 0; i < v2->mUnk_00; i++) {
+        v3->mUnk_00 = (v3->mUnk_00 & ~0x1000) | (v1 << 0xc);
+        v3++;
     }
     if (a0->mUnk_00 == 3) {
         ((vu8 *) &reg_G2_MOSAIC)[1] = a1 | (a2 << 4);
@@ -438,81 +383,50 @@ struct Unk0210bc6c *func_0202bc44(struct Unk0210bc6c *a0, s32 a1) {
     return a0;
 }
 
-// non-matching: regs: 7 words differ (first +0x48)
-NNSG2dCellDataWithBR *func_0202bbc0(struct Unk0210bc6c *a0) {
-    s32 v1;
-    struct Unk0207754c *v2;
-    struct Unk02076e58 *v3;
+void func_0202bbc0(struct Unk0210bc6c *a0) {
+    s32 i;
     struct Unk0202bb50 *v4;
-    s32 v5;
-    s32 v6;
+    struct Unk02076e58 *v3;
 
-    v1 = a0->mUnk_00;
-    if (v1 == 1) {
-        return (NNSG2dCellDataWithBR *) v1;
+    if (a0->mUnk_00 == 1) {
+        return;
     }
     func_0202ad9c(&a0->mUnk_0a, 0, 3);
-    v2 = a0->mUnk_28;
-    v3 = v2 != 0 ? v2->mUnk_2c : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v3 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c
+                          : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v4 = v3->mUnk_04;
-    v5 = 0;
-    v6 = v3->mUnk_00;
-    if (v6 <= 0) {
-        return (NNSG2dCellDataWithBR *) v3;
-    }
-    do {
-        v5++;
+    for (i = 0; i < v3->mUnk_00; i++, v4++) {
         v4->mUnk_04 = (v4->mUnk_04 & ~0xc00) | (a0->mUnk_0a << 0xa);
-        v4++;
-    } while (v5 < v3->mUnk_00);
-    return (NNSG2dCellDataWithBR *) v3;
+    }
 }
 
-// non-matching: regs: 6 words differ (first +0x38)
 void func_0202bb50(struct Unk0210bc6c *a0, s32 a1) {
-    struct Unk0207754c *v1;
-    struct Unk02076e58 *v2;
+    s32 i;
     struct Unk0202bb50 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    struct Unk02076e58 *v2;
 
     if ((a0->mUnk_04 & 0x800) != 0) {
         return;
     }
-    v1 = a0->mUnk_28;
-    v2 = v1 != 0 ? v1->mUnk_2c : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v2 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c
+                          : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v3 = v2->mUnk_04;
-    v4 = 0;
-    v5 = v2->mUnk_00;
-    if (v5 <= 0) {
-        return;
-    }
-    v6 = a1 << 0xa;
-    do {
-        v4++;
-        v3->mUnk_00 = (v3->mUnk_00 & ~0xc00) | v6;
+    for (i = 0; i < v2->mUnk_00; i++) {
+        v3->mUnk_00 = (v3->mUnk_00 & ~0xc00) | (a1 << 0xa);
         v3++;
-    } while (v4 < v2->mUnk_00);
+    }
 }
 
-// non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 7 words differ (first +0x14)
-s32 func_0202bb04(s32 a0) {
-    s32 v3;
-    s32 v2;
-    struct Unk0206dd7c *v1;
+void func_0202bb04(s32 a0) {
+    s32 i;
 
-    v1 = data_020db2a0;
-    v2 = 0;
-    do {
-        if (v1->mUnk_00 == 4) {
-            v3 = v1->mUnk_04;
-            if ((v3 & 0x800) == 0) {
-                v1->mUnk_04 = a0 != 0 ? v3 | 0x200 : v3 & ~0x200;
+    for (i = 0; i < 0x200; i++) {
+        if (data_020db2a0[i].mUnk_00 == 4 && (data_020db2a0[i].mUnk_04 & 0x800) == 0) {
+            if (a0 != 0) {
+                data_020db2a0[i].mUnk_04 |= 0x200;
+            } else {
+                data_020db2a0[i].mUnk_04 &= ~0x200;
             }
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
-    return a0;
+    }
 }

@@ -172,6 +172,7 @@ struct Unk020788f8 {
     /* 0e */ s16 mUnk_0e;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 pad_14[0x8];
 };
 
 struct Unk0207754c {
