@@ -16,6 +16,79 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+char *data_020be46c[5][12][2] = {
+    {
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Curry powder"},
+        {"Ketchup", "FALSE"},
+        {"Ketchup", "FALSE"},
+        {"Salt & Pepper", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Chili sauce", "Potato starch"},
+        {"Wine", "Tomato puree"},
+        {"FALSE", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Soy sauce"},
+    },
+    {
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Curry powder"},
+        {"Ketchup", "FALSE"},
+        {"Ketchup", "FALSE"},
+        {"Salt & Pepper", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Chili sauce", "Potato starch"},
+        {"Wine", "Tomato puree"},
+        {"FALSE", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Soy sauce"},
+    },
+    {
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Curry powder"},
+        {"Ketchup", "FALSE"},
+        {"Ketchup", "FALSE"},
+        {"Salt & Pepper", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Chili sauce", "Potato starch"},
+        {"Wine", "Tomato puree"},
+        {"FALSE", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Soy sauce"},
+    },
+    {
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Curry powder"},
+        {"Ketchup", "FALSE"},
+        {"Ketchup", "FALSE"},
+        {"Salt & Pepper", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Chili sauce", "Potato starch"},
+        {"Wine", "Tomato puree"},
+        {"FALSE", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Soy sauce"},
+    },
+    {
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Curry powder"},
+        {"Ketchup", "FALSE"},
+        {"Ketchup", "FALSE"},
+        {"Salt & Pepper", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Chili sauce", "Potato starch"},
+        {"Wine", "Tomato puree"},
+        {"FALSE", "FALSE"},
+        {"FALSE", "FALSE"},
+        {"Salt & Pepper", "Soy sauce"},
+        {"Salt & Pepper", "Soy sauce"},
+    },
+};
+
 void func_02068368(void) {
     struct Unk02067e54V *v1 = func_0202f368();
     s32 v2;
@@ -174,7 +247,7 @@ void func_02067e54(void) {
     }
     v14 = func_0206d7c8();
     if (v14 != -1) {
-        func_020342ec(data_020be46c[func_0202f6d0()][data_02112ef0][v14], 0x80);
+        func_020342ec((u8 *) data_020be46c[func_0202f6d0()][data_02112ef0][v14], 0x80);
         func_0206dc78(2);
         v15 = (struct Unk02067940X *) func_0202f564((s32(*)()) func_02067af4, 0x11);
         v15->mUnk_20 = v1;

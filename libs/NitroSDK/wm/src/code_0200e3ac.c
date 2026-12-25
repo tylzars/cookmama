@@ -14,6 +14,7 @@
 #include "wireless_library_init_and_messaging.h"
 
 u8 data_020c5590[40];
+struct Unk0200e3acU data_020c5600[10];
 
 s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
     s32 v6;
@@ -66,7 +67,7 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
         v4++;
     } while (v4 < 0x10);
     OS_InitMessageQueue((OSMessageQueue *) bufMsgQ, (OSMessage *) data_020c5590, 0xa);
-    v5 = &data_020c5600;
+    v5 = data_020c5600;
     v6 = 0;
     do {
         v5->mUnk_00 = 0x8000;

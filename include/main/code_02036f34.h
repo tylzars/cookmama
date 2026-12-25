@@ -30,26 +30,8 @@ struct Unk020b5914 {
 };
 
 extern struct Unk020b5914 data_020b5914[];
-extern u8 data_020b5b40[];
-extern char data_020b5df4[];
-extern char data_020b5df8[];
-extern char data_020b5e00[];
-extern char data_020b5e0c[];
-extern char data_020b5e10[];
-extern char data_020b5e18[];
-extern char data_020b5e24[];
-extern char data_020b5e28[];
-extern char data_020b5e30[];
-extern char data_020b5e3c[];
-extern char data_020b5e40[];
-extern char data_020b5e48[];
-extern char data_020b5e54[];
-extern char data_020b5e58[];
-extern char data_020b5e60[];
 extern s32 data_0210c0ac;
-extern struct Unk020d34c4 data_0210c1a4;
-extern struct Unk020d34c4 data_0210c274;
-extern u8 data_0210c2dc[];
+extern struct Unk020d34c4 data_0210c1a4[4];
 
 void func_02036f34(void);
 void func_020372f8(void);

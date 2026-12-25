@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_0200efa4.h"
 #include "types.h"
 
 struct Unk02017360;
@@ -11,7 +12,6 @@ struct Unk0201790cY;
 struct Unk0201790cZ;
 struct Unk02017b00;
 struct Unk02017b34Z;
-struct Unk020c62e0;
 struct Unk020c6880;
 
 struct Unk02017360 {
@@ -74,16 +74,6 @@ struct Unk02017b34Z {
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk020c62e0 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0xa];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x18];
-    /* 32 */ u16 mUnk_32;
-};
-
 struct Unk020c6880 {
     /* 0 */ u16 mUnk_00[256];
 };
@@ -91,7 +81,7 @@ struct Unk020c6880 {
 extern u16 data_020c6260;
 extern u16 data_020c6268;
 extern u32 data_020c6270;
-extern struct Unk020c62e0 data_020c62e0;
+extern ParentParameter data_020c62e0;
 extern u8 data_020c63c4[];
 extern u8 data_020c6410[];
 extern u8 data_020c6480[];

@@ -4,12 +4,6 @@
 #include "main/code_020194b8.h"
 
 struct Unk0201e4c8;
-struct Unk0201ec00S;
-struct Unk0201ec00T;
-struct Unk0201ec00U;
-struct Unk0201ec00V;
-struct Unk0201ec00W;
-struct Unk0201ec00_108;
 struct Unk0201efb8Y;
 struct Unk0201f118Z;
 struct Unk020d34c4;
@@ -43,31 +37,11 @@ struct Unk0201e4c8 {
     /* 80 */ s32 (*mUnk_80)();
 };
 
-struct Unk0201ec00S {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unk0201ec00U {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x6];
-};
-
-struct Unk0201ec00T {
-    /* 0 */ struct Unk0201ec00U mUnk_00[4];
-};
-
-struct Unk0201ec00W {
+struct Unk020aa3ec {
     /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x7];
-};
-
-struct Unk0201ec00V {
-    /* 0 */ struct Unk0201ec00W mUnk_00[4];
-};
-
-struct Unk0201ec00_108 {
-    /* 0 */ struct Unk0201ec00S mUnk_00[4];
+    /* 1 */ u8 pad_01[0x1];
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ void (*mUnk_04)(void);
 };
 
 struct Unk0201efb8Y {
@@ -84,9 +58,7 @@ struct Unk0201f118Z {
     /* 20 */ s32 mUnk_20;
 };
 
-extern struct Unk0201ec00V data_020aa3ec[];
-extern struct Unk0201ec00T data_020aa3ee[];
-extern struct Unk0201ec00_108 data_020aa3f0[];
+extern struct Unk020aa3ec data_020aa3ec[][4];
 extern s32 data_020d3ae8;
 extern s32 data_020d3aec;
 extern s32 data_020d3af0;

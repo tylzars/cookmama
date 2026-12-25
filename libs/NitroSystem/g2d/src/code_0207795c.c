@@ -14,6 +14,14 @@
 #include "main/code_0202dfd8.h"
 #include "vram_load_3d_graphics.h"
 
+void (*data_020c2afc[5])(void *, s32, s32) = {
+    func_02078088,
+    func_02078098,
+};
+
+u16 data_0211557c;
+struct Unk02115580 data_02115580[3];
+
 void func_020780bc(struct Unk020780bc *a0, s32 a1, s32 a2, struct Unk020780bcB *a3) {
     void *v1;
     s32 v2;
@@ -64,15 +72,15 @@ void func_02078088(void *a0, s32 a1, s32 a2) {
 }
 
 void func_02077fbc(void) {
-    MIi_CpuClear16(0xc0, data_02115680, 0x400);
-    MIi_CpuClear16(0xc0, data_02115bc0, 0x400);
-    MIi_CpuClear16(0xc0, data_02116100, 0x400);
-    MIi_CpuClear16(0xffff, data_02115580, 0x100);
-    MIi_CpuClear16(0xffff, data_02115ac0, 0x100);
-    MIi_CpuClear16(0xffff, data_02116000, 0x100);
-    MIi_CpuClear16(0xffff, data_02115a80, 0x40);
-    MIi_CpuClear16(0xffff, data_02115fc0, 0x40);
-    MIi_CpuClear16(0xffff, data_02116500, 0x40);
+    MIi_CpuClear16(0xc0, data_02115580[0].mUnk_100, 0x400);
+    MIi_CpuClear16(0xc0, data_02115580[1].mUnk_100, 0x400);
+    MIi_CpuClear16(0xc0, data_02115580[2].mUnk_100, 0x400);
+    MIi_CpuClear16(0xffff, data_02115580[0].mUnk_00, 0x100);
+    MIi_CpuClear16(0xffff, data_02115580[1].mUnk_00, 0x100);
+    MIi_CpuClear16(0xffff, data_02115580[2].mUnk_00, 0x100);
+    MIi_CpuClear16(0xffff, data_02115580[0].mUnk_500, 0x40);
+    MIi_CpuClear16(0xffff, data_02115580[1].mUnk_500, 0x40);
+    MIi_CpuClear16(0xffff, data_02115580[2].mUnk_500, 0x40);
 }
 
 static inline BOOL func_0207795c_isFree(const u16 *a0, u16 a1, u16 a2, u16 a3) {
@@ -216,7 +224,7 @@ static inline void func_0207795c_copyOam(struct Unk02077e54 *a0) {
     u16 v2;
     u16 v3;
     u16 v5;
-    s32 (*v4)();
+    void (*v4)(void *, s32, s32);
 
     v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
     v2 = a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1;
@@ -234,7 +242,7 @@ static inline void func_0207795c_copyAffine(struct Unk02077e54 *a0) {
     u16 v2;
     u16 v3;
     u16 v5;
-    s32 (*v4)();
+    void (*v4)(void *, s32, s32);
 
     v1 = &((struct Unk02077c9cW *) func_0207795c_getTable(a0->mUnk_00))->mUnk_100[a0->mUnk_0a.mUnk_00];
     v2 = a0->mUnk_0a.mUnk_02 - a0->mUnk_0a.mUnk_00 + 1;

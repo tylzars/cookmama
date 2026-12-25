@@ -69,7 +69,6 @@ extern struct Unk0206e94cZ data_020befd4;
 extern u8 data_02113994;
 extern u8 data_02113998;
 extern struct Unk0211399c data_0211399c;
-extern struct Unk021139ac data_021139ac;
 extern TPData data_021139b4[];
 extern struct Unk021139dc data_021139dc;
 extern char data_021139e8[];

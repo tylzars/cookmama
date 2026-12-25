@@ -27,6 +27,9 @@
 #include "registers.h"
 
 u8 data_020b82d4[32] = "data/com/bg/MG_bg00_a01b.NCLR";
+struct Unk020b849c data_020b849c[3] = {{80, 40, 818, 2048, 5, 3, 80, 40, 104, 56},
+                                       {80, 40, 818, 2048, 5, 3, 80, 40, 104, 56},
+                                       {56, 56, 2048, 2048, 3, 5, 56, 56, 80, 80}};
 s32 data_0210e3a4;
 struct Unk020d34c4 data_0210e4e8;
 struct Unk020d34c4 data_0210e550;
@@ -45,12 +48,12 @@ void func_02042cfc(void) {
     s32 v9;
 
     v1 = func_0202f368();
-    v2 = data_020b84aa[data_0210e688].mUnk_00;
+    v2 = data_020b849c[data_0210e688].mUnk_0e;
     v3 = data_0210e68c.mUnk_00->mUnk_0c * data_020b849c[data_0210e688].mUnk_00 / 0x1000;
-    v4 = data_0210e68c.mUnk_00->mUnk_0e * data_020b849e[data_0210e688].mUnk_00 / 0x1000;
-    v5 = v3 >= data_020b84a8[data_0210e688].mUnk_00 ? (u16) (v3 - data_020b84a8[data_0210e688].mUnk_00) : 0;
+    v4 = data_0210e68c.mUnk_00->mUnk_0e * data_020b849c[data_0210e688].mUnk_02 / 0x1000;
+    v5 = v3 >= data_020b849c[data_0210e688].mUnk_0c ? (u16) (v3 - data_020b849c[data_0210e688].mUnk_0c) : 0;
     v6 = v4 >= v2 ? (u16) (v4 - v2) : 0;
-    v7 = data_020b84a4[data_0210e688].mUnk_00 + data_020b84a6[data_0210e688].mUnk_00;
+    v7 = (u16) data_020b849c[data_0210e688].mUnk_08 + (u16) data_020b849c[data_0210e688].mUnk_0a;
     v8 = v1->mUnk_30[0] + v1->mUnk_30[1];
     if (v8 >= v7 && v5 + v6 == 0) {
         v9 = 0;

@@ -31,6 +31,8 @@ s8 data_020e834c;
 s8 data_020e8350;
 s32 data_020e8354;
 struct Unk0202e6ac *data_020e8358;
+struct Unk0202c610 data_020e82ac[4];
+struct Unk020e835c data_020e835c[40];
 
 void func_0202cfb4(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     s32 k = a0 - 3;
@@ -359,8 +361,8 @@ s32 func_0202c950(s32 a0) {
 }
 
 void func_0202c918(void) {
-    data_020e82a4 = &data_020e82ac;
-    data_020e82a0 = &data_020e82ac;
+    data_020e82a4 = data_020e82ac;
+    data_020e82a0 = data_020e82ac;
     data_020e82a8 = &data_020e834c;
 }
 
@@ -374,7 +376,7 @@ void func_0202c890(void) {
     *(volatile s32 *) 0x4000454 = v1;
     *(volatile s32 *) 0x4000440 = 2;
     *(volatile s32 *) 0x4000454 = v1;
-    v2 = &data_020e82ac;
+    v2 = data_020e82ac;
     *(volatile s32 *) 0x4000444 = v1;
     do {
         if (v2->mUnk_00 != 0) {

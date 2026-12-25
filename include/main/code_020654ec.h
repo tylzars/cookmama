@@ -118,9 +118,9 @@ struct Unk02065e78Z {
     /* 46 */ u16 mUnk_46;
 };
 
-extern s32 (*data_020bd658[])();
+extern void (*data_020bd658[])(void);
 extern u8 data_020bd810[];
-extern u8 data_02112ba4[];
+extern struct Unk020d34c4 data_02112ba4;
 extern struct Unk020d34c4 data_02112c10;
 
 void func_020654ec(void);

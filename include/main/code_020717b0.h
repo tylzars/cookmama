@@ -25,7 +25,7 @@ struct Unk02071984X {
 struct Unk02071e7c {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 *mUnk_08[5];
+    /* 8 */ char *mUnk_08[5];
 };
 
 struct Unk020722b8S {
@@ -34,7 +34,7 @@ struct Unk020722b8S {
 };
 
 extern struct Unk020bfaf8 data_020bfaf8[];
-extern u8 *data_020c1fb4[][5];
+extern char *data_020c1fb4[][5];
 extern s32 data_02113ddc;
 extern struct Unk02071e7c *data_02113de4;
 extern struct Unk020722b8S *data_02113de8;

@@ -49,17 +49,9 @@ struct Unk02115580 {
     /* 500 */ u16 mUnk_500[32];
 };
 
-extern s32 (*data_020c2afc[])();
+extern void (*data_020c2afc[5])(void *, s32, s32);
 extern u16 data_0211557c;
-extern struct Unk02115580 data_02115580[];
-extern u8 data_02115680[];
-extern u8 data_02115a80[];
-extern u8 data_02115ac0[];
-extern u8 data_02115bc0[];
-extern u8 data_02115fc0[];
-extern u8 data_02116000[];
-extern u8 data_02116100[];
-extern u8 data_02116500[];
+extern struct Unk02115580 data_02115580[3];
 
 void func_0207795c(struct Unk02077e54 *a0);
 void func_02077978(struct Unk02077e54 *a0);

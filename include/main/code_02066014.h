@@ -132,10 +132,10 @@ struct Unk02066a10X {
     /* 34 */ struct Unk020552c0Z *mUnk_34;
 };
 
-extern s32 (*data_020bd970[])();
+extern void (*data_020bd970[])(void);
 extern void (*data_02112c0c)();
 extern struct Unk020d34c4 data_02112c78;
-extern u8 data_02112ce0[];
+extern struct Unk020d34c4 data_02112ce0;
 
 void func_02066014(void);
 void func_02066218(void);

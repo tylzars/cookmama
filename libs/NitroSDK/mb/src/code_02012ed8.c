@@ -12,6 +12,8 @@ extern MB_CommPWork *mbc;
 extern MBiParam *p_mbi_param;
 extern u16 data_020c6130;
 
+u16 *data_02084ec4 = (u16 *) L"multiboot";
+
 s32 func_02012ed8(u32 v1, MBUserInfo *v2, u32 v3, u32 v4, u32 v5) {
     MBiParam *v6;
     MB_CommPWork *v7;

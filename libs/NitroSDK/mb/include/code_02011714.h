@@ -18,7 +18,8 @@ struct Unk02011714Y {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unk02011714Y *data_02084eac;
+extern const struct Unk02011714Y data_02080ab4[3];
+extern const struct Unk02011714Y *data_02084eac;
 extern char data_02084eb0[];
 
 s32 func_02011714(FSFile *a0, void *a1, u32 a2);

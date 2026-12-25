@@ -25,6 +25,15 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+const MBGameRegistry data_02081b18 = {
+    "data/is/dl/Child_0.srl",
+    L"Cooking Mama",
+    L"Cooking Mama Demo Recipe",
+    (const u8 *) "data/is/dl/game_icon.nbfc",
+    (const u8 *) "data/is/dl/game_icon.nbfp",
+    0x218,
+    5,
+};
 u8 data_020b0130[36] = "data/is/menu/obj/info_U01_oj02.NCLR";
 u8 data_020b0154[36] = "data/is/menu/obj/info_U02_oj00.NCLR";
 s32 data_0210aeb8;
@@ -56,7 +65,7 @@ void func_020304b8(void) {
             data_0210b19c = 0;
             break;
         case 1:
-            if (func_02016734(data_02081b18) != 0) {
+            if (func_02016734((u8 *) &data_02081b18) != 0) {
                 return;
             }
             func_02018230();

@@ -21,6 +21,137 @@
 #include "main/code_02072074.h"
 #include "registers.h"
 
+struct Unk02071e7c data_020c183c[2] = {
+    {3, 0, {"Flour", "Flour", "Flour", "Flour", "Flour"}},
+    {4, 1, {"Hot water", "Hot water", "Hot water", "Hot water", "Hot water"}},
+};
+struct Unk02071e7c data_020c1874[2] = {
+    {3, 0, {"Boiled egg", "Boiled egg", "Boiled egg", "Boiled egg", "Boiled egg"}},
+    {4, 0, {"Pickle", "Pickle", "Pickle", "Pickle", "Pickle"}},
+};
+struct Unk02071e7c data_020c18ec[3] = {
+    {3, 1, {"Hot water", "Hot water", "Hot water", "Hot water", "Hot water"}},
+    {4, 0, {"Dry yeast", "Dry yeast", "Dry yeast", "Dry yeast", "Dry yeast"}},
+    {5, 1, {"Olive oil", "Olive oil", "Olive oil", "Olive oil", "Olive oil"}},
+};
+struct Unk02071e7c data_020c1940[3] = {
+    {3, 0, {"Ribs", "Ribs", "Ribs", "Ribs", "Ribs"}},
+    {4, 0, {"Cabbage", "Cabbage", "Cabbage", "Cabbage", "Cabbage"}},
+    {5, 0, {"Shrimp", "Shrimp", "Shrimp", "Shrimp", "Shrimp"}},
+};
+struct Unk02071e7c data_020c1994[4] = {
+    {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {4, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
+    {5, 1, {"Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake"}},
+    {6, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
+};
+struct Unk02071e7c data_020c1a04[4] = {
+    {3, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
+    {4, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
+    {5, 0, {"Mustard", "Mustard", "Mustard", "Mustard", "Mustard"}},
+    {6, 0, {"Chicken bouillon", "Chicken bouillon", "Chicken bouillon", "Chicken bouillon", "Chicken bouillon"}},
+};
+struct Unk02071e7c data_020c1a74[4] = {
+    {3, 0, {"Ginger", "Ginger", "Ginger", "Ginger", "Ginger"}},
+    {4, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {5, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
+    {6, 1, {"Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil"}},
+};
+struct Unk02071e7c data_020c1ae4[4] = {
+    {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {4, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
+    {5, 0, {"Consomm\xe9", "Consomm\xe9", "Consomm\xe9", "Consomm\xe9", "Consomm\xe9"}},
+    {6, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
+};
+struct Unk02071e7c data_020c1b54[5] = {
+    {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {4, 1, {"Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake"}},
+    {5, 0, {"Chestnut", "Chestnut", "Chestnut", "Chestnut", "Chestnut"}},
+    {6, 0, {"Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot"}},
+    {7, 0, {"Carrot", "Carrot", "Carrot", "Carrot", "Carrot"}},
+};
+struct Unk02071e7c data_020c1be0[6] = {
+    {3, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
+    {4, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
+    {5, 0, {"Mayonnaise", "Mayonnaise", "Mayonnaise", "Mayonnaise", "Mayonnaise"}},
+    {6, 0, {"Cucumber", "Cucumber", "Cucumber", "Cucumber", "Cucumber"}},
+    {7, 0, {"Carrot", "Carrot", "Carrot", "Carrot", "Carrot"}},
+    {8, 0, {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"}},
+};
+struct Unk02071e7c data_020c1c88[6] = {
+    {3, 0, {"Egg", "Egg", "Egg", "Egg", "Egg"}},
+    {4, 0, {"Butter", "Butter", "Butter", "Butter", "Butter"}},
+    {5, 1, {"Water", "Water", "Water", "Water", "Water"}},
+    {6, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
+    {7, 0, {"Carrot", "Carrot", "Carrot", "Carrot", "Carrot"}},
+    {8, 0, {"Spotted shrimp", "Spotted shrimp", "Spotted shrimp", "Spotted shrimp", "Spotted shrimp"}},
+};
+struct Unk02071e7c data_020c1d30[6] = {
+    {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {4, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
+    {5, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
+    {6, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
+    {7, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
+    {8, 0, {"Potato starch", "Potato starch", "Potato starch", "Potato starch", "Potato starch"}},
+};
+struct Unk02071e7c data_020c1dd8[7] = {
+    {3, 1, {"Egg white", "Egg white", "Egg white", "Egg white", "Egg white"}},
+    {4, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {5, 0, {"Ginger", "Ginger", "Ginger", "Ginger", "Ginger"}},
+    {6, 0, {"Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot"}},
+    {7, 0, {"Cornstarch", "Cornstarch", "Cornstarch", "Cornstarch", "Cornstarch"}},
+    {8, 0, {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"}},
+    {9, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
+};
+struct Unk02071e7c data_020c1e9c[10] = {
+    {3, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
+    {4, 1, {"Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake"}},
+    {5, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {6, 1, {"Water", "Water", "Water", "Water", "Water"}},
+    {7, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
+    {8, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
+    {9, 0, {"Potato starch", "Potato starch", "Potato starch", "Potato starch", "Potato starch"}},
+    {10, 0, {"Shiitake ", "Shiitake ", "Shiitake ", "Shiitake ", "Shiitake "}},
+    {11, 0, {"Green peas", "Green peas", "Green peas", "Green peas", "Green peas"}},
+    {12, 0, {"Crab", "Crab", "Crab", "Crab", "Crab"}},
+};
+struct Unk02071e7c data_020c20f4[13] = {
+    {3, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
+    {4, 0, {"Egg", "Egg", "Egg", "Egg", "Egg"}},
+    {5, 0, {"Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs"}},
+    {6, 1, {"Milk", "Milk", "Milk", "Milk", "Milk"}},
+    {7, 0, {"Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot"}},
+    {8, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
+    {9, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
+    {10, 0, {"Shrimp", "Shrimp", "Shrimp", "Shrimp", "Shrimp"}},
+    {11, 0, {"Green onion", "Green onion", "Green onion", "Green onion", "Green onion"}},
+    {12, 1, {"Oil", "Oil", "Oil", "Oil", "Oil"}},
+    {13, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
+    {14, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
+    {15, 1, {"Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil"}},
+};
+struct Unk02071e7c data_020c2260[14] = {
+    {3, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
+    {4, 0, {"Egg", "Egg", "Egg", "Egg", "Egg"}},
+    {5, 0, {"Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs"}},
+    {6, 1, {"Milk", "Milk", "Milk", "Milk", "Milk"}},
+    {7, 0, {"", 0, 0, 0, 0}},
+    {8, 0, {"Dark-brown miso", "Dark-brown miso", "Dark-brown miso", "Dark-brown miso", "Dark-brown miso"}},
+    {9, 0, {"Cabbage", "Cabbage", "Cabbage", "Cabbage", "Cabbage"}},
+    {10, 0, {"Garlic", "Garlic", "Garlic", "Garlic", "Garlic"}},
+    {11, 0, {"Green onion", "Green onion", "Green onion", "Green onion", "Green onion"}},
+    {12, 0, {"Ginger", "Ginger", "Ginger", "Ginger", "Ginger"}},
+    {13, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
+    {14, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
+    {15, 1, {"Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil"}},
+    {16, 0, {"Potato starch", "Potato starch", "Potato starch", "Potato starch", "Potato starch"}},
+};
+struct Unk02071e7c *data_020c18ac[16] = {
+    data_020c2260, data_020c20f4, data_020c1c88, data_020c1e9c, data_020c1b54, data_020c1dd8,
+    data_020c1874, data_020c1a74, data_020c1be0, data_020c18ec, data_020c183c, data_020c1940,
+    data_020c1d30, data_020c1a04, data_020c1ae4, data_020c1994,
+};
+
 struct Unk020722b8S data_020c23e8[48] = {
     {0xe, {2, 1, 0, -1, -1, -1, -1, -1}},     {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},
     {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},   {0xd, {0, 1, 2, -1, -1, -1, -1, -1}},

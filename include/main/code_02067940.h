@@ -52,10 +52,12 @@ struct Unk02067e54V {
 struct Unk020be37c {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
-    /* 04 */ struct Unk02067940W mUnk_04[4];
+    /* 04 */ struct Unk02067940W mUnk_04[2];
+    /* 0c */ char *mUnk_0c;
+    /* 10 */ char *mUnk_10;
 };
 
-extern u8 *data_020be46c[][12][2];
+extern char *data_020be46c[][12][2];
 extern void (*data_02112eec)();
 extern s32 data_02112ef0;
 extern struct Unk020be37c *data_02112ef4;

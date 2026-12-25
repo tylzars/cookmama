@@ -13,6 +13,13 @@
 #include "console_type_detection.h"
 #include "main/code_02000a58.h"
 
+const struct Unk02011714Y data_02080ab4[3] = {
+    {0x4000, 0x1000},
+    {0x7000, 0x1000},
+    {0, 0},
+};
+
+const struct Unk02011714Y *data_02084eac = data_02080ab4;
 char data_02084eb0[4] = "rom";
 
 s32 func_02011b80(FSFile *a0) {
@@ -51,7 +58,7 @@ s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
     s32 v10;
     s32 v11;
     const s8 *v12;
-    struct Unk02011714Y *v13;
+    const struct Unk02011714Y *v13;
     CARDRomHeader *v14;
     u8 *v15;
     MBiSegmentHeaderInfo b16;

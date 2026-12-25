@@ -17,6 +17,7 @@
 u16 data_020c6260;
 u16 data_020c6268;
 u32 data_020c6270;
+ParentParameter data_020c62e0;
 u8 data_020c63c4[76];
 u8 data_020c6410[112];
 u8 data_020c6480[512];
@@ -79,11 +80,11 @@ s32 func_02017c70(u16 a0) {
 void func_02017c34(s32 a0) {
     s32 v1;
 
-    data_020c62e0.mUnk_18 = WM_GetDispersionBeaconPeriod();
+    data_020c62e0.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
     v1 = data_020c6264;
-    data_020c62e0.mUnk_08 = a0;
-    data_020c62e0.mUnk_32 = v1;
-    data_020c62e0.mUnk_0c = func_02016808();
+    data_020c62e0.mGgid = a0;
+    data_020c62e0.mChannel = v1;
+    data_020c62e0.mTgid = func_02016808();
 }
 
 s32 func_02017b34(void) {
@@ -166,8 +167,7 @@ void func_0201790c(struct Unk0201790c *a0) {
                     return;
                 }
                 func_02017c34(0x218);
-                if (WM_SetParentParameter((WirelessMessageCallback) func_02017360,
-                                          (ParentParameter *) (&data_020c62e0)) == 2) {
+                if (WM_SetParentParameter((WirelessMessageCallback) func_02017360, &data_020c62e0) == 2) {
                     return;
                 }
                 data_020c6274->mUnk_04 = 1;

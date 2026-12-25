@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02011324.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
@@ -34,7 +35,7 @@ struct Unk02030368Z {
     /* 30 */ struct Unk0210bc6c *mUnk_30;
 };
 
-extern u8 data_02081b18[];
+extern const MBGameRegistry data_02081b18;
 extern u8 data_020b0130[];
 extern u8 data_020b0154[];
 extern s32 data_0210aeb8;

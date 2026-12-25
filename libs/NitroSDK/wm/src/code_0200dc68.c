@@ -10,6 +10,8 @@
 #include "code_0200e320.h"
 #include "wireless_library_init_and_messaging.h"
 
+struct Unk0200dc68Z data_020c55b8;
+
 void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
     u32 l;
     struct Unk020c556cB *p = wm9buf;

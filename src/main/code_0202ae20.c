@@ -24,6 +24,7 @@ struct Unk0207754c *data_020d569c[1];
 struct Unk0202b4b8X *data_020d56a0[511];
 struct Unk0202b4b8X *data_020d5e9c[1];
 struct Unk0207754c data_020d5ea0[256];
+struct Unk0202b4b8X data_020e0aa0[512];
 
 void func_0202bab0(s32 a0, s32 a1) {
     s32 v2;

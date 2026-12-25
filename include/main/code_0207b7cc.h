@@ -68,7 +68,7 @@ struct Unk0207bd88_114 {
     u32 mUnk_00_30 : 2;
 };
 
-extern struct Unk0207bd88T data_02084e44;
+extern const struct Unk0207bd88T data_02084e44;
 
 void func_0207b7cc(struct Unk0202e848 *a0);
 void func_0207b900(struct Unk0207b900 *a0, s32 a1, s32 a2);

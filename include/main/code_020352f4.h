@@ -13,7 +13,10 @@ struct Unk020b4cf4 {
     /* 8 */ s16 mUnk_08;
     /* a */ s16 mUnk_0a;
     /* c */ s16 mUnk_0c;
-    /* e */ u8 pad_0e[0x16];
+    /* e */ u8 pad_0e[0x2];
+    /* 10 */ char *mUnk_10;
+    /* 14 */ char *mUnk_14;
+    /* 18 */ u8 pad_18[0xc];
 };
 
 struct Unk020b5354B {
@@ -28,7 +31,7 @@ struct Unk020b5354 {
 
 extern s16 data_020b4818[];
 extern s16 data_020b4938[];
-extern u8 *data_020b4ea4[][12][5];
+extern u8 *data_020b4ea4[5][12][5];
 extern struct Unk020b4cf4 *data_0210bc74;
 extern struct Unk020b5354 *data_0210bc88;
 extern s16 data_0210bc8c[];

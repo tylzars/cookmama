@@ -26,6 +26,7 @@ struct Unk020c8184 *func_0201803c(void) {
 s32 data_020c6278;
 u16 data_020c627c[4];
 u16 data_020c628c[4];
+struct Unk020c6274B data_020c62a0;
 u8 data_020c7280[3840];
 
 void func_0201801c(void) {

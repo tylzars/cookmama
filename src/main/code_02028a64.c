@@ -1,3 +1,4 @@
+#include "main/code_0202f8e4.h"
 #include "main/code_02028a64.h"
 #include "main/code_020166d8.h"
 #include "main/code_020187d8.h"
@@ -17,6 +18,8 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
+
+s32 (*data_020af3d8[4])() = {(s32(*)()) func_02027d70, 0, 0, (s32(*)()) func_020302a0};
 
 void func_02029600(void) {
     struct Unk02029600Z *v1;

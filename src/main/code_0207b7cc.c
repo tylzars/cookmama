@@ -9,6 +9,8 @@
 #include "main/code_0207aba8.h"
 #include "registers.h"
 
+const struct Unk0207bd88T data_02084e44 = {0x1000, 0, 0, 0x1000, 0, 0};
+
 static inline u16 GetOamSizeX_inline(s32 a0) {
     return data_02084d0c[(a0 & 0xc000) >> 0xe].mUnk_00[(u32) (a0 & 0xc0000000) >> 0x1e];
 }
@@ -139,7 +141,7 @@ void func_0207bd88(struct Unk0202e848B *a0, struct Unk0207bd88X *a1) {
     v1 = data_021174f0;
     v2 = v1->mUnk_2c;
     if (!v2) {
-        v2 = &data_02084e44;
+        v2 = (struct Unk0207bd88T *) &data_02084e44;
     }
     v3 = v2->mUnk_10;
     v4 = data_021174f0;

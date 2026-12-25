@@ -29,6 +29,7 @@ u16 data_02113948[12];
 s8 data_02113960;
 struct Unk0202e6ac *data_02113964;
 s32 data_02113968;
+PMSleepCallbackInfo data_0211396c;
 struct Unk02113978 data_02113978;
 
 void func_0206e644(void) {
@@ -36,9 +37,9 @@ void func_0206e644(void) {
     PM_SetAmp(1);
     PM_SetAmpGain(2);
     data_02113964 = func_0202e6ac(0x80, 0, 0x20);
-    data_0211396c.mUnk_00 = (s32(*)()) func_0206e630;
-    data_0211396c.mUnk_04 = 0;
-    func_0200b254((PMSleepCallbackInfo *) &data_0211396c);
+    data_0211396c.mCallback = (PMSleepCallback) func_0206e630;
+    data_0211396c.mArg = 0;
+    func_0200b254(&data_0211396c);
 }
 
 void func_0206e630(void) {

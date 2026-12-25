@@ -19,6 +19,11 @@
 
 u8 data_020a9838[32] = "data/com/obj/cook_U_oj00.NCLR";
 u8 data_020a9858[40] = "data/is/menu/obj/info_U03_oj000.NCLR";
+struct Unk0201ccd8W data_020a9db4[6] = {
+    {0x36, 0x94, 0x6e, 3}, {0x50, 0x60, 0x64, 2}, {0x40, 0x80, 0x5a, 2},
+    {0x30, 0xa0, 0x6e, 4}, {0x4a, 0x6a, 0x46, 2}, {0, 0, 0, 1},
+};
+s32 data_020d37a0;
 
 void *func_0201cfa4(u8 *a0) {
     s32 v3;
@@ -35,11 +40,11 @@ void *func_0201cfa4(u8 *a0) {
         if (v3 == 5) {
             return v2;
         }
-        v4 = data_020a9dc0[v3].mUnk_00 << 1;
+        v4 = data_020a9db4[v3].mUnk_0c << 1;
     } else {
         v4 = 4;
     }
-    data_020d37a0.mUnk_00 = 1;
+    data_020d37a0 = 1;
     v5 = 0;
     if (v4 > 0) {
         do {
@@ -54,7 +59,7 @@ void *func_0201cfa4(u8 *a0) {
         } while (v5 < v4);
         return v6;
     }
-    return &data_020d37a0;
+    return (struct Unk0201cfa4Z *) &data_020d37a0;
 }
 
 void func_0201ccd8(void) {
@@ -89,7 +94,7 @@ void func_0201ccd8(void) {
             break;
         case -1:
             func_0202bea8(v1->mUnk_30, 0x800);
-            v4 = data_020a9db8[v1->mUnk_24].mUnk_00;
+            v4 = data_020a9db4[v1->mUnk_24].mUnk_04;
             v5 = func_0206eab8();
             v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
             if (v4 == 0) {
@@ -102,7 +107,7 @@ void func_0201ccd8(void) {
             v7 = func_0206eab8();
             v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
             v1->mUnk_30->mUnk_08 =
-                data_020a9dbc[v1->mUnk_24].mUnk_00 - (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0x14) >> 0x10);
+                data_020a9db4[v1->mUnk_24].mUnk_08 - (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0x14) >> 0x10);
             v1->mUnk_20 = 1;
             v1->mUnk_1c = 0;
             break;
@@ -146,7 +151,7 @@ void func_0201c9bc(void) {
     struct Unk021139dc *v11;
 
     v1 = func_0202f368();
-    if (data_020d37a0.mUnk_00 == 0) {
+    if (data_020d37a0 == 0) {
         v1->mUnk_20 = 0x63;
     }
     v2 = v1->mUnk_20;
@@ -216,8 +221,8 @@ void func_0201c9bc(void) {
 }
 
 struct Unk0201cfa4Z *func_0201c9a8(void) {
-    data_020d37a0.mUnk_00 = 0;
-    return &data_020d37a0;
+    data_020d37a0 = 0;
+    return (struct Unk0201cfa4Z *) &data_020d37a0;
 }
 
 void func_0201c8e8(void) {

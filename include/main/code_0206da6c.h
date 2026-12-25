@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0200b284.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
@@ -19,7 +20,6 @@ struct Unk0206e0b4Z;
 struct Unk020d34c4;
 struct Unk0210bc6c;
 struct Unk02113940;
-struct Unk0211396c;
 struct Unk02113978;
 
 struct Unk0206da6cX {
@@ -102,11 +102,6 @@ struct Unk02113940 {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk0211396c {
-    /* 0 */ s32 (*mUnk_00)();
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk02113978 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unk0202e6ac *mUnk_04;
@@ -124,7 +119,7 @@ extern u16 data_02113948[];
 extern s8 data_02113960;
 extern struct Unk0202e6ac *data_02113964;
 extern s32 data_02113968;
-extern struct Unk0211396c data_0211396c;
+extern PMSleepCallbackInfo data_0211396c;
 extern struct Unk02113978 data_02113978;
 
 void func_0206da6c(void);

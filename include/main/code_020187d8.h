@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02012770.h"
 #include "types.h"
 
 struct Unk020187d8;
@@ -17,13 +18,6 @@ struct Unk0202d4f8;
 struct Unk020a5780;
 struct Unk020a7358;
 struct Unk020c8198;
-struct Unk020c81ae;
-struct Unk020c81af;
-struct Unk020c81b0;
-struct Unk020c81b1;
-struct Unk020c81b2;
-struct Unk020c81b3;
-struct Unk020c81b4;
 struct Unk020d3328;
 struct Unk0210b878B;
 
@@ -116,42 +110,9 @@ struct Unk020a5780 {
 };
 
 struct Unk020c8198 {
-    /* 0 */ u8 pad_00[0x1e];
-};
-
-struct Unk020c81ae {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1d];
-};
-
-struct Unk020c81af {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1d];
-};
-
-struct Unk020c81b0 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1d];
-};
-
-struct Unk020c81b1 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1d];
-};
-
-struct Unk020c81b2 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1d];
-};
-
-struct Unk020c81b3 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1d];
-};
-
-struct Unk020c81b4 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x1c];
+    /* 00 */ MBUserInfo mUnk_00;
+    /* 16 */ u8 mUnk_16[6];
+    /* 1c */ u16 mUnk_1c;
 };
 
 struct Unk0210b878B {
@@ -191,13 +152,6 @@ struct Unk020d3328 {
 extern struct Unk02080adc data_02080adc;
 extern s32 data_02089748[];
 extern struct Unk020c8198 data_020c8198[];
-extern struct Unk020c81ae data_020c81ae[];
-extern struct Unk020c81af data_020c81af[];
-extern struct Unk020c81b0 data_020c81b0[];
-extern struct Unk020c81b1 data_020c81b1[];
-extern struct Unk020c81b2 data_020c81b2[];
-extern struct Unk020c81b3 data_020c81b3[];
-extern struct Unk020c81b4 data_020c81b4[];
 extern s32 data_020d3310;
 extern s32 data_020d3314;
 

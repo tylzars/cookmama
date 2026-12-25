@@ -22,7 +22,7 @@
 struct Unk0206e94cZ data_020befd4 = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
 u8 data_02113994;
 u8 data_02113998;
-struct Unk021139ac data_021139ac;
+struct Unk0211399c data_0211399c;
 TPData data_021139b4[5];
 struct Unk021139dc data_021139dc;
 char data_021139e8[16];
@@ -357,7 +357,7 @@ struct Unk0211399c *func_0206e770(void) {
 }
 
 struct Unk021139ac *func_0206e764(void) {
-    return &data_021139ac;
+    return (struct Unk021139ac *) &data_0211399c.mUnk_10;
 }
 
 void func_0206e6a4(void) {

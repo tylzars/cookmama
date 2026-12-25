@@ -25,6 +25,7 @@
 #include "registers.h"
 
 u8 data_020b60e4[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+struct Unk020b5eac data_020b5eac[3] = {{160, 126, 10, 7}, {145, 126, 8, 5}, {158, 116, 9, 7}};
 s32 data_0210ca50;
 struct Unk02038748W data_0210ca54;
 struct Unk020d34c4 data_0210cae8;

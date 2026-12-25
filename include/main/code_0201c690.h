@@ -3,11 +3,8 @@
 #include "types.h"
 
 struct Unk0201c740Z;
-struct Unk0201ccd8U;
-struct Unk0201ccd8V;
 struct Unk0201ccd8W;
 struct Unk0201ccd8Y;
-struct Unk0201cfa4X;
 struct Unk0201cfa4Z;
 struct Unk020226d0;
 struct Unk02025f2cZ;
@@ -20,19 +17,11 @@ struct Unk0201c740Z {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unk0201ccd8U {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[3];
-};
-
-struct Unk0201ccd8V {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[3];
-};
-
 struct Unk0201ccd8W {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[3];
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
 };
 
 struct Unk0201ccd8Y {
@@ -45,11 +34,6 @@ struct Unk0201ccd8Y {
     /* 28 */ s32 mUnk_28;
     /* 2c */ void *mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
-};
-
-struct Unk0201cfa4X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[3];
 };
 
 struct Unk0201cfa4Z {
@@ -87,10 +71,7 @@ struct Unk020812e8B {
 extern u8 data_020a9838[];
 extern u8 data_020a9858[];
 extern struct Unk0201ccd8W data_020a9db4[];
-extern struct Unk0201ccd8V data_020a9db8[];
-extern struct Unk0201ccd8U data_020a9dbc[];
-extern struct Unk0201cfa4X data_020a9dc0[];
-extern struct Unk0201cfa4Z data_020d37a0;
+extern s32 data_020d37a0;
 
 void func_0201c690(void);
 void func_0201c740(void);

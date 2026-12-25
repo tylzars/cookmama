@@ -12,12 +12,13 @@
 struct Unk02114aa8 *data_02114aa8;
 struct Unk02114f80 data_02114f80;
 u8 data_02114f98[12];
+struct Unk02114fa4 data_02114fa4[4];
 
 void func_02075cd0(void) {
     s32 v1;
     s32 v2;
     u32 v3;
-    struct Unk02114fa4 *v4 = &data_02114fa4;
+    struct Unk02114fa4 *v4 = data_02114fa4;
 
     for (v1 = 0; v1 < 4; v1++, v4++) {
         if (v4->mUnk_110 << 0x1f >> 0x1f == 0) {

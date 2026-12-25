@@ -14,6 +14,8 @@
 #include "thread_scheduler_4.h"
 
 s32 data_020c2c10;
+OSThread data_020c2ce4;
+u32 data_020c2da4[0x32];
 
 void func_02004e34(void) {
     u8 *v1;
@@ -46,7 +48,7 @@ void func_02004e34(void) {
     OSi_ThreadInfo.mUnk_02 = 0;
     SYSTEM_WORK_PTR->mUnk_3a0 = (struct ThreadSystem *) &OSi_ThreadInfo;
     OS_SetSwitchThreadCallback(0);
-    func_02004d2c(&OSi_IdleThread, func_020048c8, 0, OSi_Initialized, 0xc8, 0x1f);
+    func_02004d2c(&OSi_IdleThread, func_020048c8, 0, data_020c2da4 + 0x32, 0xc8, 0x1f);
     OSi_IdleThread.mPriority = 0x20;
     OSi_IdleThread.mState = 1;
 }

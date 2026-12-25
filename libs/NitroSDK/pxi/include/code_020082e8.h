@@ -56,6 +56,6 @@ struct Unk02009c90 {
     /* 3c */ s32 pad_3c[4];
 };
 
-extern s32 (*data_02080a84[])();
+extern s32 (*const data_02080a84[9])();
 
 s32 func_020082e8(FSFile *a0, u32 a1);

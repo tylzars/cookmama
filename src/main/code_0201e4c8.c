@@ -1,3 +1,4 @@
+#include "main/code_02025e9c.h"
 #include "main/code_0201e4c8.h"
 #include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
@@ -15,6 +16,10 @@
 
 s32 data_020d3ae8;
 s32 data_020d3af0;
+struct Unk020aa3ec data_020aa3ec[2][4] = {
+    {{1, {0}, 1, func_02026298}, {1, {0}, 3, func_02026298}, {1, {0}, 4, func_0202ac14}, {1, {0}, 1, func_0202abf8}},
+    {{1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}},
+};
 u8 data_020d3e34[208];
 
 void func_0201f118(void) {
@@ -192,11 +197,11 @@ void func_0201ec00(void) {
                 func_0202bda4(v2->mUnk_58);
                 func_0202c03c(v2->mUnk_58, v2->mUnk_24 + 8);
                 func_0202ec14(2);
-                if (data_020aa3ec[data_020d3af0].mUnk_00[v2->mUnk_24].mUnk_00 == 1) {
+                if (data_020aa3ec[data_020d3af0][v2->mUnk_24].mUnk_00 == 1) {
                     v2->mUnk_20 = 0x63;
-                    data_020d3aec = data_020aa3f0[data_020d3af0].mUnk_00[v2->mUnk_24].mUnk_00;
+                    data_020d3aec = (s32) data_020aa3ec[data_020d3af0][v2->mUnk_24].mUnk_04;
                     func_020537c4(v1, 0, 0x180);
-                    v1->mUnk_16 = data_020aa3ee[data_020d3af0].mUnk_00[v2->mUnk_24].mUnk_00;
+                    v1->mUnk_16 = data_020aa3ec[data_020d3af0][v2->mUnk_24].mUnk_02;
                 }
             }
             func_0201e4c8(v2);

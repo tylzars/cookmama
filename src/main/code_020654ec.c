@@ -24,6 +24,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020bd658[6])(void) = {func_020651b4, func_02064fa4, func_02064fa4,
+                                  func_02064fa4, func_02064fa4, func_02064d30};
+u8 data_020bd810[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+struct Unk020d34c4 data_02112ba4;
+
 void func_02065e78(void) {
     struct Unk02065e78Z *v1;
     struct Unk0211399c *v2;
@@ -245,7 +250,7 @@ void func_02065a18(void) {
     func_0202e0b8(&b0[0], &data_02112ad4);
     func_0202e0b8(&b0[1], &data_02112b3c);
     func_020383bc(0);
-    func_0206ea34(2, (struct Unk020d34c4 *) data_02112ba4);
+    func_0206ea34(2, &data_02112ba4);
 }
 
 void func_020659e4(void) {
@@ -266,7 +271,7 @@ void func_02065958(void) {
     s32 v2;
 
     v1 = func_0202f368();
-    func_02019b4c(data_02112ba4);
+    func_02019b4c(&data_02112ba4);
     func_0202f564((s32(*)()) func_02038288, 0x15);
     if (func_020197fc()->mUnk_16 == 4) {
         func_02038394(0xe10);

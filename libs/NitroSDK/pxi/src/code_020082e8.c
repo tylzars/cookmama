@@ -1,7 +1,15 @@
 #include "code_020082e8.h"
+#include "code_02008934.h"
+#include "code_020084c8.h"
 #include "code_02004b18.h"
 #include "code_020091a8.h"
 #include "file_command_handlers.h"
+
+s32 (*const data_02080a84[9])() = {
+    (s32(*)()) func_02008d30, (s32(*)()) func_02008cf8, (s32(*)()) func_02008c60,
+    (s32(*)()) func_02008b50, (s32(*)()) func_02008934, (s32(*)()) func_02008574,
+    (s32(*)()) func_020084f8, (s32(*)()) func_020084d0, (s32(*)()) func_020084c8,
+};
 
 static inline BOOL IsSync(FSFile *a0) {
     return (a0->mStat & 4) ? TRUE : FALSE;

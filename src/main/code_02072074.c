@@ -289,7 +289,7 @@ void func_020722b8(void) {
             v14->mUnk_44 = v14->mUnk_44 + 1;
             v1->mUnk_1c->mUnk_54 = 1;
             func_0202ec14(8);
-            func_02034384(data_02113de4[data_02113de8->mUnk_04[v1->mUnk_28]].mUnk_08[func_0202f6d0()]);
+            func_02034384((u8 *) data_02113de4[data_02113de8->mUnk_04[v1->mUnk_28]].mUnk_08[func_0202f6d0()]);
         } else {
             v1->mUnk_00 = func_02071cb8;
             func_0207225c();

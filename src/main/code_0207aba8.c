@@ -16,6 +16,48 @@
 #include "main/code_0207c4a0.h"
 #include "registers.h"
 
+s32 data_021174ec;
+
+const u16 data_02084dbc[8] = {8, 10, 0, 0, 0x1008, 0x100a, 0, 0};
+
+const struct Unk02084dac data_02084dcc[2] = {
+    {{10, 2, 2, 4, 4, 4, 4, 10}},
+    {{1, 1, 2, 1, 2, 9, 9, 9}},
+};
+
+const struct Unk02084dac data_02084dac[2] = {
+    {{13, 13, 13, 5, 5, 5, 5, 13}},
+    {{3, 3, 4, 3, 4, 5, 11, 11}},
+};
+
+const struct Unk0207b544 data_02084df4[4] = {
+    {0x80, 0x80, 0},
+    {0x100, 0x100, 1},
+    {0x200, 0x200, 2},
+    {0x400, 0x400, 3},
+};
+
+const struct Unk0207b544 data_02084e0c[4] = {
+    {0x100, 0x100, 0},
+    {0x100, 0x200, 2},
+    {0x200, 0x100, 1},
+    {0x200, 0x200, 3},
+};
+
+const struct Unk0207b544 data_02084ddc[4] = {
+    {0x80, 0x80, 0},
+    {0x100, 0x100, 1},
+    {0x200, 0x200, 2},
+    {0x400, 0x400, 3},
+};
+
+const struct Unk02084dac data_02084e24[4] = {
+    {{0, 1, 2, 3, 4, 5, 6, 8}},
+    {{0, 1, 2, 3, 4, 5, 6, 8}},
+    {{0, 1, 1, 3, 3, 3, 0, 8}},
+    {{0, 0, 8, 0, 8, 8, 8, 8}},
+};
+
 void func_0207b760(void) {
     struct Unk0202e848 *v1;
 
@@ -115,18 +157,18 @@ void func_0207b59c(struct Unk0207bd88X *a0, s32 a1) {
     v7(data_021174f0, a0);
 }
 
-struct Unk0207b544 *func_0207b544(struct Unk0207b544 *a0, s32 a1, s32 a2) {
+struct Unk0207b544 *func_0207b544(const struct Unk0207b544 *a0, s32 a1, s32 a2) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (a1 <= a0[i].mUnk_00 && a2 <= a0[i].mUnk_02) {
-            return &a0[i];
+            return (struct Unk0207b544 *) &a0[i];
         }
     }
-    return &a0[3];
+    return (struct Unk0207b544 *) &a0[3];
 }
 
-void func_0207b500(struct Unk02084dac *a0) {
+void func_0207b500(const struct Unk02084dac *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -140,7 +182,7 @@ void func_0207b500(struct Unk02084dac *a0) {
     GX_SetGraphicsMode(1, v1, v3);
 }
 
-void func_0207b4d8(struct Unk02084dac *a0) {
+void func_0207b4d8(const struct Unk02084dac *a0) {
     s32 v1;
 
     v1 = a0->mUnk_00[reg_GXS_DB_DISPCNT & 7];

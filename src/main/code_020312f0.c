@@ -39,7 +39,7 @@ void func_02031ac0(void) {
     if (v3 <= 8) {
         return;
     }
-    if (data_020b061c[data_0210b54c].mUnk_00 == 1) {
+    if (data_020b0618[data_0210b54c].mUnk_04 == 1) {
         if (v3 < 0xd) {
             data_0210b584.mUnk_e0->mUnk_0c += 0x64;
             data_0210b584.mUnk_e0->mUnk_0e += 0x64;

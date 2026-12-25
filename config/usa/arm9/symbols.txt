@@ -2721,9 +2721,9 @@ data_02084594 kind:data(any) addr:0x02084594
 data_020845b0 kind:data(any) addr:0x020845b0
 data_02084600 kind:data(any) addr:0x02084600
 data_0208461c kind:data(any) addr:0x0208461c
-@336 kind:data(any) addr:0x02084694 local
-@334 kind:data(any) addr:0x0208469c local
-@338 kind:data(any) addr:0x020846a4 local
+@517 kind:data(any) addr:0x02084694 local
+@515 kind:data(any) addr:0x0208469c local
+@519 kind:data(any) addr:0x020846a4 local
 data_020846b0 kind:data(any) addr:0x020846b0
 data_020846e8 kind:data(any) addr:0x020846e8
 data_02084760 kind:data(any) addr:0x02084760
@@ -12098,6 +12098,7 @@ OSi_ThreadInfo kind:bss addr:0x020c2c14
 data_020c2c18 kind:bss addr:0x020c2c18
 OSi_IdleThread kind:bss addr:0x020c2c24
 data_020c2ce4 kind:bss addr:0x020c2ce4
+data_020c2da4 kind:bss addr:0x020c2da4
 OSi_Initialized kind:bss addr:0x020c2e6c
 OSi_MainExArenaEnabled kind:bss addr:0x020c2e70
 OSi_UserExceptionHandler kind:bss addr:0x020c2e74
@@ -12177,6 +12178,7 @@ data_020c5590 kind:bss addr:0x020c5590
 data_020c55b8 kind:bss addr:0x020c55b8
 data_020c55cc kind:bss addr:0x020c55cc
 data_020c55dc kind:bss addr:0x020c55dc
+data_020c55fc kind:bss addr:0x020c55fc
 data_020c5600 kind:bss addr:0x020c5600
 tmpUserGameInfoBuf kind:bss addr:0x020c6000
 gNextSendBlockSetMask kind:bss addr:0x020c6080
@@ -12892,7 +12894,6 @@ data_02113978 kind:bss addr:0x02113978
 data_02113994 kind:bss addr:0x02113994
 data_02113998 kind:bss addr:0x02113998
 data_0211399c kind:bss addr:0x0211399c
-data_021139ac kind:bss addr:0x021139ac
 data_021139b4 kind:bss addr:0x021139b4
 data_021139dc kind:bss addr:0x021139dc
 data_021139e8 kind:bss addr:0x021139e8

@@ -66,9 +66,9 @@ struct Unk020bfaf8 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
-    /* 6 */ s16 mUnk_06[1];
-    /* 8 */ u8 pad_08[0x6];
-    /* e */ u16 mUnk_0e[13];
+    /* 6 */ s16 mUnk_06[4];
+    /* e */ u16 mUnk_0e[5];
+    /* 18 */ char *mUnk_18[4];
 };
 
 extern s32 data_020bf000[];

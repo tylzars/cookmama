@@ -23,7 +23,6 @@ struct Unk02074e88;
 struct Unk02074e88B;
 struct Unk02075e58;
 struct Unk020afad8;
-struct Unk020afadc;
 struct Unk020afd50B;
 struct Unk020e8fdcB;
 struct Unk02100c04;
@@ -115,12 +114,10 @@ struct Unk02075e58 {
 
 struct Unk020afad8 {
     /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x4];
-};
-
-struct Unk020afadc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x4];
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 mUnk_03;
+    /* 4 */ u8 mUnk_04;
 };
 
 struct Unk020afd50B {
@@ -170,18 +167,15 @@ struct Unk021140a4 {
 s32 GetCRC16();
 extern u16 data_020afab4;
 extern u8 *data_020afab8;
-extern struct Unk020afad8 data_020afad8[];
-extern struct Unk020afadc data_020afadc[];
+extern struct Unk020afad8 data_020afad8[126];
 extern struct Unk020afd50B *data_020afd50;
 extern struct NNSSndSeqPlayer *data_02100ba4;
 extern struct NNSSndHeap *data_02100ba8;
 extern struct Unk02100c04 data_02100c04;
 extern u16 data_02100c94;
 extern struct Unk0202f35c *data_02100c98;
-extern struct Unk0202f35c *data_02100c9c[];
-extern struct Unk020afd50B data_02101098;
-extern struct Unk0202f35c data_0210109c[];
-extern struct Unk0202f35c data_02101138;
+extern struct Unk0202f35c *data_02100c9c[256];
+extern struct Unk0202f35c data_0210109c[256];
 extern u8 data_0210ac9c;
 
 void func_0202ec14(s32 a0);

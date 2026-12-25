@@ -15,6 +15,14 @@
 #include "main/code_02037b8c.h"
 #include "main/code_02043afc.h"
 
+char *data_020bedb8 = "data/yama/obj/MG002_ic00.NCLR";
+char data_020bee5c[20] = "%02d_ic%02d.NCGR";
+char data_020bee70[20] = "%02d_ic%02d.NCER";
+char data_020bee84[20] = "%02d_ic%02d.NCLR";
+struct Unk0206ce88X *data_02113798;
+struct Unk020d34c4 data_0211379c;
+struct Unk02113804 *data_02113804[0x10];
+
 void func_0206da44(struct Unk02113844B *a0) {
     func_0202b1a0(&a0->mUnk_20);
     data_02113844[a0->mUnk_2c] = 0;
@@ -231,16 +239,16 @@ void func_0206d3c4(s32 a0) {
         OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_04 + 0x11), data_020bee5c, a0, v3->mUnk_14);
         OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_0c + 0x11), data_020bee70, a0, v3->mUnk_14);
         OS_SPrintf(data_020bedb8 + 0x11, data_020bee84, a0, v3->mUnk_14);
-        func_0202e0b8(&b4[0], data_0211379c);
+        func_0202e0b8(&b4[0], &data_0211379c);
         func_0202e404(1, 2, 8, 1, data_020bedb8);
         return;
     }
-    func_0202e0b8(&b4[1], data_0211379c);
+    func_0202e0b8(&b4[1], &data_0211379c);
     func_0202e404(1, 2, 8, 1, data_020bedb8);
 }
 
 void func_0206d3b0(void) {
-    func_0202e5e0(data_0211379c);
+    func_0202e5e0(&data_0211379c);
 }
 
 void func_0206d384(void) {
@@ -263,7 +271,7 @@ void func_0206d0c0(void) {
     v1->mUnk_08 = 0x60;
     v1->mUnk_0a = 1;
     if (func_020197fc()->mUnk_16 == 4) {
-        v1 = func_0202b024(4, data_0211379c, 0, -1, 0);
+        v1 = func_0202b024(4, &data_0211379c, 0, -1, 0);
         v1->mUnk_06 = 0x28;
         v1->mUnk_08 = 0x8c;
         v1 = func_0202b024(4, func_020383b0(), 0x10, -1, 0);
@@ -282,7 +290,7 @@ void func_0206d0c0(void) {
         return;
     }
     for (i = 0; i < data_02113798->mUnk_6c; i++) {
-        data_02113798->mUnk_1c[i] = func_0202b024(4, data_0211379c, 0, -1, 0);
+        data_02113798->mUnk_1c[i] = func_0202b024(4, &data_0211379c, 0, -1, 0);
         if (data_02113798->mUnk_6c <= 5) {
             x = 0x80 / (data_02113798->mUnk_6c + 1) * (i + 1) + 8;
             y = 0x8c;
@@ -328,7 +336,7 @@ void func_0206ce88(void) {
         data_02113798->mUnk_70++;
         return;
     }
-    data_02113798->mUnk_1c[data_02113798->mUnk_70] = func_0202b024(4, data_0211379c, 0, -1, 0);
+    data_02113798->mUnk_1c[data_02113798->mUnk_70] = func_0202b024(4, &data_0211379c, 0, -1, 0);
     if (data_02113798->mUnk_6c <= 5) {
         x = 0x80 / (data_02113798->mUnk_6c + 1) * (data_02113798->mUnk_70 + 1) + 8;
         y = 0x8c;

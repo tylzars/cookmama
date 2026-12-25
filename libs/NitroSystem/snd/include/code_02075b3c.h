@@ -55,7 +55,7 @@ struct Unk02114fa4 {
 extern struct Unk02114aa8 *data_02114aa8;
 extern struct Unk02114f80 data_02114f80;
 extern u8 data_02114f98[];
-extern struct Unk02114fa4 data_02114fa4;
+extern struct Unk02114fa4 data_02114fa4[4];
 extern s16 gVolumeDecibelTable[];
 
 void func_02075b3c(struct Unk02114fa4 *a0);

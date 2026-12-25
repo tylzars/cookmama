@@ -11,7 +11,7 @@ struct Unk02032a5cY {
 };
 
 extern s16 data_020b1dd0[];
-extern u8 *data_020b26d4[][36][5];
+extern u8 *data_020b26d4[5][36][5];
 extern struct Unk0210b878B *data_0210b878;
 extern struct Unk02032a5cY *data_0210b880;
 extern s16 data_0210b884[];

@@ -40,7 +40,7 @@ struct Unk020e8fe6 {
 extern char data_020afa4c[];
 extern struct Unk0202c610 *data_020e82a4;
 extern s8 *data_020e82a8;
-extern struct Unk0202c610 data_020e82ac;
+extern struct Unk0202c610 data_020e82ac[];
 extern s8 data_020e834c;
 extern s8 data_020e8350;
 extern s32 data_020e8354;

@@ -22,6 +22,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020bd970[9])(void) = {func_020667c8, func_020666f8, func_02066550, func_020663b4, func_02066218,
+                                  func_02066014, func_02065e78, func_02065d74, func_02065d68};
+struct Unk020d34c4 data_02112c78;
+struct Unk020d34c4 data_02112ce0;
+
 s32 func_02066c6c(void) {
     s32 v1;
     struct Unk02019338 b4 = {
@@ -52,7 +57,7 @@ void func_02066c00(void) {
     func_0202e0b8(&v1[1], &data_02112c78);
     func_020383bc(0);
     func_0206df2c();
-    func_0206ea34(2, (struct Unk020d34c4 *) data_02112ce0);
+    func_0206ea34(2, &data_02112ce0);
 }
 
 void func_02066bcc(void) {
@@ -72,7 +77,7 @@ void func_02066b78(void) {
     s32 (**v1)();
 
     v1 = func_0202f368();
-    func_02019b4c(data_02112ce0);
+    func_02019b4c(&data_02112ce0);
     func_0202f564((s32(*)()) func_02038288, 0x15);
     func_02038394(0x834);
     func_0206d550(0x2f, 5);

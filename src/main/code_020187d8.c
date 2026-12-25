@@ -19,6 +19,11 @@
 #include "multiboot_parent_callback_and_block_info.h"
 #include "registers.h"
 
+s32 data_02089748[3] = {0xb, 0x38, -1};
+struct Unk020c8198 data_020c8198[4];
+s32 data_020d3310;
+s32 data_020d3314;
+
 s32 func_02019480(s32 a0) {
     struct Unk02019480Y *v1;
     s32 v2;
@@ -394,13 +399,13 @@ void func_020187d8(s32 a0, s32 a1, struct Unk020187d8 *a2) {
                 return;
             }
             data_020c8188.mUnk_02 = data_020c8188.mUnk_02 | (1 << a0);
-            data_020c81ae[a0 - 1].mUnk_00 = a2->mUnk_0a;
-            data_020c81af[a0 - 1].mUnk_00 = a2->mUnk_0b;
-            data_020c81b0[a0 - 1].mUnk_00 = a2->mUnk_0c;
-            data_020c81b1[a0 - 1].mUnk_00 = a2->mUnk_0d;
-            data_020c81b2[a0 - 1].mUnk_00 = a2->mUnk_0e;
-            data_020c81b3[a0 - 1].mUnk_00 = a2->mUnk_0f;
-            data_020c81b4[a0 - 1].mUnk_00 = a0;
+            data_020c8198[a0 - 1].mUnk_16[0] = a2->mUnk_0a;
+            data_020c8198[a0 - 1].mUnk_16[1] = a2->mUnk_0b;
+            data_020c8198[a0 - 1].mUnk_16[2] = a2->mUnk_0c;
+            data_020c8198[a0 - 1].mUnk_16[3] = a2->mUnk_0d;
+            data_020c8198[a0 - 1].mUnk_16[4] = a2->mUnk_0e;
+            data_020c8198[a0 - 1].mUnk_16[5] = a2->mUnk_0f;
+            data_020c8198[a0 - 1].mUnk_1c = a0;
             return;
         case 3:
             if (func_02018c0c(a0) == 6) {
