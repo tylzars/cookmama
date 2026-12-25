@@ -765,6 +765,11 @@ libs/NitroSDK/mb/src/multiboot_parent_state_machine.c:
     .text       start:0x0200f964 end:0x0200f988
 
 // provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0200f988.c:
+    complete
+    .text       start:0x0200f988 end:0x0200f9a4
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0200f9a4.c:
     complete
     .text       start:0x0200f9a4 end:0x0200fbc4
