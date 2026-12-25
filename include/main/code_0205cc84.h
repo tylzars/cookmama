@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
 struct Unk02052234Z;
 struct Unk0205ccfcX;
 struct Unk0205cd64Z;
@@ -19,7 +18,7 @@ struct Unk0205d760Z;
 struct Unk0210bc6c;
 
 struct Unk0205ccfcX {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct Unk020226d0 mUnk_00[2];
 };
 
 struct Unk0205cd64Z {

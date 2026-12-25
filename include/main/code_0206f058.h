@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk0206f058U;
 struct Unk0206f058V;
@@ -13,13 +14,6 @@ struct Unk0206f56cX;
 struct Unk0206f56cY;
 struct Unk0206f56cZ;
 struct Unk0206fb00S;
-struct Unk0206fb00T;
-struct Unk0206fb00U;
-struct Unk0206fb00V;
-struct Unk0206fb00W;
-struct Unk0206fb00X;
-struct Unk0206fb00Y;
-struct Unk0206fb00Z;
 struct Unk0206fbb0Z;
 struct Unk020d34c4;
 struct Unk0210bc6c;
@@ -97,46 +91,8 @@ struct Unk0206f56cZ {
     /* 8 */ s16 mUnk_08;
 };
 
-struct Unk0206fb00Z {
-    /* 0 */ s32 pad_00[4];
-};
-
 struct Unk0206fb00S {
-    /* 0 */ struct Unk0206fb00Z mUnk_00;
-};
-
-struct Unk0206fb00T {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unk0206fb00X *mUnk_08;
-    /* 0c */ struct Unk0206fb00W *mUnk_0c;
-    /* 10 */ struct Unk0206fb00V *mUnk_10;
-    /* 14 */ struct Unk0206fb00U *mUnk_14;
-    /* 18 */ s32 pad_18[4];
-};
-
-struct Unk0206fb00U {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk0206fb00V {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk0206fb00W {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk0206fb00X {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk0206fb00Y {
-    /* 00 */ struct Unk0206fb00Z mUnk_00;
-    /* 10 */ s32 pad_10[6];
+    /* 0 */ struct Unk020226d0 mUnk_00[2];
 };
 
 struct Unk0206fbb0Z {

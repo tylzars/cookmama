@@ -196,7 +196,6 @@ void func_02064344(void) {
     v1->mUnk_00 = (s32(*)()) func_0206425c;
 }
 
-// non-matching: regs, order: 14 words differ (first +0x8c)
 void func_0206425c(void) {
     struct Unk0205ba0cY *v1;
     s32 v2;
@@ -231,7 +230,7 @@ void func_0206425c(void) {
         v1->mUnk_24 = 0;
     }
     v3 = v1->mUnk_24 << 0xf;
-    v4 = (s16) ((struct Unk0206425cX *) data_0207c53c)[v3 + ((u32) (v3 >> 4) >> 0x1b) >> 9].mUnk_00 * 0x1f;
+    v4 = ((struct Unk0206425cX *) data_0207c53c)[v3 / 0x20 >> 4].mUnk_00 * 0x1f;
     v1->mUnk_1c->mUnk_1a = v4 / 0x1000;
 }
 
@@ -239,7 +238,6 @@ void func_0206424c(s32 a0) {
     func_0202b1a0((struct Unk0206dd7c **) (a0 + 0x1c));
 }
 
-// non-matching: regs, order: 79 words differ (first +0x10)
 void func_02063f5c(void) {
     struct Unk02063c4cY *v1;
     s32 v2;
@@ -252,7 +250,6 @@ void func_02063f5c(void) {
     s32 v9;
     s32 v10;
     s32 v11;
-    s32 v12;
     u16 v13;
     s32 v14;
     s32 v15;
@@ -271,14 +268,14 @@ void func_02063f5c(void) {
     struct Unk0202f35c *v28;
 
     v1 = func_0202f368();
-    v2 = v1->mUnk_68;
     v3 = func_0206e770();
+    v2 = v1->mUnk_68;
     if (v2 == 0) {
         if (func_0206e764()->mUnk_04 != 1) {
             return;
         }
-        v4 = v3->mUnk_02 - 0x80;
         v5 = v3->mUnk_00 - 0x80;
+        v4 = v3->mUnk_02 - 0x80;
         v6 = v5 * v5 + v4 * v4;
         if (v6 > 0xe10) {
             return;
@@ -306,13 +303,15 @@ void func_02063f5c(void) {
             v1->mUnk_68 = 0;
             v1->mUnk_30->mUnk_20 = 3;
         } else {
-            v9 = v3->mUnk_02 - 0x80;
             v10 = v3->mUnk_00 - 0x80;
+            v9 = v3->mUnk_02 - 0x80;
             v11 = v10 * v10 + v9 * v9;
             if (v11 <= 0xe10 && v11 >= 0x400) {
-                v12 = v1->mUnk_6a;
                 v13 = FX_Atan2Idx(v9, v10) + 0x8000;
-                if (v13 >= v12 - 0x400 && v13 - v12 <= 0x8000) {
+                if (v13 < v1->mUnk_6a - 0x400 || v13 - v1->mUnk_6a > 0x8000) {
+                    v1->mUnk_68 = 0;
+                    v1->mUnk_30->mUnk_20 = 3;
+                } else {
                     if (v13 >= 0x7800 && v13 <= 0x9000) {
                         v1->mUnk_68 = 2;
                     }
@@ -345,9 +344,6 @@ void func_02063f5c(void) {
                     }
                     v1->mUnk_6c = v3->mUnk_00;
                     v1->mUnk_6e = v3->mUnk_02;
-                } else {
-                    v1->mUnk_68 = 0;
-                    v1->mUnk_30->mUnk_20 = 3;
                 }
             } else {
                 v1->mUnk_68 = 0;
@@ -370,19 +366,16 @@ void func_02063f5c(void) {
     v1->mUnk_64 = 4;
 }
 
-// non-matching: regs, order: 15 words differ (first +0x10)
 void func_02063c4c(void) {
     struct Unk02063c4cY *v1;
     s32 v2;
     struct Unk0211399c *v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
     u16 v9;
     struct Unk0202f35c *v10;
-    s32 v11;
     s32 v12;
     s32 v13;
     s32 v14;
@@ -407,15 +400,14 @@ void func_02063c4c(void) {
     struct Unk0202f35c *v33;
 
     v1 = func_0202f368();
-    v2 = v1->mUnk_68;
     v3 = func_0206e770();
+    v2 = v1->mUnk_68;
     if (v2 == 0) {
         if (func_0206e764()->mUnk_04 != 1) {
             return;
         }
-        v4 = v3->mUnk_02;
         v5 = v3->mUnk_00 - 0x80;
-        v6 = v4 - 0x80;
+        v6 = v3->mUnk_02 - 0x80;
         v7 = v5 < 0 ? -v5 : v5;
         v8 = v7 - 0x40;
         if (v6 > 0) {
@@ -447,10 +439,9 @@ void func_02063c4c(void) {
             v1->mUnk_68 = 0;
             v1->mUnk_30->mUnk_20 = 3;
         } else {
-            v11 = v3->mUnk_02;
             v12 = v3->mUnk_00 - 0x80;
+            v14 = v3->mUnk_02 - 0x80;
             v13 = v12 < 0 ? -v12 : v12;
-            v14 = v11 - 0x80;
             v15 = v13 - 0x40;
             if (v14 <= 0 && v14 > v15 && v12 * v12 + v14 * v14 >= 0x240) {
                 v16 = FX_Atan2Idx(v14, v12) + 0x8000;
@@ -464,8 +455,8 @@ void func_02063c4c(void) {
                         v1->mUnk_68 = 2;
                     }
                     v1->mUnk_6a = v16;
-                    v19 = v3->mUnk_02 - v1->mUnk_6e;
                     v20 = v3->mUnk_00 - v1->mUnk_6c;
+                    v19 = v3->mUnk_02 - v1->mUnk_6e;
                     v21 = v20 * v20 + v19 * v19;
                     v22 = FX_Atan2Idx(v19, v20);
                     v23 = 0;
