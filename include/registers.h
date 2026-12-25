@@ -2,6 +2,12 @@
 #pragma once
 
 #include "types.h"
+
+#define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
+#define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)
+#define reg_G2_BG0CNT (*(vu16 *) 0x04000008)
+#define reg_G2_BG0OFS (*(vu32 *) 0x04000010)
+#define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
 #define reg_MI_DMA0CNT (*(vu32 *) 0x040000b8)
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
@@ -24,15 +30,62 @@
 #define reg_OS_IME (*(vu16 *) 0x04000208)
 #define reg_OS_IE (*(vu32 *) 0x04000210)
 #define reg_OS_IF (*(vu32 *) 0x04000214)
+#define reg_GX_VRAMCNT (*(vu32 *) 0x04000240)
+#define reg_GX_VRAMCNT_A (*(vu8 *) 0x04000240)
+#define reg_GX_VRAMCNT_B (*(vu8 *) 0x04000241)
+#define reg_GX_VRAMCNT_C (*(vu8 *) 0x04000242)
+#define reg_GX_VRAMCNT_D (*(vu8 *) 0x04000243)
+#define reg_GX_VRAMCNT_E (*(vu8 *) 0x04000244)
+#define reg_GX_VRAMCNT_F (*(vu8 *) 0x04000245)
+#define reg_GX_VRAMCNT_G (*(vu8 *) 0x04000246)
+#define reg_GX_VRAMCNT_H (*(vu8 *) 0x04000248)
+#define reg_GX_VRAM_HI_CNT (*(vu16 *) 0x04000248)
+#define reg_GX_VRAMCNT_I (*(vu8 *) 0x04000249)
 #define reg_CP_DIVCNT (*(vu16 *) 0x04000280)
 #define reg_CP_DIV_NUMER (*(vu64 *) 0x04000290)
 #define reg_CP_DIV_DENOM (*(vu64 *) 0x04000298)
 #define reg_CP_DIV_RESULT (*(vu64 *) 0x040002a0)
 #define reg_CP_SQRTCNT (*(vu16 *) 0x040002b0)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
+#define reg_G3X_CLEAR_COLOR (*(vu32 *) 0x04000350)
+#define reg_G3X_CLEAR_DEPTH (*(vu16 *) 0x04000354)
+#define reg_G3X_CLRIMAGE_OFFSET (*(vu16 *) 0x04000356)
+#define reg_G3X_FOG_COLOR (*(vu32 *) 0x04000358)
+#define reg_G3X_FOG_OFFSET (*(vu16 *) 0x0400035c)
+#define reg_G3X_GXFIFO (*(vu32 *) 0x04000400)
+#define reg_G3_MTX_MODE (*(vu32 *) 0x04000440)
+#define reg_G3_MTX_POP (*(vu32 *) 0x04000448)
+#define reg_G3_MTX_IDENTITY (*(vu32 *) 0x04000454)
+#define reg_G3_MTX_LOAD_4x4 (*(vu32 *) 0x04000458)
+#define reg_G3_MTX_MULT_3x3 (*(vu32 *) 0x04000468)
+#define reg_G3_POLYGON_ATTR (*(vu32 *) 0x040004a4)
+#define reg_G3_TEXIMAGE_PARAM (*(vu32 *) 0x040004a8)
+#define reg_G3_TEXPLTT_BASE (*(vu32 *) 0x040004ac)
+#define reg_G3_SHININESS (*(vu32 *) 0x040004d0)
+#define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
+#define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
+#define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
+#define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
 #define HW_CTRDG_ROM 0x08000000
+#define HW_DB_BG_PLTT 0x05000400
+#define HW_DB_OAM 0x07000400
+#define HW_DB_OBJ_PLTT 0x05000600
+#define HW_DB_OBJ_VRAM 0x06600000
+#define HW_LCDC_VRAM_E 0x06880000
+#define HW_LCDC_VRAM_F 0x06890000
+#define HW_LCDC_VRAM_G 0x06894000
+#define HW_LCDC_VRAM_H 0x06898000
+#define HW_LCDC_VRAM_I 0x068a0000
+#define HW_OAM 0x07000000
+#define HW_OBJ_PLTT 0x05000200
+#define HW_OBJ_VRAM 0x06400000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
+#define REG_G2_BG0CNT_PRIORITY_MASK 0x0003
+#define REG_G3X_DISP3DCNT_ATE_MASK 0x0004
+#define REG_G3X_DISP3DCNT_GO_MASK 0x2000
+#define REG_G3X_DISP3DCNT_RO_MASK 0x1000
+#define REG_G3X_DISP3DCNT_THS_MASK 0x0002
 
