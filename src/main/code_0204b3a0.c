@@ -82,7 +82,7 @@ void func_0204b890(void) {
     }
 }
 
-struct Unk0210bc6c *func_0204b79c(void) {
+void func_0204b79c(void) {
     void *v1;
     struct Unk0210bc6c *v2;
     struct Unk0210bc6c *v3;
@@ -102,7 +102,7 @@ struct Unk0210bc6c *func_0204b79c(void) {
     func_0202b014(v4, 0x28, 0x91, 0);
     v5 = func_0202b024(4, v1, 0x11, -1, 0);
     data_0210fad8.mUnk_08 = v5;
-    return func_0202b014(v5, 0x14, 0xa8, 0);
+    func_0202b014(v5, 0x14, 0xa8, 0);
 }
 
 void func_0204b3a0(void) {

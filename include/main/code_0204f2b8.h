@@ -28,7 +28,7 @@ struct Unk0204f3d4Z {
 extern struct Unk020d34c4 data_021104b0;
 extern struct Unk020d34c4 data_02110580;
 
-struct Unk0210bc6c *func_0204f2b8(void);
+void func_0204f2b8(void);
 void func_0204f3a4(void);
 void func_0204f3d4(void);
 void func_0204f468(void);

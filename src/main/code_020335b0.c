@@ -121,7 +121,7 @@ void func_02033c10(void) {
     *v1 = (s32(*)()) func_02032a5c;
 }
 
-struct Unk0210bc6c *func_02033b1c(void) {
+void func_02033b1c(void) {
     void *v1;
     struct Unk0210bc6c *v2;
     struct Unk0210bc6c *v3;
@@ -141,7 +141,7 @@ struct Unk0210bc6c *func_02033b1c(void) {
     func_0202b014(v4, 0x28, 0x91, 0);
     v5 = func_0202b024(4, v1, 0x11, -1, 0);
     (*(struct Unk02033b1cZ *) data_0210b8ac).mUnk_00 = v5;
-    return func_0202b014(v5, 0x14, 0xa8, 0);
+    func_0202b014(v5, 0x14, 0xa8, 0);
 }
 
 static inline u16 func_020335b0_inline(struct Unk021139dc *v1, u16 v2) {

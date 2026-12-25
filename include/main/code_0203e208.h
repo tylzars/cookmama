@@ -161,7 +161,7 @@ extern struct Unk0210ddc4 data_0210ddc4;
 void func_0203e208(void);
 void func_0203e42c(void);
 void func_0203e768(void);
-struct Unk0210bc6c *func_0203e904(void);
+void func_0203e904(void);
 void func_0203e984(void);
 void func_0203e9b4(void);
 void func_0203ea6c(void);

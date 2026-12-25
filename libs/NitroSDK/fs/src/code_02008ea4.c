@@ -72,7 +72,6 @@ u32 func_02009070(FSArchive *a0, u8 *a1, u32 a2, u32 a3, u32 a4, u32 a5, FS_ARCH
     return 1;
 }
 
-// non-matching: size: 4 bytes smaller (0x128 vs 0x12c); 11 words differ (first +0x1c)
 s32 func_02008f44(FSArchive *a0, s32 a1, u32 a2) {
     u32 v1;
     s32 v2;
@@ -81,7 +80,7 @@ s32 func_02008f44(FSArchive *a0, s32 a1, u32 a2) {
     void *v5;
     FSFile b4;
 
-    v1 = (a0->mFatSize + a0->mFntSize + 0x3f) & ~0x1f;
+    v1 = (u32) ((s32) (a0->mFatSize + a0->mFntSize + 0x20) + 0x1f) & ~0x1f;
     if (v1 <= a2) {
         v2 = (a1 + 0x1f) & ~0x1f;
         func_02009c90((struct Unk02009c90 *) &b4);

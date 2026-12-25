@@ -38,7 +38,7 @@ extern u8 data_0210fdf0[];
 extern u8 data_0210fe58[];
 
 void func_0204b3a0(void);
-struct Unk0210bc6c *func_0204b79c(void);
+void func_0204b79c(void);
 void func_0204b890(void);
 void func_0204b8b4(void);
 void func_0204b944(void);

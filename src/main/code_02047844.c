@@ -259,18 +259,16 @@ void func_02047da4(void) {
     *v1 = (s32(*)()) func_02047904;
 }
 
-struct Unk0210bc6c *func_02047d1c(void) {
+void func_02047d1c(void) {
     s32 v1;
     s32 v2;
-    struct Unk0210bc6c *v3;
 
     func_02019b4c(data_0210f5a0);
     for (v1 = 0; v1 < 3; v1++) {
         v2 = v1 + 0xd;
         ((s32 *) &data_0210f358)[v2] = (s32) func_0202b024(4, &data_0210f4d0, 0, -1, 0);
-        v3 = func_0202b014((struct Unk0210bc6c *) ((s32 *) &data_0210f358)[v2], -0x32, 0xb0, 1);
+        func_0202b014((struct Unk0210bc6c *) ((s32 *) &data_0210f358)[v2], -0x32, 0xb0, 1);
     }
-    return v3;
 }
 
 void func_02047aac(void) {

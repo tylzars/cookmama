@@ -66,8 +66,6 @@ void func_02038554(void) {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1e00;
 }
 
-// non-matching: regs, sched: from the fourth func_0202b024 call on, 0x800 in r0 and stored to the stack at once vs in
-// ip and stored after the other arguments (the tail is scheduled as a block of its own); 4 words differ (first +0x104)
 void func_020383bc(s32 a0) {
     struct Unk020226d0 *v1;
     struct Unk020226d0 b4;

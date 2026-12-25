@@ -59,7 +59,7 @@ extern struct Unk0210bc6c *data_0210f608[0x40];
 void func_02047844(void);
 void func_02047904(void);
 void func_02047aac(void);
-struct Unk0210bc6c *func_02047d1c(void);
+void func_02047d1c(void);
 void func_02047da4(void);
 void func_02047dd4(void);
 void func_02047e24(void);

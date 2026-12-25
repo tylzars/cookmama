@@ -361,7 +361,7 @@ s32 func_0202d4f8(struct Unk0202d4f8 *a0, void *a1) {
     return v1;
 }
 
-s32 func_0202d308(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8) {
+s32 func_0202d308(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8) {
     s32 v1 = 0;
     s32 v2 = 0;
     s32 v3;
@@ -410,7 +410,7 @@ s32 func_0202d308(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, u8 *a5, s32 a6, s32 
         if (v4 == 0) {
             break;
         }
-        func_0202cfb4(a0, a1, a2, a3, a4, b0, a6, a7, a8, v3);
+        func_0202cfb4(a0, a1, a2, a3, a4, (u8 *) b0, a6, a7, a8, v3);
         a2 = (s16) (a2 + 0x11);
         v2++;
     }

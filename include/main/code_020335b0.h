@@ -80,7 +80,7 @@ extern struct Unk020d34c4 data_0210bb98;
 extern u8 data_0210bc00[];
 
 void func_020335b0(void);
-struct Unk0210bc6c *func_02033b1c(void);
+void func_02033b1c(void);
 void func_02033c10(void);
 void func_02033c40(void);
 void func_02033d30(void);

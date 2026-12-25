@@ -10,7 +10,6 @@ struct Unk0202c610;
 struct Unk0202caf0Z;
 struct Unk0202e6ac;
 struct Unk020e835c;
-struct Unk020e8360;
 struct Unk020e8fe6;
 struct Unk020e8fe6B;
 
@@ -31,11 +30,6 @@ struct Unk020e835c {
     /* 44 */ u8 pad_44[0xc];
 };
 
-struct Unk020e8360 {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ u8 pad_04[0x4c];
-};
-
 struct Unk020e8fe6B {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x96a];
@@ -54,10 +48,6 @@ extern s8 data_020e8350;
 extern s32 data_020e8354;
 extern struct Unk0202e6ac *data_020e8358;
 extern struct Unk020e835c data_020e835c[];
-extern struct Unk020e8360 data_020e8360[];
-extern u8 data_020e8370[];
-extern u8 data_020e8388[];
-extern u8 data_020e838c[];
 extern struct Unk020e8fe6 data_020e8fe6[];
 
 void func_0202c648(struct Unk0202c610 *a0);
@@ -80,4 +70,4 @@ NNSG2dBinaryFileHeader *func_0202cdc0(u8 *a0, s32 a1);
 NNSG2dBinaryFileHeader *func_0202cefc(u8 *a0, s32 a1);
 s32 func_0202cf28(void);
 s32 func_0202cf70(u8 *a0);
-void func_0202cfb4(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6, s32 a7, s32 a8, s32 a9);
+void func_0202cfb4(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8, s32 a9);

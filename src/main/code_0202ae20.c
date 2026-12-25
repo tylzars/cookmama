@@ -472,11 +472,10 @@ void func_0202b0f0(void) {
     data_020d5290 = 0;
 }
 
-struct Unk0210bc6c *func_0202b014(struct Unk0210bc6c *a0, s16 a1, s16 a2, s16 a3) {
+void func_0202b014(struct Unk0210bc6c *a0, s16 a1, s16 a2, s16 a3) {
     a0->mUnk_06 = a1;
     a0->mUnk_08 = a2;
     a0->mUnk_0a = a3;
-    return a0;
 }
 
 struct Unk0210bc6c *func_0202b004(struct Unk0210bc6c *a0, s32 a1, s32 a2, s32 a3) {

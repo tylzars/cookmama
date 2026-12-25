@@ -197,7 +197,7 @@ void func_02031788(void) {
     *v1 = (s32(*)()) func_0203089c;
 }
 
-struct Unk0210bc6c *func_02031694(void) {
+void func_02031694(void) {
     void *v1;
     struct Unk0210bc6c *v2;
     struct Unk0210bc6c *v3;
@@ -217,7 +217,7 @@ struct Unk0210bc6c *func_02031694(void) {
     func_0202b014(v4, 0x28, 0x91, 0);
     v5 = func_0202b024(4, v1, 0x11, -1, 0);
     data_0210b1cc.mUnk_00[2] = v5;
-    return func_0202b014(v5, 0x14, 0xa8, 0);
+    func_0202b014(v5, 0x14, 0xa8, 0);
 }
 
 void func_020312f0(void) {

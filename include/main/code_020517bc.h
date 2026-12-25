@@ -4,6 +4,7 @@
 #include "main/code_0201c690.h"
 
 struct Unk020226d0;
+struct Unk020517bcZ;
 struct Unk020519ccZ;
 struct Unk02051b04Z;
 struct Unk02051cb8Z;
@@ -11,6 +12,14 @@ struct Unk02051e14Z;
 struct Unk02052234Z;
 struct Unk020522fcZ;
 struct Unk02052390X;
+
+struct Unk020517bcZ {
+    /* 00 */ s32 (*mUnk_00)();
+    /* 04 */ s32 pad_04[8];
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+};
 
 struct Unk020519ccZ {
     /* 00 */ s32 (*mUnk_00)();
@@ -71,7 +80,7 @@ struct Unk02052390X {
 };
 
 extern struct Unk02052390X data_02083904;
-extern u8 data_02110b74[];
+extern s16 data_02110b74[];
 extern u8 data_02110c6c[];
 extern u8 data_02110cd4[];
 extern u8 data_02110d3c[];
@@ -83,7 +92,7 @@ void func_02051b80(void);
 void func_02051cb8(void);
 void func_02051e14(void);
 void func_0205209c(void);
-s32 func_02052234(void);
+void func_02052234(void);
 void func_020522cc(void);
 void func_020522fc(void);
 void func_0205235c(void);

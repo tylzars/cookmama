@@ -178,16 +178,14 @@ void func_0203e984(void) {
     *v1 = (s32(*)()) func_0203e42c;
 }
 
-struct Unk0210bc6c *func_0203e904(void) {
+void func_0203e904(void) {
     s32 v1;
-    struct Unk0210bc6c *v2;
 
     func_02019b4c(data_0210dd48);
     for (v1 = 0; v1 < 8; v1++) {
         ((s32 *) &data_0210db6c)[v1] = (s32) func_0202b024(4, &data_0210dc78, 4, -1, 0);
-        v2 = func_0202b014((struct Unk0210bc6c *) ((s32 *) &data_0210db6c)[v1], -0x32, -0x50, 0);
+        func_0202b014((struct Unk0210bc6c *) ((s32 *) &data_0210db6c)[v1], -0x32, -0x50, 0);
     }
-    return v2;
 }
 
 void func_0203e768(void) {

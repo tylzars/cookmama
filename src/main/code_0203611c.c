@@ -7,7 +7,7 @@
 #include "main/code_020352f4.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: size: 4 bytes larger (0x48c vs 0x488); 86 words differ (first +0x90)
+// non-matching: size: 4 bytes smaller (0x484 vs 0x488); 84 words differ (first +0x90)
 void func_0203611c(void) {
     struct Unk0210bc6c *v1;
     struct Unk0210bc6c *v2;

@@ -91,7 +91,7 @@ extern s16 data_0210b550[];
 extern struct Unk0210b584 data_0210b584;
 
 void func_020312f0(void);
-struct Unk0210bc6c *func_02031694(void);
+void func_02031694(void);
 void func_02031788(void);
 void func_020317b8(void);
 void func_02031844(void);

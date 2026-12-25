@@ -80,7 +80,7 @@ extern u8 data_020afa78[];
 extern struct Unk020e8fdc data_020e8fdc[];
 extern struct Unk020d34c4 *data_021008bc[];
 
-s32 func_0202d308(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8);
+s32 func_0202d308(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8);
 s32 func_0202d4f8(struct Unk0202d4f8 *a0, void *a1);
 void func_0202d574(void);
 void func_0202d74c(struct Unk020e8fdcB *a0, s32 a1);
