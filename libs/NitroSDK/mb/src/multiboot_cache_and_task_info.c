@@ -1,12 +1,12 @@
 #include "multiboot_cache_and_task_info.h"
 #include "types.h"
 #include "code_0200e04c.h"
+#include "code_02013aac.h"
 
 int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLifeTime, u32 frameLifeTime,
                    u16 mpLifeTime);
 void MBi_CheckWmErrcode(u16 a, s32 b);
 s32 WM_SetIndCallback(void (*callback)(void *));
-void MBi_ParentCallback(WirelessMessage *a);
 
 void MBi_OnInitializeDone(void) {
     s32 a;
