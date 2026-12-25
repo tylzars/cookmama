@@ -1,10 +1,8 @@
 #include "code_0200f330.h"
 #include "code_0200ca98.h"
 #include "code_0200d360.h"
-#include "code_0200e04c.h"
-#include "code_0200e16c.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_0200e794.h"
-#include "wireless_init_and_command_send.h"
 
 s32 WM_SetMPDataToPortEx(void (*a0)(void *), void *a1, void *a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v4;

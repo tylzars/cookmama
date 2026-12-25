@@ -1,6 +1,5 @@
 #include "code_0200ee24.h"
-#include "code_0200e04c.h"
-#include "code_0200e320.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 WMi_SendCommandDirect(void *data, u32 length);
 

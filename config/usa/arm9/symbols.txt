@@ -2721,9 +2721,9 @@ data_02084594 kind:data(any) addr:0x02084594
 data_020845b0 kind:data(any) addr:0x020845b0
 data_02084600 kind:data(any) addr:0x02084600
 data_0208461c kind:data(any) addr:0x0208461c
-@540 kind:data(any) addr:0x02084694 local
-@538 kind:data(any) addr:0x0208469c local
-@542 kind:data(any) addr:0x020846a4 local
+@670 kind:data(any) addr:0x02084694 local
+@668 kind:data(any) addr:0x0208469c local
+@672 kind:data(any) addr:0x020846a4 local
 data_020846b0 kind:data(any) addr:0x020846b0
 data_020846e8 kind:data(any) addr:0x020846e8
 data_02084760 kind:data(any) addr:0x02084760
@@ -2780,7 +2780,7 @@ mbi_life_mp kind:data(any) addr:0x02084ebc
 mbi_life_table_no kind:data(any) addr:0x02084ec0
 data_02084ec4 kind:data(any) addr:0x02084ec4
 data_02084ec8 kind:data(any) addr:0x02084ec8
-data_02084ecc kind:data(any) addr:0x02084ecc
+@658 kind:data(any) addr:0x02084ecc local
 gMultiBootMaskPointers kind:data(any) addr:0x02084ee0
 data_02084ef8 kind:data(any) addr:0x02084ef8
 data_02084f1c kind:data(any) addr:0x02084f1c

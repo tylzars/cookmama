@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02012770.h"
-
-#define UNK_ENTRY(g) (((Unk0200ff24 *)((u8 *)mbc + (g) * sizeof(Unk0200fbc4D)))->mEntries[0])
+#include "multiboot_communication.h"
 
 typedef struct Unk0200ff24B {
     /* 00 */ u8 mUnk_00;

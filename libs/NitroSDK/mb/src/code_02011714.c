@@ -9,7 +9,8 @@
 #include "code_02009990.h"
 #include "code_0200c800.h"
 #include "code_02011324.h"
-#include "code_02014400.h"
+#include "multiboot_communication.h"
+#include "code_02014594.h"
 #include "console_type_detection.h"
 #include "main/code_02000a58.h"
 
@@ -158,13 +159,13 @@ s32 MB_ReadSegment(FSFile *a0, void *a1, u32 a2) {
                 v13 = data_02084eac;
                 b16.mRomSrc = v1->mHead.mMainRomOffset;
                 b16.mMemSrc = (u8 *) (v1->mHead.mMainRamAddress - v1->mHead.mMainRomOffset);
-                b16.mMemDst = (u8 *) ((s32) v5->mList[1].mUnk_08 - v1->mHead.mMainRomOffset);
+                b16.mMemDst = (u8 *) ((s32) v5->mList[1].mPtr - v1->mHead.mMainRomOffset);
                 b16.mLen = a2;
                 MBi_ReadSegmentHeader(&b16, 0x4000, 0x8000, 1);
                 for (; v13->mUnk_04 != 0; v13++) {
                     MBi_ReadSegmentHeader(&b16, v13->mUnk_00, v13->mUnk_00 + *(s32 *) &v13->mUnk_04, 0);
                 }
-                v15 = v5->mList[1].mUnk_08;
+                v15 = v5->mList[1].mPtr;
                 v15 += (s32) AutoloadCallback - v1->mHead.mMainRamAddress;
                 *(u32 *) v15 = 0xe12fff1e;
             }

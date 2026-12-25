@@ -5,7 +5,7 @@
 #include "frame_heap_alloc_and_archive_files.h"
 #include "registers.h"
 
-s32 GXi_DmaId = 3;
+u32 GXi_DmaId = 3;
 u16 gVramLockId;
 
 s32 GX_Init(void) {

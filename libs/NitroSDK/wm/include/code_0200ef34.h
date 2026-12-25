@@ -1,6 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_0200e04c.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 WMi_StartParentEx(WirelessMessageCallback a, u32 b);

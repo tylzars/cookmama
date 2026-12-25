@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02012770.h"
+#include "multiboot_communication.h"
 
 typedef struct MBGameRegistry {
     /* 00 */ const char *mRomFilePathp;
@@ -22,6 +22,6 @@ typedef struct MBiSegmentHeaderInfo {
     /* 0c */ u32 mLen;
 } MBiSegmentHeaderInfo;
 
-void MBi_MakeDownloadFileInfo(Unk0200fbc4D *record, SegmentBuffer *source);
+void MBi_MakeDownloadFileInfo(DownloadFileEntry *record, SegmentBuffer *source);
 s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source);
 void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag);

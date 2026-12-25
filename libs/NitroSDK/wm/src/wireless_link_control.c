@@ -1,5 +1,5 @@
 #include "wireless_link_control.h"
-#include "code_0200e04c.h"
+#include "wireless_library_init_and_messaging.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 WMArm9Buf *WMi_GetSystemWork(void);

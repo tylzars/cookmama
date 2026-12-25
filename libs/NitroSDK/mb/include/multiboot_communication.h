@@ -2,13 +2,28 @@
 
 #include "types.h"
 #include "multiboot_beacon_and_game_info.h"
-#include "code_0200e04c.h"
+#include "wireless_library_init_and_messaging.h"
+#include "code_0200efa4.h"
+#include "multiboot_request_data_pieces.h"
+#include "code_0200ee24.h"
 
 #define MULTIBOOT_PARENT_SEND_DATA_SIZE 0x100
 #define MULTIBOOT_MAX_CHILDREN 0xf
 #define MULTIBOOT_BEACON_PERIOD_BASE 0xc8
 #define MULTIBOOT_SCAN_DEFAULT_MAX_CHANNEL_TIME 0xc8
 #define MULTIBOOT_BEACON_GAME_INFO_LENGTH 0x10
+#define MULTIBOOT_GAME_INFO_BLOCK_SIZE 0x62
+#define MULTIBOOT_FIXED_BLOCK_COUNT_WITH_ICON 9
+#define MULTIBOOT_FIXED_BLOCK_COUNT_NO_ICON 4
+#define MULTIBOOT_GAME_INFO_LIFETIME 0x1771
+#define MULTIBOOT_LOCKED_SCAN_COUNT_UNIT 0x16
+#define MULTIBOOT_LOCK_TIME_COUNT 0x321
+#define MULTIBOOT_LOCK_NOT_FOUND_LIMIT 4
+#define MULTIBOOT_SEQUENCE_REPEAT_LIMIT 3
+#define MULTIBOOT_USER_NAME_LENGTH 10
+#define MULTIBOOT_PARENT_RECEIVE_DATA_SIZE 8
+
+struct Unk020139d4;
 
 // One scan result of the multiboot parent list; mMessage holds the received message.
 typedef struct ScanEntry {
@@ -76,5 +91,181 @@ enum {
     MULTIBOOT_PARENT_EVENT_REQUEST_FAILED = 0x100,
 };
 
+// Values of MBiParam.mMode: the parent side is set up here, the child side is never entered in this build.
+enum {
+    MULTIBOOT_MODE_PARENT = 1,
+    MULTIBOOT_MODE_CHILD = 2,
+};
+
+typedef struct MBUserInfo {
+    /* 00 */ u8 mUnk_00 : 4;
+    /* 00 */ u8 mUnk_00b : 4;
+    /* 01 */ u8 mNameLength;
+    /* 02 */ u16 mName[10];
+} MBUserInfo;
+
+typedef struct MBiCacheInfo {
+    /* 00 */ u32 mSrc;
+    /* 04 */ u32 mLen;
+    /* 08 */ u8 *mPtr;
+    /* 0c */ u32 mState;
+} MBiCacheInfo;
+
+typedef struct MBiCacheList {
+    /* 00 */ u32 mLifetime;
+    /* 04 */ u8 mUnk_04[0xc];
+    /* 10 */ u8 mUnk_10[4];
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ u8 mUnk_18[0x18];
+    /* 30 */ MBiCacheInfo mList[4];
+} MBiCacheList;
+
+typedef struct SegmentBuffer {
+    /* 000 */ u8 mUnk_000[32];
+    /* 020 */ u32 mUnk_020;
+    /* 024 */ u32 mMainEntryAddress;
+    /* 028 */ u32 mMainRamRange[2];
+    /* 030 */ u32 mUnk_030;
+    /* 034 */ u32 mSubEntryAddress;
+    /* 038 */ u32 mSubRamRange[2];
+    /* 040 */ u8 mUnk_040[32];
+    /* 060 */ u32 mUnk_060;
+    /* 064 */ u8 mUnk_064[28];
+    /* 080 */ u32 mUnk_080;
+    /* 084 */ u8 mUnk_084[220];
+    /* 160 */ u8 mAuthCode[136];
+    /* 1e8 */ MBiCacheList mCacheList;
+    /* 258 */ u32 mCardMapping[1];
+} SegmentBuffer;
+
+typedef struct Unk02012770B {
+    /* 00 */ u8 mUnk_0_0 : 4;
+    /* 00 */ u8 mUnk_0_4 : 4;
+    /* 01 */ u8 mUnk_01[21];
+} Unk02012770B;
+
+typedef struct MbSegmentInfo {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c : 1;
+} MbSegmentInfo;
+
+typedef struct DataRangeLoadJob {
+    /* 00 */ u8 mTask[16];
+    /* 10 */ MBiCacheInfo *mDataRange;
+    /* 14 */ MBiCacheList *mDataRangeTable;
+    /* 18 */ u8 mUnk_18[8];
+} DataRangeLoadJob;
+
+typedef struct DownloadBlockTable {
+    /* 00 */ u32 mUnk_00[3];
+    /* 0c */ u16 mUnk_0c[3];
+    /* 12 */ u16 mUnk_12;
+} DownloadBlockTable;
+
+typedef struct DownloadFileEntry {
+    /* 000 */ u32 mUnk_000;
+    /* 004 */ u32 mUnk_004;
+    /* 008 */ u8 mUnk_008[4];
+    /* 00c */ MbSegmentInfo mUnk_00c[3];
+    /* 03c */ u8 mUnk_03c[136];
+    /* 0c4 */ u8 mUnk_0c4[32];
+    /* 0e4 */ u8 mUnk_0e4[1203];
+    /* 597 */ u8 mSeqNoFixed;
+    /* 598 */ u8 mSeqNoVolat;
+    /* 599 */ u8 mFileNo;
+    /* 59a */ u8 mUnk_59a[10];
+    /* 5a4 */ DownloadBlockTable mBlockInfoTable;
+    /* 5b8 */ u8 *mGameReg;
+    /* 5bc */ struct SegmentBuffer *mSrcAdr;
+    /* 5c0 */ u16 mCurrentb;
+    /* 5c2 */ u16 mNextb;
+    /* 5c4 */ u16 mPollbmp;
+    /* 5c6 */ u16 mGameinfoChildBmp;
+    /* 5c8 */ u16 mGameinfoChangedBmp;
+    /* 5ca */ u8 mEntryUsed;
+    /* 5cb */ u8 mUpdate;
+    /* 5cc */ MBiCacheList *mCacheList;
+    /* 5d0 */ u32 *mCardMapping;
+} DownloadFileEntry;
+
+typedef struct MB_CommPWork {
+    /* 0000 */ u8 mSendBuffer[0x400];
+    /* 0400 */ u8 mRecvBuffer[0xf00];
+    /* 1300 */ MBUserInfo mUser;
+    /* 1316 */ u16 mIsMbInitialized;
+    /* 1318 */ u32 mBlockSizeMax;
+    /* 131c */ u32 mStartMpBusy;
+    /* 1320 */ u32 mIsStartedEx;
+    /* 1324 */ u8 mPadding[28];
+    /* 1340 */ Unk02012770B mChildUser[15];
+    /* 148a */ u16 mChildversion[15];
+    /* 14a8 */ u32 mChildggid[15];
+    /* 14e4 */ void (*mParentCallback)(s32 a, s32 b, s32 c);
+    /* 14e8 */ s32 mPCommState[15];
+    /* 1524 */ u8 mEntryCount;
+    /* 1525 */ u8 mCurFileid;
+    /* 1526 */ s8 mChildEntryIndex[15];
+    /* 1535 */ u8 mChildNum;
+    /* 1536 */ u16 mChildEntryBmp;
+    /* 1538 */ MbRequestPieceBuf mReqDataBuf;
+    /* 1754 */ u16 mReq2child[15];
+    /* 1772 */ u8 mChildUserBuf[22];
+    /* 1788 */ DownloadFileEntry mFileInfo[16];
+    /* 74c8 */ u32 mUseWvrFlag;
+    /* 74cc */ u8 mPadding2[20];
+    /* 74e0 */ u8 mTaskWork[2048];
+    /* 7ce0 */ DataRangeLoadJob mCurTask;
+} MB_CommPWork;
+
+struct Unk020139d4 {
+    /* 0 */ u8 pad_00[0x2];
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+};
+
+extern MB_CommPWork *mbc;
+extern ScanParam gScanParams;
+extern MBiParam *p_mbi_param;
+extern u16 data_020c6130;
+extern void *data_020c6134;
+extern u16 *data_02084ec4;
+extern u32 data_02084ec8;
+extern u16 mbi_life_table_no;
+extern u16 mbi_life_mp;
+extern u16 mbi_life_frame;
+extern u16 mbi_life_cam;
+
 void MBi_CheckWmErrcode(u16 command, s32 resultCode);
 u32 MBi_IsStarted(void);
+u8 MBi_GetAttribute(void);
+u16 MBi_GetTgid(void);
+s32 MBi_GetGgid(void);
+int MBi_SendMP(void *data, u32 size, u32 childMask);
+s32 MBi_SetMPData(WirelessMessageCallback callback, u32 data, u16 dataSize, u16 unusedValue, u16 childMask);
+void MBi_SetMaxScanTime(u16 a);
+void MB_DisconnectChild(u32 childIndex);
+void MB_EndToIdle(void);
+u32 MBi_CommEnd(void);
+void MBi_OnReset(void);
+s32 MBi_CallReset(void);
+s32 MB_StartParentFromIdle(u16 channel);
+s32 MBi_StartParentCore(u16 channel);
+s32 MBi_StartCommon(void);
+u32 MB_SetParentCommParam(u32 sendDataSize, u32 maxChildren);
+u32 MBi_IsCommSizeValid(u32 sendDataSize, u32 receiveDataSize, u32 maxChildren);
+s32 MB_Init(u32 a0, struct MBUserInfo *a1, u32 a2, u32 a3, u32 a4);
+u32 MBi_GetBeaconPeriodDispersion(void);
+void MBi_ChildCallback(WirelessMessage *result);
+void MBi_ChildPortCallback(struct Unk020139d4 *portMessage);
+void MBi_ParentCallback(WirelessMessage *a0);
+void MBi_OnInitializeDone(void);
+u32 MBi_IsSendEnabled(void);
+u32 changeScanChannel(ScanParam *scanParams);
+u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
+void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, u32 value);
+
+static inline s32 SetMPData_inline(s32 d) {
+    return (u8) d;
+}

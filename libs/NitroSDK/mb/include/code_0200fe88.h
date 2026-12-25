@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02012770.h"
+#include "multiboot_communication.h"
 
 struct Unk0200fe88;
 struct Unk0200fe88B;
@@ -26,4 +26,4 @@ struct Unk0200fe88C {
     /* 14 */ s32 mUnk_14;
 };
 
-void MBi_ReloadCache(Unk0200fbc4 *a0);
+void MBi_ReloadCache(DataRangeLoadJob *a0);

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0200e04c.h"
+#include "wireless_library_init_and_messaging.h"
 
 struct Unk0200ed00X;
 struct Unk0200ed00Y;

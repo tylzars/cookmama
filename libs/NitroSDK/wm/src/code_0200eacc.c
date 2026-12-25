@@ -2,9 +2,7 @@
 #include "code_02004b18.h"
 #include "code_0200622c.h"
 #include "code_02008ea4.h"
-#include "code_0200dbe4.h"
-#include "code_0200e04c.h"
-#include "code_0200e16c.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_0200e794.h"
 
 s32 WM_SetIndCallback(void (*a0)(void *)) {

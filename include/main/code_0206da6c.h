@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0200b284.h"
+#include "power_management_commands.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 

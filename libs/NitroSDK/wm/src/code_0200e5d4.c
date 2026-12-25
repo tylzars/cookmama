@@ -1,6 +1,6 @@
-#include "code_0200e5a0.h"
+#include "code_0200e5d4.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_0200c540.h"
-#include "code_0200e04c.h"
 
 extern u32 tgid_bak;
 s32 RTC_GetTime(void *time);
@@ -20,15 +20,4 @@ u16 WM_GetNextTgid(void) {
     tgid = (u16) (tgid_bak + 1);
     tgid_bak = tgid;
     return tgid;
-}
-
-// Sets up the system buffer for the DMA channel dmaNo and clears WMArm9Buf.mScanOnlyFlag.
-s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
-    s32 result;
-
-    result = WmInitCore(wmSysBuf, dmaNo, 0xf00);
-    if (result == 0) {
-        wm9buf->mScanOnlyFlag = 0;
-    }
-    return result;
 }

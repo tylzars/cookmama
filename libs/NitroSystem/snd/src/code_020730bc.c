@@ -1,5 +1,5 @@
 #include "code_020730bc.h"
-#include "code_0200b284.h"
+#include "power_management_commands.h"
 #include "sound_command_requests.h"
 
 void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);

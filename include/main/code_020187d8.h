@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02012770.h"
+#include "multiboot_communication.h"
 #include "types.h"
 
 struct MultiBootChildEvent;

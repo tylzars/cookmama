@@ -1,5 +1,5 @@
 #include "code_02011c04.h"
-#include "code_0201266c.h"
+#include "multiboot_communication.h"
 #include "code_02005850.h"
 
 void DC_WaitWriteBufferEmpty(void);

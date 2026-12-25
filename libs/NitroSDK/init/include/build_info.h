@@ -16,5 +16,4 @@ typedef struct {
 } Unk02000b4c;
 
 extern Unk02000b4c BuildInfo;
-extern u8 data_020c2ec0[];
-extern u8 data_020c2ed8[];
+extern u8 ARM9_BSS_START[];

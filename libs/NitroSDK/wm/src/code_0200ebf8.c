@@ -3,10 +3,7 @@
 #include "code_02008ea4.h"
 #include "code_0200ca98.h"
 #include "code_0200d360.h"
-#include "code_0200e04c.h"
-#include "code_0200e16c.h"
-#include "code_0200e320.h"
-#include "wireless_init_and_command_send.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
     s32 v1;

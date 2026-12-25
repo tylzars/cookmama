@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0200b284.h"
+#include "power_management_commands.h"
 #include "code_020730bc.h"
 
 #define STRM_STATUS_SETUP 0

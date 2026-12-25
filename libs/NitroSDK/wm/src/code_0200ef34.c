@@ -1,7 +1,5 @@
 #include "code_0200ef34.h"
-#include "code_0200e16c.h"
-#include "code_0200e320.h"
-#include "wireless_init_and_command_send.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 WMi_StartParentEx(WirelessMessageCallback a, u32 b) {
     WMArm9Buf *w;

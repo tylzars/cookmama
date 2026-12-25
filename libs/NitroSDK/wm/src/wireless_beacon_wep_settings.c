@@ -1,6 +1,6 @@
 #include "wireless_beacon_wep_settings.h"
 #include "code_020066a0.h"
-#include "code_0200e320.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_0200eddc.h"
 
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);

@@ -1,7 +1,6 @@
 #include "code_0200e794.h"
 #include "code_0200ca98.h"
-#include "code_0200e04c.h"
-#include "code_0200e16c.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 WM_GetLinkLevel(void) {
     WMArm9Buf *v1;

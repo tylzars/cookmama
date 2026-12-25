@@ -57,8 +57,10 @@ struct Unk020771b8D {
 };
 
 extern s32 data_02115578;
+extern u16 data_02115574;
 
 void func_02077104(void *a0);
 s32 func_02077118(s32 a0);
 void func_0207712c(s32 a0);
 void func_0207713c(void);
+void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk020771b8C *a2);

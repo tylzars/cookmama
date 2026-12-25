@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "wireless_init_and_command_send.h"
+#include "wireless_library_init_and_messaging.h"
 
 BOOL OS_JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
 BOOL OS_ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);

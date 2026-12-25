@@ -1,8 +1,7 @@
 #include "code_0200f9a4.h"
 #include "code_020066a0.h"
-#include "code_02012770.h"
+#include "multiboot_communication.h"
 
-extern Unk0200ff24 *mbc;
 s32 MBi_CommParentSendDLFileInfo(void);
 s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask);
 s32 MBi_CommParentSendBlock(void);
@@ -11,13 +10,13 @@ extern u32 gNextSendBlockSetMask;
 s32 MBi_CommParentSendData(void) {
     u16 f[5];
     u16 i;
-    Unk0200ff24 *p;
+    MB_CommPWork *p;
     s32 r;
 
     MIi_CpuClear16(0, f, 10);
     p = mbc;
     for (i = 1; i <= 15; i++) {
-        switch (p->mChildState[i - 1]) {
+        switch (p->mPCommState[i - 1]) {
         case 2:
             f[0] |= 1 << i;
             break;
@@ -57,27 +56,27 @@ s32 MBi_CommParentSendData(void) {
 void MBi_calc_sendblock(u32 a) {
     u16 t;
     u16 s;
-    Unk0200ff24 *e;
+    MB_CommPWork *e;
 
     if (!(gNextSendBlockSetMask & (1 << a))) {
         return;
     }
-    e = (Unk0200ff24 *) ((u8 *) mbc + a * 0x5d4);
-    if (e->mEntries[0].mUnk_5ca == 0) {
+    e = (MB_CommPWork *) ((u8 *) mbc + a * 0x5d4);
+    if (e->mFileInfo[0].mEntryUsed == 0) {
         return;
     }
-    if (e->mEntries[0].mUnk_5c4 == 0) {
+    if (e->mFileInfo[0].mPollbmp == 0) {
         return;
     }
-    s = e->mEntries[0].mUnk_5c0;
-    t = e->mEntries[0].mUnk_5c2;
+    s = e->mFileInfo[0].mCurrentb;
+    t = e->mFileInfo[0].mNextb;
     if (t <= s) {
         if (s <= t + 2) {
-            e->mEntries[0].mUnk_5c0 = s + 1;
+            e->mFileInfo[0].mCurrentb = s + 1;
             return;
         }
     }
-    e->mEntries[0].mUnk_5c0 = t;
+    e->mFileInfo[0].mCurrentb = t;
 }
 
 u32 MBi_calc_nextsendblock(u32 first, u32 second) {

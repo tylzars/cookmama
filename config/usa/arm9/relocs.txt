@@ -1056,7 +1056,6 @@ from:0x0200b97c kind:load to:0x0200bde4 module:main
 from:0x0200b998 kind:arm_call to:0x0200be04 module:main
 from:0x0200b9c8 kind:arm_call to:0x0200b6a8 module:main
 from:0x0200b9dc kind:arm_call to:0x0200b6a8 module:main
-from:0x0200b9f0 kind:load to:0x02006400 module:main
 from:0x0200b9f4 kind:load to:0x020c4c24 module:main
 from:0x0200ba10 kind:arm_call to:0x0200ba3c module:main
 from:0x0200ba24 kind:arm_call to:0x0200bdec module:main

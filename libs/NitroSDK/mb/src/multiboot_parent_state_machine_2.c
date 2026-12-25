@@ -1,17 +1,15 @@
 #include "multiboot_parent_state_machine_2.h"
+#include "code_0200fe88.h"
 #include "code_020100d4.h"
-#include "code_02012770.h"
-#include "code_02014400.h"
+#include "multiboot_communication.h"
+#include "code_02014594.h"
 #include "code_0201478c.h"
 #include "code_020145a8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_request_data_pieces.h"
 
-void MBi_ReloadCache(Unk0200fbc4 *job);
 void OS_Terminate(void);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
-s32 MBi_get_blockinfo(Unk0200fbc4B *a, Unk0200fbc4C *b, u32 c, Unk0200fbc4D *d);
-extern Unk0200ff24 *mbc;
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 void MBi_calc_sendblock(u32 a);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
@@ -21,8 +19,8 @@ s32 MBi_CommParentSendBlock(void) {
     Unk0200fbc4B o;
     void *p;
     u32 addr;
-    Unk0200fbc4H *q;
-    Unk0200fbc4 *t;
+    MBiCacheList *q;
+    DataRangeLoadJob *t;
     MBiCacheInfo *best;
     MBiCacheInfo *v1;
     s32 k;
@@ -33,9 +31,9 @@ s32 MBi_CommParentSendBlock(void) {
     }
     i = 0;
     do {
-        mbc->mSendEntryIndex = (mbc->mSendEntryIndex + 1) % 16;
-        if (mbc->mEntries[mbc->mSendEntryIndex].mUnk_5ca != 0 &&
-            mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c4 != 0) {
+        mbc->mCurFileid = (mbc->mCurFileid + 1) % 16;
+        if (mbc->mFileInfo[mbc->mCurFileid].mEntryUsed != 0 &&
+            mbc->mFileInfo[mbc->mCurFileid].mPollbmp != 0) {
             break;
         }
         i++;
@@ -43,26 +41,26 @@ s32 MBi_CommParentSendBlock(void) {
     if (i == 16) {
         return 21;
     }
-    MBi_calc_sendblock(mbc->mSendEntryIndex);
-    if (MBi_get_blockinfo(&o, &mbc->mEntries[mbc->mSendEntryIndex].mUnk_5a4,
-                          mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c0,
-                          &mbc->mEntries[mbc->mSendEntryIndex]) == 0) {
+    MBi_calc_sendblock(mbc->mCurFileid);
+    if (MBi_get_blockinfo(&o, &mbc->mFileInfo[mbc->mCurFileid].mBlockInfoTable,
+                          mbc->mFileInfo[mbc->mCurFileid].mCurrentb,
+                          &mbc->mFileInfo[mbc->mCurFileid]) == 0) {
         return 21;
     }
     m.mUnk_00 = 4;
-    m.mUnk_02 = mbc->mSendEntryIndex;
-    m.mUnk_04 = mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c0;
+    m.mUnk_02 = mbc->mCurFileid;
+    m.mUnk_04 = mbc->mFileInfo[mbc->mCurFileid].mCurrentb;
     p = MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &m, (u8 *) mbc);
-    addr = (o.mUnk_08 - UNK_ENTRY(mbc->mSendEntryIndex).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
-           UNK_ENTRY(mbc->mSendEntryIndex).mUnk_5d0[o.mUnk_0c];
-    q = UNK_ENTRY(mbc->mSendEntryIndex).mUnk_5cc;
-    if (MBi_ReadFromCache((MBiCacheList *) q, addr, p, o.mUnk_04) == 0) {
-        t = &mbc->mTaskInfo;
+    addr = (o.mUnk_08 - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(DownloadFileEntry)))->mFileInfo[0].mBlockInfoTable.mUnk_00[o.mUnk_0c]) +
+           ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(DownloadFileEntry)))->mFileInfo[0].mCardMapping[o.mUnk_0c];
+    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(DownloadFileEntry)))->mFileInfo[0].mCacheList;
+    if (MBi_ReadFromCache(q, addr, p, o.mUnk_04) == 0) {
+        t = &mbc->mCurTask;
         if (MBi_IsTaskBusy((struct Unk0200fbc4F *) t) == 0) {
-            if (q->mUnk_00 != 0) {
-                q->mUnk_00 = q->mUnk_00 - 1;
+            if (q->mLifetime != 0) {
+                q->mLifetime = q->mLifetime - 1;
             } else {
-                v1 = q->mUnk_30;
+                v1 = q->mList;
                 best = 0;
                 for (k = 0; k < 4; k++) {
                     if (v1[k].mState == 2) {
@@ -74,16 +72,16 @@ s32 MBi_CommParentSendBlock(void) {
                 if (best == 0) {
                     OS_Terminate();
                 }
-                q->mUnk_00 = 2;
+                q->mLifetime = 2;
                 best->mState = 1;
                 best->mSrc = addr & ~31;
-                t->mUnk_10 = best;
-                t->mUnk_14 = q;
+                t->mDataRange = best;
+                t->mDataRangeTable = q;
                 MBi_SetTask((struct Unk0200fbc4F *) t, MBi_ReloadCache, 0, 4);
             }
         }
         return 21;
     }
-    return MBi_BlockHeaderEnd(o.mUnk_04 + 6, mbc->mEntries[mbc->mSendEntryIndex].mUnk_5c4,
+    return MBi_BlockHeaderEnd(o.mUnk_04 + 6, mbc->mFileInfo[mbc->mCurFileid].mPollbmp,
                               mbc);
 }

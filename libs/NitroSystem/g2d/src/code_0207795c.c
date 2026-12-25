@@ -1,18 +1,13 @@
 #include "code_0207795c.h"
 #include "code_020010ac.h"
-#include "code_02002b08.h"
-#include "code_02002b54.h"
-#include "code_02002bc8.h"
-#include "code_02002cac.h"
-#include "code_02002d9c.h"
-#include "code_0200330c.h"
+#include "vram_load_2d_graphics.h"
+#include "vram_load_3d_graphics.h"
 #include "code_020066a0.h"
 #include "code_0200c800.h"
 #include "code_0200ca98.h"
 #include "code_020781c0.h"
 #include "main/code_020194b8.h"
 #include "main/code_0202dfd8.h"
-#include "vram_load_3d_graphics.h"
 
 void (*data_020c2afc[5])(void *, s32, s32) = {
     func_02078088,

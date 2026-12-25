@@ -1,7 +1,6 @@
 #include "multiboot_parent_callback_and_block_info.h"
 
 void OS_Terminate(void);
-extern Unk0200ff24 *mbc;
 s32 _u32_div_f(s32 a, s32 b);
 extern u32 MBi_defaultLoadSegList[];
 u32 OS_DisableInterrupts(void);
@@ -75,7 +74,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
     }
 }
 
-s32 MBi_MakeBlockInfoTable(Unk0200fbc4C *a, Unk0200fbc4D *b) {
+s32 MBi_MakeBlockInfoTable(DownloadBlockTable *a, DownloadFileEntry *b) {
     u16 *h;
     u8 j;
     u32 sum;
@@ -98,7 +97,7 @@ s32 MBi_MakeBlockInfoTable(Unk0200fbc4C *a, Unk0200fbc4D *b) {
     do {
         s = &b->mUnk_00c[i];
         v = h[i] +
-            (u16) _u32_div_f((sum = s->mUnk_08) + GetChildUser_inline(mbc) - 1, mbc->mChunkSize);
+            (u16) _u32_div_f((sum = s->mUnk_08) + GetChildUser_inline(mbc) - 1, mbc->mBlockSizeMax);
         if (IsAbleToLoad(i, s->mUnk_04, sum) == 0) {
             return 0;
         }
@@ -113,7 +112,7 @@ s32 MBi_MakeBlockInfoTable(Unk0200fbc4C *a, Unk0200fbc4D *b) {
     return 1;
 }
 
-s32 MBi_get_blockinfo(Unk0200fbc4B *a, Unk0200fbc4C *b, u32 c, Unk0200fbc4D *d) {
+s32 MBi_get_blockinfo(Unk0200fbc4B *a, DownloadBlockTable *b, u32 c, DownloadFileEntry *d) {
     s8 i;
     u32 off;
     u32 t;
@@ -133,11 +132,11 @@ s32 MBi_get_blockinfo(Unk0200fbc4B *a, Unk0200fbc4C *b, u32 c, Unk0200fbc4D *d) 
         return 0;
     }
     t = c - b->mUnk_0c[i];
-    off = t * mbc->mChunkSize;
+    off = t * mbc->mBlockSizeMax;
     s = &d->mUnk_00c[i];
     a->mUnk_04 = s->mUnk_08 - off;
-    if (a->mUnk_04 > mbc->mChunkSize) {
-        a->mUnk_04 = mbc->mChunkSize;
+    if (a->mUnk_04 > mbc->mBlockSizeMax) {
+        a->mUnk_04 = mbc->mBlockSizeMax;
     }
     a->mUnk_08 = off + b->mUnk_00[i];
     a->mUnk_00 = off + s->mUnk_00;
@@ -214,7 +213,7 @@ void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32)) {
     u32 intr;
 
     intr = OS_DisableInterrupts();
-    mbc->mStateCallback = a;
+    mbc->mParentCallback = a;
     OS_RestoreInterrupts(intr);
 }
 
@@ -224,9 +223,9 @@ u8 *MB_CommGetChildUser(s32 child) {
     intr = OS_DisableInterrupts();
     if (mbc != 0) {
         if (IsChildAidValid(child) != 0) {
-            MI_CpuCopy8(&mbc->mUnk_1340[child - 1], mbc->mUnk_1772, 22);
+            MI_CpuCopy8(&mbc->mChildUser[child - 1], mbc->mChildUserBuf, 22);
             OS_RestoreInterrupts(intr);
-            return mbc->mUnk_1772;
+            return mbc->mChildUserBuf;
         }
     }
     OS_RestoreInterrupts(intr);

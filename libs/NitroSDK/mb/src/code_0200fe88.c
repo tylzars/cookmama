@@ -6,9 +6,9 @@
 #include "code_020097ac.h"
 #include "code_020098f8.h"
 #include "code_02009990.h"
-#include "code_02012770.h"
+#include "multiboot_communication.h"
 
-void MBi_ReloadCache(Unk0200fbc4 *a0) {
+void MBi_ReloadCache(DataRangeLoadJob *a0) {
     struct Unk0200fe88C *v1;
     struct Unk0200fe88B *v2;
     s32 v3;
