@@ -153,14 +153,14 @@ void func_0206cad8(void) {
 }
 
 void func_0206ca9c(void) {
-    struct Unk02008cf8B *v1;
-    s32 (*v2)();
+    struct Unk0202f834Z *v1;
+    void (*v2)();
 
     v1 = func_0202f368();
     v2 = data_02113520;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = (s32(*)()) func_0202f834;
+        v1->mUnk_00 = func_0202f834;
         data_02113520 = 0;
     }
 }

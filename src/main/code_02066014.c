@@ -163,7 +163,7 @@ void func_020668f4(void) {
     }
     v1->mUnk_46 = v1->mUnk_46 + 1;
     if (func_02019808() == 3) {
-        data_02112c0c = (s32(*)()) func_02019c34;
+        data_02112c0c = func_02019c34;
         v1->mUnk_10 = 1;
     }
 }

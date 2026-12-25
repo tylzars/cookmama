@@ -293,8 +293,8 @@ void func_0202e4c4(void *a0, void *a1) {
             return;
         }
     }
-    func_0207a9cc(v0->mUnk_00.mUnk_00, b0.mUnk_14, (struct Unk0207ae64 *) b0.mUnk_1c, (s32 *) b0.mUnk_18, 0, 0,
-                  (s32) v0->mUnk_00.mUnk_14, v0->mUnk_00.pad_18[0]);
+    func_0207a9cc(v0->mUnk_00.mUnk_00, b0.mUnk_14, (struct Unk0207ae64 *) b0.mUnk_1c, (struct Unk0207b398 *) b0.mUnk_18,
+                  0, 0, (s32) v0->mUnk_00.mUnk_14, v0->mUnk_00.pad_18[0]);
     if (v0->mUnk_00.mUnk_10 == 0 || a1 == 0) {
         func_0202e5e0(&b0);
         return;

@@ -60,7 +60,7 @@ void func_0206ef28(void) {
     }
     v1->mUnk_4c = v1->mUnk_4c + 1;
     if (func_02019808() == 3) {
-        data_02113a18 = (s32(*)()) func_02019c34;
+        data_02113a18 = func_02019c34;
         v1->mUnk_10 = 1;
     }
 }
@@ -69,7 +69,7 @@ void func_0206ed6c(void) {
     struct Unk0206ed6cZ *v1;
     s32 v2;
     s32 v3;
-    struct Unk020553c0Y *v4;
+    struct Unk0210bc6c *v4;
     struct Unk020bf1b4 *v5;
     struct Unk020bf1b4 *v6;
     struct Unk020bf1b4 *v7;
@@ -120,7 +120,7 @@ void func_0206ed08(s32 a0, s32 a1, s32 a2) {
 }
 
 void func_0206ecd8(s32 a0) {
-    struct Unk0206ed08Z *v1;
+    struct Unk0206eaec *v1;
 
     v1 = data_02113a08.mUnk_00[a0];
     if (!v1) {
@@ -138,13 +138,13 @@ void func_0206ecb8(void) {
     }
 }
 
-struct Unk0206eb90 *func_0206eb90(s32 a0) {
-    struct Unk0206eb90 *p;
+struct Unk0206eaec *func_0206eb90(s32 a0) {
+    struct Unk0206eaec *p;
     s32 i;
 
-    p = (struct Unk0206eb90 *) data_02113a08.mUnk_00[a0];
+    p = data_02113a08.mUnk_00[a0];
     for (i = 1; i < data_021139f8[a0]; i++) {
-        if (*(s32 *) &p[i] == 0) {
+        if (!p[i].mUnk_00) {
             return &p[i];
         }
     }
@@ -246,20 +246,20 @@ void *func_0206e94c(s32 a0, s32 a1) {
 }
 
 u8 *func_0206e908(void) {
-    u8 b0[12];
+    TPCalibrateParam b0;
 
     TP_Init();
-    if (TP_GetUserInfo((TPCalibrateParam *) b0) == 0) {
+    if (TP_GetUserInfo(&b0) == 0) {
         func_02006440();
     } else {
-        TP_SetCalibrateParam((TPCalibrateParam *) b0);
+        TP_SetCalibrateParam(&b0);
     }
     data_02113994 = 0;
     return &data_02113994;
 }
 
 u8 *func_0206e8b4(void) {
-    TP_RequestAutoSamplingStartAsync(0, 4, (TPData *) data_021139b4, 5);
+    TP_RequestAutoSamplingStartAsync(0, 4, data_021139b4, 5);
     TP_WaitBusy(2);
     if (TP_CheckError(2) != 0) {
         func_02006440();

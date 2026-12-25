@@ -270,9 +270,9 @@ void func_0206df2c(void) {
 
     v1 = &b0;
     v1->mUnk_00 = data_02084a4c.mUnk_00;
-    func_0202e0b8(v1, (struct Unk020d34c4 *) data_0211386c);
+    func_0202e0b8(v1, data_0211386c);
     func_0206df1c(data_0211386c);
-    data_02113844[0]->mUnk_14 = (s32(*)()) func_0206da04;
+    data_02113844[0]->mUnk_14 = func_0206da04;
 }
 
 void func_0206df1c(void *a0) {
@@ -283,7 +283,7 @@ void func_0206df04(s32 a0) {
     func_0206de84(data_0211386c, a0);
 }
 
-void func_0206de84(u8 *a0, s32 a1) {
+void func_0206de84(void *a0, s32 a1) {
     if (a1 >= 0xa) {
         func_02006440();
     }

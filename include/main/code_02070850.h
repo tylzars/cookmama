@@ -94,7 +94,7 @@ struct Unk020713c0Y {
 
 extern s32 data_020bf654;
 extern u8 data_020bf978[];
-extern s32 (*data_02113b60)();
+extern void (*data_02113b60)();
 extern s32 data_02113b64;
 extern s32 data_02113b68;
 extern struct Unk020d34c4 data_02113bd4;

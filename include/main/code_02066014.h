@@ -156,7 +156,7 @@ struct Unk02066c6cY {
 extern struct Unk02066c6cX data_02084594;
 extern struct Unk02066c00X data_020845b0;
 extern s32 (*data_020bd970[])();
-extern s32 (*data_02112c0c)();
+extern void (*data_02112c0c)();
 extern struct Unk020d34c4 data_02112c78;
 extern u8 data_02112ce0[];
 

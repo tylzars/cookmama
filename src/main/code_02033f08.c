@@ -301,7 +301,7 @@ s32 func_02034438(struct Unk0210bc6c **a0, s16 *a1, s32 a2, s32 a3, s32 a4, s32 
     return 0;
 }
 
-struct Unk0210bc68 *func_02034394(void *a0, u8 *a1) {
+struct Unk0210bc68 *func_02034394(void *a0, void *a1) {
     struct Unk0210bc6c *v1;
     struct Unk0210bc6c *v2;
     struct Unk0210bc68 *v3;

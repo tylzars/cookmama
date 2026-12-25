@@ -149,7 +149,7 @@ void func_0206dd58(s32 a0, s32 a1, s32 a2);
 void func_0206dd6c(s32 a0, s32 a1);
 void func_0206dd7c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_0206de68(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_0206de84(u8 *a0, s32 a1);
+void func_0206de84(void *a0, s32 a1);
 void func_0206df04(s32 a0);
 void func_0206df1c(void *a0);
 void func_0206df2c(void);

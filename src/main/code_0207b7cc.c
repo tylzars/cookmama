@@ -7,6 +7,7 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207a3a8.h"
 #include "main/code_0207aba8.h"
+#include "registers.h"
 
 static inline u16 GetOamSizeX_inline(s32 a0) {
     return data_02084d0c[(a0 & 0xc000) >> 0xe].mUnk_00[(u32) (a0 & 0xc0000000) >> 0x1e];
@@ -209,17 +210,16 @@ void func_0207bd88(struct Unk0202e848B *a0, struct Unk0207bd88X *a1) {
                     v9->mUnk_00 = v9->mUnk_00 | (v31 << 0x1d);
                     if (func_0207b950(data_021174f0) != 0) {
                         v32 = v9->mUnk_00;
-                        v9->mUnk_00 =
-                            (v32 & 0xfe00ffff) |
-                            (-(data_02084d0c[(v28 & 0xc000) >> 0xe].mUnk_00[(u32) (v28 & 0xc0000000) >> 0x1e] +
-                               ((u32) (v32 << 7) >> 0x17)) &
-                             0x1ff)
-                                << 0x10;
+                        v9->mUnk_00 = (v32 & 0xfe00ffff) |
+                                      (-(data_02084d0c[(v28 & 0xc000) >> 0xe].mUnk_00[(v28 & 0xc0000000) >> 0x1e] +
+                                         ((u32) (v32 << 7) >> 0x17)) &
+                                       0x1ff)
+                                          << 0x10;
                     }
                     if (func_0207b93c(data_021174f0) != 0) {
                         *(u8 *) &v9->mUnk_00 =
                             -(*(u8 *) &v9->mUnk_00 +
-                              data_02084cf4[(v28 & 0xc000) >> 0xe].mUnk_00[(u32) (v28 & 0xc0000000) >> 0x1e]);
+                              data_02084cf4[(v28 & 0xc000) >> 0xe].mUnk_00[(v28 & 0xc0000000) >> 0x1e]);
                     }
                 }
                 ((struct Unk0207bd88_114 *) v9)->mUnk_00_16 += b24.mUnk_00 >> 0xc;
@@ -288,11 +288,11 @@ void func_0207bb28(s32 *a0) {
         *a0 = *a0 | (v5 << 0x1c);
         *a0 = *a0 & ~0x20000000;
         *a0 = *a0 | (v6 << 0x1d);
-        func_0207a3a8(v3, (s16) v4, -1, a0, (struct Unk0207a688B *) ((u8 *) data_021174f0->mUnk_08 + 0xc),
+        func_0207a3a8(v3, (s16) v4, -1, a0, (struct Unk0207a688B *) &data_021174f0->mUnk_08->mUnk_00[3],
                       data_021174f0->mUnk_14, data_021174f0->mUnk_18);
     } else {
         func_0207a3a8(GetOamX_inline(a0), GetOamY_inline(a0), -1, a0,
-                      (struct Unk0207a688B *) ((u8 *) data_021174f0->mUnk_08 + 0xc), data_021174f0->mUnk_14,
+                      (struct Unk0207a688B *) &data_021174f0->mUnk_08->mUnk_00[3], data_021174f0->mUnk_14,
                       data_021174f0->mUnk_18);
     }
 }
@@ -399,9 +399,9 @@ void func_0207b900(struct Unk0207b900 *a0, s32 a1, s32 a2) {
 }
 
 static inline void TranslateMtx_inline(s32 a0, s32 a1, s32 a2) {
-    *(volatile s32 *) 0x4000470 = a0;
-    *(volatile s32 *) 0x4000470 = a1;
-    *(volatile s32 *) 0x4000470 = a2;
+    reg_G3_MTX_TRANS = a0;
+    reg_G3_MTX_TRANS = a1;
+    reg_G3_MTX_TRANS = a2;
 }
 
 void func_0207b7cc(struct Unk0202e848 *a0) {
@@ -418,11 +418,11 @@ void func_0207b7cc(struct Unk0202e848 *a0) {
     data_021174f0 = a0;
     v1 = a0->mUnk_00->mUnk_14;
     if (v1 == 0) {
-        *(volatile s32 *) 0x4000440 = 0;
-        *(volatile s32 *) 0x4000444 = 0;
+        reg_G3_MTX_MODE = 0;
+        reg_G3_MTX_PUSH = 0;
         v2 = a0->mUnk_00;
         TranslateMtx_inline(-v2->mUnk_00.mUnk_00, -v2->mUnk_00.mUnk_04, 0);
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_MODE = 1;
         v4 = data_021174f0->mUnk_08;
         v5 = func_02078888(v4, 0) == 0 ? 0 : func_020788a0(v4, 0);
         a0->mUnk_14 = v5;

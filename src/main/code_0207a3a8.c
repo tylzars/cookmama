@@ -37,7 +37,8 @@ void func_0207aab4(s32 a0, struct Unk0207a8f4 *a1, s32 a2, s32 a3, s32 a4, s32 a
     }
 }
 
-void func_0207aa4c(s32 a0, void *a1, struct Unk0207ae64 *a2, s32 *a3, struct Unk0207ae64B *a4, void *a5) {
+void func_0207aa4c(s32 a0, void *a1, struct Unk0207ae64 *a2, struct Unk0207b398 *a3, struct Unk0207ae64B *a4,
+                   struct Unk0207b398B *a5) {
     if (a3 != 0 && a1 != 0) {
         func_0207af10(a0, a3, a1, a5);
     }
@@ -50,8 +51,8 @@ void func_0207aa4c(s32 a0, void *a1, struct Unk0207ae64 *a2, s32 *a3, struct Unk
     func_0207ad98(a0, a1);
 }
 
-void func_0207a9cc(s32 a0, struct Unk0207a9cc *a1, struct Unk0207ae64 *a2, s32 *a3, struct Unk0207ae64B *a4, void *a5,
-                   s32 a6, s32 a7) {
+void func_0207a9cc(s32 a0, struct Unk0207a9cc *a1, struct Unk0207ae64 *a2, struct Unk0207b398 *a3,
+                   struct Unk0207ae64B *a4, struct Unk0207b398B *a5, s32 a6, s32 a7) {
     struct Unk0207ae64 *v1;
 
     v1 = a2;

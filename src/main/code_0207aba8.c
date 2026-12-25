@@ -14,15 +14,16 @@
 #include "main/code_0207a3a8.h"
 #include "main/code_0207b7cc.h"
 #include "main/code_0207c4a0.h"
+#include "registers.h"
 
 void func_0207b760(void) {
     struct Unk0202e848 *v1;
 
     v1 = data_021174f0;
     if (v1->mUnk_00->mUnk_14 == 0) {
-        *(volatile s32 *) 0x4000440 = 0;
-        *(volatile s32 *) 0x4000448 = 1;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_MODE = 0;
+        reg_G3_MTX_POP = 1;
+        reg_G3_MTX_MODE = 1;
     } else {
         v1->mUnk_10 = 0;
         data_021174f0->mUnk_2c = 0;
@@ -130,8 +131,8 @@ void func_0207b500(struct Unk02084dac *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_00[*(volatile s32 *) 0x4000000 & 7];
-    v2 = (*(volatile s32 *) 0x4000000 & 8) != 0;
+    v1 = a0->mUnk_00[reg_GX_DISPCNT & 7];
+    v2 = (reg_GX_DISPCNT & 8) != 0;
     v3 = v2 != 0;
     if (v1 >= 8) {
         v1 -= 8;
@@ -142,7 +143,7 @@ void func_0207b500(struct Unk02084dac *a0) {
 void func_0207b4d8(struct Unk02084dac *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_00[*(volatile s32 *) 0x4001000 & 7];
+    v1 = a0->mUnk_00[reg_GXS_DB_DISPCNT & 7];
     if (v1 >= 8) {
         v1 -= 8;
     }
@@ -188,7 +189,7 @@ void func_0207b398(s32 a0, struct Unk0207b398 *a1, struct Unk0207b398B *a2) {
             s32 v12;
 
             v12 = a2->mUnk_04[v8];
-            v11 = (u8 *) a1->mUnk_0c + v6 * v8;
+            v11 = a1->mUnk_0c + v6 * v8;
             v2();
             v4(v11, v1 + v6 * v12, v6);
             v3();
@@ -200,13 +201,13 @@ void func_0207b398(s32 a0, struct Unk0207b398 *a1, struct Unk0207b398B *a2) {
     v3();
 }
 
-void func_0207b2c4(s32 a0, struct Unk0207b2c4 *a1, struct Unk0207b2c4B *a2) {
+void func_0207b2c4(s32 a0, struct Unk0207b398 *a1, struct Unk0207b398B *a2) {
     s32 v1;
     u32 v3;
     s32 v4;
     s32 v5;
 
-    DC_FlushRange((void *) a1->mUnk_0c, a1->mUnk_08);
+    DC_FlushRange(a1->mUnk_0c, a1->mUnk_08);
     v1 = a0 <= 3 ? 0x5000000 : 0x5000400;
     if (a2) {
         switch (a1->mUnk_00) {
@@ -222,17 +223,17 @@ void func_0207b2c4(s32 a0, struct Unk0207b2c4 *a1, struct Unk0207b2c4B *a2) {
         }
         v4 = a2->mUnk_00;
         for (v5 = 0; v5 < v4; v5++) {
-            MI_DmaCopy16(GXi_DmaId, (void *) (a1->mUnk_0c + v3 * v5), (void *) (v1 + v3 * a2->mUnk_04[v5]), v3);
+            MI_DmaCopy16(GXi_DmaId, a1->mUnk_0c + v3 * v5, (void *) (v1 + v3 * a2->mUnk_04[v5]), v3);
         }
         return;
     }
-    MI_DmaCopy16(GXi_DmaId, (void *) a1->mUnk_0c, (void *) v1, a1->mUnk_08);
+    MI_DmaCopy16(GXi_DmaId, a1->mUnk_0c, (void *) v1, a1->mUnk_08);
 }
 
 s32 func_0207b298(s32 a0) {
     s32 v1;
 
-    v1 = *(u16 *) ((u8 *) data_02084dbc + (a0 << 1));
+    v1 = data_02084dbc[a0];
     if (v1 == 0) {
         return a0;
     }
@@ -299,7 +300,7 @@ void func_0207affc(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     func_0207b0e0(a0, func_0207b544(data_02084ddc, a1, a2)->mUnk_04, data_021174ec, a3, a4);
 }
 
-void func_0207afb0(s32 a0, s32 a1, void *a2, void *a3) {
+void func_0207afb0(s32 a0, s32 a1, struct Unk0207b398 *a2, struct Unk0207b398B *a3) {
     if (a1 != 0) {
         func_0207b398(func_0207b298(a0), a2, a3);
         return;
@@ -307,19 +308,18 @@ void func_0207afb0(s32 a0, s32 a1, void *a2, void *a3) {
     func_0207b2c4(a0, a2, a3);
 }
 
-void func_0207af10(s32 a0, s32 *a1, struct Unk0207af10B *a2, void *a3) {
+void func_0207af10(s32 a0, struct Unk0207b398 *a1, struct Unk0207af10B *a2, struct Unk0207b398B *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
 
     v1 = a2->mUnk_06;
     if (v1 == 0 && a2->mUnk_04 == 1) {
-        v2 =
-            a0 <= 3 ? (*(volatile s32 *) 0x4000000 & 0x40000000) != 0 : (*(volatile s32 *) 0x4001000 & 0x40000000) != 0;
+        v2 = a0 <= 3 ? (reg_GX_DISPCNT & 0x40000000) != 0 : (reg_GXS_DB_DISPCNT & 0x40000000) != 0;
         func_0207afb0(a0, v2, a1, a3);
         return;
     }
-    v3 = *a1 != 3 && v1 != 1;
+    v3 = a1->mUnk_00 != 3 && v1 != 1;
     func_0207afb0(a0, v3, a1, a3);
 }
 
@@ -329,7 +329,7 @@ static inline u8 *CharBase(s32 a0) {
 
     v1 = (*data_02084e5c[a0] & 0x3c) >> 2 << 0xe;
     if (a0 <= 3) {
-        v2 = (u32) (*(volatile s32 *) 0x4000000 & 0x7000000) >> 0x18 << 0x10;
+        v2 = (reg_GX_DISPCNT & 0x7000000) >> 0x18 << 0x10;
         v2 += 0x6000000;
     } else {
         v2 = 0x6200000;
@@ -361,7 +361,7 @@ static inline u8 *ScreenBase(s32 a0) {
 
     v1 = (*data_02084e5c[a0] & 0x1f00) >> 8 << 0xb;
     if (a0 <= 3) {
-        v2 = (u32) (*(volatile s32 *) 0x4000000 & 0x38000000) >> 0x1b << 0x10;
+        v2 = (reg_GX_DISPCNT & 0x38000000) >> 0x1b << 0x10;
         v2 += 0x6000000;
     } else {
         v2 = 0x6200000;
