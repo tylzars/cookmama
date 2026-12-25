@@ -60,7 +60,7 @@ DSD_INIT_FLAGS = []
 # ---- compilers ---------------------------------------------------------------------------------------------------
 # Pin each code family by evidence (tools/probe_compilers.py) and record the evidence in docs/compiler.md.
 # Game code and each library are often built with different CodeWarrior versions.
-MWCC_VERSION = "1.2/sp3"            # game code (docs/compiler.md)
+MWCC_VERSION = "1.2/sp4"            # game code (docs/compiler.md)
 # decomp.me's compiler id for each installed build (from decomp.me's compiler list), for objdiff's scratch button.
 DECOMP_ME_IDS = {
     "1.2/b56": "mwcc_20_56", "1.2/base": "mwcc_20_72", "1.2/sp2": "mwcc_20_79", "1.2/sp2p3": "mwcc_20_82",
@@ -74,6 +74,9 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
+    # The C runtime is of the game's own build; the microphone code beside it is library code.
+    "libs/msl/": "1.2/sp4",
+    "libs/msl/src/code_0200ac70.c": "1.2/base",
     # Library code in the main module's folder, below and above the game code (docs/compiler.md).
     "src/main/code_0200": "1.2/base",
     "src/main/code_02073": "1.2/base",
