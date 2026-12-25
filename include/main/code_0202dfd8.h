@@ -277,7 +277,7 @@ extern struct Unk02077e54 data_021008e8;
 extern struct Unk0202e848B data_02100904;
 extern struct Unk0202e848B data_0210094c;
 extern struct Unk0202e848B data_02100994;
-extern u8 data_02100bac[];
+extern struct NNSSndSeqPlayer *data_02100bac;
 extern struct Unk0202e6ac *data_02100bb0;
 extern s32 data_02100bb4[];
 

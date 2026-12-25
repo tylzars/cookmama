@@ -50,11 +50,11 @@ void func_0202eb78(s32 a0) {
 }
 
 void func_0202eb60(s32 a0) {
-    NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) data_02100bac, a0);
+    NNS_SndPlayerSetVolume(&data_02100bac, a0);
 }
 
 void func_0202eb48(s32 a0) {
-    func_02073a9c((s32 *) data_02100bac, a0);
+    func_02073a9c(&data_02100bac, a0);
 }
 
 void func_0202eb34(void) {

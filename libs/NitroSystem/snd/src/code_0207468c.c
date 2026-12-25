@@ -8,7 +8,7 @@
 #include "code_02074470.h"
 #include "main/code_0202ec14.h"
 
-void func_0207468c(struct Unk02100c04 *a0, u8 *a1, struct Unk02100ba8B *a2, s32 a3) {
+void func_0207468c(struct Unk02100c04 *a0, u8 *a1, struct NNSSndHeap *a2, s32 a3) {
     a0->mUnk_8c = 0;
     a0->mUnk_84 = 0;
     a0->mUnk_88 = 0;
@@ -20,7 +20,7 @@ void func_0207468c(struct Unk02100c04 *a0, u8 *a1, struct Unk02100ba8B *a2, s32 
         return;
     }
     a0->mUnk_30 = 1;
-    if (func_02074470(a0, (NNSSndHeap *) a2, a3) != 0) {
+    if (func_02074470(a0, a2, a3) != 0) {
         sCurrent = a0;
     }
 }

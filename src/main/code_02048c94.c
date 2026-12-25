@@ -109,7 +109,7 @@ void func_02049388(void) {
     func_0202e0b8(&v1.mUnk_00[0], &data_0210f708);
     func_0202e0b8(&v1.mUnk_00[1], &data_0210f770);
     func_0202e0b8(&v1.mUnk_00[2], &data_0210f7d8);
-    func_0202e0b8(&v1.mUnk_00[3], (struct Unk020d34c4 *) data_0210f840);
+    func_0202e0b8(&v1.mUnk_00[3], &data_0210f840);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -160,7 +160,7 @@ void func_0204929c(void) {
 }
 
 s32 func_02049288(void) {
-    return func_02019b4c(data_0210f840);
+    return func_02019b4c(&data_0210f840);
 }
 
 void func_02048c94(void) {

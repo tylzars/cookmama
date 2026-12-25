@@ -48,7 +48,7 @@ struct Unk0210bcb4 {
     /* 108 */ u8 pad_108[0x4];
     /* 10c */ struct Unk0210bc6c *mUnk_10c;
     /* 110 */ u8 pad_110[0x4];
-    /* 114 */ struct Unk02034d88 *mUnk_114;
+    /* 114 */ struct Unk0210bc6c *mUnk_114;
     /* 118 */ struct Unk0210bc6c *mUnk_118;
     /* 11c */ struct Unk0210bc6c *mUnk_11c;
 };

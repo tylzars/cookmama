@@ -2,10 +2,10 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_02048c94.h"
 #include "main/code_0204a7e4.h"
 
 struct Unk0204ba60Z;
-struct Unk0204bd80Z;
 struct Unk0204bf10U;
 struct Unk0204c54c;
 struct Unk0204c70cZ;
@@ -16,12 +16,7 @@ struct Unk0210bc6c;
 struct Unk0210fed0;
 
 struct Unk0204ba60Z {
-    /* 0 */ s32 mUnk_00[14];
-};
-
-struct Unk0204bd80Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ struct Unk0210bc6c *mUnk_10;
+    /* 0 */ struct Unk02049408Z mUnk_00[2];
 };
 
 struct Unk0204bf10U {
@@ -58,7 +53,7 @@ struct Unk0210fed0 {
     /* 10 */ s32 mUnk_10;
 };
 
-extern u8 data_02083290[];
+extern struct Unk0204ba60Z data_02083290;
 extern struct Unk020b9878 data_020b9878[];
 extern u8 data_020b9968[];
 extern struct Unk020b9ba8 *data_0210fec0;

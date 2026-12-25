@@ -20,9 +20,9 @@
 
 void func_02034a8c(void) {
     struct Unk0203270cZ *v1;
-    struct Unk02034d88 *v2;
+    struct Unk0210bc6c *v2;
     s32 *v3;
-    struct Unk02034d88 *v4;
+    struct Unk0210bc6c *v4;
 
     v1 = func_0202f368();
     v2 = data_0210bcb4.mUnk_114;

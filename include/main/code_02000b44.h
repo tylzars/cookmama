@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unk02019480Y;
 struct Unk0202e6ac;
 struct Unk0202f35c;
 struct Unk020552c0Z;
@@ -56,7 +57,7 @@ struct Unk0206c5e8W {
 };
 
 extern u8 data_0210aca0[];
-extern u16 data_0210adb0;
+extern struct Unk02019480Y data_0210adb0;
 
 s32 func_02000b44(s32 a0);
 s32 func_02000b48(s32 a0);

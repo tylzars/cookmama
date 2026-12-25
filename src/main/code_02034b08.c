@@ -191,7 +191,7 @@ void func_02034c84(void) {
     struct Unk0210bc6c *v7;
     s32 v8;
     struct Unk0210bc6c *v9;
-    struct Unk02034d88 *v10;
+    struct Unk0210bc6c *v10;
 
     v1 = func_0202f368();
     func_0206e764();

@@ -3,6 +3,6 @@
 #include "code_02073548.h"
 #include "main/code_0202ec14.h"
 
-void func_02073b60(struct Unk021140a4 **a0, s32 a1) {
-    NNSi_SndPlayerStopSeq((NNSSndSeqPlayer *) (*a0), a1);
+void func_02073b60(struct NNSSndSeqPlayer **a0, s32 a1) {
+    NNSi_SndPlayerStopSeq(*a0, a1);
 }

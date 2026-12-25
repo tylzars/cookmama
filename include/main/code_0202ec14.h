@@ -5,16 +5,16 @@
 #include "code_02009990.h"
 #include "main/code_02000b44.h"
 
+struct NNSSndHeap;
+struct NNSSndSeqPlayer;
+struct Unk02019480Y;
 struct Unk020098f8;
 struct Unk0202f208Z;
 struct Unk0202f35c;
-struct Unk0202f770Z;
-struct Unk0202f7c4Z;
 struct Unk0202f7f8Z;
 struct Unk0202f834Z;
 struct Unk020732f8;
 struct Unk02073770;
-struct Unk020739e0B;
 struct Unk0207411c;
 struct Unk02074144Y;
 struct Unk0207411cB;
@@ -28,24 +28,12 @@ struct Unk020afad8;
 struct Unk020afadc;
 struct Unk020afd50B;
 struct Unk020e8fdcB;
-struct Unk02100ba8B;
 struct Unk02100c04;
 struct Unk021140a4;
 
 struct Unk0202f208Z {
     /* 0000 */ s32 pad_00[4094];
     /* 3ff8 */ s32 mUnk_3ff8;
-};
-
-struct Unk0202f770Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02[0x2];
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0202f7c4Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk0202f7f8Z {
@@ -75,11 +63,6 @@ struct Unk020732f8 {
 struct Unk02073770 {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ u8 mUnk_20;
-};
-
-struct Unk020739e0B {
-    /* 00 */ u8 pad_00[0x3c];
-    /* 3c */ u8 mUnk_3c;
 };
 
 struct Unk0207411cB {
@@ -146,12 +129,6 @@ struct Unk020afd50B {
     /* 0 */ struct Unk0202f35c *mUnk_00;
 };
 
-struct Unk02100ba8B {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ u8 pad_04[0x8];
-    /* c */ u16 mUnk_0c;
-};
-
 struct Unk02100c04 {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
@@ -199,8 +176,8 @@ extern u8 *data_020afab8;
 extern struct Unk020afad8 data_020afad8[];
 extern struct Unk020afadc data_020afadc[];
 extern struct Unk020afd50B *data_020afd50;
-extern u8 data_02100ba4[];
-extern struct Unk02100ba8B *data_02100ba8;
+extern struct NNSSndSeqPlayer *data_02100ba4;
+extern struct NNSSndHeap *data_02100ba8;
 extern struct Unk02100c04 data_02100c04;
 extern u16 data_02100c94;
 extern struct Unk0202f35c *data_02100c98;
@@ -236,14 +213,14 @@ void func_0202f3a8(void);
 void func_0202f430(void);
 struct Unk0202f35c *func_0202f488(void (*a0)(), u32 a1, struct Unk020e8fdcB *a2);
 struct Unk0202f35c *func_0202f564(s32 (*a0)(), u32 a1);
-s32 func_0202f638(void);
+struct Unk0202f35c **func_0202f638(void);
 s32 func_0202f6d0(void);
 s32 func_0202f6e8(void);
-void func_0202f74c(u16 *a0, u8 *a1);
+void func_0202f74c(struct Unk02019480Y *a0, u8 *a1);
 s32 func_0202f768(void);
 s32 func_0202f770(void);
 void func_0202f7c4(void);
-u16 *func_0202f7e0(void);
+struct Unk02019480Y *func_0202f7e0(void);
 u16 *func_0202f7ec(void);
 void func_0202f7f8(void);
 void func_0202f834(void);
