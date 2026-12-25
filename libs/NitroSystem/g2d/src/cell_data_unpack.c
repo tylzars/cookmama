@@ -1,0 +1,11 @@
+#include "cell_data_unpack.h"
+
+NNSG2dCellDataWithBR *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 idx) {
+    if (idx >= bank->mNumCells) {
+        return 0;
+    }
+    if (bank->mCellBankAttr & 1) {
+        return (NNSG2dCellDataWithBR *) bank->mPCellDataArrayHead + idx;
+    }
+    return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * 8);
+}

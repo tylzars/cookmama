@@ -38,3 +38,5 @@ typedef struct Vec4 {
     /* 8 */ s32 z;
     /* c */ s32 wComponent;
 } Vec4;
+
+#define FIXED12_UNIT 0x1000

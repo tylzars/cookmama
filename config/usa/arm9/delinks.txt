@@ -1153,3 +1153,53 @@ libs/NitroSystem/fnd/src/frame_heap_alloc_and_archive_files.c:
 libs/NitroSystem/fnd/src/code_02076b70.c:
     complete
     .text       start:0x02076b70 end:0x02076bc0
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/animation_data_unpack.c:
+    complete
+    .text       start:0x02076bc0 end:0x02076bd8
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/cell_data_unpack.c:
+    complete
+    .text       start:0x02076e58 end:0x02076e84
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_02076ee4.c:
+    complete
+    .text       start:0x02076ee4 end:0x02076f08
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_02076fc8.c:
+    complete
+    .text       start:0x02076fc8 end:0x0207705c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/screen_data_unpack.c:
+    complete
+    .text       start:0x020770a4 end:0x02077104
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/sprite_animation_control.c:
+    complete
+    .text       start:0x0207754c end:0x0207755c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_020775bc.c:
+    complete
+    .text       start:0x020775bc end:0x0207795c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/cell_animation.c:
+    complete
+    .text       start:0x020788f8 end:0x02078964
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_020789d0.c:
+    complete
+    .text       start:0x020789d0 end:0x02078b2c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/cell_transfer_state.c:
+    complete
+    .text       start:0x0207a360 end:0x0207a3a8
