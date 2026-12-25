@@ -75,7 +75,7 @@ s32 func_020217c0(void) {
 
     func_0202c490();
     func_0202c3c4();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 4, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -84,42 +84,25 @@ s32 func_020217c0(void) {
 
 // non-matching: regs, order: 12 words differ (first +0x8)
 void func_02021744(void) {
-    void *v1;
-    u8 b4[28];
-    u8 b32[32];
+    struct Unk020811e8 b4;
 
-    v1 = (void *) ((s32) b4);
-    *(struct Unk02021744Z *) ((u8 *) v1) = *(struct Unk02021744Z *) ((u8 *) data_020811e8);
-    func_0202e4c4(v1, 0);
-    func_0202e4c4((void *) ((s32) b32), 0);
-    func_0202e404(0, 1, 5, 8, (void *) ((s32) data_020ae408));
+    b4 = data_020811e8;
+    func_0202e4c4(&b4.mUnk_00[0], 0);
+    func_0202e4c4(&b4.mUnk_00[1], 0);
+    func_0202e404(0, 1, 5, 8, data_020ae408);
     func_02038554();
 }
 
 // non-matching: size: 8 bytes larger (0x80 vs 0x78); 23 words differ (first +0x8)
 void func_020216cc(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
     s32 v5;
-    u8 b0[120];
+    struct Unk02081220 b0;
 
-    v1 = (s32) b0;
-    for (v2 = 7; v2 != 0; v2--) {
-        *(struct Unk020216ccZ *) ((u8 *) v1) = *(struct Unk020216ccZ *) ((u8 *) data_02081220);
-    }
-    *(struct Unk020216ccY *) ((u8 *) v1) = *(struct Unk020216ccY *) ((u8 *) data_02081220);
+    b0 = data_02081220;
     func_020383bc(0);
-    v3 = (s32) &data_020d4370;
-    v4 = (s32) b0;
-    v5 = 0;
-    do {
-        func_0202e0b8((struct Unk020226d0 *) v4, (struct Unk020d34c4 *) v3);
-        v5++;
-        v3 += 0x68;
-        v4 += 0x28;
-    } while (v5 < 3);
+    for (v5 = 0; v5 < 3; v5++) {
+        func_0202e0b8(&b0.mUnk_00[v5], &(&data_020d4370)[v5]);
+    }
     func_0202e38c(3);
 }
 

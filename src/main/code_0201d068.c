@@ -45,7 +45,7 @@ s32 func_0201d674(void) {
         func_020537ac(v2->mUnk_18, (u8 *) func_02019684(v1->mUnk_04, v1->mUnk_08));
         return func_0201f4ec(0x18, data_020d3a7c);
     }
-    func_0201f4a0(0x17)->mUnk_18 = (u8 *) (v1->mUnk_24->mUnk_04 + 1);
+    func_0201f4a0(0x17)->mUnk_18 = v1->mUnk_24->mUnk_04 + 1;
     return func_0201f4ec(0x17, data_020d3a7c);
 }
 

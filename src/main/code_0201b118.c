@@ -19,7 +19,7 @@ void func_0201b174(void) {
         func_0201f4ec(7, data_020d3734);
         return;
     }
-    func_0201f4a0(4)->mUnk_18 = (u8 *) v1->mUnk_24->mUnk_04;
+    func_0201f4a0(4)->mUnk_18 = v1->mUnk_24->mUnk_04;
     func_0201f4ec(4, data_020d3734);
 }
 

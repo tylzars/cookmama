@@ -5,14 +5,14 @@
 #include "code_02074a7c.h"
 #include "sound_archive_data_loading.h"
 
-void func_02074dac(s32 a0, s32 a1, NNSSndArc *a2, s32 a3) {
-    DisposeCallback((void *) a0, a2, a3);
-    SND_InvalidateBankData((void *) a0, (void *) (a0 + a1));
-    SND_DestroyBank((SNDBankData *) a0);
+void func_02074dac(void *v1, u32 v2, void *v3, u32 v4) {
+    DisposeCallback(v1, v3, v4);
+    SND_InvalidateBankData(v1, (u8 *) v1 + v2);
+    SND_DestroyBank(v1);
 }
 
-void func_02074d70(s32 a0, s32 a1, NNSSndArc *a2, s32 a3) {
-    DisposeCallback((void *) a0, a2, a3);
-    SND_InvalidateWaveData((void *) a0, (void *) (a0 + a1));
-    SND_DestroyWaveArc((SNDWaveArc *) a0);
+void func_02074d70(void *v1, u32 v2, void *v3, u32 v4) {
+    DisposeCallback(v1, v3, v4);
+    SND_InvalidateWaveData(v1, (u8 *) v1 + v2);
+    SND_DestroyWaveArc(v1);
 }

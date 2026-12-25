@@ -129,7 +129,7 @@ struct Unk02113978 {
 
 extern struct Unk0206df2cX data_02084a4c;
 extern struct Unk0206e1f0X data_02084a74;
-extern s32 data_021138d4;
+extern s32 (*data_021138d4)();
 extern struct Unk020d34c4 data_021138d8;
 extern struct Unk02113940 data_02113940;
 extern u16 data_02113948[];

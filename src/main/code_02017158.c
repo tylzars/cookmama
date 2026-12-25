@@ -8,6 +8,7 @@
 #include "main/code_020166d8.h"
 #include "main/code_02017df0.h"
 #include "main/code_02018088.h"
+#include "registers.h"
 #include "wireless_beacon_wep_settings.h"
 #include "wireless_link_level_and_channels.h"
 
@@ -29,7 +30,7 @@ s32 func_02017d4c(s32 a0) {
             return 0xffff;
         }
     }
-    return (u16) WM_MeasureChannel((void (*)())((s32) func_0201790c), 3, 0x11, v1, 0x1e);
+    return (u16) WM_MeasureChannel((void (*)()) func_0201790c, 3, 0x11, v1, 0x1e);
 }
 
 // non-matching: regs, sched: 29 words differ (first +0x4)
@@ -87,7 +88,7 @@ s32 func_02017b34(void) {
     struct Unk02017b34Z b0;
 
     OS_GetMacAddress(&b0);
-    v1 = b0.mUnk_04 + (b0.mUnk_02 + (b0.mUnk_00 + *(volatile s32 *) 0x27ffc3c));
+    v1 = b0.mUnk_04 + (b0.mUnk_02 + (b0.mUnk_00 + *HW_VBLANK_COUNT_BUF));
     data_020c6270 = v1;
     data_020c6264 = 0;
     data_020c6260 = 0x65;

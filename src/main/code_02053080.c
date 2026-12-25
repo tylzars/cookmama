@@ -132,7 +132,7 @@ u8 *func_020537b8(u8 *a0, u8 *a1) {
 }
 
 void func_020537ac(u8 *a0, u8 *a1) {
-    func_0201552c((s32) a0, (s32) a1);
+    func_0201552c(a0, a1);
 }
 
 s32 func_020537a0(char *a0) {

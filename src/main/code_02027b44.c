@@ -22,37 +22,37 @@
 
 // non-matching: regs: 1 word differs (first +0x48)
 s32 func_02027f38(struct Unk0201e4c8 *a0) {
-    struct Unk020194f4Y *v1;
+    struct Unk02019544 *v1;
     s32 v2;
     s32 v3;
 
     v1 = func_0201955c(0);
     v2 = 0;
-    if (v1->mUnk_00[0].mUnk_00 != -1) {
+    if (v1[0].mUnk_00 != -1) {
         v3 = data_020d4f14[a0->mUnk_24 + (data_020d4f08 << 2)];
         do {
-            if (v1->mUnk_00[v2].mUnk_04 == v3) {
+            if (v1[v2].mUnk_04 == v3) {
                 return v2;
             }
             v2++;
-        } while (v1->mUnk_00[v2].mUnk_00 != -1);
+        } while (v1[v2].mUnk_00 != -1);
     }
     return 0;
 }
 
 s32 func_02027ee8(s32 a0) {
-    struct Unk020194f4Y *v1;
+    struct Unk02019544 *v1;
     s32 v2;
 
     v1 = func_0201955c(0);
     v2 = 0;
-    if (v1->mUnk_00[0].mUnk_00 != -1) {
+    if (v1[0].mUnk_00 != -1) {
         do {
-            if (a0 == v1->mUnk_00[v2].mUnk_04) {
+            if (a0 == v1[v2].mUnk_04) {
                 return v2;
             }
             v2++;
-        } while (v1->mUnk_00[v2].mUnk_00 != -1);
+        } while (v1[v2].mUnk_00 != -1);
     }
     return 0;
 }

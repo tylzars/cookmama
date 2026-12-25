@@ -42,7 +42,7 @@ void func_020219f4(void) {
 
     v1 = func_020197fc();
     b0 = data_02081298;
-    v2 = v1->mUnk_40[v1->mUnk_38].mUnk_00;
+    v2 = v1->mUnk_3c[v1->mUnk_38].mUnk_04;
     if (v1->mUnk_16 == 4 && v1->mUnk_30.mUnk_04 == 0) {
         v2 = 1;
     }
@@ -68,7 +68,7 @@ void func_02021928(struct Unk02021928Z *a0) {
     a0->mUnk_3c = func_0202b024(4, &data_020d44a8, -1, 1, 0);
     func_0202b014(a0->mUnk_3c, 0x80, 0x60, 2);
     func_0202bea8(a0->mUnk_3c, 0x2000);
-    a0->mUnk_40 = func_0202b024(4, &data_020d44a8, -1, v1->mUnk_40[v1->mUnk_38].mUnk_00 + 3, 0);
+    a0->mUnk_40 = func_0202b024(4, &data_020d44a8, -1, v1->mUnk_3c[v1->mUnk_38].mUnk_04 + 3, 0);
     func_0202b014(a0->mUnk_40, 0x80, 0x60, 0);
     if (v1->mUnk_16 != 4) {
         return;

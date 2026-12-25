@@ -9,6 +9,7 @@
 #include "main/code_02017df0.h"
 #include "main/code_02018088.h"
 #include "main/code_0206e6a4.h"
+#include "registers.h"
 
 void func_02016f28(struct Unk02016f28 *a0, s32 a1) {
     s32 v1;
@@ -117,7 +118,7 @@ s32 func_02016808(void) {
     u16 v4;
 
     if (data_020c626c == 0) {
-        v1 = *(volatile s32 *) 0x27ffc3c;
+        v1 = *HW_VBLANK_COUNT_BUF;
         v2 = func_0206eab8();
         v2->mUnk_00 = v2->mUnk_04 * v2->mUnk_00 + v2->mUnk_08;
         v3 = v1;

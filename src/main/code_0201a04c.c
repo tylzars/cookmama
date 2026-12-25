@@ -291,15 +291,15 @@ void func_0201a3b0(struct Unk0201a3b0 *a0) {
             if (v6 == 0) {
                 v4 = 0x39;
                 if (v2 == 3 && v1->mUnk_00 == v1->mUnk_08) {
-                    v4 = v1->mUnk_40[v6 - 1].mUnk_00 + 0x3b;
+                    v4 = v1->mUnk_3c[v6 - 1].mUnk_04 + 0x3b;
                 }
             } else if (v6 == v1->mUnk_3a - 1) {
                 v4 = 0x3a;
                 if (v2 == 3 && v1->mUnk_00 == v1->mUnk_04) {
-                    v4 = v1->mUnk_40[v6 - 1].mUnk_00 + 0x3b;
+                    v4 = v1->mUnk_3c[v6 - 1].mUnk_04 + 0x3b;
                 }
             } else {
-                v4 = v1->mUnk_40[v6 - 1].mUnk_00 + 0x3b;
+                v4 = v1->mUnk_3c[v6 - 1].mUnk_04 + 0x3b;
             }
         }
     }

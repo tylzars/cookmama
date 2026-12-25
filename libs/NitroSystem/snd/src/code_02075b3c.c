@@ -64,13 +64,13 @@ void func_02075c94(struct Unk02114fa4 *a0) {
 }
 
 void func_02075bf0(struct Unk02114fa4 *a0) {
-    s32 v1;
-    s32 v2;
+    struct Unk02114aa8 *v1;
+    struct Unk02114aa8 *v2;
 
     func_0200573c((struct Unk020054b8 *) (&data_02114f80));
     v1 = data_02114aa8;
     if (v1 != 0) {
-        func_0200573c((struct Unk020054b8 *) (v1 + 0x4c8));
+        func_0200573c((struct Unk020054b8 *) (&v1->mUnk_4c8));
     }
     if (a0->mUnk_110 << 0x1e >> 0x1f != 0) {
         NNS_SndStrmStop((NNSSndStrm *) a0);
@@ -84,11 +84,11 @@ void func_02075bf0(struct Unk02114fa4 *a0) {
     if (v2 == 0) {
         return;
     }
-    func_020056cc((struct Unk020054b8 *) (v2 + 0x4c8));
+    func_020056cc((struct Unk020054b8 *) (&v2->mUnk_4c8));
 }
 
 void func_02075b84(struct Unk02114fa4 *a0) {
-    s32 v1;
+    struct Unk02114aa8 *v1;
 
     if (a0->mUnk_110 << 0x1f >> 0x1f == 0) {
         return;
@@ -98,7 +98,7 @@ void func_02075b84(struct Unk02114fa4 *a0) {
     RemoveCommandByPlayer((NNSFndList *) data_02114f98, (NNSSndStrmPlayer *) a0);
     v1 = data_02114aa8;
     if (v1 != 0) {
-        RemoveCommandByPlayer((NNSFndList *) (v1 + 0x4e0), (NNSSndStrmPlayer *) a0);
+        RemoveCommandByPlayer(&v1->mUnk_4e0, (NNSSndStrmPlayer *) a0);
     }
     func_02075c94(a0);
 }

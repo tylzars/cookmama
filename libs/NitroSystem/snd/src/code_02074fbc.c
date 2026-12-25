@@ -11,61 +11,61 @@
 #include "sound_archive_data_loading.h"
 
 NNSSndSeqData *func_02075130(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    struct Unk02074e88 *v1;
-    struct Unk02100c04 *v2;
+    NNSSndSeqData *v1;
+    NNSSndArc *v2;
 
-    v1 = ((struct Unk02074e88 *) func_0207411c(a0));
+    v1 = func_0207411c(a0);
     if (!v1) {
-        v2 = a2 == 0 ? 0 : ((struct Unk02100c04 *) func_02074448());
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) SeqDisposeCallback, v2, a0, a1);
+        v2 = a2 == 0 ? 0 : func_02074448();
+        v1 = NNSi_SndArcLoadFile(a0, SeqDisposeCallback, v2, a0, a1);
         if (a2 != 0 && v1) {
-            func_02074100(a0, (void *) v1);
+            func_02074100(a0, v1);
         }
     }
-    return (NNSSndSeqData *) (v1);
+    return v1;
 }
 
 NNSSndSeqArc *func_020750b4(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    struct Unk02074e88 *v1;
-    struct Unk02100c04 *v2;
+    NNSSndSeqArc *v1;
+    NNSSndArc *v2;
 
-    v1 = ((struct Unk02074e88 *) func_0207411c(a0));
+    v1 = func_0207411c(a0);
     if (!v1) {
-        v2 = a2 == 0 ? 0 : ((struct Unk02100c04 *) func_02074448());
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) SeqDisposeCallback, v2, a0, a1);
+        v2 = a2 == 0 ? 0 : func_02074448();
+        v1 = NNSi_SndArcLoadFile(a0, SeqDisposeCallback, v2, a0, a1);
         if (a2 != 0 && v1) {
-            func_02074100(a0, (void *) v1);
+            func_02074100(a0, v1);
         }
     }
-    return (NNSSndSeqArc *) (v1);
+    return v1;
 }
 
 SNDBankData *func_02075038(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    struct Unk02074e88 *v1;
-    struct Unk02100c04 *v2;
+    SNDBankData *v1;
+    NNSSndArc *v2;
 
-    v1 = ((struct Unk02074e88 *) func_0207411c(a0));
+    v1 = func_0207411c(a0);
     if (!v1) {
-        v2 = a2 == 0 ? 0 : ((struct Unk02100c04 *) func_02074448());
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) func_02074dac, v2, a0, a1);
+        v2 = a2 == 0 ? 0 : func_02074448();
+        v1 = NNSi_SndArcLoadFile(a0, func_02074dac, v2, a0, a1);
         if (a2 != 0 && v1) {
-            func_02074100(a0, (void *) v1);
+            func_02074100(a0, v1);
         }
     }
-    return (SNDBankData *) (v1);
+    return v1;
 }
 
 SNDWaveArc *func_02074fbc(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    struct Unk02074e88 *v1;
-    struct Unk02100c04 *v2;
+    SNDWaveArc *v1;
+    NNSSndArc *v2;
 
-    v1 = ((struct Unk02074e88 *) func_0207411c(a0));
+    v1 = func_0207411c(a0);
     if (!v1) {
-        v2 = a2 == 0 ? 0 : ((struct Unk02100c04 *) func_02074448());
-        v1 = NNSi_SndArcLoadFile(a0, (NNSSndHeapDisposeCallback) func_02074d70, v2, a0, a1);
+        v2 = a2 == 0 ? 0 : func_02074448();
+        v1 = NNSi_SndArcLoadFile(a0, func_02074d70, v2, a0, a1);
         if (a2 != 0 && v1) {
-            func_02074100(a0, (void *) v1);
+            func_02074100(a0, v1);
         }
     }
-    return (SNDWaveArc *) (v1);
+    return v1;
 }

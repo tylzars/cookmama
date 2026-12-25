@@ -6,6 +6,7 @@
 #include "main/code_0202f8e4.h"
 #include "os_reset.h"
 #include "power_management_commands.h"
+#include "registers.h"
 
 // non-matching: pool, order: 27 words differ (first +0x18)
 void main(void) {
@@ -22,7 +23,7 @@ l0:;
         func_0202f564((s32(*)()) func_02027d70, 0xff02);
     l21:;
         while (TRUE) {
-            if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 1) {
+            if ((*HW_BUTTON_XY_BUF & 0x8000) >> 0xf == 1) {
                 func_0203048c();
                 PM_GoSleepMode(0xc, 0, 0);
                 continue;
@@ -30,7 +31,7 @@ l0:;
         l33:;
             func_0202eb84();
             func_0202f430();
-            *(volatile s32 *) 0x4000540 = 1;
+            reg_G3_SWAP_BUFFERS = 1;
             OS_WaitVBlankIntr();
         }
         goto l0;

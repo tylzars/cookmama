@@ -169,8 +169,8 @@ void func_0206e2e8(void) {
 }
 
 void func_0206e2ac(void) {
-    struct Unk0201f3a8Z *v1;
-    s32 v2;
+    struct Unk02008cf8B *v1;
+    s32 (*v2)();
 
     v1 = func_0202f368();
     v2 = data_021138d4;

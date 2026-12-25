@@ -10,6 +10,7 @@
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
 #define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
 #define reg_G2_BG0OFS (*(vu32 *) 0x04000010)
+#define reg_G2_BG3OFS (*(vu32 *) 0x0400001c)
 #define reg_G2_BG2PA (*(vu16 *) 0x04000020)
 #define reg_G2_BG2PD (*(vu16 *) 0x04000026)
 #define reg_G2_BG3PA (*(vu16 *) 0x04000030)
@@ -87,6 +88,7 @@
 #define reg_G3_SHININESS (*(vu32 *) 0x040004d0)
 #define reg_G3_BEGIN_VTXS (*(vu32 *) 0x04000500)
 #define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
+#define reg_G3_SWAP_BUFFERS (*(vu32 *) 0x04000540)
 #define reg_G3_VIEWPORT (*(vu32 *) 0x04000580)
 #define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
@@ -94,6 +96,7 @@
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
 #define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define reg_G2S_DB_BG3OFS (*(vu32 *) 0x0400101c)
 #define reg_G2S_DB_BG2PA (*(vu16 *) 0x04001020)
 #define reg_G2S_DB_BG2PD (*(vu16 *) 0x04001026)
 #define reg_G2S_DB_BG3PA (*(vu16 *) 0x04001030)
@@ -120,6 +123,7 @@
 #define HW_OAM 0x07000000
 #define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
+#define HW_VBLANK_COUNT_BUF ((vu32 *) 0x027ffc3c)
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_G2_BG0CNT_PRIORITY_MASK 0x0003
 #define REG_G3X_DISP3DCNT_ATE_MASK 0x0004

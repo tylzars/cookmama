@@ -25,58 +25,57 @@ s32 func_02018708(struct Unk0201790cY *a0, s32 a1, s32 a2) {
     u8 b4[2];
     u8 b6[22];
 
-    MI_CpuCopy8(a0, (void *) ((s32) b6), a1 << 1);
+    MI_CpuCopy8(a0, b6, a1 << 1);
     *(u8 *) ((u8 *) b4) = (*(u8 *) ((u8 *) b4) & ~0xf) | a2 & 0xff & 0xf;
     v1 = *(u8 *) ((u8 *) b4) & ~0xf0;
     *(u8 *) ((u8 *) b4 + 1) = a1;
     *(u8 *) ((u8 *) b4) = v1;
-    MI_CpuCopy8((void *) ((s32) data_02080acc), (void *) ((s32) &data_020c8188), 0xe);
+    MI_CpuCopy8(data_02080acc, &data_020c8188, 0xe);
     v2 = func_02016808();
     MI_CpuFill8((void *) ((s32) data_020c8210), 0, 0xb100);
     if (func_02012ed8((s32) data_020c8210, (struct Unk02012ed8 *) ((s32) b4), 0x218, v2, 2) != 0) {
         return -1;
     }
     MB_SetParentCommParam(0x100, 4);
-    MB_CommSetParentStateCallback((void (*)())((s32) func_020187d8));
+    MB_CommSetParentStateCallback((void (*)()) func_020187d8);
     func_0201678c(1);
     return 0;
 }
 
-// non-matching: size, frame: 4 bytes larger (0x118 vs 0x114); 43 words differ (first +0x0)
 s32 func_020185f4(u8 *a0) {
     s32 v1;
     u8 *v2;
-    u8 b0[76];
+    FSFile b0;
 
     func_0201678c(9);
     if (*(s32 *) (a0) == 0) {
         func_0201678c(4);
         return 0;
     }
-    func_02009c90((struct Unk02009c90 *) ((s32) b0));
-    if (FS_OpenFile((FSFile *) ((s32) b0), (char *) (*(s32 *) (a0))) == 0) {
+    func_02009c90((struct Unk02009c90 *) &b0);
+    if (FS_OpenFile(&b0, *(char **) a0) == 0) {
         func_0201678c(4);
         return 0;
     }
-    v1 = func_02011b80((struct Unk020098f8 *) ((s32) b0));
+    v1 = func_02011b80((struct Unk020098f8 *) &b0);
     if (v1 == 0) {
         func_0201678c(4);
         return 0;
     }
     v2 = func_0202e6ac(v1, 0, 0x10);
-    *(s32 *) ((u8 *) &data_020c8184) = (s32) v2;
+    data_020c8184.mUnk_00 = v2;
     if (v2 == 0) {
         return 0;
     }
-    if (func_02011714((struct Unk020098f8 *) ((s32) b0), v2, v1) == 0) {
-        FS_CloseFile((FSFile *) ((s32) b0));
+    if (func_02011714((struct Unk020098f8 *) &b0, v2, v1) == 0) {
+        FS_CloseFile(&b0);
     }
-    if (MB_RegisterFile(a0, (SegmentBuffer *) (*(s32 *) ((u8 *) &data_020c8184))) == 0) {
-        FS_CloseFile((FSFile *) ((s32) b0));
+    if (MB_RegisterFile(a0, (SegmentBuffer *) data_020c8184.mUnk_00) == 0) {
+        FS_CloseFile(&b0);
         func_0201678c(4);
         return 0;
     }
-    FS_CloseFile((FSFile *) ((s32) b0));
+    FS_CloseFile(&b0);
     return 1;
 }
 

@@ -184,10 +184,10 @@ s32 func_0201b9cc(struct Unk0201b9cc *a0, struct Unk020d3328 *a1) {
 
 void func_0201b96c(s32 a0) {
     s32 v1;
-    struct Unk0201b96cY *v2;
+    struct Unk020d3328 *v2;
 
     v1 = a0;
-    v2 = (struct Unk0201b96cY *) func_020197fc();
+    v2 = func_020197fc();
     if (v2->mUnk_3c[v1].mUnk_00 == 0) {
         return;
     }
@@ -199,7 +199,7 @@ void func_0201b96c(s32 a0) {
 
 // non-matching: size: 12 bytes smaller (0x540 vs 0x54c); 118 words differ (first +0xc)
 void func_0201b420(void) {
-    struct Unk0201b420X *v1;
+    struct Unk020d3328 *v1;
     struct Unk0201b204 *v2;
     s32 v3;
     s32 v4;
@@ -229,7 +229,7 @@ void func_0201b420(void) {
     struct Unk0210bc6c *v28;
     struct Unk021139dc *v29;
 
-    v1 = (struct Unk0201b420X *) func_020197fc();
+    v1 = func_020197fc();
     v2 = func_0202f368();
     v3 = v2->mUnk_20;
     if (v3 <= 0x63) {

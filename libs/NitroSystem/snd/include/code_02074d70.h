@@ -3,5 +3,5 @@
 #include "types.h"
 #include "code_020740bc.h"
 
-void func_02074d70(s32 a0, s32 a1, NNSSndArc *a2, s32 a3);
-void func_02074dac(s32 a0, s32 a1, NNSSndArc *a2, s32 a3);
+void func_02074d70(void *a0, u32 a1, void *a2, u32 a3);
+void func_02074dac(void *a0, u32 a1, void *a2, u32 a3);
