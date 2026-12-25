@@ -1,5 +1,5 @@
-func_01ff8000 kind:function(arm,size=0x58) addr:0x01ff8000
-func_01ff8058 kind:function(arm,size=0x15c) addr:0x01ff8058
+OS_IrqHandler kind:function(arm,size=0x58) addr:0x01ff8000
+OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x15c) addr:0x01ff8058
 StartDmaTransferAndChannel0DummyWithoutIrqDisable kind:function(arm,size=0x60) addr:0x01ff81b4
 StartDmaTransferWithoutIrqDisable kind:function(arm,size=0x38) addr:0x01ff8214
 StartDmaTransferAndChannel0Dummy kind:function(arm,size=0x74) addr:0x01ff824c
