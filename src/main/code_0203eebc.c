@@ -11,6 +11,9 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0203e208.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "main/code_0203f31c.h"
 
 void TossPanServe(void) {

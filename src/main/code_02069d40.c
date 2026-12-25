@@ -1,0 +1,491 @@
+#include "main/code_02069d40.h"
+#include "fixed_arctangent.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
+#include "main/code_02000b44.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_02067848.h"
+#include "main/code_020689c4.h"
+#include "main/code_0206ba5c.h"
+#include "main/code_0206cb6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+#include "main/code_020562d8.h"
+#include "main/code_02056f88.h"
+#include "main/code_0206ce88.h"
+#include "main/code_0206d580.h"
+#include "main/code_02027e0c.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
+
+#define POUND_RICE_HAND_WAIT 0
+#define POUND_RICE_HAND_REACH 1
+#define POUND_RICE_HAND_IN_RICE 2
+#define POUND_RICE_HAND_PULL_BACK 3
+
+#define POUND_RICE_MALLET_READY 0
+#define POUND_RICE_MALLET_SWING 1
+#define POUND_RICE_MALLET_SQUASH 2
+#define POUND_RICE_MALLET_LIFT 3
+
+#define POUND_RICE_STRUCK_NOTHING 0
+#define POUND_RICE_STRUCK_RICE 1
+#define POUND_RICE_STRUCK_HAND 2
+
+void (*gPoundRiceNextScene)();
+// The picture files of this step:
+// 0: Sp00
+// 1: Font
+struct PictureFiles gPoundRiceFiles[2];
+
+void PoundRiceInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
+
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gPoundRiceNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 5;
+    }
+    PoundRiceLoadScreen();
+    PoundRiceLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    AddTask(PoundRiceStart, 0x10);
+    task->mUnk_00 = PoundRiceUpdate;
+    task->mUnk_14 = PoundRiceExit;
+    SetDisplaysOn(1);
+}
+
+void PoundRiceUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gPoundRiceNextScene;
+    if (nextScene != NULL) {
+        task->mUnk_1c = nextScene;
+        task->mUnk_00 = FadeOutToNextScene;
+        gPoundRiceNextScene = NULL;
+    }
+}
+
+void PoundRiceExit(void) {
+    DeleteAllTexts();
+    FreeAllPictures();
+    PoundRiceRelease();
+}
+
+s32 PoundRiceLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
+        {3, "data/yama/bg/MG_bg60_b00.NCGR", "data/yama/bg/MG_bg60_b00.NCLR", "data/yama/bg/MG_bg60_b00.NSCR"},
+        0,
+        0,
+        1};
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    LoadCookUBackgrounds();
+    LoadBackground(&background, NULL);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void PoundRiceLoad(void) {
+    struct PictureFileNames names = {{0, 0, "data/yama/sp/MG060_sp00.NCBR", "data/yama/sp/MG060_sp00.NCER",
+                                      "data/yama/sp/MG060_sp00.NANR", "data/yama/sp/MG060_sp00.NCLR"}};
+
+    LoadPictureFiles(&names, &gPoundRiceFiles[0]);
+    CreateCookUPictures(0);
+    LoadYaji();
+    LoadFontFiles(FONT_SCREEN_SUB, &gPoundRiceFiles[1]);
+}
+
+void PoundRiceRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gPoundRiceFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 2);
+}
+
+void PoundRiceStart(void) {
+    struct PoundRiceWork *work = GetCurrentTask();
+    struct CookingState *cooking = GetCooking();
+    s16 clockFrameCounts[5] = {0x0e10, 0x0bb8, 0x0960, 0x0708, 0x05dc};
+
+    PrintStepTitle(&gPoundRiceFiles[1]);
+    ShowMeter(&work->mPoundCount, 0x1e);
+    AddTask(InitClock, 0x15);
+    if (cooking->mCookMode == 4) {
+        SetClockFrameCount(clockFrameCounts[cooking->mStage.mStageIndex]);
+    } else {
+        SetClockFrameCount(0xe10);
+    }
+    PoundRiceCreatePictures();
+    work->mUpdateCallback = PoundRiceWaitStart;
+}
+
+void PoundRiceCreatePictures(void) {
+    struct PoundRiceWork *work;
+    struct Picture *frontPicture;
+
+    work = GetCurrentTask();
+    frontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 7, -1, 0);
+    frontPicture->mX = 0x80;
+    frontPicture->mY = 0x60;
+    frontPicture->mPriority = 0xa;
+    work->mRicePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 1, -1, PICTURE_SCALED);
+    work->mRicePicture->mX = 0x80;
+    work->mRicePicture->mY = 0x60;
+    work->mRicePicture->mPriority = 0x28;
+    work->mMalletPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, -1, 0);
+    work->mMalletPicture->mX = 0x80;
+    work->mMalletPicture->mY = -0x20;
+    work->mMalletPicture->mPriority = 0x1e;
+    work->mHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 5, -1, 0);
+    work->mHandPicture->mX = 0x80;
+    work->mHandPicture->mY = -0x30;
+    work->mHandPicture->mPriority = 0x23;
+}
+
+void PoundRiceWaitStart(void) {
+    struct PoundRiceWork *work;
+
+    work = GetCurrentTask();
+    if (IsIntroPlaying() != 0) {
+        return;
+    }
+    SetClockState(CLOCK_RUNNING);
+    ShowYajiAnim0(0x80, 0x60);
+    work->mUpdateCallback = PoundRicePlay;
+}
+
+void PoundRicePlay(void) {
+    struct PoundRiceWork *work;
+    struct Picture *hand;
+    s32 handFrames;
+    s32 shakePhase;
+    s32 shakeOffset;
+    struct Picture *raisedHand;
+
+    work = GetCurrentTask();
+    PoundRiceUpdateMallet();
+    if (work->mStruckTarget != POUND_RICE_STRUCK_HAND) {
+        PoundRiceUpdateHand();
+    } else {
+        hand = work->mHandPicture;
+        if (hand->mY > -0x30) {
+            work->mHandFrames = work->mHandFrames + 1;
+            if (work->mHandFrames == 0x18) {
+                PlaySoundEffect(0x20);
+            }
+            handFrames = work->mHandFrames;
+            shakePhase = handFrames % 0x1e;
+            shakeOffset = FX_SinIdx((shakePhase << 0x10) / 0x1e) << 4;
+            work->mHandPicture->mX = shakeOffset / 0x1000 + 0x80;
+            raisedHand = work->mHandPicture;
+            raisedHand->mY = raisedHand->mY - 2;
+        } else {
+            hand->mX = 0x80;
+            work->mHandPicture->mY = -0x30;
+            work->mStruckTarget = POUND_RICE_STRUCK_NOTHING;
+            work->mHandState = POUND_RICE_HAND_WAIT;
+            work->mHandFrames = 0;
+            work->mPaceLevel = 0;
+        }
+    }
+    if (work->mHandState != POUND_RICE_HAND_WAIT) {
+        return;
+    }
+    if (work->mMalletState != POUND_RICE_MALLET_READY) {
+        return;
+    }
+    if (GetClockState() != CLOCK_TIME_UP && work->mPoundCount != 0x1e) {
+        return;
+    }
+    SetClockState(CLOCK_STOPPED);
+    work->mUpdateCallback = PoundRiceWaitEnd;
+}
+
+void PoundRiceWaitEnd(void) {
+    struct PoundRiceWork *work;
+    struct CookingState *cooking;
+    s32 poundCount;
+
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mMalletFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = cooking->mStage.mStageIndex;
+            if (work->mPoundCount == 0x1e) {
+                if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
+                    cooking->mStage.mOutcome = 2;
+                }
+                RecordStepResult(0);
+            } else {
+                cooking->mStage.mOutcome = 1;
+                RecordStepResult(2);
+            }
+        } else {
+            poundCount = work->mPoundCount;
+            if (poundCount == 0x1e && work->mHandHitCount == 0) {
+                RecordStepResult(0);
+            } else if (poundCount >= 0x18) {
+                RecordStepResult(1);
+            } else {
+                RecordStepResult(2);
+            }
+        }
+    }
+    work->mMalletFrames = work->mMalletFrames + 1;
+    if (GetStepStatus() == 3) {
+        gPoundRiceNextScene = AdvanceCooking;
+        work->mRemoveRequested = 1;
+    }
+}
+
+void PoundRiceUpdateHand(void) {
+    struct PoundRiceWork *work;
+    s32 handState;
+    s32 durationCut;
+    s32 frames;
+    s32 paceLevel;
+    s32 malletState;
+    s32 scaledFrames;
+    s32 reachFrameCount;
+    s32 reachOffset;
+    s32 scaledReturnFrames;
+    s32 returnFrameCount;
+    s32 returnOffset;
+
+    work = GetCurrentTask();
+    handState = work->mHandState;
+    switch (handState) {
+        case POUND_RICE_HAND_WAIT:
+            if (work->mStruckTarget == POUND_RICE_STRUCK_RICE) {
+                work->mHandFrames = 0;
+                work->mHandState = POUND_RICE_HAND_REACH;
+                durationCut = work->mPaceLevel * 0x50;
+                work->mHandDurationPercent = 0x64 - durationCut / 0xa;
+                return;
+            }
+            if (work->mMalletState != POUND_RICE_MALLET_READY) {
+                return;
+            }
+            frames = work->mHandFrames;
+            if (frames % 0x3c == 0 && (paceLevel = work->mPaceLevel) != 0) {
+                work->mPaceLevel = paceLevel - 1;
+            }
+            work->mHandFrames = work->mHandFrames + 1;
+            if (work->mHandFrames != 0x78) {
+                return;
+            }
+            work->mPaceLevel = 0;
+            work->mHandFrames = 0;
+            work->mHandState = POUND_RICE_HAND_REACH;
+            work->mHandDurationPercent = 0x64;
+            break;
+        case POUND_RICE_HAND_REACH:
+            if (work->mHandFrames < 0xf) {
+                malletState = work->mMalletState;
+                if (malletState == POUND_RICE_MALLET_SWING) {
+                    return;
+                }
+                if (malletState == POUND_RICE_MALLET_SQUASH) {
+                    return;
+                }
+            }
+            work->mHandFrames = work->mHandFrames + 1;
+            scaledFrames = work->mHandDurationPercent * 0x1e;
+            reachFrameCount = scaledFrames / 0x64;
+            reachOffset = FX_SinIdx((work->mHandFrames << 0xe) / reachFrameCount) * 0x90;
+            work->mHandPicture->mY = reachOffset / 0x1000 - 0x30;
+            if (work->mHandFrames != reachFrameCount) {
+                return;
+            }
+            SetPictureAnim(work->mHandPicture, 1);
+            SetPictureAnim(work->mRicePicture, 0);
+            SetPictureAnimSpeed(work->mHandPicture, 0x64000 / work->mHandDurationPercent);
+            SetPictureAnimSpeed(work->mRicePicture, 0x64000 / work->mHandDurationPercent);
+            work->mHandFrames = 0;
+            work->mHandState = POUND_RICE_HAND_IN_RICE;
+            PlaySoundEffect(0x1a);
+            break;
+        case POUND_RICE_HAND_IN_RICE:
+            if (IsPictureAnimFinished(work->mHandPicture) != 0) {
+                work->mStruckTarget = POUND_RICE_STRUCK_NOTHING;
+                work->mHandState = POUND_RICE_HAND_PULL_BACK;
+            }
+            break;
+        case POUND_RICE_HAND_PULL_BACK:
+            work->mHandFrames = work->mHandFrames + 1;
+            scaledReturnFrames = work->mHandDurationPercent * 0x1e;
+            returnFrameCount = scaledReturnFrames / 0x64;
+            returnOffset = FX_SinIdx((work->mHandFrames << 0xe) / returnFrameCount) * 0x90;
+            work->mHandPicture->mY = 0x60 - returnOffset / 0x1000;
+            if (work->mHandFrames == returnFrameCount) {
+                work->mHandFrames = 0;
+                work->mHandState = POUND_RICE_HAND_WAIT;
+            }
+            break;
+    }
+}
+
+void PoundRiceUpdateMallet(void) {
+    struct PoundRiceWork *work;
+    s32 malletState;
+    s32 handState;
+    s32 paceLevel;
+    s32 durationCut;
+    s32 swingOffset;
+    s32 scaledFrames;
+    s32 squashFrameCount;
+    s32 frames;
+    s32 bounceFrameCount;
+    s32 bounceOffset;
+    s32 scale;
+    struct Picture *rice;
+    s32 scaledLiftFrames;
+    s32 liftFrameCount;
+    s32 liftOffset;
+
+    work = GetCurrentTask();
+    malletState = work->mMalletState;
+    switch (malletState) {
+        case POUND_RICE_MALLET_READY:
+            if (GetClockState() == CLOCK_TIME_UP) {
+                return;
+            }
+            if (work->mPoundCount == 0x1e) {
+                return;
+            }
+            if (work->mStruckTarget == POUND_RICE_STRUCK_HAND) {
+                return;
+            }
+            if (IsPicturePressed(work->mRicePicture, 0) == 0) {
+                return;
+            }
+            SetYajiState(YAJI_STATE_HIDE4);
+            handState = work->mHandState;
+            if (handState == POUND_RICE_HAND_PULL_BACK) {
+                paceLevel = work->mPaceLevel;
+                if (paceLevel < 0xa) {
+                    work->mPaceLevel = paceLevel + 1;
+                }
+            } else if (handState == POUND_RICE_HAND_IN_RICE ||
+                       (handState == POUND_RICE_HAND_REACH && work->mHandFrames >= 0xf)) {
+                work->mHandFrames = 0;
+                FreePictureAnim(work->mHandPicture);
+                SetPictureCell(work->mHandPicture, 5);
+                work->mStruckTarget = POUND_RICE_STRUCK_HAND;
+                work->mHandHitCount++;
+            }
+            durationCut = work->mPaceLevel * 0x50;
+            work->mMalletDurationPercent = 0x64 - durationCut / 0xa;
+            work->mMalletState = POUND_RICE_MALLET_SWING;
+            break;
+        case POUND_RICE_MALLET_SWING:
+            work->mMalletFrames++;
+            swingOffset = FX_CosIdx((work->mMalletFrames << 0xe) / 2) * 0x18;
+            work->mMalletPicture->mY = 0x58 - swingOffset / 0x1000;
+            if (work->mMalletFrames != 2) {
+                return;
+            }
+            if (work->mStruckTarget != POUND_RICE_STRUCK_HAND) {
+                PlaySoundEffect(0x7a);
+                PoundRiceCreateImpact(FALSE);
+                work->mPoundCount++;
+            } else {
+                PlaySoundEffect(0x7b);
+                PoundRiceCreateImpact(TRUE);
+            }
+            work->mMalletFrames = 0;
+            work->mMalletState = POUND_RICE_MALLET_SQUASH;
+            break;
+        case POUND_RICE_MALLET_SQUASH:
+            work->mMalletFrames++;
+            scaledFrames = work->mMalletDurationPercent * 0x1e;
+            squashFrameCount = scaledFrames / 0x64;
+            frames = work->mMalletFrames;
+            bounceFrameCount = squashFrameCount / 4;
+            if (frames <= bounceFrameCount) {
+                bounceOffset = FX_SinIdx((u16) ((frames << 0x10) / bounceFrameCount)) << 2;
+                work->mRicePicture->mY = 0x60 - bounceOffset / 0x1000;
+            }
+            scale = FX_SinIdx((work->mMalletFrames << 0xf) / squashFrameCount) + 0x1000;
+            work->mRicePicture->mScaleY = scale > 0x1200 ? 0x1200 : scale;
+            rice = work->mRicePicture;
+            rice->mScaleX = rice->mScaleY;
+            if (work->mMalletFrames != squashFrameCount) {
+                return;
+            }
+            if (work->mStruckTarget != POUND_RICE_STRUCK_HAND) {
+                work->mStruckTarget = POUND_RICE_STRUCK_RICE;
+            }
+            work->mMalletFrames = 0;
+            work->mMalletState = POUND_RICE_MALLET_LIFT;
+            break;
+        case POUND_RICE_MALLET_LIFT:
+            work->mMalletFrames++;
+            scaledLiftFrames = work->mMalletDurationPercent * 0x1e;
+            liftFrameCount = scaledLiftFrames / 0x64;
+            liftOffset = FX_SinIdx((work->mMalletFrames << 0xe) / liftFrameCount) * 0x78;
+            work->mMalletPicture->mY = 0x58 - liftOffset / 0x1000;
+            if (work->mMalletFrames == liftFrameCount) {
+                work->mMalletFrames = 0;
+                work->mMalletState = POUND_RICE_MALLET_READY;
+            }
+            break;
+    }
+}
+
+void PoundRiceCreateImpact(BOOL handHit) {
+    struct Picture *riceImpact;
+    struct Picture *mirroredRiceImpact;
+    struct Picture *handImpact;
+
+    GetCurrentTask();
+    if (handHit == FALSE) {
+        riceImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, 2, PICTURE_FREE_AT_END);
+        riceImpact->mX = 0x80;
+        riceImpact->mY = 0x60;
+        mirroredRiceImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, 2, 0x50);
+        mirroredRiceImpact->mX = 0x80;
+        mirroredRiceImpact->mY = 0x60;
+        return;
+    }
+    handImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, 3, PICTURE_FREE_AT_END);
+    handImpact->mX = 0x80;
+    handImpact->mY = 0x60;
+    handImpact->mPriority = 0x21;
+}

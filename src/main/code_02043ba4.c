@@ -15,8 +15,10 @@
 #include "main/code_02036f34.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0206ce88.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e37c.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206e94c.h"
 
 // [0] sp10
 // [1] sp13

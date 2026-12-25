@@ -1,0 +1,165 @@
+#include "main/code_0206df94.h"
+#include "fixed_arctangent.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "code_02006440.h"
+#include "code_020084c8.h"
+#include "code_0200af20.h"
+#include "code_0200af30.h"
+#include "power_management_commands.h"
+#include "main/code_02000b44.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_0206ce88.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+
+void (*gStageMessageNextScene)();
+struct PictureFiles gStageMessageFiles;
+
+void StageMessageInit(void) {
+    struct Unk02008cf8B *task;
+
+    task = GetCurrentTask();
+    gStageMessageNextScene = NULL;
+    StageMessageInitDisplay();
+    StageMessageLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(0);
+    AddTask(StageMessageStart, 0x10);
+    task->mUnk_00 = StageMessageUpdate;
+    task->mUnk_14 = StageMessageExit;
+    SetDisplaysOn(1);
+}
+
+void StageMessageUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*next)();
+
+    task = GetCurrentTask();
+    next = gStageMessageNextScene;
+    if (next != NULL) {
+        task->mUnk_1c = next;
+        task->mUnk_00 = FadeOutToNextScene;
+        gStageMessageNextScene = NULL;
+    }
+}
+
+void StageMessageExit(void) {
+    FreeAllPictures();
+    StageMessageRelease();
+}
+
+s32 StageMessageInitDisplay(void) {
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1100;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    ((vu16 *) HW_BG_PLTT)[0] = 0xffff;
+    ((vu16 *) HW_DB_BG_PLTT)[0] = 0xffff;
+    return 0x5000400;
+}
+
+void StageMessageLoad(void) {
+    struct PictureFileNames names = {
+        {0, 0, "data/yama/sp/MG_mess00*.NCBR", "data/yama/sp/MG_mess000.NCER", 0, "data/yama/sp/MG_mess000.NCLR"}};
+
+    LoadPictureFiles(&names, &gStageMessageFiles);
+}
+
+void StageMessageRelease(void) {
+    ReleasePictureFiles(&gStageMessageFiles);
+}
+
+void StageMessageStart(void) {
+    void (**handler)();
+
+    handler = GetCurrentTask();
+    StageMessageCreatePictures();
+    *handler = StageMessageWaitFadeIn;
+}
+
+void StageMessageCreatePictures(void) {
+    struct StageMessageWork *work;
+    struct CookingState *scene;
+
+    work = GetCurrentTask();
+    scene = GetCooking();
+    work->mCell0Picture = CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles, 0, -1, PICTURE_SCALED);
+    work->mCell0Picture->mX = 0x80;
+    work->mCell0Picture->mY = 0x60;
+    work->mCell0Picture->mScaleX = 0;
+    work->mCell0Picture->mScaleY = 0;
+    work->mRemainingPicture =
+        CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles,
+                      scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, PICTURE_SCALED);
+    work->mRemainingPicture->mX = 0x80;
+    work->mRemainingPicture->mY = 0x60;
+    work->mRemainingPicture->mScaleX = 0;
+    work->mRemainingPicture->mScaleY = 0;
+    work->mCell1Picture = CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles, 1, -1, PICTURE_SCALED);
+    work->mCell1Picture->mX = 0x80;
+    work->mCell1Picture->mY = 0x60;
+    work->mCell1Picture->mScaleX = 0;
+    work->mCell1Picture->mScaleY = 0;
+}
+
+void StageMessageWaitFadeIn(void) {
+    void (**handler)();
+
+    handler = GetCurrentTask();
+    if (IsFadingIn() == 0) {
+        *handler = StageMessagePopIn;
+    }
+}
+
+void StageMessagePopIn(void) {
+    struct StageMessageWork *work;
+    u16 scale;
+    s32 frame;
+    s32 shrink;
+    s32 grow;
+    struct Picture *cell1;
+    struct Picture *remaining;
+    struct Picture *cell0;
+
+    work = GetCurrentTask();
+    scale = 0x1000;
+    work->mStateFrames = work->mStateFrames + 1;
+    frame = work->mStateFrames;
+    if (frame <= 9) {
+        grow = frame * 0x1800;
+        scale = grow / 9;
+    } else if (frame <= 0xc) {
+        shrink = frame - 9 << 0xb;
+        scale = 0x1800 - shrink / 3;
+    }
+    work->mCell1Picture->mScaleY = scale;
+    cell1 = work->mCell1Picture;
+    cell1->mScaleX = cell1->mScaleY;
+    work->mRemainingPicture->mScaleY = work->mCell1Picture->mScaleX;
+    remaining = work->mRemainingPicture;
+    remaining->mScaleX = remaining->mScaleY;
+    work->mCell0Picture->mScaleY = work->mRemainingPicture->mScaleX;
+    cell0 = work->mCell0Picture;
+    cell0->mScaleX = cell0->mScaleY;
+    if (work->mStateFrames != 0x3c) {
+        return;
+    }
+    gStageMessageNextScene = GetCooking()->mStepInfo->mSceneFunc;
+    work->mRemoveRequested = TRUE;
+}

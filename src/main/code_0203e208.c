@@ -23,8 +23,15 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0203d760.h"
 #include "main/code_0206ce88.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "registers.h"
 
 struct CoatVariant gCoatVariants[9] = {{2, 10, 0}, {2, 10, 0}, {1, 11, 0}, {1, 12, 0}, {2, 10, 0},

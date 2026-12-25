@@ -17,3 +17,8 @@ void BeginSleep(void *arg) {
     SND_FlushCommand(1);
     SND_WaitForCommandProc(tag);
 }
+
+// Sleep callback: starts the capture again.
+void EndSleep(void) {
+    NNSi_SndCaptureEndSleep();
+}

@@ -21,8 +21,14 @@
 #define COOK_AMOUNT_SECOND_ANIM 2
 #define COOK_AMOUNT_SWITCHED_ON 4
 #define COOK_AMOUNT_TOLD 8
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 s32 gCookAmountPieceCounts[2] = {0xa, 5};
 struct StageProgress *gCookAmountStage;

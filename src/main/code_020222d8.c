@@ -12,12 +12,18 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
 #include "main/code_02053788.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_0201f48c.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 s16 gRecipeTable[81];
 s32 gFirstMixRecipe;

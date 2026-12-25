@@ -18,11 +18,17 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 #include "main/code_020537e8.h"
 #include "main/code_02053788.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
 
 void StepSelectInit(void) {
     struct Unk02008cf8B *task;

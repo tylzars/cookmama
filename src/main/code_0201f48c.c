@@ -15,7 +15,7 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
 #include "main/code_020537e8.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 #include "main/code_02053788.h"

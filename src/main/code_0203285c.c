@@ -9,6 +9,9 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02031cc4.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "main/code_020335b0.h"
 
 void StewCheckStir(void) {

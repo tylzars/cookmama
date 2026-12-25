@@ -6,6 +6,9 @@
 #include "main/code_02033f08.h"
 #include "main/code_020352f4.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 struct PictureFiles gPanFryKsp00Files;
 struct PictureFiles gPanFrySp10Files;

@@ -9,7 +9,7 @@
 #include "main/code_0202c648.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206e37c.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_0201f504.h"
 #include "code_020015b0.h"
@@ -19,6 +19,9 @@
 #include "main/code_02053788.h"
 #include "main/code_0201803c.h"
 #include "main/code_02018d50.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 s32 gPourPotRunning;
 s32 gPourPotRemaining;

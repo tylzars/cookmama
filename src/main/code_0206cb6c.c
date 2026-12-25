@@ -1,0 +1,143 @@
+#include "main/code_0206cb6c.h"
+#include "fixed_arctangent.h"
+#include "main/code_0206ba5c.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
+#include "main/code_02000b44.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_0206aa8c.h"
+#include "main/code_0206ce88.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+
+struct MeterWork *gMeterWork;
+struct PictureFiles gMeterFiles;
+
+// A meter whose bar fills as the value nears the goal; it eases one pixel a frame.
+void ShowMeter(void *value, s32 goal) {
+    ShowMeterEx(value, goal, FALSE);
+}
+
+void ShowMeterEx(s32 *value, s32 goal, BOOL immediate) {
+    struct MeterWork *work;
+
+    LoadMeter();
+    work = (struct MeterWork *) AddTask(MeterStart, 0x10);
+    gMeterWork = work;
+    work->mValuePtr = value;
+    gMeterWork->mGoal = goal;
+    gMeterWork->mImmediate = immediate;
+    gMeterWork->mExitCallback = MeterExit;
+}
+
+void MeterExit(void) {
+    gMeterWork = NULL;
+    FreeAllPictures();
+    ReleaseMeter();
+}
+
+void LoadMeter(void) {
+    struct PictureFileNames names = {{2, "data/com/obj/MG012_up00.NCGR", 0, "data/com/obj/MG012_up00.NCER"}};
+
+    LoadPictureFiles(&names, &gMeterFiles);
+    LoadPaletteRange(1, 2, 0, 3, "data/com/obj/MG012_up00.NCLR");
+}
+
+void ReleaseMeter(void) {
+    ReleasePictureFiles(&gMeterFiles);
+}
+
+void MeterStart(void) {
+    CreateMeterPictures();
+    gMeterWork->mUpdateCallback = AdvanceMeter;
+}
+
+struct Picture *CreateMeterPictures(void) {
+    struct Picture *backPicture;
+    struct Picture *frontPicture;
+    s32 i;
+    s32 noAnim;
+    struct Picture *barPicture;
+
+    backPicture = CreatePicture(PICTURE_KIND_SUB, &gMeterFiles, 0, -1, 0);
+    backPicture->mX = 0x80;
+    backPicture->mY = 0x60;
+    backPicture->mPriority = 2;
+    frontPicture = CreatePicture(PICTURE_KIND_SUB, &gMeterFiles, 1, -1, 0);
+    i = 0;
+    frontPicture->mX = 0x80;
+    frontPicture->mY = 0x60;
+    frontPicture->mPriority = i;
+    noAnim = -1;
+    do {
+        gMeterWork->mBarPictures[i] = CreatePicture(PICTURE_KIND_SUB, &gMeterFiles, 7, noAnim, 0);
+        gMeterWork->mBarPictures[i]->mX = 8;
+        gMeterWork->mBarPictures[i]->mY = 0x60;
+        barPicture = gMeterWork->mBarPictures[i];
+        i++;
+        barPicture->mPriority = 1;
+    } while (i < 3);
+    return barPicture;
+}
+
+void AdvanceMeter(void) {
+    struct MeterWork *work;
+    s32 width;
+    s32 shown;
+    s32 upperWidth;
+    s32 i;
+    struct MeterWork *current;
+    s32 barWidth;
+    struct Picture *bar;
+
+    work = gMeterWork;
+    width = *work->mValuePtr * 0xf0 / work->mGoal;
+    if (width == 0) {
+        return;
+    }
+    if (work->mImmediate != FALSE) {
+        work->mShownWidth = width;
+    } else {
+        shown = work->mShownWidth;
+        upperWidth = width + 1;
+        if (shown < upperWidth) {
+            work->mShownWidth = shown + 1;
+        } else if (shown > upperWidth) {
+            work->mShownWidth = shown - 1;
+        } else {
+            work->mShownWidth = width;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        current = gMeterWork;
+        barWidth = current->mShownWidth - i * 0x60;
+        if (barWidth <= 0) {
+            return;
+        }
+        bar = current->mBarPictures[i];
+        bar->mX = barWidth + 8;
+    }
+}
+
+BOOL IsMeterCaughtUp(void) {
+    struct MeterWork *work;
+
+    work = gMeterWork;
+    return work->mShownWidth == *work->mValuePtr * 0xf0 / work->mGoal;
+}

@@ -28,6 +28,9 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053788.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "main/code_0207a3a8.h"
 
 u8 gRendererSub[152];

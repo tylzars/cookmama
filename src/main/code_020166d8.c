@@ -24,6 +24,9 @@
 #include "code_0200ee24.h"
 #include "main/code_0206e6a4.h"
 #include "code_0200e5d4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 u16 gLowestBusyChannelMask;
 struct AidDataBuffer gAidDataBuffers[5] __attribute__((aligned(32)));

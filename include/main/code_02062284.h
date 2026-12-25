@@ -3,15 +3,15 @@
 #include "types.h"
 #include "cell_data_unpack.h"
 #include "main/code_0201a04c.h"
+#include "main/code_02018efc.h"
 
-struct PeelPotatoPuffWork;
-struct PeelPotatoWork;
-struct Picture;
-struct PictureFiles;
 #define PEEL_POTATO_STATE_PLACE 0
 #define PEEL_POTATO_STATE_PEEL 1
 #define PEEL_POTATO_STATE_PEELED 2
 #define PEEL_POTATO_STATE_BURNED 3
+
+struct Picture;
+struct PictureFiles;
 
 struct PeelPotatoPuffWork {
     /* 00 */ s32 pad_00[4];
@@ -22,7 +22,10 @@ struct PeelPotatoPuffWork {
 };
 
 struct PeelPotatoWork {
-    /* 00 */ s32 pad_00[7];
+    /* 00 */ void (*mUpdateCallback)();
+    /* 04 */ s32 pad_04[3];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPictures[11];
     /* 48 */ s32 mGrabbedHandle;
     /* 4c */ s32 mPeeledBits;
@@ -37,8 +40,9 @@ struct PeelPotatoWork {
 };
 
 extern s32 gPeelPotatoStageFrameCount;
-extern struct PictureFiles gPeelPotatoSp00Files;
-extern struct PictureFiles gPeelPotatoSp01Files;
+extern struct PictureFiles gPeelPotatoFiles[5];
+extern void (*gPeelPotatoStateFuncs[])(void);
+extern void (*gPeelPotatoNextScene)();
 
 void AdvancePeelPotatoPuff(void);
 void PeelPotatoAddPuffs(s32 signedIndex);
@@ -47,3 +51,14 @@ void AdvancePeelPotatoBurned(void);
 void AdvancePeelPotatoPeeled(void);
 void AdvancePeelPotatoPeel(void);
 void AdvancePeelPotatoPlace(void);
+void PeelPotatoWaitEnd(void);
+void PeelPotatoPlay(void);
+void PeelPotatoWaitStart(void);
+void PeelPotatoCreatePictures(void);
+void PeelPotatoStart(void);
+void PeelPotatoRelease(void);
+void PeelPotatoLoad(void);
+s32 PeelPotatoLoadScreen(void);
+void PeelPotatoExit(void);
+void PeelPotatoUpdate(void);
+void PeelPotatoInit(void);

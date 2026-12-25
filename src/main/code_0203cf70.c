@@ -11,6 +11,9 @@
 #include "main/code_0203c170.h"
 #include "main/code_0203cd94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 void PlaceOnStickPlay(void) {
     struct PlaceOnStickWork *work;

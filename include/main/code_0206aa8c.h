@@ -3,10 +3,6 @@
 #include "types.h"
 #include "main/code_02018efc.h"
 
-struct SushiRiceCirclerWork;
-struct SushiRiceButtonWork;
-struct SushiRiceGuideWork;
-struct SushiRicePieceWork;
 struct SushiRiceWork;
 struct Unk0206c5e8W;
 struct PictureFiles;
@@ -68,9 +64,7 @@ struct SushiRiceWork {
 
 extern void (*gSushiRicePlayFuncs[])();
 extern void (*gSushiRiceNextScene)();
-extern struct PictureFiles gSushiRiceSp00Files;
-extern struct PictureFiles gSushiRiceSp01Files[];
-extern struct PictureFiles gSushiRiceSp10Files[];
+extern struct PictureFiles gSushiRiceFiles[4];
 
 void AdvanceSushiRiceCircler(void);
 void SushiRiceCirclerInit(void);
@@ -91,3 +85,10 @@ void SushiRiceWaitEnd(void);
 void SushiRicePlay(void);
 void SushiRiceWaitStart(void);
 void SushiRiceCreatePictures(void);
+void SushiRiceStart(void);
+void SushiRiceRelease(void);
+void SushiRiceLoad(void);
+s32 SushiRiceLoadScreen(void);
+void SushiRiceExit(void);
+void SushiRiceUpdate(void);
+void SushiRiceInit(void);

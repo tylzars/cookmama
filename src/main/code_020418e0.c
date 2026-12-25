@@ -13,8 +13,14 @@
 #define COAT_FOODS_DRAGGING 2
 #include "main/code_02040d64.h"
 #include "main/code_020422b4.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 void CoatFoodsMovePiece(void) {
     struct CoatFoodsWork *work;

@@ -9,6 +9,9 @@
 #include "main/code_02036f34.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 struct PanFryRollEggPictures gPanFryRollEggPictures;
 

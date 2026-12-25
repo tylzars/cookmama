@@ -17,6 +17,9 @@
 #include "main/code_02037b8c.h"
 #include "main/code_02038748.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "registers.h"
 
 #define SLICE_UP_TOP_OR_LEFT_REACHED 4

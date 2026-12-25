@@ -19,6 +19,9 @@
 #include "main/code_02037b8c.h"
 #include "main/code_020422b4.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "registers.h"
 
 u8 gRollDoughBgPaletteName[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";

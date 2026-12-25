@@ -1,0 +1,257 @@
+#include "main/code_02059b8c.h"
+#include "main/code_0205a2c4.h"
+#include "code_02003d08.h"
+#include "code_020084c8.h"
+#include "main/code_02000b44.h"
+#include "main/code_020166d8.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_02059084.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+#include "fixed_arctangent.h"
+#include "code_020015b0.h"
+#include "main/code_02057ae0.h"
+#include "main/code_0206ce88.h"
+#include "main/code_0206d580.h"
+#include "main/code_02027e0c.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
+
+// The picture files of this step:
+// 0: Sp00
+// 1: Font
+struct PictureFiles gRiceTimerFiles[2];
+
+void RiceTimerInit(void) {
+    struct Unk0202f834Z *task;
+
+    task = GetCurrentTask();
+    gRiceTimerNextScene = NULL;
+    RiceTimerLoadScreen();
+    RiceTimerLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    AddTask(RiceTimerStart, 0x10);
+    task->mUpdateCallback = RiceTimerUpdate;
+    task->mExitCallback = RiceTimerExit;
+    SetDisplaysOn(1);
+}
+
+void RiceTimerUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gRiceTimerNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gRiceTimerNextScene = NULL;
+    }
+}
+
+void RiceTimerExit(void) {
+    DeleteAllTexts();
+    FreeAllPictures();
+    RiceTimerRelease();
+}
+
+s32 RiceTimerLoadScreen(void) {
+    s32 variant;
+    s8 digit;
+    s32 power;
+    struct BackgroundFileNames background = {
+        {3, "data/yama/bg/MG_bg17_c00.NCGR", "data/yama/bg/MG_bg17_c00.NCLR", "data/yama/bg/MG_bg17_c00.NSCR"},
+        0,
+        0,
+        1};
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    variant = GetCooking()->mUnk_14 >= 4;
+    digit = variant + 0x30;
+    background.mSource.mCharsName[0x17] = digit;
+    background.mSource.mPaletteName[0x17] = digit;
+    background.mSource.mScreenMapName[0x17] = digit;
+    LoadBackground(&background, NULL);
+    LoadCookUBackgrounds();
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void RiceTimerLoad(void) {
+    struct PictureFileNames names = {
+        {0, 0, "data/yama/sp/MG017_sp00*.NCBR", "data/yama/sp/MG017_sp00.NCER", NULL, "data/yama/sp/MG017_sp00.NCLR"}};
+
+    LoadPictureFiles(&names, &gRiceTimerFiles[0]);
+    CreateCookUPictures(0);
+    LoadFontFiles(FONT_SCREEN_SUB, &gRiceTimerFiles[1]);
+    InitBubble(&gRiceTimerFiles[1]);
+}
+
+s32 gRiceTimerGoalMinutes[7] = {0x1e, 0x23, 0x28, 0x2d, 0xf, 0xc, 0xa};
+char gRiceTimerText[32] = {0};
+
+void RiceTimerRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gRiceTimerFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 2);
+}
+
+void RiceTimerStart(void) {
+    struct RiceTimerWork *work;
+    s32 variant;
+
+    work = GetCurrentTask();
+    PrintStepTitle(&gRiceTimerFiles[1]);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x12c);
+    variant = GetCooking()->mUnk_14;
+    if (variant > 6) {
+        variant = 0;
+    }
+    work->mGoalMinutes = gRiceTimerGoalMinutes[variant];
+    RiceTimerCreatePictures();
+    work->mUpdateCallback = RiceTimerWaitStart;
+}
+
+void RiceTimerCreatePictures(void) {
+    struct RiceTimerWork *work;
+    s32 i;
+
+    work = GetCurrentTask();
+    for (i = 0; i <= 1; i++) {
+        work->mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerFiles[0], 0, -1, 0);
+        work->mPictures[i]->mX = i == 0 ? 0x36 : 0x66;
+        work->mPictures[i]->mY = 0x50;
+        work->mPictures[i]->mPriority = 0x32;
+    }
+    for (i = 0; i < 0xa; i++) {
+        work->mPictures[i + 2] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerFiles[0], (i + 1) % 0xa * 2 + 0xb, -1, 0);
+        work->mPictures[i + 2]->mX = i % 3 * 0x20 + 0xa0;
+        work->mPictures[i + 2]->mY = i / 3 * 0x20 + 0x30;
+        work->mPictures[i + 2]->mPriority = 0x32;
+    }
+    work->mConfirmPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerFiles[0], 0x1f, -1, 0);
+    work->mConfirmPicture->mX = 0xd0;
+    work->mConfirmPicture->mY = 0x90;
+    work->mConfirmPicture->mPriority = 0x32;
+}
+
+void RiceTimerWaitStart(void) {
+    struct RiceTimerWork *work = GetCurrentTask();
+    s32 language;
+    char *formats[5] = {"It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes",
+                        "It takes$ %s minutes"};
+
+    if (IsIntroPlaying() != 0) {
+        return;
+    }
+    SetClockState(CLOCK_RUNNING);
+    language = GetLanguage();
+    OS_SPrintf(gRiceTimerText, formats[language], FormatPaddedNumber(work->mGoalMinutes, NUMBER_PAD_NONE));
+    ShowBubble(gRiceTimerText);
+    work->mUpdateCallback = RiceTimerPlay;
+}
+
+void RiceTimerPlay(void) {
+    struct RiceTimerWork *work;
+    s32 i;
+    s32 slot;
+
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        for (i = 0; i < 0xa; i++) {
+            slot = i + 2;
+            if (IsPicturePressed(work->mPictures[slot], 0) != 0) {
+                PlaySoundEffect(0x60);
+                SetPictureCell(work->mPictures[slot], work->mPictures[slot]->mImageIndex + 1);
+                work->mMinutes = work->mMinutes % 0xa * 0xa;
+                work->mMinutes += (i + 1) % 0xa;
+                SetPictureCell(work->mPictures[0], work->mMinutes / 0xa);
+                SetPictureCell(work->mPictures[1], work->mMinutes % 0xa);
+                work->mStateFrames++;
+                work->mPressedIndex = slot;
+            }
+        }
+        if (work->mStateFrames == 0 && IsPicturePressed(work->mConfirmPicture, 0) != 0) {
+            PlaySoundEffect(0x60);
+            SetPictureCell(work->mConfirmPicture, work->mConfirmPicture->mImageIndex + 1);
+            work->mIsConfirmed = TRUE;
+        }
+    } else {
+        work->mStateFrames++;
+        if (work->mStateFrames == 8) {
+            work->mStateFrames = 0;
+            SetPictureCell(work->mPictures[work->mPressedIndex], work->mPictures[work->mPressedIndex]->mImageIndex - 1);
+        }
+    }
+    if (GetClockState() != CLOCK_TIME_UP && work->mIsConfirmed != TRUE) {
+        return;
+    }
+    work->mStateFrames = 0;
+    SetClockState(CLOCK_STOPPED);
+    work->mUpdateCallback = RiceTimerWaitEnd;
+}
+
+void (*gRiceTimerNextScene)();
+
+// How far a leaf must be pulled to come off.
+#define TEAR_LEAF_PULL_DISTANCE 0x20
+// A pull this far rips the leaf.
+#define TEAR_LEAF_RIP_DISTANCE 0x28
+void RiceTimerWaitEnd(void) {
+    struct RiceTimerWork *work;
+    s32 goal;
+    s32 minutes;
+
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        goal = work->mGoalMinutes;
+        minutes = work->mMinutes;
+        if (minutes == goal && work->mIsConfirmed == TRUE) {
+            RecordStepResult(0);
+        } else if (minutes == goal) {
+            RecordStepResult(1);
+        } else {
+            RecordStepResult(2);
+        }
+    }
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames == 8) {
+        SetPictureCell(work->mConfirmPicture, 0x1f);
+    }
+    if (GetStepStatus() == 3) {
+        gRiceTimerNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
+    }
+}

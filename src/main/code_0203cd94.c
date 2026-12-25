@@ -5,6 +5,8 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0203c170.h"
 #include "main/code_0206ce88.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
 
 void PlaceOnStickJudge(void) {
     struct PlaceOnStickWork *work;

@@ -14,6 +14,9 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202dfd8.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;

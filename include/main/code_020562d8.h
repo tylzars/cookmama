@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
+#include "main/code_02018efc.h"
 
 struct Picture;
 struct MakeShapeWork;
@@ -35,7 +36,7 @@ struct MakeShapeWork {
     /* 1c */ struct Picture *mLeftHandPicture;
     /* 20 */ struct Picture *mRightHandPicture;
     /* 24 */ struct Picture *mFoodPicture;
-    /* 28 */ s32 pad_28[1];
+    /* 28 */ struct Picture *mBackPicture;
     /* 2c */ s32 mTossCount;
     /* 30 */ s32 mState;
     /* 34 */ s32 mStateFrames;
@@ -44,10 +45,18 @@ struct MakeShapeWork {
 };
 
 extern void (*gMakeShapeNextScene)();
-extern struct PictureFiles gMakeShapeSp10Files;
+extern struct PictureFiles gMakeShapeFiles[4];
 
 void MakeShapeWaitStart(void);
 void MakeShapePlay(void);
 void MakeShapeWaitEnd(void);
 void MakeShapePieceInit(void);
 void AdvanceMakeShapePiece(void);
+void MakeShapeCreatePictures(void);
+void MakeShapeStart(void);
+void MakeShapeRelease(void);
+void MakeShapeLoad(void);
+s32 MakeShapeLoadScreen(void);
+void MakeShapeExit(void);
+void MakeShapeUpdate(void);
+void MakeShapeInit(void);

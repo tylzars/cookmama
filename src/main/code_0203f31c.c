@@ -11,8 +11,14 @@
 #include "main/code_02036f34.h"
 #include "main/code_0203e208.h"
 #include "main/code_0203eebc.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 struct TossPanPictures gTossPanPictures;
 

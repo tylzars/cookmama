@@ -1,16 +1,193 @@
 #include "main/code_020562d8.h"
-#include "code_020775bc.h"
+#include "main/code_02056f88.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
 #include "fixed_arctangent.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02000b44.h"
+#include "main/code_020166d8.h"
+#include "main/code_0201a04c.h"
+#include "main/code_02020080.h"
+#include "main/code_02020d60.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0206ce88.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+#include "code_020775bc.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+
+#define DRAW_SAUCE_MAX_DOTS 0xb4
+
+#pragma opt_strength_reduction off
+
+// The picture files of this step:
+// 0: Sp00
+// 1: Sp10
+// 2: Ksp01
+// 3: Font
+struct PictureFiles gMakeShapeFiles[4];
+
+void MakeShapeInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
+
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gMakeShapeNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 0xf;
+    }
+    MakeShapeLoadScreen();
+    MakeShapeLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    AddTask(MakeShapeStart, 0x10);
+    task->mUpdateCallback = MakeShapeUpdate;
+    task->mExitCallback = MakeShapeExit;
+    SetDisplaysOn(1);
+}
+
+void MakeShapeUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gMakeShapeNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gMakeShapeNextScene = NULL;
+    }
+}
+
+void MakeShapeExit(void) {
+    DeleteAllTexts();
+    FreeAllPictures();
+    MakeShapeRelease();
+}
+
+s32 MakeShapeLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
+        {3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
+        0,
+        0,
+        1};
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    LoadCookUBackgrounds();
+    LoadBackground(&background, NULL);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void MakeShapeLoad(void) {
+    struct PictureFileNames fileNames[3] = {
+        {{0, 0, "data/yama/sp/MG010_sp00.NCBR", "data/yama/sp/MG010_sp00.NCER", "data/yama/sp/MG010_sp00.NANR",
+          "data/yama/sp/MG010_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG010_sp10.NCBR", "data/yama/sp/MG010_sp10.NCER", 0, "data/yama/sp/MG010_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
+    };
+    s32 variant;
+    s8 digit;
+
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 2) {
+        variant = 0;
+    }
+    digit = variant + 0x30;
+    (fileNames[1].mSource.mNcbrName)[0x16] = digit;
+    ((s8 *) fileNames[1].mSource.mCellsName)[0x16] = digit;
+    ((s8 *) fileNames[1].mSource.mPaletteName)[0x16] = digit;
+    LoadPictureFiles(&fileNames[0], &gMakeShapeFiles[0]);
+    LoadPictureFiles(&fileNames[1], &gMakeShapeFiles[1]);
+    LoadPictureFiles(&fileNames[2], &gMakeShapeFiles[2]);
+    CreateCookUPictures(0);
+    LoadYaji();
+    LoadFontFiles(FONT_SCREEN_SUB, &gMakeShapeFiles[3]);
+}
+
+void MakeShapeRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gMakeShapeFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
+}
+
+void MakeShapeStart(void) {
+    struct MakeShapeWork *work;
+    s32 i;
+    struct MakeShapePieceWork *piece;
+
+    work = GetCurrentTask();
+    PrintStepTitle(&gMakeShapeFiles[3]);
+    AddTask(InitClock, 0x15);
+    if (GetCooking()->mCookMode == 4) {
+        SetClockFrameCount(0xe10);
+    } else {
+        SetClockFrameCount(0x5dc);
+    }
+    ShowPieceCounter(0xa, 5);
+    MakeShapeCreatePictures();
+    for (i = 1; i < 5; i++) {
+        piece = (struct MakeShapePieceWork *) AddTask(MakeShapePieceInit, 0x11);
+        piece->mWork = work;
+        piece->mIndex = i;
+    }
+    work->mUpdateCallback = MakeShapeWaitStart;
+}
+
+void MakeShapeCreatePictures(void) {
+    struct MakeShapeWork *work;
+
+    work = GetCurrentTask();
+    work->mLeftHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeFiles[0], 2, -1, 0);
+    work->mLeftHandPicture->mX = 0x38;
+    work->mLeftHandPicture->mY = 0x78;
+    work->mLeftHandPicture->mPriority = 0xf;
+    work->mRightHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeFiles[0], 3, -1, 0);
+    work->mRightHandPicture->mX = 0xc8;
+    work->mRightHandPicture->mY = 0x78;
+    work->mRightHandPicture->mPriority = 0xf;
+    work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeFiles[1], 0, -1, 0);
+    work->mFoodPicture->mX = 0xe0;
+    work->mFoodPicture->mY = 0x60;
+    work->mFoodPicture->mPriority = 0x14;
+    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeFiles[2], 0, -1, 0);
+    work->mBackPicture->mX = 0x80;
+    work->mBackPicture->mY = 0x60;
+    work->mBackPicture->mPriority = 0x32;
+}
 
 void (*gMakeShapeNextScene)();
 
@@ -205,8 +382,8 @@ void MakeShapePieceInit(void) {
     s32 radius;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp10Files, 0xd, -1, 0);
-    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp10Files, 0xe, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeFiles[1], 0xd, -1, 0);
+    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeFiles[1], 0xe, -1, 0);
     angle = (u16) ((work->mIndex << 0x10) / 5);
     radius = MakeShapeRandom(8) + 0x10;
     work->mPicture->mX = radius * FX_SinIdx(angle) / 0x1000 + 0x80;

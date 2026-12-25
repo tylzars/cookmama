@@ -10,7 +10,6 @@
 #include "main/code_02036f34.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0206ce88.h"
-#include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
@@ -19,6 +18,14 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 
 // [0] ksp00
 // [1] sp10

@@ -1,0 +1,802 @@
+#include "main/code_0205b9fc.h"
+#include "fixed_arctangent.h"
+#include "main/code_0205cf14.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
+#include "main/code_02000b44.h"
+#include "main/code_0201803c.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_02037b8c.h"
+#include "main/code_0205a2c4.h"
+#include "main/code_0205e40c.h"
+#include "main/code_0206ce88.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+#include "code_02003d08.h"
+#include "main/code_02059084.h"
+#include "main/code_02059b8c.h"
+#include "main/code_0206ba5c.h"
+#include "main/code_0206cb6c.h"
+#include "main/code_02020080.h"
+#include "main/code_02020d60.h"
+#include "main/code_02027e0c.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
+
+// The picture files of this step:
+// 0: Sp10
+// 1: Sp00
+// 2: Font
+struct PictureFiles gCutSquidFiles[3];
+
+void CutSquidInit(void) {
+    struct Unk0202f834Z *task;
+
+    task = GetCurrentTask();
+    gCutSquidNextScene = NULL;
+    CutSquidLoadScreen();
+    CutSquidLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    AddTask(CutSquidStart, 0x10);
+    task->mUpdateCallback = CutSquidUpdate;
+    task->mExitCallback = CutSquidExit;
+    SetDisplaysOn(1);
+}
+
+void CutSquidUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gCutSquidNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gCutSquidNextScene = NULL;
+    }
+}
+
+void CutSquidExit(void) {
+    DeleteAllTexts();
+    FreeAllPictures();
+    CutSquidRelease();
+}
+void (*gCutSquidStrokes[10])() = {AdvanceCutSquidPullRight,      AdvanceCutSquidStrokeRising,
+                                  AdvanceCutSquidStrokeFalling,  AdvanceCutSquidStrokeAcross,
+                                  AdvanceCutSquidStrokeVertical, AdvanceCutSquidStrokeVertical,
+                                  AdvanceCutSquidStrokeVertical, AdvanceCutSquidStrokeVertical,
+                                  AdvanceCutSquidStrokeVertical, AdvanceCutSquidStrokeVertical};
+
+s32 CutSquidLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg01_a00b.NCGR", NULL, "data/com/bg/MG_bg01_a00b.NSCR"}, 0, 2, 4},
+    };
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    LoadCookUBackgrounds();
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 2, "data/com/bg/MG_bg01_a00b.NCLR");
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void CutSquidLoad(void) {
+    struct PictureFileNames names[2] = {
+        {{0, 0, "data/yama/sp/MG024_sp10.NCBR", "data/yama/sp/MG024_sp10.NCER", "data/yama/sp/MG024_sp10.NANR",
+          "data/yama/sp/MG024_sp10.NCLR"}},
+        {{0, 0, "data/yama/sp/MG024_sp00.NCBR", "data/yama/sp/MG024_sp00.NCER", "data/yama/sp/MG024_sp00.NANR",
+          "data/yama/sp/MG024_sp00.NCLR"}},
+    };
+
+    LoadPictureFiles(&names[0], &gCutSquidFiles[0]);
+    LoadPictureFiles(&names[1], &gCutSquidFiles[1]);
+    CreateCookUPictures(0);
+    LoadFontFiles(FONT_SCREEN_SUB, &gCutSquidFiles[2]);
+}
+
+void CutSquidRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gCutSquidFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
+}
+
+void CutSquidStart(void) {
+    void (**update)();
+
+    update = GetCurrentTask();
+    PrintStepTitle(&gCutSquidFiles[2]);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x258);
+    CutSquidCreatePictures();
+    *update = CutSquidWaitStart;
+}
+
+void (*gCutSquidNextScene)();
+
+void CutSquidCreatePictures(void) {
+    struct CutSquidWork *work = GetCurrentTask();
+    s16 i;
+    s32 images[11] = {10, 4, 6, 7, 16, 17, 18, 19, 20, 21, 22};
+
+    for (i = 0; i < 0xb; i++) {
+        work->mPictures[i] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gCutSquidFiles[0], images[i], -1, PICTURE_CELL_BOUNDS);
+        work->mPictures[i]->mX = 0x68;
+        work->mPictures[i]->mY = 0x60;
+        work->mPictures[i]->mPriority = i == 1 ? 0x1e : 0x14;
+        if (i >= 4) {
+            work->mPictures[i]->mAlpha = 0;
+        }
+    }
+}
+
+void CutSquidWaitStart(void) {
+    struct CutSquidWork *work;
+
+    work = GetCurrentTask();
+    if (IsIntroPlaying() != 0) {
+        return;
+    }
+    SetClockState(CLOCK_RUNNING);
+    work->mGuideTask = (struct GuideWork *) AddTask(CutSquidGuideInit, 0x15);
+    work->mUpdateCallback = CutSquidPlay;
+}
+
+void CutSquidPlay(void) {
+    struct CutSquidWork *work;
+
+    work = GetCurrentTask();
+    gCutSquidStrokes[work->mStrokeIndex]();
+    if ((work->mDragState == CUT_SQUID_DRAG_DONE || GetClockState() != CLOCK_TIME_UP) && work->mStrokeIndex != 0xa) {
+        return;
+    }
+    SetClockState(CLOCK_STOPPED);
+    work->mUpdateCallback = CutSquidWaitEnd;
+}
+
+void CutSquidWaitEnd(void) {
+    struct CutSquidWork *work;
+    s32 count;
+
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        count = work->mStrokeIndex;
+        if (count == 0xa) {
+            RecordStepResult(0);
+        } else if (count >= 8) {
+            RecordStepResult(1);
+        } else {
+            RecordStepResult(2);
+        }
+    }
+    work->mStateFrames = work->mStateFrames + 1;
+    if (GetStepStatus() == 3) {
+        gCutSquidNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
+    }
+}
+
+void AdvanceCutSquidPullRight(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Picture *picture;
+    s32 scaled;
+
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
+        if (IsPicturePressed(work->mPictures[1], 0) == 0) {
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_ACTIVE;
+        work->mPrevTouchX = touch->mX;
+        work->mPictures[1]->mX = 0x6c;
+        work->mGuideTask->mState = 1;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
+        if (touch->mTouch == 1) {
+            if (touch->mX - work->mPrevTouchX <= 0x18) {
+                return;
+            }
+            PlaySoundEffect(0x68);
+            work->mDragState = CUT_SQUID_DRAG_DONE;
+            return;
+        }
+        work->mPictures[1]->mX = 0x68;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
+        return;
+    }
+    work->mStateFrames = work->mStateFrames + 1;
+    picture = work->mPictures[1];
+    picture->mX = picture->mX + 2;
+    scaled = work->mStateFrames * 0x1f;
+    work->mPictures[1]->mAlpha = 0x1f - scaled / 0x20;
+    if (work->mStateFrames != 0x20) {
+        return;
+    }
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 4;
+}
+
+void AdvanceCutSquidStrokeRising(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Picture *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    s32 angle;
+    s32 dragAngle;
+    s32 dragY;
+    s32 dragX;
+    u32 backAngle;
+    s32 backY;
+    s32 backX;
+    struct Picture *picture;
+    s32 scaled;
+
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
+        if (touch->mTouch != 1) {
+            return;
+        }
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x240) {
+            return;
+        }
+        if (distanceSquared > 0x900) {
+            return;
+        }
+        angle = FX_Atan2Idx(offsetY, offsetX);
+        if ((u32) angle >= 0x6000 && (u32) angle <= 0x8000) {
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
+        } else if ((u32) angle >= 0xe000 && angle <= 0x10000) {
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
+        }
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
+            return;
+        }
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
+        if (touch->mTouch == 1) {
+            dragAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - (work->mPrevTouchX - 2));
+            if ((u32) dragAngle >= 0xe000 && dragAngle <= 0x10000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x640) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                CutSquidShowStrokeMark(8);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = 4;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 4;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX + 2));
+            if (backAngle >= 0x6000 && backAngle <= 0x8000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x640) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                CutSquidShowStrokeMark(8);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = 4;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 4;
+        return;
+    }
+    work->mStateFrames = work->mStateFrames + 1;
+    picture = work->mPictures[2];
+    picture->mY = picture->mY - 2;
+    scaled = work->mStateFrames * 0x1f;
+    work->mPictures[2]->mAlpha = 0x1f - scaled / 0x20;
+    if (work->mStateFrames != 0x20) {
+        return;
+    }
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 5;
+}
+
+void AdvanceCutSquidStrokeFalling(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Picture *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    u32 angle;
+    s32 dragY;
+    s32 dragX;
+    u32 backAngle;
+    s32 backY;
+    s32 backX;
+    struct Picture *picture;
+    s32 scaled;
+
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
+        if (touch->mTouch != 1) {
+            return;
+        }
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x240) {
+            return;
+        }
+        if (distanceSquared > 0x900) {
+            return;
+        }
+        angle = FX_Atan2Idx(offsetY, offsetX);
+        if (angle >= 0x8000 && angle <= 0xa000) {
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
+        } else if (angle <= 0x2000) {
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
+        }
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
+            return;
+        }
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
+        if (touch->mTouch == 1) {
+            if (FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX - 2)) <= 0x2000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x640) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                CutSquidShowStrokeMark(7);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = 5;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 5;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - (work->mPrevTouchX + 2));
+            if (backAngle >= 0x8000 && backAngle <= 0xa000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x640) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                CutSquidShowStrokeMark(7);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = 5;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 5;
+        return;
+    }
+    work->mStateFrames = work->mStateFrames + 1;
+    picture = work->mPictures[3];
+    picture->mY = picture->mY + 2;
+    scaled = work->mStateFrames * 0x1f;
+    work->mPictures[3]->mAlpha = 0x1f - scaled / 0x20;
+    if (work->mStateFrames != 0x20) {
+        return;
+    }
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 6;
+}
+
+void AdvanceCutSquidStrokeAcross(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Picture *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    u16 angle;
+    u16 dragAngle;
+    s32 dragY;
+    s32 dragX;
+    u16 backAngle;
+    s32 backY;
+    s32 backX;
+    s32 i;
+
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
+        if (touch->mTouch != 1) {
+            return;
+        }
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x400) {
+            return;
+        }
+        if (distanceSquared > 0x1000) {
+            return;
+        }
+        angle = FX_Atan2Idx(offsetY, offsetX) + 0x4000;
+        if (angle >= 0x3000 && angle <= 0x5000) {
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
+        } else if (angle >= 0xb000 && angle <= 0xd000) {
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
+        }
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
+            return;
+        }
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
+        if (touch->mTouch == 1) {
+            dragAngle = FX_Atan2Idx(touch->mY - work->mPrevTouchY, touch->mX - (work->mPrevTouchX + 2)) + 0x4000;
+            if (dragAngle >= 0xb000 && dragAngle <= 0xd000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x1000) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                SetPictureAnim(work->mPictures[0], 0);
+                CutSquidShowStrokeMark(5);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = 6;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 6;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - work->mPrevTouchY, touch->mX - (work->mPrevTouchX - 2)) + 0x4000;
+            if (backAngle >= 0x3000 && backAngle <= 0x5000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x1000) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                SetPictureAnim(work->mPictures[0], 0);
+                CutSquidShowStrokeMark(5);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = 6;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = 6;
+        return;
+    }
+    if (IsPictureAnimFinished(work->mPictures[0]) == 0) {
+        return;
+    }
+    work->mPictures[0]->mAlpha = 0;
+    for (i = 4; i <= 0xa; i++) {
+        work->mPictures[i]->mAlpha = 0x1f;
+    }
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 7;
+}
+
+void AdvanceCutSquidStrokeVertical(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Picture *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    u32 angle;
+    u32 dragAngle;
+    s32 dragY;
+    s32 dragX;
+    struct Picture *cutPicture;
+    u32 backAngle;
+    s32 backY;
+    s32 backX;
+    struct Picture *backPicture;
+    s32 index;
+    s32 scaled;
+    s32 next;
+
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
+        if (touch->mTouch != 1) {
+            return;
+        }
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x240) {
+            return;
+        }
+        if (distanceSquared > 0x1000) {
+            return;
+        }
+        angle = FX_Atan2Idx(offsetY, offsetX);
+        if (angle >= 0xb000 && angle <= 0xd000) {
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
+        } else if (angle >= 0x3000 && angle <= 0x5000) {
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
+        }
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
+            return;
+        }
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
+        if (touch->mTouch == 1) {
+            dragAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - work->mPrevTouchX);
+            if (dragAngle >= 0x3000 && dragAngle <= 0x5000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x900) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                cutPicture = work->mPictures[work->mStrokeIndex];
+                SetPictureCell(cutPicture, cutPicture->mImageIndex + 7);
+                CutSquidShowStrokeMark(6);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = work->mStrokeIndex + 3;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = work->mStrokeIndex + 3;
+        return;
+    }
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - work->mPrevTouchX);
+            if (backAngle >= 0xb000 && backAngle <= 0xd000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x900) {
+                    return;
+                }
+                PlaySoundEffect(0x55);
+                work->mDragState = CUT_SQUID_DRAG_DONE;
+                backPicture = work->mPictures[work->mStrokeIndex];
+                SetPictureCell(backPicture, backPicture->mImageIndex + 7);
+                CutSquidShowStrokeMark(6);
+                return;
+            }
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
+            work->mGuideTask->mState = work->mStrokeIndex + 3;
+            return;
+        }
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
+        work->mGuideTask->mState = work->mStrokeIndex + 3;
+        return;
+    }
+    work->mStateFrames = work->mStateFrames + 1;
+    index = work->mStrokeIndex;
+    scaled = work->mStateFrames * (0x20 - (index - 4 << 1));
+    work->mPictures[index]->mX = scaled / 0x10 + 0x68;
+    if (work->mStateFrames != 0x10) {
+        return;
+    }
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    next = work->mStrokeIndex;
+    if (next < 0xa) {
+        work->mGuideTask->mState = next + 3;
+    }
+}
+
+void CutSquidShowStrokeMark(s32 anim) {
+    struct CutSquidWork *work;
+    struct Picture *picture;
+
+    work = GetCurrentTask();
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSquidFiles[1], 0, anim, PICTURE_FREE_AT_END);
+    picture->mX = work->mGuideTask->mPicture->mX;
+    picture->mY = work->mGuideTask->mPicture->mY;
+}
+
+void CutSquidGuideInit(void) {
+    struct GuideWork *guide;
+
+    guide = GetCurrentTask();
+    guide->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSquidFiles[1], 0, -1, 0);
+    guide->mPicture->mX = 0xd0;
+    guide->mPicture->mY = 0x60;
+    guide->mPicture->mAlpha = 0;
+    guide->mExitCallback = CutSquidGuideExit;
+    guide->mUpdateCallback = AdvanceCutSquidGuide;
+}
+
+void AdvanceCutSquidGuide(void) {
+    struct GuideWork *guide;
+    s32 state;
+    s32 angle;
+    s32 scaled;
+
+    guide = GetCurrentTask();
+    state = guide->mState;
+    if (state > 0) {
+        if (state == 1) {
+            guide->mPicture->mAlpha = 0;
+            guide->mState = guide->mState + 1;
+            return;
+        }
+        if (state == 3) {
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
+            return;
+        }
+        if (state < 4) {
+            return;
+        }
+        switch (state) {
+            case 4:
+                SetPictureAnim(guide->mPicture, 4);
+                guide->mPicture->mX = 0x30;
+                guide->mPicture->mY = 0x58;
+                break;
+            case 5:
+                SetPictureAnim(guide->mPicture, 3);
+                guide->mPicture->mX = 0x30;
+                guide->mPicture->mY = 0x68;
+                break;
+            case 6:
+                SetPictureAnim(guide->mPicture, 1);
+                guide->mPicture->mX = 0x58;
+                guide->mPicture->mY = 0x60;
+                break;
+            default:
+                SetPictureAnim(guide->mPicture, 2);
+                guide->mPicture->mX = 0x78 - (guide->mState - 7 << 4);
+                guide->mPicture->mY = 0x60;
+                break;
+        }
+        guide->mPicture->mAlpha = 0x1f;
+        guide->mBlinkFrames = 0;
+        guide->mState = 2;
+        return;
+    }
+    guide->mBlinkFrames = guide->mBlinkFrames + 1;
+    if (guide->mBlinkFrames >= 0x20) {
+        guide->mBlinkFrames = 0;
+    }
+    angle = guide->mBlinkFrames << 0xf;
+    scaled = FX_SinIdx(angle / 32) * 0x1f;
+    guide->mPicture->mAlpha = scaled / 0x1000;
+}
+
+void CutSquidGuideExit(struct GuideWork *guide) {
+    FreePictureAndClearPointer(&guide->mPicture);
+}

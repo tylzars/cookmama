@@ -24,8 +24,15 @@
 #include "main/code_02039334.h"
 #include "main/code_02053788.h"
 #include "main/code_0206ce88.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 #include "registers.h"
 
 struct SliceUpPosition gSliceUpButtonPositions[3] = {{0xf0, 0x10}, {0xf0, 0x2e}, {0xf0, 0x4c}};

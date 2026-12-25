@@ -1,5 +1,8 @@
 #include "main/code_0206aa8c.h"
 #include "fixed_arctangent.h"
+#include "main/code_0206ba5c.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
 #include "main/code_02000b44.h"
 #include "main/code_0201803c.h"
 #include "main/code_02018efc.h"
@@ -11,13 +14,154 @@
 #include "main/code_02020d60.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
-#include "main/code_020590d4.h"
+#include "main/code_0205a2c4.h"
+#include "main/code_0205b9fc.h"
 #include "main/code_0206ce88.h"
-#include "main/code_0206da6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+#include "registers.h"
+#include "main/code_02059084.h"
+#include "main/code_02059b8c.h"
+
+#define ROLL_SUSHI_FOLD_IDLE 0
+#define ROLL_SUSHI_FOLD_DRAGGING 1
+#define ROLL_SUSHI_FOLD_FOLDING 2
+
+#define ROLL_SUSHI_STATE_SEAWEED 0
+#define ROLL_SUSHI_STATE_SLIDE_OUT 5
+
+// The picture files of this step:
+// 0: Sp00
+// 1: Sp01
+// 2: Sp10
+// 3: Font
+struct PictureFiles gSushiRiceFiles[4];
+
+void SushiRiceInit(void) {
+    struct Unk0202f834Z *work;
+    struct CookingState *cooking;
+
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    gSushiRiceNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 5;
+    }
+    SushiRiceLoadScreen();
+    SushiRiceLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    AddTask(SushiRiceStart, 0x10);
+    work->mUpdateCallback = SushiRiceUpdate;
+    work->mExitCallback = SushiRiceExit;
+    SetDisplaysOn(1);
+}
+
+void SushiRiceUpdate(void) {
+    struct Unk0202f834Z *work;
+    void (*nextScene)();
+
+    work = GetCurrentTask();
+    nextScene = gSushiRiceNextScene;
+    if (nextScene != NULL) {
+        work->mNextSceneFunc = nextScene;
+        work->mUpdateCallback = FadeOutToNextScene;
+        gSushiRiceNextScene = NULL;
+    }
+}
+
+void SushiRiceExit(void) {
+    DeleteAllTexts();
+    FreeAllPictures();
+    SushiRiceRelease();
+}
+void (*gSushiRicePlayFuncs[6])() = {AdvanceSushiRiceCircle, AdvanceSushiRiceFanIn,  AdvanceSushiRiceWaitBlow,
+                                    AdvanceSushiRiceStroke, AdvanceSushiRiceFanOut, NopSushiRiceDone};
+
+s32 SushiRiceLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
+        {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+        0,
+        0,
+        1};
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    LoadBackground(&background, NULL);
+    LoadCookUBackgrounds();
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void SushiRiceLoad(void) {
+    struct PictureFileNames names[3] = {
+        {{0, 0, "data/yama/sp/MG065_sp00.NCBR", "data/yama/sp/MG065_sp00.NCER", 0, "data/yama/sp/MG065_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG065_sp01.NCBR", "data/yama/sp/MG065_sp01.NCER", "data/yama/sp/MG065_sp01.NANR",
+          "data/yama/sp/MG065_sp01.NCLR"}},
+        {{0, 0, "data/yama/sp/MG065_sp10*.NCBR", "data/yama/sp/MG065_sp10.NCER", 0, "data/yama/sp/MG065_sp10.NCLR"}}};
+
+    LoadPictureFiles(&names[0], &gSushiRiceFiles[0]);
+    LoadPictureFiles(&names[1], &gSushiRiceFiles[1]);
+    LoadPictureFiles(&names[2], &gSushiRiceFiles[2]);
+    CreateCookUPictures(0);
+    LoadFontFiles(FONT_SCREEN_SUB, &gSushiRiceFiles[3]);
+}
+
+void SushiRiceRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gSushiRiceFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
+}
+
+void SushiRiceStart(void) {
+    struct SushiRiceWork *work = GetCurrentTask();
+    struct CookingState *cooking = GetCooking();
+    s32 i;
+    struct SushiRicePieceWork *piece;
+    s16 clockSeconds[5] = {0x0032, 0x0028, 0x001e, 0x0014, 0x000f};
+
+    PrintStepTitle(&gSushiRiceFiles[3]);
+    AddTask(InitClock, 0x15);
+    if (cooking->mCookMode == 4) {
+        SetClockFrameCount((s16) (clockSeconds[cooking->mStage.mStageIndex] * 0x3c));
+    } else {
+        SetClockFrameCount(0xe10);
+    }
+    SushiRiceCreatePictures();
+    for (i = 0; i < 0xc; i++) {
+        piece = (struct SushiRicePieceWork *) AddTask(SushiRicePieceInit, 0x11);
+        piece->mRiceWork = work;
+        piece->mIndex = i;
+    }
+    work->mGuideTask = (struct SushiRiceGuideWork *) AddTask(SushiRiceGuideInit, 0x10);
+    AddTask(StartMicTask, 0x15);
+    work->mUpdateCallback = SushiRiceWaitStart;
+}
 
 #define SUSHI_RICE_GUIDE_BLINK 0
 #define SUSHI_RICE_GUIDE_HIDE 1
@@ -36,28 +180,22 @@
 #define SUSHI_RICE_STROKE_DONE 2
 
 void (*gSushiRiceNextScene)();
-struct PictureFiles gSushiRiceSp00Files;
-struct PictureFiles gSushiRiceSp01Files[1];
-struct PictureFiles gSushiRiceSp10Files[1];
-
-void (*gSushiRicePlayFuncs[6])() = {AdvanceSushiRiceCircle, AdvanceSushiRiceFanIn,  AdvanceSushiRiceWaitBlow,
-                                    AdvanceSushiRiceStroke, AdvanceSushiRiceFanOut, NopSushiRiceDone};
 
 void SushiRiceCreatePictures(void) {
     struct SushiRiceWork *work;
     struct Picture *backPicture;
 
     work = GetCurrentTask();
-    backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceSp00Files, 0, -1, 0);
+    backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[0], 0, -1, 0);
     backPicture->mX = 0x80;
     backPicture->mY = 0x60;
     backPicture->mPriority = 0x3c;
-    work->mFanPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp01Files, 6, -1, PICTURE_FLIP_X);
+    work->mFanPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[1], 6, -1, PICTURE_FLIP_X);
     work->mFanPicture->mX = -0x18;
     work->mFanPicture->mY = 0x80;
     work->mFanPicture->mPriority = 0xf;
     work->mFanPicture->mAlpha = 0;
-    work->mBlowPromptPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp10Files, 0x11, -1, 0);
+    work->mBlowPromptPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[2], 0x11, -1, 0);
     work->mBlowPromptPicture->mX = 0x80;
     work->mBlowPromptPicture->mY = 0x60;
     work->mBlowPromptPicture->mPriority = 0xa;
@@ -300,8 +438,8 @@ void SushiRicePieceInit(void) {
     s32 radius;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp10Files, 0, -1, 0);
-    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp10Files, 1, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[2], 0, -1, 0);
+    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[2], 1, -1, 0);
     index = work->mIndex;
     if (index >= 4) {
         index -= 4;
@@ -395,7 +533,7 @@ void SushiRiceGuideInit(void) {
     struct SushiRiceGuideWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceSp00Files, 7, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[0], 7, -1, 0);
     work->mPicture->mX = 0x60;
     work->mPicture->mY = 0x60;
     work->mPicture->mAlpha = 0;
@@ -443,7 +581,7 @@ void AdvanceSushiRiceButtonShow(void) {
     void (**updateCallback)();
 
     updateCallback = GetCurrentTask();
-    ShowButton(0, &gSushiRiceSp00Files, 0xe0, 0x20, 4);
+    ShowButton(0, &gSushiRiceFiles[0], 0xe0, 0x20, 4);
     *updateCallback = AdvanceSushiRiceButtonWait;
 }
 
@@ -466,7 +604,7 @@ void SushiRiceCirclerInit(void) {
     struct SushiRiceCirclerWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp01Files, 0, 0, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceFiles[1], 0, 0, 0);
     work->mPicture->mX = 0xd0;
     work->mPicture->mY = 0x60;
     work->mUpdateCallback = AdvanceSushiRiceCircler;

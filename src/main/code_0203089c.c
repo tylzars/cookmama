@@ -12,7 +12,12 @@
 #include "main/code_02033f08.h"
 #include "main/code_02036f34.h"
 #include "main/code_0206ce88.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206d580.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
 
 struct PanFryRollEggGrabRect gPanFryRollEggGrabRect = {0x60, -1, 0xa0, 0x27};
 s16 gPanFryRollEggNoteStates[20];
