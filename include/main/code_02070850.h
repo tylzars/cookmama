@@ -103,7 +103,7 @@ extern u8 data_020bf978[];
 extern s32 (*data_02113b60)();
 extern s32 data_02113b64;
 extern s32 data_02113b68;
-extern u8 data_02113bd4[];
+extern struct Unk020d34c4 data_02113bd4;
 extern struct Unk020d34c4 data_02113c3c;
 extern u8 data_02113ca4[];
 extern struct Unk020d34c4 data_02113d0c;

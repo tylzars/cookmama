@@ -137,7 +137,7 @@ void func_0206d76c(s32 a0);
 void func_0206d788(s32 a0);
 s32 func_0206d7c8(void);
 s32 func_0206d878(s32 a0);
-void func_0206d8ac(s32 a0, u8 *a1, s32 a2, s32 a3, s32 a4);
+void func_0206d8ac(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
 struct Unk02113804 *func_0206d8e0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
 void func_0206d914(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
 void func_0206da04(struct Unk0206da04 *a0);

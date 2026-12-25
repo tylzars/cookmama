@@ -62,7 +62,7 @@ struct Unk02113804 *func_0206d8e0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4) {
     return v1;
 }
 
-void func_0206d8ac(s32 a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
+void func_0206d8ac(s32 a0, void *a1, s32 a2, s32 a3, s32 a4) {
     func_0206d914(a0, a1, a2, a3, a4);
     data_02113804[a0]->mUnk_2c = 1;
 }

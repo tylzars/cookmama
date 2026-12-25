@@ -1,5 +1,6 @@
 #include "main/code_0207c4a0.h"
 #include "main/code_0207aba8.h"
+#include "registers.h"
 
 void func_0207c4a0(s32 *a0, s32 *a1, s32 a2) {
     s32 v1;
@@ -11,7 +12,7 @@ void func_0207c4a0(s32 *a0, s32 *a1, s32 a2) {
 
     v1 = a2 & 3;
     v2 = (*data_02084e5c[a2] & 0xc000) >> 0xe;
-    v3 = a2 <= 3 ? *(volatile s32 *) 0x4000000 & 7 : *(volatile s32 *) 0x4001000 & 7;
+    v3 = a2 <= 3 ? reg_GX_DISPCNT & 7 : reg_GXS_DB_DISPCNT & 7;
     if ((v1 == 2 && (v3 == 2 || v3 >= 4)) || (v1 == 3 && v3 >= 1)) {
         v4 = 0x10 << v2;
         *a0 = v4;
