@@ -45,31 +45,26 @@ void func_0204b944(void) {
     } while (v2 < 7);
 }
 
-// non-matching: size: 4 bytes larger (0x94 vs 0x90); 10 words differ (first +0x54)
 void func_0204b8b4(void) {
     struct Unk0204b8b4Z *v1;
     s32 v2;
-    s32 v3;
 
     v1 = func_0202f368();
     func_0204b79c();
     func_0204b3a0();
     func_02034394(&data_0210fbe8, data_0210fe58);
-    v2 = 0;
-    v1->mUnk_24 = v2;
-    v1->mUnk_2c = v2;
-    v1->mUnk_30 = v2;
+    v1->mUnk_24 = 0;
+    v1->mUnk_2c = 0;
+    v1->mUnk_30 = 0;
     v1->mUnk_32 = 2;
     v1->mUnk_34 = v1->mUnk_32;
-    v1->mUnk_36 = v2;
+    v1->mUnk_36 = 0;
     v1->mUnk_38 = 0xb;
-    v1->mUnk_3a = v2;
+    v1->mUnk_3a = 0;
     v1->mUnk_3c = 1;
-    do {
-        v3 = v2 << 1;
-        v2++;
-        *(u16 *) ((u8 *) data_0210fab0 + v3) = 0;
-    } while (v2 < 0x14);
+    for (v2 = 0; v2 < 0x14; v2++) {
+        data_0210fab0[v2] = 0;
+    }
     v1->mUnk_00 = (s32(*)()) func_0204b890;
 }
 

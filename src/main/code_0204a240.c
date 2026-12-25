@@ -14,7 +14,6 @@
 #include "main/code_02049618.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: regs: 3 words differ (first +0x158)
 void func_0204a5b4(void) {
     struct Unk0204a5b4Z *v1;
     struct Unk0211399c *v2;
@@ -29,7 +28,6 @@ void func_0204a5b4(void) {
     s32 v11;
     s32 v12;
     s32 v13;
-    s32 v14;
     s32 v15;
     s32 v16;
     s32 v17;
@@ -76,9 +74,8 @@ void func_0204a5b4(void) {
         }
     }
     if (v12 < v1->mUnk_3e) {
-        v14 = v1->mUnk_24;
-        if ((v14 & 0x10) != 0 && v7 == 1) {
-            v1->mUnk_24 = v14 | 8;
+        if ((v1->mUnk_24 & 0x10) != 0 && v7 == 1) {
+            v1->mUnk_24 |= 8;
             v1->mUnk_3e = v2->mUnk_02;
         }
     }
@@ -112,7 +109,6 @@ void func_0204a5b4(void) {
     func_0202f564((s32(*)()) func_0204a240, 0x15)->mUnk_24 = (s32) (&v1->mUnk_24);
 }
 
-// non-matching: size, frame: 36 bytes larger (0x210 vs 0x1ec); 47 words differ (first +0x0)
 void func_0204a3c8(void) {
     struct Unk0203285cZ *v1;
     struct Unk0211399c *v2;
@@ -133,8 +129,8 @@ void func_0204a3c8(void) {
 
     v1 = func_0202f368();
     v2 = func_0206e770();
-    v3 = v1->mUnk_24;
     v4 = func_0206e764();
+    v3 = v1->mUnk_24;
     if ((v3 & 0x8000) != 0) {
         return;
     }
@@ -154,8 +150,8 @@ void func_0204a3c8(void) {
         v8 = data_0210fad8.mUnk_104;
         v9 = v8->mUnk_06;
         if (v9 - 0x32 <= v7 && v7 <= v9 + 0x32) {
-            v10 = v8->mUnk_08;
             v11 = v2->mUnk_02;
+            v10 = v8->mUnk_08;
             if (v10 - 0x32 <= v11 && v11 <= v10 + 0x32) {
                 v1->mUnk_3e = v4->mUnk_02;
                 v1->mUnk_24 = v1->mUnk_24 | 0x200;

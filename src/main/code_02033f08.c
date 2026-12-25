@@ -224,40 +224,22 @@ s32 func_0203468c(s32 a0) {
     return (u32) (a0 - 5) <= 6;
 }
 
-// non-matching: regs: 20 words differ (first +0x28)
 s32 func_02034438(struct Unk0210bc6c **a0, s16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unk0211399c *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
-    struct Unk0210bc6c *v9;
-    s32 v10;
     s32 v11;
     s32 v12;
 
     v1 = func_0206e770();
     if (v1->mUnk_04 == 1) {
-        v2 = v1->mUnk_00;
-        v3 = a0[a5];
-        v4 = v3->mUnk_06;
-        if (v4 - 0x14 <= v2 && v2 <= v4 + 0x14) {
-            v5 = v3->mUnk_08;
-            v6 = v1->mUnk_02;
-            if (v5 - 0x14 <= v6 && v6 <= v5 + 0x14 && v6 >= v5 - 0xa) {
-                v3->mUnk_06 = v2;
-                v7 = a0[a5];
-                v8 = a0[a4]->mUnk_06 - 0x1c;
-                if (v7->mUnk_06 < v8) {
-                    v7->mUnk_06 = v8;
+        if (a0[a5]->mUnk_06 - 0x14 <= v1->mUnk_00 && v1->mUnk_00 <= a0[a5]->mUnk_06 + 0x14) {
+            if (a0[a5]->mUnk_08 - 0x14 <= v1->mUnk_02 && v1->mUnk_02 <= a0[a5]->mUnk_08 + 0x14 &&
+                v1->mUnk_02 >= a0[a5]->mUnk_08 - 0xa) {
+                a0[a5]->mUnk_06 = v1->mUnk_00;
+                if (a0[a5]->mUnk_06 < a0[a4]->mUnk_06 - 0x1c) {
+                    a0[a5]->mUnk_06 = a0[a4]->mUnk_06 - 0x1c;
                 }
-                v9 = a0[a5];
-                v10 = a0[a4]->mUnk_06 + 0x1c;
-                if (v9->mUnk_06 > v10) {
-                    v9->mUnk_06 = v10;
+                if (a0[a5]->mUnk_06 > a0[a4]->mUnk_06 + 0x1c) {
+                    a0[a5]->mUnk_06 = a0[a4]->mUnk_06 + 0x1c;
                 }
                 v11 = a0[a4]->mUnk_06;
                 v12 = a0[a5]->mUnk_06;
@@ -326,8 +308,7 @@ void func_02034384(u8 *a0) {
     func_020342ec(a0, 0x60);
 }
 
-// non-matching: size: 8 bytes larger (0xa0 vs 0x98); 12 words differ (first +0x4c)
-void func_020342ec(u8 *a0, s32 a1) {
+void func_020342ec(u8 *a0, s16 a1) {
     s32 v1;
     struct Unk0210bc6c *v2;
     struct Unk0210bc6c *v3;
