@@ -11,265 +11,274 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk021110bc data_021110bc[10];
+struct DeepFryPiece gDeepFryPieces[10];
 
-struct Unk020546d8U data_02110ff4;
+struct Unk020546d8U gDeepFryServeRect;
 
-void func_02053a78(void) {
-    struct Unk020537e8Y *v1;
-    struct TouchState *v2;
-    s16 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+// Pieces are dropped into the pan, fried, and dragged out to the serve rect.
+void DeepFryPlay(void) {
+    struct DeepFryWork *work;
+    struct TouchState *touch;
+    s16 i;
+    s32 x;
+    s32 y;
+    s32 priority;
+    BOOL allPerfect;
+    s32 floatY;
+    s32 result;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v7 = 1;
-    if (data_02110ff0 == 0xc && v1->mUnk_34 == 0 && IsPictureDown(data_02110ffc.mUnk_b0, 0) != 0 && v1->mUnk_3a < 4) {
-        v1->mUnk_34 = 1;
-        v1->mUnk_24 = v1->mUnk_3a;
-        data_021110bc[v1->mUnk_3a].mUnk_00->mX = v2->mX;
-        data_021110bc[v1->mUnk_3a].mUnk_00->mY = v2->mY;
-        data_021110bc[v1->mUnk_3a].mUnk_00->mPriority = 0;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    allPerfect = TRUE;
+    if (gDeepFryVariant == 0xc && work->mDragging == FALSE && IsPictureDown(gDeepFryPictures.mSupplyPicture, 0) != 0 &&
+        work->mSuppliedCount < 4) {
+        work->mDragging = TRUE;
+        work->mHeldPieceIndex = work->mSuppliedCount;
+        gDeepFryPieces[work->mSuppliedCount].mPicture->mX = touch->mX;
+        gDeepFryPieces[work->mSuppliedCount].mPicture->mY = touch->mY;
+        gDeepFryPieces[work->mSuppliedCount].mPicture->mPriority = 0;
         PlaySoundEffect(0xb);
-        v1->mUnk_3a++;
-        if (v1->mUnk_3a < 4) {
-            SetPictureCell(data_02110ffc.mUnk_bc, 4 - v1->mUnk_3a);
+        work->mSuppliedCount++;
+        if (work->mSuppliedCount < 4) {
+            SetPictureCell(gDeepFryPictures.mSupplyCountPicture, 4 - work->mSuppliedCount);
         } else {
-            FreePictureAndClearPointer(&data_02110ffc.mUnk_bc);
+            FreePictureAndClearPointer(&gDeepFryPictures.mSupplyCountPicture);
         }
     }
-    for (v3 = 0; v3 < v1->mUnk_2a; v3++) {
-        if (data_021110bc[v3].mUnk_08 == 0) {
-            if (v1->mUnk_34 == 0) {
-                if (IsPictureDown(data_021110bc[v3].mUnk_00, 0) != 0) {
-                    v1->mUnk_34 = 1;
-                    v1->mUnk_24 = v3;
-                    data_021110bc[v3].mUnk_00->mPriority = 0;
+    for (i = 0; i < work->mPieceCount; i++) {
+        if (gDeepFryPieces[i].mState == 0) {
+            if (work->mDragging == FALSE) {
+                if (IsPictureDown(gDeepFryPieces[i].mPicture, 0) != 0) {
+                    work->mDragging = TRUE;
+                    work->mHeldPieceIndex = i;
+                    gDeepFryPieces[i].mPicture->mPriority = 0;
                     PlaySoundEffect(0xb);
                 }
-            } else if (v1->mUnk_24 == v3) {
-                if (v2->mTouch == 1) {
-                    data_021110bc[v3].mUnk_00->mX = v2->mX;
-                    data_021110bc[v3].mUnk_00->mY = v2->mY;
+            } else if (work->mHeldPieceIndex == i) {
+                if (touch->mTouch == 1) {
+                    gDeepFryPieces[i].mPicture->mX = touch->mX;
+                    gDeepFryPieces[i].mPicture->mY = touch->mY;
                 } else {
-                    v1->mUnk_24 = -1;
+                    work->mHeldPieceIndex = -1;
                     PlaySoundEffect(0x19);
-                    if (data_021110bc[v3].mUnk_00->mX >= 0xb5 && data_021110bc[v3].mUnk_00->mX <= 0xed &&
-                        data_021110bc[v3].mUnk_00->mY < 0x32) {
-                        data_021110bc[v3].mUnk_00->mPriority = 0x15;
-                        data_021110bc[v3].mUnk_04 = 0;
-                        data_021110bc[v3].mUnk_08 = 1;
-                        if (v1->mUnk_32 == 0) {
+                    if (gDeepFryPieces[i].mPicture->mX >= 0xb5 && gDeepFryPieces[i].mPicture->mX <= 0xed &&
+                        gDeepFryPieces[i].mPicture->mY < 0x32) {
+                        gDeepFryPieces[i].mPicture->mPriority = 0x15;
+                        gDeepFryPieces[i].mFryFrames = 0;
+                        gDeepFryPieces[i].mState = 1;
+                        if (work->mInOilCount == 0) {
                             StopSound(0x47);
                             PlaySoundEffect(0x46);
                         }
-                        v1->mUnk_32++;
+                        work->mInOilCount++;
                     } else {
-                        data_021110bc[v3].mUnk_08 = 8;
-                        v1->mUnk_2c++;
+                        gDeepFryPieces[i].mState = 8;
+                        work->mDoneCount++;
                     }
-                    v1->mUnk_34 = 0;
+                    work->mDragging = FALSE;
                 }
             }
-        } else if (data_021110bc[v3].mUnk_08 == 1) {
-            if (data_021110bc[v3].mUnk_00->mY == 0x4f) {
-                data_02110ffc.mUnk_00[v3]->mX = data_021110bc[v3].mUnk_00->mX;
+        } else if (gDeepFryPieces[i].mState == 1) {
+            if (gDeepFryPieces[i].mPicture->mY == 0x4f) {
+                gDeepFryPictures.mPictures[i]->mX = gDeepFryPieces[i].mPicture->mX;
             }
-            if (data_021110bc[v3].mUnk_00->mY < 0x32) {
-                data_021110bc[v3].mUnk_00->mY += 5;
+            if (gDeepFryPieces[i].mPicture->mY < 0x32) {
+                gDeepFryPieces[i].mPicture->mY += 5;
             }
-            if (data_021110bc[v3].mUnk_00->mY < 0x50) {
-                data_021110bc[v3].mUnk_00->mY++;
+            if (gDeepFryPieces[i].mPicture->mY < 0x50) {
+                gDeepFryPieces[i].mPicture->mY++;
             } else {
-                data_021110bc[v3].mUnk_04++;
+                gDeepFryPieces[i].mFryFrames++;
             }
-            if (data_021110bc[v3].mUnk_00->mY >= 0x32 && data_021110bc[v3].mUnk_10 == 0) {
-                SetPictureAnim(data_021110bc[v3].mUnk_00, data_021110bc[v3].mUnk_0c);
-                SetPictureAnim(data_02110ffc.mUnk_9c, 0);
-                PlacePicture(data_02110ffc.mUnk_9c, 0xcd, 0x3c, (s16) (data_021110bc[v3].mUnk_00->mPriority + 1));
-                data_021110bc[v3].mUnk_10 = 1;
+            if (gDeepFryPieces[i].mPicture->mY >= 0x32 && gDeepFryPieces[i].mSplashed == FALSE) {
+                SetPictureAnim(gDeepFryPieces[i].mPicture, gDeepFryPieces[i].mKind);
+                SetPictureAnim(gDeepFryPictures.mSplashPicture, 0);
+                PlacePicture(gDeepFryPictures.mSplashPicture, 0xcd, 0x3c,
+                             (s16) (gDeepFryPieces[i].mPicture->mPriority + 1));
+                gDeepFryPieces[i].mSplashed = TRUE;
             }
-            if (data_021110bc[v3].mUnk_04 >= data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c] * 2 &&
-                v1->mUnk_30 < 2) {
-                if ((v1->mUnk_38 & 1) == 0) {
-                    data_021110bc[v3].mUnk_14 = 1;
+            if (gDeepFryPieces[i].mFryFrames >=
+                    gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind] * 2 &&
+                work->mFryingCount < 2) {
+                if ((work->mFrySlotMask & 1) == 0) {
+                    gDeepFryPieces[i].mSlotBit = 1;
                 } else {
-                    data_021110bc[v3].mUnk_14 = 2;
+                    gDeepFryPieces[i].mSlotBit = 2;
                 }
-                v4 = data_021110bc[v3].mUnk_00->mX;
-                v5 = data_021110bc[v3].mUnk_00->mY;
-                v6 = data_021110bc[v3].mUnk_00->mPriority;
-                FreePictureAndClearPointer(&data_021110bc[v3].mUnk_00);
-                data_021110bc[v3].mUnk_00 = CreatePicture(1, &data_02111214, data_021110bc[v3].mUnk_0c * 9 + 5, -1, 0);
-                PlacePicture(data_021110bc[v3].mUnk_00, v4, v5, v6);
-                data_021110bc[v3].mUnk_08 = 2;
-                data_02110ffc.mUnk_00[v3]->mX = -0x28;
-                if (data_021110bc[v3].mUnk_14 == 1) {
-                    data_021110bc[v3].mUnk_00->mPriority = 0x15;
+                x = gDeepFryPieces[i].mPicture->mX;
+                y = gDeepFryPieces[i].mPicture->mY;
+                priority = gDeepFryPieces[i].mPicture->mPriority;
+                FreePictureAndClearPointer(&gDeepFryPieces[i].mPicture);
+                gDeepFryPieces[i].mPicture =
+                    CreatePicture(1, &gDeepFrySp10Files, gDeepFryPieces[i].mKind * 9 + 5, -1, 0);
+                PlacePicture(gDeepFryPieces[i].mPicture, x, y, priority);
+                gDeepFryPieces[i].mState = 2;
+                gDeepFryPictures.mPictures[i]->mX = -0x28;
+                if (gDeepFryPieces[i].mSlotBit == 1) {
+                    gDeepFryPieces[i].mPicture->mPriority = 0x15;
                 } else {
-                    data_021110bc[v3].mUnk_00->mPriority = 0x13;
+                    gDeepFryPieces[i].mPicture->mPriority = 0x13;
                 }
-                v1->mUnk_38 |= data_021110bc[v3].mUnk_14;
-                v1->mUnk_30++;
+                work->mFrySlotMask |= gDeepFryPieces[i].mSlotBit;
+                work->mFryingCount++;
             }
-        } else if (data_021110bc[v3].mUnk_08 == 2) {
-            v8 = data_021110bc[v3].mUnk_14 == 1 ? 0x23 : 0x32;
-            if (data_021110bc[v3].mUnk_00->mY > v8) {
-                data_021110bc[v3].mUnk_00->mY--;
+        } else if (gDeepFryPieces[i].mState == 2) {
+            floatY = gDeepFryPieces[i].mSlotBit == 1 ? 0x23 : 0x32;
+            if (gDeepFryPieces[i].mPicture->mY > floatY) {
+                gDeepFryPieces[i].mPicture->mY--;
             } else {
-                data_021110bc[v3].mUnk_04 = 0;
-                data_021110bc[v3].mUnk_08 = 0x10;
-                PlacePicture(data_02110ffc.mUnk_00[v3], data_021110bc[v3].mUnk_00->mX, data_021110bc[v3].mUnk_00->mY,
-                             (s16) (data_021110bc[v3].mUnk_00->mPriority - 1));
-                SetPictureAnim(data_02110ffc.mUnk_00[v3], 5);
-                v1->mUnk_28++;
+                gDeepFryPieces[i].mFryFrames = 0;
+                gDeepFryPieces[i].mState = 0x10;
+                PlacePicture(gDeepFryPictures.mPictures[i], gDeepFryPieces[i].mPicture->mX,
+                             gDeepFryPieces[i].mPicture->mY, (s16) (gDeepFryPieces[i].mPicture->mPriority - 1));
+                SetPictureAnim(gDeepFryPictures.mPictures[i], 5);
+                work->mFloatedCount++;
             }
-        } else if (data_021110bc[v3].mUnk_08 == 0x10) {
-            if (v1->mUnk_24 != v3) {
-                data_021110bc[v3].mUnk_04++;
-                if (data_021110bc[v3].mUnk_04 == data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c]) {
-                    SetPictureCell(data_021110bc[v3].mUnk_00, data_021110bc[v3].mUnk_0c * 9 + 6);
-                } else if (data_021110bc[v3].mUnk_04 ==
-                           data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c] * 2) {
-                    SetPictureCell(data_021110bc[v3].mUnk_00, data_021110bc[v3].mUnk_0c * 9 + 7);
-                } else if (data_021110bc[v3].mUnk_04 ==
-                           data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c] * 3) {
-                    FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v3]);
-                    data_021110bc[v3].mUnk_08 = 8;
-                    data_021110bc[v3].mUnk_08 |= 0x20;
-                    data_021110bc[v3].mUnk_08 |= 0x80;
-                    SetPictureAnim(data_021110bc[v3].mUnk_00, data_021110bc[v3].mUnk_0c + 0x10);
-                    v1->mUnk_2c++;
-                    v1->mUnk_30--;
-                    v1->mUnk_38 &= data_021110bc[v3].mUnk_14 ^ 0xffff;
-                    v1->mUnk_32--;
-                    if (v1->mUnk_32 == 0) {
+        } else if (gDeepFryPieces[i].mState == 0x10) {
+            if (work->mHeldPieceIndex != i) {
+                gDeepFryPieces[i].mFryFrames++;
+                if (gDeepFryPieces[i].mFryFrames ==
+                    gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind]) {
+                    SetPictureCell(gDeepFryPieces[i].mPicture, gDeepFryPieces[i].mKind * 9 + 6);
+                } else if (gDeepFryPieces[i].mFryFrames ==
+                           gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind] * 2) {
+                    SetPictureCell(gDeepFryPieces[i].mPicture, gDeepFryPieces[i].mKind * 9 + 7);
+                } else if (gDeepFryPieces[i].mFryFrames ==
+                           gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind] * 3) {
+                    FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i]);
+                    gDeepFryPieces[i].mState = 8;
+                    gDeepFryPieces[i].mState |= 0x20;
+                    gDeepFryPieces[i].mState |= 0x80;
+                    SetPictureAnim(gDeepFryPieces[i].mPicture, gDeepFryPieces[i].mKind + 0x10);
+                    work->mDoneCount++;
+                    work->mFryingCount--;
+                    work->mFrySlotMask &= gDeepFryPieces[i].mSlotBit ^ 0xffff;
+                    work->mInOilCount--;
+                    if (work->mInOilCount == 0) {
                         StopSound(0x46);
                         PlaySoundEffect(0x47);
                     }
                     PlaySoundEffect(0x1b);
                     break;
                 }
-                if (v1->mUnk_34 == 0 && IsPictureDown(data_021110bc[v3].mUnk_00, 0) != 0) {
-                    FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v3]);
-                    data_021110bc[v3].mUnk_04 += data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c];
-                    data_021110bc[v3].mUnk_0e =
-                        data_021110bc[v3].mUnk_04 / data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c];
-                    v1->mUnk_34 = 1;
-                    v1->mUnk_24 = v3;
-                    v1->mUnk_30--;
-                    data_021110bc[v3].mUnk_00->mPriority = 0;
-                    v1->mUnk_38 &= data_021110bc[v3].mUnk_14 ^ 0xffff;
-                    v1->mUnk_32--;
+                if (work->mDragging == FALSE && IsPictureDown(gDeepFryPieces[i].mPicture, 0) != 0) {
+                    FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i]);
+                    gDeepFryPieces[i].mFryFrames +=
+                        gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind];
+                    gDeepFryPieces[i].mDoneness =
+                        gDeepFryPieces[i].mFryFrames /
+                        gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind];
+                    work->mDragging = TRUE;
+                    work->mHeldPieceIndex = i;
+                    work->mFryingCount--;
+                    gDeepFryPieces[i].mPicture->mPriority = 0;
+                    work->mFrySlotMask &= gDeepFryPieces[i].mSlotBit ^ 0xffff;
+                    work->mInOilCount--;
                     PlaySoundEffect(0xb);
-                    if (v1->mUnk_32 == 0) {
+                    if (work->mInOilCount == 0) {
                         StopSound(0x46);
                         PlaySoundEffect(0x47);
                     }
                 }
-            } else if (v1->mUnk_24 == v3) {
-                if (v2->mTouch == 1) {
-                    data_021110bc[v3].mUnk_00->mX = v2->mX;
-                    data_021110bc[v3].mUnk_00->mY = v2->mY;
+            } else if (work->mHeldPieceIndex == i) {
+                if (touch->mTouch == 1) {
+                    gDeepFryPieces[i].mPicture->mX = touch->mX;
+                    gDeepFryPieces[i].mPicture->mY = touch->mY;
                 } else {
-                    v1->mUnk_24 = -1;
-                    v1->mUnk_34 = 0;
-                    data_021110bc[v3].mUnk_08 = 0x200;
-                    if (!(data_02110ff4.mUnk_00 <= data_021110bc[v3].mUnk_00->mX &&
-                          data_021110bc[v3].mUnk_00->mX <= data_02110ff4.mUnk_04 &&
-                          data_02110ff4.mUnk_02 <= data_021110bc[v3].mUnk_00->mY &&
-                          data_021110bc[v3].mUnk_00->mY <= data_02110ff4.mUnk_06)) {
+                    work->mHeldPieceIndex = -1;
+                    work->mDragging = FALSE;
+                    gDeepFryPieces[i].mState = 0x200;
+                    if (!(gDeepFryServeRect.mLeft <= gDeepFryPieces[i].mPicture->mX &&
+                          gDeepFryPieces[i].mPicture->mX <= gDeepFryServeRect.mRight &&
+                          gDeepFryServeRect.mTop <= gDeepFryPieces[i].mPicture->mY &&
+                          gDeepFryPieces[i].mPicture->mY <= gDeepFryServeRect.mBottom)) {
                         PlaySoundEffect(0x19);
                     }
                 }
             }
-        } else if (data_021110bc[v3].mUnk_08 == 0x200) {
-            if (data_02110ff4.mUnk_00 <= data_021110bc[v3].mUnk_00->mX &&
-                data_021110bc[v3].mUnk_00->mX <= data_02110ff4.mUnk_04 &&
-                data_02110ff4.mUnk_02 <= data_021110bc[v3].mUnk_00->mY &&
-                data_021110bc[v3].mUnk_00->mY <= data_02110ff4.mUnk_06) {
-                data_021110bc[v3].mUnk_08 = 4;
-                data_021110bc[v3].mUnk_00->mPriority = 0x15 - v1->mUnk_2e;
-                if ((v1->mUnk_3c & 0x100) == 0) {
-                    data_02110ffc.mUnk_a8 = CreatePicture(1, &data_021112e4, 2, -1, 1);
-                    PlacePicture(data_02110ffc.mUnk_a8, 0x32, 0x78, 0x18);
-                    v1->mUnk_3c |= 0x100;
+        } else if (gDeepFryPieces[i].mState == 0x200) {
+            if (gDeepFryServeRect.mLeft <= gDeepFryPieces[i].mPicture->mX &&
+                gDeepFryPieces[i].mPicture->mX <= gDeepFryServeRect.mRight &&
+                gDeepFryServeRect.mTop <= gDeepFryPieces[i].mPicture->mY &&
+                gDeepFryPieces[i].mPicture->mY <= gDeepFryServeRect.mBottom) {
+                gDeepFryPieces[i].mState = 4;
+                gDeepFryPieces[i].mPicture->mPriority = 0x15 - work->mServedCount;
+                if ((work->mFlags & 0x100) == 0) {
+                    gDeepFryPictures.mServeEffectPicture = CreatePicture(1, &gDeepFrySp00Files, 2, -1, 1);
+                    PlacePicture(gDeepFryPictures.mServeEffectPicture, 0x32, 0x78, 0x18);
+                    work->mFlags |= 0x100;
                 }
-                if (data_021110bc[v3].mUnk_0e == 2) {
+                if (gDeepFryPieces[i].mDoneness == 2) {
                     func_0206ce88();
                 }
-                v1->mUnk_2e++;
-                v1->mUnk_2c++;
-            } else if (data_021110bc[v3].mUnk_00->mY < 0x8c) {
-                data_021110bc[v3].mUnk_00->mY += 5;
+                work->mServedCount++;
+                work->mDoneCount++;
+            } else if (gDeepFryPieces[i].mPicture->mY < 0x8c) {
+                gDeepFryPieces[i].mPicture->mY += 5;
             } else {
-                data_021110bc[v3].mUnk_08 = 8;
-                v1->mUnk_2c++;
+                gDeepFryPieces[i].mState = 8;
+                work->mDoneCount++;
             }
-        } else if (data_021110bc[v3].mUnk_08 != 4 && (data_021110bc[v3].mUnk_08 & 8) != 0) {
-            if ((data_021110bc[v3].mUnk_08 & 0x80) != 0) {
-                if ((data_021110bc[v3].mUnk_08 & 0x40) == 0) {
-                    data_021110bc[v3].mUnk_00->mY++;
-                    if (data_021110bc[v3].mUnk_00->mY >= 0x50) {
-                        data_021110bc[v3].mUnk_08 |= 0x40;
+        } else if (gDeepFryPieces[i].mState != 4 && (gDeepFryPieces[i].mState & 8) != 0) {
+            if ((gDeepFryPieces[i].mState & 0x80) != 0) {
+                if ((gDeepFryPieces[i].mState & 0x40) == 0) {
+                    gDeepFryPieces[i].mPicture->mY++;
+                    if (gDeepFryPieces[i].mPicture->mY >= 0x50) {
+                        gDeepFryPieces[i].mState |= 0x40;
                     }
                 }
-            } else if ((data_021110bc[v3].mUnk_08 & 0x20) == 0) {
-                data_021110bc[v3].mUnk_00->mY += 5;
-                if (data_021110bc[v3].mUnk_00->mY >= 0x8c) {
-                    SetPictureAnim(data_021110bc[v3].mUnk_00,
-                                   data_021110bc[v3].mUnk_0c * 4 + 6 +
-                                       data_021110bc[v3].mUnk_04 /
-                                           data_020bb704[data_02110ff0].mUnk_08[data_021110bc[v3].mUnk_0c]);
-                    data_021110bc[v3].mUnk_00->mPriority = 1;
-                    data_02110ffc.mUnk_00[v3 + 0x19] = CreatePicture(1, &data_02111214, -1, 0xf, 0);
-                    PlacePicture(data_02110ffc.mUnk_00[v3 + 0x19], data_021110bc[v3].mUnk_00->mX,
-                                 data_021110bc[v3].mUnk_00->mY, (s16) (data_021110bc[v3].mUnk_00->mPriority + 1));
-                    data_02110ffc.mUnk_00[v3 + 0xf] = CreatePicture(1, &data_02111214, -1, 0xe, 0);
-                    PlacePicture(data_02110ffc.mUnk_00[v3 + 0xf], data_021110bc[v3].mUnk_00->mX,
-                                 data_021110bc[v3].mUnk_00->mY, data_021110bc[v3].mUnk_00->mPriority);
-                    data_021110bc[v3].mUnk_08 |= 0x20;
+            } else if ((gDeepFryPieces[i].mState & 0x20) == 0) {
+                gDeepFryPieces[i].mPicture->mY += 5;
+                if (gDeepFryPieces[i].mPicture->mY >= 0x8c) {
+                    SetPictureAnim(
+                        gDeepFryPieces[i].mPicture,
+                        gDeepFryPieces[i].mKind * 4 + 6 +
+                            gDeepFryPieces[i].mFryFrames /
+                                gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind]);
+                    gDeepFryPieces[i].mPicture->mPriority = 1;
+                    gDeepFryPictures.mPictures[i + 0x19] = CreatePicture(1, &gDeepFrySp10Files, -1, 0xf, 0);
+                    PlacePicture(gDeepFryPictures.mPictures[i + 0x19], gDeepFryPieces[i].mPicture->mX,
+                                 gDeepFryPieces[i].mPicture->mY, (s16) (gDeepFryPieces[i].mPicture->mPriority + 1));
+                    gDeepFryPictures.mPictures[i + 0xf] = CreatePicture(1, &gDeepFrySp10Files, -1, 0xe, 0);
+                    PlacePicture(gDeepFryPictures.mPictures[i + 0xf], gDeepFryPieces[i].mPicture->mX,
+                                 gDeepFryPieces[i].mPicture->mY, gDeepFryPieces[i].mPicture->mPriority);
+                    gDeepFryPieces[i].mState |= 0x20;
                 }
-            } else if ((data_021110bc[v3].mUnk_08 & 0x40) == 0 &&
-                       IsPictureAnimFinished(data_021110bc[v3].mUnk_00) != 0) {
-                FreePictureAndClearPointer(&data_021110bc[v3].mUnk_00);
-                FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v3 + 0x19]);
-                FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v3 + 0xf]);
-                data_021110bc[v3].mUnk_08 |= 0x40;
+            } else if ((gDeepFryPieces[i].mState & 0x40) == 0 &&
+                       IsPictureAnimFinished(gDeepFryPieces[i].mPicture) != 0) {
+                FreePictureAndClearPointer(&gDeepFryPieces[i].mPicture);
+                FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0x19]);
+                FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0xf]);
+                gDeepFryPieces[i].mState |= 0x40;
             }
         }
     }
-    if ((v1->mUnk_3c & 0x100) != 0) {
-        data_02110ffc.mUnk_a8->mScaleX += 0x46;
-        data_02110ffc.mUnk_a8->mScaleY += 0x32;
-        if (data_02110ffc.mUnk_a8->mScaleX >= 0x1fa0) {
-            v1->mUnk_3c &= 0xfeff;
+    if ((work->mFlags & 0x100) != 0) {
+        gDeepFryPictures.mServeEffectPicture->mScaleX += 0x46;
+        gDeepFryPictures.mServeEffectPicture->mScaleY += 0x32;
+        if (gDeepFryPictures.mServeEffectPicture->mScaleX >= 0x1fa0) {
+            work->mFlags &= 0xfeff;
         }
     }
-    if (v1->mUnk_2c < v1->mUnk_2a) {
+    if (work->mDoneCount < work->mPieceCount) {
         return;
     }
-    if (v1->mUnk_2e >= v1->mUnk_2a) {
-        for (v3 = 0; v3 < v1->mUnk_2a; v3++) {
-            if (data_021110bc[v3].mUnk_0e != 2) {
-                v7 = 0;
+    if (work->mServedCount >= work->mPieceCount) {
+        for (i = 0; i < work->mPieceCount; i++) {
+            if (gDeepFryPieces[i].mDoneness != 2) {
+                allPerfect = FALSE;
             }
         }
-        if (v7 == 1) {
-            v9 = 0;
+        if (allPerfect == TRUE) {
+            result = 0;
         } else {
-            v9 = 1;
+            result = 1;
         }
-    } else if (v1->mUnk_2a >= 2 && v1->mUnk_2e >= v1->mUnk_2a / 2) {
-        v9 = 1;
+    } else if (work->mPieceCount >= 2 && work->mServedCount >= work->mPieceCount / 2) {
+        result = 1;
     } else {
-        v9 = 2;
+        result = 2;
     }
-    RecordStepResultWrapper(v9);
-    v1->mUnk_00 = func_020537e8;
+    RecordStepResultWrapper(result);
+    work->mUpdateCallback = DeepFryWaitEnd;
 }

@@ -213,7 +213,7 @@ void AdvanceTitleButton(void) {
                 if (gTitleButtons[gTitleButtonSet][work->mRow].mEnabled == TRUE) {
                     work->mState = 0x63;
                     gTitleMenuNextScene = (s32) gTitleButtons[gTitleButtonSet][work->mRow].mNextSceneFunc;
-                    func_020537c4(cooking, 0, 0x180);
+                    MemsetWrapper(cooking, 0, 0x180);
                     cooking->mCookMode = gTitleButtons[gTitleButtonSet][work->mRow].mCookMode;
                 }
             }

@@ -252,9 +252,9 @@ void LoadInfoMenuPictures(void) {
     };
 
     if (gInfoMenuMode == 0) {
-        func_020537dc(&pictureNames[1], &modeNames[0], 0x28);
+        MemcpyWrapper(&pictureNames[1], &modeNames[0], 0x28);
     } else {
-        func_020537dc(&pictureNames[1], &modeNames[1], 0x28);
+        MemcpyWrapper(&pictureNames[1], &modeNames[1], 0x28);
     }
     for (index = 0; index < 7; index++) {
         LoadPictureFiles(&pictureNames[index], &(&gInfoMenuFiles)[index]);

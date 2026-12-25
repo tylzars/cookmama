@@ -79,7 +79,7 @@ s32 BuildSingleStepTable(void) {
     if (menuMode != 0) {
         return menuMode;
     }
-    func_020537c4(gSingleStepTable, 0, 0xa2);
+    MemsetWrapper(gSingleStepTable, 0, 0xa2);
     i = 0;
     gSingleStepTableCount = i;
     if (unlockedCount > 0) {

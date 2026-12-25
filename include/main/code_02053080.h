@@ -7,146 +7,146 @@
 struct Unk02053080X;
 struct Unk02053080Z;
 struct Unk02053408Z;
-struct Unk020537e8V;
-struct Unk020537e8Y;
-struct Unk020546d8T;
+struct DeepFryParams;
+struct DeepFryWork;
+struct DeepFryPictures;
 struct Unk020546d8V;
 struct Unk02081d30B;
-struct Unk020bb258;
+struct MeasureRiceSp00Entry;
 struct PictureFiles;
 struct Picture;
-struct Unk021110bc;
+struct DeepFryPiece;
 
 struct Unk02053080X {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mContainerPicture;
     /* 04 */ s32 pad_04[1];
-    /* 08 */ struct Picture *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 08 */ struct Picture *mContainerFrontPicture;
+    /* 0c */ s32 mContentsPicture;
+    /* 10 */ s32 mStreamPicture;
+    /* 14 */ s32 mCupPicture;
+    /* 18 */ s32 mSplashPicture;
+    /* 1c */ struct Picture *mGoalLinePicture;
+    /* 20 */ s32 mSwitchPicture;
+    /* 24 */ s32 mHintPicture;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ struct Picture *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
+    /* 2c */ s32 mCupTopPicture;
+    /* 30 */ struct Picture *mSwitchBasePicture;
+    /* 34 */ struct Picture *mContainerBackPicture;
 };
 
 struct Unk02053080Z {
     /* 00 */ u8 pad_00[0x26];
-    /* 26 */ s16 mUnk_26;
+    /* 26 */ s16 mGoalAmount;
 };
 
 struct Unk02053408Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[7];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
+    /* 20 */ s32 mFlags;
+    /* 24 */ u16 mCupLevel;
+    /* 26 */ u16 mGoalAmount;
+    /* 28 */ u16 mPouredAmount;
 };
 
-struct Unk020537e8V {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s16 mUnk_08[2];
+struct DeepFryParams {
+    /* 0 */ s16 mSp10Number;
+    /* 2 */ s16 mPieceCount;
+    /* 4 */ s32 mHasTwoKinds;
+    /* 8 */ s16 mDonenessFrameCount[2];
 };
 
-struct Unk020537e8Y {
-    /* 00 */ void (*mUnk_00)();
+struct DeepFryWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
+    /* 24 */ s32 mHeldPieceIndex;
+    /* 28 */ s16 mFloatedCount;
+    /* 2a */ s16 mPieceCount;
+    /* 2c */ s16 mDoneCount;
+    /* 2e */ s16 mServedCount;
+    /* 30 */ s16 mFryingCount;
+    /* 32 */ s16 mInOilCount;
+    /* 34 */ BOOL mDragging;
+    /* 38 */ s16 mFrySlotMask;
+    /* 3a */ s16 mSuppliedCount;
+    /* 3c */ s16 mFlags;
 };
 
-struct Unk020546d8T {
-    /* 00 */ struct Picture *mUnk_00[10];
+struct DeepFryPictures {
+    /* 00 */ struct Picture *mPictures[10];
     /* 28 */ struct Picture *mUnk_28;
     /* 2c */ struct Picture *mUnk_2c;
     /* 30 */ struct Picture *mUnk_30;
     /* 34 */ struct Picture *mUnk_34;
     /* 38 */ struct Picture *mUnk_38;
     /* 3c */ s32 pad_3c[20];
-    /* 8c */ struct Picture *mUnk_8c;
+    /* 8c */ struct Picture *mPanPicture;
     /* 90 */ struct Picture *mUnk_90;
     /* 94 */ struct Picture *mUnk_94;
     /* 98 */ struct Picture *mUnk_98;
-    /* 9c */ struct Picture *mUnk_9c;
+    /* 9c */ struct Picture *mSplashPicture;
     /* a0 */ struct Picture *mUnk_a0[2];
-    /* a8 */ struct Picture *mUnk_a8;
+    /* a8 */ struct Picture *mServeEffectPicture;
     /* ac */ s32 pad_ac[1];
-    /* b0 */ struct Picture *mUnk_b0;
-    /* b4 */ struct Unk020546d8V *mUnk_b4;
+    /* b0 */ struct Picture *mSupplyPicture;
+    /* b4 */ struct Unk020546d8V *mServePicture;
     /* b8 */ struct Picture *mUnk_b8;
-    /* bc */ struct Picture *mUnk_bc;
+    /* bc */ struct Picture *mSupplyCountPicture;
 };
 
 struct Unk020546d8V {
     /* 00 */ u8 pad_00[0x6];
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
+    /* 06 */ s16 mX;
+    /* 08 */ s16 mY;
     /* 0a */ u8 pad_0a[0xa];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
+    /* 14 */ u16 mWidth;
+    /* 16 */ u16 mHeight;
 };
 
-struct Unk020bb258 {
-    /* 0 */ s16 mUnk_00;
+struct MeasureRiceSp00Entry {
+    /* 0 */ s16 mNumber;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
     /* 6 */ s16 mUnk_06;
 };
 
-struct Unk021110bc {
-    /* 00 */ struct Picture *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s16 mUnk_14;
+struct DeepFryPiece {
+    /* 00 */ struct Picture *mPicture;
+    /* 04 */ s32 mFryFrames;
+    /* 08 */ s32 mState;
+    /* 0c */ s16 mKind;
+    /* 0e */ s16 mDoneness;
+    /* 10 */ BOOL mSplashed;
+    /* 14 */ s16 mSlotBit;
     /* 16 */ u8 pad_16[0x2];
 };
 
-extern struct Unk020bb258 data_020bb258[];
-extern struct Unk020537e8V data_020bb704[];
-extern struct PictureFiles data_02110eb8;
-extern struct PictureFiles data_02110f20;
-extern struct PictureFiles data_02110f88;
-extern s32 data_02110ff0;
-extern struct Unk020546d8T data_02110ffc;
-extern struct Unk021110bc data_021110bc[];
-extern struct PictureFiles data_02111214;
+extern struct MeasureRiceSp00Entry gMeasureRiceSp00Numbers[];
+extern struct DeepFryParams gDeepFryParams[];
+extern struct PictureFiles gMeasureRiceKsp00Files;
+extern struct PictureFiles gMeasureRiceMainFontFiles;
+extern struct PictureFiles gMeasureRiceFontFiles;
+extern s32 gDeepFryVariant;
+extern struct DeepFryPictures gDeepFryPictures;
+extern struct DeepFryPiece gDeepFryPieces[];
+extern struct PictureFiles gDeepFrySp10Files;
 
-void func_02053080(void);
-s32 func_020533b8(void);
-void func_020533d8(void);
-void func_02053408(void);
-void func_020534f0(void);
-void func_02053524(void);
-s32 func_02053608(void);
-void func_02053674(void);
-void func_020536b0(void);
-char *func_02053788(char *a0, char *a1);
-void func_02053794(char *a0, char *a1, s32 a2);
-s32 func_020537a0(char *a0);
-void func_020537ac(char *a0, char *a1);
-char *func_020537b8(char *a0, char *a1);
-void *func_020537c4(void *a0, s32 a1, s32 a2);
-s32 func_020537d0(u16 *a0, u8 *a1, s32 a2);
-void func_020537dc(void *a0, void *a1, s32 a2);
-void func_020537e8(void);
+void MeasureRiceCreatePictures(void);
+s32 MeasureRicePrintTitle(void);
+void MeasureRiceWaitStart(void);
+void MeasureRiceStart(void);
+void MeasureRiceRelease(void);
+void MeasureRiceLoad(void);
+s32 MeasureRiceLoadScreen(void);
+void MeasureRiceExit(void);
+void MeasureRiceInit(void);
+char *StrstrWrapper(char *string, char *substring);
+void StrncpyWrapper(char *dest, char *src, s32 size);
+s32 StrlenWrapper(char *string);
+void StrcpyWrapper(char *dest, char *src);
+char *StrcatWrapper(char *dest, char *src);
+void *MemsetWrapper(void *dest, s32 value, s32 size);
+s32 MemcmpWrapper(u16 *first, u8 *second, s32 size);
+void MemcpyWrapper(void *dest, void *src, s32 size);
+void DeepFryWaitEnd(void);

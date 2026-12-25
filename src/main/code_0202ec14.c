@@ -165,14 +165,14 @@ s32 GetSaveDataSize(void) {
 }
 
 void CopySaveData(struct SaveData *source, u8 *dest) {
-    func_020537dc(dest, source, SAVE_DATA_SIZE);
+    MemcpyWrapper(dest, source, SAVE_DATA_SIZE);
 }
 
 BOOL WriteChangedSaveData(void) {
     s32 error;
 
     error = 0;
-    if (func_020537d0(&gSaveData.mCrc, gSavedSaveData, SAVE_DATA_SIZE) != 0) {
+    if (MemcmpWrapper(&gSaveData.mCrc, gSavedSaveData, SAVE_DATA_SIZE) != 0) {
         gSaveData.mCrc = GetCRC16(error, ((struct SaveData *) &gSaveData)->mUnk_02, 0x106);
         error = WriteSaveData();
         CopySaveData(&gSaveData, gSavedSaveData);

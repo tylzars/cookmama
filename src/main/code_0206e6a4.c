@@ -275,17 +275,17 @@ void *FormatPaddedNumber(s32 number, s32 padding) {
     rest = number;
     started = 0;
     divisor = 0x2710;
-    func_020537c4(gPaddedNumberText, started, 0x10);
+    MemsetWrapper(gPaddedNumberText, started, 0x10);
     while (TRUE) {
         digit = rest / divisor;
         if (digit == 0) {
             if (divisor == 1 || padding == 1 || started == 1) {
-                func_020537b8(gPaddedNumberText, gNumberChars.mDigits[0]);
+                StrcatWrapper(gPaddedNumberText, gNumberChars.mDigits[0]);
             } else if (padding == 2) {
-                func_020537b8(gPaddedNumberText, gNumberChars.mSpace);
+                StrcatWrapper(gPaddedNumberText, gNumberChars.mSpace);
             }
         } else {
-            func_020537b8(gPaddedNumberText, gNumberChars.mDigits[digit]);
+            StrcatWrapper(gPaddedNumberText, gNumberChars.mDigits[digit]);
             started = 1;
         }
         rest = rest % divisor;

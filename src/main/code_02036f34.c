@@ -52,7 +52,7 @@ void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 num
         pos++;
     }
     if (bitmapName != NULL) {
-        if (!func_02053788(bitmapName, "*")) {
+        if (!StrstrWrapper(bitmapName, "*")) {
             OS_SPrintf(names->mSource.mNcbrName + pos, "%d.NCBR", number);
         } else {
             OS_SPrintf(names->mSource.mNcbrName + pos, "%d*.NCBR", number);
@@ -60,7 +60,7 @@ void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 num
     }
     charsName = names->mSource.mCharsName;
     if (charsName != NULL) {
-        if (!func_02053788(charsName, "*")) {
+        if (!StrstrWrapper(charsName, "*")) {
             OS_SPrintf(names->mSource.mCharsName + pos, "%d.NCGR", number);
         } else {
             OS_SPrintf(names->mSource.mCharsName + pos, "%d*.NCGR", number);
@@ -68,7 +68,7 @@ void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 num
     }
     cellsName = names->mSource.mCellsName;
     if (cellsName != NULL) {
-        if (!func_02053788(cellsName, "*")) {
+        if (!StrstrWrapper(cellsName, "*")) {
             OS_SPrintf(names->mSource.mCellsName + pos, "%d.NCER", number);
         } else {
             OS_SPrintf(names->mSource.mCellsName + pos, "%d*.NCER", number);
@@ -76,7 +76,7 @@ void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 num
     }
     cellAnimsName = names->mSource.mCellAnimsName;
     if (cellAnimsName != NULL) {
-        if (!func_02053788(cellAnimsName, "*")) {
+        if (!StrstrWrapper(cellAnimsName, "*")) {
             OS_SPrintf(names->mSource.mCellAnimsName + pos, "%d.NANR", number);
         } else {
             OS_SPrintf(names->mSource.mCellAnimsName + pos, "%d*.NANR", number);
@@ -86,7 +86,7 @@ void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 num
     if (paletteName == NULL) {
         return;
     }
-    if (!func_02053788(paletteName, "*")) {
+    if (!StrstrWrapper(paletteName, "*")) {
         OS_SPrintf(names->mSource.mPaletteName + pos, "%d.NCLR", number);
         return;
     }

@@ -26,57 +26,57 @@
 
 #pragma opt_strength_reduction off
 
-struct PictureFiles data_0211169c;
-struct PictureFiles data_02111704;
-struct PictureFiles data_0211176c;
-struct PictureFiles data_021117d4;
-void (*data_0211183c)();
-struct Unk02111840B *data_02111840;
-struct PictureFiles data_02111844;
+struct PictureFiles gMakeShapeSp00Files;
+struct PictureFiles gMakeShapeSp10Files;
+struct PictureFiles gMakeShapeKsp01Files;
+struct PictureFiles gMakeShapeFontFiles;
+void (*gDrawSauceNextScene)();
+struct DrawSaucePoint *gDrawSauceDots;
+struct PictureFiles gDrawSauceSp00Files;
 
-void func_02057754(void) {
-    struct Unk02057280X *v1;
-    s32 v2;
-    s32 v3;
+void DrawSauceCreatePictures(void) {
+    struct DrawSauceWork *work;
+    s32 variant;
+    s32 anim;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    switch (v2) {
+    work = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    switch (variant) {
         case 0:
-            v3 = 2;
+            anim = 2;
             break;
         case 1:
         case 2:
-            v3 = 0x12;
+            anim = 0x12;
             break;
         default:
-            v3 = 0x1c;
+            anim = 0x1c;
             break;
     }
-    v1->mUnk_1c = CreatePicture(1, &data_02111844, v3, -1, 0);
-    v1->mUnk_1c->mPriority = 0xa;
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_20 = CreatePicture(1, &data_02111844, 9, -1, 0);
-    v1->mUnk_20->mX = 0x28;
-    v1->mUnk_20->mY = 0xa8;
-    v1->mUnk_20->mPriority = 0xb;
+    work->mSaucePicture = CreatePicture(1, &gDrawSauceSp00Files, anim, -1, 0);
+    work->mSaucePicture->mPriority = 0xa;
+    work->mSaucePicture->mAlpha = 0;
+    work->mFinishPicture = CreatePicture(1, &gDrawSauceSp00Files, 9, -1, 0);
+    work->mFinishPicture->mX = 0x28;
+    work->mFinishPicture->mY = 0xa8;
+    work->mFinishPicture->mPriority = 0xb;
 }
 
-void func_02057724(void) {
-    void (**v1)();
+void DrawSauceWaitStart(void) {
+    void (**update)();
 
-    v1 = GetCurrentTask();
+    update = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_02057280;
+    *update = DrawSaucePlay;
 }
 
-static inline void Unk02057280Frame(struct Unk02057280X *v1) {
+static inline void RefreshSaucePictureCell(struct DrawSauceWork *work) {
     s32 base;
 
-    if (v1->mUnk_2c % 30 == 0) {
+    if (work->mDotCount % 30 == 0) {
         switch (GetCooking()->mUnk_14) {
             case 0:
                 base = 2;
@@ -89,255 +89,256 @@ static inline void Unk02057280Frame(struct Unk02057280X *v1) {
                 base = 0x1c;
                 break;
         }
-        SetPictureCell(v1->mUnk_1c, base + v1->mUnk_2c / 30);
+        SetPictureCell(work->mSaucePicture, base + work->mDotCount / 30);
     }
 }
 
-void func_02057280(void) {
-    struct Unk02057280X *v1;
-    struct TouchState *v2;
-    s32 v3;
+void DrawSaucePlay(void) {
+    struct DrawSauceWork *work;
+    struct TouchState *touch;
+    BOOL finished;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = 0;
-    if (IsPicturePressed(v1->mUnk_20, v3) != 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    finished = FALSE;
+    if (IsPicturePressed(work->mFinishPicture, finished) != 0) {
         PlaySoundEffect(1);
-        SetPictureCell(v1->mUnk_20, 0xa);
-        v3 = 1;
-    } else if (v2->mTouch == 1) {
-        v1->mUnk_1c->mX = v2->mX;
-        v1->mUnk_1c->mY = v2->mY;
-        if (v1->mUnk_24 == 0) {
-            v1->mUnk_1c->mAlpha = 0x1f;
-            v1->mUnk_28 = v2->mX;
-            v1->mUnk_2a = v2->mY;
-            if (func_02057128(v1->mUnk_28, v1->mUnk_2a) == 0) {
-                v1->mUnk_24 = 1;
-                func_02056fac(v1->mUnk_28, v1->mUnk_2a);
-                data_02111840[v1->mUnk_2c].mUnk_00 = v1->mUnk_28;
-                data_02111840[v1->mUnk_2c].mUnk_02 = v1->mUnk_2a;
-                v1->mUnk_2c++;
-                Unk02057280Frame(v1);
-                if (v1->mUnk_2c >= 0xb4) {
-                    v3 = 1;
+        SetPictureCell(work->mFinishPicture, 0xa);
+        finished = TRUE;
+    } else if (touch->mTouch == 1) {
+        work->mSaucePicture->mX = touch->mX;
+        work->mSaucePicture->mY = touch->mY;
+        if (work->mDrawing == FALSE) {
+            work->mSaucePicture->mAlpha = 0x1f;
+            work->mPrevTouchX = touch->mX;
+            work->mPrevTouchY = touch->mY;
+            if (DrawSauceIsSpotBlocked(work->mPrevTouchX, work->mPrevTouchY) == 0) {
+                work->mDrawing = TRUE;
+                DrawSauceAddDot(work->mPrevTouchX, work->mPrevTouchY);
+                gDrawSauceDots[work->mDotCount].mX = work->mPrevTouchX;
+                gDrawSauceDots[work->mDotCount].mY = work->mPrevTouchY;
+                work->mDotCount++;
+                RefreshSaucePictureCell(work);
+                if (work->mDotCount >= 0xb4) {
+                    finished = TRUE;
                 }
                 PlaySoundEffect(0x50);
-                v1->mUnk_34 = 1;
+                work->mSoundFrames = 1;
             }
         } else {
-            if (!(v1->mUnk_2a < v2->mY + 4 && v1->mUnk_2a > v2->mY - 4 && v1->mUnk_28 < v2->mX + 4 &&
-                  v1->mUnk_28 > v2->mX - 4)) {
+            if (!(work->mPrevTouchY < touch->mY + 4 && work->mPrevTouchY > touch->mY - 4 &&
+                  work->mPrevTouchX < touch->mX + 4 && work->mPrevTouchX > touch->mX - 4)) {
                 s32 t;
-                s32 v4 = v2->mY - v1->mUnk_2a;
-                s32 v5 = v2->mX - v1->mUnk_28;
-                s32 v6 = v5 * v5 + v4 * v4;
-                s32 v7 = FX_Atan2Idx(v4, v5);
+                s32 stepY = touch->mY - work->mPrevTouchY;
+                s32 stepX = touch->mX - work->mPrevTouchX;
+                s32 lengthSquared = stepX * stepX + stepY * stepY;
+                s32 angle = FX_Atan2Idx(stepY, stepX);
                 u16 x;
                 u16 y;
 
                 t = 0;
-                if (v6 > 0) {
-                    s16 v8 = data_0207c53c->mUnk_00[(v7 >> 4) * 2 + 1];
-                    s16 v9 = data_0207c53c->mUnk_00[(v7 >> 4) * 2];
+                if (lengthSquared > 0) {
+                    s16 cosine = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1];
+                    s16 sine = data_0207c53c->mUnk_00[(angle >> 4) * 2];
 
                     do {
-                        x = v1->mUnk_28 + t * v8 / 0x1000;
-                        y = v1->mUnk_2a + t * v9 / 0x1000;
-                        if (func_02057128(x, y) == 1) {
+                        x = work->mPrevTouchX + t * cosine / 0x1000;
+                        y = work->mPrevTouchY + t * sine / 0x1000;
+                        if (DrawSauceIsSpotBlocked(x, y) == 1) {
                             StopSound(0x50);
-                            v1->mUnk_34 = 0;
+                            work->mSoundFrames = 0;
                         } else {
-                            if (v1->mUnk_34 == 0) {
+                            if (work->mSoundFrames == 0) {
                                 PlaySoundEffect(0x50);
-                                v1->mUnk_34 = 1;
+                                work->mSoundFrames = 1;
                             }
-                            func_02056fac(x, y);
-                            data_02111840[v1->mUnk_2c].mUnk_00 = x;
-                            data_02111840[v1->mUnk_2c].mUnk_02 = y;
-                            v1->mUnk_2c++;
-                            Unk02057280Frame(v1);
-                            if (v1->mUnk_2c >= 0xb4) {
-                                v3 = 1;
+                            DrawSauceAddDot(x, y);
+                            gDrawSauceDots[work->mDotCount].mX = x;
+                            gDrawSauceDots[work->mDotCount].mY = y;
+                            work->mDotCount++;
+                            RefreshSaucePictureCell(work);
+                            if (work->mDotCount >= 0xb4) {
+                                finished = TRUE;
                                 break;
                             }
                         }
                         t += 4;
-                    } while (v6 > t * t);
+                    } while (lengthSquared > t * t);
                 }
-                v1->mUnk_28 = v2->mX;
-                v1->mUnk_2a = v2->mY;
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
             } else {
-                v1->mUnk_34++;
-                if (v1->mUnk_34 > 0x10) {
+                work->mSoundFrames++;
+                if (work->mSoundFrames > 0x10) {
                     StopSound(0x50);
-                    v1->mUnk_34 = 0;
+                    work->mSoundFrames = 0;
                 }
             }
         }
     } else {
         StopSound(0x50);
-        v1->mUnk_1c->mAlpha = 0;
-        v1->mUnk_24 = 0;
+        work->mSaucePicture->mAlpha = 0;
+        work->mDrawing = FALSE;
     }
-    if (GetClockState() != 2 && v3 != 1) {
+    if (GetClockState() != 2 && finished != TRUE) {
         return;
     }
-    if (v1->mUnk_2c >= 0xb4) {
-        v1->mUnk_1c->mFlags |= 0x40;
-        SetPictureAnim(v1->mUnk_1c, 0);
+    if (work->mDotCount >= 0xb4) {
+        work->mSaucePicture->mFlags |= 0x40;
+        SetPictureAnim(work->mSaucePicture, 0);
     }
     SetClockState(0);
     StopSound(0x50);
-    v1->mUnk_00 = func_020570a8;
+    work->mUpdateCallback = DrawSauceWaitEnd;
 }
 
-s32 func_02057128(s32 a0, s32 a1) {
-    struct Unk02057280X *p;
+// TRUE when a dot is already near or the spot is outside the drawing ellipse.
+BOOL DrawSauceIsSpotBlocked(s32 spotX, s32 spotY) {
+    struct DrawSauceWork *work;
     s32 x;
-    s32 v1;
-    s32 v2;
+    s32 radiusX;
+    s32 radiusY;
     s32 y;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    s32 offsetX;
+    s32 offsetY;
+    s32 variant;
 
-    p = GetCurrentTask();
+    work = GetCurrentTask();
     {
         s32 i;
-        for (i = 0; i < p->mUnk_2c; i++) {
-            s32 v6 = 0;
+        for (i = 0; i < work->mDotCount; i++) {
+            s32 matches = 0;
 
-            if (a0 >= data_02111840[i].mUnk_00 - 2 && a0 <= data_02111840[i].mUnk_00 + 2) {
-                v6++;
+            if (spotX >= gDrawSauceDots[i].mX - 2 && spotX <= gDrawSauceDots[i].mX + 2) {
+                matches++;
             }
-            if (a1 >= data_02111840[i].mUnk_02 - 2 && a1 <= data_02111840[i].mUnk_02 + 2) {
-                v6++;
+            if (spotY >= gDrawSauceDots[i].mY - 2 && spotY <= gDrawSauceDots[i].mY + 2) {
+                matches++;
             }
-            if (v6 == 2) {
-                return 1;
+            if (matches == 2) {
+                return TRUE;
             }
         }
     }
-    v5 = GetCooking()->mUnk_14;
-    if (v5 == 3) {
-        v1 = 0x4c;
-        v2 = 0x24;
+    variant = GetCooking()->mUnk_14;
+    if (variant == 3) {
+        radiusX = 0x4c;
+        radiusY = 0x24;
     } else {
-        v1 = 0x5c;
-        v2 = 0x2c;
+        radiusX = 0x5c;
+        radiusY = 0x2c;
     }
-    v3 = a0 - 0x80;
-    v4 = a1 - 0x75;
-    x = v1 * data_0207c53c->mUnk_00[(FX_Atan2Idx(v4 * (v1 / v2), v3) >> 4) * 2 + 1] / 0x1000;
-    v3 = a0 - 0x80;
-    v4 = a1 - 0x75;
-    y = v2 * data_0207c53c->mUnk_00[(FX_Atan2Idx(v4, v3) >> 4) * 2] / 0x1000;
-    return v3 * v3 + v4 * v4 >= x * x + y * y;
+    offsetX = spotX - 0x80;
+    offsetY = spotY - 0x75;
+    x = radiusX * data_0207c53c->mUnk_00[(FX_Atan2Idx(offsetY * (radiusX / radiusY), offsetX) >> 4) * 2 + 1] / 0x1000;
+    offsetX = spotX - 0x80;
+    offsetY = spotY - 0x75;
+    y = radiusY * data_0207c53c->mUnk_00[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] / 0x1000;
+    return offsetX * offsetX + offsetY * offsetY >= x * x + y * y;
 }
 
-void func_020570a8(void) {
-    struct Unk02057280X *v1;
+void DrawSauceWaitEnd(void) {
+    struct DrawSauceWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_30 == 0) {
-        if (v1->mUnk_2c != 0) {
+    work = GetCurrentTask();
+    if (work->mResultRecorded == 0) {
+        if (work->mDotCount != 0) {
             RecordStepResult(0);
         } else {
             RecordStepResult(2);
         }
-        v1->mUnk_30 = v1->mUnk_30 + 1;
+        work->mResultRecorded = work->mResultRecorded + 1;
     }
     if (GetStepStatus() != 3) {
         return;
     }
-    data_0211183c = AdvanceCooking;
-    GetCooking()->mExitCallback = func_02056f88;
-    v1->mUnk_10 = 1;
+    gDrawSauceNextScene = AdvanceCooking;
+    GetCooking()->mExitCallback = DrawSauceReleaseDrawing;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_02056fac(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct Picture *v3;
-    struct Picture *v4;
+void DrawSauceAddDot(s32 x, s32 y) {
+    s32 variant;
+    s32 paletteNumber;
+    struct Picture *firstPicture;
+    struct Picture *secondPicture;
 
-    v1 = GetCooking()->mUnk_14;
-    switch (v1) {
+    variant = GetCooking()->mUnk_14;
+    switch (variant) {
         case 0:
-            v2 = 2;
+            paletteNumber = 2;
             break;
         case 1:
         case 2:
-            v2 = 4;
+            paletteNumber = 4;
             break;
         default:
-            v2 = 6;
+            paletteNumber = 6;
             break;
     }
-    v3 = CreatePicture(2, &data_02111844, 0, -1, 0x2000);
-    v3->mX = a0 - 8;
-    v3->mY = a1 - 8;
-    v3->mPriority = 0x19;
-    SetImagePictureRect(v3, 0x20, 0x40, 0x10, 0x10);
-    v3->mQuad->mPaletteNumber = v2;
-    v4 = CreatePicture(2, &data_02111844, 0, -1, 0x2000);
-    v4->mX = a0 - 8;
-    v4->mY = a1 - 8;
-    v4->mPriority = 0x14;
-    SetImagePictureRect(v4, 0x30, 0x40, 0x10, 0x10);
-    v4->mQuad->mPaletteNumber = v2;
+    firstPicture = CreatePicture(2, &gDrawSauceSp00Files, 0, -1, DRAW_SAUCE_DOT_FLAG);
+    firstPicture->mX = x - 8;
+    firstPicture->mY = y - 8;
+    firstPicture->mPriority = 0x19;
+    SetImagePictureRect(firstPicture, 0x20, 0x40, 0x10, 0x10);
+    firstPicture->mQuad->mPaletteNumber = paletteNumber;
+    secondPicture = CreatePicture(2, &gDrawSauceSp00Files, 0, -1, DRAW_SAUCE_DOT_FLAG);
+    secondPicture->mX = x - 8;
+    secondPicture->mY = y - 8;
+    secondPicture->mPriority = 0x14;
+    SetImagePictureRect(secondPicture, 0x30, 0x40, 0x10, 0x10);
+    secondPicture->mQuad->mPaletteNumber = paletteNumber;
 }
 
-void func_02056f88(void) {
-    FreePicturesWithFlags(0x2000);
-    ReleasePictureFiles(&data_02111844);
+void DrawSauceReleaseDrawing(void) {
+    FreePicturesWithFlags(DRAW_SAUCE_DOT_FLAG);
+    ReleasePictureFiles(&gDrawSauceSp00Files);
 }
 
-void func_02056ee0(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
+void MakeShapeInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02111698 = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 0xf;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gMakeShapeNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 0xf;
     }
-    func_02056e00();
-    func_02056d48();
+    MakeShapeLoadScreen();
+    MakeShapeLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02056c6c, 0x10);
-    v1->mUpdateCallback = func_02056ea4;
-    v1->mExitCallback = func_02056e88;
+    AddTask(MakeShapeStart, 0x10);
+    task->mUpdateCallback = MakeShapeUpdate;
+    task->mExitCallback = MakeShapeExit;
     SetDisplaysOn(1);
 }
 
-void func_02056ea4(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void MakeShapeUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111698;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02111698 = 0;
+    task = GetCurrentTask();
+    nextScene = gMakeShapeNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gMakeShapeNextScene = NULL;
     }
 }
 
-void func_02056e88(void) {
+void MakeShapeExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_02056d14();
+    MakeShapeRelease();
 }
 
-s32 func_02056e00(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 MakeShapeLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
         0,
         0,
@@ -346,60 +347,60 @@ s32 func_02056e00(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02056d48(void) {
-    struct PictureFileNames b0[3] = {
+void MakeShapeLoad(void) {
+    struct PictureFileNames fileNames[3] = {
         {{0, 0, "data/yama/sp/MG010_sp00.NCBR", "data/yama/sp/MG010_sp00.NCER", "data/yama/sp/MG010_sp00.NANR",
           "data/yama/sp/MG010_sp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG010_sp10.NCBR", "data/yama/sp/MG010_sp10.NCER", 0, "data/yama/sp/MG010_sp10.NCLR"}},
         {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
     };
-    s32 v3;
-    s8 v5;
+    s32 variant;
+    s8 digit;
 
-    v3 = GetCooking()->mUnk_14;
-    if (v3 >= 2) {
-        v3 = 0;
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 2) {
+        variant = 0;
     }
-    v5 = v3 + 0x30;
-    ((s8 *) b0[1].mSource.mNcbrName)[0x16] = v5;
-    ((s8 *) b0[1].mSource.mCellsName)[0x16] = v5;
-    ((s8 *) b0[1].mSource.mPaletteName)[0x16] = v5;
-    LoadPictureFiles(&b0[0], &data_0211169c);
-    LoadPictureFiles(&b0[1], &data_02111704);
-    LoadPictureFiles(&b0[2], &data_0211176c);
+    digit = variant + 0x30;
+    ((s8 *) fileNames[1].mSource.mNcbrName)[0x16] = digit;
+    ((s8 *) fileNames[1].mSource.mCellsName)[0x16] = digit;
+    ((s8 *) fileNames[1].mSource.mPaletteName)[0x16] = digit;
+    LoadPictureFiles(&fileNames[0], &gMakeShapeSp00Files);
+    LoadPictureFiles(&fileNames[1], &gMakeShapeSp10Files);
+    LoadPictureFiles(&fileNames[2], &gMakeShapeKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &data_021117d4);
+    LoadFontFiles(2, &gMakeShapeFontFiles);
 }
 
-void func_02056d14(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void MakeShapeRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0211169c;
-    v2 = 0;
+    files = &gMakeShapeSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_02056c6c(void) {
-    void (**v1)();
-    s32 v2;
-    struct Unk02056c6cZ *v3;
+void MakeShapeStart(void) {
+    void (**work)();
+    s32 i;
+    struct Unk02056c6cZ *piece;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_021117d4);
+    work = GetCurrentTask();
+    PrintStepTitle(&gMakeShapeFontFiles);
     AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
         SetClockFrameCount(0xe10);
@@ -407,33 +408,33 @@ void func_02056c6c(void) {
         SetClockFrameCount(0x5dc);
     }
     func_0206d550(0xa, 5);
-    func_02056b40();
-    for (v2 = 1; v2 < 5; v2++) {
-        v3 = (struct Unk02056c6cZ *) AddTask(func_0205632c, 0x11);
-        v3->mUnk_24 = v1;
-        v3->mUnk_28 = v2;
+    MakeShapeCreatePictures();
+    for (i = 1; i < 5; i++) {
+        piece = (struct Unk02056c6cZ *) AddTask(MakeShapePieceInit, 0x11);
+        piece->mWork = work;
+        piece->mIndex = i;
     }
-    *v1 = func_02056afc;
+    *work = MakeShapeWaitStart;
 }
 
-void func_02056b40(void) {
-    struct Unk02056b40Y *v1;
+void MakeShapeCreatePictures(void) {
+    struct Unk02056b40Y *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_0211169c, 2, -1, 0);
-    v1->mUnk_1c->mX = 0x38;
-    v1->mUnk_1c->mY = 0x78;
-    v1->mUnk_1c->mPriority = 0xf;
-    v1->mUnk_20 = CreatePicture(1, &data_0211169c, 3, -1, 0);
-    v1->mUnk_20->mX = 0xc8;
-    v1->mUnk_20->mY = 0x78;
-    v1->mUnk_20->mPriority = 0xf;
-    v1->mUnk_24 = CreatePicture(1, &data_02111704, 0, -1, 0);
-    v1->mUnk_24->mX = 0xe0;
-    v1->mUnk_24->mY = 0x60;
-    v1->mUnk_24->mPriority = 0x14;
-    v1->mUnk_28 = CreatePicture(1, &data_0211176c, 0, -1, 0);
-    v1->mUnk_28->mX = 0x80;
-    v1->mUnk_28->mY = 0x60;
-    v1->mUnk_28->mPriority = 0x32;
+    work = GetCurrentTask();
+    work->mLeftHandPicture = CreatePicture(1, &gMakeShapeSp00Files, 2, -1, 0);
+    work->mLeftHandPicture->mX = 0x38;
+    work->mLeftHandPicture->mY = 0x78;
+    work->mLeftHandPicture->mPriority = 0xf;
+    work->mRightHandPicture = CreatePicture(1, &gMakeShapeSp00Files, 3, -1, 0);
+    work->mRightHandPicture->mX = 0xc8;
+    work->mRightHandPicture->mY = 0x78;
+    work->mRightHandPicture->mPriority = 0xf;
+    work->mFoodPicture = CreatePicture(1, &gMakeShapeSp10Files, 0, -1, 0);
+    work->mFoodPicture->mX = 0xe0;
+    work->mFoodPicture->mY = 0x60;
+    work->mFoodPicture->mPriority = 0x14;
+    work->mBackPicture = CreatePicture(1, &gMakeShapeKsp01Files, 0, -1, 0);
+    work->mBackPicture->mX = 0x80;
+    work->mBackPicture->mY = 0x60;
+    work->mBackPicture->mPriority = 0x32;
 }

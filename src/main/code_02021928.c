@@ -54,13 +54,13 @@ void StepResultLoad(void) {
         result = 1;
     }
     name = (char *) fileNames[1].mSource.mCharsName;
-    digitIndex = func_020537a0(name) - 6;
+    digitIndex = StrlenWrapper(name) - 6;
     name[digitIndex] = result + 0x31;
     name = (char *) fileNames[1].mSource.mCellsName;
-    digitIndex = func_020537a0(name) - 6;
+    digitIndex = StrlenWrapper(name) - 6;
     name[digitIndex] = result + 0x31;
     name = (char *) fileNames[1].mSource.mCellAnimsName;
-    digitIndex = func_020537a0(name) - 6;
+    digitIndex = StrlenWrapper(name) - 6;
     name[digitIndex] = result + 0x31;
     for (i = 0; i < 2; i++) {
         LoadPictureFiles(&fileNames[i], &(&gStepResultFiles)[i]);

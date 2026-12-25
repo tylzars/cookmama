@@ -103,11 +103,11 @@ BOOL SetRecipeBgFileNumber(struct BackgroundFileNames *background) {
         return FALSE;
     }
     charsName = background->mSource.mCharsName;
-    func_020537dc(charsName + (func_020537a0(charsName) - 9), recipe->mNumber, 3);
+    MemcpyWrapper(charsName + (StrlenWrapper(charsName) - 9), recipe->mNumber, 3);
     paletteName = background->mSource.mPaletteName;
-    func_020537dc(paletteName + (func_020537a0(paletteName) - 9), recipe->mNumber, 3);
+    MemcpyWrapper(paletteName + (StrlenWrapper(paletteName) - 9), recipe->mNumber, 3);
     screenMapName = background->mSource.mScreenMapName;
-    func_020537dc(screenMapName + (func_020537a0(screenMapName) - 9), recipe->mNumber, 3);
+    MemcpyWrapper(screenMapName + (StrlenWrapper(screenMapName) - 9), recipe->mNumber, 3);
     return TRUE;
 }
 
@@ -259,7 +259,7 @@ void ResetSaveData(void) {
     starters = GetStarterRecipeIds(0);
     save = (struct SaveData *) GetSaveData();
     singleSteps = GetSingleStep(0);
-    func_020537c4(save, 0, SAVE_DATA_SIZE);
+    MemsetWrapper(save, 0, SAVE_DATA_SIZE);
     SetSaveDataMagic();
     for (i = 0; starters[i] != 0; i++) {
     }

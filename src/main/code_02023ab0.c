@@ -22,8 +22,8 @@ void PrintMixName(void) {
     GetCooking();
     DeleteTextsOfKind(3);
     params = SetupTextParams(0x23);
-    func_020537ac(params->mString, data_020aed70);
-    func_020537b8(params->mString, GetMixName(gFirstMixRecipe, gSelectedRecipe));
+    StrcpyWrapper(params->mString, data_020aed70);
+    StrcatWrapper(params->mString, GetMixName(gFirstMixRecipe, gSelectedRecipe));
     CreateTextFromTable(0x23, gPopupFontFiles);
 }
 
@@ -37,7 +37,7 @@ void PrintNewRecipeText(void) {
     SetupTextParams(0x37);
     CreateTextFromTable(0x37, gPopupFontFiles);
     params = SetupTextParams(0x36);
-    func_020537ac(params->mString, GetRecipe(GetNewRecipeId())->mName);
+    StrcpyWrapper(params->mString, GetRecipe(GetNewRecipeId())->mName);
     CreateTextFromTable(0x36, gPopupFontFiles);
 }
 
@@ -74,7 +74,7 @@ void PrintRecipePrompt(void) {
                 partnerParams = SetupTextParams(0x1d);
                 partnerParams->mString = firstRecipe->mUnk_08;
                 CreateTextFromTable(0x1d, gPromptFontFiles);
-                if (func_02053788(partnerParams->mString, data_020aed60)) {
+                if (StrstrWrapper(partnerParams->mString, data_020aed60)) {
                     SetupTextParams(0x1f);
                     CreateTextFromTable(0x1f, gPromptFontFiles);
                     return;
@@ -102,7 +102,7 @@ void PrintRecipePrompt(void) {
             pairParams = SetupTextParams(0x20);
             pairParams->mString = recipe->mUnk_08;
             CreateTextFromTable(0x20, gPromptFontFiles);
-            if (func_02053788(pairParams->mString, data_020aed64)) {
+            if (StrstrWrapper(pairParams->mString, data_020aed64)) {
                 SetupTextParams(0x22);
                 CreateTextFromTable(0x22, gPromptFontFiles);
                 return;
@@ -114,7 +114,7 @@ void PrintRecipePrompt(void) {
         mixParams = SetupTextParams(0x1a);
         mixParams->mString = recipe->mUnk_08;
         CreateTextFromTable(0x1a, gPromptFontFiles);
-        if (func_02053788(mixParams->mString, data_020aed68)) {
+        if (StrstrWrapper(mixParams->mString, data_020aed68)) {
             SetupTextParams(0x1c);
             CreateTextFromTable(0x1c, gPromptFontFiles);
             return;
@@ -126,7 +126,7 @@ void PrintRecipePrompt(void) {
     singleParams = SetupTextParams(0x1a);
     singleParams->mString = recipe->mUnk_08;
     CreateTextFromTable(0x1a, gPromptFontFiles);
-    if (func_02053788(singleParams->mString, data_020aed6c)) {
+    if (StrstrWrapper(singleParams->mString, data_020aed6c)) {
         SetupTextParams(0x1c);
         CreateTextFromTable(0x1c, gPromptFontFiles);
         return;

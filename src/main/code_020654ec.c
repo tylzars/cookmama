@@ -281,10 +281,10 @@ void func_02065958(void) {
         SetClockFrameCount(0x834);
     }
     v2 = data_02112ad0 == 0 ? 5 : 0xa;
-    v1->mUnk_5c = v2;
-    func_0206d550(0x28, v1->mUnk_5c);
+    v1->mMashCount = v2;
+    func_0206d550(0x28, v1->mMashCount);
     func_02065864();
-    v1->mUnk_00 = func_02065820;
+    v1->mUpdateCallback = func_02065820;
 }
 
 void func_02065864(void) {

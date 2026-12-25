@@ -16,8 +16,8 @@ void PrintRecipeName(void) {
     cooking = GetCooking();
     if (cooking->mCookMode == 3) {
         params = SetupTextParams(7);
-        func_020537ac(params->mString, gPercentText);
-        func_020537b8(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
+        StrcpyWrapper(params->mString, gPercentText);
+        StrcatWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
         CreateTextFromTable(7, gStepSelectSubFontFiles);
         return;
     }

@@ -29,16 +29,16 @@ void PrintInfoMenuPrompt(void) {
             SetupTextParams(singleStep->mRecordKind + 0x30);
             CreateTextFromTable(singleStep->mRecordKind + 0x30, gInfoMenuPromptFontFiles);
             params = SetupTextParams(0x32);
-            func_02053794(params->mString + 1, digits[10], 1);
+            StrncpyWrapper(params->mString + 1, digits[10], 1);
             if (singleStep->mRecordKind != 0) {
                 params->mX = 0x2c;
             } else {
                 params->mX = 0x58;
             }
             if (records->mUnk_02[stepIndex].mUnk_00 > 9) {
-                func_02053794(params->mString + 1, digits[records->mUnk_02[stepIndex].mUnk_00 / 10], 1);
+                StrncpyWrapper(params->mString + 1, digits[records->mUnk_02[stepIndex].mUnk_00 / 10], 1);
             }
-            func_02053794(params->mString + 2, digits[records->mUnk_02[stepIndex].mUnk_00 % 10], 1);
+            StrncpyWrapper(params->mString + 2, digits[records->mUnk_02[stepIndex].mUnk_00 % 10], 1);
             CreateTextFromTable(0x32, gInfoMenuPromptFontFiles);
         } else {
             SetupTextParams(0x2c);

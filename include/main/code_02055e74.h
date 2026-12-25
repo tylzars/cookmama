@@ -7,79 +7,79 @@ struct PictureSource;
 struct Unk02055e74X;
 struct Unk020562d8Y;
 struct Unk020562d8Z;
-struct Unk0205632cY;
+struct MakeShapePieceWork;
 struct Unk020564bcZ;
-struct Unk02056568Z;
+struct MakeShapeWork;
 struct Picture;
 
 struct Unk02055e74X {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ struct Picture *mUnk_28;
+    /* 1c */ struct Picture *mFoodPicture;
+    /* 20 */ struct Picture *mBoxPicture;
+    /* 24 */ struct Picture *mGraterPicture;
+    /* 28 */ struct Picture *mGratedAmountPicture;
 };
 
 struct Unk020562d8Y {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Unk020562d8Z *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mBackPicture;
+    /* 24 */ struct Unk020562d8Z *mWork;
+    /* 28 */ s32 mIndex;
 };
 
 struct Unk020562d8Z {
     /* 00 */ s32 pad_00[14];
-    /* 38 */ s32 mUnk_38;
+    /* 38 */ s32 mShapeCount;
 };
 
-struct Unk0205632cY {
-    /* 00 */ void (*mUnk_00)();
+struct MakeShapePieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mBackPicture;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mIndex;
 };
 
 struct Unk020564bcZ {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[8];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 34 */ s32 mStateFrames;
+    /* 38 */ s32 mShapeCount;
 };
 
-struct Unk02056568Z {
-    /* 00 */ void (*mUnk_00)();
+struct MakeShapeWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Picture *mUnk_24;
+    /* 1c */ struct Picture *mLeftHandPicture;
+    /* 20 */ struct Picture *mRightHandPicture;
+    /* 24 */ struct Picture *mFoodPicture;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 2c */ s32 mTossCount;
+    /* 30 */ s32 mState;
+    /* 34 */ s32 mStateFrames;
+    /* 38 */ s32 mShapeCount;
+    /* 3c */ s32 mTouchStartX;
 };
 
-extern struct PictureFiles data_02111630;
-extern void (*data_02111698)();
-extern struct PictureFiles data_02111704;
+extern struct PictureFiles gGrateFontFiles;
+extern void (*gMakeShapeNextScene)();
+extern struct PictureFiles gMakeShapeSp10Files;
 
-void func_02055e74(void);
-void func_0205602c(void);
-void func_02056090(void);
-void func_020560c4(void);
-s32 func_02056130(void);
-void func_020561b8(void);
-void func_020561d4(void);
-void func_02056210(void);
-void func_020562d8(void);
-void func_0205632c(void);
-void func_020564bc(void);
-void func_02056568(void);
-void func_02056afc(void);
+void GrateCreatePictures(void);
+void GrateStart(void);
+void GrateRelease(void);
+void GrateLoad(void);
+s32 GrateLoadScreen(void);
+void GrateExit(void);
+void GrateUpdate(void);
+void GrateInit(void);
+void AdvanceMakeShapePiece(void);
+void MakeShapePieceInit(void);
+void MakeShapeWaitEnd(void);
+void MakeShapePlay(void);
+void MakeShapeWaitStart(void);

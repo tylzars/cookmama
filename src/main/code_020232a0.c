@@ -221,7 +221,7 @@ void AdvanceRecipeButton(void) {
                         return;
                     }
                     if (cooking->mCookMode != 3) {
-                        func_020537c4(cooking, 0, 0x180);
+                        MemsetWrapper(cooking, 0, 0x180);
                         cooking->mCookMode = 1;
                         cooking->mRecipeId = gSelectedRecipe;
                         cooking->mCookMode = 1;
@@ -233,7 +233,7 @@ void AdvanceRecipeButton(void) {
                         work->mState = 2;
                     } else if (gFirstMixRecipe != 0) {
                         if (gConfirmingMix != FALSE) {
-                            func_020537c4(cooking, 0, 0x180);
+                            MemsetWrapper(cooking, 0, 0x180);
                             cooking->mCookMode = 3;
                             cooking->mRecipeId = gSelectedRecipe;
                             cooking->mMixRecipeId = gFirstMixRecipe;

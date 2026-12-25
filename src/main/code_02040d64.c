@@ -276,8 +276,8 @@ void CookAmountWaitStart(void) {
     s32 i;
     char *texts[5] = {"%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama"};
 
-    func_020537c4(gCookAmountMamaText, 0x20, 0x20);
-    func_020537ac(gCookAmountMamaText, texts[GetLanguage()]);
+    MemsetWrapper(gCookAmountMamaText, 0x20, 0x20);
+    StrcpyWrapper(gCookAmountMamaText, texts[GetLanguage()]);
     if (IsIntroPlaying() != 0) {
         return;
     }

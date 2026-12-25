@@ -53,8 +53,8 @@ void CreateTextLine(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 
     if (text == NULL) {
         return;
     }
-    func_020537a0((char *) text);
-    length = func_020537a0((char *) text);
+    StrlenWrapper((char *) text);
+    length = StrlenWrapper((char *) text);
     for (i = 0; text[i] != 0; i++) {
         if (text[i] == 0x23 || text[i] == 0x7e || text[i] == 0x25) {
             length--;
@@ -156,9 +156,9 @@ NNSG2dBinaryFileHeader *StartFileLoad(char *path, s32 fromEnd) {
     char fullPath[260];
 
     FindFreeFileSlot();
-    func_020537c4(fullPath, 0, 0x100);
-    func_020537ac(fullPath, path);
-    mark = func_02053788(fullPath, gLanguageMark);
+    MemsetWrapper(fullPath, 0, 0x100);
+    StrcpyWrapper(fullPath, path);
+    mark = StrstrWrapper(fullPath, gLanguageMark);
     if (mark != NULL) {
         *mark = GetLanguage() + 0x30;
     }
@@ -166,7 +166,7 @@ NNSG2dBinaryFileHeader *StartFileLoad(char *path, s32 fromEnd) {
     if (index == -1) {
         OS_Terminate();
     }
-    func_020537c4(&gFileSlots[index], 0, 0x50);
+    MemsetWrapper(&gFileSlots[index], 0, 0x50);
     FS_InitFile((FSFile *) &gFileSlots[index].mFile);
     if (FS_OpenFile((FSFile *) &gFileSlots[index].mFile, (char *) fullPath) != 0) {
         size = gFileSlots[index].mFile.mProp.p.mUnk_08 - gFileSlots[index].mFile.mProp.p.mUnk_04;

@@ -4,66 +4,67 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
+#define DRAW_SAUCE_DOT_FLAG 0x2000
 struct Unk02056b40Y;
 struct Unk02056c6cZ;
-struct Unk02057280X;
+struct DrawSauceWork;
 struct PictureFiles;
 struct Picture;
-struct Unk02111840B;
+struct DrawSaucePoint;
 
 struct Unk02056b40Y {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ struct Picture *mUnk_28;
+    /* 1c */ struct Picture *mLeftHandPicture;
+    /* 20 */ struct Picture *mRightHandPicture;
+    /* 24 */ struct Picture *mFoodPicture;
+    /* 28 */ struct Picture *mBackPicture;
 };
 
 struct Unk02056c6cZ {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ void (**mUnk_24)();
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ void (**mWork)();
+    /* 28 */ s32 mIndex;
 };
 
-struct Unk02057280X {
-    /* 00 */ void (*mUnk_00)();
+struct DrawSauceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 1c */ struct Picture *mSaucePicture;
+    /* 20 */ struct Picture *mFinishPicture;
+    /* 24 */ BOOL mDrawing;
+    /* 28 */ u16 mPrevTouchX;
+    /* 2a */ u16 mPrevTouchY;
+    /* 2c */ s32 mDotCount;
+    /* 30 */ s32 mResultRecorded;
+    /* 34 */ s32 mSoundFrames;
 };
 
-struct Unk02111840B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct DrawSaucePoint {
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
 };
 
-extern struct PictureFiles data_0211169c;
-extern struct PictureFiles data_0211176c;
-extern struct PictureFiles data_021117d4;
-extern void (*data_0211183c)();
-extern struct Unk02111840B *data_02111840;
-extern struct PictureFiles data_02111844;
+extern struct PictureFiles gMakeShapeSp00Files;
+extern struct PictureFiles gMakeShapeKsp01Files;
+extern struct PictureFiles gMakeShapeFontFiles;
+extern void (*gDrawSauceNextScene)();
+extern struct DrawSaucePoint *gDrawSauceDots;
+extern struct PictureFiles gDrawSauceSp00Files;
 
-void func_02056b40(void);
-void func_02056c6c(void);
-void func_02056d14(void);
-void func_02056d48(void);
-s32 func_02056e00(void);
-void func_02056e88(void);
-void func_02056ea4(void);
-void func_02056ee0(void);
-void func_02056f88(void);
-void func_02056fac(s32 a0, s32 a1);
-void func_020570a8(void);
-s32 func_02057128(s32 a0, s32 a1);
-void func_02057280(void);
-void func_02057724(void);
-void func_02057754(void);
+void MakeShapeCreatePictures(void);
+void MakeShapeStart(void);
+void MakeShapeRelease(void);
+void MakeShapeLoad(void);
+s32 MakeShapeLoadScreen(void);
+void MakeShapeExit(void);
+void MakeShapeUpdate(void);
+void MakeShapeInit(void);
+void DrawSauceReleaseDrawing(void);
+void DrawSauceAddDot(s32 x, s32 y);
+void DrawSauceWaitEnd(void);
+BOOL DrawSauceIsSpotBlocked(s32 spotX, s32 spotY);
+void DrawSaucePlay(void);
+void DrawSauceWaitStart(void);
+void DrawSauceCreatePictures(void);

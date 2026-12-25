@@ -4,90 +4,90 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020552c0Y;
-struct Unk020553c0X;
-struct Unk020556d0Y;
-struct Unk020558bcY;
-struct Unk0205596cZ;
+struct MashPotatoPieceWork;
+struct MashPotatoPosition;
+struct GratePileWork;
+struct GrateShavingWork;
+struct GrateWork;
 struct PictureFiles;
 struct Picture;
 
-struct Unk020552c0Y {
-    /* 00 */ void (*mUnk_00)();
+struct MashPotatoPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mMashedPicture;
+    /* 24 */ s32 mBaseCell;
+    /* 28 */ s32 mMashLevel;
+    /* 2c */ s16 mX;
+    /* 2e */ s16 mY;
+    /* 30 */ s16 mPriority;
 };
 
-struct Unk020553c0X {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct MashPotatoPosition {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk020556d0Y {
-    /* 00 */ void (*mUnk_00)();
+struct GratePileWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Unk0205596cZ *mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct GrateWork *mGrate;
+    /* 24 */ s32 mDropFrames;
 };
 
-struct Unk020558bcY {
-    /* 00 */ void (*mUnk_00)();
+struct GrateShavingWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s16 mX;
+    /* 22 */ s16 mY;
 };
 
-struct Unk0205596cZ {
-    /* 00 */ void (*mUnk_00)();
+struct GrateWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ void *mUnk_20;
+    /* 1c */ struct Picture *mFoodPicture;
+    /* 20 */ void *mBoxPicture;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ struct Picture *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
+    /* 28 */ struct Picture *mGratedAmountPicture;
+    /* 2c */ s32 mGratedAmount;
+    /* 30 */ s32 mGrabOffsetX;
+    /* 34 */ s32 mEndFrames;
+    /* 38 */ s32 mPileAmount;
+    /* 3c */ s32 mSoundDirection;
+    /* 40 */ s32 mGoalAmount;
 };
 
-extern struct Unk020553c0X data_020bb8e0[];
-extern u8 data_020bb920[];
-extern struct PictureFiles data_02111488;
-extern struct PictureFiles data_021114f0;
-extern struct PictureFiles data_02111558;
-extern s32 data_021115c0;
-extern void (*data_021115c4)();
-extern struct PictureFiles data_021115c8;
+extern struct MashPotatoPosition gMashPotatoPiecePositions[];
+extern u8 gMashPotatoBgPaletteName[];
+extern struct PictureFiles gMashPotatoSp00Files;
+extern struct PictureFiles gMashPotatoFontFiles;
+extern struct PictureFiles gMashPotatoKsp01Files;
+extern s32 gGrateVariant;
+extern void (*gGrateNextScene)();
+extern struct PictureFiles gGrateSp00Files;
 
-void func_020552c0(void);
-void func_020553c0(void);
-void func_02055474(void);
-void func_020554b8(void);
-void func_020554ec(void);
-s32 func_02055558(void);
-void func_020555e4(void);
-void func_02055600(void);
-void func_0205563c(void);
-void func_020556d0(void);
-void func_0205575c(void);
-void func_0205580c(void);
-void func_0205588c(void);
-void func_020558bc(void);
-void func_0205596c(void);
-void func_02055a6c(void);
-void func_02055ddc(void);
-void func_02055e20(void);
+void MashPotatoPieceInit(void);
+void MashPotatoCreatePictures(void);
+void MashPotatoStart(void);
+void MashPotatoRelease(void);
+void MashPotatoLoad(void);
+s32 MashPotatoLoadScreen(void);
+void MashPotatoExit(void);
+void MashPotatoUpdate(void);
+void MashPotatoInit(void);
+void AdvanceGratePileDrop(void);
+void AdvanceGratePile(void);
+void GratePileInit(void);
+void AdvanceGrateShaving(void);
+void GrateShavingInit(void);
+void GrateWaitEnd(void);
+void GrateDragFood(void);
+void GratePlay(void);
+void GrateWaitStart(void);

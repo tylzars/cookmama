@@ -45,7 +45,7 @@ void FreeShapeAndClearPointer(struct Shape **shapeSlot) {
     if (shape == NULL) {
         return;
     }
-    func_020537c4(shape, 0, 0x28);
+    MemsetWrapper(shape, 0, 0x28);
     *shapeSlot = NULL;
 }
 

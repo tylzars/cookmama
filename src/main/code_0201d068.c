@@ -49,7 +49,7 @@ s32 PrintResultRecipeName(void) {
     DeleteTextsOfKind(4);
     if (cooking->mCookMode == 3) {
         params = SetupTextParams(0x18);
-        func_020537ac(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
+        StrcpyWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
         return CreateTextFromTable(0x18, gResultFontFiles);
     }
     SetupTextParams(0x17)->mString = cooking->mRecipe->mName + 1;

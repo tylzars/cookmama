@@ -43,11 +43,11 @@ void CookAmountShowAmounts(void) {
     char *closing[5] = {"Cook for $everyone!", "Cook for $everyone!", "Cook for $everyone!", "Cook for $everyone!",
                         "Cook for $everyone!"};
 
-    func_020537c4(gCookAmountNextText, 0x20, 0x20);
+    MemsetWrapper(gCookAmountNextText, 0x20, 0x20);
     work->mTextFrames = work->mTextFrames + 1;
     for (i = 1; i < work->mAmountCount; i++) {
         if (work->mTextFrames == i * 0x64) {
-            func_020537ac(gCookAmountNextText, texts[GetLanguage()][i - 1]);
+            StrcpyWrapper(gCookAmountNextText, texts[GetLanguage()][i - 1]);
             InsertNumber((char *) gCookAmountNextText, work->mAmounts[i]);
             SetBubbleText(gCookAmountNextText);
             return;

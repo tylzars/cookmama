@@ -274,7 +274,7 @@ void DrawImagePicture(struct Picture *picture) {
 
 void InitImagePicture(struct Picture *picture) {
     picture->mQuad = AllocImageQuad();
-    func_020537c4(picture->mQuad, 0, 0x3c);
+    MemsetWrapper(picture->mQuad, 0, 0x3c);
     picture->mQuad->mColor = 0x7fff;
     picture->mQuad->mFlipX = 0;
     picture->mQuad->mFlipY = 0;
@@ -399,7 +399,7 @@ struct Picture *FreePictureAndClearPointer(struct Picture **pictureSlot) {
     if (quadOwner->mQuad != NULL) {
         FreeImageQuadAndClearPointer(&quadOwner->mQuad);
     }
-    func_020537c4(*pictureSlot, 0, 0x2c);
+    MemsetWrapper(*pictureSlot, 0, 0x2c);
     *pictureSlot = NULL;
     return NULL;
 }

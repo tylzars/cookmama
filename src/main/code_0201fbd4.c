@@ -138,7 +138,7 @@ void AdvanceSeparateStock(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            func_020537c4(gSeparateStockPictureShown, 0, 0x28);
+            MemsetWrapper(gSeparateStockPictureShown, 0, 0x28);
             CreateSeparateStockPictures(work);
             PrintStepTitle(gSeparateStockFontFiles);
             StartSeparateStockControl();

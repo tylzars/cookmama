@@ -5,63 +5,63 @@
 #include "main/code_0201c690.h"
 
 struct Unk02054cf0Z;
-struct Unk020550dcZ;
+struct MashPotatoWork;
 struct Unk02055238Z;
-struct Unk020552c0Y;
+struct MashPotatoPieceWork;
 struct Picture;
 struct PictureFiles;
 
 struct Unk02054cf0Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
+    /* 24 */ s32 mHeldPieceIndex;
+    /* 28 */ u16 mFloatedCount;
+    /* 2a */ s16 mPieceCount;
+    /* 2c */ u16 mDoneCount;
+    /* 2e */ u16 mServedCount;
     /* 30 */ u8 pad_30[0x2];
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
+    /* 32 */ u16 mInOilCount;
+    /* 34 */ BOOL mDragging;
+    /* 38 */ u16 mFrySlotMask;
     /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ u16 mUnk_3c;
+    /* 3c */ u16 mFlags;
 };
 
-struct Unk020550dcZ {
-    /* 00 */ void (*mUnk_00)();
+struct MashPotatoWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk020552c0Y *mUnk_1c[16];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 1c */ struct MashPotatoPieceWork *mPieces[16];
+    /* 5c */ s32 mMashCount;
+    /* 60 */ s32 mEndFrames;
 };
 
 struct Unk02055238Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[22];
-    /* 5c */ s32 mUnk_5c;
+    /* 5c */ s32 mMashCount;
 };
 
-extern u8 data_020bb7a0[];
-extern struct PictureFiles data_021111ac;
-extern struct PictureFiles data_0211127c;
-extern struct PictureFiles data_0211134c;
-extern struct PictureFiles data_021113b4;
-extern struct PictureFiles data_0211141c;
-extern void (*data_02111484)();
+extern u8 gDeepFryBgPaletteName[];
+extern struct PictureFiles gDeepFryKsp00Files;
+extern struct PictureFiles gDeepFryKsp01Files;
+extern struct PictureFiles gDeepFrySp01Files;
+extern struct PictureFiles gDeepFryMainFontFiles;
+extern struct PictureFiles gDeepFryFontFiles;
+extern void (*gMashPotatoNextScene)();
 
-void func_020546d8(void);
-s32 func_02054cac(void);
-void func_02054cc0(void);
-void func_02054cf0(void);
-void func_02054e00(void);
-void func_02054e34(void);
-s32 func_02054f18(void);
-void func_02054fd4(void);
-void func_02055010(void);
-void func_020550dc(void);
-void func_020551b8(void);
-void func_02055238(void);
-void func_02055278(void);
-void func_020552b4(void);
+void DeepFryCreatePictures(void);
+s32 DeepFryPrintTitle(void);
+void DeepFryWaitStart(void);
+void DeepFryStart(void);
+void DeepFryRelease(void);
+void DeepFryLoad(void);
+s32 DeepFryLoadScreen(void);
+void DeepFryExit(void);
+void DeepFryInit(void);
+void MashPotatoMashPiece(void);
+void MashPotatoWaitEnd(void);
+void MashPotatoPlay(void);
+void MashPotatoWaitStart(void);
+void NopMashPotatoPiece(void);

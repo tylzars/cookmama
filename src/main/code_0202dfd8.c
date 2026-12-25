@@ -59,7 +59,7 @@ struct Unk0202e6ac *UpdateSound(void) {
         return heapBuffer;
     }
     NNS_SndMain();
-    return func_020537c4(gFrameSoundEffects, 0, 0x50);
+    return MemsetWrapper(gFrameSoundEffects, 0, 0x50);
 }
 
 void SetMasterVolume(s32 volume) {
@@ -250,7 +250,7 @@ void *AllocMemory(s32 size, s32 fill, s32 alignment) {
     void *block;
 
     block = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) gMainHeap, size, alignment);
-    func_020537c4(block, fill, size);
+    MemsetWrapper(block, fill, size);
     return block;
 }
 
@@ -300,7 +300,7 @@ void LoadBackground(void *names, void *keepOut) {
     struct PictureFiles files;
 
     record = names;
-    func_020537c4(&files, 0, 0x68);
+    MemsetWrapper(&files, 0, 0x68);
     fromEnd = UNK0202E4C4_0;
     if (record->mSource.mCellsName != NULL) {
         files.mScreenMapFile = (s32) LoadScreenMapFile(record->mSource.mCellsName, &files.mScreenMap, fromEnd);
@@ -330,7 +330,7 @@ void LoadBackground(void *names, void *keepOut) {
     if (files.mPaletteFile != NULL) {
         FreeFileAndClearPointer((s32 *) &files.mPaletteFile);
     }
-    func_020537dc(keepOut, &files, 0x68);
+    MemcpyWrapper(keepOut, &files, 0x68);
 }
 
 void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *path) {
@@ -428,7 +428,7 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
             func_020785f0(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
         }
         FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
-        if (func_02053788(a0->mSource.mCharsName, gFontName)) {
+        if (StrstrWrapper(a0->mSource.mCharsName, gFontName)) {
             gFontFiles[a0->mSource.mTarget] = a1;
         }
     }

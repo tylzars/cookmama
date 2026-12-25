@@ -768,7 +768,7 @@ void TitleMenuInit(void) {
 
     task = GetCurrentTask();
     gTitleMenuNextScene = 0;
-    func_020537c4(GetCooking(), 0, 0x180);
+    MemsetWrapper(GetCooking(), 0, 0x180);
     TitleMenuInitDisplay();
     TitleMenuLoadBg();
     TitleMenuLoad();

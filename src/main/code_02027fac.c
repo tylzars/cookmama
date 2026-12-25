@@ -254,7 +254,7 @@ void AdvanceInfoMenuButton(void) {
                         return;
                     }
                     if (cooking->mCookMode != 3) {
-                        func_020537c4(cooking, 0, 0x180);
+                        MemsetWrapper(cooking, 0, 0x180);
                         cooking->mCookMode = 1;
                         cooking->mRecipeId = gInfoMenuSelectedRecipe;
                         cooking->mCookMode = 1;
@@ -266,7 +266,7 @@ void AdvanceInfoMenuButton(void) {
                         work->mState = 2;
                     } else if (gInfoMenuFirstMixRecipe != 0) {
                         if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
-                            func_020537c4(cooking, 0, 0x180);
+                            MemsetWrapper(cooking, 0, 0x180);
                             cooking->mCookMode = 3;
                             cooking->mRecipeId = gInfoMenuSelectedRecipe;
                             cooking->mMixRecipeId = gInfoMenuFirstMixRecipe;

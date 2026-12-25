@@ -84,7 +84,7 @@ void AdvanceRecipeChangeMenu(void) {
                             paramsCopy = params;
                             params->mX = 0x80;
                             params->mY = i * 0x1e + 0x4e;
-                            func_020537ac(paramsCopy->mString + 1,
+                            StrcpyWrapper(paramsCopy->mString + 1,
                                           cooking->mRecipeChange->mOptions[i].mNames[GetLanguage()]);
                             work->mTextSlots[i] = CreateTextFromTable(textId + 8, &gStepSelectMainFontFiles);
                         } else {

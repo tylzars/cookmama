@@ -24,77 +24,79 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk02052b00_108 data_02110db0;
+struct MeasureRicePictures gMeasureRicePictures;
 
-s16 data_02110da4;
-s16 data_02110da8;
-s16 data_02110dac;
-struct PictureFiles data_02110de8;
-struct PictureFiles data_02110e50;
+s16 gMeasureRiceHintY;
+#define MEASURE_RICE_OVERFLOW_FRAMES 0xb4
+s16 gMeasureRiceVariant;
+s16 gMeasureRiceHintX;
+struct PictureFiles gMeasureRiceSp00Files;
+struct PictureFiles gMeasureRiceSp10Files;
 
-void func_02052b00(void) {
-    struct Unk02052b00Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s32 v4;
-    struct Picture *v5;
-    struct Picture *v6;
-    s32 v7;
-    struct Picture *v8;
-    s32 v9;
-    s32 v10;
+// The switch fills the cup; once it is off the cup is carried with the touch.
+void MeasureRicePlay(void) {
+    struct Unk02052b00Z *work;
+    struct TouchState *touch;
+    s32 flags;
+    s32 frames;
+    struct Picture *splash;
+    struct Picture *levelPicture;
+    s32 level;
+    struct Picture *cup;
+    s32 oldX;
+    s32 oldY;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
+    work = GetCurrentTask();
+    touch = GetTouch();
     if (GetClockState() == 2) {
-        func_02052614();
+        MeasureRiceSetResult();
         return;
     }
-    v3 = v1->mUnk_20;
-    if ((v3 & 0x10) == 0) {
-        if (IsPicturePressed(data_02110db0.mUnk_20, 0) != 0) {
-            SetPictureCell(data_02110db0.mUnk_20, 0xe);
-            SetPictureCell(data_02110db0.mUnk_10, 7);
-            PlacePicture(data_02110db0.mUnk_10, 0xe4, 0x9c, 0x14);
-            if (data_02110da8 != 0) {
-                if (v1->mUnk_1c < 0xb4) {
+    flags = work->mFlags;
+    if ((flags & 0x10) == 0) {
+        if (IsPicturePressed(gMeasureRicePictures.mSwitchPicture, 0) != 0) {
+            SetPictureCell(gMeasureRicePictures.mSwitchPicture, 0xe);
+            SetPictureCell(gMeasureRicePictures.mStreamPicture, 7);
+            PlacePicture(gMeasureRicePictures.mStreamPicture, 0xe4, 0x9c, 0x14);
+            if (gMeasureRiceVariant != 0) {
+                if (work->mStateFrames < MEASURE_RICE_OVERFLOW_FRAMES) {
                     PlaySoundEffect(0x40);
                 } else {
                     PlaySoundEffect(0x41);
                 }
-            } else if (v1->mUnk_1c < 0xb4) {
+            } else if (work->mStateFrames < MEASURE_RICE_OVERFLOW_FRAMES) {
                 PlaySoundEffect(0x51);
             } else {
                 PlaySoundEffect(0x52);
             }
-            if ((v1->mUnk_20 & 0x20) == 0) {
-                v6 = CreatePicture(1, &data_02110e50, 1, -1, 0);
-                data_02110db0.mUnk_28 = v6;
-                PlacePicture(v6, 0xe2, 0x89, 0xc);
+            if ((work->mFlags & 0x20) == 0) {
+                levelPicture = CreatePicture(1, &gMeasureRiceSp10Files, 1, -1, 0);
+                gMeasureRicePictures.mCupLevelPicture = levelPicture;
+                PlacePicture(levelPicture, 0xe2, 0x89, 0xc);
             } else {
-                PlacePicture(data_02110db0.mUnk_24, data_02110dac, data_02110da4, 0xc);
-                v1->mUnk_20 = v1->mUnk_20 & 0xffdf;
-                if (v1->mUnk_1c >= 0xb4) {
-                    PlacePicture(data_02110db0.mUnk_2c, 0xe2, 0x89, 0xc);
+                PlacePicture(gMeasureRicePictures.mHintPicture, gMeasureRiceHintX, gMeasureRiceHintY, 0xc);
+                work->mFlags = work->mFlags & 0xffdf;
+                if (work->mStateFrames >= MEASURE_RICE_OVERFLOW_FRAMES) {
+                    PlacePicture(gMeasureRicePictures.mCupTopPicture, 0xe2, 0x89, 0xc);
                 }
             }
-            PlacePicture(data_02110db0.mUnk_18, 0xe2, (s16) (0x94 - (s16) v1->mUnk_24 * 6), 0xe);
-            v1->mUnk_20 = v1->mUnk_20 | 0x10;
+            PlacePicture(gMeasureRicePictures.mSplashPicture, 0xe2, (s16) (0x94 - (s16) work->mCupLevel * 6), 0xe);
+            work->mFlags = work->mFlags | 0x10;
         }
-    } else if ((v3 & 0x20) == 0) {
-        v1->mUnk_1c = v1->mUnk_1c + 1;
-        v4 = v1->mUnk_1c;
-        if (v4 % 0x1e == 0 && v4 <= 0x96) {
-            v1->mUnk_24 = v1->mUnk_24 + 1;
-            SetPictureCell(data_02110db0.mUnk_28, v1->mUnk_24 + 1);
-            v5 = data_02110db0.mUnk_18;
-            v5->mY = v5->mY - 6;
+    } else if ((flags & 0x20) == 0) {
+        work->mStateFrames = work->mStateFrames + 1;
+        frames = work->mStateFrames;
+        if (frames % 0x1e == 0 && frames <= 0x96) {
+            work->mCupLevel = work->mCupLevel + 1;
+            SetPictureCell(gMeasureRicePictures.mCupLevelPicture, work->mCupLevel + 1);
+            splash = gMeasureRicePictures.mSplashPicture;
+            splash->mY = splash->mY - 6;
         }
-        if (v1->mUnk_1c == 0xb4) {
-            v1->mUnk_20 = v1->mUnk_20 | 0x80;
-            SetPictureAnim(data_02110db0.mUnk_2c, 4);
-            PlacePicture(data_02110db0.mUnk_2c, 0xe2, 0x89, 0xc);
-            if (data_02110da8 != 0) {
+        if (work->mStateFrames == MEASURE_RICE_OVERFLOW_FRAMES) {
+            work->mFlags = work->mFlags | 0x80;
+            SetPictureAnim(gMeasureRicePictures.mCupTopPicture, 4);
+            PlacePicture(gMeasureRicePictures.mCupTopPicture, 0xe2, 0x89, 0xc);
+            if (gMeasureRiceVariant != 0) {
                 StopSound(0x40);
                 PlaySoundEffect(0x41);
             } else {
@@ -102,139 +104,143 @@ void func_02052b00(void) {
                 PlaySoundEffect(0x52);
             }
         }
-        if (IsPicturePressed(data_02110db0.mUnk_20, 0) != 0) {
-            data_02110db0.mUnk_10->mX = -0x32;
-            SetPictureCell(data_02110db0.mUnk_20, 0xd);
-            data_02110db0.mUnk_18->mX = -0x14;
-            data_02110db0.mUnk_2c->mX = -0x32;
-            if (data_02110da8 != 0) {
-                if (v1->mUnk_1c < 0xb4) {
+        if (IsPicturePressed(gMeasureRicePictures.mSwitchPicture, 0) != 0) {
+            gMeasureRicePictures.mStreamPicture->mX = -0x32;
+            SetPictureCell(gMeasureRicePictures.mSwitchPicture, 0xd);
+            gMeasureRicePictures.mSplashPicture->mX = -0x14;
+            gMeasureRicePictures.mCupTopPicture->mX = -0x32;
+            if (gMeasureRiceVariant != 0) {
+                if (work->mStateFrames < MEASURE_RICE_OVERFLOW_FRAMES) {
                     StopSound(0x40);
                 } else {
                     StopSound(0x41);
                 }
-            } else if (v1->mUnk_1c < 0xb4) {
+            } else if (work->mStateFrames < MEASURE_RICE_OVERFLOW_FRAMES) {
                 StopSound(0x51);
             } else {
                 StopSound(0x52);
             }
-            PlacePicture(data_02110db0.mUnk_24, 0xc9, 0x89, 0xa);
-            v1->mUnk_20 = v1->mUnk_20 | 0x20;
-            v1->mUnk_20 = v1->mUnk_20 & 0xffef;
+            PlacePicture(gMeasureRicePictures.mHintPicture, 0xc9, 0x89, 0xa);
+            work->mFlags = work->mFlags | 0x20;
+            work->mFlags = work->mFlags & 0xffef;
         }
     }
-    if ((v1->mUnk_20 & 0x20) == 0) {
+    if ((work->mFlags & 0x20) == 0) {
         return;
     }
-    if (IsPicturePressed(data_02110db0.mUnk_14, 0) != 0) {
+    if (IsPicturePressed(gMeasureRicePictures.mCupPicture, 0) != 0) {
         PlaySoundEffect(0xb);
-        FreePictureAndClearPointer((struct Picture **) &data_02110db0.mUnk_24);
-        v7 = v1->mUnk_24;
-        if (v7 < 3) {
-            SetPictureAnim(data_02110db0.mUnk_2c, 5);
+        FreePictureAndClearPointer((struct Picture **) &gMeasureRicePictures.mHintPicture);
+        level = work->mCupLevel;
+        if (level < 3) {
+            SetPictureAnim(gMeasureRicePictures.mCupTopPicture, 5);
         } else {
-            SetPictureAnim(data_02110db0.mUnk_2c, v7 + 3);
+            SetPictureAnim(gMeasureRicePictures.mCupTopPicture, level + 3);
         }
-        PlacePicture(data_02110db0.mUnk_2c, 0xe2, (s16) (0x18 - (s16) v1->mUnk_24 * 6), 0xc);
-        v1->mUnk_20 = v1->mUnk_20 | 0x40;
+        PlacePicture(gMeasureRicePictures.mCupTopPicture, 0xe2, (s16) (0x18 - (s16) work->mCupLevel * 6), 0xc);
+        work->mFlags = work->mFlags | 0x40;
     }
-    if ((v1->mUnk_20 & 0x40) == 0) {
+    if ((work->mFlags & 0x40) == 0) {
         return;
     }
-    if (v2->mTouch == 1) {
-        v8 = data_02110db0.mUnk_14;
-        v9 = v8->mX;
-        v10 = v8->mY;
-        v8->mX = v2->mX;
-        data_02110db0.mUnk_14->mY = v2->mY;
-        if (func_020525ac(data_02110db0.mUnk_14, data_02110db0.mUnk_00) == 0) {
-            data_02110db0.mUnk_28->mX = v2->mX;
-            data_02110db0.mUnk_28->mY = v2->mY;
-            data_02110db0.mUnk_2c->mX = v2->mX;
-            data_02110db0.mUnk_2c->mY = v2->mY + 0xe - (s16) v1->mUnk_24 * 6;
+    if (touch->mTouch == 1) {
+        cup = gMeasureRicePictures.mCupPicture;
+        oldX = cup->mX;
+        oldY = cup->mY;
+        cup->mX = touch->mX;
+        gMeasureRicePictures.mCupPicture->mY = touch->mY;
+        if (MeasureRiceDoPicturesOverlap(gMeasureRicePictures.mCupPicture, gMeasureRicePictures.mContainerPicture) ==
+            0) {
+            gMeasureRicePictures.mCupLevelPicture->mX = touch->mX;
+            gMeasureRicePictures.mCupLevelPicture->mY = touch->mY;
+            gMeasureRicePictures.mCupTopPicture->mX = touch->mX;
+            gMeasureRicePictures.mCupTopPicture->mY = touch->mY + 0xe - (s16) work->mCupLevel * 6;
             return;
         }
-        data_02110db0.mUnk_14->mX = v9;
-        data_02110db0.mUnk_14->mY = v10;
+        gMeasureRicePictures.mCupPicture->mX = oldX;
+        gMeasureRicePictures.mCupPicture->mY = oldY;
         return;
     }
-    v1->mUnk_1c = 0;
-    SetPictureAnim(data_02110db0.mUnk_14, 0);
-    FreePictureAndClearPointer(&data_02110db0.mUnk_28);
-    data_02110db0.mUnk_2c->mX = -0x14;
-    v1->mUnk_20 = v1->mUnk_20 & 0xffbf;
-    v1->mUnk_20 = v1->mUnk_20 & 0xffdf;
-    data_02110db0.mUnk_14->mPriority = data_02110db0.mUnk_0c->mUnk_0a - 2;
-    v1->mUnk_00 = func_0205267c;
+    work->mStateFrames = 0;
+    SetPictureAnim(gMeasureRicePictures.mCupPicture, 0);
+    FreePictureAndClearPointer(&gMeasureRicePictures.mCupLevelPicture);
+    gMeasureRicePictures.mCupTopPicture->mX = -0x14;
+    work->mFlags = work->mFlags & 0xffbf;
+    work->mFlags = work->mFlags & 0xffdf;
+    gMeasureRicePictures.mCupPicture->mPriority = gMeasureRicePictures.mContentsPicture->mPriority - 2;
+    work->mUpdateCallback = MeasureRicePour;
 }
 
-void func_0205267c(void) {
-    struct Unk0205267cZ *v1;
-    s32 v2;
-    struct Picture *v3;
-    struct Picture *v4;
-    struct Picture *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Unk0205267cX *v9;
-    struct Picture *v10;
-    s32 v11;
-    s32 v16;
-    s32 v17;
-    struct Picture *v18;
-    struct Picture *v19;
+// Drops portions from the cup; those that land in the container are added up.
+void MeasureRicePour(void) {
+    struct MeasureRiceWork *work;
+    s32 sinkFrames;
+    struct Picture *stream;
+    struct Picture *cup;
+    struct Picture *portion;
+    s32 halfWidth;
+    s32 containerX;
+    s32 portionX;
+    struct Unk0205267cX *contents;
+    struct Picture *falling;
+    s32 flags;
+    s32 mouthHalfWidth;
+    s32 landed;
+    struct Picture *newCup;
+    struct Picture *hint;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24 + 1 << 1;
-    if ((v1->mUnk_20 & 2) == 0 && (v1->mUnk_1c = v1->mUnk_1c + 1) >= 4) {
-        FreePictureAndClearPointer(&data_02110db0.mUnk_10);
-        v3 = CreatePicture(1, &data_02110e50, 8, -1, 0);
-        v4 = data_02110db0.mUnk_14;
-        data_02110db0.mUnk_10 = v3;
-        v3->mX = v4->mX - 0x1b;
-        data_02110db0.mUnk_10->mY = data_02110db0.mUnk_14->mY + 0x20;
-        v5 = data_02110db0.mUnk_10;
-        v6 = data_020bb258[data_02110da8].mUnk_06;
-        v7 = data_02110db0.mUnk_00->mUnk_06;
-        v8 = v5->mX;
-        if (v7 - v6 < v8 && v8 < v7 + v6) {
-            v5->mPriority = data_02110db0.mUnk_0c->mUnk_0a + 1;
+    work = GetCurrentTask();
+    sinkFrames = work->mCupLevel + 1 << 1;
+    if ((work->mFlags & 2) == 0 && (work->mStateFrames = work->mStateFrames + 1) >= 4) {
+        FreePictureAndClearPointer(&gMeasureRicePictures.mStreamPicture);
+        stream = CreatePicture(1, &gMeasureRiceSp10Files, 8, -1, 0);
+        cup = gMeasureRicePictures.mCupPicture;
+        gMeasureRicePictures.mStreamPicture = stream;
+        stream->mX = cup->mX - 0x1b;
+        gMeasureRicePictures.mStreamPicture->mY = gMeasureRicePictures.mCupPicture->mY + 0x20;
+        portion = gMeasureRicePictures.mStreamPicture;
+        halfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
+        containerX = gMeasureRicePictures.mContainerPicture->mUnk_06;
+        portionX = portion->mX;
+        if (containerX - halfWidth < portionX && portionX < containerX + halfWidth) {
+            portion->mPriority = gMeasureRicePictures.mContentsPicture->mPriority + 1;
         } else {
-            v5->mPriority = (*(struct Unk0205267c_108 *) &data_02110db0).mUnk_1c->mUnk_0a + 1;
+            portion->mPriority = (*(struct Unk0205267c_108 *) &gMeasureRicePictures).mGoalLinePicture->mPriority + 1;
         }
-        v1->mUnk_20 = v1->mUnk_20 | 2;
-        v1->mUnk_1c = 0;
+        work->mFlags = work->mFlags | 2;
+        work->mStateFrames = 0;
     }
-    if ((v1->mUnk_20 & 4) != 0) {
-        v1->mUnk_1c = v1->mUnk_1c + 1;
-        if (v1->mUnk_1c <= v2) {
-            v9 = data_02110db0.mUnk_0c;
-            v9->mUnk_08 = v9->mUnk_08 - 1;
+    if ((work->mFlags & 4) != 0) {
+        work->mStateFrames = work->mStateFrames + 1;
+        if (work->mStateFrames <= sinkFrames) {
+            contents = gMeasureRicePictures.mContentsPicture;
+            contents->mY = contents->mY - 1;
         }
-        data_02110db0.mUnk_18->mY = data_02110db0.mUnk_0c->mUnk_08;
-        if (data_02110db0.mUnk_10->mY - 0x10 > data_02110db0.mUnk_0c->mUnk_08 - 0x20) {
-            data_02110db0.mUnk_18->mX = -0x14;
+        gMeasureRicePictures.mSplashPicture->mY = gMeasureRicePictures.mContentsPicture->mY;
+        if (gMeasureRicePictures.mStreamPicture->mY - 0x10 > gMeasureRicePictures.mContentsPicture->mY - 0x20) {
+            gMeasureRicePictures.mSplashPicture->mX = -0x14;
         }
     }
-    if ((v1->mUnk_20 & 2) == 0) {
+    if ((work->mFlags & 2) == 0) {
         return;
     }
-    v10 = data_02110db0.mUnk_10;
-    v10->mY = v10->mY + 5;
-    v11 = v1->mUnk_20;
-    if ((v11 & 4) == 0) {
-        if (data_02110db0.mUnk_14->mY < data_02110db0.mUnk_00->mUnk_08) {
-            if (data_02110db0.mUnk_10->mY > data_02110db0.mUnk_0c->mUnk_08 - 0x20) {
-                v16 = data_020bb258[data_02110da8].mUnk_06;
-                if (data_02110db0.mUnk_00->mUnk_06 - v16 < data_02110db0.mUnk_10->mX &&
-                    data_02110db0.mUnk_10->mX < data_02110db0.mUnk_00->mUnk_06 + v16) {
-                    v1->mUnk_20 = v11 | 4;
-                    data_02110db0.mUnk_18->mX = data_02110db0.mUnk_10->mX;
-                    data_02110db0.mUnk_18->mY = data_02110db0.mUnk_0c->mUnk_08 - 4;
-                    data_02110db0.mUnk_18->mPriority =
-                        (*(struct Unk0205267c_108 *) &data_02110db0).mUnk_34->mUnk_0a + 1;
-                    if (data_02110da8 != 0) {
+    falling = gMeasureRicePictures.mStreamPicture;
+    falling->mY = falling->mY + 5;
+    flags = work->mFlags;
+    if ((flags & 4) == 0) {
+        if (gMeasureRicePictures.mCupPicture->mY < gMeasureRicePictures.mContainerPicture->mUnk_08) {
+            if (gMeasureRicePictures.mStreamPicture->mY > gMeasureRicePictures.mContentsPicture->mY - 0x20) {
+                mouthHalfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
+                if (gMeasureRicePictures.mContainerPicture->mUnk_06 - mouthHalfWidth <
+                        gMeasureRicePictures.mStreamPicture->mX &&
+                    gMeasureRicePictures.mStreamPicture->mX <
+                        gMeasureRicePictures.mContainerPicture->mUnk_06 + mouthHalfWidth) {
+                    work->mFlags = flags | 4;
+                    gMeasureRicePictures.mSplashPicture->mX = gMeasureRicePictures.mStreamPicture->mX;
+                    gMeasureRicePictures.mSplashPicture->mY = gMeasureRicePictures.mContentsPicture->mY - 4;
+                    gMeasureRicePictures.mSplashPicture->mPriority =
+                        (*(struct Unk0205267c_108 *) &gMeasureRicePictures).mContainerBackPicture->mPriority + 1;
+                    if (gMeasureRiceVariant != 0) {
                         PlaySoundEffect(0x3f);
                     } else {
                         PlaySoundEffect(0x53);
@@ -243,124 +249,124 @@ void func_0205267c(void) {
             }
         }
     }
-    v17 = v1->mUnk_20 & 4;
-    if (!(v17 != 0 && data_02110db0.mUnk_10->mY >= 0x9c && v1->mUnk_1c > v2)) {
-        if (v17 != 0) {
+    landed = work->mFlags & 4;
+    if (!(landed != 0 && gMeasureRicePictures.mStreamPicture->mY >= 0x9c && work->mStateFrames > sinkFrames)) {
+        if (landed != 0) {
             return;
         }
-        if (data_02110db0.mUnk_10->mY < 0xfc) {
+        if (gMeasureRicePictures.mStreamPicture->mY < 0xfc) {
             return;
         }
     }
-    if (v17 == 0) {
-        v1->mUnk_20 = v1->mUnk_20 | 0x80;
+    if (landed == 0) {
+        work->mFlags = work->mFlags | 0x80;
         AddClockFrames(0x64);
     }
-    if ((v1->mUnk_20 & 4) != 0) {
-        v1->mUnk_28 = v1->mUnk_28 + (s16) (v1->mUnk_24 + 1);
-        v1->mUnk_20 = v1->mUnk_20 & 0xfffb;
+    if ((work->mFlags & 4) != 0) {
+        work->mPouredAmount = work->mPouredAmount + (s16) (work->mCupLevel + 1);
+        work->mFlags = work->mFlags & 0xfffb;
     }
-    v1->mUnk_20 = v1->mUnk_20 & 0xfffd;
-    v1->mUnk_1c = 0;
-    data_02110db0.mUnk_18->mX = -0x14;
-    FreePictureAndClearPointer(&data_02110db0.mUnk_10);
-    if (data_02110da8 != 0) {
-        data_02110db0.mUnk_10 = CreatePicture(1, &data_02110e50, 7, -1, 0);
+    work->mFlags = work->mFlags & 0xfffd;
+    work->mStateFrames = 0;
+    gMeasureRicePictures.mSplashPicture->mX = -0x14;
+    FreePictureAndClearPointer(&gMeasureRicePictures.mStreamPicture);
+    if (gMeasureRiceVariant != 0) {
+        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, 7, -1, 0);
     } else {
-        data_02110db0.mUnk_10 = CreatePicture(1, &data_02110e50, -1, 9, 0);
+        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, -1, 9, 0);
     }
-    PlacePicture(data_02110db0.mUnk_10, -0x14, 0, 0xf);
-    if (v1->mUnk_28 >= v1->mUnk_26) {
-        func_02052614();
+    PlacePicture(gMeasureRicePictures.mStreamPicture, -0x14, 0, 0xf);
+    if (work->mPouredAmount >= work->mGoalAmount) {
+        MeasureRiceSetResult();
         return;
     }
-    v1->mUnk_24 = 0;
-    FreePictureAndClearPointer(&data_02110db0.mUnk_14);
-    v18 = CreatePicture(1, &data_02110e50, 0, -1, 0);
-    data_02110db0.mUnk_14 = v18;
-    PlacePicture(v18, 0xe2, 0x89, 0xb);
-    v19 = CreatePicture(1, &data_02110de8, -1, 0, 0);
-    data_02110db0.mUnk_24 = v19;
-    PlacePicture(v19, data_02110dac, data_02110da4, 0xc);
-    v1->mUnk_00 = func_02052b00;
+    work->mCupLevel = 0;
+    FreePictureAndClearPointer(&gMeasureRicePictures.mCupPicture);
+    newCup = CreatePicture(1, &gMeasureRiceSp10Files, 0, -1, 0);
+    gMeasureRicePictures.mCupPicture = newCup;
+    PlacePicture(newCup, 0xe2, 0x89, 0xb);
+    hint = CreatePicture(1, &gMeasureRiceSp00Files, -1, 0, 0);
+    gMeasureRicePictures.mHintPicture = hint;
+    PlacePicture(hint, gMeasureRiceHintX, gMeasureRiceHintY, 0xc);
+    work->mUpdateCallback = MeasureRicePlay;
 }
 
-void func_02052614(void) {
-    struct Unk02052614Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void MeasureRiceSetResult(void) {
+    struct Unk02052614Z *work;
+    s32 poured;
+    s32 goal;
+    s32 result;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_28;
-    v3 = v1->mUnk_26;
-    v4 = (v3 == v2 && (v1->mUnk_20 & 0x80) == 0) ? 0 : (v3 - 2 <= v2 && v2 <= v3 + 5) ? 1 : 2;
-    RecordStepResultWrapper(v4);
+    work = GetCurrentTask();
+    poured = work->mPouredAmount;
+    goal = work->mGoalAmount;
+    result = (goal == poured && (work->mFlags & 0x80) == 0) ? 0 : (goal - 2 <= poured && poured <= goal + 5) ? 1 : 2;
+    RecordStepResultWrapper(result);
     SetClockState(0);
-    v1->mUnk_00 = func_020525e0;
+    work->mUpdateCallback = MeasureRiceWaitEnd;
 }
 
-void func_020525e0(void) {
-    struct Unk02031a8cZ *v1;
+void MeasureRiceWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-s32 func_020525ac(void *a0, struct Unk0202ae20 *a1) {
-    u8 b0[8];
-    u8 b8[8];
+s32 MeasureRiceDoPicturesOverlap(void *first, struct Unk0202ae20 *second) {
+    u8 firstRect[8];
+    u8 secondRect[8];
 
-    GetPictureRect(a0, (struct Rect *) b0);
-    GetPictureRect(a1, (struct Rect *) b8);
-    return DoRectsOverlap((struct Rect *) b0, (struct Rect *) b8);
+    GetPictureRect(first, (struct Rect *) firstRect);
+    GetPictureRect(second, (struct Rect *) secondRect);
+    return DoRectsOverlap((struct Rect *) firstRect, (struct Rect *) secondRect);
 }
 
-void func_020524ec(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
+void BreakEggInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    func_02052428();
+    task = GetCurrentTask();
+    BreakEggLoadScreen();
     BreakEggLoad();
-    v2 = GetCooking();
-    gBreakEggCooking = v2;
-    if (v2->mCookMode != 4) {
-        v2->mStage.mStageCount = 3;
+    cooking = GetCooking();
+    gBreakEggCooking = cooking;
+    if (cooking->mCookMode != 4) {
+        cooking->mStage.mStageCount = 3;
     } else {
-        v2->mStage.mStageCount = 4;
+        cooking->mStage.mStageCount = 4;
     }
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     CreateFirstYaji(&gBreakEggSp10Files);
-    RequestNextScene(0);
+    RequestNextScene(NULL);
     AddTask(BreakEggStart, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_020524b0;
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = BreakEggExit;
     SetDisplaysOn(1);
 }
 
-void func_020524b0(void) {
-    s32 v1;
+void BreakEggExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 8; v1++) {
-        gBreakEggPictures.mPictures[v1] = 0;
+    for (i = 0; i < 8; i++) {
+        gBreakEggPictures.mPictures[i] = NULL;
     }
     BreakEggRelease();
 }
 
-s32 func_02052428(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 BreakEggLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg01_c01a.NCGR", "data/com/bg/MG_bg01_c01a.NCLR", "data/com/bg/MG_bg01_c01a.NSCR"},
         0,
         0,
@@ -369,10 +375,10 @@ s32 func_02052428(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0x18, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }

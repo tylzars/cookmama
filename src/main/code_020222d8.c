@@ -168,11 +168,11 @@ void SetBgFileNumberOfRecipe(struct Unk0202274c *fileNames, s32 recipeId) {
 
     recipe = GetRecipe(recipeId);
     chars = fileNames->mUnk_00.mUnk_04;
-    func_020537dc((void *) (chars + (func_020537a0((char *) chars) - 9)), recipe->mNumber, 3);
+    MemcpyWrapper((void *) (chars + (StrlenWrapper((char *) chars) - 9)), recipe->mNumber, 3);
     palette = fileNames->mUnk_00.mUnk_08;
-    func_020537dc((void *) (palette + (func_020537a0((char *) palette) - 9)), recipe->mNumber, 3);
+    MemcpyWrapper((void *) (palette + (StrlenWrapper((char *) palette) - 9)), recipe->mNumber, 3);
     screenMap = fileNames->mUnk_00.mUnk_0c;
-    func_020537dc((void *) (screenMap + (func_020537a0((char *) screenMap) - 9)), recipe->mNumber, 3);
+    MemcpyWrapper((void *) (screenMap + (StrlenWrapper((char *) screenMap) - 9)), recipe->mNumber, 3);
 }
 
 BOOL SetPictureFileNumberOfRecipe(struct PictureFileNames *fileNames, s32 recipeId) {
@@ -183,11 +183,11 @@ BOOL SetPictureFileNumberOfRecipe(struct PictureFileNames *fileNames, s32 recipe
 
     recipe = GetRecipe(recipeId);
     chars = fileNames->mSource.mNcbrName;
-    func_020537dc(chars + (func_020537a0(chars) - 9), recipe->mNumber, 3);
+    MemcpyWrapper(chars + (StrlenWrapper(chars) - 9), recipe->mNumber, 3);
     palette = fileNames->mSource.mPaletteName;
-    func_020537dc(palette + (func_020537a0(palette) - 9), recipe->mNumber, 3);
+    MemcpyWrapper(palette + (StrlenWrapper(palette) - 9), recipe->mNumber, 3);
     cells = fileNames->mSource.mCellsName;
-    func_020537dc(cells + (func_020537a0(cells) - 9), recipe->mNumber, 3);
+    MemcpyWrapper(cells + (StrlenWrapper(cells) - 9), recipe->mNumber, 3);
     return TRUE;
 }
 

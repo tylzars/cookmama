@@ -20,7 +20,7 @@ void BuildRecipeTable(s32 filter) {
     unlockedCount = GetUnlockedRecipeCount();
     recipes = GetRecipe(0);
     GetSaveData();
-    func_020537c4(gRecipeTable, 0, 0xa2);
+    MemsetWrapper(gRecipeTable, 0, 0xa2);
     switch (filter) {
         case RECIPE_TABLE_ALL:
             gRecipeCount = 0;

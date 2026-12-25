@@ -225,8 +225,8 @@ void func_02061bec(void) {
     } else {
         OS_SPrintf((char *) data_0211259c, b20[GetLanguage()], FormatPaddedNumber(v1->mUnk_38, 0));
     }
-    func_020537b8(data_0211259c, FormatPaddedNumber(v1->mUnk_40, 0));
-    func_020537b8(data_0211259c, b40[GetLanguage()]);
+    StrcatWrapper(data_0211259c, FormatPaddedNumber(v1->mUnk_40, 0));
+    StrcatWrapper(data_0211259c, b40[GetLanguage()]);
     ShowBubble(data_0211259c);
     v1->mUnk_00 = func_0206191c;
 }

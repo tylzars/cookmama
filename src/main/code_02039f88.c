@@ -80,8 +80,8 @@ void PeelEggStartRound(void) {
     work = GetCurrentTask();
     work->mFlags = 0;
     work->mUnk_28 = 0;
-    func_020537c4(work->mTapCounts, 0, 0x12);
-    func_020537c4(work->mPeeled, 0, 0x10);
+    MemsetWrapper(work->mTapCounts, 0, 0x12);
+    MemsetWrapper(work->mPeeled, 0, 0x10);
     work->mUpdateCallback = PeelEggPlay;
 }
 

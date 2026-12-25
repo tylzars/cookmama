@@ -23,7 +23,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-s32 (*gKneadStrokes[4])() = {AdvanceKneadStrokeUnder, func_02057fd8, func_02057b18, func_02057ae0};
+s32 (*gKneadStrokes[4])() = {AdvanceKneadStrokeUnder, AdvanceKneadStrokeDownRight, AdvanceKneadStrokeDownLeft,
+                             AdvanceKneadLastStrokeWait};
 void (*gKneadNextScene)();
 struct PictureFiles gKneadKsp01Files;
 struct PictureFiles gKneadSp00Files;

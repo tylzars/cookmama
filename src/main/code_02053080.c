@@ -28,176 +28,184 @@
 #include "string_length_count.h"
 #include "registers.h"
 
-struct Unk020546d8T data_02110ffc;
+struct DeepFryPictures gDeepFryPictures;
 
-s32 data_02110ff0;
-struct Unk020bb258 data_020bb258[4] = {{0, 10, 4, 41}, {1, 11, 4, 41}, {2, 11, 0, 54}, {3, 11, 6, 46}};
-struct Unk020537e8V data_020bb704[13] = {
+s32 gDeepFryVariant;
+struct MeasureRiceSp00Entry gMeasureRiceSp00Numbers[4] = {
+    {0, 10, 4, 41}, {1, 11, 4, 41}, {2, 11, 0, 54}, {3, 11, 6, 46}};
+struct DeepFryParams gDeepFryParams[13] = {
     {10, 4, 1, {250, 100}}, {11, 8, 0, {200}},     {12, 5, 1, {250, 100}}, {13, 10, 0, {200}}, {14, 6, 1, {200, 50}},
     {15, 6, 1, {200, 50}},  {16, 6, 0, {200}},     {17, 10, 1, {200, 50}}, {18, 10, 0, {200}}, {12, 5, 1, {200, 50}},
     {20, 8, 1, {200, 50}},  {21, 8, 1, {200, 50}}, {22, 4, 1, {200, 50}},
 };
-struct PictureFiles data_02110eb8;
-struct PictureFiles data_02110f20;
-struct PictureFiles data_02110f88;
+struct PictureFiles gMeasureRiceKsp00Files;
+struct PictureFiles gMeasureRiceMainFontFiles;
+struct PictureFiles gMeasureRiceFontFiles;
 
-void func_020537e8(void) {
-    struct Unk020537e8Y *v1;
-    struct Picture *v2;
-    struct Picture *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk021110bc *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Picture *v11;
-    struct Picture *v12;
-    s32 v13;
-    s32 v14;
-    struct Picture *v15;
-    s32 v16;
-    struct Picture *v17;
-    struct Picture *v18;
+// Keeps the serve effect and fallen pieces animating while it waits for the step to end.
+void DeepFryWaitEnd(void) {
+    struct DeepFryWork *work;
+    struct Picture *effect;
+    struct Picture *grownEffect;
+    s32 i;
+    s32 underImage;
+    struct DeepFryPiece *piece;
+    s32 underFlags;
+    s32 overFlags;
+    s32 overImage;
+    s32 state;
+    struct Picture *falling;
+    struct Picture *fallen;
+    s32 kind;
+    s32 underIndex;
+    struct Picture *underPiece;
+    s32 overIndex;
+    struct Picture *overPiece;
+    struct Picture *sinking;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
-    if ((v1->mUnk_3c & 0x100) != 0) {
-        v2 = data_02110ffc.mUnk_a8;
-        v2->mScaleX = v2->mScaleX + 0x50;
-        v3 = data_02110ffc.mUnk_a8;
-        v3->mScaleY = v3->mScaleY + 0x28;
-        if (data_02110ffc.mUnk_a8->mScaleX >= 0x1fa0) {
-            v1->mUnk_3c = v1->mUnk_3c & 0xfeff;
+    if ((work->mFlags & 0x100) != 0) {
+        effect = gDeepFryPictures.mServeEffectPicture;
+        effect->mScaleX = effect->mScaleX + 0x50;
+        grownEffect = gDeepFryPictures.mServeEffectPicture;
+        grownEffect->mScaleY = grownEffect->mScaleY + 0x28;
+        if (gDeepFryPictures.mServeEffectPicture->mScaleX >= 0x1fa0) {
+            work->mFlags = work->mFlags & 0xfeff;
         }
     }
-    v4 = 0;
-    if (v1->mUnk_2a > 0) {
-        v5 = 0xf;
-        v6 = data_021110bc;
-        v7 = 0;
-        v8 = 0;
-        v9 = 0xe;
+    i = 0;
+    if (work->mPieceCount > 0) {
+        underImage = 0xf;
+        piece = gDeepFryPieces;
+        underFlags = 0;
+        overFlags = 0;
+        overImage = 0xe;
         do {
-            v10 = v6->mUnk_08;
-            if ((v10 & 8) != 0) {
-                if ((v10 & 0x80) != 0) {
-                    if ((v10 & 0x40) == 0) {
-                        v18 = v6->mUnk_00;
-                        v18->mY = v18->mY + 1;
-                        if (v6->mUnk_00->mY >= 0x50) {
-                            v6->mUnk_08 = v6->mUnk_08 | 0x40;
+            state = piece->mState;
+            if ((state & 8) != 0) {
+                if ((state & 0x80) != 0) {
+                    if ((state & 0x40) == 0) {
+                        sinking = piece->mPicture;
+                        sinking->mY = sinking->mY + 1;
+                        if (piece->mPicture->mY >= 0x50) {
+                            piece->mState = piece->mState | 0x40;
                         }
                     }
-                } else if ((v10 & 0x20) == 0) {
-                    v11 = v6->mUnk_00;
-                    v11->mY = v11->mY + 5;
-                    v12 = v6->mUnk_00;
-                    if (v12->mY >= 0x8c) {
-                        v13 = v6->mUnk_0c;
-                        SetPictureAnim(v12, (v13 << 2) + 6 + v6->mUnk_04 / data_020bb704[data_02110ff0].mUnk_08[v13]);
-                        v6->mUnk_00->mPriority = 1;
-                        v14 = v4 + 0x19;
-                        data_02110ffc.mUnk_00[v14] = CreatePicture(1, &data_02111214, -1, v5, v7);
-                        v15 = v6->mUnk_00;
-                        PlacePicture(data_02110ffc.mUnk_00[v14], v15->mX, v15->mY, (s16) (v15->mPriority + 1));
-                        v16 = v4 + 0xf;
-                        data_02110ffc.mUnk_00[v16] = CreatePicture(1, &data_02111214, -1, v9, v8);
-                        v17 = v6->mUnk_00;
-                        PlacePicture(data_02110ffc.mUnk_00[v16], v17->mX, v17->mY, (s16) (v17->mPriority - 1));
-                        v6->mUnk_08 = v6->mUnk_08 | 0x20;
+                } else if ((state & 0x20) == 0) {
+                    falling = piece->mPicture;
+                    falling->mY = falling->mY + 5;
+                    fallen = piece->mPicture;
+                    if (fallen->mY >= 0x8c) {
+                        kind = piece->mKind;
+                        SetPictureAnim(fallen, (kind << 2) + 6 +
+                                                   piece->mFryFrames /
+                                                       gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[kind]);
+                        piece->mPicture->mPriority = 1;
+                        underIndex = i + 0x19;
+                        gDeepFryPictures.mPictures[underIndex] =
+                            CreatePicture(1, &gDeepFrySp10Files, -1, underImage, underFlags);
+                        underPiece = piece->mPicture;
+                        PlacePicture(gDeepFryPictures.mPictures[underIndex], underPiece->mX, underPiece->mY,
+                                     (s16) (underPiece->mPriority + 1));
+                        overIndex = i + 0xf;
+                        gDeepFryPictures.mPictures[overIndex] =
+                            CreatePicture(1, &gDeepFrySp10Files, -1, overImage, overFlags);
+                        overPiece = piece->mPicture;
+                        PlacePicture(gDeepFryPictures.mPictures[overIndex], overPiece->mX, overPiece->mY,
+                                     (s16) (overPiece->mPriority - 1));
+                        piece->mState = piece->mState | 0x20;
                     }
-                } else if ((v10 & 0x40) == 0 && IsPictureAnimFinished(v6->mUnk_00) != 0) {
-                    FreePictureAndClearPointer(&v6->mUnk_00);
-                    FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v4 + 0x19]);
-                    FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v4 + 0xf]);
-                    v6->mUnk_08 = v6->mUnk_08 | 0x40;
+                } else if ((state & 0x40) == 0 && IsPictureAnimFinished(piece->mPicture) != 0) {
+                    FreePictureAndClearPointer(&piece->mPicture);
+                    FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0x19]);
+                    FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0xf]);
+                    piece->mState = piece->mState | 0x40;
                 }
             }
-            v6++;
-            v4++;
-        } while (v4 < v1->mUnk_2a);
+            piece++;
+            i++;
+        } while (i < work->mPieceCount);
     }
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_020537dc(void *a0, void *a1, s32 a2) {
-    memcpy(a0, a1, a2);
+void MemcpyWrapper(void *dest, void *src, s32 size) {
+    memcpy(dest, src, size);
 }
 
-s32 func_020537d0(u16 *a0, u8 *a1, s32 a2) {
-    return memcmp(a0, a1, a2);
+s32 MemcmpWrapper(u16 *first, u8 *second, s32 size) {
+    return memcmp(first, second, size);
 }
 
-void *func_020537c4(void *a0, s32 a1, s32 a2) {
-    return memset(a0, a1, a2);
+void *MemsetWrapper(void *dest, s32 value, s32 size) {
+    return memset(dest, value, size);
 }
 
-char *func_020537b8(char *a0, char *a1) {
-    return strcat(a0, a1);
+char *StrcatWrapper(char *dest, char *src) {
+    return strcat(dest, src);
 }
 
-void func_020537ac(char *a0, char *a1) {
-    strcpy(a0, a1);
+void StrcpyWrapper(char *dest, char *src) {
+    strcpy(dest, src);
 }
 
-s32 func_020537a0(char *a0) {
-    return strlen(a0);
+s32 StrlenWrapper(char *string) {
+    return strlen(string);
 }
 
-void func_02053794(char *a0, char *a1, s32 a2) {
-    strncpy(a0, a1, a2);
+void StrncpyWrapper(char *dest, char *src, s32 size) {
+    strncpy(dest, src, size);
 }
 
-char *func_02053788(char *a0, char *a1) {
-    return strstr(a0, a1);
+char *StrstrWrapper(char *string, char *substring) {
+    return strstr(string, substring);
 }
 
-void func_020536b0(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void MeasureRiceInit(void) {
+    struct Unk02008cf8B *task;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    if (v2 >= 4) {
-        v2 = 3;
+    task = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 4) {
+        variant = 3;
     }
-    data_02110da8 = v2;
-    data_02110dac = v2 == 0 ? 0xc9 : 0xd3;
-    v2 = v2 == 0 ? 0x52 : 0x50;
-    data_02110da4 = v2;
-    func_02053608();
-    func_02053524();
+    gMeasureRiceVariant = variant;
+    gMeasureRiceHintX = variant == 0 ? 0xc9 : 0xd3;
+    variant = variant == 0 ? 0x52 : 0x50;
+    gMeasureRiceHintY = variant;
+    MeasureRiceLoadScreen();
+    MeasureRiceLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_02053408, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_02053674;
+    RequestNextScene(NULL);
+    AddTask(MeasureRiceStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = MeasureRiceExit;
     SetDisplaysOn(1);
 }
 
-void func_02053674(void) {
-    s32 v1;
+void MeasureRiceExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0xe; v1++) {
-        ((s32 *) &data_02110db0)[v1] = 0;
+    for (i = 0; i < 0xe; i++) {
+        ((s32 *) &gMeasureRicePictures)[i] = 0;
     }
-    func_020534f0();
+    MeasureRiceRelease();
 }
 
-s32 func_02053608(void) {
-    s32 v1;
-    struct BackgroundFileNames b0 = {
+s32 MeasureRiceLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/tonaki/bg/MG_bg13_c00a.NCGR", "data/tonaki/bg/MG_bg13_c00a.NCLR", "data/tonaki/bg/MG_bg13_c00a.NSCR"},
         0,
         0,
@@ -205,16 +213,16 @@ s32 func_02053608(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b0, 0);
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02053524(void) {
-    struct PictureFileNames b0[5] = {
+void MeasureRiceLoad(void) {
+    struct PictureFileNames fileNames[5] = {
         {{0, 0, "data/tonaki/obj/MG013_sp00.NCBR", "data/tonaki/obj/MG013_sp00.NCER", "data/tonaki/obj/MG013_sp00.NANR",
           "data/tonaki/obj/MG013_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG013_sp10.NCBR", "data/tonaki/obj/MG013_sp10.NCER", "data/tonaki/obj/MG013_sp10.NANR",
@@ -224,138 +232,138 @@ void func_02053524(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    SetPictureFileNumber(&b0[0], 0x18, data_020bb258[data_02110da8].mUnk_00);
-    SetPictureFileNumber(&b0[1], 0x18, data_020bb258[data_02110da8].mUnk_02);
-    LoadPictureFiles(&b0[0], &data_02110de8);
-    LoadPictureFiles(&b0[1], &data_02110e50);
-    LoadPictureFiles(&b0[2], &data_02110eb8);
-    LoadPictureFiles(&b0[3], &data_02110f20);
-    LoadPictureFiles(&b0[4], &data_02110f88);
+    SetPictureFileNumber(&fileNames[0], 0x18, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mNumber);
+    SetPictureFileNumber(&fileNames[1], 0x18, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_02);
+    LoadPictureFiles(&fileNames[0], &gMeasureRiceSp00Files);
+    LoadPictureFiles(&fileNames[1], &gMeasureRiceSp10Files);
+    LoadPictureFiles(&fileNames[2], &gMeasureRiceKsp00Files);
+    LoadPictureFiles(&fileNames[3], &gMeasureRiceMainFontFiles);
+    LoadPictureFiles(&fileNames[4], &gMeasureRiceFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_020534f0(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void MeasureRiceRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02110de8;
-    v2 = 0;
+    files = &gMeasureRiceSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_02053408(void) {
-    struct Unk02053408Z *v1;
-    s32 v2;
-    struct RandomState *v3;
-    struct RandomState *v4;
+void MeasureRiceStart(void) {
+    struct Unk02053408Z *work;
+    s32 variant;
+    struct RandomState *random;
+    struct RandomState *otherRandom;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_20 = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v2 = data_02110da8;
-    if (v2 == 0 || v2 == 3) {
-        v3 = GetRandomState();
-        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-        v1->mUnk_26 = (u16) ((u32) ((v3->mValue >> 0x10) * 4) >> 0x10) + 7;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mCupLevel = 0;
+    work->mPouredAmount = 0;
+    variant = gMeasureRiceVariant;
+    if (variant == 0 || variant == 3) {
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        work->mGoalAmount = (u16) ((u32) ((random->mValue >> 0x10) * 4) >> 0x10) + 7;
     } else {
-        v4 = GetRandomState();
-        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
-        v1->mUnk_26 = (u16) ((u32) ((v4->mValue >> 0x10) * 0xe) >> 0x10) + 0xa;
+        otherRandom = GetRandomState();
+        otherRandom->mValue = otherRandom->mMultiplier * otherRandom->mValue + otherRandom->mIncrement;
+        work->mGoalAmount = (u16) ((u32) ((otherRandom->mValue >> 0x10) * 0xe) >> 0x10) + 0xa;
     }
-    func_020533b8();
-    func_02053080();
+    MeasureRicePrintTitle();
+    MeasureRiceCreatePictures();
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x3e8);
-    v1->mUnk_00 = func_020533d8;
+    work->mUpdateCallback = MeasureRiceWaitStart;
 }
 
-void func_020533d8(void) {
-    void (**v1)();
+void MeasureRiceWaitStart(void) {
+    void (**update)();
 
-    v1 = GetCurrentTask();
+    update = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_02052b00;
+    *update = MeasureRicePlay;
 }
 
-s32 func_020533b8(void) {
+s32 MeasureRicePrintTitle(void) {
     GetCurrentTask();
-    return PrintStepTitle(&data_02110f88);
+    return PrintStepTitle(&gMeasureRiceFontFiles);
 }
 
-void func_02053080(void) {
-    struct Unk02053080Z *v1;
-    struct Picture *v2;
-    struct Picture *v3;
-    struct Picture *v4;
-    struct Picture *v5;
-    struct Picture *v6;
-    void *v7;
-    struct Picture *v8;
-    s32 v9;
-    struct Picture *v10;
-    s32 v11;
-    s32 v12;
-    void *v13;
-    void *v14;
-    void *v15;
+void MeasureRiceCreatePictures(void) {
+    struct Unk02053080Z *work;
+    struct Picture *container;
+    struct Picture *switchBase;
+    struct Picture *containerFront;
+    struct Picture *containerBack;
+    struct Picture *goalLine;
+    void *contents;
+    struct Picture *switchPicture;
+    s32 variant;
+    struct Picture *hint;
+    s32 hintX;
+    s32 hintY;
+    void *cup;
+    void *splash;
+    void *cupTop;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_02110eb8, data_020bb258[data_02110da8].mUnk_04, -1, 0);
-    data_02110db0.mUnk_00 = (struct Unk0202ae20 *) v2;
-    PlacePicture(v2, 0x50, 0x7c, 0x14);
-    if (data_02110da8 == 0) {
-        v3 = CreatePicture(1, &data_02110de8, 0, -1, 0);
-        (*(struct Unk02053080X *) &data_02110db0).mUnk_30 = v3;
-        PlacePicture(v3, 0xe2, 0x5c, 0x14);
+    work = GetCurrentTask();
+    container = CreatePicture(1, &gMeasureRiceKsp00Files, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
+    gMeasureRicePictures.mContainerPicture = (struct Unk0202ae20 *) container;
+    PlacePicture(container, 0x50, 0x7c, 0x14);
+    if (gMeasureRiceVariant == 0) {
+        switchBase = CreatePicture(1, &gMeasureRiceSp00Files, 0, -1, 0);
+        (*(struct Unk02053080X *) &gMeasureRicePictures).mSwitchBasePicture = switchBase;
+        PlacePicture(switchBase, 0xe2, 0x5c, 0x14);
     }
-    v4 = CreatePicture(1, &data_02110de8, 6, -1, 0);
-    (*(struct Unk02053080X *) &data_02110db0).mUnk_08 = v4;
-    PlacePicture(v4, 0x50, 0x7c, 0xd);
-    v5 = CreatePicture(1, &data_02110de8, 9, -1, 0);
-    (*(struct Unk02053080X *) &data_02110db0).mUnk_34 = v5;
-    PlacePicture(v5, 0x50, 0x7c, 0x11);
-    v6 = CreatePicture(1, &data_02110de8, 7, -1, 0);
-    (*(struct Unk02053080X *) &data_02110db0).mUnk_1c = v6;
-    PlacePicture(v6, 0x50, (s16) (0x9d - (v1->mUnk_26 << 1)), 0xa);
-    v7 = CreatePicture(1, &data_02110de8, 8, -1, 0);
-    data_02110db0.mUnk_0c = v7;
-    PlacePicture(v7, 0x50, 0x9d, 0xe);
-    v8 = CreatePicture(1, &data_02110de8, 0xd, -1, 0x80);
-    v9 = data_02110da8;
-    data_02110db0.mUnk_20 = v8;
-    if (v9 == 0) {
-        PlacePicture(v8, 0xe2, 0x5c, 0x12);
+    containerFront = CreatePicture(1, &gMeasureRiceSp00Files, 6, -1, 0);
+    (*(struct Unk02053080X *) &gMeasureRicePictures).mContainerFrontPicture = containerFront;
+    PlacePicture(containerFront, 0x50, 0x7c, 0xd);
+    containerBack = CreatePicture(1, &gMeasureRiceSp00Files, 9, -1, 0);
+    (*(struct Unk02053080X *) &gMeasureRicePictures).mContainerBackPicture = containerBack;
+    PlacePicture(containerBack, 0x50, 0x7c, 0x11);
+    goalLine = CreatePicture(1, &gMeasureRiceSp00Files, 7, -1, 0);
+    (*(struct Unk02053080X *) &gMeasureRicePictures).mGoalLinePicture = goalLine;
+    PlacePicture(goalLine, 0x50, (s16) (0x9d - (work->mGoalAmount << 1)), 0xa);
+    contents = CreatePicture(1, &gMeasureRiceSp00Files, 8, -1, 0);
+    gMeasureRicePictures.mContentsPicture = contents;
+    PlacePicture(contents, 0x50, 0x9d, 0xe);
+    switchPicture = CreatePicture(1, &gMeasureRiceSp00Files, 0xd, -1, 0x80);
+    variant = gMeasureRiceVariant;
+    gMeasureRicePictures.mSwitchPicture = switchPicture;
+    if (variant == 0) {
+        PlacePicture(switchPicture, 0xe2, 0x5c, 0x12);
     } else {
-        PlacePicture(v8, 0xec, 0x4c, 0x12);
+        PlacePicture(switchPicture, 0xec, 0x4c, 0x12);
     }
-    v10 = CreatePicture(1, &data_02110de8, -1, 0, 0);
-    v11 = data_02110dac;
-    v12 = data_02110da4;
-    data_02110db0.mUnk_24 = v10;
-    PlacePicture(v10, v11, v12, 0xc);
-    v13 = CreatePicture(1, &data_02110e50, 0, -1, 0);
-    data_02110db0.mUnk_14 = v13;
-    PlacePicture(v13, 0xe2, 0x89, 0xb);
-    if (data_02110da8 != 0) {
-        data_02110db0.mUnk_10 = CreatePicture(1, &data_02110e50, 7, -1, 0);
+    hint = CreatePicture(1, &gMeasureRiceSp00Files, -1, 0, 0);
+    hintX = gMeasureRiceHintX;
+    hintY = gMeasureRiceHintY;
+    gMeasureRicePictures.mHintPicture = hint;
+    PlacePicture(hint, hintX, hintY, 0xc);
+    cup = CreatePicture(1, &gMeasureRiceSp10Files, 0, -1, 0);
+    gMeasureRicePictures.mCupPicture = cup;
+    PlacePicture(cup, 0xe2, 0x89, 0xb);
+    if (gMeasureRiceVariant != 0) {
+        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, 7, -1, 0);
     } else {
-        data_02110db0.mUnk_10 = CreatePicture(1, &data_02110e50, -1, 9, 0);
+        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, -1, 9, 0);
     }
-    PlacePicture(data_02110db0.mUnk_10, -0x14, 0, 0xf);
-    v14 = CreatePicture(1, &data_02110e50, -1, 3, 0);
-    data_02110db0.mUnk_18 = v14;
-    PlacePicture(v14, -0x14, 0x68, 0xb);
-    v15 = CreatePicture(1, &data_02110e50, -1, 4, 0);
-    data_02110db0.mUnk_2c = v15;
-    PlacePicture(v15, -0x32, 0x68, 0xb);
+    PlacePicture(gMeasureRicePictures.mStreamPicture, -0x14, 0, 0xf);
+    splash = CreatePicture(1, &gMeasureRiceSp10Files, -1, 3, 0);
+    gMeasureRicePictures.mSplashPicture = splash;
+    PlacePicture(splash, -0x14, 0x68, 0xb);
+    cupTop = CreatePicture(1, &gMeasureRiceSp10Files, -1, 4, 0);
+    gMeasureRicePictures.mCupTopPicture = cupTop;
+    PlacePicture(cupTop, -0x32, 0x68, 0xb);
 }

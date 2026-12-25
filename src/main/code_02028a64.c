@@ -126,7 +126,7 @@ void AdvanceInfoMenuEntry(void) {
                         work->mState = 0x58;
                     } else {
                         PlaySoundEffect(2);
-                        func_020537c4(cooking, 0, 0x180);
+                        MemsetWrapper(cooking, 0, 0x180);
                         cooking->mCookMode = 4;
                         cooking->mStepId = gSingleStepTable[work->mRow + (gSingleStepPage << 2)];
                         gInfoMenuPick = INFO_MENU_PICK_SINGLE_STEP;

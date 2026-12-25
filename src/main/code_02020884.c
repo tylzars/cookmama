@@ -100,16 +100,16 @@ void PourPotLoad(void) {
         variant = 0;
     }
     fileName = (char *) fileNames[2].mSource.mNcbrName;
-    digitPos = func_020537a0(fileName) - 6;
+    digitPos = StrlenWrapper(fileName) - 6;
     fileName[digitPos] = variant + 0x30;
     fileName = (char *) fileNames[2].mSource.mCellsName;
-    digitPos = func_020537a0(fileName) - 6;
+    digitPos = StrlenWrapper(fileName) - 6;
     fileName[digitPos] = variant + 0x30;
     fileName = (char *) fileNames[2].mSource.mCellAnimsName;
-    digitPos = func_020537a0(fileName) - 6;
+    digitPos = StrlenWrapper(fileName) - 6;
     fileName[digitPos] = variant + 0x30;
     fileName = (char *) fileNames[2].mSource.mPaletteName;
-    digitPos = func_020537a0(fileName) - 6;
+    digitPos = StrlenWrapper(fileName) - 6;
     fileName[digitPos] = variant + 0x30;
     for (fileIndex = 0; fileIndex < 5; fileIndex++) {
         LoadPictureFiles(&fileNames[fileIndex], &gPourPotFiles[fileIndex]);

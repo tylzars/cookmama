@@ -122,7 +122,7 @@ void DeleteText(s32 pictureKind, s32 textIndex) {
         FreePictureAndClearPointer((&gTextTables[tableIndex].mEntries[textIndex].mChars[index].mPicture));
     }
     gTextTables[tableIndex].mEntries[textIndex].mStatus = 0;
-    func_020537c4(&gTextTables[tableIndex].mEntries[textIndex], 0, 0x96c);
+    MemsetWrapper(&gTextTables[tableIndex].mEntries[textIndex], 0, 0x96c);
 }
 
 void AdvanceTextReveal(void) {
@@ -167,15 +167,15 @@ void InsertNumber(char *text, s32 number) {
     char *digitText;
     char copy[240];
 
-    length = func_020537a0(text);
-    func_020537c4(copy, 0, 0xf0);
+    length = StrlenWrapper(text);
+    MemsetWrapper(copy, 0, 0xf0);
     for (from = 0; from < length; from++) {
         copy[from] = text[from];
     }
     for (index = 0; index < length; index++) {
         if (copy[index] == 'n') {
             digitText = BuildNumberString(number);
-            digitCount = func_020537a0(digitText);
+            digitCount = StrlenWrapper(digitText);
             for (digit = 0; digit < digitCount; digit++) {
                 text[index + digit] = digitText[digit];
             }
@@ -200,13 +200,13 @@ char *BuildNumberString(s32 number) {
         divisor = divisor * 10;
     }
     divisor = divisor / 10;
-    func_020537c4(buffer, 0, 4);
+    MemsetWrapper(buffer, 0, 4);
     if (number == 0) {
-        func_020537b8(buffer, digits[0]);
+        StrcatWrapper(buffer, digits[0]);
     } else if (number > 0) {
         while (TRUE) {
             digit = number / divisor;
-            func_020537b8(buffer, digits[digit % 10]);
+            StrcatWrapper(buffer, digits[digit % 10]);
             if (divisor <= 1) {
                 break;
             }
@@ -229,7 +229,7 @@ void StartTextBounce(s32 pictureKind, s32 textIndex) {
 }
 
 void ClearTextChars(struct TextClearTask *task) {
-    func_020537c4(task->mText->mChars, 0, 0x960);
+    MemsetWrapper(task->mText->mChars, 0, 0x960);
 }
 
 void SetupCharBounce(struct TextEntry *text, s32 index) {
@@ -386,7 +386,7 @@ s32 CreateText(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 *text
     gTextTables[tableIndex].mEntries[textIndex].mPictureKind = pictureKind;
     gTextTables[tableIndex].mEntries[textIndex].mCharCount = 0;
     while (TRUE) {
-        func_020537c4(lineText, 0, 0xf0);
+        MemsetWrapper(lineText, 0, 0xf0);
         length = 0;
         while (scanLine <= line) {
             if (*(s8 *) text == 0) {
