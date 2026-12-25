@@ -105,7 +105,7 @@ extern u8 data_02100b0c[];
 void func_0202ae20(struct Unk0202ae20 *a0, struct Unk0202add4 *a1);
 void func_0202afa0(s32 a0, s32 a1, s32 a2);
 struct Unk0210bc6c *func_0202b004(struct Unk0210bc6c *a0, s32 a1, s32 a2, s32 a3);
-struct Unk0210bc6c *func_0202b014();
+struct Unk0210bc6c *func_0202b014(struct Unk0210bc6c *a0, s16 a1, s16 a2, s16 a3);
 void *func_0202b024();
 void func_0202b0f0(void);
 s32 func_0202b148(s32 a0);

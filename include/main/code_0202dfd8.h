@@ -54,6 +54,17 @@ struct Unk0207bd88S {
     /* 4 */ s32 mUnk_04;
 };
 
+enum Unk0202e848_84 {
+    UNK0202E848_84_0 = 0,
+    UNK0202E848_84_1 = 1,
+    UNK0202E848_84_2 = 2,
+    UNK0202E848_84_4 = 4,
+    UNK0202E848_84_8 = 8,
+    UNK0202E848_84_10 = 0x10
+};
+
+enum Unk0202e848_8c { UNK0202E848_8C_0 = 0, UNK0202E848_8C_1 = 1, UNK0202E848_8C_2 = 2, UNK0202E848_8C_3 = 3 };
+
 struct Unk0202e848 {
     /* 00 */ struct Unk0202e848B *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -87,10 +98,10 @@ struct Unk0202e848 {
     /* 78 */ u16 *mUnk_78;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
+    /* 84 */ enum Unk0202e848_84 mUnk_84;
     /* 88 */ u16 mUnk_88;
     /* 8a */ u16 mUnk_8a;
-    /* 8c */ s32 mUnk_8c;
+    /* 8c */ enum Unk0202e848_8c mUnk_8c;
     /* 90 */ s32 mUnk_90;
     /* 94 */ u16 mUnk_94;
 };

@@ -212,10 +212,7 @@ void func_0202a970(void) {
     func_0202e404(0, 1, 1, 1, data_020afa20);
 }
 
-// non-matching: regs: 9 words differ (first +0x7c)
 void func_0202a888(void) {
-    struct Unk020d34c4 *v5;
-    struct Unk020226d0 *v6;
     s32 v7;
     struct Unk0208187c b4;
     struct Unk020817a0 b284;
@@ -227,12 +224,8 @@ void func_0202a888(void) {
     } else {
         func_020537dc(&b4.mUnk_00[1], &b284.mUnk_00[1], 0x28);
     }
-    v5 = &data_020d4fb8;
-    v6 = b4.mUnk_00;
     for (v7 = 0; v7 < 7; v7++) {
-        func_0202e0b8(v6, v5);
-        v5++;
-        v6++;
+        func_0202e0b8(&b4.mUnk_00[v7], &(&data_020d4fb8)[v7]);
     }
     func_0202e404(1, 2, 5, 3, data_020af9fc);
     func_0202e38c(3);
@@ -251,67 +244,53 @@ void func_0202a824(void) {
     *(volatile s32 *) 0x400001c = 0x1ff & (v3 / 4);
 }
 
-// non-matching: size: 4 bytes smaller (0x3c8 vs 0x3cc); 79 words differ (first +0x54)
 void func_0202a458(void) {
     struct Unk0202a2a0Z *v1;
     struct Unk020d3328 *v2;
-    s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
 
     func_0206e764();
     v1 = func_0202f368();
     v2 = func_020197fc();
-    v3 = v1->mUnk_20;
-    if (v3 <= 0xa) {
-        if (v3 < 0xa) {
-            if (v3 > 2) {
+    switch (v1->mUnk_20) {
+        case 0:
+            v2->mUnk_1a = 0;
+            data_020d4efc = 1;
+            func_0202a2a0(v1);
+            func_0202f564((s32(*)()) func_02028a64, 0x10);
+            func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 3;
+            func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 2;
+            func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 0;
+            v1->mUnk_20 = v1->mUnk_20 + 1;
+            break;
+        case 1:
+            if (func_0202cab4() != 0) {
                 return;
             }
-            if (v3 < 0) {
+            func_0202bea8(v1->mUnk_44, 0x1000);
+            func_0202bea8(v1->mUnk_4c, 0x1000);
+            func_0202bea8(v1->mUnk_28, 0x2000);
+            func_0202bea8(v1->mUnk_2c, 0x2000);
+            func_0202ec14(5);
+            v1->mUnk_20 = v1->mUnk_20 + 1;
+            break;
+        case 2:
+            v1->mUnk_1c = v1->mUnk_1c + 1;
+            if (v1->mUnk_1c == 1) {
+                func_020296cc(data_020d4f08);
+            }
+            if (func_0202bdf4(v1->mUnk_28) != 1) {
                 return;
             }
-            switch (v3) {
-                case 0:
-                    v2->mUnk_1a = 0;
-                    data_020d4efc = 1;
-                    func_0202a2a0(v1);
-                    func_0202f564((s32(*)()) func_02028a64, 0x10);
-                    func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 3;
-                    func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 2;
-                    func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 0;
-                    v1->mUnk_20 = v1->mUnk_20 + 1;
-                    break;
-                case 1:
-                    if (func_0202cab4() != 0) {
-                        return;
-                    }
-                    func_0202bea8(v1->mUnk_44, 0x1000);
-                    func_0202bea8(v1->mUnk_4c, 0x1000);
-                    func_0202bea8(v1->mUnk_28, 0x2000);
-                    func_0202bea8(v1->mUnk_2c, 0x2000);
-                    func_0202ec14(5);
-                    v1->mUnk_20 = v1->mUnk_20 + 1;
-                    break;
-                case 2:
-                    v1->mUnk_1c = v1->mUnk_1c + 1;
-                    if (v1->mUnk_1c == 1) {
-                        func_020296cc(data_020d4f08);
-                    }
-                    if (func_0202bdf4(v1->mUnk_28) != 1) {
-                        return;
-                    }
-                    func_0202ec14(0x15);
-                    v4 = data_020d4ef4;
-                    data_020d4efc = 0;
-                    if (v4 == 0 && data_020d4ef8 == 0) {
-                        func_0202a244();
-                    }
-                    v1->mUnk_20 = 0xa;
-                    break;
+            func_0202ec14(0x15);
+            v4 = data_020d4ef4;
+            data_020d4efc = 0;
+            if (v4 == 0 && data_020d4ef8 == 0) {
+                func_0202a244();
             }
-        } else {
+            v1->mUnk_20 = 0xa;
+            break;
+        case 0xa:
             if (data_020d4f0c != 1) {
                 return;
             }
@@ -323,12 +302,8 @@ void func_0202a458(void) {
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 0x4d;
             func_0202ec14(0x16);
-        }
-    } else {
-        if (v3 <= 0x4d) {
-            if (v3 != 0x4d) {
-                return;
-            }
+            break;
+        case 0x4d:
             if (func_0202bdcc(v1->mUnk_28) == 6 && v1->mUnk_1c == 0) {
                 func_0202ec14(6);
                 v1->mUnk_1c = 1;
@@ -341,51 +316,45 @@ void func_0202a458(void) {
             }
             v1->mUnk_1c = v1->mUnk_1c + 1;
             if (v1->mUnk_1c > 8) {
-                v5 = data_020d4ef8;
-                switch (v5) {
+                switch (data_020d4ef8) {
                     case 0:
                     case 2:
                     case 3:
+                        func_0202ec14(5);
+                        func_0202be24(1, v1->mUnk_28);
+                        func_0202be24(1, v1->mUnk_2c);
+                        data_020d4f0c = 0;
+                        if (data_020d4ef8 == 3) {
+                            func_0202f564((s32(*)()) func_02029d08, 0x10);
+                        } else if (data_020d4ef8 == 2) {
+                            func_0202f564((s32(*)()) func_02029b50, 0x10);
+                        } else {
+                            func_020296cc(data_020d4f08);
+                        }
+                        data_020d4efc = 5;
+                        v1->mUnk_20 = 2;
                         break;
-                    default:
-                        return;
                     case 1:
                         func_0202f564((s32(*)()) func_02029790, 0x10);
                         func_0202ed64();
                         v1->mUnk_20 = 0x58;
-                        return;
+                        break;
                 }
-                func_0202ec14(5);
-                func_0202be24(1, v1->mUnk_28);
-                func_0202be24(1, v1->mUnk_2c);
-                v6 = data_020d4ef8;
-                data_020d4f0c = 0;
-                if (v6 == 3) {
-                    func_0202f564((s32(*)()) func_02029d08, 0x10);
-                } else if (v6 == 2) {
-                    func_0202f564((s32(*)()) func_02029b50, 0x10);
-                } else {
-                    func_020296cc(data_020d4f08);
-                }
-                data_020d4efc = 5;
-                v1->mUnk_20 = 2;
-                return;
+                break;
             }
             data_020d4efc = 4;
-            return;
-        }
-        if (v3 != 0x58) {
-            return;
-        }
-        if (func_0203047c() == 1) {
-            return;
-        }
-        func_0202ec14(5);
-        func_0202be24(1, v1->mUnk_28);
-        func_0202be24(1, v1->mUnk_2c);
-        data_020d4f0c = 0;
-        data_020d4efc = 5;
-        v1->mUnk_20 = 2;
+            break;
+        case 0x58:
+            if (func_0203047c() == 1) {
+                return;
+            }
+            func_0202ec14(5);
+            func_0202be24(1, v1->mUnk_28);
+            func_0202be24(1, v1->mUnk_2c);
+            data_020d4f0c = 0;
+            data_020d4efc = 5;
+            v1->mUnk_20 = 2;
+            break;
     }
 }
 

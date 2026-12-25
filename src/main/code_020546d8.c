@@ -237,7 +237,6 @@ s32 func_02054cac(void) {
     return func_02019b4c(data_0211141c);
 }
 
-// non-matching: size: 4 bytes larger (0x5d8 vs 0x5d4): zero kept in r4 for the last calls vs a fresh mov #0
 void func_020546d8(void) {
     struct Unk020546d8Z *v1;
     struct Unk0210bc6c *v2;

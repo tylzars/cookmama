@@ -354,7 +354,7 @@ void func_0205602c(void) {
     func_02038394(0x708);
     func_02055e74();
     func_0202f564((s32(*)()) func_0205580c, 0x16)->mUnk_20 = v1;
-    v1->mUnk_00[0].mUnk_00 = (s32(*)()) func_02055e20;
+    v1->mUnk_00 = (s32(*)()) func_02055e20;
 }
 
 void func_02055e74(void) {

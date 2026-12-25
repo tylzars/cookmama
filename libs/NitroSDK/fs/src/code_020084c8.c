@@ -4,154 +4,152 @@
 #include "code_020091a8.h"
 #include "code_02009990.h"
 
-// non-matching: size, frame: 40 bytes larger (0x3e8 vs 0x3c0); 75 words differ (first +0x30)
 s32 func_02008574(struct Unk02008574 *a0) {
-    struct Unk02008574C *v1;
-    u32 *v2;
-    s32 v3;
-    s32 v4;
-    u32 v5;
-    u32 v6;
-    struct Unk02009c90 *v7;
-    s32 v8;
-    s32 v9;
-    struct Unk02009c90 *v10;
-    s32 v11;
-    u32 v12;
-    s32 v13;
-    struct Unk02009c90 *v14;
-    s32 v15;
-    s32 v16;
-    struct Unk02009c90 *v17;
-    struct Unk02008574Z *v18;
-    s32 v19;
-    struct Unk02008574Z b4;
-    u8 b24[128];
-    struct Unk02009c90 b152;
+    u32 *v1;
+    struct Unk02008574Z e;
+    struct Unk02009c90 f;
+    u32 b;
+    u8 *p;
+    u32 g;
+    u32 h;
+    u32 c;
+    u32 i;
+    struct Unk02008574C *q;
+    u32 j;
+    u32 v2;
 
-    v1 = &a0->mUnk_30;
-    v2 = a0->mUnk_08;
-    func_02009c90(&b152);
-    b152.mUnk_08 = (struct Unk020082e8Y *) a0->mUnk_08;
-    if (((a0->mUnk_0c & 0x20) != 0) != 0) {
-        v3 = a0->mUnk_24;
-        v4 = 0x10000;
-        if (v3 == 0x10000) {
-            v1->mUnk_08 = 0;
-            return 1;
-        }
+    v1 = a0->mUnk_08;
+    q = &a0->mUnk_30;
+    func_02009c90(&f);
+    f.mUnk_08 = (struct Unk020082e8Y *) a0->mUnk_08;
+    v2 = (a0->mUnk_0c & 0x20) != 0;
+    if (v2 != 0) {
+        b = a0->mUnk_24;
+        c = 0x10000;
+    } else if (c = a0->mUnk_20, q->mUnk_08 != 0) {
+        b = q->mUnk_0a;
     } else {
-        v4 = a0->mUnk_20;
-        if (v1->mUnk_08 != 0) {
-            v3 = v1->mUnk_0a;
-            if (v3 == 0x10000) {
-                v1->mUnk_08 = 0;
-                return 1;
+        g = 0;
+        h = 0;
+        b = 0x10000;
+        do {
+            func_02008d68((struct Unk02008d68 *) &f, g);
+            if (g == 0) {
+                h = f.mUnk_2c;
             }
-        } else {
-            v5 = 0;
-            v6 = 0;
-            v3 = 0x10000;
-            v7 = &b152;
-            while (TRUE) {
-                func_02008d68((struct Unk02008d68 *) v7, v5);
-                if (v5 == 0) {
-                    v6 = b152.mUnk_2c;
-                }
-                b152.mUnk_30 = &b4;
-                b152.mUnk_34 = 1;
-                while (func_020082e8((FSFile *) v7, 3) == 0) {
-                    if (b4.mUnk_0c == 0 && b4.mUnk_04 == v4) {
-                        v3 = b152.mUnk_24;
+            f.mUnk_30 = &e;
+            f.mUnk_34 = 1;
+            if (func_020082e8((FSFile *) &f, 3) == 0) {
+                do {
+                    if (e.mUnk_0c == 0 && *(u32 *) &e.mUnk_04 == c) {
+                        b = f.mUnk_24;
                         break;
                     }
-                }
-                if (v3 == 0x10000) {
-                    v5++;
-                    if (v5 < v6) {
-                        continue;
-                    }
-                    if (v3 == 0x10000) {
-                        v1->mUnk_08 = 0;
-                        return 1;
-                    }
-                    break;
-                }
+                } while (func_020082e8((FSFile *) &f, 3) == 0);
+            }
+            if (b != 0x10000) {
                 break;
             }
-        }
+            g++;
+        } while (g < h);
     }
-    if (v1->mUnk_08 == 0) {
-        v8 = (*v2 <= 0xff ? 1 : *v2 <= 0xff00 ? 2 : 3) + 2;
-        if (v4 != 0x10000) {
-            v8 += b4.mUnk_10;
-        }
-        v9 = v3;
-        if (v3 != 0) {
-            func_02008d68((struct Unk02008d68 *) (&b152), v3);
-            v10 = &b152;
-            do {
-                func_02008d68((struct Unk02008d68 *) v10, b152.mUnk_2c);
-                b152.mUnk_30 = &b4;
-                b152.mUnk_34 = 1;
-                while (func_020082e8((FSFile *) v10, 3) == 0) {
-                    if (b4.mUnk_0c != 0 && *(u16 *) &b4.mUnk_04 == v9) {
-                        v8 += b4.mUnk_10 + 1;
-                        break;
-                    }
-                }
-                v9 = b152.mUnk_24;
-            } while (v9 != 0);
-        }
-        v1->mUnk_08 = v8 + 1;
-        v1->mUnk_0a = v3;
-    }
-    v11 = v1->mUnk_00;
-    if (v11 == 0) {
-        return 0;
-    }
-    v12 = v1->mUnk_08;
-    if (v1->mUnk_04 < v12) {
+    if (b == 0x10000) {
+        q->mUnk_08 = 0;
         return 1;
     }
-    v13 = *v2 <= 0xff ? 1 : *v2 <= 0xff00 ? 2 : 3;
-    MI_CpuCopy8(v2, (void *) v11, v13);
-    MI_CpuCopy8(data_02084e9c, (void *) (v11 + (v13 + 0)), 2);
-    func_02008d68((struct Unk02008d68 *) (&b152), v3);
-    if (v4 != 0x10000) {
-        b152.mUnk_30 = &b4;
-        b152.mUnk_34 = 0;
-        if (func_020082e8((FSFile *) &b152, 3) == 0) {
-            v14 = &b152;
-            while ((b4.mUnk_0c != 0 || b4.mUnk_04 != v4) && func_020082e8((FSFile *) v14, 3) == 0) {
-            }
+    if (q->mUnk_08 == 0) {
+        u32 n = 0;
+        if (*v1 <= 0xff) {
+            n = n + 1;
+        } else if (*v1 <= 0xff00) {
+            n = n + 2;
+        } else {
+            n = n + 3;
         }
-        v15 = b4.mUnk_10 + 1;
-        MI_CpuCopy8(b24, (void *) (v11 + v12 - v15), v15);
-        v16 = v12 - v15;
-    } else {
-        *(u8 *) ((u8 *) v11 + v12 - 1) = 0;
-        v16 = v12 - 1;
+        n = n + 2;
+        if (c != 0x10000) {
+            n = n + e.mUnk_10;
+        }
+        j = b;
+        if (b != 0) {
+            func_02008d68((struct Unk02008d68 *) &f, b);
+            do {
+                func_02008d68((struct Unk02008d68 *) &f, f.mUnk_2c);
+                f.mUnk_30 = &e;
+                f.mUnk_34 = 1;
+                if (func_020082e8((FSFile *) &f, 3) == 0) {
+                    do {
+                        if (e.mUnk_0c != 0 && *(u16 *) &e.mUnk_04 == j) {
+                            n = n + (e.mUnk_10 + 1);
+                            break;
+                        }
+                    } while (func_020082e8((FSFile *) &f, 3) == 0);
+                }
+                j = f.mUnk_24;
+            } while (j != 0);
+        }
+        q->mUnk_08 = n + 1;
+        q->mUnk_0a = b;
     }
-    if (v3 != 0) {
-        v17 = &b152;
-        v18 = &b4;
-        do {
-            func_02008d68((struct Unk02008d68 *) v17, b152.mUnk_2c);
-            b152.mUnk_30 = v18;
-            b152.mUnk_34 = 0;
-            *(u8 *) ((u8 *) v11 + v16 - 1) = 0x2f;
-            v16--;
-            while (func_020082e8((FSFile *) v17, 3) == 0) {
-                if (b4.mUnk_0c != 0 && *(u16 *) &b4.mUnk_04 == v3) {
-                    v19 = b4.mUnk_10;
-                    MI_CpuCopy8(b24, (void *) (v11 + v16 - v19), v19);
-                    v16 -= v19;
+    p = (u8 *) q->mUnk_00;
+    if (p == 0) {
+        return 0;
+    }
+    i = q->mUnk_08;
+    if (q->mUnk_04 < i) {
+        return 1;
+    }
+    {
+        u32 n = 0;
+        u32 m;
+        if (*v1 <= 0xff) {
+            m = 1;
+        } else if (*v1 <= 0xff00) {
+            m = 2;
+        } else {
+            m = 3;
+        }
+        MI_CpuCopy8(v1, p + n, m);
+        n += m;
+        MI_CpuCopy8(data_02084e9c, p + n, 2);
+    }
+    func_02008d68((struct Unk02008d68 *) &f, b);
+    if (c != 0x10000) {
+        f.mUnk_30 = &e;
+        f.mUnk_34 = 0;
+        if (func_020082e8((FSFile *) &f, 3) == 0) {
+            do {
+                if (e.mUnk_0c == 0 && *(u32 *) &e.mUnk_04 == c) {
                     break;
                 }
+            } while (func_020082e8((FSFile *) &f, 3) == 0);
+        }
+        c = e.mUnk_10 + 1;
+        MI_CpuCopy8(e.mUnk_14, p + i - c, c);
+        i = i - c;
+    } else {
+        (p - 1)[i] = 0;
+        i = i - 1;
+    }
+    if (b != 0) {
+        do {
+            func_02008d68((struct Unk02008d68 *) &f, f.mUnk_2c);
+            f.mUnk_30 = &e;
+            f.mUnk_34 = 0;
+            *(p + i - 1) = 0x2f;
+            i = i - 1;
+            if (func_020082e8((FSFile *) &f, 3) == 0) {
+                do {
+                    if (e.mUnk_0c != 0 && *(u16 *) &e.mUnk_04 == b) {
+                        u32 k = e.mUnk_10;
+                        MI_CpuCopy8(e.mUnk_14, p + i - k, k);
+                        i = i - k;
+                        break;
+                    }
+                } while (func_020082e8((FSFile *) &f, 3) == 0);
             }
-            v3 = b152.mUnk_24;
-        } while (v3 != 0);
+            b = f.mUnk_24;
+        } while (b != 0);
     }
     return 0;
 }

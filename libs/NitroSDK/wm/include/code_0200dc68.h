@@ -2,29 +2,32 @@
 
 #include "types.h"
 
+struct WirelessMessage;
+
 struct Unk0200dc68Z;
 
 struct Unk0200dc68Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u8 mUnk_02[0x2];
-    /* 04 */ u8 mUnk_04[0x2];
-    /* 06 */ u8 mUnk_06[0x2];
-    /* 08 */ u8 mUnk_08[0x4];
-    /* 0c */ u8 mUnk_0c[0x4];
-    /* 10 */ u8 mUnk_10[0x2];
-    /* 12 */ u8 mUnk_12[0x8];
-    /* 1a */ u8 mUnk_1a[0x2];
-    /* 1c */ u8 mUnk_1c[0x4];
-    /* 20 */ u8 mUnk_20[0x2];
-    /* 22 */ u8 mUnk_22[0x1a];
-    /* 3c */ u8 mUnk_3c[0x4];
-    /* 40 */ u8 mUnk_40[0x2];
-    /* 42 */ u8 mUnk_42[0x4];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 mUnk_14[6];
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u16 mUnk_20;
+    /* 22 */ u16 mUnk_22;
+    /* 24 */ u8 mUnk_24[0x18];
+    /* 3c */ u16 mUnk_3c;
+    /* 3e */ u16 mUnk_3e;
+    /* 40 */ u16 mUnk_40;
+    /* 42 */ u16 mUnk_42;
 };
 
 extern struct Unk0200dc68Z data_020c55b8;
-extern u8 data_020c55cc[];
-extern u8 data_020c55dc[];
 extern u16 wmInitialized;
 
-void func_0200dc68(s32 a0, s32 a1, s32 a2);
+void func_0200dc68(u32 a0, struct WirelessMessage *a1, s32 a2);

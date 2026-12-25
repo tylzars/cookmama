@@ -12,7 +12,7 @@
 void func_02024340(struct Unk020241f0 *a0) {
     s32 v1;
     s16 v2;
-    s32 v3;
+    s16 v3;
 
     v1 = a0->mUnk_24;
     if (v1 < 5) {

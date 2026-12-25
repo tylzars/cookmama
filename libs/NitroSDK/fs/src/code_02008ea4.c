@@ -25,10 +25,10 @@ u32 func_020090e8(FSArchive *a0, const char *a1, s32 a2) {
         v3 = arc_list;
         if (!v3) {
             arc_list = a0;
-            data_020c4b2c.mUnk_00.mUnk_00 = a0;
-            data_020c4b2c.mUnk_00.mUnk_08 = 0;
-            data_020c4b2c.mUnk_00.mUnk_06 = 0;
-            data_020c4b2c.mUnk_00.mUnk_04 = 0;
+            data_020c4b2c.h.mArc = a0;
+            data_020c4b2c.h.mPos = 0;
+            data_020c4b2c.h.mIndex = 0;
+            data_020c4b2c.h.mOwnId = 0;
         } else {
             for (v4 = v3->mNext; v4; v4 = v4->mNext) {
                 v3 = v4;

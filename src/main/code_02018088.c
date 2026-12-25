@@ -18,22 +18,18 @@
 #include "main/code_0202dfd8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
-// non-matching: frame, pool, regs, order: 18 words differ (first +0x1c)
 s32 func_02018708(struct Unk0201790cY *a0, s32 a1, s32 a2) {
     s32 v1;
-    s32 v2;
-    u8 b4[2];
-    u8 b6[22];
+    MBUserInfo v2;
 
-    MI_CpuCopy8(a0, b6, a1 << 1);
-    *(u8 *) ((u8 *) b4) = (*(u8 *) ((u8 *) b4) & ~0xf) | a2 & 0xff & 0xf;
-    v1 = *(u8 *) ((u8 *) b4) & ~0xf0;
-    *(u8 *) ((u8 *) b4 + 1) = a1;
-    *(u8 *) ((u8 *) b4) = v1;
+    MI_CpuCopy8(a0, v2.mName, a1 << 1);
+    v2.mUnk_00 = (u8) a2;
+    v2.mNameLength = a1;
+    v2.mUnk_00b = 0;
     MI_CpuCopy8(data_02080acc, &data_020c8188, 0xe);
-    v2 = func_02016808();
-    MI_CpuFill8((void *) ((s32) data_020c8210), 0, 0xb100);
-    if (func_02012ed8((s32) data_020c8210, (struct Unk02012ed8 *) ((s32) b4), 0x218, v2, 2) != 0) {
+    v1 = func_02016808();
+    MI_CpuFill8(data_020c8210, 0, 0xb100);
+    if (func_02012ed8((u32) data_020c8210, &v2, 0x218, v1, 2) != 0) {
         return -1;
     }
     MB_SetParentCommParam(0x100, 4);

@@ -28,7 +28,16 @@ struct Unk02078f20Z {
 
 struct Unk02079c14B {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ union {
+        u32 w;
+        u16 h;
+        struct {
+            u32 mUnk_00 : 10;
+            u32 mUnk_0a : 2;
+            u32 mUnk_0c : 4;
+            u32 mUnk_10 : 16;
+        } b;
+    } mUnk_04;
 };
 
 struct Unk02079c14 {

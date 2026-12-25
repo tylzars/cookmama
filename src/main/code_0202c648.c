@@ -32,8 +32,8 @@ void func_0202cfb4(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6, s
     s32 v4;
     u8 *v5;
     s32 v6;
-    s32 v7;
-    s32 v8;
+    s16 v7;
+    s16 v8;
     s16 v9;
     s32 v10;
     s32 v11;

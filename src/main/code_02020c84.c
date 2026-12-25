@@ -82,7 +82,6 @@ s32 func_020217c0(void) {
     return v1;
 }
 
-// non-matching: regs, order: 12 words differ (first +0x8)
 void func_02021744(void) {
     struct Unk020811e8 b4;
 
@@ -93,7 +92,6 @@ void func_02021744(void) {
     func_02038554();
 }
 
-// non-matching: size: 8 bytes larger (0x80 vs 0x78); 23 words differ (first +0x8)
 void func_020216cc(void) {
     s32 v5;
     struct Unk02081220 b0;

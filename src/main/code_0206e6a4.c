@@ -109,7 +109,6 @@ void func_0206ed6c(void) {
     func_0202b464(v1->mUnk_20, v7->mUnk_0a, v7->mUnk_0c, (u16) (v8 - v7->mUnk_14 * v1->mUnk_48), v7->mUnk_10);
 }
 
-// non-matching: size: 4 bytes smaller (0x60 vs 0x64); 10 words differ (first +0x34)
 void func_0206ed08(s32 a0, s32 a1, s32 a2) {
     if (data_02113a08.mUnk_00[a0]) {
         return;

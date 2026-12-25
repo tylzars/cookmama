@@ -16,7 +16,8 @@
 #define MULTIBOOT_USER_NAME_LENGTH 10
 
 typedef struct MBUserInfo {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mUnk_00 : 4;
+    /* 00 */ u8 mUnk_00b : 4;
     /* 01 */ u8 mNameLength;
     /* 02 */ u16 mName[10];
 } MBUserInfo;

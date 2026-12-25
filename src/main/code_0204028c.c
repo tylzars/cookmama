@@ -246,8 +246,6 @@ void func_0204054c(void) {
     v11->mUnk_1a = v11->mUnk_1a - 0xc;
 }
 
-// non-matching: regs, sched: the last func_0202d308 call sets its ninth argument 1 in r0 and stores it before r0-r3
-// are loaded vs 1 in r4, stored after them (6 words, first +0x25c)
 void func_0204028c(void) {
     struct Unk0204028cZ *v1;
     s32 v2;

@@ -130,108 +130,76 @@ s32 func_02008b50(struct Unk02009c90 *a0) {
     return 0;
 }
 
-// non-matching: size: 8 bytes larger (0x224 vs 0x21c); 53 words differ (first +0x20)
-s32 func_02008934(void *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u8 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    u8 b8[20];
-    u8 b28[128];
+static inline BOOL func_02008934_inline(u32 c) {
+    BOOL v1 = FALSE;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x3c);
-    v2 = *(s32 *) ((u8 *) a0 + 0x40);
-    func_020082e8((FSFile *) a0, 2);
-    v3 = *(u8 *) ((u8 *) v1);
-    if (v3 != 0) {
-        v4 = (u8 *) ((s32) b28);
-        v5 = 2;
+    if (c != 0 && c != '/' && c != '\\') {
+        v1 = TRUE;
+    }
+    return v1;
+}
+
+s32 func_02008934(FSFile *v1) {
+    struct FSDirEntry v2;
+    const u8 *v3;
+    u32 v4;
+    u32 c;
+    s32 v5;
+
+    v3 = v1->mPath;
+    v4 = v1->mFindDirectory;
+    func_020082e8(v1, 2);
+    while (*v3 != 0) {
+        for (v5 = 0; func_02008934_inline(c = v3[v5]); v5++) {
+        }
+
+        if (c != 0 || v4 != 0) {
+            c = 1;
+        }
+        if (v5 == 0) {
+            return 1;
+        }
+        if (*v3 == '.') {
+            if (v5 == 1) {
+                v3 = v3 + 1;
+                goto next;
+            }
+            if (v5 == 2 & v3[1] == '.') {
+                if (v1->mProp.h.mOwnId != 0) {
+                    func_02008d68((struct Unk02008d68 *) v1, v1->mParentId);
+                }
+                v3 = v3 + 2;
+                goto next;
+            }
+        }
+        if (v5 > 0x7f) {
+            return 1;
+        }
+        v1->mArg.e.mEntry = &v2;
+        v1->mArg.e.mSkipString = 0;
         do {
-            v6 = 0;
-            while (TRUE) {
-                v7 = *(u8 *) ((u8 *) v1 + v6);
-                v8 = 0;
-                if (v7 != 0 && v7 != 0x2f && v7 != 0x5c) {
-                    v8 = 1;
-                }
-                if (v8 != 0) {
-                    v6++;
-                    continue;
-                }
-                break;
-            }
-            if (v7 != 0 || v2 != 0) {
-                v7 = 1;
-            }
-            if (v6 == 0) {
+            if (func_020082e8(v1, 3) != 0) {
                 return 1;
             }
-            if (v3 == 0x2e) {
-                if (v6 == 1) {
-                    v9 = v1 + 1;
-                } else {
-                    v10 = *(u8 *) ((u8 *) v1 + 1);
-                    v11 = v6 == 2;
-                    v12 = v10 == 0x2e;
-                    if ((v11 & v12) != 0) {
-                        if (*(u16 *) ((u8 *) a0 + 0x24) != 0) {
-                            func_02008d68(a0, *(s32 *) ((u8 *) a0 + 0x2c));
-                        }
-                        v9 = v1 + 2;
-                    } else {
-                        goto l69;
-                    }
-                }
-            } else {
-            l69:;
-                if (v6 > 0x7f) {
-                    return 1;
-                }
-                *(s32 *) ((u8 *) a0 + 0x30) = (s32) b8;
-                *(s32 *) ((u8 *) a0 + 0x34) = 0;
-                do {
-                    if (func_020082e8((FSFile *) a0, 3) != 0) {
-                        return 1;
-                    }
-                } while (v7 != *(s32 *) ((u8 *) b8 + 0xc) || v6 != *(s32 *) ((u8 *) b8 + 0x10) ||
-                         FSi_StrNICmp((u8 *) v1, v4, v6) != 0);
-                if (v7 != 0) {
-                    *(struct Unk02008934Z *) ((u8 *) a0 + 0x30) = *(struct Unk02008934Z *) ((u8 *) b8);
-                    v9 = v1 + v6;
-                    func_020082e8((FSFile *) a0, v5);
-                } else {
-                    if (v2 != 0) {
-                        return 1;
-                    }
-                    v13 = *(s32 *) ((u8 *) a0 + 0x44);
-                    v14 = *(s32 *) ((u8 *) b8 + 4);
-                    *(s32 *) ((u8 *) v13) = *(s32 *) ((u8 *) b8);
-                    *(s32 *) ((u8 *) v13 + 4) = v14;
-                    return 0;
-                }
+        } while (c != v2.mUnk_0c || v5 != v2.mUnk_10 || FSi_StrNICmp(v3, v2.mUnk_14, v5) != 0);
+        if (c != 0) {
+            v1->mArg = v2.mUnk_00;
+            v3 = v3 + v5;
+            func_020082e8(v1, 2);
+        } else {
+            if (v4 != 0) {
+                return 1;
             }
-            v15 = *(u8 *) ((u8 *) v9) != 0;
-            v1 = v9 + v15;
-            v3 = *(u8 *) ((u8 *) v1);
-        } while (v3 != 0);
+            v1->mResult->d.mId = v2.mUnk_00.d.mId;
+            return 0;
+        }
+    next:
+        v3 += *v3 != 0;
     }
-    if (v2 == 0) {
-        v16 = 1;
-    } else {
-        *(struct Unk02008934Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x44)) = *(struct Unk02008934Z *) ((u8 *) a0 + 0x20);
-        v16 = 0;
+
+    if (v4 == 0) {
+        return 1;
     }
-    return v16;
+    *v1->mResult = v1->mProp;
+    return 0;
 }

@@ -54,7 +54,6 @@ void *func_0201cfa4(u8 *a0) {
     return &data_020d37a0;
 }
 
-// non-matching: regs, order: 149 words differ (first +0x10)
 void func_0201ccd8(void) {
     struct Unk0201ccd8Y *v1;
     s32 v2;
@@ -64,84 +63,72 @@ void func_0201ccd8(void) {
     u16 v6;
     struct Unk021139dc *v7;
     struct Unk021139dc *v8;
+    s32 v9;
 
     v1 = func_0202f368();
     v2 = v1->mUnk_20;
-    if (v2 <= 9) {
-        switch (v2) {
-            case 0:
-                v1->mUnk_30 = func_0202b024(1, v1->mUnk_2c, -1, 0, 1);
-                v1->mUnk_30->mUnk_0a = 0xa;
-                v1->mUnk_30->mUnk_1a = 0x14;
-                v3 = func_0206eab8();
-                v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-                v1->mUnk_28 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
-                v1->mUnk_20 = -2;
-                break;
-            case -2:
-                v1->mUnk_1c = v1->mUnk_1c + 1;
-                if (v1->mUnk_1c > v1->mUnk_28) {
-                    v1->mUnk_1c = 0;
-                    v1->mUnk_20 = -1;
-                }
-                break;
-            case -1:
-                func_0202bea8(v1->mUnk_30, 0x800);
-                v4 = data_020a9db8[v1->mUnk_24].mUnk_00;
-                v5 = func_0206eab8();
-                v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-                if (v4 == 0) {
-                    v6 = v5->mUnk_00 >> 0x10;
-                } else {
-                    v6 = (u32) ((v5->mUnk_00 >> 0x10) * v4) >> 0x10;
-                }
-                v1->mUnk_30->mUnk_06 = data_020a9db4[v1->mUnk_24].mUnk_00 + v6;
-                v7 = func_0206eab8();
-                v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-                v1->mUnk_30->mUnk_08 =
-                    data_020a9dbc[v1->mUnk_24].mUnk_00 - (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0x14) >> 0x10);
-                v1->mUnk_20 = 1;
+    switch (v2) {
+        case 0:
+            v1->mUnk_30 = func_0202b024(1, v1->mUnk_2c, -1, 0, 1);
+            v1->mUnk_30->mUnk_0a = 0xa;
+            v1->mUnk_30->mUnk_1a = 0x14;
+            v3 = func_0206eab8();
+            v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
+            v1->mUnk_28 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
+            v1->mUnk_20 = -2;
+            break;
+        case -2:
+            v1->mUnk_1c = v1->mUnk_1c + 1;
+            if (v1->mUnk_1c > v1->mUnk_28) {
                 v1->mUnk_1c = 0;
-                break;
-            case 1:
-                v1->mUnk_30->mUnk_1a = func_0202bdcc(v1->mUnk_30);
-                if (func_0202bdf4(v1->mUnk_30) != 1) {
-                    return;
-                }
-                v8 = func_0206eab8();
-                v8->mUnk_00 = v8->mUnk_04 * v8->mUnk_00 + v8->mUnk_08;
-                v1->mUnk_28 = (u16) ((u32) ((v8->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
-                v1->mUnk_1c = 0;
-                v1->mUnk_20 = 9;
-                break;
-            case 9:
-                v1->mUnk_1c = v1->mUnk_1c + 1;
-                if (v1->mUnk_1c <= v1->mUnk_28) {
-                    return;
-                }
-                func_0202be24(1, v1->mUnk_30);
                 v1->mUnk_20 = -1;
-                break;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            default:
-                break;
-        }
-    } else {
-        if (v2 != 0x63) {
-            return;
-        }
-        func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
-        v1->mUnk_10 = 1;
+            }
+            break;
+        case -1:
+            func_0202bea8(v1->mUnk_30, 0x800);
+            v4 = data_020a9db8[v1->mUnk_24].mUnk_00;
+            v5 = func_0206eab8();
+            v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
+            if (v4 == 0) {
+                v6 = v5->mUnk_00 >> 0x10;
+            } else {
+                v6 = (u32) ((v5->mUnk_00 >> 0x10) * v4) >> 0x10;
+            }
+            v9 = data_020a9db4[v1->mUnk_24].mUnk_00;
+            v1->mUnk_30->mUnk_06 = v9 + v6;
+            v7 = func_0206eab8();
+            v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
+            v1->mUnk_30->mUnk_08 =
+                data_020a9dbc[v1->mUnk_24].mUnk_00 - (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0x14) >> 0x10);
+            v1->mUnk_20 = 1;
+            v1->mUnk_1c = 0;
+            break;
+        case 1:
+            v1->mUnk_30->mUnk_1a = func_0202bdcc(v1->mUnk_30);
+            if (func_0202bdf4(v1->mUnk_30) != 1) {
+                return;
+            }
+            v8 = func_0206eab8();
+            v8->mUnk_00 = v8->mUnk_04 * v8->mUnk_00 + v8->mUnk_08;
+            v1->mUnk_28 = (u16) ((u32) ((v8->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
+            v1->mUnk_1c = 0;
+            v1->mUnk_20 = 9;
+            break;
+        case 9:
+            v1->mUnk_1c = v1->mUnk_1c + 1;
+            if (v1->mUnk_1c <= v1->mUnk_28) {
+                return;
+            }
+            func_0202be24(1, v1->mUnk_30);
+            v1->mUnk_20 = -1;
+            break;
+        case 0x63:
+            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
+            v1->mUnk_10 = 1;
+            break;
     }
 }
 
-// non-matching: regs, order: 166 words differ (first +0x24)
 void func_0201c9bc(void) {
     struct Unk0201ccd8Y *v1;
     s32 v2;
@@ -160,81 +147,68 @@ void func_0201c9bc(void) {
         v1->mUnk_20 = 0x63;
     }
     v2 = v1->mUnk_20;
-    if (v2 <= 9) {
-        switch (v2) {
-            case 0:
-                v1->mUnk_30 = func_0202b024(1, v1->mUnk_2c, 0, -1, 1);
-                v1->mUnk_30->mUnk_0a = 0x28;
-                v3 = func_0206eab8();
-                v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-                v1->mUnk_28 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x168) >> 0x10);
-                v1->mUnk_30->mUnk_1a = 0;
-                v1->mUnk_20 = -2;
-                break;
-            case -2:
-                v1->mUnk_1c++;
-                if (v1->mUnk_1c > v1->mUnk_28) {
-                    v1->mUnk_1c = 0;
-                    v1->mUnk_20 = -1;
-                }
-                break;
-            case -1:
-                v1->mUnk_30->mUnk_0c = 0;
-                v1->mUnk_30->mUnk_0e = 0;
-                v4 = func_0206eab8();
-                v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-                v1->mUnk_30->mUnk_06 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x50;
-                v5 = func_0206eab8();
-                v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-                v1->mUnk_30->mUnk_08 = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x30;
-                v1->mUnk_30->mUnk_1a = 0x1f;
-                v1->mUnk_30->mUnk_1a = 0x10;
-                v1->mUnk_20 = 1;
+    switch (v2) {
+        case 0:
+            v1->mUnk_30 = func_0202b024(1, v1->mUnk_2c, 0, -1, 1);
+            v1->mUnk_30->mUnk_0a = 0x28;
+            v3 = func_0206eab8();
+            v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
+            v1->mUnk_28 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x168) >> 0x10);
+            v1->mUnk_30->mUnk_1a = 0;
+            v1->mUnk_20 = -2;
+            break;
+        case -2:
+            v1->mUnk_1c++;
+            if (v1->mUnk_1c > v1->mUnk_28) {
                 v1->mUnk_1c = 0;
-                break;
-            case 1:
-                v1->mUnk_1c++;
-                v6 = v1->mUnk_1c;
-                if (v6 < 0x5a) {
-                    v7 = v6 * 0x1800;
-                    v1->mUnk_30->mUnk_0e = v7 / 0x5a;
-                    v8 = v1->mUnk_30;
-                    v8->mUnk_0c = v8->mUnk_0e;
-                    v9 = v1->mUnk_1c;
-                    v1->mUnk_30->mUnk_1a = 0x10 - (v9 << 4) / 0x5a;
-                    return;
-                }
-                v1->mUnk_30->mUnk_0e = 0;
-                v10 = v1->mUnk_30;
-                v10->mUnk_0c = v10->mUnk_0e;
-                v11 = func_0206eab8();
-                v11->mUnk_00 = v11->mUnk_04 * v11->mUnk_00 + v11->mUnk_08;
-                v1->mUnk_28 = (u16) ((u32) ((v11->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
-                v1->mUnk_1c = 0;
-                v1->mUnk_20 = 9;
-                break;
-            case 9:
-                v1->mUnk_1c++;
-                if (v1->mUnk_1c > v1->mUnk_28) {
-                    v1->mUnk_20 = -1;
-                }
-                break;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            default:
-                break;
-        }
-    } else {
-        if (v2 != 0x63) {
-            return;
-        }
-        func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
-        v1->mUnk_10 = 1;
+                v1->mUnk_20 = -1;
+            }
+            break;
+        case -1:
+            v1->mUnk_30->mUnk_0c = 0;
+            v1->mUnk_30->mUnk_0e = 0;
+            v4 = func_0206eab8();
+            v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
+            v1->mUnk_30->mUnk_06 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x50;
+            v5 = func_0206eab8();
+            v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
+            v1->mUnk_30->mUnk_08 = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x30;
+            v1->mUnk_30->mUnk_1a = 0x1f;
+            v1->mUnk_30->mUnk_1a = 0x10;
+            v1->mUnk_20 = 1;
+            v1->mUnk_1c = 0;
+            break;
+        case 1:
+            v1->mUnk_1c++;
+            v6 = v1->mUnk_1c;
+            if (v6 < 0x5a) {
+                v7 = v6 * 0x1800;
+                v1->mUnk_30->mUnk_0e = v7 / 0x5a;
+                v8 = v1->mUnk_30;
+                v8->mUnk_0c = v8->mUnk_0e;
+                v9 = v1->mUnk_1c;
+                v1->mUnk_30->mUnk_1a = 0x10 - (v9 << 4) / 0x5a;
+                return;
+            }
+            v1->mUnk_30->mUnk_0e = 0;
+            v10 = v1->mUnk_30;
+            v10->mUnk_0c = v10->mUnk_0e;
+            v11 = func_0206eab8();
+            v11->mUnk_00 = v11->mUnk_04 * v11->mUnk_00 + v11->mUnk_08;
+            v1->mUnk_28 = (u16) ((u32) ((v11->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
+            v1->mUnk_1c = 0;
+            v1->mUnk_20 = 9;
+            break;
+        case 9:
+            v1->mUnk_1c++;
+            if (v1->mUnk_1c > v1->mUnk_28) {
+                v1->mUnk_20 = -1;
+            }
+            break;
+        case 0x63:
+            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
+            v1->mUnk_10 = 1;
+            break;
     }
 }
 

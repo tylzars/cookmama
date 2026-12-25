@@ -220,7 +220,6 @@ struct Unk0210bc6c *func_02031694(void) {
     return func_0202b014(v5, 0x14, 0xa8, 0);
 }
 
-// non-matching: regs, order: 45 words differ (first +0x208)
 void func_020312f0(void) {
     struct Unk0210bc6c *v1;
     struct Unk0210bc6c *v2;

@@ -454,7 +454,6 @@ s32 func_02046e28(void) {
     return func_02019b4c(data_0210f2ec);
 }
 
-// non-matching: size: 4 bytes larger (0x250 vs 0x24c); 34 words differ (first +0xf0)
 void func_02046bdc(void) {
     struct Unk0210bc6c *v1;
     struct Unk0210bc6c *v2;

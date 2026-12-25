@@ -140,7 +140,6 @@ void func_02058d94(void) {
     v1->mUnk_00 = (s32(*)()) func_02058a78;
 }
 
-// non-matching: sched: 7 words differ (first +0xe0): 0x14 stored after the loop constants vs before them
 void func_02058ac0(void) {
     struct Unk02058ac0X *v1;
     s32 i;

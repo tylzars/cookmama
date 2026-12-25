@@ -19,7 +19,9 @@ struct Unk0201d3b0 {
 };
 
 struct Unk0201d700Z {
-    /* 00 */ s32 pad_00[7];
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 pad_14[2];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;

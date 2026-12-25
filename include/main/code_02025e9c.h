@@ -71,7 +71,7 @@ void func_02025f18(void);
 void func_02025f2c(void);
 void func_02025f88(void);
 void func_02026018(void);
-s32 func_02026068(s32 a0);
+void func_02026068(s32 a0);
 void func_020261ac(void);
 void func_02026220(void);
 void func_02026264(void);

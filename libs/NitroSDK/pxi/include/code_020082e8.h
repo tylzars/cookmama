@@ -33,6 +33,7 @@ struct Unk02008574Z {
     /* 08 */ s32 pad_08[1];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 mUnk_14[128];
 };
 
 struct Unk02009c90 {

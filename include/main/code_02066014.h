@@ -137,7 +137,7 @@ struct Unk02066a10X {
 };
 
 struct Unk02066c00X {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct Unk020226d0 mUnk_00[2];
 };
 
 struct Unk02066c6cZ {

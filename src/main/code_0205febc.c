@@ -26,7 +26,6 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-// non-matching: size: 8 bytes smaller (0x108 vs 0x110); 9 words differ (first +0x54)
 void func_020609a8(void) {
     void *v1;
     struct Unk021139dc *v2;

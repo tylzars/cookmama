@@ -288,7 +288,6 @@ s32 func_020533b8(void) {
     return func_02019b4c(data_02110f88);
 }
 
-// non-matching: pool, sched: 4 words differ (first +0x190)
 void func_02053080(void) {
     struct Unk02053080Z *v1;
     struct Unk0210bc6c *v2;

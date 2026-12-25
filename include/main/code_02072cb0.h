@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201c690.h"
 #include "main/code_020717b0.h"
 
 struct Unk020722b8S;
@@ -9,11 +10,10 @@ struct Unk02072cb0Z;
 struct Unk02072e2cX;
 struct Unk02072e2cY;
 struct Unk02072e2cZ;
-struct Unk02072f10W;
 struct Unk02072f10X;
 
 struct Unk02072cb0Z {
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ struct Unk020226d0 mUnk_00[4];
 };
 
 struct Unk02072e2cZ {
@@ -29,26 +29,13 @@ struct Unk02072e2cY {
     /* 1c */ s32 pad_1c[1];
 };
 
-struct Unk02072f10W {
-    /* 00 */ s32 mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[1];
-};
-
 struct Unk02072f10X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0 */ s32 mUnk_00[5];
 };
 
 extern struct Unk02072f10X data_02084c24;
 extern struct Unk02072e2cX data_02084c38;
-extern u8 data_02084c54[];
+extern struct Unk02072cb0Z data_02084c54;
 extern struct Unk020722b8T *data_020c18ac[];
 extern struct Unk020722b8S data_020c23e8[];
 extern u8 data_020c2aa8[];

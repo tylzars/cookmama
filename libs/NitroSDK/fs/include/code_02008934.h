@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_020091a8.h"
 
 struct Unk020082e8Y;
 struct Unk020084d0;
-struct Unk02008934Z;
 struct Unk02008b50Z;
 struct Unk02008c60;
 struct Unk02008c60B;
@@ -13,10 +13,6 @@ struct Unk02008c60Z;
 struct Unk02008d68;
 struct Unk02008d9c;
 struct Unk02009c90;
-
-struct Unk02008934Z {
-    /* 0 */ s32 mUnk_00[3];
-};
 
 struct Unk02008b50Z {
     /* 00 */ struct Unk020082e8Y *mUnk_00;
@@ -53,7 +49,7 @@ struct Unk02008c60Z {
     /* 6 */ u16 mUnk_06;
 };
 
-s32 func_02008934(void *a0);
+s32 func_02008934(FSFile *a0);
 s32 func_02008b50(struct Unk02009c90 *a0);
 s32 func_02008c60(struct Unk02008c60 *a0);
 void func_02008cf8(struct Unk020084d0 *a0);

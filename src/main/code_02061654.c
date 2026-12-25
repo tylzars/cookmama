@@ -110,7 +110,6 @@ void func_0206203c(void) {
     } while (v2 < 4);
 }
 
-// non-matching: size: 8 bytes smaller (0x188 vs 0x190); 17 words differ (first +0x58)
 void func_02061eac(void) {
     void *v1;
     struct Unk020d3328 *v2;
@@ -221,7 +220,6 @@ void func_02061bec(void) {
     v1->mUnk_00 = (s32(*)()) func_0206191c;
 }
 
-// non-matching: size, frame: 44 bytes larger (0x2fc vs 0x2d0); 64 words differ (first +0x4)
 void func_0206191c(void) {
     struct Unk0206191cZ *v1;
     struct Unk021139ac *v3;

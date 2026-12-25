@@ -90,7 +90,7 @@ struct Unk02113844B {
     /* 18 */ s32 pad_18[1];
     /* 1c */ void *mUnk_1c;
     /* 20 */ struct Unk0206dd7c *mUnk_20;
-    /* 24 */ struct Unk02113844B **mUnk_24;
+    /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
 };
@@ -103,7 +103,7 @@ extern u8 data_020bee84[];
 extern struct Unk0206ce88X *data_02113798;
 extern u8 data_0211379c[];
 extern struct Unk02113804 *data_02113804[0x10];
-extern struct Unk02113844B *data_02113844[];
+extern struct Unk02113844B *data_02113844[0xa];
 extern u8 data_0211386c[];
 
 void func_0206ce88(void);

@@ -9,8 +9,6 @@ struct Unk020082e8;
 struct Unk02009230;
 struct Unk02009828;
 struct Unk020098f8;
-struct Unk020c4b2c;
-struct Unk020c4b2cB;
 
 struct Unk020082e8 {
     /* 0 */ u8 pad_00[0x1];
@@ -50,19 +48,8 @@ struct Unk020098f8 {
     /* 38 */ s32 mUnk_38;
 };
 
-struct Unk020c4b2cB {
-    /* 0 */ FSArchive *mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020c4b2c {
-    /* 0 */ struct Unk020c4b2cB mUnk_00;
-};
-
 extern FSArchive *arc_list;
-extern struct Unk020c4b2c data_020c4b2c;
+extern FileCommandData data_020c4b2c;
 void MI_CpuFill8(void *, u32, u32);
 
 void func_02008ea4(FSArchive *a0, s32 a1);

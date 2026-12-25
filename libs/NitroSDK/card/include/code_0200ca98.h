@@ -6,8 +6,11 @@
 struct Unk0200d794Z;
 
 struct Unk0200d794Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
+    /* 00 */ s32 pad_00[1];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 pad_0c[5];
+    /* 20 */ u32 mUnk_20[128];
 };
 
 struct Unk0200cddcZ;

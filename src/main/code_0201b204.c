@@ -388,7 +388,6 @@ void func_0201b420(void) {
     }
 }
 
-// non-matching: size: 24 bytes smaller (0x204 vs 0x21c); 17 words differ (first +0x84)
 void func_0201b204(struct Unk0201b204 *a0) {
     s32 v1;
     s32 v2;
@@ -396,7 +395,7 @@ void func_0201b204(struct Unk0201b204 *a0) {
     struct Unk021139dc *v4;
     struct Unk021139dc *v5;
     struct Unk021139dc *v6;
-    s32 v7;
+    s16 v7;
     struct Unk0210bc6c *v8;
     struct Unk0210bc6c *v9;
     struct Unk0210bc6c *v10;
@@ -410,7 +409,7 @@ void func_0201b204(struct Unk0201b204 *a0) {
         a0->mUnk_2c = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 3) >> 0x10);
         v4 = func_0206eab8();
         v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-        a0->mUnk_28 = (u16) (v4->mUnk_00 >> 0x10 >> 0xf);
+        a0->mUnk_28 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 2) >> 0x10);
         a0->mUnk_3c = -1;
         a0->mUnk_54->mUnk_0c = 0x1000;
         a0->mUnk_54->mUnk_0e = 0x1000;
@@ -419,12 +418,11 @@ void func_0201b204(struct Unk0201b204 *a0) {
         a0->mUnk_2c = -1;
         v5 = func_0206eab8();
         v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-        a0->mUnk_3c = (u16) (v5->mUnk_00 >> 0x10 >> 0xf);
+        a0->mUnk_3c = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 2) >> 0x10);
         v6 = func_0206eab8();
-        v7 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-        v6->mUnk_00 = v7;
-        a0->mUnk_38 = (u16) (v6->mUnk_00 >> 0x10 >> 0xf);
-        v7 = v2 > 4 ? 0x12c : (s16) (v1 * (0x30 - (v2 << 2)) + 0x80);
+        v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
+        a0->mUnk_38 = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 2) >> 0x10);
+        v7 = v2 > 4 ? (s16) 0x12c : (s16) (v1 * (0x30 - (v2 << 2)) + 0x80);
         func_0202b014(a0->mUnk_54, v7, 0x90, 0x28);
         a0->mUnk_54->mUnk_0c = 0x1000 - v2 * 0x300;
         v8 = a0->mUnk_54;

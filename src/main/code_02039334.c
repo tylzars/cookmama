@@ -374,8 +374,8 @@ void func_02039430(void) {
     s32 v3;
     s32 v4;
     struct Unk0210bc6c *v5;
-    s32 v6;
-    s32 v7;
+    s16 v6;
+    s16 v7;
     struct Unk020b6648 *v8;
     s32 v9;
     struct Unk0210bc6c *v10;

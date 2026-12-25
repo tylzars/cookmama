@@ -5,6 +5,7 @@
 #include "code_020091a8.h"
 #include "code_020091f8.h"
 #include "code_020097ac.h"
+#include "code_020098f8.h"
 #include "file_open_read_and_seek.h"
 
 void func_02009c90(struct Unk02009c90 *a0) {
@@ -17,122 +18,93 @@ void func_02009c90(struct Unk02009c90 *a0) {
     a0->mUnk_0c = 0;
 }
 
-// non-matching: size: 12 bytes smaller (0x154 vs 0x160); 16 words differ (first +0x28)
-s32 func_02009b30(struct Unk02009b30 *a0, u8 *a1, struct Unk0207468c *a2, struct Unk0207468c *a3) {
-    u8 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    FSArchive *v5;
-    s32 v6;
-    s32 v7;
-    struct Unk02009b30Z b0;
+u32 func_02009b30(FSFile *v1, const u8 *v2, FileCommandData *v3, FileCommandData *v4) {
+    FileCommandData v5;
+    FSArchive *v6;
+    s32 i;
+    u32 c;
 
-    v1 = a1;
-    v2 = *v1;
-    if (v2 != 0x2f && v2 != 0x5c) {
-        b0.mUnk_00 = data_020c4b2c.mUnk_00;
-        for (v3 = 0; v3 <= 3; v3++) {
-            v4 = v1[v3];
-            if (v4 == 0 || v4 == 0x2f || v4 == 0x5c) {
+    if (*v2 == '/' || *v2 == '\\') {
+        v5.h.mArc = data_020c4b2c.h.mArc;
+        v5.h.mOwnId = 0;
+        v5.h.mPos = 0;
+        v5.h.mIndex = 0;
+        v2++;
+    } else {
+        v5 = data_020c4b2c;
+        for (i = 0; i <= 3; i++) {
+            c = v2[i];
+            if (c == 0 || c == '/' || c == '\\') {
                 break;
             }
-            if (v4 == 0x3a) {
-                v5 = FS_FindArchive((char *) v1, v3);
-                if (!v5) {
-                    return 0;
-                }
-                if ((v5->mFlag & 2) == 0) {
-                    v6 = 0;
-                    if (v6 == 0) {
-                        return 0;
-                    }
-                    b0.mUnk_00.mUnk_00 = v5;
-                    b0.mUnk_00.mUnk_08 = 0;
-                    b0.mUnk_00.mUnk_06 = 0;
-                    b0.mUnk_00.mUnk_04 = 0;
-                    v1 = (u8 *) ((u8 *) v1 + (v3 + 1));
-                    v7 = *v1;
-                    if (v7 == 0x2f || v7 == 0x5c) {
-                        v1++;
-                        break;
-                    }
-                    break;
-                }
-                v6 = 1;
+            if (c == ':') {
+                v6 = FS_FindArchive((const char *) v2, i);
                 if (v6 == 0) {
                     return 0;
                 }
-                b0.mUnk_00.mUnk_00 = v5;
-                b0.mUnk_00.mUnk_08 = 0;
-                b0.mUnk_00.mUnk_06 = 0;
-                b0.mUnk_00.mUnk_04 = 0;
-                v1 = (u8 *) ((u8 *) v1 + (v3 + 1));
-                v7 = *v1;
-                if (v7 == 0x2f || v7 == 0x5c) {
-                    v1++;
-                    break;
+                if (((v6->mFlag & 2) ? 1 : 0) == 0) {
+                    return 0;
+                }
+                v5.h.mArc = v6;
+                v5.h.mPos = 0;
+                v5.h.mIndex = 0;
+                v5.h.mOwnId = 0;
+                v2 += i + 1;
+                c = *v2;
+                if (c == '/' || c == '\\') {
+                    v2++;
                 }
                 break;
             }
         }
-    } else {
-        b0.mUnk_00.mUnk_04 = 0;
-        b0.mUnk_00.mUnk_00 = data_020c4b2c.mUnk_00.mUnk_00;
-        b0.mUnk_00.mUnk_08 = 0;
-        b0.mUnk_00.mUnk_06 = 0;
-        v1++;
     }
-    a0->mUnk_08 = b0.mUnk_00.mUnk_00;
-    a0->mUnk_3c = v1;
-    a0->mUnk_30 = b0.mUnk_00;
-    if (a3 != 0) {
-        a0->mUnk_40 = 1;
-        a0->mUnk_44 = a3;
+    v1->mArc = v5.h.mArc;
+    v1->mPath = v2;
+    v1->mArg = v5;
+    if (v4 != 0) {
+        v1->mFindDirectory = 1;
+        v1->mResult = v4;
     } else {
-        a0->mUnk_40 = 0;
-        a0->mUnk_44 = a2;
+        v1->mFindDirectory = 0;
+        v1->mResult = v3;
     }
-    return func_02009230((FSFile *) ((struct Unk02009828 *) a0), 4);
+    return func_02009230(v1, 4);
 }
 
-// non-matching: regs: 19 words differ (first +0x8)
-s32 func_02009aa8(struct Unk02009aa8Z *a0, void *a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 func_02009aa8(FSFile *v1, void *v2, s32 v3, u32 v4) {
     s32 v5;
+    s32 v6;
 
-    v1 = a0->mUnk_2c;
-    v2 = a2;
-    v3 = a0->mUnk_28;
-    a0->mUnk_30 = a1;
-    v4 = v3 - v1;
-    if (v2 > v4) {
-        v2 = v4;
+    v5 = v1->mPosition;
+    v6 = v3;
+    if (v3 > v1->mProp.p.mUnk_08 - v5) {
+        v3 = v1->mProp.p.mUnk_08 - v5;
     }
-    if (v2 < 0) {
-        v2 = 0;
+    if (v3 < 0) {
+        v3 = 0;
     }
-    a0->mUnk_34 = a2;
-    a0->mUnk_38 = v2;
-    if (a3 == 0) {
-        v5 = a0->mUnk_0c;
-        a0->mUnk_0c = v5 | 4;
+    v1->mArg.p.mUnk_00 = v2;
+    v1->mArg.p.mUnk_04 = v6;
+    v1->mArg.p.mUnk_08 = v3;
+    if (v4 == 0) {
+        v1->mStat |= FILE_STATUS_BIT_SYNC;
     }
-    func_02009230((FSFile *) ((struct Unk02009828 *) a0), 0);
-    if (a3 == 0) {
-        v2 = FS_WaitAsync((FSFile *) a0) != 0 ? a0->mUnk_2c - v1 : -1;
+    func_02009230(v1, 0);
+    if (v4 == 0) {
+        if (FS_WaitAsync(v1) != 0) {
+            v3 = v1->mPosition - v5;
+        } else {
+            v3 = -1;
+        }
     }
-    return v2;
+    return v3;
 }
 
 u32 func_02009a64(FSFileID *a0, const char *a1) {
-    u8 b0[76];
+    FSFile b0;
 
-    func_02009c90((struct Unk02009c90 *) b0);
-    return func_02009b30((struct Unk02009b30 *) b0, ((u8 *) a1), ((struct Unk0207468c *) a0), 0) != 0;
+    func_02009c90((struct Unk02009c90 *) &b0);
+    return func_02009b30(&b0, (const u8 *) a1, (FileCommandData *) a0, 0) != 0;
 }
 
 s32 func_02009a0c(struct Unk020098f8 *a0, void *a1, s32 a2, s32 a3, s32 a4) {

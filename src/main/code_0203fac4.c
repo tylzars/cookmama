@@ -163,7 +163,6 @@ s32 func_0203fe88(void) {
     return func_02019b4c(data_0210dff0);
 }
 
-// non-matching: size: 4 bytes smaller (0x3c0 vs 0x3c4); 101 words differ (first +0x158)
 void func_0203fac4(void) {
     s32 v1;
     s32 v2;

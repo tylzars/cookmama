@@ -290,16 +290,12 @@ void func_0201e9e8(void) {
     }
 }
 
-// non-matching: size: 28 bytes smaller (0x84 vs 0xa0); 11 words differ (first +0x48)
 void func_0201e948(struct Unk0201e4c8 *a0, s32 a1) {
-    s32 v1;
-
     func_020197fc();
     if (a1 == 0) {
-        func_0202b014(a0->mUnk_58, 0x80, (s16) (a0->mUnk_24 * 0x26 + 0x38), 0x28);
+        func_0202b014(a0->mUnk_58, 0x80, a0->mUnk_24 * 0x26 + 0x38, 0x28);
     } else {
-        v1 = a0->mUnk_24 * 0x26 + 0x38 << 0x10;
-        func_0202b014(a0->mUnk_58, a1 == 1 ? 0x18 : 0xe8);
+        func_0202b014(a0->mUnk_58, a1 == 1 ? (s16) 0x18 : (s16) 0xe8, a0->mUnk_24 * 0x26 + 0x38, 0x27);
     }
     a0->mUnk_50 = a0->mUnk_58->mUnk_06;
     a0->mUnk_54 = a0->mUnk_58->mUnk_08;

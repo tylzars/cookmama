@@ -120,7 +120,6 @@ void func_0202c3c4(void) {
     func_0206ed08(3, 7, 0x20000);
 }
 
-// non-matching: regs, order: 5 words differ (first +0x108)
 void func_0202c240(void) {
     *(volatile s32 *) 0x4000014 = 0;
     *(volatile s32 *) 0x4000018 = 0;

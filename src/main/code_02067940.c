@@ -16,7 +16,6 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: regs: constant 0x40 of the fourth object in r2 vs r1, 2 words differ (first +0x150)
 void func_02068368(void) {
     struct Unk02068368X *v1;
     s32 v2;

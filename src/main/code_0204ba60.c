@@ -100,53 +100,26 @@ s32 func_0204c548(s32 a0) {
     return a0;
 }
 
-// non-matching: size, frame: 28 bytes smaller (0x15c vs 0x178); 49 words differ (first +0x4)
 void func_0204c3d0(void) {
     struct Unk02039ad4Z *v1;
     s32 v2;
-    struct Unk02039ad4Z *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+    s32 v3;
+    u32 v4;
 
     v1 = func_0202f368();
-    v2 = v1->mUnk_30;
-    v3 = v1;
-    v4 = v2 == 0 ? 0 : 0x10;
-    v5 = 0;
-    if (v2 + 1 > 0) {
-        v6 = 0x82 - v4;
-        v7 = 5;
-        v8 = 1;
-        v9 = 4;
-        v10 = 0;
-        v11 = 0;
-        v12 = 0;
-        v13 = 2;
-        do {
-            v14 = v5 + 0x11;
-            ((s32 *) data_0210fed0)[v14] = (s32) func_0202b024(3, &data_0210ff90, v7, -1, v11);
-            v15 = v6 + (v10 << 1);
-            func_0202b014((struct Unk0210bc6c *) ((s32 *) data_0210fed0)[v14], (s16) v15, 0x50, v8);
-            func_0202bd2c((struct Unk0210bc6c *) ((s32 *) data_0210fed0)[v14]);
-            ((s32 *) data_0210fed0)[v5] = (s32) func_0202b024(3, &data_0210ff90, v9, -1, v12);
-            func_0202b014((struct Unk0210bc6c *) ((s32 *) data_0210fed0)[v5], (s16) v15, 0x50, v13);
-            v5++;
-            v10 += v4;
-        } while (v5 < v3->mUnk_30 + 1);
+    v2 = v1->mUnk_30 == 0 ? 0 : 0x10;
+    for (v3 = 0; v3 < v1->mUnk_30 + 1; v3++) {
+        data_0210fed0[v3 + 0x11] = func_0202b024(3, &data_0210ff90, 5, -1, 0);
+        func_0202b014(data_0210fed0[v3 + 0x11], 0x82 - v2 + v3 * v2 * 2, 0x50, 1);
+        func_0202bd2c(data_0210fed0[v3 + 0x11]);
+        data_0210fed0[v3] = func_0202b024(3, &data_0210ff90, 4, -1, 0);
+        func_0202b014(data_0210fed0[v3], 0x82 - v2 + v3 * v2 * 2, 0x50, 2);
     }
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
-    reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f00) | 0x1700 | 0x2000;
-    reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0xd | 0x20;
+    v4 = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
+    reg_G2_WINOUT = v4 | 0x2000;
+    v4 = (reg_G2_WINOUT & ~0x3f) | 0xd;
+    reg_G2_WINOUT = v4 | 0x20;
 }
 
 // non-matching: size: 88 bytes larger (0x518 vs 0x4c0); 164 words differ (first +0xc)

@@ -6,164 +6,146 @@
 #include "code_0200ca98.h"
 #include "code_0200d360.h"
 #include "code_0200dbe4.h"
+#include "code_0200e04c.h"
 #include "code_0200e320.h"
 #include "wireless_library_init_and_messaging.h"
 
-// non-matching: size: 12 bytes smaller (0x3d8 vs 0x3e4); 81 words differ (first +0x10)
-void func_0200dc68(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    u32 v2;
-    s32 (*v3)();
-    s32 (*v4)();
-    s32 v5;
-    s32 (*v6)();
-    s32 (*v7)();
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    void *v15;
-    void *v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    u16 v20;
+void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
+    u32 l;
+    struct Unk020c556cB *p = wm9buf;
+    u32 i;
+    u32 j;
+    u32 m;
+    u32 k;
+    u16 d;
+    s32 (*e)();
+    u8 *g;
+    u8 *f;
+    u32 h;
+    struct Unk0200dc68Z *n;
 
-    v1 = *(s32 *) ((u8 *) &wm9buf);
-    if (a2 != 0) {
+    if (v3 != 0) {
         return;
     }
-    DC_InvalidateRange((void *) (*(s32 *) ((u8 *) v1 + 0x10)), 0x100);
-    if (*(u16 *) ((u8 *) v1 + 0x16) == 0) {
-        DC_InvalidateRange((void *) (*(s32 *) ((u8 *) v1 + 4)), 0x800);
+    DC_InvalidateRange(p->mUnk_10, 0x100);
+    if (p->mUnk_16 == 0) {
+        DC_InvalidateRange(p->mUnk_04, 0x800);
     }
-    if (a1 != *(s32 *) ((u8 *) v1 + 0x10)) {
-        DC_InvalidateRange((void *) a1, 0x100);
+    if (v2 != (WirelessMessage *) p->mUnk_10) {
+        DC_InvalidateRange(v2, 0x100);
     }
-    v2 = *(u16 *) ((u8 *) a1);
-    if (v2 >= 0x2c) {
-        if (v2 == 0x80) {
-            if (*(u16 *) ((u8 *) a1 + 2) == 0x13) {
+    d = v2->mCommand;
+    if (d >= 0x2c) {
+        if (d == 0x80) {
+            if (v2->mResultCode == 0x13) {
                 func_02006440();
             }
-            v4 = *(s32(**)())((u8 *) v1 + 0xc8);
-            if (v4 != 0) {
-                v4(a1);
+            e = p->mUnk_c8;
+            if (e != 0) {
+                e(v2);
             }
-        } else if (v2 == 0x82) {
-            if (*(s32(**)())((u8 *) v1 + (*(u16 *) ((u8 *) a1 + 6) << 2) + 0xcc) != 0) {
-                *(s32(**)())((u8 *) a1 + 0x1c) = *(s32(**)())((u8 *) v1 + (*(u16 *) ((u8 *) a1 + 6) << 2) + 0x10c);
-                *(u16 *) ((u8 *) a1 + 0x22) = *(s32 *) ((u8 *) v1 + 0x14c);
-                DC_InvalidateRange((void *) (*(s32 *) ((u8 *) a1 + 8)),
-                                   *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 4) + 0x72));
-                (*(s32(**)())((u8 *) v1 + (*(u16 *) ((u8 *) a1 + 6) << 2) + 0xcc))(a1);
+        } else if (d == 0x82) {
+            if (p->mUnk_cc[v2->mPort] != 0) {
+                ((struct Unk0200dc68Z *) v2)->mUnk_1c = (s32) p->mUnk_10c[v2->mPort];
+                ((struct Unk0200dc68Z *) v2)->mUnk_22 = p->mUnk_14c;
+                DC_InvalidateRange(v2->mRecvBuf, p->mUnk_04->mUnk_72);
+                p->mUnk_cc[v2->mPort](v2);
             }
-        } else if (v2 == 0x81) {
-            *(u16 *) ((u8 *) a1) = 0xf;
-            v3 = *(s32(**)())((u8 *) a1 + 0x1c);
-            if (v3 != 0) {
-                v3(a1);
+        } else if (d == 0x81) {
+            v2->mCommand = 0xf;
+            if (v2->mArg != 0) {
+                ((void (*)(void *)) v2->mArg)(v2);
             }
         }
     } else {
-        if (v2 == 0xe && (u16) (*(u16 *) ((u8 *) a1 + 4) + 0xfff5) <= 1 && *(u16 *) ((u8 *) a1 + 2) == 0) {
-            DC_InvalidateRange((void *) (*(s32 *) ((u8 *) a1 + 8)), *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 4) + 0x72));
+        if (d == 14) {
+            if ((u16) (v2->mState + 0xfff5) <= 1) {
+                if (v2->mResultCode == 0) {
+                    DC_InvalidateRange(v2->mRecvBuf, p->mUnk_04->mUnk_72);
+                }
+            }
         }
-        v5 = *(u16 *) ((u8 *) a1);
-        if (v5 == 2 && *(u16 *) ((u8 *) a1 + 2) == 0) {
-            v6 = *(s32(**)())((u8 *) v1 + (v5 << 2) + 0x18);
+        d = v2->mCommand;
+        if (d == 2 && v2->mResultCode == 0) {
+            e = p->mUnk_18[d];
             WM_Finish();
-            if (v6 == 0) {
+            if (e == 0) {
                 return;
             }
-            v6(a1);
+            e(v2);
             return;
         }
-        v7 = *(s32(**)())((u8 *) v1 + (v5 << 2) + 0x18);
-        if (v7 != 0) {
-            v7(a1);
-            if (*(u16 *) ((u8 *) &wmInitialized) == 0) {
+        e = p->mUnk_18[d];
+        if (e != 0) {
+            e(v2);
+            if (wmInitialized == 0) {
                 return;
             }
         }
-        v8 = *(u16 *) ((u8 *) a1);
-        if (v8 == 8 || v8 == 0xc) {
-            if (v8 == 8) {
-                v16 = (void *) (a1 + 0xa);
-                v15 = (void *) (a1 + 0x14);
-                v10 = *(u16 *) ((u8 *) a1 + 8);
-                v9 = *(u16 *) ((u8 *) a1 + 0x10);
-                v13 = *(u16 *) ((u8 *) a1 + 0x12);
-                v11 = *(u16 *) ((u8 *) a1 + 0x2c);
-                v14 = *(u16 *) ((u8 *) a1 + 0x2e);
-                v12 = 0;
-            } else if (v8 == 0xc) {
-                v9 = 0;
-                v10 = *(u16 *) ((u8 *) a1 + 8);
-                v11 = *(u16 *) ((u8 *) a1 + 0x16);
-                v12 = *(u16 *) ((u8 *) a1 + 0xa);
-                v13 = *(u16 *) ((u8 *) a1 + 0xc);
-                v14 = *(u16 *) ((u8 *) a1 + 0x18);
-                v15 = 0;
-                v16 = (void *) (a1 + 0x10);
+        d = v2->mCommand;
+        if (d == 8 || d == 12) {
+            if (d == 8) {
+                g = v2->mMacAddress;
+                f = v2->mPeerBytes;
+                i = v2->mReplyState;
+                j = v2->mLength;
+                k = v2->mAid;
+                h = v2->mUnk_2c;
+                l = v2->mUnk_2e;
+                m = 0;
+            } else if (d == 12) {
+                h = v2->mUnk_16;
+                j = 0;
+                i = v2->mReplyState;
+                m = v2->mBusyRatio;
+                k = v2->mUnk_0c;
+                l = v2->mUnk_18;
+                f = 0;
+                g = (u8 *) &v2->mLength;
             }
-            if (v10 == 7 || v10 == 9 || v10 == 0x1a) {
-                if (v10 == 7) {
-                    v17 = *(s32 *) ((u8 *) v1 + 0x14c);
-                    v18 = v17 | (1 << v9);
-                    *(s32 *) ((u8 *) v1 + 0x14c) = v18;
+            if (i == 7 || i == 9 || i == 0x1a) {
+                if (i == 7) {
+                    p->mUnk_14c |= 1 << j;
                 } else {
-                    v18 = ~(1 << v9);
-                    v17 = *(s32 *) ((u8 *) v1 + 0x14c);
-                    *(s32 *) ((u8 *) v1 + 0x14c) = v17 & v18;
+                    p->mUnk_14c &= ~(1 << j);
                 }
-                *(u16 *) ((u8 *) v1 + 0x150) = v12;
+                p->mUnk_150 = m;
                 MI_CpuFill8(&data_020c55b8, 0, 0x44);
-                *(u16 *) ((u8 *) &data_020c55b8) = 0x82;
-                *(u16 *) ((u8 *) &data_020c55b8 + 4) = v10;
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x12) = v9;
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x20) = v12;
-                *(u16 *) ((u8 *) &data_020c55b8 + 2) = 0;
-                *(s32 *) ((u8 *) &data_020c55b8 + 8) = 0;
-                *(s32 *) ((u8 *) &data_020c55b8 + 0xc) = 0;
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x10) = 0;
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x22) = *(s32 *) ((u8 *) v1 + 0x14c);
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x1a) = 0xffff;
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x3c) = v13;
-                MI_CpuCopy8(v16, data_020c55cc, 6);
-                if (v15 != 0) {
-                    MIi_CpuCopy16(v15, data_020c55dc, 0x18);
+                data_020c55b8.mUnk_00 = 0x82;
+                data_020c55b8.mUnk_04 = i;
+                data_020c55b8.mUnk_12 = j;
+                data_020c55b8.mUnk_20 = m;
+                data_020c55b8.mUnk_02 = 0;
+                data_020c55b8.mUnk_08 = 0;
+                data_020c55b8.mUnk_0c = 0;
+                data_020c55b8.mUnk_10 = 0;
+                data_020c55b8.mUnk_22 = p->mUnk_14c;
+                data_020c55b8.mUnk_1a = 0xffff;
+                data_020c55b8.mUnk_3c = k;
+                MI_CpuCopy8(g, data_020c55b8.mUnk_14, 6);
+                if (f != 0) {
+                    MIi_CpuCopy16(f, data_020c55b8.mUnk_24, 24);
                 } else {
-                    MIi_CpuClear16(0, data_020c55dc, 0x18);
+                    MIi_CpuClear16(0, data_020c55b8.mUnk_24, 24);
                 }
-                if (v12 == 0) {
-                    v19 = v11;
-                } else {
-                    v19 = v14;
-                    v14 = v11;
-                }
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x40) = v19;
-                v20 = 0;
-                *(u16 *) ((u8 *) &data_020c55b8 + 0x42) = v14;
-                do {
-                    *(u16 *) ((u8 *) &data_020c55b8 + 6) = v20;
-                    if (*(s32(**)())((u8 *) v1 + (v20 << 2) + 0xcc) != 0) {
-                        *(s32 *) ((u8 *) &data_020c55b8 + 0x1c) = *(s32 *) ((u8 *) v1 + (v20 << 2) + 0x10c);
-                        (*(s32(**)())((u8 *) v1 + (v20 << 2) + 0xcc))(&data_020c55b8);
+                data_020c55b8.mUnk_40 = m == 0 ? h : l;
+                data_020c55b8.mUnk_42 = m == 0 ? l : h;
+                n = &data_020c55b8;
+                for (d = 0; d < 16; d++) {
+                    n->mUnk_06 = d;
+                    if (p->mUnk_cc[d] != 0) {
+                        n->mUnk_1c = (s32) p->mUnk_10c[d];
+                        p->mUnk_cc[d](&data_020c55b8);
                     }
-                    v20++;
-                } while (v20 < 0x10);
+                }
             }
         }
     }
-    DC_InvalidateRange((void *) (*(s32 *) ((u8 *) v1 + 0x10)), 0x100);
+    DC_InvalidateRange(p->mUnk_10, 0x100);
     WmClearFifoRecvFlag();
-    if (a1 == *(s32 *) ((u8 *) v1 + 0x10)) {
+    if (v2 == (WirelessMessage *) p->mUnk_10) {
         return;
     }
-    *(u16 *) ((u8 *) a1) |= 0x8000;
-    DC_StoreRange((void *) a1, 0x100);
+    v2->mCommand |= 0x8000;
+    DC_StoreRange(v2, 0x100);
 }

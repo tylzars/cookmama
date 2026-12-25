@@ -1102,8 +1102,8 @@ func_0202f144 kind:function(arm,size=0x84) addr:0x0202f144
 func_0202f1c8 kind:function(arm,size=0x40) addr:0x0202f1c8
 func_0202f208 kind:function(arm,size=0x1c) addr:0x0202f208
 func_0202f224 kind:function(arm,size=0xf4) addr:0x0202f224
-func_0202f318 kind:function(arm,size=0x3c) addr:0x0202f318
-func_0202f354 kind:function(arm,size=0x4) addr:0x0202f354
+func_0202f318 kind:function(arm,size=0x40) addr:0x0202f318
+.L_0202f354 kind:label(arm) addr:0x0202f354
 func_0202f358 kind:function(arm,size=0x4) addr:0x0202f358
 func_0202f35c kind:function(arm,size=0xc) addr:0x0202f35c
 func_0202f368 kind:function(arm,size=0x10) addr:0x0202f368

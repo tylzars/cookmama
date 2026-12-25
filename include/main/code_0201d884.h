@@ -44,7 +44,7 @@ extern u8 data_020d3874[];
 extern u8 data_020d38dc[];
 extern s32 data_020d3ae4;
 
-s32 func_0201d884(void);
+void func_0201d884(void);
 void func_0201dd98(void);
 void func_0201de04(void);
 void func_0201de94(void);

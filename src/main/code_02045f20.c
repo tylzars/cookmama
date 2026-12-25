@@ -27,7 +27,6 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-// non-matching: regs, order: 11 words differ (first +0x94)
 void func_020468cc(void) {
     struct Unk020468ccZ *v1;
     s32 v2;

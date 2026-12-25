@@ -5,7 +5,6 @@
 #include "main/code_0201c690.h"
 
 struct Unk02025f2cZ;
-struct Unk02048c94W;
 struct Unk02048c94X;
 struct Unk020492e4Z;
 struct Unk02049388X;
@@ -16,15 +15,6 @@ struct Unk02049594Z;
 struct Unk020d34c4;
 struct Unk0210bc6c;
 struct Unk0210f8a8;
-
-struct Unk02048c94W {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[1];
-    /* 04 */ struct Unk0210bc6c *mUnk_04;
-    /* 08 */ s32 pad_08[27];
-    /* 74 */ struct Unk02048c94X *mUnk_74;
-    /* 78 */ s32 pad_78[27];
-    /* e4 */ struct Unk0210bc6c *mUnk_e4;
-};
 
 struct Unk02048c94X {
     /* 0 */ u8 pad_00[0xa];
@@ -44,7 +34,7 @@ struct Unk020492e4Z {
 };
 
 struct Unk02049388X {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct Unk020226d0 mUnk_00[4];
 };
 
 struct Unk02049408Z {

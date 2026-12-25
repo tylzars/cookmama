@@ -15,10 +15,7 @@ struct Unk02024c68X {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 pad_28[10];
-    /* 50 */ struct Unk0210bc6c *mUnk_50[1];
-    /* 54 */ u8 mUnk_54[0x4];
-    /* 58 */ u8 mUnk_58[0x4];
-    /* 5c */ u8 mUnk_5c[0x4];
+    /* 50 */ struct Unk0210bc6c *mUnk_50[4];
 };
 
 struct Unk02024f6cY {
