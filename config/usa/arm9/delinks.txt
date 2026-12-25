@@ -5,6 +5,16 @@
     .bss        start:0x020c2b40 end:0x02117500 kind:bss align:32
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_divide_and_square_root.c:
+    complete
+    .text       start:0x02000c44 end:0x02000d1c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_arctangent.c:
+    complete
+    .text       start:0x02000d54 end:0x02000f28
+
+// provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_02003698.c:
     complete
     .text       start:0x02003698 end:0x02003718

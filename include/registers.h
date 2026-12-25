@@ -27,10 +27,12 @@
 #define reg_CP_DIVCNT (*(vu16 *) 0x04000280)
 #define reg_CP_DIV_NUMER (*(vu64 *) 0x04000290)
 #define reg_CP_DIV_DENOM (*(vu64 *) 0x04000298)
+#define reg_CP_DIV_RESULT (*(vu64 *) 0x040002a0)
 #define reg_CP_SQRTCNT (*(vu16 *) 0x040002b0)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
 #define HW_CTRDG_ROM 0x08000000
+#define REG_CP_DIVCNT_BUSY_MASK 0x8000
 
