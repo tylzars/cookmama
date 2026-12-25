@@ -192,11 +192,11 @@ void PanFryRollEggPlay(void) {
         if (spawned < work->mNoteCount) {
             if (work->mNoteFrames >= gPanFryRollEggNotes[(s16) spawned].mDelay) {
                 gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 4] =
-                    CreatePicture(4, &gPanFryRollEggUpFiles,
+                    CreatePicture(PICTURE_KIND_SUB, &gPanFryRollEggUpFiles,
                                   gPanFryRollEggNoteCells[gPanFryRollEggNotes[(s16) spawned].mKind], -1, 0);
                 PlacePicture(gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 4], 0xfa, 0xb4, 1);
                 gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 0x18] =
-                    CreatePicture(4, &gPanFryRollEggUpFiles, 9, -1, 1);
+                    CreatePicture(PICTURE_KIND_SUB, &gPanFryRollEggUpFiles, 9, -1, PICTURE_SCALED);
                 PlacePicture(gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 0x18], 0xfa, 0xb4, 1);
                 spawnedIndex = work->mSpawnedCount;
                 gPanFryRollEggPictures.mPictures[spawnedIndex + 0x18]->mScaleX =
@@ -232,7 +232,7 @@ void PanFryRollEggPlay(void) {
                             work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_ADD_DUE;
                         }
                         if (note->mKind == PAN_FRY_ROLL_EGG_NOTE_ROLL) {
-                            guidePicture = CreatePicture(1, &gPanFryRollEggSp10Files, 0, 8, 0);
+                            guidePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryRollEggSp10Files, 0, 8, 0);
                             gPanFryRollEggPictures.mPictures[0x3d] = guidePicture;
                             PlacePicture(guidePicture, 0x80,
                                          (s16) (gPanFryRollEggPictures.mPictures[0]->mY -
@@ -265,7 +265,7 @@ void PanFryRollEggPlay(void) {
                                 case PAN_FRY_ROLL_EGG_NOTE_ADD_EGG:
                                     if ((work->mPressFlags & PAN_FRY_ROLL_EGG_PRESS_ADD) != 0) {
                                         SetPictureCell(gPanFryRollEggPictures.mPictures[0x40], 3);
-                                        newSource = CreatePicture(1, &gPanFryRollEggSp00Files, -1, 1, 0);
+                                        newSource = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryRollEggSp00Files, -1, 1, 0);
                                         gPanFryRollEggPictures.mPictures[0x41] = newSource;
                                         PlacePicture(newSource, 0x94, 0, 1);
                                         ShowCaption((u8 *) captions[GetLanguage()]);

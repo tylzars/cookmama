@@ -56,7 +56,7 @@ void AdvanceOpeningButton(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, &gOpeningFiles, -1, 0, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 0, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 0x1f);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
@@ -172,7 +172,7 @@ void AdvanceOpeningFade(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, &gOpeningFiles, 1, -1, 0);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, 1, -1, 0);
             PlacePicture(work->mPicture, 0x80, 0x60, 0x1f);
             SetPictureAlpha(work->mPicture, 0);
             work->mState = work->mState + 1;

@@ -137,7 +137,7 @@ void CutShapeStart(void) {
     work->mCutCount = 0;
     work->mCleanCount = 0;
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x258);
     ShowPieceCounter(0x36, 0xf);
     CutShapePrintTitle();
@@ -154,7 +154,7 @@ void CutShapeWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *(s32 *) ((u8 *) work) = (s32) CutShapePlay;
     ShowBubble(bubbleTexts[GetLanguage()]);
 }
@@ -166,12 +166,12 @@ s32 CutShapePrintTitle(void) {
 void CutShapeCreatePictures(void) {
     u32 windowBits;
 
-    gCutShapePictures.mPictures[0] = CreatePicture(3, &gCutShapeOj00Files, 0, -1, 0x80);
+    gCutShapePictures.mPictures[0] = CreatePicture(PICTURE_KIND_MAIN, &gCutShapeOj00Files, 0, -1, PICTURE_CELL_BOUNDS);
     PlacePicture(gCutShapePictures.mPictures[0], 0x80, 0x60, 2);
-    gCutShapePictures.mPictures[1] = CreatePicture(3, &gCutShapeOj00Files, 1, -1, 0);
+    gCutShapePictures.mPictures[1] = CreatePicture(PICTURE_KIND_MAIN, &gCutShapeOj00Files, 1, -1, 0);
     PlacePicture(gCutShapePictures.mPictures[1], 0x80, 0x60, 0);
     SetPictureWindowMode(gCutShapePictures.mPictures[1]);
-    gCutShapePictures.mCutterPicture = CreatePicture(3, &gCutShapeOj00Files, 3, -1, 0);
+    gCutShapePictures.mCutterPicture = CreatePicture(PICTURE_KIND_MAIN, &gCutShapeOj00Files, 3, -1, 0);
     PlacePicture(gCutShapePictures.mCutterPicture, -0x32, 0x60, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
     windowBits = (reg_G2_WINOUT & ~0x3f00) | 0x1f00;
@@ -188,7 +188,7 @@ void CutShapePlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 2 || work->mCutCount >= 0x64 || work->mCleanCount >= 0xf) {
+    if (GetClockState() == CLOCK_TIME_UP || work->mCutCount >= 0x64 || work->mCleanCount >= 0xf) {
         CutShapeSetResult();
         return;
     }
@@ -203,10 +203,10 @@ void CutShapePlay(void) {
             gCutShapePictures.mCutterPicture->mX = -0x32;
         } else {
             PlaySoundEffect(0x79);
-            gCutShapePictures.mPictures[work->mCutCount + 2] = CreatePicture(1, &gCutShapeSp10Files, 0, -1, 0);
+            gCutShapePictures.mPictures[work->mCutCount + 2] = CreatePicture(PICTURE_KIND_3D_CELL, &gCutShapeSp10Files, 0, -1, 0);
             cutter = gCutShapePictures.mCutterPicture;
             PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 2], cutter->mX, cutter->mY, 9);
-            gCutShapePictures.mPictures[work->mCutCount + 0x66] = CreatePicture(1, &gCutShapeSp10Files, 1, -1, 0);
+            gCutShapePictures.mPictures[work->mCutCount + 0x66] = CreatePicture(PICTURE_KIND_3D_CELL, &gCutShapeSp10Files, 1, -1, 0);
             cutterAgain = gCutShapePictures.mCutterPicture;
             PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 0x66], cutterAgain->mX, cutterAgain->mY, 0xa);
             if (CutShapeFits(0xe) != 0) {
@@ -235,7 +235,7 @@ void CutShapeSetResult(void) {
     cleanCount = work->mCleanCount;
     result = cleanCount >= 6 ? 0 : cleanCount >= 3 ? 1 : 2;
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = CutShapeWaitEnd;
 }
 

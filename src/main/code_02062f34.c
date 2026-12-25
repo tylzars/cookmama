@@ -133,7 +133,7 @@ void FoldDumplingArcInit(void) {
     s32 value;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gFoldDumplingSp01Files, 0, 1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 0, 1, 0);
     angleIndex = (u16) ((work->mIndex << 0x10) / 0x10 + 0x8800) >> 4 << 1;
     work->mPicture->mX = (s16) ((s16 *) data_0207c53c)[angleIndex + 1] * 0x30 / 0x1000 + 0x80;
     value = 5;
@@ -303,7 +303,7 @@ void PeelPotatoLoad(void) {
     LoadPictureFiles(&names[3], &gPeelPotatoSp10Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &gPeelPotatoFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gPeelPotatoFontFiles);
 }
 
 void PeelPotatoRelease(void) {
@@ -343,30 +343,30 @@ void PeelPotatoCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gPeelPotatoKsp03Files, 0, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoKsp03Files, 0, -1, 0);
     picture->mX = 0xb8;
     picture->mY = 0x60;
     picture->mPriority = 0x32;
-    work->mPictures[0] = CreatePicture(1, &gPeelPotatoSp00Files, 3, -1, 0);
+    work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp00Files, 3, -1, 0);
     work->mPictures[0]->mX = 0x40;
     work->mPictures[0]->mY = 0x60;
     work->mPictures[0]->mPriority = 0x2d;
-    work->mPictures[1] = CreatePicture(1, &gPeelPotatoSp00Files, 2, -1, 0);
+    work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp00Files, 2, -1, 0);
     work->mPictures[1]->mX = 0x40;
     work->mPictures[1]->mY = 0x60;
     work->mPictures[1]->mPriority = 0x2d;
-    work->mPictures[2] = CreatePicture(1, &gPeelPotatoSp10Files, 3, -1, 0);
+    work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp10Files, 3, -1, 0);
     work->mPictures[2]->mX = 0x44;
     work->mPictures[2]->mY = 0x58;
     work->mPictures[2]->mPriority = 0x28;
     work->mPictures[2]->mAlpha = 0;
     for (i = 0; i < 4; i++) {
-        work->mPictures[i + 3] = CreatePicture(1, &gPeelPotatoSp10Files, i * 7 + 6, -1, 0x80);
+        work->mPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp10Files, i * 7 + 6, -1, PICTURE_CELL_BOUNDS);
         work->mPictures[i + 3]->mX = 0x44;
         work->mPictures[i + 3]->mY = 0x58;
         work->mPictures[i + 3]->mPriority = 0x23;
         work->mPictures[i + 3]->mAlpha = 0;
-        work->mPictures[i + 7] = CreatePicture(1, &gPeelPotatoSp10Files, 0, -1, 0x80);
+        work->mPictures[i + 7] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp10Files, 0, -1, PICTURE_CELL_BOUNDS);
         work->mPictures[i + 7]->mX = ((i & 1) != 0 ? 0x18 : -0x20) + 0xc0;
         work->mPictures[i + 7]->mY = i * 0x24 + 0x29;
         work->mPictures[i + 7]->mPriority = 0x23;
@@ -380,7 +380,7 @@ void PeelPotatoWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYaji(0x88, 0x60, 0, 4);
     *updateCallback = PeelPotatoPlay;
 }
@@ -409,7 +409,7 @@ void PeelPotatoPlay(void) {
     if (state == PEEL_POTATO_STATE_BURNED) {
         return;
     }
-    if (GetClockState() != 2 && work->mPeeledCount + work->mBurnedCount != 4) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mPeeledCount + work->mBurnedCount != 4) {
         if (GetCooking()->mCookMode != 4) {
             return;
         }
@@ -418,7 +418,7 @@ void PeelPotatoPlay(void) {
         }
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = PeelPotatoWaitEnd;
 }
 

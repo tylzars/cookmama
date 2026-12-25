@@ -56,7 +56,7 @@ void TossPanPlay(void) {
         SetPictureAnim(gTossPanPictures.mUnk_5c, 0);
         SetPictureAnim(gTossPanPictures.mSwitchPicture, 1);
         work->mFlags = work->mFlags | TOSS_PAN_SWITCHED_ON;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         return;
     }
     if ((flags & TOSS_PAN_GROW_DONE) == 0) {
@@ -91,14 +91,14 @@ void TossPanPlay(void) {
             switchPicture->mY = switchY - 5;
         }
         if (IsPicturePressed(gTossPanPictures.mPanPicture, 0) != 0) {
-            SetYajiState(2);
+            SetYajiState(YAJI_STATE_HIDE2);
             work->mFlags = work->mFlags | TOSS_PAN_DRAGGING;
         }
         dragFlags = work->mFlags;
         if ((dragFlags & TOSS_PAN_DRAGGING) != 0) {
             if (touch->mTouch != 1) {
                 work->mFlags = dragFlags & 0xdfff;
-                SetYajiState(1);
+                SetYajiState(YAJI_STATE_START_BLINK);
             } else {
                 gTossPanPictures.mFoodPicture->mY = touch->mY;
                 gTossPanPictures.mPanPicture->mY = touch->mY;
@@ -165,7 +165,7 @@ void TossPanPlay(void) {
                 yPos =
                     gTossPanPictures.mPanPicture->mY - 0x18 + (u16) ((u32) ((random4->mValue >> 0x10) * 0x30) >> 0x10);
             } while (TossPanIsInPan(xPos, yPos) == 0);
-            gTossPanPictures.mPictures[work->mPieceCount] = CreatePicture(1, &gTossPanSp00Files, -1, 2, 0);
+            gTossPanPictures.mPictures[work->mPieceCount] = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanSp00Files, -1, 2, 0);
             PlacePicture(gTossPanPictures.mPictures[work->mPieceCount], xPos, yPos, 2);
             piece = work->mPieceCount;
             gTossPanPieceOffsetY[piece] = gTossPanPictures.mPanPicture->mY - gTossPanPictures.mPictures[piece]->mY;
@@ -203,7 +203,7 @@ void TossPanPlay(void) {
         return;
     }
     if (IsPicturePressed(gTossPanPictures.mPanPicture, 0) != 0) {
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mFlags = work->mFlags | TOSS_PAN_DRAGGING;
     }
     if ((work->mFlags & TOSS_PAN_DRAGGING) == 0) {

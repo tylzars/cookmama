@@ -24,6 +24,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+#define DRAW_SAUCE_MAX_DOTS 0xb4
+
 #pragma opt_strength_reduction off
 
 struct PictureFiles gMakeShapeSp00Files;
@@ -53,10 +55,10 @@ void DrawSauceCreatePictures(void) {
             anim = 0x1c;
             break;
     }
-    work->mSaucePicture = CreatePicture(1, &gDrawSauceSp00Files, anim, -1, 0);
+    work->mSaucePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDrawSauceSp00Files, anim, -1, 0);
     work->mSaucePicture->mPriority = 0xa;
     work->mSaucePicture->mAlpha = 0;
-    work->mFinishPicture = CreatePicture(1, &gDrawSauceSp00Files, 9, -1, 0);
+    work->mFinishPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDrawSauceSp00Files, 9, -1, 0);
     work->mFinishPicture->mX = 0x28;
     work->mFinishPicture->mY = 0xa8;
     work->mFinishPicture->mPriority = 0xb;
@@ -69,7 +71,7 @@ void DrawSauceWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *update = DrawSaucePlay;
 }
 
@@ -119,7 +121,7 @@ void DrawSaucePlay(void) {
                 gDrawSauceDots[work->mDotCount].mY = work->mPrevTouchY;
                 work->mDotCount++;
                 RefreshSaucePictureCell(work);
-                if (work->mDotCount >= 0xb4) {
+                if (work->mDotCount >= DRAW_SAUCE_MAX_DOTS) {
                     finished = TRUE;
                 }
                 PlaySoundEffect(0x50);
@@ -157,7 +159,7 @@ void DrawSaucePlay(void) {
                             gDrawSauceDots[work->mDotCount].mY = y;
                             work->mDotCount++;
                             RefreshSaucePictureCell(work);
-                            if (work->mDotCount >= 0xb4) {
+                            if (work->mDotCount >= DRAW_SAUCE_MAX_DOTS) {
                                 finished = TRUE;
                                 break;
                             }
@@ -180,14 +182,14 @@ void DrawSaucePlay(void) {
         work->mSaucePicture->mAlpha = 0;
         work->mDrawing = FALSE;
     }
-    if (GetClockState() != 2 && finished != TRUE) {
+    if (GetClockState() != CLOCK_TIME_UP && finished != TRUE) {
         return;
     }
-    if (work->mDotCount >= 0xb4) {
-        work->mSaucePicture->mFlags |= 0x40;
+    if (work->mDotCount >= DRAW_SAUCE_MAX_DOTS) {
+        work->mSaucePicture->mFlags |= PICTURE_FREE_AT_END;
         SetPictureAnim(work->mSaucePicture, 0);
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     StopSound(0x50);
     work->mUpdateCallback = DrawSauceWaitEnd;
 }
@@ -276,13 +278,13 @@ void DrawSauceAddDot(s32 x, s32 y) {
             paletteNumber = 6;
             break;
     }
-    firstPicture = CreatePicture(2, &gDrawSauceSp00Files, 0, -1, DRAW_SAUCE_DOT_FLAG);
+    firstPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gDrawSauceSp00Files, 0, -1, DRAW_SAUCE_DOT_FLAG);
     firstPicture->mX = x - 8;
     firstPicture->mY = y - 8;
     firstPicture->mPriority = 0x19;
     SetImagePictureRect(firstPicture, 0x20, 0x40, 0x10, 0x10);
     firstPicture->mQuad->mPaletteNumber = paletteNumber;
-    secondPicture = CreatePicture(2, &gDrawSauceSp00Files, 0, -1, DRAW_SAUCE_DOT_FLAG);
+    secondPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gDrawSauceSp00Files, 0, -1, DRAW_SAUCE_DOT_FLAG);
     secondPicture->mX = x - 8;
     secondPicture->mY = y - 8;
     secondPicture->mPriority = 0x14;
@@ -378,7 +380,7 @@ void MakeShapeLoad(void) {
     LoadPictureFiles(&fileNames[2], &gMakeShapeKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &gMakeShapeFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gMakeShapeFontFiles);
 }
 
 void MakeShapeRelease(void) {
@@ -421,19 +423,19 @@ void MakeShapeCreatePictures(void) {
     struct Unk02056b40Y *work;
 
     work = GetCurrentTask();
-    work->mLeftHandPicture = CreatePicture(1, &gMakeShapeSp00Files, 2, -1, 0);
+    work->mLeftHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp00Files, 2, -1, 0);
     work->mLeftHandPicture->mX = 0x38;
     work->mLeftHandPicture->mY = 0x78;
     work->mLeftHandPicture->mPriority = 0xf;
-    work->mRightHandPicture = CreatePicture(1, &gMakeShapeSp00Files, 3, -1, 0);
+    work->mRightHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp00Files, 3, -1, 0);
     work->mRightHandPicture->mX = 0xc8;
     work->mRightHandPicture->mY = 0x78;
     work->mRightHandPicture->mPriority = 0xf;
-    work->mFoodPicture = CreatePicture(1, &gMakeShapeSp10Files, 0, -1, 0);
+    work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp10Files, 0, -1, 0);
     work->mFoodPicture->mX = 0xe0;
     work->mFoodPicture->mY = 0x60;
     work->mFoodPicture->mPriority = 0x14;
-    work->mBackPicture = CreatePicture(1, &gMakeShapeKsp01Files, 0, -1, 0);
+    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeKsp01Files, 0, -1, 0);
     work->mBackPicture->mX = 0x80;
     work->mBackPicture->mY = 0x60;
     work->mBackPicture->mPriority = 0x32;

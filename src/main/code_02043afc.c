@@ -42,13 +42,13 @@ void AddToppingsCreatePictures(void) {
 
     GetCurrentTask();
     for (i = 0; i < 0x1e; i++) {
-        gAddToppingsPictures[i] = CreatePicture(1, &gAddToppingsSp10Files, 9, -1, 0);
+        gAddToppingsPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gAddToppingsSp10Files, 9, -1, 0);
         PlacePicture(gAddToppingsPictures[i], -0x64, 0x10, 0x21);
     }
-    finishPicture = CreatePicture(1, &gAddToppingsSp10Files, 0xe, -1, 0);
+    finishPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gAddToppingsSp10Files, 0xe, -1, 0);
     gAddToppingsPictures[0x1e] = finishPicture;
     PlacePicture(finishPicture, 0x1e, 0xa0, 0x21);
-    removeModePicture = CreatePicture(1, &gAddToppingsSp10Files, 0x11, -1, 0);
+    removeModePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gAddToppingsSp10Files, 0x11, -1, 0);
     gAddToppingsPictures[0x20] = removeModePicture;
     PlacePicture(removeModePicture, 0x80, 0x83, 2);
 }
@@ -69,7 +69,7 @@ void AddToppingsWaitCenterPicture(void) {
     if (GetAndClosePressedButton() != 0) {
         return;
     }
-    centerPicture = CreatePicture(1, &gAddToppingsSp13Files, -1, 0, 0);
+    centerPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gAddToppingsSp13Files, -1, 0, 0);
     x = gAddToppingsLayouts[gAddToppingsVariant].mCenterX;
     y = gAddToppingsLayouts[gAddToppingsVariant].mCenterY;
     gAddToppingsPictures[0x1f] = centerPicture;
@@ -285,7 +285,7 @@ void AddToppingsPlayRemove(void) {
         return;
     }
     FreePictureAndClearPointer(&gAddToppingsPictures[picked]);
-    gAddToppingsPictures[picked] = CreatePicture(1, &gAddToppingsSp10Files, 9, -1, 0);
+    gAddToppingsPictures[picked] = CreatePicture(PICTURE_KIND_3D_CELL, &gAddToppingsSp10Files, 9, -1, 0);
     PlacePicture(gAddToppingsPictures[picked], -0x64, 0x10, 0x21);
     gAddToppingsPieceUsed[picked] = FALSE;
     work->mPlacedCount = work->mPlacedCount - 1;

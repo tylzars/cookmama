@@ -48,17 +48,17 @@ void CoatFoodsMovePiece(void) {
             }
             if (work->mState == COAT_FOODS_STATE_PICK_SWIPED) {
                 FreePictureAndClearPointer((&gCoatFoodsPictures[work->mPieceIndex + 6]));
-                gCoatFoodsPictures[work->mPieceIndex + 6] = CreatePicture(1, &gCoatFoodsSp10Files, 5, -1, 0x82);
+                gCoatFoodsPictures[work->mPieceIndex + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp10Files, 5, -1, 0x82);
                 PlacePicture(gCoatFoodsPictures[work->mPieceIndex + 6], 0x3c, 0x37, 1);
             } else if (touch->mTouch != 1) {
-                SetYajiState(1);
+                SetYajiState(YAJI_STATE_START_BLINK);
             }
         }
         if (work->mState == COAT_FOODS_STATE_SHOW_CIRCLE) {
             PlaySoundEffect(0x32);
         }
         if (work->mState == COAT_FOODS_STATE_PICK) {
-            gCoatFoodsPictures[work->mPieceIndex + 0xb] = CreatePicture(1, &gCoatFoodsSp00Files, 3, -1, 1);
+            gCoatFoodsPictures[work->mPieceIndex + 0xb] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp00Files, 3, -1, PICTURE_SCALED);
             PlacePicture(gCoatFoodsPictures[work->mPieceIndex + 0xb],
                          gCoatFoodsPictures[work->mPieceIndex + 6]->mX - 0xa,
                          gCoatFoodsPictures[work->mPieceIndex + 6]->mY, 0xc);
@@ -84,14 +84,14 @@ void CoatFoodsPlaySwipe(void) {
         work->mStateFrames = 0;
         work->mTargetX = touch->mX;
         work->mFlags |= COAT_FOODS_DRAGGING;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
     }
     if ((work->mFlags & COAT_FOODS_DRAGGING) == 0) {
         return;
     }
     if (touch->mTouch != 1) {
         work->mFlags &= 0xfffd;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     if ((touch->mX > work->mTargetX - 5 || work->mRollDirection != 1) &&
@@ -106,7 +106,7 @@ void CoatFoodsPlaySwipe(void) {
     } else {
         SetPictureAnim(gCoatFoodsPictures[work->mPieceIndex + 6], work->mFlags << 1);
     }
-    SetYajiState(2);
+    SetYajiState(YAJI_STATE_HIDE2);
     work->mXPerFrame = work->mRollDirection == 1 ? -2 : 2;
     work->mYPerFrame = 0;
     work->mTargetX = gCoatFoodsPictures[work->mPieceIndex + 6]->mX + work->mXPerFrame * 0xf;
@@ -116,7 +116,7 @@ void CoatFoodsPlaySwipe(void) {
     if (work->mRollCount >= 4) {
         work->mRollCount = 0;
         work->mState = COAT_FOODS_STATE_PICK_SWIPED;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         SetPictureCell(gCoatFoodsPictures[0x12], 7);
         PlacePicture(gCoatFoodsPictures[0x12], 0x64, 0x5f, 1);
     }
@@ -161,7 +161,7 @@ void CoatFoodsPlayCircle(void) {
         work->mTargetX = touch->mX;
         work->mTargetY = touch->mY;
         work->mFlags = work->mFlags | COAT_FOODS_DRAGGING;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         return;
     }
     flags = work->mFlags;
@@ -171,7 +171,7 @@ void CoatFoodsPlayCircle(void) {
     }
     if (touch->mTouch != 1) {
         work->mFlags = flags & 0xfffd;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     yDiff = touch->mY - 0x87;
@@ -217,7 +217,7 @@ void CoatFoodsPlayCircle(void) {
                 if (work->mRollCount >= 6) {
                     work->mRollCount = 0;
                     work->mState = COAT_FOODS_STATE_PICK_CIRCLED;
-                    SetYajiState(2);
+                    SetYajiState(YAJI_STATE_HIDE2);
                     SetPictureCell(gCoatFoodsPictures[0x12], 8);
                     PlacePicture(gCoatFoodsPictures[0x12], 0xbe, 0x50, 1);
                 }
@@ -255,7 +255,7 @@ void CoatFoodsPlayCircle(void) {
             if (work->mRollCount >= 6) {
                 work->mRollCount = 0;
                 work->mState = COAT_FOODS_STATE_PICK_CIRCLED;
-                SetYajiState(2);
+                SetYajiState(YAJI_STATE_HIDE2);
                 SetPictureCell(gCoatFoodsPictures[0x12], 8);
                 PlacePicture(gCoatFoodsPictures[0x12], 0xbe, 0x50, 1);
             }

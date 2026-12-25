@@ -74,7 +74,7 @@ void RollDoughSetResult(void) {
         result = 2;
     }
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = RollDoughWaitEnd;
 }
 
@@ -200,7 +200,7 @@ void CoatFoodsStart(void) {
     CoatFoodsPrintTitle();
     CoatFoodsCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x708);
     ShowPieceCounter(0x2e, 4);
     work->mUpdateCallback = CoatFoodsWaitStart;
@@ -213,7 +213,7 @@ void CoatFoodsWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *work = CoatFoodsPlay;
 }
 
@@ -234,41 +234,41 @@ void CoatFoodsCreatePictures(void) {
     struct Picture *picture6;
     struct Picture *guidePicture;
 
-    picture1 = CreatePicture(1, &gCoatFoodsSp00Files, 0, -1, 0);
+    picture1 = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp00Files, 0, -1, 0);
     gCoatFoodsPictures[0] = picture1;
     PlacePicture(picture1, 0x46, 0x37, 0x13);
     i = 0;
     x = 0x28;
     do {
         slot = i + 6;
-        gCoatFoodsPictures[slot] = CreatePicture(1, &gCoatFoodsSp10Files, 1, -1, 0x82);
+        gCoatFoodsPictures[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp10Files, 1, -1, 0x82);
         PlacePicture(gCoatFoodsPictures[slot], (s16) x, 0x96, (s16) (0xe - i));
         i++;
         x += 0x14;
     } while (i < 4);
-    picture2 = CreatePicture(1, &gCoatFoodsAKsp02Files, 1, -1, 0);
+    picture2 = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsAKsp02Files, 1, -1, 0);
     gCoatFoodsPictures[2] = picture2;
     PlacePicture(picture2, 0x3c, 0x96, 0x14);
-    picture3 = CreatePicture(1, &gCoatFoodsAKsp02Files, 0, -1, 0);
+    picture3 = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsAKsp02Files, 0, -1, 0);
     gCoatFoodsPictures[3] = picture3;
     PlacePicture(picture3, 0x46, 0x37, 0x14);
-    picture4 = CreatePicture(1, &gCoatFoodsAKsp02Files, 1, -1, 0);
+    picture4 = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsAKsp02Files, 1, -1, 0);
     gCoatFoodsPictures[4] = picture4;
     PlacePicture(picture4, 0xbe, 0x2a, 0x14);
-    picture5 = CreatePicture(1, &gCoatFoodsAKsp01Files, 1, -1, 0);
+    picture5 = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsAKsp01Files, 1, -1, 0);
     gCoatFoodsPictures[1] = picture5;
     PlacePicture(picture5, 0xbe, 0x87, 0x14);
-    circlePicture = CreatePicture(1, &gCoatFoodsSp00Files, 1, -1, 2);
+    circlePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp00Files, 1, -1, PICTURE_ROTATED);
     gCoatFoodsPictures[0xa] = circlePicture;
     PlacePicture(circlePicture, 0xbe, 0x87, 0x13);
-    picture6 = CreatePicture(1, &gCoatFoodsSp00Files, 4, -1, 0);
+    picture6 = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp00Files, 4, -1, 0);
     gCoatFoodsPictures[5] = picture6;
     PlacePicture(picture6, 0x3c, 0x96, 0x13);
-    guidePicture = CreatePicture(1, &gCoatFoodsSp00Files, 6, -1, 0);
+    guidePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp00Files, 6, -1, 0);
     gCoatFoodsPictures[0x12] = guidePicture;
     PlacePicture(guidePicture, 0x3c, 0x5f, 0xb);
     for (i = 0; i < 3; i++) {
-        gCoatFoodsPictures[i + 0xf] = CreatePicture(1, &gCoatFoodsSp00Files, -1, 0, 0);
+        gCoatFoodsPictures[i + 0xf] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsSp00Files, -1, 0, 0);
         PlacePicture(gCoatFoodsPictures[i + 0xf], -0x32, 0x5f, 0xb);
     }
 }
@@ -294,11 +294,11 @@ void CoatFoodsPlay(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if (work->mDoneCount == 4 || GetClockState() == 2) {
+    if (work->mDoneCount == 4 || GetClockState() == CLOCK_TIME_UP) {
         doneCount = work->mDoneCount;
         result = doneCount == 4 ? 0 : doneCount > 1 ? 1 : 2;
         RecordStepResultWrapper(result);
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = CoatFoodsWaitEnd;
         return;
     }

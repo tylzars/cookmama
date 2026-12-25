@@ -29,7 +29,7 @@ void PrintStepInfo(void) {
     struct CookingState *cooking;
 
     cooking = GetCooking();
-    DeleteTextsOfKind(3);
+    DeleteTextsOfKind(PICTURE_KIND_MAIN);
     SetupTextParams(5)->mString = cooking->mStepInfo->mTitle;
     CreateTextFromTable(5, &gStepSelectMainFontFiles);
     SetupTextParams(6)->mString = cooking->mStepInfo->mInstructions;

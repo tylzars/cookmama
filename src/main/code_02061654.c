@@ -107,7 +107,7 @@ void WeighMeatLoad(void) {
     LoadPictureFiles(&names[2], gWeighMeatKsp02Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, gWeighMeatFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gWeighMeatFontFiles);
     InitBubble(gWeighMeatFontFiles);
 }
 
@@ -171,15 +171,15 @@ void WeighMeatCreatePictures(void) {
     struct Picture *picture;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gWeighMeatSp00Files, 2, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gWeighMeatSp00Files, 2, -1, 0);
     picture->mX = 0x80;
     picture->mY = 0x60;
     picture->mPriority = 0x1e;
-    work->mScalePicture = CreatePicture(1, gWeighMeatKsp02Files, 0, -1, 0);
+    work->mScalePicture = CreatePicture(PICTURE_KIND_3D_CELL, gWeighMeatKsp02Files, 0, -1, 0);
     work->mScalePicture->mX = 0x80;
     work->mScalePicture->mY = 0x48;
     work->mScalePicture->mPriority = 0x1d;
-    work->mButtonPicture = CreatePicture(1, &gWeighMeatSp00Files, 0x22, -1, 0);
+    work->mButtonPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWeighMeatSp00Files, 0x22, -1, 0);
     work->mButtonPicture->mX = 0x5a;
     work->mButtonPicture->mY = 0x95;
     work->mButtonPicture->mPriority = 0x1d;
@@ -219,13 +219,13 @@ void AdvanceWeighMeatShowTarget(void) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     if (work->mTriesRemaining == 1) {
-        OS_SPrintf((char *) gWeighMeatText, onceTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, 0));
+        OS_SPrintf((char *) gWeighMeatText, onceTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, NUMBER_PAD_NONE));
     } else {
-        OS_SPrintf((char *) gWeighMeatText, manyTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, 0));
+        OS_SPrintf((char *) gWeighMeatText, manyTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, NUMBER_PAD_NONE));
     }
-    StrcatWrapper(gWeighMeatText, FormatPaddedNumber(work->mTriesRemaining, 0));
+    StrcatWrapper(gWeighMeatText, FormatPaddedNumber(work->mTriesRemaining, NUMBER_PAD_NONE));
     StrcatWrapper(gWeighMeatText, timesTexts[GetLanguage()]);
     ShowBubble(gWeighMeatText);
     work->mUpdateCallback = WeighMeatPlay;
@@ -269,7 +269,7 @@ void WeighMeatPlay(void) {
             work->mTrailY = pressed->mY;
             WeighMeatAddTrailPicture();
             PlaySoundEffect(0x1c);
-            SetYajiState(6);
+            SetYajiState(YAJI_STATE_HIDE6);
             work->mStroking = TRUE;
             work->mYajiFrames = 2;
         } else if (work->mPictureCount != 0) {
@@ -335,13 +335,13 @@ void WeighMeatPlay(void) {
             StopSound(0x1c);
         }
     }
-    if (GetClockState() != 2 && work->mWeight > work->mTargetWeight && work->mTriesRemaining != 0) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mWeight > work->mTargetWeight && work->mTriesRemaining != 0) {
         return;
     }
     FreePicturesWithFlags(0x1000);
     work->mFlags = WEIGH_MEAT_FLAG_WEIGHING;
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     StopSound(0x1c);
     work->mUpdateCallback = WeighMeatWaitEnd;
 }
@@ -411,8 +411,8 @@ void WeighMeatPieceInit(void) {
     state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
     kind = ((state->mValue >> 0x10) * 6) >> 0x10;
     firstCell = GetCooking()->mUnk_14 == 0 ? 0 : 0xc;
-    work->mPicture = CreatePicture(1, gWeighMeatSp10Files, firstCell + kind, -1, 0);
-    work->mShadowPicture = CreatePicture(1, gWeighMeatSp10Files, firstCell + 6 + kind, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gWeighMeatSp10Files, firstCell + kind, -1, 0);
+    work->mShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, gWeighMeatSp10Files, firstCell + 6 + kind, -1, 0);
     ringIndex = work->mPieceIndex;
     if (ringIndex >= 0x28) {
         ringIndex -= 0x28;

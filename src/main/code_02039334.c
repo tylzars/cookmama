@@ -19,6 +19,10 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+#define SLICE_UP_TOP_OR_LEFT_REACHED 4
+#define SLICE_UP_BOTTOM_OR_RIGHT_REACHED 8
+#define SLICE_UP_DRAGGING 0x80
+
 struct SliceUpPattern gSliceUpPatterns[21] = {
     {2,
      {1},
@@ -177,13 +181,13 @@ void SliceUpCreateGuides(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         SliceUpTimeUp();
         return;
     }
     for (i = 0; i < gSliceUpPattern->mCutCount; i++) {
         slot = i + 2;
-        gSliceUpSprites[slot] = CreatePicture(1, &gSliceUpSp00Files, -1, 0, 8);
+        gSliceUpSprites[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gSliceUpSp00Files, -1, 0, PICTURE_SUB_OBJ_MODE);
         SetPictureAnim(gSliceUpSprites[slot], gSliceUpPattern->mGuideKinds[i]);
         PlacePicture(gSliceUpSprites[slot],
                      gSliceUpSprites[work->mPieceIndex]->mX + gSliceUpPattern->mGuideOffsets[i].mX,
@@ -219,11 +223,11 @@ void SliceUpCreatePieces(void) {
         if (gSliceUpVariant != 0xe) {
             slot = i + 0xc;
             gSliceUpSprites[slot] =
-                CreatePicture(3, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex] + 1, -1, 0);
+                CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex] + 1, -1, 0);
             PlacePicture(gSliceUpSprites[slot], 0x80 - spacing + i * spacing * 2, 0x5a, 1);
             SetPictureWindowMode(gSliceUpSprites[slot]);
         }
-        gSliceUpSprites[i] = CreatePicture(3, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex], -1, 0);
+        gSliceUpSprites[i] = CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex], -1, 0);
         PlacePicture(gSliceUpSprites[i], 0x80 - spacing + i * spacing * 2, 0x5a, 2);
     }
     if (gSliceUpVariant != 0xe) {
@@ -236,7 +240,7 @@ void SliceUpCreatePieces(void) {
     }
     for (i = 0; i < 0xa; i++) {
         slot = i + 0xe;
-        gSliceUpSprites[slot] = CreatePicture(3, &gSliceUpSp12Files, i + 6, -1, 0);
+        gSliceUpSprites[slot] = CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, i + 6, -1, 0);
         PlacePicture(gSliceUpSprites[slot], 0x80, 0x5a, 2);
     }
 }
@@ -256,24 +260,24 @@ void SliceUpPlay(void) {
     pressed = GetPressedTouch();
     followsGuide = FALSE;
     slot = work->mCutCount % gSliceUpPattern->mCutCount + 2;
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         SliceUpTimeUp();
         return;
     }
-    if ((work->mFlags & 0x80) == 0 && touch->mTouch == 1 && gSliceUpBox.mTop <= touch->mY &&
+    if ((work->mFlags & SLICE_UP_DRAGGING) == 0 && touch->mTouch == 1 && gSliceUpBox.mTop <= touch->mY &&
         touch->mY <= gSliceUpBox.mBottom && gSliceUpBox.mLeft <= touch->mX && touch->mX <= gSliceUpBox.mRight) {
-        work->mFlags |= 0x80;
+        work->mFlags |= SLICE_UP_DRAGGING;
         work->mPrevTouchX = pressed->mX;
         work->mPrevTouchY = pressed->mY;
     }
     if (touch->mTouch != 1) {
-        if ((work->mFlags & 0x80) != 0) {
+        if ((work->mFlags & SLICE_UP_DRAGGING) != 0) {
             work->mFlags &= 0xff7f;
         }
-        if ((work->mFlags & 4) != 0) {
+        if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
             work->mFlags &= 0xfffb;
         }
-        if ((work->mFlags & 8) != 0) {
+        if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
             work->mFlags &= 0xfff7;
         }
     } else {
@@ -281,32 +285,32 @@ void SliceUpPlay(void) {
         if (kind == 0) {
             if (touch->mTouch == 1 && gSliceUpBox.mLeft <= touch->mX && touch->mX <= gSliceUpBox.mRight) {
                 if (touch->mY < gSliceUpBox.mTop + 0xa) {
-                    work->mFlags |= 4;
+                    work->mFlags |= SLICE_UP_TOP_OR_LEFT_REACHED;
                 }
                 if (touch->mY > gSliceUpBox.mBottom - 0xa) {
-                    work->mFlags |= 8;
+                    work->mFlags |= SLICE_UP_BOTTOM_OR_RIGHT_REACHED;
                 }
             } else {
-                if ((work->mFlags & 4) != 0) {
+                if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
                     work->mFlags &= 0xfffb;
                 }
-                if ((work->mFlags & 8) != 0) {
+                if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
                     work->mFlags &= 0xfff7;
                 }
             }
         } else if (kind == 1 || kind == 4) {
             if (touch->mTouch == 1 && gSliceUpBox.mTop <= touch->mY && touch->mY <= gSliceUpBox.mBottom) {
                 if (touch->mX < gSliceUpBox.mLeft + 0xa) {
-                    work->mFlags |= 4;
+                    work->mFlags |= SLICE_UP_TOP_OR_LEFT_REACHED;
                 }
                 if (touch->mX > gSliceUpBox.mRight - 0xa) {
-                    work->mFlags |= 8;
+                    work->mFlags |= SLICE_UP_BOTTOM_OR_RIGHT_REACHED;
                 }
             } else {
-                if ((work->mFlags & 4) != 0) {
+                if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
                     work->mFlags &= 0xfffb;
                 }
-                if ((work->mFlags & 8) != 0) {
+                if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
                     work->mFlags &= 0xfff7;
                 }
             }
@@ -330,23 +334,23 @@ void SliceUpPlay(void) {
                 work->mPrevTouchY = touch->mY;
             }
             if (followsGuide == FALSE) {
-                if ((work->mFlags & 4) != 0) {
+                if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
                     work->mFlags &= 0xfffb;
                 }
-                if ((work->mFlags & 8) != 0) {
+                if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
                     work->mFlags &= 0xfff7;
                 }
             } else {
                 if (touch->mY < gSliceUpBox.mTop + 0xa) {
-                    work->mFlags |= 4;
+                    work->mFlags |= SLICE_UP_TOP_OR_LEFT_REACHED;
                 }
                 if (touch->mY > gSliceUpBox.mBottom - 0xa) {
-                    work->mFlags |= 8;
+                    work->mFlags |= SLICE_UP_BOTTOM_OR_RIGHT_REACHED;
                 }
             }
         }
     }
-    if ((work->mFlags & 4) == 0 || (work->mFlags & 8) == 0) {
+    if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) == 0 || (work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) == 0) {
         return;
     }
     PlaySoundEffect(gSliceUpItem->mSoundEffect);
@@ -394,7 +398,7 @@ void SliceUpRecreateGuide(void) {
         x = gSliceUpSprites[slot]->mX;
         y = gSliceUpSprites[slot]->mY;
         FreePictureAndClearPointer((&gSliceUpSprites[slot]));
-        gSliceUpSprites[slot] = CreatePicture(3, &gSliceUpSp12Files, 0, -1, 0);
+        gSliceUpSprites[slot] = CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, 0, -1, 0);
         kind = gSliceUpPattern->mGuideKinds[(work->mCutCount - 1) % gSliceUpPattern->mCutCount];
         if (kind == 4) {
             kind = 1;
@@ -436,6 +440,6 @@ void SliceUpFinishPiece(void) {
         SetPictureAnim(gSliceUpSprites[doneCount + 0xd], doneCount - 1);
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SliceUpWaitTouch;
 }

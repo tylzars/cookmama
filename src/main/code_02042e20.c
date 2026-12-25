@@ -101,7 +101,7 @@ void RollDoughStart(void) {
     work->mSidewaysCellToggle = 0;
     work->mUpDownCellToggle = 0;
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x2ee);
     RollDoughPrintTitle();
     RollDoughCreatePictures();
@@ -115,7 +115,7 @@ void RollDoughWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *work = RollDoughPlay;
 }
 
@@ -124,15 +124,15 @@ s32 RollDoughPrintTitle(void) {
 }
 
 void RollDoughCreatePictures(void) {
-    gRollDoughPictures.mDoughPicture = CreatePicture(1, &gRollDoughSp10Files, 2, -1, 1);
+    gRollDoughPictures.mDoughPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughSp10Files, 2, -1, PICTURE_SCALED);
     PlacePicture(gRollDoughPictures.mDoughPicture, 0x80, 0x60, 5);
     gRollDoughPictures.mDoughPicture->mScaleX = gRollDoughLayouts[gRollDoughVariant].mStartScaleX;
     gRollDoughPictures.mDoughPicture->mScaleY = gRollDoughLayouts[gRollDoughVariant].mStartScaleY;
-    gRollDoughPictures.mFramePicture = CreatePicture(1, &gRollDoughSp10Files, 5, -1, 0);
+    gRollDoughPictures.mFramePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughSp10Files, 5, -1, 0);
     PlacePicture(gRollDoughPictures.mFramePicture, 0x80, 0x60, 4);
-    gRollDoughPictures.mUnk_0c = CreatePicture(1, &gRollDoughSp10Files, 0, -1, 0);
+    gRollDoughPictures.mUnk_0c = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughSp10Files, 0, -1, 0);
     PlacePicture(gRollDoughPictures.mUnk_0c, 0x80, 0x60, 4);
-    gRollDoughPictures.mPinPicture = CreatePicture(1, &gRollDoughSp10Files, 0x14, -1, 0);
+    gRollDoughPictures.mPinPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughSp10Files, 0x14, -1, 0);
     PlacePicture(gRollDoughPictures.mPinPicture, -0xc8, 0x60, 3);
 }
 
@@ -167,7 +167,7 @@ void RollDoughPlay(void) {
     heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
     maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
-    if (GetClockState() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+    if (GetClockState() == CLOCK_TIME_UP || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
         RollDoughSetResult();
         return;
     }
@@ -249,7 +249,7 @@ void RollDoughRollSideways(void) {
     heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
     maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
-    if (GetClockState() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+    if (GetClockState() == CLOCK_TIME_UP || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
         RollDoughSetResult();
         return;
     }
@@ -354,7 +354,7 @@ void RollDoughRollUpDown(void) {
     heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
     maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
-    if (GetClockState() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+    if (GetClockState() == CLOCK_TIME_UP || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
         RollDoughSetResult();
         return;
     }

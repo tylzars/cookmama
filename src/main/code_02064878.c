@@ -115,11 +115,11 @@ void AdvancePeelShrimpWiggleOff(void) {
                 if (gPeelShrimpVariant == 1) {
                     SetPictureCell(work->mPictures[1], 3);
                     SetPictureCell(work->mPictures[0], 2);
-                    centerPicture = CreatePicture(1, &gPeelShrimpSp10Files, 0, 0, 0x40);
+                    centerPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, 0, 0, PICTURE_FREE_AT_END);
                     centerPicture->mX = 0x80;
                     centerPicture->mY = 0x60;
                 } else {
-                    offsetPicture = CreatePicture(1, &gPeelShrimpSp10Files, 0, 0, 0x40);
+                    offsetPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, 0, 0, PICTURE_FREE_AT_END);
                     offsetPicture->mX = 0x78;
                     offsetPicture->mY = 0x60;
                 }
@@ -312,7 +312,7 @@ void PeelShrimpGuideInit(void) {
     struct GuideWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gPeelShrimpSp00Files, 0, 0, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp00Files, 0, 0, 0);
     work->mPicture->mX = 0x60;
     work->mPicture->mY = 0x60;
     work->mPicture->mAlpha = 0;
@@ -456,7 +456,7 @@ void FoldDumplingLoad(void) {
     LoadPictureFiles(&names[1], &gFoldDumplingKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, gFoldDumplingFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gFoldDumplingFontFiles);
 }
 
 void FoldDumplingRelease(void) {

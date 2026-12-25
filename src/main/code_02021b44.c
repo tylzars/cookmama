@@ -47,7 +47,7 @@ void AdvanceStepResult(void) {
         case 0:
             frame = work->mStateFrames;
             if (frame == 0) {
-                SetClockState(0);
+                SetClockState(CLOCK_STOPPED);
                 work->mExitCallback = StepResultExit;
                 StopMusic();
             } else if (frame == 0x1b) {
@@ -64,7 +64,7 @@ void AdvanceStepResult(void) {
             PauseMusic(1);
             work->mStateFrames = 0;
             work->mState = -1;
-            SetPictureAnimsPaused(4, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
             break;
         case -1:
             work->mFirstWeight = 0xf - work->mStateFrames;
@@ -92,18 +92,18 @@ void AdvanceStepResult(void) {
                 if (cooking->mStage.mOutcome != 0) {
                     if (cooking->mGoalWithoutRecord != 0) {
                         SetupTextParams(0x16);
-                        CreateTextFromTable(0x16, GetFontFiles(2));
+                        CreateTextFromTable(0x16, GetFontFiles(PICTURE_TARGET_SUB));
                     } else {
                         SetupTextParams(cooking->mSteps[cooking->mStepIndex].mResult + 0x13);
-                        CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0x13, GetFontFiles(2));
+                        CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0x13, GetFontFiles(PICTURE_TARGET_SUB));
                     }
                 } else {
                     SetupTextParams(0x12);
-                    CreateTextFromTable(0x12, GetFontFiles(2));
+                    CreateTextFromTable(0x12, GetFontFiles(PICTURE_TARGET_SUB));
                 }
             } else {
                 SetupTextParams(cooking->mSteps[cooking->mStepIndex].mResult + 0xf);
-                CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0xf, GetFontFiles(2));
+                CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0xf, GetFontFiles(PICTURE_TARGET_SUB));
             }
             PlaySoundEffect(0x14 - cooking->mSteps[cooking->mStepIndex].mResult);
             break;
@@ -116,12 +116,12 @@ void AdvanceStepResult(void) {
                     return;
                 }
             }
-            work->mUnk_44 = CreatePicture(4, &gStepResultFiles, -1, 2, 0);
+            work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, -1, 2, 0);
             PlacePicture(work->mUnk_44, 0x80, 0x60, 1);
             if (cooking->mCookMode == 4) {
                 if (cooking->mStage.mOutcome == 0) {
                     work->mResultPicture =
-                        CreatePicture(4, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, 1);
+                        CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, PICTURE_SCALED);
                 } else {
                     switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                         case 0:
@@ -137,11 +137,11 @@ void AdvanceStepResult(void) {
                             cell = 6;
                             break;
                     }
-                    work->mResultPicture = CreatePicture(4, &gStepResultFiles, cell, -1, 1);
+                    work->mResultPicture = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, cell, -1, PICTURE_SCALED);
                 }
             } else {
                 work->mResultPicture =
-                    CreatePicture(4, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult, -1, 1);
+                    CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult, -1, PICTURE_SCALED);
             }
             PlacePicture(work->mResultPicture, 0x80, 0x60, 1);
             work->mResultPicture->mScaleY = 0;
@@ -149,7 +149,7 @@ void AdvanceStepResult(void) {
             layers = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((layers & ~4) << 8);
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
-            work->mOj01Picture = CreatePicture(4, &gStepResultOj01Files, -1, 0, 0);
+            work->mOj01Picture = CreatePicture(PICTURE_KIND_SUB, &gStepResultOj01Files, -1, 0, 0);
             PlacePicture(work->mOj01Picture, 0x80, 0x60, 0);
             break;
         case 3:

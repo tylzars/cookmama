@@ -85,7 +85,7 @@ void AdvanceOpening(void) {
             if (fadeInFrames % 4 != 0) {
                 return;
             }
-            if (AdvanceScreenFadeIn(1) == 0) {
+            if (AdvanceScreenFadeIn(FADE_SCREEN_MAIN) == 0) {
                 work->mStateFrames = 0;
                 work->mState = 4;
             }
@@ -99,7 +99,7 @@ void AdvanceOpening(void) {
             if (logoFrames % 3 != 0) {
                 return;
             }
-            if (AdvanceScreenFadeIn(1) != 0) {
+            if (AdvanceScreenFadeIn(FADE_SCREEN_MAIN) != 0) {
                 return;
             }
             work->mStateFrames = 0;

@@ -45,14 +45,14 @@ void AdvancePourPotControl(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPictures[0] = CreatePicture(1, &gPourPotFiles, 3, -1, 0x82);
+            work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotFiles, 3, -1, 0x82);
             PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
-            work->mPictures[1] = CreatePicture(1, &gPourPotSp10Files, -1, 0, 0);
+            work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotSp10Files, -1, 0, 0);
             PlacePicture(work->mPictures[1], 0x80, 0x60, 0x1e);
-            work->mPictures[2] = CreatePicture(1, &gPourPotSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
+            work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
             PlacePicture(work->mPictures[2], 0x80, 0x60, 0x16);
             for (pieceIndex = 0; pieceIndex < 7; pieceIndex++) {
-                work->mPictures[pieceIndex + 3] = CreatePicture(1, &gPourPotSp10Files, -1, pieceIndex + 12, 0);
+                work->mPictures[pieceIndex + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotSp10Files, -1, pieceIndex + 12, 0);
                 PlacePicture(work->mPictures[pieceIndex + 3], 0x80, 0x60, 0x16);
                 work->mPictures[pieceIndex + 3]->mAlpha = 0;
             }
@@ -69,7 +69,7 @@ void AdvancePourPotControl(void) {
                 work->mTouchStartY = touch->mY;
                 work->mFlowFrames = 0;
                 work->mState++;
-            } else if (GetClockState() == 2) {
+            } else if (GetClockState() == CLOCK_TIME_UP) {
                 work->mState = 99;
             }
             break;
@@ -219,7 +219,7 @@ void AdvancePourPotControl(void) {
                 SetPictureAnim(work->mPictures[1], 0);
                 SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
-            if (gPourPotRemaining == 0 || GetClockState() == 2) {
+            if (gPourPotRemaining == 0 || GetClockState() == CLOCK_TIME_UP) {
                 work->mState = 99;
             }
             break;

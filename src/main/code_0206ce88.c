@@ -17,6 +17,13 @@
 
 // ButtonWork.mStatus while the picture shrinks away
 #define BUTTON_CLOSING 1
+
+#define BUTTON_KEPT 2
+
+#define PIECE_COUNTER_VANISH 0
+#define PIECE_COUNTER_APPEAR 1
+#define PIECE_COUNTER_HIDDEN 2
+
 struct YajiWork *gYajiTasks[0xa];
 struct PictureFiles gYajiFiles[1];
 
@@ -49,7 +56,7 @@ void ShowButton(s32 slot, void *files, s32 x, s32 y, s32 cell) {
         return;
     }
     gButtonTasks[slot] = (struct ButtonWork *) AddTask(AdvanceButtonDelay, 0x12);
-    gButtonTasks[slot]->mPicture = CreatePicture(1, files, cell, -1, 1);
+    gButtonTasks[slot]->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, files, cell, -1, PICTURE_SCALED);
     gButtonTasks[slot]->mPicture->mX = x;
     gButtonTasks[slot]->mPicture->mY = y;
     gButtonTasks[slot]->mPicture->mPriority = 0xa;
@@ -65,7 +72,7 @@ struct ButtonWork *ShowKeptButton(s32 slot, void *files, s32 x, s32 y, s32 cell)
 
     ShowButton(slot, files, x, y, cell);
     work = gButtonTasks[slot];
-    work->mStatus = 2;
+    work->mStatus = BUTTON_KEPT;
     return work;
 }
 
@@ -98,7 +105,7 @@ s32 GetAndClosePressedButton(void) {
     for (i = 0; i < 0x10; i++) {
         if (gButtonTasks[i] && gButtonTasks[i]->mStatus != BUTTON_CLOSING && gButtonTasks[i]->mDisabled != TRUE &&
             IsPicturePressed(gButtonTasks[i]->mPicture, 0) != 0) {
-            if (gButtonTasks[i]->mStatus != 2) {
+            if (gButtonTasks[i]->mStatus != BUTTON_KEPT) {
                 gButtonTasks[i]->mStateFrames = 0;
                 gButtonTasks[i]->mUpdateCallback = AdvanceButtonShrink;
                 gButtonTasks[i]->mStatus = BUTTON_CLOSING;
@@ -206,11 +213,11 @@ void ButtonExit(struct ButtonWork *work) {
 void ShowPieceCounter(s32 stepNumber, s32 max) {
     s32 mode;
 
-    mode = 0;
+    mode = PIECE_COUNTER_VANISH;
     if (stepNumber == 0x3e || stepNumber == 0x24) {
-        mode = 2;
+        mode = PIECE_COUNTER_HIDDEN;
     } else if (stepNumber == 0x36) {
-        mode = 1;
+        mode = PIECE_COUNTER_APPEAR;
     }
     ShowPieceCounterEx(stepNumber, max, mode);
 }
@@ -271,34 +278,34 @@ void CreatePieceCounterPictures(void) {
     s32 x;
     s32 y;
 
-    if (gPieceCounterWork->mMode == 2) {
+    if (gPieceCounterWork->mMode == PIECE_COUNTER_HIDDEN) {
         return;
     }
-    picture = CreatePicture(4, GetCookUFiles(), 5, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 5, -1, 0);
     picture->mX = 0x80;
     picture->mY = 0x60;
     picture->mPriority = 1;
     if (GetCooking()->mCookMode == 4) {
-        picture = CreatePicture(4, &gPieceCounterFiles, 0, -1, 0);
+        picture = CreatePicture(PICTURE_KIND_SUB, &gPieceCounterFiles, 0, -1, 0);
         picture->mX = 0x28;
         picture->mY = 0x8c;
-        picture = CreatePicture(4, GetCookUFiles(), 0x10, -1, 0);
+        picture = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 0x10, -1, 0);
         picture->mX = 0x48;
         picture->mY = 0x8c;
-        gPieceCounterWork->mPictures[0] = CreatePicture(4, GetCookUFiles(), 6, -1, 0);
+        gPieceCounterWork->mPictures[0] = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 6, -1, 0);
         gPieceCounterWork->mPictures[0]->mX = 0x6c;
         gPieceCounterWork->mPictures[0]->mY = 0x8c;
-        gPieceCounterWork->mPictures[1] = CreatePicture(4, GetCookUFiles(), 6, -1, 0);
+        gPieceCounterWork->mPictures[1] = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 6, -1, 0);
         gPieceCounterWork->mPictures[1]->mX = 0x60;
         gPieceCounterWork->mPictures[1]->mY = 0x8c;
         gPieceCounterWork->mPictures[1]->mAlpha = 0;
         return;
     }
-    if (gPieceCounterWork->mMode != 0) {
+    if (gPieceCounterWork->mMode != PIECE_COUNTER_VANISH) {
         return;
     }
     for (i = 0; i < gPieceCounterWork->mMax; i++) {
-        gPieceCounterWork->mPictures[i] = CreatePicture(4, &gPieceCounterFiles, 0, -1, 0);
+        gPieceCounterWork->mPictures[i] = CreatePicture(PICTURE_KIND_SUB, &gPieceCounterFiles, 0, -1, 0);
         if (gPieceCounterWork->mMax <= 5) {
             x = 0x80 / (gPieceCounterWork->mMax + 1) * (i + 1) + 8;
             y = 0x8c;
@@ -326,7 +333,7 @@ void IncrementPieceCounter(void) {
     s32 x;
     s32 y;
 
-    if (gPieceCounterWork->mMode == 2) {
+    if (gPieceCounterWork->mMode == PIECE_COUNTER_HIDDEN) {
         return;
     }
     if (GetCooking()->mCookMode == 4) {
@@ -340,12 +347,12 @@ void IncrementPieceCounter(void) {
         SetPictureCell(gPieceCounterWork->mPictures[1], gPieceCounterWork->mCount / 0xa + 6);
         return;
     }
-    if (gPieceCounterWork->mMode == 0) {
+    if (gPieceCounterWork->mMode == PIECE_COUNTER_VANISH) {
         gPieceCounterWork->mPictures[gPieceCounterWork->mCount]->mAlpha = 0;
         gPieceCounterWork->mCount++;
         return;
     }
-    gPieceCounterWork->mPictures[gPieceCounterWork->mCount] = CreatePicture(4, &gPieceCounterFiles, 0, -1, 0);
+    gPieceCounterWork->mPictures[gPieceCounterWork->mCount] = CreatePicture(PICTURE_KIND_SUB, &gPieceCounterFiles, 0, -1, 0);
     if (gPieceCounterWork->mMax <= 5) {
         x = 0x80 / (gPieceCounterWork->mMax + 1) * (gPieceCounterWork->mCount + 1) + 8;
         y = 0x8c;

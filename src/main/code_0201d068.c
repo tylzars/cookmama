@@ -21,22 +21,22 @@ struct PictureFiles gResultInfoU01Files;
 struct PictureFiles gResultFontFiles;
 
 void CreateResultPictures(struct ResultWork *work) {
-    work->mUnk_30 = CreatePicture(1, &gResultFiles, -1, 0, 0);
+    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFiles, -1, 0, 0);
     PlacePicture(work->mUnk_30, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_30, 0);
-    work->mUnk_34 = CreatePicture(1, &gResultFiles, -1, 1, 0);
+    work->mUnk_34 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFiles, -1, 1, 0);
     PlacePicture(work->mUnk_34, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_34, 0);
-    work->mUnk_38 = CreatePicture(1, &gResultFiles, 4, -1, 0);
+    work->mUnk_38 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFiles, 4, -1, 0);
     PlacePicture(work->mUnk_38, 0x80, 0x60, 1);
     if (GetCooking()->mCookMode != 3) {
         return;
     }
-    work->mUnk_3c = CreatePicture(1, &gResultFoodFiles, 0, -1, 0);
+    work->mUnk_3c = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 0, -1, 0);
     PlacePicture(work->mUnk_3c, 0x80, 0x60, 0x32);
-    work->mUnk_40 = CreatePicture(1, &gResultFoodFiles, 1, -1, 0);
+    work->mUnk_40 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 1, -1, 0);
     PlacePicture(work->mUnk_40, 0x80, 0x60, 0x33);
-    work->mUnk_44 = CreatePicture(1, &gResultFoodFiles, 2, -1, 0);
+    work->mUnk_44 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 2, -1, 0);
     PlacePicture(work->mUnk_44, 0x80, 0x60, 0x34);
     SetPictureAlpha(work->mUnk_44, 0xf);
 }
@@ -46,7 +46,7 @@ s32 PrintResultRecipeName(void) {
     struct TextParams *params;
 
     cooking = GetCooking();
-    DeleteTextsOfKind(4);
+    DeleteTextsOfKind(PICTURE_KIND_SUB);
     if (cooking->mCookMode == 3) {
         params = SetupTextParams(0x18);
         StrcpyWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
@@ -106,7 +106,7 @@ void AdvanceResultEffect(void) {
             if (work->mTimer >= 0) {
                 return;
             }
-            work->mPictures[work->mIndex] = CreatePicture(4, &gResultInfoU02Files, -1, 0xb, 0);
+            work->mPictures[work->mIndex] = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU02Files, -1, 0xb, 0);
             PlacePicture(work->mPictures[work->mIndex], (s16) ComputeResultEffectX(work), 0x60, 0xa);
             RandomizePictureAnimTime(work->mPictures[work->mIndex]);
             work->mState = work->mState + 1;
@@ -175,17 +175,17 @@ void AdvanceResultRank(void) {
                 work->mState = 0x63;
                 return;
             }
-            work->mUnk_50 = CreatePicture(4, &gResultInfoU01Files, -1, rank + 3, 1);
+            work->mUnk_50 = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU01Files, -1, rank + 3, PICTURE_SCALED);
             PlacePicture(work->mUnk_50, 0x118, 0, 2);
             work->mUnk_50->mScaleY = 0;
             flat = work->mUnk_50;
             flat->mScaleX = flat->mScaleY;
-            work->mUnk_54 = CreatePicture(4, &gResultInfoU01Files, 0x46, -1, 8);
+            work->mUnk_54 = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU01Files, 0x46, -1, PICTURE_SUB_OBJ_MODE);
             PlacePicture(work->mUnk_54, 0x11b, 3, 3);
             work->mUnk_54->mAlpha = 0;
             SetPictureObjMode(work->mUnk_54, 1);
             if (rank == 0) {
-                work->mUnk_58 = CreatePicture(4, &gResultInfoU02Files, -1, 0xa, 1);
+                work->mUnk_58 = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU02Files, -1, 0xa, PICTURE_SCALED);
                 PlacePicture(work->mUnk_58, 0xe0, 0x48, 1);
             }
             work->mState++;

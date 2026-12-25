@@ -5560,7 +5560,7 @@ s32 PrintStepTitle(void *files) {
     params = SetupTextParams(0xb);
     params->mString = cooking->mStepInfo->mTitle;
     slot = CreateTextFromTable(0xb, files);
-    ResetTextModeAndAddFlags(params->mPictureKind, slot, 0x800);
+    ResetTextModeAndAddFlags(params->mPictureKind, slot, PICTURE_KEEP_LOOK);
     return slot;
 }
 
@@ -5577,7 +5577,7 @@ void ShowPauseTexts(void) {
     s32 instructionSlot;
 
     cooking = GetCooking();
-    fontFiles = GetFontFiles(2);
+    fontFiles = GetFontFiles(PICTURE_TARGET_SUB);
     if (!cooking->mStepInfo) {
         return;
     }
@@ -5587,12 +5587,12 @@ void ShowPauseTexts(void) {
         singleHeadingParams = SetupTextParams(0xd);
         singleHeadingSlot = CreateTextFromTable(0xd, fontFiles);
         gPauseTextSlots.mHeadingSlot = singleHeadingSlot;
-        ResetTextModeAndAddFlags(singleHeadingParams->mPictureKind, singleHeadingSlot, 0x800);
+        ResetTextModeAndAddFlags(singleHeadingParams->mPictureKind, singleHeadingSlot, PICTURE_KEEP_LOOK);
         singleTextParams = SetupTextParams(0xe);
         singleTextParams->mString = GetSingleStepByStepId(cooking->mStepId)->mText;
         singleTextSlot = CreateTextFromTable(0xe, fontFiles);
         gPauseTextSlots.mInstructionSlot = singleTextSlot;
-        ResetTextModeAndAddFlags(singleTextParams->mPictureKind, singleTextSlot, 0x800);
+        ResetTextModeAndAddFlags(singleTextParams->mPictureKind, singleTextSlot, PICTURE_KEEP_LOOK);
         return;
     }
     gPauseTextSlots.mInstructionSlot = 0;
@@ -5600,12 +5600,12 @@ void ShowPauseTexts(void) {
     headingParams = SetupTextParams(0xd);
     headingSlot = CreateTextFromTable(0xd, fontFiles);
     gPauseTextSlots.mHeadingSlot = headingSlot;
-    ResetTextModeAndAddFlags(headingParams->mPictureKind, headingSlot, 0x800);
+    ResetTextModeAndAddFlags(headingParams->mPictureKind, headingSlot, PICTURE_KEEP_LOOK);
     instructionParams = SetupTextParams(0xe);
     instructionParams->mString = cooking->mStepInfo->mInstructions;
     instructionSlot = CreateTextFromTable(0xe, fontFiles);
     gPauseTextSlots.mInstructionSlot = instructionSlot;
-    ResetTextModeAndAddFlags(instructionParams->mPictureKind, instructionSlot, 0x800);
+    ResetTextModeAndAddFlags(instructionParams->mPictureKind, instructionSlot, PICTURE_KEEP_LOOK);
 }
 
 void HidePauseTexts(void) {

@@ -73,6 +73,6 @@ void SauteLoad(void) {
     LoadPictureFiles(&names[2], &gSauteUp10Files);
     LoadPictureFiles(&names[3], &gSauteBKsp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gSauteFontFiles);
-    LoadFontFiles(1, &gSauteMainFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gSauteFontFiles);
+    LoadFontFiles(FONT_SCREEN_MAIN, &gSauteMainFontFiles);
 }

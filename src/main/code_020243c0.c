@@ -80,10 +80,10 @@ void AdvanceRecipeIcon(void) {
     switch (state) {
         case 0:
             recipeIndex = work->mRecipeId - 1;
-            work->mPicture = CreatePicture(1, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, PICTURE_SCALED);
             PlaceRecipeIcon(work);
             if (GetCooking()->mCookMode != 3) {
-                work->mRankPicture = CreatePicture(1, &gRecipeRankFiles, -1, GetScoreRank(0, work->mRecipeId), 1);
+                work->mRankPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRecipeRankFiles, -1, GetScoreRank(0, work->mRecipeId), PICTURE_SCALED);
                 RandomizePictureAnimTime(work->mRankPicture);
                 picture = work->mPicture;
                 PlacePicture(work->mRankPicture, picture->mX, (s16) (picture->mY - 0x10), 0x2e);

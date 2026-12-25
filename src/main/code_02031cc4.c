@@ -111,7 +111,7 @@ void AdvanceStewDropPieces(void) {
     for (i = *work->mShownSetCount * 3; i < (*work->mShownSetCount + 1) * 3; i++) {
         slot = i + 0x3f;
         (*(struct Unk02032598V *) gStewPictures).mPictures[slot] =
-            CreatePicture(1, &gStewSp10Files, -1, (i / 3 + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
+            CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, (i / 3 + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
         (*(struct Unk02032598V *) gStewPictures).mPictures[slot]->mPriority = 5;
         StewScatterPiece(slot);
     }
@@ -300,7 +300,7 @@ void TenderizeStart(void) {
         gTenderizeTimers[i] = 0;
     }
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     cooking = gTenderizeCooking;
     if (cooking->mCookMode != 4) {
         work->mGoal = 0x1f4;
@@ -322,7 +322,7 @@ void TenderizeWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = TenderizePlay;
 }
 
@@ -338,10 +338,10 @@ void TenderizeCreatePictures(void) {
         {28, 7},    {34, -5},   {52, -5},   {46, 7},   {58, 1},   {16, -24}, {24, -20}, {44, -18},
     };
 
-    gTenderizePictures.mMeatPicture = CreatePicture(1, &gTenderizeFiles[1], 0, -1, 1);
+    gTenderizePictures.mMeatPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[1], 0, -1, PICTURE_SCALED);
     PlacePicture(gTenderizePictures.mMeatPicture, 0x80, 0x60, 0xc);
     for (i = 0; i < 0x1a; i++) {
-        gTenderizePictures.mPictures[i] = CreatePicture(1, &gTenderizeFiles[0], 3, -1, 9);
+        gTenderizePictures.mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], 3, -1, 9);
         PlacePicture(gTenderizePictures.mPictures[i], (s16) (offsets[i].mX + 0x80), (s16) (offsets[i].mY + 0x60), 0xa);
         gTenderizePictures.mPictures[i]->mAlpha = 0;
     }
@@ -359,7 +359,7 @@ void TenderizePlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         if (work->mDropCount > 0) {
             return;
         }
@@ -371,10 +371,10 @@ void TenderizePlay(void) {
     for (i = 0; i < 0x1a; i++) {
         if (IsPicturePressed(gTenderizePictures.mPictures[i], 0) != 0 && work->mDropCount < 6) {
             if ((work->mFlags & 2) == 0) {
-                SetYajiState(2);
+                SetYajiState(YAJI_STATE_HIDE2);
                 work->mFlags = work->mFlags | 2;
             }
-            gTenderizePictures.mPictures[work->mDropIndex + 0x32] = CreatePicture(1, &gTenderizeFiles[0], -1, 0, 0);
+            gTenderizePictures.mPictures[work->mDropIndex + 0x32] = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], -1, 0, 0);
             if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
                 PlacePicture(gTenderizePictures.mPictures[work->mDropIndex + 0x32], touch->mX, (s16) (touch->mY + 0x34),
                              (s16) (work->mDropIndex + 1));

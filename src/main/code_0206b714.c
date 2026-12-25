@@ -25,6 +25,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+#define ROLL_SUSHI_FOLD_IDLE 0
+#define ROLL_SUSHI_FOLD_DRAGGING 1
+#define ROLL_SUSHI_FOLD_FOLDING 2
+
+#define ROLL_SUSHI_STATE_SEAWEED 0
+#define ROLL_SUSHI_STATE_SLIDE_OUT 5
+
 void (*gRollSushiNextScene)();
 
 void (*gRollSushiPlayFuncs[7])() = {AdvanceRollSushiPickSeaweed,
@@ -43,7 +50,7 @@ void RollSushiWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = RollSushiPlay;
 }
 
@@ -52,17 +59,17 @@ void RollSushiPlay(void) {
 
     work = GetCurrentTask();
     gRollSushiPlayFuncs[work->mState]();
-    if (work->mState == 5) {
+    if (work->mState == ROLL_SUSHI_STATE_SLIDE_OUT) {
         return;
     }
-    if (work->mFoldState == 2) {
+    if (work->mFoldState == ROLL_SUSHI_FOLD_FOLDING) {
         return;
     }
-    if (GetClockState() != 2 && work->mRollCount != 6) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mRollCount != 6) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = RollSushiWaitEnd;
 }
 
@@ -93,13 +100,13 @@ void AdvanceRollSushiPickSeaweed(void) {
 
     work = GetCurrentTask();
     if (work->mStateFrames == 0) {
-        work->mWantedKind = 1;
+        work->mWantedKind = ROLL_SUSHI_KIND_SEAWEED;
         work->mTapGuidePicture->mX = 0xc0;
         work->mTapGuidePicture->mY = 0x30;
         work->mTapGuidePicture->mAlpha = 0x1f;
         work->mStateFrames = 1;
     }
-    if (work->mPickedKind == 0) {
+    if (work->mPickedKind == ROLL_SUSHI_KIND_NONE) {
         return;
     }
     PlaySoundEffect(0xb);
@@ -110,7 +117,7 @@ void AdvanceRollSushiPickSeaweed(void) {
     work->mRollPictures[2]->mAlpha = 0x1f;
     work->mRollPictures[3]->mAlpha = 0x1f;
     work->mStateFrames = 0;
-    work->mPickedKind = 0;
+    work->mPickedKind = ROLL_SUSHI_KIND_NONE;
     work->mWantedKind = work->mPickedKind;
     work->mState = work->mState + 1;
 }
@@ -152,7 +159,7 @@ void AdvanceRollSushiPickFilling(void) {
     work = GetCurrentTask();
     GetPressedTouch();
     if (work->mStateFrames == 0) {
-        work->mWantedKind = 2;
+        work->mWantedKind = ROLL_SUSHI_KIND_FIRST_FILLING;
         work->mTapGuidePicture->mX = 0xe0;
         work->mTapGuidePicture->mY = 0x90;
         work->mSecondTapGuidePicture->mX = 0xa0;
@@ -160,11 +167,11 @@ void AdvanceRollSushiPickFilling(void) {
         work->mSecondTapGuidePicture->mAlpha = 0x1f;
         work->mStateFrames = 1;
     }
-    if (work->mPickedKind == 0) {
+    if (work->mPickedKind == ROLL_SUSHI_KIND_NONE) {
         return;
     }
     PlaySoundEffect(0xb);
-    if (work->mPickedKind == 2) {
+    if (work->mPickedKind == ROLL_SUSHI_KIND_FIRST_FILLING) {
         SetPictureCell(work->mRollPictures[5], 4);
     } else {
         SetPictureCell(work->mRollPictures[5], 1);
@@ -173,7 +180,7 @@ void AdvanceRollSushiPickFilling(void) {
     work->mSecondTapGuidePicture->mAlpha = 0;
     work->mTapGuidePicture->mAlpha = work->mSecondTapGuidePicture->mAlpha;
     work->mStateFrames = 0;
-    work->mPickedKind = 0;
+    work->mPickedKind = ROLL_SUSHI_KIND_NONE;
     work->mWantedKind = work->mPickedKind;
     work->mGuideTask->mState = 4;
     work->mState = work->mState + 1;
@@ -191,7 +198,7 @@ void AdvanceRollSushiFoldLeft(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     foldState = work->mFoldState;
-    if (foldState == 0) {
+    if (foldState == ROLL_SUSHI_FOLD_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -210,19 +217,19 @@ void AdvanceRollSushiFoldLeft(void) {
             return;
         }
         work->mGuideTask->mState = 1;
-        work->mFoldState = 1;
+        work->mFoldState = ROLL_SUSHI_FOLD_DRAGGING;
         work->mLastTouchX = touch->mX;
         return;
     }
-    if (foldState == 1) {
+    if (foldState == ROLL_SUSHI_FOLD_DRAGGING) {
         if (touch->mTouch != 1) {
-            work->mFoldState = 0;
+            work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
             work->mGuideTask->mState = 3;
             return;
         }
         dragX = touch->mX;
         if (dragX < work->mLastTouchX) {
-            work->mFoldState = 0;
+            work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
             work->mGuideTask->mState = 3;
             return;
         }
@@ -233,12 +240,12 @@ void AdvanceRollSushiFoldLeft(void) {
                 SetPictureAnim(work->mRollPictures[2], 1);
                 PlaySoundEffect(0x21);
                 work->mRollPictures[0]->mAlpha = 0x1f;
-                work->mFoldState = 2;
+                work->mFoldState = ROLL_SUSHI_FOLD_FOLDING;
             }
             work->mLastTouchX = touch->mX;
             return;
         }
-        work->mFoldState = 0;
+        work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
         work->mGuideTask->mState = 3;
         return;
     }
@@ -246,7 +253,7 @@ void AdvanceRollSushiFoldLeft(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mFoldState = 0;
+    work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
     work->mGuideTask->mState = 5;
     work->mState = work->mState + 1;
 }
@@ -263,7 +270,7 @@ void AdvanceRollSushiFoldRight(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     foldState = work->mFoldState;
-    if (foldState == 0) {
+    if (foldState == ROLL_SUSHI_FOLD_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -282,19 +289,19 @@ void AdvanceRollSushiFoldRight(void) {
             return;
         }
         work->mGuideTask->mState = 1;
-        work->mFoldState = 1;
+        work->mFoldState = ROLL_SUSHI_FOLD_DRAGGING;
         work->mLastTouchX = touch->mX;
         return;
     }
-    if (foldState == 1) {
+    if (foldState == ROLL_SUSHI_FOLD_DRAGGING) {
         if (touch->mTouch != 1) {
-            work->mFoldState = 0;
+            work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
             work->mGuideTask->mState = 3;
             return;
         }
         dragX = touch->mX;
         if (dragX > work->mLastTouchX) {
-            work->mFoldState = 0;
+            work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
             work->mGuideTask->mState = 3;
             return;
         }
@@ -305,12 +312,12 @@ void AdvanceRollSushiFoldRight(void) {
                 SetPictureAnim(work->mRollPictures[3], 3);
                 PlaySoundEffect(0x21);
                 work->mRollPictures[1]->mAlpha = 0x1f;
-                work->mFoldState = 2;
+                work->mFoldState = ROLL_SUSHI_FOLD_FOLDING;
             }
             work->mLastTouchX = touch->mX;
             return;
         }
-        work->mFoldState = 0;
+        work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
         work->mGuideTask->mState = 3;
         return;
     }
@@ -318,7 +325,7 @@ void AdvanceRollSushiFoldRight(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mFoldState = 0;
+    work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
     work->mState = work->mState + 1;
 }
 
@@ -344,7 +351,7 @@ void AdvanceRollSushiSlideOut(void) {
     work->mRollPictures[5]->mY -= 0x10;
     work->mRollCount = work->mRollCount + 1;
     if (work->mRollCount < 6) {
-        work->mState = 0;
+        work->mState = ROLL_SUSHI_STATE_SEAWEED;
     } else {
         work->mState = work->mState + 1;
     }
@@ -358,7 +365,7 @@ void RollSushiGuideInit(void) {
     struct GuideWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gRollSushiSp00Files, 1, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp00Files, 1, -1, 0);
     work->mPicture->mX = 0x60;
     work->mPicture->mY = 0x48;
     work->mPicture->mAlpha = 0;
@@ -488,7 +495,7 @@ void SushiRiceLoad(void) {
     LoadPictureFiles(&names[1], gSushiRiceSp01Files);
     LoadPictureFiles(&names[2], gSushiRiceSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, gSushiRiceFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gSushiRiceFontFiles);
 }
 
 void SushiRiceRelease(void) {

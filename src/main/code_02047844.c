@@ -263,7 +263,7 @@ void RiceBallStart(void) {
 
     updateSlot = GetCurrentTask();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x7d0);
     RiceBallPrintTitleAndPictures();
     RiceBallCreatePictures();
@@ -278,7 +278,7 @@ void RiceBallWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateSlot = RiceBallPlayPrepare;
 }
 
@@ -289,7 +289,7 @@ void RiceBallPrintTitleAndPictures(void) {
     PrintStepTitle(&gRiceBallFontFiles);
     for (i = 0; i < 3; i++) {
         slot = i + 0xd;
-        ((s32 *) &gRiceBallPictures)[slot] = (s32) CreatePicture(4, &gRiceBallUp00Files, 0, -1, 0);
+        ((s32 *) &gRiceBallPictures)[slot] = (s32) CreatePicture(PICTURE_KIND_SUB, &gRiceBallUp00Files, 0, -1, 0);
         PlacePicture((struct Picture *) ((s32 *) &gRiceBallPictures)[slot], -0x32, 0xb0, 1);
     }
 }
@@ -300,14 +300,14 @@ void RiceBallCreatePictures(void) {
     struct RandomState *randomY;
     u16 randomX;
 
-    ((struct Picture **) &gRiceBallPictures)[0] = CreatePicture(1, &gRiceBallSp00Files, 0, -1, 0);
+    ((struct Picture **) &gRiceBallPictures)[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp00Files, 0, -1, 0);
     PlacePicture(((struct Picture **) &gRiceBallPictures)[0], 0x78, 0x78, 0xa);
-    ((struct Picture **) &gRiceBallPictures)[1] = CreatePicture(1, &gRiceBallSp00Files, 2, -1, 0);
+    ((struct Picture **) &gRiceBallPictures)[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp00Files, 2, -1, 0);
     PlacePicture(((struct Picture **) &gRiceBallPictures)[1], 0xf0, 0x78, 5);
-    ((struct Picture **) &gRiceBallPictures)[2] = CreatePicture(1, &gRiceBallSp10Files, 0, -1, 0);
+    ((struct Picture **) &gRiceBallPictures)[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 0, -1, 0);
     PlacePicture(((struct Picture **) &gRiceBallPictures)[2], -0x32, 0x78, 9);
     for (i = 0; i < 3; i++) {
-        ((struct Picture **) &gRiceBallPictures)[i + 3] = CreatePicture(1, &gRiceBallSp10Files, 6, -1, 0);
+        ((struct Picture **) &gRiceBallPictures)[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 6, -1, 0);
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         randomX = (u32) ((random->mValue >> 0x10) * 0x28) >> 0x10;
@@ -315,16 +315,16 @@ void RiceBallCreatePictures(void) {
         randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
         PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 3], (s16) (randomX + 0x6e),
                      (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e), 0xb);
-        ((struct Picture **) &gRiceBallPictures)[i + 6] = CreatePicture(1, &gRiceBallSp10Files, 7, -1, 0);
+        ((struct Picture **) &gRiceBallPictures)[i + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 7, -1, 0);
         PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 6],
                      ((struct Picture **) &gRiceBallPictures)[i + 3]->mX,
                      ((struct Picture **) &gRiceBallPictures)[i + 3]->mY, 0xc);
     }
-    ((struct Picture **) &gRiceBallPictures)[9] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
+    ((struct Picture **) &gRiceBallPictures)[9] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 9, -1, 0);
     PlacePicture(((struct Picture **) &gRiceBallPictures)[9], -0x32, 0x32, 8);
-    ((struct Picture **) &gRiceBallPictures)[10] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
+    ((struct Picture **) &gRiceBallPictures)[10] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 9, -1, 0);
     PlacePicture(((struct Picture **) &gRiceBallPictures)[10], -0x32, 0x32, 3);
-    ((struct Picture **) &gRiceBallPictures)[12] = CreatePicture(1, &gRiceBallAKsp01Files, 0, -1, 0);
+    ((struct Picture **) &gRiceBallPictures)[12] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallAKsp01Files, 0, -1, 0);
     PlacePicture(((struct Picture **) &gRiceBallPictures)[12], 0x82, 0x32, 0xd);
 }
 
@@ -389,7 +389,7 @@ void RiceBallPlayChoose(void) {
 
     updateSlot = GetCurrentTask();
     GetTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         RiceBallSetResult();
         return;
     }

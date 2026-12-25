@@ -153,7 +153,7 @@ void TearLeafLoad(void) {
     LoadPictureFiles(&names[1], &gTearLeafSp10Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &gTearLeafFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gTearLeafFontFiles);
 }
 
 void TearLeafRelease(void) {
@@ -192,7 +192,7 @@ void TearLeafCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gTearLeafSp10Files, 0, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafSp10Files, 0, -1, 0);
     work->mPicture->mX = 0x80;
     work->mPicture->mY = 0x78;
     work->mPicture->mPriority = 0x20;
@@ -211,7 +211,7 @@ void TearLeafWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYaji(0xa0, 0x58, 3, -1);
     *update = TearLeafPlay;
 }
@@ -233,7 +233,7 @@ void TearLeafPlay(void) {
     prevX = work->mPrevTouchX;
     if (prevX == 0) {
         if (IsPicturePressed(work->mPieces[top]->mUnk_1c, 0) != 0) {
-            SetYajiState(2);
+            SetYajiState(YAJI_STATE_HIDE2);
             work->mPrevTouchX = touch->mX;
         }
     } else if (touch->mTouch == 1) {
@@ -275,13 +275,13 @@ void TearLeafPlay(void) {
             work->mPrevTouchX = touch->mX;
         }
     } else {
-        SetYajiState(-1);
+        SetYajiState(YAJI_STATE_BLINK_LATER);
         work->mPrevTouchX = 0;
     }
-    if (GetClockState() != 2 && work->mTornCount != 0xc && work->mRippedCount == 0) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mTornCount != 0xc && work->mRippedCount == 0) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = TearLeafWaitEnd;
 }
 
@@ -330,7 +330,7 @@ void TearLeafPieceInit(void) {
 
     piece = GetCurrentTask();
     index = piece->mPieceIndex;
-    piece->mPicture = CreatePicture(1, &gTearLeafSp10Files, index % 2 + (index / 4 << 1) + 1, -1, 0x83);
+    piece->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafSp10Files, index % 2 + (index / 4 << 1) + 1, -1, 0x83);
     piece->mPicture->mX = piece->mX;
     piece->mPicture->mY = piece->mY;
     piece->mPicture->mPriority = 0x16 - piece->mPieceIndex;
@@ -372,7 +372,7 @@ void AdvanceTearLeafPiecePull(void) {
     }
     if (pulled >= TEAR_LEAF_RIP_DISTANCE) {
         distanceOrAnim = (piece->mPieceIndex & 1) != 0 ? 3 : 2;
-        rippedMark = CreatePicture(1, &gTearLeafSp00Files, 0, distanceOrAnim, 0x40);
+        rippedMark = CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafSp00Files, 0, distanceOrAnim, PICTURE_FREE_AT_END);
         index = piece->mPieceIndex;
         if ((index & 1) != 0) {
             rippedMark->mX = piece->mPicture->mX + 0x40 - ((0xb - index) / 2 << 3);
@@ -385,7 +385,7 @@ void AdvanceTearLeafPiecePull(void) {
         piece->mIsRipped = TRUE;
     } else {
         distanceOrAnim = (piece->mPieceIndex & 1) == 0;
-        goodMark = CreatePicture(1, &gTearLeafSp00Files, 0, distanceOrAnim, 0x40);
+        goodMark = CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafSp00Files, 0, distanceOrAnim, PICTURE_FREE_AT_END);
         goodIndex = piece->mPieceIndex;
         if ((goodIndex & 1) != 0) {
             goodMark->mX = piece->mPicture->mX + 0x10 - ((0xb - goodIndex) / 2 << 3);

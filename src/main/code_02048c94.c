@@ -157,7 +157,7 @@ void FryDumplingStart(void) {
     FryDumplingPrintTitle();
     FryDumplingCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0xa8c);
     ShowPieceCounter(0x3e, 0xe);
     work->mUpdateCallback = FryDumplingWaitStart;
@@ -170,7 +170,7 @@ void FryDumplingWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     PlaySoundEffect(0x27);
     AddTask(AdvanceFryDumplingEffects, 0x15);
     *updateSlot = FryDumplingPlayStartPour;
@@ -187,10 +187,10 @@ void FryDumplingCreatePictures(void) {
     struct RandomState *randomY;
 
     GetCurrentTask();
-    gFryDumplingPictures[0] = CreatePicture(1, &gFryDumplingSp00Files, 0, -1, 0);
+    gFryDumplingPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp00Files, 0, -1, 0);
     PlacePicture(gFryDumplingPictures[0], 0x80, 0x60, 0x14);
     for (i = 0; i < 6; i++) {
-        gFryDumplingPictures[i + 0x3a] = CreatePicture(1, &gFryDumplingSp00Files, -1, 1, 0);
+        gFryDumplingPictures[i + 0x3a] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp00Files, -1, 1, 0);
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         randomX = (u32) ((random->mValue >> 0x10) * 0xa0) >> 0x10;
@@ -200,48 +200,48 @@ void FryDumplingCreatePictures(void) {
                      (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x4c), 0xa);
     }
     for (i = 0; i < 3; i++) {
-        gFryDumplingPictures[i + 0x2b] = CreatePicture(1, &gFryDumplingSp10Files, 1, -1, 0);
+        gFryDumplingPictures[i + 0x2b] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 1, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x2b], (s16) (0xa3 - i * 0x23), 0x38,
                      (s16) (gFryDumplingPictures[0]->mPriority - 2));
-        gFryDumplingPictures[i + 0x1d] = CreatePicture(1, &gFryDumplingSp10Files, 2, -1, 0);
+        gFryDumplingPictures[i + 0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 2, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x1d], (s16) (0xa3 - i * 0x23), 0x38,
                      (s16) (gFryDumplingPictures[i + 0x2b]->mPriority - 2));
     }
     for (i = 3; i < 7; i++) {
-        gFryDumplingPictures[i + 0x2b] = CreatePicture(1, &gFryDumplingSp10Files, 1, -1, 0);
+        gFryDumplingPictures[i + 0x2b] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 1, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x2b], (s16) (0xb4 - (i - 3) * 0x23), 0x48,
                      (s16) (gFryDumplingPictures[0]->mPriority - 2));
-        gFryDumplingPictures[i + 0x1d] = CreatePicture(1, &gFryDumplingSp10Files, 2, -1, 0);
+        gFryDumplingPictures[i + 0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 2, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x1d], (s16) (0xb4 - (i - 3) * 0x23), 0x48,
                      (s16) (gFryDumplingPictures[i + 0x2b]->mPriority - 2));
     }
     for (i = 7; i < 0xb; i++) {
-        gFryDumplingPictures[i + 0x2b] = CreatePicture(1, &gFryDumplingSp10Files, 1, -1, 0);
+        gFryDumplingPictures[i + 0x2b] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 1, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x2b], (s16) (0xb4 - (i - 7) * 0x23), 0x60,
                      (s16) (gFryDumplingPictures[0]->mPriority - 2));
-        gFryDumplingPictures[i + 0x1d] = CreatePicture(1, &gFryDumplingSp10Files, 2, -1, 0);
+        gFryDumplingPictures[i + 0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 2, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x1d], (s16) (0xb4 - (i - 7) * 0x23), 0x60,
                      (s16) (gFryDumplingPictures[i + 0x2b]->mPriority - 2));
     }
     for (i = 0xb; i < 0xe; i++) {
-        gFryDumplingPictures[i + 0x2b] = CreatePicture(1, &gFryDumplingSp10Files, 1, -1, 0);
+        gFryDumplingPictures[i + 0x2b] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 1, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x2b], (s16) (0xa3 - (i - 0xb) * 0x23), 0x70,
                      (s16) (gFryDumplingPictures[0]->mPriority - 2));
-        gFryDumplingPictures[i + 0x1d] = CreatePicture(1, &gFryDumplingSp10Files, 2, -1, 0);
+        gFryDumplingPictures[i + 0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 2, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x1d], (s16) (0xa3 - (i - 0xb) * 0x23), 0x70,
                      (s16) (gFryDumplingPictures[i + 0x2b]->mPriority - 2));
     }
-    gFryDumplingPictures[0x39] = CreatePicture(1, &gFryDumplingSp10Files, 8, -1, 0x80);
+    gFryDumplingPictures[0x39] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 8, -1, PICTURE_CELL_BOUNDS);
     PlacePicture(gFryDumplingPictures[0x39], 0xbc, 0x51, 2);
     for (i = 0; i < 0xe; i++) {
-        gFryDumplingPictures[i + 0x1d] = CreatePicture(1, &gFryDumplingSp10Files, 2, -1, 0);
+        gFryDumplingPictures[i + 0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 2, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0x1d], gFryDumplingPictures[i + 0x2b]->mX,
                      gFryDumplingPictures[i + 0x2b]->mY, (s16) (gFryDumplingPictures[i + 0x2b]->mPriority - 2));
-        gFryDumplingPictures[i + 0xf] = CreatePicture(1, &gFryDumplingSp10Files, 0xe, -1, 0);
+        gFryDumplingPictures[i + 0xf] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 0xe, -1, 0);
         PlacePicture(gFryDumplingPictures[i + 0xf], gFryDumplingPictures[i + 0x1d]->mX, -0x32,
                      (s16) (gFryDumplingPictures[0x1d]->mPriority - 2));
     }
-    gFryDumplingPictures[1] = CreatePicture(1, &gFryDumplingSp00Files, -1, 0, 2);
+    gFryDumplingPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp00Files, -1, 0, PICTURE_ROTATED);
     PlacePicture(gFryDumplingPictures[1], gFryDumplingPictures[0x39]->mX, (s16) (gFryDumplingPictures[0x39]->mY - 0x28),
                  1);
     gFryDumplingPictures[1]->mAngle = 0xbfff;

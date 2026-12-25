@@ -322,9 +322,9 @@ void StewPlay(void) {
         notes = gStewNoteList;
         if (work->mNoteFrames >= notes[(s16) next].mDelay / gStewStage->mStageIndex) {
             gStewPictures[work->mSpawnedCount + 2] =
-                CreatePicture(4, &gStewUp00Files, gStewNoteCells[notes[(s16) next].mKind], -1, 0);
+                CreatePicture(PICTURE_KIND_SUB, &gStewUp00Files, gStewNoteCells[notes[(s16) next].mKind], -1, 0);
             PlacePicture(gStewPictures[work->mSpawnedCount + 2], 0xfa, 0xb4, 1);
-            gStewPictures[work->mSpawnedCount + 0x16] = CreatePicture(4, &gStewUp00Files, 9, -1, 1);
+            gStewPictures[work->mSpawnedCount + 0x16] = CreatePicture(PICTURE_KIND_SUB, &gStewUp00Files, 9, -1, PICTURE_SCALED);
             PlacePicture(gStewPictures[work->mSpawnedCount + 0x16], 0xfa, 0xb4, 1);
             index = work->mSpawnedCount;
             gStewPictures[index + 0x16]->mScaleX = gStewNoteList[(s16) index].mLength;
@@ -406,7 +406,7 @@ void StewPlay(void) {
                         case 6:
                         case 7:
                             if ((work->mFlags & STEW_FLAG_ADD_TAPPED) != 0) {
-                                addedPicture = CreatePicture(1, &gStewSp10Files, work->mIngredientIndex + 0xb, -1, 0);
+                                addedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, work->mIngredientIndex + 0xb, -1, 0);
                                 gStewPictures[0x51] = addedPicture;
                                 PlacePicture(addedPicture, 0x81, 0, 4);
                                 kind = gStewNoteList[note].mKind;
@@ -453,11 +453,11 @@ void StewPlay(void) {
                     if (gStewNoteList[note].mKind == 4) {
                         PlaySoundEffect(0x2f);
                         cellOrResult = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 2;
-                        firstPicture = CreatePicture(1, &gStewSp10Files, -1, cellOrResult + 7, 0);
+                        firstPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, cellOrResult + 7, 0);
                         pictureY = offsetY + 0x3f;
                         gStewPictures[0x4f] = firstPicture;
                         PlacePicture(firstPicture, 0x81, (s16) (s32) pictureY, 0x27);
-                        secondPicture = CreatePicture(1, &gStewSp10Files, -1, cellOrResult + 8, 0);
+                        secondPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, cellOrResult + 8, 0);
                         gStewPictures[0x50] = secondPicture;
                         PlacePicture(secondPicture, 0x81, (s16) pictureY, 1);
                     }

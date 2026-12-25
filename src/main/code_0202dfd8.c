@@ -399,10 +399,10 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
         v2 = a1->mPalette;
         DC_FlushRange(v2->mUnk_0c, v2->mUnk_08);
         v3 = a0->mSource.mTarget;
-        if (v3 == 0) {
+        if (v3 == PICTURE_TARGET_3D) {
             a1->mPaletteBlock = AllocVramBlock(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
             func_020780bc(a1->mPalette, a1->mPaletteBlock->mOffset, a0->mSource.mTarget, &a1->mPaletteVram);
-        } else if (v3 == 2) {
+        } else if (v3 == PICTURE_TARGET_SUB) {
             v4 = a1->mPalette;
             GXS_LoadOBJPltt(v4->mUnk_0c, 0, v4->mUnk_08 - 0x60);
         } else {
@@ -420,7 +420,7 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
             func_020783ac(v7, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
         } else {
             v8 = NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile);
-            if (a0->mSource.mTarget == 1) {
+            if (a0->mSource.mTarget == PICTURE_TARGET_MAIN) {
                 a1->mCharsBlock = AllocVramBlock(2, (v8 + 0x3ff) & ~0x3ff);
             } else {
                 a1->mCharsBlock = AllocVramBlock(3, (v8 + 0x3ff) & ~0x3ff);

@@ -77,7 +77,7 @@ void AdvanceSteamPuff(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, work->mFiles, -1, 0, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, work->mFiles, -1, 0, PICTURE_SCALED);
             work->mPicture->mPriority = 0xa;
             work->mPicture->mAlpha = 0x14;
             waitRandom = GetRandomState();
@@ -157,7 +157,7 @@ void AdvanceSteamGrowPuff(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, work->mFiles, 0, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, work->mFiles, 0, -1, PICTURE_SCALED);
             work->mPicture->mPriority = 0x28;
             waitRandom = GetRandomState();
             waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;

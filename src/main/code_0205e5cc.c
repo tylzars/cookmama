@@ -42,7 +42,7 @@ void CharcoalGrillWaitStart(void) {
         return;
     }
     PlaySoundEffect(0x6a);
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = CharcoalGrillPlay;
 }
 
@@ -56,10 +56,10 @@ void CharcoalGrillPlay(void) {
     if (GetCooking()->mCookMode != 4 && work->mFinishedCount == work->mFoodCount) {
         isOver = TRUE;
     }
-    if (GetClockState() != 2 && isOver != TRUE) {
+    if (GetClockState() != CLOCK_TIME_UP && isOver != TRUE) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = CharcoalGrillWaitEnd;
 }
 
@@ -193,7 +193,7 @@ void PeelLoad(void) {
     LoadPictureFiles(&names[0], &gPeelSp00Files);
     LoadPictureFiles(&names[1], &gPeelSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gPeelFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gPeelFontFiles);
 }
 
 void PeelRelease(void) {
@@ -230,12 +230,12 @@ void PeelCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    work->mPictures[0] = CreatePicture(1, &gPeelSp10Files, 0, -1, 0);
+    work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelSp10Files, 0, -1, 0);
     work->mPictures[0]->mX = 0x80;
     work->mPictures[0]->mY = 0x60;
     work->mPictures[0]->mPriority = 0x14;
     for (i = 0; i < 5; i++) {
-        work->mPictures[i + 1] = CreatePicture(2, &gPeelSp10Files, 0, -1, 0);
+        work->mPictures[i + 1] = CreatePicture(PICTURE_KIND_3D_IMAGE, &gPeelSp10Files, 0, -1, 0);
         work->mPictures[i + 1]->mX = gPeelVariant->mOffsets[i].mX + 0x80;
         work->mPictures[i + 1]->mY = gPeelVariant->mOffsets[i].mY + 0x60;
         work->mPictures[i + 1]->mPriority = 0xf;
@@ -245,7 +245,7 @@ void PeelCreatePictures(void) {
         work->mPictures[i + 1]->mAlpha = 0;
         work->mPeelRemaining[i] = gPeelVariant->mRects[i].mHeight;
     }
-    work->mPeelerPicture = CreatePicture(1, &gPeelSp00Files, 0, -1, 0);
+    work->mPeelerPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelSp00Files, 0, -1, 0);
     work->mPeelerPicture->mX = 0x80;
     work->mPeelerPicture->mY = 0x60;
     work->mPeelerPicture->mPriority = 0xa;
@@ -259,7 +259,7 @@ void PeelWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYaji(0x80, 0x60, 0, 0);
     *updateCallback = PeelPlay;
 }
@@ -327,7 +327,7 @@ void PeelPlay(void) {
                     if (work->mDragState == PEEL_DRAG_IDLE) {
                         if (touch->mY <= work->mPictures[i + 1]->mY + gPeelVariant->mRects[i].mHeight -
                                              work->mPeelRemaining[i] + 0x18) {
-                            SetYajiState(2);
+                            SetYajiState(YAJI_STATE_HIDE2);
                             work->mStripIndex = i;
                             work->mDragState = PEEL_DRAG_HELD;
                         }
@@ -372,7 +372,7 @@ void PeelPlay(void) {
         }
     } else {
         if (work->mAnimPlaying == FALSE) {
-            SetYajiState(-1);
+            SetYajiState(YAJI_STATE_BLINK_LATER);
         }
         work->mPeelerPicture->mAlpha = 0;
         if (work->mDragState != PEEL_DRAG_IDLE) {
@@ -402,10 +402,10 @@ void PeelPlay(void) {
         }
         work->mAnimPlaying = TRUE;
     }
-    if (GetClockState() != 2) {
+    if (GetClockState() != CLOCK_TIME_UP) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mPeelerPicture->mAlpha = 0;
     work->mUpdateCallback = PeelWaitEnd;
 }
@@ -437,6 +437,6 @@ void AdvancePeelSlideOut(void) {
         work->mUpdateCallback = AdvancePeelSlideIn;
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = PeelWaitEnd;
 }

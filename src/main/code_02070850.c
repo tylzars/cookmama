@@ -129,11 +129,11 @@ void SauteCreatePictures(void) {
     struct Picture *icon;
 
     work = GetCurrentTask();
-    work->mPanPicture = CreatePicture(1, &gSauteAKsp00Files, 2, -1, 0);
+    work->mPanPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteAKsp00Files, 2, -1, 0);
     work->mPanPicture->mX = 0x80;
     work->mPanPicture->mY = 0x58;
     work->mPanPicture->mPriority = 0x3f;
-    work->mFinishPicture = CreatePicture(1, &gSauteAKsp00Files, 3, -1, 0);
+    work->mFinishPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteAKsp00Files, 3, -1, 0);
     work->mFinishPicture->mX = 0x28;
     work->mFinishPicture->mY = 0xa8;
     work->mFinishPicture->mPriority = 0xa;
@@ -145,7 +145,7 @@ void SauteCreatePictures(void) {
         return;
     }
     do {
-        icon = CreatePicture(4, &gSauteUp10Files, gSauteRecipe->mIngredients[index], -1, 0);
+        icon = CreatePicture(PICTURE_KIND_SUB, &gSauteUp10Files, gSauteRecipe->mIngredients[index], -1, 0);
         icon->mX = x;
         icon->mY = 0xa8;
         icon->mPriority = 1;
@@ -180,7 +180,7 @@ void SauteWaitStart(void) {
         anim = gSauteRecipe->mIngredients[slot] != 0x1f ? 6 : 7;
         ShowDisabledButton(slot, &gSauteSp10Files, 0xe0, (slot << 5) + 0x20, anim);
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     PlaySoundEffect(0x35);
     *handler = SautePlay;
 }
@@ -217,7 +217,7 @@ void SautePlay(void) {
     button = GetAndClosePressedButton();
     if (button >= 0) {
         if (button < gSauteIngredientCount) {
-            work->mIngredientStates[button] = 1;
+            work->mIngredientStates[button] = SAUTE_INGREDIENT_COOKING;
             work->mLastAddedHandle = button + 1;
             work->mAddStep = 1;
             work->mAddedCount = work->mAddedCount + 1;
@@ -234,7 +234,7 @@ void SautePlay(void) {
         } else {
             work->mAddedCount = work->mAddedCount + 1;
             anim = gSauteRecipe->mIngredients[button] == 0x1f ? 0x1f : 0x1e;
-            picture = CreatePicture(1, &gSauteSp10Files, 0, anim, 0x40);
+            picture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0, anim, PICTURE_FREE_AT_END);
             picture->mX = 0x80;
             picture->mY = 0x60;
             picture->mPriority = 0xa;
@@ -283,7 +283,7 @@ void SautePlay(void) {
     for (index = 0; index < gSauteIngredientCount; index++) {
         state = work->mIngredientStates[index];
         if (state != 0) {
-            if (state == 1) {
+            if (state == SAUTE_INGREDIENT_COOKING) {
                 work->mCookFrames[index] = work->mCookFrames[index] + 1;
                 frames = work->mCookFrames[index];
                 levelFrames = gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[index]];
@@ -295,7 +295,7 @@ void SautePlay(void) {
                     SauteShowCookMark(index, cookLevel - 2);
                 }
             } else {
-                work->mIngredientStates[index] = 1;
+                work->mIngredientStates[index] = SAUTE_INGREDIENT_COOKING;
             }
         }
     }
@@ -304,10 +304,10 @@ void SautePlay(void) {
         SetPictureCell(work->mFinishPicture, 4);
         finished = 1;
     }
-    if (GetClockState() != 2 && finished != 1) {
+    if (GetClockState() != CLOCK_TIME_UP && finished != 1) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SauteWaitEnd;
 }
 
@@ -355,7 +355,7 @@ void SauteShowCookMark(s32 index, s32 cookLevel) {
     }
     column = 0x20 - gSauteIngredientCount * 6;
     column = column / 2 + 3;
-    work->mPictures[index + 2] = CreatePicture(4, GetCookUFiles(), 0, cookLevel, 0);
+    work->mPictures[index + 2] = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 0, cookLevel, 0);
     work->mPictures[index + 2]->mX = index * 0x30 + (column << 3) - 8;
     work->mPictures[index + 2]->mY = 0xc0;
     work->mPictures[index + 2]->mPriority = 0;
@@ -389,12 +389,12 @@ void SautePieceInit(void) {
     work->mIngredient = ingredient;
     variant = gSauteRecipe->mVariant;
     if (variant == 0xa || (variant == 0x13 && work->mIngredientIndex == 0)) {
-        work->mPicture = CreatePicture(1, &gSauteSp10Files, 0x21, -1, 3);
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0x21, -1, 3);
         bigRandom = GetRandomState();
         bigRandom->mValue = bigRandom->mMultiplier * bigRandom->mValue + bigRandom->mIncrement;
         radius = (u16) ((u32) ((bigRandom->mValue >> 0x10) * 0x10) >> 0x10);
     } else {
-        work->mPicture = CreatePicture(1, &gSauteSp10Files, work->mIngredient * 5 + 8, -1, 3);
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, work->mIngredient * 5 + 8, -1, 3);
         radiusRandom = GetRandomState();
         radiusRandom->mValue = radiusRandom->mMultiplier * radiusRandom->mValue + radiusRandom->mIncrement;
         radius = (u32) ((radiusRandom->mValue >> 0x10) * 0x30) >> 0x10;
@@ -411,7 +411,7 @@ void SautePieceInit(void) {
     frameRandom->mValue = frameRandom->mMultiplier * frameRandom->mValue + frameRandom->mIncrement;
     work->mPicture->mAngle = (u16) ((u32) ((frameRandom->mValue >> 0x10) * 8) >> 0x10) * 0x2000;
     work->mPicture->mAlpha = 0;
-    work->mShadowPicture = CreatePicture(1, &gSauteSp10Files, 0, work->mIngredient * 6 + 5, 2);
+    work->mShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0, work->mIngredient * 6 + 5, PICTURE_ROTATED);
     work->mShadowPicture->mX = work->mPicture->mX;
     work->mShadowPicture->mY = work->mPicture->mY;
     work->mShadowPicture->mPriority = 0x3e;

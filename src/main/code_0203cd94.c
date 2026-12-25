@@ -17,7 +17,7 @@ void PlaceOnStickJudge(void) {
         matched = 1;
         for (j = 0; j < 4; j++) {
             gPlaceOnStickPictures.mPictures[i * 4 + j] =
-                CreatePicture(1, &gPlaceOnStickSp10Files, work->mWantedKinds[i][j] * 2, -1, 0);
+                CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp10Files, work->mWantedKinds[i][j] * 2, -1, 0);
             PlacePicture(gPlaceOnStickPictures.mPictures[i * 4 + j], gPlaceOnStickPictures.mPictures[i + 0x3c]->mX,
                          0x78 - j * 0x14, 1);
             gPlaceOnStickPictures.mPictures[i * 4 + j]->mAlpha = 0;
@@ -27,10 +27,10 @@ void PlaceOnStickJudge(void) {
         }
         if (matched == 1) {
             work->mCorrectCount++;
-            gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(1, &gPlaceOnStickSp00Files, 2, -1, 0);
+            gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 2, -1, 0);
             IncrementPieceCounter();
         } else {
-            gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(1, &gPlaceOnStickSp00Files, 3, -1, 0);
+            gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 3, -1, 0);
             work->mFlags |= PLACE_ON_STICK_FAILED;
         }
         PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x3f], gPlaceOnStickPictures.mPictures[i + 0x3c]->mX, 0x19, 1);

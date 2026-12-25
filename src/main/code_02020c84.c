@@ -149,18 +149,18 @@ void AdvanceSeparateSprouts(void) {
             if (IsIntroPlaying() != 0) {
                 return;
             }
-            SetClockState(1);
+            SetClockState(CLOCK_RUNNING);
             work->mState = work->mState + 1;
             break;
         case 2:
-            if (gSeparateSproutsRemaining != 0 && GetClockState() != 2) {
+            if (gSeparateSproutsRemaining != 0 && GetClockState() != CLOCK_TIME_UP) {
                 return;
             }
-            SetClockState(0);
+            SetClockState(CLOCK_STOPPED);
             work->mState = work->mState + 1;
             break;
         case 3:
-            SetClockState(0);
+            SetClockState(CLOCK_STOPPED);
             done = gSeparateSproutsDoneCount;
             total = gSeparateSproutsCount;
             result = 0;
@@ -217,9 +217,9 @@ void AdvanceSeparateSproutsHint(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mSwingPicture = CreatePicture(1, &gSeparateSproutsSp10Files, 0xc, -1, 2);
+            work->mSwingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, 0xc, -1, PICTURE_ROTATED);
             PlacePicture(work->mSwingPicture, 0x80, 0x68, 9);
-            work->mBlinkPicture = CreatePicture(1, &gSeparateSproutsSp10Files, 0xd, -1, 0);
+            work->mBlinkPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, 0xd, -1, 0);
             PlacePicture(work->mBlinkPicture, 0x80, 0x68, 9);
             work->mState = work->mState + 1;
             break;
@@ -304,10 +304,10 @@ void AdvanceSeparateSproutsItem(void) {
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
             roll = (u32) ((random->mValue >> 0x10) * 0x64) >> 0x10;
             cell = roll % 2 != 0 ? 3 : 8;
-            work->mSproutPicture = CreatePicture(1, &gSeparateSproutsSp10Files, (u16) cell, -1, 0);
+            work->mSproutPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, (u16) cell, -1, 0);
             PlacePicture(work->mSproutPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
             work->mRootPicture =
-                CreatePicture(1, &gSeparateSproutsSp10Files, work->mSproutPicture->mImageIndex + 1, -1, 0x82);
+                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, work->mSproutPicture->mImageIndex + 1, -1, 0x82);
             PlacePicture(work->mRootPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
             work->mState = work->mState + 1;
             break;
@@ -336,12 +336,12 @@ void AdvanceSeparateSproutsItem(void) {
                 work->mState = work->mState + 1;
                 return;
             }
-            if (GetClockState() == 2) {
+            if (GetClockState() == CLOCK_TIME_UP) {
                 work->mState = 0x63;
             }
             break;
         case 4:
-            if (GetClockState() != 1) {
+            if (GetClockState() != CLOCK_RUNNING) {
                 work->mState = 0x63;
                 return;
             }
@@ -404,7 +404,7 @@ void AdvanceSeparateSproutsItem(void) {
                     work->mProgressFrames = work->mProgressFrames + 1;
                     if (work->mProgressFrames > 0x3c || (work->mHardPullCount == 1 && work->mProgressFrames > 0x28)) {
                         work->mState = 2;
-                        work->mOutcomePicture = CreatePicture(1, &gSeparateSproutsFiles, -1, 0, 0x40);
+                        work->mOutcomePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles, -1, 0, PICTURE_FREE_AT_END);
                         PlacePicture(work->mOutcomePicture, work->mRootPicture->mX, 0x60, 0xa);
                         PlaySoundEffect(0x74);
                         gSeparateSproutsDoneCount = gSeparateSproutsDoneCount + 1;
@@ -412,7 +412,7 @@ void AdvanceSeparateSproutsItem(void) {
                         work->mState = 2;
                         work->mSproutPicture->mImageIndex += 2;
                         work->mRootPicture->mImageIndex += 2;
-                        work->mOutcomePicture = CreatePicture(1, &gSeparateSproutsFiles, -1, 1, 0x40);
+                        work->mOutcomePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles, -1, 1, PICTURE_FREE_AT_END);
                         PlacePicture(work->mOutcomePicture, work->mRootPicture->mX, 0x60, 0xa);
                         PlaySoundEffect(0x24);
                     }

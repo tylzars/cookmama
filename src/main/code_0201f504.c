@@ -62,11 +62,11 @@ void AdvanceSeparateStockControl(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPictures[0] = CreatePicture(1, &gSeparateStockFiles, 3, -1, 0x82);
+            work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockFiles, 3, -1, 0x82);
             PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
-            work->mPictures[1] = CreatePicture(1, &gSeparateStockSp10Files, -1, 0, 0);
+            work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1, 0, 0);
             PlacePicture(work->mPictures[1], 0x80, 0x60, 0x1e);
-            work->mPictures[2] = CreatePicture(1, &gSeparateStockSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
+            work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
             PlacePicture(work->mPictures[2], 0x80, 0x60, 0x16);
             work->mState++;
             break;
@@ -83,7 +83,7 @@ void AdvanceSeparateStockControl(void) {
                 work->mState++;
                 return;
             }
-            if (GetClockState() == 2) {
+            if (GetClockState() == CLOCK_TIME_UP) {
                 work->mState = 0x63;
             }
             break;
@@ -166,10 +166,10 @@ void AdvanceSeparateStockControl(void) {
                     if (stage != 0 && stage < 6 && gSeparateStockPictureShown[stage] == FALSE) {
                         if (cooking->mUnk_14 == 0) {
                             work->mPictures[(s32) (stage + 3)] =
-                                CreatePicture(1, &gSeparateStockSp10Files, -1, stage + 0xb, 0);
+                                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1, stage + 0xb, 0);
                         } else {
                             work->mPictures[(s32) (stage + 3)] =
-                                CreatePicture(1, &gSeparateStockSp10Files, -1, stage + 0x10, 0);
+                                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1, stage + 0x10, 0);
                         }
                         PlacePicture(work->mPictures[(s32) (stage + 3)], 0x80, 0x60, 0x19);
                         gSeparateStockPictureShown[stage] = TRUE;
@@ -184,7 +184,7 @@ void AdvanceSeparateStockControl(void) {
                 SetPictureAnim(work->mPictures[1], 0);
                 SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
-            if (gSeparateStockRemaining <= 0 || GetClockState() == 2) {
+            if (gSeparateStockRemaining <= 0 || GetClockState() == CLOCK_TIME_UP) {
                 work->mState = 0x63;
             }
             break;

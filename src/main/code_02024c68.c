@@ -46,11 +46,11 @@ void AdvanceMixPicture(void) {
             if (GetRecipe(gSelectedRecipe)->mUnk_14 != 5) {
                 StartSteam(&gRecipeSteamFiles);
             }
-            work->mRecipePicture = CreatePicture(1, gRecipeFoodFiles, 0, -1, 0);
+            work->mRecipePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 0, -1, 0);
             PlacePicture(work->mRecipePicture, 0x80, 0x60, 0x32);
-            work->mUnk_2c = CreatePicture(1, gRecipeFoodFiles, 1, -1, 0);
+            work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 1, -1, 0);
             PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x33);
-            work->mUnk_30 = CreatePicture(1, gRecipeFoodFiles, 2, -1, 0);
+            work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 2, -1, 0);
             PlacePicture(work->mUnk_30, 0x80, 0x60, 0x34);
             SetPictureAlpha(work->mUnk_30, 0xf);
             work->mState = work->mState + 1;
@@ -84,7 +84,7 @@ void AdvanceMixPicture(void) {
                 if (work->mStateFrames != 4) {
                     return;
                 }
-                DeleteTextsOfKind(3);
+                DeleteTextsOfKind(PICTURE_KIND_MAIN);
                 return;
             }
             work->mRecipePicture->mScaleY = 0;
@@ -180,7 +180,7 @@ void AdvanceFillerIcons(void) {
                     continue;
                 }
                 usedMask |= bit;
-                work->mPictures[placed] = CreatePicture(1, &gFillerIconFiles, -1, pick, 0);
+                work->mPictures[placed] = CreatePicture(PICTURE_KIND_3D_CELL, &gFillerIconFiles, -1, pick, 0);
                 RandomizePictureAnimTime(work->mPictures[placed]);
                 work->mSlot = placed + 6;
                 if (placed == 0) {

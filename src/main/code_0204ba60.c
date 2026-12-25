@@ -70,7 +70,7 @@ void SliceOnionWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateSlot = SliceOnionPlayShowLines;
 }
 
@@ -89,18 +89,18 @@ void SliceOnionPlayShowLines(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     i = 0;
     if (gSliceOnionLayout->mLineCount > 0) {
-        layer = 1;
+        layer = PICTURE_KIND_3D_CELL;
         anim = 0;
         priority = 0;
         alpha = 0;
         cell = -1;
         do {
-            DeleteText(3, gSliceOnionTextIndex);
+            DeleteText(PICTURE_KIND_MAIN, gSliceOnionTextIndex);
             slot = i + 7;
-            gSliceOnionPictures[slot] = CreatePicture(layer, &gSliceOnionSp00Files, cell, anim, 8);
+            gSliceOnionPictures[slot] = CreatePicture(layer, &gSliceOnionSp00Files, cell, anim, PICTURE_SUB_OBJ_MODE);
             layout = gSliceOnionLayout;
             SetPictureAnim(gSliceOnionPictures[slot], layout->mLineKinds[i % layout->mLineCount]);
             onion = gSliceOnionPictures[work->mPieceIndex];
@@ -133,10 +133,10 @@ void SliceOnionCreatePictures(void) {
     work = GetCurrentTask();
     offsetX = work->mLastOnionIndex == 0 ? 0 : 0x10;
     for (i = 0; i < work->mLastOnionIndex + 1; i++) {
-        gSliceOnionPictures[i + 0x11] = CreatePicture(3, &gSliceOnionSp11Files, 5, -1, 0);
+        gSliceOnionPictures[i + 0x11] = CreatePicture(PICTURE_KIND_MAIN, &gSliceOnionSp11Files, 5, -1, 0);
         PlacePicture(gSliceOnionPictures[i + 0x11], 0x82 - offsetX + i * offsetX * 2, 0x50, 1);
         SetPictureWindowMode(gSliceOnionPictures[i + 0x11]);
-        gSliceOnionPictures[i] = CreatePicture(3, &gSliceOnionSp11Files, 4, -1, 0);
+        gSliceOnionPictures[i] = CreatePicture(PICTURE_KIND_MAIN, &gSliceOnionSp11Files, 4, -1, 0);
         PlacePicture(gSliceOnionPictures[i], 0x82 - offsetX + i * offsetX * 2, 0x50, 2);
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
@@ -164,7 +164,7 @@ void SliceOnionPlayCut(void) {
     pressed = GetPressedTouch();
     onStroke = FALSE;
     slot = work->mCutCount % gSliceOnionLayout->mLineCount + 7;
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         SliceOnionSetResult();
         return;
     }
@@ -293,7 +293,7 @@ void AdvanceSliceOnionCutMark(void) {
         lineX = line->mX;
         lineY = line->mY;
         FreePictureAndClearPointer((&gSliceOnionPictures[slot]));
-        gSliceOnionPictures[slot] = CreatePicture(3, &gSliceOnionSp11Files, 0, -1, 0);
+        gSliceOnionPictures[slot] = CreatePicture(PICTURE_KIND_MAIN, &gSliceOnionSp11Files, 0, -1, 0);
         layout = gSliceOnionLayout;
         SetPictureCell(gSliceOnionPictures[slot], layout->mLineKinds[(work->mCutCount - 1) % layout->mLineCount]);
         PlacePicture(gSliceOnionPictures[slot], lineX, lineY, 1);
@@ -310,7 +310,7 @@ void SliceOnionPlayShowCut(void) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     FreePictureAndClearPointer(gSliceOnionLinePictures);
     FreePictureAndClearPointer(gSliceOnionPictures);
-    halves = CreatePicture(3, &gSliceOnionSp11Files, -1, 0, 0);
+    halves = CreatePicture(PICTURE_KIND_MAIN, &gSliceOnionSp11Files, -1, 0, 0);
     gSliceOnionPictures[4] = halves;
     PlacePicture(halves, 0x82, 0x50, 1);
     *updateSlot = SliceOnionSetResult;
@@ -334,7 +334,7 @@ void SliceOnionSetResult(void) {
     work = GetCurrentTask();
     result = (work->mFlags & SLICE_ONION_FLAG_DONE) != 0 ? 0 : 2;
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SliceOnionWaitEnd;
 }
 

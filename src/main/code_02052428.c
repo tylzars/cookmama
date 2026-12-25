@@ -24,6 +24,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+#define MEASURE_RICE_FALLING 2
+#define MEASURE_RICE_LANDED 4
+#define MEASURE_RICE_FILLING 0x10
+#define MEASURE_RICE_CUP_FREE 0x20
+#define MEASURE_RICE_CUP_HELD 0x40
+#define MEASURE_RICE_MISSED 0x80
+
 struct MeasureRicePictures gMeasureRicePictures;
 
 s16 gMeasureRiceHintY;
@@ -48,12 +55,12 @@ void MeasureRicePlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         MeasureRiceSetResult();
         return;
     }
     flags = work->mFlags;
-    if ((flags & 0x10) == 0) {
+    if ((flags & MEASURE_RICE_FILLING) == 0) {
         if (IsPicturePressed(gMeasureRicePictures.mSwitchPicture, 0) != 0) {
             SetPictureCell(gMeasureRicePictures.mSwitchPicture, 0xe);
             SetPictureCell(gMeasureRicePictures.mStreamPicture, 7);
@@ -69,8 +76,8 @@ void MeasureRicePlay(void) {
             } else {
                 PlaySoundEffect(0x52);
             }
-            if ((work->mFlags & 0x20) == 0) {
-                levelPicture = CreatePicture(1, &gMeasureRiceSp10Files, 1, -1, 0);
+            if ((work->mFlags & MEASURE_RICE_CUP_FREE) == 0) {
+                levelPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, 1, -1, 0);
                 gMeasureRicePictures.mCupLevelPicture = levelPicture;
                 PlacePicture(levelPicture, 0xe2, 0x89, 0xc);
             } else {
@@ -81,9 +88,9 @@ void MeasureRicePlay(void) {
                 }
             }
             PlacePicture(gMeasureRicePictures.mSplashPicture, 0xe2, (s16) (0x94 - (s16) work->mCupLevel * 6), 0xe);
-            work->mFlags = work->mFlags | 0x10;
+            work->mFlags = work->mFlags | MEASURE_RICE_FILLING;
         }
-    } else if ((flags & 0x20) == 0) {
+    } else if ((flags & MEASURE_RICE_CUP_FREE) == 0) {
         work->mStateFrames = work->mStateFrames + 1;
         frames = work->mStateFrames;
         if (frames % 0x1e == 0 && frames <= 0x96) {
@@ -93,7 +100,7 @@ void MeasureRicePlay(void) {
             splash->mY = splash->mY - 6;
         }
         if (work->mStateFrames == MEASURE_RICE_OVERFLOW_FRAMES) {
-            work->mFlags = work->mFlags | 0x80;
+            work->mFlags = work->mFlags | MEASURE_RICE_MISSED;
             SetPictureAnim(gMeasureRicePictures.mCupTopPicture, 4);
             PlacePicture(gMeasureRicePictures.mCupTopPicture, 0xe2, 0x89, 0xc);
             if (gMeasureRiceVariant != 0) {
@@ -121,11 +128,11 @@ void MeasureRicePlay(void) {
                 StopSound(0x52);
             }
             PlacePicture(gMeasureRicePictures.mHintPicture, 0xc9, 0x89, 0xa);
-            work->mFlags = work->mFlags | 0x20;
+            work->mFlags = work->mFlags | MEASURE_RICE_CUP_FREE;
             work->mFlags = work->mFlags & 0xffef;
         }
     }
-    if ((work->mFlags & 0x20) == 0) {
+    if ((work->mFlags & MEASURE_RICE_CUP_FREE) == 0) {
         return;
     }
     if (IsPicturePressed(gMeasureRicePictures.mCupPicture, 0) != 0) {
@@ -138,9 +145,9 @@ void MeasureRicePlay(void) {
             SetPictureAnim(gMeasureRicePictures.mCupTopPicture, level + 3);
         }
         PlacePicture(gMeasureRicePictures.mCupTopPicture, 0xe2, (s16) (0x18 - (s16) work->mCupLevel * 6), 0xc);
-        work->mFlags = work->mFlags | 0x40;
+        work->mFlags = work->mFlags | MEASURE_RICE_CUP_HELD;
     }
-    if ((work->mFlags & 0x40) == 0) {
+    if ((work->mFlags & MEASURE_RICE_CUP_HELD) == 0) {
         return;
     }
     if (touch->mTouch == 1) {
@@ -191,9 +198,9 @@ void MeasureRicePour(void) {
 
     work = GetCurrentTask();
     sinkFrames = work->mCupLevel + 1 << 1;
-    if ((work->mFlags & 2) == 0 && (work->mStateFrames = work->mStateFrames + 1) >= 4) {
+    if ((work->mFlags & MEASURE_RICE_FALLING) == 0 && (work->mStateFrames = work->mStateFrames + 1) >= 4) {
         FreePictureAndClearPointer(&gMeasureRicePictures.mStreamPicture);
-        stream = CreatePicture(1, &gMeasureRiceSp10Files, 8, -1, 0);
+        stream = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, 8, -1, 0);
         cup = gMeasureRicePictures.mCupPicture;
         gMeasureRicePictures.mStreamPicture = stream;
         stream->mX = cup->mX - 0x1b;
@@ -207,10 +214,10 @@ void MeasureRicePour(void) {
         } else {
             portion->mPriority = (*(struct Unk0205267c_108 *) &gMeasureRicePictures).mGoalLinePicture->mPriority + 1;
         }
-        work->mFlags = work->mFlags | 2;
+        work->mFlags = work->mFlags | MEASURE_RICE_FALLING;
         work->mStateFrames = 0;
     }
-    if ((work->mFlags & 4) != 0) {
+    if ((work->mFlags & MEASURE_RICE_LANDED) != 0) {
         work->mStateFrames = work->mStateFrames + 1;
         if (work->mStateFrames <= sinkFrames) {
             contents = gMeasureRicePictures.mContentsPicture;
@@ -221,13 +228,13 @@ void MeasureRicePour(void) {
             gMeasureRicePictures.mSplashPicture->mX = -0x14;
         }
     }
-    if ((work->mFlags & 2) == 0) {
+    if ((work->mFlags & MEASURE_RICE_FALLING) == 0) {
         return;
     }
     falling = gMeasureRicePictures.mStreamPicture;
     falling->mY = falling->mY + 5;
     flags = work->mFlags;
-    if ((flags & 4) == 0) {
+    if ((flags & MEASURE_RICE_LANDED) == 0) {
         if (gMeasureRicePictures.mCupPicture->mY < gMeasureRicePictures.mContainerPicture->mY) {
             if (gMeasureRicePictures.mStreamPicture->mY > gMeasureRicePictures.mContentsPicture->mY - 0x20) {
                 mouthHalfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
@@ -235,7 +242,7 @@ void MeasureRicePour(void) {
                         gMeasureRicePictures.mStreamPicture->mX &&
                     gMeasureRicePictures.mStreamPicture->mX <
                         gMeasureRicePictures.mContainerPicture->mX + mouthHalfWidth) {
-                    work->mFlags = flags | 4;
+                    work->mFlags = flags | MEASURE_RICE_LANDED;
                     gMeasureRicePictures.mSplashPicture->mX = gMeasureRicePictures.mStreamPicture->mX;
                     gMeasureRicePictures.mSplashPicture->mY = gMeasureRicePictures.mContentsPicture->mY - 4;
                     gMeasureRicePictures.mSplashPicture->mPriority =
@@ -249,7 +256,7 @@ void MeasureRicePour(void) {
             }
         }
     }
-    landed = work->mFlags & 4;
+    landed = work->mFlags & MEASURE_RICE_LANDED;
     if (!(landed != 0 && gMeasureRicePictures.mStreamPicture->mY >= 0x9c && work->mStateFrames > sinkFrames)) {
         if (landed != 0) {
             return;
@@ -259,10 +266,10 @@ void MeasureRicePour(void) {
         }
     }
     if (landed == 0) {
-        work->mFlags = work->mFlags | 0x80;
+        work->mFlags = work->mFlags | MEASURE_RICE_MISSED;
         AddClockFrames(0x64);
     }
-    if ((work->mFlags & 4) != 0) {
+    if ((work->mFlags & MEASURE_RICE_LANDED) != 0) {
         work->mPouredAmount = work->mPouredAmount + (s16) (work->mCupLevel + 1);
         work->mFlags = work->mFlags & 0xfffb;
     }
@@ -271,9 +278,9 @@ void MeasureRicePour(void) {
     gMeasureRicePictures.mSplashPicture->mX = -0x14;
     FreePictureAndClearPointer(&gMeasureRicePictures.mStreamPicture);
     if (gMeasureRiceVariant != 0) {
-        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, 7, -1, 0);
+        gMeasureRicePictures.mStreamPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, 7, -1, 0);
     } else {
-        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, -1, 9, 0);
+        gMeasureRicePictures.mStreamPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, -1, 9, 0);
     }
     PlacePicture(gMeasureRicePictures.mStreamPicture, -0x14, 0, 0xf);
     if (work->mPouredAmount >= work->mGoalAmount) {
@@ -282,10 +289,10 @@ void MeasureRicePour(void) {
     }
     work->mCupLevel = 0;
     FreePictureAndClearPointer(&gMeasureRicePictures.mCupPicture);
-    newCup = CreatePicture(1, &gMeasureRiceSp10Files, 0, -1, 0);
+    newCup = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, 0, -1, 0);
     gMeasureRicePictures.mCupPicture = newCup;
     PlacePicture(newCup, 0xe2, 0x89, 0xb);
-    hint = CreatePicture(1, &gMeasureRiceSp00Files, -1, 0, 0);
+    hint = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, -1, 0, 0);
     gMeasureRicePictures.mHintPicture = hint;
     PlacePicture(hint, gMeasureRiceHintX, gMeasureRiceHintY, 0xc);
     work->mUpdateCallback = MeasureRicePlay;
@@ -300,9 +307,9 @@ void MeasureRiceSetResult(void) {
     work = GetCurrentTask();
     poured = work->mPouredAmount;
     goal = work->mGoalAmount;
-    result = (goal == poured && (work->mFlags & 0x80) == 0) ? 0 : (goal - 2 <= poured && poured <= goal + 5) ? 1 : 2;
+    result = (goal == poured && (work->mFlags & MEASURE_RICE_MISSED) == 0) ? 0 : (goal - 2 <= poured && poured <= goal + 5) ? 1 : 2;
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = MeasureRiceWaitEnd;
 }
 

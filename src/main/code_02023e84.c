@@ -84,7 +84,7 @@ void AdvanceRecipePrompt(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPicture = CreatePicture(4, &gRecipeBubbleFiles, 1, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeBubbleFiles, 1, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 2);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
@@ -146,7 +146,7 @@ void AdvanceRecipePrompt(void) {
                 if (work->mStateFrames != 4) {
                     return;
                 }
-                DeleteTextsOfKind(4);
+                DeleteTextsOfKind(PICTURE_KIND_SUB);
                 return;
             }
             work->mPicture->mScaleY = 0;

@@ -8,6 +8,7 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0202f8e4.h"
 #include "main/code_02053080.h"
+#include "main/code_0201a04c.h"
 
 struct PictureFiles gInfoMenuPromptFontFiles;
 
@@ -19,7 +20,7 @@ void PrintInfoMenuPrompt(void) {
     struct Unk02028818X *records = &((struct Unk02028818Y *) GetSaveData())->mUnk_ae;
     char *digits[11] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " "};
 
-    DeleteTextsOfKind(4);
+    DeleteTextsOfKind(PICTURE_KIND_SUB);
     if (gInfoMenuMode == 0) {
         if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
             SetupTextParams(0x2f);

@@ -5,6 +5,23 @@
 #include "cell_data_unpack.h"
 #include "main/code_020194b8.h"
 
+#define PICTURE_SCALED 1
+#define PICTURE_ROTATED 2
+#define PICTURE_FREE 4
+#define PICTURE_SUB_OBJ_MODE 8
+#define PICTURE_FLIP_X 0x10
+#define PICTURE_FLIP_Y 0x20
+#define PICTURE_FREE_AT_END 0x40
+#define PICTURE_CELL_BOUNDS 0x80
+#define PICTURE_ANIM_PAUSED 0x100
+#define PICTURE_HIDDEN 0x200
+#define PICTURE_KEEP_LOOK 0x800
+
+#define PICTURE_KIND_3D_CELL 1
+#define PICTURE_KIND_3D_IMAGE 2
+#define PICTURE_KIND_MAIN 3
+#define PICTURE_KIND_SUB 4
+
 struct StepPickEffectWork;
 struct CheerBubbleWork;
 struct BackButtonWork;

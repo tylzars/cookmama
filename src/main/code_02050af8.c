@@ -52,13 +52,13 @@ void BreakEggWaitNextEgg(void) {
     if (work->mWaitFrames < 0x14) {
         return;
     }
-    SetYajiState(1);
+    SetYajiState(YAJI_STATE_START_BLINK);
     FreePictureAndClearPointer(&gBreakEggPictures.mEggPicture);
-    egg = CreatePicture(1, &gBreakEggSp10Files, 1, -1, 0);
+    egg = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp10Files, 1, -1, 0);
     gBreakEggPictures.mEggPicture = egg;
     PlacePicture(egg, 0xc8, 0x3c, 3);
     FreePictureAndClearPointer(&gBreakEggPictures.mFrontPicture);
-    front = CreatePicture(1, &gBreakEggSp00Files, 4, -1, 0);
+    front = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp00Files, 4, -1, 0);
     gBreakEggPictures.mFrontPicture = front;
     eggPicture = gBreakEggPictures.mEggPicture;
     PlacePicture(front, eggPicture->mX, eggPicture->mY, (s16) (eggPicture->mPriority - 1));
@@ -84,7 +84,7 @@ void BreakEggSetResult(void) {
         gBreakEggCooking->mStage.mOutcome = 1;
     }
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = BreakEggWaitEnd;
 }
 
@@ -223,7 +223,7 @@ void RemoveTendonStart(void) {
     RemoveTendonPrintTitle();
     RemoveTendonCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     SetClockFrameCount(work->mExampleFrameCount);
     ShowBubble(texts[GetLanguage()]);
     work->mUpdateCallback = RemoveTendonWaitExample;
@@ -246,7 +246,7 @@ void RemoveTendonWaitExample(void) {
     StopSound(0xf);
     StopSound(0x10);
     work->mExampleFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrames(0);
     for (i = 0; i < work->mTendonCount; i++) {
         gRemoveTendonTendons[i].mPicture->mAlpha = 0;
@@ -268,7 +268,7 @@ void RemoveTendonWaitStart(void) {
         return;
     }
     HideBubble();
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *work = RemoveTendonPlay;
 }
 
@@ -291,9 +291,9 @@ void RemoveTendonCreatePictures(void) {
     u16 offsetIndex;
 
     work = GetCurrentTask();
-    gRemoveTendonPictures.mPictures[0] = CreatePicture(3, &gRemoveTendonSp10Files, 0, -1, 0);
+    gRemoveTendonPictures.mPictures[0] = CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonSp10Files, 0, -1, 0);
     PlacePicture(gRemoveTendonPictures.mPictures[0], 0x80, 0x60, 2);
-    gRemoveTendonPictures.mPictures[1] = CreatePicture(3, &gRemoveTendonSp10Files, 1, -1, 0);
+    gRemoveTendonPictures.mPictures[1] = CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonSp10Files, 1, -1, 0);
     PlacePicture(gRemoveTendonPictures.mPictures[1], 0x80, 0x60, 0);
     SetPictureWindowMode(gRemoveTendonPictures.mPictures[1]);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
@@ -308,7 +308,7 @@ void RemoveTendonCreatePictures(void) {
         work->mIsOffsetUsed[offsetIndex] = TRUE;
         gRemoveTendonTendons[i].mIsSideways = RemoveTendonRandom(2);
         gRemoveTendonTendons[i].mPicture =
-            CreatePicture(1, &gRemoveTendonSp00Files, 0, gRemoveTendonTendons[i].mIsSideways + 4, 8);
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveTendonSp00Files, 0, gRemoveTendonTendons[i].mIsSideways + 4, PICTURE_SUB_OBJ_MODE);
         gRemoveTendonTendons[i].mPicture->mX =
             gRemoveTendonPictures.mPictures[0]->mX + gRemoveTendonOffsets[offsetIndex].mX;
         gRemoveTendonTendons[i].mPicture->mX += (s16) RemoveTendonRandom(8);
@@ -396,7 +396,7 @@ void RemoveTendonPlay(void) {
     } else if (touch->mTouch != 1) {
         work->mFlags &= 0xfffd;
     }
-    if (work->mCutCount != work->mTendonCount && GetClockState() != 2) {
+    if (work->mCutCount != work->mTendonCount && GetClockState() != CLOCK_TIME_UP) {
         return;
     }
     RemoveTendonSetResult();

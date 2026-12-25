@@ -5,6 +5,18 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
+#define YAJI_STATE_START_BLINK 1
+#define YAJI_STATE_HIDE2 2
+#define YAJI_STATE_SHOW 3
+#define YAJI_STATE_HIDE4 4
+#define YAJI_STATE_RESTART 5
+#define YAJI_STATE_HIDE6 6
+#define YAJI_STATE_BLINKING 7
+#define YAJI_STATE_SHOWN 8
+#define YAJI_STATE_HIDDEN 9
+#define YAJI_STATE_BLINK_LATER (-1)
+#define YAJI_STATE_RESTART_LATER (-5)
+
 struct PictureSource;
 struct Unk0202e6ac;
 struct Unk0206da6cX;

@@ -47,7 +47,7 @@ void AdvanceNoSingleStepsMessage(void) {
             }
             break;
         case 0x63:
-            DeleteTextsOfKind(3);
+            DeleteTextsOfKind(PICTURE_KIND_MAIN);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
             work->mRemoveRequested = TRUE;
@@ -79,11 +79,11 @@ void AdvanceInfoMenuEntry(void) {
     switch (state) {
         case 0:
             if (gInfoMenuMode == 0) {
-                work->mPicture = CreatePicture(1, &gInfoMenuEntryFiles, 0x1e, -1, 0);
+                work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x1e, -1, 0);
                 stepIndex = GetEntrySingleStepIndex(work);
-                work->mUnk_5c = CreatePicture(1, &gInfoMenuEntryFiles, stepIndex + 2, -1, 0);
+                work->mUnk_5c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, stepIndex + 2, -1, 0);
                 if (records[stepIndex].mUnk_01 == 0) {
-                    work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, -1, 0, 0);
+                    work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, -1, 0, 0);
                     RandomizePictureAnimTime(work->mUnk_60);
                 } else {
                     singleStep = GetSingleStep(stepIndex);
@@ -91,25 +91,25 @@ void AdvanceInfoMenuEntry(void) {
                     goal = singleStep->mPointGoal;
                     if ((record >= goal && singleStep->mRecordKind == 0) ||
                         (record >= goal && singleStep->mRecordKind == 1)) {
-                        work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x22, -1, 1);
+                        work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x22, -1, PICTURE_SCALED);
                     } else if (record == 0) {
-                        work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0, -1, 1);
+                        work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0, -1, PICTURE_SCALED);
                         SetPictureAlpha(work->mUnk_60, 0);
                     } else {
                         percent = record * 0x64 / goal;
                         if (percent <= 0x21) {
-                            work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x1f, -1, 1);
+                            work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x1f, -1, PICTURE_SCALED);
                         } else if (percent <= 0x42) {
-                            work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x20, -1, 1);
+                            work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x20, -1, PICTURE_SCALED);
                         } else {
-                            work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x21, -1, 1);
+                            work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x21, -1, PICTURE_SCALED);
                         }
                     }
                 }
             } else {
-                work->mPicture = CreatePicture(1, &gInfoMenuEntryFiles, 7, -1, 0);
-                work->mUnk_5c = CreatePicture(1, &gInfoMenuEntryFiles, work->mRow + 1, -1, 0);
-                work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x1f, -1, 0);
+                work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 7, -1, 0);
+                work->mUnk_5c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, work->mRow + 1, -1, 0);
+                work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x1f, -1, 0);
                 SetPictureAlpha(work->mUnk_60, 0);
             }
             RandomizePictureAnimTime(work->mPicture);
@@ -289,7 +289,7 @@ void AdvanceInfoMenuPrompt(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(4, &gInfoMenuBubbleFiles, 1, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuBubbleFiles, 1, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 2);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
@@ -351,7 +351,7 @@ void AdvanceInfoMenuPrompt(void) {
                 if (work->mStateFrames != 4) {
                     return;
                 }
-                DeleteTextsOfKind(4);
+                DeleteTextsOfKind(PICTURE_KIND_SUB);
                 return;
             }
             work->mPicture->mScaleY = 0;

@@ -5,6 +5,9 @@
 #include "main/code_0201c690.h"
 #include "main/code_02031cc4.h"
 
+#define MELT_BUTTER_DRAGGING 1
+#define MELT_BUTTER_USED_UP 2
+
 struct PictureFileNames;
 struct MeltButterWork;
 struct MeltButterFileNumbers;

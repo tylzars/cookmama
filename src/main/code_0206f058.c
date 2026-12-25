@@ -22,6 +22,13 @@
 #include "registers.h"
 #include "main/code_0205a8b0.h"
 
+#define CUT_SOUND_DOWN 1
+#define CUT_SOUND_UP 2
+
+#define CUT_DRAG_IDLE 0
+#define CUT_DRAG_ACTIVE 1
+#define CUT_DRAG_DONE 2
+
 struct PictureFiles gCutSp10Files;
 
 u8 gCutBgPaletteName[32] = "data/com/bg/MG_bg01_b00b.NCLR";
@@ -82,7 +89,7 @@ void CutLoad(void) {
     LoadPictureFiles(&names[0], &gCutSp00Files);
     LoadPictureFiles(&names[1], &gCutSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, gCutFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gCutFontFiles);
 }
 
 void CutRelease(void) {
@@ -120,7 +127,7 @@ void CutCreatePictures(void) {
     struct CutParams *grip;
 
     work = GetCurrentTask();
-    work->mFoodPicture = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
+    work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gCutSp10Files, 0, -1, 0);
     work->mFoodPicture->mX = 0x68 - gCutParams->mWidth / 2;
     work->mFoodPicture->mY = 0x54 - gCutParams->mHeight / 2;
     work->mFoodPicture->mPriority = 0x14;
@@ -128,7 +135,7 @@ void CutCreatePictures(void) {
     SetImagePictureRect(work->mFoodPicture, first->mX, first->mY, first->mWidth, first->mHeight);
     work->mFoodPicture->mQuad->mPaletteNumber = gCutParams->mUnk_12;
     if (gCutParams->mSecondWidth != 0) {
-        work->mSecondFoodPicture = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
+        work->mSecondFoodPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gCutSp10Files, 0, -1, 0);
         work->mSecondFoodPicture->mX = work->mFoodPicture->mX;
         kind = gCutKind;
         if (kind == 1 || kind == 8) {
@@ -142,17 +149,17 @@ void CutCreatePictures(void) {
                             second->mSecondHeight);
         work->mSecondFoodPicture->mQuad->mPaletteNumber = gCutParams->mUnk_12;
     }
-    work->mCutterPicture = CreatePicture(1, &gCutSp00Files, 0, -1, 0);
+    work->mCutterPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSp00Files, 0, -1, 0);
     cutter = gCutParams;
     work->mCutterPicture->mX = cutter->mWidth / 2 + 0x4c - cutter->mSliceWidth;
     work->mCutterPicture->mY = 0x4c;
     work->mCutterPicture->mPriority = 0xb;
-    work->mCutterShadowPicture = CreatePicture(1, &gCutSp00Files, 1, -1, 0);
+    work->mCutterShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSp00Files, 1, -1, 0);
     work->mCutterShadowPicture->mX = work->mCutterPicture->mX + 4;
     work->mCutterShadowPicture->mY = work->mCutterPicture->mY + 4;
     work->mCutterShadowPicture->mPriority = 0xc;
     work->mCutterShadowPicture->mAlpha = 8;
-    work->mGripPicture = CreatePicture(1, &gCutSp00Files, 2, -1, 0);
+    work->mGripPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSp00Files, 2, -1, 0);
     grip = gCutParams;
     work->mGripPicture->mX = grip->mWidth / 2 + 0x68 - grip->mSliceWidth;
     work->mGripPicture->mY = 0x80;
@@ -194,7 +201,7 @@ void CutWaitStart(void) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     work->mDistanceLimit = gCutParams->mDistancePerCut;
     if (GetCooking()->mCookMode == 4) {
         if (gCutParams->mUseRandomDistance != 0) {
@@ -248,11 +255,11 @@ void CutPlay(void) {
     if (touch->mTouch == 1) {
         if (touch->mX >= work->mGripPicture->mX - 0x20 && touch->mX <= work->mGripPicture->mX + 0x20 &&
             (drag = work->mDragState) <= 1) {
-            if (drag == 0) {
-                SetYajiState(2);
+            if (drag == CUT_DRAG_IDLE) {
+                SetYajiState(YAJI_STATE_HIDE2);
                 work->mPrevTouchY = touch->mY;
                 work->mNudgeY = 0;
-                work->mDragState = 1;
+                work->mDragState = CUT_DRAG_ACTIVE;
                 work->mGripOffsetY = touch->mY - 0x80;
                 work->mCutSoundDirection = 0;
             } else {
@@ -269,14 +276,14 @@ void CutPlay(void) {
                     }
                     if (work->mPrevTouchY < touch->mY && work->mGripOffsetY < 0x10) {
                         moved = touch->mY - work->mPrevTouchY;
-                        if (moved >= 4 && work->mCutSoundDirection != 1) {
+                        if (moved >= 4 && work->mCutSoundDirection != CUT_SOUND_DOWN) {
                             PlaySoundEffect(0x43);
-                            work->mCutSoundDirection = 1;
+                            work->mCutSoundDirection = CUT_SOUND_DOWN;
                         }
                     } else if (work->mPrevTouchY > touch->mY && work->mGripOffsetY > -0x10 &&
-                               (moved = work->mPrevTouchY - touch->mY) >= 4 && work->mCutSoundDirection != 2) {
+                               (moved = work->mPrevTouchY - touch->mY) >= 4 && work->mCutSoundDirection != CUT_SOUND_UP) {
                         PlaySoundEffect(0x43);
-                        work->mCutSoundDirection = 2;
+                        work->mCutSoundDirection = CUT_SOUND_UP;
                     }
                     work->mDragDistance = work->mDragDistance + moved;
                     work->mPrevTouchY = touch->mY;
@@ -305,7 +312,7 @@ void CutPlay(void) {
                     if (cuts >= limit) {
                         finished = 1;
                     } else {
-                        work->mDragState = 2;
+                        work->mDragState = CUT_DRAG_DONE;
                         params = gCutParams;
                         work->mCutterPicture->mX =
                             params->mWidth / 2 + 0x4c - params->mSliceWidth * (work->mCutCount + 1);
@@ -333,12 +340,12 @@ void CutPlay(void) {
         }
     } else {
         state = work->mDragState;
-        if (state == 2) {
+        if (state == CUT_DRAG_DONE) {
             ShowYaji(work->mGripPicture->mX, 0x80, finished, finished);
-        } else if (state == 1) {
-            SetYajiState(-1);
+        } else if (state == CUT_DRAG_ACTIVE) {
+            SetYajiState(YAJI_STATE_BLINK_LATER);
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_DRAG_IDLE;
         settle = work->mNudgeY;
         if (settle < 0) {
             work->mNudgeY = settle + 1;
@@ -371,9 +378,9 @@ void CutPlay(void) {
             SetPictureColor(work->mSecondFoodPicture, shade, shade, shade);
         }
     }
-    if (finished != 1 && GetClockState() != 2) {
+    if (finished != 1 && GetClockState() != CLOCK_TIME_UP) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = CutWaitEnd;
 }

@@ -4,6 +4,10 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207aba8.h"
 
+#define SCREEN_FORMAT_TEXT 0
+#define SCREEN_FORMAT_AFFINE 1
+#define SCREEN_FORMAT_AFFINE_EXT 2
+
 const struct OamSizeRow gOamHeights[3] = {{{8, 0x10, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}, {{0x10, 0x20, 0x20, 0x40}}};
 const struct OamSizeRow gOamWidths[3] = {{{8, 0x10, 0x20, 0x40}}, {{0x10, 0x20, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}};
 
@@ -81,14 +85,14 @@ void CopyScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s3
 
     format = screen->mFormat;
     switch (format) {
-        case 0:
+        case SCREEN_FORMAT_TEXT:
             CopyTextScreenRect(dest, (struct Unk0207aba8B *) screen, srcX, srcY, destX, destY, destWidth, width,
                                height);
             break;
-        case 1:
+        case SCREEN_FORMAT_AFFINE:
             CopyScreenRect8((s32) dest, (s32) screen, srcX, srcY, destX, destY, destWidth, width, height);
             break;
-        case 2:
+        case SCREEN_FORMAT_AFFINE_EXT:
             CopyScreenRect16((s32) dest, screen, srcX, srcY, destX, destY, destWidth, width, height);
             break;
     }

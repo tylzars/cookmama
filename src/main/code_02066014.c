@@ -61,7 +61,7 @@ void SpringRollLoad(void) {
     LoadPictureFiles(&names[1], &gSpringRollKsp02Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &gSpringRollFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gSpringRollFontFiles);
 }
 
 void SpringRollRelease(void) {
@@ -99,7 +99,7 @@ void SpringRollCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    fillingSource = CreatePicture(1, &gSpringRollSp00Files, 1, -1, 0);
+    fillingSource = CreatePicture(PICTURE_KIND_3D_CELL, &gSpringRollSp00Files, 1, -1, 0);
     count = 0;
     x = 0x40;
     fillingSource->mX = x;
@@ -107,19 +107,19 @@ void SpringRollCreatePictures(void) {
     fillingSource->mPriority = 0x1e;
     anim = -1;
     do {
-        backPicture = CreatePicture(1, &gSpringRollKsp02Files, 2, anim, 0);
+        backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSpringRollKsp02Files, 2, anim, 0);
         backPicture->mX = x;
         backPicture->mY = 0x30;
         count++;
         backPicture->mPriority = 0x28;
         x += 0x80;
     } while (count < 2);
-    work->mWrapPicture = CreatePicture(1, &gSpringRollSp00Files, 0, -1, 0);
+    work->mWrapPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSpringRollSp00Files, 0, -1, 0);
     work->mWrapPicture->mX = 0x88;
     work->mWrapPicture->mY = 0x88;
     work->mWrapPicture->mPriority = 0x16;
     work->mWrapPicture->mAlpha = 0;
-    work->mFillingPicture = CreatePicture(1, &gSpringRollSp00Files, 4, -1, 0);
+    work->mFillingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSpringRollSp00Files, 4, -1, 0);
     work->mFillingPicture->mX = 0x88;
     work->mFillingPicture->mY = 0x88;
     i = 0;
@@ -139,7 +139,7 @@ void SpringRollWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = SpringRollPlay;
 }
 
@@ -154,11 +154,11 @@ void SpringRollPlay(void) {
     if (work->mStep == 2) {
         return;
     }
-    if (GetClockState() != 2 && work->mDoneCount != 5) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mDoneCount != 5) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SpringRollWaitEnd;
 }
 
@@ -188,7 +188,7 @@ void SpringRollWrapInit(void) {
     struct StuffCabbageLeafWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gSpringRollSp00Files, 0, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSpringRollSp00Files, 0, -1, 0);
     work->mPicture->mX = (work->mIndex << 1) + 0xc0;
     work->mPicture->mY = 0x30;
     work->mPicture->mPriority = work->mIndex + 0x1e;
@@ -291,7 +291,7 @@ void AdvanceSpringRollFoldRight(void) {
         if (startY > 0xa0) {
             return;
         }
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mStep = 1;
         work->mPrevTouchX = touch->mX;
         return;
@@ -299,13 +299,13 @@ void AdvanceSpringRollFoldRight(void) {
     if (step == 1) {
         if (touch->mTouch != 1) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchX = touch->mX;
         if (touchX > work->mPrevTouchX) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchY = touch->mY;
@@ -320,7 +320,7 @@ void AdvanceSpringRollFoldRight(void) {
             return;
         }
         work->mStep = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
@@ -365,7 +365,7 @@ void AdvanceSpringRollFoldTop(void) {
         if (startY < 0x50) {
             return;
         }
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mStep = 1;
         work->mPrevTouchY = touch->mY;
         return;
@@ -373,13 +373,13 @@ void AdvanceSpringRollFoldTop(void) {
     if (step == 1) {
         if (touch->mTouch != 1) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchY = touch->mY;
         if (touchY < work->mPrevTouchY) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchX = touch->mX;
@@ -393,7 +393,7 @@ void AdvanceSpringRollFoldTop(void) {
             return;
         }
         work->mStep = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
@@ -438,7 +438,7 @@ void AdvanceSpringRollFoldBottom(void) {
         if (startY > 0xc0) {
             return;
         }
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mStep = 1;
         work->mPrevTouchY = touch->mY;
         return;
@@ -446,13 +446,13 @@ void AdvanceSpringRollFoldBottom(void) {
     if (step == 1) {
         if (touch->mTouch != 1) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchY = touch->mY;
         if (touchY > work->mPrevTouchY) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchX = touch->mX;
@@ -466,7 +466,7 @@ void AdvanceSpringRollFoldBottom(void) {
             return;
         }
         work->mStep = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
@@ -518,7 +518,7 @@ void AdvanceSpringRollDrawLine(void) {
         startMark = (struct Unk02066014X *) AddTask(SpringRollTrailInit, 0x10);
         startMark->mX = 0x70;
         startMark->mY = touch->mY + 8;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mStep = 1;
         work->mPrevTouchY = touch->mY;
         return;
@@ -526,12 +526,12 @@ void AdvanceSpringRollDrawLine(void) {
     if (step == 1) {
         if (touch->mTouch != 1) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
         } else {
             touchY = touch->mY;
             if (touchY < work->mPrevTouchY) {
                 work->mStep = 0;
-                SetYajiState(1);
+                SetYajiState(YAJI_STATE_START_BLINK);
             } else {
                 touchX = touch->mX;
                 if (touchX >= 0x58 && touchX <= 0x88) {
@@ -554,7 +554,7 @@ void AdvanceSpringRollDrawLine(void) {
                     work->mPrevTouchY = touch->mY;
                 } else {
                     work->mStep = 0;
-                    SetYajiState(1);
+                    SetYajiState(YAJI_STATE_START_BLINK);
                 }
             }
         }

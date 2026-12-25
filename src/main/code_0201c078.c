@@ -149,7 +149,7 @@ void AdvanceStepSelect(void) {
             gRebuildStepCards = FALSE;
             RestartPictureAnim(3, work->mUnk_3c);
             SetPictureAnimSpeed(work->mUnk_3c, 0x4000);
-            DeleteTextsOfKind(4);
+            DeleteTextsOfKind(PICTURE_KIND_SUB);
             work->mState--;
             break;
         case 0x57:
@@ -189,7 +189,7 @@ void AdvanceStepSelect(void) {
             if (GetPictureAnimFrame(work->mUnk_2c) != 5) {
                 return;
             }
-            DeleteTextsOfKind(3);
+            DeleteTextsOfKind(PICTURE_KIND_MAIN);
             break;
     }
 }

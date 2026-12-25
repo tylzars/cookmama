@@ -18,6 +18,22 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+#define SUSHI_RICE_GUIDE_BLINK 0
+#define SUSHI_RICE_GUIDE_HIDE 1
+#define SUSHI_RICE_GUIDE_HIDDEN 2
+#define SUSHI_RICE_GUIDE_SHOW 3
+#define SUSHI_RICE_GUIDE_FIRST_COLUMN 4
+
+#define SUSHI_RICE_STATE_FAN_IN 1
+#define SUSHI_RICE_STATE_WAIT_BLOW 2
+#define SUSHI_RICE_STATE_STROKE 3
+#define SUSHI_RICE_STATE_FAN_OUT 4
+#define SUSHI_RICE_STATE_DONE 5
+
+#define SUSHI_RICE_STROKE_IDLE 0
+#define SUSHI_RICE_STROKE_DRAGGING 1
+#define SUSHI_RICE_STROKE_DONE 2
+
 void (*gSushiRiceNextScene)();
 struct PictureFiles gSushiRiceSp00Files;
 struct PictureFiles gSushiRiceSp01Files[1];
@@ -31,16 +47,16 @@ void SushiRiceCreatePictures(void) {
     struct Picture *backPicture;
 
     work = GetCurrentTask();
-    backPicture = CreatePicture(1, &gSushiRiceSp00Files, 0, -1, 0);
+    backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceSp00Files, 0, -1, 0);
     backPicture->mX = 0x80;
     backPicture->mY = 0x60;
     backPicture->mPriority = 0x3c;
-    work->mFanPicture = CreatePicture(1, gSushiRiceSp01Files, 6, -1, 0x10);
+    work->mFanPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp01Files, 6, -1, PICTURE_FLIP_X);
     work->mFanPicture->mX = -0x18;
     work->mFanPicture->mY = 0x80;
     work->mFanPicture->mPriority = 0xf;
     work->mFanPicture->mAlpha = 0;
-    work->mBlowPromptPicture = CreatePicture(1, gSushiRiceSp10Files, 0x11, -1, 0);
+    work->mBlowPromptPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp10Files, 0x11, -1, 0);
     work->mBlowPromptPicture->mX = 0x80;
     work->mBlowPromptPicture->mY = 0x60;
     work->mBlowPromptPicture->mPriority = 0xa;
@@ -54,7 +70,7 @@ void SushiRiceWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = SushiRicePlay;
 }
 
@@ -63,14 +79,14 @@ void SushiRicePlay(void) {
 
     work = GetCurrentTask();
     gSushiRicePlayFuncs[work->mState]();
-    if (work->mState == 4) {
+    if (work->mState == SUSHI_RICE_STATE_FAN_OUT) {
         return;
     }
-    if (GetClockState() != 2 && work->mState != 5) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mState != SUSHI_RICE_STATE_DONE) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SushiRiceWaitEnd;
 }
 
@@ -122,7 +138,7 @@ void AdvanceSushiRiceCircle(void) {
     if (work->mStrokeCount != 0) {
         work->mStrokeCount = 0;
         work->mStateFrames = 0;
-        work->mState = 1;
+        work->mState = SUSHI_RICE_STATE_FAN_IN;
     }
 }
 
@@ -143,7 +159,7 @@ void AdvanceSushiRiceFanIn(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mState = 2;
+    work->mState = SUSHI_RICE_STATE_WAIT_BLOW;
     work->mBlowPromptPicture->mAlpha = 0x1f;
 }
 
@@ -159,7 +175,7 @@ void AdvanceSushiRiceWaitBlow(void) {
     SetPictureAnim(work->mFanPicture, 1);
     PlaySoundEffect(0x3e);
     work->mFanPicture->mAlpha = 0x1f;
-    work->mState = 3;
+    work->mState = SUSHI_RICE_STATE_STROKE;
 }
 
 void AdvanceSushiRiceStroke(void) {
@@ -176,11 +192,11 @@ void AdvanceSushiRiceStroke(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     if (work->mStateFrames == 0) {
-        work->mGuideTask->mState = work->mStrokeCount + 4;
+        work->mGuideTask->mState = work->mStrokeCount + SUSHI_RICE_GUIDE_FIRST_COLUMN;
     }
     work->mStateFrames = work->mStateFrames + 1;
     strokeState = work->mStrokeState;
-    if (strokeState == 0) {
+    if (strokeState == SUSHI_RICE_STROKE_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -199,52 +215,52 @@ void AdvanceSushiRiceStroke(void) {
         if (startY < 0x20) {
             return;
         }
-        work->mGuideTask->mState = 1;
-        work->mStrokeState = 1;
+        work->mGuideTask->mState = SUSHI_RICE_GUIDE_HIDE;
+        work->mStrokeState = SUSHI_RICE_STROKE_DRAGGING;
         work->mLastTouchY = touch->mY;
         return;
     }
-    if (strokeState == 1) {
+    if (strokeState == SUSHI_RICE_STROKE_DRAGGING) {
         if (touch->mTouch != 1) {
-            work->mStrokeState = 0;
-            work->mGuideTask->mState = 3;
+            work->mStrokeState = SUSHI_RICE_STROKE_IDLE;
+            work->mGuideTask->mState = SUSHI_RICE_GUIDE_SHOW;
             return;
         }
         dragColumnX = (work->mStrokeCount << 4) + 0x60;
         dragY = touch->mY;
         if (dragY < work->mLastTouchY) {
-            work->mStrokeState = 0;
-            work->mGuideTask->mState = 3;
+            work->mStrokeState = SUSHI_RICE_STROKE_IDLE;
+            work->mGuideTask->mState = SUSHI_RICE_GUIDE_SHOW;
             return;
         }
         dragX = touch->mX;
         if (dragX >= dragColumnX - 0x18 && dragX <= dragColumnX + 0x18) {
             if ((u32) dragY >= 0x98) {
                 PlaySoundEffect(0x7d);
-                work->mStrokeState = 2;
+                work->mStrokeState = SUSHI_RICE_STROKE_DONE;
                 work->mCircleAngle = 1;
             }
             work->mLastTouchY = touch->mY;
             return;
         }
-        work->mStrokeState = 0;
-        work->mGuideTask->mState = 3;
+        work->mStrokeState = SUSHI_RICE_STROKE_IDLE;
+        work->mGuideTask->mState = SUSHI_RICE_GUIDE_SHOW;
         return;
     }
     work->mStateFrames = 0;
-    work->mStrokeState = 0;
+    work->mStrokeState = SUSHI_RICE_STROKE_IDLE;
     work->mCircleAngle = 0;
     FreePictureAnim(work->mFanPicture);
     StopSound(0x3e);
     SetPictureCell(work->mFanPicture, 6);
     work->mFanPicture->mAlpha = 0x10;
-    work->mState = 2;
+    work->mState = SUSHI_RICE_STATE_WAIT_BLOW;
     work->mStrokeCount = work->mStrokeCount + 1;
     if (work->mStrokeCount == 5) {
         work->mStrokeCount = 0;
         work->mRoundCount = work->mRoundCount + 1;
         if (work->mRoundCount == 4) {
-            work->mState = 4;
+            work->mState = SUSHI_RICE_STATE_FAN_OUT;
         } else {
             work->mBlowPromptPicture->mAlpha = 0x1f;
         }
@@ -268,7 +284,7 @@ void AdvanceSushiRiceFanOut(void) {
     work->mFanPicture->mX = 0x40 - offset / 0x1000;
     if (work->mStateFrames == 0x1e) {
         work->mStateFrames = 0;
-        work->mState = 5;
+        work->mState = SUSHI_RICE_STATE_DONE;
     }
 }
 
@@ -283,8 +299,8 @@ void SushiRicePieceInit(void) {
     s32 radius;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, gSushiRiceSp10Files, 0, -1, 0);
-    work->mBackPicture = CreatePicture(1, gSushiRiceSp10Files, 1, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp10Files, 0, -1, 0);
+    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp10Files, 1, -1, 0);
     index = work->mIndex;
     if (index >= 4) {
         index -= 4;
@@ -331,7 +347,7 @@ void AdvanceSushiRicePieceWaitStroke(void) {
     work = GetCurrentTask();
     riceWork = work->mRiceWork;
     reached = FALSE;
-    if (riceWork->mState < 3) {
+    if (riceWork->mState < SUSHI_RICE_STATE_STROKE) {
         return;
     }
     if (riceWork->mCircleAngle == 0) {
@@ -380,11 +396,11 @@ void SushiRiceGuideInit(void) {
     struct SushiRiceGuideWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gSushiRiceSp00Files, 7, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSushiRiceSp00Files, 7, -1, 0);
     work->mPicture->mX = 0x60;
     work->mPicture->mY = 0x60;
     work->mPicture->mAlpha = 0;
-    work->mState = 2;
+    work->mState = SUSHI_RICE_GUIDE_HIDDEN;
     work->mUpdateCallback = AdvanceSushiRiceGuide;
 }
 
@@ -396,23 +412,23 @@ void AdvanceSushiRiceGuide(void) {
 
     work = GetCurrentTask();
     state = work->mState;
-    if (state != 0) {
-        if (state == 1) {
+    if (state != SUSHI_RICE_GUIDE_BLINK) {
+        if (state == SUSHI_RICE_GUIDE_HIDE) {
             work->mPicture->mAlpha = 0;
-            work->mState = 2;
+            work->mState = SUSHI_RICE_GUIDE_HIDDEN;
             return;
         }
-        if (state == 3) {
+        if (state == SUSHI_RICE_GUIDE_SHOW) {
             work->mBlinkFrames = 0;
-            work->mState = 0;
+            work->mState = SUSHI_RICE_GUIDE_BLINK;
             return;
         }
-        if (state < 4) {
+        if (state < SUSHI_RICE_GUIDE_FIRST_COLUMN) {
             return;
         }
-        work->mPicture->mX = (state - 4 << 4) + 0x60;
+        work->mPicture->mX = (state - SUSHI_RICE_GUIDE_FIRST_COLUMN << 4) + 0x60;
         work->mBlinkFrames = 0;
-        work->mState = 0;
+        work->mState = SUSHI_RICE_GUIDE_BLINK;
         return;
     }
     work->mBlinkFrames = work->mBlinkFrames + 1;
@@ -436,7 +452,7 @@ void AdvanceSushiRiceButtonWait(void) {
     struct SushiRiceButtonWork *work;
 
     work = GetCurrentTask();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     if (GetAndClosePressedButton() != 0) {
@@ -451,7 +467,7 @@ void SushiRiceCirclerInit(void) {
     struct SushiRiceCirclerWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, gSushiRiceSp01Files, 0, 0, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSushiRiceSp01Files, 0, 0, 0);
     work->mPicture->mX = 0xd0;
     work->mPicture->mY = 0x60;
     work->mUpdateCallback = AdvanceSushiRiceCircler;

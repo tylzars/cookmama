@@ -66,8 +66,8 @@ void AdvanceIntro(void) {
     switch (work->mState) {
         case 0:
             StopMusic();
-            SetPictureAnimsPaused(4, 1);
-            SetPictureAnimsPaused(1, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 1);
             SetTasksPaused(1);
             work->mState = work->mState + 1;
             work->mImageIndex = 0;
@@ -76,7 +76,7 @@ void AdvanceIntro(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            work->mPicture = CreatePicture(1, GetMess02Files(), work->mImageIndex, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, GetMess02Files(), work->mImageIndex, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 0);
             work->mPicture->mScaleY = 0;
             flat = work->mPicture;
@@ -147,8 +147,8 @@ void AdvanceIntro(void) {
             break;
         case 5:
             FreePictureAndClearPointer((&work->mPicture));
-            SetPictureAnimsPaused(4, 0);
-            SetPictureAnimsPaused(1, 0);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 0);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 0);
             SetTasksPaused(0);
             if (cooking->mCookMode == 4) {
                 PlayMusic(2);
@@ -352,7 +352,7 @@ void AdvanceResult(void) {
             }
             work->mStateFrames = 0;
             for (pictureIndex = 0; pictureIndex < 6; pictureIndex++) {
-                work->mPictures[pictureIndex + 5] = CreatePicture(1, &gResultInfoD02Files, -1, pictureIndex, 0);
+                work->mPictures[pictureIndex + 5] = CreatePicture(PICTURE_KIND_3D_CELL, &gResultInfoD02Files, -1, pictureIndex, 0);
                 PlacePicture(work->mPictures[pictureIndex + 5], 0x80, 0x60, 0);
             }
             work->mState = work->mState - 1;
@@ -382,7 +382,7 @@ void AdvanceResult(void) {
             }
             StartResultEffects(work->mScore);
             if (work->mScore > 0x63) {
-                work->mUnk_54 = CreatePicture(4, &gResultInfoU02Files, -1, 1, 0);
+                work->mUnk_54 = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU02Files, -1, 1, 0);
                 PlacePicture(work->mUnk_54, 0x80, 0x78, 0x1e);
             }
             work->mStateFrames = 0;
@@ -398,7 +398,7 @@ void AdvanceResult(void) {
                 if (score < 0x64) {
                     tens = score / 0xa;
                 }
-                work->mUnk_58 = CreatePicture(4, &gResultInfoU02Files, -1, tens, 0);
+                work->mUnk_58 = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU02Files, -1, tens, 0);
                 PlacePicture(work->mUnk_58, 0x9c, 0x78, 0x1e);
             }
             work->mState = work->mState + 1;
@@ -407,7 +407,7 @@ void AdvanceResult(void) {
             if (IsPictureAnimFinished(work->mUnk_58) != 1) {
                 return;
             }
-            work->mOnesDigitPicture = CreatePicture(4, &gResultInfoU02Files, -1, work->mScore % 0xa, 0);
+            work->mOnesDigitPicture = CreatePicture(PICTURE_KIND_SUB, &gResultInfoU02Files, -1, work->mScore % 0xa, 0);
             PlacePicture(work->mOnesDigitPicture, 0xb8, 0x78, 0x1e);
             work->mState = work->mState + 1;
             break;

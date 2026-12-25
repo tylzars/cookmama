@@ -43,15 +43,15 @@ void PoundRiceCreateImpact(BOOL handHit) {
 
     GetCurrentTask();
     if (handHit == FALSE) {
-        riceImpact = CreatePicture(1, &gPoundRiceSp00Files, 0, 2, 0x40);
+        riceImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceSp00Files, 0, 2, PICTURE_FREE_AT_END);
         riceImpact->mX = 0x80;
         riceImpact->mY = 0x60;
-        mirroredRiceImpact = CreatePicture(1, &gPoundRiceSp00Files, 0, 2, 0x50);
+        mirroredRiceImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceSp00Files, 0, 2, 0x50);
         mirroredRiceImpact->mX = 0x80;
         mirroredRiceImpact->mY = 0x60;
         return;
     }
-    handImpact = CreatePicture(1, &gPoundRiceSp00Files, 0, 3, 0x40);
+    handImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceSp00Files, 0, 3, PICTURE_FREE_AT_END);
     handImpact->mX = 0x80;
     handImpact->mY = 0x60;
     handImpact->mPriority = 0x21;
@@ -66,7 +66,7 @@ void StuffInit(void) {
     variant = GetCooking()->mUnk_14;
     gStuffVariant = variant;
     if (variant >= 3) {
-        gStuffVariant = 0;
+        gStuffVariant = STUFF_VARIANT_PLAIN;
     }
     StuffLoadScreen();
     StuffLoad();
@@ -131,21 +131,21 @@ void StuffLoad(void) {
     names[1].mSource.mNcbrName[0x16] = gStuffVariant + 0x30;
     names[1].mSource.mCellsName[0x16] = gStuffVariant + 0x30;
     names[1].mSource.mPaletteName[0x16] = gStuffVariant + 0x30;
-    if (gStuffVariant == 2) {
+    if (gStuffVariant == STUFF_VARIANT_GARNISH) {
         names[1].mSource.mCellAnimsName = (char *) cellAnimsName;
     } else {
         names[1].mSource.mCellAnimsName = NULL;
     }
     LoadPictureFiles(&names[0], &gStuffSp00Files);
     LoadPictureFiles(&names[1], &gStuffSp10Files);
-    if (gStuffVariant != 1) {
+    if (gStuffVariant != STUFF_VARIANT_PUSH_DOWN) {
         LoadPictureFiles(&names[2], &gStuffPieceBackFiles);
     } else {
         LoadPictureFiles(&names[3], &gStuffPieceBackFiles);
     }
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, gStuffFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gStuffFontFiles);
 }
 
 void StuffRelease(void) {
@@ -186,40 +186,40 @@ void StuffCreatePictures(void) {
     struct Picture *pieceBackPicture;
 
     work = GetCurrentTask();
-    work->mBasePicture = CreatePicture(1, &gStuffSp00Files, gStuffVariant == 2, -1, 0);
+    work->mBasePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp00Files, gStuffVariant == STUFF_VARIANT_GARNISH, -1, 0);
     work->mBasePicture->mX = 0x40;
     work->mBasePicture->mY = 0x68;
     work->mBasePicture->mPriority = 0x32;
-    work->mWrapPicture = CreatePicture(1, &gStuffSp10Files, 1, -1, 0);
+    work->mWrapPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 1, -1, 0);
     work->mWrapPicture->mX = 0x40;
     work->mWrapPicture->mY = 0x68;
     work->mWrapPicture->mPriority = 0x28;
-    work->mFillingPicture = CreatePicture(1, &gStuffSp10Files, 0xf, -1, 0);
+    work->mFillingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 0xf, -1, 0);
     work->mFillingPicture->mX = 0x40;
     work->mFillingPicture->mY = 0x68;
     work->mFillingPicture->mPriority = 0x1e;
     work->mFillingPicture->mAlpha = 0;
-    if (gStuffVariant == 2) {
-        work->mGarnishSourcePicture = CreatePicture(1, &gStuffSp10Files, 0x15, -1, 0);
+    if (gStuffVariant == STUFF_VARIANT_GARNISH) {
+        work->mGarnishSourcePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 0x15, -1, 0);
         work->mGarnishSourcePicture->mX = 0x40;
         work->mGarnishSourcePicture->mY = 0x40;
         work->mGarnishSourcePicture->mPriority = 0x3c;
-        sourceFrontPicture = CreatePicture(1, &gStuffSp10Files, 0x14, -1, 0);
+        sourceFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 0x14, -1, 0);
         sourceFrontPicture->mX = 0x40;
         sourceFrontPicture->mY = 0x40;
         sourceFrontPicture->mPriority = 0x37;
-        work->mTapGuidePicture = CreatePicture(1, &gStuffSp10Files, 0, 0, 0);
+        work->mTapGuidePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 0, 0, 0);
         work->mTapGuidePicture->mX = 0x40;
         work->mTapGuidePicture->mY = 0x68;
         work->mTapGuidePicture->mPriority = 0x14;
         work->mTapGuidePicture->mAlpha = 0;
-        work->mGarnishPicture = CreatePicture(1, &gStuffSp10Files, 0x13, -1, 0);
+        work->mGarnishPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 0x13, -1, 0);
         work->mGarnishPicture->mX = 0x40;
         work->mGarnishPicture->mY = 0x70;
         work->mGarnishPicture->mPriority = 0x14;
         work->mGarnishPicture->mAlpha = 0;
     }
-    pieceBackPicture = CreatePicture(1, &gStuffPieceBackFiles, 0, -1, 0);
+    pieceBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffPieceBackFiles, 0, -1, 0);
     pieceBackPicture->mX = 0xb8;
     pieceBackPicture->mY = 0x60;
     pieceBackPicture->mPriority = 0x3c;
@@ -232,7 +232,7 @@ void StuffWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = StuffPlay;
 }
 
@@ -243,10 +243,10 @@ void StuffPlay(void) {
     work = GetCurrentTask();
     ended = FALSE;
     gStuffPlayFuncs[work->mState]();
-    if (work->mState == 0 && (GetClockState() == 2 || work->mStuffedCount == 5 || work->mTakenCount == 0x3c)) {
+    if (work->mState == STUFF_STATE_CIRCLE && (GetClockState() == CLOCK_TIME_UP || work->mStuffedCount == 5 || work->mTakenCount == 0x3c)) {
         ended = TRUE;
     }
-    if ((u32) (work->mState - 3) <= 2 && GetClockState() == 2 && work->mStep != 2) {
+    if ((u32) (work->mState - STUFF_STATE_PUSH_DOWN) <= 2 && GetClockState() == CLOCK_TIME_UP && work->mStep != 2) {
         ended = TRUE;
     }
     if (ended != TRUE) {
@@ -254,7 +254,7 @@ void StuffPlay(void) {
     }
     work->mStateFrames = 0;
     FreePicturesWithFlags(0x1000);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = StuffWaitEnd;
 }
 
@@ -312,7 +312,7 @@ void AdvanceStuffCircle(void) {
         if (work->mPortionCount != 0) {
             FreePicturesWithFlags(0x1000);
             work->mYajiShown = FALSE;
-            work->mState = 1;
+            work->mState = STUFF_STATE_SHOW_FILLING;
             return;
         }
         pressed = GetPressedTouch();
@@ -326,7 +326,7 @@ void AdvanceStuffCircle(void) {
             work->mLastTouchY = pressed->mY;
             StuffCreateTrailPicture();
             PlaySoundEffect(0x1c);
-            SetYajiState(6);
+            SetYajiState(YAJI_STATE_HIDE6);
             work->mStep = 1;
             return;
         }
@@ -338,7 +338,7 @@ void AdvanceStuffCircle(void) {
             return;
         }
         FreePicturesWithFlags(0x1000);
-        SetYajiState(-5);
+        SetYajiState(YAJI_STATE_RESTART_LATER);
         work->mTrailCount = 0;
         work->mStateFrames = 0;
         return;
@@ -410,13 +410,13 @@ void AdvanceStuffShowFilling(void) {
         return;
     }
     work->mStateFrames = 0;
-    if (gStuffVariant == 2) {
+    if (gStuffVariant == STUFF_VARIANT_GARNISH) {
         SetPictureCell(work->mWrapPicture, 2);
     }
     count = work->mPortionCount;
     if (count >= 0xf) {
         SetPictureCell(work->mFillingPicture, 0x12);
-        if (gStuffVariant == 1) {
+        if (gStuffVariant == STUFF_VARIANT_PUSH_DOWN) {
             SetPictureCell(work->mWrapPicture, 0x15);
         }
     } else if (count >= 0xa) {
@@ -428,15 +428,15 @@ void AdvanceStuffShowFilling(void) {
     }
     work->mFillingPicture->mAlpha = 0x1f;
     variant = gStuffVariant;
-    if (variant == 1) {
-        work->mState = 3;
+    if (variant == STUFF_VARIANT_PUSH_DOWN) {
+        work->mState = STUFF_STATE_PUSH_DOWN;
         return;
     }
-    if (variant != 2) {
-        work->mState = 2;
+    if (variant != STUFF_VARIANT_GARNISH) {
+        work->mState = STUFF_STATE_SLIDE_OUT;
         return;
     }
-    work->mState = 4;
+    work->mState = STUFF_STATE_SHAPE_WRAP;
     work->mTapGuidePicture->mX = 0x40;
     work->mTapGuidePicture->mY = 0x68;
     work->mTapGuidePicture->mAlpha = 0x1f;

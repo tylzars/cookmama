@@ -39,7 +39,7 @@ void RemoveFoamPieceInit(void) {
     s32 scaledY;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gRemoveFoamSp00Files, 0, 0, 2);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveFoamSp00Files, 0, 0, PICTURE_ROTATED);
     state = GetRandomState();
     state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
     work->mAngle = (u16) ((u32) ((state->mValue >> 0x10) * 0x8000) >> 0x10) * 2;
@@ -158,7 +158,7 @@ void RemoveFoamWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     PlaySoundEffect(0x2d);
     ShowYajiAnim8(0x80, 0x60);
     *updateCallback = RemoveFoamPlay;
@@ -193,7 +193,7 @@ void RemoveFoamPlay(void) {
     if (work->mStroking == 0) {
         pressed = GetPressedTouch();
         if (GetPressedTouch()->mPressed == 1) {
-            SetYajiState(6);
+            SetYajiState(YAJI_STATE_HIDE6);
             FreePicturesWithFlags(0x1000);
             work->mTrailX = pressed->mX;
             work->mTrailY = pressed->mY;
@@ -273,7 +273,7 @@ void RemoveFoamPlay(void) {
             ((struct RemoveFoamPieceWork *) AddTask(RemoveFoamPieceInit, 0x11))->mWork = work;
         }
     }
-    if (GetClockState() != 2 && work->mFoamCount < 0xa) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mFoamCount < 0xa) {
         return;
     }
     FreePicturesWithFlags(0x1000);
@@ -283,7 +283,7 @@ void RemoveFoamPlay(void) {
         SetPictureAnim(work->mFrontPicture, 2);
         work->mFrontPicture->mPriority = 2;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     StopSound(0x1c);
     work->mUpdateCallback = RemoveFoamWaitEnd;
 }
@@ -331,7 +331,7 @@ void RemoveFoamAddTrailPicture(void) {
     struct Picture *picture;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gRemoveFoamSp00Files, 0, -1, 0x1000);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveFoamSp00Files, 0, -1, 0x1000);
     picture->mX = work->mTrailX;
     picture->mY = work->mTrailY;
 }
@@ -421,7 +421,7 @@ void CharcoalGrillLoad(void) {
     LoadPictureFiles(&names[1], &gCharcoalGrillSp01Files);
     LoadPictureFiles(&names[2], &gCharcoalGrillSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gCharcoalGrillFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gCharcoalGrillFontFiles);
 }
 
 void CharcoalGrillRelease(void) {

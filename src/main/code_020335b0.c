@@ -153,16 +153,16 @@ void StewCreateNotePictures(void) {
 
     files = GetCookUFiles();
     PrintStepTitle(&gStewFontFiles);
-    back = CreatePicture(4, &gStewUp00Files, 0, -1, 0);
+    back = CreatePicture(PICTURE_KIND_SUB, &gStewUp00Files, 0, -1, 0);
     (*(struct Unk02033b1cZ *) gStewPictures).mUnk_a8 = back;
     PlacePicture(back, 0x80, 0x60, 2);
-    front = CreatePicture(4, &gStewUp00Files, 1, -1, 0);
+    front = CreatePicture(PICTURE_KIND_SUB, &gStewUp00Files, 1, -1, 0);
     (*(struct Unk02033b1cZ *) gStewPictures).mUnk_ac = front;
     PlacePicture(front, 0x80, 0x60, 0);
-    target = CreatePicture(4, &gStewUp00Files, -1, 0, 0);
+    target = CreatePicture(PICTURE_KIND_SUB, &gStewUp00Files, -1, 0, 0);
     (*(struct Unk02033b1cZ *) gStewPictures).mTargetPicture = target;
     PlacePicture(target, 0x28, 0x91, 0);
-    judge = CreatePicture(4, files, 0x11, -1, 0);
+    judge = CreatePicture(PICTURE_KIND_SUB, files, 0x11, -1, 0);
     (*(struct Unk02033b1cZ *) gStewPictures).mJudgePicture = judge;
     PlacePicture(judge, 0x14, 0xa8, 0);
 }
@@ -202,58 +202,58 @@ void StewCreatePictures(void) {
     potKind = gStewRecipe->mKind;
     offsetY = potKind != 2 ? 0 : 0x10;
     if (potKind == 0) {
-        zeroFront = CreatePicture(1, &gStewKsp00Files, 4, -1, 0);
+        zeroFront = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, 4, -1, 0);
         (*(struct Unk020335b0W *) gStewPictures).mUnk_b0 = zeroFront;
         PlacePicture(zeroFront, 0x81, 0x3f, 3);
-        zeroBack = CreatePicture(1, &gStewKsp00Files, 3, -1, 0);
+        zeroBack = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, 3, -1, 0);
         (*(struct Unk020335b0W *) gStewPictures).mUnk_b4 = zeroBack;
         PlacePicture(zeroBack, 0x81, 0x3f, 0x28);
     } else if (potKind == 1) {
-        oneBack = CreatePicture(1, &gStewKsp00Files, 2, -1, 0);
+        oneBack = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, 2, -1, 0);
         (*(struct Unk020335b0W *) gStewPictures).mUnk_b0 = oneBack;
         PlacePicture(oneBack, 0x81, 0x47, 0x28);
     } else {
-        twoFront = CreatePicture(1, &gStewKsp02Files, 2, -1, 0);
+        twoFront = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp02Files, 2, -1, 0);
         (*(struct Unk020335b0W *) gStewPictures).mUnk_b0 = twoFront;
         PlacePicture(twoFront, 0x81, 0x3f, 3);
-        twoBack = CreatePicture(1, &gStewKsp02Files, 1, -1, 0);
+        twoBack = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp02Files, 1, -1, 0);
         (*(struct Unk020335b0W *) gStewPictures).mUnk_b4 = twoBack;
         PlacePicture(twoBack, 0x81, 0x3f, 0x28);
     }
-    track = CreatePicture(1, &gStewKsp00Files, 1, -1, 0);
+    track = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, 1, -1, 0);
     (*(struct Unk020335b0W *) gStewPictures).mHeatTrackPicture = track;
     PlacePicture(track, 0xb4, 0xb3, 3);
-    knob = CreatePicture(1, &gStewKsp00Files, 0, -1, 0);
+    knob = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, 0, -1, 0);
     (*(struct Unk020335b0W *) gStewPictures).mHeatKnobPicture = knob;
     PlacePicture(knob, 0x98, 0xb4, 2);
-    wrongHeat = CreatePicture(1, &gStewKsp00Files, 9, -1, 0);
+    wrongHeat = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, 9, -1, 0);
     (*(struct Unk020335b0W *) gStewPictures).mWrongHeatPicture = wrongHeat;
     PlacePicture(wrongHeat, -0x32, 0x9f, 1);
-    lowerLeft = CreatePicture(1, &gStewKsp00Files, -1, 8, 0x10);
+    lowerLeft = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, -1, 8, PICTURE_FLIP_X);
     (*(struct Unk020335b0W *) gStewPictures).mHeatLowerLeft = lowerLeft;
     PlacePicture(lowerLeft, 0x74, 0x77, 2);
-    lowerRight = CreatePicture(1, &gStewKsp00Files, -1, 8, 0);
+    lowerRight = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, -1, 8, 0);
     (*(struct Unk020335b0W *) gStewPictures).mHeatLowerRight = lowerRight;
     PlacePicture(lowerRight, 0x8e, 0x77, 2);
-    outerLeft = CreatePicture(1, &gStewKsp00Files, -1, 0xb, 0x10);
+    outerLeft = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, -1, 0xb, PICTURE_FLIP_X);
     (*(struct Unk020335b0W *) gStewPictures).mHeatOuterLeft = outerLeft;
     PlacePicture(outerLeft, 0x60, 0x63, 0x29);
-    outerRight = CreatePicture(1, &gStewKsp00Files, -1, 0xb, 0);
+    outerRight = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, -1, 0xb, 0);
     (*(struct Unk020335b0W *) gStewPictures).mHeatOuterRight = outerRight;
     PlacePicture(outerRight, 0xa2, 0x63, 0x29);
-    upperLeft = CreatePicture(1, &gStewKsp00Files, -1, 8, 0x10);
+    upperLeft = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, -1, 8, PICTURE_FLIP_X);
     (*(struct Unk020335b0W *) gStewPictures).mHeatUpperLeft = upperLeft;
     PlacePicture(upperLeft, 0x74, 0x54, 0x29);
-    upperRight = CreatePicture(1, &gStewKsp00Files, -1, 0xb, 0);
+    upperRight = CreatePicture(PICTURE_KIND_3D_CELL, &gStewKsp00Files, -1, 0xb, 0);
     (*(struct Unk020335b0W *) gStewPictures).mHeatUpperRight = upperRight;
     PlacePicture(upperRight, 0x8e, 0x54, 0x29);
-    (*(struct Unk020335b0W *) gStewPictures).mSurfacePicture = CreatePicture(1, &gStewSp10Files, 3, -1, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mSurfacePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, 3, -1, 0);
     if (gStewRecipe->mKind == 1) {
         PlacePicture((*(struct Unk020335b0W *) gStewPictures).mSurfacePicture, 0x81, 0x5b, 0x27);
     } else {
         PlacePicture((*(struct Unk020335b0W *) gStewPictures).mSurfacePicture, 0x81, (s16) (offsetY + 0x3f), 0x27);
     }
-    (*(struct Unk020335b0W *) gStewPictures).mStirPicture = CreatePicture(1, &gStewSp10Files, 0x10, -1, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mStirPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, 0x10, -1, 0);
     PlacePicture((*(struct Unk020335b0W *) gStewPictures).mStirPicture, 0x81,
                  (s16) (gStewRecipe->mSurfaceOffsetY + 0x2b + offsetY), 0x22);
     recipeIndex = gStewRecipeIndex;
@@ -262,7 +262,7 @@ void StewCreatePictures(void) {
             u16 random = StewRandomBelow(GetRandomState(), 3);
             baseSlot = i + 0x39;
             (*(struct Unk020335b0W *) gStewPictures).mPictures[baseSlot] =
-                CreatePicture(1, &gStewSp10Files, -1, random + 4, 0);
+                CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, random + 4, 0);
             (*(struct Unk020335b0W *) gStewPictures).mPictures[baseSlot]->mPriority = 0x24;
             StewScatterPiece(baseSlot);
         }
@@ -272,7 +272,7 @@ void StewCreatePictures(void) {
         slot = piece + 0x3f;
         set = piece / 3;
         (*(struct Unk020335b0W *) gStewPictures).mPictures[slot] =
-            CreatePicture(1, &gStewSp10Files, -1, (set + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
+            CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, (set + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
         (*(struct Unk020335b0W *) gStewPictures).mPictures[slot]->mPriority = 5;
         if (set >= gStewRecipe->mStartSetCount) {
             (*(struct Unk020335b0W *) gStewPictures).mPictures[slot]->mX = -0x64;

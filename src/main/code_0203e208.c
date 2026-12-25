@@ -175,7 +175,7 @@ void CoatStart(void) {
     CoatPrintTitleAndPictures();
     CoatCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     if (gCoatVariants[gCoatVariant].mIngredientCount == 1) {
         SetClockFrameCount(0x384);
     } else {
@@ -192,7 +192,7 @@ void CoatWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = CoatPlay;
 }
 
@@ -201,7 +201,7 @@ void CoatPrintTitleAndPictures(void) {
 
     PrintStepTitle(&gCoatFiles[4]);
     for (i = 0; i < 8; i++) {
-        ((s32 *) &gCoatPictures)[i] = (s32) CreatePicture(4, &gCoatFiles[2], 4, -1, 0);
+        ((s32 *) &gCoatPictures)[i] = (s32) CreatePicture(PICTURE_KIND_SUB, &gCoatFiles[2], 4, -1, 0);
         PlacePicture((struct Picture *) ((s32 *) &gCoatPictures)[i], -0x32, -0x50, 0);
     }
 }
@@ -217,20 +217,20 @@ void CoatCreatePictures(void) {
     s32 k;
     s32 i;
 
-    back = CreatePicture(1, &gCoatFiles[0], 0, -1, 0);
+    back = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[0], 0, -1, 0);
     gCoatPictures.mUnk_38 = back;
     PlacePicture(back, 0x80, 0x60, 0xa);
     for (i = 0; i < 6; i++) {
         slot = i + 8;
-        gCoatPictures.mPictures[slot] = CreatePicture(1, &gCoatFiles[0], -1, 0, 0);
+        gCoatPictures.mPictures[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[0], -1, 0, 0);
         PlacePicture(gCoatPictures.mPictures[slot], -0x32, 0x60, 4);
     }
-    first = CreatePicture(1, &gCoatFiles[1], 4, -1, 0);
+    first = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[1], 4, -1, 0);
     count = gCoatVariants[gCoatVariant].mIngredientCount;
     gCoatIngredients[0].mPicture = first;
     if (count == 2) {
         PlacePicture(first, 0x80, 0x42, 5);
-        second = CreatePicture(1, &gCoatFiles[1], 0x24, -1, 0);
+        second = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[1], 0x24, -1, 0);
         gCoatIngredients[1].mPicture = second;
         PlacePicture(second, 0x80, 0x7e, 5);
     } else {
@@ -263,7 +263,7 @@ void CoatPlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (work->mDoneCount == work->mDoneLimit || GetClockState() == 2) {
+    if (work->mDoneCount == work->mDoneLimit || GetClockState() == CLOCK_TIME_UP) {
         if (work->mTurningCount != 0) {
             return;
         }
@@ -275,7 +275,7 @@ void CoatPlay(void) {
             result = 2;
         }
         RecordStepResultWrapper(result);
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = CoatWaitEnd;
         return;
     }
@@ -371,7 +371,7 @@ void CoatTurnIngredient(void) {
         return;
     }
     if (*work->mDoneCountPtr < work->mDoneLimit) {
-        if (GetClockState() != 2) {
+        if (GetClockState() != CLOCK_TIME_UP) {
             IncrementPieceCounter();
         }
         doneCount = work->mDoneCountPtr;

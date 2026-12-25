@@ -6,6 +6,11 @@
 
 // The second filling group of the items.
 #define ROLL_SUSHI_KIND_SECOND_FILLING 3
+
+#define ROLL_SUSHI_KIND_NONE 0
+#define ROLL_SUSHI_KIND_SEAWEED 1
+#define ROLL_SUSHI_KIND_FIRST_FILLING 2
+
 struct GuideWork;
 struct RollSushiWork;
 struct PictureFiles;

@@ -24,7 +24,7 @@ void FryDumplingPlayStartPour(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if ((work->mFlags & 1) == 0 && GetClockState() == 2) {
+    if ((work->mFlags & 1) == 0 && GetClockState() == CLOCK_TIME_UP) {
         work->mUpdateCallback = FryDumplingSetResult;
         return;
     }
@@ -59,7 +59,7 @@ void FryDumplingPlayPour(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     pressed = GetPressedTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         work->mUpdateCallback = FryDumplingSetResult;
         return;
     }
@@ -188,7 +188,7 @@ void FryDumplingPlayCook(void) {
 
     work = GetCurrentTask();
     doneCount = 0;
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         work->mUpdateCallback = FryDumplingSetResult;
         return;
     }
@@ -206,7 +206,7 @@ void FryDumplingPlayCook(void) {
                 random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
                 j = (u16) (((random->mValue >> 0x10) * 0xe) >> 0x10);
             } while (work->mDumplingStates[j] != FRY_DUMPLING_POURED);
-            gFryDumplingPictures[j + 1] = CreatePicture(1, &gFryDumplingSp00Files, -1, 0, 0);
+            gFryDumplingPictures[j + 1] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp00Files, -1, 0, 0);
             PlacePicture(gFryDumplingPictures[j + 1], gFryDumplingPictures[j + 0x2b]->mX,
                          gFryDumplingPictures[j + 0x2b]->mY - 0x14, gFryDumplingPictures[j + 0xf]->mPriority - 1);
             work->mDumplingStates[j] = FRY_DUMPLING_READY;
@@ -223,7 +223,7 @@ void FryDumplingPlayCook(void) {
             }
             if (work->mReadyFrames[i] >= 0x190) {
                 FreePictureAndClearPointer((&gFryDumplingPictures[i + 1]));
-                gFryDumplingPictures[i + 1] = CreatePicture(1, &gFryDumplingSp10Files, 0x15, -1, 0);
+                gFryDumplingPictures[i + 1] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 0x15, -1, 0);
                 PlacePicture(gFryDumplingPictures[i + 1], gFryDumplingPictures[i + 0x1d]->mX,
                              gFryDumplingPictures[i + 0x1d]->mY, gFryDumplingPictures[0x1d]->mPriority - 2);
                 work->mDumplingStates[i] = FRY_DUMPLING_SPOILED;

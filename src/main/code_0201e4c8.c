@@ -77,12 +77,12 @@ void AdvanceTitleTopPictures(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mTopD00Picture = CreatePicture(1, gTitleFiles, -1, 0, 1);
+            work->mTopD00Picture = CreatePicture(PICTURE_KIND_3D_CELL, gTitleFiles, -1, 0, PICTURE_SCALED);
             PlacePicture(work->mTopD00Picture, 0x80, 0x14, 0x3c);
             work->mTopD00Picture->mScaleY = 0;
             flat = work->mTopD00Picture;
             flat->mScaleX = flat->mScaleY;
-            work->mTopU01Picture = CreatePicture(4, gTitleTopU01Files, -1, 0, 8);
+            work->mTopU01Picture = CreatePicture(PICTURE_KIND_SUB, gTitleTopU01Files, -1, 0, PICTURE_SUB_OBJ_MODE);
             PlacePicture(work->mTopU01Picture, 0x80, 0x6c, 3);
             RandomizePictureAnimTime(work->mTopU01Picture);
             work->mState = work->mState + 1;
@@ -165,7 +165,7 @@ void AdvanceTitleButton(void) {
             if (work->mStateFrames < 0xa) {
                 return;
             }
-            work->mPicture = CreatePicture(1, gTitleFiles, work->mRow + 4, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gTitleFiles, work->mRow + 4, -1, PICTURE_SCALED);
             PlaceTitlePicture(work, TITLE_SIDE_BUTTON);
             work->mPicture->mScaleX = 0;
             work->mPicture->mScaleY = 0;
@@ -251,8 +251,8 @@ void AdvanceTitleSidePicture(void) {
             fileIndex = (u32) ((fileRandom->mValue >> 0x10) * 5) >> 0x10;
             imageRandom = GetRandomState();
             imageRandom->mValue = imageRandom->mMultiplier * imageRandom->mValue + imageRandom->mIncrement;
-            work->mPicture = CreatePicture(1, &gTitleFiles[fileIndex + 2],
-                                           (u16) ((u32) ((imageRandom->mValue >> 0x10) * 0xf) >> 0x10), -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTitleFiles[fileIndex + 2],
+                                           (u16) ((u32) ((imageRandom->mValue >> 0x10) * 0xf) >> 0x10), -1, PICTURE_SCALED);
             PlaceTitlePicture(work, work->mSide);
             work->mPicture->mScaleY = 0;
             flat = work->mPicture;

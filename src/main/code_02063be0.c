@@ -36,25 +36,25 @@ void FoldDumplingCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    work->mWrapPicture = CreatePicture(1, &gFoldDumplingSp01Files, 0, -1, 0);
+    work->mWrapPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 0, -1, 0);
     work->mWrapPicture->mX = 0x80;
     work->mWrapPicture->mY = 0x80;
     work->mWrapPicture->mPriority = 0x16;
     work->mWrapPicture->mAlpha = 0;
-    work->mFillingPicture = CreatePicture(1, &gFoldDumplingSp01Files, 1, -1, 0);
+    work->mFillingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 1, -1, 0);
     work->mFillingPicture->mX = 0x80;
     work->mFillingPicture->mY = 0x80;
     work->mFillingPicture->mPriority = 0x14;
     work->mFillingPicture->mAlpha = 0;
-    work->mMeatPicture = CreatePicture(1, &gFoldDumplingSp01Files, 9, -1, 0);
+    work->mMeatPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 9, -1, 0);
     work->mMeatPicture->mX = 0x40;
     work->mMeatPicture->mY = 0x30;
     work->mMeatPicture->mPriority = 0x1e;
-    leftPicture = CreatePicture(1, &gFoldDumplingKsp01Files, 0, -1, 0);
+    leftPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingKsp01Files, 0, -1, 0);
     leftPicture->mX = 0x40;
     leftPicture->mY = 0x30;
     leftPicture->mPriority = 0x28;
-    rightPicture = CreatePicture(1, &gFoldDumplingKsp01Files, 4, -1, 0);
+    rightPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingKsp01Files, 4, -1, 0);
     rightPicture->mX = 0xc0;
     rightPicture->mY = 0x30;
     rightPicture->mPriority = 0x28;
@@ -68,7 +68,7 @@ void FoldDumplingWrapInit(void) {
     struct FoldDumplingWrapWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gFoldDumplingSp01Files, 4, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 4, -1, 0);
     work->mPicture->mX = (work->mIndex << 2) + 0xb8;
     work->mPicture->mY = 0x30;
     work->mPicture->mPriority = work->mIndex + 0x1e;
@@ -97,7 +97,7 @@ void FoldDumplingWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = FoldDumplingPlay;
 }
 
@@ -106,7 +106,7 @@ void FoldDumplingPlay(void) {
 
     work = GetCurrentTask();
     gFoldDumplingStateFuncs[work->mState]();
-    if (work->mState == 6 || GetClockState() != 2) {
+    if (work->mState == 6 || GetClockState() != CLOCK_TIME_UP) {
         if (GetCooking()->mCookMode == 4) {
             return;
         }
@@ -115,7 +115,7 @@ void FoldDumplingPlay(void) {
         }
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = FoldDumplingWaitEnd;
 }
 
@@ -182,7 +182,7 @@ void AdvanceFoldDumplingAddFilling(void) {
     }
     PlaySoundEffect(0xb);
     work->mStateFrames = 0;
-    SetYajiState(4);
+    SetYajiState(YAJI_STATE_HIDE4);
     work->mFillingPicture->mAlpha = 0x1f;
     work->mGuideTask = (struct GuideWork *) AddTask(FoldDumplingGuideInit, 0x10);
     if (gFoldDumplingVariant != 2) {
@@ -196,7 +196,7 @@ void FoldDumplingGuideInit(void) {
     struct GuideWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gFoldDumplingSp01Files, 8, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 8, -1, 0);
     work->mPicture->mX = 0x80;
     work->mPicture->mY = 0x80;
     work->mPicture->mAlpha = 0;
@@ -517,7 +517,7 @@ void FoldDumplingTrailInit(void) {
     struct FoldDumplingTrailWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gFoldDumplingSp01Files, 7, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 7, -1, 0);
     work->mPicture->mX = work->mX;
     work->mPicture->mY = work->mY;
     work->mPicture->mPriority = 0xb;

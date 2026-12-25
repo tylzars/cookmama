@@ -3,6 +3,11 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
+#define CUT_SQUID_DRAG_IDLE 0
+#define CUT_SQUID_DRAG_ACTIVE 1
+#define CUT_SQUID_DRAG_DONE 2
+#define CUT_SQUID_DRAG_REVERSE 3
+
 struct GuideWork;
 struct CutSquidWork;
 struct PictureFiles;

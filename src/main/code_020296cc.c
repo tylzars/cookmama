@@ -57,7 +57,7 @@ void AdvanceInfoMenuPageArrow(void) {
     switch (state) {
         case 0:
             gSingleStepPageTurning = FALSE;
-            work->mPicture = CreatePicture(1, &gInfoMenuFiles, -1, work->mImageIndex + 0xa, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles, -1, work->mImageIndex + 0xa, PICTURE_SCALED);
             if (work->mImageIndex == 0) {
                 PlacePicture(work->mPicture, 0xe, 0x7e, 9);
             } else {
@@ -161,12 +161,12 @@ void AdvanceSingleStepDetail(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mFramePicture = CreatePicture(1, &gInfoMenuFiles, 0x11, -1, 0);
+            work->mFramePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles, 0x11, -1, 0);
             PlacePicture(work->mFramePicture, 0x80, 0x6c, 0x28);
-            work->mRowPicture = CreatePicture(1, &gInfoMenuEntryFiles, 0x1e, -1, 1);
+            work->mRowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, 0x1e, -1, PICTURE_SCALED);
             PlacePicture(work->mRowPicture, 0x80, 0x26, 0x28);
             work->mSingleStepPicture =
-                CreatePicture(1, &gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mStepId) + 2, -1, 1);
+                CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mStepId) + 2, -1, PICTURE_SCALED);
             PlacePicture(work->mSingleStepPicture, 0x80, 0x26, 0x26);
             work->mState = -1;
             break;
@@ -185,7 +185,7 @@ void AdvanceSingleStepDetail(void) {
         case 1:
             if (gInfoMenuState == 3 && gInfoMenuPick == INFO_MENU_PICK_NONE &&
                 (work->mStateFrames = work->mStateFrames + 1) > 0x11) {
-                DeleteTextsOfKind(3);
+                DeleteTextsOfKind(PICTURE_KIND_MAIN);
             }
             if (gInfoMenuState != 5) {
                 return;
@@ -232,7 +232,7 @@ void AdvanceInitializeConfirm(void) {
                 priority = 0x28;
                 do {
                     pictureIndex = i + 1;
-                    work->mPictures[pictureIndex] = CreatePicture(1, &gInfoMenuEntryFiles, -1, pictureIndex, 0);
+                    work->mPictures[pictureIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, -1, pictureIndex, 0);
                     PlacePicture(work->mPictures[pictureIndex], 0x80, 0x58, priority);
                     i++;
                 } while (i < 5);
@@ -248,7 +248,7 @@ void AdvanceInitializeConfirm(void) {
             }
             break;
         case 0x63:
-            DeleteTextsOfKind(3);
+            DeleteTextsOfKind(PICTURE_KIND_MAIN);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             freeIndex = 0;
             *(volatile s32 *) 0x4000018 = freeIndex;
@@ -288,12 +288,12 @@ void AdvanceSendDemo(void) {
             CreateTextFromTable(0x25, &gInfoMenuFontFiles);
             i = 0;
             firstFlags = 0;
-            secondFlags = 0x10;
+            secondFlags = PICTURE_FLIP_X;
             do {
                 pictureIndex = i + 1;
-                work->mPictures[pictureIndex] = CreatePicture(1, &gInfoMenuEntryFiles, -1, pictureIndex, firstFlags);
+                work->mPictures[pictureIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, -1, pictureIndex, firstFlags);
                 PlacePicture(work->mPictures[pictureIndex], 0x80, 0x58, 0x28);
-                work->mPictures[i + 4] = CreatePicture(1, &gInfoMenuEntryFiles, -1, i + 1, secondFlags);
+                work->mPictures[i + 4] = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuEntryFiles, -1, i + 1, secondFlags);
                 PlacePicture(work->mPictures[i + 4], 0x80, 0x58, 0x28);
                 i++;
             } while (i < 3);
@@ -323,7 +323,7 @@ void AdvanceSendDemo(void) {
             work->mStateFrames = work->mStateFrames + 1;
             break;
         case 0x63:
-            DeleteTextsOfKind(3);
+            DeleteTextsOfKind(PICTURE_KIND_MAIN);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
             for (i = 0; i < 0x10; i++) {

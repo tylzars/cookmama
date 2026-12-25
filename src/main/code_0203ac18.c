@@ -94,7 +94,7 @@ void PeelEggInit(void) {
     work->mDoneCount = 0;
     work->mRoundCount = 3;
     AddTask(InitClock, 0x15);
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     SetClockFrameCount(0x7d0);
     ShowPieceCounter(0x21, work->mRoundCount);
     i = 0;
@@ -104,7 +104,7 @@ void PeelEggInit(void) {
         slot = i + 0x11;
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         ((s32 *) &gPeelEggSprites)[slot] =
-            (s32) CreatePicture(1, &gPeelEggSp00Files, -1, (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10), 0);
+            (s32) CreatePicture(PICTURE_KIND_3D_CELL, &gPeelEggSp00Files, -1, (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10), 0);
         PlacePicture((struct Picture *) ((s32 *) &gPeelEggSprites)[slot], -0x32, 0, 7);
         gPeelEggCrumbs[i].mFalling = FALSE;
         i++;

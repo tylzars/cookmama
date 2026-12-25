@@ -76,18 +76,18 @@ struct Picture *CreateMeterPictures(void) {
     s32 noAnim;
     struct Picture *barPicture;
 
-    backPicture = CreatePicture(4, &gMeterFiles, 0, -1, 0);
+    backPicture = CreatePicture(PICTURE_KIND_SUB, &gMeterFiles, 0, -1, 0);
     backPicture->mX = 0x80;
     backPicture->mY = 0x60;
     backPicture->mPriority = 2;
-    frontPicture = CreatePicture(4, &gMeterFiles, 1, -1, 0);
+    frontPicture = CreatePicture(PICTURE_KIND_SUB, &gMeterFiles, 1, -1, 0);
     i = 0;
     frontPicture->mX = 0x80;
     frontPicture->mY = 0x60;
     frontPicture->mPriority = i;
     noAnim = -1;
     do {
-        gMeterWork->mBarPictures[i] = CreatePicture(4, &gMeterFiles, 7, noAnim, 0);
+        gMeterWork->mBarPictures[i] = CreatePicture(PICTURE_KIND_SUB, &gMeterFiles, 7, noAnim, 0);
         gMeterWork->mBarPictures[i]->mX = 8;
         gMeterWork->mBarPictures[i]->mY = 0x60;
         barPicture = gMeterWork->mBarPictures[i];
@@ -212,7 +212,7 @@ void RollSushiLoad(void) {
     LoadPictureFiles(&names[2], &gRollSushiSp00Files);
     LoadPictureFiles(&names[3], &gRollSushiKspFiles);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gRollSushiFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gRollSushiFontFiles);
 }
 
 void RollSushiRelease(void) {
@@ -248,43 +248,43 @@ void RollSushiCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gRollSushiSp00Files, 0, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp00Files, 0, -1, 0);
     picture->mX = 0x30;
     picture->mY = 0x60;
     picture->mPriority = 0x32;
-    picture = CreatePicture(1, &gRollSushiSp10Files, 6, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp10Files, 6, -1, 0);
     picture->mX = 0x38;
     picture->mY = 0x68;
     picture->mPriority = 0x28;
-    picture = CreatePicture(1, &gRollSushiKspFiles, 0, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiKspFiles, 0, -1, 0);
     picture->mX = 0xc0;
     picture->mY = 0x30;
     picture->mPriority = 0x32;
     for (i = 0; i < 2; i++) {
-        picture = CreatePicture(1, &gRollSushiKspFiles, 3, -1, 0);
+        picture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiKspFiles, 3, -1, 0);
         picture->mX = 0xe0 - i * 0x40;
         picture->mY = 0x90;
         picture->mPriority = 0x32;
     }
     for (i = 0; i < 4; i++) {
-        work->mUnk_20[i] = CreatePicture(1, &gRollSushiSp11Files, 0, -1, 0);
+        work->mUnk_20[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp11Files, 0, -1, 0);
         work->mUnk_20[i]->mX = 0x80;
         work->mUnk_20[i]->mY = 0x48;
         work->mUnk_20[i]->mPriority = i < 2 ? 0xb - i : 0x1e;
         work->mUnk_20[i]->mAlpha = 0;
     }
-    work->mUnk_20[4] = CreatePicture(1, &gRollSushiSp11Files, 0x20, -1, 0);
+    work->mUnk_20[4] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp11Files, 0x20, -1, 0);
     work->mUnk_20[4]->mX = 0x80;
     work->mUnk_20[4]->mY = 0x48;
     work->mUnk_20[4]->mPriority = 0x15;
     work->mUnk_20[4]->mAlpha = 0;
-    work->mUnk_20[5] = CreatePicture(1, &gRollSushiSp10Files, 1, -1, 0);
+    work->mUnk_20[5] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp10Files, 1, -1, 0);
     work->mUnk_20[5]->mX = 0x80;
     work->mUnk_20[5]->mY = 0x38;
     work->mUnk_20[5]->mPriority = 0x14;
     work->mUnk_20[5]->mAlpha = 0;
     for (i = 0; i < 2; i++) {
-        work->mUnk_20[i + 6] = CreatePicture(1, &gRollSushiSp00Files, 0, 2, 0);
+        work->mUnk_20[i + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp00Files, 0, 2, 0);
         work->mUnk_20[i + 6]->mPriority = 0xa;
         work->mUnk_20[i + 6]->mAlpha = 0;
     }
@@ -292,11 +292,11 @@ void RollSushiCreatePictures(void) {
         item = AddTask(RollSushiItemInit, 0x11);
         item->mUnk_20 = work;
         item->mUnk_24 = i;
-        item->mUnk_28 = 1;
+        item->mUnk_28 = ROLL_SUSHI_KIND_SEAWEED;
         item = AddTask(RollSushiItemInit, 0x11);
         item->mUnk_20 = work;
         item->mUnk_24 = i;
-        item->mUnk_28 = 2;
+        item->mUnk_28 = ROLL_SUSHI_KIND_FIRST_FILLING;
         item = AddTask(RollSushiItemInit, 0x11);
         item->mUnk_20 = work;
         item->mUnk_24 = i;
@@ -318,15 +318,15 @@ void RollSushiItemInit(void) {
 
     cells = (s32) itemCells;
     *(s32 *) ((u8 *) item + 0x1c) =
-        (s32) CreatePicture(1, (void *) ((s32) &gRollSushiSp10Files),
+        (s32) CreatePicture(PICTURE_KIND_3D_CELL, (void *) ((s32) &gRollSushiSp10Files),
                             *(s32 *) ((u8 *) cells + (*(s32 *) ((u8 *) item + 0x28) - 1 << 2)), -1, 0);
     kind = *(s32 *) ((u8 *) item + 0x28);
     switch (kind) {
-        case 1:
+        case ROLL_SUSHI_KIND_SEAWEED:
             *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = (*(s32 *) ((u8 *) item + 0x24) << 1) + 0xc0;
             *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = 0x30;
             break;
-        case 2:
+        case ROLL_SUSHI_KIND_FIRST_FILLING:
             ringAngleX = *(s32 *) ((u8 *) item + 0x24) << 0x10;
             ringX = *(s16 *) ((u8 *) data_0207c53c + (ringAngleX / 6 >> 4 << 2)) << 3;
             *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = ringX / 0x1000 + 0xa0;
@@ -352,10 +352,10 @@ void AdvanceRollSushiItem(void) {
 
     work = GetCurrentTask();
     kind = work->mKind;
-    if ((u32) (kind - 2) <= 1) {
+    if ((u32) (kind - ROLL_SUSHI_KIND_FIRST_FILLING) <= 1) {
         rollWork = work->mRollWork;
 // Either filling kind may be pressed while the first one is due.
-        if (rollWork->mWantedKind != 2) {
+        if (rollWork->mWantedKind != ROLL_SUSHI_KIND_FIRST_FILLING) {
             return;
         }
     } else {

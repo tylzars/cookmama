@@ -117,9 +117,9 @@ void AddIngredientsItemAnimate(void) {
     if (frames == 0) {
         picture = work->mPicture;
         if (picture->mX < 0x80) {
-            picture->mFlags = picture->mFlags | 0x10;
+            picture->mFlags = picture->mFlags | PICTURE_FLIP_X;
         }
-        if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind == 2) {
+        if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind == INGREDIENT_KIND_SALT) {
             SetPictureAnim(work->mPicture, 0);
         } else {
             SetPictureAnim(work->mPicture, 1);
@@ -135,7 +135,7 @@ void AddIngredientsItemAnimate(void) {
     }
     FreePictureAnim(work->mPicture);
     done = work->mPicture;
-    done->mFlags = done->mFlags & ~0x10;
+    done->mFlags = done->mFlags & ~PICTURE_FLIP_X;
     SetPictureCell(work->mPicture, gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex);
     sinTable = data_0207c53c;
     sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
@@ -168,7 +168,7 @@ void AddIngredientsItemRefuse(void) {
     frames = work->mStateFrames;
     if (frames < 0x20) {
         work->mStateFrames = frames + 1;
-        drop = CreatePicture(1, gAddIngredientsSp10Files, 1, -1, 4);
+        drop = CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files, 1, -1, PICTURE_FREE);
         drop->mX = work->mPicture->mX;
         drop->mY = work->mPicture->mY;
         return;
@@ -219,7 +219,7 @@ void AddIngredientsPromptInit(void) {
     work = GetCurrentTask();
     parent = work->mAddIngredientsWork;
     work->mPicture = CreatePicture(
-        4, gAddIngredientsUp10Files,
+        PICTURE_KIND_SUB, gAddIngredientsUp10Files,
         gAddIngredientsTable[gAddIngredientsRecipe->mOrder[parent->mOrder[parent->mAddedCount]]].mCellIndex, -1, 0);
     work->mPicture->mX = 0x48;
     work->mPicture->mY = 0x88;
@@ -244,7 +244,7 @@ void AddIngredientsPromptUpdate(void) {
         if (frames < 0x3c) {
             work->mChangeFrames = frames + 1;
             if (work->mChangeFrames > 0x14) {
-                mark = CreatePicture(4, gAddIngredientsUp10Files, 0, -1, 4);
+                mark = CreatePicture(PICTURE_KIND_SUB, gAddIngredientsUp10Files, 0, -1, PICTURE_FREE);
                 mark->mX = work->mPicture->mX;
                 mark->mY = work->mPicture->mY;
             }
@@ -266,7 +266,7 @@ void AddIngredientsPromptUpdate(void) {
     if (work->mRevealFrames >= 0xb4) {
         return;
     }
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     work->mRevealFrames = work->mRevealFrames + 1;
@@ -278,9 +278,9 @@ void AddIngredientsPromptUpdate(void) {
 void *AddIngredientsShowBowlName(void) {
     struct Picture *label;
 
-    CreateText(3, 0x80, 0xb0, 0, gAddIngredientsMainFontFiles,
+    CreateText(PICTURE_KIND_MAIN, 0x80, 0xb0, 0, gAddIngredientsMainFontFiles,
                (u8 *) gAddIngredientsBowlNames[gAddIngredientsRecipe->mFileNumber - 0xa][GetLanguage()], -1, 0x10, 1);
-    label = CreatePicture(1, gAddIngredientsBKsp00Files, 8, -1, 0);
+    label = CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsBKsp00Files, 8, -1, 0);
     label->mX = 0x80;
     label->mY = 0xb0;
     return label;

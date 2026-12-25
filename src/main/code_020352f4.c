@@ -219,10 +219,10 @@ void PanFryPlay(void) {
     next = work->mSpawnedCount;
     if (next < work->mNoteCount && work->mNoteFrames >= gPanFryNoteDelays[gPanFryStage->mStageIndex]) {
         ((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 6] =
-            CreatePicture(4, &gPanFryUp00Files, gPanFryNoteCells[gPanFryNoteList->mNotes[(s16) next].mKind], -1, 0);
+            CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, gPanFryNoteCells[gPanFryNoteList->mNotes[(s16) next].mKind], -1, 0);
         PlacePicture(((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 6], 0xfa, 0xb4, 1);
         ((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 0x1a] =
-            CreatePicture(4, &gPanFryUp00Files, 9, -1, 1);
+            CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, 9, -1, PICTURE_SCALED);
         PlacePicture(((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 0x1a], 0xfa, 0xb4, 1);
         index = work->mSpawnedCount;
         ((struct Picture **) &gPanFryPictures)[index + 0x1a]->mScaleX = gPanFryNoteList->mNotes[(s16) index].mLength;
@@ -270,7 +270,7 @@ void PanFryPlay(void) {
                     switch (gPanFryNoteList->mNotes[note].mKind) {
                         case 3:
                             if ((work->mFlags & PANFRY_FLAG_PRESSED) != 0) {
-                                SetYajiState(2);
+                                SetYajiState(YAJI_STATE_HIDE2);
                                 isHit = 1;
                             }
                             break;
@@ -288,7 +288,7 @@ void PanFryPlay(void) {
                             break;
                         case 5:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                gPanFryPictures.mFoodDropPicture = CreatePicture(1, &gPanFryIc01Files, 4, -1, 0);
+                                gPanFryPictures.mFoodDropPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, 4, -1, 0);
                                 PlacePicture(gPanFryPictures.mFoodDropPicture, 0x81, 0,
                                              (s16) (gPanFryPictures.mFoodPicture->mPriority - 1));
                                 work->mFlags |= PANFRY_FLAG_HAS_FOOD_DROP;
@@ -301,7 +301,7 @@ void PanFryPlay(void) {
                             break;
                         case 7:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                panDropPicture = CreatePicture(1, &gPanFryIc01Files, 3, -1, 0);
+                                panDropPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, 3, -1, 0);
                                 gPanFryPictures.mPanDropPicture = panDropPicture;
                                 PlacePicture(panDropPicture, 0x81, 0, 0xb);
                                 ((struct Unk02035084W *) AddTask(AdvancePanFryDropOnPan, 0x15))->mFlags = &work->mFlags;
@@ -314,7 +314,7 @@ void PanFryPlay(void) {
                         case 0xa:
                         case 0xb:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                addedPicture = CreatePicture(1, &gPanFryIc01Files, 4, -1, 9);
+                                addedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, 4, -1, 9);
                                 gPanFryPictures.mAddedPicture = addedPicture;
                                 PlacePicture(addedPicture, 0x81, 0, 0xb);
                                 kind = gPanFryNoteList->mNotes[note].mKind;
@@ -332,7 +332,7 @@ void PanFryPlay(void) {
                             break;
                         case 8:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                gPanFryPictures.mAddedPicture = CreatePicture(1, &gPanFryIc01Files, -1, 0, 0);
+                                gPanFryPictures.mAddedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, -1, 0, 0);
                                 PlacePicture(gPanFryPictures.mAddedPicture, 0x81, 0x3d,
                                              (s16) (gPanFryPictures.mFoodPicture->mPriority - 1));
                                 ShowCaption(
@@ -375,7 +375,7 @@ void PanFryPlay(void) {
             if (halfLength + ((struct Picture **) &gPanFryPictures)[barSlot]->mX == 0x28) {
                 SetPictureCell(((struct Picture **) &gPanFryPictures)[barSlot], 9);
                 if (gPanFryNoteList->mNotes[note].mKind == 3) {
-                    SetYajiState(2);
+                    SetYajiState(YAJI_STATE_HIDE2);
                 }
             }
             if (gPanFryNoteStates[note] == 0 &&

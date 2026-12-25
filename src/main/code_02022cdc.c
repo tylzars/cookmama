@@ -72,14 +72,14 @@ void AdvanceNewRecipePopup(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mFramePicture = CreatePicture(1, gRecipeSelectFiles, 0, -1, 1);
+            work->mFramePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0, -1, PICTURE_SCALED);
             PlacePicture(work->mFramePicture, 0x80, 0x6e, 9);
             work->mFramePicture->mScaleX = 0x340;
             work->mFramePicture->mScaleY = 0x100;
             recipeIndex = GetNewRecipeId();
             recipeIndex--;
             work->mRecipePicture =
-                CreatePicture(1, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, 1);
+                CreatePicture(PICTURE_KIND_3D_CELL, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, PICTURE_SCALED);
             PlacePicture(work->mRecipePicture, 0x80, 0x5c, 8);
             work->mRecipePicture->mScaleX = work->mFramePicture->mScaleY = 0;
             work->mState = work->mState + 1;
@@ -114,7 +114,7 @@ void AdvanceNewRecipePopup(void) {
                 work->mFramePicture->mScaleX -= 0x200;
                 work->mFramePicture->mScaleY = work->mFramePicture->mScaleX;
                 if (work->mStateFrames == 4) {
-                    DeleteTextsOfKind(3);
+                    DeleteTextsOfKind(PICTURE_KIND_MAIN);
                     PlaySoundEffect(0x16);
                 }
             } else {

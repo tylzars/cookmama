@@ -71,7 +71,7 @@ void BreakEggStart(void) {
     BreakEggCreateUpperPictures();
     BreakEggCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x320);
     ShowPieceCounter(0x10, 3);
     work->mUpdateCallback = BreakEggWaitStart;
@@ -84,7 +84,7 @@ void BreakEggWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *work = BreakEggPlay;
 }
 
@@ -93,7 +93,7 @@ void BreakEggCreateUpperPictures(void) {
 
     PrintStepTitle(&gBreakEggFontFiles);
     for (i = 0; i < 3; i++) {
-        gBreakEggPictures.mPictures[i + 1] = CreatePicture(4, &gBreakEggUpperSp10Files, 1, -1, 8);
+        gBreakEggPictures.mPictures[i + 1] = CreatePicture(PICTURE_KIND_SUB, &gBreakEggUpperSp10Files, 1, -1, PICTURE_SUB_OBJ_MODE);
         gBreakEggPictures.mPictures[i + 1]->mX = i * 0x14 + 0x14;
         gBreakEggPictures.mPictures[i + 1]->mY = 0xa0;
         gBreakEggPictures.mPictures[i + 1]->mAlpha = 0;
@@ -101,15 +101,15 @@ void BreakEggCreateUpperPictures(void) {
 }
 
 void BreakEggCreatePictures(void) {
-    gBreakEggPictures.mPictures[0] = CreatePicture(1, &gBreakEggSp00Files, 0, -1, 0);
+    gBreakEggPictures.mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp00Files, 0, -1, 0);
     PlacePicture(gBreakEggPictures.mPictures[0], 0x32, 0x8b, 0xa);
-    gBreakEggPictures.mEggPicture = CreatePicture(1, &gBreakEggSp10Files, 1, -1, 0);
+    gBreakEggPictures.mEggPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp10Files, 1, -1, 0);
     PlacePicture(gBreakEggPictures.mEggPicture, 0xc8, 0x3c, 3);
-    gBreakEggPictures.mFrontPicture = CreatePicture(1, &gBreakEggSp00Files, 4, -1, 0);
+    gBreakEggPictures.mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp00Files, 4, -1, 0);
     PlacePicture(gBreakEggPictures.mFrontPicture, 0xc8, 0x3c, (s16) (gBreakEggPictures.mEggPicture->mPriority - 1));
-    gBreakEggPictures.mOffsetPicture = CreatePicture(1, &gBreakEggSp00Files, 2, -1, 0);
+    gBreakEggPictures.mOffsetPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp00Files, 2, -1, 0);
     PlacePicture(gBreakEggPictures.mOffsetPicture, 0x120, 0x9c, (s16) (gBreakEggPictures.mPictures[0]->mPriority - 1));
-    gBreakEggPictures.mContentsPicture = CreatePicture(1, &gBreakEggSp10Files, 0, -1, 8);
+    gBreakEggPictures.mContentsPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp10Files, 0, -1, PICTURE_SUB_OBJ_MODE);
     PlacePicture(gBreakEggPictures.mContentsPicture, 0xc8, 0x3c, 0xb);
     gBreakEggPictures.mContentsPicture->mAlpha = 0;
     gBreakEggBowlBounds[2] = gBreakEggPictures.mPictures[0]->mX - 0x28;
@@ -137,7 +137,7 @@ void BreakEggPlay(void) {
     touch = GetTouch();
     press = GetPressedTouch();
     isOnEgg = FALSE;
-    if (GetClockState() == 2 && (work->mFlags & BREAK_EGG_CRACKED) == 0) {
+    if (GetClockState() == CLOCK_TIME_UP && (work->mFlags & BREAK_EGG_CRACKED) == 0) {
         BreakEggSetResult();
         return;
     }
@@ -155,7 +155,7 @@ void BreakEggPlay(void) {
     }
     if (isOnEgg == TRUE) {
         work->mFlags = work->mFlags | BREAK_EGG_HELD;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         if (press->mPressed == 1) {
             gBreakEggPictures.mEggPicture->mX = touch->mX - 0x10;
             gBreakEggPictures.mEggPicture->mY = touch->mY;
@@ -355,13 +355,13 @@ void BreakEggDropContents(void) {
     if (work->mWaitFrames == 0x14) {
         PlaySoundEffect(0x25);
         gBreakEggPictures.mContentsPicture->mAlpha = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         work->mFlags |= BREAK_EGG_WASTED;
         FreePictureAndClearPointer(&gBreakEggPictures.mEggPicture);
-        gBreakEggPictures.mEggPicture = CreatePicture(1, &gBreakEggSp10Files, 1, -1, 0);
+        gBreakEggPictures.mEggPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp10Files, 1, -1, 0);
         PlacePicture(gBreakEggPictures.mEggPicture, 0xc8, 0x3c, 3);
         FreePictureAndClearPointer(&gBreakEggPictures.mFrontPicture);
-        gBreakEggPictures.mFrontPicture = CreatePicture(1, &gBreakEggSp00Files, 4, -1, 0);
+        gBreakEggPictures.mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gBreakEggSp00Files, 4, -1, 0);
         PlacePicture(gBreakEggPictures.mFrontPicture, gBreakEggPictures.mEggPicture->mX,
                      gBreakEggPictures.mEggPicture->mY, (s16) (gBreakEggPictures.mEggPicture->mPriority - 1));
         PlacePicture(gBreakEggPictures.mOffsetPicture, (s16) (gBreakEggPictures.mEggPicture->mX + 0x58),

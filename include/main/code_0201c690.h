@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define PICTURE_TARGET_3D 0
+#define PICTURE_TARGET_MAIN 1
+#define PICTURE_TARGET_SUB 2
+
 struct StepSelectScrollWork;
 struct SteamArea;
 struct PictureFiles;

@@ -8,6 +8,13 @@
 #include "main/code_0201c690.h"
 #include "main/code_02020c84.h"
 
+#define NUMBER_PAD_NONE 0
+#define NUMBER_PAD_ZERO 1
+#define NUMBER_PAD_SPACE 2
+
+#define FONT_SCREEN_MAIN 1
+#define FONT_SCREEN_SUB 2
+
 struct PictureSource;
 struct NumberChars;
 struct VramBlock;

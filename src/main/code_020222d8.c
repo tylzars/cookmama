@@ -32,14 +32,14 @@ void AdvanceRecipeMarker(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 0xc, 2);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 0xc, PICTURE_ROTATED);
             PlacePicture(work->mPicture, work->mX, work->mY, 0x29);
             SetPictureAlpha(work->mPicture, 0x19);
-            work->mTrailPicture = CreatePicture(1, gRecipeSelectFiles, 0x4a, -1, 2);
+            work->mTrailPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0x4a, -1, PICTURE_ROTATED);
             PlacePicture(work->mTrailPicture, work->mX, work->mY, 0x2a);
             work->mTrailPicture->mAngle = work->mPicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mTrailPicture, 0);
-            work->mTailPicture = CreatePicture(1, gRecipeSelectFiles, 0x49, -1, 2);
+            work->mTailPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0x49, -1, PICTURE_ROTATED);
             PlacePicture(work->mTailPicture, work->mX, work->mY, 0x2b);
             work->mTailPicture->mAngle = work->mTrailPicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mTailPicture, 0);
@@ -236,7 +236,7 @@ void AdvancePauseWait(void) {
         return;
     }
     work->mSavedClockState = GetClockState();
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetTasksPaused(1);
     work->mState = 0;
     work->mUpdateCallback = AdvancePause;
@@ -256,8 +256,8 @@ void AdvancePause(void) {
             }
             work->mStateFrames = 0;
             work->mState = -1;
-            SetPictureAnimsPaused(4, 1);
-            SetPictureAnimsPaused(1, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 1);
             SetPicturesHiddenByFlags(0x8000, 1);
             break;
         case -1:
@@ -277,7 +277,7 @@ void AdvancePause(void) {
             work->mStateFrames = 0;
             work->mState = 1;
             ShowPauseTexts();
-            work->mPausePicture = CreatePicture(4, GetCookUFiles(), 4, -1, 0x800);
+            work->mPausePicture = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 4, -1, PICTURE_KEEP_LOOK);
             PlacePicture(work->mPausePicture, 0x80, 0x60, 1);
             SetMasterVolume(0);
             break;
@@ -312,10 +312,10 @@ void AdvancePause(void) {
             break;
         case 4:
             if (work->mSavedClockState != 0) {
-                SetClockState(1);
+                SetClockState(CLOCK_RUNNING);
             }
-            SetPictureAnimsPaused(4, 0);
-            SetPictureAnimsPaused(1, 0);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 0);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 0);
             SetPicturesHiddenByFlags(0x8000, 0);
             SetMasterVolume(0x7f);
             work->mUpdateCallback = AdvancePauseWait;

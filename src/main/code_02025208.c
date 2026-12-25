@@ -147,27 +147,27 @@ void AdvanceRecipeSelect(void) {
 }
 
 void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
-    work->mUnk_24 = CreatePicture(1, gRecipeSelectFiles, 4, -1, 0);
+    work->mUnk_24 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 4, -1, 0);
     PlacePicture(work->mUnk_24, 0x80, 0x60, 0x1d);
-    work->mUnk_28 = CreatePicture(1, gRecipeSelectFiles, -1, 0, 0);
+    work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 0, 0);
     PlacePicture(work->mUnk_28, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mUnk_28, 0);
-    work->mUnk_2c = CreatePicture(1, gRecipeSelectFiles, -1, 1, 0);
+    work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 1, 0);
     PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mUnk_2c, 0);
-    work->mUnk_30 = CreatePicture(1, gRecipeSelectFiles, 0xd, -1, 0);
+    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xd, -1, 0);
     PlacePicture(work->mUnk_30, 0x80, 0x60, 0x28);
-    work->mUnk_34 = CreatePicture(1, gRecipeSelectFiles, 0xe, -1, 0);
+    work->mUnk_34 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xe, -1, 0);
     PlacePicture(work->mUnk_34, 0x80, 0x60, 0x3c);
     if (GetCooking()->mCookMode == 3) {
-        work->mUnk_44 = CreatePicture(4, &gRecipeBubbleFiles, -1, 2, 0);
+        work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gRecipeBubbleFiles, -1, 2, 0);
     } else {
-        work->mUnk_44 = CreatePicture(4, &gRecipeBubbleFiles, -1, 1, 0);
+        work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gRecipeBubbleFiles, -1, 1, 0);
     }
     PlacePicture(work->mUnk_44, 0x80, 0x60, 2);
-    work->mUnk_48 = CreatePicture(4, &gRecipeSelectCookObjFiles, -1, 3, 0x800);
+    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectCookObjFiles, -1, 3, PICTURE_KEEP_LOOK);
     PlacePicture(work->mUnk_48, 0x80, 0x60, 0);
-    work->mUnk_4c = CreatePicture(4, &gRecipeBubbleFiles, -1, 0, 0);
+    work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gRecipeBubbleFiles, -1, 0, 0);
     PlacePicture(work->mUnk_4c, 0x80, 0x60, 3);
     SetPictureAnimSpeed(work->mUnk_44, 0);
     SetPictureAnimSpeed(work->mUnk_4c, 0);
@@ -224,7 +224,7 @@ void AdvanceRecipePageArrow(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, work->mImageIndex + 0xa, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, work->mImageIndex + 0xa, PICTURE_SCALED);
             if (work->mImageIndex == 0) {
                 PlacePicture(work->mPicture, 0xe, 0x7e, 9);
             } else {
@@ -338,7 +338,7 @@ void AdvanceMixBanner(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, gRecipeSelectFiles, 0x10, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0x10, -1, PICTURE_SCALED);
             SetPictureAlpha(work->mPicture, 0x1a);
             PlacePicture(work->mPicture, 0x80, 0x28, 0xa);
             work->mPicture->mScaleY = 0;
@@ -391,7 +391,7 @@ void AdvanceMixBanner(void) {
                 if (work->mStateFrames != 4) {
                     return;
                 }
-                DeleteTextsOfKind(3);
+                DeleteTextsOfKind(PICTURE_KIND_MAIN);
                 return;
             }
             work->mPicture->mScaleY = 0;

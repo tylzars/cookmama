@@ -52,7 +52,7 @@ void ChopWaitStart(void) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     work->mUpdateCallback = ChopPlay;
 }
 
@@ -113,10 +113,10 @@ void ChopPlay(void) {
     if (work->mStateFrames != 0) {
         return;
     }
-    if (finished != 1 && GetClockState() != 2) {
+    if (finished != 1 && GetClockState() != CLOCK_TIME_UP) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = ChopWaitEnd;
 }
 
@@ -247,8 +247,8 @@ void ChopScrapsInit(void) {
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         anim = (u16) ((u32) ((random->mValue >> 0x10) * 4) >> 0x10);
-        piece->mPicture = CreatePicture(1, &gChopSp10Files, 0, anim, 1);
-        piece->mSecondPicture = CreatePicture(1, &gChopSp10Files, 0, anim + 4, 1);
+        piece->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp10Files, 0, anim, PICTURE_SCALED);
+        piece->mSecondPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp10Files, 0, anim + 4, PICTURE_SCALED);
         piece->mPicture->mX = piece->mX - 4;
         piece->mSecondPicture->mX = piece->mX - 4;
         piece->mPicture->mPriority = 0x3b - piece->mCutNumber;

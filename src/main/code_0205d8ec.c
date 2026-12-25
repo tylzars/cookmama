@@ -180,7 +180,7 @@ void StuffCabbageLoad(void) {
     LoadPictureFiles(&names[1], &gStuffCabbageSp00Files);
     LoadPictureFiles(&names[2], &gStuffCabbageKsp02Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gStuffCabbageFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gStuffCabbageFontFiles);
 }
 
 void StuffCabbageRelease(void) {
@@ -222,7 +222,7 @@ void StuffCabbageCreatePictures(void) {
     s32 leafIndex;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gStuffCabbageSp10Files, 1, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageSp10Files, 1, -1, 0);
     i = 0;
     pictureX = 0x40;
     picture->mX = pictureX;
@@ -230,24 +230,24 @@ void StuffCabbageCreatePictures(void) {
     picture->mPriority = 0x14;
     noAnim = -1;
     do {
-        basePicture = CreatePicture(1, &gStuffCabbageKsp02Files, 2, noAnim, 0);
+        basePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageKsp02Files, 2, noAnim, 0);
         basePicture->mX = pictureX;
         basePicture->mY = 0x30;
         i++;
         basePicture->mPriority = 0x1e;
         pictureX += 0x80;
     } while (i < 2);
-    work->mLeafPicture = CreatePicture(1, &gStuffCabbageSp10Files, 0, -1, 0);
+    work->mLeafPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageSp10Files, 0, -1, 0);
     work->mLeafPicture->mX = 0x88;
     work->mLeafPicture->mY = 0x88;
     work->mLeafPicture->mPriority = 0xc;
     work->mLeafPicture->mAlpha = 0;
-    work->mStuffingPicture = CreatePicture(1, &gStuffCabbageSp10Files, 4, -1, 0);
+    work->mStuffingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageSp10Files, 4, -1, 0);
     work->mStuffingPicture->mX = 0x88;
     work->mStuffingPicture->mY = 0x88;
     work->mStuffingPicture->mPriority = 0xa;
     work->mStuffingPicture->mAlpha = 0;
-    work->mHintPicture = CreatePicture(1, &gStuffCabbageSp00Files, 0, 0, 0);
+    work->mHintPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageSp00Files, 0, 0, 0);
     work->mHintPicture->mPriority = 2;
     leafIndex = 0;
     work->mHintPicture->mAlpha = leafIndex;
@@ -262,7 +262,7 @@ void StuffCabbageLeafInit(void) {
     struct StuffCabbageLeafWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gStuffCabbageSp10Files, 0, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageSp10Files, 0, -1, 0);
     work->mPicture->mX = (work->mIndex << 1) + 0xc0;
     work->mPicture->mY = 0x30;
     work->mPicture->mPriority = work->mIndex + 0x14;
@@ -286,7 +286,7 @@ void StuffCabbageWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = StuffCabbagePlay;
 }
 
@@ -303,7 +303,7 @@ void StuffCabbagePlay(void) {
     if (work->mDragState == STUFF_CABBAGE_DRAG_DONE) {
         return;
     }
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         isOver = TRUE;
     }
     if (GetCooking()->mCookMode != 4 && work->mRollCount == 5) {
@@ -313,7 +313,7 @@ void StuffCabbagePlay(void) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = StuffCabbageWaitEnd;
 }
 

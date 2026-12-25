@@ -552,7 +552,7 @@ struct CaptionTask *CreateCaption(void *files, void *fontFiles) {
     struct CaptionTask *task;
     struct CaptionTask *result;
 
-    picture = CreatePicture(1, files, 7, -1, 1);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, files, 7, -1, PICTURE_SCALED);
     gCaptionPicture = picture;
     PlacePicture(picture, 0x80, 0x60, 1);
     gCaptionPicture->mScaleY = 0;
@@ -578,7 +578,7 @@ void ShowCaptionAt(u8 *text, s16 y) {
 
     handle = gCaptionText;
     if (handle != -1) {
-        DeleteText(3, handle);
+        DeleteText(PICTURE_KIND_MAIN, handle);
     }
     picture = gCaptionPicture;
     gCaptionText = -1;
@@ -614,12 +614,12 @@ void AdvanceCaption(void) {
     }
     printer = gCaptionTask;
     if (printer->mShownFrames == 5) {
-        gCaptionText = CreateText(3, 0x80, printer->mY, 0, printer->mFontFiles, printer->mText, -1, 0x10, 1);
+        gCaptionText = CreateText(PICTURE_KIND_MAIN, 0x80, printer->mY, 0, printer->mFontFiles, printer->mText, -1, 0x10, 1);
     }
     if (gCaptionTask->mShownFrames < 0x64) {
         return;
     }
-    DeleteText(3, gCaptionText);
+    DeleteText(PICTURE_KIND_MAIN, gCaptionText);
     gCaptionPicture->mScaleY = 0;
     closing = gCaptionPicture;
     closing->mScaleX = closing->mScaleY;
@@ -631,7 +631,7 @@ void ReleaseCaption(void) {
 
     handle = gCaptionText;
     if (handle != -1) {
-        DeleteText(3, handle);
+        DeleteText(PICTURE_KIND_MAIN, handle);
         gCaptionText = -1;
     }
     FreePictureAndClearPointer((&gCaptionPicture));

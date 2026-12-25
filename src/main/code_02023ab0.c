@@ -7,6 +7,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
+#include "main/code_0201a04c.h"
 
 char data_020aed60[4] = "$";
 char data_020aed64[4] = "$";
@@ -20,7 +21,7 @@ void PrintMixName(void) {
     struct TextParams *params;
 
     GetCooking();
-    DeleteTextsOfKind(3);
+    DeleteTextsOfKind(PICTURE_KIND_MAIN);
     params = SetupTextParams(0x23);
     StrcpyWrapper(params->mString, data_020aed70);
     StrcatWrapper(params->mString, GetMixName(gFirstMixRecipe, gSelectedRecipe));
@@ -31,7 +32,7 @@ void PrintNewRecipeText(void) {
     struct TextParams *params;
 
     GetCooking();
-    DeleteTextsOfKind(3);
+    DeleteTextsOfKind(PICTURE_KIND_MAIN);
     SetupTextParams(0x35);
     CreateTextFromTable(0x35, &gPopupFontFiles);
     SetupTextParams(0x37);
@@ -53,7 +54,7 @@ void PrintRecipePrompt(void) {
     struct TextParams *singleParams;
 
     cooking = GetCooking();
-    DeleteTextsOfKind(4);
+    DeleteTextsOfKind(PICTURE_KIND_SUB);
     if (GetNewRecipeId() != 0) {
         if (GetUnlockedRecipeCount() == 0x4c) {
             PlaySoundEffect(0x14);

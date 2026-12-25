@@ -37,7 +37,7 @@ void AdvancePeelPotatoPlace(void) {
             index = i + 7;
             picture = work->mPictures[index];
             if (picture->mAlpha != 0 && IsPicturePressed(picture, 0) != 0) {
-                SetYajiState(2);
+                SetYajiState(YAJI_STATE_HIDE2);
                 PlaySoundEffect(0xb);
                 work->mGrabbedHandle = i + 1;
                 work->mGripOffsetX = work->mPictures[index]->mX - touch->mX;
@@ -69,7 +69,7 @@ void AdvancePeelPotatoPlace(void) {
         SetPictureCell(work->mPictures[0], 0);
         work->mState = PEEL_POTATO_STATE_PEEL;
     } else {
-        SetYajiState(-1);
+        SetYajiState(YAJI_STATE_BLINK_LATER);
         offsetX = ((work->mGrabbedHandle - 1) & 1) != 0 ? 0x18 : -0x20;
         work->mPictures[heldIndex]->mX = offsetX + 0xc0;
         work->mPictures[heldIndex]->mY = (work->mGrabbedHandle - 1) * 0x24 + 0x29;
@@ -227,7 +227,7 @@ void AdvancePeelPotatoPeeled(void) {
     if (work->mPeeledCount + work->mBurnedCount == 4) {
         return;
     }
-    SetYajiState(1);
+    SetYajiState(YAJI_STATE_START_BLINK);
 }
 
 void AdvancePeelPotatoBurned(void) {
@@ -285,7 +285,7 @@ void AdvancePeelPotatoBurned(void) {
     if (work->mPeeledCount + work->mBurnedCount == 4) {
         return;
     }
-    SetYajiState(1);
+    SetYajiState(YAJI_STATE_START_BLINK);
 }
 
 void PeelPotatoAddStagePuffs(s32 frames) {
@@ -316,7 +316,7 @@ void PeelPotatoAddStagePuffs(s32 frames) {
     speed = stage - 1 << 0xc;
     i = 0;
     do {
-        picture = CreatePicture(1, &gPeelPotatoSp01Files, 0, i, 0x40);
+        picture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp01Files, 0, i, PICTURE_FREE_AT_END);
         picture->mX = positionsX[i];
         picture->mY = positionsY[i];
         picture->mPriority = 0x28;
@@ -370,7 +370,7 @@ void PeelPotatoAddPuffs(s32 signedIndex) {
     zero = 0;
     noAnim = -1;
     do {
-        puff = CreatePicture(1, &gPeelPotatoSp01Files, cell, noAnim, 1);
+        puff = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp01Files, cell, noAnim, PICTURE_SCALED);
         puff->mX = bounds[2] + work->mPictures[index]->mX +
                    PeelPotatoRandomBelow(GetRandomState(), work->mPictures[index]->mWidth);
         puff->mY = bounds[3] + work->mPictures[index]->mY +

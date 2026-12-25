@@ -23,6 +23,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+#define MAKE_SHAPE_WAIT_GRAB 0
+#define MAKE_SHAPE_SWIPE 1
+#define MAKE_SHAPE_THROW 2
+#define MAKE_SHAPE_IN_AIR 3
+#define MAKE_SHAPE_CATCH 4
+#define MAKE_SHAPE_FINISH 5
+
 struct PictureFiles gGrateFontFiles;
 
 void (*gMakeShapeNextScene)();
@@ -34,7 +41,7 @@ void MakeShapeWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYaji(0xc0, 0x60, 2, -1);
     *update = MakeShapePlay;
 }
@@ -51,24 +58,24 @@ void MakeShapePlay(void) {
     touch = GetTouch();
     state = work->mState;
     done = FALSE;
-    if (state == 0) {
+    if (state == MAKE_SHAPE_WAIT_GRAB) {
         if ((work->mTossCount & 1) == 1) {
             if (IsPictureDown(work->mLeftHandPicture, 0) != 0) {
-                SetYajiState(2);
+                SetYajiState(YAJI_STATE_HIDE2);
                 work->mState++;
                 work->mTouchStartX = touch->mX;
             }
         } else {
             if (IsPictureDown(work->mRightHandPicture, 0) != 0) {
-                SetYajiState(2);
+                SetYajiState(YAJI_STATE_HIDE2);
                 work->mState++;
                 work->mTouchStartX = touch->mX;
             }
         }
-    } else if (state == 1) {
+    } else if (state == MAKE_SHAPE_SWIPE) {
         if (touch->mTouch == 0) {
-            SetYajiState(-1);
-            work->mState = 0;
+            SetYajiState(YAJI_STATE_BLINK_LATER);
+            work->mState = MAKE_SHAPE_WAIT_GRAB;
         } else if ((work->mTossCount & 1) == 1) {
             if (touch->mX > work->mTouchStartX) {
                 work->mState = state + 1;
@@ -78,7 +85,7 @@ void MakeShapePlay(void) {
                 work->mState = state + 1;
             }
         }
-    } else if (state == 2) {
+    } else if (state == MAKE_SHAPE_THROW) {
         if ((work->mTossCount & 1) == 1) {
             SetPictureAnim(work->mLeftHandPicture, 0);
             SetPictureAnim(work->mRightHandPicture, 3);
@@ -87,7 +94,7 @@ void MakeShapePlay(void) {
             SetPictureAnim(work->mRightHandPicture, 2);
         }
         work->mState++;
-    } else if (state == 3) {
+    } else if (state == MAKE_SHAPE_IN_AIR) {
         work->mStateFrames++;
         if (work->mStateFrames == 5) {
             shown = work->mTossCount < 9 ? work->mTossCount : 9;
@@ -100,7 +107,7 @@ void MakeShapePlay(void) {
             work->mStateFrames = 0;
             work->mState++;
         }
-    } else if (state == 4) {
+    } else if (state == MAKE_SHAPE_CATCH) {
         work->mStateFrames++;
         if (work->mStateFrames == 2) {
             shown = work->mTossCount < 9 ? work->mTossCount : 9;
@@ -118,10 +125,10 @@ void MakeShapePlay(void) {
                 } else {
                     ShowYaji(0xc0, 0x60, -2, -1);
                 }
-                work->mState = 0;
+                work->mState = MAKE_SHAPE_WAIT_GRAB;
             }
         }
-    } else if (state == 5) {
+    } else if (state == MAKE_SHAPE_FINISH) {
         if (work->mStateFrames == 0) {
             if (GetCooking()->mCookMode == 4) {
                 SetPictureAnim(work->mRightHandPicture, 4);
@@ -152,15 +159,15 @@ void MakeShapePlay(void) {
         } else if (work->mStateFrames == 0x1e) {
             work->mTossCount = 0;
             work->mStateFrames = 0;
-            work->mState = 0;
+            work->mState = MAKE_SHAPE_WAIT_GRAB;
             ShowYaji(0xc0, 0x60, -2, -1);
         }
     }
     if (GetCooking()->mCookMode == 4) {
-        if (GetClockState() == 2 && work->mState < 2) {
+        if (GetClockState() == CLOCK_TIME_UP && work->mState < MAKE_SHAPE_THROW) {
             done = TRUE;
         }
-    } else if ((GetClockState() == 2 && work->mState < 2) || work->mShapeCount == 5) {
+    } else if ((GetClockState() == CLOCK_TIME_UP && work->mState < MAKE_SHAPE_THROW) || work->mShapeCount == 5) {
         done = TRUE;
     }
     if (done != TRUE) {
@@ -173,7 +180,7 @@ void MakeShapePlay(void) {
     if (IsPictureAnimFinished(work->mRightHandPicture) == 0) {
         work->mRightHandPicture->mCellAnim->mUnk_08 = 0;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = MakeShapeWaitEnd;
 }
 
@@ -221,8 +228,8 @@ void MakeShapePieceInit(void) {
     s32 radius;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gMakeShapeSp10Files, 0xd, -1, 0);
-    work->mBackPicture = CreatePicture(1, &gMakeShapeSp10Files, 0xe, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp10Files, 0xd, -1, 0);
+    work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp10Files, 0xe, -1, 0);
     angle = (u16) ((work->mIndex << 0x10) / 5);
     radius = MakeShapeRandom(8) + 0x10;
     work->mPicture->mX = radius * ((s16 *) data_0207c53c)[(angle >> 4) * 2] / 0x1000 + 0x80;
@@ -330,7 +337,7 @@ void GrateLoad(void) {
     CreateCookUPictures(0);
     LoadYaji();
     CreateSharedYaji(1);
-    LoadFontFiles(2, &gGrateFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gGrateFontFiles);
 }
 
 void GrateRelease(void) {
@@ -364,7 +371,7 @@ void GrateCreatePictures(void) {
     s32 value;
 
     work = GetCurrentTask();
-    work->mFoodPicture = CreatePicture(2, &gGrateSp00Files, 0, -1, 0);
+    work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gGrateSp00Files, 0, -1, 0);
     work->mFoodPicture->mPriority = 0x18;
     if (gGrateVariant == 1) {
         work->mFoodPicture->mX = 0x60;
@@ -377,17 +384,17 @@ void GrateCreatePictures(void) {
         SetImagePictureRect(work->mFoodPicture, 0x40, 0, 0x28, 0x30);
         work->mFoodPicture->mQuad->mPaletteNumber = 4;
     }
-    work->mBoxPicture = CreatePicture(1, &gGrateSp00Files, 0, -1, 0);
+    work->mBoxPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gGrateSp00Files, 0, -1, 0);
     work->mBoxPicture->mX = 0x80;
     work->mBoxPicture->mY = 0xa0;
     work->mBoxPicture->mPriority = 0x1e;
-    work->mGraterPicture = CreatePicture(1, &gGrateSp00Files, 1, -1, 0);
+    work->mGraterPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gGrateSp00Files, 1, -1, 0);
     work->mGraterPicture->mX = 0x80;
     work->mGraterPicture->mY = 0x60;
     value = 0x16;
     work->mGraterPicture->mPriority = value;
     value = gGrateVariant == 1 ? 2 : 0xb;
-    work->mGratedAmountPicture = CreatePicture(1, &gGrateSp00Files, value, -1, 0);
+    work->mGratedAmountPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gGrateSp00Files, value, -1, 0);
     work->mGratedAmountPicture->mX = 0x80;
     work->mGratedAmountPicture->mY = 0xd8;
     work->mGratedAmountPicture->mPriority = 0x18;

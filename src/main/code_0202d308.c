@@ -13,6 +13,11 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+#define TEXT_CHAR_BOUNCE_DONE 4
+
+#define TEXT_USED 1
+#define TEXT_ALL_SHOWN 2
+
 struct PictureFiles *gFontFiles[3];
 
 char gNumberString[16] = "????????????";
@@ -107,8 +112,8 @@ void DeleteTextsOfKind(s32 pictureKind) {
 }
 
 void DeleteAllTexts(void) {
-    DeleteTextsOfKind(3);
-    DeleteTextsOfKind(4);
+    DeleteTextsOfKind(PICTURE_KIND_MAIN);
+    DeleteTextsOfKind(PICTURE_KIND_SUB);
 }
 
 void DeleteText(s32 pictureKind, s32 textIndex) {
@@ -153,7 +158,7 @@ void AdvanceTextReveal(void) {
     nextIndex = task->mNextChar;
     if (nextIndex >= count) {
         task->mFinished = 1;
-        text->mStatus = 2;
+        text->mStatus = TEXT_ALL_SHOWN;
     }
 }
 
@@ -250,7 +255,7 @@ void SetupCharBounce(struct TextEntry *text, s32 index) {
     textChar->mIndex = index;
     if (textChar->mBounceLegs != 0) {
         if (index == 0) {
-            if (text->mChars[text->mCharCount - 1].mBounceLegs == 4) {
+            if (text->mChars[text->mCharCount - 1].mBounceLegs == TEXT_CHAR_BOUNCE_DONE) {
                 random = GetRandomState();
                 random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
                 roll = (u32) ((random->mValue >> 0x10) * 0xa) >> 0x10;
@@ -303,7 +308,7 @@ void AdvanceTextBounce(void) {
         return;
     }
     for (index = 0; index < text->mCharCount; index++) {
-        if (text->mChars[index].mBounceLegs == 4) {
+        if (text->mChars[index].mBounceLegs == TEXT_CHAR_BOUNCE_DONE) {
             SetupCharBounce(text, index);
             continue;
         }
@@ -314,7 +319,7 @@ void AdvanceTextBounce(void) {
                 if (text->mChars[index].mPicture->mY <= text->mChars[index].mToY) {
                     text->mChars[index].mPicture->mY = text->mChars[index].mToY;
                     if (text->mChars[index].mBounceLegs >= 3) {
-                        text->mChars[index].mBounceLegs = 4;
+                        text->mChars[index].mBounceLegs = TEXT_CHAR_BOUNCE_DONE;
                         if (text->mLoopsBounce == 0) {
                             if (index == text->mCharCount - 1) {
                                 task->mFinished = 1;
@@ -334,7 +339,7 @@ void AdvanceTextBounce(void) {
                 if (text->mChars[index].mPicture->mY >= text->mChars[index].mToY) {
                     text->mChars[index].mPicture->mY = text->mChars[index].mToY;
                     if (text->mChars[index].mBounceLegs >= 3) {
-                        text->mChars[index].mBounceLegs = 4;
+                        text->mChars[index].mBounceLegs = TEXT_CHAR_BOUNCE_DONE;
                         if (text->mLoopsBounce == 0) {
                             if (index == text->mCharCount - 1) {
                                 task->mFinished = 1;
@@ -364,7 +369,7 @@ s32 CreateTextFromParams(struct TextParams *params, void *font) {
     if (params->mBounces == 1) {
         StartTextBounce(params->mPictureKind, textIndex);
     }
-    ResetTextModeAndAddFlags(params->mPictureKind, textIndex, 0x800);
+    ResetTextModeAndAddFlags(params->mPictureKind, textIndex, PICTURE_KEEP_LOOK);
     return textIndex;
 }
 
@@ -381,7 +386,7 @@ s32 CreateText(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 *text
     if (textIndex == -1) {
         return textIndex;
     }
-    gTextTables[tableIndex].mEntries[textIndex].mStatus = 1;
+    gTextTables[tableIndex].mEntries[textIndex].mStatus = TEXT_USED;
     gTextTables[tableIndex].mEntries[textIndex].mRevealDelay = revealDelay;
     gTextTables[tableIndex].mEntries[textIndex].mPictureKind = pictureKind;
     gTextTables[tableIndex].mEntries[textIndex].mCharCount = 0;

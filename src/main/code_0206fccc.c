@@ -18,6 +18,10 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0206f058.h"
 
+#define PUFF_BURST_STEP_START 0
+#define PUFF_BURST_STEP_DELAY 1
+#define PUFF_BURST_STEP_EMIT 2
+
 s32 gSauteCookFrameCounts[4] = {0x2d0, 0x258, 0x1e0, 0x168};
 struct SauteRecipe *gSauteRecipe;
 
@@ -85,7 +89,7 @@ void SautePieceAppear(void) {
         SetPictureCell(work->mPicture, work->mIngredient * 5 + 8);
     }
     work->mStateFrames = 0;
-    work->mPicture->mFlags = 2;
+    work->mPicture->mFlags = PICTURE_ROTATED;
     work->mPicture->mPriority = work->mPieceIndex + 0x14;
     work->mShadowPicture->mAlpha = 0x10;
     work->mUpdateCallback = SautePieceCook;
@@ -128,7 +132,7 @@ void SautePieceCook(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         cookLevel = work->mStateFrames / gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]];
         if (cookLevel == 2) {
             done = work->mSauteWork;
@@ -181,7 +185,7 @@ void SautePieceCook(void) {
                 turn = (u16) (((turnRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
                 work->mSpinDirection = turn;
             }
-            work->mSauteWork->mIngredientStates[work->mIngredientIndex] = 2;
+            work->mSauteWork->mIngredientStates[work->mIngredientIndex] = SAUTE_INGREDIENT_TOUCHED;
             if (work->mStateFrames % gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]] >
                 2) {
                 work->mStateFrames = work->mStateFrames - 2;
@@ -202,7 +206,7 @@ void SautePieceCook(void) {
     work->mShadowPicture->mX = work->mPicture->mX;
     work->mShadowPicture->mY = work->mPicture->mY;
     work->mShadowPicture->mAngle = work->mPicture->mAngle;
-    if (work->mSauteWork->mIngredientStates[work->mIngredientIndex] != 1) {
+    if (work->mSauteWork->mIngredientStates[work->mIngredientIndex] != SAUTE_INGREDIENT_COOKING) {
         return;
     }
     work->mStateFrames = work->mSauteWork->mCookFrames[work->mIngredientIndex];
@@ -294,7 +298,7 @@ void SautePuffInit(void) {
     struct SautePuffWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gSauteAKsp00Files, 0, work->mAnimIndex, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteAKsp00Files, 0, work->mAnimIndex, 0);
     work->mPicture->mX = work->mX;
     work->mPicture->mY = work->mY;
     work->mPicture->mPriority = 0xe;
@@ -331,19 +335,19 @@ void SautePuffBurst(void) {
 
     work = GetCurrentTask();
     step = work->mStep;
-    if (step == 1) {
+    if (step == PUFF_BURST_STEP_DELAY) {
         frames = work->mStepFrames;
         if (frames < 0xe) {
             work->mStepFrames = frames + 1;
         } else {
             work->mStepFrames = 0;
-            work->mStep = 0;
+            work->mStep = PUFF_BURST_STEP_START;
         }
         return;
     }
-    if (step == 0) {
+    if (step == PUFF_BURST_STEP_START) {
         PlaySoundEffect(0x29);
-        work->mStep = 2;
+        work->mStep = PUFF_BURST_STEP_EMIT;
         return;
     }
     work->mStepFrames = work->mStepFrames + 1;

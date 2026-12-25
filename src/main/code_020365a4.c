@@ -114,7 +114,7 @@ void MeltButterWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if ((work->mFlags & 2) != 0) {
+    if ((work->mFlags & MELT_BUTTER_USED_UP) != 0) {
         picture = gMeltButterSprites.mButterSprite;
         scale = picture->mScaleX;
         if (scale != 0) {
@@ -161,7 +161,7 @@ void MeltButterAddTrailSprite(void) {
         }
     }
     if (isFree == 1) {
-        gMeltButterTrailSprites[work->mTrailCount] = CreatePicture(2, &gMeltButterFiles[1], 3, -1, 8);
+        gMeltButterTrailSprites[work->mTrailCount] = CreatePicture(PICTURE_KIND_3D_IMAGE, &gMeltButterFiles[1], 3, -1, PICTURE_SUB_OBJ_MODE);
         gMeltButterTrailSprites[work->mTrailCount]->mX = x;
         gMeltButterTrailSprites[work->mTrailCount]->mY = y;
         gMeltButterTrailSprites[work->mTrailCount]->mPriority = 9;
@@ -172,7 +172,7 @@ void MeltButterAddTrailSprite(void) {
     }
     work->mMeltCount = work->mMeltCount + 1;
     if (work->mMeltCount % 0x14 == 0) {
-        gMeltButterMarkSprites[work->mMarkCount] = CreatePicture(1, &gMeltButterFiles[1], -1, 1, 0);
+        gMeltButterMarkSprites[work->mMarkCount] = CreatePicture(PICTURE_KIND_3D_CELL, &gMeltButterFiles[1], -1, 1, 0);
         gMeltButterMarkSprites[work->mMarkCount]->mX = work->mTrailX;
         gMeltButterMarkSprites[work->mMarkCount]->mY = work->mTrailY;
         gMeltButterMarkSprites[work->mMarkCount]->mPriority = 4;
@@ -367,16 +367,16 @@ void PanFryCreateNotePictures(void) {
 
     files = GetCookUFiles();
     PrintStepTitle(&gPanFryFontFiles);
-    back = CreatePicture(4, &gPanFryUp00Files, 0, -1, 0);
+    back = CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, 0, -1, 0);
     gPanFryPictures.mUnk_b8 = back;
     PlacePicture(back, 0x80, 0x60, 2);
-    front = CreatePicture(4, &gPanFryUp00Files, 1, -1, 0);
+    front = CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, 1, -1, 0);
     gPanFryPictures.mUnk_bc = front;
     PlacePicture(front, 0x80, 0x60, 0);
-    target = CreatePicture(4, &gPanFryUp00Files, -1, 0, 0);
+    target = CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, -1, 0, 0);
     gPanFryPictures.mTargetPicture = target;
     PlacePicture(target, 0x28, 0x91, 0);
-    judge = CreatePicture(4, files, 0x11, -1, 0);
+    judge = CreatePicture(PICTURE_KIND_SUB, files, 0x11, -1, 0);
     gPanFryPictures.mJudgePicture = judge;
     PlacePicture(judge, 0x14, 0xa8, 0);
 }

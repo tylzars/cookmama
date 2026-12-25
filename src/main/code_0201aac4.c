@@ -48,13 +48,13 @@ void AdvanceRecipeChangeMenu(void) {
     switch (state) {
         case 0:
             gRecipeChangePick = -1;
-            work->mPictures[count] = CreatePicture(1, &gStepSelectFiles, 2, -1, 1);
+            work->mPictures[count] = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 2, -1, PICTURE_SCALED);
             PlacePicture(work->mPictures[count], 0x80, 0x20, 6);
             work->mPictures[count]->mScaleY = 0;
             headingPicture = work->mPictures[count];
             headingPicture->mScaleX = headingPicture->mScaleY;
             for (i = 0; i < cooking->mRecipeChange->mCount; i++) {
-                work->mPictures[i] = CreatePicture(1, &gStepSelectFiles, -1, 2, 1);
+                work->mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, -1, 2, PICTURE_SCALED);
                 PlacePicture(work->mPictures[i], 0x80, (s16) (i * 0x1e + 0x4e), 5);
                 RandomizePictureAnimTime(work->mPictures[i]);
                 work->mPopStarts[i] = i * 2 + 2;
@@ -63,7 +63,7 @@ void AdvanceRecipeChangeMenu(void) {
                 optionPicture->mScaleX = optionPicture->mScaleY;
             }
             work->mStateFrames = 0;
-            SetTextsVisible(3, 0);
+            SetTextsVisible(PICTURE_KIND_MAIN, 0);
             work->mState = work->mState + 1;
             break;
         case 1:
@@ -185,7 +185,7 @@ void AdvanceRecipeChangeMenu(void) {
             for (i = 0; i < 5; i++) {
                 FreePictureAndClearPointer(&work->mPictures[i]);
             }
-            SetTextsVisible(3, 1);
+            SetTextsVisible(PICTURE_KIND_MAIN, 1);
             work->mState = work->mState + 1;
             work->mRemoveRequested = TRUE;
             break;

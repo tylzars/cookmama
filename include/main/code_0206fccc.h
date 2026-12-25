@@ -4,6 +4,9 @@
 #include "main/code_020194b8.h"
 #include "main/code_0206e6a4.h"
 
+#define SAUTE_INGREDIENT_COOKING 1
+#define SAUTE_INGREDIENT_TOUCHED 2
+
 struct SautePuffBurstWork;
 struct SautePuffWork;
 struct SautePieceWork;

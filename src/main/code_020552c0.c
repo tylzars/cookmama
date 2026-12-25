@@ -40,7 +40,7 @@ void GrateWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYajiEx(0x80, 0x70, 0, 7, 0);
     *update = GratePlay;
 }
@@ -50,10 +50,10 @@ void GratePlay(void) {
 
     work = GetCurrentTask();
     GrateDragFood();
-    if (work->mGratedAmount < work->mGoalAmount && GetClockState() != 2) {
+    if (work->mGratedAmount < work->mGoalAmount && GetClockState() != CLOCK_TIME_UP) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = GrateWaitEnd;
 }
 
@@ -216,7 +216,7 @@ void GrateShavingInit(void) {
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     work->mPicture =
-        CreatePicture(1, &gGrateSp00Files, 0, imageBase + (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10), 0);
+        CreatePicture(PICTURE_KIND_3D_CELL, &gGrateSp00Files, 0, imageBase + (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10), 0);
     work->mPicture->mX = work->mX;
     work->mPicture->mY = work->mY;
     work->mPicture->mPriority = 0x1c;
@@ -238,7 +238,7 @@ void GratePileInit(void) {
     struct GratePileWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gGrateSp00Files, gGrateVariant == 1 ? 3 : 0xc, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gGrateSp00Files, gGrateVariant == 1 ? 3 : 0xc, -1, 0);
     work->mPicture->mX = 0x80;
     work->mPicture->mY = 0x58;
     work->mPicture->mPriority = 0x1c;
@@ -250,7 +250,7 @@ void AdvanceGratePile(void) {
     struct GrateWork *grate;
 
     work = GetCurrentTask();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     work->mPicture->mY = (work->mGrate->mPileAmount << 3) / 0x200 + 0x58;
@@ -350,7 +350,7 @@ void MashPotatoLoad(void) {
     LoadPictureFiles(&fileNames[1], &gMashPotatoKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &gMashPotatoFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gMashPotatoFontFiles);
 }
 
 void MashPotatoRelease(void) {
@@ -383,7 +383,7 @@ void MashPotatoCreatePictures(void) {
     s32 i;
 
     work = GetCurrentTask();
-    backPicture = CreatePicture(1, &gMashPotatoKsp01Files, 0, -1, 0);
+    backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMashPotatoKsp01Files, 0, -1, 0);
     backPicture->mX = 0x80;
     backPicture->mY = 0x60;
     backPicture->mPriority = 0x3f;
@@ -403,11 +403,11 @@ void MashPotatoPieceInit(void) {
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     work->mBaseCell = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10) * 5;
-    work->mPicture = CreatePicture(1, &gMashPotatoSp00Files, work->mBaseCell, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMashPotatoSp00Files, work->mBaseCell, -1, 0);
     work->mPicture->mX = work->mX;
     work->mPicture->mY = work->mY;
     work->mPicture->mPriority = work->mPriority;
-    work->mMashedPicture = CreatePicture(1, &gMashPotatoSp00Files, work->mBaseCell + 4, -1, 0);
+    work->mMashedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMashPotatoSp00Files, work->mBaseCell + 4, -1, 0);
     work->mMashedPicture->mX = work->mX;
     work->mMashedPicture->mY = work->mY;
     work->mMashedPicture->mPriority = 0x3e;

@@ -311,27 +311,27 @@ void CookAmountCreatePictures(void) {
     struct Picture *switchPicture;
     struct Picture *other;
 
-    pan = CreatePicture(1, &gCookAmountKsp00Files, 2, -1, 0);
+    pan = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, 2, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mPanPicture = pan;
     PlacePicture(pan, 0x59, 0x47, 0x1f);
-    under = CreatePicture(1, &gCookAmountKsp00Files, 5, -1, 0);
+    under = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, 5, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_7c = under;
     PlacePicture(under, 0x59, 0x47, 0x1e);
-    picture0 = CreatePicture(1, &gCookAmountKsp00Files, -1, 8, 0x10);
+    picture0 = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, -1, 8, PICTURE_FLIP_X);
     (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_4c = picture0;
     PlacePicture(picture0, 0x4c, 0x77, 2);
-    picture1 = CreatePicture(1, &gCookAmountKsp00Files, -1, 8, 0);
+    picture1 = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, -1, 8, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_50 = picture1;
     PlacePicture(picture1, 0x66, 0x77, 2);
-    picture2 = CreatePicture(1, &gCookAmountKsp00Files, -1, 0xb, 0x10);
+    picture2 = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, -1, 0xb, PICTURE_FLIP_X);
     (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_54 = picture2;
     PlacePicture(picture2, 0x38, 0x63, 0x20);
-    picture3 = CreatePicture(1, &gCookAmountKsp00Files, -1, 0xb, 0);
+    picture3 = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, -1, 0xb, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_58 = picture3;
     PlacePicture(picture3, 0x7a, 0x63, 0x20);
     for (i = 0; i < gCookAmountPieceCounts[gCookAmountVariant]; i++) {
         (*(struct CookAmountPictures *) gCookAmountPictures).mPictures[i + 1] =
-            CreatePicture(1, &gCookAmountSp10Files, 0, -1, 0);
+            CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp10Files, 0, -1, 0);
         if (gCookAmountVariant == 0) {
             PlacePicture((*(struct CookAmountPictures *) gCookAmountPictures).mPictures[i + 1],
                          (s16) (0xe1 + i / 5 * 0x10 - i % 5 * 2), (s16) (0x84 - i % 5 * 0x10), 1);
@@ -341,13 +341,13 @@ void CookAmountCreatePictures(void) {
         }
     }
     SetPicturePrioritiesByY(gCookAmountPictures, gCookAmountPieceCounts[gCookAmountVariant], 1, 5);
-    lid = CreatePicture(1, &gCookAmountSp00Files, 0x12, -1, 0);
+    lid = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp00Files, 0x12, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mLidPicture = lid;
     PlacePicture(lid, 0xc8, 1, 5);
-    switchPicture = CreatePicture(1, &gCookAmountSp00Files, 0x13, -1, 0);
+    switchPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp00Files, 0x13, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mSwitchPicture = switchPicture;
     PlacePicture(switchPicture, 0x14, 0xaa, 5);
-    other = CreatePicture(1, &gCookAmountSp01Files, 0, -1, 0);
+    other = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp01Files, 0, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_70 = other;
     PlacePicture(other, 0xe6, 0x63, 0x28);
 }

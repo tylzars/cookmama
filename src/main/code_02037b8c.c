@@ -11,6 +11,14 @@
 #include "main/code_0202ec14.h"
 #include "main/code_020312f0.h"
 
+#define BUBBLE_SHOWN 4
+#define BUBBLE_HIDING 8
+#define BUBBLE_HAS_TEXT 0x10
+#define BUBBLE_CLOSED 0x40
+
+#define COOK_U_HAS_CLOCK 1
+#define COOK_U_HAS_BUBBLE 2
+
 char gBubblePaletteName[32] = "data/tonaki/obj/MG039_up00.NCLR";
 char gCookUPaletteName[32] = "data/com/obj/cook_U_oj00.NCLR";
 s16 gClockFrameCount;
@@ -43,7 +51,7 @@ void SliceRecreateGuide(void) {
     x = sprite->mX;
     y = sprite->mY - 3;
     FreePictureAndClearPointer(&(gSliceSprites)[index]);
-    gSliceSprites[work->mGuideIndex] = CreatePicture(3, &gSliceSp10Files, 0, -1, 0);
+    gSliceSprites[work->mGuideIndex] = CreatePicture(PICTURE_KIND_MAIN, &gSliceSp10Files, 0, -1, 0);
     PlacePicture(gSliceSprites[work->mGuideIndex], x, y, 1);
     work->mRemoveRequested = TRUE;
 }
@@ -97,13 +105,13 @@ void CreateCookUPictures(s32 flags) {
     LoadPictureFiles(names, &gCookUFiles);
     LoadPictureFiles(&messNames, &gMess02Files);
     LoadPaletteRange(1, 2, 5, 3, gCookUPaletteName);
-    gCookUPictures.mUnk_00 = CreatePicture(4, &gCookUFiles, 0, -1, 0);
+    gCookUPictures.mUnk_00 = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, 0, -1, 0);
     PlacePicture(gCookUPictures.mUnk_00, 0x80, 0x60, 1);
-    gCookUPictures.mUnk_08 = CreatePicture(4, &gCookUFiles, -1, 4, 0);
+    gCookUPictures.mUnk_08 = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 4, 0);
     PlacePicture(gCookUPictures.mUnk_08, 0x80, 0x60, 1);
-    gCookUPictures.mUnk_0c = CreatePicture(4, &gCookUFiles, -1, 5, 0);
+    gCookUPictures.mUnk_0c = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 5, 0);
     PlacePicture(gCookUPictures.mUnk_0c, 0x80, 0x60, 1);
-    gCookUPictures.mUnk_10 = CreatePicture(4, &gCookUFiles, -1, 3, 0x800);
+    gCookUPictures.mUnk_10 = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 3, PICTURE_KEEP_LOOK);
     PlacePicture(gCookUPictures.mUnk_10, 0x80, 0x60, 2);
     gCookUFlags = flags;
     AddTask(NopCookUTask, 0x15)->mExitCallback = ExitCookUTask;
@@ -152,10 +160,10 @@ void InitClock(void) {
     void *sprite;
 
     updateCallback = GetCurrentTask();
-    sprite = CreatePicture(4, &gCookUFiles, 1, -1, 3);
+    sprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, 1, -1, 3);
     gCookUPictures.mClockSprite = sprite;
     PlacePicture(sprite, 0x48, 0x48, 0);
-    gCookUFlags = gCookUFlags | 1;
+    gCookUFlags = gCookUFlags | COOK_U_HAS_CLOCK;
     gClockFrames = 0;
     *updateCallback = UpdateClock;
 }
@@ -166,7 +174,7 @@ void UpdateClock(void) {
     s32 tripleCount;
 
     GetCurrentTask();
-    if (gClockState != 1) {
+    if (gClockState != CLOCK_RUNNING) {
         return;
     }
     gClockFrames = gClockFrames + 1;
@@ -196,7 +204,7 @@ void UpdateClock(void) {
     }
     StopSound(0x10);
     gCookUPictures.mClockSprite->mAngle = 0;
-    gClockState = 2;
+    gClockState = CLOCK_TIME_UP;
 }
 
 void UpdateSceneRequest(void) {
@@ -227,14 +235,14 @@ void InitBubble(void *fontFiles) {
     names = &pictureNames;
     LoadPictureFiles(names, &gBubbleFiles);
     LoadPaletteRange(1, 2, 0, 2, gBubblePaletteName);
-    sprite = CreatePicture(4, &gBubbleFiles, 0, -1, 9);
+    sprite = CreatePicture(PICTURE_KIND_SUB, &gBubbleFiles, 0, -1, 9);
     gCookUPictures.mBubbleSprite = sprite;
     PlacePicture(sprite, 0x80, 0x60, 1);
     gCookUPictures.mBubbleSprite->mScaleY = 0;
     scaled = gCookUPictures.mBubbleSprite;
     scaled->mScaleX = scaled->mScaleY;
     gCookUPictures.mBubbleSprite->mAlpha = 0;
-    gCookUFlags = gCookUFlags | 2;
+    gCookUFlags = gCookUFlags | COOK_U_HAS_BUBBLE;
     bubble = (struct BubbleWork *) AddTask(UpdateBubble, 0x15);
     gBubbleWork = bubble;
     bubble->mFontFiles = fontFiles;
@@ -249,15 +257,15 @@ void ShowBubble(char *text) {
 
     bubble = gBubbleWork;
     flags = bubble->mFlags;
-    if ((flags & 0x40) != 0) {
+    if ((flags & BUBBLE_CLOSED) != 0) {
         bubble->mFlags = flags & 0xffbf;
-    } else if ((flags & 4) != 0) {
+    } else if ((flags & BUBBLE_SHOWN) != 0) {
         SetBubbleText(text);
         return;
     }
     gBubbleWork->mText = text;
     task = gBubbleWork;
-    task->mFlags = task->mFlags | 4;
+    task->mFlags = task->mFlags | BUBBLE_SHOWN;
     gCookUPictures.mBubbleSprite->mAlpha = 0x1f;
 }
 
@@ -265,7 +273,7 @@ void HideBubble(void) {
     struct BubbleWork *bubble;
 
     bubble = gBubbleWork;
-    bubble->mFlags = bubble->mFlags | 8;
+    bubble->mFlags = bubble->mFlags | BUBBLE_HIDING;
 }
 
 void UpdateBubble(void) {
@@ -285,9 +293,9 @@ void UpdateBubble(void) {
     struct Picture *fullSprite;
 
     flags = gBubbleWork->mFlags;
-    if ((flags & 8) != 0 && (flags & 0x40) == 0) {
-        if ((flags & 0x10) != 0) {
-            DeleteText(4, gBubbleTextIndex);
+    if ((flags & BUBBLE_HIDING) != 0 && (flags & BUBBLE_CLOSED) == 0) {
+        if ((flags & BUBBLE_HAS_TEXT) != 0) {
+            DeleteText(PICTURE_KIND_SUB, gBubbleTextIndex);
             bubble = gBubbleWork;
             bubble->mFlags = bubble->mFlags & 0xffef;
         }
@@ -311,13 +319,13 @@ void UpdateBubble(void) {
         unshown = gBubbleWork;
         unshown->mFlags = unshown->mFlags & 0xfffb;
         closed = gBubbleWork;
-        closed->mFlags = closed->mFlags | 0x40;
+        closed->mFlags = closed->mFlags | BUBBLE_CLOSED;
         return;
     }
-    if ((flags & 4) == 0) {
+    if ((flags & BUBBLE_SHOWN) == 0) {
         return;
     }
-    if ((flags & 0x10) != 0) {
+    if ((flags & BUBBLE_HAS_TEXT) != 0) {
         return;
     }
     growing = gCookUPictures.mBubbleSprite;
@@ -331,20 +339,20 @@ void UpdateBubble(void) {
     grown->mScaleY = 0x1000;
     fullSprite = gCookUPictures.mBubbleSprite;
     fullSprite->mScaleX = fullSprite->mScaleY;
-    gBubbleTextIndex = CreateText(4, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) gBubbleWork->mText, 0, 0xe, 0);
-    gBubbleWork->mFlags |= 0x10;
+    gBubbleTextIndex = CreateText(PICTURE_KIND_SUB, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) gBubbleWork->mText, 0, 0xe, 0);
+    gBubbleWork->mFlags |= BUBBLE_HAS_TEXT;
 }
 
 void SetBubbleText(char *text) {
-    if ((gBubbleWork->mFlags & 0x10) == 0) {
+    if ((gBubbleWork->mFlags & BUBBLE_HAS_TEXT) == 0) {
         return;
     }
-    DeleteText(4, gBubbleTextIndex);
-    gBubbleTextIndex = CreateText(4, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) text, 0, 0xe, 0);
+    DeleteText(PICTURE_KIND_SUB, gBubbleTextIndex);
+    gBubbleTextIndex = CreateText(PICTURE_KIND_SUB, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) text, 0, 0xe, 0);
 }
 
 void ExitBubble(void) {
-    DeleteText(4, gBubbleTextIndex);
+    DeleteText(PICTURE_KIND_SUB, gBubbleTextIndex);
     ReleasePictureFiles(&gBubbleFiles);
 }
 
@@ -364,7 +372,7 @@ void ExitCookUTask(void) {
         i++;
         sprite++;
     } while (i < 6);
-    if ((gCookUFlags & 2) != 0) {
+    if ((gCookUFlags & COOK_U_HAS_BUBBLE) != 0) {
         ReleasePictureFiles(&gBubbleFiles);
     }
     ReleasePictureFiles(&gCookUFiles);
@@ -373,13 +381,13 @@ void ExitCookUTask(void) {
 }
 
 void FreeCookUPictures(void) {
-    if ((gCookUFlags & 1) != 0) {
+    if ((gCookUFlags & COOK_U_HAS_CLOCK) != 0) {
         FreePictureAndClearPointer(&gCookUPictures.mClockSprite);
     }
-    if ((gCookUFlags & 2) != 0) {
+    if ((gCookUFlags & COOK_U_HAS_BUBBLE) != 0) {
         FreePictureAndClearPointer(&gCookUPictures.mBubbleSprite);
-        if ((gBubbleWork->mFlags & 0x10) != 0) {
-            DeleteText(4, gBubbleTextIndex);
+        if ((gBubbleWork->mFlags & BUBBLE_HAS_TEXT) != 0) {
+            DeleteText(PICTURE_KIND_SUB, gBubbleTextIndex);
         }
     }
     FreePictureAndClearPointer((struct Picture **) (&gCookUPictures));

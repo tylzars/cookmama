@@ -66,7 +66,7 @@ void AdvanceSpringRollFoldOver(void) {
         if (startY > 0xa0) {
             return;
         }
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mStep = 1;
         work->mPrevTouchX = touch->mX;
         return;
@@ -74,13 +74,13 @@ void AdvanceSpringRollFoldOver(void) {
     if (step == 1) {
         if (touch->mTouch != 1) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchX = touch->mX;
         if (touchX > work->mPrevTouchX) {
             work->mStep = 0;
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchY = touch->mY;
@@ -94,7 +94,7 @@ void AdvanceSpringRollFoldOver(void) {
             return;
         }
         work->mStep = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
@@ -149,7 +149,7 @@ void SpringRollTrailInit(void) {
     struct SpringRollTrailWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, &gSpringRollSp00Files, 5, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSpringRollSp00Files, 5, -1, 0);
     work->mPicture->mX = work->mX;
     work->mPicture->mY = work->mY;
     work->mPicture->mPriority = 0xf;
@@ -253,7 +253,7 @@ void PeelShrimpLoad(void) {
     LoadPictureFiles(&names[0], &gPeelShrimpSp10Files);
     LoadPictureFiles(&names[1], &gPeelShrimpSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gPeelShrimpFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gPeelShrimpFontFiles);
 }
 
 void PeelShrimpRelease(void) {
@@ -297,7 +297,7 @@ void PeelShrimpCreatePictures(void) {
     FreePicturesWithFlags(0x1000);
     count = gPeelShrimpVariant == 0 ? 7 : 2;
     for (i = 0; i < count; i++) {
-        work->mPictures[i] = CreatePicture(1, &gPeelShrimpSp10Files, i, -1, 0x1082);
+        work->mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, i, -1, 0x1082);
         work->mPictures[i]->mX = 0x80;
         work->mPictures[i]->mY = 0x60;
         work->mPictures[i]->mPriority = priorities[i];
@@ -311,7 +311,7 @@ void PeelShrimpWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     work->mGuideTask = AddTask(PeelShrimpGuideInit, 0x15);
     work->mUpdateCallback = PeelShrimpPlay;
 }
@@ -353,10 +353,10 @@ void PeelShrimpPlay(void) {
     if (work->mStep >= 2) {
         return;
     }
-    if (GetClockState() != 2) {
+    if (GetClockState() != CLOCK_TIME_UP) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = PeelShrimpWaitEnd;
 }
 
@@ -394,6 +394,6 @@ void AdvancePeelShrimpSlideOut(void) {
         work->mUpdateCallback = AdvancePeelShrimpSlideIn;
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = PeelShrimpWaitEnd;
 }

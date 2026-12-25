@@ -289,7 +289,7 @@ void RollCoatingStart(void) {
     work->mDoneCount = 0;
     work->mRollingCount = 0;
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     if (cooking->mCookMode != 4) {
         SetClockFrameCount(gRollCoatingVariants[gRollCoatingVariant].mClockFrameCount);
     } else {
@@ -306,7 +306,7 @@ void RollCoatingWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *work = RollCoatingPlay;
 }
 
@@ -321,16 +321,16 @@ void RollCoatingCreatePictures(void) {
     GetCurrentTask();
     baseY = 0x60 - (gRollCoatingVariants[gRollCoatingVariant].mPieceCount - 1) * 0x19;
     for (i = 0; i < gRollCoatingVariants[gRollCoatingVariant].mPieceCount; i++) {
-        gRollCoatingPictures[i + 8] = CreatePicture(1, &gRollCoatingSp10Files, 0, -1, 0);
+        gRollCoatingPictures[i + 8] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0, -1, 0);
         PlacePicture(gRollCoatingPictures[i + 8], 0x80, baseY + i * 0x28, 0x14 - i * 2);
-        gRollCoatingPictures[i] = CreatePicture(1, &gRollCoatingSp10Files, 0x10, -1, 0);
+        gRollCoatingPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0x10, -1, 0);
         PlacePicture(gRollCoatingPictures[i], 0x80, baseY + i * 0x28, 0x13 - i * 2);
     }
-    gRollCoatingPictures[0xa] = CreatePicture(1, &gRollCoatingSp00Files, 0, -1, 0);
+    gRollCoatingPictures[0xa] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp00Files, 0, -1, 0);
     PlacePicture(gRollCoatingPictures[0xa], 0x80, 0x60, 0x1e);
     for (i = 0; i < 6; i++) {
         gRollCoatingPictures[i + 2] =
-            CreatePicture(1, &gRollCoatingSp00Files, 1, -1, i % 2 == 0 ? (u16) 0 : (u16) 0x10);
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp00Files, 1, -1, i % 2 == 0 ? (u16) 0 : (u16) 0x10);
         PlacePicture(gRollCoatingPictures[i + 2], -0x64, 0x60, 0x1e);
     }
 }

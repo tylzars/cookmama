@@ -38,7 +38,7 @@ void WashRiceStart(void) {
     WashRiceCreatePictures();
     work->mClockFrameCount = 0x3e8;
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(work->mClockFrameCount);
     work->mStirDirection = WASH_RICE_STIR_NONE;
     work->mPlayFrames = 0;
@@ -59,7 +59,7 @@ void WashRiceWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *work = WashRicePlay;
 }
 
@@ -70,16 +70,16 @@ void WashRiceCreateUpperPictures(void) {
     struct Picture *lastPicture;
 
     PrintStepTitle(&gWashRiceFontFiles);
-    firstPicture = CreatePicture(4, &gWashRiceUp00Files, 0, -1, 0);
+    firstPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceUp00Files, 0, -1, 0);
     gWashRicePictures.mUnk_44 = firstPicture;
     PlacePicture(firstPicture, 0x80, 0x60, 2);
-    secondPicture = CreatePicture(4, &gWashRiceUp00Files, 1, -1, 0);
+    secondPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceUp00Files, 1, -1, 0);
     gWashRicePictures.mUnk_70 = secondPicture;
     PlacePicture(secondPicture, 0x80, 0x78, 1);
-    indicatorPicture = CreatePicture(4, &gWashRiceUp00Files, -1, 0, 0);
+    indicatorPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceUp00Files, -1, 0, 0);
     gWashRicePictures.mIndicatorPicture = indicatorPicture;
     PlacePicture(indicatorPicture, 0x10, 0xb4, 0);
-    lastPicture = CreatePicture(4, &gWashRiceUp00Files, 0x1c, -1, 0);
+    lastPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceUp00Files, 0x1c, -1, 0);
     gWashRicePictures.mUnk_90 = lastPicture;
     PlacePicture(lastPicture, 0x80, 0x60, 1);
 }

@@ -45,7 +45,7 @@ void WashRicePlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         value = gWashRicePictures.mIndicatorPicture->mX;
         if (value >= 0xc8 && value <= 0xe0) {
             result = 0;
@@ -58,7 +58,7 @@ void WashRicePlay(void) {
         if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
             FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
         }
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = WashRiceWaitEnd;
         return;
     }
@@ -76,7 +76,7 @@ void WashRicePlay(void) {
         }
         work->mPrevTouchX = touch->mX;
         work->mPrevTouchY = touch->mY;
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mIsStirring = TRUE;
     }
     if (touch->mTouch == 1 && work->mIsStirring == TRUE) {
@@ -84,7 +84,7 @@ void WashRicePlay(void) {
             if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) == 0 &&
                 (work->mPrevTouchX != touch->mX || work->mPrevTouchY != touch->mY)) {
                 work->mFlags |= WASH_RICE_TOUCH_SHOWN;
-                gWashRicePictures.mTouchPicture = CreatePicture(1, &gWashRiceSp11Files, 1, -1, 2);
+                gWashRicePictures.mTouchPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, 1, -1, PICTURE_ROTATED);
                 PlacePicture(gWashRicePictures.mTouchPicture, 0x80, 0x60, 1);
             }
             if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0 && work->mPrevTouchX == touch->mX &&
@@ -158,7 +158,7 @@ void WashRicePlay(void) {
         work->mPrevSector = sector;
     } else {
         if (work->mIsStirring == TRUE) {
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
         }
         work->mStirDirection = WASH_RICE_STIR_NONE;
         work->mIsStirring = FALSE;
@@ -274,7 +274,7 @@ void WashRicePlay(void) {
                 scatterWork->mMode = work->mMode;
                 if (work->mMode == 0) {
                     for (i = 0; i < 0xa; i++) {
-                        gWashRicePictures.mLayerPictures[i + 0x12] = CreatePicture(1, &gWashRiceSp11Files, -1, 2, 2);
+                        gWashRicePictures.mLayerPictures[i + 0x12] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, -1, 2, PICTURE_ROTATED);
                         PlacePicture(gWashRicePictures.mLayerPictures[i + 0x12],
                                      gWashRiceSwirlPieces.mPieces[i].mPicture->mX,
                                      gWashRiceSwirlPieces.mPieces[i].mPicture->mY,
@@ -283,7 +283,7 @@ void WashRicePlay(void) {
                 } else {
                     for (i = 0; i < 0xa; i++) {
                         gWashRiceSwirlPieces.mPieces[i].mPicture =
-                            CreatePicture(1, &gWashRiceSp11Files, -1, WashRicePlayRandom(2) + 1, 2);
+                            CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, -1, WashRicePlayRandom(2) + 1, PICTURE_ROTATED);
                         gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
                             (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
                                 (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
@@ -297,7 +297,7 @@ void WashRicePlay(void) {
             if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
                 FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
             }
-            SetClockState(0);
+            SetClockState(CLOCK_STOPPED);
             work->mUpdateCallback = WashRiceWaitEnd;
         }
     }

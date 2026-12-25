@@ -353,7 +353,7 @@ void StuffCabbageGuideInit(void) {
     struct GuideWork *guide;
 
     guide = GetCurrentTask();
-    guide->mPicture = CreatePicture(1, &gStuffCabbageSp00Files, 2, -1, 0);
+    guide->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffCabbageSp00Files, 2, -1, 0);
     guide->mPicture->mX = 0xa0;
     guide->mPicture->mY = 0x88;
     guide->mPicture->mAlpha = 0;
@@ -506,7 +506,7 @@ void CutSquidLoad(void) {
     LoadPictureFiles(&names[0], &gCutSquidSp10Files);
     LoadPictureFiles(&names[1], &gCutSquidSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gCutSquidFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gCutSquidFontFiles);
 }
 
 void CutSquidRelease(void) {

@@ -97,7 +97,7 @@ void AdvanceStuffPushDown(void) {
         if (startY < 0x48) {
             return;
         }
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         work->mStep = 1;
         work->mLastTouchY = touch->mY;
         return;
@@ -107,13 +107,13 @@ void AdvanceStuffPushDown(void) {
     }
     if (touch->mTouch != 1) {
         work->mStep = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     touchY = touch->mY;
     if (touchY < work->mLastTouchY) {
         work->mStep = 0;
-        SetYajiState(1);
+        SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
     touchX = touch->mX;
@@ -128,13 +128,13 @@ void AdvanceStuffPushDown(void) {
             }
             work->mYajiShown = FALSE;
             work->mStep = 0;
-            work->mState = 2;
+            work->mState = STUFF_STATE_SLIDE_OUT;
         }
         work->mLastTouchY = touch->mY;
         return;
     }
     work->mStep = 0;
-    SetYajiState(1);
+    SetYajiState(YAJI_STATE_START_BLINK);
 }
 
 void AdvanceStuffShapeWrap(void) {
@@ -150,7 +150,7 @@ void AdvanceStuffShapeWrap(void) {
     fillingPicture = work->mFillingPicture;
     SetPictureAnim(fillingPicture, fillingPicture->mImageIndex - 0xd);
     work->mTapGuidePicture->mAlpha = 0;
-    work->mState = 5;
+    work->mState = STUFF_STATE_ADD_GARNISH;
 }
 
 void AdvanceStuffAddGarnish(void) {
@@ -195,7 +195,7 @@ void AdvanceStuffAddGarnish(void) {
     }
     work->mStep = 0;
     work->mStateFrames = work->mStep;
-    work->mState = 2;
+    work->mState = STUFF_STATE_SLIDE_OUT;
 }
 
 void AdvanceStuffSlideOut(void) {
@@ -217,9 +217,9 @@ void AdvanceStuffSlideOut(void) {
         if (slideFrames == 0x1e) {
             IncrementPieceCounter();
             variant = gStuffVariant;
-            if (variant == 1) {
+            if (variant == STUFF_VARIANT_PUSH_DOWN) {
                 SetPictureCell(work->mWrapPicture, 1);
-            } else if (variant == 2) {
+            } else if (variant == STUFF_VARIANT_GARNISH) {
                 FreePictureAnim(work->mWrapPicture);
                 FreePictureAnim(work->mFillingPicture);
                 SetPictureCell(work->mWrapPicture, 1);
@@ -234,7 +234,7 @@ void AdvanceStuffSlideOut(void) {
         work->mFillingPicture->mX = 0x40 - offset / 0x1000;
         work->mWrapPicture->mX = work->mFillingPicture->mX;
         work->mBasePicture->mX = work->mWrapPicture->mX;
-        if (gStuffVariant == 2) {
+        if (gStuffVariant == STUFF_VARIANT_GARNISH) {
             work->mGarnishPicture->mX = work->mBasePicture->mX;
         }
         return;
@@ -248,7 +248,7 @@ void AdvanceStuffSlideOut(void) {
     }
     work->mPortionCount = 0;
     work->mStateFrames = 0;
-    work->mState = 0;
+    work->mState = STUFF_STATE_CIRCLE;
 }
 
 void StuffCreateTrailPicture(void) {
@@ -256,7 +256,7 @@ void StuffCreateTrailPicture(void) {
     struct Picture *mark;
 
     work = GetCurrentTask();
-    mark = CreatePicture(1, &gStuffSp10Files, 0, -1, 0x1000);
+    mark = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, 0, -1, 0x1000);
     mark->mX = work->mLastTouchX;
     mark->mY = work->mLastTouchY;
     mark->mPriority = 0xa;
@@ -277,8 +277,8 @@ void StuffPieceInit(void) {
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     kind = ((random->mValue >> 0x10) * 6) >> 0x10;
-    work->mPicture = CreatePicture(1, &gStuffSp10Files, kind + 3, -1, 0);
-    work->mSecondPicture = CreatePicture(1, &gStuffSp10Files, kind + 9, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, kind + 3, -1, 0);
+    work->mSecondPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp10Files, kind + 9, -1, 0);
     index = work->mIndex;
     if (index >= 0x28) {
         index -= 0x28;
@@ -325,7 +325,7 @@ void AdvanceStuffPieceWaitCircle(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     stepWork = work->mWork;
-    if (stepWork->mState != 0) {
+    if (stepWork->mState != STUFF_STATE_CIRCLE) {
         return;
     }
     if (stepWork->mStep == 0) {
@@ -372,7 +372,7 @@ void AdvanceStuffPieceWaitLift(void) {
     struct StuffWork *takenWork;
 
     work = GetCurrentTask();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     stepWork = work->mWork;
@@ -511,8 +511,8 @@ void SauteTossLoad(void) {
     LoadPictureFiles(&names[1], gSauteTossSp00Files);
     LoadPictureFiles(&names[2], gSauteTossSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, gSauteTossFontFiles);
-    LoadFontFiles(1, gSauteTossMainFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gSauteTossFontFiles);
+    LoadFontFiles(FONT_SCREEN_MAIN, gSauteTossMainFontFiles);
 }
 
 void SauteTossRelease(void) {

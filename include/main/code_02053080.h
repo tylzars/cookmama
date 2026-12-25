@@ -4,6 +4,19 @@
 #include "main/code_020194b8.h"
 #include "main/code_02031cc4.h"
 
+#define DEEP_FRY_PIECE_WAITING 0
+#define DEEP_FRY_PIECE_SINKING 1
+#define DEEP_FRY_PIECE_RISING 2
+#define DEEP_FRY_PIECE_SERVED 4
+#define DEEP_FRY_PIECE_LOST 8
+#define DEEP_FRY_PIECE_FRYING 0x10
+#define DEEP_FRY_PIECE_SPLAT_DONE 0x20
+#define DEEP_FRY_PIECE_GONE 0x40
+#define DEEP_FRY_PIECE_BURNT 0x80
+#define DEEP_FRY_PIECE_LET_GO 0x200
+
+#define DEEP_FRY_SERVE_EFFECT 0x100
+
 struct Unk02053080X;
 struct DeepFryParams;
 struct DeepFryWork;

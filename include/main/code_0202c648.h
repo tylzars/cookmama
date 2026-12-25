@@ -5,6 +5,9 @@
 #include "code_02076fc8.h"
 #include "main/code_0202bb04.h"
 
+#define FADE_SCREEN_MAIN 1
+#define FADE_SCREEN_SUB 2
+
 struct Shape;
 struct FadeInWork;
 struct Unk0202e6ac;

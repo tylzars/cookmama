@@ -11,6 +11,9 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
+#define DEEP_FRY_SLOT_FIRST 1
+#define DEEP_FRY_SLOT_SECOND 2
+
 struct DeepFryPiece gDeepFryPieces[10];
 
 struct Rect gDeepFryServeRect;
@@ -46,7 +49,7 @@ void DeepFryPlay(void) {
         }
     }
     for (i = 0; i < work->mPieceCount; i++) {
-        if (gDeepFryPieces[i].mState == 0) {
+        if (gDeepFryPieces[i].mState == DEEP_FRY_PIECE_WAITING) {
             if (work->mDragging == FALSE) {
                 if (IsPictureDown(gDeepFryPieces[i].mPicture, 0) != 0) {
                     work->mDragging = TRUE;
@@ -65,20 +68,20 @@ void DeepFryPlay(void) {
                         gDeepFryPieces[i].mPicture->mY < 0x32) {
                         gDeepFryPieces[i].mPicture->mPriority = 0x15;
                         gDeepFryPieces[i].mFryFrames = 0;
-                        gDeepFryPieces[i].mState = 1;
+                        gDeepFryPieces[i].mState = DEEP_FRY_PIECE_SINKING;
                         if (work->mInOilCount == 0) {
                             StopSound(0x47);
                             PlaySoundEffect(0x46);
                         }
                         work->mInOilCount++;
                     } else {
-                        gDeepFryPieces[i].mState = 8;
+                        gDeepFryPieces[i].mState = DEEP_FRY_PIECE_LOST;
                         work->mDoneCount++;
                     }
                     work->mDragging = FALSE;
                 }
             }
-        } else if (gDeepFryPieces[i].mState == 1) {
+        } else if (gDeepFryPieces[i].mState == DEEP_FRY_PIECE_SINKING) {
             if (gDeepFryPieces[i].mPicture->mY == 0x4f) {
                 gDeepFryPictures.mPictures[i]->mX = gDeepFryPieces[i].mPicture->mX;
             }
@@ -101,20 +104,20 @@ void DeepFryPlay(void) {
                     gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind] * 2 &&
                 work->mFryingCount < 2) {
                 if ((work->mFrySlotMask & 1) == 0) {
-                    gDeepFryPieces[i].mSlotBit = 1;
+                    gDeepFryPieces[i].mSlotBit = DEEP_FRY_SLOT_FIRST;
                 } else {
-                    gDeepFryPieces[i].mSlotBit = 2;
+                    gDeepFryPieces[i].mSlotBit = DEEP_FRY_SLOT_SECOND;
                 }
                 x = gDeepFryPieces[i].mPicture->mX;
                 y = gDeepFryPieces[i].mPicture->mY;
                 priority = gDeepFryPieces[i].mPicture->mPriority;
                 FreePictureAndClearPointer(&gDeepFryPieces[i].mPicture);
                 gDeepFryPieces[i].mPicture =
-                    CreatePicture(1, &gDeepFrySp10Files, gDeepFryPieces[i].mKind * 9 + 5, -1, 0);
+                    CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, gDeepFryPieces[i].mKind * 9 + 5, -1, 0);
                 PlacePicture(gDeepFryPieces[i].mPicture, x, y, priority);
-                gDeepFryPieces[i].mState = 2;
+                gDeepFryPieces[i].mState = DEEP_FRY_PIECE_RISING;
                 gDeepFryPictures.mPictures[i]->mX = -0x28;
-                if (gDeepFryPieces[i].mSlotBit == 1) {
+                if (gDeepFryPieces[i].mSlotBit == DEEP_FRY_SLOT_FIRST) {
                     gDeepFryPieces[i].mPicture->mPriority = 0x15;
                 } else {
                     gDeepFryPieces[i].mPicture->mPriority = 0x13;
@@ -122,19 +125,19 @@ void DeepFryPlay(void) {
                 work->mFrySlotMask |= gDeepFryPieces[i].mSlotBit;
                 work->mFryingCount++;
             }
-        } else if (gDeepFryPieces[i].mState == 2) {
-            floatY = gDeepFryPieces[i].mSlotBit == 1 ? 0x23 : 0x32;
+        } else if (gDeepFryPieces[i].mState == DEEP_FRY_PIECE_RISING) {
+            floatY = gDeepFryPieces[i].mSlotBit == DEEP_FRY_SLOT_FIRST ? 0x23 : 0x32;
             if (gDeepFryPieces[i].mPicture->mY > floatY) {
                 gDeepFryPieces[i].mPicture->mY--;
             } else {
                 gDeepFryPieces[i].mFryFrames = 0;
-                gDeepFryPieces[i].mState = 0x10;
+                gDeepFryPieces[i].mState = DEEP_FRY_PIECE_FRYING;
                 PlacePicture(gDeepFryPictures.mPictures[i], gDeepFryPieces[i].mPicture->mX,
                              gDeepFryPieces[i].mPicture->mY, (s16) (gDeepFryPieces[i].mPicture->mPriority - 1));
                 SetPictureAnim(gDeepFryPictures.mPictures[i], 5);
                 work->mFloatedCount++;
             }
-        } else if (gDeepFryPieces[i].mState == 0x10) {
+        } else if (gDeepFryPieces[i].mState == DEEP_FRY_PIECE_FRYING) {
             if (work->mHeldPieceIndex != i) {
                 gDeepFryPieces[i].mFryFrames++;
                 if (gDeepFryPieces[i].mFryFrames ==
@@ -146,9 +149,9 @@ void DeepFryPlay(void) {
                 } else if (gDeepFryPieces[i].mFryFrames ==
                            gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind] * 3) {
                     FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i]);
-                    gDeepFryPieces[i].mState = 8;
-                    gDeepFryPieces[i].mState |= 0x20;
-                    gDeepFryPieces[i].mState |= 0x80;
+                    gDeepFryPieces[i].mState = DEEP_FRY_PIECE_LOST;
+                    gDeepFryPieces[i].mState |= DEEP_FRY_PIECE_SPLAT_DONE;
+                    gDeepFryPieces[i].mState |= DEEP_FRY_PIECE_BURNT;
                     SetPictureAnim(gDeepFryPieces[i].mPicture, gDeepFryPieces[i].mKind + 0x10);
                     work->mDoneCount++;
                     work->mFryingCount--;
@@ -187,7 +190,7 @@ void DeepFryPlay(void) {
                 } else {
                     work->mHeldPieceIndex = -1;
                     work->mDragging = FALSE;
-                    gDeepFryPieces[i].mState = 0x200;
+                    gDeepFryPieces[i].mState = DEEP_FRY_PIECE_LET_GO;
                     if (!(gDeepFryServeRect.mLeft <= gDeepFryPieces[i].mPicture->mX &&
                           gDeepFryPieces[i].mPicture->mX <= gDeepFryServeRect.mRight &&
                           gDeepFryServeRect.mTop <= gDeepFryPieces[i].mPicture->mY &&
@@ -196,17 +199,17 @@ void DeepFryPlay(void) {
                     }
                 }
             }
-        } else if (gDeepFryPieces[i].mState == 0x200) {
+        } else if (gDeepFryPieces[i].mState == DEEP_FRY_PIECE_LET_GO) {
             if (gDeepFryServeRect.mLeft <= gDeepFryPieces[i].mPicture->mX &&
                 gDeepFryPieces[i].mPicture->mX <= gDeepFryServeRect.mRight &&
                 gDeepFryServeRect.mTop <= gDeepFryPieces[i].mPicture->mY &&
                 gDeepFryPieces[i].mPicture->mY <= gDeepFryServeRect.mBottom) {
-                gDeepFryPieces[i].mState = 4;
+                gDeepFryPieces[i].mState = DEEP_FRY_PIECE_SERVED;
                 gDeepFryPieces[i].mPicture->mPriority = 0x15 - work->mServedCount;
-                if ((work->mFlags & 0x100) == 0) {
-                    gDeepFryPictures.mServeEffectPicture = CreatePicture(1, &gDeepFrySp00Files, 2, -1, 1);
+                if ((work->mFlags & DEEP_FRY_SERVE_EFFECT) == 0) {
+                    gDeepFryPictures.mServeEffectPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp00Files, 2, -1, PICTURE_SCALED);
                     PlacePicture(gDeepFryPictures.mServeEffectPicture, 0x32, 0x78, 0x18);
-                    work->mFlags |= 0x100;
+                    work->mFlags |= DEEP_FRY_SERVE_EFFECT;
                 }
                 if (gDeepFryPieces[i].mDoneness == 2) {
                     IncrementPieceCounter();
@@ -216,18 +219,18 @@ void DeepFryPlay(void) {
             } else if (gDeepFryPieces[i].mPicture->mY < 0x8c) {
                 gDeepFryPieces[i].mPicture->mY += 5;
             } else {
-                gDeepFryPieces[i].mState = 8;
+                gDeepFryPieces[i].mState = DEEP_FRY_PIECE_LOST;
                 work->mDoneCount++;
             }
-        } else if (gDeepFryPieces[i].mState != 4 && (gDeepFryPieces[i].mState & 8) != 0) {
-            if ((gDeepFryPieces[i].mState & 0x80) != 0) {
-                if ((gDeepFryPieces[i].mState & 0x40) == 0) {
+        } else if (gDeepFryPieces[i].mState != DEEP_FRY_PIECE_SERVED && (gDeepFryPieces[i].mState & DEEP_FRY_PIECE_LOST) != 0) {
+            if ((gDeepFryPieces[i].mState & DEEP_FRY_PIECE_BURNT) != 0) {
+                if ((gDeepFryPieces[i].mState & DEEP_FRY_PIECE_GONE) == 0) {
                     gDeepFryPieces[i].mPicture->mY++;
                     if (gDeepFryPieces[i].mPicture->mY >= 0x50) {
-                        gDeepFryPieces[i].mState |= 0x40;
+                        gDeepFryPieces[i].mState |= DEEP_FRY_PIECE_GONE;
                     }
                 }
-            } else if ((gDeepFryPieces[i].mState & 0x20) == 0) {
+            } else if ((gDeepFryPieces[i].mState & DEEP_FRY_PIECE_SPLAT_DONE) == 0) {
                 gDeepFryPieces[i].mPicture->mY += 5;
                 if (gDeepFryPieces[i].mPicture->mY >= 0x8c) {
                     SetPictureAnim(
@@ -236,24 +239,24 @@ void DeepFryPlay(void) {
                             gDeepFryPieces[i].mFryFrames /
                                 gDeepFryParams[gDeepFryVariant].mDonenessFrameCount[gDeepFryPieces[i].mKind]);
                     gDeepFryPieces[i].mPicture->mPriority = 1;
-                    gDeepFryPictures.mPictures[i + 0x19] = CreatePicture(1, &gDeepFrySp10Files, -1, 0xf, 0);
+                    gDeepFryPictures.mPictures[i + 0x19] = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, -1, 0xf, 0);
                     PlacePicture(gDeepFryPictures.mPictures[i + 0x19], gDeepFryPieces[i].mPicture->mX,
                                  gDeepFryPieces[i].mPicture->mY, (s16) (gDeepFryPieces[i].mPicture->mPriority + 1));
-                    gDeepFryPictures.mPictures[i + 0xf] = CreatePicture(1, &gDeepFrySp10Files, -1, 0xe, 0);
+                    gDeepFryPictures.mPictures[i + 0xf] = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, -1, 0xe, 0);
                     PlacePicture(gDeepFryPictures.mPictures[i + 0xf], gDeepFryPieces[i].mPicture->mX,
                                  gDeepFryPieces[i].mPicture->mY, gDeepFryPieces[i].mPicture->mPriority);
-                    gDeepFryPieces[i].mState |= 0x20;
+                    gDeepFryPieces[i].mState |= DEEP_FRY_PIECE_SPLAT_DONE;
                 }
-            } else if ((gDeepFryPieces[i].mState & 0x40) == 0 &&
+            } else if ((gDeepFryPieces[i].mState & DEEP_FRY_PIECE_GONE) == 0 &&
                        IsPictureAnimFinished(gDeepFryPieces[i].mPicture) != 0) {
                 FreePictureAndClearPointer(&gDeepFryPieces[i].mPicture);
                 FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0x19]);
                 FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0xf]);
-                gDeepFryPieces[i].mState |= 0x40;
+                gDeepFryPieces[i].mState |= DEEP_FRY_PIECE_GONE;
             }
         }
     }
-    if ((work->mFlags & 0x100) != 0) {
+    if ((work->mFlags & DEEP_FRY_SERVE_EFFECT) != 0) {
         gDeepFryPictures.mServeEffectPicture->mScaleX += 0x46;
         gDeepFryPictures.mServeEffectPicture->mScaleY += 0x32;
         if (gDeepFryPictures.mServeEffectPicture->mScaleX >= 0x1fa0) {

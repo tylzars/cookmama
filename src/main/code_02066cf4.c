@@ -40,7 +40,7 @@ void SauteTossCreateFadePicture(void) {
     struct SauteTossAddWork *work;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, gSauteTossSp00Files, 0, 1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSauteTossSp00Files, 0, 1, 0);
     work->mPicture->mX = 0x80;
     work->mPicture->mY = 0x48;
     work->mPicture->mPriority = 0x14;
@@ -141,7 +141,7 @@ void RollMeatballLoad(void) {
     LoadPictureFiles(&names[2], gRollMeatballKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, gRollMeatballFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gRollMeatballFontFiles);
 }
 
 void RollMeatballRelease(void) {
@@ -185,16 +185,16 @@ void RollMeatballCreatePictures(void) {
     struct Picture *bowlPicture;
 
     work = GetCurrentTask();
-    work->mHandPicture = CreatePicture(1, &gRollMeatballSp00Files, 0, -1, 0);
+    work->mHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollMeatballSp00Files, 0, -1, 0);
     work->mHandPicture->mX = 0x40;
     work->mHandPicture->mY = 0x68;
     work->mHandPicture->mPriority = 0x1e;
-    work->mBallPicture = CreatePicture(1, gRollMeatballSp10Files, 3, -1, 2);
+    work->mBallPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRollMeatballSp10Files, 3, -1, PICTURE_ROTATED);
     work->mBallPicture->mX = 0x40;
     work->mBallPicture->mY = 0x62;
     work->mBallPicture->mPriority = 0x17;
     work->mBallPicture->mAlpha = 0;
-    bowlPicture = CreatePicture(1, gRollMeatballKsp01Files, 0, -1, 0);
+    bowlPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRollMeatballKsp01Files, 0, -1, 0);
     bowlPicture->mX = 0xb8;
     bowlPicture->mY = 0x60;
     bowlPicture->mPriority = 0x28;
@@ -207,7 +207,7 @@ void RollMeatballWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYajiAnim0(0xb8, 0x60);
     *updateCallback = RollMeatballPlay;
 }
@@ -217,7 +217,7 @@ void RollMeatballPlay(void) {
 
     work = GetCurrentTask();
     gRollMeatballStateFuncs[work->mState]();
-    if (GetClockState() != 2 || work->mState != 0) {
+    if (GetClockState() != CLOCK_TIME_UP || work->mState != 0) {
         if (GetCooking()->mCookMode == 4) {
             return;
         }
@@ -225,7 +225,7 @@ void RollMeatballPlay(void) {
             return;
         }
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = RollMeatballWaitEnd;
 }
 
@@ -280,7 +280,7 @@ void AdvanceRollMeatballRoll(void) {
         middleDx = 0x40 - touch->mX;
         middleDy = 0x68 - touch->mY;
         if (middleDx * middleDx + middleDy * middleDy <= 0x1000) {
-            SetYajiState(2);
+            SetYajiState(YAJI_STATE_HIDE2);
             angle = FX_Atan2Idx(middleDy, middleDx);
             prevAngle = work->mPrevAngle;
             if (prevAngle != 0) {
@@ -330,7 +330,7 @@ void AdvanceRollMeatballRoll(void) {
         work->mPrevAngle = 0;
         return;
     }
-    SetYajiState(-1);
+    SetYajiState(YAJI_STATE_BLINK_LATER);
     work->mPrevAngle = 0;
 }
 
@@ -383,8 +383,8 @@ void RollMeatballPieceInit(void) {
     s32 offsetY;
 
     work = GetCurrentTask();
-    work->mPicture = CreatePicture(1, gRollMeatballSp10Files, 0, -1, 0);
-    work->mSecondPicture = CreatePicture(1, gRollMeatballSp10Files, 1, -1, 0);
+    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRollMeatballSp10Files, 0, -1, 0);
+    work->mSecondPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRollMeatballSp10Files, 1, -1, 0);
     index = work->mIndex;
     if (index == 0) {
         spot = 0;
@@ -412,7 +412,7 @@ void AdvanceRollMeatballPiece(void) {
     struct RollMeatballPieceWork *work;
 
     work = GetCurrentTask();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     if (work->mWork->mPieceHandle != 0) {

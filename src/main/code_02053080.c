@@ -65,7 +65,7 @@ void DeepFryWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if ((work->mFlags & 0x100) != 0) {
+    if ((work->mFlags & DEEP_FRY_SERVE_EFFECT) != 0) {
         effect = gDeepFryPictures.mServeEffectPicture;
         effect->mScaleX = effect->mScaleX + 0x50;
         grownEffect = gDeepFryPictures.mServeEffectPicture;
@@ -83,16 +83,16 @@ void DeepFryWaitEnd(void) {
         overImage = 0xe;
         do {
             state = piece->mState;
-            if ((state & 8) != 0) {
-                if ((state & 0x80) != 0) {
-                    if ((state & 0x40) == 0) {
+            if ((state & DEEP_FRY_PIECE_LOST) != 0) {
+                if ((state & DEEP_FRY_PIECE_BURNT) != 0) {
+                    if ((state & DEEP_FRY_PIECE_GONE) == 0) {
                         sinking = piece->mPicture;
                         sinking->mY = sinking->mY + 1;
                         if (piece->mPicture->mY >= 0x50) {
-                            piece->mState = piece->mState | 0x40;
+                            piece->mState = piece->mState | DEEP_FRY_PIECE_GONE;
                         }
                     }
-                } else if ((state & 0x20) == 0) {
+                } else if ((state & DEEP_FRY_PIECE_SPLAT_DONE) == 0) {
                     falling = piece->mPicture;
                     falling->mY = falling->mY + 5;
                     fallen = piece->mPicture;
@@ -104,23 +104,23 @@ void DeepFryWaitEnd(void) {
                         piece->mPicture->mPriority = 1;
                         underIndex = i + 0x19;
                         gDeepFryPictures.mPictures[underIndex] =
-                            CreatePicture(1, &gDeepFrySp10Files, -1, underImage, underFlags);
+                            CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, -1, underImage, underFlags);
                         underPiece = piece->mPicture;
                         PlacePicture(gDeepFryPictures.mPictures[underIndex], underPiece->mX, underPiece->mY,
                                      (s16) (underPiece->mPriority + 1));
                         overIndex = i + 0xf;
                         gDeepFryPictures.mPictures[overIndex] =
-                            CreatePicture(1, &gDeepFrySp10Files, -1, overImage, overFlags);
+                            CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, -1, overImage, overFlags);
                         overPiece = piece->mPicture;
                         PlacePicture(gDeepFryPictures.mPictures[overIndex], overPiece->mX, overPiece->mY,
                                      (s16) (overPiece->mPriority - 1));
-                        piece->mState = piece->mState | 0x20;
+                        piece->mState = piece->mState | DEEP_FRY_PIECE_SPLAT_DONE;
                     }
-                } else if ((state & 0x40) == 0 && IsPictureAnimFinished(piece->mPicture) != 0) {
+                } else if ((state & DEEP_FRY_PIECE_GONE) == 0 && IsPictureAnimFinished(piece->mPicture) != 0) {
                     FreePictureAndClearPointer(&piece->mPicture);
                     FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0x19]);
                     FreePictureAndClearPointer(&gDeepFryPictures.mPictures[i + 0xf]);
-                    piece->mState = piece->mState | 0x40;
+                    piece->mState = piece->mState | DEEP_FRY_PIECE_GONE;
                 }
             }
             piece++;
@@ -279,7 +279,7 @@ void MeasureRiceStart(void) {
     MeasureRicePrintTitle();
     MeasureRiceCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x3e8);
     work->mUpdateCallback = MeasureRiceWaitStart;
 }
@@ -291,7 +291,7 @@ void MeasureRiceWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *update = MeasureRicePlay;
 }
 
@@ -318,27 +318,27 @@ void MeasureRiceCreatePictures(void) {
     void *cupTop;
 
     work = GetCurrentTask();
-    container = CreatePicture(1, &gMeasureRiceKsp00Files, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
+    container = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceKsp00Files, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
     gMeasureRicePictures.mContainerPicture = (struct Picture *) container;
     PlacePicture(container, 0x50, 0x7c, 0x14);
     if (gMeasureRiceVariant == 0) {
-        switchBase = CreatePicture(1, &gMeasureRiceSp00Files, 0, -1, 0);
+        switchBase = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, 0, -1, 0);
         (*(struct Unk02053080X *) &gMeasureRicePictures).mSwitchBasePicture = switchBase;
         PlacePicture(switchBase, 0xe2, 0x5c, 0x14);
     }
-    containerFront = CreatePicture(1, &gMeasureRiceSp00Files, 6, -1, 0);
+    containerFront = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, 6, -1, 0);
     (*(struct Unk02053080X *) &gMeasureRicePictures).mContainerFrontPicture = containerFront;
     PlacePicture(containerFront, 0x50, 0x7c, 0xd);
-    containerBack = CreatePicture(1, &gMeasureRiceSp00Files, 9, -1, 0);
+    containerBack = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, 9, -1, 0);
     (*(struct Unk02053080X *) &gMeasureRicePictures).mContainerBackPicture = containerBack;
     PlacePicture(containerBack, 0x50, 0x7c, 0x11);
-    goalLine = CreatePicture(1, &gMeasureRiceSp00Files, 7, -1, 0);
+    goalLine = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, 7, -1, 0);
     (*(struct Unk02053080X *) &gMeasureRicePictures).mGoalLinePicture = goalLine;
     PlacePicture(goalLine, 0x50, (s16) (0x9d - (work->mGoalAmount << 1)), 0xa);
-    contents = CreatePicture(1, &gMeasureRiceSp00Files, 8, -1, 0);
+    contents = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, 8, -1, 0);
     gMeasureRicePictures.mContentsPicture = contents;
     PlacePicture(contents, 0x50, 0x9d, 0xe);
-    switchPicture = CreatePicture(1, &gMeasureRiceSp00Files, 0xd, -1, 0x80);
+    switchPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, 0xd, -1, PICTURE_CELL_BOUNDS);
     variant = gMeasureRiceVariant;
     gMeasureRicePictures.mSwitchPicture = switchPicture;
     if (variant == 0) {
@@ -346,24 +346,24 @@ void MeasureRiceCreatePictures(void) {
     } else {
         PlacePicture(switchPicture, 0xec, 0x4c, 0x12);
     }
-    hint = CreatePicture(1, &gMeasureRiceSp00Files, -1, 0, 0);
+    hint = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp00Files, -1, 0, 0);
     hintX = gMeasureRiceHintX;
     hintY = gMeasureRiceHintY;
     gMeasureRicePictures.mHintPicture = hint;
     PlacePicture(hint, hintX, hintY, 0xc);
-    cup = CreatePicture(1, &gMeasureRiceSp10Files, 0, -1, 0);
+    cup = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, 0, -1, 0);
     gMeasureRicePictures.mCupPicture = cup;
     PlacePicture(cup, 0xe2, 0x89, 0xb);
     if (gMeasureRiceVariant != 0) {
-        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, 7, -1, 0);
+        gMeasureRicePictures.mStreamPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, 7, -1, 0);
     } else {
-        gMeasureRicePictures.mStreamPicture = CreatePicture(1, &gMeasureRiceSp10Files, -1, 9, 0);
+        gMeasureRicePictures.mStreamPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, -1, 9, 0);
     }
     PlacePicture(gMeasureRicePictures.mStreamPicture, -0x14, 0, 0xf);
-    splash = CreatePicture(1, &gMeasureRiceSp10Files, -1, 3, 0);
+    splash = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, -1, 3, 0);
     gMeasureRicePictures.mSplashPicture = splash;
     PlacePicture(splash, -0x14, 0x68, 0xb);
-    cupTop = CreatePicture(1, &gMeasureRiceSp10Files, -1, 4, 0);
+    cupTop = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceSp10Files, -1, 4, 0);
     gMeasureRicePictures.mCupTopPicture = cupTop;
     PlacePicture(cupTop, -0x32, 0x68, 0xb);
 }

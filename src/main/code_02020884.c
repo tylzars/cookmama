@@ -140,7 +140,7 @@ void AdvancePourPot(void) {
             if (IsIntroPlaying() != FALSE) {
                 return;
             }
-            SetClockState(1);
+            SetClockState(CLOCK_RUNNING);
             work->mState = work->mState + 1;
             break;
         case 2:
@@ -149,7 +149,7 @@ void AdvancePourPot(void) {
             }
             break;
         case 3:
-            SetClockState(0);
+            SetClockState(CLOCK_STOPPED);
             grade = 0;
             count = gPourMidPieceCount;
             if (count < 2) {
@@ -170,11 +170,11 @@ void AdvancePourPot(void) {
 }
 
 void CreatePourPotPictures(struct PourWork *work) {
-    work->mKsp00Picture = CreatePicture(1, gPourPotFiles, 2, -1, 0);
+    work->mKsp00Picture = CreatePicture(PICTURE_KIND_3D_CELL, gPourPotFiles, 2, -1, 0);
     PlacePicture(work->mKsp00Picture, 0x80, 0x60, 0x1e);
-    work->mSp00Picture = CreatePicture(1, &gPourPotSp00Files, 0, -1, 0);
+    work->mSp00Picture = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotSp00Files, 0, -1, 0);
     PlacePicture(work->mSp00Picture, 0x80, 0x60, 0x14);
-    work->mYaji00Picture = CreatePicture(1, &gPourPotYaji00Files, -1, 2, 0);
+    work->mYaji00Picture = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotYaji00Files, -1, 2, 0);
     PlacePicture(work->mYaji00Picture, 0xe0, 0x54, 0xa);
 }
 

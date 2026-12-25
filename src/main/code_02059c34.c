@@ -44,7 +44,7 @@ void ChopSliceInit(void) {
         gapFrames = piece->mCutGapFrames;
         anim = gapFrames < 8 ? 1 : gapFrames < 0x10 ? 2 : 3;
     }
-    piece->mPicture = CreatePicture(1, &gChopSp10Files, anim, -1, 1);
+    piece->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp10Files, anim, -1, PICTURE_SCALED);
     piece->mPicture->mX = piece->mX;
     piece->mPicture->mY = piece->mY;
     piece->mPicture->mPriority = 0x3c - piece->mCutNumber;
@@ -323,7 +323,7 @@ void RiceTimerLoad(void) {
 
     LoadPictureFiles(&names, &gRiceTimerSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gRiceTimerFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gRiceTimerFontFiles);
     InitBubble(&gRiceTimerFontFiles);
 }
 
@@ -363,18 +363,18 @@ void RiceTimerCreatePictures(void) {
 
     work = GetCurrentTask();
     for (i = 0; i <= 1; i++) {
-        work->mPictures[i] = CreatePicture(1, &gRiceTimerSp00Files, 0, -1, 0);
+        work->mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerSp00Files, 0, -1, 0);
         work->mPictures[i]->mX = i == 0 ? 0x36 : 0x66;
         work->mPictures[i]->mY = 0x50;
         work->mPictures[i]->mPriority = 0x32;
     }
     for (i = 0; i < 0xa; i++) {
-        work->mPictures[i + 2] = CreatePicture(1, &gRiceTimerSp00Files, (i + 1) % 0xa * 2 + 0xb, -1, 0);
+        work->mPictures[i + 2] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerSp00Files, (i + 1) % 0xa * 2 + 0xb, -1, 0);
         work->mPictures[i + 2]->mX = i % 3 * 0x20 + 0xa0;
         work->mPictures[i + 2]->mY = i / 3 * 0x20 + 0x30;
         work->mPictures[i + 2]->mPriority = 0x32;
     }
-    work->mConfirmPicture = CreatePicture(1, &gRiceTimerSp00Files, 0x1f, -1, 0);
+    work->mConfirmPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerSp00Files, 0x1f, -1, 0);
     work->mConfirmPicture->mX = 0xd0;
     work->mConfirmPicture->mY = 0x90;
     work->mConfirmPicture->mPriority = 0x32;
@@ -389,9 +389,9 @@ void RiceTimerWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     language = GetLanguage();
-    OS_SPrintf(gRiceTimerText, formats[language], FormatPaddedNumber(work->mGoalMinutes, 0));
+    OS_SPrintf(gRiceTimerText, formats[language], FormatPaddedNumber(work->mGoalMinutes, NUMBER_PAD_NONE));
     ShowBubble(gRiceTimerText);
     work->mUpdateCallback = RiceTimerPlay;
 }
@@ -428,10 +428,10 @@ void RiceTimerPlay(void) {
             SetPictureCell(work->mPictures[work->mPressedIndex], work->mPictures[work->mPressedIndex]->mImageIndex - 1);
         }
     }
-    if (GetClockState() != 2 && work->mIsConfirmed != TRUE) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mIsConfirmed != TRUE) {
         return;
     }
     work->mStateFrames = 0;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = RiceTimerWaitEnd;
 }

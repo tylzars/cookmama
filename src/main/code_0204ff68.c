@@ -57,7 +57,7 @@ void RemoveTendonCreateCutPicture(void) {
     oldY = picture->mY;
     FreePictureAndClearPointer((struct Picture **) ((u8 *) gRemoveTendonTendons + offset));
     anim = gRemoveTendonTendons[work->mTendonIndex].mIsSideways == FALSE ? 5 : 1;
-    gRemoveTendonTendons[work->mTendonIndex].mPicture = CreatePicture(3, &gRemoveTendonMainSp00Files, anim, -1, 0);
+    gRemoveTendonTendons[work->mTendonIndex].mPicture = CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonMainSp00Files, anim, -1, 0);
     PlacePicture(gRemoveTendonTendons[work->mTendonIndex].mPicture, oldX, oldY, 1);
     work->mRemoveRequested = TRUE;
 }
@@ -99,7 +99,7 @@ void RemoveTendonSetResult(void) {
             tendon++;
         } while (i < work->mTendonCount);
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = RemoveTendonWaitEnd;
 }
 
@@ -237,7 +237,7 @@ void SteamStart(void) {
     SteamPrintTitle();
     SteamCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     SetClockFrameCount(0x640);
     work->mUpdateCallback = SteamWaitStart;
 }
@@ -262,37 +262,37 @@ void SteamCreatePictures(void) {
     s32 index;
 
     work = GetCurrentTask();
-    gSteamPictures.mPictures[0xe] = CreatePicture(1, &gSteamSp02Files, 0, -1, 0);
+    gSteamPictures.mPictures[0xe] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp02Files, 0, -1, 0);
     PlacePicture(gSteamPictures.mPictures[0xe], 0x5d, 0x60, work->mItemCount + 0x13);
     for (i = 0; i < 4; i++) {
         index = i + 1;
-        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamSp02Files, 2, -1, 2);
+        gSteamPictures.mPictures[index] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp02Files, 2, -1, PICTURE_ROTATED);
         gSteamPictures.mPictures[index]->mAngle = i * 0xffff / 4;
     }
     PlacePicture(gSteamPictures.mPictures[0x1], 0x5d, 0x61, 0x12);
     PlacePicture(gSteamPictures.mPictures[0x2], 0x5c, 0x60, 0x11);
     PlacePicture(gSteamPictures.mPictures[0x3], 0x5d, 0x5f, 0x10);
     PlacePicture(gSteamPictures.mPictures[0x4], 0x5e, 0x60, 0xf);
-    gSteamPictures.mPictures[0xd] = CreatePicture(1, &gSteamSp01Files, 2, -1, 0);
+    gSteamPictures.mPictures[0xd] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp01Files, 2, -1, 0);
     PlacePicture(gSteamPictures.mPictures[0xd], 0x14, 0xb6, 0x10);
     for (i = 0; i < work->mItemCount; i++) {
         itemY = i * 0xf + 0x32;
         index = i + 5;
-        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamSp10Files, 1, -1, 0);
+        gSteamPictures.mPictures[index] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp10Files, 1, -1, 0);
         PlacePicture(gSteamPictures.mPictures[index], 0xe6, itemY, work->mItemCount + 0x10 - i);
     }
-    gSteamPictures.mPictures[0x16] = CreatePicture(1, &gSteamSp01Files, 1, -1, 0);
+    gSteamPictures.mPictures[0x16] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp01Files, 1, -1, 0);
     PlacePicture(gSteamPictures.mPictures[0x16], 0xe6, 0x64, work->mItemCount + 0x17);
-    gSteamPictures.mPictures[0] = CreatePicture(1, &gSteamSp01Files, 0, -1, 0);
+    gSteamPictures.mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp01Files, 0, -1, 0);
     PlacePicture(gSteamPictures.mPictures[0], 0xb4, 0xa, work->mItemCount + 0x16);
     for (i = 0; i < 4; i++) {
         index = i + 0x12;
-        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamSp01Files, -1, 8, 0);
+        gSteamPictures.mPictures[index] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamSp01Files, -1, 8, 0);
         gSteamPictures.mPictures[index]->mX = -0x32;
     }
     for (i = 0; i < 3; i++) {
         index = i + 0xf;
-        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamKsp00Files, -1, 6, 0);
+        gSteamPictures.mPictures[index] = CreatePicture(PICTURE_KIND_3D_CELL, &gSteamKsp00Files, -1, 6, 0);
         PlacePicture(gSteamPictures.mPictures[index], -0x32, 0x60, 1);
     }
     SteamPlaceGuides();
@@ -308,9 +308,9 @@ void SteamPlay(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     press = GetPressedTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         RecordStepResultWrapper(2);
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = SteamWaitEnd;
         return;
     }
@@ -366,7 +366,7 @@ void SteamPlay(void) {
     }
     PlaySoundEffect(0x38);
     RecordStepResultWrapper((work->mFlags & STEAM_LID_ON) != 0 ? 0 : 2);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mFlags |= STEAM_SWITCHED_ON;
     work->mUpdateCallback = SteamWaitEnd;
 }

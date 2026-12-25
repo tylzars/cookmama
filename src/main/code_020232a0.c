@@ -52,22 +52,22 @@ void AdvanceRecipeButton(void) {
             kind = work->mKind;
             switch (kind) {
                 case 2:
-                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 9, 1);
+                    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 9, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0xd0, 0xb4, 0x1f);
                     work->mDelayFrameCount = 0xa;
                     break;
                 case 1:
-                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 8, 1);
+                    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 8, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x80, 0xb4, 0x1f);
                     work->mDelayFrameCount = 0;
                     break;
                 case 3:
-                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 4, 1);
+                    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 4, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
                     work->mDelayFrameCount = 5;
                     break;
                 case 0:
-                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 7, 1);
+                    work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 7, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
                     work->mDelayFrameCount = 5;
                     break;

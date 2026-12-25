@@ -51,14 +51,14 @@ void CoatNextIngredient(void) {
     }
     FreePictureAndClearPointer(&gCoatIngredients[ingredient].mPicture);
     if (ingredient == 0) {
-        gCoatIngredients[ingredient].mPicture = CreatePicture(1, &gCoatFiles[1], 4, -1, 0);
+        gCoatIngredients[ingredient].mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[1], 4, -1, 0);
         if (gCoatVariants[gCoatVariant].mIngredientCount == 2) {
             PlacePicture(gCoatIngredients[ingredient].mPicture, 0x80, 0x42, 2);
         } else {
             PlacePicture(gCoatIngredients[ingredient].mPicture, 0x80, 0x60, 2);
         }
     } else {
-        gCoatIngredients[ingredient].mPicture = CreatePicture(1, &gCoatFiles[1], 0x24, -1, 0);
+        gCoatIngredients[ingredient].mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[1], 0x24, -1, 0);
         PlacePicture(gCoatIngredients[ingredient].mPicture, 0x80, 0x7e, 2);
     }
     if ((gCoatVariants[gCoatVariant].mIngredientCount == 2 && work->mDoneCount >= work->mDoneLimit - 1) ||
@@ -110,7 +110,7 @@ void PlaceOnStickInit(void) {
         gPlaceOnStickPieces[i].mStickIndex = -1;
         gPlaceOnStickPieces[i].mStackPos = -1;
         gPlaceOnStickPictures.mPictures[i + 0xc] =
-            CreatePicture(1, &gPlaceOnStickSp10Files, gPlaceOnStickPieces[i].mKind << 1, -1, 0);
+            CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp10Files, gPlaceOnStickPieces[i].mKind << 1, -1, 0);
         if (i < 0xc) {
             gPlaceOnStickTraySpotTaken[i] = 1;
             gPlaceOnStickPieces[i].mTraySpot = i;
@@ -121,7 +121,7 @@ void PlaceOnStickInit(void) {
         }
     }
     AddTask(InitClock, 0x15);
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowPieceCounter(0x1d, 3);
     RequestNextScene(NULL);
     work = (struct PlaceOnStickWork *) AddTask(PlaceOnStickStart, 0x10);
@@ -242,7 +242,7 @@ void PlaceOnStickStart(void) {
         gPlaceOnStickPieces[i].mStacked = 0;
     }
     SetClockFrameCount((s16) (work->mStickCount * 0x4b0));
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     for (stick = 0; stick < work->mStickCount; stick++) {
         for (level = 0; level < 4; level++) {
             work->mPlacedKinds[stick][level] = -1;
@@ -278,7 +278,7 @@ void PlaceOnStickCreatePictures(void) {
 
     work = GetCurrentTask();
     for (i = 0; i < work->mStickCount; i++) {
-        gPlaceOnStickPictures.mPictures[i + 0x3c] = CreatePicture(1, &gPlaceOnStickSp00Files, 0, -1, 0);
+        gPlaceOnStickPictures.mPictures[i + 0x3c] = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 0, -1, 0);
         PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x3c],
                      (s16) ((i == 0   ? 0
                              : i == 1 ? -0x3c
@@ -289,14 +289,14 @@ void PlaceOnStickCreatePictures(void) {
     for (stick = 0; stick < work->mStickCount; stick++) {
         for (i = 0; i < 4; i++) {
             gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4] =
-                CreatePicture(1, &gPlaceOnStickSp10Files, work->mWantedKinds[stick][i] << 1, -1, 0x8008);
+                CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp10Files, work->mWantedKinds[stick][i] << 1, -1, 0x8008);
             PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4],
                          gPlaceOnStickPictures.mPictures[stick + 0x3c]->mX, (s16) (0x78 - i * 0x14), 1);
         }
     }
-    gPlaceOnStickPictures.mUnk_108 = CreatePicture(1, &gPlaceOnStickSp00Files, 1, -1, 0);
+    gPlaceOnStickPictures.mUnk_108 = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 1, -1, 0);
     PlacePicture(gPlaceOnStickPictures.mUnk_108, 0xf2, 0x60, 0x14);
-    gPlaceOnStickPictures.mPromptPicture = CreatePicture(1, &gPlaceOnStickSp00Files, 4, -1, 0);
+    gPlaceOnStickPictures.mPromptPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 4, -1, 0);
     PlacePicture(gPlaceOnStickPictures.mPromptPicture, 0x80, 0xc8, 0xa);
 }
 
@@ -307,7 +307,7 @@ void PlaceOnStickWaitTouch(void) {
 
     work = GetCurrentTask();
     press = GetPressedTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         work->mUpdateCallback = PlaceOnStickSetResult;
         return;
     }
@@ -318,7 +318,7 @@ void PlaceOnStickWaitTouch(void) {
         FreePictureAndClearPointer(&gPlaceOnStickPictures.mPictures[i + 0x30]);
     }
     gPlaceOnStickPictures.mPromptPicture->mY = 0xc8;
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     StopSound(0xe);
     StopSound(0xf);
     StopSound(0x10);

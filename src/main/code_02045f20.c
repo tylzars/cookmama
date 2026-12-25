@@ -45,7 +45,7 @@ void PourHotWaterPlay(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         PourHotWaterSetResult();
         return;
     }
@@ -119,7 +119,7 @@ void PourHotWaterSetResult(void) {
         result = level <= goal - 4 || goal + 4 <= level ? 2 : level <= goal - 1 || goal + 1 <= level;
     }
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = PourHotWaterWaitEnd;
 }
 
@@ -174,7 +174,7 @@ void ArrangePlateExit(void) {
     cooking = GetCooking();
     DeleteAllTexts();
     if (cooking->mCookMode == 1) {
-        FreePicturesOfKind(4);
+        FreePicturesOfKind(PICTURE_KIND_SUB);
         FreePicturesWithoutFlags(0x2000);
         files = &gArrangePlateKsp02Files;
         fileIndex = 0;
@@ -285,26 +285,26 @@ void ArrangePlateCreatePictures(void) {
     void *removeModePicture;
 
     GetCurrentTask();
-    backPicture = CreatePicture(1, &gArrangePlateKsp02Files, 0, -1, 0x1000);
+    backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateKsp02Files, 0, -1, 0x1000);
     gArrangePlatePictures.mUnk_68 = backPicture;
     PlacePicture(backPicture, 0x80, 0x60, 0x32);
-    singlePiece = CreatePicture(1, &gArrangePlateSp10Files, 0xb, -1, 0x2000);
+    singlePiece = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0xb, -1, 0x2000);
     gArrangePlatePictures.mSinglePiecePicture = singlePiece;
     PlacePicture(singlePiece, -0x64, 0xb0, 0x30);
     for (i = 0; i < 0x14; i++) {
-        gArrangePlatePictures.mFoodPictures[i] = CreatePicture(1, &gArrangePlateSp10Files, 0xe, -1, 0x2000);
+        gArrangePlatePictures.mFoodPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0xe, -1, 0x2000);
         PlacePicture(gArrangePlatePictures.mFoodPictures[i], -0x64, 0xb0, 0x30);
     }
     if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
         for (i = 0; i < 5; i++) {
-            gArrangePlatePictures.mFoodPictures[i + 0x15] = CreatePicture(1, &gArrangePlateSp10Files, 0x14, -1, 0x2000);
+            gArrangePlatePictures.mFoodPictures[i + 0x15] = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0x14, -1, 0x2000);
             PlacePicture(gArrangePlatePictures.mFoodPictures[i + 0x15], -0x64, 0xb0, 0x30);
         }
     }
-    finishPicture = CreatePicture(1, &gArrangePlateSp10Files, 0x15, -1, 0x1000);
+    finishPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0x15, -1, 0x1000);
     gArrangePlatePictures.mFinishPicture = finishPicture;
     PlacePicture(finishPicture, 0x1e, 0xa0, 0x30);
-    removeModePicture = CreatePicture(1, &gArrangePlateSp10Files, 0x17, -1, 0);
+    removeModePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0x17, -1, 0);
     gArrangePlatePictures.mRemoveModePicture = removeModePicture;
     PlacePicture(removeModePicture, 0x80, 0x83, 2);
 }

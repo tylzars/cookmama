@@ -4,6 +4,9 @@
 #include "main/code_020194b8.h"
 #include "main/code_0206fccc.h"
 
+#define INGREDIENT_KIND_LIQUID 1
+#define INGREDIENT_KIND_SALT 2
+
 struct AddIngredientsPromptWork;
 struct AddIngredientsEntry;
 struct AddIngredientsRecipe;

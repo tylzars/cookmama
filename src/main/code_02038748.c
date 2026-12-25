@@ -25,6 +25,10 @@
 #include "registers.h"
 #include "main/code_0202a2a0.h"
 
+#define SLICE_TOP_REACHED 4
+#define SLICE_BOTTOM_REACHED 8
+#define SLICE_COLUMN_TOUCHED 0x40
+
 struct SliceUpChoiceSet gSliceUpChoices;
 
 struct Picture *gSliceSprites[9];
@@ -61,11 +65,11 @@ void SliceUpWaitTouch(void) {
             return;
         }
         work->mStateFrames = 0;
-        SetClockState(1);
+        SetClockState(CLOCK_RUNNING);
         work->mUpdateCallback = SliceUpAdvancePiece;
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     work->mUpdateCallback = SliceUpAdvancePiece;
 }
 
@@ -108,7 +112,7 @@ void SliceUpAdvancePiece(void) {
                 return;
             }
             RecordStepResultWrapper(0);
-            SetClockState(0);
+            SetClockState(CLOCK_STOPPED);
             work->mUpdateCallback = SliceUpWaitEnd;
             return;
         }
@@ -168,7 +172,7 @@ void SliceUpTimeUp(void) {
     work = GetCurrentTask();
     result = work->mDoneCount == 2 ? 1 : 2;
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SliceUpWaitEnd;
 }
 
@@ -296,7 +300,7 @@ void SliceStart(void) {
     SlicePrintTitle();
     SliceCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount((s16) (gSliceLayouts[gSliceVariant].mCutCount * 0x3c));
     work->mUpdateCallback = SliceWaitStart;
 }
@@ -308,7 +312,7 @@ void SliceWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     work->mUpdateCallback = SlicePlay;
 }
 
@@ -323,15 +327,15 @@ void SliceCreatePictures(void) {
     struct Picture *guide;
     u32 windows;
 
-    firstSprite = CreatePicture(3, &gSliceSp10Files, 7, -1, 0);
+    firstSprite = CreatePicture(PICTURE_KIND_MAIN, &gSliceSp10Files, 7, -1, 0);
     gSliceSprites[8] = firstSprite;
     PlacePicture(firstSprite, 0x82, 0x60, 0);
     SetPictureWindowMode(gSliceSprites[8]);
-    secondSprite = CreatePicture(3, &gSliceSp10Files, 6, -1, 0);
+    secondSprite = CreatePicture(PICTURE_KIND_MAIN, &gSliceSp10Files, 6, -1, 0);
     gSliceSprites[7] = secondSprite;
     PlacePicture(secondSprite, 0x82, 0x60, 2);
     for (i = 0; i < 7; i++) {
-        gSliceSprites[i] = CreatePicture(1, &gSliceSp00Files, -1, 0, 0);
+        gSliceSprites[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gSliceSp00Files, -1, 0, 0);
         PlacePicture(gSliceSprites[i], -0x32, 0x60, 1);
     }
     PlacePicture(gSliceSprites[0], gSliceLayouts[gSliceVariant].mX, gSliceLayouts[gSliceVariant].mY, 1);
@@ -363,9 +367,9 @@ void SlicePlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         RecordStepResultWrapper(2);
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = SliceWaitEnd;
         return;
     }
@@ -375,19 +379,19 @@ void SlicePlay(void) {
             topEdge = gSliceBox.mTop + 0xa;
             touchY = touch->mY;
             if (touchY < topEdge) {
-                work->mFlags = work->mFlags | 4;
+                work->mFlags = work->mFlags | SLICE_TOP_REACHED;
             }
             bottomEdge = gSliceBox.mBottom - 0xa;
             lowY = touch->mY;
             if (lowY > bottomEdge) {
-                work->mFlags = work->mFlags | 8;
+                work->mFlags = work->mFlags | SLICE_BOTTOM_REACHED;
             }
-            work->mFlags = work->mFlags | 0x40;
+            work->mFlags = work->mFlags | SLICE_COLUMN_TOUCHED;
             flags = work->mFlags;
-            if ((flags & 4) == 0) {
+            if ((flags & SLICE_TOP_REACHED) == 0) {
                 return;
             }
-            if ((flags & 8) == 0) {
+            if ((flags & SLICE_BOTTOM_REACHED) == 0) {
                 return;
             }
             PlaySoundEffect(0x57);
@@ -414,11 +418,11 @@ void SlicePlay(void) {
         }
     }
     topFlags = work->mFlags;
-    if ((topFlags & 4) != 0) {
+    if ((topFlags & SLICE_TOP_REACHED) != 0) {
         work->mFlags = topFlags & 0xfffb;
     }
     bottomFlags = work->mFlags;
-    if ((bottomFlags & 8) != 0) {
+    if ((bottomFlags & SLICE_BOTTOM_REACHED) != 0) {
         work->mFlags = bottomFlags & 0xfff7;
     }
 }

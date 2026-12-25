@@ -37,9 +37,9 @@ void SetPictureAnimsPaused(s32 kind, s32 paused) {
     do {
         if (kind == picture->mKind && picture->mCellAnim != NULL) {
             if (paused != 0) {
-                picture->mFlags |= 0x100;
+                picture->mFlags |= PICTURE_ANIM_PAUSED;
             } else {
-                picture->mFlags &= ~0x100;
+                picture->mFlags &= ~PICTURE_ANIM_PAUSED;
             }
         }
         index++;
@@ -57,9 +57,9 @@ void SetPicturesHiddenByFlags(s32 mask, s32 hidden) {
         if (picture->mKind != 0) {
             if ((mask & picture->mFlags) != 0) {
                 if (hidden != 0) {
-                    picture->mFlags |= 0x200;
+                    picture->mFlags |= PICTURE_HIDDEN;
                 } else {
-                    picture->mFlags &= ~0x200;
+                    picture->mFlags &= ~PICTURE_HIDDEN;
                 }
             }
         }
@@ -75,8 +75,8 @@ void DrawMainPictures(void) {
     picture = gPictures;
     index = 0;
     do {
-        if (picture->mKind == 3) {
-            DrawPicture(3, gRendererMain, picture);
+        if (picture->mKind == PICTURE_KIND_MAIN) {
+            DrawPicture(PICTURE_KIND_MAIN, gRendererMain, picture);
         }
         index++;
         picture++;
@@ -90,8 +90,8 @@ void DrawSubPictures(void) {
     picture = gPictures;
     index = 0;
     do {
-        if (picture->mKind == 4) {
-            DrawPicture(4, gRendererSub, picture);
+        if (picture->mKind == PICTURE_KIND_SUB) {
+            DrawPicture(PICTURE_KIND_SUB, gRendererSub, picture);
         }
         index++;
         picture++;
@@ -105,8 +105,8 @@ void Draw3dCellPictures(void) {
     picture = gPictures;
     index = 0;
     do {
-        if (picture->mKind == 1) {
-            DrawPicture(1, gRenderer3d, picture);
+        if (picture->mKind == PICTURE_KIND_3D_CELL) {
+            DrawPicture(PICTURE_KIND_3D_CELL, gRenderer3d, picture);
         }
         index++;
         picture++;
@@ -120,7 +120,7 @@ void DrawImagePictures(void) {
     picture = gPictures;
     index = 0;
     do {
-        if (picture->mKind == 2 && picture->mQuad) {
+        if (picture->mKind == PICTURE_KIND_3D_IMAGE && picture->mQuad) {
             DrawImagePicture(picture);
         }
         index++;
@@ -150,20 +150,20 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
     flipWords[1] = 0;
     if (IsPictureDrawable(picture) != 0) {
         flagPicture = picture;
-        if ((flagPicture->mFlags & 0x40) != 0 && IsPictureAnimFinished(flagPicture) == 1) {
+        if ((flagPicture->mFlags & PICTURE_FREE_AT_END) != 0 && IsPictureAnimFinished(flagPicture) == 1) {
             deletePicture = picture;
-            deletePicture->mFlags = deletePicture->mFlags | 4;
+            deletePicture->mFlags = deletePicture->mFlags | PICTURE_FREE;
         } else {
             files = picture->mFiles;
             func_02078b2c((struct Unk0207ba00 *) surface, &files->mCharsVram, &files->mPaletteVram);
             func_02078f20();
             switch (kind) {
-                case 1:
+                case PICTURE_KIND_3D_CELL:
                     flags = picture->mFlags;
                     if ((flags & 0x30) != 0) {
-                        if ((flags & 0x10) != 0) {
+                        if ((flags & PICTURE_FLIP_X) != 0) {
                             flip.mX = 1;
-                        } else if ((flags & 0x20) != 0) {
+                        } else if ((flags & PICTURE_FLIP_Y) != 0) {
                             flip.mY = 1;
                         }
                     }
@@ -175,12 +175,12 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
                     func_02078dc8(picture3d->mX << 0xc, picture3d->mY << 0xc, 0x3f - picture3d->mPriority << 0xc);
                     ApplyPictureTransform(picture);
                     break;
-                case 3:
+                case PICTURE_KIND_MAIN:
                     mainPicture = picture;
                     func_02078dc8(mainPicture->mX << 0xc, mainPicture->mY << 0xc, 0);
                     ApplyPictureTransform(picture);
                     break;
-                case 4:
+                case PICTURE_KIND_SUB:
                     subPicture = picture;
                     func_02078dc8(subPicture->mX << 0xc, subPicture->mY + 0xc0 << 0xc, 0);
                     ApplyPictureTransform(picture);
@@ -189,17 +189,17 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
             animPicture = picture;
             cellAnim = animPicture->mCellAnim;
             if (cellAnim != NULL) {
-                if ((animPicture->mFlags & 0x200) == 0) {
+                if ((animPicture->mFlags & PICTURE_HIDDEN) == 0) {
                     func_02079170(cellAnim);
                 }
                 pausePicture = picture;
                 animFlags = pausePicture->mFlags;
-                if ((animFlags & 0x100) != 0) {
-                    if (kind == 4 && GetCooking()->mStepStatus != 0) {
+                if ((animFlags & PICTURE_ANIM_PAUSED) != 0) {
+                    if (kind == PICTURE_KIND_SUB && GetCooking()->mStepStatus != 0) {
                         SetPictureObjMode(picture, 1);
                     }
                 } else {
-                    if (kind == 4 && (animFlags & 8) != 0) {
+                    if (kind == PICTURE_KIND_SUB && (animFlags & PICTURE_SUB_OBJ_MODE) != 0) {
                         SetPictureObjMode(pausePicture, 1);
                     }
                     NNS_G2dTickCellAnimation((NNSG2dCellAnimation *) picture->mCellAnim, 0x1000);
@@ -208,14 +208,14 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
             } else {
                 ApplyPicturePriority(animPicture);
                 cellPicture = picture;
-                if ((cellPicture->mFlags & 0x200) == 0) {
+                if ((cellPicture->mFlags & PICTURE_HIDDEN) == 0) {
                     func_020791ec(NNS_G2dGetCellDataByIdx(cellPicture->mFiles->mCells, cellPicture->mImageIndex));
                 }
             }
             func_02078ed0();
         }
     }
-    if ((picture->mFlags & 4) == 0) {
+    if ((picture->mFlags & PICTURE_FREE) == 0) {
         return;
     }
     FreePictureAndClearPointer((&picture));
@@ -225,12 +225,12 @@ void ApplyPictureTransform(struct Picture *picture) {
     const struct Unk0207c53c *sinCos;
     s32 tableIndex;
 
-    if ((picture->mFlags & 2) != 0) {
+    if ((picture->mFlags & PICTURE_ROTATED) != 0) {
         sinCos = data_0207c53c;
         tableIndex = picture->mAngle >> 4 << 1;
         func_02078b4c(sinCos->mUnk_00[tableIndex], sinCos->mUnk_00[tableIndex + 1]);
     }
-    if ((picture->mFlags & 1) == 0) {
+    if ((picture->mFlags & PICTURE_SCALED) == 0) {
         return;
     }
     func_02078c70(picture->mScaleX, picture->mScaleY, 0x1000);
@@ -254,7 +254,7 @@ void DrawImagePicture(struct Picture *picture) {
     struct ImageQuad *quad;
 
     drawMask = 0xf;
-    if ((picture->mFlags & 2) != 0) {
+    if ((picture->mFlags & PICTURE_ROTATED) != 0) {
         drawMask |= 0x40;
     }
     func_0207712c(drawMask);
@@ -483,7 +483,7 @@ void GetPictureRect(struct Picture *picture, struct Rect *rect) {
     s32 height;
     s16 *bounds;
 
-    if (picture->mKind == 2) {
+    if (picture->mKind == PICTURE_KIND_3D_IMAGE) {
         rect->mLeft = picture->mX;
         ClampS16(&rect->mLeft, 0, 0x100);
         rect->mTop = picture->mY;
@@ -496,7 +496,7 @@ void GetPictureRect(struct Picture *picture, struct Rect *rect) {
     }
     width = picture->mWidth;
     height = picture->mHeight;
-    if ((picture->mFlags & 0x80) != 0) {
+    if ((picture->mFlags & PICTURE_CELL_BOUNDS) != 0) {
         bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
         rect->mLeft = picture->mX + bounds[2];
         rect->mTop = picture->mY + bounds[3];

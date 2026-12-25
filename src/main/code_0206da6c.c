@@ -209,18 +209,18 @@ void StageMessageCreatePictures(void) {
 
     work = GetCurrentTask();
     scene = GetCooking();
-    work->mCell0Picture = CreatePicture(1, &gStageMessageFiles, 0, -1, 1);
+    work->mCell0Picture = CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles, 0, -1, PICTURE_SCALED);
     work->mCell0Picture->mX = 0x80;
     work->mCell0Picture->mY = 0x60;
     work->mCell0Picture->mScaleX = 0;
     work->mCell0Picture->mScaleY = 0;
     work->mRemainingPicture =
-        CreatePicture(1, &gStageMessageFiles, scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, 1);
+        CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles, scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, PICTURE_SCALED);
     work->mRemainingPicture->mX = 0x80;
     work->mRemainingPicture->mY = 0x60;
     work->mRemainingPicture->mScaleX = 0;
     work->mRemainingPicture->mScaleY = 0;
-    work->mCell1Picture = CreatePicture(1, &gStageMessageFiles, 1, -1, 1);
+    work->mCell1Picture = CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles, 1, -1, PICTURE_SCALED);
     work->mCell1Picture->mX = 0x80;
     work->mCell1Picture->mY = 0x60;
     work->mCell1Picture->mScaleX = 0;
@@ -325,7 +325,7 @@ void ShowYajiEx(s32 x, s32 y, s32 cell, s32 anim, s32 slot) {
         cell *= -1;
         delayed = 1;
     }
-    gYajiTasks[slot]->mPicture = CreatePicture(1, gYajiTasks[slot]->mFiles, cell, anim, 0);
+    gYajiTasks[slot]->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gYajiTasks[slot]->mFiles, cell, anim, 0);
     gYajiTasks[slot]->mPicture->mX = x;
     gYajiTasks[slot]->mPicture->mY = y;
     gYajiTasks[slot]->mPicture->mPriority = 0xa;
@@ -357,7 +357,7 @@ void ShowYajiAnimEx(s32 x, s32 y, s32 anim, s32 slot) {
         return;
     }
     FreePictureAndClearPointer(&gYajiTasks[slot]->mPicture);
-    gYajiTasks[slot]->mPicture = CreatePicture(1, gYajiTasks[slot]->mFiles, 0, anim, 0);
+    gYajiTasks[slot]->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gYajiTasks[slot]->mFiles, 0, anim, 0);
     gYajiTasks[slot]->mPicture->mX = x;
     gYajiTasks[slot]->mPicture->mY = y;
     gYajiTasks[slot]->mPicture->mPriority = 0xa;
@@ -412,21 +412,21 @@ void UpdateYaji(void) {
     struct Unk0206da6cY *work;
 
     work = GetCurrentTask();
-    if (work->mUnk_24 != 7) {
-        if (work->mUnk_24 == 2 || work->mUnk_24 == 4 || work->mUnk_24 == 6) {
+    if (work->mUnk_24 != YAJI_STATE_BLINKING) {
+        if (work->mUnk_24 == YAJI_STATE_HIDE2 || work->mUnk_24 == YAJI_STATE_HIDE4 || work->mUnk_24 == YAJI_STATE_HIDE6) {
             work->mUnk_20->mAlpha = 0;
-            work->mUnk_24 = 9;
-        } else if (work->mUnk_24 == 1) {
-            work->mUnk_24 = 7;
-        } else if (work->mUnk_24 == 3) {
+            work->mUnk_24 = YAJI_STATE_HIDDEN;
+        } else if (work->mUnk_24 == YAJI_STATE_START_BLINK) {
+            work->mUnk_24 = YAJI_STATE_BLINKING;
+        } else if (work->mUnk_24 == YAJI_STATE_SHOW) {
             work->mUnk_20->mAlpha = 0x1f;
-            work->mUnk_24 = 8;
-        } else if (work->mUnk_24 == 5) {
+            work->mUnk_24 = YAJI_STATE_SHOWN;
+        } else if (work->mUnk_24 == YAJI_STATE_RESTART) {
             SetPictureAnim(work->mUnk_20, 8);
             work->mUnk_20->mAlpha = 0x1f;
-            work->mUnk_24 = 8;
+            work->mUnk_24 = YAJI_STATE_SHOWN;
         } else if (work->mUnk_24 < 0) {
-            if (GetClockState() != 0) {
+            if (GetClockState() != CLOCK_STOPPED) {
                 work->mUnk_28++;
                 if (work->mUnk_28 >= 0xb4) {
                     work->mUnk_28 = 0;

@@ -122,13 +122,13 @@ void CookAmountPlay(void) {
     }
     SetPictureCell(gCookAmountPictures[0x1b], 0x14);
     work->mFlags = work->mFlags | COOK_AMOUNT_SWITCHED_ON;
-    SetYajiState(2);
+    SetYajiState(YAJI_STATE_HIDE2);
     StopSound(0x26);
     PlaySoundEffect(0x38);
     PlaySoundEffect(0x28);
     if (gCookAmountVariant == 0) {
         work->mUpdateCallback = CookAmountWaitSwitchAnims;
-        added = CreatePicture(1, &gCookAmountSp00Files, -1, 0, 0);
+        added = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp00Files, -1, 0, 0);
         gCookAmountPictures[0x17] = added;
         PlacePicture(added, 0x77, 0x14, 1);
     } else {
@@ -157,7 +157,7 @@ void CookAmountWaitSwitchAnims(void) {
         if (IsPictureAnimFinished(gCookAmountPictures[0x17]) == 0) {
             return;
         }
-        added = CreatePicture(1, &gCookAmountSp01Files, -1, 0, 8);
+        added = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp01Files, -1, 0, PICTURE_SUB_OBJ_MODE);
         reference = gCookAmountPictures[0x1f];
         gCookAmountPictures[0xb] = added;
         PlacePicture(added, 0x59, 0x3b, reference->mPriority - 1);
@@ -199,7 +199,7 @@ void CookAmountCloseLid(void) {
         return;
     }
     if (gCookAmountVariant == 0) {
-        added = CreatePicture(1, &gCookAmountSp00Files, -1, 5, 0);
+        added = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp00Files, -1, 5, 0);
         gCookAmountPictures[0] = added;
         PlacePicture(added, 0x59, 0x36, 1);
     }
@@ -223,7 +223,7 @@ void CookAmountFry(void) {
             SetPictureAnim(gCookAmountPictures[0], 6);
             gCookAmountPictures[0]->mPriority = gCookAmountPictures[0x1f]->mPriority - 1;
         } else {
-            gCookAmountPictures[0] = CreatePicture(1, &gCookAmountSp00Files, -1, 6, 0);
+            gCookAmountPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountSp00Files, -1, 6, 0);
             PlacePicture(gCookAmountPictures[0], 0x59, 0x36, gCookAmountPictures[0x1f]->mPriority - 1);
         }
         for (i = 0; i < gCookAmountPieceCounts[gCookAmountVariant]; i++) {
@@ -289,14 +289,14 @@ void CookAmountShowResult(void) {
             gCookAmountStage->mOutcome = 1;
         }
     }
-    gCookAmountPictures[0x1d] = CreatePicture(1, &gCookAmountKsp00Files, 7, -1, 0);
+    gCookAmountPictures[0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, 7, -1, 0);
     PlacePicture(gCookAmountPictures[0x1d], 0x80, 0x63, 1);
     OS_SPrintf(text, gCookAmountFriedFormat, friedLabels[GetLanguage()], BuildNumberString(inPan));
-    CreateText(3, 0x80, 0x63, 0, &gCookAmountMainFontFiles, (u8 *) text, -1, 0x10, 1);
-    gCookAmountPictures[0x1e] = CreatePicture(1, &gCookAmountKsp00Files, 7, -1, 0);
+    CreateText(PICTURE_KIND_MAIN, 0x80, 0x63, 0, &gCookAmountMainFontFiles, (u8 *) text, -1, 0x10, 1);
+    gCookAmountPictures[0x1e] = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountKsp00Files, 7, -1, 0);
     PlacePicture(gCookAmountPictures[0x1e], 0x80, 0x81, 1);
     OS_SPrintf(text, gCookAmountAnswerFormat, answerLabels[GetLanguage()], BuildNumberString(wanted));
-    CreateText(3, 0x80, 0x81, 0, &gCookAmountMainFontFiles, (u8 *) text, -1, 0x10, 1);
+    CreateText(PICTURE_KIND_MAIN, 0x80, 0x81, 0, &gCookAmountMainFontFiles, (u8 *) text, -1, 0x10, 1);
     RecordStepResultWrapper(result);
     work->mUpdateCallback = CookAmountWaitEnd;
 }

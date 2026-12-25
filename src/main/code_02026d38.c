@@ -27,32 +27,32 @@ void AdvanceOpeningPictures(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPictures[0] = CreatePicture(1, &gOpeningFiles, -1, 1, 0);
+            work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 1, 0);
             PlacePicture(work->mPictures[0], 0x80, 0x60, 0x3a);
             SetPictureAnimSpeed(work->mPictures[0], 0);
-            work->mPictures[1] = CreatePicture(1, &gOpeningFiles, -1, 2, 0);
+            work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 2, 0);
             PlacePicture(work->mPictures[1], 0x80, 0x60, 0x3c);
             SetPictureAnimSpeed(work->mPictures[1], 0);
-            work->mPictures[2] = CreatePicture(1, &gOpeningFiles, -1, 3, 0);
+            work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 3, 0);
             PlacePicture(work->mPictures[2], 0x80, 0x60, 0x3c);
             SetPictureAnimSpeed(work->mPictures[2], 0);
             SetPictureAlpha(work->mPictures[2], 0);
-            work->mPictures[3] = CreatePicture(1, &gOpeningFiles, -1, 4, 0);
+            work->mPictures[3] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 4, 0);
             PlacePicture(work->mPictures[3], 0x80, 0x60, 0x3c);
             SetPictureAnimSpeed(work->mPictures[3], 0);
             SetPictureAlpha(work->mPictures[3], 0);
-            work->mPictures[4] = CreatePicture(1, &gOpeningFiles, -1, 5, 0);
+            work->mPictures[4] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 5, 0);
             PlacePicture(work->mPictures[4], 0x80, (s16) (0x60 - gOpeningScrollY), 0x3c);
             SetPictureAnimSpeed(work->mPictures[4], 0);
-            work->mPictures[5] = CreatePicture(1, &gOpeningFiles, -1, 6, 0);
+            work->mPictures[5] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 6, 0);
             PlacePicture(work->mPictures[5], 0x80, 0x60, 0x3c);
             SetPictureAnimSpeed(work->mPictures[5], 0);
-            work->mPictures[6] = CreatePicture(1, &gOpeningFiles, -1, 7, 0);
+            work->mPictures[6] = CreatePicture(PICTURE_KIND_3D_CELL, &gOpeningFiles, -1, 7, 0);
             PlacePicture(work->mPictures[6], 0x80, 0x60, 0x3c);
             SetPictureAnimSpeed(work->mPictures[6], 0);
             for (i = 0; i < 4; i++) {
                 pictureIndex = i + 7;
-                work->mPictures[pictureIndex] = CreatePicture(1, gOpeningAnimFiles, -1, i, 0);
+                work->mPictures[pictureIndex] = CreatePicture(PICTURE_KIND_3D_CELL, gOpeningAnimFiles, -1, i, 0);
                 if (i < 2) {
                     PlacePicture(work->mPictures[pictureIndex], (s16) (i * 0x18 + 0x1a), 0x64, 0xa);
                 } else {
@@ -60,11 +60,11 @@ void AdvanceOpeningPictures(void) {
                 }
                 RandomizePictureAnimTime(work->mPictures[pictureIndex]);
             }
-            work->mPictures[15] = CreatePicture(4, gOpeningTopU01Files, -1, 0, 8);
+            work->mPictures[15] = CreatePicture(PICTURE_KIND_SUB, gOpeningTopU01Files, -1, 0, PICTURE_SUB_OBJ_MODE);
             PlacePicture(work->mPictures[15], 0x80, 0x6c, 3);
             SetPictureAnimSpeed(work->mPictures[15], 0);
             SetPictureAlpha(work->mPictures[15], 0);
-            work->mPictures[16] = CreatePicture(4, gOpeningTopU01Files, -1, 1, 8);
+            work->mPictures[16] = CreatePicture(PICTURE_KIND_SUB, gOpeningTopU01Files, -1, 1, PICTURE_SUB_OBJ_MODE);
             PlacePicture(work->mPictures[16], 0x80, 0x60, 2);
             SetPictureAnimSpeed(work->mPictures[16], 0);
             SetPictureAlpha(work->mPictures[16], 0xa);

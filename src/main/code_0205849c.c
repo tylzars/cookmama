@@ -23,6 +23,10 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+#define KNEAD_DRAG_IDLE 0
+#define KNEAD_DRAG_ACTIVE 1
+#define KNEAD_DRAG_DONE 2
+
 s32 (*gKneadStrokes[4])() = {AdvanceKneadStrokeUnder, AdvanceKneadStrokeDownRight, AdvanceKneadStrokeDownLeft,
                              AdvanceKneadLastStrokeWait};
 void (*gKneadNextScene)();
@@ -124,7 +128,7 @@ void KneadLoad(void) {
     LoadPictureFiles(&names[1], &gKneadSp00Files);
     LoadPictureFiles(&names[2], &gKneadSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gKneadFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gKneadFontFiles);
 }
 
 void KneadRelease(void) {
@@ -170,15 +174,15 @@ void KneadCreatePictures(void) {
     s32 pairPriority;
 
     work = GetCurrentTask();
-    work->mPictures[0] = CreatePicture(1, &gKneadKsp01Files, 0, -1, 0);
+    work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadKsp01Files, 0, -1, 0);
     work->mPictures[0]->mX = 0x80;
     work->mPictures[0]->mY = 0x60;
     work->mPictures[0]->mPriority = 0x19;
-    work->mPictures[1] = CreatePicture(1, &gKneadSp00Files, 1, -1, 0);
+    work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadSp00Files, 1, -1, 0);
     work->mPictures[1]->mX = 0x80;
     work->mPictures[1]->mY = 0x50;
     work->mPictures[1]->mPriority = 0xc;
-    work->mPictures[2] = CreatePicture(1, &gKneadSp00Files, 0, -1, 0);
+    work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadSp00Files, 0, -1, 0);
     i = 0;
     work->mPictures[2]->mX = 0x80;
     work->mPictures[2]->mY = 0x60;
@@ -186,7 +190,7 @@ void KneadCreatePictures(void) {
     image = 0;
     pairPriority = 0x14;
     do {
-        work->mPictures[i + 3] = CreatePicture(1, &gKneadSp10Files, image, -1, 1);
+        work->mPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadSp10Files, image, -1, PICTURE_SCALED);
         scaledX = data_0207c53c->mUnk_00[((i * 0x10000 / 8) >> 4 << 1) + 1] * 0x18;
         work->mPictures[i + 3]->mX = scaledX / 0x1000 + 0x80;
         scaledY = -data_0207c53c->mUnk_00[(i * 0x10000 / 8) >> 4 << 1] * 0x18;
@@ -200,7 +204,7 @@ void KneadCreatePictures(void) {
         randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
         spreadY = (u16) ((u32) ((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
         work->mPictures[i + 3]->mScaleY = 0x1000 - spreadY / 2;
-        work->mPictures[i + 0xb] = CreatePicture(1, &gKneadSp10Files, 1, -1, 1);
+        work->mPictures[i + 0xb] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadSp10Files, 1, -1, PICTURE_SCALED);
         work->mPictures[i + 0xb]->mX = work->mPictures[i + 3]->mX;
         work->mPictures[i + 0xb]->mY = work->mPictures[i + 3]->mY;
         work->mPictures[i + 0xb]->mPriority = pairPriority;
@@ -217,7 +221,7 @@ void KneadWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     ShowYaji(0x80, 0x60, work->mStrokeIndex + 4, -1);
     work->mUpdateCallback = KneadPlay;
 }
@@ -230,7 +234,7 @@ void KneadPlay(void) {
     if (gKneadStrokes[work->mStrokeIndex]() == TRUE) {
         work->mStrokeCount = work->mStrokeCount + 1;
         if (work->mStrokeCount >= 0xa) {
-            work->mDragState = 2;
+            work->mDragState = KNEAD_DRAG_DONE;
             work->mStrokeIndex = 3;
         } else {
             random = GetRandomState();
@@ -239,13 +243,13 @@ void KneadPlay(void) {
             ShowYaji(0x80, 0x60, work->mStrokeIndex + 4, -1);
         }
     }
-    if (work->mDragState == 2) {
+    if (work->mDragState == KNEAD_DRAG_DONE) {
         return;
     }
-    if (GetClockState() != 2 && work->mStrokeCount != 0xa) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mStrokeCount != 0xa) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = KneadWaitEnd;
 }
 
@@ -301,32 +305,32 @@ BOOL AdvanceKneadStrokeUnder(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     dragState = work->mDragState;
-    if (dragState == 0) {
+    if (dragState == KNEAD_DRAG_IDLE) {
         if (touch->mTouch == 1 &&
             (u32) (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >=
                 0x1000 &&
             startAngle <= 0x3000) {
-            work->mDragState = 1;
+            work->mDragState = KNEAD_DRAG_ACTIVE;
             work->mPrevAngle = startAngle;
-            SetYajiState(2);
+            SetYajiState(YAJI_STATE_HIDE2);
         }
-    } else if (dragState == 1) {
+    } else if (dragState == KNEAD_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
-            SetYajiState(1);
-            work->mDragState = 0;
+            SetYajiState(YAJI_STATE_START_BLINK);
+            work->mDragState = KNEAD_DRAG_IDLE;
         } else {
             angle = 0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000);
             if (angle < work->mPrevAngle - 0x400) {
-                SetYajiState(1);
-                work->mDragState = 0;
+                SetYajiState(YAJI_STATE_START_BLINK);
+                work->mDragState = KNEAD_DRAG_IDLE;
             } else {
                 if (angle >= 0xd000 && angle <= 0xf000) {
-                    work->mDragState = 2;
+                    work->mDragState = KNEAD_DRAG_DONE;
                 }
                 work->mPrevAngle = angle;
             }
         }
-    } else if (dragState == 2) {
+    } else if (dragState == KNEAD_DRAG_DONE) {
         if (work->mStateFrames == 0) {
             PlaySoundEffect(0x1d);
             SetPictureAnim(work->mPictures[1], 0);
@@ -379,7 +383,7 @@ BOOL AdvanceKneadStrokeUnder(void) {
             piece++;
         } while (piece < 8);
         if (work->mStateFrames == 0x16) {
-            work->mDragState = 0;
+            work->mDragState = KNEAD_DRAG_IDLE;
             work->mStateFrames = work->mDragState;
             return TRUE;
         }

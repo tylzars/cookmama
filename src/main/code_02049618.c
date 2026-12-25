@@ -220,7 +220,7 @@ void SandwichExit(void) {
     cooking = GetCooking();
     DeleteAllTexts();
     if (cooking->mCookMode == 1) {
-        FreePicturesOfKind(4);
+        FreePicturesOfKind(PICTURE_KIND_SUB);
         FreePicturesWithoutFlags(0x2000);
         releasedFiles = &gSandwichKsp02Files;
         i = 0;
@@ -330,17 +330,17 @@ void SandwichCreatePictures(void) {
     struct Picture *finishButton;
 
     GetCurrentTask();
-    base = CreatePicture(1, &gSandwichKsp02Files, 0, -1, 0);
+    base = CreatePicture(PICTURE_KIND_3D_CELL, &gSandwichKsp02Files, 0, -1, 0);
     gSandwichPictures.mUnk_50 = base;
     PlacePicture(base, 0x80, 0x60, 0x18);
     for (i = 1; i < SANDWICH_MAX_LAYERS; i++) {
-        gSandwichPictures.mLayerPictures[i] = CreatePicture(1, &gSandwichSp10Files, 7, -1, 0x2000);
+        gSandwichPictures.mLayerPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gSandwichSp10Files, 7, -1, 0x2000);
         PlacePicture(gSandwichPictures.mLayerPictures[i], -0x64, 0x10, 0x17);
     }
-    firstLayer = CreatePicture(1, &gSandwichSp10Files, 0xc, -1, 0x2000);
+    firstLayer = CreatePicture(PICTURE_KIND_3D_CELL, &gSandwichSp10Files, 0xc, -1, 0x2000);
     gSandwichPictures.mLayerPictures[0] = firstLayer;
     PlacePicture(firstLayer, 0x80, 0x60, 0x17);
-    finishButton = CreatePicture(1, &gSandwichSp10Files, 0xd, -1, 0);
+    finishButton = CreatePicture(PICTURE_KIND_3D_CELL, &gSandwichSp10Files, 0xd, -1, 0);
     gSandwichPictures.mFinishPicture = finishButton;
     PlacePicture(finishButton, 0x1e, 0xa0, 0x17);
 }

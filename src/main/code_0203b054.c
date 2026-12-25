@@ -13,6 +13,10 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+#define BEAT_EGG_DRAGGING 1
+#define BEAT_EGG_ENDED 2
+#define BEAT_EGG_PIECES_GONE 0x10
+
 struct BeatEggPiece gBeatEggPieces[4];
 
 static inline u16 SubtractBeatEggAngle(u16 angle, s16 step) {
@@ -50,7 +54,7 @@ void BeatEggPlay(void) {
     touch = GetTouch();
     turned = 0;
     moving = FALSE;
-    if (GetClockState() == 2 || (work->mTurnCount >= 0x1f && work->mSplashCount == 0) || work->mSplashCount >= 0x28) {
+    if (GetClockState() == CLOCK_TIME_UP || (work->mTurnCount >= 0x1f && work->mSplashCount == 0) || work->mSplashCount >= 0x28) {
         if (work->mSplashCount >= 0x28) {
             value = 2;
         } else if (work->mTurnCount >= 0x1f && work->mSplashCount == 0) {
@@ -60,9 +64,9 @@ void BeatEggPlay(void) {
         } else {
             value = 2;
         }
-        work->mFlags |= 2;
+        work->mFlags |= BEAT_EGG_ENDED;
         RecordStepResultWrapper(value);
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = BeatEggWaitEnd;
         return;
     }
@@ -77,12 +81,12 @@ void BeatEggPlay(void) {
         }
         work->mPressX = touch->mX;
         work->mPressY = touch->mY;
-        work->mFlags |= 1;
-        SetYajiState(2);
+        work->mFlags |= BEAT_EGG_DRAGGING;
+        SetYajiState(YAJI_STATE_HIDE2);
     }
-    if ((work->mFlags & 1) != 0) {
+    if ((work->mFlags & BEAT_EGG_DRAGGING) != 0) {
         if (touch->mTouch != 1) {
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             work->mFlags &= 0xfffe;
             work->mDirection = -1;
             return;
@@ -151,7 +155,7 @@ void BeatEggPlay(void) {
                     }
                 }
                 if (gBeatEggSprites[0]->mAlpha >= 0x19) {
-                    work->mFlags |= 0x10;
+                    work->mFlags |= BEAT_EGG_PIECES_GONE;
                 }
             }
         }
@@ -166,7 +170,7 @@ void BeatEggPlay(void) {
         if (work->mAngleIncreasing == FALSE) {
             gBeatEggSprites[0]->mAngle = SubtractBeatEggAngle(gBeatEggSprites[0]->mAngle, step);
             gBeatEggSprites[1]->mAngle = SubtractBeatEggAngle(gBeatEggSprites[1]->mAngle, step);
-            if ((work->mFlags & 0x10) == 0) {
+            if ((work->mFlags & BEAT_EGG_PIECES_GONE) == 0) {
                 step = (ABS(work->mTurnSpeed) + 1) * 0xc8;
                 for (j = 0; j < 4; j++) {
                     gBeatEggPieces[j].mAngle = SubtractBeatEggAngle(gBeatEggPieces[j].mAngle, step);
@@ -176,7 +180,7 @@ void BeatEggPlay(void) {
         } else {
             gBeatEggSprites[0]->mAngle = WrapBeatEggAngle(gBeatEggSprites[0]->mAngle + step);
             gBeatEggSprites[1]->mAngle = WrapBeatEggAngle(gBeatEggSprites[1]->mAngle + step);
-            if ((work->mFlags & 0x10) == 0) {
+            if ((work->mFlags & BEAT_EGG_PIECES_GONE) == 0) {
                 step = (ABS(work->mTurnSpeed) + 1) * 0xc8;
                 for (j = 0; j < 4; j++) {
                     gBeatEggPieces[j].mAngle = WrapBeatEggAngle(step + gBeatEggPieces[j].mAngle);

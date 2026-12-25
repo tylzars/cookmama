@@ -4,6 +4,10 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
+#define CLOCK_STOPPED 0
+#define CLOCK_RUNNING 1
+#define CLOCK_TIME_UP 2
+
 struct PictureSource;
 struct Task;
 struct Unk02037fd8V;

@@ -78,7 +78,7 @@ void AdvanceCutSquidStrokeVertical(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     dragState = work->mDragState;
-    if (dragState == 0) {
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -94,11 +94,11 @@ void AdvanceCutSquidStrokeVertical(void) {
         }
         angle = FX_Atan2Idx(offsetY, offsetX);
         if (angle >= 0xb000 && angle <= 0xd000) {
-            work->mDragState = 1;
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
         } else if (angle >= 0x3000 && angle <= 0x5000) {
-            work->mDragState = 3;
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
         }
-        if (work->mDragState == 0) {
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
             return;
         }
         work->mStartTouchX = touch->mX;
@@ -108,7 +108,7 @@ void AdvanceCutSquidStrokeVertical(void) {
         work->mGuideTask->mState = 1;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
         if (touch->mTouch == 1) {
             dragAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - work->mPrevTouchX);
             if (dragAngle >= 0x3000 && dragAngle <= 0x5000) {
@@ -120,21 +120,21 @@ void AdvanceCutSquidStrokeVertical(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 cutPicture = work->mPictures[work->mStrokeIndex];
                 SetPictureCell(cutPicture, cutPicture->mImageIndex + 7);
                 CutSquidShowStrokeMark(6);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = work->mStrokeIndex + 3;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = work->mStrokeIndex + 3;
         return;
     }
-    if (dragState == 3) {
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
         if (touch->mTouch == 1) {
             backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - work->mPrevTouchX);
             if (backAngle >= 0xb000 && backAngle <= 0xd000) {
@@ -146,17 +146,17 @@ void AdvanceCutSquidStrokeVertical(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 backPicture = work->mPictures[work->mStrokeIndex];
                 SetPictureCell(backPicture, backPicture->mImageIndex + 7);
                 CutSquidShowStrokeMark(6);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = work->mStrokeIndex + 3;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = work->mStrokeIndex + 3;
         return;
     }
@@ -167,7 +167,7 @@ void AdvanceCutSquidStrokeVertical(void) {
     if (work->mStateFrames != 0x10) {
         return;
     }
-    work->mDragState = 0;
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
     next = work->mStrokeIndex;
@@ -181,7 +181,7 @@ void CutSquidShowStrokeMark(s32 anim) {
     struct Picture *picture;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gCutSquidSp00Files, 0, anim, 0x40);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSquidSp00Files, 0, anim, PICTURE_FREE_AT_END);
     picture->mX = work->mGuideTask->mPicture->mX;
     picture->mY = work->mGuideTask->mPicture->mY;
 }
@@ -190,7 +190,7 @@ void CutSquidGuideInit(void) {
     struct GuideWork *guide;
 
     guide = GetCurrentTask();
-    guide->mPicture = CreatePicture(1, &gCutSquidSp00Files, 0, -1, 0);
+    guide->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSquidSp00Files, 0, -1, 0);
     guide->mPicture->mX = 0xd0;
     guide->mPicture->mY = 0x60;
     guide->mPicture->mAlpha = 0;
@@ -356,7 +356,7 @@ void ChopLoad(void) {
     LoadPictureFiles(&names[0], &gChopSp00Files);
     LoadPictureFiles(&names[1], &gChopSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gChopFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gChopFontFiles);
 }
 
 void ChopRelease(void) {
@@ -393,14 +393,14 @@ void ChopCreatePictures(void) {
     struct ChopParams *knifeParams;
 
     work = GetCurrentTask();
-    work->mFoodPicture = CreatePicture(2, &gChopSp10Files, 0, -1, 0);
+    work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gChopSp10Files, 0, -1, 0);
     work->mFoodPicture->mX = 0x68 - (gChopParams->mWidth / 2);
     work->mFoodPicture->mY = 0x58 - (gChopParams->mHeight / 2);
     work->mFoodPicture->mPriority = 0x3f;
     params = gChopParams;
     SetImagePictureRect(work->mFoodPicture, params->mSrcX, params->mSrcY, params->mWidth, params->mHeight);
     work->mFoodPicture->mQuad->mPaletteNumber = 0;
-    work->mSlidingPicture = CreatePicture(1, &gChopSp00Files, 0, -1, 0);
+    work->mSlidingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp00Files, 0, -1, 0);
     if (gChopKind == 0x11) {
         kind17Params = gChopParams;
         work->mSlidingPicture->mX = (kind17Params->mWidth / 2) + 0x24 - kind17Params->mSliceWidth;
@@ -410,25 +410,25 @@ void ChopCreatePictures(void) {
     }
     work->mSlidingPicture->mY = 0x48;
     work->mSlidingPicture->mPriority = 0xa;
-    work->mSlidingShadowPicture = CreatePicture(1, &gChopSp00Files, 1, -1, 0);
+    work->mSlidingShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp00Files, 1, -1, 0);
     work->mSlidingShadowPicture->mX = work->mSlidingPicture->mX + 4;
     work->mSlidingShadowPicture->mY = work->mSlidingPicture->mY + 4;
     work->mSlidingShadowPicture->mAlpha = 8;
     work->mSlidingShadowPicture->mPriority = 0xc;
     if (gChopKind == 0x11) {
-        work->mKnifePicture = CreatePicture(1, &gChopSp00Files, 0xd, -1, 0x80);
+        work->mKnifePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp00Files, 0xd, -1, PICTURE_CELL_BOUNDS);
         kind17KnifeParams = gChopParams;
         work->mKnifePicture->mX = (kind17KnifeParams->mWidth / 2) + 0x54 - kind17KnifeParams->mSliceWidth;
         work->mKnifePicture->mY = 0x67 - (gChopParams->mHeight / 2);
         work->mKnifePicture->mPriority = 0xb;
-        work->mSecondPicture = CreatePicture(1, &gChopSp00Files, 0xc, -1, 0);
+        work->mSecondPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp00Files, 0xc, -1, 0);
         work->mSecondPicture->mX = work->mKnifePicture->mX + gChopParams->mSliceWidth;
         work->mSecondPicture->mY = work->mKnifePicture->mY;
         work->mSecondPicture->mPriority = 0x3d;
         work->mSecondPicture->mAlpha = 0;
         return;
     }
-    work->mKnifePicture = CreatePicture(1, &gChopSp00Files, 0x10, -1, 0x80);
+    work->mKnifePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gChopSp00Files, 0x10, -1, PICTURE_CELL_BOUNDS);
     knifeParams = gChopParams;
     work->mKnifePicture->mX = (knifeParams->mWidth / 2) + 0x68 - knifeParams->mSliceWidth;
     work->mKnifePicture->mY = 0x78;

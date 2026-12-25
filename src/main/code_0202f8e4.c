@@ -102,7 +102,7 @@ void UpdateLinkLevelIcon(void) {
             if (gDownloadState == 0) {
                 return;
             }
-            work->mPicture = CreatePicture(4, GetLevelIconFiles(), 0, -1, 0);
+            work->mPicture = CreatePicture(PICTURE_KIND_SUB, GetLevelIconFiles(), 0, -1, 0);
             PlacePicture(work->mPicture, 0xf6, 0xb6, 0);
             work->mState = work->mState + 1;
             break;
@@ -340,22 +340,22 @@ void UpdateInfoPagesSequence(void) {
 }
 
 void CreateInfoPagesSprites(struct InfoPagesWork *work) {
-    work->mUnk_28 = CreatePicture(1, &gInfoPagesPictures, 4, -1, 0);
+    work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, 4, -1, 0);
     PlacePicture(work->mUnk_28, 0x80, 0x60, 0x1d);
-    work->mUnk_2c = CreatePicture(1, &gInfoPagesPictures, -1, 0, 0);
+    work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 0, 0);
     PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mUnk_2c, 0);
-    work->mUnk_30 = CreatePicture(1, &gInfoPagesPictures, -1, 1, 0);
+    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 1, 0);
     PlacePicture(work->mUnk_30, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mUnk_30, 0);
     work->mPageIndex = 0;
-    work->mPagePicture = CreatePicture(1, gInfoPagesCldAndFontFiles, work->mPageIndex, -1, 0);
+    work->mPagePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesCldAndFontFiles, work->mPageIndex, -1, 0);
     PlacePicture(work->mPagePicture, 0x80, 0x60, 0x28);
-    work->mUnk_48 = CreatePicture(4, &gInfoPagesU03Files, -1, 5, 0);
+    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesU03Files, -1, 5, 0);
     PlacePicture(work->mUnk_48, 0x80, 0x60, 2);
-    work->mUnk_4c = CreatePicture(4, &gInfoPagesU01Files, -1, 1, 0);
+    work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesU01Files, -1, 1, 0);
     PlacePicture(work->mUnk_4c, 0x40, 0x60, 0);
-    work->mUnk_50 = CreatePicture(4, &gInfoPagesU03Files, -1, 0, 0);
+    work->mUnk_50 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesU03Files, -1, 0, 0);
     PlacePicture(work->mUnk_50, 0x80, 0x60, 3);
     SetPictureAnimSpeed(work->mUnk_48, 0);
     SetPictureAnimSpeed(work->mUnk_50, 0);
@@ -406,7 +406,7 @@ void UpdateColumnSprite(void) {
             if (work->mTimer >= 0) {
                 return;
             }
-            work->mPictures[work->mIndex] = CreatePicture(4, gInfoPagesU02AndFontFiles, -1, 0xb, 0);
+            work->mPictures[work->mIndex] = CreatePicture(PICTURE_KIND_SUB, gInfoPagesU02AndFontFiles, -1, 0xb, 0);
             PlacePicture(work->mPictures[work->mIndex], (s16) GetColumnSpriteX(work), 0x60, 1);
             RandomizePictureAnimTime(work->mPictures[work->mIndex]);
             work->mState = work->mState + 1;

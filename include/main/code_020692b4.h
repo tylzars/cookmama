@@ -4,6 +4,13 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
+#define STUFF_STATE_CIRCLE 0
+#define STUFF_STATE_SHOW_FILLING 1
+#define STUFF_STATE_SLIDE_OUT 2
+#define STUFF_STATE_PUSH_DOWN 3
+#define STUFF_STATE_SHAPE_WRAP 4
+#define STUFF_STATE_ADD_GARNISH 5
+
 struct PictureFileNames;
 struct StuffWork;
 struct PictureFiles;

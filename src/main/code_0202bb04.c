@@ -179,7 +179,7 @@ s32 InitState3d(void) {
 void InitPicture(s32 kind, struct Picture *picture, void *files, s32 cell, s32 anim, u16 flags) {
     picture->mKind = kind;
     picture->mFiles = files;
-    if (picture->mKind == 2) {
+    if (picture->mKind == PICTURE_KIND_3D_IMAGE) {
         InitImagePicture(picture);
     } else if (anim != -1) {
         SetPictureAnim(picture, anim);
@@ -194,7 +194,7 @@ void InitPicture(s32 kind, struct Picture *picture, void *files, s32 cell, s32 a
     if (GetCooking()->mStepStatus != 1) {
         return;
     }
-    if (picture->mKind != 4) {
+    if (picture->mKind != PICTURE_KIND_SUB) {
         return;
     }
     SetPictureObjMode(picture, 1);
@@ -322,7 +322,7 @@ void SetPictureWindowMode(struct Picture *picture) {
     NNSG2dCellOAMAttrData *oam;
     NNSG2dCellDataWithBR *cell;
 
-    if (picture->mKind == 1) {
+    if (picture->mKind == PICTURE_KIND_3D_CELL) {
         return;
     }
     if (picture->mCellAnim != NULL) {
@@ -349,7 +349,7 @@ void SetPictureMosaic(struct Picture *picture, s32 mosaicX, s32 mosaicY) {
     NNSG2dCellDataWithBR *cell;
 
     enable = 1;
-    if (picture->mKind == 1) {
+    if (picture->mKind == PICTURE_KIND_3D_CELL) {
         return;
     }
     if (picture->mCellAnim != NULL) {
@@ -364,7 +364,7 @@ void SetPictureMosaic(struct Picture *picture, s32 mosaicX, s32 mosaicY) {
         oam->mAttr0 = (oam->mAttr0 & ~0x1000) | (enable << 0xc);
         oam++;
     }
-    if (picture->mKind == 3) {
+    if (picture->mKind == PICTURE_KIND_MAIN) {
         ((vu8 *) &reg_G2_MOSAIC)[1] = mosaicX | (mosaicY << 4);
     } else {
         ((vu8 *) &reg_G2S_DB_MOSAIC)[1] = mosaicX | (mosaicY << 4);
@@ -386,7 +386,7 @@ void ApplyPicturePriority(struct Picture *picture) {
     NNSG2dCellOAMAttrData *oam;
     NNSG2dCellDataWithBR *cell;
 
-    if (picture->mKind == 1) {
+    if (picture->mKind == PICTURE_KIND_3D_CELL) {
         return;
     }
     ClampS16(&picture->mPriority, 0, 3);
@@ -403,7 +403,7 @@ void SetPictureObjMode(struct Picture *picture, s32 mode) {
     NNSG2dCellOAMAttrData *oam;
     NNSG2dCellDataWithBR *cell;
 
-    if ((picture->mFlags & 0x800) != 0) {
+    if ((picture->mFlags & PICTURE_KEEP_LOOK) != 0) {
         return;
     }
     cell = picture->mCellAnim != NULL ? picture->mCellAnim->mUnk_2c
@@ -419,11 +419,11 @@ void SetSubPicturesHidden(s32 hidden) {
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
-        if (gPictures[i].mKind == 4 && (gPictures[i].mFlags & 0x800) == 0) {
+        if (gPictures[i].mKind == PICTURE_KIND_SUB && (gPictures[i].mFlags & PICTURE_KEEP_LOOK) == 0) {
             if (hidden != 0) {
-                gPictures[i].mFlags |= 0x200;
+                gPictures[i].mFlags |= PICTURE_HIDDEN;
             } else {
-                gPictures[i].mFlags &= ~0x200;
+                gPictures[i].mFlags &= ~PICTURE_HIDDEN;
             }
         }
     }

@@ -91,7 +91,7 @@ void SeparateYolkSlideBack(void) {
     } else {
         ShowYaji((s16) (gSeparateYolkSprites[1]->mX + 0x32), 0x7d, 0, 4);
     }
-    SetYajiState(1);
+    SetYajiState(YAJI_STATE_START_BLINK);
     work->mUpdateCallback = SeparateYolkPlay;
 }
 
@@ -135,7 +135,7 @@ void SeparateYolkSetResult(void) {
         gSeparateYolkStage->mOutcome = 1;
     }
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SeparateYolkWaitEnd;
 }
 
@@ -228,7 +228,7 @@ void BeatEggStart(void) {
     BeatEggCreatePictures();
     work->mClockFrameCount = 0x2bc;
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(work->mClockFrameCount);
     work->mDirection = -1;
     work->mPlayFrames = 0;
@@ -246,7 +246,7 @@ void BeatEggWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = BeatEggPlay;
 }
 
@@ -269,21 +269,21 @@ void BeatEggCreatePictures(void) {
     s32 i;
 
     GetCurrentTask();
-    gBeatEggSprites[0] = CreatePicture(1, &gBeatEggSp00Files, 3, -1, 0xa);
+    gBeatEggSprites[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggSp00Files, 3, -1, 0xa);
     PlacePicture(gBeatEggSprites[0], 0x82, 0x50, 0xc);
     gBeatEggSprites[0]->mAlpha = 0;
-    gBeatEggSprites[1] = CreatePicture(1, &gBeatEggSp00Files, 4, -1, 2);
+    gBeatEggSprites[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggSp00Files, 4, -1, PICTURE_ROTATED);
     PlacePicture(gBeatEggSprites[1], 0x82, 0x50, 0x23);
     for (i = 0; i <= 0x28; i++) {
-        gBeatEggSprites[i + 2] = CreatePicture(1, &gBeatEggSp00Files, -1, 0, 0);
+        gBeatEggSprites[i + 2] = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggSp00Files, -1, 0, 0);
         gBeatEggSprites[i + 2]->mPriority = 0xb;
         SetPictureAnim(gBeatEggSprites[i + 2], BeatEggRandomBelow(2));
         gBeatEggSprites[i + 2]->mX = -0x14;
     }
-    gBeatEggSprites[0x2a] = CreatePicture(1, &gBeatEggKsp01Files, 0, -1, 0);
+    gBeatEggSprites[0x2a] = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggKsp01Files, 0, -1, 0);
     PlacePicture(gBeatEggSprites[0x2a], 0x82, 0x50, gBeatEggSprites[1]->mPriority + 1);
     for (i = 0; i < 4; i++) {
-        gBeatEggPieces[i].mSprite = CreatePicture(1, &gBeatEggSp00Files, 0, -1, 0);
+        gBeatEggPieces[i].mSprite = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggSp00Files, 0, -1, 0);
         gBeatEggPieces[i].mRadius = 0x14;
         gBeatEggPieces[i].mAngle = i * 0xffff / 4;
         gBeatEggPieces[i].mSprite->mX =

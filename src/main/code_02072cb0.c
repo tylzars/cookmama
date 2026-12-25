@@ -289,6 +289,6 @@ void AddIngredientsLoad(void) {
     LoadPictureFiles(&names[2], gAddIngredientsUp10Files);
     LoadPictureFiles(&names[3], gAddIngredientsBKsp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, gAddIngredientsFontFiles);
-    LoadFontFiles(1, gAddIngredientsMainFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gAddIngredientsFontFiles);
+    LoadFontFiles(FONT_SCREEN_MAIN, gAddIngredientsMainFontFiles);
 }

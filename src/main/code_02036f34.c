@@ -104,7 +104,7 @@ BOOL IsNearPictureDown(struct Picture *picture, s32 halfWidth, s32 halfHeight) {
     s32 top;
 
     touch = GetTouch();
-    if ((picture->mFlags & 0x80) != 0) {
+    if ((picture->mFlags & PICTURE_CELL_BOUNDS) != 0) {
         bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
         width = bounds[0] - bounds[2];
         if (width < 0) {
@@ -136,7 +136,7 @@ BOOL IsNearPicturePressed(struct Picture *picture, s32 halfWidth, s32 halfHeight
     s16 *bounds;
 
     touch = GetPressedTouch();
-    if ((picture->mFlags & 0x80) != 0) {
+    if ((picture->mFlags & PICTURE_CELL_BOUNDS) != 0) {
         bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
         x = picture->mX + bounds[0];
         y = picture->mY + bounds[1];
@@ -288,7 +288,7 @@ void MeltButterStart(void) {
     MeltButterPrintTitle();
     MeltButterCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x12c);
     work->mUpdateCallback = MeltButterWaitStart;
 }
@@ -300,7 +300,7 @@ void MeltButterWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     PlaySoundEffect(0x35);
     PlaySoundEffect(0x27);
     work->mUpdateCallback = MeltButterPlay;
@@ -315,13 +315,13 @@ void MeltButterCreatePictures(void) {
     struct Picture *base;
     struct Picture *butterAnim;
 
-    butter = CreatePicture(1, &gMeltButterFiles[1], 2, -1, 1);
+    butter = CreatePicture(PICTURE_KIND_3D_CELL, &gMeltButterFiles[1], 2, -1, PICTURE_SCALED);
     gMeltButterSprites.mButterSprite = butter;
     PlacePicture(butter, 0x80, 0x60, 2);
-    base = CreatePicture(1, &gMeltButterFiles[0], 2, -1, 0);
+    base = CreatePicture(PICTURE_KIND_3D_CELL, &gMeltButterFiles[0], 2, -1, 0);
     gMeltButterSprites.mBaseSprite = base;
     PlacePicture(base, 0x80, 0x58, 0xa);
-    butterAnim = CreatePicture(1, &gMeltButterFiles[1], -1, 2, 0);
+    butterAnim = CreatePicture(PICTURE_KIND_3D_CELL, &gMeltButterFiles[1], -1, 2, 0);
     gMeltButterSprites.mButterAnimSprite = butterAnim;
     PlacePicture(butterAnim, 0x80, 0x60, 3);
 }
@@ -347,15 +347,15 @@ void MeltButterPlay(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     coveredCount = 0;
-    if (IsPictureDown(gMeltButterSprites.mButterSprite, 0) != 0 && (work->mFlags & 1) == 0) {
+    if (IsPictureDown(gMeltButterSprites.mButterSprite, 0) != 0 && (work->mFlags & MELT_BUTTER_DRAGGING) == 0) {
         work->mTrailX = touch->mX;
         work->mTrailY = touch->mY;
-        work->mFlags |= 1;
+        work->mFlags |= MELT_BUTTER_DRAGGING;
     }
-    if (touch->mTouch != 1 && (work->mFlags & 1) != 0) {
+    if (touch->mTouch != 1 && (work->mFlags & MELT_BUTTER_DRAGGING) != 0) {
         work->mFlags &= 0xfffe;
     }
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         for (i = 0; i < 0x50; i++) {
             if (gMeltButterCells[i] == TRUE) {
                 coveredCount++;
@@ -368,11 +368,11 @@ void MeltButterPlay(void) {
         } else {
             RecordStepResultWrapper(2);
         }
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = MeltButterWaitEnd;
         return;
     }
-    if ((work->mFlags & 1) == 0) {
+    if ((work->mFlags & MELT_BUTTER_DRAGGING) == 0) {
         return;
     }
     deltaX = touch->mX - 0x80;
@@ -433,8 +433,8 @@ void MeltButterPlay(void) {
         } else {
             RecordStepResultWrapper(2);
         }
-        work->mFlags |= 2;
-        SetClockState(0);
+        work->mFlags |= MELT_BUTTER_USED_UP;
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = MeltButterWaitEnd;
     }
     work->mTrailX = gMeltButterSprites.mButterSprite->mX;

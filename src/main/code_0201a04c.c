@@ -44,7 +44,7 @@ void AdvanceBackButton(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(1, &gStepSelectFiles, -1, 4, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, -1, 4, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
             work->mPopDelay = 5;
             RandomizePictureAnimTime(work->mPicture);
@@ -168,7 +168,7 @@ void AdvanceCheerBubble(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(4, &gCheerBubbleFiles, 9, -1, 1);
+            work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gCheerBubbleFiles, 9, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 1);
             work->mPicture->mScaleY = 0;
             newPicture = work->mPicture;
@@ -235,7 +235,7 @@ void AdvanceCheerBubble(void) {
                 if (work->mStateFrames != 4) {
                     return;
                 }
-                DeleteText(4, work->mTextSlot);
+                DeleteText(PICTURE_KIND_SUB, work->mTextSlot);
                 return;
             }
             work->mPicture->mScaleY = 0;
@@ -267,7 +267,7 @@ void PrintStepCheer(struct CheerBubbleWork *work) {
     s32 stepIndex;
 
     cooking = GetCooking();
-    DeleteText(4, work->mTextSlot);
+    DeleteText(PICTURE_KIND_SUB, work->mTextSlot);
     mode = cooking->mCookMode;
     if (mode == 2) {
         random = GetRandomState();
@@ -318,14 +318,14 @@ void AdvanceStepPickEffect(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mFrontPicture = CreatePicture(1, &gStepSelectFiles, 0x4b, -1, 2);
+            work->mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 0x4b, -1, PICTURE_ROTATED);
             PlacePicture(work->mFrontPicture, 0x80, 0x98, 0x25);
             SetPictureAlpha(work->mFrontPicture, 0x1b);
-            work->mMiddlePicture = CreatePicture(1, &gStepSelectFiles, 0x4a, -1, 2);
+            work->mMiddlePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 0x4a, -1, PICTURE_ROTATED);
             PlacePicture(work->mMiddlePicture, 0x80, 0x98, 0x26);
             work->mMiddlePicture->mAngle = work->mFrontPicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mMiddlePicture, 0);
-            work->mBackPicture = CreatePicture(1, &gStepSelectFiles, 0x49, -1, 2);
+            work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 0x49, -1, PICTURE_ROTATED);
             PlacePicture(work->mBackPicture, 0x80, 0x98, 0x27);
             work->mBackPicture->mAngle = work->mMiddlePicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mBackPicture, 0);

@@ -28,7 +28,7 @@ void CutSquidCreatePictures(void) {
     s32 images[11] = {10, 4, 6, 7, 16, 17, 18, 19, 20, 21, 22};
 
     for (i = 0; i < 0xb; i++) {
-        work->mPictures[i] = CreatePicture(1, &gCutSquidSp10Files, images[i], -1, 0x80);
+        work->mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSquidSp10Files, images[i], -1, PICTURE_CELL_BOUNDS);
         work->mPictures[i]->mX = 0x68;
         work->mPictures[i]->mY = 0x60;
         work->mPictures[i]->mPriority = i == 1 ? 0x1e : 0x14;
@@ -45,7 +45,7 @@ void CutSquidWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     work->mGuideTask = (struct GuideWork *) AddTask(CutSquidGuideInit, 0x15);
     work->mUpdateCallback = CutSquidPlay;
 }
@@ -55,10 +55,10 @@ void CutSquidPlay(void) {
 
     work = GetCurrentTask();
     gCutSquidStrokes[work->mStrokeIndex]();
-    if ((work->mDragState == 2 || GetClockState() != 2) && work->mStrokeIndex != 0xa) {
+    if ((work->mDragState == CUT_SQUID_DRAG_DONE || GetClockState() != CLOCK_TIME_UP) && work->mStrokeIndex != 0xa) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = CutSquidWaitEnd;
 }
 
@@ -94,27 +94,27 @@ void AdvanceCutSquidPullRight(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     dragState = work->mDragState;
-    if (dragState == 0) {
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
         if (IsPicturePressed(work->mPictures[1], 0) == 0) {
             return;
         }
-        work->mDragState = 1;
+        work->mDragState = CUT_SQUID_DRAG_ACTIVE;
         work->mPrevTouchX = touch->mX;
         work->mPictures[1]->mX = 0x6c;
         work->mGuideTask->mState = 1;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
         if (touch->mTouch == 1) {
             if (touch->mX - work->mPrevTouchX <= 0x18) {
                 return;
             }
             PlaySoundEffect(0x68);
-            work->mDragState = 2;
+            work->mDragState = CUT_SQUID_DRAG_DONE;
             return;
         }
         work->mPictures[1]->mX = 0x68;
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 3;
         return;
     }
@@ -126,7 +126,7 @@ void AdvanceCutSquidPullRight(void) {
     if (work->mStateFrames != 0x20) {
         return;
     }
-    work->mDragState = 0;
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
     work->mGuideTask->mState = 4;
@@ -153,7 +153,7 @@ void AdvanceCutSquidStrokeRising(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     dragState = work->mDragState;
-    if (dragState == 0) {
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -169,11 +169,11 @@ void AdvanceCutSquidStrokeRising(void) {
         }
         angle = FX_Atan2Idx(offsetY, offsetX);
         if ((u32) angle >= 0x6000 && (u32) angle <= 0x8000) {
-            work->mDragState = 1;
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
         } else if ((u32) angle >= 0xe000 && angle <= 0x10000) {
-            work->mDragState = 3;
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
         }
-        if (work->mDragState == 0) {
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
             return;
         }
         work->mStartTouchX = touch->mX;
@@ -183,7 +183,7 @@ void AdvanceCutSquidStrokeRising(void) {
         work->mGuideTask->mState = 1;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
         if (touch->mTouch == 1) {
             dragAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - (work->mPrevTouchX - 2));
             if ((u32) dragAngle >= 0xe000 && dragAngle <= 0x10000) {
@@ -195,19 +195,19 @@ void AdvanceCutSquidStrokeRising(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 CutSquidShowStrokeMark(8);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = 4;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 4;
         return;
     }
-    if (dragState == 3) {
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
         if (touch->mTouch == 1) {
             backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX + 2));
             if (backAngle >= 0x6000 && backAngle <= 0x8000) {
@@ -219,15 +219,15 @@ void AdvanceCutSquidStrokeRising(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 CutSquidShowStrokeMark(8);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = 4;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 4;
         return;
     }
@@ -239,7 +239,7 @@ void AdvanceCutSquidStrokeRising(void) {
     if (work->mStateFrames != 0x20) {
         return;
     }
-    work->mDragState = 0;
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
     work->mGuideTask->mState = 5;
@@ -265,7 +265,7 @@ void AdvanceCutSquidStrokeFalling(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     dragState = work->mDragState;
-    if (dragState == 0) {
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -281,11 +281,11 @@ void AdvanceCutSquidStrokeFalling(void) {
         }
         angle = FX_Atan2Idx(offsetY, offsetX);
         if (angle >= 0x8000 && angle <= 0xa000) {
-            work->mDragState = 1;
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
         } else if (angle <= 0x2000) {
-            work->mDragState = 3;
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
         }
-        if (work->mDragState == 0) {
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
             return;
         }
         work->mStartTouchX = touch->mX;
@@ -295,7 +295,7 @@ void AdvanceCutSquidStrokeFalling(void) {
         work->mGuideTask->mState = 1;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
         if (touch->mTouch == 1) {
             if (FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX - 2)) <= 0x2000) {
                 work->mPrevTouchX = touch->mX;
@@ -306,19 +306,19 @@ void AdvanceCutSquidStrokeFalling(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 CutSquidShowStrokeMark(7);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = 5;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 5;
         return;
     }
-    if (dragState == 3) {
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
         if (touch->mTouch == 1) {
             backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - (work->mPrevTouchX + 2));
             if (backAngle >= 0x8000 && backAngle <= 0xa000) {
@@ -330,15 +330,15 @@ void AdvanceCutSquidStrokeFalling(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 CutSquidShowStrokeMark(7);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = 5;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 5;
         return;
     }
@@ -350,7 +350,7 @@ void AdvanceCutSquidStrokeFalling(void) {
     if (work->mStateFrames != 0x20) {
         return;
     }
-    work->mDragState = 0;
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
     work->mGuideTask->mState = 6;
@@ -376,7 +376,7 @@ void AdvanceCutSquidStrokeAcross(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     dragState = work->mDragState;
-    if (dragState == 0) {
+    if (dragState == CUT_SQUID_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -392,11 +392,11 @@ void AdvanceCutSquidStrokeAcross(void) {
         }
         angle = FX_Atan2Idx(offsetY, offsetX) + 0x4000;
         if (angle >= 0x3000 && angle <= 0x5000) {
-            work->mDragState = 1;
+            work->mDragState = CUT_SQUID_DRAG_ACTIVE;
         } else if (angle >= 0xb000 && angle <= 0xd000) {
-            work->mDragState = 3;
+            work->mDragState = CUT_SQUID_DRAG_REVERSE;
         }
-        if (work->mDragState == 0) {
+        if (work->mDragState == CUT_SQUID_DRAG_IDLE) {
             return;
         }
         work->mStartTouchX = touch->mX;
@@ -406,7 +406,7 @@ void AdvanceCutSquidStrokeAcross(void) {
         work->mGuideTask->mState = 1;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == CUT_SQUID_DRAG_ACTIVE) {
         if (touch->mTouch == 1) {
             dragAngle = FX_Atan2Idx(touch->mY - work->mPrevTouchY, touch->mX - (work->mPrevTouchX + 2)) + 0x4000;
             if (dragAngle >= 0xb000 && dragAngle <= 0xd000) {
@@ -418,20 +418,20 @@ void AdvanceCutSquidStrokeAcross(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 SetPictureAnim(work->mPictures[0], 0);
                 CutSquidShowStrokeMark(5);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = 6;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 6;
         return;
     }
-    if (dragState == 3) {
+    if (dragState == CUT_SQUID_DRAG_REVERSE) {
         if (touch->mTouch == 1) {
             backAngle = FX_Atan2Idx(touch->mY - work->mPrevTouchY, touch->mX - (work->mPrevTouchX - 2)) + 0x4000;
             if (backAngle >= 0x3000 && backAngle <= 0x5000) {
@@ -443,16 +443,16 @@ void AdvanceCutSquidStrokeAcross(void) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                work->mDragState = 2;
+                work->mDragState = CUT_SQUID_DRAG_DONE;
                 SetPictureAnim(work->mPictures[0], 0);
                 CutSquidShowStrokeMark(5);
                 return;
             }
-            work->mDragState = 0;
+            work->mDragState = CUT_SQUID_DRAG_IDLE;
             work->mGuideTask->mState = 6;
             return;
         }
-        work->mDragState = 0;
+        work->mDragState = CUT_SQUID_DRAG_IDLE;
         work->mGuideTask->mState = 6;
         return;
     }
@@ -463,7 +463,7 @@ void AdvanceCutSquidStrokeAcross(void) {
     for (i = 4; i <= 0xa; i++) {
         work->mPictures[i]->mAlpha = 0x1f;
     }
-    work->mDragState = 0;
+    work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStrokeIndex = work->mStrokeIndex + 1;
     work->mGuideTask->mState = 7;
 }

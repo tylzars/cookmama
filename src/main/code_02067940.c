@@ -113,31 +113,31 @@ void SauteTossCreatePictures(void) {
     s16 positionsY[3] = {0x77, 0x63, 0x6c};
     s32 anims[3] = {8, 11, 13};
 
-    work->mPictures[0] = CreatePicture(1, &gSauteTossKsp00Files, 2, -1, 0);
+    work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteTossKsp00Files, 2, -1, 0);
     work->mPictures[0]->mX = 0x80;
     work->mPictures[0]->mY = 0x48;
     work->mPictures[0]->mPriority = 0x32;
-    work->mPictures[1] = CreatePicture(1, &gSauteTossKsp00Files, 5, -1, 0);
+    work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteTossKsp00Files, 5, -1, 0);
     work->mPictures[1]->mX = 0x80;
     work->mPictures[1]->mY = 0x48;
     work->mPictures[1]->mPriority = 0x2d;
-    work->mPictures[2] = CreatePicture(1, gSauteTossSp00Files, 0, 2, 0);
+    work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, gSauteTossSp00Files, 0, 2, 0);
     work->mPictures[2]->mX = 0x80;
     work->mPictures[2]->mY = 0x48;
     work->mPictures[2]->mPriority = 0x2b;
-    work->mPictures[3] = CreatePicture(1, gSauteTossSp10Files, 0, -1, 0);
+    work->mPictures[3] = CreatePicture(PICTURE_KIND_3D_CELL, gSauteTossSp10Files, 0, -1, 0);
     work->mPictures[3]->mX = 0x80;
     work->mPictures[3]->mY = 0x40;
     work->mPictures[3]->mPriority = 0x1e;
     for (i = 0, leftIndex = 4, rightIndex = 5; i < 3; i++) {
         anim = anims[i];
-        work->mPictures[leftIndex] = CreatePicture(1, &gSauteTossKsp00Files, 0, anim, 0x10);
+        work->mPictures[leftIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteTossKsp00Files, 0, anim, PICTURE_FLIP_X);
         offsetX = offsetsX[i];
         work->mPictures[leftIndex]->mX = 0x80 - offsetX;
         y = positionsY[i];
         work->mPictures[leftIndex]->mY = y;
         work->mPictures[leftIndex]->mPriority = i == 0 ? 0x28 : 0x37;
-        work->mPictures[rightIndex] = CreatePicture(1, &gSauteTossKsp00Files, 0, anim, 0);
+        work->mPictures[rightIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteTossKsp00Files, 0, anim, 0);
         work->mPictures[rightIndex]->mX = offsetX + 0x80;
         work->mPictures[rightIndex]->mY = y;
         work->mPictures[rightIndex]->mPriority = i == 0 ? 0x28 : 0x37;
@@ -155,7 +155,7 @@ void SauteTossWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     PlaySoundEffect(0x27);
     ShowYaji(0x80, 0x88, 0, 0);
     i = 0;
@@ -203,7 +203,7 @@ void SauteTossPlay(void) {
             if (state == SAUTE_TOSS_STATE_IDLE) {
                 touchY = touch->mY;
                 if (touchY >= 0x60 && touchY <= 0xb8) {
-                    SetYajiState(2);
+                    SetYajiState(YAJI_STATE_HIDE2);
                     work->mState = SAUTE_TOSS_STATE_HELD;
                 }
             } else {
@@ -227,7 +227,7 @@ void SauteTossPlay(void) {
             work->mPrevTouchY = touch->mY;
         }
     } else if ((u32) (work->mState - SAUTE_TOSS_STATE_HELD) <= 1) {
-        SetYajiState(-1);
+        SetYajiState(YAJI_STATE_BLINK_LATER);
         work->mState = SAUTE_TOSS_STATE_IDLE;
     }
     newState = work->mState;
@@ -236,7 +236,7 @@ void SauteTossPlay(void) {
             endFrames = work->mCookFrames;
             SauteTossSpawnPuffs(-(endFrames / 0xf0));
             PlaySoundEffect(0x29);
-            SetYajiState(-1);
+            SetYajiState(YAJI_STATE_BLINK_LATER);
             work->mState = SAUTE_TOSS_STATE_IDLE;
             work->mStateFrames = 0;
             return;
@@ -260,7 +260,7 @@ void SauteTossPlay(void) {
     pressed = GetAndClosePressedButton();
     if (pressed != -1) {
         ShowCaptionAt((u8 *) gSauteTossAddNames[GetLanguage()][gSauteTossRecipeIndex][pressed], 0x80);
-        SetYajiState(2);
+        SetYajiState(YAJI_STATE_HIDE2);
         addTask = (struct SauteTossAddWork *) AddTask(SauteTossAddInit, 0x11);
         addTask->mWork = work;
         addTask->mIndex = pressed;
@@ -277,7 +277,7 @@ void SauteTossPlay(void) {
                 CloseButton(1);
                 fullFrames = work->mCookFrames;
                 SauteTossSpawnPuffs(-(fullFrames / 0xf0));
-                SetYajiState(2);
+                SetYajiState(YAJI_STATE_HIDE2);
             }
             newFrames = work->mCookFrames;
             if (newFrames % 0xf0 == 0) {
@@ -296,10 +296,10 @@ void SauteTossPlay(void) {
             }
         }
     }
-    if (GetClockState() != 2 && work->mCookFrames != 0x2d0) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mCookFrames != 0x2d0) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SauteTossWaitEnd;
 }
 
@@ -378,7 +378,7 @@ void SauteTossSpawnPuffs(s32 amount) {
     priority = 0;
     cell = 0;
     do {
-        puff = CreatePicture(1, &gSauteTossKsp00Files, cell, anim, 0x40);
+        puff = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteTossKsp00Files, cell, anim, PICTURE_FREE_AT_END);
         puff->mX = work->mPictures[3]->mX - ((u32) work->mPictures[3]->mWidth >> 1) +
                    SauteTossRandomBelow(GetRandomState(), work->mPictures[3]->mWidth);
         puff->mY = work->mPictures[3]->mY - ((u32) work->mPictures[3]->mHeight >> 1) +
@@ -395,12 +395,12 @@ void SauteTossAddInit(void) {
     work = GetCurrentTask();
     index = work->mIndex;
     if (gSauteTossRecipe->mAdds[index].mKind == 2) {
-        work->mPicture = CreatePicture(1, gSauteTossSp00Files, 0, 1, 0);
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSauteTossSp00Files, 0, 1, 0);
         work->mPicture->mX = 0x80;
         work->mPicture->mY = 0x48;
         work->mPicture->mPriority = 0x14;
     } else {
-        work->mPicture = CreatePicture(1, gSauteTossSp00Files, index + 2, -1, 0);
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gSauteTossSp00Files, index + 2, -1, 0);
         work->mPicture->mX = 0x80;
         work->mPicture->mY = -0x10;
         work->mPicture->mPriority = 0x14;

@@ -5,6 +5,10 @@
 #include "main/code_020194b8.h"
 #include "main/code_02067940.h"
 
+#define STUFF_VARIANT_PLAIN 0
+#define STUFF_VARIANT_PUSH_DOWN 1
+#define STUFF_VARIANT_GARNISH 2
+
 struct StuffPieceWork;
 struct SauteTossRecipe;
 struct PictureFiles;

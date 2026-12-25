@@ -146,9 +146,9 @@ void PanFryEggPlay(void) {
         noteIndex = work->mSpawnedCount;
         if (noteIndex < work->mNoteCount && work->mNoteFrames >= gPanFryEggNoteList->mNotes[(s16) noteIndex].mDelay) {
             gPanFryEggPictures.mPictures[work->mSpawnedCount + 4] = CreatePicture(
-                4, &gPanFryEggUp00Files, gPanFryEggNoteCells[gPanFryEggNoteList->mNotes[(s16) noteIndex].mKind], -1, 0);
+                PICTURE_KIND_SUB, &gPanFryEggUp00Files, gPanFryEggNoteCells[gPanFryEggNoteList->mNotes[(s16) noteIndex].mKind], -1, 0);
             PlacePicture(gPanFryEggPictures.mPictures[work->mSpawnedCount + 4], 0xfa, 0xb4, 1);
-            gPanFryEggPictures.mPictures[work->mSpawnedCount + 0x18] = CreatePicture(4, &gPanFryEggUp00Files, 9, -1, 1);
+            gPanFryEggPictures.mPictures[work->mSpawnedCount + 0x18] = CreatePicture(PICTURE_KIND_SUB, &gPanFryEggUp00Files, 9, -1, PICTURE_SCALED);
             PlacePicture(gPanFryEggPictures.mPictures[work->mSpawnedCount + 0x18], 0xfa, 0xb4, 1);
             spawned = work->mSpawnedCount;
             gPanFryEggPictures.mPictures[spawned + 0x18]->mScaleX = gPanFryEggNoteList->mNotes[(s16) spawned].mLength;
@@ -190,7 +190,7 @@ void PanFryEggPlay(void) {
                         switch (gPanFryEggNoteList->mNotes[note].mKind) {
                             case 7:
                                 if ((work->mPressFlags & PANFRYEGG_PRESS_FOOD) != 0) {
-                                    SetYajiState(2);
+                                    SetYajiState(YAJI_STATE_HIDE2);
                                     isHit = TRUE;
                                 }
                                 break;
@@ -205,7 +205,7 @@ void PanFryEggPlay(void) {
                             case 3:
                                 if ((work->mPressFlags & PANFRYEGG_PRESS_ADD) != 0) {
                                     SetPictureCell(gPanFryEggPictures.mDropPicture, 3);
-                                    eggPicture = CreatePicture(1, &gPanFryEggSp00Files, -1, 1, 0);
+                                    eggPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryEggSp00Files, -1, 1, 0);
                                     gPanFryEggPictures.mDropSourcePicture = eggPicture;
                                     PlacePicture(eggPicture, 0x94, 0, 0xb);
                                     drop = (struct PanFryEggDropWork *) AddTask(AdvancePanFryEggDrop, 0x15);
@@ -220,7 +220,7 @@ void PanFryEggPlay(void) {
                             case 4:
                                 if ((work->mPressFlags & PANFRYEGG_PRESS_ADD) != 0) {
                                     SetPictureCell(gPanFryEggPictures.mDropPicture, 0xd);
-                                    ingredientPicture = CreatePicture(1, &gPanFryEggSp00Files, -1, 1, 0);
+                                    ingredientPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryEggSp00Files, -1, 1, 0);
                                     gPanFryEggPictures.mDropSourcePicture = ingredientPicture;
                                     PlacePicture(ingredientPicture, 0x94, 0, 0xb);
                                     drop = (struct PanFryEggDropWork *) AddTask(AdvancePanFryEggDrop, 0x15);
@@ -278,7 +278,7 @@ void PanFryEggPlay(void) {
                 if (halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX == 0x28) {
                     SetPictureCell(gPanFryEggPictures.mPictures[barSlot], 9);
                     if (gPanFryEggNoteList->mNotes[note].mKind == 7) {
-                        SetYajiState(2);
+                        SetYajiState(YAJI_STATE_HIDE2);
                     }
                     if ((work->mFlags & PANFRYEGG_FLAG_ADD_DUE) != 0) {
                         work->mFlags &= 0xff7f;

@@ -127,7 +127,7 @@ void AdvanceWeighMeatPieceSubtract(void) {
     struct WeighMeatWork *weightWork;
 
     work = GetCurrentTask();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     stepWork = work->mWork;
@@ -181,7 +181,7 @@ void WeighMeatDigitInit(void) {
 
     work = GetCurrentTask();
     for (i = 0, pictureX = 0x70; i < 3; i++) {
-        work->mDigitPictures[i] = CreatePicture(1, &gWeighMeatSp00Files, i != 2 ? 3 : 4, -1, 0);
+        work->mDigitPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gWeighMeatSp00Files, i != 2 ? 3 : 4, -1, 0);
         work->mDigitPictures[i]->mX = pictureX;
         work->mDigitPictures[i]->mY = 0xa0;
         work->mDigitPictures[i]->mPriority = 0x19;
@@ -273,7 +273,7 @@ void WeighMeatAddTrailPicture(void) {
     struct Picture *picture;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, &gWeighMeatSp00Files, 0, -1, 0x1000);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, &gWeighMeatSp00Files, 0, -1, 0x1000);
     picture->mX = work->mTrailX;
     picture->mY = work->mTrailY;
     picture->mPriority = 0x16;
@@ -352,7 +352,7 @@ void RemoveFoamLoad(void) {
     LoadPictureFiles(&names[2], gRemoveFoamKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, gRemoveFoamFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, gRemoveFoamFontFiles);
 }
 
 void RemoveFoamRelease(void) {
@@ -399,22 +399,22 @@ void RemoveFoamCreatePictures(void) {
     s32 pieceY;
 
     work = GetCurrentTask();
-    picture = CreatePicture(1, gRemoveFoamKsp01Files, 2, -1, 0);
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, gRemoveFoamKsp01Files, 2, -1, 0);
     picture->mX = 0x80;
     picture->mY = 0x60;
     picture->mPriority = 0x16;
-    work->mFinishPicture = CreatePicture(1, gRemoveFoamSp10Files, 0, -1, 2);
+    work->mFinishPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRemoveFoamSp10Files, 0, -1, PICTURE_ROTATED);
     work->mFinishPicture->mX = 0x80;
     work->mFinishPicture->mY = 0x60;
     work->mFinishPicture->mPriority = 0x15;
-    work->mPanPicture = CreatePicture(1, &gRemoveFoamSp00Files, 1, -1, 0);
+    work->mPanPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveFoamSp00Files, 1, -1, 0);
     work->mPanPicture->mX = 0x80;
     work->mPanPicture->mY = 0x60;
     work->mPanPicture->mPriority = 0x14;
     for (i = 0; i < 0x10; i++) {
         animState = GetRandomState();
         animState->mValue = animState->mMultiplier * animState->mValue + animState->mIncrement;
-        piece = CreatePicture(1, gRemoveFoamSp10Files, 0, (u16) (((animState->mValue >> 0x10) * 3) >> 0x10), 0);
+        piece = CreatePicture(PICTURE_KIND_3D_CELL, gRemoveFoamSp10Files, 0, (u16) (((animState->mValue >> 0x10) * 3) >> 0x10), 0);
         angleState = GetRandomState();
         angleState->mValue = angleState->mMultiplier * angleState->mValue + angleState->mIncrement;
         angle = ((angleState->mValue >> 0x10) * 0xffff) >> 0x10;

@@ -91,15 +91,15 @@ void PeelEggCreatePictures(void) {
     s32 i;
 
     GetCurrentTask();
-    gPeelEggSprites.mBaseSprite = CreatePicture(1, &gPeelEggSp00Files, 0, -1, 0);
+    gPeelEggSprites.mBaseSprite = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelEggSp00Files, 0, -1, 0);
     PlacePicture(gPeelEggSprites.mBaseSprite, 0x80, 0x60, 0xa);
     for (i = 0; i < 8; i++) {
-        gPeelEggSprites.mSprites[i] = CreatePicture(1, &gPeelEggSp00Files, i + 1, -1, 0);
+        gPeelEggSprites.mSprites[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelEggSp00Files, i + 1, -1, 0);
         PlacePicture(gPeelEggSprites.mSprites[i], gPeelEggPiecePositions[i].mX + 0x80,
                      gPeelEggPiecePositions[i].mY + 0x60, 9);
     }
     for (i = 0; i < 9; i++) {
-        gPeelEggSprites.mSprites[i + 8] = CreatePicture(1, &gPeelEggSp00Files, i * 3 + 0xa, -1, 0);
+        gPeelEggSprites.mSprites[i + 8] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelEggSp00Files, i * 3 + 0xa, -1, 0);
         PlacePicture(gPeelEggSprites.mSprites[i + 8], gPeelEggSpotPositions[i].mX + 0x80,
                      gPeelEggSpotPositions[i].mY + 0x60, 8);
     }
@@ -125,7 +125,7 @@ void PeelEggPlay(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if (GetClockState() == 2 || (gPeelEggCooking->mCookMode != 4 && work->mDoneCount >= work->mRoundCount)) {
+    if (GetClockState() == CLOCK_TIME_UP || (gPeelEggCooking->mCookMode != 4 && work->mDoneCount >= work->mRoundCount)) {
         PeelEggSetResult();
         return;
     }
@@ -269,7 +269,7 @@ void PeelEggSetResult(void) {
         gPeelEggCooking->mStage.mOutcome = 1;
     }
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = PeelEggWaitEnd;
 }
 
@@ -318,7 +318,7 @@ void SliceUpInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(clockFrames);
     RequestNextScene(NULL);
     work = (struct SliceUpWork *) AddTask(SliceUpWaitStart, 0x10);
@@ -342,7 +342,7 @@ void SliceUpWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateCallback = SliceUpWaitChoice;
 }
 
@@ -428,7 +428,7 @@ void SliceUpWaitChoice(void) {
             return;
         }
     }
-    if (GetClockState() != 2) {
+    if (GetClockState() != CLOCK_TIME_UP) {
         return;
     }
     SliceUpTimeUp();

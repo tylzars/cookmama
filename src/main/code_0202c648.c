@@ -24,6 +24,11 @@
 #include "main/code_02053080.h"
 #include "registers.h"
 
+#define SHAPE_FREE 4
+
+#define SHAPE_LINE 1
+#define SHAPE_RECT 2
+
 struct TextTable gTextTables[2];
 
 char gLanguageMark[4] = "*";
@@ -343,7 +348,7 @@ s32 AdvanceScreenFadeIn(s32 screens) {
 
     brightness = gMainBrightness;
     if (IsFadingIn() == 0) {
-        if ((screens & 1) != 0) {
+        if ((screens & FADE_SCREEN_MAIN) != 0) {
             mainLevel = gMainBrightness;
             if (mainLevel > 0) {
                 gMainBrightness = mainLevel - 1;
@@ -352,7 +357,7 @@ s32 AdvanceScreenFadeIn(s32 screens) {
             GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, gMainBrightness);
             brightness = gMainBrightness;
         }
-        if ((screens & 2) != 0) {
+        if ((screens & FADE_SCREEN_SUB) != 0) {
             subLevel = gSubBrightness;
             if (subLevel > 0) {
                 gSubBrightness = subLevel - 1;
@@ -412,7 +417,7 @@ void DrawShape(struct Shape *shape) {
         right = (shape->mRight - 0x80 << 0xc) / 0x80;
         bottom = (0x60 - shape->mBottom << 0xc) / 0x60;
         switch (shape->mKind) {
-            case 1:
+            case SHAPE_LINE:
                 *(volatile s32 *) 0x4000500 = 0;
                 *(volatile s32 *) 0x4000480 = shape->mTopLeftColor;
                 SendVertex16(left, top, 0);
@@ -422,7 +427,7 @@ void DrawShape(struct Shape *shape) {
                 SendVertex16(left, top, 1);
                 *(volatile s32 *) 0x4000504 = 0;
                 break;
-            case 2:
+            case SHAPE_RECT:
                 *(volatile s32 *) 0x4000500 = 1;
                 *(volatile s32 *) 0x4000480 = shape->mTopLeftColor;
                 SendVertex16(left, top, 0);
@@ -436,7 +441,7 @@ void DrawShape(struct Shape *shape) {
                 break;
         }
     }
-    if ((shape->mFlags & 4) == 0) {
+    if ((shape->mFlags & SHAPE_FREE) == 0) {
         return;
     }
     FreeShapeAndClearPointer(&shape);

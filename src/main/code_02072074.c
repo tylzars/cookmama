@@ -89,14 +89,14 @@ void AddIngredientsCreateBowl(void) {
 
     work = GetCurrentTask();
     if (gAddIngredientsRecipe->mFileNumber == 0xe) {
-        work->mBackPicture = CreatePicture(1, gAddIngredientsSp10Files, 0xa, -1, 0);
+        work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files, 0xa, -1, 0);
     } else {
-        work->mBackPicture = CreatePicture(1, &gAddIngredientsBKsp01Files, 0, -1, 0);
+        work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gAddIngredientsBKsp01Files, 0, -1, 0);
     }
     work->mBackPicture->mX = 0x80;
     work->mBackPicture->mY = 0x88;
     work->mBackPicture->mPriority = 0x29;
-    work->mFrontPicture = CreatePicture(1, gAddIngredientsSp10Files, 2, -1, 0);
+    work->mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files, 2, -1, 0);
     work->mFrontPicture->mX = 0x80;
     work->mFrontPicture->mY = 0x88;
     work->mFrontPicture->mPriority = 0x28;
@@ -109,7 +109,7 @@ void AddIngredientsWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     AddTask(AddIngredientsPromptInit, 0x11)->mUnk_24 = (s32) handler;
     *handler = AddIngredientsPlay;
 }
@@ -121,10 +121,10 @@ void AddIngredientsPlay(void) {
     if (work->mPromptRequested != FALSE) {
         return;
     }
-    if (GetClockState() != 2 && work->mAddedCount != gAddIngredientsCount && work->mMissCount < 3) {
+    if (GetClockState() != CLOCK_TIME_UP && work->mAddedCount != gAddIngredientsCount && work->mMissCount < 3) {
         return;
     }
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = AddIngredientsWaitEnd;
 }
 
@@ -177,8 +177,8 @@ void AddIngredientsItemInit(void) {
     s32 itemY;
 
     work = GetCurrentTask();
-    if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind < 2) {
-        work->mPicture = CreatePicture(1, &gAddIngredientsBKsp01Files, 1, -1, 2);
+    if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind < INGREDIENT_KIND_SALT) {
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gAddIngredientsBKsp01Files, 1, -1, PICTURE_ROTATED);
         sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
         cosX = -((s16 *) data_0207c53c)[sinIndex + 1] * 0x60;
         work->mPicture->mX = cosX / 0x1000 + 0x80;
@@ -186,15 +186,15 @@ void AddIngredientsItemInit(void) {
         work->mPicture->mY = sinY / 0x1000 + 0x88;
         work->mPicture->mPriority = 0xd;
         work->mOverlayPicture =
-            CreatePicture(1, gAddIngredientsSp10Files,
+            CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files,
                           gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1, 0);
         work->mOverlayPicture->mX = work->mPicture->mX;
         work->mOverlayPicture->mY = work->mPicture->mY;
         work->mOverlayPicture->mPriority = 0xc;
     } else {
         work->mPicture =
-            CreatePicture(1, gAddIngredientsSp10Files,
-                          gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1, 2);
+            CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files,
+                          gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1, PICTURE_ROTATED);
         itemIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
         itemX = -((s16 *) data_0207c53c)[itemIndex + 1] * 0x60;
         work->mPicture->mX = itemX / 0x1000 + 0x80;
@@ -202,7 +202,7 @@ void AddIngredientsItemInit(void) {
         work->mPicture->mY = itemY / 0x1000 + 0x88;
         work->mPicture->mPriority = 0xd;
         work->mOverlayPicture =
-            CreatePicture(1, gAddIngredientsSp10Files,
+            CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files,
                           gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1, 0);
         work->mOverlayPicture->mAlpha = 0;
     }
@@ -237,7 +237,7 @@ void AddIngredientsItemDrag(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (GetClockState() == 0) {
+    if (GetClockState() == CLOCK_STOPPED) {
         return;
     }
     parent = work->mAddIngredientsWork;
@@ -283,8 +283,8 @@ void AddIngredientsItemDrag(void) {
     if (offsetX * offsetX + offsetY * offsetY <= 0x1900) {
         if (index == parent->mOrder[parent->mAddedCount]) {
             kind = gAddIngredientsTable[gAddIngredientsRecipe->mOrder[index]].mKind;
-            if (kind < 2) {
-                if (kind == 1) {
+            if (kind < INGREDIENT_KIND_SALT) {
+                if (kind == INGREDIENT_KIND_LIQUID) {
                     PlaySoundEffect(0x32);
                 }
                 work->mUpdateCallback = AddIngredientsItemPour;
@@ -317,7 +317,7 @@ void AddIngredientsShowMiss(void) {
     struct Picture *mark;
 
     work = GetCurrentTask();
-    mark = CreatePicture(4, GetCookUFiles(), 0, 2, 0);
+    mark = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 0, 2, 0);
     mark->mX = work->mAddIngredientsWork->mMissCount * 0x28 + 0x20;
     mark->mY = 0xc0;
     PlaySoundEffect(0xa);
@@ -356,7 +356,7 @@ void AddIngredientsItemPour(void) {
         work->mPicture->mPriority = 0xd;
         work->mPicture->mAngle = 0;
     } else if (frames > 0x14) {
-        if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind == 1) {
+        if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind == INGREDIENT_KIND_LIQUID) {
             work->mStateFrames = 0;
             work->mUpdateCallback = AddIngredientsItemFadeOut;
         }

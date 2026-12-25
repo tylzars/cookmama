@@ -81,11 +81,11 @@ void RollCoatingPlay(void) {
     touch = GetTouch();
     if (work->mDoneCount >= gRollCoatingVariants[gRollCoatingVariant].mGoal && gRollCoatingCooking->mCookMode != 4) {
         RecordStepResultWrapper(0);
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = RollCoatingWaitEnd;
         return;
     }
-    if (work->mRollingCount == 0 && GetClockState() == 2) {
+    if (work->mRollingCount == 0 && GetClockState() == CLOCK_TIME_UP) {
         cooking = gRollCoatingCooking;
         if (cooking->mCookMode == 4) {
             cooking->mStage.mPoints = work->mDoneCount;
@@ -99,7 +99,7 @@ void RollCoatingPlay(void) {
                 RecordStepResultWrapper(2);
             }
         }
-        SetClockState(0);
+        SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = RollCoatingWaitEnd;
         return;
     }
@@ -262,11 +262,11 @@ void RollCoatingLiftPiece(void) {
     doneCount = work->mDoneCount;
     *doneCount = *doneCount + 1;
     if (*work->mDoneCount < gRollCoatingVariants[gRollCoatingVariant].mGoal || gRollCoatingCooking->mCookMode == 4) {
-        gRollCoatingPictures[work->mPieceIndex + 8] = CreatePicture(1, &gRollCoatingSp10Files, 0, -1, 0);
+        gRollCoatingPictures[work->mPieceIndex + 8] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0, -1, 0);
         newIndex = work->mPieceIndex;
         PlacePicture(gRollCoatingPictures[newIndex + 8], 0x80, (s16) (baseY + newIndex * 0x28),
                      (s16) (0x14 - (newIndex << 1)));
-        gRollCoatingPictures[work->mPieceIndex] = CreatePicture(1, &gRollCoatingSp10Files, 0x10, -1, 0);
+        gRollCoatingPictures[work->mPieceIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0x10, -1, 0);
         newCoatIndex = work->mPieceIndex;
         PlacePicture(gRollCoatingPictures[newCoatIndex], 0x80, (s16) (baseY + newCoatIndex * 0x28),
                      (s16) (0x13 - (newCoatIndex << 1)));
@@ -310,7 +310,7 @@ void SliceOnionInit(void) {
     work->mUnk_3a = 0;
     gSliceOnionLayout = gSliceOnionLayoutData;
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x190);
     RequestNextScene(NULL);
     AddTask(SliceOnionStart, 0x10);

@@ -20,6 +20,11 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "main/code_0206f058.h"
 
+#define TOUCH_MOVE_Y_MINUS 1
+#define TOUCH_MOVE_Y_PLUS 2
+#define TOUCH_MOVE_X_MINUS 4
+#define TOUCH_MOVE_X_PLUS 8
+
 struct NumberChars gNumberChars = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
 void (*gCutNextScene)();
 s32 gCutKind;
@@ -109,7 +114,7 @@ void CutSlice(void) {
         anim = work->mCutCount != 1;
         PlaySoundEffect(0x44);
     }
-    piece = CreatePicture(1, &gCutSp10Files, 0, anim, 0);
+    piece = CreatePicture(PICTURE_KIND_3D_CELL, &gCutSp10Files, 0, anim, 0);
     params = gCutParams;
     piece->mX = params->mWidth / 2 + 0x68 - params->mSliceWidth * (work->mCutCount - 1);
     piece->mY = gCutParams->mPieceOffsetY + 0x54;
@@ -255,11 +260,11 @@ struct RandomState *GetRandomState(void) {
 void LoadFontFiles(s32 screens, struct PictureFiles *files) {
     struct PictureFileNames names = {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}};
 
-    if ((screens & 1) != 0) {
-        names.mSource.mTarget = 1;
+    if ((screens & FONT_SCREEN_MAIN) != 0) {
+        names.mSource.mTarget = PICTURE_TARGET_MAIN;
         LoadPictureFiles(&names, files);
-    } else if ((screens & 2) != 0) {
-        names.mSource.mTarget = 2;
+    } else if ((screens & FONT_SCREEN_SUB) != 0) {
+        names.mSource.mTarget = PICTURE_TARGET_SUB;
         LoadPictureFiles(&names, files);
     }
     LoadFontPalette(screens);
@@ -280,9 +285,9 @@ void *FormatPaddedNumber(s32 number, s32 padding) {
     while (TRUE) {
         digit = rest / divisor;
         if (digit == 0) {
-            if (divisor == 1 || padding == 1 || started == 1) {
+            if (divisor == 1 || padding == NUMBER_PAD_ZERO || started == 1) {
                 StrcatWrapper(gPaddedNumberText, gNumberChars.mDigits[0]);
-            } else if (padding == 2) {
+            } else if (padding == NUMBER_PAD_SPACE) {
                 StrcatWrapper(gPaddedNumberText, gNumberChars.mSpace);
             }
         } else {
@@ -393,17 +398,17 @@ void UpdateTouchMoveBits(void) {
     prevX = gTouch.mPrevX;
     curX = gTouch.mX;
     if (curX > prevX + 1) {
-        gTouchMoveBits |= 8;
+        gTouchMoveBits |= TOUCH_MOVE_X_PLUS;
     } else if (curX < prevX - 1) {
-        gTouchMoveBits |= 4;
+        gTouchMoveBits |= TOUCH_MOVE_X_MINUS;
     }
     prevY = gTouch.mPrevY;
     curY = gTouch.mY;
     if (curY > prevY + 1) {
-        gTouchMoveBits |= 2;
+        gTouchMoveBits |= TOUCH_MOVE_Y_PLUS;
         return;
     }
     if (curY < prevY - 1) {
-        gTouchMoveBits |= 1;
+        gTouchMoveBits |= TOUCH_MOVE_Y_MINUS;
     }
 }

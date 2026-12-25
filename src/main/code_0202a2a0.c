@@ -391,23 +391,23 @@ void AdvanceInfoMenu(void) {
 }
 
 void CreateInfoMenuPictures(struct InfoMenuWork *task) {
-    task->mUnk_24 = CreatePicture(1, &gInfoMenuFiles, 4, -1, 0);
+    task->mUnk_24 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles, 4, -1, 0);
     PlacePicture(task->mUnk_24, 0x80, 0x60, 0x1d);
-    task->mUnk_28 = CreatePicture(1, &gInfoMenuFiles, -1, 0, 0);
+    task->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles, -1, 0, 0);
     PlacePicture(task->mUnk_28, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mUnk_28, 0);
-    task->mUnk_2c = CreatePicture(1, &gInfoMenuFiles, -1, 1, 0);
+    task->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles, -1, 1, 0);
     PlacePicture(task->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mUnk_2c, 0);
     if (gInfoMenuMode == 0) {
-        task->mUnk_44 = CreatePicture(4, &gInfoMenuBubbleFiles, -1, 3, 0);
+        task->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuBubbleFiles, -1, 3, 0);
     } else {
-        task->mUnk_44 = CreatePicture(4, &gInfoMenuBubbleFiles, -1, 4, 0);
+        task->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuBubbleFiles, -1, 4, 0);
     }
     PlacePicture(task->mUnk_44, 0x80, 0x60, 2);
-    task->mEyePicture = CreatePicture(4, &gInfoMenuEyePictures, -1, 0, 0x800);
+    task->mEyePicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuEyePictures, -1, 0, PICTURE_KEEP_LOOK);
     PlacePicture(task->mEyePicture, 0x80, 0x60, 0);
-    task->mUnk_4c = CreatePicture(4, &gInfoMenuBubbleFiles, -1, 0, 0);
+    task->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuBubbleFiles, -1, 0, 0);
     PlacePicture(task->mUnk_4c, 0x80, 0x60, 3);
     SetPictureAnimSpeed(task->mUnk_44, 0);
     SetPictureAnimSpeed(task->mUnk_4c, 0);

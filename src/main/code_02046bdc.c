@@ -96,7 +96,7 @@ void RiceBallPlayShape(void) {
     touch = GetTouch();
     pressed = GetPressedTouch();
     swiped = FALSE;
-    if (GetClockState() == 2) {
+    if (GetClockState() == CLOCK_TIME_UP) {
         RiceBallSetResult();
         return;
     }
@@ -226,7 +226,7 @@ void RiceBallPlayWrap(void) {
     if ((work->mFlags & RICE_BALL_FLAG_BELOW) == 0) {
         return;
     }
-    gRiceBallPictures.mWrapPicture = CreatePicture(1, &gRiceBallSp10Files, 0x17, -1, 0);
+    gRiceBallPictures.mWrapPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 0x17, -1, 0);
     PlacePicture(gRiceBallPictures.mWrapPicture, 0x78, 0, 3);
     PlacePicture(gRiceBallPictures.mArrowPicture, -0x32, 0x78, 3);
     work->mUpdateCallback = RiceBallPlayFinishBall;
@@ -309,7 +309,7 @@ void RiceBallSetResult(void) {
         gRiceBallCooking->mStage.mOutcome = 1;
     }
     RecordStepResultWrapper(result);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = RiceBallWaitEnd;
 }
 
@@ -413,7 +413,7 @@ void PourHotWaterStart(void) {
     PourHotWaterPrintTitle();
     PourHotWaterCreatePictures();
     AddTask(InitClock, 0x15);
-    SetClockState(0);
+    SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(0x12c);
     work->mUpdateCallback = PourHotWaterWaitStart;
 }
@@ -425,7 +425,7 @@ void PourHotWaterWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    SetClockState(1);
+    SetClockState(CLOCK_RUNNING);
     *updateSlot = PourHotWaterPlay;
 }
 
@@ -448,40 +448,40 @@ void PourHotWaterCreatePictures(void) {
     struct Picture *overflow;
 
     GetCurrentTask();
-    potBack = CreatePicture(1, &gPourHotWaterSp00Files, 0, -1, 0);
+    potBack = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp00Files, 0, -1, 0);
     gPourHotWaterPictures.mUnk_34 = potBack;
     PlacePicture(potBack, 0xbc, 0x59, 0xc);
-    cupPart = CreatePicture(1, &gPourHotWaterSp00Files, 2, -1, 0);
+    cupPart = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp00Files, 2, -1, 0);
     gPourHotWaterPictures.mPictures[0] = cupPart;
     PlacePicture(cupPart, 0x70, 0x78, 0xb);
-    cupPart2 = CreatePicture(1, &gPourHotWaterSp00Files, 1, -1, 0);
+    cupPart2 = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp00Files, 1, -1, 0);
     gPourHotWaterPictures.mPictures[1] = cupPart2;
     PlacePicture(cupPart2, 0x70, 0x78, 0xa);
-    cupPart3 = CreatePicture(1, &gPourHotWaterSp00Files, 3, -1, 0);
+    cupPart3 = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp00Files, 3, -1, 0);
     gPourHotWaterPictures.mPictures[2] = cupPart3;
     PlacePicture(cupPart3, 0x70, 0x78, 8);
-    hint = CreatePicture(1, &gPourHotWaterSp00Files, -1, 0, 0);
+    hint = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp00Files, -1, 0, 0);
     gPourHotWaterPictures.mUnk_38 = hint;
     PlacePicture(hint, 0x62, 0x19, 6);
-    pot = CreatePicture(1, &gPourHotWaterSp00Files, 0xf, -1, 0x80);
+    pot = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp00Files, 0xf, -1, PICTURE_CELL_BOUNDS);
     gPourHotWaterPictures.mPotPicture = pot;
     PlacePicture(pot, 0xbc, 0x59, 5);
-    stream = CreatePicture(1, &gPourHotWaterSp10Files, 7, -1, 1);
+    stream = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp10Files, 7, -1, PICTURE_SCALED);
     gPourHotWaterPictures.mStreamPicture = stream;
     PlacePicture(stream, 0x70, 0x190, 9);
     i = 0;
     y = 0x78;
     do {
         slot = i + 3;
-        gPourHotWaterPictures.mPictures[slot] = CreatePicture(1, &gPourHotWaterSp10Files, i, -1, 8);
+        gPourHotWaterPictures.mPictures[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp10Files, i, -1, PICTURE_SUB_OBJ_MODE);
         PlacePicture(gPourHotWaterPictures.mPictures[slot], 0x70, y, 8);
         i++;
         gPourHotWaterPictures.mPictures[slot]->mAlpha = 0;
     } while (i < 7);
-    surface = CreatePicture(1, &gPourHotWaterSp10Files, -1, 0, 0);
+    surface = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp10Files, -1, 0, 0);
     gPourHotWaterPictures.mSurfacePicture = surface;
     PlacePicture(surface, 0x70, 0x190, 8);
-    overflow = CreatePicture(1, &gPourHotWaterSp10Files, -1, 1, 0);
+    overflow = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp10Files, -1, 1, 0);
     gPourHotWaterPictures.mOverflowPicture = overflow;
     PlacePicture(overflow, 0x70, 0x190, 7);
 }

@@ -62,11 +62,11 @@ BOOL AdvanceKneadStrokeDownRight(void) {
             work->mTouchStartX = work->mPrevTouchX;
             work->mPrevTouchY = touch->mY;
             work->mTouchStartY = work->mPrevTouchY;
-            SetYajiState(2);
+            SetYajiState(YAJI_STATE_HIDE2);
         }
     } else if (state == 1) {
         if (touch->mTouch != 1) {
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             work->mDragState = 0;
         } else {
             moveAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX - 2)) + 0x4000;
@@ -79,7 +79,7 @@ BOOL AdvanceKneadStrokeDownRight(void) {
                     work->mDragState = 2;
                 }
             } else {
-                SetYajiState(1);
+                SetYajiState(YAJI_STATE_START_BLINK);
                 work->mDragState = 0;
             }
         }
@@ -177,11 +177,11 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
             work->mTouchStartX = work->mPrevTouchX;
             work->mPrevTouchY = touch->mY;
             work->mTouchStartY = work->mPrevTouchY;
-            SetYajiState(2);
+            SetYajiState(YAJI_STATE_HIDE2);
         }
     } else if (state == 1) {
         if (touch->mTouch != 1) {
-            SetYajiState(1);
+            SetYajiState(YAJI_STATE_START_BLINK);
             work->mDragState = 0;
         } else {
             moveAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX + 2)) + 0x4000;
@@ -194,7 +194,7 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
                     work->mDragState = 2;
                 }
             } else {
-                SetYajiState(1);
+                SetYajiState(YAJI_STATE_START_BLINK);
                 work->mDragState = 0;
             }
         }
@@ -359,7 +359,7 @@ void DrawSauceLoad(void) {
 
     LoadPictureFiles(&fileNames, &gDrawSauceSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &gDrawSauceFontFiles);
+    LoadFontFiles(FONT_SCREEN_SUB, &gDrawSauceFontFiles);
 }
 
 void DrawSauceRelease(void) {
