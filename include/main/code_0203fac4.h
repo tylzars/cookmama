@@ -37,7 +37,7 @@ extern u8 data_0210df20[];
 extern u8 data_0210df88[];
 extern u8 data_0210dff0[];
 extern s32 data_0210e058;
-extern struct Unk0210bc6c *data_0210e0b4[];
+extern struct Unk0210bc6c *data_0210e0b4[0x20];
 
 void func_0203fac4(void);
 s32 func_0203fe88(void);

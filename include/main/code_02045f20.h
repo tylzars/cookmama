@@ -71,9 +71,9 @@ struct Unk020468ccT {
     /* 28 */ struct Unk0210bc6c *mUnk_28;
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ s32 pad_34[1];
+    /* 34 */ struct Unk0210bc6c *mUnk_34;
     /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ void *mUnk_3c;
+    /* 3c */ struct Unk0210bc6c *mUnk_3c;
 };
 
 struct Unk020468ccZ {

@@ -329,7 +329,7 @@ void func_02044914(void) {
     func_0202e0b8(&b0.mUnk_00[0], &data_0210e924);
     func_0202e0b8(&b0.mUnk_00[1], &data_0210e98c);
     func_0202e0b8(&b0.mUnk_00[2], &data_0210e9f4);
-    func_0202e0b8(&b0.mUnk_00[3], (struct Unk020d34c4 *) data_0210ea5c);
+    func_0202e0b8(&b0.mUnk_00[3], &data_0210ea5c);
     func_020383bc(0);
     func_0202e38c(3);
 }

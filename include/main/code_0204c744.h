@@ -103,9 +103,10 @@ struct Unk0204cec4S {
 
 struct Unk0204cec4T {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
     /* 6 */ s16 mUnk_06;
-    /* 8 */ u8 pad_08[0x2];
+    /* 8 */ s16 mUnk_08;
 };
 
 struct Unk0204cec4U {
@@ -174,7 +175,7 @@ extern struct Unk0204cec4_110 data_021100de[];
 extern struct Unk0204cec4_111 data_021100e0[];
 extern struct Unk0204c9ec_108 data_021100e2[];
 extern struct Unk0204c9ec_109 data_021100e4[];
-extern struct Unk0210bc6c *data_021100fc[];
+extern struct Unk0210bc6c *data_021100fc[0xb];
 extern struct Unk020d34c4 data_02110190;
 
 void func_0204c744(void);

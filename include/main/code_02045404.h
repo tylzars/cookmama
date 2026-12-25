@@ -2,21 +2,9 @@
 
 #include "types.h"
 
-struct Unk02045844Z;
 struct Unk02045a80Z;
-struct Unk02045f20;
 struct Unk0210bc6c;
 struct Unk0210ef60;
-
-struct Unk02045844Z {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 pad_28[2];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s32 pad_34[1];
-    /* 38 */ u16 mUnk_38[1];
-};
 
 struct Unk02045a80Z {
     /* 00 */ s32 (*mUnk_00)();
@@ -27,12 +15,7 @@ struct Unk02045a80Z {
     /* 32 */ s16 mUnk_32;
     /* 34 */ s16 mUnk_34;
     /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38[1];
-};
-
-struct Unk02045f20 {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
+    /* 38 */ s16 mUnk_38[0x14];
 };
 
 struct Unk0210ef60 {
@@ -41,13 +24,13 @@ struct Unk0210ef60 {
     /* 54 */ u8 pad_54[0x14];
     /* 68 */ struct Unk0210bc6c *mUnk_68;
     /* 6c */ struct Unk0210bc6c *mUnk_6c;
-    /* 70 */ struct Unk02045f20 *mUnk_70;
+    /* 70 */ struct Unk0210bc6c *mUnk_70;
 };
 
 extern s32 data_020b8bec[];
 extern s32 data_0210ef28;
-extern s16 data_0210ef2c[];
-extern s16 data_0210ef38[];
+extern s16 data_0210ef2c[6];
+extern s16 data_0210ef38[0x14];
 extern struct Unk0210ef60 data_0210ef60;
 
 s32 func_02045404(s32 a0, s32 a1);

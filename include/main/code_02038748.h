@@ -122,7 +122,7 @@ struct Unk0210ca5c {
 
 struct Unk0210cc2c {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02[1];
+    /* 2 */ s16 mUnk_02[3];
 };
 
 struct Unk0210cc34 {
