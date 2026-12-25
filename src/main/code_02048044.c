@@ -38,7 +38,7 @@
 struct PictureFiles gFryDumplingFiles[4];
 
 void FryDumplingInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     FryDumplingLoadScreen();
@@ -49,8 +49,8 @@ void FryDumplingInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(FryDumplingStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = FryDumplingExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = FryDumplingExit;
     SetDisplaysOn(1);
 }
 

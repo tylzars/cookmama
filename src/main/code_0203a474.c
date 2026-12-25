@@ -39,7 +39,7 @@
 #include "main/code_0206eaec.h"
 
 void PeelEggInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
     struct PeelEggWork *work;
     s32 i;
@@ -59,8 +59,8 @@ void PeelEggInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     work = (struct PeelEggWork *) AddTask(PeelEggWaitStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = PeelEggExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = PeelEggExit;
     PrintStepTitle(&gPeelEggFiles[2]);
     work->mDoneCount = 0;
     work->mRoundCount = 3;

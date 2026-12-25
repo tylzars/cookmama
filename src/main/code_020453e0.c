@@ -39,7 +39,7 @@
 struct PictureFiles gArrangePlateFiles[4];
 
 void ArrangePlateInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
     s32 i;
     s32 variant;
@@ -62,8 +62,8 @@ void ArrangePlateInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(ArrangePlateStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = ArrangePlateExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = ArrangePlateExit;
     SetDisplaysOn(1);
 }
 

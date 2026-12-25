@@ -56,7 +56,7 @@ char gCookAmountNextText[32];
 s32 gCookAmountVariant;
 
 void CookAmountInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -81,8 +81,8 @@ void CookAmountInit(void) {
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(CookAmountStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = CookAmountExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = CookAmountExit;
     SetDisplaysOn(TRUE);
 }
 

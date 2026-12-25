@@ -27,7 +27,7 @@
 struct PictureFiles gAddToppingsFiles[4];
 
 void AddToppingsInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -44,8 +44,8 @@ void AddToppingsInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(AddToppingsStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = AddToppingsExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = AddToppingsExit;
     SetDisplaysOn(1);
 }
 

@@ -39,7 +39,7 @@
 struct PictureFiles gRiceBallFiles[6];
 
 void RiceBallInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -54,8 +54,8 @@ void RiceBallInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(RiceBallStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = RiceBallExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = RiceBallExit;
     SetDisplaysOn(1);
 }
 

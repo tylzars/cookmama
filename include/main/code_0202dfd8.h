@@ -14,16 +14,13 @@ struct Unk0202e848V;
 struct Unk0202e848Y;
 struct Unk0202e9ac;
 struct Unk0202e9acB;
-struct Unk0202e9acC;
 struct Unk0202e9acD;
 struct Unk0202ea34;
-struct Unk0202ea34B;
-struct Unk0202ea34C;
 struct VramBlock;
 struct OamEntry;
 struct OamManager;
 struct ImageProxyView;
-struct Unk0207a9cc;
+struct ScreenData;
 struct Unk0207ae64;
 struct Unk0207ae64B;
 struct Unk0207bd88S;
@@ -138,29 +135,9 @@ struct Unk0202e9acB {
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unk0202e9acC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unk0202ea34 {
     /* 0 */ u8 pad_00[0x2];
     /* 2 */ u16 mUnk_02;
-};
-
-struct Unk0202ea34B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk0202ea34C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 enum Unk02077e54C { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
@@ -184,13 +161,6 @@ struct OamManager {
 struct ImageProxyView {
     /* 00 */ s32 mWords[8];
     /* 20 */ s32 mMapping;
-};
-
-struct Unk0207a9cc {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
 };
 
 struct Unk0207ae64 {
@@ -272,10 +242,11 @@ s32 AddAffineSub(struct MtxFx22 *mtx);
 s32 AddAffineMain(struct MtxFx22 *mtx);
 BOOL AddOamSub(struct OamEntry *oam, s32 affineIndex);
 BOOL AddOamMain(struct OamEntry *oam, s32 affineIndex);
-void InitRenderers2d(void *mainRenderer, struct RendererSurface *mainSurface, struct RendererSurface *subSurface);
+void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *mainSurface,
+                     struct RendererSurface *subSurface);
 void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surface);
-BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct Unk0202e9acC *viewRect);
-BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202ea34B *mtx, struct Unk0202ea34C *viewRect);
+BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
+BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
 void InitOamManager(void *manager, s32 screen);
 void EndRenderSub(void);
 void EndRenderMain(void);

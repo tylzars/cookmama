@@ -204,7 +204,7 @@ s32 gPanFryTossTopY;
 s32 gPanFryTossGrabY;
 
 void PanFryInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
     s32 variant;
     struct RandomState *random;
@@ -241,8 +241,8 @@ void PanFryInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(PanFryStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = PanFryExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = PanFryExit;
     SetDisplaysOn(1);
 }
 

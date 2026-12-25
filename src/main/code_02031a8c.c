@@ -45,7 +45,7 @@ s32 gTenderizeVariant;
 s16 gTenderizeTimers[26];
 
 void TenderizeInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -67,8 +67,8 @@ void TenderizeInit(void) {
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(TenderizeStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = TenderizeExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = TenderizeExit;
     SetDisplaysOn(1);
 }
 
@@ -325,7 +325,7 @@ void AdvanceTenderizeHit(void) {
 }
 
 void TenderizeWaitEnd(void) {
-    struct Unk02031a8cZ *work;
+    struct TenderizeWork *work;
 
     work = GetCurrentTask();
     GetPressedTouch();

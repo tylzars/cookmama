@@ -48,7 +48,7 @@ struct TossPanPictures gTossPanPictures;
 s16 gTossPanPieceOffsetY[10];
 
 void TossPanInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     TossPanLoadScreen();
@@ -60,8 +60,8 @@ void TossPanInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(TossPanStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = TossPanExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = TossPanExit;
     SetDisplaysOn(TRUE);
 }
 

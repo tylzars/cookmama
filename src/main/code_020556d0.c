@@ -32,7 +32,7 @@
 struct PictureFiles gGrateFiles[2];
 
 void GrateInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -51,8 +51,8 @@ void GrateInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(GrateStart, 0x10);
-    task->mUnk_00 = GrateUpdate;
-    task->mUnk_14 = GrateExit;
+    task->mUpdateCallback = GrateUpdate;
+    task->mExitCallback = GrateExit;
     SetDisplaysOn(1);
 }
 

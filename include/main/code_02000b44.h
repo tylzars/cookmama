@@ -6,7 +6,6 @@ struct SaveData;
 struct Unk0202e6ac;
 struct Task;
 struct Picture;
-struct Unk0206c5e8W;
 
 struct Unk0202e6ac {
     /* 0 */ u8 pad_00[0x8];
@@ -24,7 +23,7 @@ struct Task {
     /* 18 */ u16 mPriority;
     /* 1a */ u16 mPaused;
     /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct Unk0206c5e8W *mUnk_20;
+    /* 20 */ void *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 *mUnk_2c;
@@ -38,13 +37,6 @@ struct Task {
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
     /* 78 */ u8 pad_78[0x24];
-};
-
-struct Unk0206c5e8W {
-    /* 00 */ void (*mUnk_00)();
-    /* 04 */ s32 pad_04[7];
-    /* 20 */ struct Picture *mUnk_20[8];
-    /* 40 */ s32 mUnk_40;
 };
 
 extern u8 gSavedSaveData[];

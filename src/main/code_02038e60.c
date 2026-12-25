@@ -193,7 +193,7 @@ void SliceUpInit(void) {
     s32 i;
     s16 clockFrames;
     struct SliceUpWork *work;
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     clockFrames = 0;
@@ -227,8 +227,8 @@ void SliceUpInit(void) {
     work->mPatternIndex = 0;
     work->mDoneCount = 0;
     work->mChoiceIndex = -1;
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = SliceUpExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = SliceUpExit;
     for (i = 0; i < gSliceUpChoices.mCount; i++) {
         ShowButton(i, &gSliceUpFiles[1], gSliceUpButtonPositions[i].mX, gSliceUpButtonPositions[i].mY,
                    gSliceUpChoices.mItemIndices[i] + 0x1d);

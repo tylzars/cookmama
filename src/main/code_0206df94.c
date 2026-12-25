@@ -30,7 +30,7 @@ void (*gStageMessageNextScene)();
 struct PictureFiles gStageMessageFiles;
 
 void StageMessageInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gStageMessageNextScene = NULL;
@@ -41,20 +41,20 @@ void StageMessageInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(StageMessageStart, 0x10);
-    task->mUnk_00 = StageMessageUpdate;
-    task->mUnk_14 = StageMessageExit;
+    task->mUpdateCallback = StageMessageUpdate;
+    task->mExitCallback = StageMessageExit;
     SetDisplaysOn(1);
 }
 
 void StageMessageUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*next)();
 
     task = GetCurrentTask();
     next = gStageMessageNextScene;
     if (next != NULL) {
-        task->mUnk_1c = next;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = next;
+        task->mUpdateCallback = FadeOutToNextScene;
         gStageMessageNextScene = NULL;
     }
 }

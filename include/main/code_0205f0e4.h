@@ -61,10 +61,6 @@ struct CharcoalGrillWork {
     /* 44 */ s32 mHighestFireIndex;
 };
 
-struct Unk020600b4Z {
-    /* 0 */ s32 pad_00[7];
-};
-
 extern s32 gCharcoalGrillVariant;
 extern struct CharcoalGrillFoodCells gCharcoalGrillFoodCells;
 extern struct PictureFiles gCharcoalGrillFiles[4];

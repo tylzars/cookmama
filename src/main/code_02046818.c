@@ -37,7 +37,7 @@
 struct PictureFiles gPourHotWaterFiles[4];
 
 void PourHotWaterInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     PourHotWaterLoadScreen();
@@ -48,8 +48,8 @@ void PourHotWaterInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(PourHotWaterStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = PourHotWaterExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = PourHotWaterExit;
     SetDisplaysOn(1);
 }
 

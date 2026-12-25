@@ -52,7 +52,7 @@ void (*gPeelPotatoStateFuncs[4])(void) = {AdvancePeelPotatoPlace, AdvancePeelPot
 void (*gPeelPotatoNextScene)();
 
 void PeelPotatoInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -68,20 +68,20 @@ void PeelPotatoInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(PeelPotatoStart, 0x10);
-    task->mUnk_00 = PeelPotatoUpdate;
-    task->mUnk_14 = PeelPotatoExit;
+    task->mUpdateCallback = PeelPotatoUpdate;
+    task->mExitCallback = PeelPotatoExit;
     SetDisplaysOn(1);
 }
 
 void PeelPotatoUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gPeelPotatoNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
         gPeelPotatoNextScene = NULL;
     }
 }

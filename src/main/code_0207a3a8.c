@@ -69,13 +69,13 @@ void UploadBgData(s32 bgIndex, void *screen, struct Unk0207ae64 *chars, struct U
     UploadBgScreen(bgIndex, screen);
 }
 
-void SetupBg(s32 bgIndex, struct Unk0207a9cc *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
+void SetupBg(s32 bgIndex, struct ScreenData *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
              struct Unk0207ae64B *position, struct PaletteSlotTable *slots, s32 screenBase, s32 charBase) {
     struct Unk0207ae64 *charData;
 
     charData = chars;
-    SetupBgControl(bgIndex, screen->mUnk_06, screen->mUnk_04 == 0 ? NULL : (struct Unk0207ae64 *) 1, screen->mUnk_00,
-                   screen->mUnk_02, screenBase, charBase);
+    SetupBgControl(bgIndex, screen->mFormat, screen->mUnk_04 == 0 ? NULL : (struct Unk0207ae64 *) 1, screen->mWidth,
+                   screen->mHeight, screenBase, charBase);
     UploadBgData(bgIndex, screen, charData, pltt, position, slots);
 }
 

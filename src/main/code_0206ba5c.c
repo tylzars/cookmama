@@ -45,7 +45,7 @@
 struct PictureFiles gRollSushiFiles[5];
 
 void RollSushiInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gRollSushiNextScene = NULL;
@@ -56,8 +56,8 @@ void RollSushiInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(RollSushiStart, 0x10);
-    task->mUnk_00 = RollSushiUpdate;
-    task->mUnk_14 = RollSushiExit;
+    task->mUpdateCallback = RollSushiUpdate;
+    task->mExitCallback = RollSushiExit;
     SetDisplaysOn(1);
 }
 
@@ -150,7 +150,7 @@ void RollSushiStart(void) {
 }
 
 void RollSushiCreatePictures(void) {
-    struct Unk0206c5e8W *work;
+    struct RollSushiWork *work;
     struct Picture *picture;
     struct Task *item;
     s32 i;
@@ -175,26 +175,26 @@ void RollSushiCreatePictures(void) {
         picture->mPriority = 0x32;
     }
     for (i = 0; i < 4; i++) {
-        work->mUnk_20[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[1], 0, -1, 0);
-        work->mUnk_20[i]->mX = 0x80;
-        work->mUnk_20[i]->mY = 0x48;
-        work->mUnk_20[i]->mPriority = i < 2 ? 0xb - i : 0x1e;
-        work->mUnk_20[i]->mAlpha = 0;
+        work->mRollPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[1], 0, -1, 0);
+        work->mRollPictures[i]->mX = 0x80;
+        work->mRollPictures[i]->mY = 0x48;
+        work->mRollPictures[i]->mPriority = i < 2 ? 0xb - i : 0x1e;
+        work->mRollPictures[i]->mAlpha = 0;
     }
-    work->mUnk_20[4] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[1], 0x20, -1, 0);
-    work->mUnk_20[4]->mX = 0x80;
-    work->mUnk_20[4]->mY = 0x48;
-    work->mUnk_20[4]->mPriority = 0x15;
-    work->mUnk_20[4]->mAlpha = 0;
-    work->mUnk_20[5] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[0], 1, -1, 0);
-    work->mUnk_20[5]->mX = 0x80;
-    work->mUnk_20[5]->mY = 0x38;
-    work->mUnk_20[5]->mPriority = 0x14;
-    work->mUnk_20[5]->mAlpha = 0;
+    work->mRollPictures[4] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[1], 0x20, -1, 0);
+    work->mRollPictures[4]->mX = 0x80;
+    work->mRollPictures[4]->mY = 0x48;
+    work->mRollPictures[4]->mPriority = 0x15;
+    work->mRollPictures[4]->mAlpha = 0;
+    work->mRollPictures[5] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[0], 1, -1, 0);
+    work->mRollPictures[5]->mX = 0x80;
+    work->mRollPictures[5]->mY = 0x38;
+    work->mRollPictures[5]->mPriority = 0x14;
+    work->mRollPictures[5]->mAlpha = 0;
     for (i = 0; i < 2; i++) {
-        work->mUnk_20[i + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[2], 0, 2, 0);
-        work->mUnk_20[i + 6]->mPriority = 0xa;
-        work->mUnk_20[i + 6]->mAlpha = 0;
+        work->mRollPictures[i + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiFiles[2], 0, 2, 0);
+        work->mRollPictures[i + 6]->mPriority = 0xa;
+        work->mRollPictures[i + 6]->mAlpha = 0;
     }
     for (i = 0; i < 6; i++) {
         item = AddTask(RollSushiItemInit, 0x11);
@@ -346,9 +346,9 @@ void AdvanceRollSushiPickSeaweed(void) {
     work = GetCurrentTask();
     if (work->mStateFrames == 0) {
         work->mWantedKind = ROLL_SUSHI_KIND_SEAWEED;
-        work->mTapGuidePicture->mX = 0xc0;
-        work->mTapGuidePicture->mY = 0x30;
-        work->mTapGuidePicture->mAlpha = 0x1f;
+        work->mRollPictures[6]->mX = 0xc0;
+        work->mRollPictures[6]->mY = 0x30;
+        work->mRollPictures[6]->mAlpha = 0x1f;
         work->mStateFrames = 1;
     }
     if (work->mPickedKind == ROLL_SUSHI_KIND_NONE) {
@@ -376,8 +376,8 @@ void AdvanceRollSushiAddRice(void) {
     work = GetCurrentTask();
     pressed = GetPressedTouch();
     if (work->mStateFrames == 0) {
-        work->mTapGuidePicture->mX = 0x30;
-        work->mTapGuidePicture->mY = 0x60;
+        work->mRollPictures[6]->mX = 0x30;
+        work->mRollPictures[6]->mY = 0x60;
         work->mStateFrames = 1;
     }
     if (pressed->mPressed != 1) {
@@ -405,11 +405,11 @@ void AdvanceRollSushiPickFilling(void) {
     GetPressedTouch();
     if (work->mStateFrames == 0) {
         work->mWantedKind = ROLL_SUSHI_KIND_FIRST_FILLING;
-        work->mTapGuidePicture->mX = 0xe0;
-        work->mTapGuidePicture->mY = 0x90;
-        work->mSecondTapGuidePicture->mX = 0xa0;
-        work->mSecondTapGuidePicture->mY = 0x90;
-        work->mSecondTapGuidePicture->mAlpha = 0x1f;
+        work->mRollPictures[6]->mX = 0xe0;
+        work->mRollPictures[6]->mY = 0x90;
+        work->mRollPictures[7]->mX = 0xa0;
+        work->mRollPictures[7]->mY = 0x90;
+        work->mRollPictures[7]->mAlpha = 0x1f;
         work->mStateFrames = 1;
     }
     if (work->mPickedKind == ROLL_SUSHI_KIND_NONE) {
@@ -422,8 +422,8 @@ void AdvanceRollSushiPickFilling(void) {
         SetPictureCell(work->mRollPictures[5], 1);
     }
     work->mRollPictures[5]->mAlpha = 0x1f;
-    work->mSecondTapGuidePicture->mAlpha = 0;
-    work->mTapGuidePicture->mAlpha = work->mSecondTapGuidePicture->mAlpha;
+    work->mRollPictures[7]->mAlpha = 0;
+    work->mRollPictures[6]->mAlpha = work->mRollPictures[7]->mAlpha;
     work->mStateFrames = 0;
     work->mPickedKind = ROLL_SUSHI_KIND_NONE;
     work->mWantedKind = work->mPickedKind;

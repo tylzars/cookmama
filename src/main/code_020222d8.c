@@ -59,7 +59,7 @@ s32 gRecipePageCount;
 s32 gRecipeCloseRequested;
 
 void RecipeSelectInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -89,21 +89,21 @@ void RecipeSelectInit(void) {
     AddCommonTasks(0);
     AddTask(AdvanceRecipeSelect, 0x10);
     AddTask(AdvanceRecipeSelectScroll, 0x10);
-    task->mUnk_00 = RecipeSelectUpdate;
-    task->mUnk_14 = RecipeSelectExit;
+    task->mUpdateCallback = RecipeSelectUpdate;
+    task->mExitCallback = RecipeSelectExit;
     SetDisplaysOn(1);
     PlayMusic(1);
 }
 
 void RecipeSelectUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gRecipeSelectNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

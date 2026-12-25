@@ -48,7 +48,7 @@ s32 gMeltButterVariant;
 struct PictureFiles gMeltButterFiles[4];
 
 void MeltButterInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -65,8 +65,8 @@ void MeltButterInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(MeltButterStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = MeltButterExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = MeltButterExit;
     SetDisplaysOn(TRUE);
 }
 

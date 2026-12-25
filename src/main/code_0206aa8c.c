@@ -272,7 +272,7 @@ void AdvanceSushiRiceCircle(void) {
 
     work = GetCurrentTask();
     if (work->mStateFrames == 0) {
-        AddTask(AdvanceSushiRiceButtonShow, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) work;
+        AddTask(AdvanceSushiRiceButtonShow, 0x11)->mUnk_20 = work;
         work->mStateFrames = 1;
     }
     if (work->mStrokeCount != 0) {

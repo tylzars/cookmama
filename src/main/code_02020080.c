@@ -39,7 +39,7 @@ void (*gPourPotNextScene)();
 struct PictureFiles gPourPotFiles[5];
 
 void PourPotInit(void) {
-    struct Unk02008cf8B *v1;
+    struct Unk0202f834Z *v1;
 
     v1 = GetCurrentTask();
     gPourPotRunning = TRUE;
@@ -55,20 +55,20 @@ void PourPotInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvancePourPot, 0x10);
-    v1->mUnk_00 = PourPotUpdate;
-    v1->mUnk_14 = PourPotExit;
+    v1->mUpdateCallback = PourPotUpdate;
+    v1->mExitCallback = PourPotExit;
     SetDisplaysOn(1);
 }
 
 void PourPotUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gPourPotNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

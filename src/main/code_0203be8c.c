@@ -49,7 +49,7 @@ struct Picture *gSeparateYolkSprites[4];
 struct StageProgress *gSeparateYolkStage;
 
 void SeparateYolkInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct StageProgress *stage;
 
     task = GetCurrentTask();
@@ -66,8 +66,8 @@ void SeparateYolkInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(SeparateYolkStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = SeparateYolkExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = SeparateYolkExit;
     SetDisplaysOn(TRUE);
 }
 

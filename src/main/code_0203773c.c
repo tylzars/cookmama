@@ -190,14 +190,14 @@ void UpdateClock(void) {
 }
 
 void UpdateSceneRequest(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gNextSceneFunc;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
         gNextSceneFunc = NULL;
     }
 }

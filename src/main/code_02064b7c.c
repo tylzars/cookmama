@@ -49,7 +49,7 @@ void (*gPeelShrimpStateFuncs[6])(void) = {AdvancePeelShrimpWiggleOff, AdvancePee
 struct PictureFiles gPeelShrimpFiles[3];
 
 void PeelShrimpInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -68,8 +68,8 @@ void PeelShrimpInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(PeelShrimpStart, 0x10);
-    task->mUnk_00 = PeelShrimpUpdate;
-    task->mUnk_14 = PeelShrimpExit;
+    task->mUpdateCallback = PeelShrimpUpdate;
+    task->mExitCallback = PeelShrimpExit;
     SetDisplaysOn(1);
 }
 

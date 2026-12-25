@@ -502,38 +502,36 @@ struct StewRecipe *gStewRecipe;
 #define CAPTION_CLOSED 2
 
 void StewInit(void) {
-    void *task;
-    s32 cooking;
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
     s32 variant;
     struct RandomState *random;
     s32 index;
     s32 recipeIndex;
 
     task = GetCurrentTask();
-    cooking = (s32) GetCooking();
-    *(s32 *) ((u8 *) &gStewStage) = cooking + 0x30;
-    if (*(s16 *) ((u8 *) cooking + 0x16) != 4) {
-        variant = *(s16 *) ((u8 *) cooking + 0x14);
+    cooking = GetCooking();
+    gStewStage = &cooking->mStage;
+    if (cooking->mCookMode != 4) {
+        variant = cooking->mUnk_14;
         if (variant >= 0x24) {
             variant = 0x23;
         }
-        *(u16 *) ((u8 *) &gStewRecipeIndex) = variant;
+        gStewRecipeIndex = variant;
     } else {
         do {
             random = GetRandomState();
-            *(s32 *) ((u8 *) random) =
-                *(s32 *) ((u8 *) random + 4) * *(s32 *) ((u8 *) random) + *(s32 *) ((u8 *) random + 8);
-            *(u16 *) ((u8 *) &gStewRecipeIndex) = (u32) (((u32) * (s32 *) ((u8 *) random) >> 0x10) * 0x24) >> 0x10;
-            index = *(s16 *) ((u8 *) &gStewRecipeIndex);
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            gStewRecipeIndex = (u32) ((random->mValue >> 0x10) * 0x24) >> 0x10;
+            index = gStewRecipeIndex;
         } while (index == 3 || index == 6 || index == 0xf || index == 0x10 || index == 0x11 || index == 0x13 ||
                  index == 0x18 || index == 0x1c || index == 0x22 ||
-                 ((u32) * (u8 *) ((u8 *) *(s32 *) ((u8 *) &gStewStage)) >= 2 &&
-                  *(s16 *) ((u8 *) gStewRecipes + (s16) index * 0x24) <= 0xa));
+                 ((u32) gStewStage->mStageIndex >= 2 && gStewRecipes[(s16) index].mNoteCount <= 0xa));
     }
-    *(u8 *) ((u8 *) cooking + 0x31) = 3;
-    recipeIndex = *(s16 *) ((u8 *) &gStewRecipeIndex);
-    gStewNoteList = (struct StewNote *) (recipeIndex * 0x78 + (s32) gStewNotes);
-    *(s32 *) ((u8 *) &gStewRecipe) = recipeIndex * 0x24 + (s32) gStewRecipes;
+    cooking->mStage.mStageCount = 3;
+    recipeIndex = gStewRecipeIndex;
+    gStewNoteList = gStewNotes[recipeIndex];
+    gStewRecipe = &gStewRecipes[recipeIndex];
     StewLoadScreen();
     StewLoad();
     LoadYaji();
@@ -543,8 +541,8 @@ void StewInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(StewStart, 0x10);
-    *(s32 *) ((u8 *) task) = (s32) UpdateSceneRequest;
-    *(s32 *) ((u8 *) task + 0x14) = (s32) StewExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = StewExit;
     SetDisplaysOn(1);
 }
 
@@ -554,7 +552,7 @@ void StewExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (i = 0; i < 0x53; i++) {
-        ((s32 *) gStewPictures)[i] = 0;
+        gStewPictures[i] = NULL;
     }
     ReleaseCaption();
     StewRelease();
@@ -1311,7 +1309,7 @@ void StewStopHeatSound(void) {
 }
 
 void StewWaitEnd(void) {
-    struct Unk02031a8cZ *work;
+    struct StewWork *work;
 
     work = GetCurrentTask();
     GetPressedTouch();

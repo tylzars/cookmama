@@ -87,10 +87,10 @@ s32 GetMicSample(void) {
 }
 
 void StartMicTask(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     StartMicSampling();
-    task->mUnk_00 = UpdateMicSample;
-    task->mUnk_14 = StopMicSampling;
+    task->mUpdateCallback = UpdateMicSample;
+    task->mExitCallback = StopMicSampling;
 }

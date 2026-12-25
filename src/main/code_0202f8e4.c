@@ -130,7 +130,7 @@ void UpdateLinkLevelIcon(void) {
 }
 
 void InitInfoPages(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     GetSingleStep(0);
     GetSaveData();
@@ -148,20 +148,20 @@ void InitInfoPages(void) {
     AddCommonTasks(0);
     AddTask(UpdateInfoPagesSequence, 0x10);
     AddTask(ScrollInfoPagesBg, 0x10);
-    task->mUnk_00 = UpdateInfoPages;
-    task->mUnk_14 = ExitInfoPages;
+    task->mUpdateCallback = UpdateInfoPages;
+    task->mExitCallback = ExitInfoPages;
     SetDisplaysOn(1);
 }
 
 void UpdateInfoPages(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gInfoPagesNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

@@ -57,7 +57,7 @@ void (*gPoundRiceNextScene)();
 struct PictureFiles gPoundRiceFiles[2];
 
 void PoundRiceInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -73,20 +73,20 @@ void PoundRiceInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(PoundRiceStart, 0x10);
-    task->mUnk_00 = PoundRiceUpdate;
-    task->mUnk_14 = PoundRiceExit;
+    task->mUpdateCallback = PoundRiceUpdate;
+    task->mExitCallback = PoundRiceExit;
     SetDisplaysOn(1);
 }
 
 void PoundRiceUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gPoundRiceNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
         gPoundRiceNextScene = NULL;
     }
 }

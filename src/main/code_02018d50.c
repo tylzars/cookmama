@@ -57,7 +57,7 @@ void LoadErrorScreen(void) {
 void NopErrorScreenExit(void) {}
 
 void SetupSaveReadErrorScreen(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gErrorMessageIndex = 0;
@@ -65,13 +65,13 @@ void SetupSaveReadErrorScreen(void) {
     LoadErrorScreen();
     AddTask(AdvanceFadeIn, 0xff01);
     AddCommonTasks(0);
-    task->mUnk_00 = NopErrorScreenUpdate;
-    task->mUnk_14 = NopErrorScreenExit;
+    task->mUpdateCallback = NopErrorScreenUpdate;
+    task->mExitCallback = NopErrorScreenExit;
     SetDisplaysOn(1);
 }
 
 void SetupSaveWriteErrorScreen(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gErrorMessageIndex = 1;
@@ -79,8 +79,8 @@ void SetupSaveWriteErrorScreen(void) {
     LoadErrorScreen();
     AddTask(AdvanceFadeIn, 0xff01);
     AddCommonTasks(0);
-    task->mUnk_00 = NopErrorScreenUpdate;
-    task->mUnk_14 = NopErrorScreenExit;
+    task->mUpdateCallback = NopErrorScreenUpdate;
+    task->mExitCallback = NopErrorScreenExit;
     SetDisplaysOn(1);
 }
 

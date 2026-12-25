@@ -34,7 +34,7 @@
 void (*gResultNextScene)();
 
 void ResultInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gResultNextScene = NULL;
@@ -49,22 +49,22 @@ void ResultInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceResult, 0x10);
-    task->mUnk_00 = ResultUpdate;
-    task->mUnk_14 = ResultExit;
+    task->mUpdateCallback = ResultUpdate;
+    task->mExitCallback = ResultExit;
     SetDisplaysOn(1);
     PlayMusic(7);
 }
 
 void ResultUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     if (gResultNextScene == NULL) {
         return;
     }
     StopMusic();
-    task->mUnk_1c = gResultNextScene;
-    task->mUnk_00 = FadeOutToNextScene;
+    task->mNextSceneFunc = gResultNextScene;
+    task->mUpdateCallback = FadeOutToNextScene;
 }
 
 void ResultExit(void) {

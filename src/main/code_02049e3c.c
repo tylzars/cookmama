@@ -42,7 +42,7 @@ struct PanFryEggNoteList gPanFryEggNotes[2] = {
       {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0}}}};
 
 void PanFryEggInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -61,8 +61,8 @@ void PanFryEggInit(void) {
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(PanFryEggStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = PanFryEggExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = PanFryEggExit;
     SetDisplaysOn(1);
 }
 

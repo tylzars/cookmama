@@ -10,6 +10,7 @@ struct TexImageInfo;
 struct FlipFlags;
 struct RendererFlipView;
 struct RendererProxyView;
+struct CellRenderer;
 struct Picture;
 
 struct ImageQuad {
@@ -64,9 +65,9 @@ extern struct ImageQuad *gFreeImageQuadsEnd[];
 extern NNSG2dCellAnimation gCellAnimPool[];
 extern struct Picture gPictures[];
 extern struct ImageQuad gImageQuadPool[];
-extern u8 gRendererSub[];
-extern u8 gRendererMain[];
-extern u8 gRenderer3d[];
+extern struct CellRenderer gRendererSub;
+extern struct CellRenderer gRendererMain;
+extern struct CellRenderer gRenderer3d;
 
 void GetPictureRect(struct Picture *picture, struct Rect *rect);
 void ShiftPictures(s32 mask, s32 addX, s32 addY);
@@ -90,7 +91,7 @@ void InitImagePicture(struct Picture *picture);
 void DrawImagePicture(struct Picture *picture);
 BOOL IsPictureDrawable(struct Picture *picture);
 void ApplyPictureTransform(struct Picture *picture);
-void DrawPicture(s32 kind, u8 *surface, struct Picture *picture);
+void DrawPicture(s32 kind, struct CellRenderer *surface, struct Picture *picture);
 void DrawImagePictures(void);
 void Draw3dCellPictures(void);
 void DrawSubPictures(void);

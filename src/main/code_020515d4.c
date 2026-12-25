@@ -30,7 +30,7 @@
 #include "main/code_02038668.h"
 
 void BreakEggInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -50,8 +50,8 @@ void BreakEggInit(void) {
     CreateFirstYaji(&gBreakEggFiles[1]);
     RequestNextScene(NULL);
     AddTask(BreakEggStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = BreakEggExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = BreakEggExit;
     SetDisplaysOn(1);
 }
 

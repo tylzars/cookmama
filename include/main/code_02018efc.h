@@ -29,10 +29,9 @@ struct ImageProxy;
 struct CharsData;
 struct PaletteProxy;
 
-struct Unk02008cf8B;
 struct SingleStep;
 struct VramBlock;
-struct Unk0207a9cc;
+struct ScreenData;
 struct Unk0209ff90;
 struct RecipeTexts;
 struct RecipeText;
@@ -128,7 +127,7 @@ struct PictureFiles {
     /* 08 */ s32 mScreenMapFile;
     /* 0c */ NNSG2dBinaryFileHeader *mCellsFile;
     /* 10 */ NNSG2dBinaryFileHeader *mCellAnimsFile;
-    /* 14 */ struct Unk0207a9cc *mScreenMap;
+    /* 14 */ struct ScreenData *mScreenMap;
     /* 18 */ NNSG2dPaletteData *mPalette;
     /* 1c */ struct CharsData *mChars;
     /* 20 */ NNSG2dCellDataBank *mCells;

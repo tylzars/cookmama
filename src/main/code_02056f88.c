@@ -38,7 +38,7 @@
 struct PictureFiles gDrawSauceFontFiles = {0};
 
 void DrawSauceInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gDrawSauceNextScene = NULL;
@@ -49,8 +49,8 @@ void DrawSauceInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(DrawSauceStart, 0x10);
-    task->mUnk_00 = DrawSauceUpdate;
-    task->mUnk_14 = DrawSauceExit;
+    task->mUpdateCallback = DrawSauceUpdate;
+    task->mExitCallback = DrawSauceExit;
     SetDisplaysOn(1);
     gDrawSauceDots = AllocMemory(0x2d0, 0, -0x10);
 }

@@ -36,7 +36,7 @@
 struct PictureFiles gSandwichFiles[4];
 
 void SandwichInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 i;
 
     task = GetCurrentTask();
@@ -51,8 +51,8 @@ void SandwichInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(SandwichStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = SandwichExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = SandwichExit;
     SetDisplaysOn(1);
 }
 

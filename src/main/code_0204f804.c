@@ -43,7 +43,7 @@ s32 gSteamVariant;
 struct PictureFiles gSteamFiles[6];
 
 void SteamInit(void) {
-    struct Unk02008cf8B *work;
+    struct Unk0202f834Z *work;
     s32 variant;
 
     work = GetCurrentTask();
@@ -60,8 +60,8 @@ void SteamInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(SteamStart, 0x10);
-    work->mUnk_00 = UpdateSceneRequest;
-    work->mUnk_14 = SteamExit;
+    work->mUpdateCallback = UpdateSceneRequest;
+    work->mExitCallback = SteamExit;
     SetDisplaysOn(1);
 }
 

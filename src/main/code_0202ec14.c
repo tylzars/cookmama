@@ -124,9 +124,9 @@ void FadeOutToNextScene(void) {
         return;
     }
     task = AddTask(StartNextScene, 0xff02);
-    task->mUnk_20 = (struct Unk0206c5e8W *) work->mNextSceneFunc;
+    task->mUnk_20 = work->mNextSceneFunc;
     if (WriteChangedSaveData() != 0) {
-        task->mUnk_20 = (struct Unk0206c5e8W *) SetupSaveWriteErrorScreen;
+        task->mUnk_20 = SetupSaveWriteErrorScreen;
     }
 }
 

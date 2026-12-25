@@ -121,7 +121,6 @@ void AdvanceRecipeChangeMenu(void);
 void PrintStepInfo(void);
 void PrintRecipeName(void);
 
-struct Unk02008cf8B;
 struct StepCardWork;
 struct StepArrowWork;
 struct CookingState;

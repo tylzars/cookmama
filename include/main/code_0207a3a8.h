@@ -6,7 +6,6 @@ struct PackedOam;
 struct TexImageInfo;
 struct TexRect;
 struct ScreenData;
-struct Unk0207a9cc;
 struct Unk0207ae64;
 struct Unk0207ae64B;
 struct Unk0207b398;
@@ -81,7 +80,7 @@ void SetQuadDepthEnabled(s32 enabled);
 void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAddr, s32 plttAddr, struct TexRect *rect);
 void CopyScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                     s32 width, s32 height);
-void SetupBg(s32 bgIndex, struct Unk0207a9cc *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
+void SetupBg(s32 bgIndex, struct ScreenData *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
              struct Unk0207ae64B *position, struct PaletteSlotTable *slots, s32 screenBase, s32 charBase);
 void UploadBgData(s32 bgIndex, void *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
                   struct Unk0207ae64B *position, struct PaletteSlotTable *slots);

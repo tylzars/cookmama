@@ -51,7 +51,7 @@ struct PlaceOnStickPictures gPlaceOnStickPictures;
 s16 gPlaceOnStickTraySpotTaken[18];
 
 void PlaceOnStickInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct PlaceOnStickWork *work;
     s16 i;
 
@@ -95,8 +95,8 @@ void PlaceOnStickInit(void) {
     work = (struct PlaceOnStickWork *) AddTask(PlaceOnStickStart, 0x10);
     work->mCorrectCount = 0;
     work->mRoundCount = 0;
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = PlaceOnStickExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = PlaceOnStickExit;
     SetDisplaysOn(TRUE);
 }
 

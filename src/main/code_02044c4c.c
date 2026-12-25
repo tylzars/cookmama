@@ -37,7 +37,7 @@ struct PictureFiles gCutShapeFiles[3];
 struct CutShapePictures gCutShapePictures;
 
 void CutShapeInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     CutShapeLoadScreen();
@@ -48,8 +48,8 @@ void CutShapeInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(CutShapeStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = CutShapeExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = CutShapeExit;
     SetDisplaysOn(1);
 }
 

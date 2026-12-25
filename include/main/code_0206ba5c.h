@@ -21,9 +21,7 @@ struct RollSushiWork {
     /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct GuideWork *mGuideTask;
-    /* 20 */ struct Picture *mRollPictures[6];
-    /* 38 */ struct Picture *mTapGuidePicture;
-    /* 3c */ struct Picture *mSecondTapGuidePicture;
+    /* 20 */ struct Picture *mRollPictures[8]; // 6 and 7: tap guides
     /* 40 */ s32 mRollCount;
     /* 44 */ s32 mState;
     /* 48 */ s32 mWantedKind;

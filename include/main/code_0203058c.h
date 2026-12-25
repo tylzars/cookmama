@@ -79,11 +79,6 @@ struct PanFryRollEggStartWork {
     /* 3a */ u16 mSpeed;
 };
 
-struct Unk02031a8cZ {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
-};
-
 extern struct PanFryRollEggGrabRect gPanFryRollEggGrabRect;
 extern s32 gPanFryRollEggDragFrames;
 extern struct PanFryRollEggPictures gPanFryRollEggPictures;

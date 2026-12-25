@@ -4,7 +4,6 @@
 #include "main/code_02018efc.h"
 
 struct SushiRiceWork;
-struct Unk0206c5e8W;
 struct PictureFiles;
 struct Picture;
 
@@ -22,7 +21,7 @@ struct SushiRiceButtonWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ struct Unk0206c5e8W *mRiceWork;
+    /* 20 */ struct SushiRiceWork *mRiceWork;
 };
 
 struct SushiRiceGuideWork {

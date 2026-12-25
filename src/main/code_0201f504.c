@@ -47,7 +47,7 @@ void (*gSeparateStockNextScene)();
 s32 gSeparateStockScore;
 
 void SeparateStockInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gSeparateStockRunning = TRUE;
@@ -62,20 +62,20 @@ void SeparateStockInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvanceSeparateStock, 0x10);
-    task->mUnk_00 = SeparateStockUpdate;
-    task->mUnk_14 = SeparateStockExit;
+    task->mUpdateCallback = SeparateStockUpdate;
+    task->mExitCallback = SeparateStockExit;
     SetDisplaysOn(1);
 }
 
 void SeparateStockUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gSeparateStockNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

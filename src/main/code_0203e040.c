@@ -46,7 +46,7 @@ struct PictureFiles gCoatFiles[5];
 #define COAT_DRAGGING 4
 
 void CoatInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -66,8 +66,8 @@ void CoatInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(CoatStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = CoatExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = CoatExit;
     SetDisplaysOn(TRUE);
 }
 

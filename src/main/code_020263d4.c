@@ -38,7 +38,7 @@ void (*gOpeningNextScene)();
 struct PictureFiles gOpeningFiles[6];
 
 void OpeningInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gOpeningNextScene = NULL;
@@ -50,22 +50,22 @@ void OpeningInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceOpening, 0x10);
-    task->mUnk_00 = OpeningUpdate;
-    task->mUnk_14 = OpeningExit;
+    task->mUpdateCallback = OpeningUpdate;
+    task->mExitCallback = OpeningExit;
     SetDisplaysOn(1);
     gCompletionFlags = GetCompletionFlags();
 }
 
 void OpeningUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     if (gOpeningNextScene == NULL) {
         return;
     }
     StopMusic();
-    task->mUnk_1c = gOpeningNextScene;
-    task->mUnk_00 = FadeOutToNextScene;
+    task->mNextSceneFunc = gOpeningNextScene;
+    task->mUpdateCallback = FadeOutToNextScene;
 }
 
 void OpeningExit(void) {

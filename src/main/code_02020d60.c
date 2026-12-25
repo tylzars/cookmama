@@ -37,7 +37,7 @@ s32 gSeparateSproutsDoneCount;
 s32 gSeparateSproutsCount;
 
 void SeparateSproutsInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gSeparateSproutsNextScene = NULL;
@@ -49,20 +49,20 @@ void SeparateSproutsInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvanceSeparateSprouts, 0x10);
-    task->mUnk_00 = SeparateSproutsUpdate;
-    task->mUnk_14 = SeparateSproutsExit;
+    task->mUpdateCallback = SeparateSproutsUpdate;
+    task->mExitCallback = SeparateSproutsExit;
     SetDisplaysOn(1);
 }
 
 void SeparateSproutsUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gSeparateSproutsNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

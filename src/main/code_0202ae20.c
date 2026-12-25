@@ -77,7 +77,7 @@ void DrawMainPictures(void) {
     index = 0;
     do {
         if (picture->mKind == PICTURE_KIND_MAIN) {
-            DrawPicture(PICTURE_KIND_MAIN, gRendererMain, picture);
+            DrawPicture(PICTURE_KIND_MAIN, &gRendererMain, picture);
         }
         index++;
         picture++;
@@ -92,7 +92,7 @@ void DrawSubPictures(void) {
     index = 0;
     do {
         if (picture->mKind == PICTURE_KIND_SUB) {
-            DrawPicture(PICTURE_KIND_SUB, gRendererSub, picture);
+            DrawPicture(PICTURE_KIND_SUB, &gRendererSub, picture);
         }
         index++;
         picture++;
@@ -107,7 +107,7 @@ void Draw3dCellPictures(void) {
     index = 0;
     do {
         if (picture->mKind == PICTURE_KIND_3D_CELL) {
-            DrawPicture(PICTURE_KIND_3D_CELL, gRenderer3d, picture);
+            DrawPicture(PICTURE_KIND_3D_CELL, &gRenderer3d, picture);
         }
         index++;
         picture++;
@@ -129,7 +129,7 @@ void DrawImagePictures(void) {
     } while (index < 0x200);
 }
 
-void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
+void DrawPicture(s32 kind, struct CellRenderer *surface, struct Picture *picture) {
     s32 *flipWords;
     struct Picture *flagPicture;
     struct Picture *deletePicture;

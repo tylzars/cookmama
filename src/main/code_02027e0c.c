@@ -153,7 +153,7 @@ void InitInfoMenuMode1(void) {
 }
 
 void InitInfoMenu(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     GetSingleStep(0);
     GetSaveData();
@@ -174,21 +174,21 @@ void InitInfoMenu(void) {
     AddCommonTasks(0);
     AddTask(AdvanceInfoMenu, 0x10);
     AddTask(AdvanceInfoMenuScroll, 0x10);
-    task->mUnk_00 = CheckInfoMenuExit;
-    task->mUnk_14 = ExitInfoMenu;
+    task->mUpdateCallback = CheckInfoMenuExit;
+    task->mExitCallback = ExitInfoMenu;
     SetDisplaysOn(1);
     PlayMusic(1);
 }
 
 void CheckInfoMenuExit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextFunc)();
 
     task = GetCurrentTask();
     nextFunc = gInfoMenuNextScene;
     if (nextFunc != NULL) {
-        task->mUnk_1c = nextFunc;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextFunc;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

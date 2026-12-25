@@ -33,9 +33,9 @@
 #include "main/code_0206eaec.h"
 #include "main/code_0207a3a8.h"
 
-u8 gRendererSub[152];
-u8 gRendererMain[152];
-u8 gRenderer3d[152];
+struct CellRenderer gRendererSub;
+struct CellRenderer gRendererMain;
+struct CellRenderer gRenderer3d;
 
 const struct Unk0202e848V gSubSurfaceOrigin = {{0, 0xc0000}};
 char gFontName[12] = "font_base00";
@@ -79,7 +79,7 @@ void PauseMusic(s32 pause) {
 }
 
 void BeginRender3d(void) {
-    StartRendererDraw((struct CellRenderer *) gRenderer3d);
+    StartRendererDraw(&gRenderer3d);
 }
 
 void EndRender3d(void) {
@@ -87,11 +87,11 @@ void EndRender3d(void) {
 }
 
 void BeginRenderMain(void) {
-    StartRendererDraw((struct CellRenderer *) gRendererMain);
+    StartRendererDraw(&gRendererMain);
 }
 
 void BeginRenderSub(void) {
-    StartRendererDraw((struct CellRenderer *) gRendererSub);
+    StartRendererDraw(&gRendererSub);
 }
 
 void EndRenderMain(void) {
@@ -112,7 +112,7 @@ static inline u8 IsCellRadiusVisible_inline(struct Unk0202ea34 *a0) {
     return (u8) (a0->mUnk_02 & 0x3f) << 2;
 }
 
-BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202ea34B *mtx, struct Unk0202ea34C *viewRect) {
+BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
     s32 radius;
     s32 deltaY;
     s32 deltaX;
@@ -122,19 +122,19 @@ BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202ea34B *mtx, str
     s32 bottom;
 
     radius = IsCellRadiusVisible_inline(cell) << 0xc;
-    deltaX = mtx->mUnk_10 - viewRect->mUnk_00;
-    deltaY = mtx->mUnk_14 - viewRect->mUnk_04;
+    deltaX = mtx->mUnk_10 - surface->mOrigin.mUnk_00;
+    deltaY = mtx->mUnk_14 - surface->mOrigin.mUnk_04;
     bottom = deltaY + radius;
     top = deltaY - radius;
     left = deltaX - radius;
     right = deltaX + radius;
-    if (bottom > 0 && top < viewRect->mUnk_0c && right > 0 && left < viewRect->mUnk_08) {
+    if (bottom > 0 && top < surface->mHeight && right > 0 && left < surface->mWidth) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct Unk0202e9acC *viewRect) {
+BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
     struct Unk0202e9acD *rect;
     s32 deltaX;
     s32 deltaY;
@@ -144,8 +144,8 @@ BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struc
     s32 minY;
 
     rect = &cell->mUnk_08;
-    deltaX = mtx->mUnk_10 - viewRect->mUnk_00;
-    deltaY = mtx->mUnk_14 - viewRect->mUnk_04;
+    deltaX = mtx->mUnk_10 - surface->mOrigin.mUnk_00;
+    deltaY = mtx->mUnk_14 - surface->mOrigin.mUnk_04;
     minX = deltaX + (rect->mUnk_04 << 0xc);
     maxX = deltaX + (rect->mUnk_00 << 0xc);
     minY = deltaY + (rect->mUnk_06 << 0xc);
@@ -153,7 +153,7 @@ BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struc
     if (rect->mUnk_00 == -0x8000) {
         return TRUE;
     }
-    if (maxY > 0 && minY < viewRect->mUnk_0c && maxX > 0 && minX < viewRect->mUnk_08) {
+    if (maxY > 0 && minY < surface->mHeight && maxX > 0 && minX < surface->mWidth) {
         return TRUE;
     }
     return FALSE;
@@ -173,7 +173,8 @@ void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surfa
     AddRendererSurface(renderer, surface);
 }
 
-void InitRenderers2d(void *mainRenderer, struct RendererSurface *mainSurface, struct RendererSurface *subSurface) {
+void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *mainSurface,
+                     struct RendererSurface *subSurface) {
     s32 *originWords;
     struct Unk0202e848Y origin;
 
@@ -199,8 +200,8 @@ void InitRenderers2d(void *mainRenderer, struct RendererSurface *mainSurface, st
     subSurface->mTarget = 2;
     InitRenderer(mainRenderer);
     AddRendererSurface(mainRenderer, mainSurface);
-    InitRenderer((struct CellRenderer *) gRendererSub);
-    AddRendererSurface((struct CellRenderer *) gRendererSub, subSurface);
+    InitRenderer(&gRendererSub);
+    AddRendererSurface(&gRendererSub, subSurface);
 }
 
 BOOL AddOamMain(struct OamEntry *oam, s32 affineIndex) {
@@ -223,8 +224,8 @@ void InitRenderers(void) {
     InitOamBuffers();
     InitOamManager(&gOamManagerMain, 0);
     InitOamManager(&gOamManagerSub, 1);
-    InitRenderer3d((struct CellRenderer *) gRenderer3d, &gSurface3d);
-    InitRenderers2d(gRendererMain, &gSurfaceMain, &gSurfaceSub);
+    InitRenderer3d(&gRenderer3d, &gSurface3d);
+    InitRenderers2d(&gRendererMain, &gSurfaceMain, &gSurfaceSub);
     SetupOrthoProjection();
 }
 

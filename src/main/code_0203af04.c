@@ -46,7 +46,7 @@ struct BeatEggPiece gBeatEggPieces[4];
 struct Picture *gBeatEggSprites[0x2b];
 
 void BeatEggInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     BeatEggLoadScreen();
@@ -58,8 +58,8 @@ void BeatEggInit(void) {
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(BeatEggStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = BeatEggExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = BeatEggExit;
     SetDisplaysOn(TRUE);
 }
 

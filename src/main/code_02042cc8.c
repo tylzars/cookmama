@@ -37,7 +37,7 @@
 #include "main/code_0206df94.h"
 
 void RollDoughInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -54,8 +54,8 @@ void RollDoughInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(RollDoughStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = RollDoughExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = RollDoughExit;
     SetDisplaysOn(1);
 }
 

@@ -51,7 +51,7 @@ struct PictureFiles gTearLeafFiles[3];
 #define TEAR_LEAF_RIP_DISTANCE 0x28
 
 void TearLeafInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -67,20 +67,20 @@ void TearLeafInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(TearLeafStart, 0x10);
-    task->mUnk_00 = TearLeafUpdate;
-    task->mUnk_14 = TearLeafExit;
+    task->mUpdateCallback = TearLeafUpdate;
+    task->mExitCallback = TearLeafExit;
     SetDisplaysOn(1);
 }
 
 void TearLeafUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gTearLeafNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
         gTearLeafNextScene = NULL;
     }
 }

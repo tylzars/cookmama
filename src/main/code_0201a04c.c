@@ -31,7 +31,7 @@
 #include "main/code_0206e37c.h"
 
 void StepSelectInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gStepSelectNextScene = NULL;
@@ -45,21 +45,21 @@ void StepSelectInit(void) {
     AddCommonTasks(0);
     AddTask(AdvanceStepSelect, 0x10);
     AddTask(ScrollStepSelectBg, 0x10);
-    task->mUnk_00 = StepSelectUpdate;
-    task->mUnk_14 = StepSelectExit;
+    task->mUpdateCallback = StepSelectUpdate;
+    task->mExitCallback = StepSelectExit;
     SetDisplaysOn(1);
     PlayMusic(1);
 }
 
 void StepSelectUpdate(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gStepSelectNextScene;
     if (nextScene != NULL) {
-        task->mUnk_1c = nextScene;
-        task->mUnk_00 = FadeOutToNextScene;
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 

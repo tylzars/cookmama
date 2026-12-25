@@ -32,7 +32,7 @@
 #include "main/code_0206e37c.h"
 
 void TitleMenuInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
 
     task = GetCurrentTask();
     gTitleMenuNextScene = NULL;
@@ -45,8 +45,8 @@ void TitleMenuInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceTitleMenu, 0x10);
-    task->mUnk_00 = TitleMenuUpdate;
-    task->mUnk_14 = TitleMenuExit;
+    task->mUpdateCallback = TitleMenuUpdate;
+    task->mExitCallback = TitleMenuExit;
     SetDisplaysOn(1);
     PlayMusic(1);
 }

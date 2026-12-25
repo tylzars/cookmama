@@ -38,7 +38,7 @@ struct PictureFiles gRollCoatingFiles[4];
 struct Picture *gRollCoatingPictures[0xb];
 
 void RollCoatingInit(void) {
-    struct Unk02008cf8B *work;
+    struct Unk0202f834Z *work;
     struct CookingState *cooking;
     s32 variant;
     struct StageProgress *stage;
@@ -65,8 +65,8 @@ void RollCoatingInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(RollCoatingStart, 0x10);
-    work->mUnk_00 = UpdateSceneRequest;
-    work->mUnk_14 = RollCoatingExit;
+    work->mUpdateCallback = UpdateSceneRequest;
+    work->mExitCallback = RollCoatingExit;
     SetDisplaysOn(1);
 }
 

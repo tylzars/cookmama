@@ -51,7 +51,7 @@ struct PictureFiles gCoatFoodsFiles[6];
 s32 gCoatFoodsVariant;
 
 void CoatFoodsInit(void) {
-    struct Unk02008cf8B *task;
+    struct Unk0202f834Z *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -72,8 +72,8 @@ void CoatFoodsInit(void) {
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(CoatFoodsStart, 0x10);
-    task->mUnk_00 = UpdateSceneRequest;
-    task->mUnk_14 = CoatFoodsExit;
+    task->mUpdateCallback = UpdateSceneRequest;
+    task->mExitCallback = CoatFoodsExit;
     SetDisplaysOn(1);
 }
 
