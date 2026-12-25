@@ -22,7 +22,7 @@ static inline s32 GetOamPaletteNumber(const struct RendererOam *oam) {
 }
 
 static inline void SetOamModeAndPalette(struct RendererOam *oam, enum Unk0202e848_8c mode, s32 palette) {
-    oam->mUnk_00 = (oam->mUnk_00 & ~0xc00) | (mode << 0xa);
+    oam->mAttr01 = (oam->mAttr01 & ~0xc00) | (mode << 0xa);
     oam->mAttr2.h = (oam->mAttr2.h & ~0xf000) | (palette << 0xc);
 }
 
@@ -67,7 +67,7 @@ void ResetMtxStackTop(void) {
 }
 
 void CacheStackAffine(void) {
-    s32 needed;
+    BOOL needed;
     struct StackAffineState *state;
     s32 current;
     u16 group;
@@ -76,13 +76,13 @@ void CacheStackAffine(void) {
     struct Unk0207bd88T *mtx;
     s32 level;
 
-    needed = 1;
+    needed = TRUE;
     state = &gStackAffineStates[(u16) gMtxStackTop];
     current = state->mState;
     if (current != STACK_AFFINE_PENDING && current != STACK_AFFINE_INHERITED) {
-        needed = 0;
+        needed = FALSE;
     }
-    if (needed == 0) {
+    if (needed == FALSE) {
         return;
     }
     index = gAffineCacheCount;
@@ -157,23 +157,23 @@ void OverwriteOamAndRunCallback(struct RendererOamView *view, s32 cell, s32 inde
     oam = &view->mOam;
     table = GetRendererPaletteTable(gCurrentRenderer);
     if (table != NULL) {
-        oam->mAttr2.b.mUnk_0c = LookupPaletteNumber(table, (u16) GetOamPaletteNumber(oam));
+        oam->mAttr2.b.mPaletteNumber = LookupPaletteNumber(table, (u16) GetOamPaletteNumber(oam));
     }
     if (gCurrentRenderer->mOverwriteBits != UNK0202E848_84_0) {
         if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_1)) {
-            oam->mAttr2.b.mUnk_0a = gCurrentRenderer->mOverwritePriority;
+            oam->mAttr2.b.mPriority = gCurrentRenderer->mOverwritePriority;
         }
         if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_2)) {
-            oam->mAttr2.b.mUnk_0c = gCurrentRenderer->mOverwritePalette;
+            oam->mAttr2.b.mPaletteNumber = gCurrentRenderer->mOverwritePalette;
         }
         if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_10)) {
-            oam->mAttr2.b.mUnk_0c = (oam->mAttr2.b.mUnk_0c + gCurrentRenderer->mPaletteOffset) & 0xf;
+            oam->mAttr2.b.mPaletteNumber = (oam->mAttr2.b.mPaletteNumber + gCurrentRenderer->mPaletteOffset) & 0xf;
         }
         if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_4)) {
             if (gCurrentRenderer->mOverwriteMosaic != 0) {
-                oam->mUnk_00 |= 0x1000;
+                oam->mAttr01 |= 0x1000;
             } else {
-                oam->mUnk_00 &= ~0x1000;
+                oam->mAttr01 &= ~0x1000;
             }
         }
         if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_8)) {

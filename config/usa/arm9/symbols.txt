@@ -12864,14 +12864,14 @@ data_02114500 kind:bss addr:0x02114500
 sStrmList kind:bss addr:0x02114964
 sStrmChannel kind:bss addr:0x02114970
 sCaptureClearedWord kind:bss addr:0x021149f0
-data_021149f4 kind:bss addr:0x021149f4
+sMesgQ kind:bss addr:0x021149f4
 sCapParam kind:bss addr:0x02114a14
 sCurrent kind:bss addr:0x02114a68
 sWaveArcHeader kind:bss addr:0x02114a6c
-data_02114aa8 kind:bss addr:0x02114aa8
+sPrepareThread kind:bss addr:0x02114aa8
 sFreeCommandList kind:bss addr:0x02114aac
 sStrmThread kind:bss addr:0x02114ab8
-data_02114fa4 kind:bss addr:0x02114fa4
+sStrmPlayer kind:bss addr:0x02114fa4
 gHeapListInitialized kind:bss addr:0x02115564
 gHeapList kind:bss addr:0x02115568
 gQuadPolygonId kind:bss addr:0x02115574

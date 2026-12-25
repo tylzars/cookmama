@@ -2,16 +2,16 @@
 
 void NNS_SndUnlockChannel(u32 channels);
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 NNSSndStrmChannel sStrmChannel[16];
 void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
 u16 SND_CalcChannelVolume(s32 dB);
 s32 SND_GetCurrentCommandTag(void);
 BOOL SND_FlushCommand(u32 flags);
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
 void SND_WaitForCommandProc(u32 tag);
 NNSFndList sStrmList;
 void NNS_SndFreeAlarm(s32 alarm);
@@ -40,7 +40,7 @@ void NNS_SndStrmStart(NNSSndStrm *stream) {
     }
     PM_PrependPreSleepCallback(&stream->mPreSleepInfo);
     PM_AppendPostSleepCallback(&stream->mPostSleepInfo);
-    stream->mStartFlag = 1;
+    stream->mStartFlag = TRUE;
 }
 
 // Stops the stream when it is set up.
@@ -72,7 +72,7 @@ void ForceStopStrm(NNSSndStrm *stream) {
         SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
         PM_DeletePreSleepCallback(&stream->mPreSleepInfo);
         PM_DeletePostSleepCallback(&stream->mPostSleepInfo);
-        stream->mStartFlag = 0;
+        stream->mStartFlag = FALSE;
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
@@ -84,7 +84,7 @@ void ForceStopStrm(NNSSndStrm *stream) {
 void ShutdownStrm(NNSSndStrm *stream) {
     NNS_SndFreeAlarm(stream->mAlarmNo);
     NNS_FndRemoveListObject(&sStrmList, stream);
-    stream->mActiveFlag = 0;
+    stream->mActiveFlag = FALSE;
 }
 
 // Sets NNSSndPlayer.mPlayableSeqCount.

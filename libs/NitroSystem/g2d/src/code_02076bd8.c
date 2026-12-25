@@ -25,11 +25,11 @@ void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {
             (NNSG2dCellVramTransferData *) ((u8 *) transferData->mPCellTransferDataArray + (u32) transferData);
         bank->mPVramTransferData = transferData;
     }
-    if (bank->mUnk_14 == NULL) {
+    if (bank->mExtendedBlock == NULL) {
         return;
     }
-    bank->mUnk_14 = (struct ExtendedCellBlock *) ((u8 *) bank->mUnk_14 + (u32) bank);
-    RelocateExtendedCellBlock(bank->mUnk_14);
+    bank->mExtendedBlock = (struct ExtendedCellBlock *) ((u8 *) bank->mExtendedBlock + (u32) bank);
+    RelocateExtendedCellBlock(bank->mExtendedBlock);
 }
 
 BOOL UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
@@ -73,9 +73,9 @@ void NNS_G2dUnpackNAN(AnimBank *bank) {
                 (u32) ((u8 *) contents + sequences[i].mPAnmFrameArray[j].mPContent);
         }
     }
-    if (bank->mUnk_14 != NULL) {
-        bank->mUnk_14 = (ExtendedAnimBlock *) ((u8 *) bank->mUnk_14 + (u32) bank);
-        table = &bank->mUnk_14->mTable;
+    if (bank->mExtendedBlock != NULL) {
+        bank->mExtendedBlock = (ExtendedAnimBlock *) ((u8 *) bank->mExtendedBlock + (u32) bank);
+        table = &bank->mExtendedBlock->mTable;
         table->mGroups = (ExtendedAnimGroup *) ((u8 *) table->mGroups + (u32) table);
         for (k = 0; k < table->mCount; k++) {
             group = &table->mGroups[k];

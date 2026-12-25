@@ -3,5 +3,5 @@
 #include "types.h"
 #include "code_02073e2c.h"
 
-void WaveArcDisposeCallback(void *a0, u32 a1, void *a2, u32 a3);
-void BankDisposeCallback(void *a0, u32 a1, void *a2, u32 a3);
+void WaveArcDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void BankDisposeCallback(void *mem, u32 size, void *data1, u32 data2);

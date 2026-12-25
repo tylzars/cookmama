@@ -198,7 +198,7 @@ void InitRenderer(struct CellRenderer *renderer) {
     gAffineCacheCount = 0;
     gNextAffineGroupId = 0;
     MIi_CpuClearFast(0, gStackAffineStates, 0x100);
-    gTranslateOnly = 0;
+    gTranslateOnly = FALSE;
 }
 
 void AddRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface) {
@@ -251,7 +251,7 @@ void StopRendererDraw(void) {
     flags = renderer->mModeBits;
     if (flags != 0) {
         if ((flags & 1) != 0) {
-            gTranslateOnly = 0;
+            gTranslateOnly = FALSE;
         }
         if ((flags & 2) != 0) {
             renderer->mCurrentSurface = NULL;
@@ -393,7 +393,7 @@ void TranslateMtxStack(s32 x, s32 y, s32 z) {
 void ScaleMtxStack(s32 scaleX, s32 scaleY) {
     struct Unk0207bd88T *mtx;
     struct Unk0207bd88T *affineMtx;
-    s32 active;
+    BOOL active;
     struct StackAffineState *state;
     s32 current;
     s32 group;
@@ -418,7 +418,7 @@ void ScaleMtxStack(s32 scaleX, s32 scaleY) {
     affineMtx = &gAffineMtxStack[gMtxStackTop];
     ConcatAffineMtx(&scale, affineMtx, affineMtx);
     active = gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE;
-    if (active == 0) {
+    if (active == FALSE) {
         gAffineStartLevel = gMtxStackTop;
     }
     state = &gStackAffineStates[(u16) gMtxStackTop];
@@ -440,7 +440,7 @@ void ScaleMtxStack(s32 scaleX, s32 scaleY) {
 void RotateMtxStack(s32 sin, s32 cos) {
     struct Unk0207bd88T *mtx;
     struct Unk0207bd88T *affineMtx;
-    s32 active;
+    BOOL active;
     struct StackAffineState *state;
     s32 current;
     s32 group;
@@ -459,7 +459,7 @@ void RotateMtxStack(s32 sin, s32 cos) {
     affineMtx = &gAffineMtxStack[gMtxStackTop];
     ConcatAffineMtx(&rotation, affineMtx, affineMtx);
     active = gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE;
-    if (active == 0) {
+    if (active == FALSE) {
         gAffineStartLevel = gMtxStackTop;
     }
     state = &gStackAffineStates[(u16) gMtxStackTop];

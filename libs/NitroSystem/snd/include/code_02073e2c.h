@@ -91,7 +91,7 @@ void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 #include "wireless_library_init_and_messaging.h"
 
-extern OSMessageQueue data_021149f4;
+extern OSMessageQueue sMesgQ;
 extern CaptureParam sCapParam;
 
 void NNSi_SndCaptureEndSleep(void);

@@ -30,7 +30,7 @@ typedef struct NNSG2dCellDataBank {
     /* 08 */ u32 mMappingMode;
     /* 0c */ NNSG2dVramTransferData *mPVramTransferData;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ struct ExtendedCellBlock *mUnk_14;
+    /* 14 */ struct ExtendedCellBlock *mExtendedBlock;
 } NNSG2dCellDataBank;
 
 typedef struct NNSG2dCellOAMAttrData {

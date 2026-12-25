@@ -4,15 +4,15 @@
 void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps);
 extern NNSSndSeqPlayer sSeqPlayer[16];
 
-void StopSeqPlayersBySeqNoAndArc(s32 a0, s32 a1, s32 a2) {
-    s32 v2;
-    struct NNSSndSeqPlayer *v1;
+void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, s32 fadeSteps) {
+    s32 i;
+    struct NNSSndSeqPlayer *seq;
 
-    v1 = sSeqPlayer;
-    for (v2 = 0; v2 < 0x10; v2++) {
-        if (v1->mStatus != 0 && v1->mSeqType == 2 && v1->mSeqNo == a0 && v1->mSeqArcIndex == a1) {
-            NNSi_SndPlayerStopSeq(v1, a2);
+    seq = sSeqPlayer;
+    for (i = 0; i < 0x10; i++) {
+        if (seq->mStatus != 0 && seq->mSeqType == 2 && seq->mSeqNo == seqArcNo && seq->mSeqArcIndex == index) {
+            NNSi_SndPlayerStopSeq(seq, fadeSteps);
         }
-        v1++;
+        seq++;
     }
 }

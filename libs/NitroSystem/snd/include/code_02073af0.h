@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void StopSeqPlayersBySeqNoAndArc(s32 a0, s32 a1, s32 a2);
+void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, s32 fadeSteps);

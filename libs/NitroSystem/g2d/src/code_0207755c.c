@@ -4,15 +4,15 @@
 #include "sprite_animation_control.h"
 
 void NNS_G2dResetAnimCtrlState(NNSG2dCellAnimation *pAnimCtrl) {
-    NNSG2dAnimSequenceData *v1;
-    NNSG2dAnimSequenceData *v2;
+    NNSG2dAnimSequenceData *forwardSequence;
+    NNSG2dAnimSequenceData *backwardSequence;
 
     if (((pAnimCtrl->mSpeed > 0) ^ pAnimCtrl->mReverse) != 0) {
-        v1 = pAnimCtrl->mPAnimSequence;
-        pAnimCtrl->mPCurrent = v1->mPAnmFrameArray + v1->mLoopStartFrameIdx;
+        forwardSequence = pAnimCtrl->mPAnimSequence;
+        pAnimCtrl->mPCurrent = forwardSequence->mPAnmFrameArray + forwardSequence->mLoopStartFrameIdx;
     } else {
-        v2 = pAnimCtrl->mPAnimSequence;
-        pAnimCtrl->mPCurrent = v2->mPAnmFrameArray + v2->mNumFrames - 1;
+        backwardSequence = pAnimCtrl->mPAnimSequence;
+        pAnimCtrl->mPCurrent = backwardSequence->mPAnmFrameArray + backwardSequence->mNumFrames - 1;
     }
     pAnimCtrl->mCurrentTime = 0;
     NNS_G2dTickAnimCtrl(pAnimCtrl, 0);

@@ -4,21 +4,21 @@
 #include "main/code_0202ec14.h"
 
 void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, int priority) {
-    NNSSndSeqPlayer *v1;
+    NNSSndSeqPlayer *seq;
 
-    v1 = *handle;
-    if (!v1) {
+    seq = *handle;
+    if (!seq) {
         return;
     }
-    SND_SetPlayerChannelPriority(v1->mPlayerNo, priority);
+    SND_SetPlayerChannelPriority(seq->mPlayerNo, priority);
 }
 
 void NNS_SndPlayerSetTempoRatio(NNSSndSeqPlayer **handle, s32 ratio) {
-    NNSSndSeqPlayer *v1;
+    NNSSndSeqPlayer *seq;
 
-    v1 = *handle;
-    if (!v1) {
+    seq = *handle;
+    if (!seq) {
         return;
     }
-    SND_SetPlayerTempoRatio(v1->mPlayerNo, ratio);
+    SND_SetPlayerTempoRatio(seq->mPlayerNo, ratio);
 }

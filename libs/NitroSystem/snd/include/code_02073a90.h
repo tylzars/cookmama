@@ -5,4 +5,4 @@
 struct NNSSndSeqPlayer;
 
 void NNS_SndHandleInit(struct NNSSndSeqPlayer **handle);
-void NNS_SndPlayerPause(struct NNSSndSeqPlayer **a0, s32 a1);
+void NNS_SndPlayerPause(struct NNSSndSeqPlayer **handle, s32 pauseFlag);

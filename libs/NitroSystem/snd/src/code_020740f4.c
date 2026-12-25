@@ -14,257 +14,257 @@ NNSSndArc *NNS_SndArcGetCurrent(void) {
 }
 
 NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {
-    NNSSndArc *v1;
-    NNSSndArcInfo *v2;
-    s32 v3;
-    NNSSndArcOffsetTable *v4;
-    s32 v5;
-    NNSSndArcInfo *v6;
-    NNSSndArcSeqInfo *v7;
+    NNSSndArc *arc;
+    NNSSndArcInfo *info;
+    s32 offset;
+    NNSSndArcOffsetTable *offsetTable;
+    s32 entryOffset;
+    NNSSndArcInfo *base;
+    NNSSndArcSeqInfo *seqInfo;
 
-    v1 = sCurrent;
-    v2 = v1->mInfo;
-    v3 = v2->mSeqOffset;
-    if (v3 == 0) {
-        v4 = 0;
+    arc = sCurrent;
+    info = arc->mInfo;
+    offset = info->mSeqOffset;
+    if (offset == 0) {
+        offsetTable = NULL;
     } else {
-        v4 = (NNSSndArcOffsetTable *) ((u8 *) v2 + v3);
+        offsetTable = (NNSSndArcOffsetTable *) ((u8 *) info + offset);
     }
-    if (!v4) {
-        return 0;
+    if (!offsetTable) {
+        return NULL;
     }
     if (seqNo < 0) {
-        return 0;
+        return NULL;
     }
-    if ((u32) seqNo >= v4->mCount) {
-        return 0;
+    if ((u32) seqNo >= offsetTable->mCount) {
+        return NULL;
     }
-    v5 = v4->mOffset[seqNo];
-    v6 = v1->mInfo;
-    if (v5 == 0) {
-        v7 = 0;
+    entryOffset = offsetTable->mOffset[seqNo];
+    base = arc->mInfo;
+    if (entryOffset == 0) {
+        seqInfo = NULL;
     } else {
-        v7 = (NNSSndArcSeqInfo *) ((u8 *) v6 + v5);
+        seqInfo = (NNSSndArcSeqInfo *) ((u8 *) base + entryOffset);
     }
-    return v7;
+    return seqInfo;
 }
 
 NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
-    NNSSndArc *v1;
-    NNSSndArcInfo *v2;
-    s32 v3;
-    NNSSndArcOffsetTable *v4;
-    s32 v5;
-    NNSSndArcInfo *v6;
-    NNSSndArcSeqArcInfo *v7;
+    NNSSndArc *arc;
+    NNSSndArcInfo *info;
+    s32 offset;
+    NNSSndArcOffsetTable *offsetTable;
+    s32 entryOffset;
+    NNSSndArcInfo *base;
+    NNSSndArcSeqArcInfo *seqArcInfo;
 
-    v1 = sCurrent;
-    v2 = v1->mInfo;
-    v3 = v2->mSeqArcOffset;
-    if (v3 == 0) {
-        v4 = 0;
+    arc = sCurrent;
+    info = arc->mInfo;
+    offset = info->mSeqArcOffset;
+    if (offset == 0) {
+        offsetTable = NULL;
     } else {
-        v4 = (NNSSndArcOffsetTable *) ((u8 *) v2 + v3);
+        offsetTable = (NNSSndArcOffsetTable *) ((u8 *) info + offset);
     }
-    if (!v4) {
-        return 0;
+    if (!offsetTable) {
+        return NULL;
     }
     if (seqArcNo < 0) {
-        return 0;
+        return NULL;
     }
-    if ((u32) seqArcNo >= v4->mCount) {
-        return 0;
+    if ((u32) seqArcNo >= offsetTable->mCount) {
+        return NULL;
     }
-    v5 = v4->mOffset[seqArcNo];
-    v6 = v1->mInfo;
-    if (v5 == 0) {
-        v7 = 0;
+    entryOffset = offsetTable->mOffset[seqArcNo];
+    base = arc->mInfo;
+    if (entryOffset == 0) {
+        seqArcInfo = NULL;
     } else {
-        v7 = (NNSSndArcSeqArcInfo *) ((u8 *) v6 + v5);
+        seqArcInfo = (NNSSndArcSeqArcInfo *) ((u8 *) base + entryOffset);
     }
-    return v7;
+    return seqArcInfo;
 }
 
 NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo) {
-    NNSSndArc *v1;
-    NNSSndArcInfo *v2;
-    s32 v3;
-    NNSSndArcOffsetTable *v4;
-    s32 v5;
-    NNSSndArcInfo *v6;
-    NNSSndArcBankInfo *v7;
+    NNSSndArc *arc;
+    NNSSndArcInfo *info;
+    s32 offset;
+    NNSSndArcOffsetTable *offsetTable;
+    s32 entryOffset;
+    NNSSndArcInfo *base;
+    NNSSndArcBankInfo *bankInfo;
 
-    v1 = sCurrent;
-    v2 = v1->mInfo;
-    v3 = v2->mBankOffset;
-    if (v3 == 0) {
-        v4 = 0;
+    arc = sCurrent;
+    info = arc->mInfo;
+    offset = info->mBankOffset;
+    if (offset == 0) {
+        offsetTable = NULL;
     } else {
-        v4 = (NNSSndArcOffsetTable *) ((u8 *) v2 + v3);
+        offsetTable = (NNSSndArcOffsetTable *) ((u8 *) info + offset);
     }
-    if (!v4) {
-        return 0;
+    if (!offsetTable) {
+        return NULL;
     }
     if (bankNo < 0) {
-        return 0;
+        return NULL;
     }
-    if ((u32) bankNo >= v4->mCount) {
-        return 0;
+    if ((u32) bankNo >= offsetTable->mCount) {
+        return NULL;
     }
-    v5 = v4->mOffset[bankNo];
-    v6 = v1->mInfo;
-    if (v5 == 0) {
-        v7 = 0;
+    entryOffset = offsetTable->mOffset[bankNo];
+    base = arc->mInfo;
+    if (entryOffset == 0) {
+        bankInfo = NULL;
     } else {
-        v7 = (NNSSndArcBankInfo *) ((u8 *) v6 + v5);
+        bankInfo = (NNSSndArcBankInfo *) ((u8 *) base + entryOffset);
     }
-    return v7;
+    return bankInfo;
 }
 
 NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
-    NNSSndArc *v1;
-    NNSSndArcInfo *v2;
-    s32 v3;
-    NNSSndArcOffsetTable *v4;
-    s32 v5;
-    NNSSndArcInfo *v6;
-    NNSSndArcWaveArcInfo *v7;
+    NNSSndArc *arc;
+    NNSSndArcInfo *info;
+    s32 offset;
+    NNSSndArcOffsetTable *offsetTable;
+    s32 entryOffset;
+    NNSSndArcInfo *base;
+    NNSSndArcWaveArcInfo *waveArcInfo;
 
-    v1 = sCurrent;
-    v2 = v1->mInfo;
-    v3 = v2->mWaveArcOffset;
-    if (v3 == 0) {
-        v4 = 0;
+    arc = sCurrent;
+    info = arc->mInfo;
+    offset = info->mWaveArcOffset;
+    if (offset == 0) {
+        offsetTable = NULL;
     } else {
-        v4 = (NNSSndArcOffsetTable *) ((u8 *) v2 + v3);
+        offsetTable = (NNSSndArcOffsetTable *) ((u8 *) info + offset);
     }
-    if (!v4) {
-        return 0;
+    if (!offsetTable) {
+        return NULL;
     }
     if (waveArcNo < 0) {
-        return 0;
+        return NULL;
     }
-    if ((u32) waveArcNo >= v4->mCount) {
-        return 0;
+    if ((u32) waveArcNo >= offsetTable->mCount) {
+        return NULL;
     }
-    v5 = v4->mOffset[waveArcNo];
-    v6 = v1->mInfo;
-    if (v5 == 0) {
-        v7 = 0;
+    entryOffset = offsetTable->mOffset[waveArcNo];
+    base = arc->mInfo;
+    if (entryOffset == 0) {
+        waveArcInfo = NULL;
     } else {
-        v7 = (NNSSndArcWaveArcInfo *) ((u8 *) v6 + v5);
+        waveArcInfo = (NNSSndArcWaveArcInfo *) ((u8 *) base + entryOffset);
     }
-    return v7;
+    return waveArcInfo;
 }
 
 NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
-    NNSSndArc *v1;
-    NNSSndArcInfo *v2;
-    s32 v3;
-    NNSSndArcOffsetTable *v4;
-    s32 v5;
-    NNSSndArcInfo *v6;
-    NNSSndArcPlayerInfo *v7;
+    NNSSndArc *arc;
+    NNSSndArcInfo *info;
+    s32 offset;
+    NNSSndArcOffsetTable *offsetTable;
+    s32 entryOffset;
+    NNSSndArcInfo *base;
+    NNSSndArcPlayerInfo *playerEntry;
 
-    v1 = sCurrent;
-    v2 = v1->mInfo;
-    v3 = v2->mPlayerInfoOffset;
-    if (v3 == 0) {
-        v4 = 0;
+    arc = sCurrent;
+    info = arc->mInfo;
+    offset = info->mPlayerInfoOffset;
+    if (offset == 0) {
+        offsetTable = NULL;
     } else {
-        v4 = (NNSSndArcOffsetTable *) ((u8 *) v2 + v3);
+        offsetTable = (NNSSndArcOffsetTable *) ((u8 *) info + offset);
     }
-    if (!v4) {
-        return 0;
+    if (!offsetTable) {
+        return NULL;
     }
     if (playerNo < 0) {
-        return 0;
+        return NULL;
     }
-    if ((u32) playerNo >= v4->mCount) {
-        return 0;
+    if ((u32) playerNo >= offsetTable->mCount) {
+        return NULL;
     }
-    v5 = v4->mOffset[playerNo];
-    v6 = v1->mInfo;
-    if (v5 == 0) {
-        v7 = 0;
+    entryOffset = offsetTable->mOffset[playerNo];
+    base = arc->mInfo;
+    if (entryOffset == 0) {
+        playerEntry = NULL;
     } else {
-        v7 = (NNSSndArcPlayerInfo *) ((u8 *) v6 + v5);
+        playerEntry = (NNSSndArcPlayerInfo *) ((u8 *) base + entryOffset);
     }
-    return v7;
+    return playerEntry;
 }
 
 NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
-    NNSSndArc *v1;
-    NNSSndArcInfo *v2;
-    s32 v3;
-    NNSSndArcOffsetTable *v4;
-    s32 v5;
-    NNSSndArcInfo *v6;
-    NNSSndArcGroupInfo *v7;
+    NNSSndArc *arc;
+    NNSSndArcInfo *info;
+    s32 offset;
+    NNSSndArcOffsetTable *offsetTable;
+    s32 entryOffset;
+    NNSSndArcInfo *base;
+    NNSSndArcGroupInfo *groupInfo;
 
-    v1 = sCurrent;
-    v2 = v1->mInfo;
-    v3 = v2->mGroupInfoOffset;
-    if (v3 == 0) {
-        v4 = 0;
+    arc = sCurrent;
+    info = arc->mInfo;
+    offset = info->mGroupInfoOffset;
+    if (offset == 0) {
+        offsetTable = NULL;
     } else {
-        v4 = (NNSSndArcOffsetTable *) ((u8 *) v2 + v3);
+        offsetTable = (NNSSndArcOffsetTable *) ((u8 *) info + offset);
     }
-    if (!v4) {
-        return 0;
+    if (!offsetTable) {
+        return NULL;
     }
     if (groupNo < 0) {
-        return 0;
+        return NULL;
     }
-    if ((u32) groupNo >= v4->mCount) {
-        return 0;
+    if ((u32) groupNo >= offsetTable->mCount) {
+        return NULL;
     }
-    v5 = v4->mOffset[groupNo];
-    v6 = v1->mInfo;
-    if (v5 == 0) {
-        v7 = 0;
+    entryOffset = offsetTable->mOffset[groupNo];
+    base = arc->mInfo;
+    if (entryOffset == 0) {
+        groupInfo = NULL;
     } else {
-        v7 = (NNSSndArcGroupInfo *) ((u8 *) v6 + v5);
+        groupInfo = (NNSSndArcGroupInfo *) ((u8 *) base + entryOffset);
     }
-    return v7;
+    return groupInfo;
 }
 
 u32 NNS_SndArcGetFileSize(u32 fileId) {
-    NNSSndArcFat *v1;
+    NNSSndArcFat *fat;
 
-    v1 = sCurrent->mFat;
-    return fileId >= v1->mCount ? 0 : v1->mFiles[fileId].mSize;
+    fat = sCurrent->mFat;
+    return fileId >= fat->mCount ? 0 : fat->mFiles[fileId].mSize;
 }
 
 s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
-    u32 v1;
-    NNSSndArc *v2;
-    NNSSndArcFat *v3;
-    NNSSndArcFileInfo *v4;
-    u32 v5;
+    u32 readSize;
+    NNSSndArc *arc;
+    NNSSndArcFat *fat;
+    NNSSndArcFileInfo *file;
+    u32 left;
 
-    v1 = size;
-    v2 = sCurrent;
-    v3 = v2->mFat;
-    if (fileId >= v3->mCount) {
+    readSize = size;
+    arc = sCurrent;
+    fat = arc->mFat;
+    if (fileId >= fat->mCount) {
         return -1;
     }
-    v4 = &v3->mFiles[fileId];
-    v5 = v4->mSize - offset;
-    if (v1 > v5) {
-        v1 = v5;
+    file = &fat->mFiles[fileId];
+    left = file->mSize - offset;
+    if (readSize > left) {
+        readSize = left;
     }
-    if (FS_SeekFile(&v2->mFile, v4->mOffset + offset, 0) == 0) {
+    if (FS_SeekFile(&arc->mFile, file->mOffset + offset, 0) == 0) {
         return -1;
     }
-    return FS_ReadFile(&v2->mFile, buffer, v1);
+    return FS_ReadFile(&arc->mFile, buffer, readSize);
 }
 
 void *NNS_SndArcGetFileAddress(u32 fileId) {
-    NNSSndArcFat *v1;
+    NNSSndArcFat *fat;
 
-    v1 = sCurrent->mFat;
-    return fileId >= v1->mCount ? 0 : v1->mFiles[fileId].mMem;
+    fat = sCurrent->mFat;
+    return fileId >= fat->mCount ? NULL : fat->mFiles[fileId].mMem;
 }
 
 void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
@@ -272,5 +272,5 @@ void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
 }
 
 void InfoDisposeCallback(s32 mem, s32 size, NNSSndArc *data1) {
-    data1->mInfo = 0;
+    data1->mInfo = NULL;
 }

@@ -9,54 +9,54 @@
 #include "main/code_0202ec14.h"
 #include "sound_heap_allocation_and_levels.h"
 
-s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
-    s32 v1;
+BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
+    s32 bytesRead;
 
     if (FS_SeekFile(&arc->mFile, 0, 0) == 0) {
-        return 0;
+        return FALSE;
     }
     if (FS_ReadFile(&arc->mFile, arc, 0x30) != 0x30) {
-        return 0;
+        return FALSE;
     }
-    if (heap != 0) {
+    if (heap != NULL) {
         arc->mInfo =
             NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, (NNSSndHeapDisposeCallback) InfoDisposeCallback, arc, 0);
-        if (arc->mInfo == 0) {
-            return 0;
+        if (arc->mInfo == NULL) {
+            return FALSE;
         }
         if (FS_SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0) == 0) {
-            return 0;
+            return FALSE;
         }
-        v1 = FS_ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
-        if (v1 != arc->mHeader.mInfoSize) {
-            return 0;
+        bytesRead = FS_ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
+        if (bytesRead != arc->mHeader.mInfoSize) {
+            return FALSE;
         }
         arc->mFat =
             NNS_SndHeapAlloc(heap, arc->mHeader.mFatSize, (NNSSndHeapDisposeCallback) FatDisposeCallback, arc, 0);
-        if (arc->mFat == 0) {
-            return 0;
+        if (arc->mFat == NULL) {
+            return FALSE;
         }
         if (FS_SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0) == 0) {
-            return 0;
+            return FALSE;
         }
-        v1 = FS_ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
-        if (v1 != arc->mHeader.mFatSize) {
-            return 0;
+        bytesRead = FS_ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
+        if (bytesRead != arc->mHeader.mFatSize) {
+            return FALSE;
         }
         if (symbolLoadFlag != 0 && arc->mHeader.mSymbolDataSize != 0) {
             arc->mSymbol = NNS_SndHeapAlloc(heap, arc->mHeader.mSymbolDataSize,
                                             (NNSSndHeapDisposeCallback) SymbolDisposeCallback, arc, 0);
-            if (arc->mSymbol == 0) {
-                return 0;
+            if (arc->mSymbol == NULL) {
+                return FALSE;
             }
             if (FS_SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0) == 0) {
-                return 0;
+                return FALSE;
             }
-            v1 = FS_ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);
-            if (v1 != arc->mHeader.mSymbolDataSize) {
-                return 0;
+            bytesRead = FS_ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);
+            if (bytesRead != arc->mHeader.mSymbolDataSize) {
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }

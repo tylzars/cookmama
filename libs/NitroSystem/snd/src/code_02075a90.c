@@ -11,112 +11,112 @@
 #include "code_02003798.h"
 #include "code_02073e2c.h"
 
-struct Unk02114aa8 *data_02114aa8;
+struct StreamThread *sPrepareThread;
 NNSFndList sFreeCommandList;
-struct Unk02114aa8 sStrmThread;
-NNSSndStrmPlayer data_02114fa4[4];
+struct StreamThread sStrmThread;
+NNSSndStrmPlayer sStrmPlayer[4];
 
 u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 state);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 
 void NNSi_SndArcStrmMain(void) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    NNSSndStrmPlayer *v4 = data_02114fa4;
+    s32 playerIndex;
+    s32 volume;
+    u32 faderLevel;
+    NNSSndStrmPlayer *strmSlot = sStrmPlayer;
 
-    for (v1 = 0; v1 < 4; v1++, v4++) {
-        if (v4->mActiveFlag == 0) {
+    for (playerIndex = 0; playerIndex < 4; playerIndex++, strmSlot++) {
+        if (strmSlot->mActiveFlag == 0) {
             continue;
         }
-        if (v4->mFinishCounter == 0) {
-            ForceStopStream(v4);
+        if (strmSlot->mFinishCounter == 0) {
+            ForceStopStream(strmSlot);
             continue;
         }
-        if (v4->mStartFlag != 0 && v4->mPrepareFlag != 0) {
-            NNS_SndStrmStart(&v4->mStream);
-            v4->mPlayFlag = 1;
-            v4->mStartFlag = 0;
+        if (strmSlot->mStartFlag != 0 && strmSlot->mPrepareFlag != 0) {
+            NNS_SndStrmStart(&strmSlot->mStream);
+            strmSlot->mPlayFlag = TRUE;
+            strmSlot->mStartFlag = FALSE;
         }
-        if (v4->mPlayFlag == 0) {
+        if (strmSlot->mPlayFlag == 0) {
             continue;
         }
-        NNSi_SndFaderUpdate(&v4->mFader);
-        v2 = gVolumeDecibelTable[v4->mInitVolume];
-        v3 = gVolumeDecibelTable[NNSi_SndFaderGet(&v4->mFader) >> 8];
-        v2 = v3 + v2;
-        if (v2 != v4->mVolume) {
-            NNS_SndStrmSetVolume(&v4->mStream, v2);
-            v4->mVolume = v2;
+        NNSi_SndFaderUpdate(&strmSlot->mFader);
+        volume = gVolumeDecibelTable[strmSlot->mInitVolume];
+        faderLevel = gVolumeDecibelTable[NNSi_SndFaderGet(&strmSlot->mFader) >> 8];
+        volume = faderLevel + volume;
+        if (volume != strmSlot->mVolume) {
+            NNS_SndStrmSetVolume(&strmSlot->mStream, volume);
+            strmSlot->mVolume = volume;
         }
-        if (v4->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&v4->mFader) != 0) {
-            ForceStopStream(v4);
+        if (strmSlot->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&strmSlot->mFader) != 0) {
+            ForceStopStream(strmSlot);
         }
     }
 }
 
 void FreePlayer(NNSSndStrmPlayer *player) {
-    NNSSndStrmPlayer **v1;
+    NNSSndStrmPlayer **handle;
 
-    v1 = player->mHandle;
-    if (v1) {
-        *v1 = 0;
-        player->mHandle = 0;
+    handle = player->mHandle;
+    if (handle) {
+        *handle = NULL;
+        player->mHandle = NULL;
     }
-    player->mActiveFlag = 0;
-    player->mStartFlag = 0;
-    player->mPlayFlag = 0;
+    player->mActiveFlag = FALSE;
+    player->mStartFlag = FALSE;
+    player->mPlayFlag = FALSE;
 }
 
 void ForceStopStream(NNSSndStrmPlayer *player) {
-    struct Unk02114aa8 *v1;
-    struct Unk02114aa8 *v2;
+    struct StreamThread *lockThread;
+    struct StreamThread *unlockThread;
 
-    OS_LockMutex(&sStrmThread.mUnk_4c8);
-    v1 = data_02114aa8;
-    if (v1 != 0) {
-        OS_LockMutex(&v1->mUnk_4c8);
+    OS_LockMutex(&sStrmThread.mMutex);
+    lockThread = sPrepareThread;
+    if (lockThread != NULL) {
+        OS_LockMutex(&lockThread->mMutex);
     }
     if (player->mPlayFlag != 0) {
         NNS_SndStrmStop(&player->mStream);
     }
     if (player->mActiveFlag != 0) {
-        player->mUnk_16c(player);
+        player->mStopCallback(player);
     }
     ReleaseStreamPlayer(player);
-    OS_UnlockMutex(&sStrmThread.mUnk_4c8);
-    v2 = data_02114aa8;
-    if (v2 == 0) {
+    OS_UnlockMutex(&sStrmThread.mMutex);
+    unlockThread = sPrepareThread;
+    if (unlockThread == NULL) {
         return;
     }
-    OS_UnlockMutex(&v2->mUnk_4c8);
+    OS_UnlockMutex(&unlockThread->mMutex);
 }
 
 void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
-    struct Unk02114aa8 *v1;
+    struct StreamThread *prepareThread;
 
     if (player->mActiveFlag == 0) {
         return;
     }
     FreeChannel(player);
-    player->mUnk_164(player);
-    RemoveCommandByPlayer(&sStrmThread.mUnk_4e0, player);
-    v1 = data_02114aa8;
-    if (v1 != 0) {
-        RemoveCommandByPlayer(&v1->mUnk_4e0, player);
+    player->mCloseCallback(player);
+    RemoveCommandByPlayer(&sStrmThread.mCommandList, player);
+    prepareThread = sPrepareThread;
+    if (prepareThread != NULL) {
+        RemoveCommandByPlayer(&prepareThread->mCommandList, player);
     }
     FreePlayer(player);
 }
 
 void FreeChannel(NNSSndStrmPlayer *player) {
-    s32 v1;
+    s32 count;
 
-    v1 = player->mAllocChannelCount;
-    if (v1 == 0) {
+    count = player->mAllocChannelCount;
+    if (count == 0) {
         return;
     }
-    player->mAllocChannelCount = v1 - 1;
+    player->mAllocChannelCount = count - 1;
     if (player->mAllocChannelCount != 0) {
         return;
     }

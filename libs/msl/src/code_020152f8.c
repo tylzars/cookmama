@@ -1,15 +1,15 @@
 #include "code_020152f8.h"
 
 s32 memcmp(void *left, void *right, s32 count) {
-    u8 *v1;
-    u8 *v2;
+    u8 *leftBytes;
+    u8 *rightBytes;
 
-    v1 = left;
-    v2 = right;
+    leftBytes = left;
+    rightBytes = right;
     if (count != 0) {
         do {
-            if (*v1++ != *v2++) {
-                return v1[-1] < v2[-1] ? -1 : 1;
+            if (*leftBytes++ != *rightBytes++) {
+                return leftBytes[-1] < rightBytes[-1] ? -1 : 1;
             }
         } while (--count != 0);
     }

@@ -57,9 +57,9 @@ typedef struct NNSSndStrmPlayer {
     /* 126 */ u8 mPlayerChannelNo[6];
     /* 12c */ void *mBuffer;
     /* 130 */ u32 mBufferSize;
-    /* 134 */ void (*mDataCallback)(s32 a, s32 b, void *c[], s32 d, s32 e, s32 f);
+    /* 134 */ void (*mDataCallback)(s32 status, s32 numChannels, void *buffer[], s32 len, s32 format, s32 arg);
     /* 138 */ s32 mDataCallbackArg;
-    /* 13c */ BOOL (*mNextStrmCallback)(s32 a, u32 *b, u32 *c, void *d);
+    /* 13c */ BOOL (*mNextStrmCallback)(s32 status, u32 *current, u32 *next, void *arg);
     /* 140 */ void *mNextStrmArg;
     /* 144 */ s32 mStrmNo;
     /* 148 */ s32 mPlayerNo;
@@ -69,9 +69,9 @@ typedef struct NNSSndStrmPlayer {
     /* 158 */ s32 mVolume;
     /* 15c */ u32 mPlayPosition;
     /* 160 */ u8 mUnk_160[4];
-    /* 164 */ s32 (*mUnk_164)();
+    /* 164 */ s32 (*mCloseCallback)();
     /* 168 */ u8 mUnk_168[4];
-    /* 16c */ s32 (*mUnk_16c)();
+    /* 16c */ s32 (*mStopCallback)();
 } NNSSndStrmPlayer;
 
 // A command in a stream thread's mCommandList or in sFreeCommandList: its link and the stream player it belongs to.

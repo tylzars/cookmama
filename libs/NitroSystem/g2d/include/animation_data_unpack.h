@@ -28,7 +28,7 @@ typedef struct AnimBank {
     /* 08 */ NNSG2dAnimFrameData *mPFrameArrayHead;
     /* 0c */ NNSG2dAnimDataSRT *mPAnimContents;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ ExtendedAnimBlock *mUnk_14;
+    /* 14 */ ExtendedAnimBlock *mExtendedBlock;
 } AnimBank;
 
 struct NNSG2dAnimDataSRT {

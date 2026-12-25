@@ -101,4 +101,4 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeqArc(s32 seqArcNo, u32 loadFlag, NNSSndHeap
 NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                        NNSSndSeqData **pData);
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap);
-s32 NNS_SndArcLoadSeq(s32 seqNo, void *heap);
+BOOL NNS_SndArcLoadSeq(s32 seqNo, void *heap);

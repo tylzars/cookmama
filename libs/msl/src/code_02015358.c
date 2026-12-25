@@ -1,14 +1,14 @@
 #include "code_02015358.h"
 
-void *memcpy(void *a0, const void *a1, u32 a2) {
-    const u8 *v1;
-    char *v2;
+void *memcpy(void *dst, const void *src, u32 count) {
+    const u8 *srcBytes;
+    char *dstBytes;
 
-    v1 = a1;
-    v2 = a0;
-    while (a2 != 0) {
-        *v2++ = *v1++;
-        a2--;
+    srcBytes = src;
+    dstBytes = dst;
+    while (count != 0) {
+        *dstBytes++ = *srcBytes++;
+        count--;
     }
-    return a0;
+    return dst;
 }
