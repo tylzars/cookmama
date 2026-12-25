@@ -5,46 +5,46 @@
 #include "main/code_0201c690.h"
 
 struct GuideWork;
-struct Unk020651b4X;
+struct PeelShrimpWork;
 struct PictureFiles;
 struct Picture;
 
-struct Unk020651b4X {
+struct PeelShrimpWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c[7];
-    /* 38 */ struct GuideWork *mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u16 mUnk_50;
+    /* 1c */ struct Picture *mPictures[7];
+    /* 38 */ struct GuideWork *mGuideTask;
+    /* 3c */ s32 mState;
+    /* 40 */ s32 mAngleSum;
+    /* 44 */ s32 mStep;
+    /* 48 */ s32 mGrabX;
+    /* 4c */ s32 mGrabY;
+    /* 50 */ u16 mPrevAngle;
     /* 52 */ u8 pad_52[0x2];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
+    /* 54 */ s32 mDoneCount;
+    /* 58 */ s32 mStateFrames;
+    /* 5c */ s32 mRoundCount;
 };
 
-extern struct PictureFiles data_02112a64[];
-extern void (*data_02112acc)();
-extern s32 data_02112ad0;
-extern struct PictureFiles data_02112ad4;
-extern struct PictureFiles data_02112b3c;
+extern struct PictureFiles gFoldDumplingFontFiles[];
+extern void (*gPeelShrimpNextScene)();
+extern s32 gPeelShrimpVariant;
+extern struct PictureFiles gPeelShrimpSp10Files;
+extern struct PictureFiles gPeelShrimpSp00Files;
 
-void func_02064878(void);
-void func_020648e8(void);
-void func_0206491c(void);
-s32 func_020649d0(void);
-void func_02064a58(void);
-void func_02064a74(void);
-void func_02064ab0(void);
-void func_02064b7c(struct GuideWork *a0);
-void func_02064b8c(void);
-void func_02064cc0(void);
-void func_02064d30(void);
-void func_02064fa4(void);
-s32 func_02065170(s32 a0, s32 a1);
-void func_020651b4(void);
-void func_02065420(void);
+void FoldDumplingStart(void);
+void FoldDumplingRelease(void);
+void FoldDumplingLoad(void);
+s32 FoldDumplingLoadScreen(void);
+void FoldDumplingExit(void);
+void FoldDumplingUpdate(void);
+void FoldDumplingInit(void);
+void PeelShrimpGuideExit(struct GuideWork *work);
+void AdvancePeelShrimpGuide(void);
+void PeelShrimpGuideInit(void);
+void AdvancePeelShrimpPullRight(void);
+void AdvancePeelShrimpPullPiece(void);
+s32 PeelShrimpComputeAngle(s32 x, s32 y);
+void AdvancePeelShrimpWiggleOff(void);
+void PeelShrimpWaitEnd(void);

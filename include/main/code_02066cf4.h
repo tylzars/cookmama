@@ -4,62 +4,64 @@
 #include "main/code_0201c690.h"
 #include "main/code_020194b8.h"
 
-struct Unk02066decV;
-struct Unk02067134Y;
+struct RollMeatballPieceWork;
+struct RollMeatballWork;
 struct PictureFiles;
 struct Picture;
 
-struct Unk02066decV {
-    /* 00 */ void (*mUnk_00)();
+struct RollMeatballPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Unk02067134Y *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mSecondPicture;
+    /* 24 */ struct RollMeatballWork *mWork;
+    /* 28 */ s32 mIndex;
 };
 
-struct Unk02067134Y {
-    /* 00 */ void (*mUnk_00)();
+// mAngleSum: the turn summed while circling, not wrapped; a release keeps it.
+struct RollMeatballWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 1c */ struct Picture *mHandPicture;
+    /* 20 */ struct Picture *mBallPicture;
+    /* 24 */ s32 mState;
+// mPieceHandle: index + 1 of the piece taken from the bowl, 0 = none.
+    /* 28 */ s32 mPieceHandle;
+    /* 2c */ s32 mAngleSum;
+    /* 30 */ s32 mPrevAngle;
+    /* 34 */ s32 mTurnCount;
+    /* 38 */ s32 mDoneCount;
+    /* 3c */ s32 mStateFrames;
 };
 
-extern void (*data_020bd994[])();
-extern void (*data_02112d48)();
-extern struct PictureFiles data_02112d4c;
-extern struct PictureFiles data_02112db4[];
-extern struct PictureFiles data_02112e1c[];
-extern struct PictureFiles data_02112e84[];
-extern struct PictureFiles data_02112f60[];
+extern void (*gRollMeatballStateFuncs[])();
+extern void (*gRollMeatballNextScene)();
+extern struct PictureFiles gRollMeatballSp00Files;
+extern struct PictureFiles gRollMeatballSp10Files[];
+extern struct PictureFiles gRollMeatballKsp01Files[];
+extern struct PictureFiles gRollMeatballFontFiles[];
+extern struct PictureFiles gSauteTossSp00Files[];
 
-void func_02066cf4(void);
-void func_02066d10(void);
-void func_02066d4c(void);
-void func_02066de0(void);
-void func_02066dec(void);
-void func_02066e98(void);
-void func_02066ff8(void);
-void func_02067134(void);
-void func_0206732c(void);
-void func_020673d8(void);
-void func_02067444(void);
-void func_02067480(void);
-void func_02067560(void);
-void func_02067608(void);
-void func_0206763c(void);
-s32 func_020676c0(void);
-void func_02067748(void);
-void func_02067764(void);
-void func_020677a0(void);
-void func_02067848(void);
-void func_020678d8(void);
+void SpringRollExit(void);
+void SpringRollUpdate(void);
+void SpringRollInit(void);
+void NopRollMeatballPiece(void);
+void AdvanceRollMeatballPiece(void);
+void RollMeatballPieceInit(void);
+void AdvanceRollMeatballSlideOut(void);
+void AdvanceRollMeatballRoll(void);
+void RollMeatballWaitEnd(void);
+void RollMeatballPlay(void);
+void RollMeatballWaitStart(void);
+void RollMeatballCreatePictures(void);
+void RollMeatballStart(void);
+void RollMeatballRelease(void);
+void RollMeatballLoad(void);
+s32 RollMeatballLoadScreen(void);
+void RollMeatballExit(void);
+void RollMeatballUpdate(void);
+void RollMeatballInit(void);
+void AdvanceSauteTossFadeOut(void);
+void SauteTossCreateFadePicture(void);

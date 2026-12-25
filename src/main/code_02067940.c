@@ -16,13 +16,19 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-void (*data_02112eec)();
-s32 data_02112ef0;
-struct Unk020be37c *data_02112ef4;
-struct PictureFiles data_02112ef8;
-struct PictureFiles data_02112fc8[1];
+// SauteTossWork.mState: the drag of the pan handle.
+#define SAUTE_TOSS_STATE_IDLE 0
+#define SAUTE_TOSS_STATE_HELD 1
+#define SAUTE_TOSS_STATE_RAISED 2
+#define SAUTE_TOSS_STATE_ADDING 3
+#define SAUTE_TOSS_STATE_TOSSING 4
+void (*gSauteTossNextScene)();
+s32 gSauteTossRecipeIndex;
+struct SauteTossRecipe *gSauteTossRecipe;
+struct PictureFiles gSauteTossKsp00Files;
+struct PictureFiles gSauteTossSp10Files[1];
 
-char *data_020be46c[5][12][2] = {
+char *gSauteTossAddNames[5][12][2] = {
     {
         {"Salt & Pepper", "Soy sauce"},
         {"Salt & Pepper", "Curry powder"},
@@ -95,222 +101,222 @@ char *data_020be46c[5][12][2] = {
     },
 };
 
-void func_02068368(void) {
-    struct Unk02067e54V *v1 = GetCurrentTask();
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v8;
-    s32 v9;
-    s32 v12;
-    s16 b24[3] = {0xe, 0x20, 0xe};
-    s16 b30[3] = {0x77, 0x63, 0x6c};
-    s32 b36[3] = {8, 11, 13};
+void SauteTossCreatePictures(void) {
+    struct SauteTossWork *work = GetCurrentTask();
+    s32 i;
+    s32 leftIndex;
+    s32 rightIndex;
+    s32 anim;
+    s32 offsetX;
+    s32 y;
+    s16 offsetsX[3] = {0xe, 0x20, 0xe};
+    s16 positionsY[3] = {0x77, 0x63, 0x6c};
+    s32 anims[3] = {8, 11, 13};
 
-    v1->mUnk_1c[0] = CreatePicture(1, &data_02112ef8, 2, -1, 0);
-    v1->mUnk_1c[0]->mX = 0x80;
-    v1->mUnk_1c[0]->mY = 0x48;
-    v1->mUnk_1c[0]->mPriority = 0x32;
-    v1->mUnk_1c[1] = CreatePicture(1, &data_02112ef8, 5, -1, 0);
-    v1->mUnk_1c[1]->mX = 0x80;
-    v1->mUnk_1c[1]->mY = 0x48;
-    v1->mUnk_1c[1]->mPriority = 0x2d;
-    v1->mUnk_1c[2] = CreatePicture(1, data_02112f60, 0, 2, 0);
-    v1->mUnk_1c[2]->mX = 0x80;
-    v1->mUnk_1c[2]->mY = 0x48;
-    v1->mUnk_1c[2]->mPriority = 0x2b;
-    v1->mUnk_1c[3] = CreatePicture(1, data_02112fc8, 0, -1, 0);
-    v1->mUnk_1c[3]->mX = 0x80;
-    v1->mUnk_1c[3]->mY = 0x40;
-    v1->mUnk_1c[3]->mPriority = 0x1e;
-    for (v2 = 0, v3 = 4, v4 = 5; v2 < 3; v2++) {
-        v8 = b36[v2];
-        v1->mUnk_1c[v3] = CreatePicture(1, &data_02112ef8, 0, v8, 0x10);
-        v9 = b24[v2];
-        v1->mUnk_1c[v3]->mX = 0x80 - v9;
-        v12 = b30[v2];
-        v1->mUnk_1c[v3]->mY = v12;
-        v1->mUnk_1c[v3]->mPriority = v2 == 0 ? 0x28 : 0x37;
-        v1->mUnk_1c[v4] = CreatePicture(1, &data_02112ef8, 0, v8, 0);
-        v1->mUnk_1c[v4]->mX = v9 + 0x80;
-        v1->mUnk_1c[v4]->mY = v12;
-        v1->mUnk_1c[v4]->mPriority = v2 == 0 ? 0x28 : 0x37;
-        v3 += 2;
-        v4 += 2;
+    work->mPictures[0] = CreatePicture(1, &gSauteTossKsp00Files, 2, -1, 0);
+    work->mPictures[0]->mX = 0x80;
+    work->mPictures[0]->mY = 0x48;
+    work->mPictures[0]->mPriority = 0x32;
+    work->mPictures[1] = CreatePicture(1, &gSauteTossKsp00Files, 5, -1, 0);
+    work->mPictures[1]->mX = 0x80;
+    work->mPictures[1]->mY = 0x48;
+    work->mPictures[1]->mPriority = 0x2d;
+    work->mPictures[2] = CreatePicture(1, gSauteTossSp00Files, 0, 2, 0);
+    work->mPictures[2]->mX = 0x80;
+    work->mPictures[2]->mY = 0x48;
+    work->mPictures[2]->mPriority = 0x2b;
+    work->mPictures[3] = CreatePicture(1, gSauteTossSp10Files, 0, -1, 0);
+    work->mPictures[3]->mX = 0x80;
+    work->mPictures[3]->mY = 0x40;
+    work->mPictures[3]->mPriority = 0x1e;
+    for (i = 0, leftIndex = 4, rightIndex = 5; i < 3; i++) {
+        anim = anims[i];
+        work->mPictures[leftIndex] = CreatePicture(1, &gSauteTossKsp00Files, 0, anim, 0x10);
+        offsetX = offsetsX[i];
+        work->mPictures[leftIndex]->mX = 0x80 - offsetX;
+        y = positionsY[i];
+        work->mPictures[leftIndex]->mY = y;
+        work->mPictures[leftIndex]->mPriority = i == 0 ? 0x28 : 0x37;
+        work->mPictures[rightIndex] = CreatePicture(1, &gSauteTossKsp00Files, 0, anim, 0);
+        work->mPictures[rightIndex]->mX = offsetX + 0x80;
+        work->mPictures[rightIndex]->mY = y;
+        work->mPictures[rightIndex]->mPriority = i == 0 ? 0x28 : 0x37;
+        leftIndex += 2;
+        rightIndex += 2;
     }
 }
 
-void func_020682a8(void) {
-    struct Unk02067e54V *v1;
-    s32 v2;
-    s32 v3;
+void SauteTossWaitStart(void) {
+    struct SauteTossWork *work;
+    s32 i;
+    s32 y;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
     PlaySoundEffect(0x27);
     ShowYaji(0x80, 0x88, 0, 0);
-    v2 = 0;
-    v3 = 0x20;
+    i = 0;
+    y = 0x20;
     do {
-        if (data_02112ef4->mUnk_04[v2].mUnk_02 != 0) {
-            func_0206d8ac(v2, data_02112f60, 0xe0, v3, v2);
-            v1->mUnk_58++;
+        if (gSauteTossRecipe->mAdds[i].mKind != 0) {
+            func_0206d8ac(i, gSauteTossSp00Files, 0xe0, y, i);
+            work->mAddsRemaining++;
         }
-        v2++;
-        v3 += 0x30;
-    } while (v2 < 2);
-    v1->mUnk_00 = func_02067e54;
+        i++;
+        y += 0x30;
+    } while (i < 2);
+    work->mUpdateCallback = SauteTossPlay;
 }
 
-void func_02067e54(void) {
-    struct Unk02067e54V *v1;
-    struct TouchState *v2;
-    u32 v3;
-    s32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    struct Unk02067940X *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
+void SauteTossPlay(void) {
+    struct SauteTossWork *work;
+    struct TouchState *touch;
+    u32 touchX;
+    s32 state;
+    u32 touchY;
+    s32 moveY;
+    s32 cookFrames;
+    s32 changedFrames;
+    s32 newState;
+    s32 endFrames;
+    s32 liftFrames;
+    s32 angle;
+    s32 lift;
+    s32 pressed;
+    struct SauteTossAddWork *addTask;
+    s32 puffFrames;
+    s32 frames;
+    s32 fullFrames;
+    s32 newFrames;
+    s32 cellFrames;
+    s32 changedCellFrames;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v2->mTouch == 1) {
-        v3 = v2->mX;
-        if (v3 >= 0x60 && v3 <= 0xa0) {
-            v4 = v1->mUnk_44;
-            if (v4 == 0) {
-                v5 = v2->mY;
-                if (v5 >= 0x60 && v5 <= 0xb8) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (touch->mTouch == 1) {
+        touchX = touch->mX;
+        if (touchX >= 0x60 && touchX <= 0xa0) {
+            state = work->mState;
+            if (state == SAUTE_TOSS_STATE_IDLE) {
+                touchY = touch->mY;
+                if (touchY >= 0x60 && touchY <= 0xb8) {
                     SetYajiState(2);
-                    v1->mUnk_44 = 1;
+                    work->mState = SAUTE_TOSS_STATE_HELD;
                 }
             } else {
-                v6 = v2->mY - v1->mUnk_48;
-                if (v4 == 1) {
-                    if (v6 <= -2) {
-                        v1->mUnk_44 = 2;
+                moveY = touch->mY - work->mPrevTouchY;
+                if (state == SAUTE_TOSS_STATE_HELD) {
+                    if (moveY <= -2) {
+                        work->mState = SAUTE_TOSS_STATE_RAISED;
                     }
-                } else if (v4 == 2 && v6 >= 2) {
-                    v1->mUnk_44 = 4;
-                    if (v1->mUnk_50 != 1) {
-                        v7 = v1->mUnk_4c;
-                        SetPictureAnim(v1->mUnk_1c[3], v7 / 0xf0);
+                } else if (state == SAUTE_TOSS_STATE_RAISED && moveY >= 2) {
+                    work->mState = SAUTE_TOSS_STATE_TOSSING;
+                    if (work->mFoodChanged != TRUE) {
+                        cookFrames = work->mCookFrames;
+                        SetPictureAnim(work->mPictures[3], cookFrames / 0xf0);
                     } else {
-                        v8 = v1->mUnk_4c;
-                        SetPictureAnim(v1->mUnk_1c[3], v8 / 0xf0 + 4);
+                        changedFrames = work->mCookFrames;
+                        SetPictureAnim(work->mPictures[3], changedFrames / 0xf0 + 4);
                     }
                     PlaySoundEffect(0x2b);
                 }
             }
-            v1->mUnk_48 = v2->mY;
+            work->mPrevTouchY = touch->mY;
         }
-    } else if ((u32) (v1->mUnk_44 - 1) <= 1) {
+    } else if ((u32) (work->mState - SAUTE_TOSS_STATE_HELD) <= 1) {
         SetYajiState(-1);
-        v1->mUnk_44 = 0;
+        work->mState = SAUTE_TOSS_STATE_IDLE;
     }
-    v9 = v1->mUnk_44;
-    if (v9 == 4) {
-        if (IsPictureAnimFinished(v1->mUnk_1c[3]) == 1) {
-            v10 = v1->mUnk_4c;
-            func_02067bcc(-(v10 / 0xf0));
+    newState = work->mState;
+    if (newState == SAUTE_TOSS_STATE_TOSSING) {
+        if (IsPictureAnimFinished(work->mPictures[3]) == TRUE) {
+            endFrames = work->mCookFrames;
+            SauteTossSpawnPuffs(-(endFrames / 0xf0));
             PlaySoundEffect(0x29);
             SetYajiState(-1);
-            v1->mUnk_44 = 0;
-            v1->mUnk_54 = 0;
+            work->mState = SAUTE_TOSS_STATE_IDLE;
+            work->mStateFrames = 0;
             return;
         }
-        v11 = v1->mUnk_54;
-        if (v11 >= 0xa) {
+        liftFrames = work->mStateFrames;
+        if (liftFrames >= 0xa) {
             return;
         }
-        v1->mUnk_54 = v11 + 1;
-        v12 = v1->mUnk_54 << 0xf;
-        v13 = data_0207c53c[v12 / 0xa >> 4].mUnk_00[0] * 0x18;
-        v1->mUnk_1c[2]->mY = 0x48 - v13 / 0x1000;
-        v1->mUnk_1c[1]->mY = v1->mUnk_1c[2]->mY;
-        v1->mUnk_1c[0]->mY = v1->mUnk_1c[1]->mY;
-        v1->mUnk_1c[3]->mY = v1->mUnk_1c[0]->mY - 8;
+        work->mStateFrames = liftFrames + 1;
+        angle = work->mStateFrames << 0xf;
+        lift = data_0207c53c[angle / 0xa >> 4].mUnk_00[0] * 0x18;
+        work->mPictures[2]->mY = 0x48 - lift / 0x1000;
+        work->mPictures[1]->mY = work->mPictures[2]->mY;
+        work->mPictures[0]->mY = work->mPictures[1]->mY;
+        work->mPictures[3]->mY = work->mPictures[0]->mY - 8;
         return;
     }
-    if (v9 == 3) {
+    if (newState == SAUTE_TOSS_STATE_ADDING) {
         return;
     }
-    v14 = func_0206d7c8();
-    if (v14 != -1) {
-        ShowCaptionAt((u8 *) data_020be46c[GetLanguage()][data_02112ef0][v14], 0x80);
+    pressed = func_0206d7c8();
+    if (pressed != -1) {
+        ShowCaptionAt((u8 *) gSauteTossAddNames[GetLanguage()][gSauteTossRecipeIndex][pressed], 0x80);
         SetYajiState(2);
-        v15 = (struct Unk02067940X *) AddTask(func_02067af4, 0x11);
-        v15->mUnk_20 = v1;
-        v15->mUnk_24 = v14;
-        v1->mUnk_44 = 3;
-        v1->mUnk_58 = v1->mUnk_58 - 1;
+        addTask = (struct SauteTossAddWork *) AddTask(SauteTossAddInit, 0x11);
+        addTask->mWork = work;
+        addTask->mIndex = pressed;
+        work->mState = SAUTE_TOSS_STATE_ADDING;
+        work->mAddsRemaining = work->mAddsRemaining - 1;
     } else {
-        v16 = v1->mUnk_4c;
-        func_02067bcc(v16 / 0xf0);
-        v17 = v1->mUnk_4c;
-        if (v17 < 0x2d0) {
-            v1->mUnk_4c = v17 + 1;
-            if (v1->mUnk_4c == 0x2d0) {
+        puffFrames = work->mCookFrames;
+        SauteTossSpawnPuffs(puffFrames / 0xf0);
+        frames = work->mCookFrames;
+        if (frames < 0x2d0) {
+            work->mCookFrames = frames + 1;
+            if (work->mCookFrames == 0x2d0) {
                 func_0206d788(0);
                 func_0206d788(1);
-                v18 = v1->mUnk_4c;
-                func_02067bcc(-(v18 / 0xf0));
+                fullFrames = work->mCookFrames;
+                SauteTossSpawnPuffs(-(fullFrames / 0xf0));
                 SetYajiState(2);
             }
-            v19 = v1->mUnk_4c;
-            if (v19 % 0xf0 == 0) {
-                if (v19 / 0xf0 == 1) {
+            newFrames = work->mCookFrames;
+            if (newFrames % 0xf0 == 0) {
+                if (newFrames / 0xf0 == 1) {
                     func_0206d76c(0);
                     func_0206d76c(1);
                 }
-                FreePictureAnim(v1->mUnk_1c[3]);
-                if (v1->mUnk_50 != 1) {
-                    v20 = v1->mUnk_4c * 0xa;
-                    SetPictureCell(v1->mUnk_1c[3], v20 / 0xf0);
+                FreePictureAnim(work->mPictures[3]);
+                if (work->mFoodChanged != TRUE) {
+                    cellFrames = work->mCookFrames * 0xa;
+                    SetPictureCell(work->mPictures[3], cellFrames / 0xf0);
                 } else {
-                    v21 = v1->mUnk_4c * 0xa;
-                    SetPictureCell(v1->mUnk_1c[3], v21 / 0xf0 + 0x28);
+                    changedCellFrames = work->mCookFrames * 0xa;
+                    SetPictureCell(work->mPictures[3], changedCellFrames / 0xf0 + 0x28);
                 }
             }
         }
     }
-    if (GetClockState() != 2 && v1->mUnk_4c != 0x2d0) {
+    if (GetClockState() != 2 && work->mCookFrames != 0x2d0) {
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_02067d80;
+    work->mUpdateCallback = SauteTossWaitEnd;
 }
 
-void func_02067d80(void) {
-    struct Unk02067e54V *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void SauteTossWaitEnd(void) {
+    struct SauteTossWork *work;
+    s32 cookFrames;
+    s32 level;
+    s32 endFrames;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_54 == 0) {
-        if (v1->mUnk_58 == 0) {
-            v2 = v1->mUnk_4c;
-            v3 = v2 / 0xf0;
-            if (v3 == 1) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        if (work->mAddsRemaining == 0) {
+            cookFrames = work->mCookFrames;
+            level = cookFrames / 0xf0;
+            if (level == 1) {
                 RecordStepResult(0);
-            } else if (v3 != 3) {
+            } else if (level != 3) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
@@ -319,134 +325,134 @@ void func_02067d80(void) {
             RecordStepResult(2);
         }
     }
-    v4 = v1->mUnk_4c;
-    func_02067bcc(v4 / 0xf0);
-    v1->mUnk_54 = v1->mUnk_54 + 1;
+    endFrames = work->mCookFrames;
+    SauteTossSpawnPuffs(endFrames / 0xf0);
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02112eec = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gSauteTossNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-static inline u16 func_02067bcc_inline(struct RandomState *v1, u16 v2) {
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (v2 == 0) {
-        return v1->mValue >> 0x10;
+static inline u16 SauteTossRandomBelow(struct RandomState *random, u16 bound) {
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (bound == 0) {
+        return random->mValue >> 0x10;
     }
-    return (u32) ((v1->mValue >> 0x10) * v2) >> 0x10;
+    return (u32) ((random->mValue >> 0x10) * bound) >> 0x10;
 }
 
-void func_02067bcc(s32 a0) {
-    s32 v1;
-    struct Unk02067e54V *v2;
-    struct Picture *v9;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v4;
+void SauteTossSpawnPuffs(s32 amount) {
+    s32 level;
+    struct SauteTossWork *work;
+    struct Picture *puff;
+    s32 anim;
+    s32 i;
+    s32 priority;
+    s32 cell;
+    s32 count;
 
-    v1 = a0;
-    v2 = GetCurrentTask();
-    if (v1 == 0) {
+    level = amount;
+    work = GetCurrentTask();
+    if (level == 0) {
         return;
     }
-    if (v1 > 0) {
-        if (func_02067bcc_inline(GetRandomState(), 0x14) != 0) {
+    if (level > 0) {
+        if (SauteTossRandomBelow(GetRandomState(), 0x14) != 0) {
             return;
         }
-        v4 = 1;
+        count = 1;
     } else {
-        v1 *= -1;
-        v4 = 5;
+        level *= -1;
+        count = 5;
     }
-    if (v1 == 3) {
-        v5 = 7;
+    if (level == 3) {
+        anim = 7;
     } else {
-        v5 = 6;
+        anim = 6;
     }
-    v6 = 0;
-    if (v4 <= 0) {
+    i = 0;
+    if (count <= 0) {
         return;
     }
-    v7 = 0;
-    v8 = 0;
+    priority = 0;
+    cell = 0;
     do {
-        v9 = CreatePicture(1, &data_02112ef8, v8, v5, 0x40);
-        v9->mX = v2->mUnk_1c[3]->mX - ((u32) v2->mUnk_1c[3]->mWidth >> 1) +
-                 func_02067bcc_inline(GetRandomState(), v2->mUnk_1c[3]->mWidth);
-        v9->mY = v2->mUnk_1c[3]->mY - ((u32) v2->mUnk_1c[3]->mHeight >> 1) +
-                 func_02067bcc_inline(GetRandomState(), v2->mUnk_1c[3]->mHeight);
-        v6++;
-        v9->mPriority = v7;
-    } while (v6 < v4);
+        puff = CreatePicture(1, &gSauteTossKsp00Files, cell, anim, 0x40);
+        puff->mX = work->mPictures[3]->mX - ((u32) work->mPictures[3]->mWidth >> 1) +
+                   SauteTossRandomBelow(GetRandomState(), work->mPictures[3]->mWidth);
+        puff->mY = work->mPictures[3]->mY - ((u32) work->mPictures[3]->mHeight >> 1) +
+                   SauteTossRandomBelow(GetRandomState(), work->mPictures[3]->mHeight);
+        i++;
+        puff->mPriority = priority;
+    } while (i < count);
 }
 
-void func_02067af4(void) {
-    struct Unk02067940X *v1;
-    s32 v2;
+void SauteTossAddInit(void) {
+    struct SauteTossAddWork *work;
+    s32 index;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    if (data_02112ef4->mUnk_04[v2].mUnk_02 == 2) {
-        v1->mUnk_1c = CreatePicture(1, data_02112f60, 0, 1, 0);
-        v1->mUnk_1c->mX = 0x80;
-        v1->mUnk_1c->mY = 0x48;
-        v1->mUnk_1c->mPriority = 0x14;
+    work = GetCurrentTask();
+    index = work->mIndex;
+    if (gSauteTossRecipe->mAdds[index].mKind == 2) {
+        work->mPicture = CreatePicture(1, gSauteTossSp00Files, 0, 1, 0);
+        work->mPicture->mX = 0x80;
+        work->mPicture->mY = 0x48;
+        work->mPicture->mPriority = 0x14;
     } else {
-        v1->mUnk_1c = CreatePicture(1, data_02112f60, v2 + 2, -1, 0);
-        v1->mUnk_1c->mX = 0x80;
-        v1->mUnk_1c->mY = -0x10;
-        v1->mUnk_1c->mPriority = 0x14;
+        work->mPicture = CreatePicture(1, gSauteTossSp00Files, index + 2, -1, 0);
+        work->mPicture->mX = 0x80;
+        work->mPicture->mY = -0x10;
+        work->mPicture->mPriority = 0x14;
         PlaySoundEffect(0x19);
     }
-    v1->mUnk_00 = func_02067940;
+    work->mUpdateCallback = AdvanceSauteTossAdd;
 }
 
-void func_02067940(void) {
-    struct Unk02067940X *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk02067e54V *v4;
-    s32 v5;
-    s32 v6;
-    struct Unk02067e54V *v7;
-    s32 v8;
+void AdvanceSauteTossAdd(void) {
+    struct SauteTossAddWork *work;
+    s32 frames;
+    s32 drop;
+    struct SauteTossWork *playWork;
+    s32 cookFrames;
+    s32 changedFrames;
+    struct SauteTossWork *changedWork;
+    s32 newFrames;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    v2 = v1->mUnk_28;
-    if (v2 <= 0x1e) {
-        if (data_02112ef4->mUnk_04[v1->mUnk_24].mUnk_02 == 2) {
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames <= 0x1e) {
+        if (gSauteTossRecipe->mAdds[work->mIndex].mKind == 2) {
             return;
         }
-        v3 = ((s16 *) data_0207c53c)[((v2 << 0xe) / 0x1e >> 4 << 1) + 1] * 0x58;
-        v1->mUnk_1c->mY = 0x48 - v3 / 0x1000;
+        drop = ((s16 *) data_0207c53c)[((frames << 0xe) / 0x1e >> 4 << 1) + 1] * 0x58;
+        work->mPicture->mY = 0x48 - drop / 0x1000;
         return;
     }
-    if (data_02112ef4->mUnk_04[v1->mUnk_24].mUnk_00 == 0) {
-        v4 = v1->mUnk_20;
-        if (v4->mUnk_50 != 1) {
-            v5 = v4->mUnk_4c;
-            SetPictureAnim(v4->mUnk_1c[3], v5 / 0xf0);
+    if (gSauteTossRecipe->mAdds[work->mIndex].mChangesFood == 0) {
+        playWork = work->mWork;
+        if (playWork->mFoodChanged != TRUE) {
+            cookFrames = playWork->mCookFrames;
+            SetPictureAnim(playWork->mPictures[3], cookFrames / 0xf0);
         } else {
-            v6 = v4->mUnk_4c;
-            SetPictureAnim(v4->mUnk_1c[3], v6 / 0xf0 + 4);
+            changedFrames = playWork->mCookFrames;
+            SetPictureAnim(playWork->mPictures[3], changedFrames / 0xf0 + 4);
         }
     } else {
-        v7 = v1->mUnk_20;
-        v8 = v7->mUnk_4c;
-        SetPictureAnim(v7->mUnk_1c[3], v8 / 0xf0 + 7);
-        v1->mUnk_20->mUnk_50 = 1;
+        changedWork = work->mWork;
+        newFrames = changedWork->mCookFrames;
+        SetPictureAnim(changedWork->mPictures[3], newFrames / 0xf0 + 7);
+        work->mWork->mFoodChanged = TRUE;
     }
-    FreePictureAndClearPointer(&v1->mUnk_1c);
-    if (data_02112ef4->mUnk_04[v1->mUnk_24].mUnk_02 != 3) {
-        v1->mUnk_10 = 1;
+    FreePictureAndClearPointer(&work->mPicture);
+    if (gSauteTossRecipe->mAdds[work->mIndex].mKind != 3) {
+        work->mRemoveRequested = TRUE;
     } else {
-        func_020678d8();
-        v1->mUnk_00 = func_02067848;
-        v1->mUnk_24 = 0;
-        v1->mUnk_28 = 0;
+        SauteTossCreateFadePicture();
+        work->mUpdateCallback = AdvanceSauteTossFadeOut;
+        work->mIndex = 0;
+        work->mStateFrames = 0;
     }
-    v1->mUnk_20->mUnk_44 = 4;
+    work->mWork->mState = SAUTE_TOSS_STATE_TOSSING;
 }

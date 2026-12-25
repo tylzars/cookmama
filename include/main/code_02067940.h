@@ -3,62 +3,64 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk02067940W;
-struct Unk02067940X;
-struct Unk02067e54V;
-struct Unk020be37c;
+struct SauteTossAdd;
+struct SauteTossAddWork;
+struct SauteTossWork;
+struct SauteTossRecipe;
 struct PictureFiles;
 struct Picture;
 
-struct Unk02067940W {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+// mKind: 0 = no button, 2 = shows without falling, 3 = leaves a fading picture.
+struct SauteTossAdd {
+    /* 0 */ u16 mChangesFood;
+    /* 2 */ u16 mKind;
 };
 
-struct Unk02067940X {
-    /* 00 */ void (*mUnk_00)();
+struct SauteTossAddWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Unk02067e54V *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct SauteTossWork *mWork;
+// mIndex: which condiment; the fade uses it as its step.
+    /* 24 */ s32 mIndex;
+    /* 28 */ s32 mStateFrames;
 };
 
-struct Unk02067e54V {
-    /* 00 */ void (*mUnk_00)();
+struct SauteTossWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c[10];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 1c */ struct Picture *mPictures[10];
+    /* 44 */ s32 mState;
+    /* 48 */ s32 mPrevTouchY;
+    /* 4c */ s32 mCookFrames;
+    /* 50 */ s32 mFoodChanged;
+    /* 54 */ s32 mStateFrames;
+    /* 58 */ s32 mAddsRemaining;
 };
 
-struct Unk020be37c {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ struct Unk02067940W mUnk_04[2];
+struct SauteTossRecipe {
+    /* 00 */ s16 mSp00Number;
+    /* 02 */ s16 mSp10Number;
+    /* 04 */ struct SauteTossAdd mAdds[2];
     /* 0c */ char *mUnk_0c;
     /* 10 */ char *mUnk_10;
 };
 
-extern char *data_020be46c[][12][2];
-extern void (*data_02112eec)();
-extern s32 data_02112ef0;
-extern struct Unk020be37c *data_02112ef4;
-extern struct PictureFiles data_02112ef8;
-extern struct PictureFiles data_02112fc8[];
+extern char *gSauteTossAddNames[][12][2];
+extern void (*gSauteTossNextScene)();
+extern s32 gSauteTossRecipeIndex;
+extern struct SauteTossRecipe *gSauteTossRecipe;
+extern struct PictureFiles gSauteTossKsp00Files;
+extern struct PictureFiles gSauteTossSp10Files[];
 
-void func_02067940(void);
-void func_02067af4(void);
-void func_02067bcc(s32 a0);
-void func_02067d80(void);
-void func_02067e54(void);
-void func_020682a8(void);
-void func_02068368(void);
+void AdvanceSauteTossAdd(void);
+void SauteTossAddInit(void);
+void SauteTossSpawnPuffs(s32 amount);
+void SauteTossWaitEnd(void);
+void SauteTossPlay(void);
+void SauteTossWaitStart(void);
+void SauteTossCreatePictures(void);

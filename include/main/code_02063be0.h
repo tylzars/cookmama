@@ -6,66 +6,66 @@
 struct GuideWork;
 struct Picture;
 struct Task;
-struct Unk02063be0Y;
-struct Unk02064454X;
-struct Unk02064668Y;
+struct FoldDumplingTrailWork;
+struct FoldDumplingWork;
+struct FoldDumplingWrapWork;
 struct PictureFiles;
 
-struct Unk02063be0Y {
-    /* 00 */ void (*mUnk_00)();
+struct FoldDumplingTrailWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 pad_20[2];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 28 */ s32 mX;
+    /* 2c */ s32 mY;
 };
 
-struct Unk02064454X {
-    /* 00 */ void (*mUnk_00)();
+struct FoldDumplingWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk02064668Y *mUnk_1c[5];
-    /* 30 */ struct GuideWork *mUnk_30;
+    /* 1c */ struct FoldDumplingWrapWork *mWrapTasks[5];
+    /* 30 */ struct GuideWork *mGuideTask;
     /* 34 */ s32 pad_34[8];
-    /* 54 */ struct Picture *mUnk_54;
-    /* 58 */ struct Picture *mUnk_58;
-    /* 5c */ struct Picture *mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
+    /* 54 */ struct Picture *mWrapPicture;
+    /* 58 */ struct Picture *mFillingPicture;
+    /* 5c */ struct Picture *mMeatPicture;
+    /* 60 */ s32 mDoneCount;
+    /* 64 */ s32 mState;
+    /* 68 */ u16 mStep;
+    /* 6a */ u16 mPrevStrokeAngle;
+    /* 6c */ u16 mPrevTouchX;
+    /* 6e */ u16 mPrevTouchY;
+    /* 70 */ u16 mStateFrames;
 };
 
-struct Unk02064668Y {
-    /* 00 */ void (*mUnk_00)();
+struct FoldDumplingWrapWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s32 mIndex;
+    /* 24 */ s32 mHideRequested;
 };
 
-extern void (*data_020bd638[])();
-extern void (*data_0211298c)();
-extern struct PictureFiles data_021129fc;
+extern void (*gFoldDumplingStateFuncs[])();
+extern void (*gFoldDumplingNextScene)();
+extern struct PictureFiles gFoldDumplingKsp01Files;
 
-void func_02063be0(void);
-void func_02063c4c(void);
-void func_02063f5c(void);
-void func_0206424c(struct GuideWork *a0);
-void func_0206425c(void);
-void func_02064344(void);
-void func_020643b8(void);
-void func_02064454(void);
-void func_020644e0(void);
-void func_0206458c(void);
-void func_020645fc(void);
-void func_0206462c(struct Unk02064668Y *a0);
-void func_0206463c(void);
-void func_02064668(void);
-void func_020646ec(void);
+void FoldDumplingTrailInit(void);
+void AdvanceFoldDumplingFoldTriangle(void);
+void AdvanceFoldDumplingFoldRound(void);
+void FoldDumplingGuideExit(struct GuideWork *work);
+void AdvanceFoldDumplingGuide(void);
+void FoldDumplingGuideInit(void);
+void AdvanceFoldDumplingAddFilling(void);
+void AdvanceFoldDumplingPlaceWrap(void);
+void FoldDumplingWaitEnd(void);
+void FoldDumplingPlay(void);
+void FoldDumplingWaitStart(void);
+void FoldDumplingWrapExit(struct FoldDumplingWrapWork *work);
+void AdvanceFoldDumplingWrap(void);
+void FoldDumplingWrapInit(void);
+void FoldDumplingCreatePictures(void);

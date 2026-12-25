@@ -24,199 +24,200 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02112c10;
+struct PictureFiles gSpringRollSp00Files;
 
-void (*data_020bd658[6])(void) = {func_020651b4, func_02064fa4, func_02064fa4,
-                                  func_02064fa4, func_02064fa4, func_02064d30};
-u8 data_020bd810[32] = "data/com/bg/MG_bg01_a00b.NCLR";
-struct PictureFiles data_02112ba4;
+void (*gPeelShrimpStateFuncs[6])(void) = {AdvancePeelShrimpWiggleOff, AdvancePeelShrimpPullPiece,
+                                          AdvancePeelShrimpPullPiece, AdvancePeelShrimpPullPiece,
+                                          AdvancePeelShrimpPullPiece, AdvancePeelShrimpPullRight};
+u8 gPeelShrimpBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+struct PictureFiles gPeelShrimpFontFiles;
 
-void func_02065e78(void) {
-    struct Unk02065e78Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceSpringRollFoldOver(void) {
+    struct Unk02065e78Z *work;
+    struct TouchState *touch;
+    s32 step;
+    u32 startX;
+    u32 startY;
+    u32 touchX;
+    u32 touchY;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mStateFrames == 0) {
         ShowYaji(0x70, 0x88, 2, -1);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    v3 = v1->mUnk_40;
-    if (v3 == 0) {
-        if (v2->mTouch != 1) {
+    step = work->mStep;
+    if (step == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v2->mX;
-        if (v4 < 0x80) {
+        startX = touch->mX;
+        if (startX < 0x80) {
             return;
         }
-        if (v4 > 0x90) {
+        if (startX > 0x90) {
             return;
         }
-        v5 = v2->mY;
-        if (v5 < 0x70) {
+        startY = touch->mY;
+        if (startY < 0x70) {
             return;
         }
-        if (v5 > 0xa0) {
+        if (startY > 0xa0) {
             return;
         }
         SetYajiState(2);
-        v1->mUnk_40 = 1;
-        v1->mUnk_42 = v2->mX;
+        work->mStep = 1;
+        work->mPrevTouchX = touch->mX;
         return;
     }
-    if (v3 == 1) {
-        if (v2->mTouch != 1) {
-            v1->mUnk_40 = 0;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v6 = v2->mX;
-        if (v6 > v1->mUnk_42) {
-            v1->mUnk_40 = 0;
+        touchX = touch->mX;
+        if (touchX > work->mPrevTouchX) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v7 = v2->mY;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 <= 0x58) {
-                SetPictureAnim(v1->mUnk_30, 6);
+        touchY = touch->mY;
+        if (touchY >= 0x70 && touchY <= 0xa0) {
+            if (touchX <= 0x58) {
+                SetPictureAnim(work->mWrapPicture, 6);
                 PlaySoundEffect(0x21);
-                v1->mUnk_40 = 2;
+                work->mStep = 2;
             }
-            v1->mUnk_42 = v2->mX;
+            work->mPrevTouchX = touch->mX;
             return;
         }
-        v1->mUnk_40 = 0;
+        work->mStep = 0;
         SetYajiState(1);
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
+    if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
         return;
     }
-    v1->mUnk_46 = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mState = work->mState + 1;
 }
 
-void func_02065d74(void) {
-    struct Unk02065d74X *v1;
-    s32 v2;
+void AdvanceSpringRollSlideOut(void) {
+    struct Unk02065d74X *work;
+    s32 slide;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_46 = v1->mUnk_46 + 1;
-    if (v1->mUnk_40 == 0) {
-        if (v1->mUnk_46 == 0x1e) {
-            v1->mUnk_46 = 0;
-            v1->mUnk_40 = 1;
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStep == 0) {
+        if (work->mStateFrames == 0x1e) {
+            work->mStateFrames = 0;
+            work->mStep = 1;
         }
         return;
     }
-    v2 = v1->mUnk_46 * 0x98;
-    v1->mUnk_30->mX = 0x88 - v2 / 0x1e;
-    if (v1->mUnk_46 != 0x1e) {
+    slide = work->mStateFrames * 0x98;
+    work->mWrapPicture->mX = 0x88 - slide / 0x1e;
+    if (work->mStateFrames != 0x1e) {
         return;
     }
     func_0206ce88();
-    v1->mUnk_46 = 0;
-    v1->mUnk_40 = 0;
-    FreePictureAnim(v1->mUnk_30);
-    SetPictureCell(v1->mUnk_30, 0);
-    v1->mUnk_30->mAlpha = 0;
-    v1->mUnk_30->mX = 0x88;
-    FreePictureAnim(v1->mUnk_34);
-    SetPictureCell(v1->mUnk_34, 4);
-    v1->mUnk_34->mAlpha = 0;
-    v1->mUnk_38 = v1->mUnk_38 + 1;
-    if (v1->mUnk_38 < 5) {
-        v1->mUnk_3c = 0;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    FreePictureAnim(work->mWrapPicture);
+    SetPictureCell(work->mWrapPicture, 0);
+    work->mWrapPicture->mAlpha = 0;
+    work->mWrapPicture->mX = 0x88;
+    FreePictureAnim(work->mFillingPicture);
+    SetPictureCell(work->mFillingPicture, 4);
+    work->mFillingPicture->mAlpha = 0;
+    work->mDoneCount = work->mDoneCount + 1;
+    if (work->mDoneCount < 5) {
+        work->mState = 0;
     } else {
-        v1->mUnk_3c = v1->mUnk_3c + 1;
+        work->mState = work->mState + 1;
     }
 }
 
-void func_02065d68(void) {
+void NopSpringRollState(void) {
     GetCurrentTask();
 }
 
-void func_02065cfc(void) {
-    struct Unk02065cfcY *v1;
+void SpringRollTrailInit(void) {
+    struct SpringRollTrailWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02112c10, 5, -1, 0);
-    v1->mUnk_1c->mX = v1->mUnk_28;
-    v1->mUnk_1c->mY = v1->mUnk_2a;
-    v1->mUnk_1c->mPriority = 0xf;
-    v1->mUnk_00 = func_02065ca4;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gSpringRollSp00Files, 5, -1, 0);
+    work->mPicture->mX = work->mX;
+    work->mPicture->mY = work->mY;
+    work->mPicture->mPriority = 0xf;
+    work->mUpdateCallback = AdvanceSpringRollTrail;
 }
 
-void func_02065ca4(void) {
-    struct Unk02063b84Y *v1;
-    s32 v2;
+void AdvanceSpringRollTrail(void) {
+    struct Unk02063b84Y *work;
+    s32 fade;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    v2 = v1->mUnk_24 << 4;
-    v1->mUnk_1c->mAlpha = 0x10 - v2 / 0x20;
-    if (v1->mUnk_24 != 0x20) {
+    work = GetCurrentTask();
+    work->mUnk_24 = work->mUnk_24 + 1;
+    fade = work->mUnk_24 << 4;
+    work->mUnk_1c->mAlpha = 0x10 - fade / 0x20;
+    if (work->mUnk_24 != 0x20) {
         return;
     }
-    FreePictureAndClearPointer(&v1->mUnk_1c);
-    v1->mUnk_10 = 1;
+    FreePictureAndClearPointer(&work->mUnk_1c);
+    work->mUnk_10 = TRUE;
 }
 
-void func_02065be4(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
+void PeelShrimpInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02112acc = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 0xa;
-        data_02112ad0 = 0;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gPeelShrimpNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 0xa;
+        gPeelShrimpVariant = 0;
     } else {
-        data_02112ad0 = v2->mUnk_14;
+        gPeelShrimpVariant = cooking->mUnk_14;
     }
-    func_02065ac8();
-    func_02065a18();
+    PeelShrimpLoadScreen();
+    PeelShrimpLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02065958, 0x10);
-    v1->mUnk_00 = func_02065ba8;
-    v1->mUnk_14 = func_02065b8c;
+    AddTask(PeelShrimpStart, 0x10);
+    task->mUnk_00 = PeelShrimpUpdate;
+    task->mUnk_14 = PeelShrimpExit;
     SetDisplaysOn(1);
 }
 
-void func_02065ba8(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void PeelShrimpUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02112acc;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02112acc = 0;
+    task = GetCurrentTask();
+    nextScene = gPeelShrimpNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gPeelShrimpNextScene = NULL;
     }
 }
 
-void func_02065b8c(void) {
+void PeelShrimpExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_020659e4();
+    PeelShrimpRelease();
 }
 
-s32 func_02065ac8(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 PeelShrimpLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -227,172 +228,172 @@ s32 func_02065ac8(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 2, (void *) ((s32) data_020bd810));
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 2, (void *) ((s32) gPeelShrimpBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02065a18(void) {
-    struct PictureFileNames b0[2] = {
+void PeelShrimpLoad(void) {
+    struct PictureFileNames names[2] = {
         {{0, 0, "data/yama/sp/MG040_sp10.NCBR", "data/yama/sp/MG040_sp10.NCER", "data/yama/sp/MG040_sp10.NANR",
           "data/yama/sp/MG040_sp10.NCLR"}},
         {{0, 0, "data/yama/sp/MG040_sp00.NCBR", "data/yama/sp/MG040_sp00.NCER", "data/yama/sp/MG040_sp00.NANR",
           "data/yama/sp/MG040_sp00.NCLR"}},
     };
 
-    b0[0].mSource.mNcbrName[0x16] = data_02112ad0 + 0x30;
-    b0[0].mSource.mCellsName[0x16] = data_02112ad0 + 0x30;
-    b0[0].mSource.mCellAnimsName[0x16] = data_02112ad0 + 0x30;
-    b0[0].mSource.mPaletteName[0x16] = data_02112ad0 + 0x30;
-    LoadPictureFiles(&b0[0], &data_02112ad4);
-    LoadPictureFiles(&b0[1], &data_02112b3c);
+    names[0].mSource.mNcbrName[0x16] = gPeelShrimpVariant + 0x30;
+    names[0].mSource.mCellsName[0x16] = gPeelShrimpVariant + 0x30;
+    names[0].mSource.mCellAnimsName[0x16] = gPeelShrimpVariant + 0x30;
+    names[0].mSource.mPaletteName[0x16] = gPeelShrimpVariant + 0x30;
+    LoadPictureFiles(&names[0], &gPeelShrimpSp10Files);
+    LoadPictureFiles(&names[1], &gPeelShrimpSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_02112ba4);
+    LoadFontFiles(2, &gPeelShrimpFontFiles);
 }
 
-void func_020659e4(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void PeelShrimpRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02112ad4;
-    v2 = 0;
+    files = &gPeelShrimpSp10Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_02065958(void) {
-    struct Unk02055238Z *v1;
-    s32 v2;
+void PeelShrimpStart(void) {
+    struct Unk02055238Z *work;
+    s32 roundCount;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_02112ba4);
+    work = GetCurrentTask();
+    PrintStepTitle(&gPeelShrimpFontFiles);
     AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x834);
     }
-    v2 = data_02112ad0 == 0 ? 5 : 0xa;
-    v1->mMashCount = v2;
-    func_0206d550(0x28, v1->mMashCount);
-    func_02065864();
-    v1->mUpdateCallback = func_02065820;
+    roundCount = gPeelShrimpVariant == 0 ? 5 : 0xa;
+    work->mMashCount = roundCount;
+    func_0206d550(0x28, work->mMashCount);
+    PeelShrimpCreatePictures();
+    work->mUpdateCallback = PeelShrimpWaitStart;
 }
 
-void func_02065864(void) {
-    struct Unk02065864Z *v1 = GetCurrentTask();
-    s16 v2;
-    s16 v3;
-    s16 b4[7] = {0x1e, 0xa, 0x1a, 0x14, 0x1b, 0x19, 0x1a};
+void PeelShrimpCreatePictures(void) {
+    struct Unk02065864Z *work = GetCurrentTask();
+    s16 i;
+    s16 count;
+    s16 priorities[7] = {0x1e, 0xa, 0x1a, 0x14, 0x1b, 0x19, 0x1a};
 
     FreePicturesWithFlags(0x1000);
-    v3 = data_02112ad0 == 0 ? 7 : 2;
-    for (v2 = 0; v2 < v3; v2++) {
-        v1->mUnk_1c[v2] = CreatePicture(1, &data_02112ad4, v2, -1, 0x1082);
-        v1->mUnk_1c[v2]->mX = 0x80;
-        v1->mUnk_1c[v2]->mY = 0x60;
-        v1->mUnk_1c[v2]->mPriority = b4[v2];
+    count = gPeelShrimpVariant == 0 ? 7 : 2;
+    for (i = 0; i < count; i++) {
+        work->mPictures[i] = CreatePicture(1, &gPeelShrimpSp10Files, i, -1, 0x1082);
+        work->mPictures[i]->mX = 0x80;
+        work->mPictures[i]->mY = 0x60;
+        work->mPictures[i]->mPriority = priorities[i];
     }
 }
 
-void func_02065820(void) {
-    struct Unk02065820Z *v1;
+void PeelShrimpWaitStart(void) {
+    struct Unk02065820Z *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    v1->mUnk_38 = AddTask(func_02064cc0, 0x15);
-    v1->mUnk_00 = func_0206565c;
+    work->mGuideTask = AddTask(PeelShrimpGuideInit, 0x15);
+    work->mUpdateCallback = PeelShrimpPlay;
 }
 
-void func_020656c4(void) {
-    struct Unk020656c4Y *v1;
-    s16 v2;
-    s16 v3;
+void AdvancePeelShrimpSlideIn(void) {
+    struct Unk020656c4Y *work;
+    s16 i;
+    s16 count;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_58 == 0) {
-        func_02065864();
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        PeelShrimpCreatePictures();
     }
-    v1->mUnk_58 = v1->mUnk_58 + 1;
-    if (v1->mUnk_58 <= 0x1e) {
-        v3 = data_02112ad0 == 0 ? 7 : 2;
-        for (v2 = 0; v2 < v3; v2++) {
-            v1->mUnk_1c[v2]->mUnk_06 =
-                (((s16 *) data_0207c53c)[((v1->mUnk_58 << 0xe) / 0x1e >> 4) * 2 + 1] << 8) / 0x1000 + 0x80;
-            v1->mUnk_1c[v2]->mUnk_08 =
-                (-((s16 *) data_0207c53c)[((v1->mUnk_58 << 0xf) / 0x1e >> 4) * 2] << 6) / 0x1000 + 0x60;
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames <= 0x1e) {
+        count = gPeelShrimpVariant == 0 ? 7 : 2;
+        for (i = 0; i < count; i++) {
+            work->mPictures[i]->mX =
+                (((s16 *) data_0207c53c)[((work->mStateFrames << 0xe) / 0x1e >> 4) * 2 + 1] << 8) / 0x1000 + 0x80;
+            work->mPictures[i]->mY =
+                (-((s16 *) data_0207c53c)[((work->mStateFrames << 0xf) / 0x1e >> 4) * 2] << 6) / 0x1000 + 0x60;
         }
         return;
     }
-    v1->mUnk_38 = AddTask(func_02064cc0, 0x15);
-    v1->mUnk_58 = 0;
-    v1->mUnk_00 = func_0206565c;
+    work->mGuideTask = AddTask(PeelShrimpGuideInit, 0x15);
+    work->mStateFrames = 0;
+    work->mUpdateCallback = PeelShrimpPlay;
 }
 
-void func_0206565c(void) {
-    struct Unk0206565cZ *v1;
+void PeelShrimpPlay(void) {
+    struct Unk0206565cZ *work;
 
-    v1 = GetCurrentTask();
-    data_020bd658[v1->mUnk_3c]();
-    if (v1->mUnk_3c == 5) {
-        v1->mUnk_00 = func_020654ec;
+    work = GetCurrentTask();
+    gPeelShrimpStateFuncs[work->mState]();
+    if (work->mState == 5) {
+        work->mUpdateCallback = AdvancePeelShrimpSlideOut;
         return;
     }
-    if (v1->mUnk_44 >= 2) {
+    if (work->mStep >= 2) {
         return;
     }
     if (GetClockState() != 2) {
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_02065420;
+    work->mUpdateCallback = PeelShrimpWaitEnd;
 }
 
-void func_020654ec(void) {
-    struct Unk020654ecW *v1;
-    s32 v2;
-    const struct Unk0207c53c *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void AdvancePeelShrimpSlideOut(void) {
+    struct Unk020654ecW *work;
+    s32 frames;
+    const struct Unk0207c53c *table;
+    s32 offsetX;
+    s32 waveFrames;
+    s32 offsetY;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_58 = v1->mUnk_58 + 1;
-    v2 = v1->mUnk_58;
-    if (v2 <= 0x1e) {
-        v3 = data_0207c53c;
-        v4 = v3->mUnk_00[((v2 << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
-        v1->mUnk_1c->mUnk_06 = v4 / 0x1000 - 0x80;
-        v5 = v1->mUnk_58;
-        v6 = -*(s16 *) ((u8 *) v3 + ((v5 << 0xf) / 0x1e >> 4 << 2)) << 6;
-        v1->mUnk_1c->mUnk_08 = v6 / 0x1000 + 0x60;
-        if (data_02112ad0 != 0) {
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames <= 0x1e) {
+        table = data_0207c53c;
+        offsetX = table->mUnk_00[((frames << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
+        work->mFirstPicture->mX = offsetX / 0x1000 - 0x80;
+        waveFrames = work->mStateFrames;
+        offsetY = -*(s16 *) ((u8 *) table + ((waveFrames << 0xf) / 0x1e >> 4 << 2)) << 6;
+        work->mFirstPicture->mY = offsetY / 0x1000 + 0x60;
+        if (gPeelShrimpVariant != 0) {
             return;
         }
-        v1->mUnk_34->mUnk_06 = v1->mUnk_1c->mUnk_06;
-        v1->mUnk_34->mUnk_08 = v1->mUnk_1c->mUnk_08;
+        work->mLastPicture->mX = work->mFirstPicture->mX;
+        work->mLastPicture->mY = work->mFirstPicture->mY;
         return;
     }
-    v1->mUnk_58 = 0;
-    v1->mUnk_38->mUnk_10 = 1;
+    work->mStateFrames = 0;
+    work->mGuideTask->mRemoveRequested = TRUE;
     func_0206ce88();
-    v1->mUnk_54 = v1->mUnk_54 + 1;
-    if (v1->mUnk_54 < v1->mUnk_5c || GetCooking()->mCookMode == 4) {
-        v1->mUnk_3c = 0;
-        v1->mUnk_00 = func_020656c4;
+    work->mDoneCount = work->mDoneCount + 1;
+    if (work->mDoneCount < work->mRoundCount || GetCooking()->mCookMode == 4) {
+        work->mState = 0;
+        work->mUpdateCallback = AdvancePeelShrimpSlideIn;
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_02065420;
+    work->mUpdateCallback = PeelShrimpWaitEnd;
 }

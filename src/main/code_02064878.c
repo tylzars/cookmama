@@ -26,35 +26,35 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02112a64[1];
+struct PictureFiles gFoldDumplingFontFiles[1];
 
-void (*data_02112acc)();
-s32 data_02112ad0;
-struct PictureFiles data_02112ad4;
-struct PictureFiles data_02112b3c;
+void (*gPeelShrimpNextScene)();
+s32 gPeelShrimpVariant;
+struct PictureFiles gPeelShrimpSp10Files;
+struct PictureFiles gPeelShrimpSp00Files;
 
-void func_02065420(void) {
-    struct Unk020651b4X *v1;
-    struct CookingState *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void PeelShrimpWaitEnd(void) {
+    struct PeelShrimpWork *work;
+    struct CookingState *cooking;
+    s32 roundCount;
+    s32 doneCount;
+    s32 eightfold;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_58 == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v1->mUnk_54;
-            v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = work->mDoneCount;
+            cooking->mStage.mOutcome = 2;
             RecordStepResult(0);
         } else {
-            v3 = v1->mUnk_5c;
-            v4 = v1->mUnk_54;
-            if (v4 == v3) {
+            roundCount = work->mRoundCount;
+            doneCount = work->mDoneCount;
+            if (doneCount == roundCount) {
                 RecordStepResult(0);
             } else {
-                v5 = v3 << 3;
-                if (v4 >= v5 / 0xa) {
+                eightfold = roundCount << 3;
+                if (doneCount >= eightfold / 0xa) {
                     RecordStepResult(1);
                 } else {
                     RecordStepResult(2);
@@ -62,366 +62,369 @@ void func_02065420(void) {
             }
         }
     }
-    v1->mUnk_58 = v1->mUnk_58 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02112acc = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gPeelShrimpNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_020651b4(void) {
-    struct Unk020651b4X *v1;
-    s32 v2;
-    struct TouchState *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Picture *v7;
-    struct Picture *v8;
-    struct Picture *v9;
-    s32 v10;
+void AdvancePeelShrimpWiggleOff(void) {
+    struct PeelShrimpWork *work;
+    s32 step;
+    struct TouchState *touch;
+    s32 angle;
+    s32 angleSum;
+    s32 turned;
+    struct Picture *centerPicture;
+    struct Picture *offsetPicture;
+    struct Picture *heldPicture;
+    s32 fade;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_44;
-    if (v2 == 0) {
-        if (IsPictureDown(v1->mUnk_1c[1], 0) == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    step = work->mStep;
+    if (step == 0) {
+        if (IsPictureDown(work->mPictures[1], 0) == 0) {
             return;
         }
-        v1->mUnk_44 = 1;
-        v1->mUnk_50 = func_02065170(v3->mX - 0x80, v3->mY - 0x60);
-        v1->mUnk_1c[1]->mX = 0x7c;
-        v1->mUnk_38->mState = 1;
+        work->mStep = 1;
+        work->mPrevAngle = PeelShrimpComputeAngle(touch->mX - 0x80, touch->mY - 0x60);
+        work->mPictures[1]->mX = 0x7c;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            v4 = func_02065170(v3->mX - 0x80, v3->mY - 0x60);
-            v1->mUnk_1c[1]->mAngle = v4;
-            v5 = v1->mUnk_40;
-            v6 = v1->mUnk_50 - v4;
-            if (v6 < 0) {
-                v6 = -v6;
+    if (step == 1) {
+        if (touch->mTouch == 1) {
+            angle = PeelShrimpComputeAngle(touch->mX - 0x80, touch->mY - 0x60);
+            work->mPictures[1]->mAngle = angle;
+            angleSum = work->mAngleSum;
+            turned = work->mPrevAngle - angle;
+            if (turned < 0) {
+                turned = -turned;
             }
-            v1->mUnk_40 = v5 + v6;
-            if (v6 > 0x1999) {
+            work->mAngleSum = angleSum + turned;
+            if (turned > 0x1999) {
                 PlaySoundEffect(0x71);
             }
-            if (v1->mUnk_40 >= 0xa0000) {
-                v1->mUnk_40 = 0;
-                v1->mUnk_1c[1]->mAngle = 0;
-                v1->mUnk_44 = 2;
+            if (work->mAngleSum >= 0xa0000) {
+                work->mAngleSum = 0;
+                work->mPictures[1]->mAngle = 0;
+                work->mStep = 2;
                 PlaySoundEffect(0x72);
-                if (data_02112ad0 == 1) {
-                    SetPictureCell(v1->mUnk_1c[1], 3);
-                    SetPictureCell(v1->mUnk_1c[0], 2);
-                    v7 = CreatePicture(1, &data_02112ad4, 0, 0, 0x40);
-                    v7->mX = 0x80;
-                    v7->mY = 0x60;
+                if (gPeelShrimpVariant == 1) {
+                    SetPictureCell(work->mPictures[1], 3);
+                    SetPictureCell(work->mPictures[0], 2);
+                    centerPicture = CreatePicture(1, &gPeelShrimpSp10Files, 0, 0, 0x40);
+                    centerPicture->mX = 0x80;
+                    centerPicture->mY = 0x60;
                 } else {
-                    v8 = CreatePicture(1, &data_02112ad4, 0, 0, 0x40);
-                    v8->mX = 0x78;
-                    v8->mY = 0x60;
+                    offsetPicture = CreatePicture(1, &gPeelShrimpSp10Files, 0, 0, 0x40);
+                    offsetPicture->mX = 0x78;
+                    offsetPicture->mY = 0x60;
                 }
             }
-            v1->mUnk_50 = v4;
+            work->mPrevAngle = angle;
             return;
         }
-        v1->mUnk_1c[1]->mX = 0x80;
-        v1->mUnk_1c[1]->mAngle = 0;
-        v1->mUnk_44 = 0;
-        v1->mUnk_38->mState = 3;
+        work->mPictures[1]->mX = 0x80;
+        work->mPictures[1]->mAngle = 0;
+        work->mStep = 0;
+        work->mGuideTask->mState = 3;
         return;
     }
-    v1->mUnk_58 = v1->mUnk_58 + 1;
-    v9 = v1->mUnk_1c[1];
-    v9->mX = v9->mX - 2;
-    v10 = v1->mUnk_58 * 0x1f;
-    v1->mUnk_1c[1]->mAlpha = 0x1f - v10 / 0x20;
-    if (v1->mUnk_58 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    heldPicture = work->mPictures[1];
+    heldPicture->mX = heldPicture->mX - 2;
+    fade = work->mStateFrames * 0x1f;
+    work->mPictures[1]->mAlpha = 0x1f - fade / 0x20;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_44 = 0;
-    v1->mUnk_58 = 0;
-    if (data_02112ad0 != 0) {
-        v1->mUnk_3c = 5;
+    work->mStep = 0;
+    work->mStateFrames = 0;
+    if (gPeelShrimpVariant != 0) {
+        work->mState = 5;
         return;
     }
-    v1->mUnk_3c = v1->mUnk_3c + 1;
-    v1->mUnk_38->mState = 4;
+    work->mState = work->mState + 1;
+    work->mGuideTask->mState = 4;
 }
 
-s32 func_02065170(s32 a0, s32 a1) {
-    u32 v1;
-    u16 v2;
+s32 PeelShrimpComputeAngle(s32 x, s32 y) {
+    u32 angle;
+    u16 clamped;
 
-    v1 = FX_Atan2Idx(a1, a0);
-    if (v1 < 0x7800) {
+    angle = FX_Atan2Idx(y, x);
+    if (angle < 0x7800) {
         return 0xf800;
     }
-    if (v1 > 0x8800) {
-        v2 = 0x800;
+    if (angle > 0x8800) {
+        clamped = 0x800;
     } else {
-        v2 = v1 + 0x8000;
+        clamped = angle + 0x8000;
     }
-    return v2;
+    return clamped;
 }
 
-void func_02064fa4(void) {
-    struct Unk020651b4X *v1;
-    s32 v2;
-    s32 v3;
-    struct TouchState *v4;
-    s32 v5;
-    s32 v8;
-    s32 v9;
+void AdvancePeelShrimpPullPiece(void) {
+    struct PeelShrimpWork *work;
+    s32 state;
+    s32 step;
+    struct TouchState *touch;
+    s32 piece;
+    s32 fade;
+    s32 nextState;
 
-    v1 = GetCurrentTask();
-    v4 = GetTouch();
-    v2 = v1->mUnk_3c;
-    v3 = v1->mUnk_44;
-    v5 = v2 + 1;
-    if (v3 == 0) {
-        if (IsPicturePressed(v1->mUnk_1c[v5], 0) == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    state = work->mState;
+    step = work->mStep;
+    piece = state + 1;
+    if (step == 0) {
+        if (IsPicturePressed(work->mPictures[piece], 0) == 0) {
             return;
         }
-        v1->mUnk_44 = 1;
-        v1->mUnk_4c = v4->mY;
-        if ((v1->mUnk_3c & 1) == 1) {
-            v1->mUnk_1c[v5]->mY = 0x62;
+        work->mStep = 1;
+        work->mGrabY = touch->mY;
+        if ((work->mState & 1) == 1) {
+            work->mPictures[piece]->mY = 0x62;
         } else {
-            v1->mUnk_1c[v5]->mY = 0x5c;
+            work->mPictures[piece]->mY = 0x5c;
         }
-        v1->mUnk_38->mState = 1;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v3 == 1) {
-        if (v4->mTouch == 1) {
-            if ((v2 & 1) == 1) {
-                if (v4->mY - v1->mUnk_4c <= 0x18) {
+    if (step == 1) {
+        if (touch->mTouch == 1) {
+            if ((state & 1) == 1) {
+                if (touch->mY - work->mGrabY <= 0x18) {
                     return;
                 }
                 PlaySoundEffect(0x72);
-                v1->mUnk_44 = 2;
+                work->mStep = 2;
                 return;
             }
-            if (v1->mUnk_4c - v4->mY <= 0x18) {
+            if (work->mGrabY - touch->mY <= 0x18) {
                 return;
             }
             PlaySoundEffect(0x72);
-            v1->mUnk_44 = 2;
+            work->mStep = 2;
             return;
         }
-        v1->mUnk_1c[v5]->mY = 0x60;
-        v1->mUnk_44 = 0;
-        v1->mUnk_38->mState = 3;
+        work->mPictures[piece]->mY = 0x60;
+        work->mStep = 0;
+        work->mGuideTask->mState = 3;
         return;
     }
-    v1->mUnk_58 = v1->mUnk_58 + 1;
-    if ((v1->mUnk_3c & 1) == 1) {
-        v1->mUnk_1c[v5]->mY += 2;
+    work->mStateFrames = work->mStateFrames + 1;
+    if ((work->mState & 1) == 1) {
+        work->mPictures[piece]->mY += 2;
     } else {
-        v1->mUnk_1c[v5]->mY -= 2;
+        work->mPictures[piece]->mY -= 2;
     }
-    v8 = v1->mUnk_58 * 0x1f;
-    v1->mUnk_1c[v5]->mAlpha = 0x1f - v8 / 0x20;
-    if (v1->mUnk_58 != 0x20) {
+    fade = work->mStateFrames * 0x1f;
+    work->mPictures[piece]->mAlpha = 0x1f - fade / 0x20;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_44 = 0;
-    v1->mUnk_58 = 0;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
-    v9 = v1->mUnk_3c;
-    if (v9 != 5) {
-        v1->mUnk_38->mState = v9 + 3;
+    work->mStep = 0;
+    work->mStateFrames = 0;
+    work->mState = work->mState + 1;
+    nextState = work->mState;
+    if (nextState != 5) {
+        work->mGuideTask->mState = nextState + 3;
     }
 }
 
-void func_02064d30(void) {
-    struct Unk020651b4X *v1;
-    struct TouchState *v3;
-    s32 v2;
-    u16 v4;
-    s32 v5;
+// Entry 5 of the state table: not reached, play leaves the table once the state is 5.
+void AdvancePeelShrimpPullRight(void) {
+    struct PeelShrimpWork *work;
+    struct TouchState *touch;
+    s32 step;
+    u16 angle;
+    s32 fade;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_44;
-    if (v2 == 0) {
-        if (IsPicturePressed(v1->mUnk_1c[6], 0) == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    step = work->mStep;
+    if (step == 0) {
+        if (IsPicturePressed(work->mPictures[6], 0) == 0) {
             return;
         }
-        v1->mUnk_44 = 1;
-        v1->mUnk_48 = v3->mX;
-        v1->mUnk_1c[6]->mX = 0x84;
+        work->mStep = 1;
+        work->mGrabX = touch->mX;
+        work->mPictures[6]->mX = 0x84;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            v4 = FX_Atan2Idx(v3->mY - 0x60, v3->mX - 0x80) + 0x4000;
-            if (v4 < 0x3800) {
-                v1->mUnk_1c[6]->mAngle = 0xf800;
-            } else if (v4 > 0x4800) {
-                v1->mUnk_1c[6]->mAngle = 0x800;
+    if (step == 1) {
+        if (touch->mTouch == 1) {
+            angle = FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000;
+            if (angle < 0x3800) {
+                work->mPictures[6]->mAngle = 0xf800;
+            } else if (angle > 0x4800) {
+                work->mPictures[6]->mAngle = 0x800;
             } else {
-                v1->mUnk_1c[6]->mAngle = v4 - 0x4000;
+                work->mPictures[6]->mAngle = angle - 0x4000;
             }
-            if (v3->mX <= v1->mUnk_48) {
+            if (touch->mX <= work->mGrabX) {
                 return;
             }
-            if (v3->mX - v1->mUnk_48 <= 0x18) {
+            if (touch->mX - work->mGrabX <= 0x18) {
                 return;
             }
-            if (v4 >= 0x3800 && v4 <= 0x4800) {
-                v1->mUnk_1c[6]->mAngle = 0;
-                v1->mUnk_44 = 2;
+            if (angle >= 0x3800 && angle <= 0x4800) {
+                work->mPictures[6]->mAngle = 0;
+                work->mStep = 2;
                 return;
             }
-            v1->mUnk_50 = v4;
-            v1->mUnk_44 = 3;
+            work->mPrevAngle = angle;
+            work->mStep = 3;
             return;
         }
-        v1->mUnk_1c[6]->mX = 0x80;
-        v1->mUnk_1c[6]->mY = 0x60;
-        v1->mUnk_1c[6]->mAngle = 0;
-        v1->mUnk_44 = 0;
+        work->mPictures[6]->mX = 0x80;
+        work->mPictures[6]->mY = 0x60;
+        work->mPictures[6]->mAngle = 0;
+        work->mStep = 0;
         return;
     }
-    if (v2 == 2) {
-        v1->mUnk_58++;
-        v1->mUnk_1c[6]->mX += 2;
-        v5 = v1->mUnk_58 * 0x1f;
-        v1->mUnk_1c[6]->mAlpha = 0x1f - v5 / 0x20;
-    } else if (v2 == 3) {
-        v1->mUnk_58++;
-        v1->mUnk_1c[6]->mX = v1->mUnk_58 * ((s16 *) data_0207c53c)[(v1->mUnk_50 >> 4) * 2] * 2 / 0x1000 + 0x80;
-        v1->mUnk_1c[6]->mY = v1->mUnk_58 * -((s16 *) data_0207c53c)[(v1->mUnk_50 >> 4) * 2 + 1] * 2 / 0x1000 + 0x60;
-        v5 = v1->mUnk_58 * 0x1f;
-        v1->mUnk_1c[6]->mAlpha = 0x1f - v5 / 0x20;
+    if (step == 2) {
+        work->mStateFrames++;
+        work->mPictures[6]->mX += 2;
+        fade = work->mStateFrames * 0x1f;
+        work->mPictures[6]->mAlpha = 0x1f - fade / 0x20;
+    } else if (step == 3) {
+        work->mStateFrames++;
+        work->mPictures[6]->mX =
+            work->mStateFrames * ((s16 *) data_0207c53c)[(work->mPrevAngle >> 4) * 2] * 2 / 0x1000 + 0x80;
+        work->mPictures[6]->mY =
+            work->mStateFrames * -((s16 *) data_0207c53c)[(work->mPrevAngle >> 4) * 2 + 1] * 2 / 0x1000 + 0x60;
+        fade = work->mStateFrames * 0x1f;
+        work->mPictures[6]->mAlpha = 0x1f - fade / 0x20;
     }
-    if (v1->mUnk_58 == 0x20) {
-        v1->mUnk_44 = 0;
-        v1->mUnk_58 = 0;
+    if (work->mStateFrames == 0x20) {
+        work->mStep = 0;
+        work->mStateFrames = 0;
     }
 }
 
-void func_02064cc0(void) {
-    struct GuideWork *v1;
+void PeelShrimpGuideInit(void) {
+    struct GuideWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mPicture = CreatePicture(1, &data_02112b3c, 0, 0, 0);
-    v1->mPicture->mX = 0x60;
-    v1->mPicture->mY = 0x60;
-    v1->mPicture->mAlpha = 0;
-    v1->mExitCallback = func_02064b7c;
-    v1->mUpdateCallback = func_02064b8c;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gPeelShrimpSp00Files, 0, 0, 0);
+    work->mPicture->mX = 0x60;
+    work->mPicture->mY = 0x60;
+    work->mPicture->mAlpha = 0;
+    work->mExitCallback = PeelShrimpGuideExit;
+    work->mUpdateCallback = AdvancePeelShrimpGuide;
 }
 
-void func_02064b8c(void) {
-    struct GuideWork *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvancePeelShrimpGuide(void) {
+    struct GuideWork *work;
+    s32 state;
+    s32 angle;
+    s32 alpha;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mState;
-    if (v2 > 0) {
-        if (v2 == 1) {
-            v1->mPicture->mAlpha = 0;
-            v1->mState = v1->mState + 1;
+    work = GetCurrentTask();
+    state = work->mState;
+    if (state > 0) {
+        if (state == 1) {
+            work->mPicture->mAlpha = 0;
+            work->mState = work->mState + 1;
             return;
         }
-        if (v2 == 3) {
-            v1->mBlinkFrames = 0;
-            v1->mState = 0;
+        if (state == 3) {
+            work->mBlinkFrames = 0;
+            work->mState = 0;
             return;
         }
-        if (v2 < 4) {
+        if (state < 4) {
             return;
         }
-        if ((v2 & 1) == 0) {
-            FreePictureAnim(v1->mPicture);
-            SetPictureCell(v1->mPicture, 1);
-            v1->mPicture->mY = 0x80;
+        if ((state & 1) == 0) {
+            FreePictureAnim(work->mPicture);
+            SetPictureCell(work->mPicture, 1);
+            work->mPicture->mY = 0x80;
         } else {
-            FreePictureAnim(v1->mPicture);
-            SetPictureCell(v1->mPicture, 0);
-            v1->mPicture->mY = 0x48;
+            FreePictureAnim(work->mPicture);
+            SetPictureCell(work->mPicture, 0);
+            work->mPicture->mY = 0x48;
         }
-        if (v1->mState < 6) {
-            v1->mPicture->mX = 0x80;
+        if (work->mState < 6) {
+            work->mPicture->mX = 0x80;
         } else {
-            v1->mPicture->mX = 0x98;
+            work->mPicture->mX = 0x98;
         }
-        v1->mBlinkFrames = 0;
-        v1->mState = 0;
+        work->mBlinkFrames = 0;
+        work->mState = 0;
         return;
     }
-    v1->mBlinkFrames = v1->mBlinkFrames + 1;
-    if (v1->mBlinkFrames >= 0x20) {
-        v1->mBlinkFrames = 0;
+    work->mBlinkFrames = work->mBlinkFrames + 1;
+    if (work->mBlinkFrames >= 0x20) {
+        work->mBlinkFrames = 0;
     }
-    v3 = v1->mBlinkFrames << 0xf;
-    v4 = data_0207c53c[v3 / 32 >> 4].mUnk_00[0] * 0x1f;
-    v1->mPicture->mAlpha = v4 / 0x1000;
+    angle = work->mBlinkFrames << 0xf;
+    alpha = data_0207c53c[angle / 32 >> 4].mUnk_00[0] * 0x1f;
+    work->mPicture->mAlpha = alpha / 0x1000;
 }
 
-void func_02064b7c(struct GuideWork *a0) {
-    FreePictureAndClearPointer(&a0->mPicture);
+void PeelShrimpGuideExit(struct GuideWork *work) {
+    FreePictureAndClearPointer(&work->mPicture);
 }
 
-void func_02064ab0(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
-    s32 v3;
+void FoldDumplingInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_0211298c = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 0xa;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gFoldDumplingNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 0xa;
         data_02112990 = 0;
     } else {
-        v3 = v2->mUnk_14;
-        data_02112990 = v3;
-        if (v3 >= 4) {
+        variant = cooking->mUnk_14;
+        data_02112990 = variant;
+        if (variant >= 4) {
             data_02112990 = 0;
         }
     }
-    func_020649d0();
-    func_0206491c();
+    FoldDumplingLoadScreen();
+    FoldDumplingLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02064878, 0x10);
-    v1->mUpdateCallback = func_02064a74;
-    v1->mExitCallback = func_02064a58;
+    AddTask(FoldDumplingStart, 0x10);
+    task->mUpdateCallback = FoldDumplingUpdate;
+    task->mExitCallback = FoldDumplingExit;
     SetDisplaysOn(1);
 }
 
-void func_02064a74(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void FoldDumplingUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_0211298c;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_0211298c = 0;
+    task = GetCurrentTask();
+    nextScene = gFoldDumplingNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gFoldDumplingNextScene = NULL;
     }
 }
 
-void func_02064a58(void) {
+void FoldDumplingExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_020648e8();
+    FoldDumplingRelease();
 }
 
-s32 func_020649d0(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 FoldDumplingLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b01a.NSCR"},
         0,
         0,
@@ -429,51 +432,51 @@ s32 func_020649d0(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0206491c(void) {
-    struct PictureFileNames b0[2] = {
+void FoldDumplingLoad(void) {
+    struct PictureFileNames names[2] = {
         {{0, 0, "data/yama/sp/MG038_sp01.NCBR", "data/yama/sp/MG038_sp01.NCER", "data/yama/sp/MG038_sp01.NANR",
           "data/yama/sp/MG038_sp01.NCLR"}},
         {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
     };
 
-    b0[0].mSource.mNcbrName[0x16] = data_02112990 + 0x30;
-    b0[0].mSource.mCellsName[0x16] = data_02112990 + 0x30;
-    b0[0].mSource.mCellAnimsName[0x16] = data_02112990 + 0x30;
-    b0[0].mSource.mPaletteName[0x16] = data_02112990 + 0x30;
-    LoadPictureFiles(&b0[0], &data_02112994);
-    LoadPictureFiles(&b0[1], &data_021129fc);
+    names[0].mSource.mNcbrName[0x16] = data_02112990 + 0x30;
+    names[0].mSource.mCellsName[0x16] = data_02112990 + 0x30;
+    names[0].mSource.mCellAnimsName[0x16] = data_02112990 + 0x30;
+    names[0].mSource.mPaletteName[0x16] = data_02112990 + 0x30;
+    LoadPictureFiles(&names[0], &data_02112994);
+    LoadPictureFiles(&names[1], &gFoldDumplingKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, data_02112a64);
+    LoadFontFiles(2, gFoldDumplingFontFiles);
 }
 
-void func_020648e8(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void FoldDumplingRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02112994;
-    v2 = 0;
+    files = &data_02112994;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_02064878(void) {
-    void (**v1)();
+void FoldDumplingStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(data_02112a64);
+    updateCallback = GetCurrentTask();
+    PrintStepTitle(gFoldDumplingFontFiles);
     AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
         SetClockFrameCount(0xe10);
@@ -481,6 +484,6 @@ void func_02064878(void) {
         SetClockFrameCount(0x708);
     }
     func_0206d550(0x26, 5);
-    func_020646ec();
-    *v1 = func_020645fc;
+    FoldDumplingCreatePictures();
+    *updateCallback = FoldDumplingWaitStart;
 }

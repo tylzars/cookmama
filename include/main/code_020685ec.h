@@ -5,45 +5,46 @@
 #include "main/code_020194b8.h"
 #include "main/code_02067940.h"
 
-struct Unk02068ae4X;
-struct Unk020be37c;
+struct StuffPieceWork;
+struct SauteTossRecipe;
 struct PictureFiles;
 struct Picture;
 
-struct Unk02068ae4X {
-    /* 00 */ void (*mUnk_00)();
+// mAngleSum: the turn summed round the piece, not wrapped.
+struct StuffPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Unk020693dcZ *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mSecondPicture;
+    /* 24 */ struct Unk020693dcZ *mWork;
+    /* 28 */ s32 mIndex;
+    /* 2c */ s32 mAngleSum;
+    /* 30 */ s32 mPrevAngle;
+    /* 34 */ s32 mHasPrevAngle;
+    /* 38 */ s32 mStateFrames;
 };
 
-extern struct Unk020be37c data_020be37c[];
-extern u8 data_020be64c[];
-extern struct PictureFiles data_02113030[];
-extern struct PictureFiles data_02113098[];
+extern struct SauteTossRecipe gSauteTossRecipes[];
+extern u8 gSauteTossBgPaletteName[];
+extern struct PictureFiles gSauteTossFontFiles[];
+extern struct PictureFiles gSauteTossMainFontFiles[];
 extern s32 data_02113104;
 extern struct PictureFiles data_02113170;
 
-void func_020685ec(void);
-void func_02068654(void);
-void func_02068688(void);
-s32 func_020687c0(void);
-void func_02068868(void);
-void func_02068888(void);
-void func_020688c4(void);
-void func_020689c4(void);
-void func_020689d0(void);
-void func_02068a54(void);
-void func_02068ae4(void);
-void func_02068be8(void);
-void func_02068d80(void);
-void func_02068ddc(void);
-void func_02068f84(void);
-void func_020690b8(void);
-void func_02069114(void);
+void SauteTossStart(void);
+void SauteTossRelease(void);
+void SauteTossLoad(void);
+s32 SauteTossLoadScreen(void);
+void SauteTossExit(void);
+void SauteTossUpdate(void);
+void SauteTossInit(void);
+void NopStuffPiece(void);
+void AdvanceStuffPieceLift(void);
+void AdvanceStuffPieceWaitLift(void);
+void AdvanceStuffPieceWaitCircle(void);
+void StuffPieceInit(void);
+void StuffCreateTrailPicture(void);
+void AdvanceStuffSlideOut(void);
+void AdvanceStuffAddGarnish(void);
+void AdvanceStuffShapeWrap(void);
+void AdvanceStuffPushDown(void);

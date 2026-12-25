@@ -22,16 +22,18 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-void (*data_02112c0c)();
+void (*gSpringRollNextScene)();
 
-void (*data_020bd970[9])(void) = {func_020667c8, func_020666f8, func_02066550, func_020663b4, func_02066218,
-                                  func_02066014, func_02065e78, func_02065d74, func_02065d68};
-struct PictureFiles data_02112c78;
-struct PictureFiles data_02112ce0;
+void (*gSpringRollStateFuncs[9])(void) = {
+    AdvanceSpringRollPlaceWrap, AdvanceSpringRollAddFilling, AdvanceSpringRollFoldRight,
+    AdvanceSpringRollFoldTop,   AdvanceSpringRollFoldBottom, AdvanceSpringRollDrawLine,
+    AdvanceSpringRollFoldOver,  AdvanceSpringRollSlideOut,   NopSpringRollState};
+struct PictureFiles gSpringRollKsp02Files;
+struct PictureFiles gSpringRollFontFiles;
 
-s32 func_02066c6c(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 SpringRollLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
         0,
         0,
@@ -39,534 +41,534 @@ s32 func_02066c6c(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02066c00(void) {
-    struct PictureFileNames v1[2] = {
+void SpringRollLoad(void) {
+    struct PictureFileNames names[2] = {
         {{0, 0, "data/yama/sp/MG047_sp00.NCBR", "data/yama/sp/MG047_sp00.NCER", "data/yama/sp/MG047_sp00.NANR",
           "data/yama/sp/MG047_sp00.NCLR"}},
         {{0, 0, "data/com/obj/MG_a_ksp02.NCBR", "data/com/obj/MG_a_ksp02.NCER", 0, "data/com/obj/MG_a_ksp02.NCLR"}},
     };
 
-    LoadPictureFiles(&v1[0], &data_02112c10);
-    LoadPictureFiles(&v1[1], &data_02112c78);
+    LoadPictureFiles(&names[0], &gSpringRollSp00Files);
+    LoadPictureFiles(&names[1], &gSpringRollKsp02Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &data_02112ce0);
+    LoadFontFiles(2, &gSpringRollFontFiles);
 }
 
-void func_02066bcc(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void SpringRollRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02112c10;
-    v2 = 0;
+    files = &gSpringRollSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_02066b78(void) {
-    void (**v1)();
+void SpringRollStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_02112ce0);
+    updateCallback = GetCurrentTask();
+    PrintStepTitle(&gSpringRollFontFiles);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x834);
     func_0206d550(0x2f, 5);
-    func_02066a10();
-    *v1 = func_020669e0;
+    SpringRollCreatePictures();
+    *updateCallback = SpringRollWaitStart;
 }
 
-void func_02066a10(void) {
-    struct Unk02066a10X *v1;
-    struct Picture *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Picture *v6;
-    s32 v7;
+void SpringRollCreatePictures(void) {
+    struct Unk02066a10X *work;
+    struct Picture *fillingSource;
+    s32 count;
+    s32 x;
+    s32 anim;
+    struct Picture *backPicture;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_02112c10, 1, -1, 0);
-    v3 = 0;
-    v4 = 0x40;
-    v2->mX = v4;
-    v2->mY = 0x30;
-    v2->mPriority = 0x1e;
-    v5 = -1;
+    work = GetCurrentTask();
+    fillingSource = CreatePicture(1, &gSpringRollSp00Files, 1, -1, 0);
+    count = 0;
+    x = 0x40;
+    fillingSource->mX = x;
+    fillingSource->mY = 0x30;
+    fillingSource->mPriority = 0x1e;
+    anim = -1;
     do {
-        v6 = CreatePicture(1, &data_02112c78, 2, v5, 0);
-        v6->mX = v4;
-        v6->mY = 0x30;
-        v3++;
-        v6->mPriority = 0x28;
-        v4 += 0x80;
-    } while (v3 < 2);
-    v1->mUnk_30 = CreatePicture(1, &data_02112c10, 0, -1, 0);
-    v1->mUnk_30->mX = 0x88;
-    v1->mUnk_30->mY = 0x88;
-    v1->mUnk_30->mPriority = 0x16;
-    v1->mUnk_30->mAlpha = 0;
-    v1->mUnk_34 = CreatePicture(1, &data_02112c10, 4, -1, 0);
-    v1->mUnk_34->mX = 0x88;
-    v1->mUnk_34->mY = 0x88;
-    v7 = 0;
-    v1->mUnk_34->mPriority = 0x14;
-    v1->mUnk_34->mAlpha = v7;
+        backPicture = CreatePicture(1, &gSpringRollKsp02Files, 2, anim, 0);
+        backPicture->mX = x;
+        backPicture->mY = 0x30;
+        count++;
+        backPicture->mPriority = 0x28;
+        x += 0x80;
+    } while (count < 2);
+    work->mWrapPicture = CreatePicture(1, &gSpringRollSp00Files, 0, -1, 0);
+    work->mWrapPicture->mX = 0x88;
+    work->mWrapPicture->mY = 0x88;
+    work->mWrapPicture->mPriority = 0x16;
+    work->mWrapPicture->mAlpha = 0;
+    work->mFillingPicture = CreatePicture(1, &gSpringRollSp00Files, 4, -1, 0);
+    work->mFillingPicture->mX = 0x88;
+    work->mFillingPicture->mY = 0x88;
+    i = 0;
+    work->mFillingPicture->mPriority = 0x14;
+    work->mFillingPicture->mAlpha = i;
     do {
-        v1->mUnk_1c[v7] = AddTask(func_02066880, 0x10);
-        v1->mUnk_1c[v7]->mUnk_20 = (struct Unk0206c5e8W *) v7;
-        v7++;
-    } while (v7 < 5);
+        work->mWrapTasks[i] = AddTask(SpringRollWrapInit, 0x10);
+        work->mWrapTasks[i]->mUnk_20 = (struct Unk0206c5e8W *) i;
+        i++;
+    } while (i < 5);
 }
 
-void func_020669e0(void) {
-    void (**v1)();
+void SpringRollWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_02066974;
+    *updateCallback = SpringRollPlay;
 }
 
-void func_02066974(void) {
-    struct Unk02066974Z *v1;
+void SpringRollPlay(void) {
+    struct SpringRollWork *work;
 
-    v1 = GetCurrentTask();
-    data_020bd970[v1->mUnk_3c]();
-    if (v1->mUnk_3c == 7) {
+    work = GetCurrentTask();
+    gSpringRollStateFuncs[work->mState]();
+    if (work->mState == 7) {
         return;
     }
-    if (v1->mUnk_40 == 2) {
+    if (work->mStep == 2) {
         return;
     }
-    if (GetClockState() != 2 && v1->mUnk_38 != 5) {
+    if (GetClockState() != 2 && work->mDoneCount != 5) {
         return;
     }
-    v1->mUnk_46 = 0;
+    work->mStateFrames = 0;
     SetClockState(0);
-    v1->mUnk_00 = func_020668f4;
+    work->mUpdateCallback = SpringRollWaitEnd;
 }
 
-void func_020668f4(void) {
-    struct Unk020668f4Z *v1;
-    s32 v2;
+void SpringRollWaitEnd(void) {
+    struct Unk020668f4Z *work;
+    s32 doneCount;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_46 == 0) {
-        v2 = v1->mUnk_38;
-        if (v2 == 5) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        doneCount = work->mDoneCount;
+        if (doneCount == 5) {
             RecordStepResult(0);
-        } else if (v2 >= 4) {
+        } else if (doneCount >= 4) {
             RecordStepResult(1);
         } else {
             RecordStepResult(2);
         }
     }
-    v1->mUnk_46 = v1->mUnk_46 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02112c0c = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gSpringRollNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_02066880(void) {
-    struct Unk0205df24Y *v1;
+void SpringRollWrapInit(void) {
+    struct Unk0205df24Y *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02112c10, 0, -1, 0);
-    v1->mUnk_1c->mX = (v1->mUnk_20 << 1) + 0xc0;
-    v1->mUnk_1c->mY = 0x30;
-    v1->mUnk_1c->mPriority = v1->mUnk_20 + 0x1e;
-    v1->mUnk_00 = func_02066854;
+    work = GetCurrentTask();
+    work->mUnk_1c = CreatePicture(1, &gSpringRollSp00Files, 0, -1, 0);
+    work->mUnk_1c->mX = (work->mUnk_20 << 1) + 0xc0;
+    work->mUnk_1c->mY = 0x30;
+    work->mUnk_1c->mPriority = work->mUnk_20 + 0x1e;
+    work->mUnk_00 = AdvanceSpringRollWrap;
 }
 
-void func_02066854(void) {
-    struct Unk0205df24Y *v1;
+void AdvanceSpringRollWrap(void) {
+    struct Unk0205df24Y *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_24 == 1) {
-        v1->mUnk_1c->mAlpha = 0;
-        v1->mUnk_24 = 0;
+    work = GetCurrentTask();
+    if (work->mUnk_24 == TRUE) {
+        work->mUnk_1c->mAlpha = 0;
+        work->mUnk_24 = FALSE;
     }
 }
 
-void func_020667c8(void) {
-    struct Unk020667c8X *v1;
+void AdvanceSpringRollPlaceWrap(void) {
+    struct Unk020667c8X *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
         ShowYajiAnim0(0xc0, 0x30);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    if (IsPicturePressed(v1->mUnk_1c[v1->mUnk_38]->mUnk_1c, 0) == 0) {
+    if (IsPicturePressed(work->mWrapTasks[work->mDoneCount]->mPicture, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_46 = 0;
-    v1->mUnk_1c[v1->mUnk_38]->mUnk_24 = 1;
-    v1->mUnk_30->mUnk_1a = 0x1f;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mWrapTasks[work->mDoneCount]->mHideRequested = TRUE;
+    work->mWrapPicture->mAlpha = 0x1f;
+    work->mState = work->mState + 1;
 }
 
-void func_020666f8(void) {
-    struct Unk020666f8Y *v1;
-    struct TouchPoint *v2;
-    s32 v3;
-    struct Rect b0;
-    struct Unk020666f8W b8;
+void AdvanceSpringRollAddFilling(void) {
+    struct Unk020666f8Y *work;
+    struct TouchPoint *touch;
+    s32 touchY;
+    struct Rect touchRect;
+    struct Unk020666f8W fillingRect;
 
-    v1 = GetCurrentTask();
-    v2 = GetPressedTouch();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    touch = GetPressedTouch();
+    if (work->mStateFrames == 0) {
         ShowYajiAnim0(0x40, 0x30);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    if (v2->mPressed != 1) {
+    if (touch->mPressed != 1) {
         return;
     }
-    b0.mRight = v2->mX;
-    b0.mLeft = b0.mRight;
-    b0.mBottom = v2->mY;
-    v3 = b0.mBottom;
-    b8.mUnk_00 = 0x18;
-    b8.mUnk_04 = 0x68;
-    b0.mTop = v3;
-    b8.mUnk_02 = 8;
-    b8.mUnk_06 = 0x58;
-    if (DoRectsOverlap(&b0, (struct Rect *) (&b8)) != 1) {
+    touchRect.mRight = touch->mX;
+    touchRect.mLeft = touchRect.mRight;
+    touchRect.mBottom = touch->mY;
+    touchY = touchRect.mBottom;
+    fillingRect.mLeft = 0x18;
+    fillingRect.mRight = 0x68;
+    touchRect.mTop = touchY;
+    fillingRect.mTop = 8;
+    fillingRect.mBottom = 0x58;
+    if (DoRectsOverlap(&touchRect, (struct Rect *) (&fillingRect)) != TRUE) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_46 = 0;
-    v1->mUnk_34->mUnk_1a = 0x1f;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mFillingPicture->mAlpha = 0x1f;
+    work->mState = work->mState + 1;
 }
 
-void func_02066550(void) {
-    struct Unk02066550Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceSpringRollFoldRight(void) {
+    struct Unk02066550Z *work;
+    struct TouchState *touch;
+    s32 step;
+    u32 startX;
+    u32 startY;
+    u32 touchX;
+    u32 touchY;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mStateFrames == 0) {
         ShowYaji(0xa0, 0x88, 2, -1);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    v3 = v1->mUnk_40;
-    if (v3 == 0) {
-        if (v2->mTouch != 1) {
+    step = work->mStep;
+    if (step == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v2->mX;
-        if (v4 < 0xb0) {
+        startX = touch->mX;
+        if (startX < 0xb0) {
             return;
         }
-        if (v4 > 0xc0) {
+        if (startX > 0xc0) {
             return;
         }
-        v5 = v2->mY;
-        if (v5 < 0x70) {
+        startY = touch->mY;
+        if (startY < 0x70) {
             return;
         }
-        if (v5 > 0xa0) {
+        if (startY > 0xa0) {
             return;
         }
         SetYajiState(2);
-        v1->mUnk_40 = 1;
-        v1->mUnk_42 = v2->mX;
+        work->mStep = 1;
+        work->mPrevTouchX = touch->mX;
         return;
     }
-    if (v3 == 1) {
-        if (v2->mTouch != 1) {
-            v1->mUnk_40 = 0;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v6 = v2->mX;
-        if (v6 > v1->mUnk_42) {
-            v1->mUnk_40 = 0;
+        touchX = touch->mX;
+        if (touchX > work->mPrevTouchX) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v7 = v2->mY;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 <= 0x88) {
-                SetPictureAnim(v1->mUnk_30, 0);
-                SetPictureAnim(v1->mUnk_34, 1);
+        touchY = touch->mY;
+        if (touchY >= 0x70 && touchY <= 0xa0) {
+            if (touchX <= 0x88) {
+                SetPictureAnim(work->mWrapPicture, 0);
+                SetPictureAnim(work->mFillingPicture, 1);
                 PlaySoundEffect(0x21);
-                v1->mUnk_40 = 2;
+                work->mStep = 2;
             }
-            v1->mUnk_42 = v2->mX;
+            work->mPrevTouchX = touch->mX;
             return;
         }
-        v1->mUnk_40 = 0;
+        work->mStep = 0;
         SetYajiState(1);
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
+    if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
         return;
     }
-    v1->mUnk_46 = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mState = work->mState + 1;
 }
 
-void func_020663b4(void) {
-    struct Unk02066218Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceSpringRollFoldTop(void) {
+    struct Unk02066218Z *work;
+    struct TouchState *touch;
+    s32 step;
+    u32 startX;
+    u32 startY;
+    u32 touchY;
+    u32 touchX;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mStateFrames == 0) {
         ShowYaji(0x84, 0x70, 1, -1);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    v3 = v1->mUnk_40;
-    if (v3 == 0) {
-        if (v2->mTouch != 1) {
+    step = work->mStep;
+    if (step == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v2->mX;
-        if (v4 < 0x6c) {
+        startX = touch->mX;
+        if (startX < 0x6c) {
             return;
         }
-        if (v4 > 0x9c) {
+        if (startX > 0x9c) {
             return;
         }
-        v5 = v2->mY;
-        if (v5 > 0x60) {
+        startY = touch->mY;
+        if (startY > 0x60) {
             return;
         }
-        if (v5 < 0x50) {
+        if (startY < 0x50) {
             return;
         }
         SetYajiState(2);
-        v1->mUnk_40 = 1;
-        v1->mUnk_44 = v2->mY;
+        work->mStep = 1;
+        work->mPrevTouchY = touch->mY;
         return;
     }
-    if (v3 == 1) {
-        if (v2->mTouch != 1) {
-            v1->mUnk_40 = 0;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v6 = v2->mY;
-        if (v6 < v1->mUnk_44) {
-            v1->mUnk_40 = 0;
+        touchY = touch->mY;
+        if (touchY < work->mPrevTouchY) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v7 = v2->mX;
-        if (v7 >= 0x6c && v7 <= 0x9c) {
-            if (v6 >= 0x88) {
-                SetPictureAnim(v1->mUnk_30, 2);
+        touchX = touch->mX;
+        if (touchX >= 0x6c && touchX <= 0x9c) {
+            if (touchY >= 0x88) {
+                SetPictureAnim(work->mWrapPicture, 2);
                 PlaySoundEffect(0x21);
-                v1->mUnk_40 = 2;
+                work->mStep = 2;
             }
-            v1->mUnk_44 = v2->mY;
+            work->mPrevTouchY = touch->mY;
             return;
         }
-        v1->mUnk_40 = 0;
+        work->mStep = 0;
         SetYajiState(1);
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
+    if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
         return;
     }
-    v1->mUnk_46 = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mState = work->mState + 1;
 }
 
-void func_02066218(void) {
-    struct Unk02066218Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceSpringRollFoldBottom(void) {
+    struct Unk02066218Z *work;
+    struct TouchState *touch;
+    s32 step;
+    u32 startX;
+    u32 startY;
+    u32 touchY;
+    u32 touchX;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mStateFrames == 0) {
         ShowYaji(0x84, 0xa0, 0, -1);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    v3 = v1->mUnk_40;
-    if (v3 == 0) {
-        if (v2->mTouch != 1) {
+    step = work->mStep;
+    if (step == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v2->mX;
-        if (v4 < 0x6c) {
+        startX = touch->mX;
+        if (startX < 0x6c) {
             return;
         }
-        if (v4 > 0x9c) {
+        if (startX > 0x9c) {
             return;
         }
-        v5 = v2->mY;
-        if (v5 < 0xb0) {
+        startY = touch->mY;
+        if (startY < 0xb0) {
             return;
         }
-        if (v5 > 0xc0) {
+        if (startY > 0xc0) {
             return;
         }
         SetYajiState(2);
-        v1->mUnk_40 = 1;
-        v1->mUnk_44 = v2->mY;
+        work->mStep = 1;
+        work->mPrevTouchY = touch->mY;
         return;
     }
-    if (v3 == 1) {
-        if (v2->mTouch != 1) {
-            v1->mUnk_40 = 0;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v6 = v2->mY;
-        if (v6 > v1->mUnk_44) {
-            v1->mUnk_40 = 0;
+        touchY = touch->mY;
+        if (touchY > work->mPrevTouchY) {
+            work->mStep = 0;
             SetYajiState(1);
             return;
         }
-        v7 = v2->mX;
-        if (v7 >= 0x6c && v7 <= 0x9c) {
-            if (v6 <= 0x88) {
-                SetPictureAnim(v1->mUnk_30, 3);
+        touchX = touch->mX;
+        if (touchX >= 0x6c && touchX <= 0x9c) {
+            if (touchY <= 0x88) {
+                SetPictureAnim(work->mWrapPicture, 3);
                 PlaySoundEffect(0x21);
-                v1->mUnk_40 = 2;
+                work->mStep = 2;
             }
-            v1->mUnk_44 = v2->mY;
+            work->mPrevTouchY = touch->mY;
             return;
         }
-        v1->mUnk_40 = 0;
+        work->mStep = 0;
         SetYajiState(1);
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
+    if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
         return;
     }
-    v1->mUnk_46 = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mState = work->mState + 1;
 }
 
-void func_02066014(void) {
-    struct Unk02066014Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
-    struct Unk02066014X *v6;
-    u32 v7;
-    u32 v8;
-    s32 v9;
-    struct Unk02066014X *v10;
+void AdvanceSpringRollDrawLine(void) {
+    struct Unk02066014Z *work;
+    struct TouchState *touch;
+    s32 step;
+    u32 startX;
+    u32 startY;
+    struct Unk02066014X *startMark;
+    u32 touchY;
+    u32 touchX;
+    s32 offset;
+    struct Unk02066014X *mark;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_46 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mStateFrames == 0) {
         ShowYaji(0x70, 0x88, 1, -1);
-        v1->mUnk_46 = 1;
+        work->mStateFrames = 1;
     }
-    v3 = v1->mUnk_40;
-    if (v3 == 0) {
-        if (v2->mTouch != 1) {
+    step = work->mStep;
+    if (step == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v2->mX;
-        if (v4 < 0x58) {
+        startX = touch->mX;
+        if (startX < 0x58) {
             return;
         }
-        if (v4 > 0x88) {
+        if (startX > 0x88) {
             return;
         }
-        v5 = v2->mY;
-        if (v5 < 0x68) {
+        startY = touch->mY;
+        if (startY < 0x68) {
             return;
         }
-        if (v5 > 0x78) {
+        if (startY > 0x78) {
             return;
         }
         PlaySoundEffect(0x1c);
-        v6 = (struct Unk02066014X *) AddTask(func_02065cfc, 0x10);
-        v6->mUnk_28 = 0x70;
-        v6->mUnk_2a = v2->mY + 8;
+        startMark = (struct Unk02066014X *) AddTask(SpringRollTrailInit, 0x10);
+        startMark->mX = 0x70;
+        startMark->mY = touch->mY + 8;
         SetYajiState(2);
-        v1->mUnk_40 = 1;
-        v1->mUnk_44 = v2->mY;
+        work->mStep = 1;
+        work->mPrevTouchY = touch->mY;
         return;
     }
-    if (v3 == 1) {
-        if (v2->mTouch != 1) {
-            v1->mUnk_40 = 0;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
             SetYajiState(1);
         } else {
-            v7 = v2->mY;
-            if (v7 < v1->mUnk_44) {
-                v1->mUnk_40 = 0;
+            touchY = touch->mY;
+            if (touchY < work->mPrevTouchY) {
+                work->mStep = 0;
                 SetYajiState(1);
             } else {
-                v8 = v2->mX;
-                if (v8 >= 0x58 && v8 <= 0x88) {
-                    if (v7 >= 0xa0) {
-                        v1->mUnk_40 = 2;
+                touchX = touch->mX;
+                if (touchX >= 0x58 && touchX <= 0x88) {
+                    if (touchY >= 0xa0) {
+                        work->mStep = 2;
                     }
-                    if (v2->mY - v1->mUnk_44 >= 1) {
-                        for (v9 = 0;; v9 += 2) {
-                            if (v2->mY - v9 <= v1->mUnk_44) {
+                    if (touch->mY - work->mPrevTouchY >= 1) {
+                        for (offset = 0;; offset += 2) {
+                            if (touch->mY - offset <= work->mPrevTouchY) {
                                 break;
                             }
-                            v10 = (struct Unk02066014X *) AddTask(func_02065cfc, 0x10);
-                            v10->mUnk_28 = 0x70;
-                            v10->mUnk_2a = v2->mY - v9 + 8;
-                            if (v10->mUnk_2a > 0xa0) {
-                                v10->mUnk_2a = 0xa0;
+                            mark = (struct Unk02066014X *) AddTask(SpringRollTrailInit, 0x10);
+                            mark->mX = 0x70;
+                            mark->mY = touch->mY - offset + 8;
+                            if (mark->mY > 0xa0) {
+                                mark->mY = 0xa0;
                             }
                         }
                     }
-                    v1->mUnk_44 = v2->mY;
+                    work->mPrevTouchY = touch->mY;
                 } else {
-                    v1->mUnk_40 = 0;
+                    work->mStep = 0;
                     SetYajiState(1);
                 }
             }
         }
-        if (v1->mUnk_40 == 1) {
+        if (work->mStep == 1) {
             return;
         }
         StopSound(0x1c);
         return;
     }
-    v1->mUnk_46 = v1->mUnk_46 + 1;
-    if (v1->mUnk_46 <= 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames <= 0x20) {
         return;
     }
-    v1->mUnk_46 = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mState = work->mState + 1;
 }

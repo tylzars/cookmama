@@ -21,503 +21,509 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-void (*data_0211298c)();
-struct PictureFiles data_021129fc;
+void (*gFoldDumplingNextScene)();
+struct PictureFiles gFoldDumplingKsp01Files;
 
-void (*data_020bd638[8])() = {func_02064454, func_020643b8, func_02063f5c, func_02063c4c,
-                              func_020639b0, func_020637b4, func_0206365c, func_02063650};
+void (*gFoldDumplingStateFuncs[8])() = {AdvanceFoldDumplingPlaceWrap,
+                                        AdvanceFoldDumplingAddFilling,
+                                        AdvanceFoldDumplingFoldRound,
+                                        AdvanceFoldDumplingFoldTriangle,
+                                        func_020639b0,
+                                        func_020637b4,
+                                        func_0206365c,
+                                        func_02063650};
 
-void func_020646ec(void) {
-    struct Unk02064454X *v1;
-    struct Picture *v2;
-    struct Picture *v3;
-    s32 v4;
+void FoldDumplingCreatePictures(void) {
+    struct FoldDumplingWork *work;
+    struct Picture *leftPicture;
+    struct Picture *rightPicture;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_54 = CreatePicture(1, &data_02112994, 0, -1, 0);
-    v1->mUnk_54->mX = 0x80;
-    v1->mUnk_54->mY = 0x80;
-    v1->mUnk_54->mPriority = 0x16;
-    v1->mUnk_54->mAlpha = 0;
-    v1->mUnk_58 = CreatePicture(1, &data_02112994, 1, -1, 0);
-    v1->mUnk_58->mX = 0x80;
-    v1->mUnk_58->mY = 0x80;
-    v1->mUnk_58->mPriority = 0x14;
-    v1->mUnk_58->mAlpha = 0;
-    v1->mUnk_5c = CreatePicture(1, &data_02112994, 9, -1, 0);
-    v1->mUnk_5c->mX = 0x40;
-    v1->mUnk_5c->mY = 0x30;
-    v1->mUnk_5c->mPriority = 0x1e;
-    v2 = CreatePicture(1, &data_021129fc, 0, -1, 0);
-    v2->mX = 0x40;
-    v2->mY = 0x30;
-    v2->mPriority = 0x28;
-    v3 = CreatePicture(1, &data_021129fc, 4, -1, 0);
-    v3->mX = 0xc0;
-    v3->mY = 0x30;
-    v3->mPriority = 0x28;
-    for (v4 = 0; v4 < 5; v4++) {
-        v1->mUnk_1c[v4] = (struct Unk02064668Y *) AddTask(func_02064668, 0x10);
-        v1->mUnk_1c[v4]->mUnk_20 = v4;
+    work = GetCurrentTask();
+    work->mWrapPicture = CreatePicture(1, &data_02112994, 0, -1, 0);
+    work->mWrapPicture->mX = 0x80;
+    work->mWrapPicture->mY = 0x80;
+    work->mWrapPicture->mPriority = 0x16;
+    work->mWrapPicture->mAlpha = 0;
+    work->mFillingPicture = CreatePicture(1, &data_02112994, 1, -1, 0);
+    work->mFillingPicture->mX = 0x80;
+    work->mFillingPicture->mY = 0x80;
+    work->mFillingPicture->mPriority = 0x14;
+    work->mFillingPicture->mAlpha = 0;
+    work->mMeatPicture = CreatePicture(1, &data_02112994, 9, -1, 0);
+    work->mMeatPicture->mX = 0x40;
+    work->mMeatPicture->mY = 0x30;
+    work->mMeatPicture->mPriority = 0x1e;
+    leftPicture = CreatePicture(1, &gFoldDumplingKsp01Files, 0, -1, 0);
+    leftPicture->mX = 0x40;
+    leftPicture->mY = 0x30;
+    leftPicture->mPriority = 0x28;
+    rightPicture = CreatePicture(1, &gFoldDumplingKsp01Files, 4, -1, 0);
+    rightPicture->mX = 0xc0;
+    rightPicture->mY = 0x30;
+    rightPicture->mPriority = 0x28;
+    for (i = 0; i < 5; i++) {
+        work->mWrapTasks[i] = (struct FoldDumplingWrapWork *) AddTask(FoldDumplingWrapInit, 0x10);
+        work->mWrapTasks[i]->mIndex = i;
     }
 }
 
-void func_02064668(void) {
-    struct Unk02064668Y *v1;
+void FoldDumplingWrapInit(void) {
+    struct FoldDumplingWrapWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02112994, 4, -1, 0);
-    v1->mUnk_1c->mX = (v1->mUnk_20 << 2) + 0xb8;
-    v1->mUnk_1c->mY = 0x30;
-    v1->mUnk_1c->mPriority = v1->mUnk_20 + 0x1e;
-    v1->mUnk_14 = func_0206462c;
-    v1->mUnk_00 = func_0206463c;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &data_02112994, 4, -1, 0);
+    work->mPicture->mX = (work->mIndex << 2) + 0xb8;
+    work->mPicture->mY = 0x30;
+    work->mPicture->mPriority = work->mIndex + 0x1e;
+    work->mExitCallback = FoldDumplingWrapExit;
+    work->mUpdateCallback = AdvanceFoldDumplingWrap;
 }
 
-void func_0206463c(void) {
-    struct Unk02064668Y *v1;
+void AdvanceFoldDumplingWrap(void) {
+    struct FoldDumplingWrapWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_24 == 1) {
-        v1->mUnk_1c->mAlpha = 0;
-        v1->mUnk_24 = 0;
+    work = GetCurrentTask();
+    if (work->mHideRequested == TRUE) {
+        work->mPicture->mAlpha = 0;
+        work->mHideRequested = FALSE;
     }
 }
 
-void func_0206462c(struct Unk02064668Y *a0) {
-    FreePictureAndClearPointer(&a0->mUnk_1c);
+void FoldDumplingWrapExit(struct FoldDumplingWrapWork *work) {
+    FreePictureAndClearPointer(&work->mPicture);
 }
 
-void func_020645fc(void) {
-    void (**v1)();
+void FoldDumplingWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_0206458c;
+    *updateCallback = FoldDumplingPlay;
 }
 
-void func_0206458c(void) {
-    struct Unk02064454X *v1;
+void FoldDumplingPlay(void) {
+    struct FoldDumplingWork *work;
 
-    v1 = GetCurrentTask();
-    data_020bd638[v1->mUnk_64]();
-    if (v1->mUnk_64 == 6 || GetClockState() != 2) {
+    work = GetCurrentTask();
+    gFoldDumplingStateFuncs[work->mState]();
+    if (work->mState == 6 || GetClockState() != 2) {
         if (GetCooking()->mCookMode == 4) {
             return;
         }
-        if (v1->mUnk_60 != 5) {
+        if (work->mDoneCount != 5) {
             return;
         }
     }
-    v1->mUnk_70 = 0;
+    work->mStateFrames = 0;
     SetClockState(0);
-    v1->mUnk_00 = func_020644e0;
+    work->mUpdateCallback = FoldDumplingWaitEnd;
 }
 
-void func_020644e0(void) {
-    struct Unk02064454X *v1;
-    struct CookingState *v2;
-    s32 v3;
+void FoldDumplingWaitEnd(void) {
+    struct FoldDumplingWork *work;
+    struct CookingState *cooking;
+    s32 doneCount;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_70 == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v1->mUnk_60;
-            v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = work->mDoneCount;
+            cooking->mStage.mOutcome = 2;
             RecordStepResult(0);
         } else {
-            v3 = v1->mUnk_60;
-            if (v3 == 5) {
+            doneCount = work->mDoneCount;
+            if (doneCount == 5) {
                 RecordStepResult(0);
-            } else if (v3 >= 4) {
+            } else if (doneCount >= 4) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_70 = v1->mUnk_70 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_0211298c = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gFoldDumplingNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_02064454(void) {
-    struct Unk02064454X *v1;
+void AdvanceFoldDumplingPlaceWrap(void) {
+    struct FoldDumplingWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_70 == 0) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
         ShowYajiAnim0(0xc0, 0x30);
-        v1->mUnk_70 = 1;
+        work->mStateFrames = 1;
     }
-    if (IsPicturePressed(v1->mUnk_1c[0]->mUnk_1c, 0) == 0) {
+    if (IsPicturePressed(work->mWrapTasks[0]->mPicture, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_70 = 0;
+    work->mStateFrames = 0;
     if (GetCooking()->mCookMode != 4) {
-        v1->mUnk_1c[v1->mUnk_60]->mUnk_24 = 1;
+        work->mWrapTasks[work->mDoneCount]->mHideRequested = TRUE;
     }
-    v1->mUnk_54->mAlpha = 0x1f;
-    v1->mUnk_64 = 1;
+    work->mWrapPicture->mAlpha = 0x1f;
+    work->mState = 1;
 }
 
-void func_020643b8(void) {
-    struct Unk02064454X *v1;
+void AdvanceFoldDumplingAddFilling(void) {
+    struct FoldDumplingWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_70 == 0) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
         ShowYajiAnim0(0x40, 0x30);
-        v1->mUnk_70 = 1;
+        work->mStateFrames = 1;
     }
-    if (IsPicturePressed(v1->mUnk_5c, 0) == 0) {
+    if (IsPicturePressed(work->mMeatPicture, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_70 = 0;
+    work->mStateFrames = 0;
     SetYajiState(4);
-    v1->mUnk_58->mAlpha = 0x1f;
-    v1->mUnk_30 = (struct GuideWork *) AddTask(func_02064344, 0x10);
+    work->mFillingPicture->mAlpha = 0x1f;
+    work->mGuideTask = (struct GuideWork *) AddTask(FoldDumplingGuideInit, 0x10);
     if (data_02112990 != 2) {
-        v1->mUnk_64 = 2;
+        work->mState = 2;
     } else {
-        v1->mUnk_64 = 3;
+        work->mState = 3;
     }
 }
 
-void func_02064344(void) {
-    struct GuideWork *v1;
+void FoldDumplingGuideInit(void) {
+    struct GuideWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mPicture = CreatePicture(1, &data_02112994, 8, -1, 0);
-    v1->mPicture->mX = 0x80;
-    v1->mPicture->mY = 0x80;
-    v1->mPicture->mAlpha = 0;
-    v1->mExitCallback = func_0206424c;
-    v1->mUpdateCallback = func_0206425c;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &data_02112994, 8, -1, 0);
+    work->mPicture->mX = 0x80;
+    work->mPicture->mY = 0x80;
+    work->mPicture->mAlpha = 0;
+    work->mExitCallback = FoldDumplingGuideExit;
+    work->mUpdateCallback = AdvanceFoldDumplingGuide;
 }
 
-void func_0206425c(void) {
-    struct GuideWork *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvanceFoldDumplingGuide(void) {
+    struct GuideWork *work;
+    s32 state;
+    s32 angle;
+    s32 alpha;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mState;
-    if (v2 > 0) {
-        if (v2 == 1) {
-            v1->mPicture->mAlpha = 0;
-            v1->mState = v1->mState + 1;
+    work = GetCurrentTask();
+    state = work->mState;
+    if (state > 0) {
+        if (state == 1) {
+            work->mPicture->mAlpha = 0;
+            work->mState = work->mState + 1;
             return;
         }
-        if (v2 == 3) {
-            v1->mBlinkFrames = 0;
-            v1->mState = 0;
+        if (state == 3) {
+            work->mBlinkFrames = 0;
+            work->mState = 0;
             return;
         }
-        if (v2 != 4) {
+        if (state != 4) {
             return;
         }
-        SetPictureCell(v1->mPicture, 6);
-        v1->mPicture->mX = 0x80;
-        v1->mPicture->mY = 0x80;
-        v1->mBlinkFrames = 0;
-        v1->mState = 0;
+        SetPictureCell(work->mPicture, 6);
+        work->mPicture->mX = 0x80;
+        work->mPicture->mY = 0x80;
+        work->mBlinkFrames = 0;
+        work->mState = 0;
         return;
     }
-    v1->mBlinkFrames = v1->mBlinkFrames + 1;
-    if (v1->mBlinkFrames >= 0x20) {
-        v1->mBlinkFrames = 0;
+    work->mBlinkFrames = work->mBlinkFrames + 1;
+    if (work->mBlinkFrames >= 0x20) {
+        work->mBlinkFrames = 0;
     }
-    v3 = v1->mBlinkFrames << 0xf;
-    v4 = data_0207c53c[v3 / 0x20 >> 4].mUnk_00[0] * 0x1f;
-    v1->mPicture->mAlpha = v4 / 0x1000;
+    angle = work->mBlinkFrames << 0xf;
+    alpha = data_0207c53c[angle / 0x20 >> 4].mUnk_00[0] * 0x1f;
+    work->mPicture->mAlpha = alpha / 0x1000;
 }
 
-void func_0206424c(struct GuideWork *a0) {
-    FreePictureAndClearPointer(&a0->mPicture);
+void FoldDumplingGuideExit(struct GuideWork *work) {
+    FreePictureAndClearPointer(&work->mPicture);
 }
 
-void func_02063f5c(void) {
-    struct Unk02064454X *v1;
-    s32 v2;
-    struct TouchState *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u16 v7;
-    struct Task *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    u16 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    u16 v26;
-    u16 v27;
-    struct Task *v28;
+void AdvanceFoldDumplingFoldRound(void) {
+    struct FoldDumplingWork *work;
+    s32 step;
+    struct TouchState *touch;
+    s32 startDy;
+    s32 startDx;
+    s32 startDistanceSquared;
+    u16 startAngle;
+    struct Task *startTrail;
+    s32 middleDy;
+    s32 middleDx;
+    s32 distanceSquared;
+    u16 angle;
+    s32 moveX;
+    s32 moveY;
+    s32 moveSquared;
+    s32 moveAngle;
+    s32 covered;
+    s32 cosine;
+    s32 sine;
+    s32 stepX;
+    s32 stepY;
+    s32 offsetX;
+    s32 offsetY;
+    s32 priority;
+    u16 trailX;
+    u16 trailY;
+    struct Task *trail;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_68;
-    if (v2 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    step = work->mStep;
+    if (step == 0) {
         if (GetPressedTouch()->mPressed != 1) {
             return;
         }
-        v5 = v3->mX - 0x80;
-        v4 = v3->mY - 0x80;
-        v6 = v5 * v5 + v4 * v4;
-        if (v6 > 0xe10) {
+        startDx = touch->mX - 0x80;
+        startDy = touch->mY - 0x80;
+        startDistanceSquared = startDx * startDx + startDy * startDy;
+        if (startDistanceSquared > 0xe10) {
             return;
         }
-        if (v6 < 0x400) {
+        if (startDistanceSquared < 0x400) {
             return;
         }
-        v7 = FX_Atan2Idx(v4, v5) + 0x8000;
-        if (v7 > 0x1000) {
+        startAngle = FX_Atan2Idx(startDy, startDx) + 0x8000;
+        if (startAngle > 0x1000) {
             return;
         }
         PlaySoundEffect(0x1c);
-        v8 = AddTask(func_02063be0, 0x10);
-        v8->mUnk_28 = v3->mX;
-        v8->mUnk_2c = (s32 *) v3->mY;
-        v1->mUnk_68 = 1;
-        v1->mUnk_6a = v7;
-        v1->mUnk_6c = v3->mX;
-        v1->mUnk_6e = v3->mY;
-        v1->mUnk_30->mState = 1;
+        startTrail = AddTask(FoldDumplingTrailInit, 0x10);
+        startTrail->mUnk_28 = touch->mX;
+        startTrail->mUnk_2c = (s32 *) touch->mY;
+        work->mStep = 1;
+        work->mPrevStrokeAngle = startAngle;
+        work->mPrevTouchX = touch->mX;
+        work->mPrevTouchY = touch->mY;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_68 = 0;
-            v1->mUnk_30->mState = 3;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
+            work->mGuideTask->mState = 3;
         } else {
-            v10 = v3->mX - 0x80;
-            v9 = v3->mY - 0x80;
-            v11 = v10 * v10 + v9 * v9;
-            if (v11 <= 0xe10 && v11 >= 0x400) {
-                v13 = FX_Atan2Idx(v9, v10) + 0x8000;
-                if (v13 < v1->mUnk_6a - 0x400 || v13 - v1->mUnk_6a > 0x8000) {
-                    v1->mUnk_68 = 0;
-                    v1->mUnk_30->mState = 3;
+            middleDx = touch->mX - 0x80;
+            middleDy = touch->mY - 0x80;
+            distanceSquared = middleDx * middleDx + middleDy * middleDy;
+            if (distanceSquared <= 0xe10 && distanceSquared >= 0x400) {
+                angle = FX_Atan2Idx(middleDy, middleDx) + 0x8000;
+                if (angle < work->mPrevStrokeAngle - 0x400 || angle - work->mPrevStrokeAngle > 0x8000) {
+                    work->mStep = 0;
+                    work->mGuideTask->mState = 3;
                 } else {
-                    if (v13 >= 0x7800 && v13 <= 0x9000) {
-                        v1->mUnk_68 = 2;
+                    if (angle >= 0x7800 && angle <= 0x9000) {
+                        work->mStep = 2;
                     }
-                    v1->mUnk_6a = v13;
-                    v14 = v3->mX - v1->mUnk_6c;
-                    v15 = v3->mY - v1->mUnk_6e;
-                    v16 = v14 * v14 + v15 * v15;
-                    v17 = FX_Atan2Idx(v15, v14);
-                    v18 = 0;
-                    if (v16 > 0) {
-                        v19 = ((s16 *) data_0207c53c)[(v17 >> 4 << 1) + 1];
-                        v20 = ((s16 *) data_0207c53c)[v17 >> 4 << 1];
-                        if (v16 > 0) {
-                            v21 = v19 << 2;
-                            v22 = v20 << 2;
-                            v23 = 0;
-                            v24 = 0;
-                            v25 = 0x10;
+                    work->mPrevStrokeAngle = angle;
+                    moveX = touch->mX - work->mPrevTouchX;
+                    moveY = touch->mY - work->mPrevTouchY;
+                    moveSquared = moveX * moveX + moveY * moveY;
+                    moveAngle = FX_Atan2Idx(moveY, moveX);
+                    covered = 0;
+                    if (moveSquared > 0) {
+                        cosine = ((s16 *) data_0207c53c)[(moveAngle >> 4 << 1) + 1];
+                        sine = ((s16 *) data_0207c53c)[moveAngle >> 4 << 1];
+                        if (moveSquared > 0) {
+                            stepX = cosine << 2;
+                            stepY = sine << 2;
+                            offsetX = 0;
+                            offsetY = 0;
+                            priority = 0x10;
                             do {
-                                v26 = v1->mUnk_6c + v23 / 0x1000;
-                                v27 = v1->mUnk_6e + v24 / 0x1000;
-                                v28 = AddTask(func_02063be0, v25);
-                                v18 += 4;
-                                v28->mUnk_28 = v26;
-                                v28->mUnk_2c = (s32 *) v27;
-                                v23 += v21;
-                                v24 += v22;
-                            } while (v16 > v18 * v18);
+                                trailX = work->mPrevTouchX + offsetX / 0x1000;
+                                trailY = work->mPrevTouchY + offsetY / 0x1000;
+                                trail = AddTask(FoldDumplingTrailInit, priority);
+                                covered += 4;
+                                trail->mUnk_28 = trailX;
+                                trail->mUnk_2c = (s32 *) trailY;
+                                offsetX += stepX;
+                                offsetY += stepY;
+                            } while (moveSquared > covered * covered);
                         }
                     }
-                    v1->mUnk_6c = v3->mX;
-                    v1->mUnk_6e = v3->mY;
+                    work->mPrevTouchX = touch->mX;
+                    work->mPrevTouchY = touch->mY;
                 }
             } else {
-                v1->mUnk_68 = 0;
-                v1->mUnk_30->mState = 3;
+                work->mStep = 0;
+                work->mGuideTask->mState = 3;
             }
         }
-        if (v1->mUnk_68 == 1) {
+        if (work->mStep == 1) {
             return;
         }
         StopSound(0x1c);
         return;
     }
-    v1->mUnk_70 = v1->mUnk_70 + 1;
-    if (v1->mUnk_70 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_70 = 0;
-    v1->mUnk_68 = 0;
-    v1->mUnk_30->mState = 4;
-    v1->mUnk_64 = 4;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mGuideTask->mState = 4;
+    work->mState = 4;
 }
 
-void func_02063c4c(void) {
-    struct Unk02064454X *v1;
-    s32 v2;
-    struct TouchState *v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u16 v9;
-    struct Task *v10;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    u16 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    u16 v31;
-    u16 v32;
-    struct Task *v33;
+void AdvanceFoldDumplingFoldTriangle(void) {
+    struct FoldDumplingWork *work;
+    s32 step;
+    struct TouchState *touch;
+    s32 startDx;
+    s32 startDy;
+    s32 startAbsDx;
+    s32 startEdge;
+    u16 startAngle;
+    struct Task *startTrail;
+    s32 middleDx;
+    s32 middleAbsDx;
+    s32 middleDy;
+    s32 edge;
+    u16 angle;
+    s32 minX;
+    s32 touchX;
+    s32 moveY;
+    s32 moveX;
+    s32 moveSquared;
+    s32 moveAngle;
+    s32 covered;
+    s32 cosine;
+    s32 sine;
+    s32 stepX;
+    s32 stepY;
+    s32 offsetX;
+    s32 offsetY;
+    s32 priority;
+    u16 trailX;
+    u16 trailY;
+    struct Task *trail;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_68;
-    if (v2 == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    step = work->mStep;
+    if (step == 0) {
         if (GetPressedTouch()->mPressed != 1) {
             return;
         }
-        v5 = v3->mX - 0x80;
-        v6 = v3->mY - 0x80;
-        v7 = v5 < 0 ? -v5 : v5;
-        v8 = v7 - 0x40;
-        if (v6 > 0) {
+        startDx = touch->mX - 0x80;
+        startDy = touch->mY - 0x80;
+        startAbsDx = startDx < 0 ? -startDx : startDx;
+        startEdge = startAbsDx - 0x40;
+        if (startDy > 0) {
             return;
         }
-        if (v6 <= v8) {
+        if (startDy <= startEdge) {
             return;
         }
-        if (v5 * v5 + v6 * v6 < 0x240) {
+        if (startDx * startDx + startDy * startDy < 0x240) {
             return;
         }
-        v9 = FX_Atan2Idx(v6, v5) + 0x8000;
-        if (v9 > 0x1000) {
+        startAngle = FX_Atan2Idx(startDy, startDx) + 0x8000;
+        if (startAngle > 0x1000) {
             return;
         }
         PlaySoundEffect(0x1c);
-        v10 = AddTask(func_02063be0, 0x10);
-        v10->mUnk_28 = v3->mX;
-        v10->mUnk_2c = (s32 *) v3->mY;
-        v1->mUnk_68 = 1;
-        v1->mUnk_6a = v9;
-        v1->mUnk_6c = v3->mX;
-        v1->mUnk_6e = v3->mY;
-        v1->mUnk_30->mState = 1;
+        startTrail = AddTask(FoldDumplingTrailInit, 0x10);
+        startTrail->mUnk_28 = touch->mX;
+        startTrail->mUnk_2c = (s32 *) touch->mY;
+        work->mStep = 1;
+        work->mPrevStrokeAngle = startAngle;
+        work->mPrevTouchX = touch->mX;
+        work->mPrevTouchY = touch->mY;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_68 = 0;
-            v1->mUnk_30->mState = 3;
+    if (step == 1) {
+        if (touch->mTouch != 1) {
+            work->mStep = 0;
+            work->mGuideTask->mState = 3;
         } else {
-            v12 = v3->mX - 0x80;
-            v14 = v3->mY - 0x80;
-            v13 = v12 < 0 ? -v12 : v12;
-            v15 = v13 - 0x40;
-            if (v14 <= 0 && v14 > v15 && v12 * v12 + v14 * v14 >= 0x240) {
-                v16 = FX_Atan2Idx(v14, v12) + 0x8000;
-                v17 = v1->mUnk_6c - 2;
-                v18 = v3->mX;
-                if (v18 < v17) {
-                    v1->mUnk_68 = 0;
-                    v1->mUnk_30->mState = 3;
+            middleDx = touch->mX - 0x80;
+            middleDy = touch->mY - 0x80;
+            middleAbsDx = middleDx < 0 ? -middleDx : middleDx;
+            edge = middleAbsDx - 0x40;
+            if (middleDy <= 0 && middleDy > edge && middleDx * middleDx + middleDy * middleDy >= 0x240) {
+                angle = FX_Atan2Idx(middleDy, middleDx) + 0x8000;
+                minX = work->mPrevTouchX - 2;
+                touchX = touch->mX;
+                if (touchX < minX) {
+                    work->mStep = 0;
+                    work->mGuideTask->mState = 3;
                 } else {
-                    if (v12 >= 0x28) {
-                        v1->mUnk_68 = 2;
+                    if (middleDx >= 0x28) {
+                        work->mStep = 2;
                     }
-                    v1->mUnk_6a = v16;
-                    v20 = v3->mX - v1->mUnk_6c;
-                    v19 = v3->mY - v1->mUnk_6e;
-                    v21 = v20 * v20 + v19 * v19;
-                    v22 = FX_Atan2Idx(v19, v20);
-                    v23 = 0;
-                    if (v21 > 0) {
-                        v24 = ((s16 *) data_0207c53c)[(v22 >> 4 << 1) + 1];
-                        v25 = ((s16 *) data_0207c53c)[v22 >> 4 << 1];
-                        if (v21 > 0) {
-                            v26 = v24 << 2;
-                            v27 = v25 << 2;
-                            v28 = 0;
-                            v29 = 0;
-                            v30 = 0x10;
+                    work->mPrevStrokeAngle = angle;
+                    moveX = touch->mX - work->mPrevTouchX;
+                    moveY = touch->mY - work->mPrevTouchY;
+                    moveSquared = moveX * moveX + moveY * moveY;
+                    moveAngle = FX_Atan2Idx(moveY, moveX);
+                    covered = 0;
+                    if (moveSquared > 0) {
+                        cosine = ((s16 *) data_0207c53c)[(moveAngle >> 4 << 1) + 1];
+                        sine = ((s16 *) data_0207c53c)[moveAngle >> 4 << 1];
+                        if (moveSquared > 0) {
+                            stepX = cosine << 2;
+                            stepY = sine << 2;
+                            offsetX = 0;
+                            offsetY = 0;
+                            priority = 0x10;
                             do {
-                                v31 = v1->mUnk_6c + v28 / 0x1000;
-                                v32 = v1->mUnk_6e + v29 / 0x1000;
-                                v33 = AddTask(func_02063be0, v30);
-                                v23 += 4;
-                                v33->mUnk_28 = v31;
-                                v33->mUnk_2c = (s32 *) v32;
-                                v28 += v26;
-                                v29 += v27;
-                            } while (v21 > v23 * v23);
+                                trailX = work->mPrevTouchX + offsetX / 0x1000;
+                                trailY = work->mPrevTouchY + offsetY / 0x1000;
+                                trail = AddTask(FoldDumplingTrailInit, priority);
+                                covered += 4;
+                                trail->mUnk_28 = trailX;
+                                trail->mUnk_2c = (s32 *) trailY;
+                                offsetX += stepX;
+                                offsetY += stepY;
+                            } while (moveSquared > covered * covered);
                         }
                     }
-                    v1->mUnk_6c = v3->mX;
-                    v1->mUnk_6e = v3->mY;
+                    work->mPrevTouchX = touch->mX;
+                    work->mPrevTouchY = touch->mY;
                 }
             } else {
-                v1->mUnk_68 = 0;
-                v1->mUnk_30->mState = 3;
+                work->mStep = 0;
+                work->mGuideTask->mState = 3;
             }
         }
-        if (v1->mUnk_68 == 1) {
+        if (work->mStep == 1) {
             return;
         }
         StopSound(0x1c);
         return;
     }
-    v1->mUnk_70 = v1->mUnk_70 + 1;
-    if (v1->mUnk_70 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_70 = 0;
-    v1->mUnk_68 = 0;
-    v1->mUnk_30->mState = 4;
-    v1->mUnk_64 = 4;
+    work->mStateFrames = 0;
+    work->mStep = 0;
+    work->mGuideTask->mState = 4;
+    work->mState = 4;
 }
 
-void func_02063be0(void) {
-    struct Unk02063be0Y *v1;
+void FoldDumplingTrailInit(void) {
+    struct FoldDumplingTrailWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02112994, 7, -1, 0);
-    v1->mUnk_1c->mX = v1->mUnk_28;
-    v1->mUnk_1c->mY = v1->mUnk_2c;
-    v1->mUnk_1c->mPriority = 0xb;
-    v1->mUnk_00 = func_02063b84;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &data_02112994, 7, -1, 0);
+    work->mPicture->mX = work->mX;
+    work->mPicture->mY = work->mY;
+    work->mPicture->mPriority = 0xb;
+    work->mUpdateCallback = func_02063b84;
 }

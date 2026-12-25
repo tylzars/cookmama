@@ -28,7 +28,8 @@
 s32 data_02113104;
 struct PictureFiles data_02113170;
 
-void (*data_020be66c[6])() = {func_020693dc, func_020692b4, func_02068ddc, func_02069114, func_020690b8, func_02068f84};
+void (*data_020be66c[6])() = {func_020693dc,        func_020692b4,         AdvanceStuffSlideOut,
+                              AdvanceStuffPushDown, AdvanceStuffShapeWrap, AdvanceStuffAddGarnish};
 u8 data_020be864[32] = "data/yama/sp/MG057_sp12.NANR";
 void (*data_02113100)();
 struct PictureFiles data_02113108;
@@ -163,7 +164,7 @@ void func_02069a88(void) {
 void func_02069a00(void) {
     struct Unk020693dcZ *v1;
     s32 v2;
-    struct Unk02068ae4X *v3;
+    struct StuffPieceWork *v3;
 
     v1 = GetCurrentTask();
     PrintStepTitle(data_02113240);
@@ -172,9 +173,9 @@ void func_02069a00(void) {
     func_0206d550(0x39, 5);
     func_020697ac();
     for (v2 = 0; v2 < 0x3c; v2++) {
-        v3 = (struct Unk02068ae4X *) AddTask(func_02068be8, 0x11);
-        v3->mUnk_24 = v1;
-        v3->mUnk_28 = v2;
+        v3 = (struct StuffPieceWork *) AddTask(StuffPieceInit, 0x11);
+        v3->mWork = v1;
+        v3->mIndex = v2;
     }
     v1->mUnk_00 = func_0206977c;
 }
@@ -323,7 +324,7 @@ void func_020693dc(void) {
             }
             v1->mUnk_34 = v3->mX;
             v1->mUnk_36 = v3->mY;
-            func_02068d80();
+            StuffCreateTrailPicture();
             PlaySoundEffect(0x1c);
             SetYajiState(6);
             v1->mUnk_38 = 1;
@@ -373,7 +374,7 @@ void func_020693dc(void) {
                     v20 = (s32) (u32) v15 * v18;
                     v1->mUnk_34 = v13 + v19 / 0x1000;
                     v1->mUnk_36 = v14 + v20 / 0x1000;
-                    func_02068d80();
+                    StuffCreateTrailPicture();
                     if (v1->mUnk_3c > 0x60) {
                         v1->mUnk_38 = 0;
                         break;

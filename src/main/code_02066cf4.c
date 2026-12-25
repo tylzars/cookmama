@@ -27,92 +27,92 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02112f60[1];
+struct PictureFiles gSauteTossSp00Files[1];
 
-void (*data_020bd994[2])() = {func_02067134, func_02066ff8};
-void (*data_02112d48)();
-struct PictureFiles data_02112d4c;
-struct PictureFiles data_02112db4[1];
-struct PictureFiles data_02112e1c[1];
-struct PictureFiles data_02112e84[1];
+void (*gRollMeatballStateFuncs[2])() = {AdvanceRollMeatballRoll, AdvanceRollMeatballSlideOut};
+void (*gRollMeatballNextScene)();
+struct PictureFiles gRollMeatballSp00Files;
+struct PictureFiles gRollMeatballSp10Files[1];
+struct PictureFiles gRollMeatballKsp01Files[1];
+struct PictureFiles gRollMeatballFontFiles[1];
 
-void func_020678d8(void) {
-    struct Unk02067940X *v1;
+void SauteTossCreateFadePicture(void) {
+    struct SauteTossAddWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, data_02112f60, 0, 1, 0);
-    v1->mUnk_1c->mX = 0x80;
-    v1->mUnk_1c->mY = 0x48;
-    v1->mUnk_1c->mPriority = 0x14;
-    v1->mUnk_1c->mAlpha = 0x10;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, gSauteTossSp00Files, 0, 1, 0);
+    work->mPicture->mX = 0x80;
+    work->mPicture->mY = 0x48;
+    work->mPicture->mPriority = 0x14;
+    work->mPicture->mAlpha = 0x10;
 }
 
-void func_02067848(void) {
-    struct Unk02067940X *v1;
-    s32 v2;
+void AdvanceSauteTossFadeOut(void) {
+    struct SauteTossAddWork *work;
+    s32 frames;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (v1->mUnk_24 == 0) {
-        if (v1->mUnk_28 == 0x1e) {
-            v1->mUnk_28 = 0;
-            v1->mUnk_24 = 1;
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mIndex == 0) {
+        if (work->mStateFrames == 0x1e) {
+            work->mStateFrames = 0;
+            work->mIndex = 1;
         }
         return;
     }
-    v2 = v1->mUnk_28;
-    v1->mUnk_1c->mAlpha = 0x10 - (v2 << 4) / 0x1e;
-    if (v1->mUnk_28 != 0x1e) {
+    frames = work->mStateFrames;
+    work->mPicture->mAlpha = 0x10 - (frames << 4) / 0x1e;
+    if (work->mStateFrames != 0x1e) {
         return;
     }
-    FreePictureAndClearPointer(&v1->mUnk_1c);
-    v1->mUnk_10 = 1;
+    FreePictureAndClearPointer(&work->mPicture);
+    work->mRemoveRequested = TRUE;
 }
 
-void func_020677a0(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
+void RollMeatballInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02112d48 = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 0x14;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gRollMeatballNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 0x14;
     }
-    func_020676c0();
-    func_0206763c();
+    RollMeatballLoadScreen();
+    RollMeatballLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02067560, 0x10);
-    v1->mUpdateCallback = func_02067764;
-    v1->mExitCallback = func_02067748;
+    AddTask(RollMeatballStart, 0x10);
+    task->mUpdateCallback = RollMeatballUpdate;
+    task->mExitCallback = RollMeatballExit;
     SetDisplaysOn(1);
 }
 
-void func_02067764(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void RollMeatballUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02112d48;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02112d48 = 0;
+    task = GetCurrentTask();
+    nextScene = gRollMeatballNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gRollMeatballNextScene = NULL;
     }
 }
 
-void func_02067748(void) {
+void RollMeatballExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_02067608();
+    RollMeatballRelease();
 }
 
-s32 func_020676c0(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 RollMeatballLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
         0,
         0,
@@ -120,50 +120,50 @@ s32 func_020676c0(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0206763c(void) {
-    struct PictureFileNames b0[3] = {
+void RollMeatballLoad(void) {
+    struct PictureFileNames names[3] = {
         {{0, 0, "data/yama/sp/MG048_sp00.NCBR", "data/yama/sp/MG048_sp00.NCER", 0, "data/yama/sp/MG048_sp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG048_sp10.NCBR", "data/yama/sp/MG048_sp10.NCER", 0, "data/yama/sp/MG048_sp10.NCLR"}},
         {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
     };
 
-    LoadPictureFiles(&b0[0], &data_02112d4c);
-    LoadPictureFiles(&b0[1], data_02112db4);
-    LoadPictureFiles(&b0[2], data_02112e1c);
+    LoadPictureFiles(&names[0], &gRollMeatballSp00Files);
+    LoadPictureFiles(&names[1], gRollMeatballSp10Files);
+    LoadPictureFiles(&names[2], gRollMeatballKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, data_02112e84);
+    LoadFontFiles(2, gRollMeatballFontFiles);
 }
 
-void func_02067608(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void RollMeatballRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02112d4c;
-    v2 = 0;
+    files = &gRollMeatballSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_02067560(void) {
-    struct Unk02067134Y *v1;
-    s32 v2;
-    struct Unk02066decV *v3;
+void RollMeatballStart(void) {
+    struct RollMeatballWork *work;
+    s32 i;
+    struct RollMeatballPieceWork *piece;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(data_02112e84);
+    work = GetCurrentTask();
+    PrintStepTitle(gRollMeatballFontFiles);
     AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
         SetClockFrameCount(0xe10);
@@ -171,304 +171,304 @@ void func_02067560(void) {
         SetClockFrameCount(0x708);
     }
     func_0206d550(0x30, 0xa);
-    func_02067480();
-    for (v2 = 0; v2 < 0xa; v2++) {
-        v3 = (struct Unk02066decV *) AddTask(func_02066e98, 0x11);
-        v3->mUnk_24 = v1;
-        v3->mUnk_28 = v2;
+    RollMeatballCreatePictures();
+    for (i = 0; i < 0xa; i++) {
+        piece = (struct RollMeatballPieceWork *) AddTask(RollMeatballPieceInit, 0x11);
+        piece->mWork = work;
+        piece->mIndex = i;
     }
-    v1->mUnk_00 = func_02067444;
+    work->mUpdateCallback = RollMeatballWaitStart;
 }
 
-void func_02067480(void) {
-    struct Unk02067134Y *v1;
-    struct Picture *v2;
+void RollMeatballCreatePictures(void) {
+    struct RollMeatballWork *work;
+    struct Picture *bowlPicture;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02112d4c, 0, -1, 0);
-    v1->mUnk_1c->mX = 0x40;
-    v1->mUnk_1c->mY = 0x68;
-    v1->mUnk_1c->mPriority = 0x1e;
-    v1->mUnk_20 = CreatePicture(1, data_02112db4, 3, -1, 2);
-    v1->mUnk_20->mX = 0x40;
-    v1->mUnk_20->mY = 0x62;
-    v1->mUnk_20->mPriority = 0x17;
-    v1->mUnk_20->mAlpha = 0;
-    v2 = CreatePicture(1, data_02112e1c, 0, -1, 0);
-    v2->mX = 0xb8;
-    v2->mY = 0x60;
-    v2->mPriority = 0x28;
+    work = GetCurrentTask();
+    work->mHandPicture = CreatePicture(1, &gRollMeatballSp00Files, 0, -1, 0);
+    work->mHandPicture->mX = 0x40;
+    work->mHandPicture->mY = 0x68;
+    work->mHandPicture->mPriority = 0x1e;
+    work->mBallPicture = CreatePicture(1, gRollMeatballSp10Files, 3, -1, 2);
+    work->mBallPicture->mX = 0x40;
+    work->mBallPicture->mY = 0x62;
+    work->mBallPicture->mPriority = 0x17;
+    work->mBallPicture->mAlpha = 0;
+    bowlPicture = CreatePicture(1, gRollMeatballKsp01Files, 0, -1, 0);
+    bowlPicture->mX = 0xb8;
+    bowlPicture->mY = 0x60;
+    bowlPicture->mPriority = 0x28;
 }
 
-void func_02067444(void) {
-    void (**v1)();
+void RollMeatballWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
     ShowYajiAnim0(0xb8, 0x60);
-    *v1 = func_020673d8;
+    *updateCallback = RollMeatballPlay;
 }
 
-void func_020673d8(void) {
-    struct Unk02067134Y *v1;
+void RollMeatballPlay(void) {
+    struct RollMeatballWork *work;
 
-    v1 = GetCurrentTask();
-    data_020bd994[v1->mUnk_24]();
-    if (GetClockState() != 2 || v1->mUnk_24 != 0) {
+    work = GetCurrentTask();
+    gRollMeatballStateFuncs[work->mState]();
+    if (GetClockState() != 2 || work->mState != 0) {
         if (GetCooking()->mCookMode == 4) {
             return;
         }
-        if (v1->mUnk_38 != 0xa) {
+        if (work->mDoneCount != 0xa) {
             return;
         }
     }
     SetClockState(0);
-    v1->mUnk_00 = func_0206732c;
+    work->mUpdateCallback = RollMeatballWaitEnd;
 }
 
-void func_0206732c(void) {
-    struct Unk02067134Y *v1;
-    struct CookingState *v2;
-    s32 v3;
+void RollMeatballWaitEnd(void) {
+    struct RollMeatballWork *work;
+    struct CookingState *cooking;
+    s32 doneCount;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_3c == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v1->mUnk_38;
-            v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = work->mDoneCount;
+            cooking->mStage.mOutcome = 2;
             RecordStepResult(0);
         } else {
-            v3 = v1->mUnk_38;
-            if (v3 == 0xa) {
+            doneCount = work->mDoneCount;
+            if (doneCount == 0xa) {
                 RecordStepResult(0);
-            } else if (v3 >= 8) {
+            } else if (doneCount >= 8) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_3c = v1->mUnk_3c + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02112d48 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gRollMeatballNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_02067134(void) {
-    struct Unk02067134Y *v1;
-    struct TouchState *v2;
-    s32 v4;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Picture *v9;
-    s32 v10;
+void AdvanceRollMeatballRoll(void) {
+    struct RollMeatballWork *work;
+    struct TouchState *touch;
+    s32 middleDx;
+    s32 middleDy;
+    s32 prevAngle;
+    s32 angle;
+    s32 turn;
+    s32 turned;
+    struct Picture *ball;
+    s32 ballAngle;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_28 == 0) {
+    work = GetCurrentTask();
+    if (work->mPieceHandle == 0) {
         return;
     }
-    v2 = GetTouch();
-    if (v2->mTouch == 1) {
-        v4 = 0x40 - v2->mX;
-        v3 = 0x68 - v2->mY;
-        if (v4 * v4 + v3 * v3 <= 0x1000) {
+    touch = GetTouch();
+    if (touch->mTouch == 1) {
+        middleDx = 0x40 - touch->mX;
+        middleDy = 0x68 - touch->mY;
+        if (middleDx * middleDx + middleDy * middleDy <= 0x1000) {
             SetYajiState(2);
-            v6 = FX_Atan2Idx(v3, v4);
-            v5 = v1->mUnk_30;
-            if (v5 != 0) {
-                v7 = v6 - v5;
-                if (v7 > 0x8000) {
+            angle = FX_Atan2Idx(middleDy, middleDx);
+            prevAngle = work->mPrevAngle;
+            if (prevAngle != 0) {
+                turn = angle - prevAngle;
+                if (turn > 0x8000) {
                     PlaySoundEffect(0x1e);
-                    v1->mUnk_2c = v1->mUnk_2c + (v7 - 0x10000);
-                } else if (v7 >= -0x8000) {
-                    v1->mUnk_2c = v1->mUnk_2c + v7;
+                    work->mAngleSum = work->mAngleSum + (turn - 0x10000);
+                } else if (turn >= -0x8000) {
+                    work->mAngleSum = work->mAngleSum + turn;
                 } else {
                     PlaySoundEffect(0x1e);
-                    v1->mUnk_2c = v1->mUnk_2c + (v7 + 0x10000);
+                    work->mAngleSum = work->mAngleSum + (turn + 0x10000);
                 }
             }
-            v8 = v1->mUnk_2c;
-            if (v8 < 0) {
-                v8 = -v8;
+            turned = work->mAngleSum;
+            if (turned < 0) {
+                turned = -turned;
             }
-            if (v8 > 0xe000) {
-                v1->mUnk_2c = 0;
-                v1->mUnk_30 = v1->mUnk_2c;
-                v1->mUnk_20->mX = 0x40;
-                v1->mUnk_20->mY = 0x62;
-                v1->mUnk_20->mAngle = 0;
-                v9 = v1->mUnk_20;
-                SetPictureCell(v9, v9->mImageIndex + 1);
-                v1->mUnk_34 = v1->mUnk_34 + 1;
-                if (v1->mUnk_34 == 3) {
-                    v1->mUnk_34 = 0;
-                    v1->mUnk_24 = 1;
+            if (turned > 0xe000) {
+                work->mAngleSum = 0;
+                work->mPrevAngle = work->mAngleSum;
+                work->mBallPicture->mX = 0x40;
+                work->mBallPicture->mY = 0x62;
+                work->mBallPicture->mAngle = 0;
+                ball = work->mBallPicture;
+                SetPictureCell(ball, ball->mImageIndex + 1);
+                work->mTurnCount = work->mTurnCount + 1;
+                if (work->mTurnCount == 3) {
+                    work->mTurnCount = 0;
+                    work->mState = 1;
                 }
                 return;
             }
-            v1->mUnk_30 = v6;
-            v10 = v1->mUnk_2c;
-            if (v10 < 0) {
-                v10 += 0x1001b;
+            work->mPrevAngle = angle;
+            ballAngle = work->mAngleSum;
+            if (ballAngle < 0) {
+                ballAngle += 0x1001b;
             }
-            v1->mUnk_20->mX = ((s16 *) data_0207c53c)[v10 >> 4 << 1] * 6 / 0x1000 + 0x40;
-            v1->mUnk_20->mY = -((s16 *) data_0207c53c)[(v10 >> 4 << 1) + 1] * 6 / 0x1000 + 0x68;
-            if (v10 < 0) {
-                v10 += 0x1001b;
+            work->mBallPicture->mX = ((s16 *) data_0207c53c)[ballAngle >> 4 << 1] * 6 / 0x1000 + 0x40;
+            work->mBallPicture->mY = -((s16 *) data_0207c53c)[(ballAngle >> 4 << 1) + 1] * 6 / 0x1000 + 0x68;
+            if (ballAngle < 0) {
+                ballAngle += 0x1001b;
             }
-            v1->mUnk_20->mAngle = v10;
+            work->mBallPicture->mAngle = ballAngle;
             return;
         }
-        v1->mUnk_30 = 0;
+        work->mPrevAngle = 0;
         return;
     }
     SetYajiState(-1);
-    v1->mUnk_30 = 0;
+    work->mPrevAngle = 0;
 }
 
-void func_02066ff8(void) {
-    struct Unk02067134Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Picture *v4;
-    s32 v5;
+void AdvanceRollMeatballSlideOut(void) {
+    struct RollMeatballWork *work;
+    s32 frames;
+    s32 slideFrames;
+    struct Picture *hand;
+    s32 offset;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_3c = v1->mUnk_3c + 1;
-    v2 = v1->mUnk_3c;
-    if (v2 < 0x14) {
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames < 0x14) {
         return;
     }
-    v3 = v2 - 0x14;
-    if (v3 <= 0x3c) {
-        if (v3 == 0x1e) {
+    slideFrames = frames - 0x14;
+    if (slideFrames <= 0x3c) {
+        if (slideFrames == 0x1e) {
             func_0206ce88();
-            v1->mUnk_20->mX = 0x40;
-            v1->mUnk_20->mY = 0x62;
-            v1->mUnk_20->mAlpha = 0;
-            SetPictureCell(v1->mUnk_20, 3);
+            work->mBallPicture->mX = 0x40;
+            work->mBallPicture->mY = 0x62;
+            work->mBallPicture->mAlpha = 0;
+            SetPictureCell(work->mBallPicture, 3);
         }
-        v4 = v1->mUnk_1c;
-        v5 = (v4->mWidth + 8) * data_0207c53c[(v3 << 0xf) / 0x3c >> 4].mUnk_00[0];
-        v4->mX = 0x40 - v5 / 0x1000;
-        v1->mUnk_20->mX = v1->mUnk_1c->mX;
+        hand = work->mHandPicture;
+        offset = (hand->mWidth + 8) * data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0];
+        hand->mX = 0x40 - offset / 0x1000;
+        work->mBallPicture->mX = work->mHandPicture->mX;
         return;
     }
-    v1->mUnk_38 = v1->mUnk_38 + 1;
-    v1->mUnk_24 = 0;
-    v1->mUnk_3c = v1->mUnk_24;
-    v1->mUnk_28 = v1->mUnk_3c;
-    if (GetCooking()->mCookMode != 4 && v1->mUnk_38 >= 0xa) {
+    work->mDoneCount = work->mDoneCount + 1;
+    work->mState = 0;
+    work->mStateFrames = work->mState;
+    work->mPieceHandle = work->mStateFrames;
+    if (GetCooking()->mCookMode != 4 && work->mDoneCount >= 0xa) {
         return;
     }
     ShowYajiAnim0(0xb8, 0x60);
 }
 
-void func_02066e98(void) {
-    struct Unk02066decV *v1;
-    s32 v2;
-    s32 v4;
-    s32 v3;
-    s32 v5;
-    struct RandomState *v6;
-    s32 v7;
-    s32 v8;
+void RollMeatballPieceInit(void) {
+    struct RollMeatballPieceWork *work;
+    s32 index;
+    s32 radius;
+    s32 spot;
+    s32 spotCount;
+    struct RandomState *random;
+    s32 offsetX;
+    s32 offsetY;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, data_02112db4, 0, -1, 0);
-    v1->mUnk_20 = CreatePicture(1, data_02112db4, 1, -1, 0);
-    v2 = v1->mUnk_28;
-    if (v2 == 0) {
-        v3 = 0;
-        v4 = 0;
-        v5 = 0x14;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, gRollMeatballSp10Files, 0, -1, 0);
+    work->mSecondPicture = CreatePicture(1, gRollMeatballSp10Files, 1, -1, 0);
+    index = work->mIndex;
+    if (index == 0) {
+        spot = 0;
+        radius = 0;
+        spotCount = 0x14;
     } else {
-        v3 = v2 - 1;
-        v5 = 9;
-        v6 = GetRandomState();
-        v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-        v4 = (u16) (((v6->mValue >> 0x10) * 8) >> 0x10) + 0x10;
+        spot = index - 1;
+        spotCount = 9;
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        radius = (u16) (((random->mValue >> 0x10) * 8) >> 0x10) + 0x10;
     }
-    v7 = v4 * ((s16 *) data_0207c53c)[(u16) ((v3 << 0x10) / v5) >> 4 << 1];
-    v1->mUnk_1c->mX = v7 / 0x1000 + 0xb8;
-    v8 = v4 * ((s16 *) data_0207c53c)[((u16) ((v3 << 0x10) / v5) >> 4 << 1) + 1];
-    v1->mUnk_1c->mY = v8 / 0x1000 + 0x60;
-    v1->mUnk_1c->mPriority = 0x17;
-    v1->mUnk_20->mX = v1->mUnk_1c->mX;
-    v1->mUnk_20->mY = v1->mUnk_1c->mY;
-    v1->mUnk_20->mPriority = 0x18;
-    v1->mUnk_00 = func_02066dec;
+    offsetX = radius * ((s16 *) data_0207c53c)[(u16) ((spot << 0x10) / spotCount) >> 4 << 1];
+    work->mPicture->mX = offsetX / 0x1000 + 0xb8;
+    offsetY = radius * ((s16 *) data_0207c53c)[((u16) ((spot << 0x10) / spotCount) >> 4 << 1) + 1];
+    work->mPicture->mY = offsetY / 0x1000 + 0x60;
+    work->mPicture->mPriority = 0x17;
+    work->mSecondPicture->mX = work->mPicture->mX;
+    work->mSecondPicture->mY = work->mPicture->mY;
+    work->mSecondPicture->mPriority = 0x18;
+    work->mUpdateCallback = AdvanceRollMeatballPiece;
 }
 
-void func_02066dec(void) {
-    struct Unk02066decV *v1;
+void AdvanceRollMeatballPiece(void) {
+    struct RollMeatballPieceWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (GetClockState() == 0) {
         return;
     }
-    if (v1->mUnk_24->mUnk_28 != 0) {
+    if (work->mWork->mPieceHandle != 0) {
         return;
     }
-    if (IsPicturePressed(v1->mUnk_1c, 0) == 0) {
+    if (IsPicturePressed(work->mPicture, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_24->mUnk_28 = v1->mUnk_28 + 1;
+    work->mWork->mPieceHandle = work->mIndex + 1;
     ShowYaji(0x40, 0x68, 4, -1);
-    v1->mUnk_24->mUnk_20->mAlpha = 0x1f;
+    work->mWork->mBallPicture->mAlpha = 0x1f;
     if (GetCooking()->mCookMode == 4) {
         return;
     }
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_20->mAlpha = 0;
-    v1->mUnk_00 = func_02066de0;
+    work->mPicture->mAlpha = 0;
+    work->mSecondPicture->mAlpha = 0;
+    work->mUpdateCallback = NopRollMeatballPiece;
 }
 
-void func_02066de0(void) {
+void NopRollMeatballPiece(void) {
     GetCurrentTask();
 }
 
-void func_02066d4c(void) {
-    struct Unk0202f834Z *v1;
+void SpringRollInit(void) {
+    struct Unk0202f834Z *task;
 
-    v1 = GetCurrentTask();
-    data_02112c0c = 0;
-    func_02066c6c();
-    func_02066c00();
+    task = GetCurrentTask();
+    gSpringRollNextScene = NULL;
+    SpringRollLoadScreen();
+    SpringRollLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02066b78, 0x10);
-    v1->mUpdateCallback = func_02066d10;
-    v1->mExitCallback = func_02066cf4;
+    AddTask(SpringRollStart, 0x10);
+    task->mUpdateCallback = SpringRollUpdate;
+    task->mExitCallback = SpringRollExit;
     SetDisplaysOn(1);
 }
 
-void func_02066d10(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void SpringRollUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02112c0c;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02112c0c = 0;
+    task = GetCurrentTask();
+    nextScene = gSpringRollNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gSpringRollNextScene = NULL;
     }
 }
 
-void func_02066cf4(void) {
+void SpringRollExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_02066bcc();
+    SpringRollRelease();
 }
