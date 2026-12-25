@@ -1,12 +1,10 @@
 #include "code_02012770.h"
-#include "code_0200ee24.h"
 
 void MBi_ClearParentPieceBuffer(s32 child);
 s32 WM_Disconnect(void (*callback)(void *), u32 aid);
 extern Unk0200ff24 *mbc;
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 void MBi_ParentCallback(WirelessMessage *a);
-extern ScanParam gScanParams;
 void MBi_CheckWmErrcode(u16 a, s32 b);
 s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 

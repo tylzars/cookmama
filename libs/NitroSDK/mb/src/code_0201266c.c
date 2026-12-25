@@ -1,9 +1,9 @@
 #include "code_0201266c.h"
 #include "code_02012770.h"
+#include "code_02013138.h"
 #include "multiboot_communication.h"
 
 extern struct MBiParam *p_mbi_param;
-void func_02013138(WirelessMessage *result);
 
 int MBi_SendMP(void *data, u32 size, u32 childMask) {
     MBiParam *work;

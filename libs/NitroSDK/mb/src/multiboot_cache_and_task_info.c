@@ -4,13 +4,9 @@
 
 int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLifeTime, u32 frameLifeTime,
                    u16 mpLifeTime);
-extern u16 mbi_life_table_no;
 void MBi_CheckWmErrcode(u16 a, s32 b);
 s32 WM_SetIndCallback(void (*callback)(void *));
 void MBi_ParentCallback(WirelessMessage *a);
-extern u16 mbi_life_mp;
-extern u16 mbi_life_frame;
-extern u16 mbi_life_cam;
 
 void MBi_OnInitializeDone(void) {
     s32 a;

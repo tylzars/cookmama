@@ -3,6 +3,7 @@
 #include "types.h"
 #include "multiboot_request_data_pieces.h"
 #include "code_0200e04c.h"
+#include "code_0200ee24.h"
 
 #define MULTIBOOT_GAME_INFO_BLOCK_SIZE 0x62
 #define MULTIBOOT_FIXED_BLOCK_COUNT_WITH_ICON 9
@@ -135,6 +136,8 @@ typedef struct Unk0200ff24 {
     /* 74e0 */ u8 mTaskThreadBuffer[2048];
     /* 7ce0 */ Unk0200fbc4 mTaskInfo;
 } Unk0200ff24;
+
+extern ScanParam gScanParams;
 
 static inline s32 SetMPData_inline(s32 d) {
     return (u8) d;
