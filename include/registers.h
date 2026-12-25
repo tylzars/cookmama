@@ -68,6 +68,7 @@
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
+#define reg_EMU_PORT (*(vu32 *) 0x04fff200)
 #define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
 #define HW_CTRDG_ROM 0x08000000

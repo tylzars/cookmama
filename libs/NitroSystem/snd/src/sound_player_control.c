@@ -1,0 +1,8 @@
+#include "sound_player_control.h"
+#include "code_020730bc.h"
+
+extern NNSSndPlayer sPlayer[32];
+
+u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a) {
+    return sPlayer[a].mPlayerList.mCount;
+}

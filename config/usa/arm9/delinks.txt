@@ -385,6 +385,86 @@ libs/NitroSDK/mi/src/code_02006c1c.c:
     .text       start:0x02006c1c end:0x02006ccc
 
 // provisional: file name and boundaries
+libs/NitroSDK/snd/src/sound_command_requests.c:
+    complete
+    .text       start:0x02006ccc end:0x02006d8c
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02006d8c.c:
+    complete
+    .text       start:0x02006d8c end:0x02006db8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02006db8.c:
+    complete
+    .text       start:0x02006db8 end:0x02006fe8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02006fe8.c:
+    complete
+    .text       start:0x02006fe8 end:0x02007048
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02007048.c:
+    complete
+    .text       start:0x02007048 end:0x02007074
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/sound_lock_init_and_command_channel.c:
+    complete
+    .text       start:0x0200709c end:0x020070e8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020070e8.c:
+    complete
+    .text       start:0x020070e8 end:0x02007130
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02007130.c:
+    complete
+    .text       start:0x02007130 end:0x020071bc
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020071bc.c:
+    complete
+    .text       start:0x020071bc end:0x02007228
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02007228.c:
+    complete
+    .text       start:0x02007228 end:0x02007278
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020072f8.c:
+    complete
+    .text       start:0x020072f8 end:0x02007624
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/sound_command_alarm_and_bank_data.c:
+    complete
+    .text       start:0x02007624 end:0x020076c0
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_020076c0.c:
+    complete
+    .text       start:0x020076c0 end:0x02007a3c
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02007a3c.c:
+    complete
+    .text       start:0x02007a3c end:0x02007aa8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/finished_command_and_player_status.c:
+    complete
+    .text       start:0x02007aa8 end:0x02007b1c
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_02007b1c.c:
+    complete
+    .text       start:0x02007b1c end:0x02007f64
+
+// provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_02007f70.c:
     complete
     .text       start:0x02007f70 end:0x020082e8
@@ -848,3 +928,198 @@ libs/msl/src/constant_return_stub.c:
 libs/NitroSDK/fs/src/file_archive_access.c:
     complete
     .text       start:0x02018074 end:0x02018088
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073074.c:
+    complete
+    .text       start:0x02073074 end:0x020730b0
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020730bc.c:
+    complete
+    .text       start:0x020730bc end:0x020734fc
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_sequence_players.c:
+    complete
+    .text       start:0x020734fc end:0x02073548
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073548.c:
+    complete
+    .text       start:0x02073548 end:0x0207364c
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0207364c.c:
+    complete
+    .text       start:0x0207364c end:0x020736a8
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020736b4.c:
+    complete
+    .text       start:0x020736b4 end:0x02073770
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073770.c:
+    complete
+    .text       start:0x02073770 end:0x020738e4
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020738e4.c:
+    complete
+    .text       start:0x020738e4 end:0x020739e0
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073a40.c:
+    complete
+    .text       start:0x02073a40 end:0x02073a60
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_player_control.c:
+    complete
+    .text       start:0x02073a60 end:0x02073a78
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073a78.c:
+    complete
+    .text       start:0x02073a78 end:0x02073a90
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073aac.c:
+    complete
+    .text       start:0x02073aac end:0x02073af0
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073af0.c:
+    complete
+    .text       start:0x02073af0 end:0x02073b60
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02073b70.c:
+    complete
+    .text       start:0x02073b70 end:0x02073e2c
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020740bc.c:
+    complete
+    .text       start:0x020740bc end:0x020740f4
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02074458.c:
+    complete
+    .text       start:0x02074458 end:0x02074470
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02074714.c:
+    complete
+    .text       start:0x02074714 end:0x020747c8
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02074808.c:
+    complete
+    .text       start:0x02074808 end:0x020748f4
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_heap_allocation_and_levels.c:
+    complete
+    .text       start:0x020748f4 end:0x020749bc
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020749bc.c:
+    complete
+    .text       start:0x020749bc end:0x02074a7c
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02074a7c.c:
+    complete
+    .text       start:0x02074a7c end:0x02074d70
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_archive_data_loading.c:
+    complete
+    .text       start:0x02074de8 end:0x02074fbc
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020751ac.c:
+    complete
+    .text       start:0x020751ac end:0x020756fc
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_020756fc.c:
+    complete
+    .text       start:0x020756fc end:0x02075720
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02075720.c:
+    complete
+    .text       start:0x02075720 end:0x02075ac8
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_archive_stream_player.c:
+    complete
+    .text       start:0x02075ac8 end:0x02075b3c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/sound_fader.c:
+    complete
+    .text       start:0x02075de8 end:0x02075e58
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02075e58.c:
+    complete
+    .text       start:0x02075e58 end:0x02075e94
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02075e94.c:
+    complete
+    .text       start:0x02075e94 end:0x02075ee4
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02075ee4.c:
+    complete
+    .text       start:0x02075ee4 end:0x02076254
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/heap_list_common_head.c:
+    complete
+    .text       start:0x02076254 end:0x0207625c
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_0207625c.c:
+    complete
+    .text       start:0x0207625c end:0x020765b0
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/heap_expanded_allocator.c:
+    complete
+    .text       start:0x020765b0 end:0x0207673c
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_0207673c.c:
+    complete
+    .text       start:0x0207673c end:0x020767c0
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/code_020767c0.c:
+    complete
+    .text       start:0x020767c0 end:0x02076874
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02076874.c:
+    complete
+    .text       start:0x02076874 end:0x020769f0
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_020769fc.c:
+    complete
+    .text       start:0x020769fc end:0x02076a90
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/frame_heap_alloc_and_archive_files.c:
+    complete
+    .text       start:0x02076a90 end:0x02076b70
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02076b70.c:
+    complete
+    .text       start:0x02076b70 end:0x02076bc0

@@ -1,0 +1,6 @@
+#pragma once
+
+#include "types.h"
+
+void SND_StartPreparedSeq(int playerNo);
+void SND_PrepareSeq(int playerNo, const void *base, u32 offset, const void *bank);
