@@ -32,18 +32,6 @@ struct Unk0202add4 {
     /* 6 */ s16 mUnk_06;
 };
 
-struct Unk020817a0 {
-    /* 0 */ struct Unk020226d0 mUnk_00[2];
-};
-
-struct Unk020817f0 {
-    /* 0 */ struct Unk020812e8B mUnk_00[5];
-};
-
-struct Unk0208187c {
-    /* 0 */ struct Unk020226d0 mUnk_00[7];
-};
-
 struct Unk0202ae20 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -62,9 +50,6 @@ struct Unk0202ae20B {
     /* 20 */ NNSG2dCellDataBank *mUnk_20;
 };
 
-extern struct Unk020817a0 data_020817a0;
-extern struct Unk020817f0 data_020817f0;
-extern struct Unk0208187c data_0208187c;
 extern u8 data_020af9fc[];
 extern char data_020afa20[];
 extern u8 data_020d5158[];

@@ -5,18 +5,12 @@
 #include "main/code_0201c690.h"
 #include "main/code_0201d884.h"
 
-struct Unk02025f2cX;
 struct Unk02025f2cZ;
 struct Unk02026428Z;
 struct Unk020265b8Y;
-struct Unk020812e8;
 struct Unk020812e8B;
 struct Unk020d34c4;
 struct Unk0210bc6c;
-
-struct Unk02025f2cX {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
-};
 
 struct Unk02026428Z {
     /* 00 */ s32 pad_00[4];
@@ -44,22 +38,6 @@ struct Unk020265b8Y {
     /* 38 */ struct Unk0210bc6c *mUnk_38;
 };
 
-struct Unk020812e8 {
-    /* 0 */ struct Unk020812e8B mUnk_00;
-};
-
-struct Unk0208132c {
-    /* 0 */ struct Unk020812e8B mUnk_00[4];
-};
-
-struct Unk0208139c {
-    /* 0 */ struct Unk020226d0 mUnk_00[13];
-};
-
-extern struct Unk020812e8 data_020812e8;
-extern struct Unk02025f2cX data_02081304;
-extern struct Unk0208132c data_0208132c;
-extern struct Unk0208139c data_0208139c;
 extern u8 data_020aed74[];
 extern s32 data_020d4584;
 extern s32 data_020d4c68;

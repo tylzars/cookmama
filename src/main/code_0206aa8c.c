@@ -18,6 +18,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+void (*data_020be964[6])() = {func_0206b464, func_0206b3b8, func_0206b364, func_0206b12c, func_0206b090, func_0206b084};
+
 void func_0206b624(void) {
     struct Unk0206b12cW *v1;
     struct Unk0210bc6c *v2;

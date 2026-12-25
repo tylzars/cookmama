@@ -311,14 +311,19 @@ void func_0205b87c(void) {
 
 s32 func_0205b7b8(void) {
     s32 v1;
-    struct Unk0205b7b8Z b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg01_b00b.NCGR", 0, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 3},
+    };
 
-    b4 = data_02083f34;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(b4.mUnk_00[0], 0);
-    func_0202e4c4(b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 5, data_020bc608);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
@@ -328,15 +333,25 @@ s32 func_0205b7b8(void) {
 }
 
 void func_0205b6cc(void) {
-    struct Unk0205b6ccX b0;
+    struct Unk020226d0 b0[2] = {
+        {{0, 0, "data/yama/sp/MG019_sp00.NCBR", "data/yama/sp/MG019_sp00.NCER", "data/yama/sp/MG019_sp00.NANR",
+          "data/yama/sp/MG019_sp00.NCLR"}},
+        {{0,
+          0,
+          "data/yama/sp/MG019_sp10.NCBR",
+          "data/yama/sp/MG019_sp10.NCER",
+          "data/yama/sp/MG019_sp10.NANR",
+          "data/yama/sp/MG019_sp10.NCLR",
+          {0},
+          97280}},
+    };
 
-    b0 = data_02083f6c;
-    OS_SPrintf((char *) (b0.mUnk_00[1].mUnk_00.mUnk_08 + 0x15), data_020bc5d8, data_02111cf0->mUnk_02);
-    OS_SPrintf((char *) (b0.mUnk_00[1].mUnk_00.mUnk_0c + 0x15), data_020bc5e4, data_02111cf0->mUnk_02);
-    OS_SPrintf((char *) (b0.mUnk_00[1].mUnk_00.mUnk_10 + 0x15), data_020bc5f0, data_02111cf0->mUnk_02);
-    OS_SPrintf((char *) (b0.mUnk_00[1].mUnk_00.mUnk_14 + 0x15), data_020bc5fc, data_02111cf0->mUnk_02);
-    func_0202e0b8(&b0.mUnk_00[0], &data_02111cf4);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02111d5c);
+    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_08 + 0x15), data_020bc5d8, data_02111cf0->mUnk_02);
+    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_0c + 0x15), data_020bc5e4, data_02111cf0->mUnk_02);
+    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_10 + 0x15), data_020bc5f0, data_02111cf0->mUnk_02);
+    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_14 + 0x15), data_020bc5fc, data_02111cf0->mUnk_02);
+    func_0202e0b8(&b0[0], &data_02111cf4);
+    func_0202e0b8(&b0[1], &data_02111d5c);
     func_020383bc(0);
     func_0206ea34(2, &data_02111dc4);
 }

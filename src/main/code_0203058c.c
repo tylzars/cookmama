@@ -10,6 +10,8 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_0210b1a0;
+
 void func_020306d0(void) {
     s32 v5;
     s32 v6;

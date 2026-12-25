@@ -146,15 +146,19 @@ void func_0205efa8(void) {
 
 s32 func_0205ef00(void) {
     s32 v1;
-    u8 b4[28];
-    u8 b32[28];
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg01_a00b.NCGR", 0, "data/com/bg/MG_bg01_a00b.NSCR"}, 0, 2, 4},
+    };
 
-    *(struct Unk0205ef00Z *) ((u8 *) b4) = *(struct Unk0205ef00Z *) ((u8 *) data_02084104);
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4((void *) ((s32) b4), 0);
-    func_0202e4c4((void *) ((s32) b32), 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 2, (void *) ((s32) data_020bcc10));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -163,17 +167,27 @@ s32 func_0205ef00(void) {
 }
 
 void func_0205ee58(void) {
-    struct Unk0205ee58S v1;
+    struct Unk020226d0 v1[2] = {
+        {{0, 0, "data/yama/sp/MG026_sp00.NCBR", "data/yama/sp/MG026_sp00.NCER", "data/yama/sp/MG026_sp00.NANR",
+          "data/yama/sp/MG026_sp00.NCLR"}},
+        {{0,
+          0,
+          "data/yama/sp/MG026_sp10.NCBR",
+          "data/yama/sp/MG026_sp10.NCER",
+          "data/yama/sp/MG026_sp10.NANR",
+          "data/yama/sp/MG026_sp10.NCLR",
+          {0},
+          97280}},
+    };
     s8 v2;
 
-    v1 = data_0208413c;
     v2 = (func_020197fc()->mUnk_14 == 0 ? 0 : 2) + 0x30;
-    ((s8 *) v1.mUnk_00[1].mUnk_00.mUnk_08)[0x16] = v2;
-    ((s8 *) v1.mUnk_00[1].mUnk_00.mUnk_0c)[0x16] = v2;
-    ((s8 *) v1.mUnk_00[1].mUnk_00.mUnk_10)[0x16] = v2;
-    ((s8 *) v1.mUnk_00[1].mUnk_00.mUnk_14)[0x16] = v2;
-    func_0202e0b8(&v1.mUnk_00[0], &data_02112114);
-    func_0202e0b8(&v1.mUnk_00[1], &data_0211217c);
+    ((s8 *) v1[1].mUnk_00.mUnk_08)[0x16] = v2;
+    ((s8 *) v1[1].mUnk_00.mUnk_0c)[0x16] = v2;
+    ((s8 *) v1[1].mUnk_00.mUnk_10)[0x16] = v2;
+    ((s8 *) v1[1].mUnk_00.mUnk_14)[0x16] = v2;
+    func_0202e0b8(&v1[0], &data_02112114);
+    func_0202e0b8(&v1[1], &data_0211217c);
     func_020383bc(0);
     func_0206ea34(2, (struct Unk020d34c4 *) data_021121e4);
 }

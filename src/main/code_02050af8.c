@@ -25,6 +25,16 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk02050d6cV data_020baeb8[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
+                                        {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
+u8 data_020baed8[32] = "data/com/bg/MG_bg01_b00b.NCLR";
+struct Unk02050d6cU data_021108bc;
+struct Unk020d34c4 data_02110964;
+struct Unk020d34c4 data_02110a34;
+struct Unk020d34c4 data_02110a9c;
+struct Unk020d34c4 data_02110b04;
+s32 data_02110b6c;
+
 void func_0205168c(void) {
     struct Unk02051618Z *v1;
     struct Unk0210bc6c *v2;
@@ -119,14 +129,19 @@ void func_020514f8(void) {
 
 s32 func_02051450(void) {
     s32 v1;
-    struct Unk02051450Z b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg01_b00b.NCGR", 0, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 4},
+    };
 
-    b4 = data_020837e8;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(b4.mUnk_00[0], 0);
-    func_0202e4c4(b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 8, data_020baed8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -136,21 +151,29 @@ s32 func_02051450(void) {
 
 void func_02051374(void) {
     s32 v3;
-    struct Unk02051374Z b4;
+    struct Unk020226d0 b4[5] = {
+        {{0, 0, "data/tonaki/obj/MG042_sp00.NCBR", "data/tonaki/obj/MG042_sp00.NCER", "data/tonaki/obj/MG042_sp00.NANR",
+          "data/tonaki/obj/MG042_sp00.NCLR"}},
+        {{1, "data/tonaki/obj/MG042_sp00.NCGR", 0, "data/tonaki/obj/MG042_sp00.NCER", "data/tonaki/obj/MG042_sp00.NANR",
+          "data/tonaki/obj/MG042_sp00.NCLR"}},
+        {{1, "data/tonaki/obj/MG042_sp10.NCGR", 0, "data/tonaki/obj/MG042_sp10.NCER", 0,
+          "data/tonaki/obj/MG042_sp10.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b4 = data_02083820;
     v3 = func_020197fc()->mUnk_14;
     if (v3 >= 2) {
         v3 = 1;
     }
-    func_020379c8(&b4.mUnk_00[2], 0x18, v3 + 0xa);
-    func_0202e0b8(&b4.mUnk_00[0], &data_02110964);
-    func_0202e0b8(&b4.mUnk_00[2], &data_02110a34);
-    func_0202e0b8(&b4.mUnk_00[1], &data_021109cc);
-    func_0202e0b8(&b4.mUnk_00[3], &data_02110a9c);
-    func_0202e0b8(&b4.mUnk_00[4], &data_02110b04);
+    func_020379c8(&b4[2], 0x18, v3 + 0xa);
+    func_0202e0b8(&b4[0], &data_02110964);
+    func_0202e0b8(&b4[2], &data_02110a34);
+    func_0202e0b8(&b4[1], &data_021109cc);
+    func_0202e0b8(&b4[3], &data_02110a9c);
+    func_0202e0b8(&b4[4], &data_02110b04);
     func_020383bc(0);
-    func_0202e404(1, 1, 5, 1, b4.mUnk_00[2].mUnk_00.mUnk_14);
+    func_0202e404(1, 1, 5, 1, b4[2].mUnk_00.mUnk_14);
     func_02037fd8(&data_02110b04);
     func_0202e38c(3);
 }
@@ -169,14 +192,12 @@ void func_02051340(void) {
 }
 
 void func_020511f4(void) {
-    struct Unk02050af8Z *v1;
+    struct Unk02050af8Z *v1 = func_0202f368();
     struct Unk020d3328 *v2;
     struct Unk021139dc *v4;
     s32 v5;
-    struct Unk020511f4Z b0;
+    char *b0[5] = {"Remember!", "Remember!", "Remember!", "Remember!", "Remember!"};
 
-    v1 = func_0202f368();
-    b0 = data_020837d4;
     v2 = func_020197fc();
     data_021108b8 = &v2->mUnk_30;
     data_021108b8->mUnk_01 = 3;
@@ -199,7 +220,7 @@ void func_020511f4(void) {
     func_0202f564((s32(*)()) func_02038288, 0x15);
     func_02038384(1);
     func_02038394(v1->mUnk_44);
-    func_02037f5c(b0.mUnk_00[func_0202f6d0()]);
+    func_02037f5c(b0[func_0202f6d0()]);
     v1->mUnk_00 = func_020510d8;
 }
 

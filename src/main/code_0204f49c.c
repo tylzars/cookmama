@@ -28,6 +28,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+char data_020ba858[16] = "%d_a00a.NCGR";
+char data_020ba868[16] = "%d_a00a.NCLR";
+char data_020ba878[16] = "%d_a00a.NSCR";
+u8 data_020ba888[32] = "data/com/bg/MG_bg02_a00b.NCLR";
+struct Unk020d34c4 data_02110518;
+
 static inline u16 func_0204faf0_inline(u16 a0) {
     struct Unk021139dc *v1;
 
@@ -267,30 +273,38 @@ void func_0204f700(void) {
 }
 
 s32 func_0204f588(void) {
-    struct Unk0204f73cZ *v3;
+    struct Unk0204f73cZ *v3 = func_0202f368();
     s32 v1;
     s32 v5;
-    struct Unk02083590 b4;
+    struct Unk02019338 b4[3] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg02_a00b.NCGR", 0, "data/com/bg/MG_bg02_a00b.NSCR"}, 0, 1, 5},
+        {{3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
+         0,
+         0,
+         1},
+    };
 
-    v3 = func_0202f368();
-    b4 = data_02083590;
     if (v3->mUnk_30 == 0) {
         v1 = 2;
     } else {
         v1 = 0;
     }
-    OS_SPrintf((char *) (b4.mUnk_00[0].mUnk_04 + 0x12), data_020ba858, v1);
-    OS_SPrintf((char *) (b4.mUnk_00[0].mUnk_08 + 0x12), data_020ba868, v1);
-    OS_SPrintf((char *) (b4.mUnk_00[0].mUnk_0c + 0x12), data_020ba878, v1);
+    OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_04 + 0x12), data_020ba858, v1);
+    OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_08 + 0x12), data_020ba868, v1);
+    OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_0c + 0x12), data_020ba878, v1);
     func_0202c490();
     func_0202c3c4();
     if (data_021102c8 != 0xb) {
-        func_0202e4c4(&b4.mUnk_00[0], 0);
+        func_0202e4c4(&b4[0], 0);
     } else {
-        func_0202e4c4(&b4.mUnk_00[2], 0);
+        func_0202e4c4(&b4[2], 0);
     }
     if (v3->mUnk_30 == 0 || data_021102c8 == 0xb) {
-        func_0202e4c4(&b4.mUnk_00[1], 0);
+        func_0202e4c4(&b4[1], 0);
     }
     func_02038554();
     func_0202e404(0, 1, 5, 8, data_020ba888);
@@ -305,21 +319,28 @@ s32 func_0204f588(void) {
 }
 
 void func_0204f49c(void) {
-    struct Unk0204f49cX b0;
+    void *v1 = func_0202f368();
+    struct Unk020226d0 b0[5] = {
+        {{0, 0, "data/tonaki/obj/MG005_sp11.NCBR", "data/tonaki/obj/MG005_sp11.NCER", "data/tonaki/obj/MG005_sp11.NANR",
+          "data/tonaki/obj/MG005_sp11.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
+        {{2, "data/com/obj/MG012_up00.NCGR", 0, "data/com/obj/MG012_up00.NCER", "data/com/obj/MG012_up00.NANR",
+          "data/com/obj/MG012_up00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 0, 512}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
+    };
 
-    func_0202f368();
-    b0 = data_020835e4;
-    func_020379c8(&b0.mUnk_00[0], 0x18, data_021102c8 + 0xa);
+    func_020379c8(&b0[0], 0x18, data_021102c8 + 0xa);
     if (data_021102c8 == 0xb) {
-        func_020379c8(&b0.mUnk_00[1], 0x15, 0);
+        func_020379c8(&b0[1], 0x15, 0);
     } else {
-        func_020379c8(&b0.mUnk_00[1], 0x15, 1);
+        func_020379c8(&b0[1], 0x15, 1);
     }
-    func_0202e0b8(&b0.mUnk_00[0], &data_021103e0);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02110448);
-    func_0202e0b8(&b0.mUnk_00[3], &data_02110518);
-    func_0202e0b8(&b0.mUnk_00[4], &data_02110580);
-    func_0202e0b8(&b0.mUnk_00[2], &data_021104b0);
+    func_0202e0b8(&b0[0], &data_021103e0);
+    func_0202e0b8(&b0[1], &data_02110448);
+    func_0202e0b8(&b0[3], &data_02110518);
+    func_0202e0b8(&b0[4], &data_02110580);
+    func_0202e0b8(&b0[2], &data_021104b0);
     func_020383bc(0);
     func_0202e38c(3);
 }

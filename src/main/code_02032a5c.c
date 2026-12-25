@@ -19,6 +19,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+s16 data_020b1dd0[8] = {0xb, 0xc, 0xd, 0x14, 0x15, 0x10, 0x10, 0x10};
+
 void func_02032a5c(void) {
     struct Unk02033c40Z *v1;
     s32 v21;

@@ -5,20 +5,10 @@
 #include "main/code_020194b8.h"
 #include "main/code_02067940.h"
 
-struct Unk02068688Z;
-struct Unk020687c0Z;
 struct Unk02068ae4X;
 struct Unk020be37c;
 struct Unk020d34c4;
 struct Unk0210bc6c;
-
-struct Unk02068688Z {
-    /* 00 */ struct Unk020226d0 mUnk_00[3];
-};
-
-struct Unk020687c0Z {
-    /* 0 */ s32 mUnk_00[2][7];
-};
 
 struct Unk02068ae4X {
     /* 00 */ void (*mUnk_00)();
@@ -33,8 +23,6 @@ struct Unk02068ae4X {
     /* 38 */ s32 mUnk_38;
 };
 
-extern struct Unk020687c0Z data_020846b0;
-extern struct Unk02068688Z data_020846e8;
 extern struct Unk020be37c data_020be37c[];
 extern u8 data_020be64c[];
 extern struct Unk020d34c4 data_02113030[];

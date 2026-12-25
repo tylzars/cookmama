@@ -23,6 +23,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020ba508[32] = "data/com/bg/MG_bg00_a01b.NCLR";
+struct Unk0210b878B *data_021100cc;
+struct Unk020d34c4 data_02110128;
+struct Unk020d34c4 data_021101f8;
+struct Unk020d34c4 data_02110260;
+
 void func_0204ddb8(void) {
     struct Unk0204ddb8Z *v1;
     s32 v2;
@@ -190,14 +196,19 @@ void func_0204d8d0(void) {
 
 s32 func_0204d828(void) {
     s32 v1;
-    struct Unk0204d828Z b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg00_a01b.NCGR", 0, "data/com/bg/MG_bg00_a01b.NSCR"}, 0, 1, 4},
+    };
 
-    b4 = data_020834b8;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4.mUnk_00[0], 0);
-    func_0202e4c4(&b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 8, data_020ba508);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -206,14 +217,20 @@ s32 func_0204d828(void) {
 }
 
 void func_0204d77c(void) {
-    struct Unk0204d77cX b0;
+    struct Unk020226d0 b0[4] = {
+        {{0, 0, "data/tonaki/obj/MG045_sp00.NCBR", "data/tonaki/obj/MG045_sp00.NCER", "data/tonaki/obj/MG045_sp00.NANR",
+          "data/tonaki/obj/MG045_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG045_sp10.NCBR", "data/tonaki/obj/MG045_sp10.NCER", "data/tonaki/obj/MG045_sp10.NANR",
+          "data/tonaki/obj/MG045_sp10.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_020834f0;
-    func_020379c8(&b0.mUnk_00[1], 0x18, data_020ba4cc[data_021100d0].mUnk_04);
-    func_0202e0b8(&b0.mUnk_00[0], &data_02110128);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02110190);
-    func_0202e0b8(&b0.mUnk_00[2], &data_021101f8);
-    func_0202e0b8(&b0.mUnk_00[3], &data_02110260);
+    func_020379c8(&b0[1], 0x18, data_020ba4cc[data_021100d0].mUnk_04);
+    func_0202e0b8(&b0[0], &data_02110128);
+    func_0202e0b8(&b0[1], &data_02110190);
+    func_0202e0b8(&b0[2], &data_021101f8);
+    func_0202e0b8(&b0[3], &data_02110260);
     func_020383bc(0);
     func_0202e38c(3);
 }

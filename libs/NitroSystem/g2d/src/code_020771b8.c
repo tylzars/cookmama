@@ -4,6 +4,8 @@
 #include "main/code_0202ae20.h"
 #include "registers.h"
 
+u16 data_02115574;
+
 static inline void SendTranslation(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_TRANS = a0;
     reg_G3_MTX_TRANS = a1;

@@ -5,30 +5,9 @@
 #include "main/code_0201c690.h"
 
 struct Unk0205ba0cY;
-struct Unk0206491cX;
-struct Unk020649d0X;
-struct Unk020649d0Y;
-struct Unk020649d0Z;
 struct Unk020651b4X;
 struct Unk020d34c4;
 struct Unk0210bc6c;
-
-struct Unk0206491cX {
-    /* 0 */ struct Unk020226d0 mUnk_00[2];
-};
-
-struct Unk020649d0Z {
-    /* 0 */ s32 pad_00[7];
-};
-
-struct Unk020649d0X {
-    /* 0 */ struct Unk020649d0Z mUnk_00;
-};
-
-struct Unk020649d0Y {
-    /* 00 */ struct Unk020649d0Z mUnk_00;
-    /* 1c */ s32 pad_1c[1];
-};
 
 struct Unk020651b4X {
     /* 00 */ s32 pad_00[4];
@@ -48,8 +27,6 @@ struct Unk020651b4X {
     /* 5c */ s32 mUnk_5c;
 };
 
-extern struct Unk020649d0X data_02084490;
-extern struct Unk0206491cX data_020844ac;
 extern struct Unk020d34c4 data_02112a64[];
 extern void (*data_02112acc)();
 extern s32 data_02112ad0;

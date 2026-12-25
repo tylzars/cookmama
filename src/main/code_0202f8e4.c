@@ -183,22 +183,40 @@ s32 func_020301b4(void) {
 }
 
 s32 func_0203014c(void) {
-    struct Unk020819c8 b0;
+    struct Unk02019338 b0[2] = {
+        {{3, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
+          "data/is/menu/bg/info_D03_bg00.NSCR"},
+         0,
+         0,
+         1},
+        {{7, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 1},
+    };
 
-    b0 = data_020819c8;
-    func_0202e4c4(&b0.mUnk_00[0], 0);
-    func_0202e4c4(&b0.mUnk_00[1], 0);
+    func_0202e4c4(&b0[0], 0);
+    func_0202e4c4(&b0[1], 0);
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     return 0x5000000;
 }
 
 void func_0203009c(void) {
     s32 v5;
-    struct Unk02081a00 b4;
+    struct Unk020226d0 b4[7] = {
+        {{0, 0, "data/is/menu/obj/info_D00_oj00*.NCBR", "data/is/menu/obj/info_D00_oj000.NCER",
+          "data/is/menu/obj/info_D00_oj000.NANR", "data/is/menu/obj/info_D00_oj000.NCLR"}},
+        {{0, 0, "data/is/title/obj/cld_D00_oj00*.NCBR", "data/is/title/obj/cld_D00_oj000.NCER", 0,
+          "data/is/title/obj/cld_D00_oj000.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/is/menu/obj/info_U03_oj00*.NCGR", 0, "data/is/menu/obj/info_U03_oj000.NCER",
+          "data/is/menu/obj/info_U03_oj000.NANR", "data/is/menu/obj/info_U03_oj000.NCLR"}},
+        {{2, "data/is/menu/obj/info_U01_oj02.NCGR", 0, "data/is/menu/obj/info_U01_oj02.NCER",
+          "data/is/menu/obj/info_U01_oj02.NANR"}},
+        {{2, "data/is/menu/obj/info_U02_oj00.NCGR", 0, "data/is/menu/obj/info_U02_oj00.NCER",
+          "data/is/menu/obj/info_U02_oj00.NANR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b4 = data_02081a00;
     for (v5 = 0; v5 < 7; v5++) {
-        func_0202e0b8(&b4.mUnk_00[v5], &(&data_0210aec0)[v5]);
+        func_0202e0b8(&b4[v5], &(&data_0210aec0)[v5]);
     }
     func_0202e404(1, 2, 6, 3, data_020b0130);
     func_0202e404(1, 2, 4, 1, data_020b0154);

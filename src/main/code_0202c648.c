@@ -24,6 +24,14 @@
 #include "main/code_02053080.h"
 #include "registers.h"
 
+char data_020afa4c[4] = "*";
+struct Unk0202c610 *data_020e82a4;
+s8 *data_020e82a8;
+s8 data_020e834c;
+s8 data_020e8350;
+s32 data_020e8354;
+struct Unk0202e6ac *data_020e8358;
+
 void func_0202cfb4(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     s32 k = a0 - 3;
     s16 w = 0;

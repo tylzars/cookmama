@@ -17,15 +17,28 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-void func_02052390(void) {
-    struct Unk02052390X b0;
+s16 data_02110b74[4];
+u8 data_02110c6c[104];
+u8 data_02110cd4[104];
+u8 data_02110d3c[104];
 
-    b0 = data_02083904;
-    func_0202e0b8(&b0.mUnk_00[0], &data_02110b9c);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02110c04);
-    func_0202e0b8(&b0.mUnk_00[2], (struct Unk020d34c4 *) data_02110c6c);
-    func_0202e0b8(&b0.mUnk_00[3], (struct Unk020d34c4 *) data_02110cd4);
-    func_0202e0b8(&b0.mUnk_00[4], (struct Unk020d34c4 *) data_02110d3c);
+void func_02052390(void) {
+    struct Unk020226d0 b0[5] = {
+        {{0, 0, "data/tonaki/obj/MG016_sp00.NCBR", "data/tonaki/obj/MG016_sp00.NCER", "data/tonaki/obj/MG016_sp00.NANR",
+          "data/tonaki/obj/MG016_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG016_sp10.NCBR", "data/tonaki/obj/MG016_sp10.NCER", "data/tonaki/obj/MG016_sp10.NANR",
+          "data/tonaki/obj/MG016_sp10.NCLR"}},
+        {{2, "data/tonaki/obj/MG016_sp10.NCGR", 0, "data/tonaki/obj/MG016_sp10.NCER", 0,
+          "data/tonaki/obj/MG016_sp10.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 0, 512}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
+    };
+
+    func_0202e0b8(&b0[0], &data_02110b9c);
+    func_0202e0b8(&b0[1], &data_02110c04);
+    func_0202e0b8(&b0[2], (struct Unk020d34c4 *) data_02110c6c);
+    func_0202e0b8(&b0[3], (struct Unk020d34c4 *) data_02110cd4);
+    func_0202e0b8(&b0[4], (struct Unk020d34c4 *) data_02110d3c);
     func_020383bc(0);
     func_0202e38c(3);
 }

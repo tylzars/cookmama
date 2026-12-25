@@ -26,6 +26,14 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0207a3a8.h"
 
+const struct Unk0202e848V data_020819c0 = {{0, 0xc0000}};
+char data_020afa88[12] = "font_base00";
+char data_020afa94[32] = "data/font/obj/font_base00.NCLR";
+struct Unk021008c8B *data_021008c8;
+struct Unk0202e848B data_02100904;
+struct Unk0202e848B data_0210094c;
+struct Unk0202e848B data_02100994;
+
 void func_0202ebc4(s32 a0) {
     if (a0 < 0) {
         NNS_SndPlayerStopSeqAll(0xf);

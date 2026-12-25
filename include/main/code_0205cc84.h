@@ -4,19 +4,7 @@
 #include "main/code_0201c690.h"
 
 struct Unk0205ba0cY;
-struct Unk0205ccfcX;
-struct Unk0205cd64Z;
 
-struct Unk0205ccfcX {
-    /* 0 */ struct Unk020226d0 mUnk_00[2];
-};
-
-struct Unk0205cd64Z {
-    /* 0 */ s32 mUnk_00[2][7];
-};
-
-extern struct Unk0205cd64Z data_02083fe8;
-extern struct Unk0205ccfcX data_02084020;
 extern u8 data_020bc7f0[];
 extern struct Unk020d34c4 data_02111f00;
 extern struct Unk020d34c4 data_02111fd4;

@@ -12,6 +12,8 @@
 #include "code_0200d82c.h"
 #include "thread_scheduler_2.h"
 
+u8 data_020c4ca0[96];
+
 void func_0200ca50(void (*a0)()) {
     CARDiCommon *const v1 = &gAccessState;
 

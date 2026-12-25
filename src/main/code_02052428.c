@@ -355,9 +355,12 @@ void func_020524b0(void) {
 
 s32 func_02052428(void) {
     s32 v1;
-    struct Unk02052428Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg01_c01a.NCGR", "data/com/bg/MG_bg01_c01a.NCLR", "data/com/bg/MG_bg01_c01a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_020838e8.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();

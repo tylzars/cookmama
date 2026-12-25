@@ -13,6 +13,8 @@
 #include "frame_heap_alloc_and_archive_files.h"
 #include "thread_scheduler_4.h"
 
+s32 data_020c2c10;
+
 void func_02004e34(void) {
     u8 *v1;
 

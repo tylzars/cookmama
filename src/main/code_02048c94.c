@@ -2,6 +2,7 @@
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
+#include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c078.h"
@@ -21,6 +22,9 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+
+struct Unk020d34c4 data_0210f7d8;
+struct Unk020d34c4 data_0210f840;
 
 void func_02049594(void) {
     struct Unk02049594Z *v1;
@@ -89,12 +93,16 @@ void func_02049474(void) {
 
 s32 func_02049408(void) {
     s32 v1;
-    struct Unk02049408Y b0;
+    struct Unk02019338 b0[1] = {
+        {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
+         0,
+         0,
+         1},
+    };
 
-    b0.mUnk_00 = data_020830dc.mUnk_00;
     func_0202c490();
     func_0202c3c4();
-    func_0202e4c4(&b0, 0);
+    func_0202e4c4(&b0[0], 0);
     func_02038554();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -103,13 +111,19 @@ s32 func_02049408(void) {
 }
 
 void func_02049388(void) {
-    struct Unk02049388X v1;
+    struct Unk020226d0 v1[4] = {
+        {{0, 0, "data/tonaki/obj/MG062_sp00.NCBR", "data/tonaki/obj/MG062_sp00.NCER", "data/tonaki/obj/MG062_sp00.NANR",
+          "data/tonaki/obj/MG062_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG062_sp10.NCBR", "data/tonaki/obj/MG062_sp10.NCER", "data/tonaki/obj/MG062_sp10.NANR",
+          "data/tonaki/obj/MG062_sp10.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    v1 = data_020830f8;
-    func_0202e0b8(&v1.mUnk_00[0], &data_0210f708);
-    func_0202e0b8(&v1.mUnk_00[1], &data_0210f770);
-    func_0202e0b8(&v1.mUnk_00[2], &data_0210f7d8);
-    func_0202e0b8(&v1.mUnk_00[3], &data_0210f840);
+    func_0202e0b8(&v1[0], &data_0210f708);
+    func_0202e0b8(&v1[1], &data_0210f770);
+    func_0202e0b8(&v1[2], &data_0210f7d8);
+    func_0202e0b8(&v1[3], &data_0210f840);
     func_020383bc(0);
     func_0202e38c(3);
 }

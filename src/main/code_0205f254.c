@@ -385,17 +385,15 @@ void func_0205f3fc(void) {
 }
 
 void func_0205f254(void) {
-    struct Unk0205f254X *v1;
+    struct Unk0205f254X *v1 = func_0202f368();
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     struct Unk0205febcZ *v7;
-    struct Unk0205f254Z b0;
+    s32 b0[4] = {106, 106, 107, 108};
 
-    v1 = func_0202f368();
-    b0 = data_0208418c;
     v2 = 3;
     if (data_0211224c == 1) {
         v4 = v1->mUnk_28 / 2;
@@ -418,13 +416,13 @@ void func_0205f254(void) {
             func_0202ebc4(0x6a);
             func_0202ebc4(0x6b);
             func_0202ebc4(0x6c);
-            func_0202ec14(b0.mUnk_00[v3]);
+            func_0202ec14(b0[v3]);
         } else if (v7->mUnk_1c[v7->mUnk_44] < v7->mUnk_1c[v4]) {
             v7->mUnk_44 = v4;
             func_0202ebc4(0x6a);
             func_0202ebc4(0x6b);
             func_0202ebc4(0x6c);
-            func_0202ec14(b0.mUnk_00[v3]);
+            func_0202ec14(b0[v3]);
         }
     }
     func_0202bfe4(v1->mUnk_24, v2);

@@ -5,7 +5,6 @@
 
 struct Unk0205ba0cY;
 struct Unk0205bfd4W;
-struct Unk0205cba8Z;
 struct Unk020d34c4;
 struct Unk0210bc6c;
 
@@ -27,11 +26,6 @@ struct Unk0205bfd4W {
     /* 64 */ s32 mUnk_64;
 };
 
-struct Unk0205cba8Z {
-    /* 0 */ s32 mUnk_00[11];
-};
-
-extern struct Unk0205cba8Z data_02083fbc;
 extern void (*data_020bc7c8[])();
 extern void (*data_02111e2c)();
 extern struct Unk020d34c4 data_02111e30;

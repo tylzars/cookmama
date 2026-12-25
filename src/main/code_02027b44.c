@@ -160,10 +160,36 @@ s32 func_02027c80(void) {
 }
 
 void func_02027bac(s32 a0) {
-    struct Unk020815a4 b4;
+    struct Unk02019338 b4[8] = {
+        {{3, "data/is/title/bg/sig_office.NCGR", "data/is/title/bg/sig_office.NCLR",
+          "data/is/title/bg/sig_office.NSCR"},
+         0,
+         0,
+         1},
+        {{3, "data/is/title/bg/tai_lgw01.NCGR", "data/is/title/bg/tai_lgw01.NCLR", "data/is/title/bg/tai_lgw01.NSCR"},
+         0,
+         0,
+         1},
+        {{7, "data/is/title/bg/maj_lgw01.NCGR", "data/is/title/bg/maj_lgw01.NCLR", "data/is/title/bg/maj_lgw01.NSCR"},
+         0,
+         0,
+         1},
+        {{3, "data/is/title/bg/top_D01_bg01.NCGR", "data/is/title/bg/top_D01_bg01.NCLR",
+          "data/is/title/bg/top_D01_bg01.NSCR"},
+         0,
+         0,
+         1},
+        {{1, "data/is/title/bg/top_D01_bg00.NCGR", 0, "data/is/title/bg/top_D01_bg00.NSCR"}, 0, 4, 3},
+        {{1, "data/is/title/bg/top_D01_bg02.NCGR", 0, "data/is/title/bg/top_D01_bg02.NSCR"}, 0, 4, 3},
+        {{7, "data/is/title/bg/top_U01_bg01.NCGR", "data/is/title/bg/top_U01_bg01.NCLR",
+          "data/is/title/bg/top_U01_bg01.NSCR"},
+         0,
+         0,
+         1},
+        {{6, "data/is/title/bg/top_U01_bg000.NCGR", 0, "data/is/title/bg/top_U01_bg000.NSCR"}, 0, 2, 3},
+    };
 
-    b4 = data_020815a4;
-    func_0202e4c4(&b4.mUnk_00[a0], 0);
+    func_0202e4c4(&b4[a0], 0);
     if (a0 == 7) {
         func_0202e404(0, 2, 4, 8, data_020af340);
         return;
@@ -182,11 +208,21 @@ void func_02027b44(void) {
     s32 v5;
     struct Unk020d34c4 *v3;
     struct Unk020226d0 *v4;
-    struct Unk02081684 b0;
+    struct Unk020226d0 b0[6] = {
+        {{0, 0, "data/is/title/obj/top_D01_oj00*.NCBR", "data/is/title/obj/top_D01_oj000.NCER",
+          "data/is/title/obj/top_D01_oj000.NANR", "data/is/title/obj/top_D01_oj000.NCLR"}},
+        {{1, "data/is/title/obj/top_D01_oj01.NCGR", 0, "data/is/title/obj/top_D01_oj01.NCER",
+          "data/is/title/obj/top_D01_oj01.NANR", "data/is/title/obj/top_D01_oj01.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_anim00.NCBR", "data/is/menu/obj/info_anim00.NCER",
+          "data/is/menu/obj/info_anim00.NANR", "data/is/menu/obj/info_anim00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/is/title/obj/top_U01_oj00.NCGR", 0, "data/is/title/obj/top_U01_oj00.NCER",
+          "data/is/title/obj/top_U01_oj00.NANR", "data/is/title/obj/top_U01_oj00.NCLR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_02081684;
     v3 = &data_020d4c78;
-    v4 = b0.mUnk_00;
+    v4 = b0;
     for (v5 = 0; v5 < 6; v5++) {
         func_0202e0b8(v4, v3);
         v3++;

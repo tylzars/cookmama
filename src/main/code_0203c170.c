@@ -26,6 +26,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s16 data_020b7120[6] = {0x5dc, 0x3e8, 0x2bc, 0x1c2, 0x168, 0};
+struct Unk020d34c4 data_0210d374;
+struct Unk020d34c4 data_0210d3dc;
+struct Unk020d34c4 data_0210d444;
+u8 data_0210d4ac[104];
+
 void func_0203cb6c(void) {
     struct Unk0203cb6cZ *v1;
     struct Unk021139ac *v2;
@@ -155,9 +161,12 @@ void func_0203c994(void) {
 
 s32 func_0203c90c(void) {
     s32 v1;
-    struct Unk0203c90cY b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02082574.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
@@ -170,13 +179,19 @@ s32 func_0203c90c(void) {
 }
 
 void func_0203c88c(void) {
-    struct Unk0203c88cX b0;
+    struct Unk020226d0 b0[4] = {
+        {{0, 0, "data/tonaki/obj/MG037_sp00.NCBR", "data/tonaki/obj/MG037_sp00.NCER", "data/tonaki/obj/MG037_sp00.NANR",
+          "data/tonaki/obj/MG037_sp00.NCLR"}},
+        {{2, "data/tonaki/obj/MG037_up00.NCGR", 0, "data/tonaki/obj/MG037_up00.NCER", "data/tonaki/obj/MG037_up00.NANR",
+          "data/tonaki/obj/MG037_up00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 0, 512}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
+    };
 
-    b0 = data_02082590;
-    func_0202e0b8(&b0.mUnk_00[0], &data_0210d374);
-    func_0202e0b8(&b0.mUnk_00[1], &data_0210d3dc);
-    func_0202e0b8(&b0.mUnk_00[2], &data_0210d444);
-    func_0202e0b8(&b0.mUnk_00[3], (struct Unk020d34c4 *) data_0210d4ac);
+    func_0202e0b8(&b0[0], &data_0210d374);
+    func_0202e0b8(&b0[1], &data_0210d3dc);
+    func_0202e0b8(&b0[2], &data_0210d444);
+    func_0202e0b8(&b0[3], (struct Unk020d34c4 *) data_0210d4ac);
     func_020383bc(0);
     func_0202e38c(3);
 }

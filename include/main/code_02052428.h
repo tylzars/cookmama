@@ -4,9 +4,6 @@
 #include "main/code_020194b8.h"
 
 struct Unk0202ae20;
-struct Unk02052428X;
-struct Unk02052428Y;
-struct Unk02052428Z;
 struct Unk02052614Z;
 struct Unk0205267cS;
 struct Unk0205267cT;
@@ -19,19 +16,6 @@ struct Unk02052b00Z;
 struct Unk02052b00_108;
 struct Unk020d34c4;
 struct Unk0210bc6c;
-
-struct Unk02052428Z {
-    /* 0 */ s32 pad_00[7];
-};
-
-struct Unk02052428X {
-    /* 0 */ struct Unk02052428Z mUnk_00;
-};
-
-struct Unk02052428Y {
-    /* 00 */ struct Unk02052428Z mUnk_00;
-    /* 1c */ s32 pad_1c[1];
-};
 
 struct Unk02052614Z {
     /* 00 */ s32 (*mUnk_00)();
@@ -116,7 +100,6 @@ struct Unk02052b00_108 {
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
 };
 
-extern struct Unk02052428X data_020838e8;
 extern struct Unk0205267cV data_020bb25e[];
 extern s16 data_02110da4;
 extern s16 data_02110da8;

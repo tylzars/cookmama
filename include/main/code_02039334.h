@@ -68,7 +68,6 @@ struct Unk02082324 {
     /* 0 */ struct Unk02025f2cZ mUnk_00;
 };
 
-extern struct Unk02082324 data_02082324;
 extern struct Unk020b6648 data_020b6648[];
 extern s16 data_0210cc2e[];
 extern struct Unk020d34c4 data_0210cca8;

@@ -22,6 +22,15 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 (*data_021138d4)();
+struct Unk020d34c4 data_021138d8;
+struct Unk02113940 data_02113940;
+u16 data_02113948[12];
+s8 data_02113960;
+struct Unk0202e6ac *data_02113964;
+s32 data_02113968;
+struct Unk02113978 data_02113978;
+
 void func_0206e644(void) {
     MIC_Init();
     PM_SetAmp(1);
@@ -175,12 +184,10 @@ s32 func_0206e238(void) {
 }
 
 void func_0206e1f0(void) {
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {
+        {0, 0, "data/yama/sp/MG_mess00*.NCBR", "data/yama/sp/MG_mess000.NCER", 0, "data/yama/sp/MG_mess000.NCLR"}};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02084a74.mUnk_00;
-    func_0202e0b8(v1, &data_021138d8);
+    func_0202e0b8(&b0, &data_021138d8);
 }
 
 void func_0206e1dc(void) {
@@ -265,12 +272,10 @@ void func_0206df94(void) {
 }
 
 void func_0206df2c(void) {
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER",
+                              "data/com/obj/MG_yaji00.NANR", "data/com/obj/MG_yaji00.NCLR"}};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02084a4c.mUnk_00;
-    func_0202e0b8(v1, data_0211386c);
+    func_0202e0b8(&b0, data_0211386c);
     func_0206df1c(data_0211386c);
     data_02113844[0]->mUnk_14 = func_0206da04;
 }

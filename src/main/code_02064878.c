@@ -26,6 +26,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d34c4 data_02112a64[1];
+
 void func_02065420(void) {
     struct Unk020651b4X *v1;
     struct Unk020d3328 *v2;
@@ -415,9 +417,12 @@ void func_02064a58(void) {
 
 s32 func_020649d0(void) {
     s32 v1;
-    struct Unk020649d0Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b01a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02084490.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b4, 0);
@@ -430,15 +435,18 @@ s32 func_020649d0(void) {
 }
 
 void func_0206491c(void) {
-    struct Unk0206491cX b0;
+    struct Unk020226d0 b0[2] = {
+        {{0, 0, "data/yama/sp/MG038_sp01.NCBR", "data/yama/sp/MG038_sp01.NCER", "data/yama/sp/MG038_sp01.NANR",
+          "data/yama/sp/MG038_sp01.NCLR"}},
+        {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
+    };
 
-    b0 = data_020844ac;
-    b0.mUnk_00[0].mUnk_00.mUnk_08[0x16] = data_02112990 + 0x30;
-    b0.mUnk_00[0].mUnk_00.mUnk_0c[0x16] = data_02112990 + 0x30;
-    b0.mUnk_00[0].mUnk_00.mUnk_10[0x16] = data_02112990 + 0x30;
-    b0.mUnk_00[0].mUnk_00.mUnk_14[0x16] = data_02112990 + 0x30;
-    func_0202e0b8(&b0.mUnk_00[0], &data_02112994);
-    func_0202e0b8(&b0.mUnk_00[1], &data_021129fc);
+    b0[0].mUnk_00.mUnk_08[0x16] = data_02112990 + 0x30;
+    b0[0].mUnk_00.mUnk_0c[0x16] = data_02112990 + 0x30;
+    b0[0].mUnk_00.mUnk_10[0x16] = data_02112990 + 0x30;
+    b0[0].mUnk_00.mUnk_14[0x16] = data_02112990 + 0x30;
+    func_0202e0b8(&b0[0], &data_02112994);
+    func_0202e0b8(&b0[1], &data_021129fc);
     func_020383bc(0);
     func_0206df2c();
     func_0206ea34(2, data_02112a64);

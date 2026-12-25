@@ -18,6 +18,9 @@
 #include "main/code_0202dfd8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
+const u8 data_02080acc[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_020c8210[45312];
+
 static inline void clearChildBit(s32 a0) {
     u16 v1 = ~a0;
 

@@ -1862,6 +1862,7 @@ src/main/code_02066cf4.c:
 // provisional: file name and boundaries
 src/main/code_02067940.c:
     .text       start:0x02067940 end:0x020685ec
+    .rodata     start:0x02084694 end:0x020846b0
 
 // provisional: file name and boundaries
 src/main/code_020685ec.c:

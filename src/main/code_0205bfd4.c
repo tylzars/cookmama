@@ -17,14 +17,12 @@ void (*data_020bc7c8[10])() = {func_0205c938, func_0205c61c, func_0205c310, func
                                func_0205bc78, func_0205bc78, func_0205bc78, func_0205bc78, func_0205bc78};
 
 void func_0205cba8(void) {
-    struct Unk0205bfd4W *v2;
+    struct Unk0205bfd4W *v2 = func_0202f368();
     s16 v3;
-    struct Unk0205cba8Z b16;
+    s32 b16[11] = {10, 4, 6, 7, 16, 17, 18, 19, 20, 21, 22};
 
-    v2 = func_0202f368();
-    b16 = data_02083fbc;
     for (v3 = 0; v3 < 0xb; v3++) {
-        v2->mUnk_1c[v3] = func_0202b024(1, &data_02111e30, b16.mUnk_00[v3], -1, 0x80);
+        v2->mUnk_1c[v3] = func_0202b024(1, &data_02111e30, b16[v3], -1, 0x80);
         v2->mUnk_1c[v3]->mUnk_06 = 0x68;
         v2->mUnk_1c[v3]->mUnk_08 = 0x60;
         v2->mUnk_1c[v3]->mUnk_0a = v3 == 1 ? 0x1e : 0x14;

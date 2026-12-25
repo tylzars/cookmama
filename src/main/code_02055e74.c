@@ -23,6 +23,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_02111630[104];
+
 void func_02056afc(void) {
     s32 (**v1)();
 
@@ -289,9 +291,12 @@ void func_020561b8(void) {
 
 s32 func_02056130(void) {
     s32 v1;
-    struct Unk02056130Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02083c6c.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
@@ -305,10 +310,16 @@ s32 func_02056130(void) {
 
 void func_020560c4(void) {
     struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {{0,
+                              0,
+                              "data/yama/sp/MG008_sp00.NCBR",
+                              "data/yama/sp/MG008_sp00.NCER",
+                              "data/yama/sp/MG008_sp00.NANR",
+                              "data/yama/sp/MG008_sp00.NCLR",
+                              {0},
+                              97280}};
 
     v1 = &b0;
-    v1->mUnk_00 = data_02083c88.mUnk_00;
     func_0202e0b8(v1, &data_021115c8);
     func_020383bc(0);
     func_0206df2c();

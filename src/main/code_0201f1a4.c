@@ -94,12 +94,27 @@ s32 func_0201f2b4(void) {
 }
 
 s32 func_0201f20c(void) {
-    struct Unk02080e3c b4;
+    struct Unk02019338 b4[3] = {
+        {{3, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
+          "data/is/menu/bg/info_D03_bg00.NSCR"},
+         0,
+         0,
+         1},
+        {{7, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
+          "data/is/menu/bg/info_D03_bg00.NSCR"},
+         0,
+         0,
+         1},
+        {{5, "data/is/title/bg/top_U01_bg000.NCGR", "data/is/title/bg/top_U01_bg000.NCLR",
+          "data/is/title/bg/top_U01_bg000.NSCR"},
+         0,
+         2,
+         3},
+    };
 
-    b4 = data_02080e3c;
-    func_0202e4c4(&b4.mUnk_00[0], 0);
-    func_0202e4c4(&b4.mUnk_00[1], 0);
-    func_0202e4c4(&b4.mUnk_00[2], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
+    func_0202e4c4(&b4[2], 0);
     func_0202e404(0, 2, 0, 1, data_020aa42c);
     *(volatile s32 *) 0x4001014 = 0x40000;
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;

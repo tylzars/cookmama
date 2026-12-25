@@ -89,24 +89,34 @@ s32 func_0201fee8(void) {
 }
 
 void func_0201fea8(void) {
-    struct Unk0201fea8Y *v1;
-    struct Unk0201fea8Y b0;
+    struct Unk02019338 b0 = {
+        {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
+        0,
+        0,
+        1};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02081020.mUnk_00;
-    func_0202e4c4(v1, 0);
+    func_0202e4c4(&b0, 0);
     func_02038554();
 }
 
 void func_0201fe1c(void) {
     s32 v1;
-    struct Unk0201fe1cZ b0;
+    struct Unk020226d0 b0[5] = {
+        {{0, 0, "data/com/obj/MG_c_ksp00.NCBR", "data/com/obj/MG_c_ksp00.NCER", "data/com/obj/MG_c_ksp00.NANR",
+          "data/com/obj/MG_c_ksp00.NCLR"}},
+        {{0, 0, "data/is/game/obj/MG028_sp00.NCBR", "data/is/game/obj/MG028_sp00.NCER",
+          "data/is/game/obj/MG028_sp00.NANR", "data/is/game/obj/MG028_sp00.NCLR"}},
+        {{0, 0, "data/is/game/obj/MG028_sp10.NCBR", "data/is/game/obj/MG028_sp10.NCER",
+          "data/is/game/obj/MG028_sp10.NANR", "data/is/game/obj/MG028_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER", "data/com/obj/MG_yaji00.NANR",
+          "data/com/obj/MG_yaji00.NCLR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_0208103c;
     func_020383bc(0);
     func_0206ce78(&data_020d3f10, 0x2710);
     for (v1 = 0; v1 < 5; v1++) {
-        func_0202e0b8(&b0.mUnk_00[v1], &data_020d3f3c[v1]);
+        func_0202e0b8(&b0[v1], &data_020d3f3c[v1]);
     }
     func_0202e38c(3);
 }

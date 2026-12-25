@@ -15,6 +15,10 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_0210bc7c;
+s32 data_0210bc80;
+u8 data_0210bcc0[268];
+
 void func_02035084(void) {
     struct Unk02035084Z *v1;
     struct Unk0211399c *v2;

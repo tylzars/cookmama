@@ -27,13 +27,6 @@ struct Unk02020d60 {
     /* 4c */ struct Unk0210bc6c *mUnk_4c;
 };
 
-struct Unk020811e8 {
-    /* 0 */ struct Unk020812e8B mUnk_00[2];
-};
-struct Unk02081220 {
-    /* 0 */ struct Unk020226d0 mUnk_00[3];
-};
-
 struct Unk02021280X {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mUnk_1c;
@@ -67,8 +60,6 @@ struct Unk0211399c {
     /* 16 */ u16 mUnk_16;
 };
 
-extern struct Unk020811e8 data_020811e8;
-extern struct Unk02081220 data_02081220;
 extern s32 data_020ae218[];
 extern u8 data_020ae408[];
 extern s32 data_020d4144;

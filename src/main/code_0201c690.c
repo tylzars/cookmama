@@ -283,12 +283,15 @@ s32 func_0201c800(void) {
 }
 
 void func_0201c7a4(void) {
-    struct Unk02080b14 b0;
+    struct Unk02019338 b0[3] = {
+        {{3, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 1},
+        {{7, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 1},
+        {{4, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG02.NSCR"}, 0, 2, 3},
+    };
 
-    b0 = data_02080b14;
-    func_0202e4c4(&b0.mUnk_00[0], 0);
-    func_0202e4c4(&b0.mUnk_00[1], 0);
-    func_0202e4c4(&b0.mUnk_00[2], 0);
+    func_0202e4c4(&b0[0], 0);
+    func_0202e4c4(&b0[1], 0);
+    func_0202e4c4(&b0[2], 0);
 }
 
 void func_0201c740(void) {
@@ -306,11 +309,22 @@ void func_0201c740(void) {
 
 void func_0201c690(void) {
     s32 v5;
-    struct Unk02080b68 b4;
+    struct Unk020226d0 b4[7] = {
+        {{0, 0, "data/is/menu/obj/info_D00_oj00*.NCBR", "data/is/menu/obj/info_D00_oj000.NCER",
+          "data/is/menu/obj/info_D00_oj000.NANR", "data/is/menu/obj/info_D00_oj000.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D00_oj01.NCBR", "data/is/menu/obj/info_D00_oj01.NCER", 0,
+          "data/is/menu/obj/info_D00_oj01.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/is/menu/obj/info_U00_oj00.NCGR", 0, "data/is/menu/obj/info_U00_oj00.NCER",
+          "data/is/menu/obj/info_U00_oj00.NANR", "data/is/menu/obj/info_U00_oj00.NCLR"}},
+        {{2, "data/com/obj/cook_U_oj00.NCGR", 0, "data/com/obj/cook_U_oj00.NCER", "data/com/obj/cook_U_oj00.NANR"}},
+        {{2, "data/is/menu/obj/info_U03_oj00*.NCGR", 0, "data/is/menu/obj/info_U03_oj000.NCER",
+          "data/is/menu/obj/info_U03_oj000.NANR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b4 = data_02080b68;
     for (v5 = 0; v5 < 7; v5++) {
-        func_0202e0b8(&b4.mUnk_00[v5], &(&data_020d34c4)[v5]);
+        func_0202e0b8(&b4[v5], &(&data_020d34c4)[v5]);
     }
     func_0202e404(1, 2, 5, 3, data_020a9838);
     func_0202e404(1, 2, 3, 1, data_020a9858);

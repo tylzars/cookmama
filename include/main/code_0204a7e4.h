@@ -2,14 +2,9 @@
 
 #include "types.h"
 
-struct Unk0204a7e4X;
 struct Unk0204a7e4Z;
 struct Unk020b9878;
 struct Unk020b9878B;
-
-struct Unk0204a7e4X {
-    /* 00 */ u8 *mUnk_00[5];
-};
 
 struct Unk0204a7e4Z {
     /* 00 */ s32 (*mUnk_00)();
@@ -37,9 +32,6 @@ struct Unk020b9878 {
     /* 0 */ struct Unk020b9878B mUnk_00[20];
 };
 
-extern struct Unk0204a7e4X data_02083254;
-extern struct Unk0204a7e4X data_02083268;
-extern struct Unk0204a7e4X data_0208327c;
 extern s16 data_020b94c4[];
 extern s16 data_0210faa0;
 extern struct Unk020b9878 *data_0210faa4;

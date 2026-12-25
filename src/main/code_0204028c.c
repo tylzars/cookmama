@@ -18,27 +18,33 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-void func_02040c0c(void) {
-    struct Unk02040c0cZ *v1;
-    s32 v2;
-    struct Unk02040c0cY b0;
-    struct Unk02040c0cX b20;
+char data_020b7fc4[8] = "%s : %s";
+char data_020b7fcc[8] = "%s : %s";
+char data_0210e094[32];
 
-    v1 = func_0202f368();
-    b20 = data_02082990;
-    b0 = data_02082944;
+void func_02040c0c(void) {
+    struct Unk02040c0cZ *v1 = func_0202f368();
+    s32 v2;
+    char *b20[5][5] = {
+        {"%n #for Papa", "%n #for you", "to ?", "to ?", 0}, {"%n #for Papa", "%n #for you", "to ?", "to ?", 0},
+        {"%n #for Papa", "%n #for you", "to ?", "to ?", 0}, {"%n #for Papa", "%n #for you", "to ?", "to ?", 0},
+        {"%n #for Papa", "%n #for you", "to ?", "to ?", 0},
+    };
+    char *b0[5] = {"Cook for $everyone!", "Cook for $everyone!", "Cook for $everyone!", "Cook for $everyone!",
+                   "Cook for $everyone!"};
+
     func_020537c4(data_0210e094, 0x20, 0x20);
     v1->mUnk_20 = v1->mUnk_20 + 1;
     for (v2 = 1; v2 < v1->mUnk_2c; v2++) {
         if (v1->mUnk_20 == v2 * 0x64) {
-            func_020537ac(data_0210e094, b20.mUnk_00[func_0202f6d0()][v2 - 1]);
+            func_020537ac(data_0210e094, b20[func_0202f6d0()][v2 - 1]);
             func_0202db24((char *) data_0210e094, v1->mUnk_22[v2]);
             func_02037cf4(data_0210e094);
             return;
         }
     }
     if (v1->mUnk_20 == v1->mUnk_2c * 0x64) {
-        func_02037cf4(b0.mUnk_00[func_0202f6d0()]);
+        func_02037cf4(b0[func_0202f6d0()]);
     }
     if (v1->mUnk_20 != (v1->mUnk_2c + 1) * 0x64) {
         return;
@@ -232,21 +238,16 @@ void func_0204054c(void) {
 }
 
 void func_0204028c(void) {
-    struct Unk020408f4Z *v1;
+    struct Unk020408f4Z *v1 = func_0202f368();
     s32 v2;
     s32 v3;
-    s16 v4;
-    s16 v5;
     s32 v6;
     char b20[64];
-    struct Unk0204028cY b84;
-    struct Unk0204028cY b104;
+    char *b84[5] = {"No. fried", "No. fried", "No. fried", "No. fried", "No. fried"};
+    s16 v4 = 0;
+    s16 v5 = 0;
+    char *b104[5] = {"Answer", "Answer", "Answer", "Answer", "Answer"};
 
-    v1 = func_0202f368();
-    b84 = data_0208291c;
-    v4 = 0;
-    v5 = 0;
-    b104 = data_02082908;
     data_0210e0b4[0x1a]->mUnk_08 -= 2;
     if (data_0210e0b4[0x1a]->mUnk_08 >= -0x32) {
         return;
@@ -279,11 +280,11 @@ void func_0204028c(void) {
     }
     data_0210e0b4[0x1d] = func_0202b024(1, &data_0210e134, 7, -1, 0);
     func_0202b014(data_0210e0b4[0x1d], 0x80, 0x63, 1);
-    OS_SPrintf(b20, data_020b7fc4, b84.mUnk_00[func_0202f6d0()], func_0202da0c(v5));
+    OS_SPrintf(b20, data_020b7fc4, b84[func_0202f6d0()], func_0202da0c(v5));
     func_0202d308(3, 0x80, 0x63, 0, &data_0210e2d4, (u8 *) b20, -1, 0x10, 1);
     data_0210e0b4[0x1e] = func_0202b024(1, &data_0210e134, 7, -1, 0);
     func_0202b014(data_0210e0b4[0x1e], 0x80, 0x81, 1);
-    OS_SPrintf(b20, data_020b7fcc, b104.mUnk_00[func_0202f6d0()], func_0202da0c(v4));
+    OS_SPrintf(b20, data_020b7fcc, b104[func_0202f6d0()], func_0202da0c(v4));
     func_0202d308(3, 0x80, 0x81, 0, &data_0210e2d4, (u8 *) b20, -1, 0x10, 1);
     func_0203773c(v3);
     v1->mUnk_00 = (s32(*)()) func_02040258;

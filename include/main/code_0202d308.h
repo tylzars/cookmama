@@ -7,13 +7,11 @@
 struct Unk0202d4f8;
 struct Unk0202d574X;
 struct Unk0202d92cZ;
-struct Unk0202da0cZ;
 struct Unk0202dc24W;
 struct Unk020d34c4;
 struct Unk020e8fdc;
 struct Unk020e8fdcB;
 struct Unk020e8fdcC;
-struct Unk02081994;
 struct Unk0210bc6c;
 
 struct Unk0202d574X {
@@ -27,14 +25,6 @@ struct Unk0202d574X {
 struct Unk0202d92cZ {
     /* 0 */ s32 pad_00[3];
     /* c */ struct Unk020e8fdcB *mUnk_0c;
-};
-
-struct Unk0202da0cZ {
-    /* 0 */ char *mUnk_00[10];
-};
-
-struct Unk02081994 {
-    /* 0 */ u16 mUnk_00[2];
 };
 
 struct Unk0202dc24W {
@@ -74,8 +64,6 @@ struct Unk020e8fdc {
     /* 0 */ struct Unk020e8fdcB mUnk_00[20];
 };
 
-extern struct Unk02081994 data_02081994;
-extern struct Unk0202da0cZ data_02081998;
 extern char data_020afa78[];
 extern struct Unk020e8fdc data_020e8fdc[];
 extern struct Unk020d34c4 *data_021008bc[];

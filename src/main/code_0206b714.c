@@ -25,6 +25,10 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020beb1c[7])() = {func_0206c1fc, func_0206c124, func_0206c030, func_0206be8c,
+                              func_0206bcf4, func_0206bc1c, func_0206bc10};
+struct Unk020d34c4 data_021134b8[1];
+
 void func_0206c3a4(void) {
     void (**v1)();
 
@@ -449,9 +453,12 @@ void func_0206b95c(void) {
 
 s32 func_0206b8d4(void) {
     s32 v1;
-    struct Unk0206b8d4Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02084878.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b4, 0);
@@ -464,12 +471,15 @@ s32 func_0206b8d4(void) {
 }
 
 void func_0206b854(void) {
-    struct Unk0206b854X b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/yama/sp/MG065_sp00.NCBR", "data/yama/sp/MG065_sp00.NCER", 0, "data/yama/sp/MG065_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG065_sp01.NCBR", "data/yama/sp/MG065_sp01.NCER", "data/yama/sp/MG065_sp01.NANR",
+          "data/yama/sp/MG065_sp01.NCLR"}},
+        {{0, 0, "data/yama/sp/MG065_sp10*.NCBR", "data/yama/sp/MG065_sp10.NCER", 0, "data/yama/sp/MG065_sp10.NCLR"}}};
 
-    b0 = data_02084894;
-    func_0202e0b8(&b0.mUnk_00[0], &data_02113380);
-    func_0202e0b8(&b0.mUnk_00[1], data_021133e8);
-    func_0202e0b8(&b0.mUnk_00[2], data_02113450);
+    func_0202e0b8(&b0[0], &data_02113380);
+    func_0202e0b8(&b0[1], data_021133e8);
+    func_0202e0b8(&b0[2], data_02113450);
     func_020383bc(0);
     func_0206ea34(2, data_021134b8);
 }
@@ -488,19 +498,16 @@ void func_0206b820(void) {
 }
 
 void func_0206b714(void) {
-    struct Unk0206b12cW *v1;
-    struct Unk020d3328 *v2;
+    struct Unk0206b12cW *v1 = func_0202f368();
+    struct Unk020d3328 *v2 = func_020197fc();
     s32 v3;
     struct Unk0206af00X *v4;
-    struct Unk0206b714V b0;
+    s16 b0[5] = {0x0032, 0x0028, 0x001e, 0x0014, 0x000f};
 
-    v1 = func_0202f368();
-    v2 = func_020197fc();
-    b0 = data_0208486c;
     func_02019b4c(data_021134b8);
     func_0202f564((s32(*)()) func_02038288, 0x15);
     if (v2->mUnk_16 == 4) {
-        func_02038394((s16) (b0.mUnk_00[v2->mUnk_30.mUnk_00] * 0x3c));
+        func_02038394((s16) (b0[v2->mUnk_30.mUnk_00] * 0x3c));
     } else {
         func_02038394(0xe10);
     }

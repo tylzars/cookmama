@@ -4,6 +4,14 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207aba8.h"
 
+const s32 data_02084d24[2] = {3, 4};
+const s32 data_02084d2c[8] = {1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80};
+const struct Unk02084d4c data_02084d4c[3] = {{{0, 1, 2, 3}}, {{1, 2, 2, 3}}, {{0, 0, 1, 2}}};
+const struct Unk02084d7c data_02084d7c[3] = {{{0, 1, 2, 3}}, {{0, 0, 1, 2}}, {{1, 2, 2, 3}}};
+s32 data_021174e0;
+s32 (*data_021174e4)();
+s32 data_021174e8;
+
 void func_0207ab34(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     s32 v1 = (u32) * (u16 *) a1 >> 3;
     s32 v2 = a3 + a8;

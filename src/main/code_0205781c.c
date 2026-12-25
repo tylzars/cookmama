@@ -311,19 +311,31 @@ void func_0205799c(void) {
 
 s32 func_020578d4(void) {
     s32 v4;
-    struct Unk02083d6c b0;
+    struct Unk02019338 b0[3] = {
+        {{3, "data/is/food/bg/menu_040a.NCGR", "data/is/food/bg/menu_040a.NCLR", "data/is/food/bg/menu_040a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/is/food/bg/menu_041a.NCGR", "data/is/food/bg/menu_041a.NCLR", "data/is/food/bg/menu_041a.NSCR"},
+         0,
+         1,
+         3},
+        {{3, "data/yama/bg/MG_bg11_b00.NCGR", "data/yama/bg/MG_bg11_b00.NCLR", "data/yama/bg/MG_bg11_b00.NSCR"},
+         0,
+         0,
+         1},
+    };
 
-    b0 = data_02083d6c;
     func_0202c490();
     func_0202c3c4();
     if (func_020197fc()->mUnk_14 == 3) {
-        func_0202e4c4(&b0.mUnk_00[2], 0);
+        func_0202e4c4(&b0[2], 0);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     } else {
-        func_02019338(&b0.mUnk_00[0]);
-        func_02019338(&b0.mUnk_00[1]);
-        func_0202e4c4(&b0.mUnk_00[0], 0);
-        func_0202e4c4(&b0.mUnk_00[1], 0);
+        func_02019338(&b0[0]);
+        func_02019338(&b0[1]);
+        func_0202e4c4(&b0[0], 0);
+        func_0202e4c4(&b0[1], 0);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     }
     func_02038554();
@@ -333,12 +345,16 @@ s32 func_020578d4(void) {
 }
 
 void func_02057874(void) {
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {{0,
+                              0,
+                              "data/yama/sp/MG011_sp00*.NCBR",
+                              "data/yama/sp/MG011_sp00.NCER",
+                              "data/yama/sp/MG011_sp00.NANR",
+                              "data/yama/sp/MG011_sp00.NCLR",
+                              {0},
+                              97280}};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02083d44.mUnk_00;
-    func_0202e0b8(v1, &data_02111844);
+    func_0202e0b8(&b0, &data_02111844);
     func_020383bc(0);
     func_0206ea34(2, (struct Unk020d34c4 *) data_021118ac);
 }

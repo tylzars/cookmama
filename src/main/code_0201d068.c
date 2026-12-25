@@ -13,6 +13,9 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+u8 data_020d3a14[104];
+u8 data_020d3a7c[104];
+
 void func_0201d700(struct Unk0201d700Z *a0) {
     a0->mUnk_30 = func_0202b024(1, &data_020d380c, -1, 0, 0);
     func_0202b014(a0->mUnk_30, 0x80, 0x60, 2);

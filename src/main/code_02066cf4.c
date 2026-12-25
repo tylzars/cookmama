@@ -27,6 +27,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020bd994[2])() = {func_02067134, func_02066ff8};
+void (*data_02112d48)();
+struct Unk020d34c4 data_02112d4c;
+struct Unk020d34c4 data_02112db4[1];
+struct Unk020d34c4 data_02112e1c[1];
+struct Unk020d34c4 data_02112e84[1];
+
 void func_020678d8(void) {
     struct Unk02067940X *v1;
 
@@ -103,9 +110,12 @@ void func_02067748(void) {
 
 s32 func_020676c0(void) {
     s32 v1;
-    struct Unk020676c0Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02084600.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b4, 0);
@@ -118,12 +128,15 @@ s32 func_020676c0(void) {
 }
 
 void func_0206763c(void) {
-    struct Unk0206763cZ b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/yama/sp/MG048_sp00.NCBR", "data/yama/sp/MG048_sp00.NCER", 0, "data/yama/sp/MG048_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG048_sp10.NCBR", "data/yama/sp/MG048_sp10.NCER", 0, "data/yama/sp/MG048_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
+    };
 
-    b0 = data_0208461c;
-    func_0202e0b8(&b0.mUnk_00[0], &data_02112d4c);
-    func_0202e0b8(&b0.mUnk_00[1], data_02112db4);
-    func_0202e0b8(&b0.mUnk_00[2], data_02112e1c);
+    func_0202e0b8(&b0[0], &data_02112d4c);
+    func_0202e0b8(&b0[1], data_02112db4);
+    func_0202e0b8(&b0[2], data_02112e1c);
     func_020383bc(0);
     func_0206df2c();
     func_0206ea34(2, data_02112e84);

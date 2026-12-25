@@ -12,6 +12,8 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
+u8 data_020d4228[104];
+
 static inline s32 func_02020080_inline(s32 a0) {
     s16 v1;
     s16 v2;

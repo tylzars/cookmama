@@ -7,7 +7,6 @@
 struct Unk0206ce88X;
 struct Unk0206d6a4X;
 struct Unk0206dd7c;
-struct Unk020849fc;
 struct Unk0210bc6c;
 struct Unk02113804;
 struct Unk02113844B;
@@ -28,10 +27,6 @@ struct Unk0206d6a4X {
     /* 2 */ u8 pad_02[0x2];
 };
 
-struct Unk020849fc {
-    /* 0 */ struct Unk020226d0 mUnk_00[2];
-};
-
 struct Unk02113844B {
     /* 00 */ s32 pad_00[5];
     /* 14 */ void (*mUnk_14)();
@@ -43,7 +38,6 @@ struct Unk02113844B {
     /* 2c */ s32 mUnk_2c;
 };
 
-extern struct Unk020849fc data_020849fc;
 extern char *data_020bedb8;
 extern char data_020bee5c[];
 extern char data_020bee70[];

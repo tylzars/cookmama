@@ -3,18 +3,11 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0204028cY;
 struct Unk020408f4Z;
-struct Unk02040c0cX;
-struct Unk02040c0cY;
 struct Unk02040c0cZ;
 struct Unk020d34c4;
 struct Unk0210b878B;
 struct Unk0210bc6c;
-
-struct Unk0204028cY {
-    /* 00 */ char *mUnk_00[5];
-};
 
 struct Unk020408f4Z {
     /* 00 */ s32 (*mUnk_00)();
@@ -24,14 +17,6 @@ struct Unk020408f4Z {
     /* 2a */ s16 mUnk_2a[6];
     /* 36 */ s16 mUnk_36;
     /* 38 */ s16 mUnk_38;
-};
-
-struct Unk02040c0cX {
-    /* 00 */ char *mUnk_00[5][5];
-};
-
-struct Unk02040c0cY {
-    /* 00 */ char *mUnk_00[5];
 };
 
 struct Unk02040c0cZ {
@@ -44,10 +29,6 @@ struct Unk02040c0cZ {
     /* 2c */ s16 mUnk_2c;
 };
 
-extern struct Unk0204028cY data_02082908;
-extern struct Unk0204028cY data_0208291c;
-extern struct Unk02040c0cY data_02082944;
-extern struct Unk02040c0cX data_02082990;
 extern s32 data_020b7b40[];
 extern char data_020b7fc4[];
 extern char data_020b7fcc[];

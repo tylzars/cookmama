@@ -474,14 +474,19 @@ void func_0205ce28(void) {
 
 s32 func_0205cd64(void) {
     s32 v1;
-    struct Unk0205cd64Z b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg01_a00b.NCGR", 0, "data/com/bg/MG_bg01_a00b.NSCR"}, 0, 2, 4},
+    };
 
-    b4 = data_02083fe8;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(b4.mUnk_00[0], 0);
-    func_0202e4c4(b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 2, data_020bc7f0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
@@ -491,11 +496,15 @@ s32 func_0205cd64(void) {
 }
 
 void func_0205ccfc(void) {
-    struct Unk0205ccfcX b0;
+    struct Unk020226d0 b0[2] = {
+        {{0, 0, "data/yama/sp/MG024_sp10.NCBR", "data/yama/sp/MG024_sp10.NCER", "data/yama/sp/MG024_sp10.NANR",
+          "data/yama/sp/MG024_sp10.NCLR"}},
+        {{0, 0, "data/yama/sp/MG024_sp00.NCBR", "data/yama/sp/MG024_sp00.NCER", "data/yama/sp/MG024_sp00.NANR",
+          "data/yama/sp/MG024_sp00.NCLR"}},
+    };
 
-    b0 = data_02084020;
-    func_0202e0b8(&b0.mUnk_00[0], &data_02111e30);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02111e98);
+    func_0202e0b8(&b0[0], &data_02111e30);
+    func_0202e0b8(&b0[1], &data_02111e98);
     func_020383bc(0);
     func_0206ea34(2, &data_02111f00);
 }

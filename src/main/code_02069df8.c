@@ -22,6 +22,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 (*data_021132a8)();
+u8 data_02113314[104];
+
 void func_0206a9e4(void) {
     struct Unk02008cf8B *v1;
     struct Unk020d3328 *v2;
@@ -65,9 +68,12 @@ void func_0206a98c(void) {
 
 s32 func_0206a904(void) {
     s32 v1;
-    struct Unk0206a904Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/yama/bg/MG_bg60_b00.NCGR", "data/yama/bg/MG_bg60_b00.NCLR", "data/yama/bg/MG_bg60_b00.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02084828.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
@@ -80,12 +86,10 @@ s32 func_0206a904(void) {
 }
 
 void func_0206a8a0(void) {
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {{0, 0, "data/yama/sp/MG060_sp00.NCBR", "data/yama/sp/MG060_sp00.NCER",
+                              "data/yama/sp/MG060_sp00.NANR", "data/yama/sp/MG060_sp00.NCLR"}};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02084844.mUnk_00;
-    func_0202e0b8(v1, &data_021132ac);
+    func_0202e0b8(&b0, &data_021132ac);
     func_020383bc(0);
     func_0206df2c();
     func_0206ea34(2, (struct Unk020d34c4 *) data_02113314);
@@ -105,18 +109,15 @@ void func_0206a86c(void) {
 }
 
 void func_0206a7b8(void) {
-    struct Unk0206a518Y *v1;
-    struct Unk020d3328 *v2;
-    struct Unk0208481c b0;
+    struct Unk0206a518Y *v1 = func_0202f368();
+    struct Unk020d3328 *v2 = func_020197fc();
+    s16 b0[5] = {0x0e10, 0x0bb8, 0x0960, 0x0708, 0x05dc};
 
-    v1 = func_0202f368();
-    v2 = func_020197fc();
-    b0 = data_0208481c;
     func_02019b4c(data_02113314);
     func_0206ce78(&v1->mUnk_48, 0x1e);
     func_0202f564((s32(*)()) func_02038288, 0x15);
     if (v2->mUnk_16 == 4) {
-        func_02038394(b0.mUnk_00[v2->mUnk_30.mUnk_00]);
+        func_02038394(b0[v2->mUnk_30.mUnk_00]);
     } else {
         func_02038394(0xe10);
     }

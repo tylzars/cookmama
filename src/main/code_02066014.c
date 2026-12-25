@@ -1,6 +1,7 @@
 #include "main/code_02066014.h"
 #include "code_020015b0.h"
 #include "main/code_02000b44.h"
+#include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c078.h"
@@ -23,9 +24,12 @@
 
 s32 func_02066c6c(void) {
     s32 v1;
-    struct Unk02066c6cY b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02084594.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b4, 0);
@@ -38,11 +42,14 @@ s32 func_02066c6c(void) {
 }
 
 void func_02066c00(void) {
-    struct Unk02066c00X v1;
+    struct Unk020226d0 v1[2] = {
+        {{0, 0, "data/yama/sp/MG047_sp00.NCBR", "data/yama/sp/MG047_sp00.NCER", "data/yama/sp/MG047_sp00.NANR",
+          "data/yama/sp/MG047_sp00.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp02.NCBR", "data/com/obj/MG_a_ksp02.NCER", 0, "data/com/obj/MG_a_ksp02.NCLR"}},
+    };
 
-    v1 = data_020845b0;
-    func_0202e0b8(&v1.mUnk_00[0], &data_02112c10);
-    func_0202e0b8(&v1.mUnk_00[1], &data_02112c78);
+    func_0202e0b8(&v1[0], &data_02112c10);
+    func_0202e0b8(&v1[1], &data_02112c78);
     func_020383bc(0);
     func_0206df2c();
     func_0206ea34(2, (struct Unk020d34c4 *) data_02112ce0);

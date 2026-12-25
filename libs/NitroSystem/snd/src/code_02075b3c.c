@@ -9,6 +9,10 @@
 #include "sound_archive_stream_player.h"
 #include "sound_fader.h"
 
+struct Unk02114aa8 *data_02114aa8;
+struct Unk02114f80 data_02114f80;
+u8 data_02114f98[12];
+
 void func_02075cd0(void) {
     s32 v1;
     s32 v2;

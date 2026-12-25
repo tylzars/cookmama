@@ -9,6 +9,8 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_02053080.h"
 
+u8 data_020ae538[36] = "data/is/menu/obj/info_U01_oj01.NCLR";
+
 void func_02021ae8(struct Unk02021928Z *a0) {
     s32 v1;
     struct Unk0210bc6c **v2;
@@ -33,30 +35,33 @@ void func_02021ae8(struct Unk02021928Z *a0) {
 }
 
 void func_020219f4(void) {
-    struct Unk020d3328 *v1;
+    struct Unk020d3328 *v1 = func_020197fc();
     s32 v2;
     char *v3;
     s32 v4;
     s32 v5;
-    struct Unk02081298 b0;
+    struct Unk020226d0 b0[2] = {
+        {{2, "data/is/menu/obj/info_U01_oj00*.NCGR", 0, "data/is/menu/obj/info_U01_oj00*.NCER",
+          "data/is/menu/obj/info_U01_oj00*.NANR", "data/is/menu/obj/info_U01_oj00*.NCLR"}},
+        {{2, "data/is/menu/obj/info_U01_oj01.NCGR", 0, "data/is/menu/obj/info_U01_oj01.NCER",
+          "data/is/menu/obj/info_U01_oj01.NANR"}},
+    };
 
-    v1 = func_020197fc();
-    b0 = data_02081298;
     v2 = v1->mUnk_3c[v1->mUnk_38].mUnk_04;
     if (v1->mUnk_16 == 4 && v1->mUnk_30.mUnk_04 == 0) {
         v2 = 1;
     }
-    v3 = (char *) b0.mUnk_00[1].mUnk_00.mUnk_04;
+    v3 = (char *) b0[1].mUnk_00.mUnk_04;
     v4 = func_020537a0(v3) - 6;
     v3[v4] = v2 + 0x31;
-    v3 = (char *) b0.mUnk_00[1].mUnk_00.mUnk_0c;
+    v3 = (char *) b0[1].mUnk_00.mUnk_0c;
     v4 = func_020537a0(v3) - 6;
     v3[v4] = v2 + 0x31;
-    v3 = (char *) b0.mUnk_00[1].mUnk_00.mUnk_10;
+    v3 = (char *) b0[1].mUnk_00.mUnk_10;
     v4 = func_020537a0(v3) - 6;
     v3[v4] = v2 + 0x31;
     for (v5 = 0; v5 < 2; v5++) {
-        func_0202e0b8(&b0.mUnk_00[v5], &(&data_020d44a8)[v5]);
+        func_0202e0b8(&b0[v5], &(&data_020d44a8)[v5]);
     }
     func_0202e404(1, 2, 6, 3, data_020ae538);
 }

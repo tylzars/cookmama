@@ -5,7 +5,6 @@
 #include "main/code_02048c94.h"
 #include "main/code_0204a7e4.h"
 
-struct Unk0204ba60Z;
 struct Unk0204bf10U;
 struct Unk0204c54c;
 struct Unk0204c70cZ;
@@ -14,10 +13,6 @@ struct Unk020b9ba8;
 struct Unk020d34c4;
 struct Unk0210bc6c;
 struct Unk0210fed0;
-
-struct Unk0204ba60Z {
-    /* 0 */ struct Unk02049408Z mUnk_00[2];
-};
 
 struct Unk0204bf10U {
     /* 0 */ s16 mUnk_00;
@@ -53,7 +48,6 @@ struct Unk0210fed0 {
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk0204ba60Z data_02083290;
 extern struct Unk020b9878 data_020b9878[];
 extern u8 data_020b9968[];
 extern struct Unk020b9ba8 *data_0210fec0;

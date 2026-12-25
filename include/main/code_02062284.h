@@ -5,8 +5,6 @@
 #include "main/code_0201a04c.h"
 
 struct Unk02062284Y;
-struct Unk02062548Y;
-struct Unk02062548Z;
 struct Unk02062a74Z;
 struct Unk0206dd7c;
 struct Unk0210bc6c;
@@ -18,14 +16,6 @@ struct Unk02062284Y {
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Unk0206dd7c *mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unk02062548Y {
-    /* 0 */ s16 mUnk_00[4];
-};
-
-struct Unk02062548Z {
-    /* 0 */ s16 mUnk_00[4];
 };
 
 struct Unk02062a74Z {
@@ -43,8 +33,6 @@ struct Unk02062a74Z {
     /* 6c */ s32 mUnk_6c;
 };
 
-extern struct Unk02062548Z data_020843b0;
-extern struct Unk02062548Y data_020843b8;
 extern s32 data_0211277c;
 extern struct Unk021127ec data_021127ec;
 extern struct Unk021127ec data_02112854;

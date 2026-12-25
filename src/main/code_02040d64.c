@@ -157,15 +157,19 @@ void func_0204150c(void) {
 
 s32 func_02041454(void) {
     s32 v1;
-    u8 b4[28];
-    u8 b32[28];
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg02_b00b.NCGR", 0, "data/com/bg/MG_bg02_b00b.NSCR"}, 0, 1, 5},
+    };
 
-    *(struct Unk02041454Z *) ((u8 *) b4) = *(struct Unk02041454Z *) ((u8 *) data_02082958);
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4((void *) ((s32) b4), 0);
-    func_0202e4c4((void *) ((s32) b32), 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     *(volatile s32 *) 0x4000018 = 0x28;
     func_0202e404(0, 1, 5, 8, (void *) ((s32) data_020b7fd4));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
@@ -175,16 +179,26 @@ s32 func_02041454(void) {
 }
 
 void func_02041398(void) {
-    struct Unk02041398X b0;
+    struct Unk020226d0 b0[6] = {
+        {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
+          "data/com/obj/MG_b_ksp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG039_sp10.NCBR", "data/tonaki/obj/MG039_sp10.NCER", 0,
+          "data/tonaki/obj/MG039_sp10.NCLR", 0, 0, 512}},
+        {{0, 0, "data/tonaki/obj/MG039_sp00.NCBR", "data/tonaki/obj/MG039_sp00.NCER", "data/tonaki/obj/MG039_sp00.NANR",
+          "data/tonaki/obj/MG039_sp00.NCLR", 0, 0, 512}},
+        {{0, 0, "data/tonaki/obj/MG039_sp01.NCBR", "data/tonaki/obj/MG039_sp01.NCER", "data/tonaki/obj/MG039_sp01.NANR",
+          "data/tonaki/obj/MG039_sp01.NCLR", 0, 0, 512}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 0, 512}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
+    };
 
-    b0 = data_020829f4;
-    func_020379c8(&b0.mUnk_00[1], 0x18, data_0210e058 + 0xa);
-    func_0202e0b8(&b0.mUnk_00[0], &data_0210e134);
-    func_0202e0b8(&b0.mUnk_00[1], &data_0210e19c);
-    func_0202e0b8(&b0.mUnk_00[2], &data_0210e204);
-    func_0202e0b8(&b0.mUnk_00[3], &data_0210e26c);
-    func_0202e0b8(&b0.mUnk_00[4], &data_0210e2d4);
-    func_0202e0b8(&b0.mUnk_00[5], (struct Unk020d34c4 *) data_0210e33c);
+    func_020379c8(&b0[1], 0x18, data_0210e058 + 0xa);
+    func_0202e0b8(&b0[0], &data_0210e134);
+    func_0202e0b8(&b0[1], &data_0210e19c);
+    func_0202e0b8(&b0[2], &data_0210e204);
+    func_0202e0b8(&b0[3], &data_0210e26c);
+    func_0202e0b8(&b0[4], &data_0210e2d4);
+    func_0202e0b8(&b0[5], (struct Unk020d34c4 *) data_0210e33c);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -251,15 +265,13 @@ void func_02041190(void) {
 }
 
 void func_020410b4(void) {
-    struct Unk02041190Z *v1;
+    struct Unk02041190Z *v1 = func_0202f368();
     struct Unk02040c0cZ *v2;
     s32 v3;
-    struct Unk020410b4Z b0;
+    char *b0[5] = {"%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama"};
 
-    v1 = func_0202f368();
-    b0 = data_02082930;
     func_020537c4(data_0210e074, 0x20, 0x20);
-    func_020537ac(data_0210e074, b0.mUnk_00[func_0202f6d0()]);
+    func_020537ac(data_0210e074, b0[func_0202f6d0()]);
     if (func_0201e140() != 0) {
         return;
     }

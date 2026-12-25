@@ -5,16 +5,10 @@
 #include "main/code_0201c690.h"
 
 struct Unk02025f2cZ;
-struct Unk02057874X;
 struct Unk02057ae0Z;
 struct Unk02057b18X;
 struct Unk02057b18Z;
-struct Unk02083d6c;
 struct Unk0210bc6c;
-
-struct Unk02057874X {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
-};
 
 struct Unk02057ae0Z {
     /* 00 */ s32 pad_00[27];
@@ -47,12 +41,6 @@ struct Unk02057b18Z {
     /* e */ u16 mUnk_0e;
 };
 
-struct Unk02083d6c {
-    /* 0 */ struct Unk02019338 mUnk_00[3];
-};
-
-extern struct Unk02057874X data_02083d44;
-extern struct Unk02083d6c data_02083d6c;
 extern u8 data_021118ac[];
 
 void func_0205781c(void);

@@ -24,6 +24,16 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 data_020ae218[3] = {7, 0xc, 0x12};
+u8 data_020ae408[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
+s32 data_020d4360;
+s32 data_020d4364;
+s32 data_020d4368;
+s32 (*data_020d436c)();
+struct Unk020d34c4 data_020d4370;
+u8 data_020d43d8[104];
+u8 data_020d4440[104];
+
 void func_02021890(void) {
     struct Unk02008cf8B *v1;
 
@@ -83,23 +93,33 @@ s32 func_020217c0(void) {
 }
 
 void func_02021744(void) {
-    struct Unk020811e8 b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/tonaki/bg/MG_bg54_a00b.NCGR", 0, "data/tonaki/bg/MG_bg54_a00b.NSCR"}, 0, 1, 4},
+    };
 
-    b4 = data_020811e8;
-    func_0202e4c4(&b4.mUnk_00[0], 0);
-    func_0202e4c4(&b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 8, data_020ae408);
     func_02038554();
 }
 
 void func_020216cc(void) {
     s32 v5;
-    struct Unk02081220 b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/is/game/obj/MG041_sp00.NCBR", "data/is/game/obj/MG041_sp00.NCER",
+          "data/is/game/obj/MG041_sp00.NANR", "data/is/game/obj/MG041_sp00.NCLR"}},
+        {{0, 0, "data/is/game/obj/MG041_sp10.NCBR", "data/is/game/obj/MG041_sp10.NCER", 0,
+          "data/is/game/obj/MG041_sp10.NCLR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_02081220;
     func_020383bc(0);
     for (v5 = 0; v5 < 3; v5++) {
-        func_0202e0b8(&b0.mUnk_00[v5], &(&data_020d4370)[v5]);
+        func_0202e0b8(&b0[v5], &(&data_020d4370)[v5]);
     }
     func_0202e38c(3);
 }

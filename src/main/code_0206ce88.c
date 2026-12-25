@@ -222,20 +222,20 @@ void func_0206d4c8(void) {
 }
 
 void func_0206d3c4(s32 a0) {
-    struct Unk020849fc b4;
+    struct Unk020226d0 b4[2] = {{{2, "data/yama/obj/MG000_ic00.NCGR", 0, "data/yama/obj/MG000_ic00.NCER"}},
+                                {{2, "data/yama/obj/MG002_ic00.NCGR", 0, "data/yama/obj/MG002_ic00.NCER"}}};
     struct Unk020d3328 *v3;
 
-    b4 = data_020849fc;
     v3 = func_020197fc();
     if (a0 != 0) {
-        OS_SPrintf((char *) (b4.mUnk_00[0].mUnk_00.mUnk_04 + 0x11), data_020bee5c, a0, v3->mUnk_14);
-        OS_SPrintf((char *) (b4.mUnk_00[0].mUnk_00.mUnk_0c + 0x11), data_020bee70, a0, v3->mUnk_14);
+        OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_04 + 0x11), data_020bee5c, a0, v3->mUnk_14);
+        OS_SPrintf((char *) (b4[0].mUnk_00.mUnk_0c + 0x11), data_020bee70, a0, v3->mUnk_14);
         OS_SPrintf(data_020bedb8 + 0x11, data_020bee84, a0, v3->mUnk_14);
-        func_0202e0b8(&b4.mUnk_00[0], data_0211379c);
+        func_0202e0b8(&b4[0], data_0211379c);
         func_0202e404(1, 2, 8, 1, data_020bedb8);
         return;
     }
-    func_0202e0b8(&b4.mUnk_00[1], data_0211379c);
+    func_0202e0b8(&b4[1], data_0211379c);
     func_0202e404(1, 2, 8, 1, data_020bedb8);
 }
 

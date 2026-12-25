@@ -65,12 +65,13 @@ s32 func_02020bb4(void) {
 }
 
 void func_02020b74(void) {
-    struct Unk02020b74Y *v1;
-    struct Unk02020b74Y b0;
+    struct Unk02019338 b0 = {
+        {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
+        0,
+        0,
+        1};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02081104.mUnk_00;
-    func_0202e4c4(v1, 0);
+    func_0202e4c4(&b0, 0);
     func_02038554();
 }
 
@@ -79,28 +80,37 @@ void func_02020a80(void) {
     char *v2;
     s32 v3;
     s32 v4;
-    struct Unk02020a80Z b0;
+    struct Unk020226d0 b0[5] = {
+        {{0, 0, "data/com/obj/MG_c_ksp00.NCBR", "data/com/obj/MG_c_ksp00.NCER", "data/com/obj/MG_c_ksp00.NANR",
+          "data/com/obj/MG_c_ksp00.NCLR"}},
+        {{0, 0, "data/is/game/obj/MG034_sp00.NCBR", "data/is/game/obj/MG034_sp00.NCER",
+          "data/is/game/obj/MG034_sp00.NANR", "data/is/game/obj/MG034_sp00.NCLR"}},
+        {{0, 0, "data/is/game/obj/MG034_sp10.NCBR", "data/is/game/obj/MG034_sp10.NCER",
+          "data/is/game/obj/MG034_sp10.NANR", "data/is/game/obj/MG034_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER", "data/com/obj/MG_yaji00.NANR",
+          "data/com/obj/MG_yaji00.NCLR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_02081120;
     func_020383bc(0);
     v1 = func_020197fc()->mUnk_14;
     if (v1 < 0 || v1 > 3) {
         v1 = 0;
     }
-    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_08;
+    v2 = (char *) b0[2].mUnk_00.mUnk_08;
     v3 = func_020537a0(v2) - 6;
     v2[v3] = v1 + 0x30;
-    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_0c;
+    v2 = (char *) b0[2].mUnk_00.mUnk_0c;
     v3 = func_020537a0(v2) - 6;
     v2[v3] = v1 + 0x30;
-    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_10;
+    v2 = (char *) b0[2].mUnk_00.mUnk_10;
     v3 = func_020537a0(v2) - 6;
     v2[v3] = v1 + 0x30;
-    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_14;
+    v2 = (char *) b0[2].mUnk_00.mUnk_14;
     v3 = func_020537a0(v2) - 6;
     v2[v3] = v1 + 0x30;
     for (v4 = 0; v4 < 5; v4++) {
-        func_0202e0b8(&b0.mUnk_00[v4], &data_020d4158[v4]);
+        func_0202e0b8(&b0[v4], &data_020d4158[v4]);
     }
     func_0202e38c(3);
 }

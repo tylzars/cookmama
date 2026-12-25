@@ -4,6 +4,8 @@
 #include "code_020091a8.h"
 #include "code_02009990.h"
 
+u8 data_02084e9c[4] = ":/";
+
 s32 func_02008574(FSFile *a0) {
     FSArchive *v1;
     struct FSDirEntry e;

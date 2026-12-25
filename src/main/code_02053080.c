@@ -184,9 +184,12 @@ void func_02053674(void) {
 
 s32 func_02053608(void) {
     s32 v1;
-    struct Unk02053608Y b0;
+    struct Unk02019338 b0 = {
+        {3, "data/tonaki/bg/MG_bg13_c00a.NCGR", "data/tonaki/bg/MG_bg13_c00a.NCLR", "data/tonaki/bg/MG_bg13_c00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b0.mUnk_00 = data_020839cc.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b0, 0);
@@ -198,16 +201,23 @@ s32 func_02053608(void) {
 }
 
 void func_02053524(void) {
-    struct Unk02081d30 b0;
+    struct Unk020226d0 b0[5] = {
+        {{0, 0, "data/tonaki/obj/MG013_sp00.NCBR", "data/tonaki/obj/MG013_sp00.NCER", "data/tonaki/obj/MG013_sp00.NANR",
+          "data/tonaki/obj/MG013_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG013_sp10.NCBR", "data/tonaki/obj/MG013_sp10.NCER", "data/tonaki/obj/MG013_sp10.NANR",
+          "data/tonaki/obj/MG013_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_c_ksp00.NCBR", "data/com/obj/MG_c_ksp00.NCER", 0, "data/com/obj/MG_c_ksp00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 0, 512}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
+    };
 
-    b0 = data_020839e8;
-    func_020379c8(&b0.mUnk_00[0], 0x18, data_020bb258[data_02110da8].mUnk_00);
-    func_020379c8(&b0.mUnk_00[1], 0x18, data_020bb25a[data_02110da8].mUnk_00);
-    func_0202e0b8(&b0.mUnk_00[0], &data_02110de8);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02110e50);
-    func_0202e0b8(&b0.mUnk_00[2], &data_02110eb8);
-    func_0202e0b8(&b0.mUnk_00[3], &data_02110f20);
-    func_0202e0b8(&b0.mUnk_00[4], (struct Unk020d34c4 *) data_02110f88);
+    func_020379c8(&b0[0], 0x18, data_020bb258[data_02110da8].mUnk_00);
+    func_020379c8(&b0[1], 0x18, data_020bb25a[data_02110da8].mUnk_00);
+    func_0202e0b8(&b0[0], &data_02110de8);
+    func_0202e0b8(&b0[1], &data_02110e50);
+    func_0202e0b8(&b0[2], &data_02110eb8);
+    func_0202e0b8(&b0[3], &data_02110f20);
+    func_0202e0b8(&b0[4], (struct Unk020d34c4 *) data_02110f88);
     func_020383bc(0);
     func_0202e38c(3);
 }

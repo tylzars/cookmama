@@ -25,6 +25,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020be66c[6])() = {func_020693dc, func_020692b4, func_02068ddc, func_02069114, func_020690b8, func_02068f84};
+u8 data_020be864[32] = "data/yama/sp/MG057_sp12.NANR";
+void (*data_02113100)();
+struct Unk020d34c4 data_02113108;
+struct Unk020d34c4 data_021131d8;
+struct Unk020d34c4 data_02113240[1];
+
 void func_02069d40(s32 a0) {
     struct Unk0210bc6c *v1;
     struct Unk0210bc6c *v2;
@@ -90,9 +97,12 @@ void func_02069c34(void) {
 
 s32 func_02069bac(void) {
     s32 v1;
-    struct Unk02069bacY b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_02084760.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b4, 0);
@@ -106,24 +116,28 @@ s32 func_02069bac(void) {
 
 void func_02069abc(void) {
     s32 v1;
-    struct Unk02069abcX b0;
+    struct Unk020226d0 b0[4] = {
+        {{0, 0, "data/yama/sp/MG048_sp00.NCBR", "data/yama/sp/MG048_sp00.NCER", 0, "data/yama/sp/MG048_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG057_sp10.NCBR", "data/yama/sp/MG057_sp10.NCER", 0, "data/yama/sp/MG057_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
+        {{0, 0, "data/yama/sp/MG057_sp01.NCBR", "data/yama/sp/MG057_sp01.NCER", 0, "data/yama/sp/MG057_sp01.NCLR"}},
+    };
 
-    b0 = data_0208477c;
     v1 = (s32) data_020be864;
-    b0.mUnk_00[1].mUnk_00.mUnk_08[0x16] = data_02113104 + 0x30;
-    b0.mUnk_00[1].mUnk_00.mUnk_0c[0x16] = data_02113104 + 0x30;
-    b0.mUnk_00[1].mUnk_00.mUnk_14[0x16] = data_02113104 + 0x30;
+    b0[1].mUnk_00.mUnk_08[0x16] = data_02113104 + 0x30;
+    b0[1].mUnk_00.mUnk_0c[0x16] = data_02113104 + 0x30;
+    b0[1].mUnk_00.mUnk_14[0x16] = data_02113104 + 0x30;
     if (data_02113104 == 2) {
-        b0.mUnk_00[1].mUnk_00.mUnk_10 = (char *) v1;
+        b0[1].mUnk_00.mUnk_10 = (char *) v1;
     } else {
-        b0.mUnk_00[1].mUnk_00.mUnk_10 = 0;
+        b0[1].mUnk_00.mUnk_10 = 0;
     }
-    func_0202e0b8(&b0.mUnk_00[0], &data_02113108);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02113170);
+    func_0202e0b8(&b0[0], &data_02113108);
+    func_0202e0b8(&b0[1], &data_02113170);
     if (data_02113104 != 1) {
-        func_0202e0b8(&b0.mUnk_00[2], &data_021131d8);
+        func_0202e0b8(&b0[2], &data_021131d8);
     } else {
-        func_0202e0b8(&b0.mUnk_00[3], &data_021131d8);
+        func_0202e0b8(&b0[3], &data_021131d8);
     }
     func_020383bc(0);
     func_0206df2c();

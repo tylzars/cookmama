@@ -13,6 +13,18 @@
 #include "main/code_02053080.h"
 #include "sprite_animation_control.h"
 
+struct Unk0202b4b8X **data_020afa44 = data_020d56a0;
+struct Unk0207754c **data_020afa48 = data_020d52a0;
+s32 data_020d5290;
+void *data_020d5294;
+struct Unk0206dd7c *data_020d5298;
+void *data_020d529c;
+struct Unk0207754c *data_020d52a0[255];
+struct Unk0207754c *data_020d569c[1];
+struct Unk0202b4b8X *data_020d56a0[511];
+struct Unk0202b4b8X *data_020d5e9c[1];
+struct Unk0207754c data_020d5ea0[256];
+
 void func_0202bab0(s32 a0, s32 a1) {
     s32 v2;
     struct Unk0206dd7c *v1;

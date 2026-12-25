@@ -4,25 +4,10 @@
 #include "main/code_0201c690.h"
 
 struct Unk020226d0;
-struct Unk0204f49cX;
 struct Unk0204f73cZ;
 struct Unk0204faf0S;
 struct Unk0204faf0Z;
-struct Unk02083590;
-struct Unk02083590B;
 struct Unk0210bc6c;
-
-struct Unk0204f49cX {
-    /* 0 */ struct Unk020226d0 mUnk_00[5];
-};
-
-struct Unk02083590B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ s32 pad_10[3];
-};
 
 struct Unk0204f73cZ {
     /* 00 */ void (*mUnk_00)();
@@ -52,12 +37,6 @@ struct Unk0204faf0Z {
     /* 56 */ s16 mUnk_56;
 };
 
-struct Unk02083590 {
-    /* 0 */ struct Unk02083590B mUnk_00[3];
-};
-
-extern struct Unk02083590 data_02083590;
-extern struct Unk0204f49cX data_020835e4;
 extern char data_020ba858[];
 extern char data_020ba868[];
 extern char data_020ba878[];

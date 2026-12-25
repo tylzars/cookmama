@@ -28,6 +28,20 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020b9878 data_020b9878[2] = {
+    {{{3, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {0, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {2, 0xc8, 0x1000},
+      {5, 0xc8, 0x2000}, {0, 0xc8, 0x2000}, {6, 0xc8, 0x2000}, {7, 0xc8, 0x800},  {1, 0xc8, 0x1000},
+      {7, 0xc8, 0x800},  {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},
+      {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0}}},
+    {{{3, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {0, 0xc8, 0x1000}, {4, 0xc8, 0x1000}, {1, 0xc8, 0x1000},
+      {5, 0xc8, 0x2000}, {2, 0xc8, 0x1000}, {6, 0xc8, 0x2000}, {7, 0xc8, 0x800},  {1, 0xc8, 0x1000},
+      {7, 0xc8, 0x800},  {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},
+      {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0}}}};
+u8 data_020b9968[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+s32 data_0210fec4;
+struct Unk0204bf10U data_0210fec8;
+u8 data_0210feec[60];
+
 void func_0204c70c(void) {
     struct Unk0204c70cZ *v1;
 
@@ -384,14 +398,19 @@ void func_0204bb08(void) {
 
 s32 func_0204ba60(void) {
     s32 v1;
-    struct Unk0204ba60Z b0;
+    struct Unk02019338 b0[2] = {
+        {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg02_b00b.NCGR", 0, "data/com/bg/MG_bg02_b00b.NSCR"}, 0, 1, 5},
+    };
 
-    b0 = data_02083290;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b0.mUnk_00[0], 0);
-    func_0202e4c4(&b0.mUnk_00[1], 0);
+    func_0202e4c4(&b0[0], 0);
+    func_0202e4c4(&b0[1], 0);
     func_0202e404(0, 1, 5, 8, data_020b9968);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;

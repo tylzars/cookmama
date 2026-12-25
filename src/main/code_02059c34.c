@@ -293,16 +293,19 @@ s32 func_0205a134(void) {
     s32 v2;
     s8 v3;
     s32 v4;
-    struct Unk0205a134Z b0;
+    struct Unk02019338 b0 = {
+        {3, "data/yama/bg/MG_bg17_c00.NCGR", "data/yama/bg/MG_bg17_c00.NCLR", "data/yama/bg/MG_bg17_c00.NSCR"},
+        0,
+        0,
+        1};
 
-    b0.mUnk_00 = data_02083ef0.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     v2 = func_020197fc()->mUnk_14 >= 4;
     v3 = v2 + 0x30;
-    b0.mUnk_00.mUnk_04->mUnk_17 = v3;
-    b0.mUnk_00.mUnk_08->mUnk_17 = v3;
-    b0.mUnk_00.mUnk_0c->mUnk_17 = v3;
+    b0.mUnk_00.mUnk_04[0x17] = v3;
+    b0.mUnk_00.mUnk_08[0x17] = v3;
+    b0.mUnk_00.mUnk_0c[0x17] = v3;
     func_0202e4c4(&b0, 0);
     func_02038554();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
@@ -312,12 +315,10 @@ s32 func_0205a134(void) {
 }
 
 void func_0205a0cc(void) {
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {
+        {0, 0, "data/yama/sp/MG017_sp00*.NCBR", "data/yama/sp/MG017_sp00.NCER", 0, "data/yama/sp/MG017_sp00.NCLR"}};
 
-    v1 = &b0;
-    v1->mUnk_00 = data_02083f0c.mUnk_00;
-    func_0202e0b8(v1, &data_02111c18);
+    func_0202e0b8(&b0, &data_02111c18);
     func_020383bc(0);
     func_0206ea34(2, &data_02111c80);
     func_02037fd8(&data_02111c80);
@@ -377,18 +378,17 @@ void func_02059e98(void) {
 }
 
 void func_02059e0c(void) {
-    struct Unk02059c34X *v1;
+    struct Unk02059c34X *v1 = func_0202f368();
     s32 v2;
-    struct Unk02059e0cZ b0;
+    char *b0[5] = {"It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes",
+                   "It takes$ %s minutes"};
 
-    v1 = func_0202f368();
-    b0 = data_02083edc;
     if (func_0201e140() != 0) {
         return;
     }
     func_02038384(1);
     v2 = func_0202f6d0();
-    OS_SPrintf(data_02111bf8, b0.mUnk_00[v2], func_0206e94c(v1->mUnk_5c, 0));
+    OS_SPrintf(data_02111bf8, b0[v2], func_0206e94c(v1->mUnk_5c, 0));
     func_02037f5c(data_02111bf8);
     v1->mUnk_00 = func_02059c34;
 }

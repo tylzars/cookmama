@@ -6,6 +6,9 @@
 #include "power_request_lock_and_callback.h"
 #include "thread_scheduler_2.h"
 
+u16 data_020c4c0c;
+OSMutex data_020c4c34;
+
 void PM_Init(void) {
     s32 v1;
 

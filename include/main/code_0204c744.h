@@ -6,8 +6,6 @@
 #include "main/code_0204ba60.h"
 
 struct Unk020226d0;
-struct Unk0204c778X;
-struct Unk0204c7f8Z;
 struct Unk0204c8dcZ;
 struct Unk0204c9ecU;
 struct Unk0204c9ecZ;
@@ -24,14 +22,6 @@ struct Unk020b9ba8;
 struct Unk020d3328;
 struct Unk020d34c4;
 struct Unk0210bc6c;
-
-struct Unk0204c778X {
-    /* 0 */ struct Unk020226d0 mUnk_00[4];
-};
-
-struct Unk0204c7f8Z {
-    /* 0 */ struct Unk020812e8B mUnk_00[2];
-};
 
 struct Unk0204c8dcZ {
     /* 00 */ void (*mUnk_00)(void);
@@ -121,8 +111,6 @@ struct Unk0204cec4_111 {
     /* 0 */ s16 mUnk_00[10];
 };
 
-extern struct Unk0204c7f8Z data_020833e0;
-extern struct Unk0204c778X data_02083418;
 extern struct Unk020b9ba8 data_020b9ba8;
 extern u8 data_020ba28c[];
 extern struct Unk0204cec4T data_020ba4cc[];

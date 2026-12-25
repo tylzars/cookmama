@@ -6,8 +6,6 @@
 #include "main/code_02031cc4.h"
 
 struct Unk020434f0Z;
-struct Unk0204395cT;
-struct Unk020439f0Z;
 struct Unk020d34c4;
 
 struct Unk020434f0Z {
@@ -23,16 +21,6 @@ struct Unk020434f0Z {
     /* 36 */ s16 mUnk_36;
 };
 
-struct Unk0204395cT {
-    /* 00 */ struct Unk020226d0 mUnk_00[3];
-};
-
-struct Unk020439f0Z {
-    /* 0 */ struct Unk020812e8B mUnk_00[2];
-};
-
-extern struct Unk020439f0Z data_02082bf0;
-extern struct Unk0204395cT data_02082c28;
 extern u8 data_020b84d8[];
 extern struct Unk020d34c4 data_0210e69c;
 extern struct Unk020d34c4 data_0210e704;

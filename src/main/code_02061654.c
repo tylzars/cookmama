@@ -27,6 +27,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_02112598)();
+char data_0211259c[64];
+struct Unk020d34c4 data_02112644[1];
+struct Unk020d34c4 data_021126ac[1];
+struct Unk020d34c4 data_02112714[1];
+
 void func_020621dc(void) {
     struct Unk0202f834Z *v1;
     struct Unk020d3328 *v2;
@@ -70,9 +76,12 @@ void func_02062184(void) {
 
 s32 func_020620fc(void) {
     s32 v1;
-    struct Unk020620fcY b4;
+    struct Unk02019338 b4 = {
+        {3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b01a.NSCR"},
+        0,
+        0,
+        1};
 
-    b4.mUnk_00 = data_0208431c.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_0202e4c4(&b4, 0);
@@ -85,12 +94,15 @@ s32 func_020620fc(void) {
 }
 
 void func_02062070(void) {
-    struct Unk02062070X b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/yama/sp/MG035_sp00.NCBR", "data/yama/sp/MG035_sp00.NCER", 0, "data/yama/sp/MG035_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG035_sp10.NCBR", "data/yama/sp/MG035_sp10.NCER", 0, "data/yama/sp/MG035_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_b_ksp02.NCBR", "data/com/obj/MG_b_ksp02.NCER", 0, "data/com/obj/MG_b_ksp02.NCLR"}},
+    };
 
-    b0 = data_02084338;
-    func_0202e0b8(&b0.mUnk_00[0], &data_021125dc);
-    func_0202e0b8(&b0.mUnk_00[1], data_02112644);
-    func_0202e0b8(&b0.mUnk_00[2], data_021126ac);
+    func_0202e0b8(&b0[0], &data_021125dc);
+    func_0202e0b8(&b0[1], data_02112644);
+    func_0202e0b8(&b0[2], data_021126ac);
     func_020383bc(0);
     func_0206df2c();
     func_0206ea34(2, data_02112714);
@@ -192,15 +204,13 @@ void func_02061d6c(void) {
 }
 
 void func_02061bec(void) {
-    struct Unk0206191cZ *v1;
-    struct Unk02061becZ b0;
-    struct Unk02061becZ b20;
-    struct Unk02061becZ b40;
+    struct Unk0206191cZ *v1 = func_0202f368();
+    char *b0[5] = {"Measure$%s grams$", "Measure$%s grams$", "Measure$%s grams$", "Measure$%s grams$",
+                   "Measure$%s grams$"};
+    char *b20[5] = {"Measure$%s grams$by ", "Measure$%s grams$by ", "Measure$%s grams$by ", "Measure$%s grams$by ",
+                    "Measure$%s grams$by "};
+    char *b40[5] = {" times.", " times.", " times.", " times.", " times."};
 
-    v1 = func_0202f368();
-    b0 = data_020842f4;
-    b20 = data_02084308;
-    b40 = data_020842e0;
     v1->mUnk_34++;
     v1->mUnk_1c->mUnk_08 = (data_0207c53c[(v1->mUnk_34 << 15) / 8 >> 4].mUnk_00[0] << 2) / 0x1000 + 0x48;
     if (v1->mUnk_34 != 8) {
@@ -209,12 +219,12 @@ void func_02061bec(void) {
     v1->mUnk_34 = 0;
     func_02038384(1);
     if (v1->mUnk_40 == 1) {
-        OS_SPrintf((char *) data_0211259c, b0.mUnk_00[func_0202f6d0()], func_0206e94c(v1->mUnk_38, 0));
+        OS_SPrintf((char *) data_0211259c, b0[func_0202f6d0()], func_0206e94c(v1->mUnk_38, 0));
     } else {
-        OS_SPrintf((char *) data_0211259c, b20.mUnk_00[func_0202f6d0()], func_0206e94c(v1->mUnk_38, 0));
+        OS_SPrintf((char *) data_0211259c, b20[func_0202f6d0()], func_0206e94c(v1->mUnk_38, 0));
     }
     func_020537b8(data_0211259c, func_0206e94c(v1->mUnk_40, 0));
-    func_020537b8(data_0211259c, b40.mUnk_00[func_0202f6d0()]);
+    func_020537b8(data_0211259c, b40[func_0202f6d0()]);
     func_02037f5c(data_0211259c);
     v1->mUnk_00 = func_0206191c;
 }

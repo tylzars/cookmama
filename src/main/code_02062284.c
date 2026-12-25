@@ -291,11 +291,9 @@ void func_02062548(s32 a0) {
     s32 v3;
     s32 v2;
     struct Unk0210bc6c *v6;
-    struct Unk02062548Y b4;
-    struct Unk02062548Z b12;
+    s16 b4[4] = {0x68, 0x10, 0x78, 0x30};
+    s16 b12[4] = {0x78, 0x70, 0x40, 0x30};
 
-    b4 = data_020843b8;
-    b12 = data_020843b0;
     v1 = a0 / data_0211277c;
     if (v1 == 2) {
         if (a0 % 0x1e != 0) {
@@ -317,8 +315,8 @@ void func_02062548(s32 a0) {
     v3 = 0;
     do {
         v6 = func_0202b024(1, &data_02112854, 0, v3, 0x40);
-        v6->mUnk_06 = b4.mUnk_00[v3];
-        v6->mUnk_08 = b12.mUnk_00[v3];
+        v6->mUnk_06 = b4[v3];
+        v6->mUnk_08 = b12[v3];
         v6->mUnk_0a = 0x28;
         func_0202bea8(v6, v2);
         v3++;

@@ -19,7 +19,7 @@ struct Unk02011714Y {
 };
 
 extern struct Unk02011714Y *data_02084eac;
-extern const char data_02084eb0[];
+extern char data_02084eb0[];
 
 s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2);
 s32 func_02011b80(struct Unk020098f8 *a0);

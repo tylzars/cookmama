@@ -2,12 +2,6 @@
 
 #include "types.h"
 
-struct Unk02081b54;
-
-struct Unk02081b54 {
-    /* 00 */ u8 *mUnk_00[5];
-};
-
 struct Unk020b056c {
     /* 0 */ s16 mUnk_00;
     /* 2 */ u8 pad_02[0x4];
@@ -23,7 +17,6 @@ struct Unk020b0570 {
     /* 2 */ u8 pad_02[0x4];
 };
 
-extern struct Unk02081b54 data_02081b54;
 extern s16 data_020b022c[];
 extern s16 data_020b023c[];
 extern struct Unk020b056c data_020b056c[];

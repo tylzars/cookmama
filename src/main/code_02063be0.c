@@ -21,6 +21,9 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+void (*data_020bd638[8])() = {func_02064454, func_020643b8, func_02063f5c, func_02063c4c,
+                              func_020639b0, func_020637b4, func_0206365c, func_02063650};
+
 void func_020646ec(void) {
     struct Unk02064454X *v1;
     struct Unk0210bc6c *v2;

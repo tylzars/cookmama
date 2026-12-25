@@ -19,6 +19,9 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0206fccc.h"
 
+s32 data_02113b64;
+s32 data_02113b68;
+
 void func_020714d8(void) {
     s32 v2;
     struct Unk020d34c4 *v1;

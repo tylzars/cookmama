@@ -22,6 +22,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d34c4 data_0210d024;
+struct Unk020d34c4 data_0210d08c;
+
 void func_0203af38(s32 a0) {
     struct Unk0203af38Z *v1;
     struct Unk021139dc *v3;
@@ -130,9 +133,12 @@ void func_0203acfc(void) {
 
 s32 func_0203ac90(void) {
     s32 v1;
-    struct Unk0203ac90Y b0;
+    struct Unk02019338 b0 = {
+        {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
+        0,
+        0,
+        1};
 
-    b0.mUnk_00 = data_02082424.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
@@ -144,12 +150,16 @@ s32 func_0203ac90(void) {
 }
 
 void func_0203ac18(void) {
-    struct Unk0203ac18Z b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/tonaki/obj/MG033_sp00.NCBR", "data/tonaki/obj/MG033_sp00.NCER", "data/tonaki/obj/MG033_sp00.NANR",
+          "data/tonaki/obj/MG033_sp00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_02082440;
-    func_0202e0b8(&b0.mUnk_00[0], &data_0210cfbc);
-    func_0202e0b8(&b0.mUnk_00[1], &data_0210d024);
-    func_0202e0b8(&b0.mUnk_00[2], &data_0210d08c);
+    func_0202e0b8(&b0[0], &data_0210cfbc);
+    func_0202e0b8(&b0[1], &data_0210d024);
+    func_0202e0b8(&b0[2], &data_0210d08c);
     func_020383bc(0);
     func_0202e38c(3);
 }

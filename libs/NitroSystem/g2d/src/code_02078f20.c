@@ -12,6 +12,9 @@
 #include "main/code_0207b7cc.h"
 #include "registers.h"
 
+s32 data_020c2b14 = -1;
+struct Unk021170d4 data_021170d4;
+
 static inline BOOL func_02079674_inline(s32 a0) {
     return (BOOL) (a0 != -1);
 }

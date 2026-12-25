@@ -11,6 +11,24 @@
 #include "main/code_0202ec14.h"
 #include "main/code_020312f0.h"
 
+char data_020b5e6c[32] = "data/tonaki/obj/MG039_up00.NCLR";
+char data_020b5e8c[32] = "data/com/obj/cook_U_oj00.NCLR";
+s16 data_0210c8e4;
+s16 data_0210c8e8;
+s32 data_0210c8ec;
+struct Unk0210c8f0B *data_0210c8f0;
+s32 data_0210c8f4;
+s32 (*data_0210c8f8)();
+s32 data_0210c8fc;
+u8 data_0210c904[4];
+u8 data_0210c908[4];
+u8 data_0210c90c[4];
+u8 data_0210c910[4];
+u8 data_0210c914[4];
+struct Unk020d34c4 data_0210c918;
+struct Unk020d34c4 data_0210c980;
+struct Unk020d34c4 data_0210c9e8;
+
 void func_02038698(void) {
     struct Unk02038698Z *v1;
     s32 v2;
@@ -48,32 +66,37 @@ void func_02038668(void) {
 void func_02038554(void) {
     struct Unk020d3328 *v3;
     s32 v4;
-    struct Unk02038554Y b0;
+    struct Unk02019338 b0[5] = {
+        {{7, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 2},
+        {{6, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG02.NSCR"}, 0, 6, 6},
+        {{5, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG01.NSCR"}, 0, 8, 10},
+        {{5, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG03.NSCR"}, 0, 8, 10},
+        {{5, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG04.NSCR"}, 0, 8, 10},
+    };
 
-    b0 = data_020821c0;
     v3 = func_020197fc();
-    func_0202e4c4(&b0.mUnk_00[0], 0);
-    func_0202e4c4(&b0.mUnk_00[1], 0);
+    func_0202e4c4(&b0[0], 0);
+    func_0202e4c4(&b0[1], 0);
     v4 = v3->mUnk_28->mUnk_04;
     if (v4 == 0 || v4 == 1 || v4 == 4 || v4 == 5 || v4 == 0xc || v4 == 0x13 || v4 == 0x15 || v4 == 0x17 || v4 == 0x1c ||
         v4 == 0x25 || v4 == 0x2b || v4 == 0x3c || v4 == 0x46) {
-        func_0202e4c4(&b0.mUnk_00[2], 0);
+        func_0202e4c4(&b0[2], 0);
     } else if (v4 == 6) {
-        func_0202e4c4(&b0.mUnk_00[4], 0);
+        func_0202e4c4(&b0[4], 0);
     } else {
-        func_0202e4c4(&b0.mUnk_00[3], 0);
+        func_0202e4c4(&b0[3], 0);
     }
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1e00;
 }
 
 void func_020383bc(s32 a0) {
     struct Unk020226d0 *v1;
-    struct Unk020226d0 b4;
-    struct Unk020226d0 b44;
+    struct Unk020226d0 b4 = {
+        {2, "data/com/obj/cook_U_oj00.NCGR", 0, "data/com/obj/cook_U_oj00.NCER", "data/com/obj/cook_U_oj00.NANR"}};
+    struct Unk020226d0 b44 = {
+        {0, 0, "data/com/obj/MG_mess02.NCBR", "data/com/obj/MG_mess02.NCER", 0, "data/com/obj/MG_mess02.NCLR"}};
 
     v1 = &b4;
-    v1->mUnk_00 = data_02082198.mUnk_00;
-    b44.mUnk_00 = data_02082148.mUnk_00;
     func_0202e0b8(v1, &data_0210c9e8);
     func_0202e0b8(&b44, &data_0210c918);
     func_0202e404(1, 2, 5, 3, data_020b5e8c);
@@ -201,10 +224,9 @@ void func_02037fd8(void *a0) {
     struct Unk0210bc6c *v2;
     struct Unk0210bc6c *v3;
     struct Unk0210c8f0B *v4;
-    struct Unk020226d0 b4;
+    struct Unk020226d0 b4 = {{2, "data/tonaki/obj/MG039_up00.NCGR", 0, "data/tonaki/obj/MG039_up00.NCER"}};
 
     v1 = &b4;
-    v1->mUnk_00 = data_02082170.mUnk_00;
     func_0202e0b8(v1, &data_0210c980);
     func_0202e404(1, 2, 0, 2, data_020b5e6c);
     v2 = func_0202b024(4, &data_0210c980, 0, -1, 9);

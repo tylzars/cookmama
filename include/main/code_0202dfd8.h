@@ -266,7 +266,7 @@ struct Unk02116cd4 {
     /* 14 */ s32 pad_14[3];
 };
 
-extern struct Unk0202e848V data_020819c0;
+extern const struct Unk0202e848V data_020819c0;
 extern char data_020afa88[];
 extern char data_020afa94[];
 extern struct Unk020afad9 data_020afad9[];

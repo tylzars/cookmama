@@ -27,7 +27,7 @@ struct Unk020c8188 {
     /* c */ u16 mUnk_0c;
 };
 
-extern u8 data_02080acc[];
+extern const u8 data_02080acc[];
 extern s32 data_020c8180;
 extern struct Unk020c8188 data_020c8188;
 extern u8 data_020c8210[];

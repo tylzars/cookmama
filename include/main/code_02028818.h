@@ -5,7 +5,6 @@
 struct Unk02028818W;
 struct Unk02028818X;
 struct Unk02028818Y;
-struct Unk02081774;
 
 struct Unk02028818W {
     /* 0 */ s8 mUnk_00;
@@ -22,11 +21,6 @@ struct Unk02028818Y {
     /* ae */ struct Unk02028818X mUnk_ae;
 };
 
-struct Unk02081774 {
-    /* 0 */ char *mUnk_00[11];
-};
-
-extern struct Unk02081774 data_02081774;
 extern u8 data_020d5228[];
 
 void func_02028818(void);

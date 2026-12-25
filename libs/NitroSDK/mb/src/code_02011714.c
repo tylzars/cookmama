@@ -13,6 +13,8 @@
 #include "console_type_detection.h"
 #include "main/code_02000a58.h"
 
+char data_02084eb0[4] = "rom";
+
 s32 func_02011b80(struct Unk020098f8 *a0) {
     RomHeaderStart *v1;
     s32 v2;

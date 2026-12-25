@@ -25,6 +25,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020bb7a0[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+struct Unk020d34c4 data_021111ac;
+struct Unk020d34c4 data_0211127c;
+struct Unk020d34c4 data_0211134c;
+struct Unk020d34c4 data_021113b4;
+struct Unk020d34c4 data_0211141c;
+
 void func_020552b4(void) {
     func_0202f368();
 }
@@ -136,14 +143,19 @@ void func_02054fd4(void) {
 
 s32 func_02054f18(void) {
     s32 v1;
-    struct Unk02054f18Z b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg02_b00b.NCGR", 0, "data/com/bg/MG_bg02_b00b.NSCR"}, 0, 1, 5},
+    };
 
-    b4 = data_02083ab0;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(b4.mUnk_00[0], 0);
-    func_0202e4c4(b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     *(volatile s32 *) 0x4000018 = 0x1b5;
     func_0202e404(0, 1, 5, 8, data_020bb7a0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
@@ -153,17 +165,28 @@ s32 func_02054f18(void) {
 }
 
 void func_02054e34(void) {
-    struct Unk02083ae8 b0;
+    struct Unk020226d0 b0[7] = {
+        {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
+          "data/com/obj/MG_b_ksp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG002_sp10.NCBR", "data/tonaki/obj/MG002_sp10.NCER", "data/tonaki/obj/MG002_sp10.NANR",
+          "data/tonaki/obj/MG002_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG002_sp00.NCBR", "data/tonaki/obj/MG002_sp00.NCER", "data/tonaki/obj/MG002_sp00.NANR",
+          "data/tonaki/obj/MG002_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG002_sp01.NCBR", "data/tonaki/obj/MG002_sp01.NCER", 0,
+          "data/tonaki/obj/MG002_sp01.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 512}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
+    };
 
-    b0 = data_02083ae8;
-    func_020379c8(&b0.mUnk_00[1], 0x18, data_020bb704[data_02110ff0].mUnk_00);
-    func_0202e0b8(&b0.mUnk_00[0], &data_021111ac);
-    func_0202e0b8(&b0.mUnk_00[1], &data_02111214);
-    func_0202e0b8(&b0.mUnk_00[2], &data_0211127c);
-    func_0202e0b8(&b0.mUnk_00[3], &data_021112e4);
-    func_0202e0b8(&b0.mUnk_00[4], &data_0211134c);
-    func_0202e0b8(&b0.mUnk_00[5], &data_021113b4);
-    func_0202e0b8(&b0.mUnk_00[6], &data_0211141c);
+    func_020379c8(&b0[1], 0x18, data_020bb704[data_02110ff0].mUnk_00);
+    func_0202e0b8(&b0[0], &data_021111ac);
+    func_0202e0b8(&b0[1], &data_02111214);
+    func_0202e0b8(&b0[2], &data_0211127c);
+    func_0202e0b8(&b0[3], &data_021112e4);
+    func_0202e0b8(&b0[4], &data_0211134c);
+    func_0202e0b8(&b0[5], &data_021113b4);
+    func_0202e0b8(&b0[6], &data_0211141c);
     func_020383bc(0);
     func_0202e38c(3);
 }

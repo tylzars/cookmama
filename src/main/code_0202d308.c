@@ -13,6 +13,8 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+char data_020afa78[16] = "????????????";
+
 NNSG2dBinaryFileHeader *func_0202dfa0(char *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
@@ -70,12 +72,12 @@ void func_0202ddc4(s32 a0, s32 a1) {
     s32 v2;
     s32 v4;
     s32 v1 = a0 - 3;
-    struct Unk02081994 b0 = data_02081994;
+    u16 b0[2] = {0, 0x1f};
 
     for (v2 = 0; v2 < 0x14; v2++) {
         if (data_020e8fdc[v1].mUnk_00[v2].mUnk_00 != 0) {
             for (v4 = 0; v4 < data_020e8fdc[v1].mUnk_00[v2].mUnk_0a; v4++) {
-                data_020e8fdc[v1].mUnk_00[v2].mUnk_0c[v4].mUnk_10->mUnk_1a = b0.mUnk_00[a1];
+                data_020e8fdc[v1].mUnk_00[v2].mUnk_0c[v4].mUnk_10->mUnk_1a = b0[a1];
             }
         }
     }
@@ -188,7 +190,7 @@ void func_0202db24(char *a0, s32 a1) {
 
 char *func_0202da0c(s32 a0) {
     s32 v2;
-    struct Unk0202da0cZ b0 = data_02081998;
+    char *b0[10] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
     char *v3 = data_020afa78;
     s32 v1 = 1;
 
@@ -198,11 +200,11 @@ char *func_0202da0c(s32 a0) {
     v1 = v1 / 10;
     func_020537c4(v3, 0, 4);
     if (a0 == 0) {
-        func_020537b8(v3, b0.mUnk_00[0]);
+        func_020537b8(v3, b0[0]);
     } else if (a0 > 0) {
         while (TRUE) {
             v2 = a0 / v1;
-            func_020537b8(v3, b0.mUnk_00[v2 % 10]);
+            func_020537b8(v3, b0[v2 % 10]);
             if (v1 <= 1) {
                 break;
             }

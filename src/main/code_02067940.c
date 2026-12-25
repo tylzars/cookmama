@@ -17,21 +17,17 @@
 #include "main/code_0206e6a4.h"
 
 void func_02068368(void) {
-    struct Unk02067e54V *v1;
+    struct Unk02067e54V *v1 = func_0202f368();
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v8;
     s32 v9;
     s32 v12;
-    struct Unk02068368S b24;
-    struct Unk02068368S b30;
-    struct Unk02068368Z b36;
+    s16 b24[3] = {0xe, 0x20, 0xe};
+    s16 b30[3] = {0x77, 0x63, 0x6c};
+    s32 b36[3] = {8, 11, 13};
 
-    v1 = func_0202f368();
-    b24 = data_0208469c;
-    b30 = data_02084694;
-    b36 = data_020846a4;
     v1->mUnk_1c[0] = func_0202b024(1, &data_02112ef8, 2, -1, 0);
     v1->mUnk_1c[0]->mUnk_06 = 0x80;
     v1->mUnk_1c[0]->mUnk_08 = 0x48;
@@ -49,11 +45,11 @@ void func_02068368(void) {
     v1->mUnk_1c[3]->mUnk_08 = 0x40;
     v1->mUnk_1c[3]->mUnk_0a = 0x1e;
     for (v2 = 0, v3 = 4, v4 = 5; v2 < 3; v2++) {
-        v8 = b36.mUnk_00[v2];
+        v8 = b36[v2];
         v1->mUnk_1c[v3] = func_0202b024(1, &data_02112ef8, 0, v8, 0x10);
-        v9 = b24.mUnk_00[v2];
+        v9 = b24[v2];
         v1->mUnk_1c[v3]->mUnk_06 = 0x80 - v9;
-        v12 = b30.mUnk_00[v2];
+        v12 = b30[v2];
         v1->mUnk_1c[v3]->mUnk_08 = v12;
         v1->mUnk_1c[v3]->mUnk_0a = v2 == 0 ? 0x28 : 0x37;
         v1->mUnk_1c[v4] = func_0202b024(1, &data_02112ef8, 0, v8, 0);

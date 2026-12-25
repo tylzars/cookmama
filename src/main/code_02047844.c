@@ -25,6 +25,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d34c4 data_0210f398;
+u8 data_0210f468[104];
+struct Unk020d34c4 data_0210f4d0;
+struct Unk020d34c4 data_0210f538;
+u8 data_0210f5a0[104];
+
 void func_020481f0(void) {
     struct Unk020481f0Z *v1;
     struct Unk0211399c *v2;
@@ -195,13 +201,17 @@ void func_02047f64(void) {
 
 s32 func_02047ef8(void) {
     s32 v1;
-    struct Unk02047ef8Y b0;
+    struct Unk02019338 b0[1] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+    };
 
-    b0.mUnk_00 = data_02082fd0.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b0, 0);
+    func_0202e4c4(&b0[0], 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     v1 = *(vu16 *) 0x4000304 & ~0x8000;
     *(vu16 *) 0x4000304 = v1;
@@ -209,15 +219,24 @@ s32 func_02047ef8(void) {
 }
 
 void func_02047e58(void) {
-    struct Unk02047e58X b0;
+    struct Unk020226d0 b0[6] = {
+        {{0, 0, "data/tonaki/obj/MG061_sp00.NCBR", "data/tonaki/obj/MG061_sp00.NCER", "data/tonaki/obj/MG061_sp00.NANR",
+          "data/tonaki/obj/MG061_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG061_sp10.NCBR", "data/tonaki/obj/MG061_sp10.NCER", "data/tonaki/obj/MG061_sp10.NANR",
+          "data/tonaki/obj/MG061_sp10.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
+        {{2, "data/tonaki/obj/MG061_up00.NCGR", 0, "data/tonaki/obj/MG061_up00.NCER", 0,
+          "data/tonaki/obj/MG061_up00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_02082fec;
-    func_0202e0b8(&b0.mUnk_00[0], &data_0210f398);
-    func_0202e0b8(&b0.mUnk_00[1], &data_0210f400);
-    func_0202e0b8(&b0.mUnk_00[2], (struct Unk020d34c4 *) data_0210f468);
-    func_0202e0b8(&b0.mUnk_00[3], &data_0210f4d0);
-    func_0202e0b8(&b0.mUnk_00[4], &data_0210f538);
-    func_0202e0b8(&b0.mUnk_00[5], (struct Unk020d34c4 *) data_0210f5a0);
+    func_0202e0b8(&b0[0], &data_0210f398);
+    func_0202e0b8(&b0[1], &data_0210f400);
+    func_0202e0b8(&b0[2], (struct Unk020d34c4 *) data_0210f468);
+    func_0202e0b8(&b0[3], &data_0210f4d0);
+    func_0202e0b8(&b0[4], &data_0210f538);
+    func_0202e0b8(&b0[5], (struct Unk020d34c4 *) data_0210f5a0);
     func_020383bc(0);
     func_0202e38c(3);
 }

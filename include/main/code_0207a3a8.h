@@ -95,10 +95,10 @@ struct Unk02084d7c {
 
 extern struct Unk0207bd88_112 data_02084cf4[];
 extern struct Unk0207bd88_113 data_02084d0c[];
-extern s32 data_02084d24[];
-extern s32 data_02084d2c[];
-extern struct Unk02084d4c data_02084d4c[];
-extern struct Unk02084d7c data_02084d7c[];
+extern const s32 data_02084d24[];
+extern const s32 data_02084d2c[];
+extern const struct Unk02084d4c data_02084d4c[];
+extern const struct Unk02084d7c data_02084d7c[];
 extern s32 data_020c2b30;
 extern s32 data_021174e0;
 extern s32 (*data_021174e4)();

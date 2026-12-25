@@ -1,5 +1,6 @@
 #include "main/code_02042e20.h"
 #include "main/code_02000b44.h"
+#include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c690.h"
@@ -18,6 +19,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020b84d8[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
+struct Unk020d34c4 data_0210e69c;
+struct Unk020d34c4 data_0210e704;
+struct Unk020d34c4 data_0210e76c;
+
 void func_02043ac0(void) {
     s32 v1;
 
@@ -31,14 +37,19 @@ void func_02043ac0(void) {
 
 s32 func_020439f0(void) {
     s32 v1;
-    struct Unk020439f0Z b4;
+    struct Unk02019338 b4[2] = {
+        {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/tonaki/bg/MG_bg54_a00b.NCGR", 0, "data/tonaki/bg/MG_bg54_a00b.NSCR"}, 0, 1, 4},
+    };
 
-    b4 = data_02082bf0;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4.mUnk_00[0], 0);
-    func_0202e4c4(&b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4[0], 0);
+    func_0202e4c4(&b4[1], 0);
     func_0202e404(0, 1, 5, 8, data_020b84d8);
     if (data_0210e688 != 2) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
@@ -51,13 +62,17 @@ s32 func_020439f0(void) {
 }
 
 void func_0204395c(void) {
-    struct Unk0204395cT b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/tonaki/obj/MG052_sp10.NCBR", "data/tonaki/obj/MG052_sp10.NCER", "data/tonaki/obj/MG052_sp10.NANR",
+          "data/tonaki/obj/MG052_sp10.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
 
-    b0 = data_02082c28;
-    func_020379c8(&b0.mUnk_00[0], 0x18, data_0210e688 + 0xa);
-    func_0202e0b8(&b0.mUnk_00[0], &data_0210e69c);
-    func_0202e0b8(&b0.mUnk_00[1], &data_0210e704);
-    func_0202e0b8(&b0.mUnk_00[2], &data_0210e76c);
+    func_020379c8(&b0[0], 0x18, data_0210e688 + 0xa);
+    func_0202e0b8(&b0[0], &data_0210e69c);
+    func_0202e0b8(&b0[1], &data_0210e704);
+    func_0202e0b8(&b0[2], &data_0210e76c);
     func_020383bc(0);
     func_0202e38c(3);
 }

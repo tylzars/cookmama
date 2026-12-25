@@ -19,6 +19,16 @@
 #include "main/code_0206c3d4.h"
 #include "touch_panel_calibration_and_sampling.h"
 
+struct Unk0206e94cZ data_020befd4 = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
+u8 data_02113994;
+u8 data_02113998;
+struct Unk021139ac data_021139ac;
+TPData data_021139b4[5];
+struct Unk021139dc data_021139dc;
+char data_021139e8[16];
+s32 data_021139f8[4];
+struct Unk02113a08 data_02113a08;
+
 void func_0206ef28(void) {
     struct Unk0206ef28Z *v1;
     struct Unk020d3328 *v2;
@@ -198,9 +208,8 @@ struct Unk021139dc *func_0206eab8(void) {
 }
 
 void func_0206ea34(s32 a0, struct Unk020d34c4 *a1) {
-    struct Unk020226d0 b0;
+    struct Unk020226d0 b0 = {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}};
 
-    b0.mUnk_00 = data_02084a9c.mUnk_00;
     if ((a0 & 1) != 0) {
         b0.mUnk_00.mUnk_00 = 1;
         func_0202e0b8(&b0, a1);

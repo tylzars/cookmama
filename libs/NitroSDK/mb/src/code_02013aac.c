@@ -12,6 +12,8 @@
 #include "multiboot_communication.h"
 #include "wireless_beacon_wep_settings.h"
 
+u32 data_02084ec8 = 1;
+
 void MBi_ParentCallback(WirelessMessage *a0) {
     u32 b;
     u32 c;
