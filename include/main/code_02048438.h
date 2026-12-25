@@ -3,28 +3,28 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk02048438Y;
+struct FryDumplingWork;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk02048438Y {
-    /* 00 */ void (*mUnk_00)();
+struct FryDumplingWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34[14];
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mStateFrames;
+    /* 2c */ s32 mSoundTimer;
+    /* 30 */ s16 mPourIndex;
+    /* 32 */ s16 mTakenCount;
+    /* 34 */ s16 mDumplingStates[14];
     /* 50 */ u8 pad_50[0x4];
-    /* 54 */ s16 mUnk_54[14];
+    /* 54 */ s16 mReadyFrames[14];
 };
 
-extern struct PictureFiles data_0210f708;
-extern struct PictureFiles data_0210f770;
+extern struct PictureFiles gFryDumplingSp00Files;
+extern struct PictureFiles gFryDumplingSp10Files;
 
-void func_02048438(void);
-void func_02048730(void);
-void func_02048814(void);
-void func_020489c8(void);
-void func_02048bd4(void);
+void FryDumplingPlayCook(void);
+void FryDumplingPlayDropPieces(void);
+void FryDumplingPourNext(void);
+void FryDumplingPlayPour(void);
+void FryDumplingPlayStartPour(void);

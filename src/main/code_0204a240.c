@@ -14,249 +14,250 @@
 #include "main/code_02049618.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk0210fad8 data_0210fad8;
+struct PanFryEggPictures gPanFryEggPictures;
 
-s32 data_0210faa8;
-s32 data_0210faac;
+s32 gPanFryEggTossFrames;
+s32 gPanFryEggTossGrabY;
 
-void func_0204a5b4(void) {
-    struct Unk0204a5b4Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 *v18;
-    s32 v19;
+void PanFryEggCheckToss(void) {
+    struct Unk0204a5b4Z *work;
+    struct TouchState *touch;
+    struct TouchPoint *pressed;
+    s32 onHandle;
+    s32 handleX;
+    s32 touchX;
+    s32 inColumn;
+    s32 handleLeft;
+    u32 grabTouchY;
+    s32 held;
+    s32 newFlags;
+    s32 touchY;
+    s32 flags;
+    s32 tossFlags;
+    s32 tossY;
+    s32 tossTouchY;
+    s32 *flagsPtr;
+    s32 endFlags;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    v4 = 0;
-    v5 = data_0210fad8.mUnk_d0->mX;
-    v6 = v2->mX;
-    v7 = 0;
-    v8 = v5 - 0x18;
-    if (v8 <= v6 && v6 <= v5 + 0x18 && (u32) (v9 = v2->mY) >= 0x6f && v9 <= 0xa7) {
-        v4 = 1;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    onHandle = FALSE;
+    handleX = gPanFryEggPictures.mHandlePicture->mX;
+    touchX = touch->mX;
+    inColumn = FALSE;
+    handleLeft = handleX - 0x18;
+    if (handleLeft <= touchX && touchX <= handleX + 0x18 && (u32) (grabTouchY = touch->mY) >= 0x6f &&
+        grabTouchY <= 0xa7) {
+        onHandle = TRUE;
     }
-    if (v8 <= v6 && v6 <= v5 + 0x18) {
-        v7 = 1;
+    if (handleLeft <= touchX && touchX <= handleX + 0x18) {
+        inColumn = TRUE;
     }
-    v10 = v1->mUnk_24 & 0x10;
-    if (v10 == 0 && v2->mTouch == 1 && v4 == 1) {
-        v1->mUnk_3e = v3->mY;
-        data_0210faac = v1->mUnk_3e;
-        v11 = v1->mUnk_24;
-        if ((v11 & 8) != 0) {
-            v1->mUnk_24 = v11 & 0xfff7;
+    held = work->mFlags & PANFRYEGG_FLAG_GRABBED;
+    if (held == 0 && touch->mTouch == 1 && onHandle == TRUE) {
+        work->mDragY = pressed->mY;
+        gPanFryEggTossGrabY = work->mDragY;
+        newFlags = work->mFlags;
+        if ((newFlags & PANFRYEGG_FLAG_RAISED) != 0) {
+            work->mFlags = newFlags & 0xfff7;
         }
-        v1->mUnk_24 = v1->mUnk_24 | 0x10;
+        work->mFlags = work->mFlags | PANFRYEGG_FLAG_GRABBED;
         return;
     }
-    if (v10 != 0 && (v2->mTouch == 0 || v7 == 0) && v10 != 0) {
-        v1->mUnk_24 = v1->mUnk_24 & 0xffef;
+    if (held != 0 && (touch->mTouch == 0 || inColumn == FALSE) && held != 0) {
+        work->mFlags = work->mFlags & 0xffef;
     }
-    v12 = v2->mY;
-    if (v12 <= data_0210faac - 0x96) {
-        v13 = v1->mUnk_24;
-        if ((v13 & 0x10) != 0 && (v13 & 0x800) != 0) {
+    touchY = touch->mY;
+    if (touchY <= gPanFryEggTossGrabY - 0x96) {
+        flags = work->mFlags;
+        if ((flags & PANFRYEGG_FLAG_GRABBED) != 0 && (flags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
             RecordStepResultWrapper(2);
-            FreePictureAndClearPointer(&data_0210fad8.mUnk_f4);
-            v1->mUnk_00 = func_0204a1a0;
-            v1->mUnk_24 = v1->mUnk_24 | 4;
+            FreePictureAndClearPointer(&gPanFryEggPictures.mTossGuidePicture);
+            work->mUpdateCallback = PanFryEggThrowPan;
+            work->mFlags = work->mFlags | PANFRYEGG_FLAG_THROWN;
             return;
         }
     }
-    if (v12 < v1->mUnk_3e) {
-        if ((v1->mUnk_24 & 0x10) != 0 && v7 == 1) {
-            v1->mUnk_24 |= 8;
-            v1->mUnk_3e = v2->mY;
+    if (touchY < work->mDragY) {
+        if ((work->mFlags & PANFRYEGG_FLAG_GRABBED) != 0 && inColumn == TRUE) {
+            work->mFlags |= PANFRYEGG_FLAG_RAISED;
+            work->mDragY = touch->mY;
         }
     }
-    v15 = v1->mUnk_24;
-    if ((v15 & 8) == 0) {
+    tossFlags = work->mFlags;
+    if ((tossFlags & PANFRYEGG_FLAG_RAISED) == 0) {
         return;
     }
-    v16 = v1->mUnk_3e + 3;
-    v17 = v2->mY;
-    if (v17 < v16) {
+    tossY = work->mDragY + 3;
+    tossTouchY = touch->mY;
+    if (tossTouchY < tossY) {
         return;
     }
-    if ((v15 & 0x10) == 0) {
+    if ((tossFlags & PANFRYEGG_FLAG_GRABBED) == 0) {
         return;
     }
-    if (v7 != 1) {
+    if (inColumn != TRUE) {
         return;
     }
-    v1->mUnk_24 = v15 | 0x20;
-    v18 = &v1->mUnk_24;
-    if ((v1->mUnk_24 & 0x10) != 0) {
-        *v18 = *v18 & 0xffef;
+    work->mFlags = tossFlags | PANFRYEGG_FLAG_SHORT_TOSS;
+    flagsPtr = &work->mFlags;
+    if ((work->mFlags & PANFRYEGG_FLAG_GRABBED) != 0) {
+        *flagsPtr = *flagsPtr & 0xffef;
     }
-    v19 = v1->mUnk_24;
-    if ((v19 & 8) != 0) {
-        v1->mUnk_24 = v19 & 0xfff7;
+    endFlags = work->mFlags;
+    if ((endFlags & PANFRYEGG_FLAG_RAISED) != 0) {
+        work->mFlags = endFlags & 0xfff7;
     }
     StopSound(0x2b);
     PlaySoundEffect(0x2b);
-    v1->mUnk_24 = v1->mUnk_24 | 0x100;
-    AddTask(func_0204a240, 0x15)->mUnk_24 = (s32) (&v1->mUnk_24);
+    work->mFlags = work->mFlags | PANFRYEGG_FLAG_TOSSING;
+    AddTask(AdvancePanFryEggToss, 0x15)->mUnk_24 = (s32) (&work->mFlags);
 }
 
-void func_0204a3c8(void) {
-    struct Unk0203285cZ *v1;
-    struct TouchState *v2;
-    s32 v3;
-    struct TouchPoint *v4;
-    struct Unk0210bc6c *v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+void PanFryEggCheckTwoDrags(void) {
+    struct Unk0203285cZ *work;
+    struct TouchState *touch;
+    s32 flags;
+    struct TouchPoint *pressed;
+    struct Unk0210bc6c *food;
+    s32 heldFlags;
+    s32 touchX;
+    struct Unk0210bc6c *dragPicture;
+    s32 dragPictureX;
+    s32 dragPictureY;
+    s32 touchY;
+    s32 dragFlags;
+    s32 downY;
+    s32 downEdge;
+    s32 upY;
+    s32 upEdge;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v4 = GetPressedTouch();
-    v3 = v1->mFlags;
-    if ((v3 & 0x8000) != 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    flags = work->mFlags;
+    if ((flags & PANFRYEGG_FLAG_DRAGGED_UP) != 0) {
         return;
     }
-    if ((v3 & 0x4000) != 0 && IsPictureAnimFinished(data_0210fad8.mUnk_00[0]) != 0) {
-        v5 = data_0210fad8.mUnk_00[0];
-        PlacePicture(data_0210fad8.mUnk_104, 0x80, (s16) (v5->mY + 0x14), (s16) (v5->mPriority - 1));
+    if ((flags & PANFRYEGG_FLAG_DRAGGED_DOWN) != 0 && IsPictureAnimFinished(gPanFryEggPictures.mPictures[0]) != 0) {
+        food = gPanFryEggPictures.mPictures[0];
+        PlacePicture(gPanFryEggPictures.mDragPicture, 0x80, (s16) (food->mY + 0x14), (s16) (food->mPriority - 1));
     }
-    if (v2->mTouch != 1) {
-        v6 = v1->mFlags;
-        if ((v6 & 0x200) != 0) {
-            v1->mFlags = v6 & 0xfdff;
+    if (touch->mTouch != 1) {
+        heldFlags = work->mFlags;
+        if ((heldFlags & PANFRYEGG_FLAG_DRAG_HELD) != 0) {
+            work->mFlags = heldFlags & 0xfdff;
         }
         return;
     }
-    if (v4->mPressed == 1) {
-        v7 = v2->mX;
-        v8 = data_0210fad8.mUnk_104;
-        v9 = v8->mX;
-        if (v9 - 0x32 <= v7 && v7 <= v9 + 0x32) {
-            v11 = v2->mY;
-            v10 = v8->mY;
-            if (v10 - 0x32 <= v11 && v11 <= v10 + 0x32) {
-                v1->mShownSetCount = v4->mY;
-                v1->mFlags = v1->mFlags | 0x200;
+    if (pressed->mPressed == 1) {
+        touchX = touch->mX;
+        dragPicture = gPanFryEggPictures.mDragPicture;
+        dragPictureX = dragPicture->mX;
+        if (dragPictureX - 0x32 <= touchX && touchX <= dragPictureX + 0x32) {
+            touchY = touch->mY;
+            dragPictureY = dragPicture->mY;
+            if (dragPictureY - 0x32 <= touchY && touchY <= dragPictureY + 0x32) {
+                work->mShownSetCount = pressed->mY;
+                work->mFlags = work->mFlags | PANFRYEGG_FLAG_DRAG_HELD;
             }
         }
     }
-    v12 = v1->mFlags;
-    if ((v12 & 0x4000) == 0) {
-        v13 = v2->mY;
-        v14 = v1->mShownSetCount + 3;
-        if (v14 >= v13) {
+    dragFlags = work->mFlags;
+    if ((dragFlags & PANFRYEGG_FLAG_DRAGGED_DOWN) == 0) {
+        downY = touch->mY;
+        downEdge = work->mShownSetCount + 3;
+        if (downEdge >= downY) {
             return;
         }
-        if ((v12 & 0x200) == 0) {
+        if ((dragFlags & PANFRYEGG_FLAG_DRAG_HELD) == 0) {
             return;
         }
-        SetPictureAnim(data_0210fad8.mUnk_00[0], 0);
+        SetPictureAnim(gPanFryEggPictures.mPictures[0], 0);
         PlaySoundEffect(0x21);
-        v1->mFlags = v1->mFlags | 0x4000;
-        data_0210fad8.mUnk_104->mY = -0x32;
-        data_0210fad8.mUnk_104->mAngle = 0x7fff;
-        v1->mFlags = v1->mFlags & 0xfdff;
+        work->mFlags = work->mFlags | PANFRYEGG_FLAG_DRAGGED_DOWN;
+        gPanFryEggPictures.mDragPicture->mY = -0x32;
+        gPanFryEggPictures.mDragPicture->mAngle = 0x7fff;
+        work->mFlags = work->mFlags & 0xfdff;
         return;
     }
-    v15 = v2->mY;
-    v16 = v1->mShownSetCount - 3;
-    if (v16 <= v15) {
+    upY = touch->mY;
+    upEdge = work->mShownSetCount - 3;
+    if (upEdge <= upY) {
         return;
     }
-    if ((v12 & 0x200) == 0) {
+    if ((dragFlags & PANFRYEGG_FLAG_DRAG_HELD) == 0) {
         return;
     }
-    SetPictureAnim(data_0210fad8.mUnk_00[0], 1);
+    SetPictureAnim(gPanFryEggPictures.mPictures[0], 1);
     PlaySoundEffect(0x22);
-    v1->mFlags = v1->mFlags | 0x8000;
-    data_0210fad8.mUnk_104->mY = -0x32;
-    v1->mFlags = v1->mFlags & 0xfdff;
+    work->mFlags = work->mFlags | PANFRYEGG_FLAG_DRAGGED_UP;
+    gPanFryEggPictures.mDragPicture->mY = -0x32;
+    work->mFlags = work->mFlags & 0xfdff;
 }
 
-void func_0204a240(void) {
-    struct Unk0203270cZ *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct RandomState *v13;
-    s32 *v14;
-    s32 v15;
-    s32 *v16;
+void AdvancePanFryEggToss(void) {
+    struct Unk0203270cZ *toss;
+    s32 frames;
+    struct Unk0210bc6c *handle;
+    struct Unk0210bc6c *pan;
+    struct Unk0210bc6c *food;
+    struct Unk0210bc6c *loweredHandle;
+    s32 handleY;
+    struct Unk0210bc6c *loweredPan;
+    struct Unk0210bc6c *loweredFood;
+    s32 flags;
+    s32 i;
+    s32 slot;
+    struct RandomState *random;
+    s32 *flagsPtr;
+    s32 lastFlags;
+    s32 *endFlags;
 
-    v1 = GetCurrentTask();
-    v2 = data_0210faa8 + 1;
-    data_0210faa8 = v2;
-    if (v2 < 5) {
-        v3 = data_0210fad8.mUnk_d0;
-        v3->mY = v3->mY - 5;
-        v4 = data_0210fad8.mUnk_04;
-        v4->mY = v4->mY - 5;
-        v5 = data_0210fad8.mUnk_00[0];
-        v5->mY = v5->mY - 5;
+    toss = GetCurrentTask();
+    frames = gPanFryEggTossFrames + 1;
+    gPanFryEggTossFrames = frames;
+    if (frames < 5) {
+        handle = gPanFryEggPictures.mHandlePicture;
+        handle->mY = handle->mY - 5;
+        pan = gPanFryEggPictures.mPanPicture;
+        pan->mY = pan->mY - 5;
+        food = gPanFryEggPictures.mPictures[0];
+        food->mY = food->mY - 5;
     } else {
-        v6 = data_0210fad8.mUnk_d0;
-        v7 = v6->mY;
-        if (v7 < 0x47) {
-            v6->mY = v7 + 5;
-            v8 = data_0210fad8.mUnk_04;
-            v8->mY = v8->mY + 5;
-            v9 = data_0210fad8.mUnk_00[0];
-            v9->mY = v9->mY + 5;
+        loweredHandle = gPanFryEggPictures.mHandlePicture;
+        handleY = loweredHandle->mY;
+        if (handleY < 0x47) {
+            loweredHandle->mY = handleY + 5;
+            loweredPan = gPanFryEggPictures.mPanPicture;
+            loweredPan->mY = loweredPan->mY + 5;
+            loweredFood = gPanFryEggPictures.mPictures[0];
+            loweredFood->mY = loweredFood->mY + 5;
         }
     }
-    v10 = *v1->mFlags;
-    if (((v10 & 0x20) == 0 || v2 < 8) && v2 < 0x22) {
+    flags = *toss->mFlags;
+    if (((flags & PANFRYEGG_FLAG_SHORT_TOSS) == 0 || frames < 8) && frames < 0x22) {
         return;
     }
-    if ((v10 & 0x800) != 0) {
-        v11 = 2;
+    if ((flags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
+        i = 2;
         do {
-            v12 = v11 + 0x2e;
-            SetPictureAnim(data_0210fad8.mUnk_00[v12], 6);
-            v13 = GetRandomState();
-            v11++;
-            v13->mValue = v13->mMultiplier * v13->mValue + v13->mIncrement;
-            data_0210fad8.mUnk_00[v12]->mX = (u16) ((u32) ((v13->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
-        } while (v11 < 6);
+            slot = i + 0x2e;
+            SetPictureAnim(gPanFryEggPictures.mPictures[slot], 6);
+            random = GetRandomState();
+            i++;
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            gPanFryEggPictures.mPictures[slot]->mX = (u16) ((u32) ((random->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
+        } while (i < 6);
     }
-    data_0210faa8 = 0;
-    v14 = v1->mFlags;
-    v15 = *v14;
-    if ((v15 & 0x20) != 0) {
-        *v14 = v15 & 0xffdf;
+    gPanFryEggTossFrames = 0;
+    flagsPtr = toss->mFlags;
+    lastFlags = *flagsPtr;
+    if ((lastFlags & PANFRYEGG_FLAG_SHORT_TOSS) != 0) {
+        *flagsPtr = lastFlags & 0xffdf;
     }
-    v16 = v1->mFlags;
-    *v16 = *v16 & 0xfeff;
-    v1->mRemoveRequested = 1;
+    endFlags = toss->mFlags;
+    *endFlags = *endFlags & 0xfeff;
+    toss->mRemoveRequested = TRUE;
 }

@@ -25,185 +25,187 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_0210f398;
-struct PictureFiles data_0210f468;
-struct PictureFiles data_0210f4d0;
-struct PictureFiles data_0210f538;
-struct PictureFiles data_0210f5a0;
+struct PictureFiles gRiceBallSp00Files;
+struct PictureFiles gRiceBallAKsp01Files;
+struct PictureFiles gRiceBallUp00Files;
+struct PictureFiles gRiceBallMainFontFiles;
+struct PictureFiles gRiceBallFontFiles;
 
-struct PictureFiles data_0210f400;
-struct Unk0210bc6c *data_0210f608[0x40];
+struct PictureFiles gRiceBallSp10Files;
+struct Unk0210bc6c *gFryDumplingPictures[0x40];
 
-void func_020481f0(void) {
-    struct Unk020481f0Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0210bc6c *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    struct RandomState *v18;
-    s32 *v19;
+void FryDumplingCheckTurn(void) {
+    struct Unk020481f0Z *work;
+    struct TouchState *touch;
+    struct TouchPoint *pressed;
+    s32 flags;
+    s32 i;
+    struct Unk0210bc6c *hole;
+    s32 touchX;
+    s32 holeX;
+    s32 holeY;
+    s32 touchY;
+    s32 raiseEdge;
+    s32 raiseY;
+    s32 lowerEdge;
+    s32 lowerY;
+    struct RandomState *random;
+    s32 *flagsPtr;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    v4 = v1->mUnk_24;
-    if ((v4 & 1) == 0) {
-        for (v5 = 0; v5 < 0xe; v5++) {
-            v7 = data_0210f608[v5 + 0x2b];
-            v9 = v7->mX;
-            v8 = v2->mX;
-            if (v9 - 0xe <= v8 && v8 <= v9 + 0xe) {
-                v10 = v7->mY;
-                v11 = v2->mY;
-                if (v10 - 0x10 <= v11 && v11 <= v10 + 0x10 && v3->mPressed == 1 && v1->mUnk_34[v5] == 2) {
-                    v1->mUnk_70 = v11;
-                    v1->mUnk_50 = v5;
-                    v1->mUnk_24 |= 1;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    flags = work->mFlags;
+    if ((flags & FRY_DUMPLING_FLAG_HELD) == 0) {
+        for (i = 0; i < 0xe; i++) {
+            hole = gFryDumplingPictures[i + 0x2b];
+            holeX = hole->mX;
+            touchX = touch->mX;
+            if (holeX - 0xe <= touchX && touchX <= holeX + 0xe) {
+                holeY = hole->mY;
+                touchY = touch->mY;
+                if (holeY - 0x10 <= touchY && touchY <= holeY + 0x10 && pressed->mPressed == 1 &&
+                    work->mDumplingStates[i] == FRY_DUMPLING_READY) {
+                    work->mTurnY = touchY;
+                    work->mHeldIndex = i;
+                    work->mFlags |= FRY_DUMPLING_FLAG_HELD;
                 }
             }
         }
         return;
     }
-    if (v2->mTouch != 1 || v2->mX < data_0210f608[v1->mUnk_50 + 0x2b]->mX - 0x14 ||
-        data_0210f608[v1->mUnk_50 + 0x2b]->mX + 0x14 < v2->mX) {
-        v19 = &v1->mUnk_24;
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
-        if ((v1->mUnk_24 & 2) != 0) {
-            *v19 = *v19 & 0xfffd;
+    if (touch->mTouch != 1 || touch->mX < gFryDumplingPictures[work->mHeldIndex + 0x2b]->mX - 0x14 ||
+        gFryDumplingPictures[work->mHeldIndex + 0x2b]->mX + 0x14 < touch->mX) {
+        flagsPtr = &work->mFlags;
+        work->mFlags = work->mFlags & 0xfffe;
+        if ((work->mFlags & FRY_DUMPLING_FLAG_RAISED) != 0) {
+            *flagsPtr = *flagsPtr & 0xfffd;
         }
         return;
     }
-    if ((v4 & 2) == 0) {
-        v14 = v1->mUnk_70 - 1;
-        v15 = v2->mY;
-        if (v15 < v14) {
-            v1->mUnk_24 = v4 | 2;
-            v1->mUnk_70 = v2->mY;
+    if ((flags & FRY_DUMPLING_FLAG_RAISED) == 0) {
+        raiseEdge = work->mTurnY - 1;
+        raiseY = touch->mY;
+        if (raiseY < raiseEdge) {
+            work->mFlags = flags | FRY_DUMPLING_FLAG_RAISED;
+            work->mTurnY = touch->mY;
         }
     }
-    if ((v1->mUnk_24 & 2) == 0) {
+    if ((work->mFlags & FRY_DUMPLING_FLAG_RAISED) == 0) {
         return;
     }
-    v16 = v1->mUnk_70 + 1;
-    v17 = v2->mY;
-    if (v17 <= v16) {
+    lowerEdge = work->mTurnY + 1;
+    lowerY = touch->mY;
+    if (lowerY <= lowerEdge) {
         return;
     }
     PlaySoundEffect(0x1a);
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-    v1->mUnk_34[v1->mUnk_50] = 4;
-    FreePictureAndClearPointer(&(data_0210f608)[v1->mUnk_50 + 0xf]);
-    FreePictureAndClearPointer(&(data_0210f608)[v1->mUnk_50 + 1]);
-    v18 = GetRandomState();
-    v18->mValue = v18->mMultiplier * v18->mValue + v18->mIncrement;
-    SetPictureAnim(data_0210f608[v1->mUnk_50 + 0x1d], (u16) ((u32) ((v18->mValue >> 0x10) * 2) >> 0x10) + 1);
+    work->mFlags = work->mFlags & 0xfffe;
+    work->mFlags = work->mFlags & 0xfffd;
+    work->mDumplingStates[work->mHeldIndex] = FRY_DUMPLING_TURNED;
+    FreePictureAndClearPointer(&(gFryDumplingPictures)[work->mHeldIndex + 0xf]);
+    FreePictureAndClearPointer(&(gFryDumplingPictures)[work->mHeldIndex + 1]);
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    SetPictureAnim(gFryDumplingPictures[work->mHeldIndex + 0x1d],
+                   (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10) + 1);
     func_0206ce88();
-    v1->mUnk_52 = v1->mUnk_52 + 1;
+    work->mTurnedCount = work->mTurnedCount + 1;
 }
 
-void func_02048194(void) {
-    struct Unk02048194Z *v2;
-    s32 v3;
-    s32 v1;
-    s32 v5;
+void FryDumplingSetResult(void) {
+    struct Unk02048194Z *work;
+    s32 i;
+    s32 turnedCount;
+    s32 result;
 
-    v2 = GetCurrentTask();
-    v1 = 0;
-    for (v3 = 0; v3 < 0xe; v3++) {
-        if (v2->mUnk_34[v3] == 4) {
-            v1++;
+    work = GetCurrentTask();
+    turnedCount = 0;
+    for (i = 0; i < 0xe; i++) {
+        if (work->mDumplingStates[i] == FRY_DUMPLING_TURNED) {
+            turnedCount++;
         }
     }
-    v5 = v1 >= 0xe ? 0 : v1 >= 7 ? 1 : 2;
-    RecordStepResultWrapper(v5);
-    v2->mUnk_00 = func_02048160;
+    result = turnedCount >= 0xe ? 0 : turnedCount >= 7 ? 1 : 2;
+    RecordStepResultWrapper(result);
+    work->mUpdateCallback = FryDumplingWaitEnd;
 }
 
-void func_02048160(void) {
-    struct Unk02031a8cZ *v1;
+void FryDumplingWaitEnd(void) {
+    struct Unk02031a8cZ *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    task->mUnk_10 = TRUE;
 }
 
-void func_02048044(void) {
-    s32 v1;
-    s32 v2;
-    struct RandomState *v3;
-    struct RandomState *v4;
-    u16 v5;
-    struct RandomState *v6;
+void AdvanceFryDumplingEffects(void) {
+    s32 i;
+    s32 slot;
+    struct RandomState *random;
+    struct RandomState *randomX;
+    u16 offsetX;
+    struct RandomState *randomY;
 
     GetCurrentTask();
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = v1 + 0x3a;
-        if (IsPictureAnimFinished(data_0210f608[v2]) != 0) {
-            v3 = GetRandomState();
-            v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-            if ((u16) ((u32) ((v3->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
-                SetPictureAnim(data_0210f608[v2], 1);
-                v4 = GetRandomState();
-                v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
-                v5 = (u32) ((v4->mValue >> 0x10) * 0xa0) >> 0x10;
-                v6 = GetRandomState();
-                v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-                PlacePicture(data_0210f608[v2], (s16) (v5 + 0x30),
-                             (s16) ((u16) ((u32) ((v6->mValue >> 0x10) * 0x28) >> 0x10) + 0x4c), 0xa);
+    for (i = 0; i < 6; i++) {
+        slot = i + 0x3a;
+        if (IsPictureAnimFinished(gFryDumplingPictures[slot]) != 0) {
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            if ((u16) ((u32) ((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
+                SetPictureAnim(gFryDumplingPictures[slot], 1);
+                randomX = GetRandomState();
+                randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                offsetX = (u32) ((randomX->mValue >> 0x10) * 0xa0) >> 0x10;
+                randomY = GetRandomState();
+                randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
+                PlacePicture(gFryDumplingPictures[slot], (s16) (offsetX + 0x30),
+                             (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x4c), 0xa);
             }
         }
     }
 }
 
-void func_02047fa0(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
+void RiceBallInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    func_02047ef8();
-    func_02047e58();
-    v2 = GetCooking();
-    data_0210f354 = v2;
-    v2->mStage.mStageCount = 5;
+    task = GetCurrentTask();
+    RiceBallLoadScreen();
+    RiceBallLoad();
+    cooking = GetCooking();
+    gRiceBallCooking = cooking;
+    cooking->mStage.mStageCount = 5;
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_02047dd4, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_02047f64;
+    RequestNextScene(NULL);
+    AddTask(RiceBallStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = RiceBallExit;
     SetDisplaysOn(1);
 }
 
-void func_02047f64(void) {
-    s32 v1;
+void RiceBallExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x10; v1++) {
-        ((s32 *) &data_0210f358)[v1] = 0;
+    for (i = 0; i < 0x10; i++) {
+        ((s32 *) &gRiceBallPictures)[i] = 0;
     }
-    func_02047e24();
+    RiceBallRelease();
 }
 
-s32 func_02047ef8(void) {
-    s32 v1;
-    struct BackgroundFileNames b0[1] = {
+s32 RiceBallLoadScreen(void) {
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[1] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -213,15 +215,15 @@ s32 func_02047ef8(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b0[0], 0);
+    LoadBackground(&backgrounds[0], NULL);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-    v1 = *(vu16 *) 0x4000304 & ~0x8000;
-    *(vu16 *) 0x4000304 = v1;
-    return v1;
+    powerControl = *(vu16 *) 0x4000304 & ~0x8000;
+    *(vu16 *) 0x4000304 = powerControl;
+    return powerControl;
 }
 
-void func_02047e58(void) {
-    struct PictureFileNames b0[6] = {
+void RiceBallLoad(void) {
+    struct PictureFileNames fileNames[6] = {
         {{0, 0, "data/tonaki/obj/MG061_sp00.NCBR", "data/tonaki/obj/MG061_sp00.NCER", "data/tonaki/obj/MG061_sp00.NANR",
           "data/tonaki/obj/MG061_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG061_sp10.NCBR", "data/tonaki/obj/MG061_sp10.NCER", "data/tonaki/obj/MG061_sp10.NANR",
@@ -233,172 +235,174 @@ void func_02047e58(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210f398);
-    LoadPictureFiles(&b0[1], &data_0210f400);
-    LoadPictureFiles(&b0[2], &data_0210f468);
-    LoadPictureFiles(&b0[3], &data_0210f4d0);
-    LoadPictureFiles(&b0[4], &data_0210f538);
-    LoadPictureFiles(&b0[5], &data_0210f5a0);
+    LoadPictureFiles(&fileNames[0], &gRiceBallSp00Files);
+    LoadPictureFiles(&fileNames[1], &gRiceBallSp10Files);
+    LoadPictureFiles(&fileNames[2], &gRiceBallAKsp01Files);
+    LoadPictureFiles(&fileNames[3], &gRiceBallUp00Files);
+    LoadPictureFiles(&fileNames[4], &gRiceBallMainFontFiles);
+    LoadPictureFiles(&fileNames[5], &gRiceBallFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_02047e24(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void RiceBallRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210f398;
-    v2 = 0;
+    files = &gRiceBallSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 6);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 6);
 }
 
-void func_02047dd4(void) {
-    void (**v1)();
+void RiceBallStart(void) {
+    void (**updateSlot)();
 
-    v1 = GetCurrentTask();
+    updateSlot = GetCurrentTask();
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x7d0);
-    func_02047d1c();
-    func_02047aac();
+    RiceBallPrintTitleAndPictures();
+    RiceBallCreatePictures();
     func_0206d550(0x3d, 3);
-    *v1 = func_02047da4;
+    *updateSlot = RiceBallWaitStart;
 }
 
-void func_02047da4(void) {
-    void (**v1)();
+void RiceBallWaitStart(void) {
+    void (**updateSlot)();
 
-    v1 = GetCurrentTask();
+    updateSlot = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_02047904;
+    *updateSlot = RiceBallPlayPrepare;
 }
 
-void func_02047d1c(void) {
-    s32 v1;
-    s32 v2;
+void RiceBallPrintTitleAndPictures(void) {
+    s32 i;
+    s32 slot;
 
-    PrintStepTitle(&data_0210f5a0);
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = v1 + 0xd;
-        ((s32 *) &data_0210f358)[v2] = (s32) CreatePicture(4, &data_0210f4d0, 0, -1, 0);
-        PlacePicture((struct Unk0210bc6c *) ((s32 *) &data_0210f358)[v2], -0x32, 0xb0, 1);
+    PrintStepTitle(&gRiceBallFontFiles);
+    for (i = 0; i < 3; i++) {
+        slot = i + 0xd;
+        ((s32 *) &gRiceBallPictures)[slot] = (s32) CreatePicture(4, &gRiceBallUp00Files, 0, -1, 0);
+        PlacePicture((struct Unk0210bc6c *) ((s32 *) &gRiceBallPictures)[slot], -0x32, 0xb0, 1);
     }
 }
 
-void func_02047aac(void) {
-    s32 v1;
-    struct RandomState *v2;
-    struct RandomState *v3;
-    u16 v4;
+void RiceBallCreatePictures(void) {
+    s32 i;
+    struct RandomState *random;
+    struct RandomState *randomY;
+    u16 randomX;
 
-    ((struct Unk0210bc6c **) &data_0210f358)[0] = CreatePicture(1, &data_0210f398, 0, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[0], 0x78, 0x78, 0xa);
-    ((struct Unk0210bc6c **) &data_0210f358)[1] = CreatePicture(1, &data_0210f398, 2, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[1], 0xf0, 0x78, 5);
-    ((struct Unk0210bc6c **) &data_0210f358)[2] = CreatePicture(1, &data_0210f400, 0, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[2], -0x32, 0x78, 9);
-    for (v1 = 0; v1 < 3; v1++) {
-        ((struct Unk0210bc6c **) &data_0210f358)[v1 + 3] = CreatePicture(1, &data_0210f400, 6, -1, 0);
-        v2 = GetRandomState();
-        v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
-        v4 = (u32) ((v2->mValue >> 0x10) * 0x28) >> 0x10;
-        v3 = GetRandomState();
-        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-        PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[v1 + 3], (s16) (v4 + 0x6e),
-                     (s16) ((u16) ((u32) ((v3->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e), 0xb);
-        ((struct Unk0210bc6c **) &data_0210f358)[v1 + 6] = CreatePicture(1, &data_0210f400, 7, -1, 0);
-        PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[v1 + 6],
-                     ((struct Unk0210bc6c **) &data_0210f358)[v1 + 3]->mX,
-                     ((struct Unk0210bc6c **) &data_0210f358)[v1 + 3]->mY, 0xc);
+    ((struct Unk0210bc6c **) &gRiceBallPictures)[0] = CreatePicture(1, &gRiceBallSp00Files, 0, -1, 0);
+    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[0], 0x78, 0x78, 0xa);
+    ((struct Unk0210bc6c **) &gRiceBallPictures)[1] = CreatePicture(1, &gRiceBallSp00Files, 2, -1, 0);
+    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[1], 0xf0, 0x78, 5);
+    ((struct Unk0210bc6c **) &gRiceBallPictures)[2] = CreatePicture(1, &gRiceBallSp10Files, 0, -1, 0);
+    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[2], -0x32, 0x78, 9);
+    for (i = 0; i < 3; i++) {
+        ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3] = CreatePicture(1, &gRiceBallSp10Files, 6, -1, 0);
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        randomX = (u32) ((random->mValue >> 0x10) * 0x28) >> 0x10;
+        randomY = GetRandomState();
+        randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
+        PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3], (s16) (randomX + 0x6e),
+                     (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e), 0xb);
+        ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 6] = CreatePicture(1, &gRiceBallSp10Files, 7, -1, 0);
+        PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[i + 6],
+                     ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3]->mX,
+                     ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3]->mY, 0xc);
     }
-    ((struct Unk0210bc6c **) &data_0210f358)[9] = CreatePicture(1, &data_0210f400, 9, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[9], -0x32, 0x32, 8);
-    ((struct Unk0210bc6c **) &data_0210f358)[10] = CreatePicture(1, &data_0210f400, 9, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[10], -0x32, 0x32, 3);
-    ((struct Unk0210bc6c **) &data_0210f358)[12] = CreatePicture(1, &data_0210f468, 0, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &data_0210f358)[12], 0x82, 0x32, 0xd);
+    ((struct Unk0210bc6c **) &gRiceBallPictures)[9] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
+    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[9], -0x32, 0x32, 8);
+    ((struct Unk0210bc6c **) &gRiceBallPictures)[10] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
+    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[10], -0x32, 0x32, 3);
+    ((struct Unk0210bc6c **) &gRiceBallPictures)[12] = CreatePicture(1, &gRiceBallAKsp01Files, 0, -1, 0);
+    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[12], 0x82, 0x32, 0xd);
 }
 
-void func_02047904(void) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void RiceBallPlayPrepare(void) {
+    void *work;
+    s32 frames;
+    s32 slidPicture;
+    s32 i;
+    s32 y;
+    s32 loweredPicture;
+    s32 movedPicture;
+    s32 raisedPicture;
 
-    v1 = GetCurrentTask();
-    v2 = *(s32 *) ((u8 *) v1 + 0x28);
-    if (v2 < 0x14) {
-        v7 = *(s32 *) ((u8 *) &data_0210f358 + 4);
-        *(u16 *) ((u8 *) v7 + 6) = *(s16 *) ((u8 *) v7 + 6) - 5;
-        v8 = *(s32 *) ((u8 *) &data_0210f358 + 4);
-        *(u16 *) ((u8 *) v8 + 8) = *(s16 *) ((u8 *) v8 + 8) - 3;
-    } else if (v2 == 0x14) {
-        SetPictureAnim((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210f358 + 4)), 0);
-    } else if (v2 >= 0x34) {
-        if (v2 < 0x44) {
-            if (v2 == 0x34 && *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210f354) + 0x16) != 4) {
-                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210f358 + (*(s16 *) ((u8 *) v1 + 0x34) + 3 << 2)) + 6) = -0x32;
-                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210f358 + (*(s16 *) ((u8 *) v1 + 0x34) + 6 << 2)) + 6) = -0x32;
+    work = GetCurrentTask();
+    frames = *(s32 *) ((u8 *) work + 0x28);
+    if (frames < 0x14) {
+        movedPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
+        *(u16 *) ((u8 *) movedPicture + 6) = *(s16 *) ((u8 *) movedPicture + 6) - 5;
+        raisedPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
+        *(u16 *) ((u8 *) raisedPicture + 8) = *(s16 *) ((u8 *) raisedPicture + 8) - 3;
+    } else if (frames == 0x14) {
+        SetPictureAnim((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &gRiceBallPictures + 4)), 0);
+    } else if (frames >= 0x34) {
+        if (frames < 0x44) {
+            if (frames == 0x34 && *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallCooking) + 0x16) != 4) {
+                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + (*(s16 *) ((u8 *) work + 0x34) + 3 << 2)) + 6) =
+                    -0x32;
+                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + (*(s16 *) ((u8 *) work + 0x34) + 6 << 2)) + 6) =
+                    -0x32;
             }
-            v6 = *(s32 *) ((u8 *) &data_0210f358 + 4);
-            *(u16 *) ((u8 *) v6 + 8) = *(s16 *) ((u8 *) v6 + 8) + 4;
-        } else if (v2 == 0x44) {
-            PlacePicture((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210f358 + 8)), 0x78, 0x78, 9);
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210f358 + 4) + 6) = 0x78;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210f358 + 4) + 8) = 0x78;
-        } else if (v2 >= 0x44) {
-            if (v2 < 0x58) {
-                v3 = *(s32 *) ((u8 *) &data_0210f358 + 4);
-                *(u16 *) ((u8 *) v3 + 6) = *(s16 *) ((u8 *) v3 + 6) + 6;
+            loweredPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
+            *(u16 *) ((u8 *) loweredPicture + 8) = *(s16 *) ((u8 *) loweredPicture + 8) + 4;
+        } else if (frames == 0x44) {
+            PlacePicture((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &gRiceBallPictures + 8)), 0x78, 0x78, 9);
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + 4) + 6) = 0x78;
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + 4) + 8) = 0x78;
+        } else if (frames >= 0x44) {
+            if (frames < 0x58) {
+                slidPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
+                *(u16 *) ((u8 *) slidPicture + 6) = *(s16 *) ((u8 *) slidPicture + 6) + 6;
             } else {
-                v4 = 0;
-                v5 = 0x10;
+                i = 0;
+                y = 0x10;
                 do {
-                    func_0206d8e0(v4, &data_0210f400, 0xf0, v5, v4 + 0xd);
-                    v4++;
-                    v5 += 0x20;
-                } while (v4 < 3);
-                *(s32 *) ((u8 *) v1 + 0x28) = 0;
-                *(s32 *) ((u8 *) v1) = (s32) func_02047844;
+                    func_0206d8e0(i, &gRiceBallSp10Files, 0xf0, y, i + 0xd);
+                    i++;
+                    y += 0x20;
+                } while (i < 3);
+                *(s32 *) ((u8 *) work + 0x28) = 0;
+                *(s32 *) ((u8 *) work) = (s32) RiceBallPlayChoose;
                 return;
             }
         }
     }
-    (*(s32 *) ((u8 *) v1 + 0x28))++;
+    (*(s32 *) ((u8 *) work + 0x28))++;
 }
 
-void func_02047844(void) {
-    void (**v1)();
-    s32 v3;
-    s32 v2;
+void RiceBallPlayChoose(void) {
+    void (**updateSlot)();
+    s32 i;
+    s32 button;
 
-    v1 = GetCurrentTask();
+    updateSlot = GetCurrentTask();
     GetTouch();
     if (GetClockState() == 2) {
-        func_020470e0();
+        RiceBallSetResult();
         return;
     }
-    v2 = func_0206d7c8();
-    for (v3 = 0; v3 < 3; v3++) {
-        if (v2 == v3) {
-            SetPictureCell(data_0210f358.mUnk_24, v3 + 9);
-            PlacePicture(data_0210f358.mUnk_24, 0x78, 0, 8);
-            for (v3 = 0; v3 < 3; v3++) {
-                func_0206d788(v3);
+    button = func_0206d7c8();
+    for (i = 0; i < 3; i++) {
+        if (button == i) {
+            SetPictureCell(gRiceBallPictures.mFillingPicture, i + 9);
+            PlacePicture(gRiceBallPictures.mFillingPicture, 0x78, 0, 8);
+            for (i = 0; i < 3; i++) {
+                func_0206d788(i);
             }
             PlaySoundEffect(0x19);
-            *v1 = func_02047768;
+            *updateSlot = RiceBallPlayAddFilling;
         }
     }
 }

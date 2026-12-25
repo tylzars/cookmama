@@ -17,310 +17,311 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-s16 data_0210faa0;
-struct Unk020b9878 *data_0210faa4;
+s16 gPanFryEggVariant;
+struct PanFryEggNoteList *gPanFryEggNoteList;
 
-s16 data_0210fab0[20];
+s16 gPanFryEggNoteStates[20];
 
-s16 data_020b94c4[8] = {0xb, 0xc, 0xd, 0x10, 0x10, 0x13, 0xf, 0xe};
+s16 gPanFryEggNoteCells[8] = {0xb, 0xc, 0xd, 0x10, 0x10, 0x13, 0xf, 0xe};
 
-void func_0204a7e4(void) {
-    struct Unk0204a7e4Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct RandomState *v11;
-    struct RandomState *v12;
-    s32 v13;
-    s32 v14;
-    struct Unk0210bc6c *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    u32 v22;
-    s32 v23;
-    s32 v24;
-    struct Unk0210bc6c *v25;
-    struct Unk02049f80Z *v26;
-    s32 v27;
+void PanFryEggPlay(void) {
+    struct PanFryEggWork *work;
+    s32 step;
+    s32 scrollCount;
+    s32 note;
+    s32 oldHeatLevel;
+    s32 isHit;
+    s32 sawHeatNote;
+    s32 isMissed;
+    s32 pressTimer;
+    s32 effectCount;
+    struct RandomState *random;
+    struct RandomState *randomX;
+    s32 j;
+    s32 effectSlot;
+    struct Unk0210bc6c *eggPicture;
+    s32 heatLevel;
+    s32 flags;
+    s32 cookFrames;
+    s32 noteIndex;
+    s32 spawned;
+    s32 iconSlot;
+    u32 shiftedScale;
+    s32 barSlot;
+    s32 scale;
+    struct Unk0210bc6c *ingredientPicture;
+    struct PanFryEggDropWork *drop;
+    s32 halfWidth;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
     GetPressedTouch();
-    v5 = v1->mUnk_32;
-    v6 = 0;
-    v7 = 0;
-    v8 = 0;
+    oldHeatLevel = work->mHeatLevel;
+    isHit = FALSE;
+    sawHeatNote = FALSE;
+    isMissed = FALSE;
     {
-        char *b116[5] = {"Egg", "Egg", "Egg", "Egg", "Egg"};
-        char *b136[5] = {"Ingredients", "Ingredients", "Ingredients", "Ingredients", "Ingredients"};
-        char *b156[5] = {"Chicken Rice", "Chicken Rice", "Chicken Rice", "Chicken Rice", "Chicken Rice"};
-        v9 = v1->mUnk_30;
-        if (v9 > 0) {
-            if (v9 == 0xf) {
+        char *eggNames[5] = {"Egg", "Egg", "Egg", "Egg", "Egg"};
+        char *ingredientNames[5] = {"Ingredients", "Ingredients", "Ingredients", "Ingredients", "Ingredients"};
+        char *chickenRiceNames[5] = {"Chicken Rice", "Chicken Rice", "Chicken Rice", "Chicken Rice", "Chicken Rice"};
+        pressTimer = work->mPressTimer;
+        if (pressTimer > 0) {
+            if (pressTimer == 0xf) {
                 StopSound(0x29);
             }
-            v1->mUnk_30 = v1->mUnk_30 - 1;
+            work->mPressTimer = work->mPressTimer - 1;
         }
-        if (v1->mUnk_30 == 0 && IsPicturePressed(data_0210fad8.mUnk_00[0], 0) != 0) {
+        if (work->mPressTimer == 0 && IsPicturePressed(gPanFryEggPictures.mPictures[0], 0) != 0) {
             StopSound(0x29);
             PlaySoundEffect(0x29);
-            v1->mUnk_30 = 0x28;
+            work->mPressTimer = 0x28;
         }
-        if ((v1->mUnk_24 & 0x800) != 0) {
-            v10 = IsPictureDown(data_0210fad8.mUnk_00[0], 0) != 0 ? 6 : 2;
-            for (v13 = 0; v13 < v10; v13++) {
-                v14 = v13 + 0x2e;
-                if (IsPictureAnimFinished(data_0210fad8.mUnk_00[v14]) != 0) {
-                    v11 = GetRandomState();
-                    v11->mValue = v11->mMultiplier * v11->mValue + v11->mIncrement;
-                    if ((u16) ((u32) ((v11->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
-                        SetPictureAnim(data_0210fad8.mUnk_00[v14], 6);
-                        v12 = GetRandomState();
-                        v12->mValue = v12->mMultiplier * v12->mValue + v12->mIncrement;
-                        data_0210fad8.mUnk_00[v14]->mX = (u16) ((u32) ((v12->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
+        if ((work->mFlags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
+            effectCount = IsPictureDown(gPanFryEggPictures.mPictures[0], 0) != 0 ? 6 : 2;
+            for (j = 0; j < effectCount; j++) {
+                effectSlot = j + 0x2e;
+                if (IsPictureAnimFinished(gPanFryEggPictures.mPictures[effectSlot]) != 0) {
+                    random = GetRandomState();
+                    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                    if ((u16) ((u32) ((random->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
+                        SetPictureAnim(gPanFryEggPictures.mPictures[effectSlot], 6);
+                        randomX = GetRandomState();
+                        randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                        gPanFryEggPictures.mPictures[effectSlot]->mX =
+                            (u16) ((u32) ((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
                     }
                 }
             }
         }
-        if (UpdateHeatKnob(data_0210fad8.mUnk_00, &v1->mUnk_32, v5, 0x35, 0x3e, 0x3f) == 1 &&
-            (v1->mUnk_24 & 0x800) != 0) {
-            if (v5 == 0) {
+        if (UpdateHeatKnob(gPanFryEggPictures.mPictures, &work->mHeatLevel, oldHeatLevel, 0x35, 0x3e, 0x3f) == 1 &&
+            (work->mFlags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
+            if (oldHeatLevel == 0) {
                 StopSound(0x26);
-            } else if (v5 == 1) {
+            } else if (oldHeatLevel == 1) {
                 StopSound(0x27);
             } else {
                 StopSound(0x28);
             }
-            v16 = v1->mUnk_32;
-            if (v16 == 0) {
+            heatLevel = work->mHeatLevel;
+            if (heatLevel == 0) {
                 PlaySoundEffect(0x26);
-            } else if (v16 == 1) {
+            } else if (heatLevel == 1) {
                 PlaySoundEffect(0x27);
             } else {
                 PlaySoundEffect(0x28);
             }
         }
-        if ((v1->mUnk_24 & 0x100) == 0 && data_0210fad8.mUnk_00[0]->mScaleX == 0x1000) {
-            func_0204a5b4();
+        if ((work->mFlags & PANFRYEGG_FLAG_TOSSING) == 0 && gPanFryEggPictures.mPictures[0]->mScaleX == 0x1000) {
+            PanFryEggCheckToss();
         }
-        if ((v1->mUnk_24 & 0x2000) != 0) {
-            func_0204a3c8();
+        if ((work->mFlags & PANFRYEGG_FLAG_DRAGS_ON) != 0) {
+            PanFryEggCheckTwoDrags();
         }
-        if ((v1->mUnk_24 & 0x100) == 0 && IsPicturePressed(data_0210fad8.mUnk_00[0], 0) != 0) {
-            v1->mUnk_28 |= 2;
+        if ((work->mFlags & PANFRYEGG_FLAG_TOSSING) == 0 && IsPicturePressed(gPanFryEggPictures.mPictures[0], 0) != 0) {
+            work->mPressFlags |= PANFRYEGG_PRESS_FOOD;
         }
-        if ((v1->mUnk_24 & 0x80) != 0 && func_0206d7c8() == 0) {
-            v1->mUnk_28 |= 1;
+        if ((work->mFlags & PANFRYEGG_FLAG_ADD_DUE) != 0 && func_0206d7c8() == 0) {
+            work->mPressFlags |= PANFRYEGG_PRESS_ADD;
         }
-        v17 = v1->mUnk_24;
-        if ((v17 & 0x800) != 0 && (v17 & 0x100) == 0) {
-            if (data_0210fad8.mUnk_00[0]->mScaleX < 0x1000) {
-                data_0210fad8.mUnk_00[0]->mScaleX += 0xc8;
+        flags = work->mFlags;
+        if ((flags & PANFRYEGG_FLAG_HAS_FOOD) != 0 && (flags & PANFRYEGG_FLAG_TOSSING) == 0) {
+            if (gPanFryEggPictures.mPictures[0]->mScaleX < 0x1000) {
+                gPanFryEggPictures.mPictures[0]->mScaleX += 0xc8;
             }
-            if (data_0210fad8.mUnk_00[0]->mScaleX > 0x1000) {
-                data_0210fad8.mUnk_00[0]->mScaleX = 0x1000;
+            if (gPanFryEggPictures.mPictures[0]->mScaleX > 0x1000) {
+                gPanFryEggPictures.mPictures[0]->mScaleX = 0x1000;
             }
-            v18 = v1->mUnk_2e;
-            if (v18 < 0xc8) {
-                v1->mUnk_2e = v18 + 1;
-                if (v1->mUnk_2e == 0x64) {
-                    SetPictureCell(data_0210fad8.mUnk_00[0], 2);
+            cookFrames = work->mCookFrames;
+            if (cookFrames < 0xc8) {
+                work->mCookFrames = cookFrames + 1;
+                if (work->mCookFrames == 0x64) {
+                    SetPictureCell(gPanFryEggPictures.mPictures[0], 2);
                 }
-                if (v1->mUnk_2e == 0xc8) {
-                    SetPictureCell(data_0210fad8.mUnk_00[0], 3);
+                if (work->mCookFrames == 0xc8) {
+                    SetPictureCell(gPanFryEggPictures.mPictures[0], 3);
                 }
             }
         }
-        v1->mUnk_2c = v1->mUnk_2c + 1;
-        v19 = v1->mUnk_36;
-        if (v19 < v1->mUnk_38 && v1->mUnk_2c >= data_0210faa4->mUnk_00[(s16) v19].mUnk_02) {
-            data_0210fad8.mUnk_00[v1->mUnk_36 + 4] =
-                CreatePicture(4, &data_0210fd88, data_020b94c4[data_0210faa4->mUnk_00[(s16) v19].mUnk_00], -1, 0);
-            PlacePicture(data_0210fad8.mUnk_00[v1->mUnk_36 + 4], 0xfa, 0xb4, 1);
-            data_0210fad8.mUnk_00[v1->mUnk_36 + 0x18] = CreatePicture(4, &data_0210fd88, 9, -1, 1);
-            PlacePicture(data_0210fad8.mUnk_00[v1->mUnk_36 + 0x18], 0xfa, 0xb4, 1);
-            v20 = v1->mUnk_36;
-            data_0210fad8.mUnk_00[v20 + 0x18]->mScaleX = data_0210faa4->mUnk_00[(s16) v20].mUnk_04;
-            if (data_0210faa4->mUnk_00[v1->mUnk_36].mUnk_00 == 3) {
-                func_0206d8ac(0, &data_0210fd20, 0xdc, 0x14, 0);
+        work->mNoteFrames = work->mNoteFrames + 1;
+        noteIndex = work->mSpawnedCount;
+        if (noteIndex < work->mNoteCount && work->mNoteFrames >= gPanFryEggNoteList->mNotes[(s16) noteIndex].mDelay) {
+            gPanFryEggPictures.mPictures[work->mSpawnedCount + 4] = CreatePicture(
+                4, &gPanFryEggUp00Files, gPanFryEggNoteCells[gPanFryEggNoteList->mNotes[(s16) noteIndex].mKind], -1, 0);
+            PlacePicture(gPanFryEggPictures.mPictures[work->mSpawnedCount + 4], 0xfa, 0xb4, 1);
+            gPanFryEggPictures.mPictures[work->mSpawnedCount + 0x18] = CreatePicture(4, &gPanFryEggUp00Files, 9, -1, 1);
+            PlacePicture(gPanFryEggPictures.mPictures[work->mSpawnedCount + 0x18], 0xfa, 0xb4, 1);
+            spawned = work->mSpawnedCount;
+            gPanFryEggPictures.mPictures[spawned + 0x18]->mScaleX = gPanFryEggNoteList->mNotes[(s16) spawned].mLength;
+            if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == 3) {
+                func_0206d8ac(0, &gPanFryEggSp00Files, 0xdc, 0x14, 0);
             }
-            if (data_0210faa4->mUnk_00[v1->mUnk_36].mUnk_00 == 4) {
-                func_0206d8ac(0, &data_0210fd20, 0xdc, 0x14, 1);
+            if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == 4) {
+                func_0206d8ac(0, &gPanFryEggSp00Files, 0xdc, 0x14, 1);
             }
-            v1->mUnk_36 = v1->mUnk_36 + 1;
-            v1->mUnk_2c = 0;
+            work->mSpawnedCount = work->mSpawnedCount + 1;
+            work->mNoteFrames = 0;
         }
-        v3 = GetNoteScrollCount(v1->mUnk_3c, v1->mUnk_2c);
-        for (v2 = 0; v2 < v3; v2++) {
-            for (v4 = v1->mUnk_3a; v4 < v1->mUnk_36; v4++) {
-                v21 = v4 + 4;
-                v23 = v4 + 0x18;
-                v24 = data_0210fad8.mUnk_00[v23]->mScaleX;
-                data_0210fad8.mUnk_00[v21]->mX--;
-                v22 = v24 << 8;
-                v27 = v22 >> 0x10;
-                data_0210fad8.mUnk_00[v23]->mX--;
-                if (data_0210fad8.mUnk_00[v23]->mX - (v22 >> 0x10) - 2 == 0x28) {
-                    SetPictureCell(data_0210fad8.mUnk_00[v23], 0xa);
-                    if ((u16) (s16) (data_0210faa4->mUnk_00[v4].mUnk_00 - 3) <= 1) {
+        scrollCount = GetNoteScrollCount(work->mSpeed, work->mNoteFrames);
+        for (step = 0; step < scrollCount; step++) {
+            for (note = work->mFirstNoteIndex; note < work->mSpawnedCount; note++) {
+                iconSlot = note + 4;
+                barSlot = note + 0x18;
+                scale = gPanFryEggPictures.mPictures[barSlot]->mScaleX;
+                gPanFryEggPictures.mPictures[iconSlot]->mX--;
+                shiftedScale = scale << 8;
+                halfWidth = shiftedScale >> 0x10;
+                gPanFryEggPictures.mPictures[barSlot]->mX--;
+                if (gPanFryEggPictures.mPictures[barSlot]->mX - (shiftedScale >> 0x10) - 2 == 0x28) {
+                    SetPictureCell(gPanFryEggPictures.mPictures[barSlot], 0xa);
+                    if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - 3) <= 1) {
                         func_0206d76c(0);
-                        v1->mUnk_24 |= 0x80;
+                        work->mFlags |= PANFRYEGG_FLAG_ADD_DUE;
                     }
-                    if (data_0210faa4->mUnk_00[v4].mUnk_00 == 6) {
-                        PlacePicture(data_0210fad8.mUnk_f4, 0x94, 0x8f, 1);
+                    if (gPanFryEggNoteList->mNotes[note].mKind == 6) {
+                        PlacePicture(gPanFryEggPictures.mTossGuidePicture, 0x94, 0x8f, 1);
                     }
-                    if (data_0210faa4->mUnk_00[v4].mUnk_00 == 7) {
+                    if (gPanFryEggNoteList->mNotes[note].mKind == 7) {
                         ShowYajiAnim0(0x80, 0x47);
                     }
                 }
-                if (data_0210fab0[v4] == 0) {
-                    if (data_0210fad8.mUnk_00[v23]->mX - v27 - 2 <= 0x28 &&
-                        v27 + data_0210fad8.mUnk_00[v23]->mX >= 0x28) {
-                        switch (data_0210faa4->mUnk_00[v4].mUnk_00) {
+                if (gPanFryEggNoteStates[note] == 0) {
+                    if (gPanFryEggPictures.mPictures[barSlot]->mX - halfWidth - 2 <= 0x28 &&
+                        halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX >= 0x28) {
+                        switch (gPanFryEggNoteList->mNotes[note].mKind) {
                             case 7:
-                                if ((v1->mUnk_28 & 2) != 0) {
+                                if ((work->mPressFlags & PANFRYEGG_PRESS_FOOD) != 0) {
                                     SetYajiState(2);
-                                    v6 = 1;
+                                    isHit = TRUE;
                                 }
                                 break;
                             case 6:
-                                if ((v1->mUnk_24 & 0x100) != 0) {
-                                    SetPictureAnim(data_0210fad8.mUnk_00[0], 2);
-                                    v6 = 1;
-                                    v1->mUnk_24 ^= 0x20;
-                                    data_0210fad8.mUnk_f4->mX = -0x32;
+                                if ((work->mFlags & PANFRYEGG_FLAG_TOSSING) != 0) {
+                                    SetPictureAnim(gPanFryEggPictures.mPictures[0], 2);
+                                    isHit = TRUE;
+                                    work->mFlags ^= PANFRYEGG_FLAG_SHORT_TOSS;
+                                    gPanFryEggPictures.mTossGuidePicture->mX = -0x32;
                                 }
                                 break;
                             case 3:
-                                if ((v1->mUnk_28 & 1) != 0) {
-                                    SetPictureCell(data_0210fad8.mUnk_100, 3);
-                                    v15 = CreatePicture(1, &data_0210fd20, -1, 1, 0);
-                                    data_0210fad8.mUnk_108 = v15;
-                                    PlacePicture(v15, 0x94, 0, 0xb);
-                                    v26 = (struct Unk02049f80Z *) AddTask(func_02049f80, 0x15);
-                                    v26->mUnk_24 = &v1->mUnk_24;
-                                    v26->mUnk_28 = 0;
-                                    v26->mUnk_2c = 0;
-                                    v26->mUnk_30 = &v1->mUnk_32;
-                                    ShowCaption((u8 *) b116[GetLanguage()]);
-                                    v6 = 1;
+                                if ((work->mPressFlags & PANFRYEGG_PRESS_ADD) != 0) {
+                                    SetPictureCell(gPanFryEggPictures.mDropPicture, 3);
+                                    eggPicture = CreatePicture(1, &gPanFryEggSp00Files, -1, 1, 0);
+                                    gPanFryEggPictures.mDropSourcePicture = eggPicture;
+                                    PlacePicture(eggPicture, 0x94, 0, 0xb);
+                                    drop = (struct PanFryEggDropWork *) AddTask(AdvancePanFryEggDrop, 0x15);
+                                    drop->mFlags = &work->mFlags;
+                                    drop->mLandAnimStarted = FALSE;
+                                    drop->mHasLandAnim = FALSE;
+                                    drop->mHeatLevel = &work->mHeatLevel;
+                                    ShowCaption((u8 *) eggNames[GetLanguage()]);
+                                    isHit = TRUE;
                                 }
                                 break;
                             case 4:
-                                if ((v1->mUnk_28 & 1) != 0) {
-                                    SetPictureCell(data_0210fad8.mUnk_100, 0xd);
-                                    v25 = CreatePicture(1, &data_0210fd20, -1, 1, 0);
-                                    data_0210fad8.mUnk_108 = v25;
-                                    PlacePicture(v25, 0x94, 0, 0xb);
-                                    v26 = (struct Unk02049f80Z *) AddTask(func_02049f80, 0x15);
-                                    v26->mUnk_24 = &v1->mUnk_24;
-                                    v26->mUnk_28 = 0;
-                                    v26->mUnk_2c = 1;
-                                    if (data_0210faa0 == 0) {
-                                        ShowCaption((u8 *) b136[GetLanguage()]);
+                                if ((work->mPressFlags & PANFRYEGG_PRESS_ADD) != 0) {
+                                    SetPictureCell(gPanFryEggPictures.mDropPicture, 0xd);
+                                    ingredientPicture = CreatePicture(1, &gPanFryEggSp00Files, -1, 1, 0);
+                                    gPanFryEggPictures.mDropSourcePicture = ingredientPicture;
+                                    PlacePicture(ingredientPicture, 0x94, 0, 0xb);
+                                    drop = (struct PanFryEggDropWork *) AddTask(AdvancePanFryEggDrop, 0x15);
+                                    drop->mFlags = &work->mFlags;
+                                    drop->mLandAnimStarted = FALSE;
+                                    drop->mHasLandAnim = TRUE;
+                                    if (gPanFryEggVariant == 0) {
+                                        ShowCaption((u8 *) ingredientNames[GetLanguage()]);
                                     } else {
-                                        ShowCaption((u8 *) b156[GetLanguage()]);
+                                        ShowCaption((u8 *) chickenRiceNames[GetLanguage()]);
                                     }
-                                    v6 = 1;
+                                    isHit = TRUE;
                                 }
                                 break;
                             case 5:
-                                if ((v1->mUnk_24 & 0x2000) == 0) {
-                                    PlacePicture(data_0210fad8.mUnk_104, data_0210fad8.mUnk_00[0]->mX,
-                                                 (s16) (data_0210fad8.mUnk_00[0]->mY - 0x1e),
-                                                 (s16) (data_0210fad8.mUnk_00[0]->mPriority - 1));
-                                    v1->mUnk_24 |= 0x2000;
+                                if ((work->mFlags & PANFRYEGG_FLAG_DRAGS_ON) == 0) {
+                                    PlacePicture(gPanFryEggPictures.mDragPicture, gPanFryEggPictures.mPictures[0]->mX,
+                                                 (s16) (gPanFryEggPictures.mPictures[0]->mY - 0x1e),
+                                                 (s16) (gPanFryEggPictures.mPictures[0]->mPriority - 1));
+                                    work->mFlags |= PANFRYEGG_FLAG_DRAGS_ON;
                                 }
-                                if ((v1->mUnk_24 & 0x8000) != 0) {
-                                    v6 = 1;
+                                if ((work->mFlags & PANFRYEGG_FLAG_DRAGGED_UP) != 0) {
+                                    isHit = TRUE;
                                 }
                                 break;
                             case 2:
-                                if (v1->mUnk_32 == 0) {
-                                    v6 = 1;
+                                if (work->mHeatLevel == 0) {
+                                    isHit = TRUE;
                                 }
-                                v1->mUnk_34 = 0;
+                                work->mTargetHeatLevel = 0;
                                 break;
                             case 1:
-                                if (v1->mUnk_32 == 1) {
-                                    v6 = 1;
+                                if (work->mHeatLevel == 1) {
+                                    isHit = TRUE;
                                 }
-                                v1->mUnk_34 = 1;
+                                work->mTargetHeatLevel = 1;
                                 break;
                             case 0:
-                                if (v1->mUnk_32 == 2) {
-                                    v6 = 1;
+                                if (work->mHeatLevel == 2) {
+                                    isHit = TRUE;
                                 }
-                                v1->mUnk_34 = 2;
+                                work->mTargetHeatLevel = 2;
                                 break;
                         }
-                        if (v6 == 1) {
-                            data_0210fab0[v4] = 1;
-                            SetPictureAnim(data_0210fad8.mUnk_08, 1);
+                        if (isHit == TRUE) {
+                            gPanFryEggNoteStates[note] = PANFRYEGG_NOTE_HIT;
+                            SetPictureAnim(gPanFryEggPictures.mJudgePicture, 1);
                             PlaySoundEffect(8);
                         }
-                        if ((u16) data_0210faa4->mUnk_00[v4].mUnk_00 <= 2) {
-                            v7 = 1;
+                        if ((u16) gPanFryEggNoteList->mNotes[note].mKind <= 2) {
+                            sawHeatNote = TRUE;
                         }
                     }
                 }
-                if (v27 + data_0210fad8.mUnk_00[v23]->mX == 0x28) {
-                    SetPictureCell(data_0210fad8.mUnk_00[v23], 9);
-                    if (data_0210faa4->mUnk_00[v4].mUnk_00 == 7) {
+                if (halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX == 0x28) {
+                    SetPictureCell(gPanFryEggPictures.mPictures[barSlot], 9);
+                    if (gPanFryEggNoteList->mNotes[note].mKind == 7) {
                         SetYajiState(2);
                     }
-                    if ((v1->mUnk_24 & 0x80) != 0) {
-                        v1->mUnk_24 &= 0xff7f;
+                    if ((work->mFlags & PANFRYEGG_FLAG_ADD_DUE) != 0) {
+                        work->mFlags &= 0xff7f;
                     }
                 }
-                if (data_0210fab0[v4] == 0 && v27 + data_0210fad8.mUnk_00[v23]->mX < 0x28) {
-                    v8 = 1;
-                    data_0210fab0[v4] = 2;
-                    v1->mUnk_24 |= 2;
-                    SetPictureAnim(data_0210fad8.mUnk_08, 2);
+                if (gPanFryEggNoteStates[note] == 0 && halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX < 0x28) {
+                    isMissed = TRUE;
+                    gPanFryEggNoteStates[note] = PANFRYEGG_NOTE_PASSED;
+                    work->mFlags |= PANFRYEGG_FLAG_MISTAKE;
+                    SetPictureAnim(gPanFryEggPictures.mJudgePicture, 2);
                     PlaySoundEffect(0xa);
-                    if ((u16) (s16) (data_0210faa4->mUnk_00[v4].mUnk_00 - 3) <= 3) {
+                    if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - 3) <= 3) {
                         RecordStepResultWrapper(2);
-                        v1->mUnk_00 = func_02049e3c;
+                        work->mUpdateCallback = PanFryEggWaitEnd;
                         return;
                     }
                 }
-                if (v27 + data_0210fad8.mUnk_00[v23]->mX <= -0x50) {
-                    FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v21]);
-                    FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v23]);
-                    v1->mUnk_3a = v1->mUnk_3a + 1;
-                    if (v1->mUnk_3a >= v1->mUnk_38) {
-                        RecordStepResultWrapper((v1->mUnk_24 & 2) != 0 ? 1 : 0);
-                        v1->mUnk_24 |= 1;
-                        v1->mUnk_00 = func_02049e3c;
+                if (halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX <= -0x50) {
+                    FreePictureAndClearPointer((struct Unk0210bc6c **) &gPanFryEggPictures.mPictures[iconSlot]);
+                    FreePictureAndClearPointer((struct Unk0210bc6c **) &gPanFryEggPictures.mPictures[barSlot]);
+                    work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
+                    if (work->mFirstNoteIndex >= work->mNoteCount) {
+                        RecordStepResultWrapper((work->mFlags & PANFRYEGG_FLAG_MISTAKE) != 0 ? 1 : 0);
+                        work->mFlags |= PANFRYEGG_FLAG_FINISHED;
+                        work->mUpdateCallback = PanFryEggWaitEnd;
                         return;
                     }
                 }
             }
         }
-        if (v3 <= 0) {
+        if (scrollCount <= 0) {
             return;
         }
-        if (v7 == 0 && v1->mUnk_34 != v1->mUnk_32) {
-            v1->mUnk_24 |= 2;
-            if (data_0210fad8.mUnk_10c->mX == -0x32 && v8 == 0) {
+        if (sawHeatNote == FALSE && work->mTargetHeatLevel != work->mHeatLevel) {
+            work->mFlags |= PANFRYEGG_FLAG_MISTAKE;
+            if (gPanFryEggPictures.mWrongHeatPicture->mX == -0x32 && isMissed == FALSE) {
                 StopSound(0xa);
                 PlaySoundEffect(0xa);
             }
-            data_0210fad8.mUnk_10c->mX = 0xb4;
+            gPanFryEggPictures.mWrongHeatPicture->mX = 0xb4;
         } else {
-            data_0210fad8.mUnk_10c->mX = -0x32;
+            gPanFryEggPictures.mWrongHeatPicture->mX = -0x32;
         }
-        v1->mUnk_28 = 0;
+        work->mPressFlags = 0;
     }
 }

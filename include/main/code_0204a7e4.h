@@ -2,41 +2,41 @@
 
 #include "types.h"
 
-struct Unk0204a7e4Z;
-struct Unk020b9878;
-struct Unk020b9878B;
+struct PanFryEggWork;
+struct PanFryEggNoteList;
+struct PanFryEggNote;
 
-struct Unk0204a7e4Z {
-    /* 00 */ void (*mUnk_00)();
+struct PanFryEggWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mPressFlags;
+    /* 2c */ s16 mNoteFrames;
+    /* 2e */ s16 mCookFrames;
+    /* 30 */ s16 mPressTimer;
+    /* 32 */ s16 mHeatLevel;
+    /* 34 */ s16 mTargetHeatLevel;
+    /* 36 */ s16 mSpawnedCount;
+    /* 38 */ s16 mNoteCount;
+    /* 3a */ s16 mFirstNoteIndex;
+    /* 3c */ s16 mSpeed;
 };
 
-struct Unk020b9878B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct PanFryEggNote {
+    /* 0 */ s16 mKind;
+    /* 2 */ s16 mDelay;
+    /* 4 */ u16 mLength;
 };
 
-struct Unk020b9878 {
-    /* 0 */ struct Unk020b9878B mUnk_00[20];
+struct PanFryEggNoteList {
+    /* 0 */ struct PanFryEggNote mNotes[20];
 };
 
-extern s16 data_020b94c4[];
-extern s16 data_0210faa0;
-extern struct Unk020b9878 *data_0210faa4;
-extern s16 data_0210fab0[];
-extern struct PictureFiles data_0210fd20;
-extern struct PictureFiles data_0210fd88;
+extern s16 gPanFryEggNoteCells[];
+extern s16 gPanFryEggVariant;
+extern struct PanFryEggNoteList *gPanFryEggNoteList;
+extern s16 gPanFryEggNoteStates[];
+extern struct PictureFiles gPanFryEggSp00Files;
+extern struct PictureFiles gPanFryEggUp00Files;
 
-void func_0204a7e4(void);
+void PanFryEggPlay(void);

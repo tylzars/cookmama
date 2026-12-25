@@ -13,225 +13,227 @@
 #include "main/code_02047844.h"
 #include "main/code_0206e6a4.h"
 
-struct PictureFiles data_0210f708;
-struct PictureFiles data_0210f770;
+struct PictureFiles gFryDumplingSp00Files;
+struct PictureFiles gFryDumplingSp10Files;
 
-void func_02048bd4(void) {
-    struct Unk02048438Y *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+// Before pouring, flag 1 means the pressed jug is moving to the first hole
+void FryDumplingPlayStartPour(void) {
+    struct FryDumplingWork *work;
+    struct Unk0210bc6c *slidJug;
+    struct Unk0210bc6c *liftedJug;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
-    if ((v1->mUnk_24 & 1) == 0 && GetClockState() == 2) {
-        v1->mUnk_00 = func_02048194;
+    if ((work->mFlags & 1) == 0 && GetClockState() == 2) {
+        work->mUpdateCallback = FryDumplingSetResult;
         return;
     }
-    if (IsPicturePressed(data_0210f608[0x39], 0) != 0) {
-        data_0210f608[1]->mX = -0x32;
-        v1->mUnk_24 = v1->mUnk_24 | 1;
+    if (IsPicturePressed(gFryDumplingPictures[0x39], 0) != 0) {
+        gFryDumplingPictures[1]->mX = -0x32;
+        work->mFlags = work->mFlags | 1;
     }
-    if ((v1->mUnk_24 & 1) == 0) {
+    if ((work->mFlags & 1) == 0) {
         return;
     }
-    v2 = data_0210f608[0x39];
-    v2->mX = v2->mX - 5;
-    v3 = data_0210f608[0x39];
-    v3->mY = v3->mY - 5;
-    if (data_0210f608[0x39]->mX <= 0xa3) {
-        v1->mUnk_24 = 0;
-        v1->mUnk_00 = func_020489c8;
+    slidJug = gFryDumplingPictures[0x39];
+    slidJug->mX = slidJug->mX - 5;
+    liftedJug = gFryDumplingPictures[0x39];
+    liftedJug->mY = liftedJug->mY - 5;
+    if (gFryDumplingPictures[0x39]->mX <= 0xa3) {
+        work->mFlags = 0;
+        work->mUpdateCallback = FryDumplingPlayPour;
     }
 }
 
-void func_020489c8(void) {
-    struct Unk02048438Y *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
-    s32 v9;
+void FryDumplingPlayPour(void) {
+    struct FryDumplingWork *work;
+    struct TouchState *touch;
+    struct TouchPoint *pressed;
+    s32 soundTimer;
+    s32 pourFrames;
+    s32 fillFrames;
+    s32 flags;
+    struct Unk0210bc6c *jug;
+    s32 releaseFrames;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
     if (GetClockState() == 2) {
-        v1->mUnk_00 = func_02048194;
+        work->mUpdateCallback = FryDumplingSetResult;
         return;
     }
-    v4 = v1->mUnk_2c;
-    if (v4 > 0) {
-        v1->mUnk_2c = v4 - 1;
+    soundTimer = work->mSoundTimer;
+    if (soundTimer > 0) {
+        work->mSoundTimer = soundTimer - 1;
     }
-    if (v3->mPressed == 1 && IsPictureDown(data_0210f608[0x39], 0) != 0) {
-        data_0210f608[1]->mX = -0x32;
-        SetPictureCell(data_0210f608[0x39], 9);
-        v1->mUnk_24 = v1->mUnk_24 | 1;
-        if (v1->mUnk_2c == 0) {
+    if (pressed->mPressed == 1 && IsPictureDown(gFryDumplingPictures[0x39], 0) != 0) {
+        gFryDumplingPictures[1]->mX = -0x32;
+        SetPictureCell(gFryDumplingPictures[0x39], 9);
+        work->mFlags = work->mFlags | FRY_DUMPLING_FLAG_HELD;
+        if (work->mSoundTimer == 0) {
             PlaySoundEffect(0x29);
-            v1->mUnk_2c = 0x78;
+            work->mSoundTimer = 0x78;
         }
     }
-    if (v2->mTouch == 1 && (v1->mUnk_24 & 1) != 0) {
-        v1->mUnk_28 = v1->mUnk_28 + 1;
-        v5 = v1->mUnk_28;
-        if (v5 % 0xa != 0) {
+    if (touch->mTouch == 1 && (work->mFlags & FRY_DUMPLING_FLAG_HELD) != 0) {
+        work->mStateFrames = work->mStateFrames + 1;
+        pourFrames = work->mStateFrames;
+        if (pourFrames % 0xa != 0) {
             return;
         }
-        SetPictureCell(data_0210f608[v1->mUnk_30 + 0x1d], v5 / 0xa + 2);
-        v6 = v1->mUnk_28;
-        if (v6 / 0xa < 4) {
+        SetPictureCell(gFryDumplingPictures[work->mPourIndex + 0x1d], pourFrames / 0xa + 2);
+        fillFrames = work->mStateFrames;
+        if (fillFrames / 0xa < 4) {
             return;
         }
-        SetPictureCell(data_0210f608[0x39], 8);
-        v1->mUnk_32 = v1->mUnk_32 + 1;
-        v1->mUnk_34[v1->mUnk_30] = 0;
-        func_02048814();
+        SetPictureCell(gFryDumplingPictures[0x39], 8);
+        work->mTakenCount = work->mTakenCount + 1;
+        work->mDumplingStates[work->mPourIndex] = FRY_DUMPLING_SPOILED;
+        FryDumplingPourNext();
         return;
     }
-    v7 = v1->mUnk_24;
-    if ((v7 & 1) != 0) {
-        v1->mUnk_24 = v7 & 0xfffe;
+    flags = work->mFlags;
+    if ((flags & FRY_DUMPLING_FLAG_HELD) != 0) {
+        work->mFlags = flags & 0xfffe;
     }
-    SetPictureCell(data_0210f608[0x39], 8);
-    v8 = data_0210f608[0x39];
-    PlacePicture(data_0210f608[1], v8->mX, v8->mY - 0x28, 1);
-    v9 = v1->mUnk_28;
-    if (v9 / 0xa != 3) {
+    SetPictureCell(gFryDumplingPictures[0x39], 8);
+    jug = gFryDumplingPictures[0x39];
+    PlacePicture(gFryDumplingPictures[1], jug->mX, jug->mY - 0x28, 1);
+    releaseFrames = work->mStateFrames;
+    if (releaseFrames / 0xa != 3) {
         return;
     }
-    v1->mUnk_34[v1->mUnk_30] = 1;
-    v1->mUnk_28 = 0;
-    func_02048814();
+    work->mDumplingStates[work->mPourIndex] = FRY_DUMPLING_POURED;
+    work->mStateFrames = 0;
+    FryDumplingPourNext();
 }
 
-void func_02048814(void) {
-    struct Unk02048438Y *v1;
-    s32 v2;
+void FryDumplingPourNext(void) {
+    struct FryDumplingWork *work;
+    s32 hasGoodHole;
     s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = 0;
-    v1->mUnk_30 = v1->mUnk_30 + 1;
-    v1->mUnk_28 = 0;
-    if ((v1->mUnk_24 & 1) != 0) {
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
+    work = GetCurrentTask();
+    hasGoodHole = FALSE;
+    work->mPourIndex = work->mPourIndex + 1;
+    work->mStateFrames = 0;
+    if ((work->mFlags & FRY_DUMPLING_FLAG_HELD) != 0) {
+        work->mFlags = work->mFlags & 0xfffe;
     }
-    if (v1->mUnk_30 >= 0xe) {
+    if (work->mPourIndex >= 0xe) {
         for (i = 0; i < 0xe; i++) {
-            if (v1->mUnk_34[i] != 0) {
-                SetPictureCell(data_0210f608[i + 0xf], 0xe);
-                PlacePicture(data_0210f608[i + 0xf], data_0210f608[i + 0x1d]->mX, data_0210f608[i + 0x1d]->mY - 0x96,
-                             data_0210f608[0x1d]->mPriority - 2);
+            if (work->mDumplingStates[i] != FRY_DUMPLING_SPOILED) {
+                SetPictureCell(gFryDumplingPictures[i + 0xf], 0xe);
+                PlacePicture(gFryDumplingPictures[i + 0xf], gFryDumplingPictures[i + 0x1d]->mX,
+                             gFryDumplingPictures[i + 0x1d]->mY - 0x96, gFryDumplingPictures[0x1d]->mPriority - 2);
             } else {
-                SetPictureCell(data_0210f608[i + 0xf], 0x15);
-                PlacePicture(data_0210f608[i + 0xf], data_0210f608[i + 0x1d]->mX, data_0210f608[i + 0x1d]->mY,
-                             data_0210f608[0x1d]->mPriority - 2);
+                SetPictureCell(gFryDumplingPictures[i + 0xf], 0x15);
+                PlacePicture(gFryDumplingPictures[i + 0xf], gFryDumplingPictures[i + 0x1d]->mX,
+                             gFryDumplingPictures[i + 0x1d]->mY, gFryDumplingPictures[0x1d]->mPriority - 2);
             }
-            if (v1->mUnk_34[i] != 0) {
-                v2 = 1;
+            if (work->mDumplingStates[i] != FRY_DUMPLING_SPOILED) {
+                hasGoodHole = TRUE;
             }
         }
-        FreePictureAndClearPointer(&data_0210f608[1]);
-        if (v2 != 1) {
-            v1->mUnk_00 = func_02048194;
+        FreePictureAndClearPointer(&gFryDumplingPictures[1]);
+        if (hasGoodHole != TRUE) {
+            work->mUpdateCallback = FryDumplingSetResult;
             return;
         }
         PlaySoundEffect(0x19);
         PlaySoundEffect(0x19);
         PlaySoundEffect(0x19);
-        v1->mUnk_00 = func_02048730;
+        work->mUpdateCallback = FryDumplingPlayDropPieces;
         return;
     }
-    PlacePicture(data_0210f608[0x39], data_0210f608[v1->mUnk_30 + 0x2b]->mX, data_0210f608[v1->mUnk_30 + 0x2b]->mY, 2);
-    PlacePicture(data_0210f608[1], data_0210f608[0x39]->mX, data_0210f608[0x39]->mY - 0x28, 1);
+    PlacePicture(gFryDumplingPictures[0x39], gFryDumplingPictures[work->mPourIndex + 0x2b]->mX,
+                 gFryDumplingPictures[work->mPourIndex + 0x2b]->mY, 2);
+    PlacePicture(gFryDumplingPictures[1], gFryDumplingPictures[0x39]->mX, gFryDumplingPictures[0x39]->mY - 0x28, 1);
 }
 
-void func_02048730(void) {
-    struct Unk02048438Y *v1;
+void FryDumplingPlayDropPieces(void) {
+    struct FryDumplingWork *work;
     s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_28++;
-    if (data_0210f608[0x39]->mX <= 0x12c) {
-        data_0210f608[0x39]->mX += 5;
+    work = GetCurrentTask();
+    work->mStateFrames++;
+    if (gFryDumplingPictures[0x39]->mX <= 0x12c) {
+        gFryDumplingPictures[0x39]->mX += 5;
     }
     for (i = 0; i < 0xe; i++) {
-        if (v1->mUnk_34[i] != 0) {
-            if (v1->mUnk_28 < 0x32) {
-                data_0210f608[i + 0xf]->mY += 3;
-            } else if (v1->mUnk_28 == 0x32) {
-                data_0210f608[i + 0xf]->mY = data_0210f608[i + 0x1d]->mY;
-                SetPictureAnim(data_0210f608[i + 0xf], 0);
-                SetPictureCell(data_0210f608[i + 0x1d], 0x17);
+        if (work->mDumplingStates[i] != FRY_DUMPLING_SPOILED) {
+            if (work->mStateFrames < 0x32) {
+                gFryDumplingPictures[i + 0xf]->mY += 3;
+            } else if (work->mStateFrames == 0x32) {
+                gFryDumplingPictures[i + 0xf]->mY = gFryDumplingPictures[i + 0x1d]->mY;
+                SetPictureAnim(gFryDumplingPictures[i + 0xf], 0);
+                SetPictureCell(gFryDumplingPictures[i + 0x1d], 0x17);
             }
         }
     }
-    if (v1->mUnk_28 >= 0x42) {
-        v1->mUnk_28 = 0;
-        v1->mUnk_00 = func_02048438;
+    if (work->mStateFrames >= 0x42) {
+        work->mStateFrames = 0;
+        work->mUpdateCallback = FryDumplingPlayCook;
     }
 }
 
-void func_02048438(void) {
-    struct Unk02048438Y *v1;
-    struct RandomState *r;
+void FryDumplingPlayCook(void) {
+    struct FryDumplingWork *work;
+    struct RandomState *random;
     s32 i;
     s32 k;
     s32 j;
-    s32 n;
+    s32 doneCount;
 
-    v1 = GetCurrentTask();
-    n = 0;
+    work = GetCurrentTask();
+    doneCount = 0;
     if (GetClockState() == 2) {
-        v1->mUnk_00 = func_02048194;
+        work->mUpdateCallback = FryDumplingSetResult;
         return;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (v1->mUnk_28 % 0x64 == 0 && v1->mUnk_32 < 0xe) {
-        r = GetRandomState();
-        r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
-        k = (u16) (((r->mValue >> 0x10) * 2) >> 0x10) + 1;
-        if (k + v1->mUnk_32 > 0xe) {
-            k = 0xe - v1->mUnk_32;
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames % 0x64 == 0 && work->mTakenCount < 0xe) {
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        k = (u16) (((random->mValue >> 0x10) * 2) >> 0x10) + 1;
+        if (k + work->mTakenCount > 0xe) {
+            k = 0xe - work->mTakenCount;
         }
         for (i = 0; i < k; i++) {
             do {
-                r = GetRandomState();
-                r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
-                j = (u16) (((r->mValue >> 0x10) * 0xe) >> 0x10);
-            } while (v1->mUnk_34[j] != 1);
-            data_0210f608[j + 1] = CreatePicture(1, &data_0210f708, -1, 0, 0);
-            PlacePicture(data_0210f608[j + 1], data_0210f608[j + 0x2b]->mX, data_0210f608[j + 0x2b]->mY - 0x14,
-                         data_0210f608[j + 0xf]->mPriority - 1);
-            v1->mUnk_34[j] = 2;
-            v1->mUnk_54[j] = 0;
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                j = (u16) (((random->mValue >> 0x10) * 0xe) >> 0x10);
+            } while (work->mDumplingStates[j] != FRY_DUMPLING_POURED);
+            gFryDumplingPictures[j + 1] = CreatePicture(1, &gFryDumplingSp00Files, -1, 0, 0);
+            PlacePicture(gFryDumplingPictures[j + 1], gFryDumplingPictures[j + 0x2b]->mX,
+                         gFryDumplingPictures[j + 0x2b]->mY - 0x14, gFryDumplingPictures[j + 0xf]->mPriority - 1);
+            work->mDumplingStates[j] = FRY_DUMPLING_READY;
+            work->mReadyFrames[j] = 0;
         }
-        v1->mUnk_32 = v1->mUnk_32 + k;
+        work->mTakenCount = work->mTakenCount + k;
     }
-    func_020481f0();
+    FryDumplingCheckTurn();
     for (i = 0; i < 0xe; i++) {
-        if (v1->mUnk_34[i] == 2) {
-            v1->mUnk_54[i] = v1->mUnk_54[i] + 1;
-            if (v1->mUnk_54[i] % 0xc8 == 0) {
-                SetPictureCell(data_0210f608[i + 0x1d], v1->mUnk_54[i] / 0xc8 + 0x11);
+        if (work->mDumplingStates[i] == FRY_DUMPLING_READY) {
+            work->mReadyFrames[i] = work->mReadyFrames[i] + 1;
+            if (work->mReadyFrames[i] % 0xc8 == 0) {
+                SetPictureCell(gFryDumplingPictures[i + 0x1d], work->mReadyFrames[i] / 0xc8 + 0x11);
             }
-            if (v1->mUnk_54[i] >= 0x190) {
-                FreePictureAndClearPointer((&data_0210f608[i + 1]));
-                data_0210f608[i + 1] = CreatePicture(1, &data_0210f770, 0x15, -1, 0);
-                PlacePicture(data_0210f608[i + 1], data_0210f608[i + 0x1d]->mX, data_0210f608[i + 0x1d]->mY,
-                             data_0210f608[0x1d]->mPriority - 2);
-                v1->mUnk_34[i] = 0;
+            if (work->mReadyFrames[i] >= 0x190) {
+                FreePictureAndClearPointer((&gFryDumplingPictures[i + 1]));
+                gFryDumplingPictures[i + 1] = CreatePicture(1, &gFryDumplingSp10Files, 0x15, -1, 0);
+                PlacePicture(gFryDumplingPictures[i + 1], gFryDumplingPictures[i + 0x1d]->mX,
+                             gFryDumplingPictures[i + 0x1d]->mY, gFryDumplingPictures[0x1d]->mPriority - 2);
+                work->mDumplingStates[i] = FRY_DUMPLING_SPOILED;
             }
         }
-        if (v1->mUnk_34[i] == 0 || v1->mUnk_34[i] == 4) {
-            n++;
+        if (work->mDumplingStates[i] == FRY_DUMPLING_SPOILED || work->mDumplingStates[i] == FRY_DUMPLING_TURNED) {
+            doneCount++;
         }
     }
-    if (n >= 0xe) {
-        v1->mUnk_00 = func_02048194;
+    if (doneCount >= 0xe) {
+        work->mUpdateCallback = FryDumplingSetResult;
     }
 }

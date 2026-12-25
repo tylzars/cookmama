@@ -28,331 +28,334 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0210f358 data_0210f358;
+struct RiceBallPictures gRiceBallPictures;
 
-struct PictureFiles data_0210f1b4;
-struct PictureFiles data_0210f21c;
-struct PictureFiles data_0210f284;
-struct PictureFiles data_0210f2ec;
+struct PictureFiles gPourHotWaterSp00Files;
+struct PictureFiles gPourHotWaterSp10Files;
+struct PictureFiles gPourHotWaterMainFontFiles;
+struct PictureFiles gPourHotWaterFontFiles;
 
-struct CookingState *data_0210f354;
+#define RICE_BALL_FLAG_ABOVE 2
+#define RICE_BALL_FLAG_BELOW 4
+struct CookingState *gRiceBallCooking;
 
-static inline u16 func_02047768_inline(u16 a0) {
-    struct RandomState *v1;
+static inline u16 RiceBallRandom(u16 limit) {
+    struct RandomState *random;
 
-    v1 = GetRandomState();
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (a0 == 0) {
-        return v1->mValue >> 0x10;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (limit == 0) {
+        return random->mValue >> 0x10;
     }
-    return ((v1->mValue >> 0x10) * a0) >> 0x10;
+    return ((random->mValue >> 0x10) * limit) >> 0x10;
 }
 
-void func_02047768(void) {
-    struct Unk020474f0Z *v1;
+void RiceBallPlayAddFilling(void) {
+    struct RiceBallWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
-    if (data_0210f358.mUnk_24->mY < 0x78) {
-        data_0210f358.mUnk_24->mY += 5;
+    if (gRiceBallPictures.mFillingPicture->mY < 0x78) {
+        gRiceBallPictures.mFillingPicture->mY += 5;
         return;
     }
-    data_0210f358.mUnk_04->mX -= 6;
-    if (data_0210f358.mUnk_04->mX > 0x78) {
+    gRiceBallPictures.mUnk_04->mX -= 6;
+    if (gRiceBallPictures.mUnk_04->mX > 0x78) {
         return;
     }
-    SetPictureCell(data_0210f358.mUnk_00, 6);
-    data_0210f358.mUnk_08->mX = -0x32;
-    data_0210f358.mUnk_24->mX = -0x32;
-    PlacePicture(data_0210f358.mUnk_28, 0x78, 0x78, 3);
-    v1->mUnk_30 = func_02047768_inline(4);
-    SetPictureAnim(data_0210f358.mUnk_28, v1->mUnk_30);
-    v1->mUnk_32 = 0;
-    v1->mUnk_00 = func_020474f0;
+    SetPictureCell(gRiceBallPictures.mBallPicture, 6);
+    gRiceBallPictures.mUnk_08->mX = -0x32;
+    gRiceBallPictures.mFillingPicture->mX = -0x32;
+    PlacePicture(gRiceBallPictures.mArrowPicture, 0x78, 0x78, 3);
+    work->mArrowDirection = RiceBallRandom(4);
+    SetPictureAnim(gRiceBallPictures.mArrowPicture, work->mArrowDirection);
+    work->mShapeCount = 0;
+    work->mUpdateCallback = RiceBallPlayShape;
 }
 
-void func_020474f0(void) {
-    struct Unk020474f0Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
+void RiceBallPlayShape(void) {
+    struct RiceBallWork *work;
+    struct TouchState *touch;
+    struct TouchPoint *pressed;
+    s32 swiped;
+    s32 prevX;
+    s32 touchX;
+    s32 quadrant;
+    s32 angle;
+    s32 quadrantStart;
+    s32 quadrantEnd;
+    s32 flagsAbove;
+    s32 flagsBelow;
+    s32 aboveEdge;
+    s32 aboveY;
+    s32 belowEdge;
+    s32 belowY;
+    s32 flags;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    v4 = 0;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    swiped = FALSE;
     if (GetClockState() == 2) {
-        func_020470e0();
+        RiceBallSetResult();
         return;
     }
-    if (v2->mTouch != 1) {
+    if (touch->mTouch != 1) {
         return;
     }
-    if (v3->mPressed == 1) {
-        v1->mUnk_2c = v3->mX;
-        v1->mUnk_2e = v3->mY;
+    if (pressed->mPressed == 1) {
+        work->mPrevTouchX = pressed->mX;
+        work->mPrevTouchY = pressed->mY;
     }
-    if (IsNearPictureDown(data_0210f358.mUnk_00, 0x28, 0x28) != FALSE) {
-        v5 = v1->mUnk_2c;
-        v6 = v2->mX;
-        if (v6 == v5 && v2->mY == v1->mUnk_2e) {
-            v4 = 1;
+    if (IsNearPictureDown(gRiceBallPictures.mBallPicture, 0x28, 0x28) != FALSE) {
+        prevX = work->mPrevTouchX;
+        touchX = touch->mX;
+        if (touchX == prevX && touch->mY == work->mPrevTouchY) {
+            swiped = TRUE;
         } else {
-            v7 = (u16) v1->mUnk_30;
-            v8 = FX_Atan2Idx((s16) (v6 - v5), (s16) (v2->mY - v1->mUnk_2e));
-            v9 = v7 * 0xffff;
-            if (v9 / 4 <= v8) {
-                v10 = (v7 + 1) * 0xffff;
-                if (v8 <= v10 / 4) {
-                    v4 = 1;
+            quadrant = (u16) work->mArrowDirection;
+            angle = FX_Atan2Idx((s16) (touchX - prevX), (s16) (touch->mY - work->mPrevTouchY));
+            quadrantStart = quadrant * 0xffff;
+            if (quadrantStart / 4 <= angle) {
+                quadrantEnd = (quadrant + 1) * 0xffff;
+                if (angle <= quadrantEnd / 4) {
+                    swiped = TRUE;
                 }
             }
         }
-        v1->mUnk_2c = v2->mX;
-        v1->mUnk_2e = v2->mY;
+        work->mPrevTouchX = touch->mX;
+        work->mPrevTouchY = touch->mY;
     }
-    if (v4 == 0) {
-        v11 = v1->mUnk_24;
-        if ((v11 & 2) != 0) {
-            v1->mUnk_24 = v11 & 0xfffd;
+    if (swiped == FALSE) {
+        flagsAbove = work->mFlags;
+        if ((flagsAbove & RICE_BALL_FLAG_ABOVE) != 0) {
+            work->mFlags = flagsAbove & 0xfffd;
         }
-        v12 = v1->mUnk_24;
-        if ((v12 & 4) != 0) {
-            v1->mUnk_24 = v12 & 0xfffb;
+        flagsBelow = work->mFlags;
+        if ((flagsBelow & RICE_BALL_FLAG_BELOW) != 0) {
+            work->mFlags = flagsBelow & 0xfffb;
         }
     } else {
-        v13 = data_0210f358.mUnk_00->mY - 4;
-        v14 = v2->mY;
-        if (v14 < v13) {
-            v1->mUnk_24 = v1->mUnk_24 | 2;
+        aboveEdge = gRiceBallPictures.mBallPicture->mY - 4;
+        aboveY = touch->mY;
+        if (aboveY < aboveEdge) {
+            work->mFlags = work->mFlags | RICE_BALL_FLAG_ABOVE;
         }
-        v15 = data_0210f358.mUnk_00->mY + 4;
-        v16 = v2->mY;
-        if (v16 > v15) {
-            v1->mUnk_24 = v1->mUnk_24 | 4;
+        belowEdge = gRiceBallPictures.mBallPicture->mY + 4;
+        belowY = touch->mY;
+        if (belowY > belowEdge) {
+            work->mFlags = work->mFlags | RICE_BALL_FLAG_BELOW;
         }
     }
-    v17 = v1->mUnk_24;
-    if ((v17 & 2) == 0) {
+    flags = work->mFlags;
+    if ((flags & RICE_BALL_FLAG_ABOVE) == 0) {
         return;
     }
-    if ((v17 & 4) == 0) {
+    if ((flags & RICE_BALL_FLAG_BELOW) == 0) {
         return;
     }
-    SetPictureAnim(data_0210f358.mUnk_00, (v1->mUnk_30 << 1) + 6);
-    SetPictureAnim(data_0210f358.mUnk_04, (v1->mUnk_30 << 1) + 7);
+    SetPictureAnim(gRiceBallPictures.mBallPicture, (work->mArrowDirection << 1) + 6);
+    SetPictureAnim(gRiceBallPictures.mUnk_04, (work->mArrowDirection << 1) + 7);
     PlaySoundEffect(0x7c);
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffb;
-    data_0210f358.mUnk_28->mX = -0x32;
-    v1->mUnk_32 = v1->mUnk_32 + 1;
-    if (v1->mUnk_32 >= 3) {
-        PlacePicture(data_0210f358.mUnk_08, 0x78, 0x78, 6);
-        SetPictureCell(data_0210f358.mUnk_08, 3);
+    work->mFlags = work->mFlags & 0xfffd;
+    work->mFlags = work->mFlags & 0xfffb;
+    gRiceBallPictures.mArrowPicture->mX = -0x32;
+    work->mShapeCount = work->mShapeCount + 1;
+    if (work->mShapeCount >= 3) {
+        PlacePicture(gRiceBallPictures.mUnk_08, 0x78, 0x78, 6);
+        SetPictureCell(gRiceBallPictures.mUnk_08, 3);
     }
-    v1->mUnk_28 = 0;
-    v1->mUnk_00 = func_02047404;
+    work->mStateFrames = 0;
+    work->mUpdateCallback = RiceBallPlayWaitShape;
 }
 
-void func_02047404(void) {
-    struct Unk020474f0Z *v1;
+void RiceBallPlayWaitShape(void) {
+    struct RiceBallWork *work;
 
-    v1 = GetCurrentTask();
-    if (IsPictureAnimFinished(data_0210f358.mUnk_00) == 0) {
+    work = GetCurrentTask();
+    if (IsPictureAnimFinished(gRiceBallPictures.mBallPicture) == 0) {
         return;
     }
-    if (v1->mUnk_32 < 3) {
-        PlacePicture(data_0210f358.mUnk_28, 0x78, 0x78, 3);
-        v1->mUnk_30 = func_02047768_inline(4);
-        SetPictureAnim(data_0210f358.mUnk_28, v1->mUnk_30);
-        v1->mUnk_00 = func_020474f0;
+    if (work->mShapeCount < 3) {
+        PlacePicture(gRiceBallPictures.mArrowPicture, 0x78, 0x78, 3);
+        work->mArrowDirection = RiceBallRandom(4);
+        SetPictureAnim(gRiceBallPictures.mArrowPicture, work->mArrowDirection);
+        work->mUpdateCallback = RiceBallPlayShape;
         return;
     }
-    data_0210f358.mUnk_04->mX += 5;
-    if (data_0210f358.mUnk_04->mX < 0xf0) {
+    gRiceBallPictures.mUnk_04->mX += 5;
+    if (gRiceBallPictures.mUnk_04->mX < 0xf0) {
         return;
     }
-    PlacePicture(data_0210f358.mUnk_28, 0x78, 0x78, 3);
-    SetPictureAnim(data_0210f358.mUnk_28, 4);
-    v1->mUnk_00 = func_0204729c;
+    PlacePicture(gRiceBallPictures.mArrowPicture, 0x78, 0x78, 3);
+    SetPictureAnim(gRiceBallPictures.mArrowPicture, 4);
+    work->mUpdateCallback = RiceBallPlayWrap;
 }
 
-void func_0204729c(void) {
-    struct Unk020474f0Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
+void RiceBallPlayWrap(void) {
+    struct RiceBallWork *work;
+    struct TouchState *touch;
+    struct TouchPoint *pressed;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    if (v3->mPressed == 1) {
-        v1->mUnk_2c = v3->mX;
-        v1->mUnk_2e = v3->mY;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    if (pressed->mPressed == 1) {
+        work->mPrevTouchX = pressed->mX;
+        work->mPrevTouchY = pressed->mY;
     }
-    if (v2->mTouch == 1 && data_0210f358.mUnk_00->mX - 0x14 <= v2->mX && v2->mX <= data_0210f358.mUnk_00->mX + 0x14) {
-        if (v2->mY < data_0210f358.mUnk_00->mY - 0x10) {
-            v1->mUnk_24 |= 2;
+    if (touch->mTouch == 1 && gRiceBallPictures.mBallPicture->mX - 0x14 <= touch->mX &&
+        touch->mX <= gRiceBallPictures.mBallPicture->mX + 0x14) {
+        if (touch->mY < gRiceBallPictures.mBallPicture->mY - 0x10) {
+            work->mFlags |= RICE_BALL_FLAG_ABOVE;
         }
-        if (v2->mY > data_0210f358.mUnk_00->mY + 0x10 && (v1->mUnk_24 & 2) != 0) {
-            v1->mUnk_24 |= 4;
+        if (touch->mY > gRiceBallPictures.mBallPicture->mY + 0x10 && (work->mFlags & RICE_BALL_FLAG_ABOVE) != 0) {
+            work->mFlags |= RICE_BALL_FLAG_BELOW;
         }
     } else {
-        if ((v1->mUnk_24 & 2) != 0) {
-            v1->mUnk_24 &= 0xfffd;
+        if ((work->mFlags & RICE_BALL_FLAG_ABOVE) != 0) {
+            work->mFlags &= 0xfffd;
         }
-        if ((v1->mUnk_24 & 4) != 0) {
-            v1->mUnk_24 &= 0xfffb;
+        if ((work->mFlags & RICE_BALL_FLAG_BELOW) != 0) {
+            work->mFlags &= 0xfffb;
         }
     }
-    if ((v1->mUnk_24 & 2) == 0) {
+    if ((work->mFlags & RICE_BALL_FLAG_ABOVE) == 0) {
         return;
     }
-    if ((v1->mUnk_24 & 4) == 0) {
+    if ((work->mFlags & RICE_BALL_FLAG_BELOW) == 0) {
         return;
     }
-    data_0210f358.mUnk_2c = CreatePicture(1, &data_0210f400, 0x17, -1, 0);
-    PlacePicture(data_0210f358.mUnk_2c, 0x78, 0, 3);
-    PlacePicture(data_0210f358.mUnk_28, -0x32, 0x78, 3);
-    v1->mUnk_00 = func_02047148;
+    gRiceBallPictures.mWrapPicture = CreatePicture(1, &gRiceBallSp10Files, 0x17, -1, 0);
+    PlacePicture(gRiceBallPictures.mWrapPicture, 0x78, 0, 3);
+    PlacePicture(gRiceBallPictures.mArrowPicture, -0x32, 0x78, 3);
+    work->mUpdateCallback = RiceBallPlayFinishBall;
 }
 
-void func_02047148(void) {
-    struct Unk020474f0Z *v1;
-    struct Unk0210bc6c *v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    s32 v10;
+void RiceBallPlayFinishBall(void) {
+    struct RiceBallWork *work;
+    struct Unk0210bc6c *wrap;
+    s32 wrapY;
+    struct Unk0210bc6c *loweredWrap;
+    s32 waited;
+    struct Unk0210bc6c *ball;
+    struct Unk0210bc6c *thirdPicture;
+    struct Unk0210bc6c *sheet;
+    struct Unk0210bc6c *returning;
+    s32 ballX;
 
-    v1 = GetCurrentTask();
-    v2 = data_0210f358.mUnk_2c;
-    v3 = v2->mY;
-    if (v3 < 0x78) {
-        v2->mY = v3 + 5;
-        v4 = data_0210f358.mUnk_2c;
-        if (v4->mY < 0x78) {
+    work = GetCurrentTask();
+    wrap = gRiceBallPictures.mWrapPicture;
+    wrapY = wrap->mY;
+    if (wrapY < 0x78) {
+        wrap->mY = wrapY + 5;
+        loweredWrap = gRiceBallPictures.mWrapPicture;
+        if (loweredWrap->mY < 0x78) {
             return;
         }
-        v4->mY = 0x78;
-        SetPictureAnim(data_0210f358.mUnk_2c, 5);
+        loweredWrap->mY = 0x78;
+        SetPictureAnim(gRiceBallPictures.mWrapPicture, 5);
         PlaySoundEffect(0x21);
         return;
     }
-    if (IsPictureAnimFinished(v2) == 0) {
+    if (IsPictureAnimFinished(wrap) == 0) {
         return;
     }
-    v5 = v1->mUnk_28;
-    if (v5 < 0x19) {
-        v1->mUnk_28 = v5 + 1;
+    waited = work->mStateFrames;
+    if (waited < 0x19) {
+        work->mStateFrames = waited + 1;
         return;
     }
-    if (data_0210f358.mUnk_08->mX > -0x32) {
-        v6 = data_0210f358.mUnk_00;
-        v6->mX = v6->mX - 5;
-        v7 = data_0210f358.mUnk_08;
-        v7->mX = v7->mX - 5;
-        v8 = data_0210f358.mUnk_2c;
-        v8->mX = v8->mX - 5;
+    if (gRiceBallPictures.mUnk_08->mX > -0x32) {
+        ball = gRiceBallPictures.mBallPicture;
+        ball->mX = ball->mX - 5;
+        thirdPicture = gRiceBallPictures.mUnk_08;
+        thirdPicture->mX = thirdPicture->mX - 5;
+        sheet = gRiceBallPictures.mWrapPicture;
+        sheet->mX = sheet->mX - 5;
         return;
     }
-    v9 = data_0210f358.mUnk_00;
-    v10 = v9->mX;
-    if (v10 < 0x78) {
-        v9->mX = v10 + 5;
+    returning = gRiceBallPictures.mBallPicture;
+    ballX = returning->mX;
+    if (ballX < 0x78) {
+        returning->mX = ballX + 5;
         return;
     }
-    v9->mX = 0x78;
-    v1->mUnk_28 = 0;
-    SetPictureCell(data_0210f358.mUnk_08, 0);
-    FreePictureAndClearPointer(&data_0210f358.mUnk_2c);
+    returning->mX = 0x78;
+    work->mStateFrames = 0;
+    SetPictureCell(gRiceBallPictures.mUnk_08, 0);
+    FreePictureAndClearPointer(&gRiceBallPictures.mWrapPicture);
     func_0206ce88();
-    v1->mUnk_34 = v1->mUnk_34 + 1;
-    if (v1->mUnk_34 >= 3 && data_0210f354->mCookMode != 4) {
-        v1->mUnk_00 = func_020470e0;
+    work->mBallCount = work->mBallCount + 1;
+    if (work->mBallCount >= 3 && gRiceBallCooking->mCookMode != 4) {
+        work->mUpdateCallback = RiceBallSetResult;
         return;
     }
-    v1->mUnk_00 = func_02047904;
+    work->mUpdateCallback = RiceBallPlayPrepare;
 }
 
-void func_020470e0(void) {
-    struct Unk020474f0Z *v1;
-    s32 v2;
-    s32 v3;
-    struct CookingState *v4;
+void RiceBallSetResult(void) {
+    struct RiceBallWork *work;
+    s32 ballCount;
+    s32 result;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_34;
-    v3 = v2 >= 3 ? 0 : v2 >= 1 ? 1 : 2;
-    v4 = data_0210f354;
-    if (v4->mCookMode == 4) {
-        v4->mStage.mPoints = v2;
-        data_0210f354->mStage.mOutcome = 1;
+    work = GetCurrentTask();
+    ballCount = work->mBallCount;
+    result = ballCount >= 3 ? 0 : ballCount >= 1 ? 1 : 2;
+    cooking = gRiceBallCooking;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mPoints = ballCount;
+        gRiceBallCooking->mStage.mOutcome = 1;
     }
-    RecordStepResultWrapper(v3);
+    RecordStepResultWrapper(result);
     SetClockState(0);
-    v1->mUnk_00 = func_020470ac;
+    work->mUpdateCallback = RiceBallWaitEnd;
 }
 
-void func_020470ac(void) {
-    struct Unk02031a8cZ *v1;
+void RiceBallWaitEnd(void) {
+    struct Unk02031a8cZ *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    task->mUnk_10 = TRUE;
 }
 
-void func_02047020(void) {
-    struct Unk02008cf8B *v1;
+void PourHotWaterInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    func_02046f78();
-    func_02046ef8();
+    task = GetCurrentTask();
+    PourHotWaterLoadScreen();
+    PourHotWaterLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_02046e6c, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_02046fe4;
+    RequestNextScene(NULL);
+    AddTask(PourHotWaterStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = PourHotWaterExit;
     SetDisplaysOn(1);
 }
 
-void func_02046fe4(void) {
-    s32 v1;
+void PourHotWaterExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x10; v1++) {
-        gPourHotWaterPictures.mPictures[v1] = 0;
+    for (i = 0; i < 0x10; i++) {
+        gPourHotWaterPictures.mPictures[i] = NULL;
     }
-    func_02046ec4();
+    PourHotWaterRelease();
 }
 
-s32 func_02046f78(void) {
-    s32 v1;
-    struct BackgroundFileNames b0[1] = {
+s32 PourHotWaterLoadScreen(void) {
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[1] = {
         {{3, "data/com/bg/MG_bg01_c01a.NCGR", "data/com/bg/MG_bg01_c01a.NCLR", "data/com/bg/MG_bg01_c01a.NSCR"},
          0,
          0,
@@ -361,16 +364,16 @@ s32 func_02046f78(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b0[0], 0);
+    LoadBackground(&backgrounds[0], NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-void func_02046ef8(void) {
-    struct PictureFileNames b0[4] = {
+void PourHotWaterLoad(void) {
+    struct PictureFileNames fileNames[4] = {
         {{0, 0, "data/tonaki/obj/MG059_sp00.NCBR", "data/tonaki/obj/MG059_sp00.NCER", "data/tonaki/obj/MG059_sp00.NANR",
           "data/tonaki/obj/MG059_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG059_sp10.NCBR", "data/tonaki/obj/MG059_sp10.NCER", "data/tonaki/obj/MG059_sp10.NANR",
@@ -379,106 +382,106 @@ void func_02046ef8(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210f1b4);
-    LoadPictureFiles(&b0[1], &data_0210f21c);
-    LoadPictureFiles(&b0[2], &data_0210f284);
-    LoadPictureFiles(&b0[3], &data_0210f2ec);
+    LoadPictureFiles(&fileNames[0], &gPourHotWaterSp00Files);
+    LoadPictureFiles(&fileNames[1], &gPourHotWaterSp10Files);
+    LoadPictureFiles(&fileNames[2], &gPourHotWaterMainFontFiles);
+    LoadPictureFiles(&fileNames[3], &gPourHotWaterFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_02046ec4(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void PourHotWaterRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210f1b4;
-    v2 = 0;
+    files = &gPourHotWaterSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_02046e6c(void) {
-    struct Unk02046e6cZ *v1;
+void PourHotWaterStart(void) {
+    struct Unk02046e6cZ *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_20 = 0;
-    v1->mUnk_26 = 0;
-    v1->mUnk_24 = 5;
-    func_02046e28();
-    func_02046bdc();
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mLevel = 0;
+    work->mGoalLevel = 5;
+    PourHotWaterPrintTitle();
+    PourHotWaterCreatePictures();
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x12c);
-    v1->mUnk_00 = func_02046e3c;
+    work->mUpdateCallback = PourHotWaterWaitStart;
 }
 
-void func_02046e3c(void) {
-    void (**v1)();
+void PourHotWaterWaitStart(void) {
+    void (**updateSlot)();
 
-    v1 = GetCurrentTask();
+    updateSlot = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = PourHotWaterPlay;
+    *updateSlot = PourHotWaterPlay;
 }
 
-s32 func_02046e28(void) {
-    return PrintStepTitle(&data_0210f2ec);
+s32 PourHotWaterPrintTitle(void) {
+    return PrintStepTitle(&gPourHotWaterFontFiles);
 }
 
-void func_02046bdc(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
+void PourHotWaterCreatePictures(void) {
+    struct Unk0210bc6c *potBack;
+    struct Unk0210bc6c *cupPart;
+    struct Unk0210bc6c *cupPart2;
+    struct Unk0210bc6c *cupPart3;
+    struct Unk0210bc6c *hint;
+    struct Unk0210bc6c *pot;
+    struct Unk0210bc6c *stream;
+    s32 i;
+    s32 y;
+    s32 slot;
+    struct Unk0210bc6c *surface;
+    struct Unk0210bc6c *overflow;
 
     GetCurrentTask();
-    v1 = CreatePicture(1, &data_0210f1b4, 0, -1, 0);
-    gPourHotWaterPictures.mUnk_34 = v1;
-    PlacePicture(v1, 0xbc, 0x59, 0xc);
-    v2 = CreatePicture(1, &data_0210f1b4, 2, -1, 0);
-    gPourHotWaterPictures.mPictures[0] = v2;
-    PlacePicture(v2, 0x70, 0x78, 0xb);
-    v3 = CreatePicture(1, &data_0210f1b4, 1, -1, 0);
-    gPourHotWaterPictures.mPictures[1] = v3;
-    PlacePicture(v3, 0x70, 0x78, 0xa);
-    v4 = CreatePicture(1, &data_0210f1b4, 3, -1, 0);
-    gPourHotWaterPictures.mPictures[2] = v4;
-    PlacePicture(v4, 0x70, 0x78, 8);
-    v5 = CreatePicture(1, &data_0210f1b4, -1, 0, 0);
-    gPourHotWaterPictures.mUnk_38 = v5;
-    PlacePicture(v5, 0x62, 0x19, 6);
-    v6 = CreatePicture(1, &data_0210f1b4, 0xf, -1, 0x80);
-    gPourHotWaterPictures.mPotPicture = v6;
-    PlacePicture(v6, 0xbc, 0x59, 5);
-    v7 = CreatePicture(1, &data_0210f21c, 7, -1, 1);
-    gPourHotWaterPictures.mStreamPicture = v7;
-    PlacePicture(v7, 0x70, 0x190, 9);
-    v8 = 0;
-    v9 = 0x78;
+    potBack = CreatePicture(1, &gPourHotWaterSp00Files, 0, -1, 0);
+    gPourHotWaterPictures.mUnk_34 = potBack;
+    PlacePicture(potBack, 0xbc, 0x59, 0xc);
+    cupPart = CreatePicture(1, &gPourHotWaterSp00Files, 2, -1, 0);
+    gPourHotWaterPictures.mPictures[0] = cupPart;
+    PlacePicture(cupPart, 0x70, 0x78, 0xb);
+    cupPart2 = CreatePicture(1, &gPourHotWaterSp00Files, 1, -1, 0);
+    gPourHotWaterPictures.mPictures[1] = cupPart2;
+    PlacePicture(cupPart2, 0x70, 0x78, 0xa);
+    cupPart3 = CreatePicture(1, &gPourHotWaterSp00Files, 3, -1, 0);
+    gPourHotWaterPictures.mPictures[2] = cupPart3;
+    PlacePicture(cupPart3, 0x70, 0x78, 8);
+    hint = CreatePicture(1, &gPourHotWaterSp00Files, -1, 0, 0);
+    gPourHotWaterPictures.mUnk_38 = hint;
+    PlacePicture(hint, 0x62, 0x19, 6);
+    pot = CreatePicture(1, &gPourHotWaterSp00Files, 0xf, -1, 0x80);
+    gPourHotWaterPictures.mPotPicture = pot;
+    PlacePicture(pot, 0xbc, 0x59, 5);
+    stream = CreatePicture(1, &gPourHotWaterSp10Files, 7, -1, 1);
+    gPourHotWaterPictures.mStreamPicture = stream;
+    PlacePicture(stream, 0x70, 0x190, 9);
+    i = 0;
+    y = 0x78;
     do {
-        v10 = v8 + 3;
-        gPourHotWaterPictures.mPictures[v10] = CreatePicture(1, &data_0210f21c, v8, -1, 8);
-        PlacePicture(gPourHotWaterPictures.mPictures[v10], 0x70, v9, 8);
-        v8++;
-        gPourHotWaterPictures.mPictures[v10]->mAlpha = 0;
-    } while (v8 < 7);
-    v11 = CreatePicture(1, &data_0210f21c, -1, 0, 0);
-    gPourHotWaterPictures.mSurfacePicture = v11;
-    PlacePicture(v11, 0x70, 0x190, 8);
-    v12 = CreatePicture(1, &data_0210f21c, -1, 1, 0);
-    gPourHotWaterPictures.mOverflowPicture = v12;
-    PlacePicture(v12, 0x70, 0x190, 7);
+        slot = i + 3;
+        gPourHotWaterPictures.mPictures[slot] = CreatePicture(1, &gPourHotWaterSp10Files, i, -1, 8);
+        PlacePicture(gPourHotWaterPictures.mPictures[slot], 0x70, y, 8);
+        i++;
+        gPourHotWaterPictures.mPictures[slot]->mAlpha = 0;
+    } while (i < 7);
+    surface = CreatePicture(1, &gPourHotWaterSp10Files, -1, 0, 0);
+    gPourHotWaterPictures.mSurfacePicture = surface;
+    PlacePicture(surface, 0x70, 0x190, 8);
+    overflow = CreatePicture(1, &gPourHotWaterSp10Files, -1, 1, 0);
+    gPourHotWaterPictures.mOverflowPicture = overflow;
+    PlacePicture(overflow, 0x70, 0x190, 7);
 }

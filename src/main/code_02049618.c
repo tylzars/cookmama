@@ -26,224 +26,226 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_0210f900;
-struct PictureFiles data_0210f9d0;
-struct PictureFiles data_0210fa38;
+struct PictureFiles gSandwichKsp02Files;
+struct PictureFiles gSandwichMainFontFiles;
+struct PictureFiles gSandwichFontFiles;
 
-struct PictureFiles data_0210f968;
+struct PictureFiles gSandwichSp10Files;
 
-void func_0204a1a0(void) {
-    void (**v1)();
-    struct Unk0210bc6c *v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    s32 v6;
+void PanFryEggThrowPan(void) {
+    void (**updateSlot)();
+    struct Unk0210bc6c *handle;
+    s32 handleY;
+    struct Unk0210bc6c *pan;
+    struct Unk0210bc6c *food;
+    s32 foodY;
 
-    v1 = GetCurrentTask();
+    updateSlot = GetCurrentTask();
     GetPressedTouch();
-    v2 = data_0210fad8.mUnk_d0;
-    v3 = v2->mY;
-    if (v3 > 0x29) {
-        v2->mY = v3 - 5;
-        v4 = data_0210fad8.mUnk_04;
-        v4->mY = v4->mY - 5;
+    handle = gPanFryEggPictures.mHandlePicture;
+    handleY = handle->mY;
+    if (handleY > 0x29) {
+        handle->mY = handleY - 5;
+        pan = gPanFryEggPictures.mPanPicture;
+        pan->mY = pan->mY - 5;
     }
-    v5 = data_0210fad8.mUnk_00[0];
-    v6 = v5->mY;
-    if (v6 > -0x1e) {
-        v5->mY = v6 - 0xa;
-        if (data_0210fad8.mUnk_00[0]->mY > -0x1e) {
+    food = gPanFryEggPictures.mPictures[0];
+    foodY = food->mY;
+    if (foodY > -0x1e) {
+        food->mY = foodY - 0xa;
+        if (gPanFryEggPictures.mPictures[0]->mY > -0x1e) {
             return;
         }
         PlaySoundEffect(0x24);
         return;
     }
-    v5->mY = -0x64;
-    data_0210fad8.mUnk_00[0]->mPriority = 0;
-    *v1 = func_02049e3c;
+    food->mY = -0x64;
+    gPanFryEggPictures.mPictures[0]->mPriority = 0;
+    *updateSlot = PanFryEggWaitEnd;
 }
 
-void func_02049f80(void) {
-    struct Unk02049f80Z *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    s32 *v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
+void AdvancePanFryEggDrop(void) {
+    struct PanFryEggDropWork *drop;
+    struct Unk0210bc6c *piece;
+    struct Unk0210bc6c *source;
+    struct Unk0210bc6c *fallingPiece;
+    struct Unk0210bc6c *food;
+    s32 *flags;
+    s32 heatLevel;
+    struct Unk0210bc6c *landingFood;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_28 == 0) {
-        if (IsPictureAnimFinished(data_0210fad8.mUnk_108) == 0) {
+    drop = GetCurrentTask();
+    if (drop->mLandAnimStarted == FALSE) {
+        if (IsPictureAnimFinished(gPanFryEggPictures.mDropSourcePicture) == 0) {
             return;
         }
-        v2 = data_0210fad8.mUnk_100;
-        if (v2->mY < 0) {
-            v3 = data_0210fad8.mUnk_108;
-            PlacePicture(v2, (s16) (v3->mX - 0x14), v3->mY, (s16) (data_0210fad8.mUnk_00[0]->mPriority - 1));
+        piece = gPanFryEggPictures.mDropPicture;
+        if (piece->mY < 0) {
+            source = gPanFryEggPictures.mDropSourcePicture;
+            PlacePicture(piece, (s16) (source->mX - 0x14), source->mY,
+                         (s16) (gPanFryEggPictures.mPictures[0]->mPriority - 1));
         }
-        v4 = data_0210fad8.mUnk_100;
-        v4->mY = v4->mY + 4;
-        if ((*v1->mUnk_24 & 4) != 0) {
-            v5 = data_0210fad8.mUnk_00[0];
-            if (data_0210fad8.mUnk_100->mY < v5->mY) {
+        fallingPiece = gPanFryEggPictures.mDropPicture;
+        fallingPiece->mY = fallingPiece->mY + 4;
+        if ((*drop->mFlags & PANFRYEGG_FLAG_THROWN) != 0) {
+            food = gPanFryEggPictures.mPictures[0];
+            if (gPanFryEggPictures.mDropPicture->mY < food->mY) {
                 return;
             }
-            SetPictureCell(v5, 4);
-            data_0210fad8.mUnk_100->mY = -0x32;
-            v1->mUnk_10 = 1;
+            SetPictureCell(food, 4);
+            gPanFryEggPictures.mDropPicture->mY = -0x32;
+            drop->mRemoveRequested = TRUE;
             return;
         }
-        if (data_0210fad8.mUnk_100->mY < 0x47) {
+        if (gPanFryEggPictures.mDropPicture->mY < 0x47) {
             return;
         }
-        FreePictureAndClearPointer(&data_0210fad8.mUnk_108);
-        if (v1->mUnk_2c == 0) {
-            data_0210fad8.mUnk_00[0]->mY = 0x47;
-            v6 = v1->mUnk_24;
-            *v6 = *v6 | 0x800;
-            data_0210fad8.mUnk_100->mY = -0x32;
-            v7 = *v1->mUnk_30;
-            if (v7 == 0) {
+        FreePictureAndClearPointer(&gPanFryEggPictures.mDropSourcePicture);
+        if (drop->mHasLandAnim == FALSE) {
+            gPanFryEggPictures.mPictures[0]->mY = 0x47;
+            flags = drop->mFlags;
+            *flags = *flags | PANFRYEGG_FLAG_HAS_FOOD;
+            gPanFryEggPictures.mDropPicture->mY = -0x32;
+            heatLevel = *drop->mHeatLevel;
+            if (heatLevel == 0) {
                 PlaySoundEffect(0x26);
-            } else if (v7 == 1) {
+            } else if (heatLevel == 1) {
                 PlaySoundEffect(0x27);
             } else {
                 PlaySoundEffect(0x28);
             }
             PlaySoundEffect(0x29);
-            v1->mUnk_10 = 1;
+            drop->mRemoveRequested = TRUE;
             return;
         }
-        SetPictureAnim(data_0210fad8.mUnk_100, 0);
-        v1->mUnk_28 = 1;
+        SetPictureAnim(gPanFryEggPictures.mDropPicture, 0);
+        drop->mLandAnimStarted = TRUE;
         return;
     }
-    if ((*v1->mUnk_24 & 4) != 0) {
-        v8 = data_0210fad8.mUnk_00[0];
-        if (data_0210fad8.mUnk_100->mY < v8->mY) {
+    if ((*drop->mFlags & PANFRYEGG_FLAG_THROWN) != 0) {
+        landingFood = gPanFryEggPictures.mPictures[0];
+        if (gPanFryEggPictures.mDropPicture->mY < landingFood->mY) {
             return;
         }
-        SetPictureCell(v8, 4);
-        data_0210fad8.mUnk_100->mY = -0x32;
-        v1->mUnk_10 = 1;
+        SetPictureCell(landingFood, 4);
+        gPanFryEggPictures.mDropPicture->mY = -0x32;
+        drop->mRemoveRequested = TRUE;
         return;
     }
-    if (IsPictureAnimFinished(data_0210fad8.mUnk_100) == 0) {
+    if (IsPictureAnimFinished(gPanFryEggPictures.mDropPicture) == 0) {
         return;
     }
-    SetPictureCell(data_0210fad8.mUnk_00[0], 4);
-    data_0210fad8.mUnk_100->mY = -0x32;
-    v1->mUnk_10 = 1;
+    SetPictureCell(gPanFryEggPictures.mPictures[0], 4);
+    gPanFryEggPictures.mDropPicture->mY = -0x32;
+    drop->mRemoveRequested = TRUE;
 }
 
-void func_02049e3c(void) {
-    struct Unk0203058cZ *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct RandomState *v5;
-    struct RandomState *v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
+void PanFryEggWaitEnd(void) {
+    struct Unk0203058cZ *work;
+    s32 flags;
+    s32 i;
+    s32 slot;
+    struct RandomState *random;
+    struct RandomState *randomX;
+    struct Unk0210bc6c *food;
+    s32 foodY;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
-    v2 = v1->mUnk_24;
-    if ((v2 & 4) == 0) {
-        if ((v2 & 0x800) != 0) {
-            for (v3 = 0; v3 <= 1; v3++) {
-                v4 = v3 + 0x2e;
-                if (IsPictureAnimFinished(data_0210fad8.mUnk_00[v4]) != 0) {
-                    v5 = GetRandomState();
-                    v5->mValue = v5->mMultiplier * v5->mValue + v5->mIncrement;
-                    if ((u16) ((u32) ((v5->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
-                        if ((v1->mUnk_24 & 1) != 0) {
-                            SetPictureAnim(data_0210fad8.mUnk_00[v4], 6);
+    flags = work->mUnk_24;
+    if ((flags & PANFRYEGG_FLAG_THROWN) == 0) {
+        if ((flags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
+            for (i = 0; i <= 1; i++) {
+                slot = i + 0x2e;
+                if (IsPictureAnimFinished(gPanFryEggPictures.mPictures[slot]) != 0) {
+                    random = GetRandomState();
+                    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                    if ((u16) ((u32) ((random->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
+                        if ((work->mUnk_24 & PANFRYEGG_FLAG_FINISHED) != 0) {
+                            SetPictureAnim(gPanFryEggPictures.mPictures[slot], 6);
                         } else {
-                            SetPictureAnim(data_0210fad8.mUnk_00[v4], 7);
+                            SetPictureAnim(gPanFryEggPictures.mPictures[slot], 7);
                         }
-                        v6 = GetRandomState();
-                        v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-                        data_0210fad8.mUnk_00[v4]->mX = (u16) ((u32) ((v6->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
+                        randomX = GetRandomState();
+                        randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                        gPanFryEggPictures.mPictures[slot]->mX =
+                            (u16) ((u32) ((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
                     }
                 }
             }
         }
     } else {
-        v7 = data_0210fad8.mUnk_00[0];
-        v8 = v7->mY;
-        if (v8 < 0xfa) {
-            v7->mY = v8 + 2;
+        food = gPanFryEggPictures.mPictures[0];
+        foodY = food->mY;
+        if (foodY < 0xfa) {
+            food->mY = foodY + 2;
         }
     }
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-void func_02049d90(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void SandwichInit(void) {
+    struct Unk02008cf8B *task;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    for (v2 = 0; v2 < 0x16; v2++) {
-        data_0210f8a8.mUnk_00[v2] = 0;
+    task = GetCurrentTask();
+    for (i = 0; i < 0x16; i++) {
+        gSandwichPictures.mLayerPictures[i] = NULL;
     }
-    func_02049c94();
-    func_02049c14();
+    SandwichLoadScreen();
+    SandwichLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_02049bb8, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_02049d00;
+    RequestNextScene(NULL);
+    AddTask(SandwichStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = SandwichExit;
     SetDisplaysOn(1);
 }
 
-void func_02049d00(void) {
-    s32 v3;
-    struct PictureFiles *v4;
-    s32 v5;
-    struct CookingState *v1;
-    struct PictureFiles *v2;
+void SandwichExit(void) {
+    s32 i;
+    struct PictureFiles *files;
+    s32 j;
+    struct CookingState *cooking;
+    struct PictureFiles *releasedFiles;
 
-    v1 = GetCooking();
+    cooking = GetCooking();
     DeleteAllTexts();
-    if (v1->mCookMode == 1) {
+    if (cooking->mCookMode == 1) {
         FreePicturesOfKind(4);
         FreePicturesWithoutFlags(0x2000);
-        v2 = &data_0210f900;
-        v3 = 0;
+        releasedFiles = &gSandwichKsp02Files;
+        i = 0;
         do {
-            if (v3 != 1) {
-                ReleasePictureFiles(v2);
+            if (i != 1) {
+                ReleasePictureFiles(releasedFiles);
             }
-            v3++;
-            v2++;
-        } while (v3 < 4);
-        v1->mExitCallback = func_0204953c;
+            i++;
+            releasedFiles++;
+        } while (i < 4);
+        cooking->mExitCallback = SandwichReleaseFixings;
         return;
     }
     FreeAllPictures();
-    v4 = &data_0210f900;
-    v5 = 0;
+    files = &gSandwichKsp02Files;
+    j = 0;
     do {
-        ReleasePictureFiles(v4);
-        v5++;
-        v4++;
-    } while (v5 < 4);
+        ReleasePictureFiles(files);
+        j++;
+        files++;
+    } while (j < 4);
 }
 
-s32 func_02049c94(void) {
-    s32 v1;
-    struct BackgroundFileNames b0[1] = {
+s32 SandwichLoadScreen(void) {
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[1] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
@@ -252,16 +254,16 @@ s32 func_02049c94(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b0[0], 0);
+    LoadBackground(&backgrounds[0], NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-void func_02049c14(void) {
-    struct PictureFileNames b0[4] = {
+void SandwichLoad(void) {
+    struct PictureFileNames fileNames[4] = {
         {{0, 0, "data/com/obj/MG_b_ksp02.NCBR", "data/com/obj/MG_b_ksp02.NCER", 0, "data/com/obj/MG_b_ksp02.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG067_sp10*.NCBR", "data/tonaki/obj/MG067_sp10.NCER", 0,
           "data/tonaki/obj/MG067_sp10.NCLR"}},
@@ -269,199 +271,201 @@ void func_02049c14(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210f900);
-    LoadPictureFiles(&b0[1], &data_0210f968);
-    LoadPictureFiles(&b0[2], &data_0210f9d0);
-    LoadPictureFiles(&b0[3], &data_0210fa38);
+    LoadPictureFiles(&fileNames[0], &gSandwichKsp02Files);
+    LoadPictureFiles(&fileNames[1], &gSandwichSp10Files);
+    LoadPictureFiles(&fileNames[2], &gSandwichMainFontFiles);
+    LoadPictureFiles(&fileNames[3], &gSandwichFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_02049bb8(void) {
-    struct Unk02049618Z *v1;
-    s32 v2;
+void SandwichStart(void) {
+    struct SandwichWork *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 1;
-    v1->mUnk_56 = 0;
-    v1->mUnk_58 = 0;
-    v1->mUnk_5a = 0;
-    for (v2 = 0; v2 < 0x14; v2++) {
-        v1->mUnk_2e[v2] = -1;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mLandedFrames = 0;
+    work->mLayerCount = 1;
+    work->mStackHeight = 0;
+    work->mThickLayerCount = 0;
+    work->mDroppingCount = 0;
+    for (i = 0; i < SANDWICH_MAX_LAYERS; i++) {
+        work->mLayerKinds[i] = -1;
     }
-    func_02049b1c();
-    func_02049a00();
-    v1->mUnk_00 = func_02049b30;
+    SandwichPrintTitle();
+    SandwichCreatePictures();
+    work->mUpdateCallback = SandwichWaitStart;
 }
 
-void func_02049b30(void) {
-    s32 v2;
-    void (**v1)();
-    s32 v3;
+void SandwichWaitStart(void) {
+    s32 i;
+    void (**updateSlot)();
+    s32 y;
 
-    v1 = GetCurrentTask();
+    updateSlot = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
-    v2 = 0;
-    v3 = 0x10;
+    i = 0;
+    y = 0x10;
     do {
-        func_0206d8e0(v2, &data_0210f968, 0xf0, v3, v2);
-        v2++;
-        v3 += 0x20;
-    } while (v2 < 6);
-    func_0206d8e0(6, &data_0210f968, 0x10, 0x10, 6);
-    *v1 = func_02049618;
+        func_0206d8e0(i, &gSandwichSp10Files, 0xf0, y, i);
+        i++;
+        y += 0x20;
+    } while (i < 6);
+    func_0206d8e0(6, &gSandwichSp10Files, 0x10, 0x10, 6);
+    *updateSlot = SandwichPlay;
 }
 
-s32 func_02049b1c(void) {
-    return PrintStepTitle((u8 *) &data_0210fa38);
+s32 SandwichPrintTitle(void) {
+    return PrintStepTitle((u8 *) &gSandwichFontFiles);
 }
 
-void func_02049a00(void) {
-    struct Unk0210bc6c *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
+void SandwichCreatePictures(void) {
+    struct Unk0210bc6c *base;
+    s32 i;
+    struct Unk0210bc6c *firstLayer;
+    struct Unk0210bc6c *finishButton;
 
     GetCurrentTask();
-    v1 = CreatePicture(1, &data_0210f900, 0, -1, 0);
-    data_0210f8a8.mUnk_50 = v1;
-    PlacePicture(v1, 0x80, 0x60, 0x18);
-    for (v2 = 1; v2 < 0x14; v2++) {
-        data_0210f8a8.mUnk_00[v2] = CreatePicture(1, &data_0210f968, 7, -1, 0x2000);
-        PlacePicture(data_0210f8a8.mUnk_00[v2], -0x64, 0x10, 0x17);
+    base = CreatePicture(1, &gSandwichKsp02Files, 0, -1, 0);
+    gSandwichPictures.mUnk_50 = base;
+    PlacePicture(base, 0x80, 0x60, 0x18);
+    for (i = 1; i < SANDWICH_MAX_LAYERS; i++) {
+        gSandwichPictures.mLayerPictures[i] = CreatePicture(1, &gSandwichSp10Files, 7, -1, 0x2000);
+        PlacePicture(gSandwichPictures.mLayerPictures[i], -0x64, 0x10, 0x17);
     }
-    v3 = CreatePicture(1, &data_0210f968, 0xc, -1, 0x2000);
-    data_0210f8a8.mUnk_00[0] = v3;
-    PlacePicture(v3, 0x80, 0x60, 0x17);
-    v4 = CreatePicture(1, &data_0210f968, 0xd, -1, 0);
-    data_0210f8a8.mUnk_54 = v4;
-    PlacePicture(v4, 0x1e, 0xa0, 0x17);
+    firstLayer = CreatePicture(1, &gSandwichSp10Files, 0xc, -1, 0x2000);
+    gSandwichPictures.mLayerPictures[0] = firstLayer;
+    PlacePicture(firstLayer, 0x80, 0x60, 0x17);
+    finishButton = CreatePicture(1, &gSandwichSp10Files, 0xd, -1, 0);
+    gSandwichPictures.mFinishPicture = finishButton;
+    PlacePicture(finishButton, 0x1e, 0xa0, 0x17);
 }
 
-void func_02049618(void) {
-    struct Unk02049618Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    struct RandomState *v12;
-    s32 v13;
-    s32 v14;
-    struct Unk02049618X *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+void SandwichPlay(void) {
+    struct SandwichWork *work;
+    s32 flags;
+    s32 button;
+    s32 layerCount;
+    s32 buttonSlot;
+    s32 buttonY;
+    s32 kind;
+    s32 unused;
+    s32 thickStartY;
+    s32 otherStartY;
+    s32 thickButton;
+    struct RandomState *random;
+    s32 layer;
+    s32 thickLayer;
+    struct SandwichDropWork *drop;
+    s32 thickness;
+    s32 thickCount;
+    s32 i;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
-    if (IsPicturePressed(data_0210f8a8.mUnk_54, 0) != 0) {
+    if (IsPicturePressed(gSandwichPictures.mFinishPicture, 0) != 0) {
         PlaySoundEffect(1);
-        SetPictureCell(data_0210f8a8.mUnk_54, 0xe);
-        RecordStepResultWrapper(v1->mUnk_2c >= 2 ? 0 : 2);
-        v1->mUnk_00 = func_02049560;
+        SetPictureCell(gSandwichPictures.mFinishPicture, 0xe);
+        RecordStepResultWrapper(work->mLayerCount >= 2 ? 0 : 2);
+        work->mUpdateCallback = SandwichWaitEnd;
         return;
     }
-    v2 = v1->mUnk_24;
-    if ((v2 & 4) != 0) {
-        if (v1->mUnk_2c < 0x14) {
-            v1->mUnk_24 = v2 & 0xfffb;
+    flags = work->mFlags;
+    if ((flags & SANDWICH_FLAG_LANDED) != 0) {
+        if (work->mLayerCount < SANDWICH_MAX_LAYERS) {
+            work->mFlags = flags & 0xfffb;
         } else {
-            v1->mUnk_28 = v1->mUnk_28 + 1;
-            if (v1->mUnk_28 >= 0x1e) {
-                v1->mUnk_24 = v1->mUnk_24 & 0xfffb;
-                v1->mUnk_28 = 0;
+            work->mLandedFrames = work->mLandedFrames + 1;
+            if (work->mLandedFrames >= 0x1e) {
+                work->mFlags = work->mFlags & 0xfffb;
+                work->mLandedFrames = 0;
             }
         }
     }
-    v3 = func_0206d7c8();
-    if (v3 == 6 && v1->mUnk_5a == 0 && (v1->mUnk_24 & 4) == 0) {
-        v4 = v1->mUnk_2c;
-        if (v4 == 0) {
+    button = func_0206d7c8();
+    if (button == SANDWICH_BUTTON_REMOVE && work->mDroppingCount == 0 && (work->mFlags & SANDWICH_FLAG_LANDED) == 0) {
+        layerCount = work->mLayerCount;
+        if (layerCount == 0) {
             PlaySoundEffect(4);
             return;
         }
-        if (v4 >= 0x14) {
-            v5 = 0;
-            v6 = 0x10;
+        if (layerCount >= SANDWICH_MAX_LAYERS) {
+            buttonSlot = 0;
+            buttonY = 0x10;
             do {
-                func_0206d8e0(v5, &data_0210f968, 0xf0, v6, v5);
-                v5++;
-                v6 += 0x20;
-            } while (v5 < 5);
-            if (v1->mUnk_58 < 4) {
-                func_0206d8e0(5, &data_0210f968, 0xf0, 0xb0, 5);
+                func_0206d8e0(buttonSlot, &gSandwichSp10Files, 0xf0, buttonY, buttonSlot);
+                buttonSlot++;
+                buttonY += 0x20;
+            } while (buttonSlot < 5);
+            if (work->mThickLayerCount < SANDWICH_MAX_THICK) {
+                func_0206d8e0(5, &gSandwichSp10Files, 0xf0, 0xb0, 5);
             }
         }
-        v1->mUnk_2c = v1->mUnk_2c - 1;
-        data_0210f8a8.mUnk_00[v1->mUnk_2c]->mX = -0x64;
-        if (v1->mUnk_2e[v1->mUnk_2c] == 5) {
-            if (v1->mUnk_58 >= 4) {
-                func_0206d8e0(5, &data_0210f968, 0xf0, 0xb0, 5);
+        work->mLayerCount = work->mLayerCount - 1;
+        gSandwichPictures.mLayerPictures[work->mLayerCount]->mX = -0x64;
+        if (work->mLayerKinds[work->mLayerCount] == SANDWICH_KIND_THICK) {
+            if (work->mThickLayerCount >= SANDWICH_MAX_THICK) {
+                func_0206d8e0(5, &gSandwichSp10Files, 0xf0, 0xb0, 5);
             }
-            v1->mUnk_58 = v1->mUnk_58 - 1;
+            work->mThickLayerCount = work->mThickLayerCount - 1;
         }
         PlaySoundEffect(0x15);
-        v1->mUnk_56 = v1->mUnk_56 - (v1->mUnk_2e[v1->mUnk_2c] != 5 ? 3 : 0xa);
+        work->mStackHeight =
+            work->mStackHeight - (work->mLayerKinds[work->mLayerCount] != SANDWICH_KIND_THICK ? 3 : 0xa);
         return;
     }
-    if (v1->mUnk_2c >= 0x14) {
+    if (work->mLayerCount >= SANDWICH_MAX_LAYERS) {
         return;
     }
-    v7 = 0;
-    v8 = 0xa;
-    v9 = 0;
-    v10 = 0;
-    v11 = 5;
+    kind = 0;
+    unused = 0xa;
+    thickStartY = 0;
+    otherStartY = 0;
+    thickButton = 5;
     do {
-        if (v3 == v7) {
+        if (button == kind) {
             PlaySoundEffect(0x19);
-            SetPictureCell(data_0210f8a8.mUnk_00[v1->mUnk_2c], v7 + 7);
-            if (v7 != 5) {
-                v12 = GetRandomState();
-                v12->mValue = v12->mMultiplier * v12->mValue + v12->mIncrement;
-                v13 = v1->mUnk_2c;
-                PlacePicture(data_0210f8a8.mUnk_00[v13],
-                             (s16) ((u16) ((u32) ((v12->mValue >> 0x10) * 0xa) >> 0x10) + 0x7b), v10,
-                             (s16) (0x17 - v13));
+            SetPictureCell(gSandwichPictures.mLayerPictures[work->mLayerCount], kind + 7);
+            if (kind != SANDWICH_KIND_THICK) {
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                layer = work->mLayerCount;
+                PlacePicture(gSandwichPictures.mLayerPictures[layer],
+                             (s16) ((u16) ((u32) ((random->mValue >> 0x10) * 0xa) >> 0x10) + 0x7b), otherStartY,
+                             (s16) (0x17 - layer));
             } else {
-                v14 = v1->mUnk_2c;
-                PlacePicture(data_0210f8a8.mUnk_00[v14], 0x80, v9, (s16) (0x17 - v14));
+                thickLayer = work->mLayerCount;
+                PlacePicture(gSandwichPictures.mLayerPictures[thickLayer], 0x80, thickStartY,
+                             (s16) (0x17 - thickLayer));
             }
-            v15 = (struct Unk02049618X *) AddTask(func_02049594, 0x15);
-            v16 = v7 != 5 ? 3 : 0xa;
-            v15->mUnk_1e = 0x60 - v1->mUnk_56 - v16;
-            v15->mUnk_1c = v1->mUnk_2c;
-            v15->mUnk_20 = &v1->mUnk_5a;
-            v15->mUnk_24 = &v1->mUnk_24;
-            v1->mUnk_5a = v1->mUnk_5a + 1;
-            v1->mUnk_56 = v1->mUnk_56 + v16;
-            v1->mUnk_2e[v1->mUnk_2c] = v7;
-            v1->mUnk_2c = v1->mUnk_2c + 1;
-            if (v7 == 5 && (v17 = v1->mUnk_58) < 4) {
-                v1->mUnk_58 = v17 + 1;
-                if (v1->mUnk_58 >= 4) {
-                    func_0206d788(v11);
+            drop = (struct SandwichDropWork *) AddTask(AdvanceSandwichDrop, 0x15);
+            thickness = kind != SANDWICH_KIND_THICK ? 3 : 0xa;
+            drop->mTargetY = 0x60 - work->mStackHeight - thickness;
+            drop->mLayerIndex = work->mLayerCount;
+            drop->mDroppingCount = &work->mDroppingCount;
+            drop->mFlags = &work->mFlags;
+            work->mDroppingCount = work->mDroppingCount + 1;
+            work->mStackHeight = work->mStackHeight + thickness;
+            work->mLayerKinds[work->mLayerCount] = kind;
+            work->mLayerCount = work->mLayerCount + 1;
+            if (kind == SANDWICH_KIND_THICK && (thickCount = work->mThickLayerCount) < SANDWICH_MAX_THICK) {
+                work->mThickLayerCount = thickCount + 1;
+                if (work->mThickLayerCount >= SANDWICH_MAX_THICK) {
+                    func_0206d788(thickButton);
                 }
             }
         }
-        v7++;
-    } while (v7 < 6);
-    if (v1->mUnk_2c < 0x14) {
+        kind++;
+    } while (kind < 6);
+    if (work->mLayerCount < SANDWICH_MAX_LAYERS) {
         return;
     }
-    for (v18 = 0; v18 < 6; v18++) {
-        if (v18 != 5 || v1->mUnk_58 < 4) {
-            func_0206d788(v18);
+    for (i = 0; i < 6; i++) {
+        if (i != SANDWICH_KIND_THICK || work->mThickLayerCount < SANDWICH_MAX_THICK) {
+            func_0206d788(i);
         }
     }
 }

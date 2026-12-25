@@ -5,69 +5,69 @@
 #include "main/code_02048c94.h"
 #include "main/code_0204a7e4.h"
 
-struct Unk0204bf10U;
-struct Unk0204c54c;
-struct Unk0204c70cZ;
-struct Unk020b9878;
-struct Unk020b9ba8;
+struct SliceOnionCutBox;
+struct SliceOnionLineOffset;
+struct SliceOnionWork;
+struct PanFryEggNoteList;
+struct SliceOnionLayout;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210fed0;
+struct SliceOnionPictures;
 
-struct Unk0204bf10U {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+struct SliceOnionCutBox {
+    /* 0 */ s16 mLeft;
+    /* 2 */ s16 mTop;
+    /* 4 */ s16 mRight;
+    /* 6 */ s16 mBottom;
 };
 
-struct Unk0204c54c {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct SliceOnionLineOffset {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk0204c70cZ {
-    /* 00 */ void (*mUnk_00)();
+struct SliceOnionWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mCutCount;
+    /* 2c */ s32 mStateFrames;
     /* 30 */ s32 pad_30[1];
-    /* 34 */ u16 mUnk_34;
+    /* 34 */ u16 mPieceIndex;
 };
 
-struct Unk020b9ba8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04[10];
-    /* 2c */ struct Unk0204c54c mUnk_2c[10];
+struct SliceOnionLayout {
+    /* 00 */ s32 mLineCount;
+    /* 04 */ s32 mLineKinds[10];
+    /* 2c */ struct SliceOnionLineOffset mLineOffsets[10];
 };
 
-struct Unk0210fed0 {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[4];
+struct SliceOnionPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[4];
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk020b9878 data_020b9878[];
-extern u8 data_020b9968[];
-extern struct Unk020b9ba8 *data_0210fec0;
-extern s32 data_0210fec4;
-extern struct Unk0204bf10U data_0210fec8;
-extern struct Unk0210bc6c *data_0210fed0[];
-extern struct Unk0210bc6c *data_0210feec[15];
-extern struct PictureFiles data_0210ff28;
-extern struct PictureFiles data_0210ff90;
+extern struct PanFryEggNoteList gPanFryEggNotes[];
+extern u8 gPanFryEggBgPaletteName[];
+extern struct SliceOnionLayout *gSliceOnionLayout;
+extern s32 gSliceOnionTextIndex;
+extern struct SliceOnionCutBox gSliceOnionCutBox;
+extern struct Unk0210bc6c *gSliceOnionPictures[];
+extern struct Unk0210bc6c *gSliceOnionLinePictures[15];
+extern struct PictureFiles gSliceOnionSp00Files;
+extern struct PictureFiles gSliceOnionSp11Files;
 
-s32 func_0204ba60(void);
-void func_0204bb08(void);
-void func_0204bb48(void);
-void func_0204bc10(s32 a0);
-void func_0204bd18(void);
-void func_0204bd50(void);
-void func_0204bd80(void);
-void func_0204be00(void);
-void func_0204bf10(void);
-void func_0204c3d0(void);
-s32 func_0204c548();
-void func_0204c54c(void);
-void func_0204c6dc(void);
-void func_0204c70c(void);
+s32 PanFryEggLoadScreen(void);
+void PanFryEggExit(void);
+void PanFryEggInit(void);
+void SliceOnionSetCutBox(s32 kind);
+void SliceOnionSetResult(void);
+void SliceOnionWaitEnd(void);
+void SliceOnionPlayShowCut(void);
+void AdvanceSliceOnionCutMark(void);
+void SliceOnionPlayCut(void);
+void SliceOnionCreatePictures(void);
+s32 NopSliceOnion();
+void SliceOnionPlayShowLines(void);
+void SliceOnionWaitStart(void);
+void SliceOnionStart(void);

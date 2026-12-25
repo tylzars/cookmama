@@ -26,7 +26,7 @@ struct CookingState *gRollCoatingCooking;
 s32 gRollCoatingVariant;
 struct Unk0210bc6c *gRollCoatingPictures[0xb];
 
-struct Unk020b9ba8 gSliceOnionLayoutData[21] = {
+struct SliceOnionLayout gSliceOnionLayoutData[21] = {
     {2, {1}, {{0, -20}, {0, 25}}},
     {1, {0}, {0}},
     {1, {1}, {0}},
@@ -308,12 +308,12 @@ void SliceOnionInit(void) {
     work->mUnk_30 = 0;
     work->mUnk_3c = 0;
     work->mUnk_3a = 0;
-    data_0210fec0 = gSliceOnionLayoutData;
+    gSliceOnionLayout = gSliceOnionLayoutData;
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x190);
     RequestNextScene(NULL);
-    AddTask(func_0204c70c, 0x10);
+    AddTask(SliceOnionStart, 0x10);
     work->mUpdateCallback = UpdateSceneRequest;
     work->mExitCallback = SliceOnionExit;
     SetDisplaysOn(1);
@@ -325,7 +325,7 @@ void SliceOnionExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (i = 0; i < 0x16; i++) {
-        data_0210fed0[i] = NULL;
+        gSliceOnionPictures[i] = NULL;
     }
     SliceOnionRelease();
 }
@@ -362,8 +362,8 @@ void SliceOnionLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    LoadPictureFiles(&pictureNames[0], &data_0210ff28);
-    LoadPictureFiles(&pictureNames[1], &data_0210ff90);
+    LoadPictureFiles(&pictureNames[0], &gSliceOnionSp00Files);
+    LoadPictureFiles(&pictureNames[1], &gSliceOnionSp11Files);
     LoadPictureFiles(&pictureNames[2], &gSliceOnionMainFontFiles);
     LoadPictureFiles(&pictureNames[3], &gSliceOnionFontFiles);
     CreateCookUPictures(0);
@@ -374,7 +374,7 @@ void SliceOnionRelease(void) {
     s32 i;
     struct PictureFiles *files;
 
-    files = &data_0210ff28;
+    files = &gSliceOnionSp00Files;
     i = 0;
     do {
         ReleasePictureFiles(files);

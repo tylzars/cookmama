@@ -6,65 +6,65 @@
 
 struct PictureFileNames;
 struct Unk02046e6cZ;
-struct Unk020474f0Z;
+struct RiceBallWork;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210f358;
+struct RiceBallPictures;
 
 struct Unk02046e6cZ {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[7];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+    /* 20 */ s32 mFlags;
+    /* 24 */ u16 mGoalLevel;
+    /* 26 */ u16 mLevel;
 };
 
-struct Unk020474f0Z {
-    /* 00 */ void (*mUnk_00)();
+struct RiceBallWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mStateFrames;
+    /* 2c */ s16 mPrevTouchX;
+    /* 2e */ s16 mPrevTouchY;
+    /* 30 */ s16 mArrowDirection;
+    /* 32 */ s16 mShapeCount;
+    /* 34 */ s16 mBallCount;
 };
 
-struct Unk0210f358 {
-    /* 00 */ struct Unk0210bc6c *mUnk_00;
+struct RiceBallPictures {
+    /* 00 */ struct Unk0210bc6c *mBallPicture;
     /* 04 */ struct Unk0210bc6c *mUnk_04;
     /* 08 */ struct Unk0210bc6c *mUnk_08;
     /* 0c */ u8 pad_0c[0x18];
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
+    /* 24 */ struct Unk0210bc6c *mFillingPicture;
+    /* 28 */ struct Unk0210bc6c *mArrowPicture;
+    /* 2c */ struct Unk0210bc6c *mWrapPicture;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
     /* 34 */ u8 pad_34[0xc];
 };
 
-extern struct PictureFiles data_0210f1b4;
-extern struct PictureFiles data_0210f21c;
-extern struct PictureFiles data_0210f284;
-extern struct PictureFiles data_0210f2ec;
-extern struct CookingState *data_0210f354;
-extern struct Unk0210f358 data_0210f358;
-extern struct PictureFiles data_0210f400;
+extern struct PictureFiles gPourHotWaterSp00Files;
+extern struct PictureFiles gPourHotWaterSp10Files;
+extern struct PictureFiles gPourHotWaterMainFontFiles;
+extern struct PictureFiles gPourHotWaterFontFiles;
+extern struct CookingState *gRiceBallCooking;
+extern struct RiceBallPictures gRiceBallPictures;
+extern struct PictureFiles gRiceBallSp10Files;
 
-void func_02046bdc(void);
-s32 func_02046e28(void);
-void func_02046e3c(void);
-void func_02046e6c(void);
-void func_02046ec4(void);
-void func_02046ef8(void);
-s32 func_02046f78(void);
-void func_02046fe4(void);
-void func_02047020(void);
-void func_020470ac(void);
-void func_020470e0(void);
-void func_02047148(void);
-void func_0204729c(void);
-void func_02047404(void);
-void func_020474f0(void);
-void func_02047768(void);
+void PourHotWaterCreatePictures(void);
+s32 PourHotWaterPrintTitle(void);
+void PourHotWaterWaitStart(void);
+void PourHotWaterStart(void);
+void PourHotWaterRelease(void);
+void PourHotWaterLoad(void);
+s32 PourHotWaterLoadScreen(void);
+void PourHotWaterExit(void);
+void PourHotWaterInit(void);
+void RiceBallWaitEnd(void);
+void RiceBallSetResult(void);
+void RiceBallPlayFinishBall(void);
+void RiceBallPlayWrap(void);
+void RiceBallPlayWaitShape(void);
+void RiceBallPlayShape(void);
+void RiceBallPlayAddFilling(void);

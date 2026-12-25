@@ -6,16 +6,16 @@ struct Unk0204a5b4Z;
 struct Unk0210bc6c;
 
 struct Unk0204a5b4Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ u8 pad_28[0x16];
-    /* 3e */ s16 mUnk_3e;
+    /* 3e */ s16 mDragY;
 };
 
-extern s32 data_0210faa8;
-extern s32 data_0210faac;
+extern s32 gPanFryEggTossFrames;
+extern s32 gPanFryEggTossGrabY;
 
-void func_0204a240(void);
-void func_0204a3c8(void);
-void func_0204a5b4(void);
+void AdvancePanFryEggToss(void);
+void PanFryEggCheckTwoDrags(void);
+void PanFryEggCheckToss(void);

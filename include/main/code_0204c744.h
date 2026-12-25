@@ -16,7 +16,7 @@ struct RollCoatingVariant;
 struct RollCoatingNewRollWork;
 struct RollCoatingPiece;
 struct RollCoatingPlayWork;
-struct Unk020b9ba8;
+struct SliceOnionLayout;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
@@ -81,7 +81,7 @@ struct RollCoatingPlayWork {
     /* 30 */ s16 mRollingCount;
 };
 
-extern struct Unk020b9ba8 gSliceOnionLayoutData[];
+extern struct SliceOnionLayout gSliceOnionLayoutData[];
 extern u8 gSliceOnionBgPaletteName[];
 extern struct RollCoatingVariant gRollCoatingVariants[];
 extern struct PictureFiles gSliceOnionMainFontFiles;
