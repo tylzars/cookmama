@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0200da90(s32 a0);
+void func_0200da90(u32 a0);

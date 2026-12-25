@@ -4,6 +4,7 @@
 #include "code_02005fd0.h"
 #include "code_0200622c.h"
 #include "code_02006c1c.h"
+#include "code_0201525c.h"
 #include "vram_lock_init_and_release.h"
 
 void OS_InitLock(void);
@@ -14,7 +15,6 @@ void OS_InitIrqTable(void);
 void OS_InitException(void);
 void func_02007f64(void);
 void func_02003838(void);
-void CTRDG_Init(void);
 
 void OS_Init(void) {
     OS_InitArena();

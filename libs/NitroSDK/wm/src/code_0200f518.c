@@ -1,10 +1,10 @@
 #include "code_0200f518.h"
 #include "code_0200f4ac.h"
+#include "code_0200f5bc.h"
 
 void func_020069d8(u32 data, void *destp, u32 size);
-s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, Unk0200f518 *parameterBlock);
 
-s32 WM_StartMPEx(void (*callback)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, u16 mpFreq,
+s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, u16 mpFreq,
                  u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
                  s32 ignoreFatalError) {
     Unk0200f518 parameterBlock;

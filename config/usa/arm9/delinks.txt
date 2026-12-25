@@ -918,6 +918,10 @@ libs/NitroSDK/card/src/card_removal_handling.c:
     .text       start:0x0200da2c end:0x0200da90
 
 // provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0200da90.c:
+    .text       start:0x0200da90 end:0x0200db00
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/code_0200db00.c:
     complete
     .text       start:0x0200db00 end:0x0200dbe4
@@ -1010,6 +1014,10 @@ libs/NitroSDK/wm/src/code_0200ef24.c:
     .text       start:0x0200ef24 end:0x0200ef34
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_0200ef34.c:
+    .text       start:0x0200ef34 end:0x0200efa4
+
+// provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_0200efa4.c:
     complete
     .text       start:0x0200efa4 end:0x0200f330
@@ -1027,6 +1035,10 @@ libs/NitroSDK/wm/src/code_0200f4ac.c:
 libs/NitroSDK/wm/src/code_0200f518.c:
     complete
     .text       start:0x0200f518 end:0x0200f5bc
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_0200f5bc.c:
+    .text       start:0x0200f5bc end:0x0200f740
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/wireless_beacon_wep_settings.c:
@@ -1224,6 +1236,10 @@ libs/NitroSDK/ctrdg/src/code_02014cf0.c:
 libs/NitroSDK/ctrdg/src/cartridge_init_and_removal_handling.c:
     complete
     .text       start:0x02015090 end:0x0201525c
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_0201525c.c:
+    .text       start:0x0201525c end:0x020152f8
 
 // provisional: file name and boundaries
 libs/msl/src/code_020152f8.c:

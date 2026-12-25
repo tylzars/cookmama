@@ -27,12 +27,16 @@ typedef struct WMStatus {
     /* 86 */ u16 mMpReadyBitmap;
     /* 88 */ u8 mUnk_88[0x10];
     /* 98 */ u16 mUnk_98;
-    /* 9a */ u8 mUnk_9a[0x1e];
+    /* 9a */ u8 mUnk_9a[0x2];
+    /* 9c */ u16 mUnk_9c;
+    /* 9e */ u8 pad_9e[0x1a];
     /* b8 */ u16 mLinkLevel;
     /* ba */ u8 mUnk_ba[0x4];
     /* be */ u8 mUnk_be[0x4];
     /* c2 */ u16 mUnk_c2;
-    /* c4 */ u8 mUnk_c4[0x30];
+    /* c4 */ u8 mUnk_c4[0x2];
+    /* c6 */ u16 mUnk_c6;
+    /* c8 */ u8 pad_c8[0x2c];
     /* f4 */ u16 mMaxEntry;
     /* f6 */ u8 mUnk_f6[0x4];
     /* fa */ u8 mUnk_fa[0x84];
@@ -41,7 +45,8 @@ typedef struct WMStatus {
     /* 180 */ u8 mUnk_180[4];
     // This station's number: 0 for the parent.
     /* 184 */ u16 mOwnMemberIndex;
-    /* 186 */ u8 mUnk_186[0x4];
+    /* 186 */ u8 mUnk_186[0x2];
+    /* 188 */ u16 mUnk_188;
     /* 18a */ u8 mUnk_18a[0x4];
     /* 18e */ u16 mMpSendSize;
     /* 190 */ u16 mMpRecvSize;
@@ -67,7 +72,10 @@ typedef struct WMArm9Buf {
     /* 100 */ void *mPortCallbackArgs[16];
     /* 140 */ u32 mUnk_140;
     /* 144 */ u16 mUnk_144;
-    /* 146 */ u8 mUnk_146[0x16];
+    /* 146 */ u8 mUnk_146[0x6];
+    /* 14c */ u32 mUnk_14c;
+    /* 150 */ u16 mUnk_150;
+    /* 152 */ u8 pad_152[0xa];
     /* 15c */ s32 mUnk_15c;
 } WMArm9Buf;
 

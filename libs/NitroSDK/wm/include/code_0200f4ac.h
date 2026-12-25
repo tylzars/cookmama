@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0200e04c.h"
 
 typedef struct Unk0200f518 {
     /* 00 */ u32 mUnk_00;
@@ -15,5 +16,5 @@ typedef struct Unk0200f518 {
     /* 1b */ u8 mUnk_1b;
 } Unk0200f518;
 
-s32 StartMpWithDefaultOptions(void (*messageHandler)(void *), void *recvBuf, u16 recvBufSize, u32 sendBuf,
+s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recvBuf, u16 recvBufSize, u32 sendBuf,
                               u16 sendBufSize, u16 mpFreq);

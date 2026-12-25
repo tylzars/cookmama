@@ -1,10 +1,9 @@
 #include "code_0200f4ac.h"
+#include "code_0200f5bc.h"
 
 void func_020069d8(u32 data, void *destp, u32 size);
-s32 StartMpFromParameterBlock(void (*messageHandler)(void *), void *recvBuf, s32 recvBufSize, u32 sendBuf,
-                              u16 sendBufSize, Unk0200f518 *parameterBlock);
 
-s32 StartMpWithDefaultOptions(void (*messageHandler)(void *), void *recvBuf, u16 recvBufSize, u32 sendBuf,
+s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recvBuf, u16 recvBufSize, u32 sendBuf,
                               u16 sendBufSize, u16 mpFreq) {
     Unk0200f518 parameterBlock;
 

@@ -18,7 +18,7 @@ void CARD_InitPulledOutCallback(void) {
 
 // Tag 14 callback: on the pulled-out command sets gRemovalSeen, calls the user callback and ends the program when there
 // is none or it returns non-zero. Any other command ends in func_02006440.
-void CARDi_PulledOutCallback(u32 tag, u32 data) {
+void CARDi_PulledOutCallback(u32 tag, u32 data, BOOL err) {
     u32 terminate;
     CARDPulledOutCallback callback;
 

@@ -144,9 +144,8 @@ void func_02013138(WirelessMessage *a0) {
                     if (func_0200eacc(1, (s32(*)()) func_020139d4, 0) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(0xe,
-                                       WM_StartMPEx((void (*)(void *)) func_02013138, b->mUnk_504, b->mUnk_51a,
-                                                    (u32) b->mUnk_40, b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
+                    MBi_CheckWmErrcode(0xe, WM_StartMPEx(func_02013138, b->mUnk_504, b->mUnk_51a, (u32) b->mUnk_40,
+                                                         b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
                     return;
                 case 9:
                     b->mUnk_51c(0xa, a0);
