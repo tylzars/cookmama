@@ -11,6 +11,6 @@ struct Unk0210d0f4 {
     /* 6 */ s16 mUnk_06;
 };
 
-extern struct Unk0210d0f4 data_0210d0f4[];
+extern struct Unk0210d0f4 data_0210d0f4[4];
 
 void func_0203b054(void);

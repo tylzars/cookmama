@@ -46,7 +46,7 @@ extern struct Unk0203ac90X data_02082424;
 extern u8 data_02082440[];
 extern u8 data_0210d024[];
 extern u8 data_0210d08c[];
-extern struct Unk0210bc6c *data_0210d114[];
+extern struct Unk0210bc6c *data_0210d114[0x2b];
 
 void func_0203ac18(void);
 s32 func_0203ac90(void);
