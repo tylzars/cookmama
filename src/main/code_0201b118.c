@@ -7,6 +7,8 @@
 #include "main/code_0202d308.h"
 #include "main/code_02053080.h"
 
+char data_020a9834[4] = {0x25, 0, 0, 0};
+
 void func_0201b174(void) {
     struct Unk020d3328 *v1;
     struct Unk0202d4f8 *v2;
@@ -15,7 +17,7 @@ void func_0201b174(void) {
     if (v1->mUnk_16 == 3) {
         v2 = func_0201f4a0(7);
         func_020537ac(v2->mUnk_18, data_020a9834);
-        func_020537b8(v2->mUnk_18, (u8 *) func_02019684(v1->mUnk_04, v1->mUnk_08));
+        func_020537b8(v2->mUnk_18, (char *) func_02019684(v1->mUnk_04, v1->mUnk_08));
         func_0201f4ec(7, data_020d3734);
         return;
     }

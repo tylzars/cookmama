@@ -23,8 +23,8 @@ struct Unk021139dc;
 struct Unk02113a08;
 
 struct Unk0206e94cZ {
-    /* 00 */ u8 *mUnk_00[10];
-    /* 28 */ u8 *mUnk_28;
+    /* 00 */ char *mUnk_00[10];
+    /* 28 */ char *mUnk_28;
 };
 
 struct Unk0206ed6cZ {
@@ -78,7 +78,7 @@ extern struct Unk0211399c data_0211399c;
 extern struct Unk021139ac data_021139ac;
 extern TPData data_021139b4[];
 extern struct Unk021139dc data_021139dc;
-extern u8 data_021139e8[];
+extern char data_021139e8[];
 extern s32 data_021139f8[];
 extern struct Unk02113a08 data_02113a08;
 extern void (*data_02113a18)();

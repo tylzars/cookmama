@@ -59,7 +59,7 @@ extern struct Unk02061becZ data_02084308;
 extern struct Unk020620fcX data_0208431c;
 extern struct Unk02062070X data_02084338;
 extern void (*data_02112598)();
-extern u8 data_0211259c[];
+extern char data_0211259c[];
 extern struct Unk020d34c4 data_02112644[];
 extern struct Unk020d34c4 data_021126ac[];
 extern struct Unk020d34c4 data_02112714[];

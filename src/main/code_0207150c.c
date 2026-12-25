@@ -11,6 +11,15 @@
 #include "main/code_02070850.h"
 #include "registers.h"
 
+char data_020bfeb8[12] = "%02d.NCBR";
+char data_020bfec4[12] = "%02d.NCER";
+char data_020bfed0[12] = "%02d.NANR";
+char data_020bfedc[12] = "%02d.NCLR";
+char data_020bfee8[12] = "%02d.NCGR";
+char data_020bfef4[12] = "%02d.NCER";
+char data_020bff00[12] = "%02d.NCLR";
+u8 data_020bff0c[32] = "data/com/bg/MG_bg02_a00b.NCLR";
+
 s32 func_020716e8(void) {
     s32 v1;
     struct Unk020716e8Z b4;

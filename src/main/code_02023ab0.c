@@ -8,6 +8,14 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 
+char data_020aed60[4] = "$";
+char data_020aed64[4] = "$";
+char data_020aed68[4] = "$";
+char data_020aed6c[4] = "$";
+char data_020aed70[4] = "%";
+u8 data_020d4ac4[104];
+u8 data_020d4bfc[104];
+
 void func_02023e1c(void) {
     struct Unk0202d4f8 *v1;
 
@@ -15,7 +23,7 @@ void func_02023e1c(void) {
     func_0202dd68(3);
     v1 = func_0201f4a0(0x23);
     func_020537ac(v1->mUnk_18, data_020aed70);
-    func_020537b8(v1->mUnk_18, (u8 *) func_02019684(data_020d457c, data_020d45a4));
+    func_020537b8(v1->mUnk_18, (char *) func_02019684(data_020d457c, data_020d45a4));
     func_0201f4ec(0x23, data_020d4ac4);
 }
 

@@ -26,6 +26,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020bc9d0[10])() = {func_0205dd04, func_0205dc10, func_0205da78, func_0205d8ec, func_0205d760,
+                               func_0205d5d4, func_0205d448, func_0205d2a4, func_0205d184, func_0205d178};
+void (*data_02111f68)();
+struct Unk020d34c4 data_02111f6c;
+struct Unk020d34c4 data_0211203c;
+struct Unk020d34c4 data_021120a4;
+
 void func_0205e4d8(void) {
     struct Unk0205e4d8Y *v1;
     s32 v2;

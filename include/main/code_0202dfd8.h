@@ -267,8 +267,8 @@ struct Unk02116cd4 {
 };
 
 extern struct Unk0202e848V data_020819c0;
-extern u8 data_020afa88[];
-extern u8 data_020afa94[];
+extern char data_020afa88[];
+extern char data_020afa94[];
 extern struct Unk020afad9 data_020afad9[];
 extern struct Unk020afadb data_020afadb[];
 extern struct Unk021008c8B *data_021008c8;
@@ -281,10 +281,10 @@ extern struct NNSSndSeqPlayer *data_02100bac;
 extern struct Unk0202e6ac *data_02100bb0;
 extern s32 data_02100bb4[];
 
-void *func_0202dfd8(u8 *a0, void *a1, s32 a2);
-NNSFndList *func_0202e010(u8 *a0, void *a1, s32 a2);
-void *func_0202e048(u8 *a0, s32 *a1, s32 a2);
-NNSG2dBinaryFileHeader *func_0202e080(u8 *a0, void *a1, s32 a2);
+void *func_0202dfd8(char *a0, void *a1, s32 a2);
+NNSFndList *func_0202e010(char *a0, void *a1, s32 a2);
+void *func_0202e048(char *a0, s32 *a1, s32 a2);
+NNSG2dBinaryFileHeader *func_0202e080(char *a0, void *a1, s32 a2);
 void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1);
 void func_0202e38c(s32 a0);
 void func_0202e404(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);

@@ -13,6 +13,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+s16 data_0210ddb0[10];
+
 void func_0203f31c(void) {
     struct Unk0203f31cV *v1;
     s32 v2;

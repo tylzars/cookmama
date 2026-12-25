@@ -45,7 +45,7 @@ struct Unk02050d6cV {
 };
 
 struct Unk020511f4Z {
-    /* 0 */ u8 *mUnk_00[5];
+    /* 0 */ char *mUnk_00[5];
 };
 
 struct Unk02051374Z {

@@ -347,19 +347,19 @@ void func_0202e38c(s32 a0) {
 }
 
 void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
-    u8 *v1;
+    char *v1;
     struct Unk020780bc *v2;
     s32 v3;
     struct Unk020780bc *v4;
-    u8 *v5;
+    char *v5;
     struct Unk020781c0 *v6;
     struct Unk020781c0 *v7;
     s32 v8;
-    u8 *v9;
+    char *v9;
     struct Unk020781c0 *v10;
     struct Unk020781c0 *v11;
-    u8 *v12;
-    u8 *v13;
+    char *v12;
+    char *v13;
 
     a1->mUnk_64 = 0;
     a1->mUnk_60 = 0;
@@ -433,7 +433,7 @@ void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
     a1->mUnk_10 = func_0202df68(v13, a1->mUnk_24, 0);
 }
 
-NNSG2dBinaryFileHeader *func_0202e080(u8 *a0, void *a1, s32 a2) {
+NNSG2dBinaryFileHeader *func_0202e080(char *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);
@@ -444,7 +444,7 @@ NNSG2dBinaryFileHeader *func_0202e080(u8 *a0, void *a1, s32 a2) {
     return v1;
 }
 
-void *func_0202e048(u8 *a0, s32 *a1, s32 a2) {
+void *func_0202e048(char *a0, s32 *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);
@@ -455,7 +455,7 @@ void *func_0202e048(u8 *a0, s32 *a1, s32 a2) {
     return v1;
 }
 
-NNSFndList *func_0202e010(u8 *a0, void *a1, s32 a2) {
+NNSFndList *func_0202e010(char *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);
@@ -466,7 +466,7 @@ NNSFndList *func_0202e010(u8 *a0, void *a1, s32 a2) {
     return (NNSFndList *) v1;
 }
 
-void *func_0202dfd8(u8 *a0, void *a1, s32 a2) {
+void *func_0202dfd8(char *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);

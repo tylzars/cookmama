@@ -23,7 +23,7 @@ struct Unk02028818Y {
 };
 
 struct Unk02081774 {
-    /* 0 */ u8 *mUnk_00[11];
+    /* 0 */ char *mUnk_00[11];
 };
 
 extern struct Unk02081774 data_02081774;

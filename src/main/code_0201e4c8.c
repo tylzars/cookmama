@@ -13,6 +13,10 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d3ae8;
+s32 data_020d3af0;
+u8 data_020d3e34[208];
+
 void func_0201f118(void) {
     struct Unk0201f118Z *v1;
     struct Unk020d3328 *v2;

@@ -114,7 +114,7 @@ void func_02069abc(void) {
     b0.mUnk_00[1].mUnk_00.mUnk_0c[0x16] = data_02113104 + 0x30;
     b0.mUnk_00[1].mUnk_00.mUnk_14[0x16] = data_02113104 + 0x30;
     if (data_02113104 == 2) {
-        b0.mUnk_00[1].mUnk_00.mUnk_10 = (u8 *) v1;
+        b0.mUnk_00[1].mUnk_00.mUnk_10 = (char *) v1;
     } else {
         b0.mUnk_00[1].mUnk_00.mUnk_10 = 0;
     }

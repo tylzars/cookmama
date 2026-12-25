@@ -66,7 +66,7 @@ extern struct Unk020817a0 data_020817a0;
 extern struct Unk020817f0 data_020817f0;
 extern struct Unk0208187c data_0208187c;
 extern u8 data_020af9fc[];
-extern u8 data_020afa20[];
+extern char data_020afa20[];
 extern u8 data_020d5158[];
 
 void func_0202a2a0(struct Unk0202a2a0Z *a0);

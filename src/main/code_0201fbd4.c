@@ -22,6 +22,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 (*data_020d3f08)();
+u8 data_020d3fa4[104];
+u8 data_020d4074[104];
+u8 data_020d40dc[104];
+
 void func_0201ffb8(void) {
     struct Unk02008cf8B *v1;
 

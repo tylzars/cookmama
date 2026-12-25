@@ -34,7 +34,7 @@ struct Unk02040d64Z {
 };
 
 struct Unk020410b4Z {
-    /* 00 */ u8 *mUnk_00[5];
+    /* 00 */ char *mUnk_00[5];
 };
 
 struct Unk02041190Z {
@@ -92,7 +92,7 @@ extern struct Unk020410b4Z data_02082930;
 extern u8 data_02082958[];
 extern struct Unk02041398X data_020829f4;
 extern u8 data_020b7fd4[];
-extern u8 data_0210e074[];
+extern char data_0210e074[];
 extern struct Unk020d34c4 data_0210e19c;
 extern u8 data_0210e33c[];
 extern struct Unk0210bc6c *data_0210e3a8[0x1c];

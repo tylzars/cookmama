@@ -18,6 +18,9 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
+u8 data_020d49f4[104];
+u8 data_020d4a5c[104];
+
 void func_02024f6c(void) {
     struct Unk02024f6cY *v1;
     s32 v2;

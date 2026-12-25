@@ -25,6 +25,10 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020af9fc[36] = "data/is/menu/obj/info_U_eye.NCLR";
+char data_020afa20[36] = "data/is/menu/bg/info_D04_bg00.NCLR";
+u8 data_020d5158[104];
+
 s32 func_0202add4(struct Unk0202add4 *a0, struct Unk0202add4 *a1) {
     if (a0->mUnk_00 <= a1->mUnk_04 && a0->mUnk_04 >= a1->mUnk_00 && a0->mUnk_02 <= a1->mUnk_06 &&
         a0->mUnk_06 >= a1->mUnk_02) {

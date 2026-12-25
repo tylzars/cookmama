@@ -12,6 +12,13 @@
 #include "wireless_beacon_wep_settings.h"
 #include "wireless_link_level_and_channels.h"
 
+u16 data_020c6260;
+u16 data_020c6268;
+u32 data_020c6270;
+u8 data_020c63c4[76];
+u8 data_020c6410[112];
+struct Unk020c6880 data_020c6880[5];
+
 s32 func_02017d4c(s32 a0) {
     u32 v1;
     s32 v2;

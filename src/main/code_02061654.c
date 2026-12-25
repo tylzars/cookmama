@@ -214,7 +214,7 @@ void func_02061bec(void) {
         OS_SPrintf((char *) data_0211259c, b20.mUnk_00[func_0202f6d0()], func_0206e94c(v1->mUnk_38, 0));
     }
     func_020537b8(data_0211259c, func_0206e94c(v1->mUnk_40, 0));
-    func_020537b8(data_0211259c, (u8 *) b40.mUnk_00[func_0202f6d0()]);
+    func_020537b8(data_0211259c, b40.mUnk_00[func_0202f6d0()]);
     func_02037f5c(data_0211259c);
     v1->mUnk_00 = func_0206191c;
 }

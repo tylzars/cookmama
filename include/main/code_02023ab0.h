@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-extern u8 data_020aed60[];
-extern u8 data_020aed64[];
-extern u8 data_020aed68[];
-extern u8 data_020aed6c[];
-extern u8 data_020aed70[];
+extern char data_020aed60[];
+extern char data_020aed64[];
+extern char data_020aed68[];
+extern char data_020aed6c[];
+extern char data_020aed70[];
 extern u8 data_020d4ac4[];
 extern u8 data_020d4bfc[];
 

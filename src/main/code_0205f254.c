@@ -49,6 +49,9 @@ struct Unk0202f35c *func_0205fde8(void) {
     return v7;
 }
 
+s32 data_020bcdf0[4] = {2, 0, 0, 1};
+s32 data_020bce00[4] = {3, 0, 1, 2};
+
 void func_0205fd40(void) {
     struct Unk0205fba4X *v1;
 

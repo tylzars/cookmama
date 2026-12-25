@@ -11,6 +11,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u16 data_020c626c;
+
 void func_02016f28(struct Unk02016f28 *a0, s32 a1) {
     s32 v1;
 

@@ -20,6 +20,10 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020d41c0[104];
+u8 data_020d4290[104];
+u8 data_020d42f8[104];
+
 void func_02020c50(void) {
     struct Unk02008cf8B *v1;
     s32 (*v2)();

@@ -23,6 +23,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020aed74[32] = "data/com/obj/cook_U_oj00.NCLR";
+s32 data_020d4584;
+
 void func_020265b8(void) {
     struct Unk020265b8Y *v1;
     s32 v2;

@@ -19,6 +19,17 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk0205ec20T data_020bcb98[2] = {
+    {{{-24, -32}, {-16, -32}, {-16, -32}, {0, -32}, {0, -32}},
+     {{8, 0, 0x18, 0x40}, {0x20, 0, 0x10, 0x40}, {0x30, 0, 0x20, 0x40}, {0x50, 0, 0x10, 0x40}, {0x60, 0, 0x18, 0x40}}},
+    {{{-16, -48}, {-8, -48}, {-8, -48}, {0, -48}, {0, -48}},
+     {{0, 0, 0x10, 0x5e}, {0x10, 0, 8, 0}, {0x18, 0, 0x10, 0x5e}, {0x28, 0, 8, 0}, {0x30, 0, 0x10, 0x5e}}}};
+u8 data_020bcc10[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+struct Unk0205ec20T *data_0211210c;
+struct Unk020d34c4 data_02112114;
+struct Unk020d34c4 data_0211217c;
+u8 data_021121e4[104];
+
 void func_0205f21c(void) {
     s32 (**v1)();
 

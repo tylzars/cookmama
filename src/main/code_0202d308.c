@@ -13,7 +13,7 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
-NNSG2dBinaryFileHeader *func_0202dfa0(u8 *a0, void *a1, s32 a2) {
+NNSG2dBinaryFileHeader *func_0202dfa0(char *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);
@@ -24,7 +24,7 @@ NNSG2dBinaryFileHeader *func_0202dfa0(u8 *a0, void *a1, s32 a2) {
     return v1;
 }
 
-NNSG2dBinaryFileHeader *func_0202df68(u8 *a0, void *a1, s32 a2) {
+NNSG2dBinaryFileHeader *func_0202df68(char *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);
@@ -189,7 +189,7 @@ void func_0202db24(char *a0, s32 a1) {
 char *func_0202da0c(s32 a0) {
     s32 v2;
     struct Unk0202da0cZ b0 = data_02081998;
-    u8 *v3 = data_020afa78;
+    char *v3 = data_020afa78;
     s32 v1 = 1;
 
     while (a0 / v1 > 0) {
@@ -198,18 +198,18 @@ char *func_0202da0c(s32 a0) {
     v1 = v1 / 10;
     func_020537c4(v3, 0, 4);
     if (a0 == 0) {
-        func_020537b8(v3, (u8 *) b0.mUnk_00[0]);
+        func_020537b8(v3, b0.mUnk_00[0]);
     } else if (a0 > 0) {
         while (TRUE) {
             v2 = a0 / v1;
-            func_020537b8(v3, (u8 *) b0.mUnk_00[v2 % 10]);
+            func_020537b8(v3, b0.mUnk_00[v2 % 10]);
             if (v1 <= 1) {
                 break;
             }
             v1 = v1 / 10;
         }
     }
-    return (char *) v3;
+    return v3;
 }
 
 void func_0202d948(s32 a0, s32 a1) {
@@ -352,8 +352,8 @@ void func_0202d574(void) {
 s32 func_0202d4f8(struct Unk0202d4f8 *a0, void *a1) {
     s32 v1;
 
-    v1 = func_0202d308(a0->mUnk_00, a0->mUnk_04, a0->mUnk_06, a0->mUnk_08, a1, a0->mUnk_18, a0->mUnk_0a, a0->mUnk_0c,
-                       a0->mUnk_10);
+    v1 = func_0202d308(a0->mUnk_00, a0->mUnk_04, a0->mUnk_06, a0->mUnk_08, a1, (u8 *) a0->mUnk_18, a0->mUnk_0a,
+                       a0->mUnk_0c, a0->mUnk_10);
     if (a0->mUnk_14 == 1) {
         func_0202d948(a0->mUnk_00, v1);
     }

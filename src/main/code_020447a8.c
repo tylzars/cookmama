@@ -130,7 +130,7 @@ void func_020450f0(void) {
     }
     func_02038384(1);
     *(s32 *) ((u8 *) v1) = (s32) func_02044df4;
-    func_02037f5c((u8 *) (*(s32 *) ((u8 *) b0 + (func_0202f6d0() << 2))));
+    func_02037f5c((char *) (*(s32 *) ((u8 *) b0 + (func_0202f6d0() << 2))));
 }
 
 s32 func_020450dc(void) {

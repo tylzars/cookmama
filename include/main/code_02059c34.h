@@ -104,7 +104,7 @@ extern struct Unk02059e0cZ data_02083edc;
 extern struct Unk02083ef0 data_02083ef0;
 extern struct Unk0205a0ccX data_02083f0c;
 extern s32 data_020bc168[];
-extern u8 data_02111bf8[];
+extern char data_02111bf8[];
 extern struct Unk020d34c4 data_02111c18;
 extern struct Unk020d34c4 data_02111c80;
 extern s32 data_02111cec;

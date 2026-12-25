@@ -11,6 +11,9 @@
 #include "main/code_0202ec14.h"
 #include "registers.h"
 
+u8 data_020d4d48[208];
+u8 data_020d4e18[208];
+
 void func_02026d38(void) {
     s32 v3;
     s32 v7;

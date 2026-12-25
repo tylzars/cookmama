@@ -23,6 +23,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 data_020bc168[7] = {0x1e, 0x23, 0x28, 0x2d, 0xf, 0xc, 0xa};
+char data_02111bf8[32];
+struct Unk020d34c4 data_02111c18;
+struct Unk020d34c4 data_02111c80;
+
 void func_0205a794(void) {
     struct Unk0205a794Y *v1;
     s32 v2;
@@ -383,7 +388,7 @@ void func_02059e0c(void) {
     }
     func_02038384(1);
     v2 = func_0202f6d0();
-    OS_SPrintf((char *) data_02111bf8, b0.mUnk_00[v2], func_0206e94c(v1->mUnk_5c, 0));
+    OS_SPrintf(data_02111bf8, b0.mUnk_00[v2], func_0206e94c(v1->mUnk_5c, 0));
     func_02037f5c(data_02111bf8);
     v1->mUnk_00 = func_02059c34;
 }

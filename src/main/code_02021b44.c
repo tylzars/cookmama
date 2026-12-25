@@ -16,6 +16,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020d4510[104];
+
 void func_02021b44(void) {
     struct Unk021139ac *v1;
     struct Unk020d3328 *v2;

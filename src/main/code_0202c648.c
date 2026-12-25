@@ -122,7 +122,7 @@ s32 func_0202cf28(void) {
     return func_02009cfc(v2, v1);
 }
 
-NNSG2dBinaryFileHeader *func_0202cefc(u8 *a0, s32 a1) {
+NNSG2dBinaryFileHeader *func_0202cefc(char *a0, s32 a1) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cdc0(a0, a1);
@@ -134,11 +134,11 @@ NNSG2dBinaryFileHeader *func_0202cefc(u8 *a0, s32 a1) {
     return v1;
 }
 
-NNSG2dBinaryFileHeader *func_0202cdc0(u8 *a0, s32 a1) {
-    u8 *v1;
+NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
+    char *v1;
     s32 v2;
     s32 v4;
-    u8 b0[260];
+    char b0[260];
 
     func_0202cc6c();
     func_020537c4(b0, 0, 0x100);

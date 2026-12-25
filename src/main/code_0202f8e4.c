@@ -25,6 +25,18 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020b0130[36] = "data/is/menu/obj/info_U01_oj02.NCLR";
+u8 data_020b0154[36] = "data/is/menu/obj/info_U02_oj00.NCLR";
+s32 data_0210aeb8;
+s32 (*data_0210aebc)();
+struct Unk020d34c4 data_0210aec0;
+u8 data_0210af28[208];
+u8 data_0210aff8[104];
+u8 data_0210b060[104];
+u8 data_0210b0c8[208];
+s16 data_0210b198;
+s32 data_0210b19c;
+
 s16 *func_02030578(void) {
     data_0210b198 = 0;
     return &data_0210b198;

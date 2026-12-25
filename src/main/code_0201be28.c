@@ -5,6 +5,9 @@
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
 
+u8 data_020d35fc[104];
+u8 data_020d3664[104];
+
 void func_0201be28(struct Unk0201be28Y *a0) {
     func_020197fc();
     a0->mUnk_2c = func_0202b024(1, &data_020d34c4, -1, 0, 0);

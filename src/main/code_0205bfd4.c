@@ -13,6 +13,9 @@
 #include "main/code_0205b34c.h"
 #include "main/code_0206e6a4.h"
 
+void (*data_020bc7c8[10])() = {func_0205c938, func_0205c61c, func_0205c310, func_0205bfd4, func_0205bc78,
+                               func_0205bc78, func_0205bc78, func_0205bc78, func_0205bc78, func_0205bc78};
+
 void func_0205cba8(void) {
     struct Unk0205bfd4W *v2;
     s16 v3;

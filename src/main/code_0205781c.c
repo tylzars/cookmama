@@ -20,6 +20,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_021118ac[104];
+
 s32 func_02057fd8(void) {
     struct Unk02057b18X *v1;
     s32 v2;

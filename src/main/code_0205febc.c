@@ -26,6 +26,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 data_020bce10[5] = {0x32, 0x28, 0x1e, 0x14, 0xf};
+struct Unk020d34c4 data_0211238c;
+
 void func_020609a8(void) {
     struct Unk02060778X *v1;
     struct Unk021139dc *v2;
@@ -381,9 +384,13 @@ void func_0206013c(void) {
 
 s32 func_020600b4(void) {
     s32 v1;
-    struct Unk020600b4Y b4;
+    struct Unk02019338 b4 = {
+        {3, "data/yama/bg/MG_bg30_b00.NCGR", "data/yama/bg/MG_bg30_b00.NCLR", "data/yama/bg/MG_bg30_b00.NSCR"},
+        0,
+        0,
+        1,
+    };
 
-    b4.mUnk_00 = data_0208419c.mUnk_00;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
@@ -396,15 +403,20 @@ s32 func_020600b4(void) {
 }
 
 void func_0205fffc(void) {
-    struct Unk0205fffcX b0;
+    struct Unk020226d0 b0[3] = {
+        {{0, 0, "data/yama/sp/MG030_sp00.NCBR", "data/yama/sp/MG030_sp00.NCER", "data/yama/sp/MG030_sp00.NANR",
+          "data/yama/sp/MG030_sp00.NCLR"}},
+        {{0, 0, "data/yama/sp/MG030_sp01.NCBR", "data/yama/sp/MG030_sp01.NCER", "data/yama/sp/MG030_sp01.NANR",
+          "data/yama/sp/MG030_sp01.NCLR"}},
+        {{0, 0, "data/yama/sp/MG030_sp10.NCBR", "data/yama/sp/MG030_sp10.NCER", 0, "data/yama/sp/MG030_sp10.NCLR"}},
+    };
 
-    b0 = data_020841b8;
-    b0.mUnk_00[2].mUnk_00.mUnk_08[0x16] = data_0211224c + 0x30;
-    b0.mUnk_00[2].mUnk_00.mUnk_0c[0x16] = data_0211224c + 0x30;
-    b0.mUnk_00[2].mUnk_00.mUnk_14[0x16] = data_0211224c + 0x30;
-    func_0202e0b8(&b0.mUnk_00[0], &data_02112254);
-    func_0202e0b8(&b0.mUnk_00[1], &data_021122bc);
-    func_0202e0b8(&b0.mUnk_00[2], &data_02112324);
+    b0[2].mUnk_00.mUnk_08[0x16] = data_0211224c + 0x30;
+    b0[2].mUnk_00.mUnk_0c[0x16] = data_0211224c + 0x30;
+    b0[2].mUnk_00.mUnk_14[0x16] = data_0211224c + 0x30;
+    func_0202e0b8(&b0[0], &data_02112254);
+    func_0202e0b8(&b0[1], &data_021122bc);
+    func_0202e0b8(&b0[2], &data_02112324);
     func_020383bc(0);
     func_0206ea34(2, &data_0211238c);
 }

@@ -20,6 +20,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020af340[36] = "data/is/title/bg/top_U01_bg000.NCLR";
+u8 data_020af364[36] = "data/is/title/bg/top_D01_bg00.NCLR";
+u8 data_020af388[36] = "data/is/title/bg/top_D01_bg02.NCLR";
+u8 data_020d51c0[104];
+
 s32 func_02027f38(struct Unk0201e4c8 *a0) {
     struct Unk02019544 *v1;
     s32 v2;

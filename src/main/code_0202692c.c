@@ -5,6 +5,8 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202ec14.h"
 
+u8 data_020d4ce0[104];
+
 void func_0202692c(void) {
     struct Unk0202692cY *v1;
     s32 v2;

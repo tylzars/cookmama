@@ -23,6 +23,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_02110dc0[4];
+u8 data_02110dc4[16];
+u8 data_02110dd4[4];
+u8 data_02110dd8[16];
+
 void func_02052b00(void) {
     struct Unk02052b00Z *v1;
     struct Unk0211399c *v2;

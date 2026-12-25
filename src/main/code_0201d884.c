@@ -22,6 +22,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020a9e14[40] = "data/is/menu/obj/info_U01_oj000.NCLR";
+s32 (*data_020d379c)();
+u8 data_020d3874[104];
+u8 data_020d38dc[208];
+s32 data_020d3ae4;
+
 void func_0201e490(void) {
     struct Unk020d3328 *v1;
     s32 (**v2)();

@@ -17,6 +17,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+u8 data_020a9838[32] = "data/com/obj/cook_U_oj00.NCLR";
+u8 data_020a9858[40] = "data/is/menu/obj/info_U03_oj000.NCLR";
+
 void *func_0201cfa4(u8 *a0) {
     s32 v3;
     s32 v5;

@@ -30,7 +30,7 @@ struct Unk02029b50Z {
 
 struct Unk02029d08W {
     /* 0 */ s32 pad_00[3];
-    /* c */ u8 *mUnk_0c;
+    /* c */ char *mUnk_0c;
 };
 
 struct Unk02029d08Y {

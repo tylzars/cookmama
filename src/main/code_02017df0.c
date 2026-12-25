@@ -23,6 +23,11 @@ struct Unk020c8184 *func_0201803c(void) {
     return &data_020c8184;
 }
 
+s32 data_020c6278;
+u16 data_020c627c[4];
+u16 data_020c628c[4];
+u8 data_020c7280[3840];
+
 void func_0201801c(void) {
     data_020c6278 = OS_DisableInterrupts();
 }

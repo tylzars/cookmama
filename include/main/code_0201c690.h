@@ -64,11 +64,11 @@ struct Unk0201cfa4Z {
 
 struct Unk02025f2cZ {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ u8 *mUnk_10;
-    /* 14 */ u8 *mUnk_14;
+    /* 04 */ char *mUnk_04;
+    /* 08 */ char *mUnk_08;
+    /* 0c */ char *mUnk_0c;
+    /* 10 */ char *mUnk_10;
+    /* 14 */ char *mUnk_14;
     /* 18 */ s32 pad_18[1];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
