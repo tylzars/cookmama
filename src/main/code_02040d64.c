@@ -227,12 +227,10 @@ static inline u16 func_02041190_inline(u16 a0) {
     return ((v1->mUnk_00 >> 0x10) * a0) >> 0x10;
 }
 
-// non-matching: regs, order: the 0 stored to mUnk_2a is set in r4 before the outer loop, r5 and r7 copy it vs r5 set to
-// 0 inside the outer loop, r7 and r4 copy it; 4 words differ (first +0x108)
 void func_02041190(void) {
     struct Unk02041190Z *v1;
     s32 v2;
-    s16 v3;
+    s32 v3;
     s32 v4;
 
     v1 = func_0202f368();
@@ -240,9 +238,9 @@ void func_02041190(void) {
     data_0210e05c->mUnk_01 = 3;
     v1->mUnk_38 = 3;
     if (data_0210e058 == 0) {
-        v3 = v1->mUnk_38 + func_02041190_inline(0xa - v1->mUnk_38);
+        v3 = (s16) (v1->mUnk_38 + func_02041190_inline(0xa - v1->mUnk_38));
     } else {
-        v3 = v1->mUnk_38 + func_02041190_inline(5 - v1->mUnk_38);
+        v3 = (s16) (v1->mUnk_38 + func_02041190_inline(5 - v1->mUnk_38));
     }
     do {
         v4 = 0;

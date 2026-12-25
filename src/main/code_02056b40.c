@@ -184,7 +184,6 @@ void func_02057280(void) {
     v1->mUnk_00 = func_020570a8;
 }
 
-// non-matching: regs: 4 words differ (first +0xe4): x product in r2 and r3 vs r0 and r1
 s32 func_02057128(s32 a0, s32 a1) {
     struct Unk02057280X *p;
     s32 x;
@@ -213,8 +212,6 @@ s32 func_02057128(s32 a0, s32 a1) {
         }
     }
     v5 = func_020197fc()->mUnk_14;
-    v4 = a1 - 0x75;
-    v3 = a0 - 0x80;
     if (v5 == 3) {
         v1 = 0x4c;
         v2 = 0x24;
@@ -222,14 +219,13 @@ s32 func_02057128(s32 a0, s32 a1) {
         v1 = 0x5c;
         v2 = 0x2c;
     }
+    v3 = a0 - 0x80;
+    v4 = a1 - 0x75;
     x = v1 * data_0207c53c->mUnk_00[(FX_Atan2Idx(v4 * (v1 / v2), v3) >> 4) * 2 + 1] / 0x1000;
-    {
-        s32 v7 = a0 - 0x80;
-        s32 v8 = a1 - 0x75;
-
-        y = v2 * data_0207c53c->mUnk_00[(FX_Atan2Idx(v8, v7) >> 4) * 2] / 0x1000;
-        return v7 * v7 + v8 * v8 >= x * x + y * y;
-    }
+    v3 = a0 - 0x80;
+    v4 = a1 - 0x75;
+    y = v2 * data_0207c53c->mUnk_00[(FX_Atan2Idx(v4, v3) >> 4) * 2] / 0x1000;
+    return v3 * v3 + v4 * v4 >= x * x + y * y;
 }
 
 void func_020570a8(void) {
