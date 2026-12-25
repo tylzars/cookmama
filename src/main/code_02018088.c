@@ -18,6 +18,24 @@
 #include "main/code_0202dfd8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
+static inline void clearChildBit(s32 a0) {
+    u16 v1 = ~a0;
+
+    func_0201801c();
+    data_020c8188.mUnk_02 &= v1;
+    data_020c8188.mUnk_04 &= v1;
+    data_020c8188.mUnk_06 &= v1;
+    data_020c8188.mUnk_08 &= v1;
+    data_020c8188.mUnk_0a &= v1;
+    data_020c8188.mUnk_0c &= v1;
+    func_02018004();
+}
+
+static inline void dropChild(s32 a0, s32 a1) {
+    clearChildBit(a1);
+    MB_DisconnectChild(a0);
+}
+
 s32 func_02018708(struct Unk0201790cY *a0, s32 a1, s32 a2) {
     s32 v1;
     MBUserInfo v2;
@@ -75,122 +93,64 @@ s32 func_020185f4(u8 *a0) {
     return 1;
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 2 words differ (first +0x10)
 s32 func_020185bc(s32 a0) {
     u16 v1;
 
     for (v1 = 0; v1 < 0x10; v1++) {
         if ((a0 & (1 << v1)) != 0) {
-            return v1;
+            return (u16) (s32) v1;
         }
     }
     return 0;
 }
 
-// non-matching: regs, order: 41 words differ (first +0x1c)
 void func_020184d4(s32 a0) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+    s32 v1;
 
     if (MB_CommResponseRequest(a0, 0) == 0) {
-        v1 = ~(1 << a0) << 0x10;
-        func_0201801c();
-        v2 = data_020c8188.mUnk_04 & (v1 >> 0x10);
-        v3 = data_020c8188.mUnk_06 & (v1 >> 0x10);
-        v4 = data_020c8188.mUnk_08 & (v1 >> 0x10);
-        v5 = data_020c8188.mUnk_0a & (v1 >> 0x10);
-        v6 = data_020c8188.mUnk_0c & (v1 >> 0x10);
-        data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & (v1 >> 0x10);
-        data_020c8188.mUnk_04 = v2;
-        data_020c8188.mUnk_06 = v3;
-        data_020c8188.mUnk_08 = v4;
-        data_020c8188.mUnk_0a = v5;
-        data_020c8188.mUnk_0c = v6;
-        func_02018004();
-        MB_DisconnectChild(a0);
+        dropChild(a0, 1 << a0);
         return;
     }
     func_0201801c();
-    v7 = ~(1 << a0);
-    v8 = data_020c8188.mUnk_06 & v7;
-    v9 = data_020c8188.mUnk_04 & v7;
-    v10 = data_020c8188.mUnk_08 & v7;
-    v11 = data_020c8188.mUnk_0a & v7;
-    v12 = data_020c8188.mUnk_0c & v7;
-    data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & v7;
-    data_020c8188.mUnk_06 = v8;
-    data_020c8188.mUnk_04 = v9;
-    data_020c8188.mUnk_08 = v10;
-    data_020c8188.mUnk_0a = v11;
-    data_020c8188.mUnk_0c = v12;
+    v1 = ~(1 << a0);
+    data_020c8188.mUnk_02 &= v1;
+    data_020c8188.mUnk_06 &= v1;
+    data_020c8188.mUnk_04 &= v1;
+    data_020c8188.mUnk_08 &= v1;
+    data_020c8188.mUnk_0a &= v1;
+    data_020c8188.mUnk_0c &= v1;
     func_02018004();
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x10c vs 0x11c); 53 words differ (first +0x0)
 void func_02018398(s32 a0) {
-    s32 v1;
     u16 v2;
-    u32 v3;
     s32 v4;
 
-    v1 = 1 << a0;
-    v2 = v1;
+    v2 = 1 << a0;
     if ((data_020c8188.mUnk_06 & v2) == 0) {
         return;
     }
     if (MB_CommResponseRequest(a0, 2) == 0) {
-        v3 = ~v1 << 0x10;
-        func_0201801c();
-        data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & (v3 >> 0x10);
-        data_020c8188.mUnk_04 = data_020c8188.mUnk_04 & (v3 >> 0x10);
-        data_020c8188.mUnk_06 = data_020c8188.mUnk_06 & (v3 >> 0x10);
-        data_020c8188.mUnk_08 = data_020c8188.mUnk_08 & (v3 >> 0x10);
-        data_020c8188.mUnk_0a = data_020c8188.mUnk_0a & (v3 >> 0x10);
-        data_020c8188.mUnk_0c = data_020c8188.mUnk_0c & (v3 >> 0x10);
-        func_02018004();
-        MB_DisconnectChild(a0);
+        dropChild(a0, 1 << a0);
         return;
     }
     func_0201801c();
     v4 = ~v2;
-    data_020c8188.mUnk_08 = data_020c8188.mUnk_08 & v4;
-    data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & v4;
-    data_020c8188.mUnk_04 = data_020c8188.mUnk_04 & v4;
-    data_020c8188.mUnk_0a = data_020c8188.mUnk_0a & v4;
-    data_020c8188.mUnk_0c = data_020c8188.mUnk_0c & v4;
-    data_020c8188.mUnk_06 = data_020c8188.mUnk_06 & v4;
-    data_020c8188.mUnk_08 = data_020c8188.mUnk_08 | v2;
+    data_020c8188.mUnk_02 &= v4;
+    data_020c8188.mUnk_04 &= v4;
+    data_020c8188.mUnk_0a &= v4;
+    data_020c8188.mUnk_0c &= v4;
+    data_020c8188.mUnk_06 &= v4;
+    data_020c8188.mUnk_08 &= v4;
+    data_020c8188.mUnk_08 |= v2;
     func_02018004();
 }
 
-// non-matching: regs, order: 59 words differ (first +0x8)
 void func_02018230(void) {
-    s32 v1;
     u16 v2;
+    s32 v1;
     s32 v3;
     s32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    u32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
 
     v1 = 0;
     for (v2 = 0; v2 < 0x10; v2++) {
@@ -199,39 +159,11 @@ void func_02018230(void) {
         if (v4 != 0) {
             if (data_020c8180 != 0) {
                 if (func_02018c0c(v2) == 1) {
-                    v11 = ~v3 << 0x10;
-                    func_0201801c();
-                    v12 = data_020c8188.mUnk_04 & (v11 >> 0x10);
-                    v13 = data_020c8188.mUnk_06 & (v11 >> 0x10);
-                    v14 = data_020c8188.mUnk_08 & (v11 >> 0x10);
-                    v15 = data_020c8188.mUnk_0a & (v11 >> 0x10);
-                    v16 = data_020c8188.mUnk_0c & (v11 >> 0x10);
-                    data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & (v11 >> 0x10);
-                    data_020c8188.mUnk_04 = v12;
-                    data_020c8188.mUnk_06 = v13;
-                    data_020c8188.mUnk_08 = v14;
-                    data_020c8188.mUnk_0a = v15;
-                    data_020c8188.mUnk_0c = v16;
-                    func_02018004();
-                    MB_DisconnectChild(v2);
+                    dropChild(v2, v3);
                 }
             } else if ((data_020c8188.mUnk_04 & v3) == 0) {
                 if (v4 == 0) {
-                    v5 = ~v3 << 0x10;
-                    func_0201801c();
-                    v6 = data_020c8188.mUnk_04 & (v5 >> 0x10);
-                    v7 = data_020c8188.mUnk_06 & (v5 >> 0x10);
-                    v8 = data_020c8188.mUnk_08 & (v5 >> 0x10);
-                    v9 = data_020c8188.mUnk_0a & (v5 >> 0x10);
-                    v10 = data_020c8188.mUnk_0c & (v5 >> 0x10);
-                    data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & (v5 >> 0x10);
-                    data_020c8188.mUnk_04 = v6;
-                    data_020c8188.mUnk_06 = v7;
-                    data_020c8188.mUnk_08 = v8;
-                    data_020c8188.mUnk_0a = v9;
-                    data_020c8188.mUnk_0c = v10;
-                    func_02018004();
-                    MB_DisconnectChild(v2);
+                    dropChild(v2, v3);
                 } else {
                     func_02018398(v2);
                     v1 = 1;
@@ -245,23 +177,10 @@ void func_02018230(void) {
     func_0201678c(0xa);
 }
 
-// non-matching: regs, order: 53 words differ (first +0x14)
 void func_020180a0(s32 a0, s32 a1) {
     u16 v1;
     s32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
     s32 v9;
-    u32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
 
     if (a1 != 0) {
         for (v1 = 0; v1 < 0x10; v1++) {
@@ -270,21 +189,7 @@ void func_020180a0(s32 a0, s32 a1) {
                 if ((data_020c8188.mUnk_02 & v2) != 0 || (data_020c8188.mUnk_04 & v2) != 0 ||
                     (data_020c8188.mUnk_06 & v2) != 0 || (data_020c8188.mUnk_08 & v2) != 0 ||
                     (data_020c8188.mUnk_0a & v2) != 0) {
-                    v3 = ~v2 << 0x10;
-                    func_0201801c();
-                    v4 = data_020c8188.mUnk_04 & (v3 >> 0x10);
-                    v5 = data_020c8188.mUnk_06 & (v3 >> 0x10);
-                    v6 = data_020c8188.mUnk_08 & (v3 >> 0x10);
-                    v7 = data_020c8188.mUnk_0a & (v3 >> 0x10);
-                    v8 = data_020c8188.mUnk_0c & (v3 >> 0x10);
-                    data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & (v3 >> 0x10);
-                    data_020c8188.mUnk_04 = v4;
-                    data_020c8188.mUnk_06 = v5;
-                    data_020c8188.mUnk_08 = v6;
-                    data_020c8188.mUnk_0a = v7;
-                    data_020c8188.mUnk_0c = v8;
-                    func_02018004();
-                    MB_DisconnectChild(v1);
+                    dropChild(v1, v2);
                 }
             }
         }
@@ -294,21 +199,7 @@ void func_020180a0(s32 a0, s32 a1) {
         return;
     }
     if (MB_CommResponseRequest(a0, 3) == 0) {
-        v10 = ~v9 << 0x10;
-        func_0201801c();
-        v11 = data_020c8188.mUnk_04 & (v10 >> 0x10);
-        v12 = data_020c8188.mUnk_06 & (v10 >> 0x10);
-        v13 = data_020c8188.mUnk_08 & (v10 >> 0x10);
-        v14 = data_020c8188.mUnk_0a & (v10 >> 0x10);
-        v15 = data_020c8188.mUnk_0c & (v10 >> 0x10);
-        data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & (v10 >> 0x10);
-        data_020c8188.mUnk_04 = v11;
-        data_020c8188.mUnk_06 = v12;
-        data_020c8188.mUnk_08 = v13;
-        data_020c8188.mUnk_0a = v14;
-        data_020c8188.mUnk_0c = v15;
-        func_02018004();
-        MB_DisconnectChild(a0);
+        dropChild(a0, v9);
     }
     if (a1 == 0) {
         return;

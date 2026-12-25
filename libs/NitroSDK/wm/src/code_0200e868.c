@@ -39,12 +39,9 @@ s32 func_0200e96c(void) {
     return ((v6 + 0xc) * v1->mUnk_04->mUnk_f8 + 0x29 & ~0x1f) << 1;
 }
 
-// non-matching: regs, sched: 6 words differ (first +0xa8)
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     struct Unk0200e16c *v1;
     s32 v2;
-    struct Unk0200e868B **v3;
-    struct Unk0200e868B *v4;
     struct Unk0200e868B *b0[16];
     struct Unk0200e868 *va0;
     va0 = (struct Unk0200e868 *) a0;
@@ -65,14 +62,12 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     }
     b0[0] = &va0->mUnk_0a;
     v2 = 0;
-    v3 = b0;
     do {
-        v4 = v3[v2];
-        if (a1 == v4->mUnk_04) {
-            return (WMMpRecvData *) v4;
+        if (a1 == b0[v2]->mUnk_04) {
+            return (WMMpRecvData *) b0[v2];
         }
         v2++;
-        v3[v2] = (struct Unk0200e868B *) ((u8 *) v3[v2 - 1] + va0->mUnk_06);
-    } while (v2 < va0->mUnk_04);
+        b0[v2] = (struct Unk0200e868B *) ((u32) b0[v2 - 1] + va0->mUnk_06);
+    } while (v2 < a0->mCount);
     return 0;
 }

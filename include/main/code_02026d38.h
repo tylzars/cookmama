@@ -13,16 +13,7 @@ struct Unk02026d38V {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ struct Unk0210bc6c *mUnk_3c;
-    /* 40 */ struct Unk0210bc6c *mUnk_40;
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
-    /* 48 */ s32 pad_48[8];
-    /* 68 */ struct Unk0210bc6c *mUnk_68;
-    /* 6c */ struct Unk0210bc6c *mUnk_6c;
+    /* 2c */ struct Unk0210bc6c *mUnk_2c[0x14];
 };
 
 extern u8 data_020d4d48[];

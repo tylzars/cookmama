@@ -83,7 +83,7 @@ extern struct Unk020c63c0 data_020c63c0;
 void func_020166d8(void);
 s32 func_02016734(u8 *a0);
 s32 func_0201678c(s32 a0);
-void func_020167a4(s32 a0, s32 a1);
+s32 func_020167a4(s32 a0, s32 a1);
 s32 func_02016808(void);
 void func_02016898(struct Unk02016898 *a0);
 void func_02016978(s32 a0);

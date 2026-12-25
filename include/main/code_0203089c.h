@@ -5,7 +5,7 @@
 struct Unk02081b54;
 
 struct Unk02081b54 {
-    /* 00 */ u8 *mUnk_00[6];
+    /* 00 */ u8 *mUnk_00[5];
 };
 
 struct Unk020b056c {

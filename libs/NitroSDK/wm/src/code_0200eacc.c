@@ -22,10 +22,10 @@ s32 WM_SetIndCallback(void (*a0)(void *)) {
     return 0;
 }
 
-// non-matching: size, frame: 8 bytes larger (0xe8 vs 0xe0); 12 words differ (first +0xa4)
 s32 func_0200eacc(s32 a0, s32 (*a1)(), s32 a2) {
     s32 v1;
     s32 v2;
+    struct Unk0200e16c *v3;
     struct Unk0200eaccZ b0;
     struct Unk0200eaccY b20;
 
@@ -49,8 +49,9 @@ s32 func_0200eacc(s32 a0, s32 (*a1)(), s32 a2) {
         OS_RestoreInterrupts(v1);
         return v2;
     }
-    ((struct Unk0200e16c *) ((void *) func_0200e16c()))->mUnk_cc[a0] = a1;
-    ((struct Unk0200e16c *) ((void *) func_0200e16c()))->mUnk_10c[a0] = a2;
+    v3 = ((void *) func_0200e16c());
+    v3->mUnk_cc[a0] = a1;
+    v3->mUnk_10c[a0] = a2;
     if (a1 != 0) {
         b20.mUnk_0e = func_0200dbe4();
         b20.mUnk_0c = func_0200dc18();

@@ -133,15 +133,15 @@ s32 func_02016808(void) {
     return data_020c626c;
 }
 
-// non-matching: size: 16 bytes smaller (0x54 vs 0x64); 12 words differ (first +0x34)
-void func_020167a4(s32 a0, s32 a1) {
+s32 func_020167a4(s32 a0, s32 a1) {
     func_02017e64();
     data_020c6274->mUnk_00 = a1;
     data_020c6274->mUnk_04 = a0;
-    if (WM_Enable((WirelessMessageCallback) func_02016f28) == 2) {
-        return;
+    if (WM_Enable((WirelessMessageCallback) func_02016f28) != 2) {
+        data_020c6274->mUnk_00 = 4;
+        return 1;
     }
-    data_020c6274->mUnk_00 = 4;
+    return 0;
 }
 
 s32 func_0201678c(s32 a0) {

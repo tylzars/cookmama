@@ -18,4 +18,4 @@ struct Unk0203285cZ {
     /* 3e */ s16 mUnk_3e;
 };
 
-s32 func_0203285c(void);
+void func_0203285c(void);

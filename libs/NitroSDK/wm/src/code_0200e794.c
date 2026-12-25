@@ -3,7 +3,6 @@
 #include "code_0200e04c.h"
 #include "code_0200e16c.h"
 
-// non-matching: size: 28 bytes larger (0xc4 vs 0xa8); 15 words differ (first +0x60)
 s32 func_0200e794(void) {
     struct Unk0200e16c *v1;
     struct Unk0200f330 *v2;
@@ -23,8 +22,6 @@ s32 func_0200e794(void) {
             if (v2->mUnk_182 == 0) {
                 return 0;
             }
-            DC_InvalidateRange(&v2->mUnk_bc, 2);
-            return v1->mUnk_04->mUnk_bc;
         case 0xa:
         case 0xb:
             DC_InvalidateRange(&v2->mUnk_bc, 2);

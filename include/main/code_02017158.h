@@ -76,7 +76,7 @@ struct Unk020c6880 {
 
 extern u16 data_020c6260;
 extern u16 data_020c6268;
-extern s32 data_020c6270;
+extern u32 data_020c6270;
 extern struct Unk020c62e0 data_020c62e0;
 extern u8 data_020c63c4[];
 extern u8 data_020c6410[];
@@ -93,5 +93,5 @@ void func_0201790c(struct Unk0201790c *a0);
 void func_02017b00(struct Unk02017b00 *a0);
 s32 func_02017b34(void);
 void func_02017c34(s32 a0);
-s32 func_02017c70(s32 a0);
+s32 func_02017c70(u16 a0);
 s32 func_02017d4c(s32 a0);
