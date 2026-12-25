@@ -1,0 +1,5 @@
+#pragma once
+
+#include "thread_scheduler_2.h"
+
+void OS_InitIrqTable(void);

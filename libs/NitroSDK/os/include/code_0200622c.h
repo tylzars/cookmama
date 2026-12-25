@@ -1,0 +1,22 @@
+#pragma once
+
+#include "types.h"
+
+// The owner info of the console: language, favorite color, birthday, nickname and comment with their lengths.
+typedef struct OwnerInfo {
+    /* 00 */ u8 mLanguage;
+    /* 01 */ u8 mFavoriteColor;
+    /* 02 */ u8 mBirthdayMonth;
+    /* 03 */ u8 mBirthdayDay;
+    /* 04 */ u16 mNickName[10];
+    /* 18 */ u16 mNickNameLength;
+    /* 1a */ u16 mComment[26];
+    /* 4e */ u16 mCommentLength;
+} OwnerInfo;
+
+typedef void (*PXIFifoCallback)();
+
+void OSi_CommonCallback(u32 tag, u32 data);
+void OS_InitReset(void);
+void OS_GetOwnerInfo(OwnerInfo *info);
+void OS_GetMacAddress(void *macAddress);
