@@ -2,10 +2,10 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
-#include "double_int_convert.h"
+#include "main/code_0201c690.h"
 
 struct Unk0201fbf8Z;
-struct Unk0201fe1cY;
+struct Unk020226d0;
 struct Unk0201fe1cZ;
 struct Unk0201fea8X;
 struct Unk0201fea8Y;
@@ -21,12 +21,8 @@ struct Unk0201fbf8Z {
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
 };
 
-struct Unk0201fe1cY {
-    /* 0 */ s32 mUnk_00[2];
-};
-
 struct Unk0201fe1cZ {
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ struct Unk020226d0 mUnk_00[5];
 };
 
 struct Unk0201fea8Z {
@@ -42,9 +38,8 @@ struct Unk0201fea8Y {
     /* 1c */ s32 pad_1c[1];
 };
 
-s32 _dls(s32 a0);
 extern struct Unk0201fea8X data_02081020;
-extern u8 data_0208103c[];
+extern struct Unk0201fe1cZ data_0208103c;
 extern s32 data_020d3f04;
 extern s32 (*data_020d3f08)();
 extern s32 data_020d3f0c;

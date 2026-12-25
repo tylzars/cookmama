@@ -70,47 +70,34 @@ void func_02020b74(void) {
     func_02038554();
 }
 
-// non-matching: size: 8 bytes larger (0xfc vs 0xf4); 47 words differ (first +0x8)
 void func_02020a80(void) {
     s32 v1;
-    s32 v2;
+    char *v2;
     s32 v3;
-    char *v4;
-    char *v5;
-    char *v6;
-    char *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    u8 b0[200];
+    s32 v4;
+    struct Unk02020a80Z b0;
 
-    v1 = (s32) b0;
-    for (v2 = 0xc; v2 != 0; v2--) {
-        *(struct Unk02020a80Z *) ((u8 *) v1) = *(struct Unk02020a80Z *) ((u8 *) data_02081120);
-    }
-    *(struct Unk02020a80Y *) ((u8 *) v1) = *(struct Unk02020a80Y *) ((u8 *) data_02081120);
+    b0 = data_02081120;
     func_020383bc(0);
-    v3 = *(s16 *) ((u8 *) func_020197fc() + 0x14);
-    if (v3 < 0 || v3 > 3) {
-        v3 = 0;
+    v1 = func_020197fc()->mUnk_14;
+    if (v1 < 0 || v1 > 3) {
+        v1 = 0;
     }
-    v4 = (char *) (*(s32 *) ((u8 *) b0 + 0x58));
-    *(u8 *) ((u8 *) v4 + func_020537a0(v4) - 6) = v3 + 0x30;
-    v5 = (char *) (*(s32 *) ((u8 *) b0 + 0x5c));
-    *(u8 *) ((u8 *) v5 + func_020537a0(v5) - 6) = v3 + 0x30;
-    v6 = (char *) (*(s32 *) ((u8 *) b0 + 0x60));
-    *(u8 *) ((u8 *) v6 + func_020537a0(v6) - 6) = v3 + 0x30;
-    v7 = (char *) (*(s32 *) ((u8 *) b0 + 0x64));
-    *(u8 *) ((u8 *) v7 + func_020537a0(v7) - 6) = v3 + 0x30;
-    v8 = (s32) &data_020d4158;
-    v9 = (s32) b0;
-    v10 = 0;
-    do {
-        func_0202e0b8((struct Unk020226d0 *) v9, (struct Unk020d34c4 *) v8);
-        v10++;
-        v8 += 0x68;
-        v9 += 0x28;
-    } while (v10 < 5);
+    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_08;
+    v3 = func_020537a0(v2) - 6;
+    v2[v3] = v1 + 0x30;
+    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_0c;
+    v3 = func_020537a0(v2) - 6;
+    v2[v3] = v1 + 0x30;
+    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_10;
+    v3 = func_020537a0(v2) - 6;
+    v2[v3] = v1 + 0x30;
+    v2 = (char *) b0.mUnk_00[2].mUnk_00.mUnk_14;
+    v3 = func_020537a0(v2) - 6;
+    v2[v3] = v1 + 0x30;
+    for (v4 = 0; v4 < 5; v4++) {
+        func_0202e0b8(&b0.mUnk_00[v4], &(&data_020d4158)[v4]);
+    }
     func_0202e38c(3);
 }
 

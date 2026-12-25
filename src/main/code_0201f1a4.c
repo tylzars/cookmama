@@ -93,24 +93,13 @@ s32 func_0201f2b4(void) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0xac vs 0xa8); 10 words differ (first +0x14)
 s32 func_0201f20c(void) {
-    struct Unk02080e3c *v1;
-    struct Unk0201f20cZ *v2;
-    s32 v3;
-    struct Unk0201f20cZ b4;
-    u8 b32[28];
-    u8 b60[28];
+    struct Unk02080e3c b4;
 
-    v1 = &data_02080e3c;
-    v2 = &b4;
-    for (v3 = 5; v3 != 0; v3--) {
-        v2->mUnk_00 = v1->mUnk_00;
-    }
-    v2->mUnk_00.mUnk_00 = v1->mUnk_00.mUnk_00;
-    func_0202e4c4(&b4, 0);
-    func_0202e4c4(b32, 0);
-    func_0202e4c4(b60, 0);
+    b4 = data_02080e3c;
+    func_0202e4c4(&b4.mUnk_00[0], 0);
+    func_0202e4c4(&b4.mUnk_00[1], 0);
+    func_0202e4c4(&b4.mUnk_00[2], 0);
     func_0202e404(0, 2, 0, 1, data_020aa42c);
     *(volatile s32 *) 0x4001014 = 0x40000;
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
@@ -118,27 +107,13 @@ s32 func_0201f20c(void) {
     return 0x5000400;
 }
 
-// non-matching: size, frame: 24 bytes larger (0x80 vs 0x68); 22 words differ (first +0x4)
 void func_0201f1a4(void) {
-    s32 v5;
-    struct Unk020226d0 *v4;
-    struct Unk020d34c4 *v3;
-    s32 v2;
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
+    s32 v1;
+    struct Unk02080e90 b0;
 
-    v1 = &b0;
-    for (v2 = 0x19; v2 != 0; v2--) {
-        v1->mUnk_00 = data_02080e90.mUnk_00;
+    b0 = data_02080e90;
+    for (v1 = 0; v1 < 0xa; v1++) {
+        func_0202e0b8(&b0.mUnk_00[v1], &(&data_020d3af4)[v1]);
     }
-    v3 = &data_020d3af4;
-    v4 = &b0;
-    v5 = 0;
-    do {
-        func_0202e0b8(v4, v3);
-        v5++;
-        v3++;
-        v4++;
-    } while (v5 < 0xa);
     func_0202e38c(3);
 }

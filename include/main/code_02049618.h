@@ -4,11 +4,10 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
+struct Unk020226d0;
 struct Unk02049618X;
 struct Unk02049618Z;
 struct Unk02049bb8Y;
-struct Unk02049bb8Z;
 struct Unk02049c14X;
 struct Unk02049c94X;
 struct Unk02049c94Y;
@@ -38,23 +37,20 @@ struct Unk02049618Z {
     /* 5a */ s16 mUnk_5a;
 };
 
-struct Unk02049bb8Z {
-    /* 0 */ u8 pad_00[0x2];
-};
-
 struct Unk02049bb8Y {
-    /* 00 */ struct Unk02049bb8Z mUnk_00[18];
+    /* 00 */ s32 (*mUnk_00)();
+    /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x28];
+    /* 2e */ s16 mUnk_2e[20];
     /* 56 */ u16 mUnk_56;
     /* 58 */ u16 mUnk_58;
     /* 5a */ u16 mUnk_5a;
 };
 
 struct Unk02049c14X {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct Unk020226d0 mUnk_00[4];
 };
 
 struct Unk02049c94Z {
