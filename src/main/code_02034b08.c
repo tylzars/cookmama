@@ -15,7 +15,6 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: pool, regs: 7 words differ (first +0xf8)
 void func_02035084(void) {
     struct Unk02035084Z *v1;
     struct Unk0211399c *v2;
@@ -27,10 +26,8 @@ void func_02035084(void) {
     s32 v8;
     u32 v9;
     s32 v10;
-    s32 v11;
     s32 v12;
     s32 v13;
-    s32 v14;
     s32 v15;
     s32 v16;
     s32 v17;
@@ -54,9 +51,7 @@ void func_02035084(void) {
     }
     v10 = v1->mUnk_24 & 0x10;
     if (v10 == 0 && v2->mUnk_04 == 1 && v4 == 1) {
-        v11 = v3->mUnk_02;
-        data_0210bc80 = v11;
-        data_0210bc7c = v11;
+        data_0210bc80 = data_0210bc7c = v3->mUnk_02;
         v12 = v1->mUnk_24;
         if ((v12 & 8) != 0) {
             v1->mUnk_24 = v12 & 0xfff7;
@@ -77,9 +72,8 @@ void func_02035084(void) {
         return;
     }
     if (v13 < data_0210bc7c) {
-        v14 = v1->mUnk_24;
-        if ((v14 & 0x10) != 0 && v7 == 1) {
-            v1->mUnk_24 = v14 | 8;
+        if ((v1->mUnk_24 & 0x10) != 0 && v7 == 1) {
+            v1->mUnk_24 = v1->mUnk_24 | 8;
             data_0210bc7c = v2->mUnk_02;
         }
     }
@@ -118,116 +112,72 @@ void func_02035084(void) {
     v20->mUnk_28 = 0;
 }
 
-// non-matching: order: 37 words differ (first +0x1ec)
 void func_02034d88(void) {
     void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
     s32 v19;
     s32 v20;
     struct Unk021139dc *v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
 
     v1 = func_0202f368();
     *(u16 *) ((u8 *) v1 + 0x28) = *(s16 *) ((u8 *) v1 + 0x28) + 1;
     if (*(s16 *) ((u8 *) v1 + 0x28) < 5) {
-        v10 = *(s32 *) ((u8 *) &data_0210bcb4);
-        *(u16 *) ((u8 *) v10 + 8) = *(s16 *) ((u8 *) v10 + 8) - 5;
-        v11 = *(s32 *) ((u8 *) &data_0210bcb4 + 0xd8);
-        *(u16 *) ((u8 *) v11 + 8) = *(s16 *) ((u8 *) v11 + 8) - 5;
-        v12 = *(s32 *) ((u8 *) &data_0210bcb4 + 8);
-        *(u16 *) ((u8 *) v12 + 8) = *(s16 *) ((u8 *) v12 + 8) - 5;
-        v13 = *(s32 *) ((u8 *) &data_0210bcb4 + 4);
-        *(u16 *) ((u8 *) v13 + 8) = *(s16 *) ((u8 *) v13 + 8) - 5;
-        v14 = *(s32 *) ((u8 *) &data_0210bcb4 + 0xc);
-        *(u16 *) ((u8 *) v14 + 8) = *(s16 *) ((u8 *) v14 + 8) - 5;
-        if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x800) != 0) {
-            v15 = *(s32 *) ((u8 *) &data_0210bcb4 + 0x10c);
-            *(u16 *) ((u8 *) v15 + 8) = *(s16 *) ((u8 *) v15 + 8) - 5;
+        data_0210bcb4.mUnk_00->mUnk_08 -= 5;
+        data_0210bcb4.mUnk_d8->mUnk_08 -= 5;
+        data_0210bcb4.mUnk_08->mUnk_08 -= 5;
+        data_0210bcb4.mUnk_04->mUnk_08 -= 5;
+        data_0210bcb4.mUnk_0c->mUnk_08 -= 5;
+        if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x800) != 0) {
+            data_0210bcb4.mUnk_10c->mUnk_08 -= 5;
         }
-        if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x2000) != 0) {
-            v16 = *(s32 *) ((u8 *) &data_0210bcb4 + 0x114);
-            *(u16 *) ((u8 *) v16 + 8) = *(s16 *) ((u8 *) v16 + 8) - 5;
+        if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x2000) != 0) {
+            data_0210bcb4.mUnk_114->mUnk_08 -= 5;
         }
-        if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x4000) != 0) {
-            v17 = *(s32 *) ((u8 *) &data_0210bcb4 + 0x118);
-            *(u16 *) ((u8 *) v17 + 8) = *(s16 *) ((u8 *) v17 + 8) - 5;
+        if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x4000) != 0) {
+            data_0210bcb4.mUnk_118->mUnk_08 -= 5;
         }
-    } else if (*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + 0xd8) + 8) < 0x47) {
-        v2 = *(s32 *) ((u8 *) &data_0210bcb4);
-        *(u16 *) ((u8 *) v2 + 8) = *(s16 *) ((u8 *) v2 + 8) + 5;
-        v3 = *(s32 *) ((u8 *) &data_0210bcb4 + 0xd8);
-        *(u16 *) ((u8 *) v3 + 8) = *(s16 *) ((u8 *) v3 + 8) + 5;
-        v4 = *(s32 *) ((u8 *) &data_0210bcb4 + 8);
-        *(u16 *) ((u8 *) v4 + 8) = *(s16 *) ((u8 *) v4 + 8) + 5;
-        v5 = *(s32 *) ((u8 *) &data_0210bcb4 + 4);
-        *(u16 *) ((u8 *) v5 + 8) = *(s16 *) ((u8 *) v5 + 8) + 5;
-        v6 = *(s32 *) ((u8 *) &data_0210bcb4 + 0xc);
-        *(u16 *) ((u8 *) v6 + 8) = *(s16 *) ((u8 *) v6 + 8) + 5;
-        if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x800) != 0) {
-            v7 = *(s32 *) ((u8 *) &data_0210bcb4 + 0x10c);
-            *(u16 *) ((u8 *) v7 + 8) = *(s16 *) ((u8 *) v7 + 8) + 5;
+    } else if (data_0210bcb4.mUnk_d8->mUnk_08 < 0x47) {
+        data_0210bcb4.mUnk_00->mUnk_08 += 5;
+        data_0210bcb4.mUnk_d8->mUnk_08 += 5;
+        data_0210bcb4.mUnk_08->mUnk_08 += 5;
+        data_0210bcb4.mUnk_04->mUnk_08 += 5;
+        data_0210bcb4.mUnk_0c->mUnk_08 += 5;
+        if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x800) != 0) {
+            data_0210bcb4.mUnk_10c->mUnk_08 += 5;
         }
-        if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x2000) != 0) {
-            v8 = *(s32 *) ((u8 *) &data_0210bcb4 + 0x114);
-            *(u16 *) ((u8 *) v8 + 8) = *(s16 *) ((u8 *) v8 + 8) + 5;
+        if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x2000) != 0) {
+            data_0210bcb4.mUnk_114->mUnk_08 += 5;
         }
-        if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x4000) != 0) {
-            v9 = *(s32 *) ((u8 *) &data_0210bcb4 + 0x118);
-            *(u16 *) ((u8 *) v9 + 8) = *(s16 *) ((u8 *) v9 + 8) + 5;
+        if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x4000) != 0) {
+            data_0210bcb4.mUnk_118->mUnk_08 += 5;
         }
     }
-    v18 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24));
-    if (((v18 & 0x20) == 0 || *(s16 *) ((u8 *) v1 + 0x28) < 8) && *(s16 *) ((u8 *) v1 + 0x28) < 0x22) {
+    if (((**(s32 **) ((u8 *) v1 + 0x24) & 0x20) == 0 || *(s16 *) ((u8 *) v1 + 0x28) < 8) &&
+        *(s16 *) ((u8 *) v1 + 0x28) < 0x22) {
         return;
     }
-    if ((v18 & 0x2000) != 0) {
-        *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + 0x114) + 8) = 0x47;
+    if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x2000) != 0) {
+        data_0210bcb4.mUnk_114->mUnk_08 = 0x47;
     }
-    if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x24)) & 0x4000) != 0) {
-        if ((u32) (*(s32 *) ((u8 *) &data_0210bc84) - 4) > 1) {
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + 0x118) + 8) = 0x3c;
+    if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x4000) != 0) {
+        if (data_0210bc84 == 4 || data_0210bc84 == 5) {
+            data_0210bcb4.mUnk_118->mUnk_08 = data_0210bcb4.mUnk_d8->mUnk_08;
         } else {
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + 0x118) + 8) =
-                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + 0xd8) + 8);
+            data_0210bcb4.mUnk_118->mUnk_08 = 0x3c;
         }
     }
-    func_0202bfe4((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210bcb4 + 4)), *(s16 *) ((u8 *) v1 + 0x2a) + 9);
-    v19 = 2;
-    do {
+    func_0202bfe4(data_0210bcb4.mUnk_04, *(s16 *) ((u8 *) v1 + 0x2a) + 9);
+    for (v19 = 2; v19 < 6; v19++) {
         v20 = v19 + 0x30;
-        func_0202bfe4((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210bcb4 + (v20 << 2))), 6);
+        func_0202bfe4(((struct Unk0210bc6c **) &data_0210bcb4)[v20], 6);
         v21 = func_0206eab8();
-        v19++;
-        *(s32 *) ((u8 *) v21) = *(s32 *) ((u8 *) v21 + 4) * *(s32 *) ((u8 *) v21) + *(s32 *) ((u8 *) v21 + 8);
-        *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + (v20 << 2)) + 6) =
-            (u16) ((u32) (((u32) * (s32 *) ((u8 *) v21) >> 0x10) * 0x50) >> 0x10) + 0x58;
-    } while (v19 < 6);
-    func_0202bfe4((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210bcb4 + 0xc)), 2);
-    v22 = *(s32 *) ((u8 *) v1 + 0x24);
-    v23 = *(s32 *) ((u8 *) v22);
-    if ((v23 & 0x20) != 0) {
-        *(s32 *) ((u8 *) v22) = v23 & 0xffdf;
+        v21->mUnk_00 = v21->mUnk_04 * v21->mUnk_00 + v21->mUnk_08;
+        ((struct Unk0210bc6c **) &data_0210bcb4)[v20]->mUnk_06 = (u16) (((v21->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
     }
-    v24 = *(s32 *) ((u8 *) v1 + 0x24);
-    *(s32 *) ((u8 *) v24) &= 0xfeff;
+    func_0202bfe4(data_0210bcb4.mUnk_0c, 2);
+    if ((**(s32 **) ((u8 *) v1 + 0x24) & 0x20) != 0) {
+        **(s32 **) ((u8 *) v1 + 0x24) &= 0xffdf;
+    }
+    **(s32 **) ((u8 *) v1 + 0x24) &= 0xfeff;
     *(s32 *) ((u8 *) v1 + 0x10) = 1;
 }
 
@@ -281,7 +231,6 @@ void func_02034c84(void) {
     v1->mUnk_00 = (s32(*)()) func_02034b08;
 }
 
-// non-matching: size: 4 bytes larger (0x180 vs 0x17c); 23 words differ (first +0x20)
 void func_02034b08(void) {
     void *v1;
     s32 v2;
@@ -296,18 +245,18 @@ void func_02034b08(void) {
     if ((*(s32 *) ((u8 *) v1 + 0x24) & 2) == 0) {
         for (v2 = 0; v2 <= 1; v2++) {
             v3 = v2 + 0x30;
-            if (func_0202bdf4((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210bcb4 + (v3 << 2)))) != 0) {
+            if (func_0202bdf4(((struct Unk0210bc6c **) &data_0210bcb4)[v3]) != 0) {
                 v4 = func_0206eab8();
                 *(s32 *) ((u8 *) v4) = *(s32 *) ((u8 *) v4 + 4) * *(s32 *) ((u8 *) v4) + *(s32 *) ((u8 *) v4 + 8);
                 if ((u16) ((u32) (((u32) * (s32 *) ((u8 *) v4) >> 0x10) * 0xa) >> 0x10) == 0) {
                     if ((*(s32 *) ((u8 *) v1 + 0x24) & 1) != 0) {
-                        func_0202bfe4((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210bcb4 + (v3 << 2))), 6);
+                        func_0202bfe4(((struct Unk0210bc6c **) &data_0210bcb4)[v3], 6);
                     } else {
-                        func_0202bfe4((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210bcb4 + (v3 << 2))), 7);
+                        func_0202bfe4(((struct Unk0210bc6c **) &data_0210bcb4)[v3], 7);
                     }
                     v5 = func_0206eab8();
                     *(s32 *) ((u8 *) v5) = *(s32 *) ((u8 *) v5 + 4) * *(s32 *) ((u8 *) v5) + *(s32 *) ((u8 *) v5 + 8);
-                    *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0210bcb4 + (v3 << 2)) + 6) =
+                    ((struct Unk0210bc6c **) &data_0210bcb4)[v3]->mUnk_06 =
                         (u16) ((u32) (((u32) * (s32 *) ((u8 *) v5) >> 0x10) * 0x50) >> 0x10) + 0x58;
                 }
             }

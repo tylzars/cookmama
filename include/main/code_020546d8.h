@@ -2,15 +2,17 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk020546d8Z;
+struct Unk020550dcY;
+struct Unk020550dcZ;
+struct Unk0210bc6c;
 struct Unk02054cf0Z;
-struct Unk02054e34Z;
 struct Unk02054f18Z;
 struct Unk020551b8Z;
 struct Unk02055238Z;
 struct Unk02083ae8;
-struct Unk02083ae8B;
 struct Unk020bb704;
 struct Unk020bb706;
 struct Unk020d34c4;
@@ -36,19 +38,22 @@ struct Unk02054cf0Z {
     /* 3c */ u16 mUnk_3c;
 };
 
-struct Unk02083ae8B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x8];
-};
-
-struct Unk02054e34Z {
-    /* 00 */ struct Unk02083ae8B mUnk_00;
-    /* 10 */ s32 pad_10[6];
-};
-
 struct Unk02054f18Z {
     /* 0 */ s32 mUnk_00[14];
+};
+
+struct Unk020550dcY {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+};
+
+struct Unk020550dcZ {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ struct Unk020550dcY *mUnk_1c[16];
+    /* 5c */ s32 mUnk_5c;
 };
 
 struct Unk020551b8Z {
@@ -66,7 +71,7 @@ struct Unk02055238Z {
 };
 
 struct Unk02083ae8 {
-    /* 0 */ struct Unk02083ae8B mUnk_00;
+    /* 000 */ struct Unk020226d0 mUnk_00[7];
 };
 
 struct Unk020bb704 {
@@ -102,7 +107,7 @@ void func_02054e34(void);
 s32 func_02054f18(void);
 void func_02054fd4(void);
 void func_02055010(void);
-s32 func_020550dc(void);
+void func_020550dc(void);
 void func_020551b8(void);
 void func_02055238(void);
 void func_02055278(void);

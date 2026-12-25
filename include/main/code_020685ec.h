@@ -33,11 +33,11 @@ struct Unk020d34c4;
 struct Unk0210bc6c;
 
 struct Unk02068688Y {
-    /* 0 */ s32 mUnk_00[2];
+    /* 00 */ u8 *mUnk_00[10];
 };
 
 struct Unk02068688Z {
-    /* 0 */ s32 mUnk_00[4];
+    /* 00 */ struct Unk02068688Y mUnk_00[3];
 };
 
 struct Unk020687c0Z {

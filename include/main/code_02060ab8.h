@@ -2,11 +2,11 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk020553c0Y;
 struct Unk02060ab8Y;
 struct Unk02060d5cY;
-struct Unk02060d5cZ;
 struct Unk02060de0Z;
 struct Unk02060f74Z;
 struct Unk02060fd0V;
@@ -43,11 +43,7 @@ struct Unk02060ab8Y {
 };
 
 struct Unk02060d5cY {
-    /* 0 */ s32 mUnk_00[2];
-};
-
-struct Unk02060d5cZ {
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ struct Unk020226d0 mUnk_00[3];
 };
 
 struct Unk02060de0Z {
@@ -82,7 +78,9 @@ struct Unk02060fd0W {
 };
 
 struct Unk02061218Y {
-    /* 0 */ s32 (*mUnk_00[1])();
+    /* 00 */ s32 (*mUnk_00)();
+    /* 04 */ s32 pad_04[6];
+    /* 1c */ struct Unk020553c0Y *mUnk_1c[3];
 };
 
 struct Unk020612c8W {
@@ -231,14 +229,14 @@ struct Unk02061590Z {
 };
 
 extern u8 data_02084230[];
-extern u8 data_02084268[];
+extern struct Unk02060d5cY data_02084268;
 extern u8 data_020bd024[];
 extern u8 data_02112460[];
 extern u8 data_021124c8[];
 extern u8 data_02112530[];
 extern struct Unk020d34c4 data_021125dc;
 
-s32 func_02060ab8(void);
+void func_02060ab8(void);
 void func_02060ccc(void);
 void func_02060d28(void);
 void func_02060d5c(void);

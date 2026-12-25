@@ -154,7 +154,6 @@ void func_0206b364(void) {
     v1->mUnk_28 = 3;
 }
 
-// non-matching: regs: 12 words differ (first +0x5c)
 void func_0206b12c(void) {
     struct Unk0206b12cW *v1;
     struct Unk0211399c *v2;
@@ -177,8 +176,8 @@ void func_0206b12c(void) {
         if (v2->mUnk_04 != 1) {
             return;
         }
-        v4 = v2->mUnk_00;
         v5 = (v1->mUnk_2c << 4) + 0x60;
+        v4 = v2->mUnk_00;
         if (v4 < v5 - 0x18) {
             return;
         }
@@ -203,8 +202,8 @@ void func_0206b12c(void) {
             v1->mUnk_24->mUnk_20 = 3;
             return;
         }
-        v7 = v2->mUnk_02;
         v8 = (v1->mUnk_2c << 4) + 0x60;
+        v7 = v2->mUnk_02;
         if (v7 < v1->mUnk_42) {
             v1->mUnk_3c = 0;
             v1->mUnk_24->mUnk_20 = 3;
@@ -310,11 +309,10 @@ void func_0206af00(void) {
     v1->mUnk_00 = (s32(*)()) func_0206add4;
 }
 
-// non-matching: regs: 12 words differ (first +0xc)
 void func_0206add4(void) {
     void *v1;
-    s32 v2;
     s32 v3;
+    s32 v2;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -381,7 +379,6 @@ void func_0206ad64(void) {
     v1->mUnk_00 = (s32(*)()) func_0206ac78;
 }
 
-// non-matching: regs, order: 14 words differ (first +0x8c)
 void func_0206ac78(void) {
     struct Unk0206ac78Y *v1;
     s32 v2;
@@ -414,7 +411,7 @@ void func_0206ac78(void) {
         v1->mUnk_24 = 0;
     }
     v3 = v1->mUnk_24 << 0xf;
-    v4 = (s16) ((struct Unk0206ac78X *) data_0207c53c)[v3 + ((u32) (v3 >> 4) >> 0x1b) >> 9].mUnk_00 * 0x1f;
+    v4 = (s16) ((struct Unk0206ac78X *) data_0207c53c)[v3 / 32 >> 4].mUnk_00 * 0x1f;
     v1->mUnk_1c->mUnk_1a = v4 / 0x1000;
 }
 
