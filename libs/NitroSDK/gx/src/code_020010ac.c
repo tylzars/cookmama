@@ -21,7 +21,7 @@ s32 func_020010ac(void) {
         gVramLockId = v1;
     }
     reg_GX_DISPSTAT = 0;
-    *(volatile s32 *) 0x4000000 = 0;
+    reg_GX_DISPCNT = 0;
     v2 = GXi_DmaId;
     if (v2 != -1) {
         MI_DmaFill32(v2, (void *) 0x4000008, 0, 0x60);

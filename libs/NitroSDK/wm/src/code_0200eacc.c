@@ -17,7 +17,7 @@ s32 WM_SetIndCallback(void (*a0)(void *)) {
         OS_RestoreInterrupts(v1);
         return v2;
     }
-    ((struct Unk0200e16c *) ((void *) func_0200e16c()))->mUnk_c8 = (s32(*)())((void (*)()) a0);
+    ((struct Unk0200e16c *) ((void *) func_0200e16c()))->mUnk_c8 = a0;
     OS_RestoreInterrupts(v1);
     return 0;
 }

@@ -4,8 +4,8 @@
 #include "code_02005850.h"
 
 struct Unk0200c910Z;
-struct Unk0200c9b4Y;
 struct Unk0200c9b4Z;
+struct Unk0200c9b4Y;
 
 struct Unk0200c910Z {
     /* 00 */ s32 *mUnk_00;

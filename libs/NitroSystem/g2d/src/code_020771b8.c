@@ -2,6 +2,7 @@
 #include "code_02077104.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0202ae20.h"
+#include "registers.h"
 
 // non-matching: regs, order: 44 words differ (first +0x10)
 void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk020771b8C *a2) {
@@ -54,14 +55,14 @@ void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk02
     }
     v7 = a0->mUnk_0a;
     v8 = a0->mUnk_02 + (a0->mUnk_06 >> 1);
-    *(volatile s32 *) 0x4000470 = a0->mUnk_00 + (a0->mUnk_04 >> 1) << 0xc;
-    *(volatile s32 *) 0x4000470 = v8 << 0xc;
-    *(volatile s32 *) 0x4000470 = v7 << 0xc;
+    reg_G3_MTX_TRANS = a0->mUnk_00 + (a0->mUnk_04 >> 1) << 0xc;
+    reg_G3_MTX_TRANS = v8 << 0xc;
+    reg_G3_MTX_TRANS = v7 << 0xc;
     if (func_02077118(0x20) != 0) {
         v9 = a2->mUnk_36;
-        *(volatile s32 *) 0x4000470 = a2->mUnk_34 << 0xc;
-        *(volatile s32 *) 0x4000470 = v9 << 0xc;
-        *(volatile s32 *) 0x4000470 = 0;
+        reg_G3_MTX_TRANS = a2->mUnk_34 << 0xc;
+        reg_G3_MTX_TRANS = v9 << 0xc;
+        reg_G3_MTX_TRANS = 0;
     }
     if (func_02077118(0x40) != 0) {
         v10 = data_0207c53c;
@@ -76,21 +77,21 @@ void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk02
     G3_RotZ(v14->mUnk_00[v15], v14->mUnk_00[v15 + 1]);
     if (func_02077118(0x20) != 0) {
         v16 = -a2->mUnk_36;
-        *(volatile s32 *) 0x4000470 = -a2->mUnk_34 << 0xc;
-        *(volatile s32 *) 0x4000470 = v16 << 0xc;
-        *(volatile s32 *) 0x4000470 = 0;
+        reg_G3_MTX_TRANS = -a2->mUnk_34 << 0xc;
+        reg_G3_MTX_TRANS = v16 << 0xc;
+        reg_G3_MTX_TRANS = 0;
     }
     v17 = a0->mUnk_06;
-    *(volatile s32 *) 0x400046c = a0->mUnk_04 << 0xc;
-    *(volatile s32 *) 0x400046c = v17 << 0xc;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    reg_G3_MTX_SCALE = a0->mUnk_04 << 0xc;
+    reg_G3_MTX_SCALE = v17 << 0xc;
+    reg_G3_MTX_SCALE = 0x1000;
     if (func_02077118(2) != 0 && (v18 = a1->mUnk_0c)) {
-        *(volatile s32 *) 0x40004a8 = (a1->mUnk_10 >> 3) | (v18->mUnk_08 << 0x1a) | 0x40000000 |
-                                      (v18->mUnk_00 << 0x14) | (v18->mUnk_04 << 0x17) | (v18->mUnk_10 << 0x1d);
+        reg_G3_TEXIMAGE_PARAM = (a1->mUnk_10 >> 3) | (v18->mUnk_08 << 0x1a) | 0x40000000 | (v18->mUnk_00 << 0x14) |
+                                (v18->mUnk_04 << 0x17) | (v18->mUnk_10 << 0x1d);
         v19 = v18->mUnk_08;
         if ((u32) (v19 - 2) <= 2) {
             v19 = v19 == 2;
-            *(volatile s32 *) 0x40004ac = (u32) (a1->mUnk_14 + (a1->mUnk_18 << 5)) >> 4 - v19;
+            reg_G3_TEXPLTT_BASE = (u32) (a1->mUnk_14 + (a1->mUnk_18 << 5)) >> 4 - v19;
         }
     }
     if (func_02077118(1) != 0) {
@@ -98,23 +99,23 @@ void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk02
         if (v20 == 0) {
             return;
         }
-        *(volatile s32 *) 0x40004a4 = (data_02115574 << 0x18) | 0xc0 | (v20 << 0x10);
+        reg_G3_POLYGON_ATTR = (data_02115574 << 0x18) | 0xc0 | (v20 << 0x10);
     }
     if (func_02077118(4) != 0) {
-        *(volatile s32 *) 0x4000480 = a1->mUnk_1a;
+        reg_G3_COLOR = a1->mUnk_1a;
     }
     v21 = v4 << 8 >> 0x10;
     v22 = v1 << 8 >> 0x10;
     v23 = v3 << 8 >> 0x10;
     v24 = v2 << 8 >> 0x10;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x4000488 = v22 | (v21 << 0x10);
-    *(volatile s32 *) 0x4000490 = 0x83e0;
-    *(volatile s32 *) 0x4000488 = v23 | (v21 << 0x10);
-    *(volatile s32 *) 0x4000490 = 0x8020;
-    *(volatile s32 *) 0x4000488 = v23 | (v24 << 0x10);
-    *(volatile s32 *) 0x4000490 = 0xf8020;
-    *(volatile s32 *) 0x4000488 = v22 | (v24 << 0x10);
-    *(volatile s32 *) 0x4000490 = 0xf83e0;
-    *(volatile s32 *) 0x4000504 = 0;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_TEXCOORD = v22 | (v21 << 0x10);
+    reg_G3_VTX_10 = 0x83e0;
+    reg_G3_TEXCOORD = v23 | (v21 << 0x10);
+    reg_G3_VTX_10 = 0x8020;
+    reg_G3_TEXCOORD = v23 | (v24 << 0x10);
+    reg_G3_VTX_10 = 0xf8020;
+    reg_G3_TEXCOORD = v22 | (v24 << 0x10);
+    reg_G3_VTX_10 = 0xf83e0;
+    reg_G3_END_VTXS = 0;
 }

@@ -7,7 +7,7 @@
 
 void func_0207400c(void) {
     struct Unk02114a14 *v1;
-    struct Unk02075e58 *v2;
+    NNSSndFader *v2;
     s32 v3;
     s32 v4;
 
@@ -18,13 +18,13 @@ void func_0207400c(void) {
     if (v1->mUnk_04 != 0) {
         return;
     }
-    v2 = &v1->mUnk_3c;
-    NNSi_SndFaderUpdate((NNSSndFader *) v2);
-    if (v1->mUnk_4c != 0 && (v3 = NNSi_SndFaderIsFinished((NNSSndFader *) v2)) != 0) {
+    v2 = (NNSSndFader *) &v1->mUnk_3c;
+    NNSi_SndFaderUpdate(v2);
+    if (v1->mUnk_4c != 0 && (v3 = NNSi_SndFaderIsFinished(v2)) != 0) {
         func_02073f10(v3);
         return;
     }
-    v4 = NNSi_SndFaderGet((NNSSndFader *) v2) >> 8;
+    v4 = NNSi_SndFaderGet(v2) >> 8;
     if (v4 == v1->mUnk_50) {
         return;
     }

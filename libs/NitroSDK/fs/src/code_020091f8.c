@@ -78,9 +78,9 @@ u32 func_02009230(FSFile *a0, u32 a1) {
 }
 
 void func_020091f8(FSArchive *a0) {
-    MI_CpuFill8(((struct Unk020c4b28 *) a0), 0, 0x5c);
-    ((struct Unk020c4b28 *) a0)->mUnk_10 = 0;
-    ((struct Unk020c4b28 *) a0)->mUnk_0c = ((struct Unk020c4b28 *) a0)->mUnk_10;
-    ((struct Unk020c4b28 *) a0)->mUnk_18 = 0;
-    ((struct Unk020c4b28 *) a0)->mUnk_14 = ((struct Unk020c4b28 *) a0)->mUnk_18;
+    MI_CpuFill8(a0, 0, 0x5c);
+    a0->mSyncQ.mTail = 0;
+    a0->mSyncQ.mHead = a0->mSyncQ.mTail;
+    a0->mStatQ.mTail = 0;
+    a0->mStatQ.mHead = a0->mStatQ.mTail;
 }

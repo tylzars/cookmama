@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "cell_data_unpack.h"
+#include "code_02078b2c.h"
 #include "main/code_0202dfd8.h"
 
 struct Unk0202e848;
@@ -58,7 +59,7 @@ extern s32 data_020c2b14;
 extern struct Unk0207bd88T data_020c2b18[];
 extern u16 data_02116540;
 extern struct Unk0202e848 *data_0211654c;
-extern u8 data_021165d8[];
+extern struct Unk021165d4 data_021165d8[];
 extern struct Unk02116cd4 data_02116cd4[];
 extern struct Unk021170d4 data_021170d4;
 extern struct Unk02116cd4 *data_021170d8[];

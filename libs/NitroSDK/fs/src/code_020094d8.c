@@ -22,9 +22,9 @@ FSFile *func_020094d8(FSArchive *a0) {
     u8 b0[76];
 
     v1 = OS_DisableInterrupts();
-    if ((*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) & 0x20) != 0) {
-        *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) &= ~0x20;
-        v2 = *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x24);
+    if ((*(s32 *) ((u8 *) a0 + 0x1c) & 0x20) != 0) {
+        *(s32 *) ((u8 *) a0 + 0x1c) &= ~0x20;
+        v2 = *(s32 *) ((u8 *) a0 + 0x24);
         switch (v2) {
             case 0:
                 break;
@@ -33,12 +33,12 @@ FSFile *func_020094d8(FSArchive *a0) {
                     v3 = *(s32 *) ((u8 *) v2 + 4);
                     v4 = (*(s32 *) ((u8 *) v2 + 0xc) & 2) != 0;
                     if (v4 != 0) {
-                        if (*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x24) == v2) {
-                            *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x24) = v3;
+                        if (*(s32 *) ((u8 *) a0 + 0x24) == v2) {
+                            *(s32 *) ((u8 *) a0 + 0x24) = v3;
                         }
                         FSi_ReleaseCommand((FSFile *) v2, 3);
                         if (v3 == 0) {
-                            v3 = *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x24);
+                            v3 = *(s32 *) ((u8 *) a0 + 0x24);
                         }
                     }
                     v2 = v3;
@@ -46,17 +46,17 @@ FSFile *func_020094d8(FSArchive *a0) {
                 break;
         }
     }
-    if ((*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) & 0x40) == 0) {
-        v5 = (*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) & 8) != 0;
-        if (v5 == 0 && (v6 = *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x24)) != 0) {
-            v7 = (*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) & 0x10) != 0;
+    if ((*(s32 *) ((u8 *) a0 + 0x1c) & 0x40) == 0) {
+        v5 = (*(s32 *) ((u8 *) a0 + 0x1c) & 8) != 0;
+        if (v5 == 0 && (v6 = *(s32 *) ((u8 *) a0 + 0x24)) != 0) {
+            v7 = (*(s32 *) ((u8 *) a0 + 0x1c) & 0x10) != 0;
             v8 = v7 == 0;
             if (v8 != 0) {
-                *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) |= 0x10;
+                *(s32 *) ((u8 *) a0 + 0x1c) |= 0x10;
             }
             OS_RestoreInterrupts(v1);
-            if (v8 != 0 && (*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x58) & 0x200) != 0) {
-                ((s32(*)()) * (s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x54))(v6, 9);
+            if (v8 != 0 && (*(s32 *) ((u8 *) a0 + 0x58) & 0x200) != 0) {
+                ((s32(*)()) * (s32 *) ((u8 *) a0 + 0x54))(v6, 9);
             }
             v9 = OS_DisableInterrupts();
             *(s32 *) ((u8 *) v6 + 0xc) |= 0x40;
@@ -70,18 +70,18 @@ FSFile *func_020094d8(FSArchive *a0) {
             return (FSFile *) ((struct Unk02009828 *) v6);
         }
     }
-    if ((*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) & 0x10) != 0) {
-        *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) &= ~0x10;
-        if ((*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x58) & 0x400) != 0) {
+    if ((*(s32 *) ((u8 *) a0 + 0x1c) & 0x10) != 0) {
+        *(s32 *) ((u8 *) a0 + 0x1c) &= ~0x10;
+        if ((*(s32 *) ((u8 *) a0 + 0x58) & 0x400) != 0) {
             func_02009c90((struct Unk02009c90 *) ((s32) b0));
-            *(s32 *) ((u8 *) b0 + 8) = (s32) ((struct Unk02008ea4 *) a0);
-            ((s32(*)()) * (s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x54))((s32) b0, 0xa);
+            *(s32 *) ((u8 *) b0 + 8) = (s32) a0;
+            ((s32(*)()) * (s32 *) ((u8 *) a0 + 0x54))((s32) b0, 0xa);
         }
     }
-    if ((*(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) & 0x40) != 0) {
-        *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) &= ~0x40;
-        *(s32 *) ((u8 *) ((struct Unk02008ea4 *) a0) + 0x1c) |= 8;
-        OS_WakeupThread((OSThreadQueue *) ((struct Unk020054b8 *) ((s32) ((struct Unk02008ea4 *) a0) + 0x14)));
+    if ((*(s32 *) ((u8 *) a0 + 0x1c) & 0x40) != 0) {
+        *(s32 *) ((u8 *) a0 + 0x1c) &= ~0x40;
+        *(s32 *) ((u8 *) a0 + 0x1c) |= 8;
+        OS_WakeupThread((OSThreadQueue *) ((struct Unk020054b8 *) ((s32) a0 + 0x14)));
     }
     OS_RestoreInterrupts(v1);
     return (FSFile *) (0);

@@ -10,12 +10,11 @@ struct Unk02009b30;
 struct Unk02009b30Z;
 struct Unk02009c90;
 struct Unk0207468c;
-struct Unk020c4b28;
 struct Unk020c4b2cB;
 
 struct Unk02009b30 {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk020c4b28 *mUnk_08;
+    /* 08 */ FSArchive *mUnk_08;
     /* 0c */ u8 pad_0c[0x24];
     /* 30 */ struct Unk020c4b2cB mUnk_30;
     /* 3c */ u8 *mUnk_3c;

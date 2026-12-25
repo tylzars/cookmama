@@ -28,6 +28,7 @@ typedef struct CardCommandArg {
     /* 34 */ u32 mUnk_34;
     /* 38 */ u32 mUnk_38;
     /* 3c */ u32 mUnk_3c;
+    /* 40 */ u8 mUnk_40;
 } CardCommandArg;
 
 typedef struct CARDiCommon {

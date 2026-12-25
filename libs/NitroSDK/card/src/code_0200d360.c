@@ -17,7 +17,7 @@
 void func_0200d69c(void) {
     u32 v1;
 
-    MIi_CardDmaCopy32(gAccessState.mUnk_28, (void *) 0x4100010, gAccessState.mUnk_20, 0x200);
+    MIi_CardDmaCopy32(gAccessState.mDma, (void *) 0x4100010, gAccessState.mDst, 0x200);
     v1 = (*(struct Unk0200d69cY *) &gAccessState).mUnk_1c;
     CARDi_SetRomOp((v1 >> 8) | 0xb7000000, v1 << 0x18);
     *(volatile s32 *) 0x40001a4 = (*(struct Unk0200d69cZ *) &data_020c5340).mUnk_04;
@@ -33,7 +33,7 @@ void func_0200d5bc(void) {
     s32 v6;
     s32 v7;
 
-    MI_StopDma(gAccessState.mUnk_28);
+    MI_StopDma(gAccessState.mDma);
     v1 = (struct Unk0200d5bcZ *) (&gAccessState);
     v2 = v1->mUnk_24 - 0x200;
     v3 = v1->mUnk_20 + 0x200;

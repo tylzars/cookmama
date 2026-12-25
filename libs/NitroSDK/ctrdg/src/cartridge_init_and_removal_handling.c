@@ -4,6 +4,7 @@
 #include "code_02014cf0.h"
 #include "console_type_detection.h"
 #include "thread_scheduler_2.h"
+#include "registers.h"
 
 void WaitByLoop(s32 a);
 extern s32 gCartridgeInfoLoaded;
@@ -27,7 +28,7 @@ void InitModuleInfo(void) {
         return;
     }
     gCartridgeInfoLoaded = 1;
-    if ((*(vu16 *) 0x04000300 & 1) == 0) {
+    if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
     irq = OS_SetIrqMask(0x40000);

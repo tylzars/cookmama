@@ -4,16 +4,16 @@
 #include "sprite_animation_control.h"
 
 void func_0207755c(NNSG2dCellAnimation *a0) {
-    struct Unk0207755cZ *v1;
-    struct Unk0207755cZ *v2;
+    NNSG2dAnimSequenceData *v1;
+    NNSG2dAnimSequenceData *v2;
 
-    if (((((struct Unk0207755cY *) a0)->mUnk_10 > 0) ^ ((struct Unk0207755cY *) a0)->mUnk_04) != 0) {
-        v1 = ((struct Unk0207755cY *) a0)->mUnk_18;
-        ((struct Unk0207755cY *) a0)->mUnk_00 = v1->mUnk_0c + (v1->mUnk_02 << 3);
+    if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
+        v1 = a0->mPAnimSequence;
+        a0->mPCurrent = v1->mPAnmFrameArray + v1->mLoopStartFrameIdx;
     } else {
-        v2 = ((struct Unk0207755cY *) a0)->mUnk_18;
-        ((struct Unk0207755cY *) a0)->mUnk_00 = v2->mUnk_0c + (v2->mUnk_00 << 3) - 8;
+        v2 = a0->mPAnimSequence;
+        a0->mPCurrent = v2->mPAnmFrameArray + v2->mNumFrames - 1;
     }
-    ((struct Unk0207755cY *) a0)->mUnk_0c = 0;
-    NNS_G2dTickAnimCtrl((NNSG2dCellAnimation *) ((struct Unk0207755cY *) a0), 0);
+    a0->mCurrentTime = 0;
+    NNS_G2dTickAnimCtrl(a0, 0);
 }

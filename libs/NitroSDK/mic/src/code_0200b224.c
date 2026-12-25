@@ -6,7 +6,7 @@ void func_0200b26c(PMSleepCallbackInfo *a0) {
 }
 
 void func_0200b254(PMSleepCallbackInfo *a0) {
-    PMi_AppendList((PMSleepCallbackInfo **) (&PMi_PostSleepCallbackList), ((void *) a0));
+    PMi_AppendList((PMSleepCallbackInfo **) (&PMi_PostSleepCallbackList), a0);
 }
 
 void func_0200b23c(PMSleepCallbackInfo *a0) {

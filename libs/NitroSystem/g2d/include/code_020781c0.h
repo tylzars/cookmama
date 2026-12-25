@@ -26,7 +26,7 @@ void func_020785f0(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *
 s32 func_02078834(struct Unk02078834 *a0, s32 a1);
 s32 func_02078850(struct Unk02078850 *a0, s32 a1);
 void func_0207885c(struct Unk020780bcB *a0, s32 a1, s32 a2);
-void func_02078868(s32 a0);
+void func_02078868(struct Unk020780bcB *a0);
 s32 func_02078888(struct Unk02078888 *a0, s32 a1);
 s32 func_020788a0(struct Unk02078888 *a0, s32 a1);
 void func_020788a8(struct Unk020781c0B *a0, s32 a1, s32 a2);

@@ -5,6 +5,7 @@
 #include "code_020751ac.h"
 #include "code_02075720.h"
 
+struct Unk02074e88;
 struct Unk020740f4;
 struct Unk02074144Y;
 struct Unk02074144Z;
@@ -30,7 +31,8 @@ struct Unk020740f4 {
 struct Unk02074144Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[2];
+    /* 8 */ struct Unk02074e88 *mUnk_08;
+    /* c */ s32 pad_0c[1];
 };
 
 struct Unk02074144Y {

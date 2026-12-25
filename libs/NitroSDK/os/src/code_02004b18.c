@@ -63,7 +63,7 @@ void OS_WakeupThread(OSThreadQueue *a0) {
     s32 v2;
     struct Unk020050c4 *v3;
 
-    v1 = (s32) ((struct Unk020054b8 *) a0)->mUnk_00;
+    v1 = (s32) a0->mHead;
     v2 = OS_DisableInterrupts();
     if (v1 != 0) {
         switch (v1) {
@@ -76,11 +76,11 @@ void OS_WakeupThread(OSThreadQueue *a0) {
                     v3->mUnk_78 = 0;
                     v3->mUnk_80 = 0;
                     v3->mUnk_7c = v3->mUnk_80;
-                } while (((struct Unk020054b8 *) a0)->mUnk_00 != 0);
+                } while (a0->mHead != 0);
                 break;
         }
-        ((struct Unk020054b8 *) a0)->mUnk_04 = 0;
-        ((struct Unk020054b8 *) a0)->mUnk_00 = ((struct Unk020054b8 *) a0)->mUnk_04;
+        a0->mTail = 0;
+        a0->mHead = a0->mTail;
         OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(v2);

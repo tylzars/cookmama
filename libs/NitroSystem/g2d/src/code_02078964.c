@@ -5,8 +5,8 @@
 #include "sprite_animation_control.h"
 
 void func_020789b4(NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1) {
-    NNS_G2dBindAnimCtrl(((void *) a0), a1);
-    ApplyCurrentAnimResult_(((void *) a0));
+    NNS_G2dBindAnimCtrl(a0, a1);
+    ApplyCurrentAnimResult_(a0);
 }
 
 void func_0207898c(NNSG2dCellAnimation *a0, s32 a1) {

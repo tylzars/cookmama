@@ -1,15 +1,12 @@
 #include "rom_archive_init_and_callbacks.h"
+#include "code_02008ea4.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 extern FSArchive fsi_arc_rom;
-void func_02008f24(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 void func_020091f8(FSArchive *arc);
 s32 OS_GetLockID(void);
-u32 func_02009070(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
-                FS_ARCHIVE_WRITE_FUNC write);
 extern u32 fsi_default_dma_no;
 s32 func_02009ec4(FSArchive *a0, void *a1, u32 a2, u32 a3);
-u32 func_020090e8(FSArchive *arc, const char *name, s32 nameLen);
 s32 func_02009f5c(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 void CARD_Init(void);
 extern u32 fsi_card_lock_id;

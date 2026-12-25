@@ -11,7 +11,7 @@ struct Unk0200e16c {
     /* 008 */ u8 pad_08[0x8];
     /* 010 */ s32 mUnk_10;
     /* 014 */ u8 pad_14[0xb4];
-    /* 0c8 */ s32 (*mUnk_c8)();
+    /* 0c8 */ void (*mUnk_c8)(void *);
     /* 0cc */ s32 (*mUnk_cc[16])();
     /* 10c */ s32 mUnk_10c[16];
     /* 14c */ s32 mUnk_14c;

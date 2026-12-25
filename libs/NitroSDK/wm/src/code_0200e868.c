@@ -51,17 +51,17 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
 
     v1 = ((void *) func_0200e16c());
     if (WMi_CheckInitialized() != 0) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     if (a1 < 1 || a1 > 0xf) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     DC_InvalidateRange(&v1->mUnk_04->mUnk_182, 2);
     if ((v1->mUnk_04->mUnk_182 & (1 << a1)) == 0) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     if (va0->mUnk_04 == 0) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     b0[0] = &va0->mUnk_0a;
     v2 = 0;
@@ -69,10 +69,10 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     do {
         v4 = v3[v2];
         if (a1 == v4->mUnk_04) {
-            return (WMMpRecvData *) (v4);
+            return (WMMpRecvData *) v4;
         }
         v2++;
         v3[v2] = (struct Unk0200e868B *) ((u8 *) v3[v2 - 1] + va0->mUnk_06);
     } while (v2 < va0->mUnk_04);
-    return (WMMpRecvData *) (0);
+    return 0;
 }

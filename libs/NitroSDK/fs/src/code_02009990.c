@@ -23,7 +23,7 @@ s32 func_02009b30(struct Unk02009b30 *a0, u8 *a1, struct Unk0207468c *a2, struct
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020c4b28 *v5;
+    FSArchive *v5;
     s32 v6;
     s32 v7;
     struct Unk02009b30Z b0;
@@ -38,11 +38,11 @@ s32 func_02009b30(struct Unk02009b30 *a0, u8 *a1, struct Unk0207468c *a2, struct
                 break;
             }
             if (v4 == 0x3a) {
-                v5 = (struct Unk020c4b28 *) FS_FindArchive((char *) v1, v3);
+                v5 = FS_FindArchive((char *) v1, v3);
                 if (!v5) {
                     return 0;
                 }
-                if ((v5->mUnk_1c & 2) == 0) {
+                if ((v5->mFlag & 2) == 0) {
                     v6 = 0;
                     if (v6 == 0) {
                         return 0;

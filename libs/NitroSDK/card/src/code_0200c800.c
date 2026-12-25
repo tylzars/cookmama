@@ -12,13 +12,14 @@
 #include "code_0200d82c.h"
 #include "thread_scheduler_2.h"
 
-// non-matching: size: 8 bytes larger (0x50 vs 0x48); 13 words differ (first +0x8)
 void func_0200ca50(void (*a0)()) {
-    OS_SetThreadPriority((OSThread *) ((s32) &gAccessState + 0x44), *(s32 *) ((u8 *) &gAccessState + 0x108));
-    *(s32 *) ((u8 *) &gAccessState + 0x104) = (s32) &gAccessState + 0x44;
-    *(s32 *) ((u8 *) &gAccessState + 0x40) = (s32) a0;
-    *(s32 *) ((u8 *) &gAccessState + 0x114) |= 8;
-    OS_WakeupThreadDirect((OSThread *) ((s32) &gAccessState + 0x44));
+    CARDiCommon *const v1 = &gAccessState;
+
+    OS_SetThreadPriority(&v1->mThread, v1->mPriority);
+    v1->mCurTh = &v1->mThread;
+    v1->mTaskFunc = a0;
+    v1->mFlag |= 8;
+    OS_WakeupThreadDirect(&v1->mThread);
 }
 
 // non-matching: size: 4 bytes smaller (0x98 vs 0x9c); 7 words differ (first +0x3c)
@@ -72,30 +73,29 @@ void func_0200c910(u32 a0, u32 a1) {
     OS_RestoreInterrupts(v2);
 }
 
-// non-matching: order: 5 words differ (first +0xc)
 void func_0200c810(void) {
-    struct Unk020c4d00 *v1;
+    CARDiCommon *v1;
     void *v2;
     s32 v3;
 
     v1 = &gAccessState;
     v2 = data_020c4ca0;
-    v1->mUnk_08 = -3;
-    v1->mUnk_0c = 0;
-    v1->mUnk_18 = 0;
-    v1->mUnk_00 = v2;
+    v1->mLockOwner = -3;
+    v1->mLockRef = 0;
+    v1->mLockTarget = 0;
+    v1->mCmd = (CardCommandArg *) v2;
     MIi_CpuClearFast(0, v2, 0x60);
     DC_FlushRange(data_020c4ca0, 0x60);
     if (*(vu16 *) 0x27ffc40 != 2) {
         MI_CpuCopy8((void *) 0x27ffe00, (void *) 0x27ffa80, 0x160);
     }
-    v1->mUnk_14 = 0;
-    v1->mUnk_10 = v1->mUnk_14;
-    v1->mUnk_110 = 0;
-    v1->mUnk_10c = v1->mUnk_110;
-    v1->mUnk_108 = 4;
-    func_02004d2c(&v1->mUnk_44, func_0200d980, 0, (s32) (&data_020c5320), 0x400, v1->mUnk_108);
-    OS_WakeupThreadDirect((OSThread *) (&v1->mUnk_44));
+    v1->mLockQueue.mTail = 0;
+    v1->mLockQueue.mHead = v1->mLockQueue.mTail;
+    v1->mBusyQ.mTail = 0;
+    v1->mBusyQ.mHead = v1->mBusyQ.mTail;
+    v1->mPriority = 4;
+    func_02004d2c(&v1->mThread, func_0200d980, 0, (s32) (&data_020c5320), 0x400, v1->mPriority);
+    OS_WakeupThreadDirect(&v1->mThread);
     PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) func_0200d9dc);
     v3 = *(vu16 *) 0x27ffc40;
     if (v3 == 2) {

@@ -3,5 +3,5 @@
 #include "code_0200e04c.h"
 
 WMArm9Buf *func_0200e16c(void) {
-    return (WMArm9Buf *) (wm9buf);
+    return (WMArm9Buf *) wm9buf;
 }

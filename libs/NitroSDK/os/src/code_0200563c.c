@@ -6,10 +6,10 @@
 #include "thread_scheduler_2.h"
 
 void func_020057c8(OSMutex *a0) {
-    ((struct Unk020057c8 *) a0)->mUnk_04 = 0;
-    ((struct Unk020057c8 *) a0)->mUnk_00 = ((struct Unk020057c8 *) a0)->mUnk_04;
-    ((struct Unk020057c8 *) a0)->mUnk_08 = 0;
-    ((struct Unk020057c8 *) a0)->mUnk_0c = 0;
+    a0->mQueue.mTail = 0;
+    a0->mQueue.mHead = a0->mQueue.mTail;
+    a0->mHolder = 0;
+    a0->mLockCount = 0;
 }
 
 void func_0200573c(struct Unk020054b8 *a0) {
