@@ -1,0 +1,434 @@
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "code_02006440.h"
+#include "code_020084c8.h"
+#include "code_020100d4.h"
+#include "multiboot_communication.h"
+#include "main/code_02000b44.h"
+#include "main/code_020166bc.h"
+#include "main/code_020166d8.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_020537e8.h"
+#include "main/code_0206e6a4.h"
+#include "multiboot_parent_callback_and_block_info.h"
+#include "registers.h"
+#include "code_020082e8.h"
+#include "code_02008ea4.h"
+#include "code_020091a8.h"
+#include "code_020098f8.h"
+#include "code_02009990.h"
+#include "code_02011324.h"
+#include "code_02011714.h"
+#include "code_02004b18.h"
+#include "code_0200eacc.h"
+#include "dma_busy_and_transfer_wait.h"
+#include "main/code_0201662c.h"
+#include "wireless_library_init_and_messaging.h"
+#include "code_0200e5d4.h"
+#include "main/code_02053788.h"
+
+struct MultiBootChildRecord gMultiBootChildren[4];
+
+void AcceptMultiBootChildRequest(s32 aid) {
+    u16 keepMask;
+
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_ACCEPT) != 0) {
+        return;
+    }
+    keepMask = ~(1 << aid);
+    SaveAndDisableInterrupts();
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    RestoreSavedInterrupts();
+    MB_DisconnectChild(aid);
+}
+
+s32 GetMultiBootChildState(s32 aid) {
+    u16 aidBit;
+    struct MultiBootHeaderCopy header;
+
+    SaveAndDisableInterrupts();
+    aidBit = 1 << aid;
+    if ((gMultiBootHeader.mMask & aidBit) == 0) {
+        RestoreSavedInterrupts();
+        return 0;
+    }
+    MI_CpuCopy8(&gMultiBootHeader, &header, 0xe);
+    RestoreSavedInterrupts();
+    if ((header.mUnk_04 & aidBit) != 0) {
+        return 2;
+    }
+    if ((header.mUnk_06 & aidBit) != 0) {
+        return 3;
+    }
+    if ((header.mUnk_08 & aidBit) != 0) {
+        return 4;
+    }
+    if ((header.mUnk_0a & aidBit) != 0) {
+        return 5;
+    }
+    return (header.mUnk_0c & aidBit) != 0 ? 6 : 1;
+}
+
+void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent *event) {
+    u16 keepMask;
+    u8 *childUser;
+    u16 errorKeepMask;
+
+    switch (code) {
+        case 2:
+            if (GetWirelessState() != 9) {
+                return;
+            }
+            gMultiBootHeader.mMask = gMultiBootHeader.mMask | (1 << aid);
+            gMultiBootChildren[aid - 1].mMacAddress[0] = event->mUnk_0a;
+            gMultiBootChildren[aid - 1].mMacAddress[1] = event->mUnk_0b;
+            gMultiBootChildren[aid - 1].mMacAddress[2] = event->mUnk_0c;
+            gMultiBootChildren[aid - 1].mMacAddress[3] = event->mUnk_0d;
+            gMultiBootChildren[aid - 1].mMacAddress[4] = event->mUnk_0e;
+            gMultiBootChildren[aid - 1].mMacAddress[5] = event->mUnk_0f;
+            gMultiBootChildren[aid - 1].mAid = aid;
+            return;
+        case 3:
+            if (GetMultiBootChildState(aid) == 6) {
+                return;
+            }
+            keepMask = ~(1 << aid);
+            SaveAndDisableInterrupts();
+            gMultiBootHeader.mMask &= keepMask;
+            gMultiBootHeader.mRequestedMask &= keepMask;
+            gMultiBootHeader.mDownloadPendingMask &= keepMask;
+            gMultiBootHeader.mDownloadStartedMask &= keepMask;
+            gMultiBootHeader.mSendCompleteMask &= keepMask;
+            gMultiBootHeader.mBootedMask &= keepMask;
+            RestoreSavedInterrupts();
+            return;
+        case 0xa:
+            if (GetWirelessState() != 9 && GetWirelessState() != 0xa) {
+                RefuseMultiBootChild(aid);
+                return;
+            }
+            gMultiBootHeader.mMask = gMultiBootHeader.mMask & ~(1 << aid);
+            gMultiBootHeader.mRequestedMask = gMultiBootHeader.mRequestedMask | (1 << aid);
+            AcceptMultiBootChildRequest(aid);
+            childUser = MB_CommGetChildUser(aid);
+            if (childUser == NULL) {
+                return;
+            }
+            MI_CpuCopy8(childUser, &gMultiBootChildren[aid - 1], 0x16);
+            return;
+        case 0xe:
+            gMultiBootHeader.mRequestedMask = gMultiBootHeader.mRequestedMask & ~(1 << aid);
+            gMultiBootHeader.mDownloadPendingMask = gMultiBootHeader.mDownloadPendingMask | (1 << aid);
+            if (gMultiBootAutoDownload != FALSE) {
+                StartMultiBootChildDownload(aid);
+                return;
+            }
+            if (GetWirelessState() != 0xa) {
+                return;
+            }
+            StartMultiBootChildDownload(aid);
+            return;
+        case 6:
+            gMultiBootHeader.mDownloadPendingMask = gMultiBootHeader.mDownloadPendingMask & ~(1 << aid);
+            gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask | (1 << aid);
+            return;
+        case 7:
+            gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask & ~(1 << aid);
+            gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask | (1 << aid);
+            SetWirelessState(9);
+            return;
+        case 9:
+            gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask & ~(1 << aid);
+            gMultiBootHeader.mBootedMask = gMultiBootHeader.mBootedMask | (1 << aid);
+            if (gMultiBootHeader.mSendCompleteMask != 0) {
+                return;
+            }
+            if (GetWirelessState() != 0xb) {
+                return;
+            }
+            MB_EndToIdle();
+            return;
+        case 0xc:
+            FreeMultiBootFileBuffer();
+            if (GetWirelessState() == 0xb) {
+                SetWirelessState(0xc);
+                return;
+            }
+            SetWirelessState(0);
+            return;
+        case 0xd:
+            switch (event->mUnk_00) {
+                case 8:
+                    if (GetWirelessState() == 0xa) {
+                        SetWirelessState(9);
+                    }
+                    errorKeepMask = ~(1 << aid);
+                    SaveAndDisableInterrupts();
+                    gMultiBootHeader.mMask &= errorKeepMask;
+                    gMultiBootHeader.mRequestedMask &= errorKeepMask;
+                    gMultiBootHeader.mDownloadPendingMask &= errorKeepMask;
+                    gMultiBootHeader.mDownloadStartedMask &= errorKeepMask;
+                    gMultiBootHeader.mSendCompleteMask &= errorKeepMask;
+                    gMultiBootHeader.mBootedMask &= errorKeepMask;
+                    RestoreSavedInterrupts();
+                    break;
+                case 1:
+                case 2:
+                case 9:
+                    SetWirelessState(4);
+                    break;
+            }
+            return;
+        case 1:
+        case 4:
+        case 5:
+        case 8:
+        case 0xb:
+            break;
+        default:
+            OS_Terminate();
+            break;
+    }
+}
+
+s32 gMultiBootAutoDownload;
+struct MultiBootParentHeader gMultiBootHeader;
+
+const u8 gZeroBytes[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u16 *gMultiBootMaskPointers[6] = {
+    &gMultiBootHeader.mMask,
+    &gMultiBootHeader.mRequestedMask,
+    &gMultiBootHeader.mDownloadPendingMask,
+    &gMultiBootHeader.mDownloadStartedMask,
+    &gMultiBootHeader.mSendCompleteMask,
+    &gMultiBootHeader.mBootedMask,
+};
+void *gMultiBootFileBuffer;
+
+static inline void clearChildBit(s32 aidBit) {
+    u16 keepMask = ~aidBit;
+
+    SaveAndDisableInterrupts();
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    RestoreSavedInterrupts();
+}
+
+static inline void dropChild(s32 aid, s32 aidBit) {
+    clearChildBit(aidBit);
+    MB_DisconnectChild(aid);
+}
+
+s32 InitMultiBootParentComm(struct OwnerNickName *nickName, s32 nameLength, s32 favoriteColor) {
+    s32 tgid;
+    MBUserInfo userInfo;
+
+    MI_CpuCopy8(nickName, userInfo.mName, nameLength << 1);
+    userInfo.mUnk_00 = (u8) favoriteColor;
+    userInfo.mNameLength = nameLength;
+    userInfo.mUnk_00b = 0;
+    MI_CpuCopy8(gZeroBytes, &gMultiBootHeader, 0xe);
+    tgid = GetNextTgid();
+    MI_CpuFill8(gMultiBootWork, 0, 0xb100);
+    if (MB_Init((u32) gMultiBootWork, &userInfo, 0x218, tgid, 2) != 0) {
+        return -1;
+    }
+    MB_SetParentCommParam(0x100, 4);
+    MB_CommSetParentStateCallback((void (*)()) MultiBootParentStateCallback);
+    SetWirelessState(1);
+    return 0;
+}
+
+BOOL RegisterMultiBootFile(u8 *registry) {
+    s32 size;
+    u8 *buffer;
+    FSFile file;
+
+    SetWirelessState(9);
+    if (*(s32 *) (registry) == 0) {
+        SetWirelessState(4);
+        return FALSE;
+    }
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, *(char **) registry) == 0) {
+        SetWirelessState(4);
+        return FALSE;
+    }
+    size = MB_GetSegmentLength(&file);
+    if (size == 0) {
+        SetWirelessState(4);
+        return FALSE;
+    }
+    buffer = AllocMemory(size, 0, 0x10);
+    gMultiBootFileBuffer = buffer;
+    if (buffer == NULL) {
+        return FALSE;
+    }
+    if (MB_ReadSegment(&file, buffer, size) == 0) {
+        FS_CloseFile(&file);
+    }
+    if (MB_RegisterFile(registry, (SegmentBuffer *) gMultiBootFileBuffer) == 0) {
+        FS_CloseFile(&file);
+        SetWirelessState(4);
+        return FALSE;
+    }
+    FS_CloseFile(&file);
+    return TRUE;
+}
+
+s32 GetLowestSetBit(s32 mask) {
+    u16 bit;
+
+    for (bit = 0; bit < 0x10; bit++) {
+        if ((mask & (1 << bit)) != 0) {
+            return (u16) (s32) bit;
+        }
+    }
+    return 0;
+}
+
+void RefuseMultiBootChild(s32 aid) {
+    s32 keepMask;
+
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_REFUSE) == 0) {
+        dropChild(aid, 1 << aid);
+        return;
+    }
+    SaveAndDisableInterrupts();
+    keepMask = ~(1 << aid);
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    RestoreSavedInterrupts();
+}
+
+s32 StartDownloadWireless(s32 autoDownload) {
+    gMultiBootAutoDownload = autoDownload;
+    return StartWireless(0xf, 7);
+}
+
+void StartMultiBootChildDownload(s32 aid) {
+    u16 aidBit;
+    s32 keepMask;
+
+    aidBit = 1 << aid;
+    if ((gMultiBootHeader.mDownloadPendingMask & aidBit) == 0) {
+        return;
+    }
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_SEND) == 0) {
+        dropChild(aid, 1 << aid);
+        return;
+    }
+    SaveAndDisableInterrupts();
+    keepMask = ~aidBit;
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask |= aidBit;
+    RestoreSavedInterrupts();
+}
+
+void StartMultiBootDownloads(void) {
+    u16 aid;
+    s32 started;
+    s32 aidBit;
+    s32 pending;
+
+    started = 0;
+    for (aid = 0; aid < 0x10; aid++) {
+        aidBit = 1 << aid;
+        pending = gMultiBootHeader.mDownloadPendingMask & aidBit;
+        if (pending != 0) {
+            if (gMultiBootAutoDownload != FALSE) {
+                if (GetMultiBootChildState(aid) == 1) {
+                    dropChild(aid, aidBit);
+                }
+            } else if ((gMultiBootHeader.mRequestedMask & aidBit) == 0) {
+                if (pending == 0) {
+                    dropChild(aid, aidBit);
+                } else {
+                    StartMultiBootChildDownload(aid);
+                    started = 1;
+                }
+            }
+        }
+    }
+    if (started == 0) {
+        return;
+    }
+    SetWirelessState(0xa);
+}
+
+// Boots the child if its send is complete; dropOthers first disconnects the other children.
+void BootMultiBootChild(s32 aid, s32 dropOthers) {
+    u16 other;
+    s32 otherBit;
+    s32 aidBit;
+
+    if (dropOthers != FALSE) {
+        for (other = 0; other < 0x10; other++) {
+            if (other != aid) {
+                otherBit = 1 << other;
+                if ((gMultiBootHeader.mMask & otherBit) != 0 || (gMultiBootHeader.mRequestedMask & otherBit) != 0 ||
+                    (gMultiBootHeader.mDownloadPendingMask & otherBit) != 0 ||
+                    (gMultiBootHeader.mDownloadStartedMask & otherBit) != 0 ||
+                    (gMultiBootHeader.mSendCompleteMask & otherBit) != 0) {
+                    dropChild(other, otherBit);
+                }
+            }
+        }
+    }
+    aidBit = 1 << aid;
+    if ((gMultiBootHeader.mSendCompleteMask & aidBit) == 0) {
+        return;
+    }
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_BOOT) == 0) {
+        dropChild(aid, aidBit);
+    }
+    if (dropOthers == FALSE) {
+        return;
+    }
+    SetWirelessState(0xb);
+}
+
+void StopDownloadWireless(void) {
+    FreeMultiBootFileBuffer();
+    StopWireless();
+}
+
+u16 GetMultiBootChildMask(u32 index) {
+    return *gMultiBootMaskPointers[index];
+}
+
+u8 gMultiBootWork[45312];
+
+void *FreeMultiBootFileBuffer(void) {
+    void *buffer;
+
+    buffer = gMultiBootFileBuffer;
+    if (!buffer) {
+        return buffer;
+    }
+    FreeMemory(buffer);
+    gMultiBootFileBuffer = NULL;
+    return &gMultiBootFileBuffer;
+}

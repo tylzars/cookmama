@@ -1,7 +1,16 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
+
+void AdvanceIntroWait(void);
+void AdvanceIntro(void);
+BOOL IsIntroPlaying(void);
+void SetIntroPlaying(s32 playing);
 
 struct TitlePictureWork;
 struct TitleTopWork;
@@ -62,8 +71,7 @@ extern struct TitleButton gTitleButtons[][4];
 extern s32 data_020d3ae8;
 extern void (*gTitleMenuNextScene)();
 extern s32 gTitleButtonSet;
-extern struct PictureFiles gTitleFiles[];
-extern struct PictureFiles gTitleTopU01Files[2];
+extern struct PictureFiles gTitleFiles[10];
 
 void UpdateTitleWobble(struct TitlePictureWork *work);
 void SetupTitleWobble(struct TitlePictureWork *work);
@@ -73,3 +81,19 @@ void AdvanceTitleButton(void);
 void StartTitleButtons(s32 buttonSet);
 void AdvanceTitleTopPictures(void);
 void AdvanceTitleMenu(void);
+
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
+
+struct PictureFileNames;
+struct TextParams;
+
+extern char *gTextStrings[][5];
+extern struct TextParams gTextParams[];
+
+void TitleMenuLoad(void);
+s32 TitleMenuLoadBg(void);
+s32 TitleMenuInitDisplay(void);
+void TitleMenuExit(void);
+void TitleMenuUpdate(void);
+void TitleMenuInit(void);

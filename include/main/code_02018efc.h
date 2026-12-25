@@ -1,20 +1,38 @@
 #pragma once
 
+#include "multiboot_communication.h"
 #include "types.h"
+
+struct BackgroundFileNames;
+s32 GetRecipeIdByOrder(s32 order);
+s32 GetUnlockedSingleStepCount(void);
+s32 GetSingleStepCount(void);
+s32 GetSingleStepIndexByOrder(s32 order);
+BOOL SetRecipeBgFileNumber(struct BackgroundFileNames *background);
+s32 RecordRecipeScore(s32 score);
+s32 ComputeRecipeScore(void);
+void UnlockRecipes(void);
+void UnlockSingleSteps(void);
+BOOL IsStepKeptInMix(s32 position, s32 stepId);
+void ResetSaveData(void);
+s32 GetNewRecipeId(void);
+void SetNewRecipeId(s32 a0);
+
 #include "animation_data_unpack.h"
 #include "cell_data_unpack.h"
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
-#include "main/code_020187d8.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018d50.h"
 #include "main/code_0207a3a8.h"
+struct ImageProxy;
+struct CharsData;
+struct PaletteProxy;
 
 struct Unk02008cf8B;
 struct SingleStep;
 struct VramBlock;
 struct Unk0207a9cc;
-struct PaletteProxy;
-struct CharsData;
-struct ImageProxy;
 struct Unk0209ff90;
 struct RecipeTexts;
 struct RecipeText;
@@ -39,27 +57,6 @@ struct VramBlock {
     /* 08 */ s32 mOffset;
     /* 0c */ s32 mSize;
     /* 10 */ s32 mUsed;
-};
-
-struct PaletteProxy {
-    /* 0 */ s32 mFormat;
-    /* 4 */ s32 mExtendedPltt;
-    /* 8 */ s32 mAddresses[1];
-};
-
-struct CharsData {
-    /* 00 */ u16 mHeight;
-    /* 02 */ u16 mWidth;
-    /* 04 */ s32 mTexFormat;
-    /* 08 */ s32 mMapping;
-    /* 0c */ u32 mCharFormatBits;
-    /* 10 */ s32 mSize;
-    /* 14 */ void *mData;
-};
-
-struct ImageProxy {
-    /* 00 */ s32 mAddresses[3];
-    /* 0c */ struct TexImageInfo mTexInfo;
 };
 
 struct Unk0209ff90 {
@@ -102,6 +99,27 @@ struct Recipe {
 struct PauseTextSlots {
     /* 0 */ s32 mHeadingSlot;
     /* 4 */ s32 mInstructionSlot;
+};
+
+struct PaletteProxy {
+    /* 0 */ s32 mFormat;
+    /* 4 */ s32 mExtendedPltt;
+    /* 8 */ s32 mAddresses[1];
+};
+
+struct CharsData {
+    /* 00 */ u16 mHeight;
+    /* 02 */ u16 mWidth;
+    /* 04 */ s32 mTexFormat;
+    /* 08 */ s32 mMapping;
+    /* 0c */ u32 mCharFormatBits;
+    /* 10 */ s32 mSize;
+    /* 14 */ void *mData;
+};
+
+struct ImageProxy {
+    /* 00 */ s32 mAddresses[3];
+    /* 0c */ struct TexImageInfo mTexInfo;
 };
 
 struct PictureFiles {

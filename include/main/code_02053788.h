@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
 #include "main/code_02031cc4.h"
 
 void MemcpyWrapper(void *dest, void *src, s32 size);

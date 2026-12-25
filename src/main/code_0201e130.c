@@ -1,29 +1,92 @@
-#include "main/code_020222d8.h"
-#include "main/code_020263d4.h"
-#include "main/code_0201e4c8.h"
+#include "main/code_0201e130.h"
+#include "main/code_0201f48c.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
 #include "main/code_02000b44.h"
-#include "main/code_020166d8.h"
-#include "main/code_020187d8.h"
-#include "main/code_020194b8.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
-#include "main/code_0201c078.h"
-#include "main/code_02027e0c.h"
+#include "main/code_0201c9a8.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
 #include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02053788.h"
+#include "main/code_020537e8.h"
+#include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
-// Which picture of a title menu row a task moves.
-#define TITLE_SIDE_BUTTON 0
-#define TITLE_SIDE_LEFT 1
-#define TITLE_SIDE_RIGHT 2
+#include "registers.h"
+#include "main/code_020263d4.h"
+#include "main/code_020166d8.h"
+#include "main/code_02027e0c.h"
+#include "main/code_020222d8.h"
+#include "main/code_02037b8c.h"
+#include "main/code_02053788.h"
 
-void (*gTitleMenuNextScene)();
-struct PictureFiles gTitleFiles[8];
+void TitleMenuInit(void) {
+    struct Unk02008cf8B *task;
 
-s32 data_020d3ae8;
-s32 gTitleButtonSet;
+    task = GetCurrentTask();
+    gTitleMenuNextScene = NULL;
+    MemsetWrapper(GetCooking(), 0, 0x180);
+    TitleMenuInitDisplay();
+    TitleMenuLoadBg();
+    TitleMenuLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(0);
+    AddTask(AdvanceTitleMenu, 0x10);
+    task->mUnk_00 = TitleMenuUpdate;
+    task->mUnk_14 = TitleMenuExit;
+    SetDisplaysOn(1);
+    PlayMusic(1);
+}
+
+void TitleMenuUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gTitleMenuNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+    }
+}
+
+void TitleMenuExit(void) {
+    s32 fileIndex;
+    struct PictureFiles *files;
+
+    DeleteAllTexts();
+    FreeAllPictures();
+    FreeAllShapes();
+    files = gTitleFiles;
+    fileIndex = 0;
+    do {
+        ReleasePictureFiles(files);
+        fileIndex++;
+        files++;
+    } while (fileIndex < 0xa);
+}
+
+s32 TitleMenuInitDisplay(void) {
+    s32 power;
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 0x20, 0xa, 7);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xa, 7);
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xd, 4);
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
 struct TitleButton gTitleButtons[2][4] = {
     {{1, {0}, 1, RecipeSelectInit},
      {1, {0}, 3, RecipeSelectInit},
@@ -34,7 +97,85 @@ struct TitleButton gTitleButtons[2][4] = {
      {1, {0}, 1, RecipeSelectInit},
      {1, {0}, 1, RecipeSelectInit}},
 };
-struct PictureFiles gTitleTopU01Files[2];
+
+s32 TitleMenuLoadBg(void) {
+    struct BackgroundFileNames backgrounds[3] = {
+        {{3, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
+          "data/is/menu/bg/info_D03_bg00.NSCR"},
+         0,
+         0,
+         1},
+        {{7, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
+          "data/is/menu/bg/info_D03_bg00.NSCR"},
+         0,
+         0,
+         1},
+        {{5, "data/is/title/bg/top_U01_bg000.NCGR", "data/is/title/bg/top_U01_bg000.NCLR",
+          "data/is/title/bg/top_U01_bg000.NSCR"},
+         0,
+         2,
+         3},
+    };
+
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadBackground(&backgrounds[2], NULL);
+    LoadPaletteRange(0, 2, 0, 1, "data/is/menu/bg/info_D03_bg00.NCLR");
+    *(volatile s32 *) 0x4001014 = 0x40000;
+    ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
+    ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
+    return 0x5000400;
+}
+
+void TitleMenuLoad(void) {
+    s32 fileIndex;
+    struct PictureFileNames fileNames[10] = {
+        {{0, 0, "data/is/title/obj/top_D00_oj00*.NCBR", "data/is/title/obj/top_D00_oj000.NCER",
+          "data/is/title/obj/top_D00_oj000.NANR", "data/is/title/obj/top_D00_oj000.NCLR"}},
+        {{0, 0, "data/is/title/obj/top_D01_oj00*.NCBR", "data/is/title/obj/top_D01_oj000.NCER",
+          "data/is/title/obj/top_D01_oj000.NANR", "data/is/title/obj/top_D01_oj000.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D03_oj01.NCBR", "data/is/menu/obj/info_D03_oj01.NCER", 0,
+          "data/is/menu/obj/info_D03_oj01.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D03_oj02.NCBR", "data/is/menu/obj/info_D03_oj02.NCER", 0,
+          "data/is/menu/obj/info_D03_oj02.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D03_oj03.NCBR", "data/is/menu/obj/info_D03_oj03.NCER", 0,
+          "data/is/menu/obj/info_D03_oj03.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D03_oj04.NCBR", "data/is/menu/obj/info_D03_oj04.NCER", 0,
+          "data/is/menu/obj/info_D03_oj04.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D03_oj05.NCBR", "data/is/menu/obj/info_D03_oj05.NCER", 0,
+          "data/is/menu/obj/info_D03_oj05.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/is/title/obj/top_U01_oj00.NCGR", 0, "data/is/title/obj/top_U01_oj00.NCER",
+          "data/is/title/obj/top_U01_oj00.NANR", "data/is/title/obj/top_U01_oj00.NCLR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
+
+    for (fileIndex = 0; fileIndex < 0xa; fileIndex++) {
+        LoadPictureFiles(&fileNames[fileIndex], &gTitleFiles[fileIndex]);
+    }
+    LoadFontPalette(3);
+}
+
+// Which picture of a title menu row a task moves.
+#define TITLE_SIDE_BUTTON 0
+#define TITLE_SIDE_LEFT 1
+#define TITLE_SIDE_RIGHT 2
+
+// 0: top D00
+// 1: top D01
+// 2: info D03 oj01
+// 3: info D03 oj02
+// 4: info D03 oj03
+// 5: info D03 oj04
+// 6: info D03 oj05
+// 7: main font
+// 8: top U01
+// 9: sub font
+struct PictureFiles gTitleFiles[10];
+s32 gIntroPlaying;
+
+void (*gTitleMenuNextScene)();
+s32 data_020d3ae8;
 
 void AdvanceTitleMenu(void) {
     struct TitleMenuWork *work;
@@ -83,7 +224,7 @@ void AdvanceTitleTopPictures(void) {
             work->mTopD00Picture->mScaleY = 0;
             flat = work->mTopD00Picture;
             flat->mScaleX = flat->mScaleY;
-            work->mTopU01Picture = CreatePicture(PICTURE_KIND_SUB, gTitleTopU01Files, -1, 0, PICTURE_SUB_OBJ_MODE);
+            work->mTopU01Picture = CreatePicture(PICTURE_KIND_SUB, &gTitleFiles[8], -1, 0, PICTURE_SUB_OBJ_MODE);
             PlacePicture(work->mTopU01Picture, 0x80, 0x6c, 3);
             RandomizePictureAnimTime(work->mTopU01Picture);
             work->mState = work->mState + 1;
@@ -469,4 +610,153 @@ void UpdateTitleWobble(struct TitlePictureWork *work) {
         return;
     }
     SetupTitleWobble(work);
+}
+
+s32 gTitleButtonSet;
+
+void AdvanceIntroWait(void) {
+    struct CookingState *cooking;
+    void (**task)();
+
+    cooking = GetCooking();
+    task = GetCurrentTask();
+    if (cooking->mUnk_1c != 0) {
+        return;
+    }
+    SetIntroPlaying(TRUE);
+    *task = AdvanceIntro;
+}
+
+void AdvanceIntro(void) {
+    struct CookingState *cooking;
+    struct IntroWork *work;
+    struct Picture *flat;
+    s32 frames;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
+    s32 hideFrames;
+    struct Picture *swellX;
+    struct Picture *swellY;
+    struct Picture *shrinkX;
+    struct Picture *shrinkY;
+    struct Picture *gone;
+    s32 image;
+    struct RandomState *random;
+
+    GetPressedTouch();
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    switch (work->mState) {
+        case 0:
+            StopMusic();
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 1);
+            SetTasksPaused(1);
+            work->mState = work->mState + 1;
+            work->mImageIndex = 0;
+            break;
+        case 1:
+            if (IsFadingIn() != 0) {
+                return;
+            }
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, GetMess02Files(), work->mImageIndex, -1, PICTURE_SCALED);
+            PlacePicture(work->mPicture, 0x80, 0x60, 0);
+            work->mPicture->mScaleY = 0;
+            flat = work->mPicture;
+            flat->mScaleX = flat->mScaleY;
+            work->mState = work->mState + 1;
+            break;
+        case 2:
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames;
+            if (frames <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
+                return;
+            }
+            if (frames <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
+                return;
+            }
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
+            PlaySoundEffect(0xd);
+            break;
+        case 3:
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames < 9) {
+                return;
+            }
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
+            break;
+        case 4:
+            work->mStateFrames = work->mStateFrames + 1;
+            hideFrames = work->mStateFrames;
+            if (hideFrames <= 4) {
+                swellX = work->mPicture;
+                swellX->mScaleX = swellX->mScaleX + 0x100;
+                swellY = work->mPicture;
+                swellY->mScaleY = swellY->mScaleX;
+                return;
+            }
+            if (hideFrames <= 0xb) {
+                shrinkX = work->mPicture;
+                shrinkX->mScaleX = shrinkX->mScaleX - 0x200;
+                shrinkY = work->mPicture;
+                shrinkY->mScaleY = shrinkY->mScaleX;
+                return;
+            }
+            work->mPicture->mScaleY = 0;
+            gone = work->mPicture;
+            gone->mScaleX = gone->mScaleY;
+            work->mStateFrames = 0;
+            work->mImageIndex = work->mImageIndex + 1;
+            image = work->mImageIndex;
+            if (image > 2) {
+                work->mState = work->mState + 1;
+            } else {
+                work->mPicture->mImageIndex = image;
+                work->mState = 2;
+            }
+            break;
+        case 5:
+            FreePictureAndClearPointer((&work->mPicture));
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, 0);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 0);
+            SetTasksPaused(0);
+            if (cooking->mCookMode == 4) {
+                PlayMusic(2);
+            } else {
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                PlayMusic((u16) ((u16) ((u32) ((random->mValue >> 0x10) * 4) >> 0x10) + 3));
+            }
+            work->mRemoveRequested = TRUE;
+            work->mState = 0x63;
+            SetIntroPlaying(FALSE);
+            break;
+        case 0x63:
+            break;
+    }
+}
+
+BOOL IsIntroPlaying(void) {
+    return gIntroPlaying;
+}
+
+void SetIntroPlaying(s32 playing) {
+    gIntroPlaying = playing;
 }

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
 
 #define CUT_SQUID_DRAG_IDLE 0
 #define CUT_SQUID_DRAG_ACTIVE 1

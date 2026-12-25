@@ -1,23 +1,996 @@
 #include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
+#include "code_020015b0.h"
+#include "code_020084c8.h"
+#include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
-#include "main/code_020187d8.h"
-#include "main/code_020194b8.h"
-#include "main/code_0201f1a4.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201e130.h"
+#include "main/code_0201f48c.h"
 #include "main/code_020222d8.h"
 #include "main/code_020263d4.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
 #include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
+#include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
+#include "registers.h"
+#include "main/code_020537e8.h"
+#include "main/code_02053788.h"
 
+void StepSelectInit(void) {
+    struct Unk02008cf8B *task;
+
+    task = GetCurrentTask();
+    gStepSelectNextScene = NULL;
+    gStepSelectState = STEP_SELECT_LOADING;
+    StepSelectInitDisplay();
+    StepSelectLoadBg();
+    StepSelectLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(0);
+    AddTask(AdvanceStepSelect, 0x10);
+    AddTask(ScrollStepSelectBg, 0x10);
+    task->mUnk_00 = StepSelectUpdate;
+    task->mUnk_14 = StepSelectExit;
+    SetDisplaysOn(1);
+    PlayMusic(1);
+}
+
+void StepSelectUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*nextScene)();
+
+    task = GetCurrentTask();
+    nextScene = gStepSelectNextScene;
+    if (nextScene != NULL) {
+        task->mUnk_1c = nextScene;
+        task->mUnk_00 = FadeOutToNextScene;
+    }
+}
+
+void StepSelectExit(void) {
+    s32 fileIndex;
+    struct PictureFiles *files;
+
+    DeleteAllTexts();
+    FreeAllPictures();
+    FreeAllShapes();
+    files = gStepSelectFiles;
+    fileIndex = 0;
+    do {
+        ReleasePictureFiles(files);
+        fileIndex++;
+        files++;
+    } while (fileIndex < 7);
+}
+
+s32 StepSelectInitDisplay(void) {
+    s32 power;
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1900;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void StepSelectLoadBg(void) {
+    struct BackgroundFileNames backgrounds[3] = {
+        {{3, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 1},
+        {{7, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 1},
+        {{4, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG02.NSCR"}, 0, 2, 3},
+    };
+
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadBackground(&backgrounds[2], NULL);
+}
+
+void ScrollStepSelectBg(void) {
+    struct StepSelectScrollWork *work;
+    s32 subScroll;
+    s32 mainScroll;
+
+    work = GetCurrentTask();
+    work->mScrollFrames = work->mScrollFrames + 1;
+    subScroll = -work->mScrollFrames;
+    reg_G2S_DB_BG3OFS = 0x1ff & (subScroll / 4);
+    mainScroll = work->mScrollFrames;
+    reg_G2_BG3OFS = 0x1ff & (mainScroll / 4);
+}
+
+void StepSelectLoad(void) {
+    s32 fileIndex;
+    struct PictureFileNames fileNames[7] = {
+        {{0, 0, "data/is/menu/obj/info_D00_oj00*.NCBR", "data/is/menu/obj/info_D00_oj000.NCER",
+          "data/is/menu/obj/info_D00_oj000.NANR", "data/is/menu/obj/info_D00_oj000.NCLR"}},
+        {{0, 0, "data/is/menu/obj/info_D00_oj01.NCBR", "data/is/menu/obj/info_D00_oj01.NCER", 0,
+          "data/is/menu/obj/info_D00_oj01.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/is/menu/obj/info_U00_oj00.NCGR", 0, "data/is/menu/obj/info_U00_oj00.NCER",
+          "data/is/menu/obj/info_U00_oj00.NANR", "data/is/menu/obj/info_U00_oj00.NCLR"}},
+        {{2, "data/com/obj/cook_U_oj00.NCGR", 0, "data/com/obj/cook_U_oj00.NCER", "data/com/obj/cook_U_oj00.NANR"}},
+        {{2, "data/is/menu/obj/info_U03_oj00*.NCGR", 0, "data/is/menu/obj/info_U03_oj000.NCER",
+          "data/is/menu/obj/info_U03_oj000.NANR"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
+
+    for (fileIndex = 0; fileIndex < 7; fileIndex++) {
+        LoadPictureFiles(&fileNames[fileIndex], &gStepSelectFiles[fileIndex]);
+    }
+    LoadPaletteRange(1, 2, 5, 3, "data/com/obj/cook_U_oj00.NCLR");
+    LoadPaletteRange(1, 2, 3, 1, "data/is/menu/obj/info_U03_oj000.NCLR");
+    LoadFontPalette(3);
+}
+
+void AdvanceStepSelect(void) {
+    struct StepSelectWork *work;
+    struct CookingState *cooking;
+    s32 pick;
+    struct RecipeChange *recipeChange;
+    s32 clearIndex;
+    s32 added;
+    s32 stepPos;
+    s32 stepId;
+    struct Recipe *recipe;
+    struct Picture *picture;
+
+    GetPressedTouch();
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    switch (work->mState) {
+        case 0:
+            cooking->mStepStatus = 0;
+            CreateStepSelectPictures(work);
+            CreateStepCards(0);
+            gStepCheerRequest = 1;
+            AddTask(AdvanceBackButton, 0x10);
+            AddTask(AdvanceCheerBubble, 0x10);
+            work->mState++;
+            break;
+        case 1:
+            if (IsFadingIn() != 0) {
+                return;
+            }
+            if (GetPictureAnimFrame(work->mUnk_44) < 9) {
+                return;
+            }
+            SetPictureAnimSpeed(work->mUnk_48, 0x3000);
+            work->mUnk_48->mAlpha = 0x1f;
+            PrintRecipeName();
+            work->mState++;
+            break;
+        case 2:
+            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] < 0x129) {
+                SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+                SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+                PlaySoundEffect(5);
+            }
+            work->mState++;
+            break;
+        case 3:
+            if (cooking->mCookMode == 1) {
+                if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] <= 0x129) {
+                    work->mState = 4;
+                    return;
+                }
+                AddTask(AdvanceRecipeChangeMenu, 0x10);
+                work->mState = 5;
+                return;
+            }
+            work->mState = 4;
+            break;
+        case 4:
+            if (GetPictureAnimFrame(work->mUnk_2c) < 3) {
+                return;
+            }
+            PrintStepInfo();
+            if (cooking->mCookMode == 2) {
+                CreateStepArrows();
+            }
+            gStepSelectState = STEP_SELECT_READY;
+            work->mState = 0xa;
+            break;
+        case 5:
+            pick = gRecipeChangePick;
+            if (pick == -1) {
+                return;
+            }
+            recipeChange = cooking->mRecipeChange;
+            if (pick != recipeChange->mCount - 1) {
+                cooking->mRecipeId = recipeChange->mOptions[pick].mRecipeId;
+                cooking->mRecipe = GetRecipe(cooking->mRecipeId);
+                cooking->mRecipeStepIndex = cooking->mRecipeChange->mOptions[gRecipeChangePick].mRecipeStepIndex;
+                for (clearIndex = cooking->mStepIndex; clearIndex < 0x28; clearIndex++) {
+                    cooking->mSteps[clearIndex].mStepId = 0;
+                }
+                added = 0;
+                cooking->mStepCount = cooking->mStepIndex;
+                for (stepPos = cooking->mRecipeStepIndex;
+                     (stepId = (recipe = cooking->mRecipe)->mStepIds[stepPos]) != 0; stepPos++) {
+                    if (stepId < 0x128) {
+                        cooking->mSteps[cooking->mStepIndex + added].mStepId = recipe->mStepIds[stepPos];
+                        added++;
+                        cooking->mStepCount++;
+                    }
+                }
+                RefreshCurrentStep();
+                gRebuildStepCards = TRUE;
+                work->mState = 0x58;
+                work->mStateFrames = 0;
+                gStepCheerRequest = 2;
+            } else {
+                cooking->mRecipeStepIndex = cooking->mRecipeStepIndex + 1;
+                work->mStateFrames = 0xa;
+                work->mState = 0x42;
+                gStepCheerRequest = 3;
+            }
+            gRecipeChangePick = 0;
+            break;
+        case 0x42:
+            work->mStateFrames--;
+            if (work->mStateFrames >= 0) {
+                return;
+            }
+            PlaySoundEffect(5);
+            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            work->mState = 4;
+            break;
+        case 0xa:
+            if (work->mStateFrames == 0) {
+                PlaySoundEffect(0x15);
+            }
+            work->mStateFrames++;
+            if (gStepSelectState != STEP_SELECT_PICKED) {
+                return;
+            }
+            RestartPictureAnim(3, work->mUnk_2c);
+            RestartPictureAnim(3, work->mUnk_30);
+            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            PlaySoundEffect(0x16);
+            gStepCheerRequest = 0;
+            work->mStateFrames = 0;
+            work->mState = 0x63;
+            break;
+        case 0x58:
+            CreateStepCards(cooking->mStepIndex);
+            gRebuildStepCards = FALSE;
+            RestartPictureAnim(3, work->mUnk_3c);
+            SetPictureAnimSpeed(work->mUnk_3c, 0x4000);
+            DeleteTextsOfKind(PICTURE_KIND_SUB);
+            work->mState--;
+            break;
+        case 0x57:
+            if (IsPictureAnimFinished(work->mUnk_3c) != 1) {
+                return;
+            }
+            picture = work->mUnk_3c;
+            SetPictureAnim(picture, picture->mImageIndex);
+            SetPictureAnimSpeed(work->mUnk_3c, 0x4000);
+            work->mState--;
+            break;
+        case 0x56:
+            if (IsPictureAnimFinished(work->mUnk_3c) != 1) {
+                return;
+            }
+            PrintRecipeName();
+            PlaySoundEffect(5);
+            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            work->mState = 3;
+            break;
+        case 0x63:
+            if (GetPictureAnimFrame(work->mUnk_2c) == 6 && work->mStateFrames == 0) {
+                PlaySoundEffect(6);
+                work->mStateFrames = 1;
+            }
+            if (IsPictureAnimFinished(work->mUnk_2c) == 1) {
+                gStepSelectState = STEP_SELECT_LEAVING;
+                if (work->mNextSceneFunc != NULL) {
+                    work->mStateFrames++;
+                    if (work->mStateFrames > 0x18) {
+                        gStepSelectNextScene = work->mNextSceneFunc;
+                        work->mNextSceneFunc = NULL;
+                    }
+                }
+            }
+            if (GetPictureAnimFrame(work->mUnk_2c) != 5) {
+                return;
+            }
+            DeleteTextsOfKind(PICTURE_KIND_MAIN);
+            break;
+    }
+}
+
+void CreateStepSelectPictures(struct StepSelectWork *work) {
+    GetCooking();
+    work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 0, 0);
+    PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mUnk_2c, 0);
+    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 1, 0);
+    PlacePicture(work->mUnk_30, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mUnk_30, 0);
+    work->mUnk_34 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 1, -1, 0);
+    PlacePicture(work->mUnk_34, 0x80, 0x60, 0x3c);
+    work->mUnk_38 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0, -1, PICTURE_SCALED);
+    PlacePicture(work->mUnk_38, 0x80, 0x64, 0x3c);
+    work->mUnk_38->mScaleX = 0x1080;
+    work->mUnk_38->mScaleY = 0x1200;
+    work->mUnk_3c = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 4, -1, 0);
+    PlacePicture(work->mUnk_3c, 0x80, 0x60, 0x1d);
+    work->mUnk_3c = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 5, 0);
+    PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mUnk_3c, 0x3000);
+    work->mUnk_40 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[4], -1, 3, PICTURE_KEEP_LOOK);
+    PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
+    work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 1, 0);
+    PlacePicture(work->mUnk_44, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mUnk_44, 0x3000);
+    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 2, 0);
+    PlacePicture(work->mUnk_48, 0x80, 0x60, 1);
+    SetPictureAnimSpeed(work->mUnk_48, 0);
+    work->mUnk_48->mAlpha = 0;
+}
+
+s32 gStepArrowMovedBits;
 s32 gRecipeChangePick;
 s32 gStepCheerRequest;
-s32 gStepSelectState;
-struct PictureFiles gStepSelectSubFontFiles;
 
-struct PictureFiles gCheerBubbleFiles;
+s32 gStepSelectState;
+s32 gRebuildStepCards;
+
+void CreateStepArrows(void) {
+    s32 arrowIndex;
+
+    GetCooking();
+    for (arrowIndex = 0; arrowIndex < 2; arrowIndex++) {
+        AddTask(AdvanceStepArrow, 0x10)->mUnk_24 = arrowIndex;
+    }
+}
+
+void AdvanceStepArrow(void) {
+    struct CookingState *cooking;
+    struct StepArrowWork *work;
+    s32 movedBits;
+    s32 state;
+    struct Picture *newPicture;
+    s32 popFrame;
+    struct Picture *growingPicture;
+    struct Picture *growingPictureCopy;
+    struct Picture *settlingPicture;
+    struct Picture *settlingPictureCopy;
+    struct Picture *restingPicture;
+    s32 shrinkFrame;
+    struct Picture *swellingPicture;
+    struct Picture *swellingPictureCopy;
+    struct Picture *shrinkingPicture;
+    struct Picture *shrinkingPictureCopy;
+    struct Picture *hiddenPicture;
+    s32 downIndex;
+    s32 upIndex;
+
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    movedBits = gStepArrowMovedBits;
+    if (movedBits != 0 && (movedBits & (1 << work->mArrowIndex)) != 0) {
+        gStepArrowMovedBits = 0;
+    }
+    state = work->mState;
+    switch (state) {
+        case 0:
+            gStepArrowBusy = FALSE;
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, work->mArrowIndex + 0xa, PICTURE_SCALED);
+            if (work->mArrowIndex == 0) {
+                PlacePicture(work->mPicture, 0xe, 0x7e, 9);
+            } else {
+                PlacePicture(work->mPicture, 0xf2, 0x7e, 9);
+            }
+            work->mPicture->mScaleY = 0;
+            newPicture = work->mPicture;
+            newPicture->mScaleX = newPicture->mScaleY;
+            if (CanStepArrowMove(work, cooking) == FALSE) {
+                work->mState = 3;
+            } else {
+                work->mState = work->mState + 1;
+            }
+            break;
+        case 1:
+            gStepArrowBusy = TRUE;
+            work->mStateFrames = work->mStateFrames + 1;
+            popFrame = work->mStateFrames;
+            if (popFrame <= 9) {
+                growingPicture = work->mPicture;
+                growingPicture->mScaleX = growingPicture->mScaleX + 0x200;
+                growingPictureCopy = work->mPicture;
+                growingPictureCopy->mScaleY = growingPictureCopy->mScaleX;
+                return;
+            }
+            if (popFrame <= 0xb) {
+                settlingPicture = work->mPicture;
+                settlingPicture->mScaleX = settlingPicture->mScaleX - 0x100;
+                settlingPictureCopy = work->mPicture;
+                settlingPictureCopy->mScaleY = settlingPictureCopy->mScaleX;
+                return;
+            }
+            work->mPicture->mScaleY = 0x1000;
+            restingPicture = work->mPicture;
+            restingPicture->mScaleX = restingPicture->mScaleY;
+            gStepArrowBusy = FALSE;
+            work->mStateFrames = 0;
+            work->mState = 3;
+            break;
+        case 2:
+            gStepArrowBusy = TRUE;
+            if (work->mPicture->mScaleX == 0) {
+                work->mState = 0x63;
+                return;
+            }
+            work->mStateFrames = work->mStateFrames + 1;
+            shrinkFrame = work->mStateFrames;
+            if (shrinkFrame <= 2) {
+                swellingPicture = work->mPicture;
+                swellingPicture->mScaleX = swellingPicture->mScaleX + 0x100;
+                swellingPictureCopy = work->mPicture;
+                swellingPictureCopy->mScaleY = swellingPictureCopy->mScaleX;
+                return;
+            }
+            if (shrinkFrame <= 9) {
+                shrinkingPicture = work->mPicture;
+                shrinkingPicture->mScaleX = shrinkingPicture->mScaleX - 0x200;
+                shrinkingPictureCopy = work->mPicture;
+                shrinkingPictureCopy->mScaleY = shrinkingPictureCopy->mScaleX;
+                return;
+            }
+            work->mPicture->mScaleY = 0;
+            hiddenPicture = work->mPicture;
+            hiddenPicture->mScaleX = hiddenPicture->mScaleY;
+            work->mStateFrames = 0;
+            if (gStepSelectState != STEP_SELECT_READY) {
+                work->mState = 0x63;
+            } else {
+                work->mState = 3;
+            }
+            gStepArrowBusy = FALSE;
+            break;
+        case 3:
+            if (gStepSelectState != STEP_SELECT_READY) {
+                work->mState = 2;
+                return;
+            }
+            if (IsPicturePressed(work->mPicture, gStepArrowBusy) == 0 && gStepArrowMovedBits == 0) {
+                return;
+            }
+            if (gStepArrowMovedBits == 0) {
+                if (work->mArrowIndex == 0) {
+                    downIndex = cooking->mStepIndex;
+                    if (downIndex == 0) {
+                        return;
+                    }
+                    cooking->mStepIndex = downIndex - 1;
+                } else {
+                    upIndex = cooking->mStepIndex;
+                    if (upIndex == cooking->mStepCount - 1) {
+                        return;
+                    }
+                    cooking->mStepIndex = upIndex + 1;
+                }
+                gStepArrowMovedBits = 1 << work->mArrowIndex;
+                RefreshCurrentStep();
+                PrintStepInfo();
+                PlaySoundEffect(7);
+            }
+            if (CanStepArrowMove(work, cooking) == FALSE) {
+                if (work->mPicture->mScaleX == 0) {
+                    return;
+                }
+                gStepArrowBusy = TRUE;
+                PlaySoundEffect(0x16);
+                work->mState = 2;
+                return;
+            }
+            if (work->mPicture->mScaleX != 0) {
+                return;
+            }
+            gStepArrowBusy = TRUE;
+            PlaySoundEffect(0x15);
+            work->mState = 1;
+            break;
+    }
+}
+
+BOOL CanStepArrowMove(struct StepArrowWork *work, struct CookingState *cooking) {
+    if (work->mArrowIndex == 0) {
+        if (cooking->mStepIndex == 0) {
+            return FALSE;
+        }
+    } else if (cooking->mStepIndex == cooking->mStepCount - 1) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+void CreateStepCards(s32 first) {
+    s32 i;
+    struct CookingState *cooking;
+
+    i = first;
+    cooking = GetCooking();
+    if (cooking->mSteps[i].mStepId == 0) {
+        return;
+    }
+    do {
+        AddTask(AdvanceStepCard, 0x10)->mUnk_24 = i;
+        i++;
+    } while (cooking->mSteps[i].mStepId != 0);
+}
+
+void AdvanceStepCard(void) {
+    s16 posX;
+    s16 posY;
+    struct CookingState *cooking;
+    struct StepCardWork *work;
+    s32 selectState;
+    struct Picture *picture;
+    s32 axis;
+    s32 scaleX;
+    s32 scaleY;
+    u16 newScaleX;
+    u16 newScaleY;
+    s32 shrinking;
+    struct Picture *smallPicture;
+    s32 flippedToGrow;
+    struct Picture *largePicture;
+    s32 flippedToShrink;
+    struct Picture *restScalePicture;
+    struct RandomState *random;
+    s32 moveFrames;
+    s32 movingBack;
+    struct Picture *lowPicture;
+    s32 flippedForward;
+    struct Picture *highPicture;
+    s32 flippedBack;
+    struct Picture *restPicture;
+    struct RandomState *moveRandom;
+
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    switch (work->mState) {
+        case 0:
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles[1],
+                              GetStepInfo(cooking->mSteps[work->mStepIndex].mStepId)->mGameKind, -1, PICTURE_SCALED);
+            PlaceStepCard(work);
+            work->mState = work->mState + 1;
+            break;
+        case 1:
+            selectState = gStepSelectState;
+            if (selectState <= STEP_SELECT_READY) {
+                if (gStepArrowMovedBits != 0) {
+                    PlaceStepCard(work);
+                    work->mWaitFrames = work->mWaitFrames + 1;
+                }
+                if (gRebuildStepCards != FALSE && cooking->mStepIndex <= work->mStepIndex) {
+                    work->mState = 0x63;
+                }
+                if (work->mStepIndex - cooking->mStepIndex == 0 &&
+                    IsPicturePressed(work->mPicture, gRecipeChangePick | gStepSelectState) != 0) {
+                    PlaySoundEffect(2);
+                    AddTask(AdvanceStepPickEffect, 0x10);
+                    work->mNextSceneFunc = cooking->mStepInfo->mSceneFunc;
+                    gStepSelectState = STEP_SELECT_PICKED;
+                }
+            } else if (selectState == STEP_SELECT_LEAVING && work->mNextSceneFunc != NULL) {
+                work->mState = 0xc7;
+            }
+            picture = work->mPicture;
+            axis = work->mStretchAxis;
+            scaleX = picture->mScaleX;
+            scaleY = picture->mScaleY;
+            posX = picture->mX;
+            posY = picture->mY;
+            if (axis != -1) {
+                if (work->mShrinking != FALSE) {
+                    newScaleX = scaleX - 0x100;
+                    newScaleY = scaleY - 0x100;
+                } else {
+                    newScaleX = scaleX + 0x100;
+                    newScaleY = scaleY + 0x100;
+                }
+                if (axis == 0) {
+                    picture->mScaleX = newScaleX;
+                    work->mPicture->mScaleY = newScaleY;
+                } else if (axis == 1) {
+                    picture->mScaleX = newScaleX;
+                } else if (axis == 2) {
+                    picture->mScaleY = newScaleY;
+                }
+                shrinking = work->mShrinking;
+                if (shrinking != FALSE) {
+                    smallPicture = work->mPicture;
+                    if (smallPicture->mScaleX < 0xc00 || smallPicture->mScaleY < 0xc00) {
+                        flippedToGrow = shrinking == FALSE;
+                        work->mShrinking = flippedToGrow;
+                        work->mStretchTurnCount = work->mStretchTurnCount + 1;
+                    }
+                } else {
+                    largePicture = work->mPicture;
+                    if (largePicture->mScaleX > 0x1400 || largePicture->mScaleY > 0x1400) {
+                        flippedToShrink = shrinking == FALSE;
+                        work->mShrinking = flippedToShrink;
+                        work->mStretchTurnCount = work->mStretchTurnCount + 1;
+                    }
+                }
+                if (work->mStretchTurnCount >= 2) {
+                    restScalePicture = work->mPicture;
+                    if (restScalePicture->mScaleX == 0x1000 && restScalePicture->mScaleY == 0x1000) {
+                        work->mStretchTurnCount = 0;
+                        random = GetRandomState();
+                        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                        work->mStretchAxis = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10);
+                    }
+                }
+            }
+            if (work->mMoveAxis == -1) {
+                return;
+            }
+            work->mMoveFrames = work->mMoveFrames + 1;
+            moveFrames = work->mMoveFrames;
+            if (moveFrames % 3 != 0) {
+                return;
+            }
+            if (work->mMoveBack != FALSE) {
+                posX--;
+                posY--;
+            } else {
+                posX++;
+                posY++;
+            }
+            if (work->mMoveAxis == 0) {
+                work->mPicture->mX = posX;
+            } else {
+                work->mPicture->mY = posY;
+            }
+            movingBack = work->mMoveBack;
+            if (movingBack != FALSE) {
+                lowPicture = work->mPicture;
+                if (lowPicture->mX < work->mBaseX - 1 || lowPicture->mY < work->mBaseY - 1) {
+                    flippedForward = movingBack == FALSE;
+                    work->mMoveBack = flippedForward;
+                    work->mMoveTurnCount = work->mMoveTurnCount + 1;
+                }
+            } else {
+                highPicture = work->mPicture;
+                if (highPicture->mX > work->mBaseX + 1 || highPicture->mY > work->mBaseY + 1) {
+                    flippedBack = movingBack == FALSE;
+                    work->mMoveBack = flippedBack;
+                    work->mMoveTurnCount = work->mMoveTurnCount + 1;
+                }
+            }
+            if (work->mMoveTurnCount < 2) {
+                return;
+            }
+            restPicture = work->mPicture;
+            if (restPicture->mX != work->mBaseX) {
+                return;
+            }
+            if (restPicture->mY != work->mBaseY) {
+                return;
+            }
+            work->mMoveTurnCount = 0;
+            moveRandom = GetRandomState();
+            moveRandom->mValue = moveRandom->mMultiplier * moveRandom->mValue + moveRandom->mIncrement;
+            work->mMoveAxis = (u16) ((u32) ((moveRandom->mValue >> 0x10) * 2) >> 0x10);
+            break;
+        case 0x63:
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
+            break;
+        case 0xc7:
+            work->mWaitFrames = work->mWaitFrames + 1;
+            if (work->mWaitFrames <= 0x14) {
+                return;
+            }
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
+            cooking->mSteps[cooking->mStepIndex].mResult = 2;
+            gStepSelectNextScene = work->mNextSceneFunc;
+            cooking->mStepStatus = 1;
+            StopMusic();
+            break;
+    }
+}
+
+// Places the card of one step from its distance to the current step.
+void PlaceStepCard(struct StepCardWork *work) {
+    s32 offset;
+    s32 distance;
+    struct RandomState *stretchRandom;
+    struct RandomState *shrinkRandom;
+    struct RandomState *axisRandom;
+    struct RandomState *backRandom;
+    s16 posX;
+    struct Picture *clampedPicture;
+    struct Picture *scaledPicture;
+    struct Picture *placedPicture;
+    s32 centerDistance;
+
+    offset = work->mStepIndex - GetCooking()->mStepIndex;
+    distance = offset < 0 ? -offset : offset;
+    if (offset == 0) {
+        stretchRandom = GetRandomState();
+        stretchRandom->mValue = stretchRandom->mMultiplier * stretchRandom->mValue + stretchRandom->mIncrement;
+        work->mStretchAxis = (u16) ((u32) ((stretchRandom->mValue >> 0x10) * 3) >> 0x10);
+        shrinkRandom = GetRandomState();
+        shrinkRandom->mValue = shrinkRandom->mMultiplier * shrinkRandom->mValue + shrinkRandom->mIncrement;
+        work->mShrinking = (u16) ((u32) ((shrinkRandom->mValue >> 0x10) * 2) >> 0x10);
+        work->mMoveAxis = -1;
+        work->mPicture->mScaleX = 0x1000;
+        work->mPicture->mScaleY = 0x1000;
+        PlacePicture(work->mPicture, (s16) (offset * 0x30 + 0x80), 0x96, 0x28);
+    } else {
+        work->mStretchAxis = -1;
+        axisRandom = GetRandomState();
+        axisRandom->mValue = axisRandom->mMultiplier * axisRandom->mValue + axisRandom->mIncrement;
+        work->mMoveAxis = (u16) ((u32) ((axisRandom->mValue >> 0x10) * 2) >> 0x10);
+        backRandom = GetRandomState();
+        backRandom->mValue = backRandom->mMultiplier * backRandom->mValue + backRandom->mIncrement;
+        work->mMoveBack = (u16) ((u32) ((backRandom->mValue >> 0x10) * 2) >> 0x10);
+        posX = distance > 4 ? (s16) 0x12c : (s16) (offset * (0x30 - (distance << 2)) + 0x80);
+        PlacePicture(work->mPicture, posX, 0x90, 0x28);
+        work->mPicture->mScaleX = 0x1000 - distance * 0x300;
+        clampedPicture = work->mPicture;
+        if (clampedPicture->mScaleX > 0x1000) {
+            clampedPicture->mScaleX = 0x1000;
+        }
+        scaledPicture = work->mPicture;
+        scaledPicture->mScaleY = scaledPicture->mScaleX;
+    }
+    work->mUnk_34 = 0;
+    work->mStretchTurnCount = work->mUnk_34;
+    work->mMoveFrames = 0;
+    work->mMoveTurnCount = work->mMoveFrames;
+    placedPicture = work->mPicture;
+    centerDistance = 0x80 - placedPicture->mX;
+    if (centerDistance < 0) {
+        centerDistance = -centerDistance;
+    }
+    SetPictureAlpha(placedPicture, 0x1f - centerDistance / 7);
+    work->mBaseX = work->mPicture->mX;
+    work->mBaseY = work->mPicture->mY;
+}
+
+void PrintRecipeName(void) {
+    struct CookingState *cooking;
+    struct TextParams *params;
+
+    cooking = GetCooking();
+    if (cooking->mCookMode == 3) {
+        params = SetupTextParams(7);
+        StrcpyWrapper(params->mString, "%");
+        StrcatWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
+        CreateTextFromTable(7, &gStepSelectFiles[6]);
+        return;
+    }
+    SetupTextParams(4)->mString = cooking->mRecipe->mName;
+    CreateTextFromTable(4, &gStepSelectFiles[6]);
+}
+
+void PrintStepInfo(void) {
+    struct CookingState *cooking;
+
+    cooking = GetCooking();
+    DeleteTextsOfKind(PICTURE_KIND_MAIN);
+    SetupTextParams(5)->mString = cooking->mStepInfo->mTitle;
+    CreateTextFromTable(5, &gStepSelectFiles[2]);
+    SetupTextParams(6)->mString = cooking->mStepInfo->mInstructions;
+    CreateTextFromTable(6, &gStepSelectFiles[2]);
+}
+
+void AdvanceRecipeChangeMenu(void) {
+    s32 count;
+    s32 textId;
+    struct CookingState *cooking;
+    struct RecipeChangeMenuWork *work;
+    s32 i;
+    s32 state;
+    struct Picture *headingPicture;
+    struct Picture *optionPicture;
+    s32 startFrame;
+    s32 frames;
+    struct TextParams *params;
+    struct TextParams *paramsCopy;
+    s32 popFrame;
+    struct Picture *settlingPicture;
+    struct Picture *settlingPictureCopy;
+    struct Picture *restingPicture;
+    struct Picture *growingPicture;
+    struct Picture *growingPictureCopy;
+    s32 leaveStart;
+    s32 leaveFrames;
+    s32 shrinkFrame;
+    struct Picture *shrinkingPicture;
+    struct Picture *shrinkingPictureCopy;
+    struct Picture *hiddenPicture;
+    struct Picture *swellingPicture;
+    struct Picture *swellingPictureCopy;
+
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    cooking->mRecipeChange = GetRecipeChange(cooking->mRecipeChangeIndex);
+    state = work->mState;
+    count = cooking->mRecipeChange->mCount;
+    switch (state) {
+        case 0:
+            gRecipeChangePick = -1;
+            work->mPictures[count] = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 2, -1, PICTURE_SCALED);
+            PlacePicture(work->mPictures[count], 0x80, 0x20, 6);
+            work->mPictures[count]->mScaleY = 0;
+            headingPicture = work->mPictures[count];
+            headingPicture->mScaleX = headingPicture->mScaleY;
+            for (i = 0; i < cooking->mRecipeChange->mCount; i++) {
+                work->mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 2, PICTURE_SCALED);
+                PlacePicture(work->mPictures[i], 0x80, (s16) (i * 0x1e + 0x4e), 5);
+                RandomizePictureAnimTime(work->mPictures[i]);
+                work->mPopStarts[i] = i * 2 + 2;
+                work->mPictures[i]->mScaleY = 0;
+                optionPicture = work->mPictures[i];
+                optionPicture->mScaleX = optionPicture->mScaleY;
+            }
+            work->mStateFrames = 0;
+            SetTextsVisible(PICTURE_KIND_MAIN, 0);
+            work->mState = work->mState + 1;
+            break;
+        case 1:
+            work->mStateFrames = work->mStateFrames + 1;
+            for (i = 0; i < cooking->mRecipeChange->mCount + 1; i++) {
+                startFrame = work->mPopStarts[i];
+                frames = work->mStateFrames;
+                if (frames >= startFrame) {
+                    if (frames - startFrame == 8) {
+                        if (i != count) {
+                            textId = 2;
+                            if (((struct SaveData *) GetSaveData())
+                                    ->mRecipes[cooking->mRecipeChange->mOptions[i].mRecipeId]
+                                    .mUnlockOrder != 0) {
+                                textId = 1;
+                            }
+                            params = SetupTextParams(textId + 8);
+                            paramsCopy = params;
+                            params->mX = 0x80;
+                            params->mY = i * 0x1e + 0x4e;
+                            StrcpyWrapper(paramsCopy->mString + 1,
+                                          cooking->mRecipeChange->mOptions[i].mNames[GetLanguage()]);
+                            work->mTextSlots[i] = CreateTextFromTable(textId + 8, &gStepSelectFiles[2]);
+                        } else {
+                            PlaySoundEffect(0x15);
+                            SetupTextParams(8);
+                            work->mTextSlots[i] = CreateTextFromTable(8, &gStepSelectFiles[2]);
+                        }
+                    }
+                    popFrame = work->mStateFrames - work->mPopStarts[i];
+                    if (popFrame <= 9) {
+                        growingPicture = work->mPictures[i];
+                        growingPicture->mScaleX = growingPicture->mScaleX + 0x200;
+                        growingPictureCopy = work->mPictures[i];
+                        growingPictureCopy->mScaleY = growingPictureCopy->mScaleX;
+                    } else if (popFrame <= 0xb) {
+                        settlingPicture = work->mPictures[i];
+                        settlingPicture->mScaleX = settlingPicture->mScaleX - 0x100;
+                        settlingPictureCopy = work->mPictures[i];
+                        settlingPictureCopy->mScaleY = settlingPictureCopy->mScaleX;
+                    } else {
+                        (work->mPictures[i])->mScaleY = 0x1000;
+                        restingPicture = work->mPictures[i];
+                        restingPicture->mScaleX = restingPicture->mScaleY;
+                        if (i == cooking->mRecipeChange->mCount - 1) {
+                            work->mStateFrames = 0;
+                            work->mState = 3;
+                        }
+                    }
+                }
+            }
+            break;
+        case 3:
+            for (i = 0; i < cooking->mRecipeChange->mCount; i++) {
+                if (IsPicturePressed(work->mPictures[i], 0) != 0) {
+                    work->mPickedIndex = i;
+                    FreePictureAnim(work->mPictures[i]);
+                    SetPictureCell(work->mPictures[i], 5);
+                    work->mStateFrames = 0;
+                    work->mState = work->mState + 1;
+                    if (i == cooking->mRecipeChange->mCount - 1) {
+                        PlaySoundEffect(3);
+                    } else {
+                        PlaySoundEffect(7);
+                    }
+                }
+            }
+            break;
+        case 4:
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 4) {
+                return;
+            }
+            for (i = cooking->mRecipeChange->mCount; i > 0; i--) {
+                work->mPopStarts[i] = i * 2 + 2;
+            }
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
+            break;
+        case 5:
+            work->mStateFrames = work->mStateFrames + 1;
+            for (i = 0; i < cooking->mRecipeChange->mCount + 1; i++) {
+                leaveStart = work->mPopStarts[i];
+                leaveFrames = work->mStateFrames;
+                if (leaveFrames >= leaveStart) {
+                    if (leaveFrames - leaveStart == 4) {
+                        if (i != count) {
+                            DeleteText(SetupTextParams(9)->mPictureKind, work->mTextSlots[i]);
+                        } else {
+                            DeleteText(SetupTextParams(8)->mPictureKind, work->mTextSlots[i]);
+                            gRecipeChangePick = work->mPickedIndex;
+                            PlaySoundEffect(0x16);
+                        }
+                    }
+                    shrinkFrame = work->mStateFrames - work->mPopStarts[i];
+                    if (shrinkFrame <= 2) {
+                        swellingPicture = work->mPictures[i];
+                        swellingPicture->mScaleX = swellingPicture->mScaleX + 0x100;
+                        swellingPictureCopy = work->mPictures[i];
+                        swellingPictureCopy->mScaleY = swellingPictureCopy->mScaleX;
+                    } else if (shrinkFrame <= 9) {
+                        shrinkingPicture = work->mPictures[i];
+                        shrinkingPicture->mScaleX = shrinkingPicture->mScaleX - 0x200;
+                        shrinkingPictureCopy = work->mPictures[i];
+                        shrinkingPictureCopy->mScaleY = shrinkingPictureCopy->mScaleX;
+                    } else {
+                        (work->mPictures[i])->mScaleY = 0;
+                        hiddenPicture = work->mPictures[i];
+                        hiddenPicture->mScaleX = hiddenPicture->mScaleY;
+                        if (i == cooking->mRecipeChange->mCount) {
+                            work->mStateFrames = 0;
+                            work->mState = 0x63;
+                        }
+                    }
+                }
+            }
+            break;
+        case 0x63:
+            for (i = 0; i < 5; i++) {
+                FreePictureAndClearPointer(&work->mPictures[i]);
+            }
+            SetTextsVisible(PICTURE_KIND_MAIN, 1);
+            work->mState = work->mState + 1;
+            work->mRemoveRequested = TRUE;
+            break;
+    }
+}
+
+// 0: step select pictures
+// 1: step card
+// 2: main font
+// 3: recipe info U00
+// 4: recipe cook objects
+// 5: cheer bubble
+// 6: sub font
+struct PictureFiles gStepSelectFiles[7];
+void (*gStepSelectNextScene)();
+s32 gStepArrowBusy;
 
 void AdvanceBackButton(void) {
     struct BackButtonWork *work;
@@ -45,7 +1018,7 @@ void AdvanceBackButton(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, -1, 4, PICTURE_SCALED);
+            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 4, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
             work->mPopDelay = 5;
             RandomizePictureAnimTime(work->mPicture);
@@ -169,7 +1142,7 @@ void AdvanceCheerBubble(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gCheerBubbleFiles, 9, -1, PICTURE_SCALED);
+            work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[5], 9, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 1);
             work->mPicture->mScaleY = 0;
             newPicture = work->mPicture;
@@ -301,7 +1274,7 @@ void PrintStepCheer(struct CheerBubbleWork *work) {
         }
     }
     SetupTextParams(textId);
-    work->mTextSlot = CreateTextFromTable(textId, &gStepSelectSubFontFiles);
+    work->mTextSlot = CreateTextFromTable(textId, &gStepSelectFiles[6]);
 }
 
 void AdvanceStepPickEffect(void) {
@@ -319,14 +1292,14 @@ void AdvanceStepPickEffect(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 0x4b, -1, PICTURE_ROTATED);
+            work->mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0x4b, -1, PICTURE_ROTATED);
             PlacePicture(work->mFrontPicture, 0x80, 0x98, 0x25);
             SetPictureAlpha(work->mFrontPicture, 0x1b);
-            work->mMiddlePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 0x4a, -1, PICTURE_ROTATED);
+            work->mMiddlePicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0x4a, -1, PICTURE_ROTATED);
             PlacePicture(work->mMiddlePicture, 0x80, 0x98, 0x26);
             work->mMiddlePicture->mAngle = work->mFrontPicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mMiddlePicture, 0);
-            work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, 0x49, -1, PICTURE_ROTATED);
+            work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0x49, -1, PICTURE_ROTATED);
             PlacePicture(work->mBackPicture, 0x80, 0x98, 0x27);
             work->mBackPicture->mAngle = work->mMiddlePicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mBackPicture, 0);

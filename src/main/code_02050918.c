@@ -1,7 +1,8 @@
 #include "main/code_02050918.h"
 #include "code_020775bc.h"
 #include "main/code_02000b88.h"
-#include "main/code_0201d884.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202c648.h"
 #include "main/code_0202d308.h"
@@ -13,6 +14,9 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
 
 struct RemoveTendonOffset gRemoveTendonOffsets[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
                                                      {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};

@@ -1,6 +1,6 @@
 #include "main/code_02020d60.h"
 #include "code_020084c8.h"
-#include "main/code_0201e4c8.h"
+#include "main/code_0201e130.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202c648.h"
 #include "main/code_0202ec14.h"
@@ -9,10 +9,13 @@
 #include "main/code_0206e6a4.h"
 #include "code_020015b0.h"
 #include "fixed_arctangent.h"
-#include "main/code_0201d884.h"
+#include "main/code_0201c9a8.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
 
 // The files of each element:
 // 0: MG041_sp00

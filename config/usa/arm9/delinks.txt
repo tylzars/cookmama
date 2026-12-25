@@ -1170,84 +1170,59 @@ src/main/code_020166bc.c:
 
 // provisional: file name and boundaries
 src/main/code_020166d8.c:
-    .text       start:0x020166d8 end:0x02017158
+    .text       start:0x020166d8 end:0x0201803c
+    .bss        start:0x020c6260 end:0x020c8180
 
 // provisional: file name and boundaries
-src/main/code_02017158.c:
-    .text       start:0x02017158 end:0x02017df0
+src/main/code_0201803c.c:
+    .text       start:0x0201803c end:0x02018d50
+    .rodata     start:0x02080acc end:0x02080adc
+    .data       start:0x02084ee0 end:0x02084ef8
+    .bss        start:0x020c8180 end:0x020d3310
 
 // provisional: file name and boundaries
-src/main/code_02017df0.c:
-    .text       start:0x02017df0 end:0x02018074
+src/main/code_02018d50.c:
+    .text       start:0x02018d50 end:0x02018efc
+    .rodata     start:0x02080adc end:0x02080b14
+    .data       start:0x02084ef8 end:0x02084fd8
+    .bss        start:0x020d3310 end:0x020d3314
 
 // provisional: file name and boundaries
-src/main/code_02018074.c:
-    complete
-    .text       start:0x02018074 end:0x02018088
-
-// provisional: file name and boundaries
-src/main/code_02018088.c:
-    .text       start:0x02018088 end:0x020187d8
-
-// provisional: file name and boundaries
-src/main/code_020187d8.c:
-    .text       start:0x020187d8 end:0x020194b8
-
-// provisional: file name and boundaries
-src/main/code_020194b8.c:
-    .text       start:0x020194b8 end:0x0201a04c
+src/main/code_02018efc.c:
+    .text       start:0x02018efc end:0x0201a04c
 
 // provisional: file name and boundaries
 src/main/code_0201a04c.c:
-    .text       start:0x0201a04c end:0x0201aac4
+    .text       start:0x0201a04c end:0x0201c9a8
+    .rodata     start:0x02080b14 end:0x02080c80
+    .data       start:0x020a9440 end:0x020a9880
+    .bss        start:0x020d34a8 end:0x020d379c
 
 // provisional: file name and boundaries
-src/main/code_0201aac4.c:
-    .text       start:0x0201aac4 end:0x0201b118
+src/main/code_0201c9a8.c:
+    .text       start:0x0201c9a8 end:0x0201e130
+    .rodata     start:0x02080c80 end:0x02080e3c
+    .data       start:0x020a9880 end:0x020a9e3c
+    .bss        start:0x020d379c end:0x020d3ae4
 
 // provisional: file name and boundaries
-src/main/code_0201b118.c:
-    .text       start:0x0201b118 end:0x0201b204
+src/main/code_0201e130.c:
+    .text       start:0x0201e130 end:0x0201f48c
+    .rodata     start:0x02080e3c end:0x02081020
+    .data       start:0x020a9e3c end:0x020aa450
+    .bss        start:0x020d3ae4 end:0x020d3f04
 
 // provisional: file name and boundaries
-src/main/code_0201b204.c:
-    .text       start:0x0201b204 end:0x0201be28
-
-// provisional: file name and boundaries
-src/main/code_0201be28.c:
-    .text       start:0x0201be28 end:0x0201c078
-
-// provisional: file name and boundaries
-src/main/code_0201c078.c:
-    .text       start:0x0201c078 end:0x0201c690
-
-// provisional: file name and boundaries
-src/main/code_0201c690.c:
-    .text       start:0x0201c690 end:0x0201d068
-
-// provisional: file name and boundaries
-src/main/code_0201d068.c:
-    .text       start:0x0201d068 end:0x0201d884
-
-// provisional: file name and boundaries
-src/main/code_0201d884.c:
-    .text       start:0x0201d884 end:0x0201e4c8
-
-// provisional: file name and boundaries
-src/main/code_0201e4c8.c:
-    .text       start:0x0201e4c8 end:0x0201f1a4
-
-// provisional: file name and boundaries
-src/main/code_0201f1a4.c:
-    .text       start:0x0201f1a4 end:0x0201f504
+src/main/code_0201f48c.c:
+    .text       start:0x0201f48c end:0x0201f504
+    .data       start:0x020aa450 end:0x020adcb8
 
 // provisional: file name and boundaries
 src/main/code_0201f504.c:
-    .text       start:0x0201f504 end:0x0201fbd4
-
-// provisional: file name and boundaries
-src/main/code_0201fbd4.c:
-    .text       start:0x0201fbd4 end:0x02020080
+    .text       start:0x0201f504 end:0x02020080
+    .rodata     start:0x02081020 end:0x02081104
+    .data       start:0x020adcb8 end:0x020adf68
+    .bss        start:0x020d3f04 end:0x020d4144
 
 // provisional: file name and boundaries
 src/main/code_02020080.c:

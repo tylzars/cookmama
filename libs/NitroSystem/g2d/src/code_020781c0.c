@@ -3,12 +3,12 @@
 #include "vram_load_3d_graphics.h"
 #include "code_020066a0.h"
 #include "code_0200c800.h"
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0202dfd8.h"
 #include "sprite_animation_control.h"
 #include "registers.h"
-#include "main/code_0201c690.h"
+#include "main/code_0201c9a8.h"
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
     MIi_CpuClear16(0, &pCtrl->mScaleX, 0x18);

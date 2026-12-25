@@ -15,6 +15,11 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
 
 // [0] sp11
 // [1] ksp01

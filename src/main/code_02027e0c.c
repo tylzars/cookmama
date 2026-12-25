@@ -7,13 +7,17 @@
 #include "main/code_0202f8e4.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
-#include "main/code_0201f1a4.h"
-#include "main/code_0201e4c8.h"
+#include "main/code_0201e130.h"
+#include "main/code_0201f48c.h"
 #include "main/code_020222d8.h"
 #include "code_020015b0.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_02053788.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201c9a8.h"
 
 void (*gInfoMenuSceneFuncs[4])() = {OpeningInit, 0, 0, InitInfoPages};
 s16 gSingleStepTable[81];

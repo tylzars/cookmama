@@ -2,8 +2,9 @@
 
 #include "types.h"
 #include "power_management_commands.h"
-#include "main/code_020194b8.h"
-#include "main/code_0201c690.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 
 #define YAJI_STATE_START_BLINK 1
 #define YAJI_STATE_HIDE2 2

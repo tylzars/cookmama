@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201c690.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 #include "main/code_020717b0.h"
 
 struct AddIngredientsEntry;

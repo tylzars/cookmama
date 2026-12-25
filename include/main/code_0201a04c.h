@@ -4,7 +4,7 @@
 #include "animation_data_unpack.h"
 #include "cell_data_unpack.h"
 #include "sprite_animation_control.h"
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
 
 #define PICTURE_SCALED 1
 #define PICTURE_ROTATED 2
@@ -94,11 +94,173 @@ extern s32 gStepCheerRequest;
 #define STEP_SELECT_PICKED 1
 extern s32 gStepSelectState;
 extern void (*gStepSelectNextScene)();
-extern struct PictureFiles gStepSelectFiles;
-extern struct PictureFiles gCheerBubbleFiles;
-extern struct PictureFiles gStepSelectSubFontFiles;
+extern struct PictureFiles gStepSelectFiles[7];
 
 void AdvanceStepPickEffect(void);
 void PrintStepCheer(struct CheerBubbleWork *work);
 void AdvanceCheerBubble(void);
 void AdvanceBackButton(void);
+
+struct RecipeChangeMenuWork;
+struct Picture;
+
+struct RecipeChangeMenuWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mPickedIndex;
+    /* 28 */ s32 mPopStarts[5];
+    /* 3c */ s32 mTextSlots[5];
+    /* 50 */ struct Picture *mPictures[5];
+};
+
+void AdvanceRecipeChangeMenu(void);
+
+void PrintStepInfo(void);
+void PrintRecipeName(void);
+
+struct Unk02008cf8B;
+struct StepCardWork;
+struct StepArrowWork;
+struct CookingState;
+struct Picture;
+
+struct StepCardWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mWaitFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mStepIndex;
+    /* 28 */ s32 mShrinking;
+    /* 2c */ s32 mStretchAxis;
+    /* 30 */ s32 mStretchTurnCount;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mMoveBack;
+    /* 3c */ s32 mMoveAxis;
+    /* 40 */ s32 mMoveTurnCount;
+    /* 44 */ s32 mMoveFrames;
+    /* 48 */ s32 mBaseX;
+    /* 4c */ s32 mBaseY;
+    /* 50 */ void (*mNextSceneFunc)();
+    /* 54 */ struct Picture *mPicture;
+};
+
+struct StepArrowWork {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mArrowIndex;
+    /* 28 */ s32 pad_28[1];
+    /* 2c */ struct Picture *mPicture;
+};
+
+extern s32 gStepArrowBusy;
+extern s32 gRebuildStepCards;
+extern s32 gStepArrowMovedBits;
+
+void PlaceStepCard(struct StepCardWork *work);
+void AdvanceStepCard(void);
+void CreateStepCards(s32 first);
+BOOL CanStepArrowMove(struct StepArrowWork *work, struct CookingState *cooking);
+void AdvanceStepArrow(void);
+void CreateStepArrows(void);
+
+struct StepSelectWork;
+struct Picture;
+
+struct StepSelectWork {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ void (*mNextSceneFunc)();
+    /* 28 */ s32 pad_28[1];
+    /* 2c */ struct Picture *mUnk_2c;
+    /* 30 */ struct Picture *mUnk_30;
+    /* 34 */ struct Picture *mUnk_34;
+    /* 38 */ struct Picture *mUnk_38;
+    /* 3c */ struct Picture *mUnk_3c;
+    /* 40 */ struct Picture *mUnk_40;
+    /* 44 */ struct Picture *mUnk_44;
+    /* 48 */ struct Picture *mUnk_48;
+};
+
+void CreateStepSelectPictures(struct StepSelectWork *work);
+
+struct TouchPoint;
+
+struct TouchPoint {
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+    /* 4 */ u16 mPressed;
+    /* 6 */ u8 pad_06[0x2];
+};
+
+void AdvanceStepSelect(void);
+
+#define PICTURE_TARGET_3D 0
+#define PICTURE_TARGET_MAIN 1
+#define PICTURE_TARGET_SUB 2
+
+struct StepSelectScrollWork;
+struct SteamArea;
+struct PictureFiles;
+struct SteamPuffWork;
+struct PictureFileNames;
+struct PictureSource;
+struct Recipe;
+struct Picture;
+
+struct StepSelectScrollWork {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mScrollFrames;
+};
+
+struct SteamArea {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mWidth;
+    /* 8 */ s32 mY;
+    /* c */ s32 mPuffPairCount;
+};
+
+struct SteamPuffWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mAreaIndex;
+    /* 28 */ s32 mWaitFrameCount;
+    /* 2c */ struct PictureFiles *mFiles;
+    /* 30 */ struct Picture *mPicture;
+};
+
+struct PictureSource {
+    /* 00 */ s32 mTarget;
+    /* 04 */ char *mCharsName;
+    /* 08 */ char *mNcbrName;
+    /* 0c */ char *mCellsName;
+    /* 10 */ char *mCellAnimsName;
+    /* 14 */ char *mPaletteName;
+    /* 18 */ s32 pad_18[1];
+    /* 1c */ s32 mCharsAddress;
+    /* 20 */ s32 mPaletteAddress;
+    /* 24 */ s32 pad_24[1];
+};
+
+struct PictureFileNames {
+    /* 0 */ struct PictureSource mSource;
+};
+
+extern struct SteamArea gSteamAreas[];
+extern s32 gSteamGrowPuffsEnabled;
+
+void StepSelectLoad(void);
+void ScrollStepSelectBg(void);
+void StepSelectLoadBg(void);
+s32 StepSelectInitDisplay(void);
+void StepSelectExit(void);
+void StepSelectUpdate(void);
+void StepSelectInit(void);

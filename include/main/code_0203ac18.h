@@ -1,6 +1,7 @@
 #pragma once
 
-#include "main/code_0201c690.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 #include "types.h"
 
 struct Unk0203ac90Z;

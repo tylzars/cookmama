@@ -5,8 +5,9 @@
 #define SEPARATE_YOLK_DROPPED 2
 #define PLACE_ON_STICK_DRAGGING 1
 #define PLACE_ON_STICK_FAILED 2
-#include "main/code_020194b8.h"
-#include "main/code_0201c690.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 
 struct PictureFileNames;
 struct Unk0203c90cZ;

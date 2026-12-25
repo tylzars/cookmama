@@ -1,6 +1,7 @@
 #include "main/code_020550dc.h"
 #include "code_020775bc.h"
-#include "main/code_0201d884.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202c648.h"
@@ -12,6 +13,9 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
 
 struct MashPotatoPosition gMashPotatoPiecePositions[16] = {
     {0x7f, 0x70}, {0x8b, 0x63}, {0x91, 0x78}, {0x7f, 0x85}, {0x6e, 0x7b}, {0x6b, 0x67}, {0x78, 0x59}, {0x9d, 0x68},

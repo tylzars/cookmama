@@ -5,10 +5,16 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
-#include "main/code_0201f1a4.h"
+#include "main/code_0201e130.h"
+#include "main/code_0201f48c.h"
 #include "code_020015b0.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202dfd8.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 
 s32 gOpeningOutcome;
 s32 gOpeningState;

@@ -1,11 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
 #include "main/code_02048044.h"
 #include "main/code_0204953c.h"
 #include "main/code_02049e3c.h"
-#include "main/code_0201c690.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 
 struct SliceOnionInitWork;
 struct SliceOnionLayout;

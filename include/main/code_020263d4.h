@@ -1,9 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020194b8.h"
-#include "main/code_0201c690.h"
-#include "main/code_0201d884.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
 
 struct Picture;
 

@@ -1,12 +1,13 @@
-#include "main/code_020194b8.h"
+#include "main/code_02018efc.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
-#include "main/code_020187d8.h"
-#include "main/code_0201c690.h"
-#include "main/code_0201d884.h"
-#include "main/code_0201f1a4.h"
-#include "main/code_0201fbd4.h"
-#include "main/code_02020080.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
+#include "main/code_0201f48c.h"
+#include "main/code_0201f504.h"
 #include "main/code_02020d60.h"
 #include "main/code_02021b44.h"
 #include "main/code_02027e0c.h"
@@ -28,24 +29,19 @@
 #include "main/code_02040d64.h"
 #include "main/code_020422b4.h"
 #include "main/code_02043afc.h"
-#include "main/code_02043ba4.h"
-#include "main/code_020453e0.h"
 #include "main/code_02044c4c.h"
 #include "main/code_02046818.h"
 #include "main/code_020470ac.h"
-#include "main/code_02048044.h"
 #include "main/code_0204953c.h"
-#include "main/code_02049e3c.h"
 #include "main/code_0204bc10.h"
 #include "main/code_0204c9b8.h"
 #include "main/code_0204d9e8.h"
-#include "main/code_0204f804.h"
 #include "main/code_02050918.h"
-#include "main/code_020515d4.h"
 #include "main/code_020525ac.h"
 #include "main/code_020537e8.h"
 #include "main/code_020550dc.h"
 #include "main/code_020556d0.h"
+#include "main/code_020562d8.h"
 #include "main/code_02056b40.h"
 #include "main/code_0205781c.h"
 #include "main/code_0205849c.h"
@@ -71,6 +67,25 @@
 #include "main/code_0206fccc.h"
 #include "main/code_020717b0.h"
 #include "main/code_02072cb0.h"
+#include "code_02006440.h"
+#include "code_020100d4.h"
+#include "multiboot_communication.h"
+#include "main/code_020166bc.h"
+#include "main/code_020166d8.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0206e6a4.h"
+#include "multiboot_parent_callback_and_block_info.h"
+#include "registers.h"
+#include "main/code_02020080.h"
+#include "main/code_02053788.h"
+#include "main/code_02043ba4.h"
+#include "main/code_020453e0.h"
+#include "main/code_02048044.h"
+#include "main/code_02049e3c.h"
+#include "main/code_0204f804.h"
+#include "main/code_020515d4.h"
 
 s32 gMixRecipeIds[8] = {1, 0xa, 7, 0x16, 0x36, 0x48, 0x4b, 0};
 s32 gStarterRecipeIds[16] = {1, 5, 0xb, 0xe, 0x11, 0x16, 0x1b, 0x1e, 0x26, 0x2c, 0x32, 0x36, 0x3c, 0x3e, 0x42, 0};
@@ -5416,6 +5431,8 @@ struct Recipe gRecipes[81] = {
     {"490", "bf~MZW", "bf~MZW", "bf~MZW", 0, 0, 0, 3, 5, {0}, {0x9a, 0x9b, 0x57, 0xb1, 0x125, 0x127, 0, 0, 0, 0,
                                                                0,    0,    0,    0,    0,     0,     0, 0, 0, 0}},
 };
+s32 gMixSkippedGameKinds[3] = {0xb, 0x38, -1};
+s32 gNewRecipeId;
 void (*gCookingNextScene)();
 s32 gStepTitleUnused;
 struct PauseTextSlots gPauseTextSlots;
@@ -5795,4 +5812,267 @@ s32 GetUnlockedRecipeCount(void) {
         }
     } while (i < 0x51);
     return highest;
+}
+
+s32 GetRecipeIdByOrder(s32 order) {
+    struct SaveData *save;
+    s32 recipe;
+
+    save = (struct SaveData *) GetSaveData();
+    for (recipe = 0; recipe < 0x51; recipe++) {
+        if (order == save->mRecipes[recipe].mUnlockOrder) {
+            return recipe;
+        }
+    }
+    return 0;
+}
+
+s32 GetUnlockedSingleStepCount(void) {
+    s32 order;
+    s32 i;
+    s32 highest;
+    struct SaveData *save;
+    s32 count;
+
+    count = GetSingleStepCount();
+    save = (struct SaveData *) GetSaveData();
+    highest = 0;
+    i = 0;
+    if (count > 0) {
+        do {
+            order = save->mSingleSteps[i].mUnlockOrder;
+            i++;
+            if (order > highest) {
+                highest = order;
+            }
+        } while (i < count);
+    }
+    return highest;
+}
+
+s32 GetSingleStepCount(void) {
+    struct SingleStep *steps;
+    s32 i;
+    s32 count;
+
+    steps = GetSingleStep(0);
+    i = 0;
+    count = 0;
+    if (steps[0].mRecordKind != -1) {
+        do {
+            i++;
+            count++;
+        } while (steps[i].mRecordKind != -1);
+    }
+    return count;
+}
+
+s32 GetSingleStepIndexByOrder(s32 order) {
+    struct SaveData *save;
+    s32 i;
+
+    save = (struct SaveData *) GetSaveData();
+    i = 0;
+    do {
+        if (order == save->mSingleSteps[i].mUnlockOrder) {
+            return i;
+        }
+        i++;
+    } while (i < 0x1e);
+    return 0;
+}
+
+BOOL SetRecipeBgFileNumber(struct BackgroundFileNames *background) {
+    struct Recipe *recipe;
+    char *charsName;
+    char *paletteName;
+    char *screenMapName;
+
+    recipe = GetCooking()->mRecipe;
+    if (!recipe) {
+        return FALSE;
+    }
+    charsName = background->mSource.mCharsName;
+    MemcpyWrapper(charsName + (StrlenWrapper(charsName) - 9), recipe->mNumber, 3);
+    paletteName = background->mSource.mPaletteName;
+    MemcpyWrapper(paletteName + (StrlenWrapper(paletteName) - 9), recipe->mNumber, 3);
+    screenMapName = background->mSource.mScreenMapName;
+    MemcpyWrapper(screenMapName + (StrlenWrapper(screenMapName) - 9), recipe->mNumber, 3);
+    return TRUE;
+}
+
+s32 RecordRecipeScore(s32 score) {
+    struct CookingState *cooking;
+    struct SaveData *save;
+    s32 mode;
+
+    cooking = GetCooking();
+    save = (struct SaveData *) GetSaveData();
+    mode = cooking->mCookMode;
+    if (mode == 1) {
+        if (save->mRecipes[cooking->mRecipeId].mBestScore < score) {
+            save->mRecipes[cooking->mRecipeId].mBestScore = score;
+        }
+    } else if (mode == 3) {
+        cooking->mMixScore = score;
+    }
+    return 0;
+}
+
+s32 ComputeRecipeScore(void) {
+    s32 doublePercent;
+    s32 result;
+    s32 i;
+    s32 points;
+    s32 count;
+    struct CookingState *cooking;
+
+    cooking = GetCooking();
+    count = cooking->mStepCount;
+    points = 0;
+    i = 0;
+    if (count > 0) {
+        do {
+            result = cooking->mSteps[i].mResult;
+            i++;
+            points += 2 - result;
+        } while (i < count);
+    }
+    doublePercent = points * 0x64 / count;
+    return doublePercent / 2;
+}
+
+void UnlockRecipes(void) {
+    s32 order;
+    struct CookingState *cooking;
+    struct SaveData *save;
+    s32 unlockId;
+
+    order = GetUnlockedRecipeCount() + 1;
+    cooking = GetCooking();
+    save = GetSaveData();
+    if (cooking->mCookMode != 1) {
+        return;
+    }
+    if (save->mRecipes[cooking->mRecipeId].mUnlockOrder == 0) {
+        save->mRecipes[cooking->mRecipeId].mUnlockOrder = order;
+        save->mRecipes[cooking->mRecipeId].mBestScore = -1;
+    }
+    order = GetUnlockedRecipeCount() + 1;
+    unlockId = cooking->mRecipe->mUnlockRecipeId;
+    if (unlockId == 0) {
+        return;
+    }
+    if (save->mRecipes[unlockId].mUnlockOrder != 0) {
+        return;
+    }
+    SetNewRecipeId(unlockId);
+    save->mRecipes[cooking->mRecipe->mUnlockRecipeId].mUnlockOrder = order;
+    save->mRecipes[cooking->mRecipe->mUnlockRecipeId].mBestScore = -1;
+}
+
+void UnlockSingleSteps(void) {
+    s32 i;
+    s32 j;
+    struct CookingState *cooking;
+    struct SaveData *save;
+    struct SingleStep *singleSteps;
+    struct StepInfo *info;
+
+    cooking = GetCooking();
+    save = GetSaveData();
+    singleSteps = GetSingleStep(0);
+    if (cooking->mCookMode != 1) {
+        return;
+    }
+    for (i = 0; i < cooking->mStepCount; i++) {
+        info = GetStepInfo(cooking->mSteps[i].mStepId);
+        for (j = 0; singleSteps[j].mRecordKind != -1; j++) {
+            if (info->mGameKind == GetStepInfo(singleSteps[j].mStepId)->mGameKind) {
+                if (save->mSingleSteps[j].mUnlockOrder == 0) {
+                    save->mSingleSteps[j].mUnlockOrder = GetUnlockedSingleStepCount() + 1;
+                }
+                break;
+            }
+        }
+    }
+}
+
+// FALSE for a step a mixed dish skips. Without a step id, only the last step (position a0) is checked.
+BOOL IsStepKeptInMix(s32 position, s32 stepId) {
+    BOOL kept;
+    struct CookingState *cooking;
+    struct StepInfo *info;
+    s32 i;
+
+    kept = TRUE;
+    cooking = GetCooking();
+    info = GetStepInfo(cooking->mRecipe->mStepIds[position]);
+    if (stepId == 0) {
+        if (cooking->mRecipe->mStepIds[position + 1] != 0) {
+            return kept;
+        }
+    } else {
+        info = GetStepInfo(stepId);
+    }
+    for (i = 0; gMixSkippedGameKinds[i] != -1; i++) {
+        if (info->mGameKind == gMixSkippedGameKinds[i]) {
+            kept = FALSE;
+            break;
+        }
+    }
+    return kept;
+}
+
+static inline u16 SaveDataRandom(u16 limit) {
+    struct RandomState *random;
+
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (limit == 0) {
+        return random->mValue >> 0x10;
+    }
+    return ((random->mValue >> 0x10) * limit) >> 0x10;
+}
+
+// Clears the save and gives the starter recipes unlock orders in random order.
+void ResetSaveData(void) {
+    u16 usedOrders;
+    s32 starterCount;
+    s32 *starters;
+    struct SaveData *save;
+    struct SingleStep *singleSteps;
+    s32 i;
+    s32 order;
+
+    usedOrders = 0;
+    starters = GetStarterRecipeIds(0);
+    save = (struct SaveData *) GetSaveData();
+    singleSteps = GetSingleStep(0);
+    MemsetWrapper(save, 0, SAVE_DATA_SIZE);
+    SetSaveDataMagic();
+    for (i = 0; starters[i] != 0; i++) {
+    }
+    starterCount = i;
+    i = 0;
+    while (starters[i] != 0) {
+        do {
+            order = SaveDataRandom(starterCount) + 1;
+        } while ((usedOrders & (1 << order)) != 0);
+        usedOrders |= 1 << order;
+        save->mRecipes[starters[i]].mUnlockOrder = order;
+        save->mRecipes[starters[i]].mBestScore = -1;
+        i++;
+    }
+    for (i = 0; singleSteps[i].mRecordKind != -1; i++) {
+        save->mSingleSteps[i].mRecord = 0;
+    }
+}
+
+s32 GetNewRecipeId(void) {
+    return gNewRecipeId;
+}
+
+void SetNewRecipeId(s32 a0) {
+    gNewRecipeId = a0;
 }

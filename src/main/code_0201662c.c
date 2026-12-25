@@ -1,6 +1,7 @@
 #include "main/code_0201662c.h"
 #include "code_0200e794.h"
-#include "main/code_02017df0.h"
+#include "main/code_020166d8.h"
+#include "main/code_0201803c.h"
 
 s32 GetWirelessLinkLevel(void) {
     if (!gWireless) {
