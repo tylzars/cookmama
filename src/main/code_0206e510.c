@@ -26,9 +26,9 @@
 
 s8 gMicSample;
 s32 gMicWaitFrames;
-struct Unk0202e6ac *gMicSampleBuffer;
+struct MemoryBlock *gMicSampleBuffer;
 PMSleepCallbackInfo gMicSleepCallbackInfo;
-struct Unk02113978 gMicAutoParam;
+struct MicParamView gMicAutoParam;
 
 void InitMic(void) {
     MIC_Init();
@@ -45,12 +45,12 @@ void ResetMicWaitFrames(void) {
 }
 
 void StartMicSampling(void) {
-    gMicAutoParam.mUnk_00 = 2;
-    gMicAutoParam.mUnk_04 = gMicSampleBuffer;
-    gMicAutoParam.mUnk_08 = 0x80;
-    gMicAutoParam.mUnk_0c = 0x105d;
-    gMicAutoParam.mUnk_10 = TRUE;
-    gMicAutoParam.mUnk_14 = 0;
+    gMicAutoParam.mType = 2;
+    gMicAutoParam.mBuffer = gMicSampleBuffer;
+    gMicAutoParam.mSize = 0x80;
+    gMicAutoParam.mRate = 0x105d;
+    gMicAutoParam.mLoopEnable = TRUE;
+    gMicAutoParam.mFullCallback = NULL;
     if (MIC_StartAutoSampling((MICAutoParam *) (&gMicAutoParam)) == 0) {
         return;
     }
@@ -87,7 +87,7 @@ s32 GetMicSample(void) {
 }
 
 void StartMicTask(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     StartMicSampling();

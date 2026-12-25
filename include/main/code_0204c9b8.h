@@ -43,8 +43,8 @@ struct RollCoatingVariant {
 
 struct RollCoatingPiece {
     /* 00 */ s32 mFlags;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
+    /* 04 */ s32 mRollFrames;
+    /* 08 */ s16 mRollDirection;
     /* 0a */ s16 mCoatSide;
     /* 0c */ s16 mCoats[2];
     /* 10 */ s16 mNextEffect;

@@ -502,7 +502,7 @@ struct StewRecipe *gStewRecipe;
 #define CAPTION_CLOSED 2
 
 void StewInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
     struct RandomState *random;
@@ -538,7 +538,7 @@ void StewInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(StewStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;

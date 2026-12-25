@@ -59,7 +59,7 @@ s32 gRecipePageCount;
 s32 gRecipeCloseRequested;
 
 void RecipeSelectInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -96,7 +96,7 @@ void RecipeSelectInit(void) {
 }
 
 void RecipeSelectUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

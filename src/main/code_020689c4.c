@@ -57,7 +57,7 @@ void (*gStuffPlayFuncs[6])() = {AdvanceStuffCircle,   AdvanceStuffShowFilling, A
 s32 gStuffVariant;
 
 void StuffInit(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     s32 variant;
 
     work = GetCurrentTask();
@@ -72,7 +72,7 @@ void StuffInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(StuffStart, 0x10);
     work->mUpdateCallback = StuffUpdate;
     work->mExitCallback = StuffExit;
@@ -80,7 +80,7 @@ void StuffInit(void) {
 }
 
 void StuffUpdate(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     void (*nextScene)();
 
     work = GetCurrentTask();
@@ -277,7 +277,7 @@ void StuffWaitEnd(void) {
     work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
         gStuffNextScene = AdvanceCooking;
-        work->mRemoveRequested = 1;
+        work->mRemoveRequested = TRUE;
     }
 }
 

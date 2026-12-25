@@ -47,7 +47,7 @@ void (*gSeparateStockNextScene)();
 s32 gSeparateStockScore;
 
 void SeparateStockInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gSeparateStockRunning = TRUE;
@@ -68,7 +68,7 @@ void SeparateStockInit(void) {
 }
 
 void SeparateStockUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

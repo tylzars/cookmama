@@ -38,7 +38,7 @@ void (*gOpeningNextScene)();
 struct PictureFiles gOpeningFiles[6];
 
 void OpeningInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gOpeningNextScene = NULL;
@@ -57,7 +57,7 @@ void OpeningInit(void) {
 }
 
 void OpeningUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     if (gOpeningNextScene == NULL) {

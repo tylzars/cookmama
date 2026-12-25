@@ -235,7 +235,7 @@ char *gAddIngredientsBowlNames[16][5] = {
 };
 
 void AddIngredientsInit(void) {
-    struct Unk0202f834Z *task = GetCurrentTask();
+    struct SceneTask *task = GetCurrentTask();
     struct CookingState *scene = GetCooking();
     s32 recipe = scene->mStepVariant;
     s32 stageRecipes[5] = {37, 29, 10, 28, 26};
@@ -260,7 +260,7 @@ void AddIngredientsInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(AddIngredientsStart, 0x10);
     task->mUpdateCallback = AddIngredientsUpdate;
     task->mExitCallback = AddIngredientsExit;
@@ -268,7 +268,7 @@ void AddIngredientsInit(void) {
 }
 
 void AddIngredientsUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*next)();
 
     task = GetCurrentTask();

@@ -30,7 +30,7 @@ void (*gStageMessageNextScene)();
 struct PictureFiles gStageMessageFiles;
 
 void StageMessageInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gStageMessageNextScene = NULL;
@@ -39,7 +39,7 @@ void StageMessageInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(0);
+    AddCommonTasks(FALSE);
     AddTask(StageMessageStart, 0x10);
     task->mUpdateCallback = StageMessageUpdate;
     task->mExitCallback = StageMessageExit;
@@ -47,7 +47,7 @@ void StageMessageInit(void) {
 }
 
 void StageMessageUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*next)();
 
     task = GetCurrentTask();

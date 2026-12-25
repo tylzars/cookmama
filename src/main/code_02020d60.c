@@ -37,7 +37,7 @@ s32 gSeparateSproutsDoneCount;
 s32 gSeparateSproutsCount;
 
 void SeparateSproutsInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gSeparateSproutsNextScene = NULL;
@@ -55,7 +55,7 @@ void SeparateSproutsInit(void) {
 }
 
 void SeparateSproutsUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

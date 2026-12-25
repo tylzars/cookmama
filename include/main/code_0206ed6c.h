@@ -23,7 +23,7 @@ struct CutParams {
     /* 0c */ s16 mSecondY;
     /* 0e */ u16 mSecondWidth;
     /* 10 */ u16 mSecondHeight;
-    /* 12 */ u16 mUnk_12;
+    /* 12 */ u16 mPaletteNumber;
     /* 14 */ u16 mSliceWidth;
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ u16 mDistancePerCut;

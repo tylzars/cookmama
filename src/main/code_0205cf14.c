@@ -51,7 +51,7 @@ void (*gStuffCabbageStateFuncs[10])() = {AdvanceStuffCabbagePlaceLeaf, AdvanceSt
 void (*gStuffCabbageNextScene)();
 
 void StuffCabbageInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -65,7 +65,7 @@ void StuffCabbageInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(StuffCabbageStart, 0x10);
     task->mUpdateCallback = StuffCabbageUpdate;
     task->mExitCallback = StuffCabbageExit;
@@ -73,7 +73,7 @@ void StuffCabbageInit(void) {
 }
 
 void StuffCabbageUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

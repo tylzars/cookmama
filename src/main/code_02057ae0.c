@@ -50,7 +50,7 @@ void (*gKneadNextScene)();
 struct PictureFiles gKneadFiles[4];
 
 void KneadInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gKneadNextScene = NULL;
@@ -59,7 +59,7 @@ void KneadInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(KneadStart, 0x10);
     task->mUpdateCallback = KneadUpdate;
     task->mExitCallback = KneadExit;
@@ -67,7 +67,7 @@ void KneadInit(void) {
 }
 
 void KneadUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

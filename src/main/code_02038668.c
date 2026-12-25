@@ -47,7 +47,7 @@ struct Rect gSliceBox;
 #define SLICE_COLUMN_TOUCHED 0x40
 
 void SliceInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -61,7 +61,7 @@ void SliceInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(SliceStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -242,7 +242,7 @@ void SlicePlay(void) {
             work->mFlags = work->mFlags & 0xffb3;
             task = AddTask(SliceRecreateGuide, 0x15);
             task->mUnk_24 = work->mCutCount;
-            task->mUnk_20 = 0;
+            task->mUnk_20 = NULL;
             work->mCutCount = work->mCutCount + 1;
             nextIndex = work->mCutCount;
             if (nextIndex >= gSliceLayouts[gSliceVariant].mCutCount) {

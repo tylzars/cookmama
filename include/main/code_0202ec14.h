@@ -9,21 +9,21 @@
 struct NNSSndHeap;
 struct NNSSndSeqPlayer;
 struct SaveData;
-struct Unk0202f208Z;
+struct IrqCheckWordView;
 struct Task;
-struct Unk0202f7f8Z;
-struct Unk0202f834Z;
+struct NextSceneTask;
+struct SceneTask;
 struct SoundEffectEntry;
-struct Unk020afd50B;
+struct TaskSlot;
 struct TextEntry;
 
 #define SAVE_DATA_SIZE 0x108
-struct Unk0202f208Z {
+struct IrqCheckWordView {
     /* 0000 */ s32 pad_00[4094];
-    /* 3ff8 */ s32 mUnk_3ff8;
+    /* 3ff8 */ s32 mCheckFlags;
 };
 
-struct Unk0202f7f8Z {
+struct NextSceneTask {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
@@ -32,7 +32,7 @@ struct Unk0202f7f8Z {
     /* 28 */ s32 mWaitFrames;
 };
 
-struct Unk0202f834Z {
+struct SceneTask {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
     /* 14 */ void (*mExitCallback)();
@@ -50,7 +50,7 @@ struct SoundEffectEntry {
     /* 4 */ u8 mChannelPriority;
 };
 
-struct Unk020afd50B {
+struct TaskSlot {
     /* 0 */ struct Task *mTask;
 };
 
@@ -58,7 +58,7 @@ s32 GetCRC16();
 extern u16 gCurrentMusic;
 extern u8 *gSoundArchivePath;
 extern struct SoundEffectEntry gSoundEffectTable[126];
-extern struct Unk020afd50B *gFreeTaskTop;
+extern struct TaskSlot *gFreeTaskTop;
 extern struct NNSSndSeqPlayer *gSoundEffectHandle;
 extern struct NNSSndHeap *gSoundHeap;
 extern NNSSndArc gSoundArchive;
@@ -82,7 +82,7 @@ s32 InitOs(void);
 void InitSystem(void);
 BOOL ReadSaveData(void);
 BOOL WriteSaveData(void);
-void InitSaveBackup(s32 a0);
+void InitSaveBackup(s32 unused);
 void VBlankIntr(void);
 void AddCommonTasks(s32 withPauseTasks);
 void SetTasksPaused(s32 paused);

@@ -46,7 +46,7 @@
 struct PictureFiles gCutSquidFiles[3];
 
 void CutSquidInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gCutSquidNextScene = NULL;
@@ -55,7 +55,7 @@ void CutSquidInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(CutSquidStart, 0x10);
     task->mUpdateCallback = CutSquidUpdate;
     task->mExitCallback = CutSquidExit;
@@ -63,7 +63,7 @@ void CutSquidInit(void) {
 }
 
 void CutSquidUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

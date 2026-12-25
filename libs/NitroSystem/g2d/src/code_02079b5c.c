@@ -4,16 +4,16 @@
 #include "code_02078b2c.h"
 #include "main/code_0202dfd8.h"
 
-static inline struct Unk0207bd88T *GetCallbackMtx(void) {
+static inline struct AffineTransform *GetCallbackMtx(void) {
     if (gTranslateOnly != 0) {
-        gTranslationMtx[0].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
-        gTranslationMtx[0].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+        gTranslationMtx[0].mTransX = gMtxStack[gMtxStackTop].mTransX;
+        gTranslationMtx[0].mTransY = gMtxStack[gMtxStackTop].mTransY;
         return gTranslationMtx;
     }
     return &gMtxStack[gMtxStackTop];
 }
 
-static inline s32 GetOverwriteBits(const struct CellRenderer *renderer, enum Unk0202e848_84 bit) {
+static inline s32 GetOverwriteBits(const struct CellRenderer *renderer, enum RendererOverwrite bit) {
     return renderer->mOverwriteBits & bit;
 }
 
@@ -21,46 +21,47 @@ static inline s32 GetOamPaletteNumber(const struct RendererOam *oam) {
     return (oam->mAttr2.h & 0xf000) >> 0xc;
 }
 
-static inline void SetOamModeAndPalette(struct RendererOam *oam, enum Unk0202e848_8c mode, s32 palette) {
+static inline void SetOamModeAndPalette(struct RendererOam *oam, enum RendererObjMode mode, s32 palette) {
     oam->mAttr01 = (oam->mAttr01 & ~0xc00) | (mode << 0xa);
     oam->mAttr2.h = (oam->mAttr2.h & ~0xf000) | (palette << 0xc);
 }
 
-void ConcatAffineMtx(const struct Unk0207bd88T *left, const struct Unk0207bd88T *right, struct Unk0207bd88T *out) {
-    struct Unk0207bd88T temp;
-    struct Unk0207bd88T *dest;
+void ConcatAffineMtx(const struct AffineTransform *left, const struct AffineTransform *right,
+                     struct AffineTransform *out) {
+    struct AffineTransform temp;
+    struct AffineTransform *dest;
 
     dest = out;
     if (out == right) {
         dest = &temp;
     }
-    dest->mUnk_00 = ((s64) left->mUnk_00 * right->mUnk_00 + (s64) left->mUnk_04 * right->mUnk_08) >> 12;
-    dest->mUnk_04 = ((s64) left->mUnk_00 * right->mUnk_04 + (s64) left->mUnk_04 * right->mUnk_0c) >> 12;
-    dest->mUnk_08 = ((s64) left->mUnk_08 * right->mUnk_00 + (s64) left->mUnk_0c * right->mUnk_08) >> 12;
-    dest->mUnk_0c = ((s64) left->mUnk_08 * right->mUnk_04 + (s64) left->mUnk_0c * right->mUnk_0c) >> 12;
-    dest->mUnk_10 =
-        (s32) (((s64) left->mUnk_10 * right->mUnk_00 + (s64) left->mUnk_14 * right->mUnk_08) >> 12) + right->mUnk_10;
-    dest->mUnk_14 =
-        (s32) (((s64) left->mUnk_10 * right->mUnk_04 + (s64) left->mUnk_14 * right->mUnk_0c) >> 12) + right->mUnk_14;
+    dest->mXx = ((s64) left->mXx * right->mXx + (s64) left->mXy * right->mYx) >> 12;
+    dest->mXy = ((s64) left->mXx * right->mXy + (s64) left->mXy * right->mYy) >> 12;
+    dest->mYx = ((s64) left->mYx * right->mXx + (s64) left->mYy * right->mYx) >> 12;
+    dest->mYy = ((s64) left->mYx * right->mXy + (s64) left->mYy * right->mYy) >> 12;
+    dest->mTransX =
+        (s32) (((s64) left->mTransX * right->mXx + (s64) left->mTransY * right->mYx) >> 12) + right->mTransX;
+    dest->mTransY =
+        (s32) (((s64) left->mTransX * right->mXy + (s64) left->mTransY * right->mYy) >> 12) + right->mTransY;
     if (dest == &temp) {
         *out = temp;
     }
 }
 
 void ResetMtxStackTop(void) {
-    struct Unk0207bd88T *mtx;
+    struct AffineTransform *mtx;
 
     if (gTranslateOnly != 0) {
-        gMtxStack[gMtxStackTop].mUnk_10 = 0;
-        gMtxStack[gMtxStackTop].mUnk_14 = 0;
+        gMtxStack[gMtxStackTop].mTransX = 0;
+        gMtxStack[gMtxStackTop].mTransY = 0;
     } else {
         mtx = &gMtxStack[gMtxStackTop];
-        mtx->mUnk_00 = 0x1000;
-        mtx->mUnk_04 = 0;
-        mtx->mUnk_08 = 0;
-        mtx->mUnk_0c = 0x1000;
-        mtx->mUnk_10 = 0;
-        mtx->mUnk_14 = 0;
+        mtx->mXx = 0x1000;
+        mtx->mXy = 0;
+        mtx->mYx = 0;
+        mtx->mYy = 0x1000;
+        mtx->mTransX = 0;
+        mtx->mTransY = 0;
         gAffineMtxStack[gMtxStackTop] = *mtx;
     }
     gDepthStack[gMtxStackTop] = 0;
@@ -72,8 +73,8 @@ void CacheStackAffine(void) {
     s32 current;
     u16 group;
     u16 index;
-    struct Unk02116cd4 *entry;
-    struct Unk0207bd88T *mtx;
+    struct AffineCacheEntry *entry;
+    struct AffineTransform *mtx;
     s32 level;
 
     needed = TRUE;
@@ -91,19 +92,19 @@ void CacheStackAffine(void) {
     }
     group = state->mGroupId;
     state->mCacheIndex = index;
-    MIi_CpuClearFast(-1, gAffineCache[index].mUnk_10, 0x10);
+    MIi_CpuClearFast(-1, gAffineCache[index].mAffineIndices, 0x10);
     entry = &gAffineCache[gStackAffineStates[(u16) gMtxStackTop].mCacheIndex];
     if (gTranslateOnly != 0) {
-        gTranslationMtx[0].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
-        gTranslationMtx[0].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+        gTranslationMtx[0].mTransX = gMtxStack[gMtxStackTop].mTransX;
+        gTranslationMtx[0].mTransY = gMtxStack[gMtxStackTop].mTransY;
         mtx = gTranslationMtx;
     } else {
         mtx = &gAffineMtxStack[gMtxStackTop];
     }
-    entry->mUnk_00.mUnk_00 = (s32) mtx->mUnk_00;
-    entry->mUnk_00.mUnk_04 = mtx->mUnk_04;
-    entry->mUnk_00.mUnk_08 = mtx->mUnk_08;
-    entry->mUnk_00.mUnk_0c = mtx->mUnk_0c;
+    entry->mMtx.mUnk_00 = (s32) mtx->mXx;
+    entry->mMtx.mUnk_04 = mtx->mXy;
+    entry->mMtx.mUnk_08 = mtx->mYx;
+    entry->mMtx.mUnk_0c = mtx->mYy;
     for (level = (u16) gMtxStackTop; level >= 0; level--) {
         if (group != gStackAffineStates[level].mGroupId) {
             break;
@@ -115,7 +116,7 @@ void CacheStackAffine(void) {
 
 void RunBeforeCellCallbacks(struct CellRenderer *renderer, s32 cell) {
     struct RendererSurface *surface;
-    struct Unk0207bd88T *mtx;
+    struct AffineTransform *mtx;
 
     surface = gCurrentRenderer->mCurrentSurface;
     if (surface->mVisibilityCallback != NULL) {
@@ -136,7 +137,7 @@ void RunBeforeCellCallbacks(struct CellRenderer *renderer, s32 cell) {
 void RunAfterCellCallback(s32 unused, s32 cell) {
     struct CellRenderer *renderer;
     struct RendererSurface *surface;
-    struct Unk0207bd88T *mtx;
+    struct AffineTransform *mtx;
 
     renderer = gCurrentRenderer;
     surface = renderer->mCurrentSurface;
@@ -152,7 +153,7 @@ void OverwriteOamAndRunCallback(struct RendererOamView *view, s32 cell, s32 inde
     u16 *table;
     struct CellRenderer *renderer;
     struct RendererSurface *surface;
-    struct Unk0207bd88T *mtx;
+    struct AffineTransform *mtx;
 
     oam = &view->mOam;
     table = GetRendererPaletteTable(gCurrentRenderer);
@@ -192,7 +193,7 @@ void OverwriteOamAndRunCallback(struct RendererOamView *view, s32 cell, s32 inde
 void RunAfterOamCallback(s32 unused, s32 cell, s32 index) {
     struct CellRenderer *renderer;
     struct RendererSurface *surface;
-    struct Unk0207bd88T *mtx;
+    struct AffineTransform *mtx;
 
     renderer = gCurrentRenderer;
     surface = renderer->mCurrentSurface;

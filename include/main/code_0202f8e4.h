@@ -21,8 +21,8 @@ struct InfoPagesWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 mPageIndex;
     /* 28 */ struct Picture *mUnk_28;
-    /* 2c */ struct Picture *mUnk_2c;
-    /* 30 */ struct Picture *mUnk_30;
+    /* 2c */ struct Picture *mTurnPicture;
+    /* 30 */ struct Picture *mTurnPicture2;
     /* 34 */ struct Picture *mPagePicture;
     /* 38 */ s32 pad_38[4];
     /* 48 */ struct Picture *mUnk_48;

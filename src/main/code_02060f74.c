@@ -46,7 +46,7 @@ struct PictureFiles gWeighMeatFiles[4];
 char gWeighMeatText[64];
 
 void WeighMeatInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -60,7 +60,7 @@ void WeighMeatInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(WeighMeatStart, 0x10);
     task->mUpdateCallback = WeighMeatUpdate;
     task->mExitCallback = WeighMeatExit;
@@ -68,7 +68,7 @@ void WeighMeatInit(void) {
 }
 
 void WeighMeatUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

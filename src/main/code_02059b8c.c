@@ -41,7 +41,7 @@
 struct PictureFiles gRiceTimerFiles[2];
 
 void RiceTimerInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gRiceTimerNextScene = NULL;
@@ -50,7 +50,7 @@ void RiceTimerInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(RiceTimerStart, 0x10);
     task->mUpdateCallback = RiceTimerUpdate;
     task->mExitCallback = RiceTimerExit;
@@ -58,7 +58,7 @@ void RiceTimerInit(void) {
 }
 
 void RiceTimerUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

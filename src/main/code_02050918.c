@@ -41,7 +41,7 @@ struct RemoveTendonPictures gRemoveTendonPictures;
 struct StageProgress *gRemoveTendonStage;
 
 void RemoveTendonInit(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     struct CookingState *cooking;
 
     work = GetCurrentTask();
@@ -52,7 +52,7 @@ void RemoveTendonInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     cooking->mHoldIntro = 1;
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(RemoveTendonStart, 0x10);
     work->mUpdateCallback = UpdateSceneRequest;

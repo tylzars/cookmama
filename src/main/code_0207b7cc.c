@@ -9,7 +9,7 @@
 #include "main/code_0207aba8.h"
 #include "registers.h"
 
-const struct Unk0207bd88T gIdentityAffine = {0x1000, 0, 0, 0x1000, 0, 0};
+const struct AffineTransform gIdentityAffine = {0x1000, 0, 0, 0x1000, 0, 0};
 
 static inline u16 GetOamSizeX_inline(s32 attr01) {
     return gOamWidths[(attr01 & 0xc000) >> 0xe].mSizes[(u32) (attr01 & 0xc0000000) >> 0x1e];
@@ -108,7 +108,7 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
 
 void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     struct CellRenderer *renderer;
-    struct Unk0207bd88T *affine;
+    struct AffineTransform *affine;
     s32 originX;
     struct CellRenderer *current;
     s32 originY;
@@ -123,7 +123,7 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     s32 attr2;
     s32 transform;
     struct CellRenderer *owner;
-    struct Unk02116cd4 *cache;
+    struct AffineCacheEntry *cache;
     s32 flipIndex;
     s32 cached;
     s32 affineIndex;
@@ -134,17 +134,17 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     void (*after)();
     struct Vec2Fx origin;
     struct MtxFx22 matrix;
-    struct Unk0207bd88_111 flipped;
+    struct FlippedAffine flipped;
 
     renderer = gCurrentCellRenderer;
     affine = renderer->mMtx;
     if (!affine) {
-        affine = (struct Unk0207bd88T *) &gIdentityAffine;
+        affine = (struct AffineTransform *) &gIdentityAffine;
     }
-    originX = affine->mUnk_10;
+    originX = affine->mTransX;
     current = gCurrentCellRenderer;
     origin.mX = originX;
-    originY = affine->mUnk_14;
+    originY = affine->mTransY;
     origin.mY = originY;
     origin.mX = originX - surface->mOrigin.mUnk_00;
     origin.mY = originY - surface->mOrigin.mUnk_04;
@@ -153,7 +153,7 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     useAffine = flip == 0 && current->mAffineEntry;
     oam = &renderer->mOam;
     for (index = 0; index < cell->mNumOAMAttrs; index++) {
-        gCurrentCellRenderer->mVisible = 1;
+        gCurrentCellRenderer->mVisible = TRUE;
         attrs = cell->mPOamAttrArray;
         attr = &attrs[index];
         *(u16 *) &oam->mUnk_00 = attrs[index].mAttr0;
@@ -172,29 +172,29 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
                 cached = surface->mTarget;
                 cache = owner->mAffineEntry;
                 flipIndex = ((struct OamAttr01Bits *) oam)->mFlipV << 1 | ((struct OamAttr01Bits *) oam)->mFlipH;
-                cached = cache->mUnk_10[flipIndex].mUnk_00[cached - 1];
+                cached = cache->mAffineIndices[flipIndex].mTargetIndices[cached - 1];
                 affineIndex = cached;
                 if (cached == AFFINE_INDEX_UNCACHED) {
                     if (flipIndex == 0) {
                         affineIndex = owner->mAddAffineCallback(cache);
                     } else {
-                        flipped.mUnk_00 = cache->mUnk_00;
+                        flipped.mMtx = cache->mMtx;
                         if ((flipIndex & 1) != 0) {
-                            flipped.mUnk_00.mUnk_00 = -flipped.mUnk_00.mUnk_00;
-                            flipped.mUnk_00.mUnk_04 = -flipped.mUnk_00.mUnk_04;
+                            flipped.mMtx.mUnk_00 = -flipped.mMtx.mUnk_00;
+                            flipped.mMtx.mUnk_04 = -flipped.mMtx.mUnk_04;
                         }
                         if ((flipIndex & 2) != 0) {
-                            flipped.mUnk_00.mUnk_08 = -flipped.mUnk_00.mUnk_08;
-                            flipped.mUnk_00.mUnk_0c = -flipped.mUnk_00.mUnk_0c;
+                            flipped.mMtx.mUnk_08 = -flipped.mMtx.mUnk_08;
+                            flipped.mMtx.mUnk_0c = -flipped.mMtx.mUnk_0c;
                         }
                         affineIndex = owner->mAddAffineCallback(&flipped);
                     }
-                    cache->mUnk_10[flipIndex].mUnk_00[surface->mTarget - 1] = affineIndex;
+                    cache->mAffineIndices[flipIndex].mTargetIndices[surface->mTarget - 1] = affineIndex;
                 }
-                matrix.mXx = affine->mUnk_00;
-                matrix.mXy = affine->mUnk_04;
-                matrix.mYx = affine->mUnk_08;
-                matrix.mYy = affine->mUnk_0c;
+                matrix.mXx = affine->mXx;
+                matrix.mXy = affine->mXy;
+                matrix.mYx = affine->mYx;
+                matrix.mYy = affine->mYy;
                 TransformOamByMtx(&matrix, oam, &origin);
             } else {
                 affineIndex = OAM_NO_AFFINE_INDEX;
@@ -305,7 +305,7 @@ void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) 
 
     oam = &gCurrentCellRenderer->mOam;
     for (index = 0; index < cell->mNumOAMAttrs; index++) {
-        gCurrentCellRenderer->mVisible = 1;
+        gCurrentCellRenderer->mVisible = TRUE;
         source = &cell->mPOamAttrArray[index];
         *(u16 *) &oam->mUnk_00 = source->mAttr0;
         *(u16 *) ((u8 *) oam + 2) = source->mAttr1;
@@ -329,7 +329,7 @@ void InitCellRenderer(struct CellRenderer *renderer) {
     renderer->mImageProxy = NULL;
     renderer->mPaletteProxy = NULL;
     renderer->mFlipFlags = 0;
-    renderer->mVisible = 1;
+    renderer->mVisible = TRUE;
     renderer->mAffineEntry = NULL;
 }
 
@@ -343,26 +343,26 @@ void SetRendererOamCallbacks(struct CellRenderer *renderer, s32 (*registerOam)()
     renderer->mAddAffineCallback = registerAffine;
 }
 
-void SetRendererMtx(struct Unk0207bd88T *affine) {
+void SetRendererMtx(struct AffineTransform *affine) {
     struct CellRenderer *renderer;
 
     renderer = gCurrentCellRenderer;
     renderer->mMtx = affine;
-    renderer->mMtxXx = affine->mUnk_00;
-    renderer->mMtxXy = affine->mUnk_04;
+    renderer->mMtxXx = affine->mXx;
+    renderer->mMtxXy = affine->mXy;
     renderer->mMtxXz = 0;
-    renderer->mMtxYx = affine->mUnk_08;
-    renderer->mMtxYy = affine->mUnk_0c;
+    renderer->mMtxYx = affine->mYx;
+    renderer->mMtxYy = affine->mYy;
     renderer->mMtxYz = 0;
     renderer->mMtxZx = 0;
     renderer->mMtxZy = 0;
     renderer->mMtxZz = 0x1000;
-    renderer->mMtxTransX = affine->mUnk_10;
-    renderer->mMtxTransY = affine->mUnk_14;
+    renderer->mMtxTransX = affine->mTransX;
+    renderer->mMtxTransY = affine->mTransY;
     renderer->mMtxTransZ = renderer->mDepth;
 }
 
-void SetRendererAffine(struct Unk0207bd88T *affine, struct Unk02116cd4 *cache) {
+void SetRendererAffine(struct AffineTransform *affine, struct AffineCacheEntry *cache) {
     struct CellRenderer *renderer;
 
     renderer = gCurrentCellRenderer;
@@ -408,7 +408,7 @@ static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
 void BeginCellRender(struct CellRenderer *renderer) {
     s32 type;
     struct RendererSurface *surface;
-    s32 v3;
+    s32 unused;
     struct ImageProxyView *image;
     s32 charAddr;
     void *pltt;

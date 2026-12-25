@@ -116,7 +116,7 @@ static inline BOOL HasEnoughSlots(u16 remaining, u32 needed) {
     return enough;
 }
 
-static inline struct OamBuffers *GetOamBuffers(enum Unk02077e54C screen) {
+static inline struct OamBuffers *GetOamBuffers(enum OamScreen screen) {
     return &gOamBuffers[screen];
 }
 
@@ -197,7 +197,7 @@ s32 AddOamAffine(struct OamManager *manager, struct MtxFx22 *mtx) {
 }
 
 static inline void UploadOamRange(struct OamManager *manager) {
-    enum Unk02077e54C screen;
+    enum OamScreen screen;
     struct OamEntry *entries;
     u16 offset;
     u16 size;

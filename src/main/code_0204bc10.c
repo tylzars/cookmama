@@ -72,7 +72,7 @@ void SliceOnionInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     PrintStepTitle(&gSliceOnionFiles[3]);
     work->mUnk_30 = 0;
     work->mUnk_3c = 0;
@@ -112,8 +112,8 @@ s32 SliceOnionLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_a00b.NCLR");
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     powerControl = reg_GX_POWCNT & ~0x8000;

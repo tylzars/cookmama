@@ -33,9 +33,9 @@ struct PanFryDropWork {
 
 struct PanFryPictureSet {
     /* 000 */ struct Picture *mFoodPicture;
-    /* 004 */ struct Picture *mUnk_04;
-    /* 008 */ struct Picture *mUnk_08;
-    /* 00c */ struct Picture *mUnk_0c;
+    /* 004 */ struct Picture *mFoodFrontPicture;
+    /* 008 */ struct Picture *mPanFrontPicture;
+    /* 00c */ struct Picture *mFoodUnderPicture;
     /* 010 */ struct Picture *mJudgePicture;
     /* 014 */ struct Picture *mTargetPicture;
     /* 018 */ struct Picture *mNoteIcons[20];

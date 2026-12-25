@@ -32,7 +32,7 @@
 #include "main/code_0206e37c.h"
 
 void TitleMenuInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gTitleMenuNextScene = NULL;
@@ -52,7 +52,7 @@ void TitleMenuInit(void) {
 }
 
 void TitleMenuUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

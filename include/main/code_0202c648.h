@@ -10,7 +10,7 @@
 
 struct Shape;
 struct FadeInWork;
-struct Unk0202e6ac;
+struct MemoryBlock;
 struct FileSlot;
 struct Unk020e8fe6B;
 
@@ -42,7 +42,7 @@ extern struct Shape gShapes[];
 extern s8 gMainBrightness;
 extern s8 gSubBrightness;
 extern s32 gFadingIn;
-extern struct Unk0202e6ac *gFileTable;
+extern struct MemoryBlock *gFileTable;
 extern struct FileSlot gFileSlots[];
 
 void DrawShape(struct Shape *shape);

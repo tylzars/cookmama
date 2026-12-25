@@ -22,9 +22,9 @@ struct RendererOamView;
 struct RendererOam;
 struct RendererFlipView;
 struct RendererProxyView;
-struct Unk0207bd88T;
+struct AffineTransform;
 struct StackAffineState;
-struct Unk02116cd4;
+struct AffineCacheEntry;
 struct AffineEntryTable;
 
 struct StackAffineState {
@@ -56,7 +56,7 @@ struct RendererOamView {
 struct AffineEntryTable {
     /* 000 */ u16 mIndex;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ struct Unk02116cd4 *mEntries[256];
+    /* 004 */ struct AffineCacheEntry *mEntries[256];
     /* 404 */ s32 mEnabled;
 };
 
@@ -66,13 +66,13 @@ extern s32 gTranslateOnly;
 extern s32 gMtxStackTop;
 extern s32 gDepthStack[];
 extern struct StackAffineState gStackAffineStates[];
-extern struct Unk0207bd88T gMtxStack[];
-extern struct Unk0207bd88T gAffineMtxStack[];
+extern struct AffineTransform gMtxStack[];
+extern struct AffineTransform gAffineMtxStack[];
 extern s32 gCellTransferHandle;
-extern struct Unk0207bd88T gTranslationMtx[];
+extern struct AffineTransform gTranslationMtx[];
 extern u16 gAffineCacheCount;
 extern struct CellRenderer *gCurrentRenderer;
-extern struct Unk02116cd4 gAffineCache[];
+extern struct AffineCacheEntry gAffineCache[];
 extern struct AffineEntryTable gAffineEntryTable;
 
 void SetRendererProxiesWrapper(struct RendererProxyView *renderer, struct ImageProxy *image,

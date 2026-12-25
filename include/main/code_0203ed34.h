@@ -26,8 +26,8 @@ struct TossPanPictures {
     /* 28 */ struct Picture *mPanPicture;
     /* 2c */ u8 pad_2c[0x28];
     /* 54 */ struct Picture *mSwitchPicture;
-    /* 58 */ struct Picture *mUnk_58;
-    /* 5c */ struct Picture *mUnk_5c;
+    /* 58 */ struct Picture *mFryFadePicture;
+    /* 5c */ struct Picture *mSwitchFrontPicture;
     /* 60 */ struct Picture *mFoodPicture;
     /* 64 */ struct Picture *mUnk_64;
     /* 68 */ struct Picture *mUnk_68;

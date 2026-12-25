@@ -43,7 +43,7 @@ s32 gSteamVariant;
 struct PictureFiles gSteamFiles[6];
 
 void SteamInit(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     s32 variant;
 
     work = GetCurrentTask();
@@ -57,7 +57,7 @@ void SteamInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(SteamStart, 0x10);
     work->mUpdateCallback = UpdateSceneRequest;
@@ -89,8 +89,8 @@ s32 SteamLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg03_a00b.NCLR");
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     powerControl = reg_GX_POWCNT & ~0x8000;

@@ -39,7 +39,7 @@
 struct PictureFiles gArrangePlateFiles[4];
 
 void ArrangePlateInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 i;
     s32 variant;
@@ -59,7 +59,7 @@ void ArrangePlateInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(ArrangePlateStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -113,7 +113,7 @@ s32 ArrangePlateLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[0], NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     power = reg_GX_POWCNT & ~0x8000;

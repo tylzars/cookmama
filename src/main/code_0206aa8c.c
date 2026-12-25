@@ -51,7 +51,7 @@
 struct PictureFiles gSushiRiceFiles[4];
 
 void SushiRiceInit(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     struct CookingState *cooking;
 
     work = GetCurrentTask();
@@ -65,7 +65,7 @@ void SushiRiceInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(SushiRiceStart, 0x10);
     work->mUpdateCallback = SushiRiceUpdate;
     work->mExitCallback = SushiRiceExit;
@@ -73,7 +73,7 @@ void SushiRiceInit(void) {
 }
 
 void SushiRiceUpdate(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     void (*nextScene)();
 
     work = GetCurrentTask();
@@ -263,7 +263,7 @@ void SushiRiceWaitEnd(void) {
     work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
         gSushiRiceNextScene = AdvanceCooking;
-        work->mRemoveRequested = 1;
+        work->mRemoveRequested = TRUE;
     }
 }
 
@@ -598,7 +598,7 @@ void AdvanceSushiRiceButtonWait(void) {
     }
     PlaySoundEffect(0x40);
     AddTask(SushiRiceCirclerInit, 0x11)->mUnk_20 = work->mRiceWork;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void SushiRiceCirclerInit(void) {
@@ -632,5 +632,5 @@ void AdvanceSushiRiceCircler(void) {
     StopSound(0x40);
     work->mRiceWork->mStrokeCount = 1;
     FreePictureAndClearPointer(&work->mPicture);
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }

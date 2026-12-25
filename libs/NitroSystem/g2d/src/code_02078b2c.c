@@ -15,7 +15,7 @@
 
 s32 gDepthStack[32];
 
-struct Unk0207bd88T gTranslationMtx[1] = {{0x1000, 0, 0, 0x1000, 0, 0}};
+struct AffineTransform gTranslationMtx[1] = {{0x1000, 0, 0, 0x1000, 0, 0}};
 s32 gCellTransferHandle = -1;
 u16 gAffineStartLevel = AFFINE_LEVEL_NONE;
 s32 gMtxStackTop;
@@ -35,22 +35,22 @@ static inline BOOL IsAffineActive(void) {
     return (BOOL) (gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE);
 }
 
-static inline struct Unk0207bd88T *GetDrawMtx(void) {
+static inline struct AffineTransform *GetDrawMtx(void) {
     if (gTranslateOnly != 0) {
-        gTranslationMtx[0].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
-        gTranslationMtx[0].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+        gTranslationMtx[0].mTransX = gMtxStack[gMtxStackTop].mTransX;
+        gTranslationMtx[0].mTransY = gMtxStack[gMtxStackTop].mTransY;
         return gTranslationMtx;
     }
     return &gMtxStack[gMtxStackTop];
 }
 
-static inline struct Unk02116cd4 *CacheAndGetAffineEntry(void) {
+static inline struct AffineCacheEntry *CacheAndGetAffineEntry(void) {
     CacheStackAffine();
     return &gAffineCache[gStackAffineStates[(u16) gMtxStackTop].mCacheIndex];
 }
 
-static inline struct Unk02116cd4 *GetDrawAffineEntry(void) {
-    struct Unk02116cd4 *entry;
+static inline struct AffineCacheEntry *GetDrawAffineEntry(void) {
+    struct AffineCacheEntry *entry;
 
     entry = NULL;
     if (IsAffineActive()) {
@@ -76,7 +76,7 @@ static inline void DrawCellMaybeTransfer(void *cell) {
 }
 
 static inline void DrawCellAffine(void *cell) {
-    struct Unk02116cd4 *entry;
+    struct AffineCacheEntry *entry;
 
     entry = GetDrawAffineEntry();
     SetRendererAffine(GetDrawMtx(), entry);
@@ -172,7 +172,7 @@ void DrawCellAnimFrame(NNSG2dCellAnimation *cellAnim) {
 
 void InitRenderer(struct CellRenderer *renderer) {
     s32 i;
-    struct Unk02116cd4 *entry;
+    struct AffineCacheEntry *entry;
 
     InitCellRenderer(renderer);
     i = 0;
@@ -191,7 +191,7 @@ void InitRenderer(struct CellRenderer *renderer) {
     gMtxStackTop = i;
     gAffineStartLevel = AFFINE_LEVEL_NONE;
     do {
-        MIi_CpuClearFast(-1, entry->mUnk_10, 0x10);
+        MIi_CpuClearFast(-1, entry->mAffineIndices, 0x10);
         i++;
         entry++;
     } while (i < 0x20);
@@ -219,7 +219,7 @@ void InitRendererSurface(struct RendererSurface *surface) {
 void StartRendererDraw(struct CellRenderer *renderer) {
     s32 i;
     s32 count;
-    struct Unk02116cd4 *entry;
+    struct AffineCacheEntry *entry;
 
     i = 0;
     count = gAffineCacheCount;
@@ -229,7 +229,7 @@ void StartRendererDraw(struct CellRenderer *renderer) {
     if (count > 0) {
         entry = gAffineCache;
         do {
-            MIi_CpuClearFast(-1, entry->mUnk_10, 0x10);
+            MIi_CpuClearFast(-1, entry->mAffineIndices, 0x10);
             i++;
             entry++;
         } while (i < gAffineCacheCount);
@@ -301,8 +301,8 @@ static inline BOOL IsStackLevelValid(s32 level) {
 static inline void CopyTopToStackLevel(s32 level) {
     if (IsStackLevelValid(level)) {
         if (gTranslateOnly != 0) {
-            gMtxStack[level].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
-            gMtxStack[level].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+            gMtxStack[level].mTransX = gMtxStack[gMtxStackTop].mTransX;
+            gMtxStack[level].mTransY = gMtxStack[gMtxStackTop].mTransY;
             gDepthStack[level] = gDepthStack[gMtxStackTop];
         } else {
             gMtxStack[level] = gMtxStack[gMtxStackTop];
@@ -340,12 +340,12 @@ void PushMtxStack(void) {
     }
 }
 
-struct Unk02116cd4 gAffineCache[32];
+struct AffineCacheEntry gAffineCache[32];
 
-struct Unk0207bd88T gAffineMtxStack[32];
+struct AffineTransform gAffineMtxStack[32];
 struct CellRenderer *gCurrentRenderer;
 u16 gAffineCacheCount;
-struct Unk0207bd88T gMtxStack[32];
+struct AffineTransform gMtxStack[32];
 
 void PopMtxStack(void) {
     long empty;
@@ -362,25 +362,25 @@ void PopMtxStack(void) {
 
 void TranslateMtxStack(s32 x, s32 y, s32 z) {
     s32 level;
-    struct Unk0207bd88T *mtx;
-    struct Unk0207bd88T *affineMtx;
+    struct AffineTransform *mtx;
+    struct AffineTransform *affineMtx;
     s32 depthLevel;
     enum { INDEX_0 } top;
-    struct Unk0207bd88T translation;
+    struct AffineTransform translation;
 
     if (gTranslateOnly != 0) {
         level = gMtxStackTop;
-        gMtxStack[level].mUnk_10 = gMtxStack[level].mUnk_10 + x;
-        gMtxStack[level].mUnk_14 = gMtxStack[level].mUnk_14 + y;
+        gMtxStack[level].mTransX = gMtxStack[level].mTransX + x;
+        gMtxStack[level].mTransY = gMtxStack[level].mTransY + y;
         gDepthStack[level] = gDepthStack[level] + z;
         return;
     }
-    translation.mUnk_00 = 0x1000;
-    translation.mUnk_04 = 0;
-    translation.mUnk_08 = 0;
-    translation.mUnk_0c = 0x1000;
-    translation.mUnk_10 = x;
-    translation.mUnk_14 = y;
+    translation.mXx = 0x1000;
+    translation.mXy = 0;
+    translation.mYx = 0;
+    translation.mYy = 0x1000;
+    translation.mTransX = x;
+    translation.mTransY = y;
     top = gMtxStackTop;
     mtx = &gMtxStack[top];
     ConcatAffineMtx(&translation, mtx, mtx);
@@ -391,30 +391,30 @@ void TranslateMtxStack(s32 x, s32 y, s32 z) {
 }
 
 void ScaleMtxStack(s32 scaleX, s32 scaleY) {
-    struct Unk0207bd88T *mtx;
-    struct Unk0207bd88T *affineMtx;
+    struct AffineTransform *mtx;
+    struct AffineTransform *affineMtx;
     BOOL active;
     struct StackAffineState *state;
     s32 current;
     s32 group;
     enum { INDEX_0 } top;
-    struct Unk0207bd88T scale;
+    struct AffineTransform scale;
 
-    scale.mUnk_00 = scaleX;
-    scale.mUnk_04 = 0;
-    scale.mUnk_08 = 0;
-    scale.mUnk_0c = scaleY;
-    scale.mUnk_10 = 0;
-    scale.mUnk_14 = 0;
+    scale.mXx = scaleX;
+    scale.mXy = 0;
+    scale.mYx = 0;
+    scale.mYy = scaleY;
+    scale.mTransX = 0;
+    scale.mTransY = 0;
     top = gMtxStackTop;
     mtx = &gMtxStack[top];
     ConcatAffineMtx(&scale, mtx, mtx);
-    scale.mUnk_00 = FX_Inv(scaleX);
-    scale.mUnk_04 = 0;
-    scale.mUnk_08 = 0;
-    scale.mUnk_0c = FX_Inv(scaleY);
-    scale.mUnk_10 = 0;
-    scale.mUnk_14 = 0;
+    scale.mXx = FX_Inv(scaleX);
+    scale.mXy = 0;
+    scale.mYx = 0;
+    scale.mYy = FX_Inv(scaleY);
+    scale.mTransX = 0;
+    scale.mTransY = 0;
     affineMtx = &gAffineMtxStack[gMtxStackTop];
     ConcatAffineMtx(&scale, affineMtx, affineMtx);
     active = gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE;
@@ -438,21 +438,21 @@ void ScaleMtxStack(s32 scaleX, s32 scaleY) {
 }
 
 void RotateMtxStack(s32 sin, s32 cos) {
-    struct Unk0207bd88T *mtx;
-    struct Unk0207bd88T *affineMtx;
+    struct AffineTransform *mtx;
+    struct AffineTransform *affineMtx;
     BOOL active;
     struct StackAffineState *state;
     s32 current;
     s32 group;
     enum { INDEX_0 } top;
-    struct Unk0207bd88T rotation;
+    struct AffineTransform rotation;
 
-    rotation.mUnk_00 = cos;
-    rotation.mUnk_04 = sin;
-    rotation.mUnk_08 = -sin;
-    rotation.mUnk_0c = cos;
-    rotation.mUnk_10 = 0;
-    rotation.mUnk_14 = 0;
+    rotation.mXx = cos;
+    rotation.mXy = sin;
+    rotation.mYx = -sin;
+    rotation.mYy = cos;
+    rotation.mTransX = 0;
+    rotation.mTransY = 0;
     top = gMtxStackTop;
     mtx = &gMtxStack[top];
     ConcatAffineMtx(&rotation, mtx, mtx);

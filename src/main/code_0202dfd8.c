@@ -37,10 +37,10 @@ struct CellRenderer gRendererSub;
 struct CellRenderer gRendererMain;
 struct CellRenderer gRenderer3d;
 
-const struct Unk0202e848V gSubSurfaceOrigin = {{0, 0xc0000}};
+const struct SubSurfaceOrigin gSubSurfaceOrigin = {{0, 0xc0000}};
 char gFontName[12] = "font_base00";
 char gFontBase00NclrName[32] = "data/font/obj/font_base00.NCLR";
-struct Unk021008c8B *gMainHeap;
+struct MainHeapView *gMainHeap;
 struct OamManager gOamManagerMain;
 struct OamManager gOamManagerSub;
 struct RendererSurface gSurface3d;
@@ -55,8 +55,8 @@ void StopSound(s32 effectNo) {
     StopSeqPlayersBySeqNoAndArc(gSoundEffectTable[effectNo].mSeqArcNo, gSoundEffectTable[effectNo].mSeqArcIndex, 0xf);
 }
 
-struct Unk0202e6ac *UpdateSound(void) {
-    struct Unk0202e6ac *heapBuffer;
+struct MemoryBlock *UpdateSound(void) {
+    struct MemoryBlock *heapBuffer;
 
     heapBuffer = gSoundHeapBuffer;
     if (heapBuffer == NULL) {
@@ -108,8 +108,8 @@ void InitOamManager(void *manager, s32 screen) {
     ReserveOamRange(manager, 0, 0x80, screen);
 }
 
-static inline u8 IsCellRadiusVisible_inline(struct Unk0202ea34 *a0) {
-    return (u8) (a0->mUnk_02 & 0x3f) << 2;
+static inline u8 IsCellRadiusVisible_inline(struct Unk0202ea34 *cell) {
+    return (u8) (cell->mUnk_02 & 0x3f) << 2;
 }
 
 BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
@@ -134,8 +134,8 @@ BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, str
     return FALSE;
 }
 
-BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
-    struct Unk0202e9acD *rect;
+BOOL IsCellRectVisible(struct CellRectView *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
+    struct CellRect *rect;
     s32 deltaX;
     s32 deltaY;
     s32 maxY;
@@ -143,14 +143,14 @@ BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struc
     s32 maxX;
     s32 minY;
 
-    rect = &cell->mUnk_08;
+    rect = &cell->mRect;
     deltaX = mtx->mUnk_10 - surface->mOrigin.mUnk_00;
     deltaY = mtx->mUnk_14 - surface->mOrigin.mUnk_04;
-    minX = deltaX + (rect->mUnk_04 << 0xc);
-    maxX = deltaX + (rect->mUnk_00 << 0xc);
-    minY = deltaY + (rect->mUnk_06 << 0xc);
-    maxY = deltaY + (rect->mUnk_02 << 0xc);
-    if (rect->mUnk_00 == -0x8000) {
+    minX = deltaX + (rect->mMinX << 0xc);
+    maxX = deltaX + (rect->mMaxX << 0xc);
+    minY = deltaY + (rect->mMinY << 0xc);
+    maxY = deltaY + (rect->mMaxY << 0xc);
+    if (rect->mMaxX == -0x8000) {
         return TRUE;
     }
     if (maxY > 0 && minY < surface->mHeight && maxX > 0 && minX < surface->mWidth) {
@@ -190,7 +190,7 @@ void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *
     mainSurface->mAddAffineCallback = AddAffineMain;
     mainSurface->mVisibilityCallback = IsCellRectVisible;
     mainSurface->mTarget = 1;
-    subSurface->mOrigin = gSubSurfaceOrigin.mUnk_00;
+    subSurface->mOrigin = gSubSurfaceOrigin.mOrigin;
     subSurface->mWidth = 0x100000;
     subSurface->mHeight = 0xc0000;
     subSurface->mAddOamCallback = AddOamSub;
@@ -235,7 +235,7 @@ BOOL InitMainHeap(void) {
 
     arenaLo = (u32) OS_GetArenaLo(0);
     arenaSize = ((u32) OS_GetArenaHi(0) & ~0xf) - ((arenaLo + 0xf) & ~0xf);
-    gMainHeap = (struct Unk021008c8B *) NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, arenaSize, 0x10), arenaSize, 0);
+    gMainHeap = (struct MainHeapView *) NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, arenaSize, 0x10), arenaSize, 0);
     return gMainHeap != NULL;
 }
 
@@ -320,13 +320,13 @@ void LoadBackground(void *names, void *keepOut) {
         }
     }
     if (record->mSource.mNcbrName != NULL) {
-        files.mPaletteFile = LoadPaletteFile(record->mSource.mNcbrName, &files.mPalette, 1);
+        files.mPaletteFile = LoadPaletteFile(record->mSource.mNcbrName, &files.mPalette, TRUE);
         if (files.mPaletteFile == NULL) {
             return;
         }
     }
     SetupBg(record->mSource.mTarget, files.mScreenMap, (struct Unk0207ae64 *) files.mChars,
-            (struct Unk0207b398 *) files.mPalette, NULL, NULL, (s32) record->mSource.mPaletteName,
+            (struct PaletteDataView *) files.mPalette, NULL, NULL, (s32) record->mSource.mPaletteName,
             record->mSource.pad_18[0]);
     if (record->mSource.mCellAnimsName == NULL || keepOut == NULL) {
         ReleasePictureFiles(&files);
@@ -344,7 +344,7 @@ void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *p
     s32 offset;
     struct PictureFiles files;
 
-    files.mPaletteFile = LoadPaletteFile(path, &files.mPalette, 1);
+    files.mPaletteFile = LoadPaletteFile(path, &files.mPalette, TRUE);
     size = rowCount << 5;
     source = (u8 *) files.mPalette->mRawData + (firstRow << 5);
     offset = firstRow << 5;
@@ -367,7 +367,7 @@ void LoadFontPalette(s32 screens) {
     u8 *palette;
     struct PictureFiles files;
 
-    files.mPaletteFile = LoadPaletteFile(gFontBase00NclrName, &files.mPalette, 1);
+    files.mPaletteFile = LoadPaletteFile(gFontBase00NclrName, &files.mPalette, TRUE);
     palette = files.mPalette->mRawData;
     DC_FlushRange(palette + 0x1a0, 0x60);
     if ((screens & 1) != 0) {
@@ -379,91 +379,98 @@ void LoadFontPalette(s32 screens) {
     FreeFile(files.mPaletteFile);
 }
 
-void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
-    char *v1;
-    NNSG2dPaletteData *v2;
-    s32 v3;
-    NNSG2dPaletteData *v4;
-    char *v5;
-    struct CharsData *v6;
-    struct CharsData *v7;
-    s32 v8;
-    char *v9;
-    struct CharsData *v10;
-    struct CharsData *v11;
-    char *v12;
-    char *v13;
+void LoadPictureFiles(struct PictureFileNames *names, struct PictureFiles *files) {
+    char *paletteName;
+    NNSG2dPaletteData *palette;
+    s32 target;
+    NNSG2dPaletteData *subPalette;
+    char *charsName;
+    struct CharsData *flushedChars;
+    struct CharsData *chars;
+    s32 charsFileSize;
+    char *ncbrName;
+    struct CharsData *flushedNcbrChars;
+    struct CharsData *ncbrChars;
+    char *cellsName;
+    char *cellAnimsName;
 
-    a1->mPaletteBlock = NULL;
-    a1->mCharsBlock = NULL;
-    InitImageProxy(&a1->mCharsVram);
-    InitPaletteProxy(&a1->mPaletteVram);
-    v1 = a0->mSource.mPaletteName;
-    if (v1 != NULL) {
-        a1->mPaletteFile = LoadPaletteFile(v1, &a1->mPalette, 1);
-        v2 = a1->mPalette;
-        DC_FlushRange(v2->mRawData, v2->mSzByte);
-        v3 = a0->mSource.mTarget;
-        if (v3 == PICTURE_TARGET_3D) {
-            a1->mPaletteBlock = AllocVramBlock(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
-            UploadPaletteProxy(a1->mPalette, a1->mPaletteBlock->mOffset, a0->mSource.mTarget, &a1->mPaletteVram);
-        } else if (v3 == PICTURE_TARGET_SUB) {
-            v4 = a1->mPalette;
-            GXS_LoadOBJPltt(v4->mRawData, 0, v4->mSzByte - 0x60);
+    files->mPaletteBlock = NULL;
+    files->mCharsBlock = NULL;
+    InitImageProxy(&files->mCharsVram);
+    InitPaletteProxy(&files->mPaletteVram);
+    paletteName = names->mSource.mPaletteName;
+    if (paletteName != NULL) {
+        files->mPaletteFile = LoadPaletteFile(paletteName, &files->mPalette, TRUE);
+        palette = files->mPalette;
+        DC_FlushRange(palette->mRawData, palette->mSzByte);
+        target = names->mSource.mTarget;
+        if (target == PICTURE_TARGET_3D) {
+            files->mPaletteBlock =
+                AllocVramBlock(1, (NNS_FndGetSizeForMBlockExpHeap(files->mPaletteFile) + 0x3ff) & ~0x3ff);
+            UploadPaletteProxy(files->mPalette, files->mPaletteBlock->mOffset, names->mSource.mTarget,
+                               &files->mPaletteVram);
+        } else if (target == PICTURE_TARGET_SUB) {
+            subPalette = files->mPalette;
+            GXS_LoadOBJPltt(subPalette->mRawData, 0, subPalette->mSzByte - 0x60);
         } else {
-            UploadPaletteProxy(a1->mPalette, a0->mSource.mPaletteAddress, v3, &a1->mPaletteVram);
+            UploadPaletteProxy(files->mPalette, names->mSource.mPaletteAddress, target, &files->mPaletteVram);
         }
-        FreeFileAndClearPointer((s32 *) a1);
+        FreeFileAndClearPointer((s32 *) files);
     }
-    v5 = a0->mSource.mCharsName;
-    if (v5 != NULL) {
-        a1->mCharsFile = LoadObjCharsFile(v5, &a1->mChars, 1);
-        v6 = a1->mChars;
-        DC_FlushRange(v6->mData, v6->mSize);
-        v7 = a1->mChars;
-        if (v7->mMapping == 0) {
-            UploadImageProxyAtFixedAddress(v7, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
+    charsName = names->mSource.mCharsName;
+    if (charsName != NULL) {
+        files->mCharsFile = LoadObjCharsFile(charsName, &files->mChars, TRUE);
+        flushedChars = files->mChars;
+        DC_FlushRange(flushedChars->mData, flushedChars->mSize);
+        chars = files->mChars;
+        if (chars->mMapping == 0) {
+            UploadImageProxyAtFixedAddress(chars, names->mSource.mCharsAddress, names->mSource.mTarget,
+                                           &files->mCharsVram);
         } else {
-            v8 = NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile);
-            if (a0->mSource.mTarget == PICTURE_TARGET_MAIN) {
-                a1->mCharsBlock = AllocVramBlock(2, (v8 + 0x3ff) & ~0x3ff);
+            charsFileSize = NNS_FndGetSizeForMBlockExpHeap(files->mCharsFile);
+            if (names->mSource.mTarget == PICTURE_TARGET_MAIN) {
+                files->mCharsBlock = AllocVramBlock(2, (charsFileSize + 0x3ff) & ~0x3ff);
             } else {
-                a1->mCharsBlock = AllocVramBlock(3, (v8 + 0x3ff) & ~0x3ff);
+                files->mCharsBlock = AllocVramBlock(3, (charsFileSize + 0x3ff) & ~0x3ff);
             }
-            UploadImageProxyAtBlock(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
+            UploadImageProxyAtBlock(files->mChars, files->mCharsBlock->mOffset, names->mSource.mTarget,
+                                    &files->mCharsVram);
         }
-        FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
-        if (StrstrWrapper(a0->mSource.mCharsName, gFontName)) {
-            gFontFiles[a0->mSource.mTarget] = a1;
+        FreeFileAndClearPointer((s32 *) (&files->mCharsFile));
+        if (StrstrWrapper(names->mSource.mCharsName, gFontName)) {
+            gFontFiles[names->mSource.mTarget] = files;
         }
     }
-    v9 = a0->mSource.mNcbrName;
-    if (v9 != NULL) {
-        a1->mCharsFile = LoadObjCharsFile(v9, &a1->mChars, 1);
-        v10 = a1->mChars;
-        DC_FlushRange(v10->mData, v10->mSize);
-        v11 = a1->mChars;
-        if (((v11->mCharFormatBits >> 8) & 1) != 0) {
-            SetupImageProxy(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
+    ncbrName = names->mSource.mNcbrName;
+    if (ncbrName != NULL) {
+        files->mCharsFile = LoadObjCharsFile(ncbrName, &files->mChars, TRUE);
+        flushedNcbrChars = files->mChars;
+        DC_FlushRange(flushedNcbrChars->mData, flushedNcbrChars->mSize);
+        ncbrChars = files->mChars;
+        if (((ncbrChars->mCharFormatBits >> 8) & 1) != 0) {
+            SetupImageProxy(ncbrChars, names->mSource.mCharsAddress, names->mSource.mTarget, &files->mCharsVram);
         } else {
-            if (v11->mMapping == 0) {
-                UploadImageProxyAtFixedAddress(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
+            if (ncbrChars->mMapping == 0) {
+                UploadImageProxyAtFixedAddress(ncbrChars, names->mSource.mCharsAddress, names->mSource.mTarget,
+                                               &files->mCharsVram);
             } else {
-                a1->mCharsBlock = AllocVramBlock(0, (NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile) + 0x3ff) & ~0x3ff);
-                UploadImageProxyAtBlock(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
+                files->mCharsBlock =
+                    AllocVramBlock(0, (NNS_FndGetSizeForMBlockExpHeap(files->mCharsFile) + 0x3ff) & ~0x3ff);
+                UploadImageProxyAtBlock(files->mChars, files->mCharsBlock->mOffset, names->mSource.mTarget,
+                                        &files->mCharsVram);
             }
-            FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
+            FreeFileAndClearPointer((s32 *) (&files->mCharsFile));
         }
     }
-    v12 = a0->mSource.mCellsName;
-    if (v12 != NULL) {
-        a1->mCellsFile = LoadNcerFile(v12, &a1->mCells, 0);
+    cellsName = names->mSource.mCellsName;
+    if (cellsName != NULL) {
+        files->mCellsFile = LoadNcerFile(cellsName, &files->mCells, FALSE);
     }
-    v13 = a0->mSource.mCellAnimsName;
-    if (v13 == NULL) {
+    cellAnimsName = names->mSource.mCellAnimsName;
+    if (cellAnimsName == NULL) {
         return;
     }
-    a1->mCellAnimsFile = LoadNanrFile(v13, &a1->mCellAnims, 0);
+    files->mCellAnimsFile = LoadNanrFile(cellAnimsName, &files->mCellAnims, FALSE);
 }
 
 NNSG2dBinaryFileHeader *LoadScreenMapFile(char *path, void *screenData, s32 fromEnd) {

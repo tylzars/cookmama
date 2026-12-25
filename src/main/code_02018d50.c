@@ -57,7 +57,7 @@ void LoadErrorScreen(void) {
 void NopErrorScreenExit(void) {}
 
 void SetupSaveReadErrorScreen(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gErrorMessageIndex = 0;
@@ -71,7 +71,7 @@ void SetupSaveReadErrorScreen(void) {
 }
 
 void SetupSaveWriteErrorScreen(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gErrorMessageIndex = 1;

@@ -57,7 +57,7 @@ void WashRiceInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(WashRiceStart, 0x10)->mUnk_30 = work->mMode;
     work->mUpdateCallback = UpdateSceneRequest;
@@ -103,12 +103,12 @@ s32 WashRiceLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     if (gWashRiceVariant != 0xb) {
-        LoadBackground(&backgrounds[0], 0);
+        LoadBackground(&backgrounds[0], NULL);
     } else {
-        LoadBackground(&backgrounds[2], 0);
+        LoadBackground(&backgrounds[2], NULL);
     }
     if (work->mMode == 0 || gWashRiceVariant == 0xb) {
-        LoadBackground(&backgrounds[1], 0);
+        LoadBackground(&backgrounds[1], NULL);
     }
     LoadCookUBackgrounds();
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg02_a00b.NCLR");
@@ -241,12 +241,13 @@ void WashRiceCreatePictures(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     for (i = 0; i < 3; i++) {
-        gWashRicePictures.mLayerPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[0], i, -1, 0xa);
+        gWashRicePictures.mLayerPictures[i] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[0], i, -1, PICTURE_ROTATED | PICTURE_SUB_OBJ_MODE);
         PlacePicture(gWashRicePictures.mLayerPictures[i], 0x80, 0x60, i * 2 + 0x14);
         gWashRicePictures.mLayerPictures[i]->mAlpha = 0x1f;
         if (gWashRiceVariants[gWashRiceVariant].mHasSecondLayers == TRUE) {
-            gWashRicePictures.mLayerPictures[i + 3] =
-                CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[0], i + 3, -1, 0xa);
+            gWashRicePictures.mLayerPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[0], i + 3, -1,
+                                                                    PICTURE_ROTATED | PICTURE_SUB_OBJ_MODE);
             PlacePicture(gWashRicePictures.mLayerPictures[i + 3], 0x80, 0x60, i * 2 + 0x13);
             gWashRicePictures.mLayerPictures[i + 3]->mAlpha = 0x1f;
         }

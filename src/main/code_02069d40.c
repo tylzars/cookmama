@@ -57,7 +57,7 @@ void (*gPoundRiceNextScene)();
 struct PictureFiles gPoundRiceFiles[2];
 
 void PoundRiceInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -71,7 +71,7 @@ void PoundRiceInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(PoundRiceStart, 0x10);
     task->mUpdateCallback = PoundRiceUpdate;
     task->mExitCallback = PoundRiceExit;
@@ -79,7 +79,7 @@ void PoundRiceInit(void) {
 }
 
 void PoundRiceUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
@@ -271,7 +271,7 @@ void PoundRiceWaitEnd(void) {
     work->mMalletFrames = work->mMalletFrames + 1;
     if (GetStepStatus() == 3) {
         gPoundRiceNextScene = AdvanceCooking;
-        work->mRemoveRequested = 1;
+        work->mRemoveRequested = TRUE;
     }
 }
 
@@ -480,7 +480,8 @@ void PoundRiceCreateImpact(BOOL handHit) {
         riceImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, 2, PICTURE_FREE_AT_END);
         riceImpact->mX = 0x80;
         riceImpact->mY = 0x60;
-        mirroredRiceImpact = CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, 2, 0x50);
+        mirroredRiceImpact =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gPoundRiceFiles[0], 0, 2, PICTURE_FLIP_X | PICTURE_FREE_AT_END);
         mirroredRiceImpact->mX = 0x80;
         mirroredRiceImpact->mY = 0x60;
         return;

@@ -43,7 +43,7 @@
 #include "main/code_02038668.h"
 
 void SpringRollInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gSpringRollNextScene = NULL;
@@ -52,7 +52,7 @@ void SpringRollInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(SpringRollStart, 0x10);
     task->mUpdateCallback = SpringRollUpdate;
     task->mExitCallback = SpringRollExit;
@@ -60,7 +60,7 @@ void SpringRollInit(void) {
 }
 
 void SpringRollUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

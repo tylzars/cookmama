@@ -45,7 +45,7 @@
 struct PictureFiles gRemoveFoamFiles[4];
 
 void RemoveFoamInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gRemoveFoamNextScene = NULL;
@@ -54,7 +54,7 @@ void RemoveFoamInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(RemoveFoamStart, 0x10);
     task->mUpdateCallback = RemoveFoamUpdate;
     task->mExitCallback = RemoveFoamExit;
@@ -62,7 +62,7 @@ void RemoveFoamInit(void) {
 }
 
 void RemoveFoamUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

@@ -62,7 +62,7 @@ struct CutParams gCutKindParams[9] = {{0x258, 0, 0, 0x70, 0x38, 0, 0x38, 0x70, 0
                                       {0x834, 0, 0, 0xa0, 0x40, 0, 0x40, 0xa0, 0x28, 0, 8, {0, 0}, 0xe0, 1, 0x11, 6}};
 
 void CutInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *scene;
     s32 kind;
 
@@ -88,7 +88,7 @@ void CutInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(CutStart, 0x10);
     task->mUpdateCallback = CutUpdate;
     task->mExitCallback = CutExit;
@@ -109,7 +109,7 @@ void CutInit(void) {
 struct PictureFiles gCutFiles[3];
 
 void CutUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*next)();
 
     task = GetCurrentTask();
@@ -206,7 +206,7 @@ void CutCreatePictures(void) {
     work->mFoodPicture->mPriority = 0x14;
     first = gCutParams;
     SetImagePictureRect(work->mFoodPicture, first->mX, first->mY, first->mWidth, first->mHeight);
-    work->mFoodPicture->mQuad->mPaletteNumber = gCutParams->mUnk_12;
+    work->mFoodPicture->mQuad->mPaletteNumber = gCutParams->mPaletteNumber;
     if (gCutParams->mSecondWidth != 0) {
         work->mSecondFoodPicture = CreatePicture(PICTURE_KIND_3D_IMAGE, &gCutFiles[1], 0, -1, 0);
         work->mSecondFoodPicture->mX = work->mFoodPicture->mX;
@@ -220,7 +220,7 @@ void CutCreatePictures(void) {
         second = gCutParams;
         SetImagePictureRect(work->mSecondFoodPicture, second->mSecondX, second->mSecondY, second->mSecondWidth,
                             second->mSecondHeight);
-        work->mSecondFoodPicture->mQuad->mPaletteNumber = gCutParams->mUnk_12;
+        work->mSecondFoodPicture->mQuad->mPaletteNumber = gCutParams->mPaletteNumber;
     }
     work->mCutterPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCutFiles[0], 0, -1, 0);
     cutter = gCutParams;

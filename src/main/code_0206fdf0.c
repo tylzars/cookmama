@@ -116,7 +116,7 @@ char *gSauteSeasoningNames[1][24][4] = {
 s32 gSauteCookFrameCounts[4] = {0x2d0, 0x258, 0x1e0, 0x168};
 
 void SauteInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *scene;
     s32 row;
 
@@ -136,7 +136,7 @@ void SauteInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(SauteStart, 0x10);
     task->mUpdateCallback = SauteUpdate;
     task->mExitCallback = SauteExit;
@@ -144,7 +144,7 @@ void SauteInit(void) {
 }
 
 void SauteUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*next)();
 
     task = GetCurrentTask();
@@ -567,12 +567,14 @@ void SautePieceInit(void) {
     work->mIngredient = ingredient;
     variant = gSauteRecipe->mVariant;
     if (variant == 0xa || (variant == 0x13 && work->mIngredientIndex == 0)) {
-        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteFiles[1], 0x21, -1, 3);
+        work->mPicture =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gSauteFiles[1], 0x21, -1, PICTURE_SCALED | PICTURE_ROTATED);
         bigRandom = GetRandomState();
         bigRandom->mValue = bigRandom->mMultiplier * bigRandom->mValue + bigRandom->mIncrement;
         radius = ((bigRandom->mValue >> 0x10) * 0x10) >> 0x10;
     } else {
-        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteFiles[1], work->mIngredient * 5 + 8, -1, 3);
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteFiles[1], work->mIngredient * 5 + 8, -1,
+                                       PICTURE_SCALED | PICTURE_ROTATED);
         radiusRandom = GetRandomState();
         radiusRandom->mValue = radiusRandom->mMultiplier * radiusRandom->mValue + radiusRandom->mIncrement;
         radius = ((radiusRandom->mValue >> 0x10) * 0x30) >> 0x10;

@@ -46,7 +46,7 @@ struct BeatEggPiece gBeatEggPieces[4];
 struct Picture *gBeatEggSprites[0x2b];
 
 void BeatEggInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     BeatEggLoadScreen();
@@ -54,7 +54,7 @@ void BeatEggInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(BeatEggStart, 0x10);
@@ -175,7 +175,8 @@ void BeatEggCreatePictures(void) {
     s32 i;
 
     GetCurrentTask();
-    gBeatEggSprites[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggFiles[0], 3, -1, 0xa);
+    gBeatEggSprites[0] =
+        CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggFiles[0], 3, -1, PICTURE_ROTATED | PICTURE_SUB_OBJ_MODE);
     PlacePicture(gBeatEggSprites[0], 0x82, 0x50, 0xc);
     gBeatEggSprites[0]->mAlpha = 0;
     gBeatEggSprites[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggFiles[0], 4, -1, PICTURE_ROTATED);

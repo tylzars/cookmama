@@ -45,7 +45,7 @@
 struct PictureFiles gRollSushiFiles[5];
 
 void RollSushiInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gRollSushiNextScene = NULL;
@@ -54,7 +54,7 @@ void RollSushiInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(RollSushiStart, 0x10);
     task->mUpdateCallback = RollSushiUpdate;
     task->mExitCallback = RollSushiExit;
@@ -62,7 +62,7 @@ void RollSushiInit(void) {
 }
 
 void RollSushiUpdate(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     void (*nextScene)();
 
     work = GetCurrentTask();
@@ -227,25 +227,25 @@ void RollSushiItemInit(void) {
     kind = item->mKind;
     switch (kind) {
         case ROLL_SUSHI_KIND_SEAWEED:
-            item->mPicture->mX = (item->mUnk_24 << 1) + 0xc0;
+            item->mPicture->mX = (item->mIndex << 1) + 0xc0;
             item->mPicture->mY = 0x30;
             break;
         case ROLL_SUSHI_KIND_FIRST_FILLING:
-            ringAngleX = item->mUnk_24 << 0x10;
+            ringAngleX = item->mIndex << 0x10;
             ringX = FX_SinIdx(ringAngleX / 6) << 3;
             item->mPicture->mX = ringX / 0x1000 + 0xa0;
-            ringAngleY = item->mUnk_24 << 0x10;
+            ringAngleY = item->mIndex << 0x10;
             ringY = FX_CosIdx(ringAngleY / 6) << 3;
             item->mPicture->mY = 0x90 - ringY / 0x1000;
             break;
         case ROLL_SUSHI_KIND_SECOND_FILLING:
-            columnIndex = item->mUnk_24;
+            columnIndex = item->mIndex;
             item->mPicture->mX = (columnIndex % 3 << 4) + 0xd0;
-            rowIndex = item->mUnk_24;
+            rowIndex = item->mIndex;
             item->mPicture->mY = (rowIndex / 3 << 5) + 0x80;
             break;
     }
-    item->mPicture->mPriority = item->mUnk_24 + 0x28;
+    item->mPicture->mPriority = item->mIndex + 0x28;
     item->mUpdateCallback = AdvanceRollSushiItem;
 }
 
@@ -276,7 +276,7 @@ void AdvanceRollSushiItem(void) {
     }
     work->mRollWork->mPickedKind = work->mKind;
     FreePictureAndClearPointer((&work->mPicture));
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 #define ROLL_SUSHI_FOLD_IDLE 0
@@ -336,7 +336,7 @@ void RollSushiWaitEnd(void) {
     work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
         gRollSushiNextScene = AdvanceCooking;
-        work->mRemoveRequested = 1;
+        work->mRemoveRequested = TRUE;
     }
 }
 

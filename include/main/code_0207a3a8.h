@@ -7,8 +7,8 @@ struct TexImageInfo;
 struct TexRect;
 struct ScreenData;
 struct Unk0207ae64;
-struct Unk0207ae64B;
-struct Unk0207b398;
+struct CharPosition;
+struct PaletteDataView;
 struct PaletteSlotTable;
 struct OamSizeRow;
 struct OamTexSizeRow;
@@ -47,7 +47,7 @@ struct TexRect {
 struct ScreenData {
     /* 0 */ u16 mWidth;
     /* 2 */ u16 mHeight;
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mColorMode;
     /* 6 */ u16 mFormat;
     /* 8 */ s32 mSize;
     /* c */ u16 mData[1];
@@ -80,10 +80,10 @@ void SetQuadDepthEnabled(s32 enabled);
 void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAddr, s32 plttAddr, struct TexRect *rect);
 void CopyScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                     s32 width, s32 height);
-void SetupBg(s32 bgIndex, struct ScreenData *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
-             struct Unk0207ae64B *position, struct PaletteSlotTable *slots, s32 screenBase, s32 charBase);
-void UploadBgData(s32 bgIndex, void *screen, struct Unk0207ae64 *chars, struct Unk0207b398 *pltt,
-                  struct Unk0207ae64B *position, struct PaletteSlotTable *slots);
+void SetupBg(s32 bgIndex, struct ScreenData *screen, struct Unk0207ae64 *chars, struct PaletteDataView *pltt,
+             struct CharPosition *position, struct PaletteSlotTable *slots, s32 screenBase, s32 charBase);
+void UploadBgData(s32 bgIndex, void *screen, struct Unk0207ae64 *chars, struct PaletteDataView *pltt,
+                  struct CharPosition *position, struct PaletteSlotTable *slots);
 void CopyScreenRect16(s32 dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                       s32 width, s32 height);
 void CopyScreenRect8(s32 dest, s32 screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth, s32 width,

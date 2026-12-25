@@ -193,7 +193,7 @@ void SliceUpInit(void) {
     s32 i;
     s16 clockFrames;
     struct SliceUpWork *work;
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     clockFrames = 0;
@@ -218,7 +218,7 @@ void SliceUpInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(InitClock, 0x15);
     SetClockState(CLOCK_STOPPED);
     SetClockFrameCount(clockFrames);

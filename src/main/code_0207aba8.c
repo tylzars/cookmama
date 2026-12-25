@@ -82,10 +82,10 @@ void DrawCell(NNSG2dCellDataWithBR *cell) {
 
     renderer = gCurrentCellRenderer;
     surface = renderer->mSurface;
-    if (surface->mEnabled == 0) {
+    if (surface->mEnabled == FALSE) {
         return;
     }
-    renderer->mVisible = 1;
+    renderer->mVisible = TRUE;
     before = surface->mBeforeCellCallback;
     if (before != NULL) {
         before(gCurrentCellRenderer, cell);
@@ -122,10 +122,10 @@ void DrawCellWithTransfer(NNSG2dCellDataWithBR *cell, s32 transfer) {
 
     renderer = gCurrentCellRenderer;
     surface = renderer->mSurface;
-    if (surface->mEnabled == 0) {
+    if (surface->mEnabled == FALSE) {
         return;
     }
-    renderer->mVisible = 1;
+    renderer->mVisible = TRUE;
     before = surface->mBeforeCellCallback;
     if (before != NULL) {
         before(gCurrentCellRenderer, cell, &gCurrentCellRenderer);
@@ -191,7 +191,7 @@ void SetSubBgModeForType(const struct BgModeTable *table) {
     GXS_SetGraphicsMode(mode);
 }
 
-void UploadBgExtPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTable *slots) {
+void UploadBgExtPltt(s32 bgIndex, struct PaletteDataView *pltt, struct PaletteSlotTable *slots) {
     s32 offset;
     void (*begin)(void);
     void (*end)(void);
@@ -201,7 +201,7 @@ void UploadBgExtPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTa
     s32 index;
 
     offset = bgIndex << 0xd;
-    DC_FlushRange(pltt->mUnk_0c, pltt->mUnk_08);
+    DC_FlushRange(pltt->mRawData, pltt->mSzByte);
     if (bgIndex <= 3) {
         begin = GX_BeginLoadBGExtPltt;
         end = GX_EndLoadBGExtPltt;
@@ -213,7 +213,7 @@ void UploadBgExtPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTa
         offset -= 0x8000;
     }
     if (slots) {
-        switch (pltt->mUnk_00) {
+        switch (pltt->mFmt) {
             case 3:
                 size = 0x20;
                 break;
@@ -230,7 +230,7 @@ void UploadBgExtPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTa
             s32 slot;
 
             slot = slots->mSlots[index];
-            src = pltt->mUnk_0c + size * index;
+            src = pltt->mRawData + size * index;
             begin();
             load(src, offset + size * slot, size);
             end();
@@ -238,20 +238,20 @@ void UploadBgExtPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTa
         return;
     }
     begin();
-    load(pltt->mUnk_0c, offset, pltt->mUnk_08);
+    load(pltt->mRawData, offset, pltt->mSzByte);
     end();
 }
 
-void UploadBgStdPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTable *slots) {
+void UploadBgStdPltt(s32 bgIndex, struct PaletteDataView *pltt, struct PaletteSlotTable *slots) {
     s32 address;
     u32 size;
     s32 count;
     s32 index;
 
-    DC_FlushRange(pltt->mUnk_0c, pltt->mUnk_08);
+    DC_FlushRange(pltt->mRawData, pltt->mSzByte);
     address = bgIndex <= 3 ? 0x5000000 : 0x5000400;
     if (slots) {
-        switch (pltt->mUnk_00) {
+        switch (pltt->mFmt) {
             case 3:
                 size = 0x20;
                 break;
@@ -264,12 +264,12 @@ void UploadBgStdPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTa
         }
         count = slots->mCount;
         for (index = 0; index < count; index++) {
-            MI_DmaCopy16(GXi_DmaId, pltt->mUnk_0c + size * index, (void *) (address + size * slots->mSlots[index]),
+            MI_DmaCopy16(GXi_DmaId, pltt->mRawData + size * index, (void *) (address + size * slots->mSlots[index]),
                          size);
         }
         return;
     }
-    MI_DmaCopy16(GXi_DmaId, pltt->mUnk_0c, (void *) address, pltt->mUnk_08);
+    MI_DmaCopy16(GXi_DmaId, pltt->mRawData, (void *) address, pltt->mSzByte);
 }
 
 // Turns a BG number into the number of the extended palette slot it reads.
@@ -347,7 +347,7 @@ void SetupAffineExtBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 ch
                           screenBase, charBase);
 }
 
-void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct Unk0207b398 *pltt, struct PaletteSlotTable *slots) {
+void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct PaletteDataView *pltt, struct PaletteSlotTable *slots) {
     if (extended != 0) {
         UploadBgExtPltt(GetBgExtPlttSlot(bgIndex), pltt, slots);
         return;
@@ -355,18 +355,19 @@ void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct Unk0207b398 *pltt, s
     UploadBgStdPltt(bgIndex, pltt, slots);
 }
 
-void UploadBgPalette(s32 bgIndex, struct Unk0207b398 *pltt, struct ScreenData *screen, struct PaletteSlotTable *slots) {
+void UploadBgPalette(s32 bgIndex, struct PaletteDataView *pltt, struct ScreenData *screen,
+                     struct PaletteSlotTable *slots) {
     s32 format;
     s32 extEnabled;
     s32 extended;
 
     format = screen->mFormat;
-    if (format == 0 && screen->mUnk_04 == 1) {
+    if (format == 0 && screen->mColorMode == 1) {
         extEnabled = bgIndex <= 3 ? (reg_GX_DISPCNT & 0x40000000) != 0 : (reg_GXS_DB_DISPCNT & 0x40000000) != 0;
         UploadBgStdOrExtPltt(bgIndex, extEnabled, pltt, slots);
         return;
     }
-    extended = pltt->mUnk_00 != 3 && format != 1;
+    extended = pltt->mFmt != 3 && format != 1;
     UploadBgStdOrExtPltt(bgIndex, extended, pltt, slots);
 }
 
@@ -388,7 +389,7 @@ static inline void LoadChar(s32 bgIndex, void *source, s32 size, s32 offset) {
     MI_DmaCopy16(GXi_DmaId, source, CharBase(bgIndex) + offset, size);
 }
 
-void UploadBgChars(s32 bgIndex, struct Unk0207ae64 *chars, struct Unk0207ae64B *position) {
+void UploadBgChars(s32 bgIndex, struct Unk0207ae64 *chars, struct CharPosition *position) {
     s32 offset;
 
     offset = 0;

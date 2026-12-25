@@ -51,7 +51,7 @@ struct PlaceOnStickPictures gPlaceOnStickPictures;
 s16 gPlaceOnStickTraySpotTaken[18];
 
 void PlaceOnStickInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct PlaceOnStickWork *work;
     s16 i;
 
@@ -68,7 +68,7 @@ void PlaceOnStickInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     PlaceOnStickPrintTitle();
     for (i = 0; i < 0x12; i++) {
         gPlaceOnStickTraySpotTaken[i] = 0;

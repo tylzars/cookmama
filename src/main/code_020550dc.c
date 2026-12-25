@@ -34,7 +34,7 @@ struct MashPotatoPosition gMashPotatoPiecePositions[16] = {
 struct PictureFiles gMashPotatoFiles[3];
 
 void MashPotatoInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gMashPotatoNextScene = NULL;
@@ -43,7 +43,7 @@ void MashPotatoInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(MashPotatoStart, 0x10);
     task->mUpdateCallback = MashPotatoUpdate;
     task->mExitCallback = MashPotatoExit;
@@ -51,7 +51,7 @@ void MashPotatoInit(void) {
 }
 
 void MashPotatoUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

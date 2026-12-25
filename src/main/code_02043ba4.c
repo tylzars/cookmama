@@ -27,7 +27,7 @@
 struct PictureFiles gAddToppingsFiles[4];
 
 void AddToppingsInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -41,7 +41,7 @@ void AddToppingsInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(AddToppingsStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -80,9 +80,9 @@ s32 AddToppingsLoadScreen(void) {
                gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
-    LoadBackground(&backgrounds[2], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadBackground(&backgrounds[2], NULL);
     OS_SPrintf(palettePath + 0x19, "%d.NCLR", gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
     LoadPaletteRange(0, 1, 5, 8, palettePath);
     if (gAddToppingsVariant == 0) {

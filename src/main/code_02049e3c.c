@@ -42,7 +42,7 @@ struct PanFryEggNoteList gPanFryEggNotes[2] = {
       {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0}}}};
 
 void PanFryEggInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -57,7 +57,7 @@ void PanFryEggInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(PanFryEggStart, 0x10);

@@ -34,7 +34,7 @@
 void (*gResultNextScene)();
 
 void ResultInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gResultNextScene = NULL;
@@ -56,7 +56,7 @@ void ResultInit(void) {
 }
 
 void ResultUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     if (gResultNextScene == NULL) {

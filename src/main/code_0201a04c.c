@@ -31,7 +31,7 @@
 #include "main/code_0206e37c.h"
 
 void StepSelectInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gStepSelectNextScene = NULL;
@@ -52,7 +52,7 @@ void StepSelectInit(void) {
 }
 
 void StepSelectUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

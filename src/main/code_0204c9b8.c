@@ -38,7 +38,7 @@ struct PictureFiles gRollCoatingFiles[4];
 struct Picture *gRollCoatingPictures[0xb];
 
 void RollCoatingInit(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     struct CookingState *cooking;
     s32 variant;
     struct StageProgress *stage;
@@ -62,7 +62,7 @@ void RollCoatingInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(RollCoatingStart, 0x10);
     work->mUpdateCallback = UpdateSceneRequest;
@@ -96,8 +96,8 @@ s32 RollCoatingLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     powerControl = reg_GX_POWCNT & ~0x8000;
@@ -312,12 +312,12 @@ void RollCoatingPlay(void) {
     endX = touch->mX;
     rightLimit = work->mPressX + 0xa;
     if (rightLimit < endX) {
-        gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_08 = ROLL_COATING_ROLL_RIGHT;
+        gRollCoatingPieces[(s16) work->mPieceIndex].mRollDirection = ROLL_COATING_ROLL_RIGHT;
     } else {
-        gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_08 = ROLL_COATING_ROLL_LEFT;
+        gRollCoatingPieces[(s16) work->mPieceIndex].mRollDirection = ROLL_COATING_ROLL_LEFT;
     }
     pressedIndex = work->mPieceIndex;
-    if (gRollCoatingPieces[(s16) pressedIndex].mUnk_08 == ROLL_COATING_ROLL_RIGHT) {
+    if (gRollCoatingPieces[(s16) pressedIndex].mRollDirection == ROLL_COATING_ROLL_RIGHT) {
         rightPicture = gRollCoatingPictures[pressedIndex + 8];
         if (rightPicture->mX == 0x80) {
             SetPictureAnim(rightPicture, 0);
@@ -333,7 +333,7 @@ void RollCoatingPlay(void) {
         }
     }
     rolledIndex = work->mPieceIndex;
-    coatAnim = gRollCoatingPieces[rolledIndex].mUnk_08 == ROLL_COATING_ROLL_LEFT
+    coatAnim = gRollCoatingPieces[rolledIndex].mRollDirection == ROLL_COATING_ROLL_LEFT
                    ? (gRollCoatingPieces[rolledIndex].mCoats[gRollCoatingPieces[rolledIndex].mCoatSide] /
                           gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel
                       << 2) +
@@ -357,14 +357,14 @@ void RollCoatingRollPiece(void) {
     s32 maxCoat;
 
     work = GetCurrentTask();
-    gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_04++;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mRollFrames++;
     gRollCoatingPictures[work->mPieceIndex + 8]->mX +=
-        gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_08 == ROLL_COATING_ROLL_RIGHT ? 2 : -2;
+        gRollCoatingPieces[(s16) work->mPieceIndex].mRollDirection == ROLL_COATING_ROLL_RIGHT ? 2 : -2;
     gRollCoatingPictures[work->mPieceIndex]->mX = gRollCoatingPictures[work->mPieceIndex + 8]->mX;
     index = work->mPieceIndex;
-    if (gRollCoatingPieces[index].mUnk_04 == 0xc) {
+    if (gRollCoatingPieces[index].mRollFrames == 0xc) {
         SetPictureAnim(gRollCoatingPictures[index],
-                       gRollCoatingPieces[index].mUnk_08 == ROLL_COATING_ROLL_LEFT
+                       gRollCoatingPieces[index].mRollDirection == ROLL_COATING_ROLL_LEFT
                            ? (gRollCoatingPieces[index].mCoats[gRollCoatingPieces[index].mCoatSide ^ 1] /
                                   gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel
                               << 2) +
@@ -374,10 +374,10 @@ void RollCoatingRollPiece(void) {
                               << 2) +
                                  5);
     }
-    if (gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_04 <= 0x1e) {
+    if (gRollCoatingPieces[(s16) work->mPieceIndex].mRollFrames <= 0x1e) {
         return;
     }
-    gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_04 = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mRollFrames = 0;
     gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^= 1;
     gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^ 1]++;
     maxCoat = gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel * 2;

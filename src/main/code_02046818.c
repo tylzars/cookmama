@@ -37,7 +37,7 @@
 struct PictureFiles gPourHotWaterFiles[4];
 
 void PourHotWaterInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     PourHotWaterLoadScreen();
@@ -45,7 +45,7 @@ void PourHotWaterInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(PourHotWaterStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -172,7 +172,7 @@ void PourHotWaterCreatePictures(void) {
     gPourHotWaterPictures.mPictures[2] = cupPart3;
     PlacePicture(cupPart3, 0x70, 0x78, 8);
     hint = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterFiles[0], -1, 0, 0);
-    gPourHotWaterPictures.mUnk_38 = hint;
+    gPourHotWaterPictures.mHintPicture = hint;
     PlacePicture(hint, 0x62, 0x19, 6);
     pot = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterFiles[0], 0xf, -1, PICTURE_CELL_BOUNDS);
     gPourHotWaterPictures.mPotPicture = pot;
@@ -234,7 +234,7 @@ void PourHotWaterPlay(void) {
         if (work->mPourFrames >= 0xd2) {
             PlacePicture(gPourHotWaterPictures.mOverflowPicture, 0x70, 0x54, 7);
         }
-        gPourHotWaterPictures.mUnk_38->mX = -0x32;
+        gPourHotWaterPictures.mHintPicture->mX = -0x32;
         work->mFlags = work->mFlags | POUR_HOT_WATER_FLAG_POURING;
         return;
     }
@@ -267,7 +267,7 @@ void PourHotWaterPlay(void) {
     SetPictureCell(gPourHotWaterPictures.mPotPicture, 0xf);
     gPourHotWaterPictures.mSurfacePicture->mX = -0x64;
     gPourHotWaterPictures.mOverflowPicture->mX = -0x64;
-    PlacePicture(gPourHotWaterPictures.mUnk_38, 0x62, 0x19, 6);
+    PlacePicture(gPourHotWaterPictures.mHintPicture, 0x62, 0x19, 6);
     work->mFlags = work->mFlags & (0xffff & ~POUR_HOT_WATER_FLAG_POURING);
 }
 

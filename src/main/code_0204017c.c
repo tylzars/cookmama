@@ -56,7 +56,7 @@ char gCookAmountNextText[32];
 s32 gCookAmountVariant;
 
 void CookAmountInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -77,7 +77,7 @@ void CookAmountInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(CookAmountStart, 0x10);

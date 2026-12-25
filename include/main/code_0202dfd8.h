@@ -7,14 +7,14 @@
 #define OAM_NO_AFFINE_INDEX 0xfffe
 
 struct PictureFileNames;
-struct Unk0202e6ac;
+struct MemoryBlock;
 struct CellRenderer;
 struct RendererSurface;
-struct Unk0202e848V;
+struct SubSurfaceOrigin;
 struct Unk0202e848Y;
-struct Unk0202e9ac;
+struct CellRectView;
 struct Unk0202e9acB;
-struct Unk0202e9acD;
+struct CellRect;
 struct Unk0202ea34;
 struct VramBlock;
 struct OamEntry;
@@ -22,21 +22,21 @@ struct OamManager;
 struct ImageProxyView;
 struct ScreenData;
 struct Unk0207ae64;
-struct Unk0207ae64B;
+struct CharPosition;
 struct Unk0207bd88S;
-struct Unk0207bd88T;
-struct Unk0207bd88V;
+struct AffineTransform;
+struct AffineIndexPair;
 struct Unk0207bd88W;
 struct PictureFiles;
-struct Unk021008c8B;
-struct Unk02116cd4;
+struct MainHeapView;
+struct AffineCacheEntry;
 
 struct Unk0207bd88S {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
-enum Unk0202e848_84 {
+enum RendererOverwrite {
     UNK0202E848_84_0 = 0,
     UNK0202E848_84_1 = 1,
     UNK0202E848_84_2 = 2,
@@ -45,7 +45,7 @@ enum Unk0202e848_84 {
     UNK0202E848_84_10 = 0x10
 };
 
-enum Unk0202e848_8c { UNK0202E848_8C_0 = 0, UNK0202E848_8C_1 = 1, UNK0202E848_8C_2 = 2, UNK0202E848_8C_3 = 3 };
+enum RendererObjMode { UNK0202E848_8C_0 = 0, UNK0202E848_8C_1 = 1, UNK0202E848_8C_2 = 2, UNK0202E848_8C_3 = 3 };
 
 struct CellRenderer {
     /* 00 */ struct RendererSurface *mSurface;
@@ -58,8 +58,8 @@ struct CellRenderer {
     /* 1c */ s32 (*mAddOamCallback)();
     /* 20 */ s32 (*mAddAffineCallback)();
     /* 24 */ s32 mFlipFlags;
-    /* 28 */ struct Unk02116cd4 *mAffineEntry;
-    /* 2c */ struct Unk0207bd88T *mMtx;
+    /* 28 */ struct AffineCacheEntry *mAffineEntry;
+    /* 2c */ struct AffineTransform *mMtx;
     /* 30 */ s32 mVisible;
     /* 34 */ s32 mDepth;
     /* 38 */ struct Unk0207bd88S mOam;
@@ -80,10 +80,10 @@ struct CellRenderer {
     /* 78 */ u16 *mPaletteTable;
     /* 7c */ s32 mModeBits;
     /* 80 */ s32 mQuadDepthStep;
-    /* 84 */ enum Unk0202e848_84 mOverwriteBits;
+    /* 84 */ enum RendererOverwrite mOverwriteBits;
     /* 88 */ u16 mOverwritePriority;
     /* 8a */ u16 mOverwritePalette;
-    /* 8c */ enum Unk0202e848_8c mOverwriteObjMode;
+    /* 8c */ enum RendererObjMode mOverwriteObjMode;
     /* 90 */ s32 mOverwriteMosaic;
     /* 94 */ u16 mPaletteOffset;
 };
@@ -113,20 +113,20 @@ struct RendererSurface {
     /* 44 */ void (*mUserAfterOamCallback)();
 };
 
-struct Unk0202e848V {
-    /* 0 */ struct Unk0202e848Y mUnk_00;
+struct SubSurfaceOrigin {
+    /* 0 */ struct Unk0202e848Y mOrigin;
 };
 
-struct Unk0202e9acD {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+struct CellRect {
+    /* 0 */ s16 mMaxX;
+    /* 2 */ s16 mMaxY;
+    /* 4 */ s16 mMinX;
+    /* 6 */ s16 mMinY;
 };
 
-struct Unk0202e9ac {
+struct CellRectView {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk0202e9acD mUnk_08;
+    /* 8 */ struct CellRect mRect;
 };
 
 struct Unk0202e9acB {
@@ -140,7 +140,7 @@ struct Unk0202ea34 {
     /* 2 */ u16 mUnk_02;
 };
 
-enum Unk02077e54C { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
+enum OamScreen { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
 
 struct OamSlotRange {
     /* 0 */ u16 mFirst;
@@ -149,7 +149,7 @@ struct OamSlotRange {
 };
 
 struct OamManager {
-    /* 00 */ enum Unk02077e54C mScreen;
+    /* 00 */ enum OamScreen mScreen;
     /* 04 */ struct OamSlotRange mOamRange;
     /* 0a */ struct OamSlotRange mAffineRange;
     /* 10 */ u16 mOwnerId;
@@ -171,23 +171,23 @@ struct Unk0207ae64 {
     /* 14 */ void *mUnk_14;
 };
 
-struct Unk0207ae64B {
+struct CharPosition {
     /* 0 */ u8 pad_00[0x2];
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk0207bd88T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct AffineTransform {
+    /* 00 */ s32 mXx;
+    /* 04 */ s32 mXy;
+    /* 08 */ s32 mYx;
+    /* 0c */ s32 mYy;
+    /* 10 */ s32 mTransX;
+    /* 14 */ s32 mTransY;
 };
 
-struct Unk0207bd88V {
-    /* 0 */ u16 mUnk_00[2];
+struct AffineIndexPair {
+    /* 0 */ u16 mTargetIndices[2];
 };
 
 struct Unk0207bd88W {
@@ -197,37 +197,37 @@ struct Unk0207bd88W {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk021008c8B {
+struct MainHeapView {
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0xe];
     /* 36 */ u16 mUnk_36;
 };
 
-struct Unk02116cd4 {
-    /* 00 */ struct Unk0207bd88W mUnk_00;
-    /* 10 */ struct Unk0207bd88V mUnk_10[1];
+struct AffineCacheEntry {
+    /* 00 */ struct Unk0207bd88W mMtx;
+    /* 10 */ struct AffineIndexPair mAffineIndices[1];
     /* 14 */ s32 pad_14[3];
 };
 
-extern const struct Unk0202e848V gSubSurfaceOrigin;
+extern const struct SubSurfaceOrigin gSubSurfaceOrigin;
 extern char gFontName[];
 extern char gFontBase00NclrName[];
-extern struct Unk021008c8B *gMainHeap;
+extern struct MainHeapView *gMainHeap;
 extern struct OamManager gOamManagerSub;
 extern struct OamManager gOamManagerMain;
 extern struct RendererSurface gSurfaceMain;
 extern struct RendererSurface gSurfaceSub;
 extern struct RendererSurface gSurface3d;
 extern struct NNSSndSeqPlayer *gMusicHandle;
-extern struct Unk0202e6ac *gSoundHeapBuffer;
+extern struct MemoryBlock *gSoundHeapBuffer;
 extern s32 gFrameSoundEffects[];
 
 void *LoadPaletteFile(char *path, void *paletteData, s32 fromEnd);
 NNSFndList *LoadObjCharsFile(char *path, void *charData, s32 fromEnd);
 void *LoadBgCharsFile(char *path, s32 *charData, s32 fromEnd);
 NNSG2dBinaryFileHeader *LoadScreenMapFile(char *path, void *screenData, s32 fromEnd);
-void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1);
+void LoadPictureFiles(struct PictureFileNames *names, struct PictureFiles *files);
 void LoadFontPalette(s32 screens);
 void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *path);
 void LoadBackground(void *names, void *keepOut);
@@ -245,7 +245,7 @@ BOOL AddOamMain(struct OamEntry *oam, s32 affineIndex);
 void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *mainSurface,
                      struct RendererSurface *subSurface);
 void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surface);
-BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
+BOOL IsCellRectVisible(struct CellRectView *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
 BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
 void InitOamManager(void *manager, s32 screen);
 void EndRenderSub(void);
@@ -257,5 +257,5 @@ void BeginRender3d(void);
 void PauseMusic(s32 pause);
 void SetMusicVolume(s32 volume);
 void SetMasterVolume(s32 volume);
-struct Unk0202e6ac *UpdateSound(void);
+struct MemoryBlock *UpdateSound(void);
 void StopSound(s32 effectNo);

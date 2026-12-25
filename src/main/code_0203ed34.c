@@ -48,7 +48,7 @@ struct TossPanPictures gTossPanPictures;
 s16 gTossPanPieceOffsetY[10];
 
 void TossPanInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     TossPanLoadScreen();
@@ -57,7 +57,7 @@ void TossPanInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(TossPanStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -230,13 +230,13 @@ void TossPanCreatePictures(void) {
     gTossPanPictures.mSwitchPicture = switchPicture;
     PlacePicture(switchPicture, 0xc1, 0x11, 0x14);
     switchBase = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[1], 6, -1, 0);
-    gTossPanPictures.mUnk_5c = switchBase;
+    gTossPanPictures.mSwitchFrontPicture = switchBase;
     PlacePicture(switchBase, 0xc1, 0x11, 0x12);
-    fading = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[1], 3, -1, 9);
-    gTossPanPictures.mUnk_58 = fading;
+    fading = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[1], 3, -1, PICTURE_SCALED | PICTURE_SUB_OBJ_MODE);
+    gTossPanPictures.mFryFadePicture = fading;
     PlacePicture(fading, 0xc1, 0x4c, 0x12);
-    gTossPanPictures.mUnk_58->mScaleX = 0;
-    gTossPanPictures.mUnk_58->mScaleY = 0;
+    gTossPanPictures.mFryFadePicture->mScaleX = 0;
+    gTossPanPictures.mFryFadePicture->mScaleY = 0;
     food = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[2], 1, -1, PICTURE_ROTATED);
     panView = gTossPanPictures.mPanPicture;
     gTossPanPictures.mFoodPicture = food;
@@ -280,7 +280,7 @@ void TossPanPlay(void) {
             return;
         }
         work->mStateFrames = 0;
-        SetPictureAnim(gTossPanPictures.mUnk_5c, 0);
+        SetPictureAnim(gTossPanPictures.mSwitchFrontPicture, 0);
         SetPictureAnim(gTossPanPictures.mSwitchPicture, 1);
         work->mFlags = work->mFlags | TOSS_PAN_SWITCHED_ON;
         SetYajiState(YAJI_STATE_HIDE2);
@@ -294,16 +294,16 @@ void TossPanPlay(void) {
         if (work->mStateFrames < 0x10) {
             return;
         }
-        growing = gTossPanPictures.mUnk_58;
+        growing = gTossPanPictures.mFryFadePicture;
         growing->mScaleX = growing->mScaleX + 0x20;
-        growingSecond = gTossPanPictures.mUnk_58;
+        growingSecond = gTossPanPictures.mFryFadePicture;
         growingSecond->mScaleY = growingSecond->mScaleY + 0x20;
-        growingThird = gTossPanPictures.mUnk_58;
+        growingThird = gTossPanPictures.mFryFadePicture;
         if (growingThird->mScaleX < 0x1000) {
             return;
         }
         growingThird->mScaleX = 0x1000;
-        gTossPanPictures.mUnk_58->mScaleY = 0x1000;
+        gTossPanPictures.mFryFadePicture->mScaleY = 0x1000;
         work->mStateFrames = 0;
         SetPictureCell(gTossPanPictures.mFoodPicture, 2);
         ShowYaji(0xf3, 0x4c, 7, -1);
@@ -329,18 +329,18 @@ void TossPanPlay(void) {
             } else {
                 gTossPanPictures.mFoodPicture->mY = touch->mY;
                 gTossPanPictures.mPanPicture->mY = touch->mY;
-                gTossPanPictures.mUnk_58->mY = touch->mY;
+                gTossPanPictures.mFryFadePicture->mY = touch->mY;
                 food = gTossPanPictures.mFoodPicture;
                 foodY = food->mY;
                 if (foodY <= 0x47) {
                     food->mY = 0x47;
                     gTossPanPictures.mPanPicture->mY = 0x47;
-                    gTossPanPictures.mUnk_58->mY = 0x47;
+                    gTossPanPictures.mFryFadePicture->mY = 0x47;
                     work->mFlags = work->mFlags | TOSS_PAN_RAISED;
                 } else if (foodY >= 0x4c) {
                     food->mY = 0x4c;
                     gTossPanPictures.mPanPicture->mY = 0x4c;
-                    gTossPanPictures.mUnk_58->mY = 0x4c;
+                    gTossPanPictures.mFryFadePicture->mY = 0x4c;
                     if ((work->mFlags & TOSS_PAN_RAISED) != 0) {
                         PlaySoundEffect(0x2b);
                         work->mShakeCount = work->mShakeCount + 1;
@@ -407,7 +407,7 @@ void TossPanPlay(void) {
             work->mUpdateCallback = TossPanWaitEnd;
             return;
         }
-        fading = gTossPanPictures.mUnk_58;
+        fading = gTossPanPictures.mFryFadePicture;
         alpha = fading->mAlpha;
         if (alpha != 0) {
             fading->mAlpha = alpha - 1;
@@ -563,7 +563,7 @@ void TossPanWaitEnd(void) {
         }
     }
     if ((work->mFlags & TOSS_PAN_BURNT) != 0) {
-        fading = gTossPanPictures.mUnk_58;
+        fading = gTossPanPictures.mFryFadePicture;
         if (fading->mAlpha >= 2) {
             fading->mAlpha -= 1;
         } else {

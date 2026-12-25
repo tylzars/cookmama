@@ -88,11 +88,11 @@ struct SoundEffectEntry gSoundEffectTable[126] = {
     {89, 80, 82, 0, 60}, {90, 81, 83, 0, 60}, {91, 82, 84, 0, 60}, {91, 82, 84, 1, 60}, {92, 83, 85, 0, 60},
     {93, 84, 86, 0, 60},
 };
-struct Unk020afd50B *gFreeTaskTop = (struct Unk020afd50B *) gFreeTaskStack;
+struct TaskSlot *gFreeTaskTop = (struct TaskSlot *) gFreeTaskStack;
 struct NNSSndSeqPlayer *gSoundEffectHandle;
 struct NNSSndHeap *gSoundHeap;
 struct NNSSndSeqPlayer *gMusicHandle;
-struct Unk0202e6ac *gSoundHeapBuffer;
+struct MemoryBlock *gSoundHeapBuffer;
 s32 gFrameSoundEffects[20];
 NNSSndArc gSoundArchive;
 u16 gCardLockId;
@@ -110,14 +110,14 @@ void InitGame(void) {
 }
 
 void FadeOutToNextScene(void) {
-    struct Unk0202f834Z *work;
+    struct SceneTask *work;
     struct Task *task;
 
     work = GetCurrentTask();
     if (IsFadingIn() != 0) {
         return;
     }
-    if (work->mSkipFadeOut == 0 && AdvanceFadeOut() != 0x10) {
+    if (work->mSkipFadeOut == FALSE && AdvanceFadeOut() != 0x10) {
         return;
     }
     SetBrightness(0x10);
@@ -133,7 +133,7 @@ void FadeOutToNextScene(void) {
 }
 
 void StartNextScene(void) {
-    struct Unk0202f7f8Z *work;
+    struct NextSceneTask *work;
     s32 frames;
 
     work = GetCurrentTask();
@@ -143,7 +143,7 @@ void StartNextScene(void) {
         return;
     }
     AddTask(work->mNextSceneFunc, 0xff02);
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 u16 *GetSaveDataBuffer(void) {
@@ -196,7 +196,7 @@ s32 GetLanguage(void) {
 
 struct Task **InitTaskList(void) {
     u32 i;
-    struct Unk020afd50B *stackTop;
+    struct TaskSlot *stackTop;
 
     for (i = 0; i < 0x100; i++) {
         gFreeTaskStack[i] = &gTaskPool[i];
@@ -221,7 +221,7 @@ struct Task *AddTask(void (*callback)(), u32 priority) {
     struct Task *next;
 
     next = GetTaskListHead();
-    if (gFreeTaskTop == (struct Unk020afd50B *) &gFreeTaskStack[255]) {
+    if (gFreeTaskTop == (struct TaskSlot *) &gFreeTaskStack[255]) {
         OS_Terminate();
     }
     gFreeTaskTop->mTask->mUpdateCallback = callback;
@@ -246,7 +246,7 @@ struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct TextEntry *
     struct Task *next;
 
     next = GetTaskListHead();
-    if (gFreeTaskTop == (struct Unk020afd50B *) &gFreeTaskStack[255]) {
+    if (gFreeTaskTop == (struct TaskSlot *) &gFreeTaskStack[255]) {
         OS_Terminate();
     }
     gFreeTaskTop->mTask->mUpdateCallback = callback;
@@ -275,7 +275,7 @@ void RunTasks(void) {
         task = task->mNext;
         if (task) {
             gCurrentTask = task;
-            if (task->mPaused == 0) {
+            if (task->mPaused == FALSE) {
                 task->mUpdateCallback();
             }
             continue;
@@ -294,7 +294,7 @@ void RemoveRequestedTasks(void) {
     task = GetTaskListHead();
     do {
         next = task->mNext;
-        if (task->mRemoveRequested == 1) {
+        if (task->mRemoveRequested == TRUE) {
             task->mPrev->mNext = next;
             task->mNext->mPrev = task->mPrev;
             exitCallback = task->mExitCallback;
@@ -315,7 +315,7 @@ void RequestRemoveAllTasks(void) {
     task = GetTaskListHead()->mNext;
     while (TRUE) {
         if (task->mNext) {
-            task->mRemoveRequested = 1;
+            task->mRemoveRequested = TRUE;
             task = task->mNext;
             continue;
         }
@@ -371,11 +371,11 @@ void AddCommonTasks(s32 withPauseTasks) {
 }
 
 void VBlankIntr(void) {
-    (*(struct Unk0202f208Z *) &OSi_IrqThreadQueue).mUnk_3ff8 =
-        (*(struct Unk0202f208Z *) &OSi_IrqThreadQueue).mUnk_3ff8 | 1;
+    (*(struct IrqCheckWordView *) &OSi_IrqThreadQueue).mCheckFlags =
+        (*(struct IrqCheckWordView *) &OSi_IrqThreadQueue).mCheckFlags | 1;
 }
 
-void InitSaveBackup(s32 a0) {
+void InitSaveBackup(s32 unused) {
     gCardLockId = OS_GetLockID();
     CARD_LockBackup(gCardLockId);
     CARD_IdentifyBackup(0x901);
@@ -425,7 +425,7 @@ void InitSystem(void) {
 }
 
 s32 InitOs(void) {
-    s32 v1;
+    s32 dispCnt;
 
     OS_Init();
     NopFx();
@@ -433,9 +433,9 @@ s32 InitOs(void) {
     OS_InitTick();
     CARD_Init();
     GX_DispOff();
-    v1 = reg_GXS_DB_DISPCNT & ~0x10000;
-    reg_GXS_DB_DISPCNT = v1;
-    return v1;
+    dispCnt = reg_GXS_DB_DISPCNT & ~0x10000;
+    reg_GXS_DB_DISPCNT = dispCnt;
+    return dispCnt;
 }
 
 void InitVBlankIntr(void) {
@@ -447,7 +447,7 @@ void InitVBlankIntr(void) {
 }
 
 void InitSound(void) {
-    struct Unk0202e6ac *heapBuffer;
+    struct MemoryBlock *heapBuffer;
     NNSSndHeap *heap;
     u8 *path;
 
@@ -471,7 +471,7 @@ void InitSound(void) {
 }
 
 void SetupSoundSmallHeap(void) {
-    struct Unk0202e6ac *heapBuffer;
+    struct MemoryBlock *heapBuffer;
     NNSSndHeap *heap;
     u8 *path;
 

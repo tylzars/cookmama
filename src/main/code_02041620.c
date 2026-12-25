@@ -51,7 +51,7 @@ struct PictureFiles gCoatFoodsFiles[6];
 s32 gCoatFoodsVariant;
 
 void CoatFoodsInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -69,7 +69,7 @@ void CoatFoodsInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(CoatFoodsStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -99,7 +99,7 @@ s32 CoatFoodsLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&background, 0);
+    LoadBackground(&background, NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     power = reg_GX_POWCNT & ~0x8000;
@@ -201,7 +201,8 @@ void CoatFoodsCreatePictures(void) {
     x = 0x28;
     do {
         slot = i + 6;
-        gCoatFoodsPictures[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsFiles[1], 1, -1, 0x82);
+        gCoatFoodsPictures[slot] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsFiles[1], 1, -1, PICTURE_ROTATED | PICTURE_CELL_BOUNDS);
         PlacePicture(gCoatFoodsPictures[slot], (s16) x, 0x96, (s16) (0xe - i));
         i++;
         x += 0x14;
@@ -392,8 +393,8 @@ void CoatFoodsMovePiece(void) {
             }
             if (work->mState == COAT_FOODS_STATE_PICK_SWIPED) {
                 FreePictureAndClearPointer((&gCoatFoodsPictures[work->mPieceIndex + 6]));
-                gCoatFoodsPictures[work->mPieceIndex + 6] =
-                    CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsFiles[1], 5, -1, 0x82);
+                gCoatFoodsPictures[work->mPieceIndex + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFoodsFiles[1], 5,
+                                                                          -1, PICTURE_ROTATED | PICTURE_CELL_BOUNDS);
                 PlacePicture(gCoatFoodsPictures[work->mPieceIndex + 6], 0x3c, 0x37, 1);
             } else if (touch->mTouch != 1) {
                 SetYajiState(YAJI_STATE_START_BLINK);

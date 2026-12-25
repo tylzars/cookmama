@@ -38,7 +38,7 @@
 struct PictureFiles gDrawSauceFontFiles = {0};
 
 void DrawSauceInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gDrawSauceNextScene = NULL;
@@ -47,7 +47,7 @@ void DrawSauceInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(DrawSauceStart, 0x10);
     task->mUpdateCallback = DrawSauceUpdate;
     task->mExitCallback = DrawSauceExit;
@@ -56,7 +56,7 @@ void DrawSauceInit(void) {
 }
 
 void DrawSauceUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

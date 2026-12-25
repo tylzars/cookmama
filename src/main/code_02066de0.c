@@ -47,7 +47,7 @@ void (*gRollMeatballNextScene)();
 struct PictureFiles gRollMeatballFiles[4];
 
 void RollMeatballInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -61,7 +61,7 @@ void RollMeatballInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(RollMeatballStart, 0x10);
     task->mUpdateCallback = RollMeatballUpdate;
     task->mExitCallback = RollMeatballExit;
@@ -69,7 +69,7 @@ void RollMeatballInit(void) {
 }
 
 void RollMeatballUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

@@ -145,7 +145,7 @@ void AdvanceTextReveal(void) {
     task = GetCurrentTask();
     text = task->mText;
     if (text->mStatus == 0) {
-        task->mFinished = 1;
+        task->mFinished = TRUE;
         return;
     }
     task->mRevealFrames = task->mRevealFrames + 1;
@@ -160,7 +160,7 @@ void AdvanceTextReveal(void) {
     count = text->mCharCount;
     nextIndex = task->mNextChar;
     if (nextIndex >= count) {
-        task->mFinished = 1;
+        task->mFinished = TRUE;
         text->mStatus = TEXT_ALL_SHOWN;
     }
 }
@@ -307,7 +307,7 @@ void AdvanceTextBounce(void) {
     task = GetCurrentTask();
     text = task->mText;
     if (text->mStatus == 0) {
-        task->mFinished = 1;
+        task->mFinished = TRUE;
         return;
     }
     for (index = 0; index < text->mCharCount; index++) {
@@ -325,7 +325,7 @@ void AdvanceTextBounce(void) {
                         text->mChars[index].mBounceLegs = TEXT_CHAR_BOUNCE_DONE;
                         if (text->mLoopsBounce == 0) {
                             if (index == text->mCharCount - 1) {
-                                task->mFinished = 1;
+                                task->mFinished = TRUE;
                             }
                         } else {
                             SetupCharBounce(text, index);
@@ -345,7 +345,7 @@ void AdvanceTextBounce(void) {
                         text->mChars[index].mBounceLegs = TEXT_CHAR_BOUNCE_DONE;
                         if (text->mLoopsBounce == 0) {
                             if (index == text->mCharCount - 1) {
-                                task->mFinished = 1;
+                                task->mFinished = TRUE;
                             }
                         } else {
                             SetupCharBounce(text, index);

@@ -37,7 +37,7 @@ s8 *data_020e82a8;
 s8 gMainBrightness;
 s8 gSubBrightness;
 s32 gFadingIn;
-struct Unk0202e6ac *gFileTable;
+struct MemoryBlock *gFileTable;
 struct Shape gShapes[4];
 struct FileSlot gFileSlots[40];
 
@@ -132,7 +132,7 @@ s32 GetFontCellIndex(u8 *text) {
 
 s32 InitFileSystem(void) {
     s32 size;
-    struct Unk0202e6ac *table;
+    struct MemoryBlock *table;
 
     OS_EnableIrqMask(0x40000);
     FS_Init(3);
@@ -181,7 +181,7 @@ NNSG2dBinaryFileHeader *StartFileLoad(char *path, s32 fromEnd) {
             gFileSlots[index].mData = AllocMemory(size, 0, -0x10);
         }
         FS_ReadFile(&gFileSlots[index].mFile, gFileSlots[index].mData, size);
-        gFileSlots[index].mUsed = 1;
+        gFileSlots[index].mUsed = TRUE;
     }
     return gFileSlots[index].mData;
 }
@@ -212,7 +212,7 @@ void FreeFile(void *data) {
         FreeMemory(gFileSlots[index].mData);
         gFileSlots[index].mData = NULL;
     }
-    gFileSlots[index].mUsed = 0;
+    gFileSlots[index].mUsed = FALSE;
 }
 
 void FreeFileAndClearPointer(s32 *dataSlot) {
@@ -227,7 +227,7 @@ void FreeFileAndClearPointer(s32 *dataSlot) {
         gFileSlots[index].mData = NULL;
     }
     *dataSlot = 0;
-    gFileSlots[index].mUsed = 0;
+    gFileSlots[index].mUsed = FALSE;
 }
 
 s32 FindFreeFileSlot(void) {
@@ -237,7 +237,7 @@ s32 FindFreeFileSlot(void) {
     slot = gFileSlots;
     index = 0;
     do {
-        if (slot->mUsed == 0) {
+        if (slot->mUsed == FALSE) {
             return index;
         }
         index++;
@@ -301,7 +301,7 @@ void AdvanceFadeIn(void) {
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, gMainBrightness);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, gSubBrightness);
     if (gMainBrightness <= 0) {
-        task->mFinished = 1;
+        task->mFinished = TRUE;
     }
 }
 

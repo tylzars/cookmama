@@ -45,7 +45,7 @@ s32 gTenderizeVariant;
 s16 gTenderizeTimers[26];
 
 void TenderizeInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -63,7 +63,7 @@ void TenderizeInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     LoadYaji();
     RequestNextScene(NULL);
     AddTask(TenderizeStart, 0x10);
@@ -198,7 +198,8 @@ void TenderizeCreatePictures(void) {
     gTenderizePictures.mMeatPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[1], 0, -1, PICTURE_SCALED);
     PlacePicture(gTenderizePictures.mMeatPicture, 0x80, 0x60, 0xc);
     for (i = 0; i < 0x1a; i++) {
-        gTenderizePictures.mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], 3, -1, 9);
+        gTenderizePictures.mPictures[i] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], 3, -1, PICTURE_SCALED | PICTURE_SUB_OBJ_MODE);
         PlacePicture(gTenderizePictures.mPictures[i], (s16) (offsets[i].mX + 0x80), (s16) (offsets[i].mY + 0x60), 0xa);
         gTenderizePictures.mPictures[i]->mAlpha = 0;
     }

@@ -40,7 +40,7 @@
 struct PictureFiles gDeepFryFiles[7];
 
 void DeepFryInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -54,7 +54,7 @@ void DeepFryInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     ShowPieceCounter(2, gDeepFryParams[gDeepFryVariant].mPieceCount);
     RequestNextScene(NULL);
     AddTask(DeepFryStart, 0x10);

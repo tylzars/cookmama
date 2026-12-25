@@ -130,7 +130,7 @@ void UpdateLinkLevelIcon(void) {
 }
 
 void InitInfoPages(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     GetSingleStep(0);
     GetSaveData();
@@ -145,7 +145,7 @@ void InitInfoPages(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(0);
+    AddCommonTasks(FALSE);
     AddTask(UpdateInfoPagesSequence, 0x10);
     AddTask(ScrollInfoPagesBg, 0x10);
     task->mUpdateCallback = UpdateInfoPages;
@@ -154,7 +154,7 @@ void InitInfoPages(void) {
 }
 
 void UpdateInfoPages(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
@@ -273,13 +273,13 @@ void UpdateInfoPagesSequence(void) {
         case 1:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames >= 0x3c) {
-                SetPictureAnimSpeed(work->mUnk_2c, 0x1000);
-                SetPictureAnimSpeed(work->mUnk_30, 0x1000);
+                SetPictureAnimSpeed(work->mTurnPicture, 0x1000);
+                SetPictureAnimSpeed(work->mTurnPicture2, 0x1000);
                 PlaySoundEffect(5);
                 work->mState = work->mState + 1;
             }
         case 2:
-            if (IsPictureAnimFinished(work->mUnk_2c) == TRUE) {
+            if (IsPictureAnimFinished(work->mTurnPicture) == TRUE) {
                 work->mStateFrames = 0;
                 work->mState = 0xa;
             }
@@ -297,15 +297,15 @@ void UpdateInfoPagesSequence(void) {
             if (gInfoPagesAdvance != TRUE) {
                 return;
             }
-            RestartPictureAnim(3, work->mUnk_2c);
-            RestartPictureAnim(3, work->mUnk_30);
-            SetPictureAnimSpeed(work->mUnk_2c, 0x1000);
-            SetPictureAnimSpeed(work->mUnk_30, 0x1000);
+            RestartPictureAnim(3, work->mTurnPicture);
+            RestartPictureAnim(3, work->mTurnPicture2);
+            SetPictureAnimSpeed(work->mTurnPicture, 0x1000);
+            SetPictureAnimSpeed(work->mTurnPicture2, 0x1000);
             work->mStateFrames = 0;
             work->mState = 0x4d;
             break;
         case 0x4d:
-            if (GetPictureAnimFrame(work->mUnk_2c) != 6) {
+            if (GetPictureAnimFrame(work->mTurnPicture) != 6) {
                 return;
             }
             PlaySoundEffect(6);
@@ -316,7 +316,7 @@ void UpdateInfoPagesSequence(void) {
             StopMusicEx(0x3c);
             break;
         case 0x4e:
-            if (IsPictureAnimFinished(work->mUnk_2c) != TRUE) {
+            if (IsPictureAnimFinished(work->mTurnPicture) != TRUE) {
                 return;
             }
             work->mStateFrames = work->mStateFrames + 1;
@@ -328,8 +328,8 @@ void UpdateInfoPagesSequence(void) {
                 PlaySoundEffect(5);
                 work->mPageIndex = work->mPageIndex + 1;
                 work->mPagePicture->mImageIndex = work->mPageIndex;
-                RestartPictureAnim(1, work->mUnk_2c);
-                RestartPictureAnim(1, work->mUnk_30);
+                RestartPictureAnim(1, work->mTurnPicture);
+                RestartPictureAnim(1, work->mTurnPicture2);
                 gInfoPagesAdvance = FALSE;
                 work->mState = 2;
                 return;
@@ -345,12 +345,12 @@ void UpdateInfoPagesSequence(void) {
 void CreateInfoPagesSprites(struct InfoPagesWork *work) {
     work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, 4, -1, 0);
     PlacePicture(work->mUnk_28, 0x80, 0x60, 0x1d);
-    work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 0, 0);
-    PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(work->mUnk_2c, 0);
-    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 1, 0);
-    PlacePicture(work->mUnk_30, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(work->mUnk_30, 0);
+    work->mTurnPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 0, 0);
+    PlacePicture(work->mTurnPicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mTurnPicture, 0);
+    work->mTurnPicture2 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 1, 0);
+    PlacePicture(work->mTurnPicture2, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mTurnPicture2, 0);
     work->mPageIndex = 0;
     work->mPagePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesCldAndFontFiles, work->mPageIndex, -1, 0);
     PlacePicture(work->mPagePicture, 0x80, 0x60, 0x28);

@@ -39,7 +39,7 @@ void (*gPourPotNextScene)();
 struct PictureFiles gPourPotFiles[5];
 
 void PourPotInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     gPourPotRunning = TRUE;
@@ -61,7 +61,7 @@ void PourPotInit(void) {
 }
 
 void PourPotUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

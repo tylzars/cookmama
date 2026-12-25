@@ -51,7 +51,7 @@ struct PictureFiles gTearLeafFiles[3];
 #define TEAR_LEAF_RIP_DISTANCE 0x28
 
 void TearLeafInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
 
     task = GetCurrentTask();
@@ -65,7 +65,7 @@ void TearLeafInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(TearLeafStart, 0x10);
     task->mUpdateCallback = TearLeafUpdate;
     task->mExitCallback = TearLeafExit;
@@ -73,7 +73,7 @@ void TearLeafInit(void) {
 }
 
 void TearLeafUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
@@ -317,8 +317,8 @@ void TearLeafPieceInit(void) {
 
     piece = GetCurrentTask();
     index = piece->mPieceIndex;
-    piece->mPicture =
-        CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafFiles[1], index % 2 + (index / 4 << 1) + 1, -1, 0x83);
+    piece->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafFiles[1], index % 2 + (index / 4 << 1) + 1, -1,
+                                    PICTURE_SCALED | PICTURE_ROTATED | PICTURE_CELL_BOUNDS);
     piece->mPicture->mX = piece->mX;
     piece->mPicture->mY = piece->mY;
     piece->mPicture->mPriority = 0x16 - piece->mPieceIndex;

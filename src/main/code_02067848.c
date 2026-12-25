@@ -153,7 +153,7 @@ char *gSauteTossAddNames[5][12][2] = {
 void (*gSauteTossNextScene)();
 
 void SauteTossInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -172,7 +172,7 @@ void SauteTossInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(SauteTossStart, 0x10);
     task->mUpdateCallback = SauteTossUpdate;
     task->mExitCallback = SauteTossExit;
@@ -180,7 +180,7 @@ void SauteTossInit(void) {
 }
 
 void SauteTossUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

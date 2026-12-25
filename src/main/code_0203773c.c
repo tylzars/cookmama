@@ -142,7 +142,7 @@ void InitClock(void) {
     void *sprite;
 
     updateCallback = GetCurrentTask();
-    sprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, 1, -1, 3);
+    sprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, 1, -1, PICTURE_SCALED | PICTURE_ROTATED);
     gCookUPictures.mClockSprite = sprite;
     PlacePicture(sprite, 0x48, 0x48, 0);
     gCookUFlags = gCookUFlags | COOK_U_HAS_CLOCK;
@@ -190,7 +190,7 @@ void UpdateClock(void) {
 }
 
 void UpdateSceneRequest(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();
@@ -217,7 +217,7 @@ void InitBubble(void *fontFiles) {
     names = &pictureNames;
     LoadPictureFiles(names, &gBubbleFiles);
     LoadPaletteRange(1, 2, 0, 2, "data/tonaki/obj/MG039_up00.NCLR");
-    sprite = CreatePicture(PICTURE_KIND_SUB, &gBubbleFiles, 0, -1, 9);
+    sprite = CreatePicture(PICTURE_KIND_SUB, &gBubbleFiles, 0, -1, PICTURE_SCALED | PICTURE_SUB_OBJ_MODE);
     gCookUPictures.mBubbleSprite = sprite;
     PlacePicture(sprite, 0x80, 0x60, 1);
     gCookUPictures.mBubbleSprite->mScaleY = 0;

@@ -47,7 +47,7 @@
 struct PictureFiles gFoldDumplingFiles[3];
 
 void FoldDumplingInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -69,7 +69,7 @@ void FoldDumplingInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(FoldDumplingStart, 0x10);
     task->mUpdateCallback = FoldDumplingUpdate;
     task->mExitCallback = FoldDumplingExit;
@@ -77,7 +77,7 @@ void FoldDumplingInit(void) {
 }
 
 void FoldDumplingUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

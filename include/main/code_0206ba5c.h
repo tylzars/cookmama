@@ -39,7 +39,7 @@ struct RollSushiItemWork {
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPicture;
     /* 20 */ struct RollSushiWork *mRollWork;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mIndex;
     /* 28 */ s32 mKind;
 };
 

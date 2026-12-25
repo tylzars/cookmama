@@ -3,11 +3,11 @@
 #include "types.h"
 
 struct SaveData;
-struct Unk0202e6ac;
+struct MemoryBlock;
 struct Task;
 struct Picture;
 
-struct Unk0202e6ac {
+struct MemoryBlock {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;

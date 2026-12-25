@@ -62,7 +62,7 @@ struct ChopParams gChopKindParams[19] = {
     {0x12c, 0x1d, {0}, 0, 0, 0x58, 0x50, 4, 1, 0x15, 0x61}};
 
 void ChopInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -87,7 +87,7 @@ void ChopInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(ChopStart, 0x10);
     task->mUpdateCallback = ChopUpdate;
     task->mExitCallback = ChopExit;
@@ -95,7 +95,7 @@ void ChopInit(void) {
 }
 
 void ChopUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

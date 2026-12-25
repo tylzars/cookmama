@@ -11,13 +11,13 @@ struct RendererProxyView;
 struct PaletteProxy;
 struct ImageProxy;
 struct Unk0207bd88S;
-struct Unk0207bd88T;
+struct AffineTransform;
 struct Unk0207bd88W;
 struct Vec2Fx;
 struct MtxFx22;
-struct Unk0207bd88_111;
+struct FlippedAffine;
 struct OamAttr01Bits;
-struct Unk02116cd4;
+struct AffineCacheEntry;
 
 struct Vec2Fx {
     /* 0 */ s32 mX;
@@ -31,8 +31,8 @@ struct MtxFx22 {
     /* c */ s32 mYy;
 };
 
-struct Unk0207bd88_111 {
-    /* 00 */ struct Unk0207bd88W mUnk_00;
+struct FlippedAffine {
+    /* 00 */ struct Unk0207bd88W mMtx;
     /* 10 */ s32 pad_10[1];
 };
 
@@ -47,7 +47,7 @@ struct OamAttr01Bits {
     u32 mUnk_00_30 : 2;
 };
 
-extern const struct Unk0207bd88T gIdentityAffine;
+extern const struct AffineTransform gIdentityAffine;
 
 void BeginCellRender(struct CellRenderer *renderer);
 void SetRendererFlip(struct RendererFlipView *renderer, s32 flipH, s32 flipV);
@@ -55,8 +55,8 @@ BOOL IsRendererFlipV(struct CellRenderer *renderer);
 BOOL IsRendererFlipH(struct CellRenderer *renderer);
 void SetRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface);
 void SetRendererDepth(struct CellRenderer *renderer, s32 depth);
-void SetRendererAffine(struct Unk0207bd88T *affine, struct Unk02116cd4 *cache);
-void SetRendererMtx(struct Unk0207bd88T *affine);
+void SetRendererAffine(struct AffineTransform *affine, struct AffineCacheEntry *cache);
+void SetRendererMtx(struct AffineTransform *affine);
 void SetRendererOamCallbacks(struct CellRenderer *renderer, s32 (*registerOam)(), s32 (*registerAffine)());
 void SetRendererProxies(struct RendererProxyView *renderer, struct ImageProxy *image, struct PaletteProxy *pltt);
 void InitCellRenderer(struct CellRenderer *renderer);

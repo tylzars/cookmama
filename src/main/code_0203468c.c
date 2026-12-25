@@ -204,7 +204,7 @@ s32 gPanFryTossTopY;
 s32 gPanFryTossGrabY;
 
 void PanFryInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
     struct RandomState *random;
@@ -238,7 +238,7 @@ void PanFryInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(PanFryStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -331,7 +331,7 @@ void PanFryStart(void) {
     PanFryCreateNotePictures();
     PanFryCreatePictures();
     CreateCaption(&gPanFryFiles[0], &gPanFryFiles[6]);
-    if (gPanFryRecipe->mStartsWithFood == 0) {
+    if (gPanFryRecipe->mStartsWithFood == FALSE) {
         work->mFlags = 0;
     } else {
         work->mFlags = PANFRY_FLAG_HAS_FOOD;
@@ -362,7 +362,7 @@ void PanFryWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    if (gPanFryRecipe->mStartsWithFood == 1) {
+    if (gPanFryRecipe->mStartsWithFood == TRUE) {
         PlaySoundEffect(0x28);
     }
     *updateCallback = PanFryPlay;
@@ -399,20 +399,20 @@ void PanFryCreatePictures(void) {
 
     gPanFryPictures.mFoodPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[1], 1, -1, 0);
     PlacePicture(gPanFryPictures.mFoodPicture, 0x81, 0x3d, 0xd);
-    if (gPanFryRecipe->mStartsWithFood == 0) {
+    if (gPanFryRecipe->mStartsWithFood == FALSE) {
         gPanFryPictures.mFoodPicture->mX = -0x64;
     }
-    gPanFryPictures.mUnk_0c = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[2], -1, 2, 0);
-    PlacePicture(gPanFryPictures.mUnk_0c, 0x81, 0x3d, 0x10);
+    gPanFryPictures.mFoodUnderPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[2], -1, 2, 0);
+    PlacePicture(gPanFryPictures.mFoodUnderPicture, 0x81, 0x3d, 0x10);
     gPanFryPictures.mWrongHeatPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 9, -1, 0);
     PlacePicture(gPanFryPictures.mWrongHeatPicture, -0x32, 0x9f, 9);
-    if (gPanFryRecipe->mStartsWithFood == 0) {
-        gPanFryPictures.mUnk_0c->mX = -0x64;
+    if (gPanFryRecipe->mStartsWithFood == FALSE) {
+        gPanFryPictures.mFoodUnderPicture->mX = -0x64;
     }
     gPanFryPictures.mPanPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 2, -1, 0);
     PlacePicture(gPanFryPictures.mPanPicture, 0x81, 0x47, 0x14);
-    gPanFryPictures.mUnk_08 = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 5, -1, 0);
-    PlacePicture(gPanFryPictures.mUnk_08, 0x80, 0x47, 0x13);
+    gPanFryPictures.mPanFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 5, -1, 0);
+    PlacePicture(gPanFryPictures.mPanFrontPicture, 0x80, 0x47, 0x13);
     for (i = 0; i < 6; i++) {
         slot = i + 0x30;
         ((struct Picture **) &gPanFryPictures)[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], -1, 6, 0);
@@ -421,10 +421,10 @@ void PanFryCreatePictures(void) {
         PlacePicture(((struct Picture **) &gPanFryPictures)[slot],
                      (u16) (((random->mValue >> 0x10) * 0x50) >> 0x10) + 0x59, 0x47, 0xb);
     }
-    gPanFryPictures.mUnk_04 = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[1], -1, 9, 0);
-    PlacePicture(gPanFryPictures.mUnk_04, 0x81, 0x3d, 0xc);
-    if (gPanFryRecipe->mStartsWithFood == 0) {
-        gPanFryPictures.mUnk_04->mX = -0x64;
+    gPanFryPictures.mFoodFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[1], -1, 9, 0);
+    PlacePicture(gPanFryPictures.mFoodFrontPicture, 0x81, 0x3d, 0xc);
+    if (gPanFryRecipe->mStartsWithFood == FALSE) {
+        gPanFryPictures.mFoodFrontPicture->mX = -0x64;
     }
     gPanFryPictures.mHeatTrackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 1, -1, 0);
     PlacePicture(gPanFryPictures.mHeatTrackPicture, 0xb4, 0xb3, 0xd);
@@ -666,7 +666,8 @@ void PanFryPlay(void) {
                         case 0xa:
                         case 0xb:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                addedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[3], 4, -1, 9);
+                                addedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[3], 4, -1,
+                                                             PICTURE_SCALED | PICTURE_SUB_OBJ_MODE);
                                 gPanFryPictures.mAddedPicture = addedPicture;
                                 PlacePicture(addedPicture, 0x81, 0, 0xb);
                                 kind = gPanFryNoteList->mNotes[note].mKind;
@@ -744,7 +745,7 @@ void PanFryPlay(void) {
                     gPanFryStage->mOutcome = 1;
                     RecordStepResultWrapper(2);
                     SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 6);
-                    SetPictureAnim(gPanFryPictures.mUnk_0c, 1);
+                    SetPictureAnim(gPanFryPictures.mFoodUnderPicture, 1);
                     work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
@@ -861,7 +862,7 @@ void PanFryCheckToss(void) {
     if (y <= gPanFryTossGrabY - 0x96 && (work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
         gPanFryStage->mOutcome = 1;
         RecordStepResultWrapper(2);
-        FreePictureAndClearPointer(&gPanFryPictures.mUnk_0c);
+        FreePictureAndClearPointer(&gPanFryPictures.mFoodUnderPicture);
         work->mUpdateCallback = PanFryThrowPan;
         work->mFlags = work->mFlags | PANFRY_FLAG_THROWN;
         return;
@@ -918,9 +919,9 @@ void AdvancePanFryToss(void) {
     if (work->mTossFrames < 5) {
         gPanFryPictures.mFoodPicture->mY -= 5;
         gPanFryPictures.mPanPicture->mY -= 5;
-        gPanFryPictures.mUnk_08->mY -= 5;
-        gPanFryPictures.mUnk_04->mY -= 5;
-        gPanFryPictures.mUnk_0c->mY -= 5;
+        gPanFryPictures.mPanFrontPicture->mY -= 5;
+        gPanFryPictures.mFoodFrontPicture->mY -= 5;
+        gPanFryPictures.mFoodUnderPicture->mY -= 5;
         if ((*work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
             gPanFryPictures.mFoodDropPicture->mY -= 5;
         }
@@ -933,9 +934,9 @@ void AdvancePanFryToss(void) {
     } else if (gPanFryPictures.mPanPicture->mY < 0x47) {
         gPanFryPictures.mFoodPicture->mY += 5;
         gPanFryPictures.mPanPicture->mY += 5;
-        gPanFryPictures.mUnk_08->mY += 5;
-        gPanFryPictures.mUnk_04->mY += 5;
-        gPanFryPictures.mUnk_0c->mY += 5;
+        gPanFryPictures.mPanFrontPicture->mY += 5;
+        gPanFryPictures.mFoodFrontPicture->mY += 5;
+        gPanFryPictures.mFoodUnderPicture->mY += 5;
         if ((*work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
             gPanFryPictures.mFoodDropPicture->mY += 5;
         }
@@ -959,7 +960,7 @@ void AdvancePanFryToss(void) {
             gPanFryPictures.mAddedPicture->mY = 0x3c;
         }
     }
-    SetPictureAnim(gPanFryPictures.mUnk_04, work->mTossCount + 9);
+    SetPictureAnim(gPanFryPictures.mFoodFrontPicture, work->mTossCount + 9);
     for (i = 2; i < 6; i++) {
         slot = i + 0x30;
         SetPictureAnim((&gPanFryPictures.mFoodPicture)[slot], 6);
@@ -967,12 +968,12 @@ void AdvancePanFryToss(void) {
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         (&gPanFryPictures.mFoodPicture)[slot]->mX = (u16) (((random->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
     }
-    SetPictureAnim(gPanFryPictures.mUnk_0c, 2);
+    SetPictureAnim(gPanFryPictures.mFoodUnderPicture, 2);
     if ((*work->mFlags & PANFRY_FLAG_SHORT_TOSS) != 0) {
         *work->mFlags &= 0xffdf;
     }
     *work->mFlags &= 0xfeff;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void PanFryThrowPan(void) {
@@ -993,9 +994,9 @@ void PanFryThrowPan(void) {
     panY = pan->mY;
     if (panY > 0x1f) {
         pan->mY = panY - 5;
-        foodOverlay = gPanFryPictures.mUnk_04;
+        foodOverlay = gPanFryPictures.mFoodFrontPicture;
         foodOverlay->mY = foodOverlay->mY - 5;
-        panOverlay = gPanFryPictures.mUnk_08;
+        panOverlay = gPanFryPictures.mPanFrontPicture;
         panOverlay->mY = panOverlay->mY - 5;
         if ((work->mFlags & PANFRY_FLAG_HAS_ADDED) != 0) {
             addedPicture = gPanFryPictures.mAddedPicture;
@@ -1055,8 +1056,8 @@ void PanFryWaitEnd(void) {
                 }
             }
         }
-        if (IsPictureAnimFinished(gPanFryPictures.mUnk_0c) != 0) {
-            SetPictureAnim(gPanFryPictures.mUnk_0c, 2);
+        if (IsPictureAnimFinished(gPanFryPictures.mFoodUnderPicture) != 0) {
+            SetPictureAnim(gPanFryPictures.mFoodUnderPicture, 2);
         }
     } else {
         food = gPanFryPictures.mFoodPicture;
@@ -1072,7 +1073,7 @@ void PanFryWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 #define CAPTION_SHOWING 1
@@ -1092,7 +1093,7 @@ void AdvancePanFryDropOnPan(void) {
     }
     flags = work->mFlags;
     *flags = *flags | PANFRY_FLAG_HAS_PAN_DROP;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
     if ((*work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) != 0) {
         landed = gPanFryPictures.mPanDropPicture;
         landed->mY = landed->mY - 5;
@@ -1147,7 +1148,7 @@ void AdvancePanFrySpread(void) {
     grown->mScaleY = 0x1000;
     full = gPanFryPictures.mAddedPicture;
     full->mScaleX = full->mScaleY;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void AdvancePanFryAddFood(void) {
@@ -1161,11 +1162,11 @@ void AdvancePanFryAddFood(void) {
     PlaySoundEffect(0x29);
     FreePictureAndClearPointer(&gPanFryPictures.mAddedPicture);
     gPanFryPictures.mFoodPicture->mX = 0x81;
-    gPanFryPictures.mUnk_04->mX = 0x81;
+    gPanFryPictures.mFoodFrontPicture->mX = 0x81;
     PlaySoundEffect(0x26);
     flags = work->mFlags;
     *flags = *flags | PANFRY_FLAG_HAS_FOOD;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void AdvancePanFryDropOnFood(void) {
@@ -1184,7 +1185,7 @@ void AdvancePanFryDropOnFood(void) {
     }
     landed->mY = floorY;
     SetPictureAnim(gPanFryPictures.mFoodDropPicture, 0);
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void AdvancePanFryFadeDrop(void) {
@@ -1224,7 +1225,7 @@ void AdvancePanFryFadeDrop(void) {
         if (alpha != 0) {
             fading->mAlpha = alpha - 1;
         } else {
-            work->mRemoveRequested = 1;
+            work->mRemoveRequested = TRUE;
         }
     }
     work->mLandedFrames = work->mLandedFrames + 1;
@@ -1272,12 +1273,12 @@ void AdvancePanFrySpreadFood(void) {
     FreePictureAndClearPointer(&gPanFryPictures.mAddedPicture);
     gPanFryPictures.mFoodPicture->mX = 0x81;
     if (gPanFryRecipeIndex != 8) {
-        gPanFryPictures.mUnk_04->mX = 0x81;
+        gPanFryPictures.mFoodFrontPicture->mX = 0x81;
     }
     PlaySoundEffect(0x26);
     flags = work->mFlags;
     *flags = *flags | PANFRY_FLAG_HAS_FOOD;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 BOOL IsPanFryAddNote(s32 kind) {

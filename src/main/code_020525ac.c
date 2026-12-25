@@ -40,7 +40,7 @@ struct MeasureRiceSp00Entry gMeasureRiceSp00Numbers[4] = {
 struct PictureFiles gMeasureRiceFiles[5];
 
 void MeasureRiceInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     s32 variant;
 
     task = GetCurrentTask();
@@ -57,7 +57,7 @@ void MeasureRiceInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(MeasureRiceStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -106,7 +106,7 @@ void MeasureRiceLoad(void) {
     };
 
     SetPictureFileNumber(&fileNames[0], 0x18, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mNumber);
-    SetPictureFileNumber(&fileNames[1], 0x18, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_02);
+    SetPictureFileNumber(&fileNames[1], 0x18, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mSp10Number);
     LoadPictureFiles(&fileNames[0], &gMeasureRiceFiles[0]);
     LoadPictureFiles(&fileNames[1], &gMeasureRiceFiles[1]);
     LoadPictureFiles(&fileNames[2], &gMeasureRiceFiles[2]);
@@ -192,7 +192,7 @@ void MeasureRiceCreatePictures(void) {
 
     work = GetCurrentTask();
     container = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceFiles[2],
-                              gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
+                              gMeasureRiceSp00Numbers[gMeasureRiceVariant].mContainerCell, -1, 0);
     gMeasureRicePictures.mContainerPicture = container;
     PlacePicture(container, 0x50, 0x7c, 0x14);
     if (gMeasureRiceVariant == 0) {
@@ -414,7 +414,7 @@ void MeasureRicePour(void) {
         stream->mX = cup->mX - 0x1b;
         gMeasureRicePictures.mStreamPicture->mY = gMeasureRicePictures.mCupPicture->mY + 0x20;
         portion = gMeasureRicePictures.mStreamPicture;
-        halfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
+        halfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mMouthHalfWidth;
         containerX = gMeasureRicePictures.mContainerPicture->mX;
         portionX = portion->mX;
         if (containerX - halfWidth < portionX && portionX < containerX + halfWidth) {
@@ -445,7 +445,7 @@ void MeasureRicePour(void) {
     if ((flags & MEASURE_RICE_LANDED) == 0) {
         if (gMeasureRicePictures.mCupPicture->mY < gMeasureRicePictures.mContainerPicture->mY) {
             if (gMeasureRicePictures.mStreamPicture->mY > gMeasureRicePictures.mContentsPicture->mY - 0x20) {
-                mouthHalfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
+                mouthHalfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mMouthHalfWidth;
                 if (gMeasureRicePictures.mContainerPicture->mX - mouthHalfWidth <
                         gMeasureRicePictures.mStreamPicture->mX &&
                     gMeasureRicePictures.mStreamPicture->mX <

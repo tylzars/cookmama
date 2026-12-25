@@ -153,7 +153,7 @@ void InitInfoMenuMode1(void) {
 }
 
 void InitInfoMenu(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     GetSingleStep(0);
     GetSaveData();
@@ -181,7 +181,7 @@ void InitInfoMenu(void) {
 }
 
 void CheckInfoMenuExit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextFunc)();
 
     task = GetCurrentTask();

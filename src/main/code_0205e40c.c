@@ -51,7 +51,7 @@ void (*gPeelNextScene)();
 struct PictureFiles gPeelFiles[3];
 
 void PeelInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     s32 variant;
 
@@ -73,7 +73,7 @@ void PeelInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     AddTask(PeelStart, 0x10);
     task->mUpdateCallback = PeelUpdate;
     task->mExitCallback = PeelExit;
@@ -81,7 +81,7 @@ void PeelInit(void) {
 }
 
 void PeelUpdate(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     void (*nextScene)();
 
     task = GetCurrentTask();

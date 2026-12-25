@@ -39,7 +39,7 @@
 #include "main/code_0206eaec.h"
 
 void PeelEggInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
     struct CookingState *cooking;
     struct PeelEggWork *work;
     s32 i;
@@ -56,7 +56,7 @@ void PeelEggInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     work = (struct PeelEggWork *) AddTask(PeelEggWaitStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;

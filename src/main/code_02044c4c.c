@@ -37,7 +37,7 @@ struct PictureFiles gCutShapeFiles[3];
 struct CutShapePictures gCutShapePictures;
 
 void CutShapeInit(void) {
-    struct Unk0202f834Z *task;
+    struct SceneTask *task;
 
     task = GetCurrentTask();
     CutShapeLoadScreen();
@@ -45,7 +45,7 @@ void CutShapeInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
+    AddCommonTasks(TRUE);
     RequestNextScene(NULL);
     AddTask(CutShapeStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;
@@ -77,8 +77,8 @@ s32 CutShapeLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/tonaki/bg/MG_bg54_a00b.NCLR");
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     power = reg_GX_POWCNT & ~0x8000;

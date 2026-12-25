@@ -49,9 +49,9 @@ struct MeasureRicePictures {
 
 struct MeasureRiceSp00Entry {
     /* 0 */ s16 mNumber;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+    /* 2 */ s16 mSp10Number;
+    /* 4 */ s16 mContainerCell;
+    /* 6 */ s16 mMouthHalfWidth;
 };
 
 extern s16 gMeasureRiceHintY;
