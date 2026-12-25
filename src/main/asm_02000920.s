@@ -2,9 +2,9 @@
     .arm
 
 // Fills r2 bytes at r1 with the word r0, a word at a time.
-    .global func_02000920
-    .type func_02000920, @function
-func_02000920:
+    .global INITi_CpuClear32
+    .type INITi_CpuClear32, @function
+INITi_CpuClear32:
     // ip = end address
     add ip, r1, r2
 func_02000920_loop:
@@ -14,4 +14,4 @@ func_02000920_loop:
     blt func_02000920_loop
     // the end is reached: return
     bx lr
-    .size func_02000920, . - func_02000920
+    .size INITi_CpuClear32, . - INITi_CpuClear32
