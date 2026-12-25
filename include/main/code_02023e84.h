@@ -4,7 +4,7 @@
 
 struct PromptWork;
 struct RecipeIconWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct PromptWork {
     /* 00 */ s32 pad_00[4];
@@ -16,7 +16,7 @@ struct PromptWork {
     /* 28 */ s32 mPrevFirstMix;
     /* 2c */ s32 mPrevScreenState;
     /* 30 */ s32 pad_30[8];
-    /* 50 */ struct Unk0210bc6c *mPicture;
+    /* 50 */ struct Picture *mPicture;
 };
 
 struct RecipeIconWork {
@@ -37,8 +37,8 @@ struct RecipeIconWork {
     /* 48 */ s32 mSwayFrames;
     /* 4c */ s16 mHomeX;
     /* 4e */ s16 mHomeY;
-    /* 50 */ struct Unk0210bc6c *mPicture;
-    /* 54 */ struct Unk0210bc6c *mRankPicture;
+    /* 50 */ struct Picture *mPicture;
+    /* 54 */ struct Picture *mRankPicture;
     /* 58 */ u8 mUnk_58[0x4];
     /* 5c */ u8 mUnk_5c[0x4];
 };

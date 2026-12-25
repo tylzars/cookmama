@@ -6,7 +6,7 @@
 struct ResultEffectWork;
 struct ResultWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct ResultEffectWork {
     /* 00 */ s32 pad_00[8];
@@ -15,7 +15,7 @@ struct ResultEffectWork {
     /* 28 */ s32 mCount;
     /* 2c */ s32 mTimer;
     /* 30 */ s32 pad_30[1];
-    /* 34 */ struct Unk0210bc6c *mPictures[1];
+    /* 34 */ struct Picture *mPictures[1];
 };
 
 struct ResultWork {
@@ -26,18 +26,18 @@ struct ResultWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 mScore;
     /* 28 */ void (*mNextSceneFunc)();
-    /* 2c */ struct Unk0210bc6c *mPictures[1];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ struct Unk0210bc6c *mUnk_3c;
-    /* 40 */ struct Unk0210bc6c *mUnk_40;
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
+    /* 2c */ struct Picture *mPictures[1];
+    /* 30 */ struct Picture *mUnk_30;
+    /* 34 */ struct Picture *mUnk_34;
+    /* 38 */ struct Picture *mUnk_38;
+    /* 3c */ struct Picture *mUnk_3c;
+    /* 40 */ struct Picture *mUnk_40;
+    /* 44 */ struct Picture *mUnk_44;
     /* 48 */ s32 pad_48[2];
-    /* 50 */ struct Unk0210bc6c *mUnk_50;
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
-    /* 5c */ struct Unk0210bc6c *mOnesDigitPicture;
+    /* 50 */ struct Picture *mUnk_50;
+    /* 54 */ struct Picture *mUnk_54;
+    /* 58 */ struct Picture *mUnk_58;
+    /* 5c */ struct Picture *mOnesDigitPicture;
 };
 
 extern struct PictureFiles gResultFoodFiles;

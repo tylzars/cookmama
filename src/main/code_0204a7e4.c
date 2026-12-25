@@ -39,7 +39,7 @@ void PanFryEggPlay(void) {
     struct RandomState *randomX;
     s32 j;
     s32 effectSlot;
-    struct Unk0210bc6c *eggPicture;
+    struct Picture *eggPicture;
     s32 heatLevel;
     s32 flags;
     s32 cookFrames;
@@ -49,7 +49,7 @@ void PanFryEggPlay(void) {
     u32 shiftedScale;
     s32 barSlot;
     s32 scale;
-    struct Unk0210bc6c *ingredientPicture;
+    struct Picture *ingredientPicture;
     struct PanFryEggDropWork *drop;
     s32 halfWidth;
 
@@ -297,8 +297,8 @@ void PanFryEggPlay(void) {
                     }
                 }
                 if (halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX <= -0x50) {
-                    FreePictureAndClearPointer((struct Unk0210bc6c **) &gPanFryEggPictures.mPictures[iconSlot]);
-                    FreePictureAndClearPointer((struct Unk0210bc6c **) &gPanFryEggPictures.mPictures[barSlot]);
+                    FreePictureAndClearPointer((struct Picture **) &gPanFryEggPictures.mPictures[iconSlot]);
+                    FreePictureAndClearPointer((struct Picture **) &gPanFryEggPictures.mPictures[barSlot]);
                     work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
                     if (work->mFirstNoteIndex >= work->mNoteCount) {
                         RecordStepResultWrapper((work->mFlags & PANFRYEGG_FLAG_MISTAKE) != 0 ? 1 : 0);

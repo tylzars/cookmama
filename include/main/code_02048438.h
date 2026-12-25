@@ -5,7 +5,7 @@
 
 struct FryDumplingWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct FryDumplingWork {
     /* 00 */ void (*mUpdateCallback)();

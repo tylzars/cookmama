@@ -21,13 +21,13 @@ void TossPanPlay(void) {
     struct TossPanWork *work;
     s32 flags;
     struct TouchState *touch;
-    struct Unk0210bc6c *growing;
-    struct Unk0210bc6c *growingSecond;
-    struct Unk0210bc6c *growingThird;
-    struct Unk0210bc6c *switchPicture;
+    struct Picture *growing;
+    struct Picture *growingSecond;
+    struct Picture *growingThird;
+    struct Picture *switchPicture;
     s32 switchY;
     s32 dragFlags;
-    struct Unk0210bc6c *food;
+    struct Picture *food;
     s32 foodY;
     s32 i;
     s32 frames;
@@ -39,7 +39,7 @@ void TossPanPlay(void) {
     struct RandomState *random4;
     s16 yPos;
     s32 piece;
-    struct Unk0210bc6c *fading;
+    struct Picture *fading;
     s32 alpha;
     s32 panX;
     s32 offset;

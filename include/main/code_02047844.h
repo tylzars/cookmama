@@ -8,7 +8,7 @@ struct PictureFileNames;
 struct Unk02048194Z;
 struct Unk020481f0Z;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 #define FRY_DUMPLING_FLAG_HELD 1
 #define FRY_DUMPLING_FLAG_RAISED 2
@@ -38,7 +38,7 @@ extern struct PictureFiles gRiceBallAKsp01Files;
 extern struct PictureFiles gRiceBallUp00Files;
 extern struct PictureFiles gRiceBallMainFontFiles;
 extern struct PictureFiles gRiceBallFontFiles;
-extern struct Unk0210bc6c *gFryDumplingPictures[0x40];
+extern struct Picture *gFryDumplingPictures[0x40];
 
 void RiceBallPlayChoose(void);
 void RiceBallPlayPrepare(void);

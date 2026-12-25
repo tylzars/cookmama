@@ -17,7 +17,7 @@ struct PeelEggPosition;
 struct PeelEggPieceSpots;
 struct CookingState;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct PeelEggCrumb;
 struct PeelEggSpriteList;
 
@@ -86,8 +86,8 @@ struct PeelEggCrumb {
 };
 
 struct PeelEggSpriteList {
-    /* 00 */ struct Unk0210bc6c *mSprites[33];
-    /* 84 */ struct Unk0210bc6c *mBaseSprite;
+    /* 00 */ struct Picture *mSprites[33];
+    /* 84 */ struct Picture *mBaseSprite;
 };
 
 extern struct SliceUpPosition gSliceUpButtonPositions[];

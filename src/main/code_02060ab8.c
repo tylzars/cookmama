@@ -75,7 +75,7 @@ void func_020614ec(void) {
 void func_020613f4(void) {
     struct Unk02061590W *v1;
     struct TouchState *v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -147,7 +147,7 @@ void func_02061374(void) {
 
 void func_020612c8(void) {
     struct Unk02061590W *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
     struct Unk0206191cZ *v4;
 
@@ -270,7 +270,7 @@ void func_02060fd0(void) {
 
 void func_02060f74(void) {
     struct Unk0206191cZ *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v2 = CreatePicture(1, &data_021125dc, 0, -1, 0x1000);
@@ -386,10 +386,10 @@ void func_02060ccc(void) {
 
 void func_02060ab8(void) {
     struct Unk02060ab8Y *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
     struct RandomState *v4;
-    struct Unk0210bc6c *v5;
+    struct Picture *v5;
     struct RandomState *v6;
     u16 v7;
     struct RandomState *v8;

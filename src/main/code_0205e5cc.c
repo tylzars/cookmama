@@ -238,7 +238,7 @@ void func_0205ec20(void) {
         v1->mUnk_1c[v2 + 1]->mX = data_0211210c->mUnk_00[v2].mUnk_00 + 0x80;
         v1->mUnk_1c[v2 + 1]->mY = data_0211210c->mUnk_00[v2].mUnk_02 + 0x60;
         v1->mUnk_1c[v2 + 1]->mPriority = 0xf;
-        SetImagePictureRect((struct Unk0210bc6c *) v1->mUnk_1c[v2 + 1], data_0211210c->mUnk_14[v2].mUnk_00,
+        SetImagePictureRect((struct Picture *) v1->mUnk_1c[v2 + 1], data_0211210c->mUnk_14[v2].mUnk_00,
                             data_0211210c->mUnk_14[v2].mUnk_02, data_0211210c->mUnk_14[v2].mUnk_04,
                             data_0211210c->mUnk_14[v2].mUnk_06);
         v1->mUnk_1c[v2 + 1]->mQuad->mPaletteNumber = 1;
@@ -340,7 +340,7 @@ void func_0205e6f4(void) {
                             if (v1->mUnk_3c[v5] < 0) {
                                 v1->mUnk_3c[v5] = 0;
                             }
-                            SetImagePictureRect((struct Unk0210bc6c *) v1->mUnk_1c[v5 + 1],
+                            SetImagePictureRect((struct Picture *) v1->mUnk_1c[v5 + 1],
                                                 data_0211210c->mUnk_14[v5].mUnk_00, data_0211210c->mUnk_14[v5].mUnk_02,
                                                 data_0211210c->mUnk_14[v5].mUnk_04,
                                                 data_0211210c->mUnk_14[v5].mUnk_06 - v1->mUnk_3c[v5]);

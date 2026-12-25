@@ -26,13 +26,13 @@
 
 struct Unk0210cc2c gSliceUpChoices;
 
-struct Unk0210bc6c *gSliceSprites[9];
+struct Picture *gSliceSprites[9];
 struct PictureFiles gSliceSp10Files;
 struct SliceUpItem *gSliceUpItem;
 struct SliceUpPattern *gSliceUpPattern;
 s32 gSliceUpVariant;
 struct Unk02038748W gSliceUpBox;
-struct Unk0210bc6c *gSliceUpSprites[0x1b];
+struct Picture *gSliceUpSprites[0x1b];
 struct PictureFiles gSliceUpSp12Files;
 
 u8 gSliceBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
@@ -173,7 +173,7 @@ void SliceUpTimeUp(void) {
 
 void SliceUpShowGuideAndSetBox(s32 guideKind) {
     s32 index;
-    struct Unk0210bc6c *guide;
+    struct Picture *guide;
 
     index = ((struct SliceUpWork *) GetCurrentTask())->mCutCount % gSliceUpPattern->mCutCount + 2;
     if (guideKind == 1 || guideKind == 4) {
@@ -316,10 +316,10 @@ s32 SlicePrintTitle(void) {
 }
 
 void SliceCreatePictures(void) {
-    struct Unk0210bc6c *firstSprite;
-    struct Unk0210bc6c *secondSprite;
+    struct Picture *firstSprite;
+    struct Picture *secondSprite;
     s32 i;
-    struct Unk0210bc6c *guide;
+    struct Picture *guide;
     u32 windows;
 
     firstSprite = CreatePicture(3, &gSliceSp10Files, 7, -1, 0);

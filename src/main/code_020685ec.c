@@ -139,7 +139,7 @@ void func_02069114(void) {
 
 void func_020690b8(void) {
     struct Unk020693dcZ *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     if (IsPicturePressed(v1->mUnk_20, 0) == 0) {
@@ -253,7 +253,7 @@ void func_02068ddc(void) {
 
 void func_02068d80(void) {
     struct Unk020693dcZ *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v2 = CreatePicture(1, &data_02113170, 0, -1, 0x1000);
@@ -315,7 +315,7 @@ void func_02068ae4(void) {
     struct Unk02068ae4X *v1;
     struct TouchState *v2;
     struct Unk020693dcZ *v3;
-    struct Unk0210bc6c *v4;
+    struct Picture *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -394,7 +394,7 @@ void func_02068a54(void) {
 
 void func_020689d0(void) {
     struct Unk02068ae4X *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
 
     v1 = GetCurrentTask();

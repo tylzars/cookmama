@@ -72,7 +72,7 @@ void ChopSliceInit(void) {
 void AdvanceChopSlice(void) {
     struct ChopPieceWork *piece;
     s32 kind;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     piece = GetCurrentTask();
     piece->mStateFrames = piece->mStateFrames + 1;
@@ -123,8 +123,8 @@ void ChopSliceScaleKind2(void) {
     struct ChopPieceWork *piece;
     s32 distance;
     s32 scaled;
-    struct Unk0210bc6c *picture;
-    struct Unk0210bc6c *fullPicture;
+    struct Picture *picture;
+    struct Picture *fullPicture;
 
     piece = GetCurrentTask();
     distance = gChopParams->mSliceWidth * piece->mCutNumber;
@@ -144,10 +144,10 @@ void ChopSliceScaleKind15(void) {
     struct ChopPieceWork *piece;
     s32 distance;
     s32 scaled;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 shrink;
-    struct Unk0210bc6c *shrinkPicture;
-    struct Unk0210bc6c *fullPicture;
+    struct Picture *shrinkPicture;
+    struct Picture *fullPicture;
 
     piece = GetCurrentTask();
     distance = gChopParams->mSliceWidth * piece->mCutNumber;
@@ -174,12 +174,12 @@ void ChopSliceScaleKind5(void) {
     struct ChopPieceWork *piece;
     s32 distance;
     s32 scaled;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 shrink;
-    struct Unk0210bc6c *shrinkPicture;
+    struct Picture *shrinkPicture;
     struct RandomState *random;
     s32 jitter;
-    struct Unk0210bc6c *jitterPicture;
+    struct Picture *jitterPicture;
 
     piece = GetCurrentTask();
     distance = gChopParams->mSliceWidth * piece->mCutNumber;
@@ -209,10 +209,10 @@ void ChopSliceScaleKind7(void) {
     struct ChopPieceWork *piece;
     s32 distance;
     s32 scaled;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 shrink;
-    struct Unk0210bc6c *shrinkPicture;
-    struct Unk0210bc6c *fullPicture;
+    struct Picture *shrinkPicture;
+    struct Picture *fullPicture;
 
     piece = GetCurrentTask();
     distance = gChopParams->mSliceWidth * piece->mCutNumber;

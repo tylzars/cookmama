@@ -6,7 +6,7 @@
 struct AddToppingsWork;
 struct AddToppingsLayout;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct Unk02113804;
 #define ADD_TOPPINGS_FLAG_FULL 1
 #define ADD_TOPPINGS_FLAG_REMOVE_MODE 2
@@ -35,7 +35,7 @@ struct Unk02113804 {
     /* 10 */ s32 mUnk_10;
     /* 14 */ void (*mUnk_14)();
     /* 18 */ u8 pad_18[0x4];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -46,7 +46,7 @@ extern struct AddToppingsLayout gAddToppingsLayouts[];
 extern s32 gAddToppingsVariant;
 extern s16 gAddToppingsOrder[];
 extern s32 gAddToppingsPieceUsed[];
-extern struct Unk0210bc6c *gAddToppingsPictures[0x21];
+extern struct Picture *gAddToppingsPictures[0x21];
 extern struct PictureFiles gAddToppingsSp10Files;
 extern struct PictureFiles gAddToppingsSp13Files;
 extern struct PictureFiles gAddToppingsFontFiles;

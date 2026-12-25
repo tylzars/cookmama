@@ -5,7 +5,7 @@
 
 struct Shape;
 struct Unk0207754c;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Shape {
     /* 00 */ s32 mKind;
@@ -29,22 +29,22 @@ struct Shape {
 extern struct Shape *gShapesStart;
 
 void SetSubPicturesHidden(s32 hidden);
-void SetPictureObjMode(struct Unk0210bc6c *picture, s32 mode);
-void ApplyPicturePriority(struct Unk0210bc6c *picture);
-struct Unk0210bc6c *SetPictureFlags(struct Unk0210bc6c *picture, s32 flags);
-void SetPictureAlpha(struct Unk0210bc6c *picture, s32 alpha);
-void SetPictureMosaic(struct Unk0210bc6c *picture, s32 mosaicX, s32 mosaicY);
-void SetPictureWindowMode(struct Unk0210bc6c *picture);
-void FreePictureAnim(struct Unk0210bc6c *picture);
-s32 GetPictureAnimFrame(struct Unk0210bc6c *picture);
-BOOL IsPictureAnimFinished(struct Unk0210bc6c *picture);
-void RestartPictureAnim(s32 playMode, struct Unk0210bc6c *picture);
-void SetPictureAnimSpeed(struct Unk0210bc6c *picture, s32 speed);
-void RandomizePictureAnimTime(struct Unk0210bc6c *picture);
-void SetPictureAnimSequence(struct Unk0210bc6c *picture, s32 sequence);
-void SetPictureAnim(struct Unk0210bc6c *picture, s32 sequence);
-void SetPictureCell(struct Unk0210bc6c *picture, s32 cell);
-void InitPicture(s32 kind, struct Unk0210bc6c *picture, void *files, s32 cell, s32 anim, u16 flags);
+void SetPictureObjMode(struct Picture *picture, s32 mode);
+void ApplyPicturePriority(struct Picture *picture);
+struct Picture *SetPictureFlags(struct Picture *picture, s32 flags);
+void SetPictureAlpha(struct Picture *picture, s32 alpha);
+void SetPictureMosaic(struct Picture *picture, s32 mosaicX, s32 mosaicY);
+void SetPictureWindowMode(struct Picture *picture);
+void FreePictureAnim(struct Picture *picture);
+s32 GetPictureAnimFrame(struct Picture *picture);
+BOOL IsPictureAnimFinished(struct Picture *picture);
+void RestartPictureAnim(s32 playMode, struct Picture *picture);
+void SetPictureAnimSpeed(struct Picture *picture, s32 speed);
+void RandomizePictureAnimTime(struct Picture *picture);
+void SetPictureAnimSequence(struct Picture *picture, s32 sequence);
+void SetPictureAnim(struct Picture *picture, s32 sequence);
+void SetPictureCell(struct Picture *picture, s32 cell);
+void InitPicture(s32 kind, struct Picture *picture, void *files, s32 cell, s32 anim, u16 flags);
 s32 InitState3d(void);
 s32 SetDisplaysOn(s32 displaysOn);
 void InitScreens(void);

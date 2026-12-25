@@ -20,7 +20,7 @@ struct Unk020668f4Z;
 struct Unk02066974Z;
 struct Unk02066a10X;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk02066014X {
     /* 00 */ s32 pad_00[10];
@@ -39,7 +39,7 @@ struct Unk02066014Z {
 
 struct Unk02066218Z {
     /* 00 */ s32 pad_00[12];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 30 */ struct Picture *mUnk_30;
     /* 34 */ s32 pad_34[2];
     /* 3c */ s32 mUnk_3c;
     /* 40 */ u16 mUnk_40;
@@ -50,8 +50,8 @@ struct Unk02066218Z {
 
 struct Unk02066550Z {
     /* 00 */ s32 pad_00[12];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
+    /* 30 */ struct Picture *mUnk_30;
+    /* 34 */ struct Picture *mUnk_34;
     /* 38 */ s32 pad_38[1];
     /* 3c */ s32 mUnk_3c;
     /* 40 */ u16 mUnk_40;
@@ -127,8 +127,8 @@ struct Unk02066974Z {
 struct Unk02066a10X {
     /* 00 */ s32 pad_00[7];
     /* 1c */ struct Task *mUnk_1c[5];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
+    /* 30 */ struct Picture *mUnk_30;
+    /* 34 */ struct Picture *mUnk_34;
 };
 
 extern void (*data_020bd970[])(void);

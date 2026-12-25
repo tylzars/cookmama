@@ -287,7 +287,7 @@ void AdvanceSeparateSproutsItem(void) {
     s32 moveY;
     s32 oldAngle;
     s32 aimAngle;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     u16 angle;
     s32 turn;
     s32 rest;

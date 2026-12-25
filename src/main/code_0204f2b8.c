@@ -64,10 +64,10 @@ void WashRiceWaitStart(void) {
 }
 
 void WashRiceCreateUpperPictures(void) {
-    struct Unk0210bc6c *firstPicture;
-    struct Unk0210bc6c *secondPicture;
+    struct Picture *firstPicture;
+    struct Picture *secondPicture;
     void *indicatorPicture;
-    struct Unk0210bc6c *lastPicture;
+    struct Picture *lastPicture;
 
     PrintStepTitle(&gWashRiceFontFiles);
     firstPicture = CreatePicture(4, &gWashRiceUp00Files, 0, -1, 0);

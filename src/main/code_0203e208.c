@@ -202,16 +202,16 @@ void CoatPrintTitleAndPictures(void) {
     PrintStepTitle(&gCoatFiles[4]);
     for (i = 0; i < 8; i++) {
         ((s32 *) &gCoatPictures)[i] = (s32) CreatePicture(4, &gCoatFiles[2], 4, -1, 0);
-        PlacePicture((struct Unk0210bc6c *) ((s32 *) &gCoatPictures)[i], -0x32, -0x50, 0);
+        PlacePicture((struct Picture *) ((s32 *) &gCoatPictures)[i], -0x32, -0x50, 0);
     }
 }
 
 void CoatCreatePictures(void) {
-    struct Unk0210bc6c *second;
+    struct Picture *second;
     struct CoatIngredient *ingredient;
-    struct Unk0210bc6c *first;
+    struct Picture *first;
     s32 count;
-    struct Unk0210bc6c *back;
+    struct Picture *back;
     s32 slot;
     s32 total;
     s32 k;
@@ -256,7 +256,7 @@ void CoatPlay(void) {
     s32 result;
     s16 i;
     s16 held;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 base;
     s16 anim;
     struct Unk0203e42cU *turn;

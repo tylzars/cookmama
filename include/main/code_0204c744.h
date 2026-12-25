@@ -19,7 +19,7 @@ struct RollCoatingPlayWork;
 struct SliceOnionLayout;
 struct CookingState;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct SliceOnionInitWork {
     /* 00 */ void (*mUpdateCallback)(void);
@@ -89,7 +89,7 @@ extern struct PictureFiles gSliceOnionFontFiles;
 extern struct CookingState *gRollCoatingCooking;
 extern s32 gRollCoatingVariant;
 extern struct RollCoatingPiece gRollCoatingPieces[];
-extern struct Unk0210bc6c *gRollCoatingPictures[0xb];
+extern struct Picture *gRollCoatingPictures[0xb];
 extern struct PictureFiles gRollCoatingSp10Files;
 
 void SliceOnionRelease(void);

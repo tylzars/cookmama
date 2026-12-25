@@ -224,11 +224,11 @@ void AddIngredientsItemDrag(void) {
     struct AddIngredientsWork *parent;
     s32 dragged;
     s32 index;
-    struct Unk0210bc6c *moveX;
-    struct Unk0210bc6c *moveY;
-    struct Unk0210bc6c *overlayX;
-    struct Unk0210bc6c *overlayY;
-    struct Unk0210bc6c *picture;
+    struct Picture *moveX;
+    struct Picture *moveY;
+    struct Picture *overlayX;
+    struct Picture *overlayY;
+    struct Picture *picture;
     s32 offsetX;
     s32 offsetY;
     s32 kind;
@@ -314,7 +314,7 @@ void AddIngredientsItemDrag(void) {
 
 void AddIngredientsShowMiss(void) {
     struct AddIngredientsItemWork *work;
-    struct Unk0210bc6c *mark;
+    struct Picture *mark;
 
     work = GetCurrentTask();
     mark = CreatePicture(4, GetCookUFiles(), 0, 2, 0);
@@ -329,7 +329,7 @@ void AddIngredientsItemPour(void) {
     s32 homeIndex;
     s32 homeX;
     s32 homeY;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 tilt;
     s32 sinIndex;
     s32 sinX;

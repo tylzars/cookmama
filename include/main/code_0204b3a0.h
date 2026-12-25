@@ -7,7 +7,7 @@
 struct PictureFileNames;
 struct Unk0204b8b4Z;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0204b8b4Z {
     /* 00 */ void (*mUpdateCallback)();

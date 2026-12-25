@@ -7,7 +7,7 @@ struct TitlePictureWork;
 struct TitleTopWork;
 struct TitleMenuWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct TitlePictureWork {
     /* 00 */ s32 pad_00[4];
@@ -28,9 +28,9 @@ struct TitlePictureWork {
     /* 4c */ s32 mSwayExtent;
     /* 50 */ s32 mHomeX;
     /* 54 */ s32 mHomeY;
-    /* 58 */ struct Unk0210bc6c *mPicture;
-    /* 5c */ struct Unk0210bc6c *mUnk_5c;
-    /* 60 */ struct Unk0210bc6c *mUnk_60;
+    /* 58 */ struct Picture *mPicture;
+    /* 5c */ struct Picture *mUnk_5c;
+    /* 60 */ struct Picture *mUnk_60;
     /* 64 */ s32 pad_64[1];
     /* 68 */ s32 mDelayFrameCount;
     /* 6c */ s32 pad_6c[5];
@@ -48,9 +48,9 @@ struct TitleTopWork {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
-    /* 24 */ struct Unk0210bc6c *mTopD00Picture;
+    /* 24 */ struct Picture *mTopD00Picture;
     /* 28 */ s32 pad_28[4];
-    /* 38 */ struct Unk0210bc6c *mTopU01Picture;
+    /* 38 */ struct Picture *mTopU01Picture;
 };
 
 struct TitleMenuWork {

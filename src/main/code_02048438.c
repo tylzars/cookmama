@@ -19,8 +19,8 @@ struct PictureFiles gFryDumplingSp10Files;
 // Before pouring, flag 1 means the pressed jug is moving to the first hole
 void FryDumplingPlayStartPour(void) {
     struct FryDumplingWork *work;
-    struct Unk0210bc6c *slidJug;
-    struct Unk0210bc6c *liftedJug;
+    struct Picture *slidJug;
+    struct Picture *liftedJug;
 
     work = GetCurrentTask();
     GetTouch();
@@ -53,7 +53,7 @@ void FryDumplingPlayPour(void) {
     s32 pourFrames;
     s32 fillFrames;
     s32 flags;
-    struct Unk0210bc6c *jug;
+    struct Picture *jug;
     s32 releaseFrames;
 
     work = GetCurrentTask();

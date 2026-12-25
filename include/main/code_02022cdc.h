@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct NewRecipeWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct NewRecipeWork {
     /* 00 */ s32 pad_00[4];
@@ -12,8 +12,8 @@ struct NewRecipeWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ struct Unk0210bc6c *mFramePicture;
-    /* 2c */ struct Unk0210bc6c *mRecipePicture;
+    /* 28 */ struct Picture *mFramePicture;
+    /* 2c */ struct Picture *mRecipePicture;
 };
 
 extern s32 gRecipePage;

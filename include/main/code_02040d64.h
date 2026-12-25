@@ -13,21 +13,21 @@ struct Unk020416dcX;
 struct Unk020416dcY;
 struct Unk020416dcZ;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct CookAmountPictures {
-    /* 00 */ struct Unk0210bc6c *mPictures[18];
-    /* 48 */ struct Unk0210bc6c *mPanPicture;
-    /* 4c */ struct Unk0210bc6c *mUnk_4c;
-    /* 50 */ struct Unk0210bc6c *mUnk_50;
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
+    /* 00 */ struct Picture *mPictures[18];
+    /* 48 */ struct Picture *mPanPicture;
+    /* 4c */ struct Picture *mUnk_4c;
+    /* 50 */ struct Picture *mUnk_50;
+    /* 54 */ struct Picture *mUnk_54;
+    /* 58 */ struct Picture *mUnk_58;
     /* 5c */ s32 pad_5c[3];
-    /* 68 */ struct Unk0210bc6c *mLidPicture;
-    /* 6c */ struct Unk0210bc6c *mSwitchPicture;
-    /* 70 */ struct Unk0210bc6c *mUnk_70;
+    /* 68 */ struct Picture *mLidPicture;
+    /* 6c */ struct Picture *mSwitchPicture;
+    /* 70 */ struct Picture *mUnk_70;
     /* 74 */ s32 pad_74[2];
-    /* 7c */ struct Unk0210bc6c *mUnk_7c;
+    /* 7c */ struct Picture *mUnk_7c;
 };
 
 struct CookAmountWork {
@@ -77,7 +77,7 @@ extern u8 gCookAmountBgPaletteName[];
 extern char gCookAmountMamaText[];
 extern struct PictureFiles gCookAmountSp10Files;
 extern struct PictureFiles gCookAmountFontFiles;
-extern struct Unk0210bc6c *gCoatFoodsPictures[0x1c];
+extern struct Picture *gCoatFoodsPictures[0x1c];
 
 void CookAmountCreatePictures(void);
 s32 CookAmountPrintTitle(void);

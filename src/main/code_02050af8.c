@@ -42,10 +42,10 @@ s32 data_02110b6c;
 
 void BreakEggWaitNextEgg(void) {
     struct BreakEggResultWork *work;
-    struct Unk0210bc6c *egg;
-    struct Unk0210bc6c *front;
-    struct Unk0210bc6c *eggPicture;
-    struct Unk0210bc6c *offsetBase;
+    struct Picture *egg;
+    struct Picture *front;
+    struct Picture *eggPicture;
+    struct Picture *offsetBase;
 
     work = GetCurrentTask();
     work->mWaitFrames++;

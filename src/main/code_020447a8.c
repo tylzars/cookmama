@@ -183,8 +183,8 @@ void CutShapeCreatePictures(void) {
 void CutShapePlay(void) {
     struct Unk02044df4Z *work;
     struct TouchState *touch;
-    struct Unk0210bc6c *cutter;
-    struct Unk0210bc6c *cutterAgain;
+    struct Picture *cutter;
+    struct Picture *cutterAgain;
 
     work = GetCurrentTask();
     touch = GetTouch();
@@ -272,7 +272,7 @@ BOOL CutShapeFits(s32 radius) {
     return TRUE;
 }
 
-BOOL CutShapeIsOverlapping(struct Unk0210bc6c *first, struct Unk0210bc6c *second, s32 firstRadius, s32 secondRadius) {
+BOOL CutShapeIsOverlapping(struct Picture *first, struct Picture *second, s32 firstRadius, s32 secondRadius) {
     s16 offsetY;
     s16 offsetX;
     s32 reach;

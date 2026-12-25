@@ -326,7 +326,7 @@ void TearLeafPieceInit(void) {
     struct TearLeafPieceInitView *piece;
     s32 index;
     s32 pieceIndex;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     piece = GetCurrentTask();
     index = piece->mPieceIndex;
@@ -347,10 +347,10 @@ void AdvanceTearLeafPiecePull(void) {
     struct TearLeafPieceWork *piece;
     s32 distanceOrAnim;
     s32 pulled;
-    struct Unk0210bc6c *rippedMark;
+    struct Picture *rippedMark;
     s32 index;
-    struct Unk0210bc6c *leaf;
-    struct Unk0210bc6c *goodMark;
+    struct Picture *leaf;
+    struct Picture *goodMark;
     s32 goodIndex;
 
     piece = GetCurrentTask();

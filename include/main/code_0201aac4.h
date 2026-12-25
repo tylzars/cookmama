@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 
 struct RecipeChangeMenuWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct RecipeChangeMenuWork {
     /* 00 */ s32 pad_00[4];
@@ -15,7 +15,7 @@ struct RecipeChangeMenuWork {
     /* 24 */ s32 mPickedIndex;
     /* 28 */ s32 mPopStarts[5];
     /* 3c */ s32 mTextSlots[5];
-    /* 50 */ struct Unk0210bc6c *mPictures[5];
+    /* 50 */ struct Picture *mPictures[5];
 };
 
 extern struct PictureFiles gStepSelectMainFontFiles;

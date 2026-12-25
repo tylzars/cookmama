@@ -125,13 +125,13 @@ void BreakEggPlay(void) {
     struct TouchPoint *press;
     BOOL isOnEgg;
     s32 touchX;
-    struct Unk0210bc6c *egg;
+    struct Picture *egg;
     s32 eggX;
     s32 touchY;
     s32 eggY;
     s32 *flags;
-    struct Unk0210bc6c *frontBase;
-    struct Unk0210bc6c *offsetBase;
+    struct Picture *frontBase;
+    struct Picture *offsetBase;
 
     work = GetCurrentTask();
     touch = GetTouch();
@@ -198,8 +198,8 @@ void BreakEggDragEgg(void) {
     struct TouchState *touch;
     s32 flags;
     s32 rimFlags;
-    struct Unk0210bc6c *egg;
-    struct Unk0210bc6c *movedEgg;
+    struct Picture *egg;
+    struct Picture *movedEgg;
     s32 endFlags;
 
     work = GetCurrentTask();
@@ -245,8 +245,8 @@ void BreakEggDragEgg(void) {
 void BreakEggHitRim(void) {
     struct BreakEggTrackWork *work;
     struct TouchState *touch;
-    struct Unk0210bc6c *frontBase;
-    struct Unk0210bc6c *offsetBase;
+    struct Picture *frontBase;
+    struct Picture *offsetBase;
     s16 moveY;
     s16 moveX;
     u16 moveSquared;

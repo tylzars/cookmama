@@ -82,7 +82,7 @@ void func_020608a4(void) {
 void func_02060778(void) {
     struct Unk02060778X *v1;
     struct TouchState *v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -328,7 +328,7 @@ void func_020602a8(void) {
 
 void func_02060260(void) {
     struct Unk02060390Z *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v2 = CreatePicture(1, &data_021123f8, 0, -1, 0x1000);

@@ -6,20 +6,20 @@
 
 struct Unk02062284Y;
 struct Unk02062a74Z;
-struct Unk0210bc6c;
+struct Picture;
 struct PictureFiles;
 
 struct Unk02062284Y {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 mUnk_20;
 };
 
 struct Unk02062a74Z {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c[11];
+    /* 1c */ struct Picture *mUnk_1c[11];
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;

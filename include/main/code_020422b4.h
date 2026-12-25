@@ -13,7 +13,7 @@ struct Unk020429d8Y;
 struct Unk02042b48Z;
 struct RollDoughLayout;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct RollDoughPictures;
 #define COAT_FOODS_STATE_PICK 0
 #define COAT_FOODS_STATE_SHOW_SWIPE 1
@@ -27,7 +27,7 @@ struct CoatFoodsPictures {
     /* 00 */ struct Unk020422b4Y *mPictures[10];
     /* 28 */ void *mCirclePicture;
     /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Unk0210bc6c *mGuidePicture;
+    /* 48 */ struct Picture *mGuidePicture;
 };
 
 struct Unk020422b4Y {
@@ -58,16 +58,16 @@ struct Unk020422b4Z {
 };
 
 struct Unk0204270cZ {
-    /* 00 */ struct Unk0210bc6c *mPictures[1];
-    /* 04 */ struct Unk0210bc6c *mUnk_04;
-    /* 08 */ struct Unk0210bc6c *mUnk_08;
-    /* 0c */ struct Unk0210bc6c *mUnk_0c;
-    /* 10 */ struct Unk0210bc6c *mUnk_10;
-    /* 14 */ struct Unk0210bc6c *mUnk_14;
+    /* 00 */ struct Picture *mPictures[1];
+    /* 04 */ struct Picture *mUnk_04;
+    /* 08 */ struct Picture *mUnk_08;
+    /* 0c */ struct Picture *mUnk_0c;
+    /* 10 */ struct Picture *mUnk_10;
+    /* 14 */ struct Picture *mUnk_14;
     /* 18 */ s32 pad_18[4];
-    /* 28 */ struct Unk0210bc6c *mCirclePicture;
+    /* 28 */ struct Picture *mCirclePicture;
     /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Unk0210bc6c *mGuidePicture;
+    /* 48 */ struct Picture *mGuidePicture;
 };
 
 struct Unk020429d8Y {
@@ -102,10 +102,10 @@ struct RollDoughLayout {
 };
 
 struct RollDoughPictures {
-    /* 0 */ struct Unk0210bc6c *mDoughPicture;
-    /* 4 */ struct Unk0210bc6c *mPinPicture;
-    /* 8 */ struct Unk0210bc6c *mFramePicture;
-    /* c */ struct Unk0210bc6c *mUnk_0c;
+    /* 0 */ struct Picture *mDoughPicture;
+    /* 4 */ struct Picture *mPinPicture;
+    /* 8 */ struct Picture *mFramePicture;
+    /* c */ struct Picture *mUnk_0c;
 };
 
 extern u8 gCoatFoodsBgPaletteName[];

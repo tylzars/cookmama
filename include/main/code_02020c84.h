@@ -7,7 +7,7 @@
 struct SeparateSproutsItemWork;
 struct SeparateSproutsHintWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct TouchState;
 
 struct SeparateSproutsItemWork {
@@ -22,9 +22,9 @@ struct SeparateSproutsItemWork {
     /* 38 */ s32 mPrevTouchY;
     /* 3c */ s32 mProgressFrames;
     /* 40 */ s32 mHardPullCount;
-    /* 44 */ struct Unk0210bc6c *mRootPicture;
-    /* 48 */ struct Unk0210bc6c *mSproutPicture;
-    /* 4c */ struct Unk0210bc6c *mOutcomePicture;
+    /* 44 */ struct Picture *mRootPicture;
+    /* 48 */ struct Picture *mSproutPicture;
+    /* 4c */ struct Picture *mOutcomePicture;
 };
 
 struct SeparateSproutsHintWork {
@@ -41,8 +41,8 @@ struct SeparateSproutsHintWork {
     /* 44 */ s32 pad_44[1];
     /* 48 */ s32 mSwingAngle;
     /* 4c */ s32 pad_4c[2];
-    /* 54 */ struct Unk0210bc6c *mSwingPicture;
-    /* 58 */ struct Unk0210bc6c *mBlinkPicture;
+    /* 54 */ struct Picture *mSwingPicture;
+    /* 58 */ struct Picture *mBlinkPicture;
 };
 
 struct TouchState {

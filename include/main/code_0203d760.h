@@ -11,7 +11,7 @@ struct Unk0203e074Z;
 struct CoatVariant;
 struct CoatIngredient;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0203d760Y {
     /* 00 */ void (*mUpdateCallback)();
@@ -41,7 +41,7 @@ struct CoatVariant {
 };
 
 struct CoatIngredient {
-    /* 0 */ struct Unk0210bc6c *mPicture;
+    /* 0 */ struct Picture *mPicture;
     /* 4 */ s16 mTurnCount;
     /* 6 */ u16 mTurningLeft;
     /* 8 */ s16 mTurning;

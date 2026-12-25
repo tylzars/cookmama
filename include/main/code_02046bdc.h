@@ -9,7 +9,7 @@ struct Unk02046e6cZ;
 struct RiceBallWork;
 struct CookingState;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct RiceBallPictures;
 
 struct Unk02046e6cZ {
@@ -33,14 +33,14 @@ struct RiceBallWork {
 };
 
 struct RiceBallPictures {
-    /* 00 */ struct Unk0210bc6c *mBallPicture;
-    /* 04 */ struct Unk0210bc6c *mUnk_04;
-    /* 08 */ struct Unk0210bc6c *mUnk_08;
+    /* 00 */ struct Picture *mBallPicture;
+    /* 04 */ struct Picture *mUnk_04;
+    /* 08 */ struct Picture *mUnk_08;
     /* 0c */ u8 pad_0c[0x18];
-    /* 24 */ struct Unk0210bc6c *mFillingPicture;
-    /* 28 */ struct Unk0210bc6c *mArrowPicture;
-    /* 2c */ struct Unk0210bc6c *mWrapPicture;
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 24 */ struct Picture *mFillingPicture;
+    /* 28 */ struct Picture *mArrowPicture;
+    /* 2c */ struct Picture *mWrapPicture;
+    /* 30 */ struct Picture *mUnk_30;
     /* 34 */ u8 pad_34[0xc];
 };
 

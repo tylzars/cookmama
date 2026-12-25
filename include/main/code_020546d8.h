@@ -8,7 +8,7 @@ struct Unk02054cf0Z;
 struct Unk020550dcZ;
 struct Unk02055238Z;
 struct Unk020552c0Y;
-struct Unk0210bc6c;
+struct Picture;
 struct PictureFiles;
 
 struct Unk02054cf0Z {

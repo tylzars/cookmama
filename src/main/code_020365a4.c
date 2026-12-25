@@ -108,9 +108,9 @@ struct PictureFiles gPanFryFontFiles;
 
 void MeltButterWaitEnd(void) {
     struct Unk0203058cZ *work;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     u32 scale;
-    struct Unk0210bc6c *shrunk;
+    struct Picture *shrunk;
 
     work = GetCurrentTask();
     GetPressedTouch();
@@ -360,10 +360,10 @@ void PanFryWaitStart(void) {
 
 void PanFryCreateNotePictures(void) {
     void *files;
-    struct Unk0210bc6c *back;
-    struct Unk0210bc6c *front;
-    struct Unk0210bc6c *target;
-    struct Unk0210bc6c *judge;
+    struct Picture *back;
+    struct Picture *front;
+    struct Picture *target;
+    struct Picture *judge;
 
     files = GetCookUFiles();
     PrintStepTitle(&gPanFryFontFiles);

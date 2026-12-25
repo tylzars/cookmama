@@ -223,10 +223,10 @@ void func_02031788(void) {
 
 void func_02031694(void) {
     void *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
+    struct Picture *v2;
+    struct Picture *v3;
+    struct Picture *v4;
+    struct Picture *v5;
 
     v1 = GetCookUFiles();
     PrintStepTitle(&data_0210b4e0);
@@ -245,24 +245,24 @@ void func_02031694(void) {
 }
 
 void func_020312f0(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v1;
+    struct Picture *v2;
+    struct Picture *v3;
     s32 v4;
     s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    struct Unk0210bc6c *v17;
-    struct Unk0210bc6c *v18;
+    struct Picture *v6;
+    struct Picture *v7;
+    struct Picture *v8;
+    struct Picture *v9;
+    struct Picture *v10;
+    struct Picture *v11;
+    struct Picture *v12;
+    struct Picture *v13;
+    struct Picture *v14;
+    struct Picture *v15;
+    struct Picture *v16;
+    struct Picture *v17;
+    struct Picture *v18;
 
     v1 = CreatePicture(1, &data_0210b340, 1, -1, 1);
     data_0210b1cc.mUnk_00[0] = v1;

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct WashRiceStartWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct WashRiceStartWork {
     /* 00 */ void (*mUpdateCallback)();

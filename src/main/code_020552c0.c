@@ -64,7 +64,7 @@ void func_02055a6c(void) {
     struct TouchState *v4;
     s32 v5;
     s32 v6;
-    struct Unk0210bc6c *v7;
+    struct Picture *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -377,7 +377,7 @@ void func_02055474(void) {
 
 void func_020553c0(void) {
     struct Unk020550dcZ *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
 
     v1 = GetCurrentTask();

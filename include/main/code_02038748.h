@@ -16,7 +16,7 @@ struct SliceLayout;
 struct SliceUpItem;
 struct SliceUpPattern;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct Unk0210cc2c;
 
 struct Unk02038748W {
@@ -108,7 +108,7 @@ extern struct SliceUpPattern *gSliceUpPattern;
 extern s32 gSliceUpVariant;
 extern struct Unk0210cc2c gSliceUpChoices;
 extern struct Unk02038748W gSliceUpBox;
-extern struct Unk0210bc6c *gSliceUpSprites[0x1b];
+extern struct Picture *gSliceUpSprites[0x1b];
 extern struct PictureFiles gSliceUpSp12Files;
 
 void SlicePlay(void);

@@ -277,14 +277,14 @@ struct StewNote gStewNotes[36][20] = {
     },
 };
 struct CaptionTask *gCaptionTask;
-struct Unk0210bc6c *gCaptionPicture;
+struct Picture *gCaptionPicture;
 s32 gCaptionText;
 
 void AdvancePanFryDropOnPan(void) {
     struct Unk0203270cZ *work;
-    struct Unk0210bc6c *drop;
+    struct Picture *drop;
     s32 *flags;
-    struct Unk0210bc6c *landed;
+    struct Picture *landed;
 
     work = GetCurrentTask();
     drop = gPanFryPictures.mPanDropPicture;
@@ -303,16 +303,16 @@ void AdvancePanFryDropOnPan(void) {
 
 void AdvancePanFrySpread(void) {
     struct Unk020346a0Z *work;
-    struct Unk0210bc6c *drop;
-    struct Unk0210bc6c *landed;
-    struct Unk0210bc6c *hidden;
+    struct Picture *drop;
+    struct Picture *landed;
+    struct Picture *hidden;
     s32 *flags;
-    struct Unk0210bc6c *wider;
-    struct Unk0210bc6c *taller;
-    struct Unk0210bc6c *drifting;
+    struct Picture *wider;
+    struct Picture *taller;
+    struct Picture *drifting;
     s32 y;
-    struct Unk0210bc6c *grown;
-    struct Unk0210bc6c *full;
+    struct Picture *grown;
+    struct Picture *full;
 
     work = GetCurrentTask();
     if (work->mLandedFrames == 0) {
@@ -372,9 +372,9 @@ void AdvancePanFryAddFood(void) {
 
 void AdvancePanFryDropOnFood(void) {
     struct Unk02031a8cZ *work;
-    struct Unk0210bc6c *drop;
+    struct Picture *drop;
     s32 floorY;
-    struct Unk0210bc6c *landed;
+    struct Picture *landed;
 
     work = GetCurrentTask();
     drop = gPanFryPictures.mFoodDropPicture;
@@ -392,12 +392,12 @@ void AdvancePanFryDropOnFood(void) {
 void AdvancePanFryFadeDrop(void) {
     struct Unk020346a0Z *work;
     s32 frames;
-    struct Unk0210bc6c *drop;
-    struct Unk0210bc6c *landed;
+    struct Picture *drop;
+    struct Picture *landed;
     s32 *flags;
-    struct Unk0210bc6c *fading;
+    struct Picture *fading;
     s32 alpha;
-    struct Unk0210bc6c *showing;
+    struct Picture *showing;
 
     work = GetCurrentTask();
     frames = work->mLandedFrames;
@@ -434,12 +434,12 @@ void AdvancePanFryFadeDrop(void) {
 
 void AdvancePanFrySpreadFood(void) {
     struct Unk020346a0Z *work;
-    struct Unk0210bc6c *drop;
-    struct Unk0210bc6c *landed;
-    struct Unk0210bc6c *hidden;
-    struct Unk0210bc6c *wider;
-    struct Unk0210bc6c *taller;
-    struct Unk0210bc6c *drifting;
+    struct Picture *drop;
+    struct Picture *landed;
+    struct Picture *hidden;
+    struct Picture *wider;
+    struct Picture *taller;
+    struct Picture *drifting;
     s32 y;
     s32 *flags;
 
@@ -486,7 +486,7 @@ BOOL IsPanFryAddNote(s32 kind) {
     return (u32) (kind - 5) <= 6;
 }
 
-BOOL UpdateHeatKnob(struct Unk0210bc6c **pictures, s16 *level, s32 prevLevel, s32 heatFirst, s32 trackIndex,
+BOOL UpdateHeatKnob(struct Picture **pictures, s16 *level, s32 prevLevel, s32 heatFirst, s32 trackIndex,
                     s32 knobIndex) {
     struct TouchState *touch;
     s32 trackX;
@@ -547,8 +547,8 @@ BOOL UpdateHeatKnob(struct Unk0210bc6c **pictures, s16 *level, s32 prevLevel, s3
 }
 
 struct CaptionTask *CreateCaption(void *files, void *fontFiles) {
-    struct Unk0210bc6c *picture;
-    struct Unk0210bc6c *popup;
+    struct Picture *picture;
+    struct Picture *popup;
     struct CaptionTask *task;
     struct CaptionTask *result;
 
@@ -573,8 +573,8 @@ void ShowCaption(u8 *text) {
 
 void ShowCaptionAt(u8 *text, s16 y) {
     s32 handle;
-    struct Unk0210bc6c *picture;
-    struct Unk0210bc6c *popup;
+    struct Picture *picture;
+    struct Picture *popup;
 
     handle = gCaptionText;
     if (handle != -1) {
@@ -596,9 +596,9 @@ void AdvanceCaption(void) {
     struct CaptionTask *task;
     s32 frames;
     s32 scale;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     struct CaptionTask *printer;
-    struct Unk0210bc6c *closing;
+    struct Picture *closing;
 
     task = gCaptionTask;
     if (task->mStatus != CAPTION_SHOWING) {

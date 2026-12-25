@@ -15,11 +15,11 @@
 
 struct ImageQuad **gFreeImageQuadTop = gFreeImageQuads;
 struct Unk0207754c **gFreeCellAnimTop = gFreeCellAnims;
-struct Unk0210bc6c gPictures[512];
+struct Picture gPictures[512];
 
 s32 gObjPictureCount;
 void *gPicturesEnd;
-struct Unk0210bc6c *gPicturesStart;
+struct Picture *gPicturesStart;
 void *gLastPicture;
 struct Unk0207754c *gFreeCellAnims[255];
 struct Unk0207754c *gFreeCellAnimsEnd[1];
@@ -30,7 +30,7 @@ struct ImageQuad gImageQuadPool[512];
 
 void SetPictureAnimsPaused(s32 kind, s32 paused) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     picture = gPictures;
     index = 0;
@@ -49,7 +49,7 @@ void SetPictureAnimsPaused(s32 kind, s32 paused) {
 
 void SetPicturesHiddenByFlags(s32 mask, s32 hidden) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     picture = gPictures;
     index = 0;
@@ -70,7 +70,7 @@ void SetPicturesHiddenByFlags(s32 mask, s32 hidden) {
 
 void DrawMainPictures(void) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     picture = gPictures;
     index = 0;
@@ -85,7 +85,7 @@ void DrawMainPictures(void) {
 
 void DrawSubPictures(void) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     picture = gPictures;
     index = 0;
@@ -100,7 +100,7 @@ void DrawSubPictures(void) {
 
 void Draw3dCellPictures(void) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     picture = gPictures;
     index = 0;
@@ -115,7 +115,7 @@ void Draw3dCellPictures(void) {
 
 void DrawImagePictures(void) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     picture = gPictures;
     index = 0;
@@ -128,21 +128,21 @@ void DrawImagePictures(void) {
     } while (index < 0x200);
 }
 
-void DrawPicture(s32 kind, u8 *surface, struct Unk0210bc6c *picture) {
+void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
     s32 *flipWords;
-    struct Unk0210bc6c *flagPicture;
-    struct Unk0210bc6c *deletePicture;
+    struct Picture *flagPicture;
+    struct Picture *deletePicture;
     struct PictureFiles *files;
     s32 flags;
     s32 polygonId;
-    struct Unk0210bc6c *picture3d;
-    struct Unk0210bc6c *mainPicture;
-    struct Unk0210bc6c *subPicture;
-    struct Unk0210bc6c *animPicture;
+    struct Picture *picture3d;
+    struct Picture *mainPicture;
+    struct Picture *subPicture;
+    struct Picture *animPicture;
     struct Unk0207754c *cellAnim;
-    struct Unk0210bc6c *pausePicture;
+    struct Picture *pausePicture;
     s32 animFlags;
-    struct Unk0210bc6c *cellPicture;
+    struct Picture *cellPicture;
     struct FlipFlags flip;
 
     flipWords = (s32 *) &flip;
@@ -221,7 +221,7 @@ void DrawPicture(s32 kind, u8 *surface, struct Unk0210bc6c *picture) {
     FreePictureAndClearPointer((&picture));
 }
 
-void ApplyPictureTransform(struct Unk0210bc6c *picture) {
+void ApplyPictureTransform(struct Picture *picture) {
     const struct Unk0207c53c *sinCos;
     s32 tableIndex;
 
@@ -236,7 +236,7 @@ void ApplyPictureTransform(struct Unk0210bc6c *picture) {
     func_02078c70(picture->mScaleX, picture->mScaleY, 0x1000);
 }
 
-BOOL IsPictureDrawable(struct Unk0210bc6c *picture) {
+BOOL IsPictureDrawable(struct Picture *picture) {
     if (!picture->mFiles) {
         return FALSE;
     }
@@ -249,7 +249,7 @@ BOOL IsPictureDrawable(struct Unk0210bc6c *picture) {
     return TRUE;
 }
 
-void DrawImagePicture(struct Unk0210bc6c *picture) {
+void DrawImagePicture(struct Picture *picture) {
     s32 drawMask;
     struct ImageQuad *quad;
 
@@ -272,7 +272,7 @@ void DrawImagePicture(struct Unk0210bc6c *picture) {
     *(volatile s32 *) 0x4000448 = 1;
 }
 
-void InitImagePicture(struct Unk0210bc6c *picture) {
+void InitImagePicture(struct Picture *picture) {
     picture->mQuad = AllocImageQuad();
     func_020537c4(picture->mQuad, 0, 0x3c);
     picture->mQuad->mColor = 0x7fff;
@@ -285,7 +285,7 @@ void InitImagePicture(struct Unk0210bc6c *picture) {
     picture->mQuad->mAlpha = 0x1f;
 }
 
-void SetImagePictureRect(struct Unk0210bc6c *picture, s32 left, s32 top, s32 width, u16 height) {
+void SetImagePictureRect(struct Picture *picture, s32 left, s32 top, s32 width, u16 height) {
     picture->mWidth = width;
     picture->mHeight = height;
     picture->mQuad->mSourceLeft = left << 0xc;
@@ -357,7 +357,7 @@ void InitPictures(void) {
 
 void FreePicturesWithFlags(s32 mask) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     for (index = 0; index < 0x200; index++) {
         picture = &gPicturesStart[index];
@@ -369,7 +369,7 @@ void FreePicturesWithFlags(s32 mask) {
 
 void FreePicturesWithoutFlags(s32 mask) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     for (index = 0; index < 0x200; index++) {
         picture = &gPicturesStart[index];
@@ -379,10 +379,10 @@ void FreePicturesWithoutFlags(s32 mask) {
     }
 }
 
-struct Unk0210bc6c *FreePictureAndClearPointer(struct Unk0210bc6c **pictureSlot) {
-    struct Unk0210bc6c *picture;
-    struct Unk0210bc6c *animOwner;
-    struct Unk0210bc6c *quadOwner;
+struct Picture *FreePictureAndClearPointer(struct Picture **pictureSlot) {
+    struct Picture *picture;
+    struct Picture *animOwner;
+    struct Picture *quadOwner;
 
     picture = *pictureSlot;
     if (!picture) {
@@ -406,7 +406,7 @@ struct Unk0210bc6c *FreePictureAndClearPointer(struct Unk0210bc6c **pictureSlot)
 
 void FreePicturesOfKind(s32 kind) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     for (index = 0; index < 0x200; index++) {
         picture = &gPicturesStart[index];
@@ -418,7 +418,7 @@ void FreePicturesOfKind(s32 kind) {
 
 void FreeAllPictures(void) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     for (index = 0; index < 0x200; index++) {
         picture = &gPicturesStart[index];
@@ -428,12 +428,12 @@ void FreeAllPictures(void) {
 }
 
 void *CreatePicture(s32 kind, void *files, s32 cell, s32 anim, u16 flags) {
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
-    picture = (struct Unk0210bc6c *) gLastPicture + 1;
+    picture = (struct Picture *) gLastPicture + 1;
     while (picture != gLastPicture) {
         if (gPicturesStart != picture) {
-            if (picture >= (struct Unk0210bc6c *) gPicturesEnd) {
+            if (picture >= (struct Picture *) gPicturesEnd) {
                 picture = gPicturesStart - 1;
             } else if (picture->mKind == 0) {
                 break;
@@ -448,24 +448,24 @@ void *CreatePicture(s32 kind, void *files, s32 cell, s32 anim, u16 flags) {
     if ((u32) (kind - 3) <= 1) {
         gObjPictureCount = gObjPictureCount + 1;
     }
-    InitPicture(kind, (struct Unk0210bc6c *) picture, files, cell, anim, flags);
+    InitPicture(kind, (struct Picture *) picture, files, cell, anim, flags);
     return picture;
 }
 
-void PlacePicture(struct Unk0210bc6c *picture, s16 x, s16 y, s16 priority) {
+void PlacePicture(struct Picture *picture, s16 x, s16 y, s16 priority) {
     picture->mX = x;
     picture->mY = y;
     picture->mPriority = priority;
 }
 
-struct Unk0210bc6c *SetPictureColor(struct Unk0210bc6c *picture, s32 red, s32 green, s32 blue) {
+struct Picture *SetPictureColor(struct Picture *picture, s32 red, s32 green, s32 blue) {
     picture->mColor = red | (green << 5) | (blue << 0xa);
     return picture;
 }
 
 void ShiftPictures(s32 mask, s32 addX, s32 addY) {
     s32 index;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     for (index = 0; index < 0x200; index++) {
         picture = &gPicturesStart[index];

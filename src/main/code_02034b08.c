@@ -190,15 +190,15 @@ void AdvancePanFryToss(void) {
 
 void PanFryThrowPan(void) {
     struct PanFryWork *work;
-    struct Unk0210bc6c *pan;
+    struct Picture *pan;
     s32 panY;
-    struct Unk0210bc6c *foodOverlay;
-    struct Unk0210bc6c *panOverlay;
-    struct Unk0210bc6c *addedPicture;
-    struct Unk0210bc6c *food;
+    struct Picture *foodOverlay;
+    struct Picture *panOverlay;
+    struct Picture *addedPicture;
+    struct Picture *food;
     s32 foodY;
-    struct Unk0210bc6c *foodDrop;
-    struct Unk0210bc6c *panDrop;
+    struct Picture *foodDrop;
+    struct Picture *panDrop;
 
     work = GetCurrentTask();
     GetPressedTouch();
@@ -244,7 +244,7 @@ void PanFryWaitEnd(void) {
     s32 slot;
     struct RandomState *random;
     struct RandomState *randomX;
-    struct Unk0210bc6c *food;
+    struct Picture *food;
     s32 foodY;
 
     work = GetCurrentTask();

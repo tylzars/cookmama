@@ -15,13 +15,13 @@ void AdvanceCompletionPictures(void) {
     s32 state;
     s32 flags;
     s32 i;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 scroll;
     s32 j;
-    struct Unk0210bc6c *otherPicture;
+    struct Picture *otherPicture;
     s32 otherScroll;
     s32 openingState;
-    struct Unk0210bc6c **slot;
+    struct Picture **slot;
     s32 count;
 
     work = GetCurrentTask();

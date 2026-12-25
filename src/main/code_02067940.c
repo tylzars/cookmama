@@ -339,7 +339,7 @@ static inline u16 func_02067bcc_inline(struct RandomState *v1, u16 v2) {
 void func_02067bcc(s32 a0) {
     s32 v1;
     struct Unk02067e54V *v2;
-    struct Unk0210bc6c *v9;
+    struct Picture *v9;
     s32 v5;
     s32 v6;
     s32 v7;

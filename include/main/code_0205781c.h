@@ -8,7 +8,7 @@ struct PictureSource;
 struct Unk02057ae0Z;
 struct Unk02057b18X;
 struct Unk02057b18Z;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk02057ae0Z {
     /* 00 */ s32 pad_00[27];
@@ -20,7 +20,7 @@ struct Unk02057ae0Z {
 struct Unk02057b18X {
     /* 00 */ s32 pad_00[7];
     /* 1c */ struct Unk02057b18Z *mUnk_1c[1];
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 20 */ struct Picture *mUnk_20;
     /* 24 */ s32 pad_24[17];
     /* 68 */ s32 mUnk_68;
     /* 6c */ u16 mUnk_6c;

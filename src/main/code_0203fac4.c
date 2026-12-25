@@ -184,22 +184,22 @@ s32 TossPanPrintTitle(void) {
 void TossPanCreatePictures(void) {
     s32 i;
     s32 effect;
-    struct Unk0210bc6c *picture0;
-    struct Unk0210bc6c *picture1;
-    struct Unk0210bc6c *picture2;
-    struct Unk0210bc6c *picture3;
-    struct Unk0210bc6c *picture4;
-    struct Unk0210bc6c *picture5;
-    struct Unk0210bc6c *picture6;
-    struct Unk0210bc6c *picture7;
-    struct Unk0210bc6c *middle;
-    struct Unk0210bc6c *middle2;
-    struct Unk0210bc6c *pan;
-    struct Unk0210bc6c *switchPicture;
-    struct Unk0210bc6c *switchBase;
-    struct Unk0210bc6c *fading;
-    struct Unk0210bc6c *food;
-    struct Unk0210bc6c *panView;
+    struct Picture *picture0;
+    struct Picture *picture1;
+    struct Picture *picture2;
+    struct Picture *picture3;
+    struct Picture *picture4;
+    struct Picture *picture5;
+    struct Picture *picture6;
+    struct Picture *picture7;
+    struct Picture *middle;
+    struct Picture *middle2;
+    struct Picture *pan;
+    struct Picture *switchPicture;
+    struct Picture *switchBase;
+    struct Picture *fading;
+    struct Picture *food;
+    struct Picture *panView;
 
     for (i = 0; i < 0xa; i++) {
         effect = i + 0xb;

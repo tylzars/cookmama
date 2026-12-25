@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct ArrangePlateWork;
-struct Unk0210bc6c;
+struct Picture;
 struct ArrangePlatePictures;
 #define ARRANGE_PLATE_FLAG_SINGLE_PLACED 1
 #define ARRANGE_PLATE_FLAG_FOOD_FULL 2
@@ -25,12 +25,12 @@ struct ArrangePlateWork {
 };
 
 struct ArrangePlatePictures {
-    /* 00 */ struct Unk0210bc6c *mFoodPictures[20];
-    /* 50 */ struct Unk0210bc6c *mSinglePiecePicture;
+    /* 00 */ struct Picture *mFoodPictures[20];
+    /* 50 */ struct Picture *mSinglePiecePicture;
     /* 54 */ u8 pad_54[0x14];
-    /* 68 */ struct Unk0210bc6c *mUnk_68;
-    /* 6c */ struct Unk0210bc6c *mFinishPicture;
-    /* 70 */ struct Unk0210bc6c *mRemoveModePicture;
+    /* 68 */ struct Picture *mUnk_68;
+    /* 6c */ struct Picture *mFinishPicture;
+    /* 70 */ struct Picture *mRemoveModePicture;
 };
 
 extern s32 gArrangePlateHasStandingFood[];

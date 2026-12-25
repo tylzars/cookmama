@@ -203,20 +203,20 @@ void AddRecipePageArrows(void) {
 void AdvanceRecipePageArrow(void) {
     struct IntroWork *work;
     s32 state;
-    struct Unk0210bc6c *flatPicture;
+    struct Picture *flatPicture;
     s32 frames;
-    struct Unk0210bc6c *growX;
-    struct Unk0210bc6c *growY;
-    struct Unk0210bc6c *settleX;
-    struct Unk0210bc6c *settleY;
-    struct Unk0210bc6c *full;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
     s32 outFrames;
-    struct Unk0210bc6c *swellX;
-    struct Unk0210bc6c *swellY;
-    struct Unk0210bc6c *shrinkX;
-    struct Unk0210bc6c *shrinkY;
-    struct Unk0210bc6c *gone;
-    struct Unk0210bc6c *arrow;
+    struct Picture *swellX;
+    struct Picture *swellY;
+    struct Picture *shrinkX;
+    struct Picture *shrinkY;
+    struct Picture *gone;
+    struct Picture *arrow;
     s32 prevPage;
     s32 nextPage;
 
@@ -320,19 +320,19 @@ void AdvanceRecipePageArrow(void) {
 void AdvanceMixBanner(void) {
     struct MixBannerWork *work;
     s32 state;
-    struct Unk0210bc6c *flatPicture;
+    struct Picture *flatPicture;
     s32 frames;
-    struct Unk0210bc6c *growX;
-    struct Unk0210bc6c *growY;
-    struct Unk0210bc6c *settleX;
-    struct Unk0210bc6c *settleY;
-    struct Unk0210bc6c *full;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
     s32 outFrames;
-    struct Unk0210bc6c *swellX;
-    struct Unk0210bc6c *swellY;
-    struct Unk0210bc6c *shrinkX;
-    struct Unk0210bc6c *shrinkY;
-    struct Unk0210bc6c *gone;
+    struct Picture *swellX;
+    struct Picture *swellY;
+    struct Picture *shrinkX;
+    struct Picture *shrinkY;
+    struct Picture *gone;
 
     work = GetCurrentTask();
     state = work->mState;

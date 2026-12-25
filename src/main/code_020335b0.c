@@ -146,10 +146,10 @@ void StewWaitStart(void) {
 
 void StewCreateNotePictures(void) {
     void *files;
-    struct Unk0210bc6c *back;
-    struct Unk0210bc6c *front;
-    struct Unk0210bc6c *target;
-    struct Unk0210bc6c *judge;
+    struct Picture *back;
+    struct Picture *front;
+    struct Picture *target;
+    struct Picture *judge;
 
     files = GetCookUFiles();
     PrintStepTitle(&gStewFontFiles);
@@ -178,20 +178,20 @@ static inline u16 StewRandomBelow(struct RandomState *state, u16 range) {
 void StewCreatePictures(void) {
     s32 potKind;
     s32 offsetY;
-    struct Unk0210bc6c *oneBack;
-    struct Unk0210bc6c *twoFront;
-    struct Unk0210bc6c *twoBack;
-    struct Unk0210bc6c *zeroFront;
-    struct Unk0210bc6c *zeroBack;
-    struct Unk0210bc6c *track;
-    struct Unk0210bc6c *knob;
-    struct Unk0210bc6c *wrongHeat;
-    struct Unk0210bc6c *lowerLeft;
-    struct Unk0210bc6c *lowerRight;
-    struct Unk0210bc6c *outerLeft;
-    struct Unk0210bc6c *outerRight;
-    struct Unk0210bc6c *upperLeft;
-    struct Unk0210bc6c *upperRight;
+    struct Picture *oneBack;
+    struct Picture *twoFront;
+    struct Picture *twoBack;
+    struct Picture *zeroFront;
+    struct Picture *zeroBack;
+    struct Picture *track;
+    struct Picture *knob;
+    struct Picture *wrongHeat;
+    struct Picture *lowerLeft;
+    struct Picture *lowerRight;
+    struct Picture *outerLeft;
+    struct Picture *outerRight;
+    struct Picture *upperLeft;
+    struct Picture *upperRight;
     s32 recipeIndex;
     s32 i;
     s32 baseSlot;

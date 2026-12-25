@@ -31,7 +31,7 @@ struct SandwichPictures gSandwichPictures;
 
 void AdvanceSandwichDrop(void) {
     struct Unk02049594Z *drop;
-    struct Unk0210bc6c *layer;
+    struct Picture *layer;
     s16 *droppingCount;
     s32 *flags;
 

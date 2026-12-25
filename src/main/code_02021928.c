@@ -15,7 +15,7 @@ u8 gStepResultPalettePath[36] = "data/is/menu/obj/info_U01_oj01.NCLR";
 
 void StepResultExit(struct StepResultWork *work) {
     s32 i;
-    struct Unk0210bc6c **slot;
+    struct Picture **slot;
     struct PictureFiles *files;
     s32 j;
 

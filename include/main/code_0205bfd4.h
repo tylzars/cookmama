@@ -6,14 +6,14 @@
 struct GuideWork;
 struct CutSquidWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct CutSquidWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mPictures[11];
+    /* 1c */ struct Picture *mPictures[11];
     /* 48 */ struct GuideWork *mGuideTask;
     /* 4c */ s32 mStrokeIndex;
     /* 50 */ s32 pad_50[1];

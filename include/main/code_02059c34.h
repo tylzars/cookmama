@@ -11,13 +11,13 @@ struct Unk0205a134C;
 struct ChopPieceWork;
 struct ChopParams;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct RiceTimerWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mPictures[12];
-    /* 4c */ struct Unk0210bc6c *mConfirmPicture;
+    /* 1c */ struct Picture *mPictures[12];
+    /* 4c */ struct Picture *mConfirmPicture;
     /* 50 */ s32 mMinutes;
     /* 54 */ s32 mStateFrames;
     /* 58 */ s32 mPressedIndex;
@@ -38,8 +38,8 @@ struct Unk0205a134C {
 struct ChopPieceWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mPicture;
-    /* 20 */ struct Unk0210bc6c *mSecondPicture;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mSecondPicture;
     /* 24 */ s16 mX;
     /* 26 */ s16 mY;
     /* 28 */ u16 mSrcRight;

@@ -67,8 +67,8 @@ void AdvanceInfoMenuEntry(void) {
     s32 percent;
     void (*sceneFunc)();
     s32 row;
-    struct Unk0210bc6c *anchor;
-    struct Unk0210bc6c *anchorCopy;
+    struct Picture *anchor;
+    struct Picture *anchorCopy;
     s32 waited;
 
     GetPressedTouch();
@@ -269,19 +269,19 @@ void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered) {
 void AdvanceInfoMenuPrompt(void) {
     struct PromptWork *work;
     s32 state;
-    struct Unk0210bc6c *flatPicture;
+    struct Picture *flatPicture;
     s32 frames;
-    struct Unk0210bc6c *growX;
-    struct Unk0210bc6c *growY;
-    struct Unk0210bc6c *settleX;
-    struct Unk0210bc6c *settleY;
-    struct Unk0210bc6c *full;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
     s32 outFrames;
-    struct Unk0210bc6c *swellX;
-    struct Unk0210bc6c *swellY;
-    struct Unk0210bc6c *shrinkX;
-    struct Unk0210bc6c *shrinkY;
-    struct Unk0210bc6c *gone;
+    struct Picture *swellX;
+    struct Picture *swellY;
+    struct Picture *shrinkX;
+    struct Picture *shrinkY;
+    struct Picture *gone;
     s32 menuState;
 
     work = GetCurrentTask();

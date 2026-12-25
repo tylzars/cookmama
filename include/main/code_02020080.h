@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0210bc6c;
+struct Picture;
 
 struct PourPotControlWork {
     /* 00 */ u8 pad_00[0x10];
@@ -16,7 +16,7 @@ struct PourPotControlWork {
     /* 38 */ s32 mPieceCount;
     /* 3c */ s32 mFlowFrames;
     /* 40 */ s32 mLevelFrames;
-    /* 44 */ struct Unk0210bc6c *mPictures[10];
+    /* 44 */ struct Picture *mPictures[10];
 };
 
 extern u8 gPourPotSp10Files[];

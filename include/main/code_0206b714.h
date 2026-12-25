@@ -7,7 +7,7 @@
 struct GuideWork;
 struct Unk0206c030V;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0206c030V {
     /* 00 */ void (*mUnk_00)();
@@ -15,9 +15,9 @@ struct Unk0206c030V {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct GuideWork *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20[6];
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ struct Unk0210bc6c *mUnk_3c;
+    /* 20 */ struct Picture *mUnk_20[6];
+    /* 38 */ struct Picture *mUnk_38;
+    /* 3c */ struct Picture *mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;

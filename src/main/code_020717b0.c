@@ -105,8 +105,8 @@ void AddIngredientsItemFadeOut(void) {
 void AddIngredientsItemAnimate(void) {
     struct AddIngredientsItemWork *work;
     s32 frames;
-    struct Unk0210bc6c *picture;
-    struct Unk0210bc6c *done;
+    struct Picture *picture;
+    struct Picture *done;
     const struct Unk0207c53c *sinTable;
     s32 sinIndex;
     s32 cosX;
@@ -149,11 +149,11 @@ void AddIngredientsItemAnimate(void) {
 
 void AddIngredientsItemRefuse(void) {
     struct AddIngredientsItemWork *work;
-    struct Unk0210bc6c *tilted;
-    struct Unk0210bc6c *overlay;
-    struct Unk0210bc6c *raised;
+    struct Picture *tilted;
+    struct Picture *overlay;
+    struct Picture *raised;
     s32 frames;
-    struct Unk0210bc6c *drop;
+    struct Picture *drop;
     s32 sinIndex;
 
     work = GetCurrentTask();
@@ -232,7 +232,7 @@ void AddIngredientsPromptUpdate(void) {
     struct AddIngredientsPromptWork *work;
     struct AddIngredientsWork *parent;
     s32 frames;
-    struct Unk0210bc6c *mark;
+    struct Picture *mark;
     s32 added;
     s32 scaled;
     s32 level;
@@ -276,7 +276,7 @@ void AddIngredientsPromptUpdate(void) {
 }
 
 void *AddIngredientsShowBowlName(void) {
-    struct Unk0210bc6c *label;
+    struct Picture *label;
 
     CreateText(3, 0x80, 0xb0, 0, gAddIngredientsMainFontFiles,
                (u8 *) gAddIngredientsBowlNames[gAddIngredientsRecipe->mFileNumber - 0xa][GetLanguage()], -1, 0x10, 1);

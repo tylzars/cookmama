@@ -170,7 +170,7 @@ void SliceUpCreateGuides(void) {
     struct Unk02039d00Z *work;
     s32 i;
     s32 slot;
-    struct Unk0210bc6c *sprite;
+    struct Picture *sprite;
     u32 windows;
 
     work = GetCurrentTask();

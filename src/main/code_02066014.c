@@ -89,11 +89,11 @@ void func_02066b78(void) {
 
 void func_02066a10(void) {
     struct Unk02066a10X *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0210bc6c *v6;
+    struct Picture *v6;
     s32 v7;
 
     v1 = GetCurrentTask();

@@ -28,9 +28,9 @@
 
 struct MeltButterFileNumbers gMeltButterFileNumbers[3] = {{0, 0}, {0, 1}, {4, 0}};
 struct MeltButterSprites gMeltButterSprites;
-struct Unk0210bc6c *gMeltButterMarkSprites[0x12];
+struct Picture *gMeltButterMarkSprites[0x12];
 s16 gMeltButterCells[0x50];
-struct Unk0210bc6c *gMeltButterTrailSprites[0x168];
+struct Picture *gMeltButterTrailSprites[0x168];
 
 s32 gMeltButterVariant;
 struct PictureFiles gMeltButterFiles[4];
@@ -93,7 +93,7 @@ void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 num
     OS_SPrintf(names->mSource.mPaletteName + pos, "%d*.NCLR", number);
 }
 
-BOOL IsNearPictureDown(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight) {
+BOOL IsNearPictureDown(struct Picture *picture, s32 halfWidth, s32 halfHeight) {
     struct TouchState *touch;
     s16 x;
     s16 y;
@@ -129,7 +129,7 @@ BOOL IsNearPictureDown(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeigh
     return FALSE;
 }
 
-BOOL IsNearPicturePressed(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight) {
+BOOL IsNearPicturePressed(struct Picture *picture, s32 halfWidth, s32 halfHeight) {
     struct TouchPoint *touch;
     s16 x;
     s16 y;
@@ -151,7 +151,7 @@ BOOL IsNearPicturePressed(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHe
     return FALSE;
 }
 
-void SetPicturePrioritiesByY(struct Unk0210bc6c **pictures, s32 count, s32 first, s32 priority) {
+void SetPicturePrioritiesByY(struct Picture **pictures, s32 count, s32 first, s32 priority) {
     s32 i;
     s32 j;
     s32 swap;
@@ -311,9 +311,9 @@ s32 MeltButterPrintTitle(void) {
 }
 
 void MeltButterCreatePictures(void) {
-    struct Unk0210bc6c *butter;
-    struct Unk0210bc6c *base;
-    struct Unk0210bc6c *butterAnim;
+    struct Picture *butter;
+    struct Picture *base;
+    struct Picture *butterAnim;
 
     butter = CreatePicture(1, &gMeltButterFiles[1], 2, -1, 1);
     gMeltButterSprites.mButterSprite = butter;

@@ -9,21 +9,21 @@ struct ResultEffectWork;
 struct Unk0202fb94Z;
 struct Unk02030368Z;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0202fb94Z {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
+    /* 28 */ struct Picture *mUnk_28;
+    /* 2c */ struct Picture *mUnk_2c;
+    /* 30 */ struct Picture *mUnk_30;
+    /* 34 */ struct Picture *mUnk_34;
     /* 38 */ s32 pad_38[4];
-    /* 48 */ struct Unk0210bc6c *mUnk_48;
-    /* 4c */ struct Unk0210bc6c *mUnk_4c;
-    /* 50 */ struct Unk0210bc6c *mUnk_50;
+    /* 48 */ struct Picture *mUnk_48;
+    /* 4c */ struct Picture *mUnk_4c;
+    /* 50 */ struct Picture *mUnk_50;
 };
 
 struct Unk02030368Z {
@@ -32,7 +32,7 @@ struct Unk02030368Z {
     /* 14 */ s32 pad_14[3];
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 pad_24[3];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 30 */ struct Picture *mUnk_30;
 };
 
 extern const MBGameRegistry gDownloadRegistry;

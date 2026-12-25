@@ -83,7 +83,7 @@ void CutSlice(void) {
     struct Unk0206ed6cZ *work;
     s32 kind;
     s32 anim;
-    struct Unk0210bc6c *piece;
+    struct Picture *piece;
     struct CutParams *params;
     struct CutParams *first;
     struct CutParams *second;

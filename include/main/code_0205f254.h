@@ -9,14 +9,14 @@ struct Unk0205f59cW;
 struct Unk0205fba4X;
 struct Unk0205febcZ;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0205f254X {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct Unk0205febcZ *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
+    /* 20 */ struct Picture *mUnk_20;
+    /* 24 */ struct Picture *mUnk_24;
     /* 28 */ s32 mUnk_28;
 };
 
@@ -26,8 +26,8 @@ struct Unk0205f59cW {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Unk0205febcZ *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
+    /* 20 */ struct Picture *mUnk_20;
+    /* 24 */ struct Picture *mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
@@ -37,7 +37,7 @@ struct Unk0205fba4X {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct Unk0205febcZ *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 20 */ struct Picture *mUnk_20;
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 mUnk_28;
 };
@@ -51,7 +51,7 @@ extern struct PictureFiles data_02112324;
 
 void func_0205f254(void);
 void func_0205f3fc(void);
-struct Unk0210bc6c *func_0205f4f0(s32 a0);
+struct Picture *func_0205f4f0(s32 a0);
 void func_0205f59c(void);
 void func_0205f774(s32 a0);
 void func_0205f8dc(void);

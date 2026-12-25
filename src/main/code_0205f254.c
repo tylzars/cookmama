@@ -20,7 +20,7 @@
 
 struct Task *func_0205fde8(void) {
     void *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
     s32 v4;
     struct Task *v5;
@@ -80,7 +80,7 @@ void func_0205fc00(void) {
     struct Unk0205febcZ *v4;
     s32 *v5;
     struct Unk0205febcZ *v6;
-    struct Unk0210bc6c *v7;
+    struct Picture *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -183,7 +183,7 @@ void func_0205f8dc(void) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0210bc6c *v7;
+    struct Picture *v7;
 
     v1 = GetCurrentTask();
     if (GetClockState() == 0) {
@@ -228,15 +228,15 @@ void func_0205f774(s32 a0) {
     struct Unk0205f59cW *v1;
     struct RandomState *v2;
     s32 v3;
-    struct Unk0210bc6c *v4;
+    struct Picture *v4;
     s32 v5;
     struct RandomState *v6;
     u16 v7;
-    struct Unk0210bc6c *v8;
+    struct Picture *v8;
     s32 v9;
     struct RandomState *v10;
     u16 v11;
-    struct Unk0210bc6c *v12;
+    struct Picture *v12;
     s32 v13;
     s32 v14;
 
@@ -348,10 +348,10 @@ void func_0205f59c(void) {
     }
 }
 
-struct Unk0210bc6c *func_0205f4f0(s32 a0) {
+struct Picture *func_0205f4f0(s32 a0) {
     struct Unk02038e60Z *v1;
     s32 v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v3;
 
     v1 = GetCurrentTask();
     if (a0 == 0) {

@@ -6,16 +6,16 @@
 
 struct CutWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct CutWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mFoodPicture;
-    /* 20 */ struct Unk0210bc6c *mSecondFoodPicture;
-    /* 24 */ struct Unk0210bc6c *mCutterPicture;
-    /* 28 */ struct Unk0210bc6c *mCutterShadowPicture;
-    /* 2c */ struct Unk0210bc6c *mGripPicture;
+    /* 1c */ struct Picture *mFoodPicture;
+    /* 20 */ struct Picture *mSecondFoodPicture;
+    /* 24 */ struct Picture *mCutterPicture;
+    /* 28 */ struct Picture *mCutterShadowPicture;
+    /* 2c */ struct Picture *mGripPicture;
     /* 30 */ s32 mDragDistance;
     /* 34 */ s32 mDistanceLimit;
     /* 38 */ s32 mNudgeY;

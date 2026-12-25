@@ -145,9 +145,9 @@ void AdvanceSteamGrowPuff(void) {
     struct RandomState *yRandom;
     s32 frames;
     s32 scaled;
-    struct Unk0210bc6c *growingPicture;
+    struct Picture *growingPicture;
     s32 fadeFrames;
-    struct Unk0210bc6c *hiddenPicture;
+    struct Picture *hiddenPicture;
     struct RandomState *endRandom;
 
     work = GetCurrentTask();

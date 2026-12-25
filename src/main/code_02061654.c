@@ -168,7 +168,7 @@ void func_02061eac(void) {
 
 void func_02061dd4(void) {
     struct Unk0206191cZ *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v2 = CreatePicture(1, &data_021125dc, 2, -1, 0);

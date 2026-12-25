@@ -13,7 +13,7 @@ struct Unk0203c058Z;
 struct Unk0203c10cZ;
 struct PictureFiles;
 struct StageProgress;
-struct Unk0210bc6c;
+struct Picture;
 
 struct BeatEggWork {
     /* 00 */ void (*mUpdateCallback)();
@@ -75,7 +75,7 @@ extern struct PictureFiles gBeatEggKsp01Files;
 extern struct PictureFiles gBeatEggMainFontFiles;
 extern struct PictureFiles gBeatEggFontFiles;
 extern struct StageProgress *gSeparateYolkStage;
-extern struct Unk0210bc6c *gSeparateYolkSprites[4];
+extern struct Picture *gSeparateYolkSprites[4];
 
 void BeatEggCreatePictures(void);
 s32 BeatEggPrintTitle(void);

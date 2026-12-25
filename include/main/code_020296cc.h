@@ -6,7 +6,7 @@ struct SendDemoWork;
 struct InitializeConfirmWork;
 struct Unk02029d08W;
 struct SingleStepDetailWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct SendDemoWork {
     /* 00 */ s32 pad_00[4];
@@ -15,8 +15,8 @@ struct SendDemoWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ struct Unk0210bc6c *mPictures[2];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 28 */ struct Picture *mPictures[2];
+    /* 30 */ struct Picture *mUnk_30;
 };
 
 struct InitializeConfirmWork {
@@ -25,7 +25,7 @@ struct InitializeConfirmWork {
     /* 14 */ s32 pad_14[3];
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[13];
-    /* 58 */ struct Unk0210bc6c *mPictures[1];
+    /* 58 */ struct Picture *mPictures[1];
 };
 
 struct Unk02029d08W {
@@ -40,9 +40,9 @@ struct SingleStepDetailWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[13];
-    /* 58 */ struct Unk0210bc6c *mFramePicture;
-    /* 5c */ struct Unk0210bc6c *mRowPicture;
-    /* 60 */ struct Unk0210bc6c *mSingleStepPicture;
+    /* 58 */ struct Picture *mFramePicture;
+    /* 5c */ struct Picture *mRowPicture;
+    /* 60 */ struct Picture *mSingleStepPicture;
 };
 
 void AddInfoMenuEntries(s32 page);

@@ -189,8 +189,8 @@ void PeelEggPlay(void) {
 void PeelEggUpdateCrumbs(void) {
     s32 i;
     s32 slot;
-    struct Unk0210bc6c *sprite;
-    struct Unk0210bc6c *moved;
+    struct Picture *sprite;
+    struct Picture *moved;
 
     GetCurrentTask();
     for (i = 0; i < 0x10; i++) {
@@ -209,8 +209,8 @@ void PeelEggUpdateCrumbs(void) {
 
 void PeelEggDropPiece(void) {
     struct Unk0203a624Z *work;
-    struct Unk0210bc6c *sprite;
-    struct Unk0210bc6c *moved;
+    struct Picture *sprite;
+    struct Picture *moved;
 
     work = GetCurrentTask();
     sprite = gPeelEggSprites.mSprites[work->mPieceIndex];

@@ -58,7 +58,7 @@ void AdvanceCutSquidStrokeVertical(void) {
     struct CutSquidWork *work;
     s32 dragState;
     struct TouchState *touch;
-    struct Unk0210bc6c *guidePicture;
+    struct Picture *guidePicture;
     s32 offsetY;
     s32 offsetX;
     s32 distanceSquared;
@@ -66,11 +66,11 @@ void AdvanceCutSquidStrokeVertical(void) {
     u32 dragAngle;
     s32 dragY;
     s32 dragX;
-    struct Unk0210bc6c *cutPicture;
+    struct Picture *cutPicture;
     u32 backAngle;
     s32 backY;
     s32 backX;
-    struct Unk0210bc6c *backPicture;
+    struct Picture *backPicture;
     s32 index;
     s32 scaled;
     s32 next;
@@ -178,7 +178,7 @@ void AdvanceCutSquidStrokeVertical(void) {
 
 void CutSquidShowStrokeMark(s32 anim) {
     struct CutSquidWork *work;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     work = GetCurrentTask();
     picture = CreatePicture(1, &gCutSquidSp00Files, 0, anim, 0x40);

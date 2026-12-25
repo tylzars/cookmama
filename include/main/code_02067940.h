@@ -8,7 +8,7 @@ struct Unk02067940X;
 struct Unk02067e54V;
 struct Unk020be37c;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk02067940W {
     /* 0 */ u16 mUnk_00;
@@ -20,7 +20,7 @@ struct Unk02067940X {
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ struct Unk02067e54V *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -31,7 +31,7 @@ struct Unk02067e54V {
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c[10];
+    /* 1c */ struct Picture *mUnk_1c[10];
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;

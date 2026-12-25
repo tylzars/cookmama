@@ -17,7 +17,7 @@ struct Unk0203cae8Z;
 struct Unk0203cb6cZ;
 struct CookingState;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct PlaceOnStickPictures;
 struct PlaceOnStickPiece;
 
@@ -66,9 +66,9 @@ struct Unk0203cb6cZ {
 };
 
 struct PlaceOnStickPictures {
-    /* 000 */ struct Unk0210bc6c *mPictures[66];
-    /* 108 */ struct Unk0210bc6c *mUnk_108;
-    /* 10c */ struct Unk0210bc6c *mPromptPicture;
+    /* 000 */ struct Picture *mPictures[66];
+    /* 108 */ struct Picture *mUnk_108;
+    /* 10c */ struct Picture *mPromptPicture;
 };
 
 struct PlaceOnStickPiece {

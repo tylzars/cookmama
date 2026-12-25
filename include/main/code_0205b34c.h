@@ -9,15 +9,15 @@ struct Unk0205b34cX;
 struct GuideWork;
 struct ChopParams;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0205b34cX {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
+    /* 1c */ struct Picture *mUnk_1c;
+    /* 20 */ struct Picture *mUnk_20;
+    /* 24 */ struct Picture *mUnk_24;
+    /* 28 */ struct Picture *mUnk_28;
+    /* 2c */ struct Picture *mUnk_2c;
 };
 
 struct GuideWork {
@@ -26,7 +26,7 @@ struct GuideWork {
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 mState;
     /* 24 */ s32 mBlinkFrames;
 };

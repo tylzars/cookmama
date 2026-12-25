@@ -68,12 +68,12 @@ void func_0206cd50(void) {
     data_0211372c->mUnk_00 = func_0206cba8;
 }
 
-struct Unk0210bc6c *func_0206cc54(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
+struct Picture *func_0206cc54(void) {
+    struct Picture *v1;
+    struct Picture *v2;
     s32 v3;
     s32 v4;
-    struct Unk0210bc6c *v5;
+    struct Picture *v5;
 
     v1 = CreatePicture(4, &data_02113730, 0, -1, 0);
     v1->mX = 0x80;
@@ -104,7 +104,7 @@ void func_0206cba8(void) {
     s32 v5;
     struct Unk0211372cB *v6;
     s32 v7;
-    struct Unk0210bc6c *v8;
+    struct Picture *v8;
 
     v1 = data_0211372c;
     v2 = *v1->mUnk_28 * 0xf0 / v1->mUnk_30;
@@ -242,7 +242,7 @@ void func_0206c8d4(void) {
 
 void func_0206c5e8(void) {
     struct Unk0206c5e8W *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     struct Task *v3;
     s32 v4;
 

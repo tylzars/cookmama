@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 
 struct GuideWork;
-struct Unk0210bc6c;
+struct Picture;
 struct Task;
 struct Unk02063be0Y;
 struct Unk02064454X;
@@ -14,7 +14,7 @@ struct PictureFiles;
 struct Unk02063be0Y {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 pad_20[2];
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
@@ -28,9 +28,9 @@ struct Unk02064454X {
     /* 1c */ struct Unk02064668Y *mUnk_1c[5];
     /* 30 */ struct GuideWork *mUnk_30;
     /* 34 */ s32 pad_34[8];
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
-    /* 5c */ struct Unk0210bc6c *mUnk_5c;
+    /* 54 */ struct Picture *mUnk_54;
+    /* 58 */ struct Picture *mUnk_58;
+    /* 5c */ struct Picture *mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
     /* 68 */ u16 mUnk_68;
@@ -45,7 +45,7 @@ struct Unk02064668Y {
     /* 04 */ s32 pad_04[4];
     /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
 };

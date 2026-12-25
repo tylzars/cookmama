@@ -16,7 +16,7 @@ struct TearLeafPicturesView;
 struct TearLeafPlaceView;
 struct RiceTimerEndView;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct TearLeafSinView {
     /* 0 */ s16 mSin;
@@ -42,7 +42,7 @@ struct Unk020590d4Z {
 struct TearLeafPieceWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 pad_20[1];
     /* 24 */ s16 mPieceIndex;
     /* 26 */ u8 pad_26[0x2];
@@ -54,7 +54,7 @@ struct TearLeafPieceWork {
 struct TearLeafPieceInitView {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s16 mX;
     /* 22 */ s16 mY;
     /* 24 */ s16 mPieceIndex;
@@ -90,7 +90,7 @@ struct Unk020595a8Z {
 
 struct TearLeafPicturesView {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ struct TearLeafPlaceView *mPieces[1];
 };
 
@@ -105,7 +105,7 @@ struct RiceTimerEndView {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[14];
-    /* 4c */ struct Unk0210bc6c *mConfirmPicture;
+    /* 4c */ struct Picture *mConfirmPicture;
     /* 50 */ s32 mMinutes;
     /* 54 */ s32 mStateFrames;
     /* 58 */ s32 pad_58[1];

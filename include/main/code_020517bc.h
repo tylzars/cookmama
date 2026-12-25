@@ -18,7 +18,7 @@ struct BreakEggHitWork;
 struct BreakEggTrackWork;
 struct BreakEggDragWork;
 struct BreakEggPlayWork;
-struct Unk0210bc6c;
+struct Picture;
 struct BreakEggStartWork;
 
 struct BreakEggDropWork {

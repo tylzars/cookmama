@@ -10,7 +10,7 @@ struct OpeningFadeWork;
 struct OpeningButtonWork;
 struct Unk020812e8B;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct OpeningFadeWork {
     /* 00 */ s32 pad_00[4];
@@ -20,8 +20,8 @@ struct OpeningFadeWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 mOutcome;
     /* 28 */ s32 pad_28[4];
-    /* 38 */ struct Unk0210bc6c *mPicture;
-    /* 3c */ struct Unk0210bc6c *mUnk_3c;
+    /* 38 */ struct Picture *mPicture;
+    /* 3c */ struct Picture *mUnk_3c;
 };
 
 struct OpeningButtonWork {
@@ -35,7 +35,7 @@ struct OpeningButtonWork {
     /* 2c */ s32 mShrinking;
     /* 30 */ s32 mScaleFrames;
     /* 34 */ s32 pad_34[1];
-    /* 38 */ struct Unk0210bc6c *mPicture;
+    /* 38 */ struct Picture *mPicture;
 };
 
 extern u8 gRecipeSelectPalettePath[];

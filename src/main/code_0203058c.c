@@ -82,7 +82,7 @@ void func_0203058c(void) {
     s32 v4;
     struct RandomState *v5;
     struct RandomState *v6;
-    struct Unk0210bc6c *v7;
+    struct Picture *v7;
     s32 v8;
 
     v1 = GetCurrentTask();

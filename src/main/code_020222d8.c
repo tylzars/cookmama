@@ -22,12 +22,12 @@ struct PictureFiles gRecipeSelectFiles[6];
 void AdvanceRecipeMarker(void) {
     struct RecipeMarkerWork *work;
     s32 frames;
-    struct Unk0210bc6c *turnPicture;
+    struct Picture *turnPicture;
     s32 fadeFrames;
-    struct Unk0210bc6c *fadeTurnPicture;
+    struct Picture *fadeTurnPicture;
     s32 fadeStep;
     s32 waitFrames;
-    struct Unk0210bc6c *waitTurnPicture;
+    struct Picture *waitTurnPicture;
 
     work = GetCurrentTask();
     switch (work->mState) {
@@ -104,9 +104,9 @@ void AdvanceRecipeMarker(void) {
             work->mState = 2;
             break;
         case 0x63:
-            FreePictureAndClearPointer((struct Unk0210bc6c **) (&work->mPicture));
-            FreePictureAndClearPointer((struct Unk0210bc6c **) (&work->mTrailPicture));
-            FreePictureAndClearPointer((struct Unk0210bc6c **) (&work->mTailPicture));
+            FreePictureAndClearPointer((struct Picture **) (&work->mPicture));
+            FreePictureAndClearPointer((struct Picture **) (&work->mTrailPicture));
+            FreePictureAndClearPointer((struct Picture **) (&work->mTailPicture));
             work->mRemoveRequested = TRUE;
             break;
     }

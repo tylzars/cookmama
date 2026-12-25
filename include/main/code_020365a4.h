@@ -11,7 +11,7 @@ struct Unk02036b74X;
 struct PanFryRecipe;
 struct PanFryNoteList;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct MeltButterSprites;
 
 struct Unk020366e0Z {
@@ -43,9 +43,9 @@ struct Unk02036b74X {
 };
 
 struct MeltButterSprites {
-    /* 0 */ struct Unk0210bc6c *mButterSprite;
-    /* 4 */ struct Unk0210bc6c *mBaseSprite;
-    /* 8 */ struct Unk0210bc6c *mButterAnimSprite;
+    /* 0 */ struct Picture *mButterSprite;
+    /* 4 */ struct Picture *mBaseSprite;
+    /* 8 */ struct Picture *mButterAnimSprite;
 };
 
 extern struct PanFryRecipe gPanFryRecipes[];
@@ -54,9 +54,9 @@ extern u8 gPanFryBgPaletteName[];
 extern struct PictureFiles gPanFryMainFontFiles;
 extern struct PictureFiles gPanFryFontFiles;
 extern struct MeltButterSprites gMeltButterSprites;
-extern struct Unk0210bc6c *gMeltButterMarkSprites[0x12];
+extern struct Picture *gMeltButterMarkSprites[0x12];
 extern s16 gMeltButterCells[0x50];
-extern struct Unk0210bc6c *gMeltButterTrailSprites[0x168];
+extern struct Picture *gMeltButterTrailSprites[0x168];
 
 void PanFryCreateNotePictures(void);
 void PanFryWaitStart(void);

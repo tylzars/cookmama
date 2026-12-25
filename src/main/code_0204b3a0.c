@@ -100,10 +100,10 @@ void PanFryEggWaitStart(void) {
 
 void PanFryEggPrintTitleAndPictures(void) {
     void *cookUFiles;
-    struct Unk0210bc6c *upper;
-    struct Unk0210bc6c *upperFront;
-    struct Unk0210bc6c *target;
-    struct Unk0210bc6c *judge;
+    struct Picture *upper;
+    struct Picture *upperFront;
+    struct Picture *target;
+    struct Picture *judge;
 
     cookUFiles = GetCookUFiles();
     PrintStepTitle(&gPanFryEggFontFiles);
@@ -122,27 +122,27 @@ void PanFryEggPrintTitleAndPictures(void) {
 }
 
 void PanFryEggCreatePictures(void) {
-    struct Unk0210bc6c *food;
-    struct Unk0210bc6c *handle;
-    struct Unk0210bc6c *pan;
-    struct Unk0210bc6c *dragPicture;
+    struct Picture *food;
+    struct Picture *handle;
+    struct Picture *pan;
+    struct Picture *dragPicture;
     s32 i;
     s32 priority;
     s32 slot;
-    struct Unk0210bc6c *piece;
-    struct Unk0210bc6c *foodPicture;
-    struct Unk0210bc6c *track;
-    struct Unk0210bc6c *knob;
-    struct Unk0210bc6c *warning;
-    struct Unk0210bc6c *lowerLeft;
-    struct Unk0210bc6c *lowerRight;
-    struct Unk0210bc6c *outerLeft;
-    struct Unk0210bc6c *outerRight;
-    struct Unk0210bc6c *upperLeft;
-    struct Unk0210bc6c *upperRight;
-    struct Unk0210bc6c *middleLeft;
-    struct Unk0210bc6c *middleRight;
-    struct Unk0210bc6c *tossGuide;
+    struct Picture *piece;
+    struct Picture *foodPicture;
+    struct Picture *track;
+    struct Picture *knob;
+    struct Picture *warning;
+    struct Picture *lowerLeft;
+    struct Picture *lowerRight;
+    struct Picture *outerLeft;
+    struct Picture *outerRight;
+    struct Picture *upperLeft;
+    struct Picture *upperRight;
+    struct Picture *middleLeft;
+    struct Picture *middleRight;
+    struct Picture *tossGuide;
 
     food = CreatePicture(1, &gPanFryEggSp10Files, 1, -1, 1);
     gPanFryEggPictures.mPictures[0] = food;

@@ -138,7 +138,7 @@ void RollDoughCreatePictures(void) {
 
 void RollDoughPlay(void) {
     struct RollDoughWork *work;
-    struct Unk0210bc6c *dough;
+    struct Picture *dough;
     s32 scaledWidth;
     struct TouchState *touch;
     u16 halfWidth;
@@ -217,7 +217,7 @@ void RollDoughPlay(void) {
 
 void RollDoughRollSideways(void) {
     struct RollDoughWork *work;
-    struct Unk0210bc6c *dough;
+    struct Picture *dough;
     s32 scaledWidth;
     struct TouchState *touch;
     u16 halfWidth;
@@ -231,7 +231,7 @@ void RollDoughRollSideways(void) {
     s32 flags;
     s32 rereadFlags;
     s32 endFlags;
-    struct Unk0210bc6c *grownDough;
+    struct Picture *grownDough;
     s32 level;
     s32 doubledWidth;
     s32 nextLevel;
@@ -322,7 +322,7 @@ void RollDoughRollSideways(void) {
 
 void RollDoughRollUpDown(void) {
     struct RollDoughWork *work;
-    struct Unk0210bc6c *dough;
+    struct Picture *dough;
     s32 scaledWidth;
     struct TouchState *touch;
     s32 scaledHeight;
@@ -336,7 +336,7 @@ void RollDoughRollUpDown(void) {
     s32 flags;
     s32 rereadFlags;
     s32 endFlags;
-    struct Unk0210bc6c *grownDough;
+    struct Picture *grownDough;
     s32 level;
     s32 doubledHeight;
     s32 nextLevel;

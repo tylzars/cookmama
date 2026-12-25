@@ -9,7 +9,7 @@ struct SandwichDropWork;
 struct SandwichWork;
 struct PanFryEggDropWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct PanFryEggPictures;
 
 #define SANDWICH_FLAG_LANDED 4
@@ -67,30 +67,30 @@ struct PanFryEggDropWork {
 };
 
 struct PanFryEggPictures {
-    /* 000 */ struct Unk0210bc6c *mPictures[1];
-    /* 004 */ struct Unk0210bc6c *mPanPicture;
-    /* 008 */ struct Unk0210bc6c *mJudgePicture;
-    /* 00c */ struct Unk0210bc6c *mTargetPicture;
+    /* 000 */ struct Picture *mPictures[1];
+    /* 004 */ struct Picture *mPanPicture;
+    /* 008 */ struct Picture *mJudgePicture;
+    /* 00c */ struct Picture *mTargetPicture;
     /* 010 */ u8 pad_10[0xa0];
-    /* 0b0 */ struct Unk0210bc6c *mUnk_b0;
-    /* 0b4 */ struct Unk0210bc6c *mUnk_b4;
+    /* 0b0 */ struct Picture *mUnk_b0;
+    /* 0b4 */ struct Picture *mUnk_b4;
     /* 0b8 */ u8 pad_b8[0x18];
-    /* 0d0 */ struct Unk0210bc6c *mHandlePicture;
-    /* 0d4 */ struct Unk0210bc6c *mHeatLowerLeft;
-    /* 0d8 */ struct Unk0210bc6c *mHeatLowerRight;
-    /* 0dc */ struct Unk0210bc6c *mHeatOuterLeft;
-    /* 0e0 */ struct Unk0210bc6c *mHeatOuterRight;
-    /* 0e4 */ struct Unk0210bc6c *mHeatUpperLeft;
-    /* 0e8 */ struct Unk0210bc6c *mHeatUpperRight;
-    /* 0ec */ struct Unk0210bc6c *mHeatMiddleLeft;
-    /* 0f0 */ struct Unk0210bc6c *mHeatMiddleRight;
-    /* 0f4 */ struct Unk0210bc6c *mTossGuidePicture;
-    /* 0f8 */ struct Unk0210bc6c *mHeatTrackPicture;
-    /* 0fc */ struct Unk0210bc6c *mHeatKnobPicture;
-    /* 100 */ struct Unk0210bc6c *mDropPicture;
-    /* 104 */ struct Unk0210bc6c *mDragPicture;
-    /* 108 */ struct Unk0210bc6c *mDropSourcePicture;
-    /* 10c */ struct Unk0210bc6c *mWrongHeatPicture;
+    /* 0d0 */ struct Picture *mHandlePicture;
+    /* 0d4 */ struct Picture *mHeatLowerLeft;
+    /* 0d8 */ struct Picture *mHeatLowerRight;
+    /* 0dc */ struct Picture *mHeatOuterLeft;
+    /* 0e0 */ struct Picture *mHeatOuterRight;
+    /* 0e4 */ struct Picture *mHeatUpperLeft;
+    /* 0e8 */ struct Picture *mHeatUpperRight;
+    /* 0ec */ struct Picture *mHeatMiddleLeft;
+    /* 0f0 */ struct Picture *mHeatMiddleRight;
+    /* 0f4 */ struct Picture *mTossGuidePicture;
+    /* 0f8 */ struct Picture *mHeatTrackPicture;
+    /* 0fc */ struct Picture *mHeatKnobPicture;
+    /* 100 */ struct Picture *mDropPicture;
+    /* 104 */ struct Picture *mDragPicture;
+    /* 108 */ struct Picture *mDropSourcePicture;
+    /* 10c */ struct Picture *mWrongHeatPicture;
 };
 
 extern struct PictureFiles gSandwichKsp02Files;

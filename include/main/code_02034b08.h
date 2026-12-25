@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0210bc6c;
+struct Picture;
 struct Unk02034c84Z;
 struct Unk02035084W;
 struct PanFryWork;

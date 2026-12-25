@@ -8,14 +8,14 @@ struct AddIngredientsPromptWork;
 struct AddIngredientsEntry;
 struct AddIngredientsRecipe;
 struct SauteRecipe;
-struct Unk0210bc6c;
+struct Picture;
 
 struct AddIngredientsPromptWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 pad_20[1];
     /* 24 */ struct AddIngredientsWork *mAddIngredientsWork;
     /* 28 */ s32 mRevealFrames;

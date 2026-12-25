@@ -259,8 +259,8 @@ void func_020570a8(void) {
 void func_02056fac(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
+    struct Picture *v3;
+    struct Picture *v4;
 
     v1 = GetCooking()->mUnk_14;
     switch (v1) {

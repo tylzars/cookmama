@@ -120,10 +120,10 @@ void PanFryEggCheckTwoDrags(void) {
     struct TouchState *touch;
     s32 flags;
     struct TouchPoint *pressed;
-    struct Unk0210bc6c *food;
+    struct Picture *food;
     s32 heldFlags;
     s32 touchX;
-    struct Unk0210bc6c *dragPicture;
+    struct Picture *dragPicture;
     s32 dragPictureX;
     s32 dragPictureY;
     s32 touchY;
@@ -200,13 +200,13 @@ void PanFryEggCheckTwoDrags(void) {
 void AdvancePanFryEggToss(void) {
     struct Unk0203270cZ *toss;
     s32 frames;
-    struct Unk0210bc6c *handle;
-    struct Unk0210bc6c *pan;
-    struct Unk0210bc6c *food;
-    struct Unk0210bc6c *loweredHandle;
+    struct Picture *handle;
+    struct Picture *pan;
+    struct Picture *food;
+    struct Picture *loweredHandle;
     s32 handleY;
-    struct Unk0210bc6c *loweredPan;
-    struct Unk0210bc6c *loweredFood;
+    struct Picture *loweredPan;
+    struct Picture *loweredFood;
     s32 flags;
     s32 i;
     s32 slot;

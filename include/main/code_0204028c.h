@@ -7,7 +7,7 @@ struct Unk020408f4Z;
 struct CookAmountTextWork;
 struct PictureFiles;
 struct StageProgress;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk020408f4Z {
     /* 00 */ void (*mUpdateCallback)();

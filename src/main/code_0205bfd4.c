@@ -88,7 +88,7 @@ void AdvanceCutSquidPullRight(void) {
     struct CutSquidWork *work;
     s32 dragState;
     struct TouchState *touch;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 scaled;
 
     work = GetCurrentTask();
@@ -136,7 +136,7 @@ void AdvanceCutSquidStrokeRising(void) {
     struct CutSquidWork *work;
     s32 dragState;
     struct TouchState *touch;
-    struct Unk0210bc6c *guidePicture;
+    struct Picture *guidePicture;
     s32 offsetY;
     s32 offsetX;
     s32 distanceSquared;
@@ -147,7 +147,7 @@ void AdvanceCutSquidStrokeRising(void) {
     u32 backAngle;
     s32 backY;
     s32 backX;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 scaled;
 
     work = GetCurrentTask();
@@ -249,7 +249,7 @@ void AdvanceCutSquidStrokeFalling(void) {
     struct CutSquidWork *work;
     s32 dragState;
     struct TouchState *touch;
-    struct Unk0210bc6c *guidePicture;
+    struct Picture *guidePicture;
     s32 offsetY;
     s32 offsetX;
     s32 distanceSquared;
@@ -259,7 +259,7 @@ void AdvanceCutSquidStrokeFalling(void) {
     u32 backAngle;
     s32 backY;
     s32 backX;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 scaled;
 
     work = GetCurrentTask();
@@ -360,7 +360,7 @@ void AdvanceCutSquidStrokeAcross(void) {
     struct CutSquidWork *work;
     s32 dragState;
     struct TouchState *touch;
-    struct Unk0210bc6c *guidePicture;
+    struct Picture *guidePicture;
     s32 offsetY;
     s32 offsetX;
     s32 distanceSquared;

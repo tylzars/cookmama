@@ -22,9 +22,9 @@ void func_02062d18(void) {
     struct TouchState *v3;
     s32 v4;
     s32 v5;
-    struct Unk0210bc6c *v6;
+    struct Picture *v6;
     s32 v7;
-    struct Unk0210bc6c *v8;
+    struct Picture *v8;
     s32 v9;
     s32 v10;
     s32 v11;
@@ -292,7 +292,7 @@ void func_02062548(s32 a0) {
     s32 v1;
     s32 v3;
     s32 v2;
-    struct Unk0210bc6c *v6;
+    struct Picture *v6;
     s16 b4[4] = {0x68, 0x10, 0x78, 0x30};
     s16 b12[4] = {0x78, 0x70, 0x40, 0x30};
 
@@ -336,11 +336,11 @@ static inline u16 func_02062348_inline(struct RandomState *v1, u16 v2) {
 void func_02062348(s32 a0) {
     s32 v1;
     struct Unk02062a74Z *v2;
-    struct Unk0210bc6c *v13;
+    struct Picture *v13;
     s32 v7;
     s32 v4;
     s16 *v6;
-    struct Unk0210bc6c *v5;
+    struct Picture *v5;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -384,7 +384,7 @@ void func_02062348(s32 a0) {
 void func_02062284(void) {
     struct Unk02062284Y *v1;
     s32 v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v3;
     s32 v4;
     s32 v5;
 

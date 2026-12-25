@@ -23,7 +23,7 @@ void AdvanceStepSelect(void) {
     s32 stepPos;
     s32 stepId;
     struct Recipe *recipe;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     GetPressedTouch();
     work = GetCurrentTask();

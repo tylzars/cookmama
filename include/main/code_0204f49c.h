@@ -11,7 +11,7 @@ struct PictureFileNames;
 struct WashRiceInitWork;
 struct SteamPictures;
 struct SteamDragWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct WashRiceInitWork {
     /* 00 */ void (*mUpdateCallback)();
@@ -22,7 +22,7 @@ struct WashRiceInitWork {
 };
 
 struct SteamPictures {
-    /* 00 */ struct Unk0210bc6c *mPictures[23];
+    /* 00 */ struct Picture *mPictures[23];
 };
 
 struct SteamDragWork {

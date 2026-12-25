@@ -27,7 +27,7 @@ void (*data_020be964[6])() = {func_0206b464, func_0206b3b8, func_0206b364, func_
 
 void func_0206b624(void) {
     struct Unk0206b12cW *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v2 = CreatePicture(1, &data_02113380, 0, -1, 0);
@@ -304,7 +304,7 @@ void func_0206af60(void) {
 
 void func_0206af00(void) {
     struct Unk0206af00X *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v2 = v1->mUnk_1c;

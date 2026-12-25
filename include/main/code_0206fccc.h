@@ -11,7 +11,7 @@ struct SauteWork;
 struct CutParams;
 struct SauteRecipe;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct SautePuffBurstWork {
     /* 00 */ s32 pad_00[4];
@@ -26,7 +26,7 @@ struct SautePuffWork {
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s16 mX;
     /* 22 */ s16 mY;
     /* 24 */ s32 mAnimIndex;
@@ -36,8 +36,8 @@ struct SautePuffWork {
 struct SautePieceWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mPicture;
-    /* 20 */ struct Unk0210bc6c *mShadowPicture;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mShadowPicture;
     /* 24 */ struct SauteWork *mSauteWork;
     /* 28 */ s32 mPieceIndex;
     /* 2c */ s32 mIngredientIndex;
@@ -48,7 +48,7 @@ struct SautePieceWork {
 
 struct SauteWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mPanPicture;
+    /* 1c */ struct Picture *mPanPicture;
     /* 20 */ s32 pad_20[8];
     /* 40 */ s16 mDoneCount;
     /* 42 */ s16 mOverdoneCount;

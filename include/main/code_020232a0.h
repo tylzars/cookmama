@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct MenuButtonWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct MenuButtonWork {
     /* 00 */ s32 pad_00[7];
@@ -13,7 +13,7 @@ struct MenuButtonWork {
     /* 28 */ s32 mDelayFrameCount;
     /* 2c */ s32 pad_2c[5];
     /* 40 */ void (*mNextSceneFunc)();
-    /* 44 */ struct Unk0210bc6c *mPicture;
+    /* 44 */ struct Picture *mPicture;
 };
 
 extern void (*gRecipeSelectNextScene)();

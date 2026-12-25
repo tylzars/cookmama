@@ -8,13 +8,13 @@
 struct Unk02068ae4X;
 struct Unk020be37c;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk02068ae4X {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 1c */ struct Picture *mUnk_1c;
+    /* 20 */ struct Picture *mUnk_20;
     /* 24 */ struct Unk020693dcZ *mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;

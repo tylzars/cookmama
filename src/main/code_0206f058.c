@@ -162,7 +162,7 @@ void CutWaitStart(void) {
     struct CutWork *work;
     s32 frame;
     struct CutParams *params;
-    struct Unk0210bc6c *cutter;
+    struct Picture *cutter;
     s32 remaining;
     s32 dropY;
     s32 alpha;

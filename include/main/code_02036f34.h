@@ -10,7 +10,7 @@ struct MeltButterWork;
 struct Unk020812e8B;
 struct MeltButterFileNumbers;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct MeltButterWork {
     /* 00 */ void (*mUpdateCallback)();
@@ -44,7 +44,7 @@ s32 MeltButterLoadScreen(void);
 void MeltButterExit(void);
 void MeltButterInit(void);
 void RecordStepResultWrapper(s32 result);
-void SetPicturePrioritiesByY(struct Unk0210bc6c **pictures, s32 count, s32 first, s32 priority);
-BOOL IsNearPicturePressed(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight);
-BOOL IsNearPictureDown(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight);
+void SetPicturePrioritiesByY(struct Picture **pictures, s32 count, s32 first, s32 priority);
+BOOL IsNearPicturePressed(struct Picture *picture, s32 halfWidth, s32 halfHeight);
+BOOL IsNearPictureDown(struct Picture *picture, s32 halfWidth, s32 halfHeight);
 void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 number);

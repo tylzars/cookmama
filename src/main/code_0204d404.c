@@ -42,8 +42,8 @@ struct PictureFiles gRollCoatingFontFiles;
 void WashRiceFadeLayer(void) {
     struct WashRiceFadeWork *work;
     s32 frames;
-    struct Unk0210bc6c *picture;
-    struct Unk0210bc6c *secondPicture;
+    struct Picture *picture;
+    struct Picture *secondPicture;
 
     work = GetCurrentTask();
     work->mFadeFrames = work->mFadeFrames + 1;

@@ -25,13 +25,13 @@
 struct PictureFiles gPeelEggMainFontFiles;
 struct PictureFiles gPeelEggFontFiles;
 
-struct Unk0210bc6c *gBeatEggSprites[0x2b];
+struct Picture *gBeatEggSprites[0x2b];
 
 void BeatEggAddSplash(s32 slot) {
     struct Unk0203af38Z *work;
     struct RandomState *randomX;
     struct RandomState *randomY;
-    struct Unk0210bc6c *splash;
+    struct Picture *splash;
     s16 deltaY;
     s16 deltaX;
     struct RandomState *randomAnim;
@@ -104,7 +104,7 @@ void PeelEggInit(void) {
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         ((s32 *) &gPeelEggSprites)[slot] =
             (s32) CreatePicture(1, &gPeelEggSp00Files, -1, (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10), 0);
-        PlacePicture((struct Unk0210bc6c *) ((s32 *) &gPeelEggSprites)[slot], -0x32, 0, 7);
+        PlacePicture((struct Picture *) ((s32 *) &gPeelEggSprites)[slot], -0x32, 0, 7);
         gPeelEggCrumbs[i].mFalling = FALSE;
         i++;
     } while (i < 0x10);

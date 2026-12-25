@@ -8,7 +8,7 @@ struct PictureSource;
 struct Unk020492e4Z;
 struct Unk02049594Z;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct SandwichPictures;
 
 struct Unk020492e4Z {
@@ -34,9 +34,9 @@ struct Unk02049594Z {
 };
 
 struct SandwichPictures {
-    /* 00 */ struct Unk0210bc6c *mLayerPictures[20];
-    /* 50 */ struct Unk0210bc6c *mUnk_50;
-    /* 54 */ struct Unk0210bc6c *mFinishPicture;
+    /* 00 */ struct Picture *mLayerPictures[20];
+    /* 50 */ struct Picture *mUnk_50;
+    /* 54 */ struct Picture *mFinishPicture;
 };
 
 extern struct PictureFiles gFryDumplingMainFontFiles;

@@ -219,11 +219,11 @@ void func_0205e160(void) {
 
 void func_0205dfc4(void) {
     struct Unk0205da78Y *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0210bc6c *v6;
+    struct Picture *v6;
     s32 v7;
 
     v1 = GetCurrentTask();

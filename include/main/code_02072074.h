@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0210bc6c;
+struct Picture;
 struct AddIngredientsItemWork;
 struct AddIngredientsWork;
 struct PictureFiles;
@@ -12,8 +12,8 @@ struct AddIngredientsItemWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct AddIngredientsWork *mAddIngredientsWork;
-    /* 20 */ struct Unk0210bc6c *mPicture;
-    /* 24 */ struct Unk0210bc6c *mOverlayPicture;
+    /* 20 */ struct Picture *mPicture;
+    /* 24 */ struct Picture *mOverlayPicture;
     /* 28 */ s32 mIndex;
     /* 2c */ s32 mStateFrames;
     /* 30 */ s32 mDropped;
@@ -26,8 +26,8 @@ struct AddIngredientsWork {
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mBackPicture;
-    /* 20 */ struct Unk0210bc6c *mFrontPicture;
+    /* 1c */ struct Picture *mBackPicture;
+    /* 20 */ struct Picture *mFrontPicture;
     /* 24 */ s32 mOrder[8];
     /* 44 */ s32 mAddedCount;
     /* 48 */ s32 mMissCount;

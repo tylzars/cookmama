@@ -266,9 +266,9 @@ s32 func_02054cac(void) {
 
 void func_020546d8(void) {
     struct Unk02054cf0Z *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
+    struct Picture *v2;
+    struct Picture *v3;
+    struct Picture *v4;
     s16 v5;
     s32 v6;
     s32 v7;
@@ -278,8 +278,8 @@ void func_020546d8(void) {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
+    struct Picture *v14;
+    struct Picture *v15;
     u16 v22;
     s32 v17;
     s32 v18;
@@ -288,14 +288,14 @@ void func_020546d8(void) {
     struct RandomState *v21;
     s16 v16;
     struct RandomState *v23;
-    struct Unk0210bc6c *v24;
-    struct Unk0210bc6c *v25;
-    struct Unk0210bc6c *v26;
-    struct Unk0210bc6c *v27;
-    struct Unk0210bc6c *v28;
-    struct Unk0210bc6c *v29;
-    struct Unk0210bc6c *v30;
-    struct Unk0210bc6c *v31;
+    struct Picture *v24;
+    struct Picture *v25;
+    struct Picture *v26;
+    struct Picture *v27;
+    struct Picture *v28;
+    struct Picture *v29;
+    struct Picture *v30;
+    struct Picture *v31;
     struct Unk020546d8V *v32;
 
     v1 = GetCurrentTask();

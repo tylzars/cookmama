@@ -34,10 +34,10 @@ struct PictureFiles gSandwichSp10Files;
 
 void PanFryEggThrowPan(void) {
     void (**updateSlot)();
-    struct Unk0210bc6c *handle;
+    struct Picture *handle;
     s32 handleY;
-    struct Unk0210bc6c *pan;
-    struct Unk0210bc6c *food;
+    struct Picture *pan;
+    struct Picture *food;
     s32 foodY;
 
     updateSlot = GetCurrentTask();
@@ -66,13 +66,13 @@ void PanFryEggThrowPan(void) {
 
 void AdvancePanFryEggDrop(void) {
     struct PanFryEggDropWork *drop;
-    struct Unk0210bc6c *piece;
-    struct Unk0210bc6c *source;
-    struct Unk0210bc6c *fallingPiece;
-    struct Unk0210bc6c *food;
+    struct Picture *piece;
+    struct Picture *source;
+    struct Picture *fallingPiece;
+    struct Picture *food;
     s32 *flags;
     s32 heatLevel;
-    struct Unk0210bc6c *landingFood;
+    struct Picture *landingFood;
 
     drop = GetCurrentTask();
     if (drop->mLandAnimStarted == FALSE) {
@@ -147,7 +147,7 @@ void PanFryEggWaitEnd(void) {
     s32 slot;
     struct RandomState *random;
     struct RandomState *randomX;
-    struct Unk0210bc6c *food;
+    struct Picture *food;
     s32 foodY;
 
     work = GetCurrentTask();
@@ -323,10 +323,10 @@ s32 SandwichPrintTitle(void) {
 }
 
 void SandwichCreatePictures(void) {
-    struct Unk0210bc6c *base;
+    struct Picture *base;
     s32 i;
-    struct Unk0210bc6c *firstLayer;
-    struct Unk0210bc6c *finishButton;
+    struct Picture *firstLayer;
+    struct Picture *finishButton;
 
     GetCurrentTask();
     base = CreatePicture(1, &gSandwichKsp02Files, 0, -1, 0);

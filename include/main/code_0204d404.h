@@ -12,7 +12,7 @@ struct WashRiceFadeWork;
 struct WashRiceVariant;
 struct PictureFiles;
 struct StageProgress;
-struct Unk0210bc6c;
+struct Picture;
 struct WashRiceSwirlPiece;
 struct WashRiceSwirlTable;
 struct WashRicePictures;
@@ -57,7 +57,7 @@ struct WashRiceVariant {
 };
 
 struct WashRiceSwirlPiece {
-    /* 0 */ struct Unk0210bc6c *mPicture;
+    /* 0 */ struct Picture *mPicture;
     /* 4 */ u16 mAngle;
     /* 6 */ s16 mRadius;
 };
@@ -67,19 +67,19 @@ struct WashRiceSwirlTable {
 };
 
 struct WashRicePictures {
-    /* 00 */ struct Unk0210bc6c *mLayerPictures[2];
-    /* 08 */ struct Unk0210bc6c *mLastLayerPicture;
-    /* 0c */ struct Unk0210bc6c *mSecondLayerPictures[3];
-    /* 18 */ struct Unk0210bc6c *mTouchPicture;
-    /* 1c */ struct Unk0210bc6c *mSpotPictures[10];
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
-    /* 48 */ struct Unk0210bc6c *mScatterPictures[10];
-    /* 70 */ struct Unk0210bc6c *mUnk_70;
-    /* 74 */ struct Unk0210bc6c *mIndicatorPicture;
-    /* 78 */ struct Unk0210bc6c *mExtraPictures[6];
-    /* 90 */ struct Unk0210bc6c *mUnk_90;
+    /* 00 */ struct Picture *mLayerPictures[2];
+    /* 08 */ struct Picture *mLastLayerPicture;
+    /* 0c */ struct Picture *mSecondLayerPictures[3];
+    /* 18 */ struct Picture *mTouchPicture;
+    /* 1c */ struct Picture *mSpotPictures[10];
+    /* 44 */ struct Picture *mUnk_44;
+    /* 48 */ struct Picture *mScatterPictures[10];
+    /* 70 */ struct Picture *mUnk_70;
+    /* 74 */ struct Picture *mIndicatorPicture;
+    /* 78 */ struct Picture *mExtraPictures[6];
+    /* 90 */ struct Picture *mUnk_90;
     /* 94 */ u8 pad_94[0x2c];
-    /* c0 */ struct Unk0210bc6c *mVariantPicture;
+    /* c0 */ struct Picture *mVariantPicture;
 };
 
 extern u8 gRollCoatingBgPaletteName[];

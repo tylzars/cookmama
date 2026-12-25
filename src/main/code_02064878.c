@@ -76,9 +76,9 @@ void func_020651b4(void) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
+    struct Picture *v7;
+    struct Picture *v8;
+    struct Picture *v9;
     s32 v10;
 
     v1 = GetCurrentTask();

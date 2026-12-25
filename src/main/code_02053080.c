@@ -43,8 +43,8 @@ struct PictureFiles data_02110f88;
 
 void func_020537e8(void) {
     struct Unk020537e8Y *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v2;
+    struct Picture *v3;
     s32 v4;
     s32 v5;
     struct Unk021110bc *v6;
@@ -52,14 +52,14 @@ void func_020537e8(void) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
+    struct Picture *v11;
+    struct Picture *v12;
     s32 v13;
     s32 v14;
-    struct Unk0210bc6c *v15;
+    struct Picture *v15;
     s32 v16;
-    struct Unk0210bc6c *v17;
-    struct Unk0210bc6c *v18;
+    struct Picture *v17;
+    struct Picture *v18;
 
     v1 = GetCurrentTask();
     GetPressedTouch();
@@ -294,15 +294,15 @@ s32 func_020533b8(void) {
 
 void func_02053080(void) {
     struct Unk02053080Z *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
+    struct Picture *v2;
+    struct Picture *v3;
+    struct Picture *v4;
+    struct Picture *v5;
+    struct Picture *v6;
     void *v7;
-    struct Unk0210bc6c *v8;
+    struct Picture *v8;
     s32 v9;
-    struct Unk0210bc6c *v10;
+    struct Picture *v10;
     s32 v11;
     s32 v12;
     void *v13;

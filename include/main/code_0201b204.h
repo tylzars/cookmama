@@ -6,7 +6,7 @@ struct Unk02008cf8B;
 struct StepCardWork;
 struct StepArrowWork;
 struct CookingState;
-struct Unk0210bc6c;
+struct Picture;
 
 struct StepCardWork {
     /* 00 */ s32 pad_00[4];
@@ -26,7 +26,7 @@ struct StepCardWork {
     /* 48 */ s32 mBaseX;
     /* 4c */ s32 mBaseY;
     /* 50 */ void (*mNextSceneFunc)();
-    /* 54 */ struct Unk0210bc6c *mPicture;
+    /* 54 */ struct Picture *mPicture;
 };
 
 struct StepArrowWork {
@@ -35,7 +35,7 @@ struct StepArrowWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 mArrowIndex;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ struct Unk0210bc6c *mPicture;
+    /* 2c */ struct Picture *mPicture;
 };
 
 extern s32 gStepArrowBusy;

@@ -27,7 +27,7 @@ struct AddToppingsLayout gAddToppingsLayouts[3] = {{0, 10, 6, 128, 96}, {1, 11, 
 s32 gAddToppingsVariant;
 s16 gAddToppingsOrder[40];
 s32 gAddToppingsPieceUsed[30];
-struct Unk0210bc6c *gAddToppingsPictures[0x21];
+struct Picture *gAddToppingsPictures[0x21];
 struct PictureFiles gAddToppingsSp10Files;
 struct PictureFiles gAddToppingsSp13Files;
 
@@ -37,8 +37,8 @@ s32 AddToppingsPrintTitle(void) {
 
 void AddToppingsCreatePictures(void) {
     s32 i;
-    struct Unk0210bc6c *finishPicture;
-    struct Unk0210bc6c *removeModePicture;
+    struct Picture *finishPicture;
+    struct Picture *removeModePicture;
 
     GetCurrentTask();
     for (i = 0; i < 0x1e; i++) {
@@ -55,7 +55,7 @@ void AddToppingsCreatePictures(void) {
 
 void AddToppingsWaitCenterPicture(void) {
     void (**work)();
-    struct Unk0210bc6c *centerPicture;
+    struct Picture *centerPicture;
     s32 x;
     s32 y;
 
@@ -207,7 +207,7 @@ void AddToppingsPlayAdd(s32 button) {
     s32 unused1;
     s32 unused2;
     s32 i;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 closeIndex;
     s32 picked;
 

@@ -7,7 +7,7 @@
 struct StepResultWork;
 struct PictureFileNames;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct StepResultWork {
     /* 00 */ s32 pad_00[5];
@@ -20,11 +20,11 @@ struct StepResultWork {
     /* 2c */ s32 mShrinking;
     /* 30 */ s32 mScaleTurnCount;
     /* 34 */ s32 mMusicVolume;
-    /* 38 */ struct Unk0210bc6c *mOj01Picture;
-    /* 3c */ struct Unk0210bc6c *mUnk_3c;
-    /* 40 */ struct Unk0210bc6c *mUnk_40;
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
-    /* 48 */ struct Unk0210bc6c *mResultPicture;
+    /* 38 */ struct Picture *mOj01Picture;
+    /* 3c */ struct Picture *mUnk_3c;
+    /* 40 */ struct Picture *mUnk_40;
+    /* 44 */ struct Picture *mUnk_44;
+    /* 48 */ struct Picture *mResultPicture;
 };
 
 extern u8 gStepResultPalettePath[];

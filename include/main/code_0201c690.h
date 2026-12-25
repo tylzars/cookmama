@@ -10,7 +10,7 @@ struct PictureFileNames;
 struct PictureSource;
 struct Unk020812e8B;
 struct Recipe;
-struct Unk0210bc6c;
+struct Picture;
 
 struct StepSelectScrollWork {
     /* 00 */ s32 pad_00[7];
@@ -33,7 +33,7 @@ struct SteamPuffWork {
     /* 24 */ s32 mAreaIndex;
     /* 28 */ s32 mWaitFrameCount;
     /* 2c */ void *mFiles;
-    /* 30 */ struct Unk0210bc6c *mPicture;
+    /* 30 */ struct Picture *mPicture;
 };
 
 struct SteamPuffWorkView {

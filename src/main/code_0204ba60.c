@@ -41,14 +41,14 @@ struct PanFryEggNoteList gPanFryEggNotes[2] = {
 #define SLICE_ONION_FLAG_HIGH_END 8
 #define SLICE_ONION_FLAG_DONE 0x80
 struct SliceOnionLayout *gSliceOnionLayout;
-struct Unk0210bc6c *gSliceOnionPictures[7];
+struct Picture *gSliceOnionPictures[7];
 struct PictureFiles gSliceOnionSp00Files;
 struct PictureFiles gSliceOnionSp11Files;
 
 u8 gPanFryEggBgPaletteName[32] = "data/com/bg/MG_bg02_b00b.NCLR";
 s32 gSliceOnionTextIndex;
 struct SliceOnionCutBox gSliceOnionCutBox;
-struct Unk0210bc6c *gSliceOnionLinePictures[15];
+struct Picture *gSliceOnionLinePictures[15];
 
 void SliceOnionStart(void) {
     struct SliceOnionWork *work;
@@ -84,7 +84,7 @@ void SliceOnionPlayShowLines(void) {
     s32 cell;
     s32 slot;
     struct SliceOnionLayout *layout;
-    struct Unk0210bc6c *onion;
+    struct Picture *onion;
     u32 windows;
 
     work = GetCurrentTask();
@@ -271,7 +271,7 @@ void AdvanceSliceOnionCutMark(void) {
     struct Unk02039430Z *work;
     s32 slot;
     s32 frames;
-    struct Unk0210bc6c *line;
+    struct Picture *line;
     s32 lineX;
     s32 lineY;
     struct SliceOnionLayout *layout;
@@ -304,7 +304,7 @@ void AdvanceSliceOnionCutMark(void) {
 
 void SliceOnionPlayShowCut(void) {
     void (**updateSlot)();
-    struct Unk0210bc6c *halves;
+    struct Picture *halves;
 
     updateSlot = GetCurrentTask();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
@@ -341,7 +341,7 @@ void SliceOnionSetResult(void) {
 void SliceOnionSetCutBox(s32 kind) {
     s32 slot;
     struct Unk02038e60Z *work;
-    struct Unk0210bc6c *line;
+    struct Picture *line;
 
     work = GetCurrentTask();
     slot = work->mCutCount % gSliceOnionLayout->mLineCount + 7;

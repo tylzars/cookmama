@@ -278,10 +278,10 @@ s32 ArrangePlatePrintTitle(void) {
 }
 
 void ArrangePlateCreatePictures(void) {
-    struct Unk0210bc6c *backPicture;
-    struct Unk0210bc6c *singlePiece;
+    struct Picture *backPicture;
+    struct Picture *singlePiece;
     s32 i;
-    struct Unk0210bc6c *finishPicture;
+    struct Picture *finishPicture;
     void *removeModePicture;
 
     GetCurrentTask();

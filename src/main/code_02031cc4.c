@@ -25,7 +25,7 @@
 #include "registers.h"
 
 struct Unk0210b584 data_0210b584;
-struct Unk0210bc6c *gStewPictures[0x53];
+struct Picture *gStewPictures[0x53];
 
 struct TenderizeGoal gTenderizeGoals[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
 struct TenderizeVariantInfo gTenderizeVariants[3] = {{10, 0, 1}, {11, 1, 0}, {12, 1, 0}};

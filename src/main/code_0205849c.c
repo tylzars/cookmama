@@ -285,9 +285,9 @@ BOOL AdvanceKneadStrokeUnder(void) {
     s32 pieceY;
     s32 ringX;
     s32 ringY;
-    struct Unk0210bc6c *xPicture;
+    struct Picture *xPicture;
     s32 wobbleX;
-    struct Unk0210bc6c *yPicture;
+    struct Picture *yPicture;
     s32 pairSlot;
     s32 wobbleY;
     struct RandomState *randomX;

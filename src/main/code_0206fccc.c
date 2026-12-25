@@ -43,7 +43,7 @@ void SautePieceAppear(void) {
     struct SauteWork *waiting;
     s32 alpha;
     s32 age;
-    struct Unk0210bc6c *piece;
+    struct Picture *piece;
     struct SauteWork *parent;
     s32 variant;
 
@@ -98,7 +98,7 @@ void SautePieceCook(void) {
     struct SauteWork *overdone;
     struct SauteWork *done;
     struct RandomState *drift;
-    struct Unk0210bc6c *drifter;
+    struct Picture *drifter;
     s32 driftStep;
     s32 touchDx;
     s32 touchDy;
@@ -111,12 +111,12 @@ void SautePieceCook(void) {
     s32 sinIndex;
     s32 cosX;
     s32 sinY;
-    struct Unk0210bc6c *piece;
+    struct Picture *piece;
     s32 spin;
     struct RandomState *soundRandom;
     struct RandomState *turnRandom;
     s32 turn;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 panDx;
     s32 panDy;
     s32 edgeIndex;

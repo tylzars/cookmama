@@ -12,7 +12,7 @@ struct BreakEggResultWork;
 struct RemoveTendonRowValue;
 struct CookingState;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct BreakEggPictures;
 
 struct RemoveTendonWork {
@@ -27,7 +27,7 @@ struct RemoveTendonWork {
 };
 
 struct RemoveTendonPictures {
-    /* 0 */ struct Unk0210bc6c *mPictures[2];
+    /* 0 */ struct Picture *mPictures[2];
 };
 
 struct RemoveTendonOffset {
@@ -50,11 +50,11 @@ struct RemoveTendonRowValue {
 };
 
 struct BreakEggPictures {
-    /* 00 */ struct Unk0210bc6c *mPictures[4];
-    /* 10 */ struct Unk0210bc6c *mEggPicture;
-    /* 14 */ struct Unk0210bc6c *mContentsPicture;
-    /* 18 */ struct Unk0210bc6c *mFrontPicture;
-    /* 1c */ struct Unk0210bc6c *mOffsetPicture;
+    /* 00 */ struct Picture *mPictures[4];
+    /* 10 */ struct Picture *mEggPicture;
+    /* 14 */ struct Picture *mContentsPicture;
+    /* 18 */ struct Picture *mFrontPicture;
+    /* 1c */ struct Picture *mOffsetPicture;
 };
 
 extern struct RemoveTendonRowValue gRemoveTendonExampleFrameCounts[];

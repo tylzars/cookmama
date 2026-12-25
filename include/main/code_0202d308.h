@@ -12,7 +12,7 @@ struct PictureFiles;
 struct TextTable;
 struct TextEntry;
 struct TextChar;
-struct Unk0210bc6c;
+struct Picture;
 
 struct TextBounceTask {
     /* 00 */ s32 pad_00[3];
@@ -48,7 +48,7 @@ struct TextChar {
     /* 08 */ u16 mDelayFrames;
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ s32 mIndex;
-    /* 10 */ struct Unk0210bc6c *mPicture;
+    /* 10 */ struct Picture *mPicture;
 };
 
 struct TextEntry {

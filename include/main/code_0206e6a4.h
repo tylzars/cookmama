@@ -15,7 +15,7 @@ struct Unk0206ed6cZ;
 struct Unk0206ef28Z;
 struct CutParams;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct TouchState;
 struct TouchPoint;
 struct RandomState;
@@ -28,8 +28,8 @@ struct NumberChars {
 
 struct Unk0206ed6cZ {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 1c */ struct Picture *mUnk_1c;
+    /* 20 */ struct Picture *mUnk_20;
     /* 24 */ s32 pad_24[9];
     /* 48 */ s32 mUnk_48;
 };

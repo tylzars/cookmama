@@ -18,7 +18,7 @@ struct Unk0206df94Z;
 struct Unk0206e0b4Y;
 struct Unk0206e0b4Z;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct KeyState;
 struct Unk02113978;
 
@@ -29,7 +29,7 @@ struct Unk0206da6cX {
 
 struct Unk0206da6cY {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 20 */ struct Picture *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
 };

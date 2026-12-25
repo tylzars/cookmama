@@ -8,7 +8,7 @@ struct IntroWork;
 struct Unk0202274c;
 struct BackgroundSource;
 struct Unk020812e8B;
-struct Unk0210bc6c;
+struct Picture;
 
 struct IntroWork {
     /* 00 */ s32 pad_00[4];
@@ -17,7 +17,7 @@ struct IntroWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 mImageIndex;
-    /* 28 */ struct Unk0210bc6c *mPicture;
+    /* 28 */ struct Picture *mPicture;
 };
 
 struct Unk0202274c {

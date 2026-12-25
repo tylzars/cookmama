@@ -126,7 +126,7 @@ void SauteCreatePictures(void) {
     s32 index;
     s32 free;
     s32 x;
-    struct Unk0210bc6c *icon;
+    struct Picture *icon;
 
     work = GetCurrentTask();
     work->mPanPicture = CreatePicture(1, &gSauteAKsp00Files, 2, -1, 0);
@@ -193,7 +193,7 @@ void SautePlay(void) {
     s32 seasonings;
     s32 seasoning;
     s32 anim;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     struct Task *burst;
     s32 isSecond;
     s32 offsetY;

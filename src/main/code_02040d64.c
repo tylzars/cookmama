@@ -300,16 +300,16 @@ s32 CookAmountPrintTitle(void) {
 }
 
 void CookAmountCreatePictures(void) {
-    struct Unk0210bc6c *pan;
-    struct Unk0210bc6c *under;
-    struct Unk0210bc6c *picture0;
-    struct Unk0210bc6c *picture1;
-    struct Unk0210bc6c *picture2;
-    struct Unk0210bc6c *picture3;
+    struct Picture *pan;
+    struct Picture *under;
+    struct Picture *picture0;
+    struct Picture *picture1;
+    struct Picture *picture2;
+    struct Picture *picture3;
     s32 i;
-    struct Unk0210bc6c *lid;
-    struct Unk0210bc6c *switchPicture;
-    struct Unk0210bc6c *other;
+    struct Picture *lid;
+    struct Picture *switchPicture;
+    struct Picture *other;
 
     pan = CreatePicture(1, &gCookAmountKsp00Files, 2, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mPanPicture = pan;

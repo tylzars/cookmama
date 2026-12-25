@@ -4,11 +4,11 @@
 
 struct Unk0203285cU;
 struct Unk0203285cZ;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0203285cU {
-    /* 00 */ struct Unk0210bc6c *mPictures[56];
-    /* e0 */ struct Unk0210bc6c *mStirPicture;
+    /* 00 */ struct Picture *mPictures[56];
+    /* e0 */ struct Picture *mStirPicture;
 };
 
 struct Unk0203285cZ {

@@ -25,7 +25,7 @@
 s32 gCookAmountPieceCounts[2] = {0xa, 5};
 struct StageProgress *gCookAmountStage;
 s16 gCookAmountPieceInPan[10];
-struct Unk0210bc6c *gCookAmountPictures[0x20];
+struct Picture *gCookAmountPictures[0x20];
 struct PictureFiles gCookAmountKsp00Files;
 
 char gCookAmountFriedFormat[8] = "%s : %s";
@@ -72,10 +72,10 @@ void CookAmountPlay(void) {
     s32 i;
     s32 index;
     s32 dragged;
-    struct Unk0210bc6c *piece;
+    struct Picture *piece;
     s32 held;
     s32 column;
-    struct Unk0210bc6c *added;
+    struct Picture *added;
     s32 k;
 
     work = GetCurrentTask();
@@ -149,8 +149,8 @@ void CookAmountPlay(void) {
 
 void CookAmountWaitSwitchAnims(void) {
     struct Unk020408f4Z *work;
-    struct Unk0210bc6c *added;
-    struct Unk0210bc6c *reference;
+    struct Picture *added;
+    struct Picture *reference;
 
     work = GetCurrentTask();
     if ((work->mFlags & COOK_AMOUNT_SECOND_ANIM) == 0) {
@@ -176,11 +176,11 @@ void CookAmountWaitSwitchAnims(void) {
 void CookAmountCloseLid(void) {
     struct Unk020408f4Z *work;
     s32 panX;
-    struct Unk0210bc6c *lid;
+    struct Picture *lid;
     s32 lidX;
-    struct Unk0210bc6c *moved;
+    struct Picture *moved;
     s32 frames;
-    struct Unk0210bc6c *added;
+    struct Picture *added;
 
     work = GetCurrentTask();
     panX = gCookAmountPictures[0x12]->mX;

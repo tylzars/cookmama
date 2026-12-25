@@ -15,7 +15,7 @@ struct Unk020775bc;
 struct Unk02077834;
 struct Unk020788f8;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct StepPickEffectWork {
     /* 00 */ s32 pad_00[4];
@@ -24,9 +24,9 @@ struct StepPickEffectWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[3];
-    /* 30 */ struct Unk0210bc6c *mFrontPicture;
-    /* 34 */ struct Unk0210bc6c *mMiddlePicture;
-    /* 38 */ struct Unk0210bc6c *mBackPicture;
+    /* 30 */ struct Picture *mFrontPicture;
+    /* 34 */ struct Picture *mMiddlePicture;
+    /* 38 */ struct Picture *mBackPicture;
 };
 
 struct CheerBubbleWork {
@@ -38,7 +38,7 @@ struct CheerBubbleWork {
     /* 24 */ s32 mTextSlot;
     /* 28 */ s32 mShownCheerRequest;
     /* 2c */ s32 pad_2c[5];
-    /* 40 */ struct Unk0210bc6c *mPicture;
+    /* 40 */ struct Picture *mPicture;
 };
 
 struct BackButtonWork {
@@ -48,7 +48,7 @@ struct BackButtonWork {
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 mPopDelay;
     /* 2c */ void (*mNextSceneFunc)();
-    /* 30 */ struct Unk0210bc6c *mPicture;
+    /* 30 */ struct Picture *mPicture;
 };
 
 struct Unk0202beb4 {
@@ -98,7 +98,7 @@ struct Unk02077834 {
     /* c */ struct Unk0202beb4 *mUnk_0c;
 };
 
-struct Unk0210bc6c {
+struct Picture {
     /* 00 */ s32 mKind;
     /* 04 */ u16 mFlags;
     /* 06 */ s16 mX;

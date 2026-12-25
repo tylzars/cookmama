@@ -6,7 +6,7 @@ struct Unk0203058cZ;
 struct Unk020306d0Z;
 struct Unk020b0234;
 struct Unk0210b1cc;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0203058cZ {
     /* 00 */ s32 pad_00[4];
@@ -35,7 +35,7 @@ struct Unk020306d0Z {
 };
 
 struct Unk0210b1cc {
-    /* 000 */ struct Unk0210bc6c *mUnk_00[67];
+    /* 000 */ struct Picture *mUnk_00[67];
 };
 
 struct Unk020b0234 {

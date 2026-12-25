@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0204a5b4Z;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0204a5b4Z {
     /* 00 */ void (*mUpdateCallback)();

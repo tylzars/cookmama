@@ -11,7 +11,7 @@ struct Unk0203e42cZ;
 struct CoatWork;
 struct Unk02081d30B;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct CoatPictures;
 struct TossPanPictures;
 
@@ -67,28 +67,28 @@ struct CoatWork {
 };
 
 struct CoatPictures {
-    /* 00 */ struct Unk0210bc6c *mPictures[14];
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
+    /* 00 */ struct Picture *mPictures[14];
+    /* 38 */ struct Picture *mUnk_38;
 };
 
 struct TossPanPictures {
-    /* 00 */ struct Unk0210bc6c *mPictures[10];
-    /* 28 */ struct Unk0210bc6c *mPanPicture;
+    /* 00 */ struct Picture *mPictures[10];
+    /* 28 */ struct Picture *mPanPicture;
     /* 2c */ u8 pad_2c[0x28];
-    /* 54 */ struct Unk0210bc6c *mSwitchPicture;
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
-    /* 5c */ struct Unk0210bc6c *mUnk_5c;
-    /* 60 */ struct Unk0210bc6c *mFoodPicture;
-    /* 64 */ struct Unk0210bc6c *mUnk_64;
-    /* 68 */ struct Unk0210bc6c *mUnk_68;
-    /* 6c */ struct Unk0210bc6c *mUnk_6c;
-    /* 70 */ struct Unk0210bc6c *mUnk_70;
-    /* 74 */ struct Unk0210bc6c *mUnk_74;
-    /* 78 */ struct Unk0210bc6c *mUnk_78;
-    /* 7c */ struct Unk0210bc6c *mUnk_7c;
-    /* 80 */ struct Unk0210bc6c *mUnk_80;
-    /* 84 */ struct Unk0210bc6c *mUnk_84;
-    /* 88 */ struct Unk0210bc6c *mUnk_88;
+    /* 54 */ struct Picture *mSwitchPicture;
+    /* 58 */ struct Picture *mUnk_58;
+    /* 5c */ struct Picture *mUnk_5c;
+    /* 60 */ struct Picture *mFoodPicture;
+    /* 64 */ struct Picture *mUnk_64;
+    /* 68 */ struct Picture *mUnk_68;
+    /* 6c */ struct Picture *mUnk_6c;
+    /* 70 */ struct Picture *mUnk_70;
+    /* 74 */ struct Picture *mUnk_74;
+    /* 78 */ struct Picture *mUnk_78;
+    /* 7c */ struct Picture *mUnk_7c;
+    /* 80 */ struct Picture *mUnk_80;
+    /* 84 */ struct Picture *mUnk_84;
+    /* 88 */ struct Picture *mUnk_88;
 };
 
 extern struct CoatPictures gCoatPictures;

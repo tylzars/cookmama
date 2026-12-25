@@ -11,7 +11,7 @@ struct SliceOnionWork;
 struct PanFryEggNoteList;
 struct SliceOnionLayout;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct SliceOnionPictures;
 
 struct SliceOnionCutBox {
@@ -43,7 +43,7 @@ struct SliceOnionLayout {
 };
 
 struct SliceOnionPictures {
-    /* 00 */ struct Unk0210bc6c *mPictures[4];
+    /* 00 */ struct Picture *mPictures[4];
     /* 10 */ s32 mUnk_10;
 };
 
@@ -52,8 +52,8 @@ extern u8 gPanFryEggBgPaletteName[];
 extern struct SliceOnionLayout *gSliceOnionLayout;
 extern s32 gSliceOnionTextIndex;
 extern struct SliceOnionCutBox gSliceOnionCutBox;
-extern struct Unk0210bc6c *gSliceOnionPictures[];
-extern struct Unk0210bc6c *gSliceOnionLinePictures[15];
+extern struct Picture *gSliceOnionPictures[];
+extern struct Picture *gSliceOnionLinePictures[15];
 extern struct PictureFiles gSliceOnionSp00Files;
 extern struct PictureFiles gSliceOnionSp11Files;
 

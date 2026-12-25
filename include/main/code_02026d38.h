@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct OpeningPicturesWork;
-struct Unk0210bc6c;
+struct Picture;
 
 struct OpeningPicturesWork {
     /* 00 */ s32 pad_00[4];
@@ -13,7 +13,7 @@ struct OpeningPicturesWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 mBlendWeight;
-    /* 2c */ struct Unk0210bc6c *mPictures[0x14];
+    /* 2c */ struct Picture *mPictures[0x14];
 };
 
 extern u8 gOpeningAnimFiles[];

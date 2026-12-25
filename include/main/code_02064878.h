@@ -7,13 +7,13 @@
 struct GuideWork;
 struct Unk020651b4X;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk020651b4X {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c[7];
+    /* 1c */ struct Picture *mUnk_1c[7];
     /* 38 */ struct GuideWork *mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;

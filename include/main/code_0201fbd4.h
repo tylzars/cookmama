@@ -7,14 +7,14 @@
 struct PourWork;
 struct PictureFileNames;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct PourWork {
     /* 00 */ s32 pad_00[8];
     /* 20 */ s32 mState;
-    /* 24 */ struct Unk0210bc6c *mKsp00Picture;
-    /* 28 */ struct Unk0210bc6c *mSp00Picture;
-    /* 2c */ struct Unk0210bc6c *mYaji00Picture;
+    /* 24 */ struct Picture *mKsp00Picture;
+    /* 28 */ struct Picture *mSp00Picture;
+    /* 2c */ struct Picture *mYaji00Picture;
 };
 
 extern s32 gSeparateStockRunning;

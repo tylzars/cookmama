@@ -12,7 +12,7 @@ struct Unk020227c4X;
 struct Unk020227c4Y;
 struct RecipeMarkerWork;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct PauseWork {
     /* 00 */ void (*mUpdateCallback)();
@@ -22,7 +22,7 @@ struct PauseWork {
     /* 24 */ s32 mFirstWeight;
     /* 28 */ s32 mSecondWeight;
     /* 2c */ s32 mSavedClockState;
-    /* 30 */ struct Unk0210bc6c *mPausePicture;
+    /* 30 */ struct Picture *mPausePicture;
 };
 
 struct PauseWaitWork {
@@ -60,9 +60,9 @@ struct RecipeMarkerWork {
     /* 28 */ s16 mX;
     /* 2a */ s16 mY;
     /* 2c */ s32 pad_2c[1];
-    /* 30 */ struct Unk0210bc6c *mPicture;
-    /* 34 */ struct Unk0210bc6c *mTrailPicture;
-    /* 38 */ struct Unk0210bc6c *mTailPicture;
+    /* 30 */ struct Picture *mPicture;
+    /* 34 */ struct Picture *mTrailPicture;
+    /* 38 */ struct Picture *mTailPicture;
 };
 
 extern s32 gRecipeSelectState;

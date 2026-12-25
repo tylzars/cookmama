@@ -27,16 +27,16 @@ void AdvanceStepResult(void) {
     s32 layers;
     s32 cell;
     s32 popFrame;
-    struct Unk0210bc6c *settlingPicture;
-    struct Unk0210bc6c *fullPicture;
-    struct Unk0210bc6c *cellPicture;
-    struct Unk0210bc6c *growingPicture;
-    struct Unk0210bc6c *raisedPicture;
-    struct Unk0210bc6c *shrinkingPicture;
-    struct Unk0210bc6c *smallPicture;
-    struct Unk0210bc6c *loweredPicture;
-    struct Unk0210bc6c *enlargingPicture;
-    struct Unk0210bc6c *bigPicture;
+    struct Picture *settlingPicture;
+    struct Picture *fullPicture;
+    struct Picture *cellPicture;
+    struct Picture *growingPicture;
+    struct Picture *raisedPicture;
+    struct Picture *shrinkingPicture;
+    struct Picture *smallPicture;
+    struct Picture *loweredPicture;
+    struct Picture *enlargingPicture;
+    struct Picture *bigPicture;
     s32 cookMode;
 
     touch = GetPressedTouch();

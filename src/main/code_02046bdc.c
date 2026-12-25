@@ -234,14 +234,14 @@ void RiceBallPlayWrap(void) {
 
 void RiceBallPlayFinishBall(void) {
     struct RiceBallWork *work;
-    struct Unk0210bc6c *wrap;
+    struct Picture *wrap;
     s32 wrapY;
-    struct Unk0210bc6c *loweredWrap;
+    struct Picture *loweredWrap;
     s32 waited;
-    struct Unk0210bc6c *ball;
-    struct Unk0210bc6c *thirdPicture;
-    struct Unk0210bc6c *sheet;
-    struct Unk0210bc6c *returning;
+    struct Picture *ball;
+    struct Picture *thirdPicture;
+    struct Picture *sheet;
+    struct Picture *returning;
     s32 ballX;
 
     work = GetCurrentTask();
@@ -434,18 +434,18 @@ s32 PourHotWaterPrintTitle(void) {
 }
 
 void PourHotWaterCreatePictures(void) {
-    struct Unk0210bc6c *potBack;
-    struct Unk0210bc6c *cupPart;
-    struct Unk0210bc6c *cupPart2;
-    struct Unk0210bc6c *cupPart3;
-    struct Unk0210bc6c *hint;
-    struct Unk0210bc6c *pot;
-    struct Unk0210bc6c *stream;
+    struct Picture *potBack;
+    struct Picture *cupPart;
+    struct Picture *cupPart2;
+    struct Picture *cupPart3;
+    struct Picture *hint;
+    struct Picture *pot;
+    struct Picture *stream;
     s32 i;
     s32 y;
     s32 slot;
-    struct Unk0210bc6c *surface;
-    struct Unk0210bc6c *overflow;
+    struct Picture *surface;
+    struct Picture *overflow;
 
     GetCurrentTask();
     potBack = CreatePicture(1, &gPourHotWaterSp00Files, 0, -1, 0);

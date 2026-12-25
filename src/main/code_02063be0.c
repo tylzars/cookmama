@@ -29,8 +29,8 @@ void (*data_020bd638[8])() = {func_02064454, func_020643b8, func_02063f5c, func_
 
 void func_020646ec(void) {
     struct Unk02064454X *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v2;
+    struct Picture *v3;
     s32 v4;
 
     v1 = GetCurrentTask();

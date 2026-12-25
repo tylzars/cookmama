@@ -11,7 +11,7 @@ struct Unk020383bcT;
 struct Unk020383bcU;
 struct Unk02038698Z;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 struct BubbleWork;
 struct CookUPictures;
 
@@ -45,12 +45,12 @@ struct BubbleWork {
 };
 
 struct CookUPictures {
-    /* 00 */ struct Unk0210bc6c *mUnk_00;
-    /* 04 */ struct Unk0210bc6c *mClockSprite;
-    /* 08 */ struct Unk0210bc6c *mUnk_08;
-    /* 0c */ struct Unk0210bc6c *mUnk_0c;
-    /* 10 */ struct Unk0210bc6c *mUnk_10;
-    /* 14 */ struct Unk0210bc6c *mBubbleSprite;
+    /* 00 */ struct Picture *mUnk_00;
+    /* 04 */ struct Picture *mClockSprite;
+    /* 08 */ struct Picture *mUnk_08;
+    /* 0c */ struct Picture *mUnk_0c;
+    /* 10 */ struct Picture *mUnk_10;
+    /* 14 */ struct Picture *mBubbleSprite;
 };
 
 extern char gBubblePaletteName[];
@@ -66,7 +66,7 @@ extern struct CookUPictures gCookUPictures;
 extern struct PictureFiles gMess02Files;
 extern struct PictureFiles gBubbleFiles;
 extern struct PictureFiles gCookUFiles;
-extern struct Unk0210bc6c *gSliceSprites[9];
+extern struct Picture *gSliceSprites[9];
 extern struct PictureFiles gSliceSp10Files;
 
 void FreeCookUPictures(void);

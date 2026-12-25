@@ -28,7 +28,7 @@ struct StewRecipe;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210b8ac;
-struct Unk0210bc6c;
+struct Picture;
 
 #define STEW_FLAG_SWIPED 2
 #define STEW_FLAG_STARTED 8
@@ -99,8 +99,8 @@ struct Unk02032598Z {
 };
 
 struct Unk0203270cW {
-    /* 000 */ struct Unk0210bc6c *mPictures[78];
-    /* 138 */ struct Unk0210bc6c *mSurfacePicture;
+    /* 000 */ struct Picture *mPictures[78];
+    /* 138 */ struct Picture *mSurfacePicture;
     /* 13c */ s32 pad_13c[2];
     /* 144 */ struct Unk0203270cY *mAddedPicture;
 };
@@ -183,44 +183,44 @@ struct StewRecipe {
 };
 
 struct Unk0210b8ac {
-    /* 000 */ struct Unk0210bc6c *mUnk_00;
+    /* 000 */ struct Picture *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0x24];
-    /* 02c */ struct Unk0210bc6c *mUnk_2c;
+    /* 02c */ struct Picture *mUnk_2c;
     /* 030 */ u8 pad_30[0x18];
     /* 048 */ struct Unk0204072c *mUnk_48;
     /* 04c */ s32 mUnk_4c;
     /* 050 */ s32 mUnk_50;
     /* 054 */ s32 mUnk_54;
     /* 058 */ s32 mUnk_58;
-    /* 05c */ struct Unk0210bc6c *mUnk_5c;
+    /* 05c */ struct Picture *mUnk_5c;
     /* 060 */ u8 pad_60[0x8];
     /* 068 */ struct Unk0204072cB *mUnk_68;
-    /* 06c */ struct Unk0210bc6c *mUnk_6c;
+    /* 06c */ struct Picture *mUnk_6c;
     /* 070 */ s32 mUnk_70;
     /* 074 */ u8 pad_74[0x8];
     /* 07c */ struct Unk02040810 *mUnk_7c;
     /* 080 */ u8 pad_80[0x28];
     /* 0a8 */ s32 mUnk_a8;
     /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ struct Unk0210bc6c *mUnk_b0;
-    /* 0b4 */ struct Unk0210bc6c *mUnk_b4;
-    /* 0b8 */ struct Unk0210bc6c *mUnk_b8;
-    /* 0bc */ struct Unk0210bc6c *mUnk_bc;
-    /* 0c0 */ struct Unk0210bc6c *mUnk_c0;
-    /* 0c4 */ struct Unk0210bc6c *mUnk_c4;
-    /* 0c8 */ struct Unk0210bc6c *mUnk_c8;
-    /* 0cc */ struct Unk0210bc6c *mUnk_cc;
+    /* 0b0 */ struct Picture *mUnk_b0;
+    /* 0b4 */ struct Picture *mUnk_b4;
+    /* 0b8 */ struct Picture *mUnk_b8;
+    /* 0bc */ struct Picture *mUnk_bc;
+    /* 0c0 */ struct Picture *mUnk_c0;
+    /* 0c4 */ struct Picture *mUnk_c4;
+    /* 0c8 */ struct Picture *mUnk_c8;
+    /* 0cc */ struct Picture *mUnk_cc;
     /* 0d0 */ u8 pad_d0[0x8];
-    /* 0d8 */ struct Unk0210bc6c *mUnk_d8;
-    /* 0dc */ struct Unk0210bc6c *mUnk_dc;
-    /* 0e0 */ struct Unk0210bc6c *mStirPicture;
+    /* 0d8 */ struct Picture *mUnk_d8;
+    /* 0dc */ struct Picture *mUnk_dc;
+    /* 0e0 */ struct Picture *mStirPicture;
     /* 0e4 */ u8 pad_e4[0x54];
-    /* 138 */ struct Unk0210bc6c *mUnk_138;
+    /* 138 */ struct Picture *mUnk_138;
     /* 13c */ s32 mUnk_13c;
     /* 140 */ s32 mUnk_140;
     /* 144 */ struct Unk02032598 *mAddedPicture;
-    /* 148 */ struct Unk0210bc6c *mUnk_148;
+    /* 148 */ struct Picture *mUnk_148;
 };
 
 extern struct TenderizeGoal gTenderizeGoals[5];
@@ -229,7 +229,7 @@ extern struct CookingState *gTenderizeCooking;
 extern struct PictureFiles gTenderizeFiles[5];
 extern s16 gStewRecipeIndex;
 extern struct StewRecipe *gStewRecipe;
-extern struct Unk0210bc6c *gStewPictures[0x53];
+extern struct Picture *gStewPictures[0x53];
 extern struct PictureFiles gStewSp10Files;
 
 void TenderizePlay(void);

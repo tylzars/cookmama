@@ -24,7 +24,7 @@
 
 struct CookingState *gRollCoatingCooking;
 s32 gRollCoatingVariant;
-struct Unk0210bc6c *gRollCoatingPictures[0xb];
+struct Picture *gRollCoatingPictures[0xb];
 
 struct SliceOnionLayout gSliceOnionLayoutData[21] = {
     {2, {1}, {{0, -20}, {0, 25}}},
@@ -71,8 +71,8 @@ void RollCoatingPlay(void) {
     s32 endX;
     s32 rightLimit;
     s32 pressedIndex;
-    struct Unk0210bc6c *rightPicture;
-    struct Unk0210bc6c *leftPicture;
+    struct Picture *rightPicture;
+    struct Picture *leftPicture;
     s32 rolledIndex;
     s32 coatAnim;
     struct RollCoatingNewRollWork *rollWork;
@@ -237,8 +237,8 @@ void RollCoatingRollPiece(void) {
 void RollCoatingLiftPiece(void) {
     struct RollCoatingRollWork *work;
     s32 lastIndex;
-    struct Unk0210bc6c *piecePicture;
-    struct Unk0210bc6c *coatPicture;
+    struct Picture *piecePicture;
+    struct Picture *coatPicture;
     s16 baseY;
     s32 pictureIndex;
     s16 *doneCount;

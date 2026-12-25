@@ -9,19 +9,19 @@ struct InfoMenuWork;
 struct Rect;
 struct Unk0202ae20;
 struct Unk0202ae20B;
-struct Unk0210bc6c;
+struct Picture;
 
 struct InfoMenuWork {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
+    /* 24 */ struct Picture *mUnk_24;
+    /* 28 */ struct Picture *mUnk_28;
+    /* 2c */ struct Picture *mUnk_2c;
     /* 30 */ s32 pad_30[5];
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
-    /* 48 */ struct Unk0210bc6c *mEyePicture;
-    /* 4c */ struct Unk0210bc6c *mUnk_4c;
+    /* 44 */ struct Picture *mUnk_44;
+    /* 48 */ struct Picture *mEyePicture;
+    /* 4c */ struct Picture *mUnk_4c;
 };
 
 struct Rect {

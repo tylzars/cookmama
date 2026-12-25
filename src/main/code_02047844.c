@@ -32,7 +32,7 @@ struct PictureFiles gRiceBallMainFontFiles;
 struct PictureFiles gRiceBallFontFiles;
 
 struct PictureFiles gRiceBallSp10Files;
-struct Unk0210bc6c *gFryDumplingPictures[0x40];
+struct Picture *gFryDumplingPictures[0x40];
 
 void FryDumplingCheckTurn(void) {
     struct Unk020481f0Z *work;
@@ -40,7 +40,7 @@ void FryDumplingCheckTurn(void) {
     struct TouchPoint *pressed;
     s32 flags;
     s32 i;
-    struct Unk0210bc6c *hole;
+    struct Picture *hole;
     s32 touchX;
     s32 holeX;
     s32 holeY;
@@ -290,7 +290,7 @@ void RiceBallPrintTitleAndPictures(void) {
     for (i = 0; i < 3; i++) {
         slot = i + 0xd;
         ((s32 *) &gRiceBallPictures)[slot] = (s32) CreatePicture(4, &gRiceBallUp00Files, 0, -1, 0);
-        PlacePicture((struct Unk0210bc6c *) ((s32 *) &gRiceBallPictures)[slot], -0x32, 0xb0, 1);
+        PlacePicture((struct Picture *) ((s32 *) &gRiceBallPictures)[slot], -0x32, 0xb0, 1);
     }
 }
 
@@ -300,32 +300,32 @@ void RiceBallCreatePictures(void) {
     struct RandomState *randomY;
     u16 randomX;
 
-    ((struct Unk0210bc6c **) &gRiceBallPictures)[0] = CreatePicture(1, &gRiceBallSp00Files, 0, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[0], 0x78, 0x78, 0xa);
-    ((struct Unk0210bc6c **) &gRiceBallPictures)[1] = CreatePicture(1, &gRiceBallSp00Files, 2, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[1], 0xf0, 0x78, 5);
-    ((struct Unk0210bc6c **) &gRiceBallPictures)[2] = CreatePicture(1, &gRiceBallSp10Files, 0, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[2], -0x32, 0x78, 9);
+    ((struct Picture **) &gRiceBallPictures)[0] = CreatePicture(1, &gRiceBallSp00Files, 0, -1, 0);
+    PlacePicture(((struct Picture **) &gRiceBallPictures)[0], 0x78, 0x78, 0xa);
+    ((struct Picture **) &gRiceBallPictures)[1] = CreatePicture(1, &gRiceBallSp00Files, 2, -1, 0);
+    PlacePicture(((struct Picture **) &gRiceBallPictures)[1], 0xf0, 0x78, 5);
+    ((struct Picture **) &gRiceBallPictures)[2] = CreatePicture(1, &gRiceBallSp10Files, 0, -1, 0);
+    PlacePicture(((struct Picture **) &gRiceBallPictures)[2], -0x32, 0x78, 9);
     for (i = 0; i < 3; i++) {
-        ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3] = CreatePicture(1, &gRiceBallSp10Files, 6, -1, 0);
+        ((struct Picture **) &gRiceBallPictures)[i + 3] = CreatePicture(1, &gRiceBallSp10Files, 6, -1, 0);
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         randomX = (u32) ((random->mValue >> 0x10) * 0x28) >> 0x10;
         randomY = GetRandomState();
         randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
-        PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3], (s16) (randomX + 0x6e),
+        PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 3], (s16) (randomX + 0x6e),
                      (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e), 0xb);
-        ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 6] = CreatePicture(1, &gRiceBallSp10Files, 7, -1, 0);
-        PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[i + 6],
-                     ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3]->mX,
-                     ((struct Unk0210bc6c **) &gRiceBallPictures)[i + 3]->mY, 0xc);
+        ((struct Picture **) &gRiceBallPictures)[i + 6] = CreatePicture(1, &gRiceBallSp10Files, 7, -1, 0);
+        PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 6],
+                     ((struct Picture **) &gRiceBallPictures)[i + 3]->mX,
+                     ((struct Picture **) &gRiceBallPictures)[i + 3]->mY, 0xc);
     }
-    ((struct Unk0210bc6c **) &gRiceBallPictures)[9] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[9], -0x32, 0x32, 8);
-    ((struct Unk0210bc6c **) &gRiceBallPictures)[10] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[10], -0x32, 0x32, 3);
-    ((struct Unk0210bc6c **) &gRiceBallPictures)[12] = CreatePicture(1, &gRiceBallAKsp01Files, 0, -1, 0);
-    PlacePicture(((struct Unk0210bc6c **) &gRiceBallPictures)[12], 0x82, 0x32, 0xd);
+    ((struct Picture **) &gRiceBallPictures)[9] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
+    PlacePicture(((struct Picture **) &gRiceBallPictures)[9], -0x32, 0x32, 8);
+    ((struct Picture **) &gRiceBallPictures)[10] = CreatePicture(1, &gRiceBallSp10Files, 9, -1, 0);
+    PlacePicture(((struct Picture **) &gRiceBallPictures)[10], -0x32, 0x32, 3);
+    ((struct Picture **) &gRiceBallPictures)[12] = CreatePicture(1, &gRiceBallAKsp01Files, 0, -1, 0);
+    PlacePicture(((struct Picture **) &gRiceBallPictures)[12], 0x82, 0x32, 0xd);
 }
 
 void RiceBallPlayPrepare(void) {
@@ -346,7 +346,7 @@ void RiceBallPlayPrepare(void) {
         raisedPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
         *(u16 *) ((u8 *) raisedPicture + 8) = *(s16 *) ((u8 *) raisedPicture + 8) - 3;
     } else if (frames == 0x14) {
-        SetPictureAnim((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &gRiceBallPictures + 4)), 0);
+        SetPictureAnim((struct Picture *) (*(s32 *) ((u8 *) &gRiceBallPictures + 4)), 0);
     } else if (frames >= 0x34) {
         if (frames < 0x44) {
             if (frames == 0x34 && *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallCooking) + 0x16) != 4) {
@@ -358,7 +358,7 @@ void RiceBallPlayPrepare(void) {
             loweredPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
             *(u16 *) ((u8 *) loweredPicture + 8) = *(s16 *) ((u8 *) loweredPicture + 8) + 4;
         } else if (frames == 0x44) {
-            PlacePicture((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &gRiceBallPictures + 8)), 0x78, 0x78, 9);
+            PlacePicture((struct Picture *) (*(s32 *) ((u8 *) &gRiceBallPictures + 8)), 0x78, 0x78, 9);
             *(u16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + 4) + 6) = 0x78;
             *(u16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + 4) + 8) = 0x78;
         } else if (frames >= 0x44) {

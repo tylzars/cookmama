@@ -65,13 +65,13 @@ void AdvanceTitleMenu(void) {
 void AdvanceTitleTopPictures(void) {
     struct TitleTopWork *work;
     s32 state;
-    struct Unk0210bc6c *flat;
+    struct Picture *flat;
     s32 frames;
-    struct Unk0210bc6c *growX;
-    struct Unk0210bc6c *growY;
-    struct Unk0210bc6c *settleX;
-    struct Unk0210bc6c *settleY;
-    struct Unk0210bc6c *full;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
 
     work = GetCurrentTask();
     state = work->mState;
@@ -150,11 +150,11 @@ void AdvanceTitleButton(void) {
     struct CookingState *cooking;
     struct TitlePictureWork *work;
     s32 frames;
-    struct Unk0210bc6c *growX;
-    struct Unk0210bc6c *growY;
-    struct Unk0210bc6c *settleX;
-    struct Unk0210bc6c *settleY;
-    struct Unk0210bc6c *full;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
 
     GetPressedTouch();
     cooking = GetCooking();
@@ -229,13 +229,13 @@ void AdvanceTitleSidePicture(void) {
     struct RandomState *fileRandom;
     u16 fileIndex;
     struct RandomState *imageRandom;
-    struct Unk0210bc6c *flat;
+    struct Picture *flat;
     s32 frames;
-    struct Unk0210bc6c *growX;
-    struct Unk0210bc6c *growY;
-    struct Unk0210bc6c *settleX;
-    struct Unk0210bc6c *settleY;
-    struct Unk0210bc6c *full;
+    struct Picture *growX;
+    struct Picture *growY;
+    struct Picture *settleX;
+    struct Picture *settleY;
+    struct Picture *full;
 
     GetPressedTouch();
     GetCooking();
@@ -355,7 +355,7 @@ void SetupTitleWobble(struct TitlePictureWork *work) {
 }
 
 void UpdateTitleWobble(struct TitlePictureWork *work) {
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s32 scaleAxis;
     s32 scaleX;
     s32 scaleY;
@@ -364,16 +364,16 @@ void UpdateTitleWobble(struct TitlePictureWork *work) {
     u16 nextScaleX;
     u16 nextScaleY;
     s32 shrinking;
-    struct Unk0210bc6c *smallPicture;
+    struct Picture *smallPicture;
     s32 nowGrowing;
-    struct Unk0210bc6c *bigPicture;
+    struct Picture *bigPicture;
     s32 nowShrinking;
-    struct Unk0210bc6c *fullPicture;
+    struct Picture *fullPicture;
     s32 frames;
     s32 backward;
     s32 nowForward;
     s32 nowBackward;
-    struct Unk0210bc6c *homePicture;
+    struct Picture *homePicture;
 
     picture = work->mPicture;
     scaleAxis = work->mScaleAxis;

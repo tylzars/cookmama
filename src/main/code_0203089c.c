@@ -45,29 +45,29 @@ void func_0203089c(void) {
     struct RandomState *v12;
     s32 v13;
     s32 v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    struct Unk0210bc6c *v17;
+    struct Picture *v15;
+    struct Picture *v16;
+    struct Picture *v17;
     s32 v18;
-    struct Unk0210bc6c *v19;
+    struct Picture *v19;
     u32 v20;
     s32 v21;
     s32 v22;
     s32 v23;
     s32 v42;
-    struct Unk0210bc6c *v44;
+    struct Picture *v44;
     s32 v45;
     s32 v46;
-    struct Unk0210bc6c *v47;
+    struct Picture *v47;
     u32 v48;
     s32 v49;
-    struct Unk0210bc6c *v50;
-    struct Unk0210bc6c *v51;
+    struct Picture *v50;
+    struct Picture *v51;
     s32 v52;
     s32 v53;
     s32 v54;
-    struct Unk0210bc6c *v58;
-    struct Unk0210bc6c *v59;
+    struct Picture *v58;
+    struct Picture *v59;
     s32 v60;
 
     v1 = GetCurrentTask();
@@ -295,8 +295,8 @@ void func_0203089c(void) {
                         }
                     }
                     if (v49 + data_0210b1cc.mUnk_00[v43]->mX <= -0x50) {
-                        FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210b1cc.mUnk_00[v45]);
-                        FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210b1cc.mUnk_00[v43]);
+                        FreePictureAndClearPointer((struct Picture **) &data_0210b1cc.mUnk_00[v45]);
+                        FreePictureAndClearPointer((struct Picture **) &data_0210b1cc.mUnk_00[v43]);
                         v1->mUnk_38 = v1->mUnk_38 + 1;
                         if (v1->mUnk_38 >= v1->mUnk_36) {
                             RecordStepResultWrapper((v1->mUnk_24 & 2) != 0 ? 1 : 0);

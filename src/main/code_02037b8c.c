@@ -28,7 +28,7 @@ struct PictureFiles gCookUFiles;
 void SliceRecreateGuide(void) {
     struct Unk02038698Z *work;
     s32 index;
-    struct Unk0210bc6c *sprite;
+    struct Picture *sprite;
     s32 x;
     s16 y;
 
@@ -218,8 +218,8 @@ void RequestNextScene(void (*nextScene)()) {
 
 void InitBubble(void *fontFiles) {
     struct PictureFileNames *names;
-    struct Unk0210bc6c *sprite;
-    struct Unk0210bc6c *scaled;
+    struct Picture *sprite;
+    struct Picture *scaled;
     struct BubbleWork *bubble;
     struct PictureFileNames pictureNames = {
         {2, "data/tonaki/obj/MG039_up00.NCGR", 0, "data/tonaki/obj/MG039_up00.NCER"}};
@@ -271,18 +271,18 @@ void HideBubble(void) {
 void UpdateBubble(void) {
     s32 flags;
     struct BubbleWork *bubble;
-    struct Unk0210bc6c *sprite;
+    struct Picture *sprite;
     s32 scale;
     u16 clampedScale;
-    struct Unk0210bc6c *shrinking;
-    struct Unk0210bc6c *shrunk;
+    struct Picture *shrinking;
+    struct Picture *shrunk;
     struct BubbleWork *hidden;
     struct BubbleWork *unshown;
     struct BubbleWork *closed;
-    struct Unk0210bc6c *growing;
-    struct Unk0210bc6c *growingY;
-    struct Unk0210bc6c *grown;
-    struct Unk0210bc6c *fullSprite;
+    struct Picture *growing;
+    struct Picture *growingY;
+    struct Picture *grown;
+    struct Picture *fullSprite;
 
     flags = gBubbleWork->mFlags;
     if ((flags & 8) != 0 && (flags & 0x40) == 0) {
@@ -354,7 +354,7 @@ void NopCookUTask(void) {
 
 void ExitCookUTask(void) {
     s32 i;
-    struct Unk0210bc6c **sprite;
+    struct Picture **sprite;
 
     i = 0;
     sprite = &gCookUPictures.mUnk_00;
@@ -382,7 +382,7 @@ void FreeCookUPictures(void) {
             DeleteText(4, gBubbleTextIndex);
         }
     }
-    FreePictureAndClearPointer((struct Unk0210bc6c **) (&gCookUPictures));
+    FreePictureAndClearPointer((struct Picture **) (&gCookUPictures));
     FreePictureAndClearPointer(&gCookUPictures.mUnk_08);
     FreePictureAndClearPointer(&gCookUPictures.mUnk_0c);
     FreePictureAndClearPointer(&gCookUPictures.mUnk_10);

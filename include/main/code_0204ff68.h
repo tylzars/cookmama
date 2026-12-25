@@ -15,7 +15,7 @@ struct SteamStartWork;
 struct RemoveTendonResultWork;
 struct PictureFiles;
 struct StageProgress;
-struct Unk0210bc6c;
+struct Picture;
 struct RemoveTendonTendon;
 
 struct SteamRect {
@@ -62,7 +62,7 @@ struct RemoveTendonResultWork {
 };
 
 struct RemoveTendonTendon {
-    /* 00 */ struct Unk0210bc6c *mPicture;
+    /* 00 */ struct Picture *mPicture;
     /* 04 */ s16 mLeft;
     /* 06 */ s16 mTop;
     /* 08 */ s16 mRight;

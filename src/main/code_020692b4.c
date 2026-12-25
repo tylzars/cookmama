@@ -36,9 +36,9 @@ struct PictureFiles data_021131d8;
 struct PictureFiles data_02113240[1];
 
 void func_02069d40(s32 a0) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+    struct Picture *v1;
+    struct Picture *v2;
+    struct Picture *v3;
 
     GetCurrentTask();
     if (a0 == 0) {
@@ -181,8 +181,8 @@ void func_02069a00(void) {
 
 void func_020697ac(void) {
     struct Unk020693dcZ *v1;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
+    struct Picture *v3;
+    struct Picture *v4;
 
     v1 = GetCurrentTask();
     v1->mUnk_1c = CreatePicture(1, &data_02113108, data_02113104 == 2, -1, 0);

@@ -24,7 +24,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0210bc6c *gSeparateYolkSprites[4];
+struct Picture *gSeparateYolkSprites[4];
 
 struct StageProgress *gSeparateYolkStage;
 

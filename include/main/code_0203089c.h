@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk020b056c {
     /* 0 */ s16 mUnk_00;

@@ -42,7 +42,7 @@ struct PictureFiles gSteamFontFiles;
 void RemoveTendonCreateCutPicture(void) {
     struct Unk0203058cZ *work;
     s32 offset;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
     s16 oldX;
     s16 oldY;
     s32 anim;
@@ -52,10 +52,10 @@ void RemoveTendonCreateCutPicture(void) {
         return;
     }
     offset = work->mUnk_24 * 0x14;
-    picture = *(struct Unk0210bc6c **) ((u8 *) gRemoveTendonTendons + offset);
+    picture = *(struct Picture **) ((u8 *) gRemoveTendonTendons + offset);
     oldX = picture->mX;
     oldY = picture->mY;
-    FreePictureAndClearPointer((struct Unk0210bc6c **) ((u8 *) gRemoveTendonTendons + offset));
+    FreePictureAndClearPointer((struct Picture **) ((u8 *) gRemoveTendonTendons + offset));
     anim = gRemoveTendonTendons[work->mUnk_24].mIsSideways == FALSE ? 5 : 1;
     gRemoveTendonTendons[work->mUnk_24].mPicture = CreatePicture(3, &gRemoveTendonMainSp00Files, anim, -1, 0);
     PlacePicture(gRemoveTendonTendons[work->mUnk_24].mPicture, oldX, oldY, 1);

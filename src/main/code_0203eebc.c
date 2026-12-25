@@ -77,9 +77,9 @@ void TossPanServe(void) {
 }
 
 void TossPanDropFood(void) {
-    struct Unk0210bc6c *food;
+    struct Picture *food;
     s32 yPos;
-    struct Unk0210bc6c *picture;
+    struct Picture *picture;
 
     food = gTossPanPictures.mFoodPicture;
     yPos = food->mY;
@@ -97,9 +97,9 @@ void TossPanDropFood(void) {
 
 void TossPanWaitEnd(void) {
     struct Unk0203058cZ *work;
-    struct Unk0210bc6c *pan;
+    struct Picture *pan;
     s32 panX;
-    struct Unk0210bc6c *fading;
+    struct Picture *fading;
     s32 i;
     struct RandomState *random;
     struct RandomState *randomX;

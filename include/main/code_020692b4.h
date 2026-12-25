@@ -7,19 +7,19 @@
 struct PictureFileNames;
 struct Unk020693dcZ;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk020693dcZ {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 1c */ struct Picture *mUnk_1c;
+    /* 20 */ struct Picture *mUnk_20;
+    /* 24 */ struct Picture *mUnk_24;
+    /* 28 */ struct Picture *mUnk_28;
+    /* 2c */ struct Picture *mUnk_2c;
+    /* 30 */ struct Picture *mUnk_30;
     /* 34 */ u16 mUnk_34;
     /* 36 */ u16 mUnk_36;
     /* 38 */ s32 mUnk_38;

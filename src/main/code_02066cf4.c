@@ -182,7 +182,7 @@ void func_02067560(void) {
 
 void func_02067480(void) {
     struct Unk02067134Y *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
 
     v1 = GetCurrentTask();
     v1->mUnk_1c = CreatePicture(1, &data_02112d4c, 0, -1, 0);
@@ -268,7 +268,7 @@ void func_02067134(void) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk0210bc6c *v9;
+    struct Picture *v9;
     s32 v10;
 
     v1 = GetCurrentTask();
@@ -338,7 +338,7 @@ void func_02066ff8(void) {
     struct Unk02067134Y *v1;
     s32 v2;
     s32 v3;
-    struct Unk0210bc6c *v4;
+    struct Picture *v4;
     s32 v5;
 
     v1 = GetCurrentTask();

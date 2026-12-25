@@ -7,14 +7,14 @@
 struct KneadWork;
 struct TearLeafFadeView;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct KneadWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mPictures[19];
+    /* 1c */ struct Picture *mPictures[19];
     /* 68 */ s32 mStrokeCount;
     /* 6c */ u16 mDragState;
     /* 6e */ u16 mPrevAngle;
@@ -25,7 +25,7 @@ struct KneadWork {
 
 struct TearLeafFadeView {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 pad_20[3];
     /* 2c */ s32 mStateFrames;
 };

@@ -37,10 +37,10 @@ void func_02052b00(void) {
     struct TouchState *v2;
     s32 v3;
     s32 v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
+    struct Picture *v5;
+    struct Picture *v6;
     s32 v7;
-    struct Unk0210bc6c *v8;
+    struct Picture *v8;
     s32 v9;
     s32 v10;
 
@@ -128,7 +128,7 @@ void func_02052b00(void) {
     }
     if (IsPicturePressed(data_02110db0.mUnk_14, 0) != 0) {
         PlaySoundEffect(0xb);
-        FreePictureAndClearPointer((struct Unk0210bc6c **) &data_02110db0.mUnk_24);
+        FreePictureAndClearPointer((struct Picture **) &data_02110db0.mUnk_24);
         v7 = v1->mUnk_24;
         if (v7 < 3) {
             SetPictureAnim(data_02110db0.mUnk_2c, 5);
@@ -171,19 +171,19 @@ void func_02052b00(void) {
 void func_0205267c(void) {
     struct Unk0205267cZ *v1;
     s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
+    struct Picture *v3;
+    struct Picture *v4;
+    struct Picture *v5;
     s32 v6;
     s32 v7;
     s32 v8;
     struct Unk0205267cX *v9;
-    struct Unk0210bc6c *v10;
+    struct Picture *v10;
     s32 v11;
     s32 v16;
     s32 v17;
-    struct Unk0210bc6c *v18;
-    struct Unk0210bc6c *v19;
+    struct Picture *v18;
+    struct Picture *v19;
 
     v1 = GetCurrentTask();
     v2 = v1->mUnk_24 + 1 << 1;

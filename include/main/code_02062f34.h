@@ -23,7 +23,7 @@ struct Unk020639b0X;
 struct Unk020639b0Z;
 struct Unk02063b84Y;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk02062f34Z {
     /* 00 */ s32 pad_00[4];
@@ -58,7 +58,7 @@ struct Unk02063010Z {
 
 struct Unk0206313cX {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c[11];
+    /* 1c */ struct Picture *mUnk_1c[11];
 };
 
 struct Unk0206335cY {
@@ -68,7 +68,7 @@ struct Unk0206335cY {
 struct Unk0206365cT {
     /* 00 */ s32 pad_00[13];
     /* 34 */ struct Unk0206365cW *mUnk_34[8];
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
+    /* 54 */ struct Picture *mUnk_54;
     /* 58 */ s32 pad_58[2];
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
@@ -100,7 +100,7 @@ struct Unk020637b4X {
 
 struct Unk020637b4Y {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 mUnk_20;
 };
 
@@ -109,7 +109,7 @@ struct Unk020638bcY {
     /* 04 */ s32 pad_04[4];
     /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 mUnk_20;
 };
 
@@ -117,7 +117,7 @@ struct Unk020639b0W {
     /* 00 */ s32 pad_00[12];
     /* 30 */ struct Unk020639b0Z *mUnk_30;
     /* 34 */ struct Task *mUnk_34[8];
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
+    /* 54 */ struct Picture *mUnk_54;
     /* 58 */ struct Unk020639b0X *mUnk_58;
     /* 5c */ s32 pad_5c[2];
     /* 64 */ s32 mUnk_64;
@@ -142,7 +142,7 @@ struct Unk02063b84Y {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Picture *mUnk_1c;
     /* 20 */ s32 pad_20[1];
     /* 24 */ s32 mUnk_24;
 };

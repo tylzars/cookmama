@@ -6,7 +6,7 @@
 struct CoatFoodsWork;
 struct Unk02041fbcY;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct CoatFoodsWork {
     /* 00 */ void (*mUpdateCallback)();

@@ -7,7 +7,7 @@
 struct PictureFileNames;
 struct Unk0203feccZ;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 
 struct Unk0203feccZ {
     /* 00 */ void (*mUpdateCallback)();
@@ -25,7 +25,7 @@ extern struct PictureFiles gTossPanSp10Files;
 extern struct PictureFiles gTossPanMainFontFiles;
 extern struct PictureFiles gTossPanFontFiles;
 extern s32 gCookAmountVariant;
-extern struct Unk0210bc6c *gCookAmountPictures[0x20];
+extern struct Picture *gCookAmountPictures[0x20];
 
 void TossPanCreatePictures(void);
 s32 TossPanPrintTitle(void);

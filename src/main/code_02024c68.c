@@ -32,11 +32,11 @@ void AdvanceMixPicture(void) {
     struct MixPictureWork *work;
     s32 state;
     s32 frames;
-    struct Unk0210bc6c *swellX;
-    struct Unk0210bc6c *swellY;
-    struct Unk0210bc6c *shrinkX;
-    struct Unk0210bc6c *shrinkY;
-    struct Unk0210bc6c *gone;
+    struct Picture *swellX;
+    struct Picture *swellY;
+    struct Picture *shrinkX;
+    struct Picture *shrinkY;
+    struct Picture *gone;
 
     work = GetCurrentTask();
     state = work->mState;
@@ -158,7 +158,7 @@ void AdvanceFillerIcons(void) {
     struct RandomState *random;
     u16 pick;
     s32 bit;
-    struct Unk0210bc6c *first;
+    struct Picture *first;
     s32 i;
 
     cooking = GetCooking();

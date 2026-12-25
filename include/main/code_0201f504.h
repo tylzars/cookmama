@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0210bc6c;
+struct Picture;
 
 struct SeparateStockControlWork {
     /* 00 */ s32 pad_00[4];
@@ -13,7 +13,7 @@ struct SeparateStockControlWork {
     /* 2c */ s32 mTouchStartX;
     /* 30 */ s32 mTouchStartY;
     /* 34 */ s32 mLevelFrames;
-    /* 38 */ struct Unk0210bc6c *mPictures[9];
+    /* 38 */ struct Picture *mPictures[9];
 };
 
 extern u8 gSeparateStockSp10Files[];

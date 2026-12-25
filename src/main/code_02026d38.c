@@ -20,7 +20,7 @@ void AdvanceOpeningPictures(void) {
     s32 weight;
     s32 frames;
     s32 newWeight;
-    struct Unk0210bc6c *topPicture;
+    struct Picture *topPicture;
     s32 openingState;
     struct OpeningPicturesWork *work;
 

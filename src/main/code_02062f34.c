@@ -337,7 +337,7 @@ void func_0206335c(void) {
 
 void func_0206313c(void) {
     struct Unk0206313cX *v1;
-    struct Unk0210bc6c *v2;
+    struct Picture *v2;
     s32 v3;
 
     v1 = GetCurrentTask();

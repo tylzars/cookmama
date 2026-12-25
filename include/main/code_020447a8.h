@@ -13,7 +13,7 @@ struct Unk02044df4Z;
 struct CutShapeWork;
 struct AddToppingsPalettePath;
 struct PictureFiles;
-struct Unk0210bc6c;
+struct Picture;
 #define CUT_SHAPE_FLAG_CUT_STARTED 1
 #define CUT_SHAPE_FLAG_BUBBLE_HIDDEN 2
 
@@ -38,8 +38,8 @@ struct Unk02044db0Z {
 };
 
 struct CutShapePictures {
-    /* 000 */ struct Unk0210bc6c *mPictures[202];
-    /* 328 */ struct Unk0210bc6c *mCutterPicture;
+    /* 000 */ struct Picture *mPictures[202];
+    /* 328 */ struct Picture *mCutterPicture;
 };
 
 struct Unk02044df4Z {
@@ -83,7 +83,7 @@ void AddToppingsLoad(void);
 s32 AddToppingsLoadScreen(void);
 void AddToppingsExit(void);
 void AddToppingsInit(void);
-BOOL CutShapeIsOverlapping(struct Unk0210bc6c *first, struct Unk0210bc6c *second, s32 firstRadius, s32 secondRadius);
+BOOL CutShapeIsOverlapping(struct Picture *first, struct Picture *second, s32 firstRadius, s32 secondRadius);
 BOOL CutShapeFits(s32 radius);
 void CutShapeWaitEnd(void);
 void CutShapeSetResult(void);

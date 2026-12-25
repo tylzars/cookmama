@@ -26,7 +26,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0210bc6c *gCoatFoodsPictures[0x1c];
+struct Picture *gCoatFoodsPictures[0x1c];
 struct PictureFiles gCoatFoodsSp00Files;
 struct PictureFiles gCoatFoodsSp10Files;
 s16 gRollDoughVariant;
@@ -221,17 +221,17 @@ s32 CoatFoodsPrintTitle(void) {
 }
 
 void CoatFoodsCreatePictures(void) {
-    struct Unk0210bc6c *picture1;
+    struct Picture *picture1;
     s32 i;
     s32 x;
     s32 slot;
-    struct Unk0210bc6c *picture2;
-    struct Unk0210bc6c *picture3;
-    struct Unk0210bc6c *picture4;
-    struct Unk0210bc6c *picture5;
-    struct Unk0210bc6c *circlePicture;
-    struct Unk0210bc6c *picture6;
-    struct Unk0210bc6c *guidePicture;
+    struct Picture *picture2;
+    struct Picture *picture3;
+    struct Picture *picture4;
+    struct Picture *picture5;
+    struct Picture *circlePicture;
+    struct Picture *picture6;
+    struct Picture *guidePicture;
 
     picture1 = CreatePicture(1, &gCoatFoodsSp00Files, 0, -1, 0);
     (*(struct Unk0204270cZ *) gCoatFoodsPictures).mPictures[0] = picture1;
