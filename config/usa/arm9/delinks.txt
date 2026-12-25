@@ -970,9 +970,19 @@ libs/msl/src/constant_return_stub.c:
     .text       start:0x02016624 end:0x0201662c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/file_archive_access.c:
+src/main/code_020166bc.c:
+    complete
+    .text       start:0x020166bc end:0x020166d8
+
+// provisional: file name and boundaries
+src/main/code_02018074.c:
     complete
     .text       start:0x02018074 end:0x02018088
+
+// provisional: file name and boundaries
+src/main/code_02071790.c:
+    complete
+    .text       start:0x02071790 end:0x020717b0
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_02073074.c:

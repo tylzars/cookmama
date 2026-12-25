@@ -723,7 +723,7 @@ func_02017fec kind:function(arm,size=0x18) addr:0x02017fec
 func_02018004 kind:function(arm,size=0x18) addr:0x02018004
 func_0201801c kind:function(arm,size=0x20) addr:0x0201801c
 func_0201803c kind:function(arm,size=0x38) addr:0x0201803c
-GetParentStateFieldByIndex kind:function(arm,size=0x14) addr:0x02018074
+func_02018074 kind:function(arm,size=0x14) addr:0x02018074
 func_02018088 kind:function(arm,size=0x18) addr:0x02018088
 func_020180a0 kind:function(arm,size=0x190) addr:0x020180a0
 func_02018230 kind:function(arm,size=0x168) addr:0x02018230
@@ -2781,7 +2781,7 @@ mbi_life_table_no kind:data(any) addr:0x02084ec0
 data_02084ec4 kind:data(any) addr:0x02084ec4
 data_02084ec8 kind:data(any) addr:0x02084ec8
 data_02084ecc kind:data(any) addr:0x02084ecc
-gParentStateFieldPtrTable kind:data(any) addr:0x02084ee0
+data_02084ee0 kind:data(any) addr:0x02084ee0
 data_02084ef8 kind:data(any) addr:0x02084ef8
 data_02084f1c kind:data(any) addr:0x02084f1c
 data_02084f40 kind:data(any) addr:0x02084f40
