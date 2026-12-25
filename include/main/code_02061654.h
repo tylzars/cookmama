@@ -15,7 +15,7 @@ struct WeighMeatWork;
 struct WeighMeatWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mScalePicture;
     /* 20 */ struct Picture *mButtonPicture;

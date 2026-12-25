@@ -93,7 +93,7 @@ void PanFryEggPlay(void) {
                 }
             }
         }
-        if (UpdateHeatKnob(gPanFryEggPictures.mPictures, &work->mHeatLevel, oldHeatLevel, 0x35, 0x3e, 0x3f) == 1 &&
+        if (UpdateHeatKnob(gPanFryEggPictures.mPictures, &work->mHeatLevel, oldHeatLevel, 0x35, 0x3e, 0x3f) == TRUE &&
             (work->mFlags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
             if (oldHeatLevel == 0) {
                 StopSound(0x26);

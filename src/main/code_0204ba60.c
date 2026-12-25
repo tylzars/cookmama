@@ -75,7 +75,7 @@ void SliceOnionWaitStart(void) {
 }
 
 void SliceOnionPlayShowLines(void) {
-    struct Unk02039d00Z *work;
+    struct SliceOnionWork *work;
     s32 i;
     s32 layer;
     s32 anim;
@@ -125,14 +125,14 @@ s32 NopSliceOnion(s32 a0) {
 }
 
 void SliceOnionCreatePictures(void) {
-    struct Unk02039ad4Z *work;
+    struct SliceOnionWork *work;
     s32 offsetX;
     s32 i;
     u32 windows;
 
     work = GetCurrentTask();
-    offsetX = work->mPatternIndex == 0 ? 0 : 0x10;
-    for (i = 0; i < work->mPatternIndex + 1; i++) {
+    offsetX = work->mLastOnionIndex == 0 ? 0 : 0x10;
+    for (i = 0; i < work->mLastOnionIndex + 1; i++) {
         gSliceOnionPictures[i + 0x11] = CreatePicture(3, &gSliceOnionSp11Files, 5, -1, 0);
         PlacePicture(gSliceOnionPictures[i + 0x11], 0x82 - offsetX + i * offsetX * 2, 0x50, 1);
         SetPictureWindowMode(gSliceOnionPictures[i + 0x11]);
@@ -147,7 +147,7 @@ void SliceOnionCreatePictures(void) {
 }
 
 void SliceOnionPlayCut(void) {
-    struct Unk02039550Z *work;
+    struct SliceOnionWork *work;
     struct TouchState *touch;
     struct TouchPoint *pressed;
     s32 onStroke;
@@ -268,7 +268,7 @@ void SliceOnionPlayCut(void) {
 }
 
 void AdvanceSliceOnionCutMark(void) {
-    struct Unk02039430Z *work;
+    struct SliceOnionCutMarkWork *work;
     s32 slot;
     s32 frames;
     struct Picture *line;
@@ -279,7 +279,7 @@ void AdvanceSliceOnionCutMark(void) {
     work = GetCurrentTask();
     GetPressedTouch();
     slot = (work->mCutCount - 1) % gSliceOnionLayout->mLineCount + 7;
-    if ((*work->mWorkCutCount & SLICE_ONION_FLAG_DONE) != 0) {
+    if ((*work->mWorkFlags & SLICE_ONION_FLAG_DONE) != 0) {
         work->mRemoveRequested = TRUE;
         return;
     }
@@ -340,7 +340,7 @@ void SliceOnionSetResult(void) {
 
 void SliceOnionSetCutBox(s32 kind) {
     s32 slot;
-    struct Unk02038e60Z *work;
+    struct SliceOnionWork *work;
     struct Picture *line;
 
     work = GetCurrentTask();

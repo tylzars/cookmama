@@ -32,7 +32,7 @@ struct AddToppingsLayout {
 struct ButtonWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ void (*mExitCallback)();
     /* 18 */ u8 pad_18[0x4];
     /* 1c */ struct Picture *mPicture;

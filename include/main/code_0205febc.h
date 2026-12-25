@@ -41,7 +41,7 @@ struct Unk020600b4X {
 struct RemoveFoamWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mFrontPicture;
     /* 20 */ struct Picture *mSpinPicture;
@@ -58,7 +58,7 @@ struct RemoveFoamWork {
 struct RemoveFoamPieceWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPicture;
     /* 20 */ struct RemoveFoamWork *mWork;

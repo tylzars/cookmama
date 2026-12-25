@@ -120,7 +120,7 @@ void PlaceOnStickWaitEnd(void) {
     task->mUnk_10 = TRUE;
 }
 
-BOOL PlaceOnStickDoPicturesOverlap(struct Unk0202ae20 *first, struct Unk0202ae20 *second) {
+BOOL PlaceOnStickDoPicturesOverlap(struct Picture *first, struct Picture *second) {
     u8 firstRect[8];
     u8 secondRect[8];
 

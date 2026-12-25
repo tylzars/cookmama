@@ -35,7 +35,7 @@ struct PictureFiles gMeasureRiceSp10Files;
 
 // The switch fills the cup; once it is off the cup is carried with the touch.
 void MeasureRicePlay(void) {
-    struct Unk02052b00Z *work;
+    struct MeasureRiceWork *work;
     struct TouchState *touch;
     s32 flags;
     s32 frames;
@@ -181,7 +181,7 @@ void MeasureRicePour(void) {
     s32 halfWidth;
     s32 containerX;
     s32 portionX;
-    struct Unk0205267cX *contents;
+    struct Picture *contents;
     struct Picture *falling;
     s32 flags;
     s32 mouthHalfWidth;
@@ -200,7 +200,7 @@ void MeasureRicePour(void) {
         gMeasureRicePictures.mStreamPicture->mY = gMeasureRicePictures.mCupPicture->mY + 0x20;
         portion = gMeasureRicePictures.mStreamPicture;
         halfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
-        containerX = gMeasureRicePictures.mContainerPicture->mUnk_06;
+        containerX = gMeasureRicePictures.mContainerPicture->mX;
         portionX = portion->mX;
         if (containerX - halfWidth < portionX && portionX < containerX + halfWidth) {
             portion->mPriority = gMeasureRicePictures.mContentsPicture->mPriority + 1;
@@ -228,13 +228,13 @@ void MeasureRicePour(void) {
     falling->mY = falling->mY + 5;
     flags = work->mFlags;
     if ((flags & 4) == 0) {
-        if (gMeasureRicePictures.mCupPicture->mY < gMeasureRicePictures.mContainerPicture->mUnk_08) {
+        if (gMeasureRicePictures.mCupPicture->mY < gMeasureRicePictures.mContainerPicture->mY) {
             if (gMeasureRicePictures.mStreamPicture->mY > gMeasureRicePictures.mContentsPicture->mY - 0x20) {
                 mouthHalfWidth = gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_06;
-                if (gMeasureRicePictures.mContainerPicture->mUnk_06 - mouthHalfWidth <
+                if (gMeasureRicePictures.mContainerPicture->mX - mouthHalfWidth <
                         gMeasureRicePictures.mStreamPicture->mX &&
                     gMeasureRicePictures.mStreamPicture->mX <
-                        gMeasureRicePictures.mContainerPicture->mUnk_06 + mouthHalfWidth) {
+                        gMeasureRicePictures.mContainerPicture->mX + mouthHalfWidth) {
                     work->mFlags = flags | 4;
                     gMeasureRicePictures.mSplashPicture->mX = gMeasureRicePictures.mStreamPicture->mX;
                     gMeasureRicePictures.mSplashPicture->mY = gMeasureRicePictures.mContentsPicture->mY - 4;
@@ -292,7 +292,7 @@ void MeasureRicePour(void) {
 }
 
 void MeasureRiceSetResult(void) {
-    struct Unk02052614Z *work;
+    struct MeasureRiceWork *work;
     s32 poured;
     s32 goal;
     s32 result;
@@ -318,7 +318,7 @@ void MeasureRiceWaitEnd(void) {
     work->mUnk_10 = TRUE;
 }
 
-s32 MeasureRiceDoPicturesOverlap(void *first, struct Unk0202ae20 *second) {
+s32 MeasureRiceDoPicturesOverlap(struct Picture *first, struct Picture *second) {
     u8 firstRect[8];
     u8 secondRect[8];
 

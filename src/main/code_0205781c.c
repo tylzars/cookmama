@@ -254,7 +254,7 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
 }
 
 BOOL AdvanceKneadLastStrokeWait(void) {
-    struct Unk02057ae0Z *work;
+    struct Unk02057b18X *work;
 
     work = GetCurrentTask();
     work->mStateFrames = work->mStateFrames + 1;

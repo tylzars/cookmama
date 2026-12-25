@@ -20,6 +20,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_0205a8b0.h"
 
 struct PictureFiles gCutSp10Files;
 
@@ -111,7 +112,7 @@ void CutStart(void) {
 }
 
 void CutCreatePictures(void) {
-    struct Unk0205b34cX *work;
+    struct CutWork *work;
     struct CutParams *first;
     s32 kind;
     struct CutParams *second;
@@ -119,43 +120,43 @@ void CutCreatePictures(void) {
     struct CutParams *grip;
 
     work = GetCurrentTask();
-    work->mUnk_1c = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
-    work->mUnk_1c->mX = 0x68 - gCutParams->mWidth / 2;
-    work->mUnk_1c->mY = 0x54 - gCutParams->mHeight / 2;
-    work->mUnk_1c->mPriority = 0x14;
+    work->mFoodPicture = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
+    work->mFoodPicture->mX = 0x68 - gCutParams->mWidth / 2;
+    work->mFoodPicture->mY = 0x54 - gCutParams->mHeight / 2;
+    work->mFoodPicture->mPriority = 0x14;
     first = gCutParams;
-    SetImagePictureRect(work->mUnk_1c, first->mX, first->mY, first->mWidth, first->mHeight);
-    work->mUnk_1c->mQuad->mPaletteNumber = gCutParams->mUnk_12;
+    SetImagePictureRect(work->mFoodPicture, first->mX, first->mY, first->mWidth, first->mHeight);
+    work->mFoodPicture->mQuad->mPaletteNumber = gCutParams->mUnk_12;
     if (gCutParams->mSecondWidth != 0) {
-        work->mUnk_20 = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
-        work->mUnk_20->mX = work->mUnk_1c->mX;
+        work->mSecondFoodPicture = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
+        work->mSecondFoodPicture->mX = work->mFoodPicture->mX;
         kind = gCutKind;
         if (kind == 1 || kind == 8) {
-            work->mUnk_20->mY = 0x56;
+            work->mSecondFoodPicture->mY = 0x56;
         } else {
-            work->mUnk_20->mY = gCutParams->mHeight / 2 + 0x54;
+            work->mSecondFoodPicture->mY = gCutParams->mHeight / 2 + 0x54;
         }
-        work->mUnk_20->mPriority = 0x19;
+        work->mSecondFoodPicture->mPriority = 0x19;
         second = gCutParams;
-        SetImagePictureRect(work->mUnk_20, second->mSecondX, second->mSecondY, second->mSecondWidth,
+        SetImagePictureRect(work->mSecondFoodPicture, second->mSecondX, second->mSecondY, second->mSecondWidth,
                             second->mSecondHeight);
-        work->mUnk_20->mQuad->mPaletteNumber = gCutParams->mUnk_12;
+        work->mSecondFoodPicture->mQuad->mPaletteNumber = gCutParams->mUnk_12;
     }
-    work->mUnk_24 = CreatePicture(1, &gCutSp00Files, 0, -1, 0);
+    work->mCutterPicture = CreatePicture(1, &gCutSp00Files, 0, -1, 0);
     cutter = gCutParams;
-    work->mUnk_24->mX = cutter->mWidth / 2 + 0x4c - cutter->mSliceWidth;
-    work->mUnk_24->mY = 0x4c;
-    work->mUnk_24->mPriority = 0xb;
-    work->mUnk_28 = CreatePicture(1, &gCutSp00Files, 1, -1, 0);
-    work->mUnk_28->mX = work->mUnk_24->mX + 4;
-    work->mUnk_28->mY = work->mUnk_24->mY + 4;
-    work->mUnk_28->mPriority = 0xc;
-    work->mUnk_28->mAlpha = 8;
-    work->mUnk_2c = CreatePicture(1, &gCutSp00Files, 2, -1, 0);
+    work->mCutterPicture->mX = cutter->mWidth / 2 + 0x4c - cutter->mSliceWidth;
+    work->mCutterPicture->mY = 0x4c;
+    work->mCutterPicture->mPriority = 0xb;
+    work->mCutterShadowPicture = CreatePicture(1, &gCutSp00Files, 1, -1, 0);
+    work->mCutterShadowPicture->mX = work->mCutterPicture->mX + 4;
+    work->mCutterShadowPicture->mY = work->mCutterPicture->mY + 4;
+    work->mCutterShadowPicture->mPriority = 0xc;
+    work->mCutterShadowPicture->mAlpha = 8;
+    work->mGripPicture = CreatePicture(1, &gCutSp00Files, 2, -1, 0);
     grip = gCutParams;
-    work->mUnk_2c->mX = grip->mWidth / 2 + 0x68 - grip->mSliceWidth;
-    work->mUnk_2c->mY = 0x80;
-    work->mUnk_2c->mPriority = 0xb;
+    work->mGripPicture->mX = grip->mWidth / 2 + 0x68 - grip->mSliceWidth;
+    work->mGripPicture->mY = 0x80;
+    work->mGripPicture->mPriority = 0xb;
 }
 
 void CutWaitStart(void) {

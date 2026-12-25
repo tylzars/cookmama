@@ -54,6 +54,13 @@ struct SteamStartWork {
     /* 38 */ s16 mIsPlaced[13];
 };
 
+struct RemoveTendonCutWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[4];
+    /* 24 */ s32 mTendonIndex;
+};
+
 struct RemoveTendonResultWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[10];

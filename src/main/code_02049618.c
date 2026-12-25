@@ -21,6 +21,7 @@
 #include "main/code_02037b8c.h"
 #include "main/code_02043afc.h"
 #include "main/code_02048c94.h"
+#include "main/code_0204a7e4.h"
 #include "main/code_0206ce88.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
@@ -141,7 +142,7 @@ void AdvancePanFryEggDrop(void) {
 }
 
 void PanFryEggWaitEnd(void) {
-    struct Unk0203058cZ *work;
+    struct PanFryEggWork *work;
     s32 flags;
     s32 i;
     s32 slot;
@@ -152,7 +153,7 @@ void PanFryEggWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    flags = work->mUnk_24;
+    flags = work->mFlags;
     if ((flags & PANFRYEGG_FLAG_THROWN) == 0) {
         if ((flags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
             for (i = 0; i <= 1; i++) {
@@ -161,7 +162,7 @@ void PanFryEggWaitEnd(void) {
                     random = GetRandomState();
                     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
                     if ((u16) ((u32) ((random->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
-                        if ((work->mUnk_24 & PANFRYEGG_FLAG_FINISHED) != 0) {
+                        if ((work->mFlags & PANFRYEGG_FLAG_FINISHED) != 0) {
                             SetPictureAnim(gPanFryEggPictures.mPictures[slot], 6);
                         } else {
                             SetPictureAnim(gPanFryEggPictures.mPictures[slot], 7);
@@ -185,7 +186,7 @@ void PanFryEggWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 void SandwichInit(void) {

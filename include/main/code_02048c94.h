@@ -25,7 +25,7 @@ struct Unk020492e4Z {
 
 struct Unk02049594Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s16 mLayerIndex;
     /* 1e */ s16 mTargetY;

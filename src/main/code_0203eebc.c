@@ -97,7 +97,7 @@ void TossPanDropFood(void) {
 }
 
 void TossPanWaitEnd(void) {
-    struct Unk0203058cZ *work;
+    struct TossPanWork *work;
     struct Picture *pan;
     s32 panX;
     struct Picture *fading;
@@ -107,14 +107,14 @@ void TossPanWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if ((work->mUnk_24 & TOSS_PAN_FRIED) != 0) {
+    if ((work->mFlags & TOSS_PAN_FRIED) != 0) {
         pan = gTossPanPictures.mPanPicture;
         panX = pan->mX;
         if (panX < 0x13c) {
             pan->mX = panX + 2;
         }
     }
-    if ((work->mUnk_24 & TOSS_PAN_BURNT) != 0) {
+    if ((work->mFlags & TOSS_PAN_BURNT) != 0) {
         fading = gTossPanPictures.mUnk_58;
         if (fading->mAlpha >= 2) {
             fading->mAlpha -= 1;
@@ -141,5 +141,5 @@ void TossPanWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }

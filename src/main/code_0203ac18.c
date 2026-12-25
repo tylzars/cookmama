@@ -21,6 +21,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_0203b950.h"
 
 struct PictureFiles gPeelEggMainFontFiles;
 struct PictureFiles gPeelEggFontFiles;
@@ -28,7 +29,7 @@ struct PictureFiles gPeelEggFontFiles;
 struct Picture *gBeatEggSprites[0x2b];
 
 void BeatEggAddSplash(s32 slot) {
-    struct Unk0203af38Z *work;
+    struct BeatEggWork *work;
     struct RandomState *randomX;
     struct RandomState *randomY;
     struct Picture *splash;
@@ -69,7 +70,7 @@ void BeatEggWaitEnd(void) {
 void PeelEggInit(void) {
     struct Unk02008cf8B *task;
     struct CookingState *cooking;
-    struct Unk0203ad5cX *work;
+    struct PeelEggWork *work;
     s32 i;
     s32 unused;
     struct RandomState *random;
@@ -86,7 +87,7 @@ void PeelEggInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     RequestNextScene(NULL);
-    work = (struct Unk0203ad5cX *) AddTask(PeelEggWaitStart, 0x10);
+    work = (struct PeelEggWork *) AddTask(PeelEggWaitStart, 0x10);
     task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = PeelEggExit;
     PrintStepTitle(&gPeelEggFontFiles);

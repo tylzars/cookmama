@@ -257,7 +257,7 @@ void MeasureRiceRelease(void) {
 }
 
 void MeasureRiceStart(void) {
-    struct Unk02053408Z *work;
+    struct MeasureRiceWork *work;
     s32 variant;
     struct RandomState *random;
     struct RandomState *otherRandom;
@@ -301,7 +301,7 @@ s32 MeasureRicePrintTitle(void) {
 }
 
 void MeasureRiceCreatePictures(void) {
-    struct Unk02053080Z *work;
+    struct MeasureRiceWork *work;
     struct Picture *container;
     struct Picture *switchBase;
     struct Picture *containerFront;
@@ -319,7 +319,7 @@ void MeasureRiceCreatePictures(void) {
 
     work = GetCurrentTask();
     container = CreatePicture(1, &gMeasureRiceKsp00Files, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
-    gMeasureRicePictures.mContainerPicture = (struct Unk0202ae20 *) container;
+    gMeasureRicePictures.mContainerPicture = (struct Picture *) container;
     PlacePicture(container, 0x50, 0x7c, 0x14);
     if (gMeasureRiceVariant == 0) {
         switchBase = CreatePicture(1, &gMeasureRiceSp00Files, 0, -1, 0);

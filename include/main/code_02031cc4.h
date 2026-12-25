@@ -68,7 +68,7 @@ struct Unk02032598V {
 
 struct Unk02032598Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[8];
     /* 34 */ s16 *mShownSetCount;
 };
@@ -82,7 +82,7 @@ struct Unk0203270cW {
 
 struct Unk0203270cZ {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
     /* 24 */ s32 *mFlags;
     /* 28 */ s32 pad_28[3];
@@ -91,7 +91,7 @@ struct Unk0203270cZ {
 
 struct Unk020327f8Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s16 mStirFrames;
 };

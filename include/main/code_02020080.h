@@ -7,7 +7,7 @@ struct Picture;
 
 struct PourPotControlWork {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ u8 pad_14[0xc];
     /* 20 */ s32 mState;
     /* 24 */ u8 pad_24[0x8];

@@ -404,7 +404,7 @@ void PourHotWaterRelease(void) {
 }
 
 void PourHotWaterStart(void) {
-    struct Unk02046e6cZ *work;
+    struct PourHotWaterWork *work;
 
     work = GetCurrentTask();
     work->mFlags = 0;

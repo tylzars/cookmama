@@ -5,10 +5,8 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk02039f88Z;
 struct SliceUpChoiceSet;
 struct SliceUpPosition;
-struct Unk0203a200X;
 struct Unk0203a624Z;
 struct Unk0203aa48Y;
 struct PeelEggWork;
@@ -21,12 +19,6 @@ struct Picture;
 struct PeelEggCrumb;
 struct PeelEggSpriteList;
 
-struct Unk02039f88Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ u8 pad_04[0x36];
-    /* 3a */ u16 mChoiceIndex;
-};
-
 struct SliceUpChoiceSet {
     /* 00 */ s16 mCount;
     /* 02 */ s16 mItemIndices[3];
@@ -35,14 +27,6 @@ struct SliceUpChoiceSet {
 struct SliceUpPosition {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;
-};
-
-struct Unk0203a200X {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mPatternIndex;
-    /* 34 */ u8 pad_34[0x6];
-    /* 3a */ s16 mChoiceIndex;
-    /* 3c */ u16 mDoneCount;
 };
 
 struct Unk0203aa48Y {

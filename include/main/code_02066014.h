@@ -12,9 +12,7 @@ struct Unk02066218Z;
 struct Unk02066550Z;
 struct Unk020666f8W;
 struct Unk020666f8Y;
-struct Unk020666f8Z;
 struct Unk020667c8X;
-struct Unk020667c8Y;
 struct Unk020667c8Z;
 struct Unk020668f4Z;
 struct SpringRollWork;
@@ -70,32 +68,22 @@ struct Unk020666f8W {
 
 struct Unk020666f8Y {
     /* 00 */ s32 pad_00[13];
-    /* 34 */ struct Unk020666f8Z *mFillingPicture;
+    /* 34 */ struct Picture *mFillingPicture;
     /* 38 */ s32 pad_38[1];
     /* 3c */ s32 mState;
     /* 40 */ u8 pad_40[0x6];
     /* 46 */ u16 mStateFrames;
 };
 
-struct Unk020666f8Z {
-    /* 00 */ u8 pad_00[0x1a];
-    /* 1a */ u16 mAlpha;
-};
-
 struct Unk020667c8X {
     /* 00 */ s32 pad_00[7];
     /* 1c */ struct Unk020667c8Z *mWrapTasks[5];
-    /* 30 */ struct Unk020667c8Y *mWrapPicture;
+    /* 30 */ struct Picture *mWrapPicture;
     /* 34 */ s32 pad_34[1];
     /* 38 */ s32 mDoneCount;
     /* 3c */ s32 mState;
     /* 40 */ u8 pad_40[0x6];
     /* 46 */ u16 mStateFrames;
-};
-
-struct Unk020667c8Y {
-    /* 00 */ u8 pad_00[0x1a];
-    /* 1a */ u16 mAlpha;
 };
 
 struct Unk020667c8Z {
@@ -107,7 +95,7 @@ struct Unk020667c8Z {
 
 struct Unk020668f4Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[9];
     /* 38 */ s32 mDoneCount;
     /* 3c */ u8 pad_3c[0xa];

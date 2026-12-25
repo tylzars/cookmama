@@ -6,7 +6,6 @@
 
 struct TearLeafSinView;
 struct TearLeafSlideView;
-struct Unk020590d4Z;
 struct TearLeafPieceWork;
 struct TearLeafPieceInitView;
 struct TearLeafEndView;
@@ -25,18 +24,11 @@ struct TearLeafSinView {
 
 struct TearLeafSlideView {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk020590d4Z *mPicture;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 pad_20[1];
     /* 24 */ s16 mPieceIndex;
     /* 26 */ u8 pad_26[0x6];
     /* 2c */ s32 mStateFrames;
-};
-
-struct Unk020590d4Z {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x12];
-    /* 1a */ u16 mUnk_1a;
 };
 
 struct TearLeafPieceWork {
@@ -47,8 +39,8 @@ struct TearLeafPieceWork {
     /* 24 */ s16 mPieceIndex;
     /* 26 */ u8 pad_26[0x2];
     /* 28 */ s32 mPullDistance;
-    /* 2c */ s32 pad_2c[1];
-    /* 30 */ s32 mIsRipped;
+    /* 2c */ s32 mStateFrames;
+    /* 30 */ BOOL mIsRipped;
 };
 
 struct TearLeafPieceInitView {
@@ -62,7 +54,7 @@ struct TearLeafPieceInitView {
 
 struct TearLeafEndView {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[16];
     /* 54 */ s32 mGoodCount;
     /* 58 */ s32 mStateFrames;
@@ -103,14 +95,14 @@ struct TearLeafPlaceView {
 
 struct RiceTimerEndView {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[14];
     /* 4c */ struct Picture *mConfirmPicture;
     /* 50 */ s32 mMinutes;
     /* 54 */ s32 mStateFrames;
     /* 58 */ s32 pad_58[1];
     /* 5c */ s32 mGoalMinutes;
-    /* 60 */ s32 mIsConfirmed;
+    /* 60 */ BOOL mIsConfirmed;
 };
 
 extern u8 gTearLeafBgPaletteName[];

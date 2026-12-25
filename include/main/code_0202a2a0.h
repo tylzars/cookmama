@@ -8,8 +8,6 @@
 
 struct InfoMenuWork;
 struct Rect;
-struct Unk0202ae20;
-struct Unk0202ae20B;
 struct Picture;
 
 struct InfoMenuWork {
@@ -30,24 +28,6 @@ struct Rect {
     /* 02 */ s16 mTop;
     /* 04 */ s16 mRight;
     /* 06 */ s16 mBottom;
-};
-
-struct Unk0202ae20 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u8 pad_0a[0xa];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x6];
-    /* 20 */ struct Unk0202ae20B *mUnk_20;
-};
-
-struct Unk0202ae20B {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ NNSG2dCellDataBank *mUnk_20;
 };
 
 extern u8 gInfoUEyeNclrName[];

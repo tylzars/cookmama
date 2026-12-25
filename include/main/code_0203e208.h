@@ -16,7 +16,7 @@ struct TossPanPictures;
 struct CoatTurnWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 *mDoneCountPtr;

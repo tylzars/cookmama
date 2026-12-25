@@ -399,15 +399,15 @@ void AdvanceTearLeafPiecePull(void) {
 }
 
 void AdvanceTearLeafPieceWait(void) {
-    struct RemoveTendonResultWork *piece;
+    struct TearLeafPieceWork *piece;
 
     piece = GetCurrentTask();
-    piece->mTendonCount = piece->mTendonCount + 1;
-    if (piece->mTendonCount != 8) {
+    piece->mStateFrames = piece->mStateFrames + 1;
+    if (piece->mStateFrames != 8) {
         return;
     }
-    piece->mTendonCount = 0;
-    if (piece->mCutCount == TRUE) {
+    piece->mStateFrames = 0;
+    if (piece->mIsRipped == TRUE) {
         piece->mUpdateCallback = AdvanceTearLeafPieceFadeOut;
     } else {
         piece->mUpdateCallback = AdvanceTearLeafPieceSlideOff;
@@ -432,12 +432,12 @@ void AdvanceTearLeafPieceSlideOff(void) {
     if ((piece->mPieceIndex & 1) != 0) {
         angle = piece->mStateFrames << 0xe;
         offsetX = ((struct TearLeafSinView *) data_0207c53c)[angle / 32 >> 4].mSin << 6;
-        piece->mPicture->mUnk_06 = offsetX / 0x1000 + 0x80;
+        piece->mPicture->mX = offsetX / 0x1000 + 0x80;
     } else {
         leftAngle = piece->mStateFrames << 0xe;
         leftOffsetX = ((struct TearLeafSinView *) data_0207c53c)[leftAngle / 32 >> 4].mSin << 6;
-        piece->mPicture->mUnk_06 = 0x80 - leftOffsetX / 0x1000;
+        piece->mPicture->mX = 0x80 - leftOffsetX / 0x1000;
     }
     scaled = piece->mStateFrames * 0x1f;
-    piece->mPicture->mUnk_1a = 0x1f - scaled / 0x20;
+    piece->mPicture->mAlpha = 0x1f - scaled / 0x20;
 }

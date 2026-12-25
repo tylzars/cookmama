@@ -17,6 +17,7 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
 #include "main/code_02062284.h"
+#include "main/code_0205b34c.h"
 #include "main/code_0206ce88.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
@@ -100,7 +101,7 @@ void AdvanceFoldDumplingDragUp(void) {
         if (touchX >= 0x68 && touchX <= 0x98) {
             if (touchY <= 0x68) {
                 PlaySoundEffect(0x21);
-                work->mFillingPicture->mUnk_1a = 0;
+                work->mFillingPicture->mAlpha = 0;
                 SetPictureCell(work->mWrapPicture, 2);
                 work->mStep = 2;
             }
@@ -154,8 +155,8 @@ void FoldDumplingArcExit(struct FoldDumplingArcWork *work) {
 
 void AdvanceFoldDumplingPressArc(void) {
     struct Unk020637b4X *work;
-    struct Unk020637b4Y *arc;
-    struct Unk020637b4Y *movedArc;
+    struct FoldDumplingArcWork *arc;
+    struct FoldDumplingArcWork *movedArc;
     u32 next;
 
     work = GetCurrentTask();
@@ -337,7 +338,7 @@ void PeelPotatoStart(void) {
 }
 
 void PeelPotatoCreatePictures(void) {
-    struct Unk0206313cX *work;
+    struct PeelPotatoWork *work;
     struct Picture *picture;
     s32 i;
 
@@ -394,11 +395,11 @@ void PeelPotatoPlay(void) {
     gPeelPotatoStateFuncs[work->mState]();
     for (i = 0; i < 4; i++) {
         index = i + 7;
-        if (work->mPictures[index]->mUnk_1a != 0) {
+        if (work->mPictures[index]->mAlpha != 0) {
             PeelPotatoAddPuffs(index);
         }
     }
-    if (work->mPotatoPicture->mUnk_1a != 0) {
+    if (work->mPotatoPicture->mAlpha != 0) {
         PeelPotatoAddPuffs(2);
     }
     state = work->mState;

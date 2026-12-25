@@ -8,9 +8,6 @@ struct PictureFileNames;
 struct BeatEggWork;
 struct Unk0203bd34Z;
 struct SeparateYolkWork;
-struct Unk0203bf5cZ;
-struct Unk0203c058Z;
-struct Unk0203c10cZ;
 struct PictureFiles;
 struct StageProgress;
 struct Picture;
@@ -47,27 +44,6 @@ struct SeparateYolkWork {
     /* 2c */ s32 mGoal;
     /* 30 */ s32 mAmount;
     /* 34 */ s16 mSide;
-};
-
-struct Unk0203bf5cZ {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[12];
-    /* 34 */ s16 mSide;
-};
-
-struct Unk0203c058Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[9];
-    /* 28 */ s32 mStateFrames;
-    /* 2c */ s32 pad_2c[2];
-    /* 34 */ s16 mSide;
-};
-
-struct Unk0203c10cZ {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-    /* 28 */ s32 mStateFrames;
 };
 
 extern u8 gBeatEggBgPaletteName[];

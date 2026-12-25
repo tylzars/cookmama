@@ -40,7 +40,7 @@ struct PictureFiles gSteamMainFontFiles;
 struct PictureFiles gSteamFontFiles;
 
 void RemoveTendonCreateCutPicture(void) {
-    struct Unk0203058cZ *work;
+    struct RemoveTendonCutWork *work;
     s32 offset;
     struct Picture *picture;
     s16 oldX;
@@ -48,18 +48,18 @@ void RemoveTendonCreateCutPicture(void) {
     s32 anim;
 
     work = GetCurrentTask();
-    if (IsPictureAnimFinished(gRemoveTendonTendons[work->mUnk_24].mPicture) == 0) {
+    if (IsPictureAnimFinished(gRemoveTendonTendons[work->mTendonIndex].mPicture) == 0) {
         return;
     }
-    offset = work->mUnk_24 * 0x14;
+    offset = work->mTendonIndex * 0x14;
     picture = *(struct Picture **) ((u8 *) gRemoveTendonTendons + offset);
     oldX = picture->mX;
     oldY = picture->mY;
     FreePictureAndClearPointer((struct Picture **) ((u8 *) gRemoveTendonTendons + offset));
-    anim = gRemoveTendonTendons[work->mUnk_24].mIsSideways == FALSE ? 5 : 1;
-    gRemoveTendonTendons[work->mUnk_24].mPicture = CreatePicture(3, &gRemoveTendonMainSp00Files, anim, -1, 0);
-    PlacePicture(gRemoveTendonTendons[work->mUnk_24].mPicture, oldX, oldY, 1);
-    work->mUnk_10 = TRUE;
+    anim = gRemoveTendonTendons[work->mTendonIndex].mIsSideways == FALSE ? 5 : 1;
+    gRemoveTendonTendons[work->mTendonIndex].mPicture = CreatePicture(3, &gRemoveTendonMainSp00Files, anim, -1, 0);
+    PlacePicture(gRemoveTendonTendons[work->mTendonIndex].mPicture, oldX, oldY, 1);
+    work->mRemoveRequested = TRUE;
 }
 
 void RemoveTendonSetResult(void) {

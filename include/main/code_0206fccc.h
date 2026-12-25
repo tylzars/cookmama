@@ -15,7 +15,7 @@ struct Picture;
 
 struct SautePuffBurstWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
     /* 24 */ s32 mStep;
     /* 28 */ s32 mStepFrames;
@@ -24,7 +24,7 @@ struct SautePuffBurstWork {
 struct SautePuffWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPicture;
     /* 20 */ s16 mX;
@@ -49,7 +49,7 @@ struct SautePieceWork {
 struct SauteWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPanPicture;
     /* 20 */ struct Picture *mFinishPicture;

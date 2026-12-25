@@ -9,7 +9,7 @@ struct Picture;
 
 struct SendDemoWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
@@ -20,7 +20,7 @@ struct SendDemoWork {
 
 struct InitializeConfirmWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[13];
@@ -29,7 +29,7 @@ struct InitializeConfirmWork {
 
 struct SingleStepDetailWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;

@@ -9,7 +9,7 @@ struct StageProgress;
 
 struct Unk02035084W {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
     /* 24 */ s32 *mFlags;
     /* 28 */ s16 mTossFrames;
@@ -19,7 +19,7 @@ struct Unk02035084W {
 struct PanFryWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
     /* 24 */ s32 mFlags;
     /* 28 */ s16 mNoteFrames;

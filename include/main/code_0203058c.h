@@ -2,18 +2,10 @@
 
 #include "types.h"
 
-struct Unk0203058cZ;
 struct Unk020306d0Z;
 struct Unk020b0234;
 struct Unk0210b1cc;
 struct Picture;
-
-struct Unk0203058cZ {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[4];
-    /* 24 */ s32 mUnk_24;
-};
 
 struct Unk020306d0Z {
     /* 00 */ void (*mUnk_00)();

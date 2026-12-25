@@ -6,9 +6,8 @@
 #include "main/code_02031cc4.h"
 
 struct SliceWork;
-struct Unk02038e60Z;
 struct SliceUpWork;
-struct Unk02039284Z;
+struct Unk02038e60Z;
 struct SliceUpGuideOffset;
 struct SliceLayout;
 struct SliceUpItem;
@@ -37,17 +36,10 @@ struct SliceUpWork {
     /* 2c */ s32 mStateFrames;
     /* 30 */ s32 mPatternIndex;
     /* 34 */ s16 mPieceIndex;
-    /* 36 */ u8 pad_36[0x4];
+    /* 36 */ s16 mPrevTouchX;
+    /* 38 */ s16 mPrevTouchY;
     /* 3a */ s16 mChoiceIndex;
     /* 3c */ s16 mDoneCount;
-};
-
-struct Unk02039284Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[9];
-    /* 28 */ s32 mCutCount;
-    /* 2c */ s32 mStateFrames;
-    /* 30 */ s32 mPatternIndex;
 };
 
 struct SliceUpGuideOffset {

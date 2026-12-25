@@ -67,7 +67,7 @@ void PanFryEggRelease(void) {
 }
 
 void PanFryEggStart(void) {
-    struct Unk0204b8b4Z *work;
+    struct PanFryEggWork *work;
     s32 i;
 
     work = GetCurrentTask();

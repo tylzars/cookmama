@@ -13,7 +13,9 @@ struct Picture;
 
 struct MeltButterWork {
     /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
+    /* 04 */ s32 pad_04[3];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[4];
     /* 24 */ s32 mFlags;
     /* 28 */ s32 pad_28[1];
     /* 2c */ s16 mTrailX;

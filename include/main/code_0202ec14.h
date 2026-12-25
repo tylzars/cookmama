@@ -25,7 +25,7 @@ struct Unk0202f208Z {
 
 struct Unk0202f7f8Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
     /* 20 */ void (*mNextSceneFunc)();
     /* 24 */ s32 pad_24[1];

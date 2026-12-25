@@ -6,7 +6,6 @@
 struct PictureSource;
 struct Unk02055e74X;
 struct Unk020562d8Y;
-struct Unk020562d8Z;
 struct MakeShapePieceWork;
 struct Unk020564bcZ;
 struct MakeShapeWork;
@@ -26,13 +25,8 @@ struct Unk020562d8Y {
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPicture;
     /* 20 */ struct Picture *mBackPicture;
-    /* 24 */ struct Unk020562d8Z *mWork;
+    /* 24 */ struct MakeShapeWork *mWork;
     /* 28 */ s32 mIndex;
-};
-
-struct Unk020562d8Z {
-    /* 00 */ s32 pad_00[14];
-    /* 38 */ s32 mShapeCount;
 };
 
 struct MakeShapePieceWork {

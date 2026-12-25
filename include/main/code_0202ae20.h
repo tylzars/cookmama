@@ -4,7 +4,6 @@
 #include "main/code_0201a04c.h"
 
 struct Rect;
-struct Unk0202ae20;
 struct ImageQuad;
 struct FlipFlags;
 struct Unk0207754c;
@@ -74,7 +73,7 @@ extern u8 gRendererSub[];
 extern u8 gRendererMain[];
 extern u8 gRenderer3d[];
 
-void GetPictureRect(struct Unk0202ae20 *picture, struct Rect *rect);
+void GetPictureRect(struct Picture *picture, struct Rect *rect);
 void ShiftPictures(s32 mask, s32 addX, s32 addY);
 struct Picture *SetPictureColor(struct Picture *picture, s32 red, s32 green, s32 blue);
 void PlacePicture(struct Picture *picture, s16 x, s16 y, s16 priority);

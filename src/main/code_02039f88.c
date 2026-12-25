@@ -290,7 +290,7 @@ void SliceUpInit(void) {
     s32 variant;
     s32 i;
     s16 clockFrames;
-    struct Unk0203a200X *work;
+    struct SliceUpWork *work;
     struct Unk02008cf8B *task;
 
     task = GetCurrentTask();
@@ -321,7 +321,7 @@ void SliceUpInit(void) {
     SetClockState(0);
     SetClockFrameCount(clockFrames);
     RequestNextScene(NULL);
-    work = (struct Unk0203a200X *) AddTask(SliceUpWaitStart, 0x10);
+    work = (struct SliceUpWork *) AddTask(SliceUpWaitStart, 0x10);
     work->mPatternIndex = 0;
     work->mDoneCount = 0;
     work->mChoiceIndex = -1;
@@ -411,7 +411,7 @@ void SliceUpRelease(void) {
 }
 
 void SliceUpWaitChoice(void) {
-    struct Unk02039f88Z *work;
+    struct SliceUpWork *work;
     s32 touched;
     s32 i;
 

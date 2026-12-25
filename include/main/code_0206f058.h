@@ -11,7 +11,7 @@ struct Picture;
 struct CutWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ u8 pad_04[0xc];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mFoodPicture;
     /* 20 */ struct Picture *mSecondFoodPicture;

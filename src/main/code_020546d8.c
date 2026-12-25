@@ -210,7 +210,7 @@ void DeepFryRelease(void) {
 }
 
 void DeepFryStart(void) {
-    struct Unk02054cf0Z *work;
+    struct DeepFryWork *work;
     s32 i;
     struct DeepFryPiece *piece;
     s16 kind;
@@ -266,7 +266,7 @@ s32 DeepFryPrintTitle(void) {
 }
 
 void DeepFryCreatePictures(void) {
-    struct Unk02054cf0Z *work;
+    struct DeepFryWork *work;
     struct Picture *topPicture;
     struct Picture *pan;
     struct Picture *overPan;
@@ -297,7 +297,7 @@ void DeepFryCreatePictures(void) {
     struct Picture *leftUpper;
     struct Picture *rightUpper;
     struct Picture *splash;
-    struct Unk020546d8V *servePicture;
+    struct Picture *servePicture;
 
     work = GetCurrentTask();
     topPicture = CreatePicture(1, &gDeepFryKsp00Files, 4, -1, 0);

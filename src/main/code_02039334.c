@@ -138,7 +138,7 @@ struct PictureFiles gSliceUpSp00Files;
 
 void SliceUpLoadItem(void) {
     struct PictureFileNames *names;
-    struct Unk02039ef0Y *work;
+    struct SliceUpWork *work;
 
     work = GetCurrentTask();
     {
@@ -155,7 +155,7 @@ void SliceUpLoadItem(void) {
 }
 
 void SliceUpStartPattern(void) {
-    struct Unk02039e84Z *work;
+    struct SliceUpWork *work;
 
     work = GetCurrentTask();
     work->mFlags = 0;
@@ -169,7 +169,7 @@ void SliceUpStartPattern(void) {
 }
 
 void SliceUpCreateGuides(void) {
-    struct Unk02039d00Z *work;
+    struct SliceUpWork *work;
     s32 i;
     s32 slot;
     struct Picture *sprite;
@@ -207,7 +207,7 @@ s32 NopSliceUpPattern(s32 value) {
 }
 
 void SliceUpCreatePieces(void) {
-    struct Unk02039ad4Z *work;
+    struct SliceUpWork *work;
     s32 i;
     s32 spacing;
     s32 slot;
@@ -242,7 +242,7 @@ void SliceUpCreatePieces(void) {
 }
 
 void SliceUpPlay(void) {
-    struct Unk02039550Z *work;
+    struct SliceUpWork *work;
     struct TouchState *touch;
     struct TouchPoint *pressed;
     BOOL followsGuide;
@@ -408,7 +408,7 @@ void SliceUpRecreateGuide(void) {
 
 void SliceUpFinishPiece(void) {
     s32 cutCount;
-    struct Unk02039284Z *work;
+    struct SliceUpWork *work;
     s32 i;
     s32 doneCount;
     s32 piece;

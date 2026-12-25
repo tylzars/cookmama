@@ -12,7 +12,7 @@ struct Picture;
 struct KneadWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPictures[19];
     /* 68 */ s32 mStrokeCount;

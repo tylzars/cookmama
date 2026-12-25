@@ -15,7 +15,7 @@ struct Picture;
 struct SushiRiceCirclerWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPicture;
     /* 20 */ struct SushiRiceWork *mRiceWork;
@@ -24,7 +24,7 @@ struct SushiRiceCirclerWork {
 
 struct SushiRiceButtonWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
     /* 20 */ struct Unk0206c5e8W *mRiceWork;
 };
@@ -49,7 +49,7 @@ struct SushiRicePieceWork {
 struct SushiRiceWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mFanPicture;
     /* 20 */ struct Picture *mBlowPromptPicture;

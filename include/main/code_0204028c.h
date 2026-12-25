@@ -21,7 +21,7 @@ struct Unk020408f4Z {
 
 struct CookAmountTextWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s32 *mFlagsPtr;
     /* 20 */ s16 mTextFrames;

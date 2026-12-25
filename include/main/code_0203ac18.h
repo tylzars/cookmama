@@ -4,24 +4,11 @@
 #include "types.h"
 
 struct Unk0203ac90Z;
-struct Unk0203ad5cX;
-struct Unk0203af38Z;
 struct PictureFiles;
 struct Picture;
 
 struct Unk0203ac90Z {
     /* 0 */ s32 pad_00[7];
-};
-
-struct Unk0203ad5cX {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ s16 mRoundCount;
-    /* 30 */ u16 mDoneCount;
-};
-
-struct Unk0203af38Z {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ s16 mSplashRadius;
 };
 
 extern struct PictureFiles gPeelEggMainFontFiles;

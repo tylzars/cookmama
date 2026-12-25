@@ -97,7 +97,7 @@ void func_0203089c(void) {
                 }
             }
         }
-        if (UpdateHeatKnob(data_0210b1cc.mUnk_00, &v1->mUnk_30, v3, 0x35, 0x3e, 0x3f) == 1 &&
+        if (UpdateHeatKnob(data_0210b1cc.mUnk_00, &v1->mUnk_30, v3, 0x35, 0x3e, 0x3f) == TRUE &&
             (v1->mUnk_24 & 0x400) != 0) {
             v13 = v3;
             if (v13 == 0) {

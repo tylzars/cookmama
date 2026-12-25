@@ -270,7 +270,7 @@ void PeelShrimpRelease(void) {
 }
 
 void PeelShrimpStart(void) {
-    struct Unk02055238Z *work;
+    struct Unk020654ecW *work;
     s32 roundCount;
 
     work = GetCurrentTask();
@@ -282,8 +282,8 @@ void PeelShrimpStart(void) {
         SetClockFrameCount(0x834);
     }
     roundCount = gPeelShrimpVariant == 0 ? 5 : 0xa;
-    work->mMashCount = roundCount;
-    ShowPieceCounter(0x28, work->mMashCount);
+    work->mRoundCount = roundCount;
+    ShowPieceCounter(0x28, work->mRoundCount);
     PeelShrimpCreatePictures();
     work->mUpdateCallback = PeelShrimpWaitStart;
 }

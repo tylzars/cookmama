@@ -17,7 +17,7 @@ struct Picture;
 struct StuffCabbageWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct StuffCabbageLeafWork *mLeafTasks[5];
     /* 30 */ struct GuideWork *mGuideTask;
@@ -43,7 +43,7 @@ struct StuffCabbageLeafWork {
 struct Unk0205e4d8Y {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mFoodPicture;
     /* 20 */ s32 pad_20[14];

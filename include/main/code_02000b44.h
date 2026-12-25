@@ -19,7 +19,7 @@ struct Task {
     /* 04 */ struct Task *mPrev;
     /* 08 */ struct Task *mNext;
     /* 0c */ s32 mArg;
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ void (*mExitCallback)();
     /* 18 */ u16 mPriority;
     /* 1a */ u16 mPaused;

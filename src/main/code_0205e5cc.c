@@ -18,6 +18,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_0205febc.h"
 
 struct PeelVariantInfo gPeelVariants[2] = {
     {{{-24, -32}, {-16, -32}, {-16, -32}, {0, -32}, {0, -32}},
@@ -46,7 +47,7 @@ void CharcoalGrillWaitStart(void) {
 }
 
 void CharcoalGrillPlay(void) {
-    struct Unk0205f1b0Z *work;
+    struct CharcoalGrillWork *work;
     BOOL isOver;
 
     work = GetCurrentTask();
@@ -423,10 +424,10 @@ void AdvancePeelSlideOut(void) {
     if (frames <= 0x1e) {
         sinTable = data_0207c53c;
         scaledX = sinTable->mUnk_00[((frames << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
-        work->mFoodPicture->mUnk_06 = scaledX / 0x1000 - 0x80;
+        work->mFoodPicture->mX = scaledX / 0x1000 - 0x80;
         yFrames = work->mStateFrames;
         scaledY = -sinTable[(yFrames << 0xf) / 0x1e >> 4].mUnk_00[0] << 6;
-        work->mFoodPicture->mUnk_08 = scaledY / 0x1000 + 0x60;
+        work->mFoodPicture->mY = scaledY / 0x1000 + 0x60;
         return;
     }
     work->mStateFrames = 0;

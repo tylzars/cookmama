@@ -8,11 +8,8 @@
 struct Task;
 struct Unk020654ecW;
 struct Unk020654ecX;
-struct Unk020654ecY;
-struct Unk020654ecZ;
 struct Unk0206565cZ;
 struct Unk020656c4Y;
-struct Unk020656c4Z;
 struct Unk02065820Z;
 struct Unk02065864Z;
 struct SpringRollTrailWork;
@@ -24,9 +21,9 @@ struct Picture;
 struct Unk020654ecW {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk020654ecZ *mFirstPicture;
+    /* 1c */ struct Picture *mFirstPicture;
     /* 20 */ s32 pad_20[5];
-    /* 34 */ struct Unk020654ecY *mLastPicture;
+    /* 34 */ struct Picture *mLastPicture;
     /* 38 */ struct Unk020654ecX *mGuideTask;
     /* 3c */ s32 mState;
     /* 40 */ s32 pad_40[5];
@@ -37,19 +34,7 @@ struct Unk020654ecW {
 
 struct Unk020654ecX {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
-};
-
-struct Unk020654ecY {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mX;
-    /* 8 */ u16 mY;
-};
-
-struct Unk020654ecZ {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mX;
-    /* 8 */ s16 mY;
+    /* 10 */ BOOL mRemoveRequested;
 };
 
 struct Unk0206565cZ {
@@ -63,16 +48,10 @@ struct Unk0206565cZ {
 struct Unk020656c4Y {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk020656c4Z *mPictures[7];
+    /* 1c */ struct Picture *mPictures[7];
     /* 38 */ struct Task *mGuideTask;
     /* 3c */ s32 pad_3c[7];
     /* 58 */ s32 mStateFrames;
-};
-
-struct Unk020656c4Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mX;
-    /* 8 */ u16 mY;
 };
 
 struct Unk02065820Z {

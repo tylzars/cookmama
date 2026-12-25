@@ -5,20 +5,11 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk02046e6cZ;
 struct RiceBallWork;
 struct CookingState;
 struct PictureFiles;
 struct Picture;
 struct RiceBallPictures;
-
-struct Unk02046e6cZ {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[7];
-    /* 20 */ s32 mFlags;
-    /* 24 */ u16 mGoalLevel;
-    /* 26 */ u16 mLevel;
-};
 
 struct RiceBallWork {
     /* 00 */ void (*mUpdateCallback)();

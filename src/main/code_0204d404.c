@@ -18,6 +18,7 @@
 #include "main/code_02036f34.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0204c744.h"
+#include "main/code_0204de70.h"
 #include "main/code_0206ce88.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
@@ -123,7 +124,7 @@ static inline u16 WashRiceRespawnRandom(u16 bound) {
 }
 
 void WashRiceRespawnSpots(void) {
-    struct Unk02032464Z *work;
+    struct WashRicePlayWork *work;
     s32 i;
     u16 newX;
     u16 newY;
@@ -131,7 +132,7 @@ void WashRiceRespawnSpots(void) {
     s16 offsetY;
 
     work = GetCurrentTask();
-    for (i = 0; i <= work->mHeatLevel; i++) {
+    for (i = 0; i <= work->mSpotCount; i++) {
         if (IsPictureAnimFinished(gWashRicePictures.mLayerPictures[i + 7]) != 0 && WashRiceRespawnRandom(0xa) == 0) {
             SetPictureAnim(gWashRicePictures.mLayerPictures[i + 7], WashRiceRespawnRandom(2));
             do {

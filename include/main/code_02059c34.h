@@ -22,7 +22,7 @@ struct RiceTimerWork {
     /* 54 */ s32 mStateFrames;
     /* 58 */ s32 mPressedIndex;
     /* 5c */ s32 mGoalMinutes;
-    /* 60 */ s32 mIsConfirmed;
+    /* 60 */ BOOL mIsConfirmed;
 };
 
 struct Unk0205a134B {

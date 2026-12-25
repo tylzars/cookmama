@@ -478,35 +478,35 @@ void ShiftPictures(s32 mask, s32 addX, s32 addY) {
     }
 }
 
-void GetPictureRect(struct Unk0202ae20 *picture, struct Rect *rect) {
+void GetPictureRect(struct Picture *picture, struct Rect *rect) {
     s32 width;
     s32 height;
     s16 *bounds;
 
-    if (picture->mUnk_00 == 2) {
-        rect->mLeft = picture->mUnk_06;
+    if (picture->mKind == 2) {
+        rect->mLeft = picture->mX;
         ClampS16(&rect->mLeft, 0, 0x100);
-        rect->mTop = picture->mUnk_08;
+        rect->mTop = picture->mY;
         ClampS16(&rect->mTop, 0, 0xc0);
-        rect->mRight = picture->mUnk_06 + picture->mUnk_14;
+        rect->mRight = picture->mX + picture->mWidth;
         ClampS16(&rect->mRight, 0, 0x100);
-        rect->mBottom = picture->mUnk_08 + picture->mUnk_16;
+        rect->mBottom = picture->mY + picture->mHeight;
         ClampS16(&rect->mBottom, 0, 0xc0);
         return;
     }
-    width = picture->mUnk_14;
-    height = picture->mUnk_16;
-    if ((picture->mUnk_04 & 0x80) != 0) {
-        bounds = &NNS_G2dGetCellDataByIdx(picture->mUnk_20->mUnk_20, picture->mUnk_18)->mMaxX;
-        rect->mLeft = picture->mUnk_06 + bounds[2];
-        rect->mTop = picture->mUnk_08 + bounds[3];
-        rect->mRight = rect->mLeft + picture->mUnk_14;
-        rect->mBottom = rect->mTop + picture->mUnk_16;
+    width = picture->mWidth;
+    height = picture->mHeight;
+    if ((picture->mFlags & 0x80) != 0) {
+        bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
+        rect->mLeft = picture->mX + bounds[2];
+        rect->mTop = picture->mY + bounds[3];
+        rect->mRight = rect->mLeft + picture->mWidth;
+        rect->mBottom = rect->mTop + picture->mHeight;
     } else {
-        rect->mLeft = picture->mUnk_06 - width / 2;
-        rect->mTop = picture->mUnk_08 - height / 2;
-        rect->mRight = picture->mUnk_06 + width / 2;
-        rect->mBottom = picture->mUnk_08 + height / 2;
+        rect->mLeft = picture->mX - width / 2;
+        rect->mTop = picture->mY - height / 2;
+        rect->mRight = picture->mX + width / 2;
+        rect->mBottom = picture->mY + height / 2;
     }
     ClampS16(&rect->mLeft, 0, 0x100);
     ClampS16(&rect->mTop, 0, 0xc0);

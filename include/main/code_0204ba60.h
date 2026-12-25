@@ -8,6 +8,7 @@
 struct SliceOnionCutBox;
 struct SliceOnionLineOffset;
 struct SliceOnionWork;
+struct SliceOnionCutMarkWork;
 struct PanFryEggNoteList;
 struct SliceOnionLayout;
 struct PictureFiles;
@@ -32,8 +33,19 @@ struct SliceOnionWork {
     /* 24 */ s32 mFlags;
     /* 28 */ s32 mCutCount;
     /* 2c */ s32 mStateFrames;
-    /* 30 */ s32 pad_30[1];
-    /* 34 */ u16 mPieceIndex;
+    /* 30 */ s32 mLastOnionIndex;
+    /* 34 */ s16 mPieceIndex;
+    /* 36 */ s16 mPrevTouchX;
+    /* 38 */ s16 mPrevTouchY;
+};
+
+struct SliceOnionCutMarkWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 *mWorkFlags;
+    /* 20 */ s32 mCutCount;
+    /* 24 */ s32 mStateFrames;
 };
 
 struct SliceOnionLayout {

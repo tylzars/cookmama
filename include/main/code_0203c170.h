@@ -9,7 +9,6 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk0202ae20;
 struct Unk0203c90cZ;
 struct CookingState;
 struct PictureFiles;
@@ -59,7 +58,7 @@ void SeparateYolkLoad(void);
 s32 SeparateYolkLoadScreen(void);
 void SeparateYolkExit(void);
 void SeparateYolkInit(void);
-BOOL PlaceOnStickDoPicturesOverlap(struct Unk0202ae20 *first, struct Unk0202ae20 *second);
+BOOL PlaceOnStickDoPicturesOverlap(struct Picture *first, struct Picture *second);
 void PlaceOnStickWaitEnd(void);
 void PlaceOnStickSetResult(void);
 void PlaceOnStickShowAnswer(void);

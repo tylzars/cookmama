@@ -48,7 +48,7 @@ struct Unk0206de84Z {
 
 struct StageMessageWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mCell0Picture;
     /* 20 */ struct Picture *mRemainingPicture;

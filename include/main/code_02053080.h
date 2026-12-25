@@ -5,12 +5,9 @@
 #include "main/code_02031cc4.h"
 
 struct Unk02053080X;
-struct Unk02053080Z;
-struct Unk02053408Z;
 struct DeepFryParams;
 struct DeepFryWork;
 struct DeepFryPictures;
-struct Unk020546d8V;
 struct Unk02081d30B;
 struct MeasureRiceSp00Entry;
 struct PictureFiles;
@@ -32,20 +29,6 @@ struct Unk02053080X {
     /* 2c */ s32 mCupTopPicture;
     /* 30 */ struct Picture *mSwitchBasePicture;
     /* 34 */ struct Picture *mContainerBackPicture;
-};
-
-struct Unk02053080Z {
-    /* 00 */ u8 pad_00[0x26];
-    /* 26 */ s16 mGoalAmount;
-};
-
-struct Unk02053408Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[7];
-    /* 20 */ s32 mFlags;
-    /* 24 */ u16 mCupLevel;
-    /* 26 */ u16 mGoalAmount;
-    /* 28 */ u16 mPouredAmount;
 };
 
 struct DeepFryParams {
@@ -90,18 +73,9 @@ struct DeepFryPictures {
     /* a8 */ struct Picture *mServeEffectPicture;
     /* ac */ s32 pad_ac[1];
     /* b0 */ struct Picture *mSupplyPicture;
-    /* b4 */ struct Unk020546d8V *mServePicture;
+    /* b4 */ struct Picture *mServePicture;
     /* b8 */ struct Picture *mUnk_b8;
     /* bc */ struct Picture *mSupplyCountPicture;
-};
-
-struct Unk020546d8V {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ s16 mX;
-    /* 08 */ s16 mY;
-    /* 0a */ u8 pad_0a[0xa];
-    /* 14 */ u16 mWidth;
-    /* 16 */ u16 mHeight;
 };
 
 struct MeasureRiceSp00Entry {

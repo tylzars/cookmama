@@ -27,7 +27,7 @@ struct PanFryPictureSet;
 #define PANFRY_FLAG_PRESSED 0x8000
 struct Unk020346a0Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
     /* 24 */ s32 *mFlags;
     /* 28 */ s16 mLandedFrames;

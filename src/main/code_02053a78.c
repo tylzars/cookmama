@@ -13,7 +13,7 @@
 
 struct DeepFryPiece gDeepFryPieces[10];
 
-struct Unk020546d8U gDeepFryServeRect;
+struct Rect gDeepFryServeRect;
 
 // Pieces are dropped into the pan, fried, and dragged out to the serve rect.
 void DeepFryPlay(void) {

@@ -35,7 +35,7 @@ struct PictureFiles gBeatEggMainFontFiles;
 struct PictureFiles gBeatEggFontFiles;
 
 void SeparateYolkWaitPour(void) {
-    struct Unk0203c10cZ *work;
+    struct SeparateYolkWork *work;
 
     work = GetCurrentTask();
     if (IsPictureAnimFinished(gSeparateYolkSprites[2]) == 0) {
@@ -52,7 +52,7 @@ void SeparateYolkWaitPour(void) {
 }
 
 void SeparateYolkTiltBack(void) {
-    struct Unk0203c058Z *work;
+    struct SeparateYolkWork *work;
     s32 side;
 
     work = GetCurrentTask();
@@ -73,7 +73,7 @@ void SeparateYolkTiltBack(void) {
 }
 
 void SeparateYolkSlideBack(void) {
-    struct Unk0203bf5cZ *work;
+    struct SeparateYolkWork *work;
     s32 side;
     s32 step;
 

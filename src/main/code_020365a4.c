@@ -107,14 +107,14 @@ struct PictureFiles gPanFryMainFontFiles;
 struct PictureFiles gPanFryFontFiles;
 
 void MeltButterWaitEnd(void) {
-    struct Unk0203058cZ *work;
+    struct MeltButterWork *work;
     struct Picture *picture;
     u32 scale;
     struct Picture *shrunk;
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if ((work->mUnk_24 & 2) != 0) {
+    if ((work->mFlags & 2) != 0) {
         picture = gMeltButterSprites.mButterSprite;
         scale = picture->mScaleX;
         if (scale != 0) {
@@ -131,7 +131,7 @@ void MeltButterWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void MeltButterAddTrailSprite(void) {

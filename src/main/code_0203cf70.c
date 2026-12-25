@@ -86,9 +86,8 @@ void PlaceOnStickPlay(void) {
                          gPlaceOnStickPictures.mPictures[other + 0xc]->mY - 0x10 <=
                              gPlaceOnStickPictures.mPictures[held]->mY) ||
                         (prevY >= gPlaceOnStickPictures.mPictures[other + 0xc]->mY &&
-                         PlaceOnStickDoPicturesOverlap(
-                             (struct Unk0202ae20 *) gPlaceOnStickPictures.mPictures[held],
-                             (struct Unk0202ae20 *) gPlaceOnStickPictures.mPictures[other + 0xc]) != 0)) {
+                         PlaceOnStickDoPicturesOverlap(gPlaceOnStickPictures.mPictures[held],
+                                                       gPlaceOnStickPictures.mPictures[other + 0xc]) != 0)) {
                         found = 1;
                         break;
                     }
