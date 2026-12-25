@@ -1,0 +1,19 @@
+#pragma once
+
+#include "types.h"
+
+typedef struct MICAutoParam {
+    /* 00 */ u32 mType;
+    /* 04 */ void *mBuffer;
+    /* 08 */ u32 mSize;
+    /* 0c */ u32 mRate;
+    /* 10 */ u32 mLoopEnable;
+    /* 14 */ void (*mFullCallback)(u32, u32);
+    /* 18 */ u32 mFullArg;
+} MICAutoParam;
+
+u32 MIC_StopAutoSampling(void);
+u32 MIC_StopAutoSamplingAsync(void (*callback)(u32, u32), u32 arg);
+u32 MIC_StartAutoSampling(MICAutoParam *param);
+u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), u32 arg);
+void MIC_Init(void);
