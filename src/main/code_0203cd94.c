@@ -6,34 +6,36 @@
 #include "main/code_0203c170.h"
 #include "main/code_0206ce88.h"
 
-void func_0203cd94(void) {
-    struct Unk0203cd94X *p;
+void PlaceOnStickJudge(void) {
+    struct PlaceOnStickWork *work;
     s32 j;
     s32 i;
-    s32 f;
+    s32 matched;
 
-    p = GetCurrentTask();
-    for (i = 0; i < p->mUnk_2a; i++) {
-        f = 1;
+    work = GetCurrentTask();
+    for (i = 0; i < work->mStickCount; i++) {
+        matched = 1;
         for (j = 0; j < 4; j++) {
-            data_0210d540.mUnk_00[i * 4 + j] = CreatePicture(1, &data_0210d6b8, p->mUnk_32[i][j] * 2, -1, 0);
-            PlacePicture(data_0210d540.mUnk_00[i * 4 + j], data_0210d540.mUnk_00[i + 0x3c]->mX, 0x78 - j * 0x14, 1);
-            data_0210d540.mUnk_00[i * 4 + j]->mAlpha = 0;
-            if (p->mUnk_4a[i][j] != p->mUnk_32[i][j]) {
-                f = 0;
+            gPlaceOnStickPictures.mPictures[i * 4 + j] =
+                CreatePicture(1, &gPlaceOnStickSp10Files, work->mWantedKinds[i][j] * 2, -1, 0);
+            PlacePicture(gPlaceOnStickPictures.mPictures[i * 4 + j], gPlaceOnStickPictures.mPictures[i + 0x3c]->mX,
+                         0x78 - j * 0x14, 1);
+            gPlaceOnStickPictures.mPictures[i * 4 + j]->mAlpha = 0;
+            if (work->mPlacedKinds[i][j] != work->mWantedKinds[i][j]) {
+                matched = 0;
             }
         }
-        if (f == 1) {
-            p->mUnk_6a++;
-            data_0210d540.mUnk_00[i + 0x3f] = CreatePicture(1, &data_0210d650, 2, -1, 0);
+        if (matched == 1) {
+            work->mCorrectCount++;
+            gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(1, &gPlaceOnStickSp00Files, 2, -1, 0);
             func_0206ce88();
         } else {
-            data_0210d540.mUnk_00[i + 0x3f] = CreatePicture(1, &data_0210d650, 3, -1, 0);
-            p->mUnk_24 |= 2;
+            gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(1, &gPlaceOnStickSp00Files, 3, -1, 0);
+            work->mFlags |= PLACE_ON_STICK_FAILED;
         }
-        PlacePicture(data_0210d540.mUnk_00[i + 0x3f], data_0210d540.mUnk_00[i + 0x3c]->mX, 0x19, 1);
+        PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x3f], gPlaceOnStickPictures.mPictures[i + 0x3c]->mX, 0x19, 1);
     }
-    p->mUnk_68++;
-    p->mUnk_00 = func_0203cb6c;
-    p->mUnk_26 = 0;
+    work->mRoundCount++;
+    work->mUpdateCallback = PlaceOnStickShowAnswer;
+    work->mStateFrames = 0;
 }

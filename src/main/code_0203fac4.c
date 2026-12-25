@@ -24,73 +24,74 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_0210deb8;
-s32 data_0210e058;
+struct PictureFiles gTossPanSp00Files;
+s32 gCookAmountVariant;
 
-u8 data_020b7aa8[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-struct PictureFiles data_0210de50;
-struct PictureFiles data_0210df20;
-struct PictureFiles data_0210df88;
-struct PictureFiles data_0210dff0;
+u8 gTossPanBgPaletteName[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+struct PictureFiles gTossPanKsp00Files;
+struct PictureFiles gTossPanSp10Files;
+struct PictureFiles gTossPanMainFontFiles;
+struct PictureFiles gTossPanFontFiles;
 
-void func_02040258(void) {
-    struct Unk02031a8cZ *v1;
+void CookAmountWaitEnd(void) {
+    struct Unk02031a8cZ *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    task->mUnk_10 = TRUE;
 }
 
-s32 func_0204017c(s32 a0, s32 a1) {
-    s32 v2;
-    s32 v1;
-    s32 v3;
-    s32 v4;
+BOOL CookAmountIsInPan(s32 xPos, s32 yPos) {
+    s32 offsetX;
+    s32 radiusX;
+    s32 radiusY;
+    s32 offsetY;
 
-    v1 = data_0210e058 == 0 ? 0x30 : 0x24;
-    v2 = a0 - data_0210e0b4[18]->mX;
-    v1 = v1 * ((s16 *) data_0207c53c)[(FX_Atan2Idx((a1 - 0x3b) * (v1 / 0x18), v2) >> 4) * 2 + 1] / 0x1000;
-    v4 = a1 - 0x3b;
-    v3 = ((s16 *) data_0207c53c)[(FX_Atan2Idx(v4, v2) >> 4) * 2] * 0x18 / 0x1000;
-    return v2 * v2 + v4 * v4 < v1 * v1 + v3 * v3;
+    radiusX = gCookAmountVariant == 0 ? 0x30 : 0x24;
+    offsetX = xPos - gCookAmountPictures[18]->mX;
+    radiusX = radiusX * ((s16 *) data_0207c53c)[(FX_Atan2Idx((yPos - 0x3b) * (radiusX / 0x18), offsetX) >> 4) * 2 + 1] /
+              0x1000;
+    offsetY = yPos - 0x3b;
+    radiusY = ((s16 *) data_0207c53c)[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] * 0x18 / 0x1000;
+    return offsetX * offsetX + offsetY * offsetY < radiusX * radiusX + radiusY * radiusY;
 }
 
-void func_020400ec(void) {
-    struct Unk02008cf8B *v1;
+void TossPanInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    func_0203fff4();
-    func_0203ff3c();
+    task = GetCurrentTask();
+    TossPanLoadScreen();
+    TossPanLoad();
     LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_0203fecc, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_020400b0;
-    SetDisplaysOn(1);
+    func_020380f0(NULL);
+    AddTask(TossPanStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = TossPanExit;
+    SetDisplaysOn(TRUE);
 }
 
-void func_020400b0(void) {
-    s32 v1;
+void TossPanExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x23; v1++) {
-        data_0210ddc4.mUnk_00[v1] = 0;
+    for (i = 0; i < 0x23; i++) {
+        gTossPanPictures.mPictures[i] = NULL;
     }
-    func_0203ff08();
+    TossPanRelease();
 }
 
-s32 func_0203fff4(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 TossPanLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
          0,
          0,
@@ -101,19 +102,19 @@ s32 func_0203fff4(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     *(volatile s32 *) 0x4000018 = 0x1bf;
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b7aa8));
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gTossPanBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = *(vu16 *) 0x4000304 & ~0x8000;
-    *(vu16 *) 0x4000304 = v1;
-    return v1;
+    power = *(vu16 *) 0x4000304 & ~0x8000;
+    *(vu16 *) 0x4000304 = power;
+    return power;
 }
 
-void func_0203ff3c(void) {
-    s32 v1;
-    struct PictureFileNames b0[5] = {
+void TossPanLoad(void) {
+    s32 variant;
+    struct PictureFileNames names[5] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG031_sp00.NCBR", "data/tonaki/obj/MG031_sp00.NCER", "data/tonaki/obj/MG031_sp00.NANR",
@@ -124,134 +125,134 @@ void func_0203ff3c(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    v1 = GetCooking()->mUnk_14;
-    if (v1 >= 2) {
-        v1 = 1;
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 2) {
+        variant = 1;
     }
-    func_020379c8(&b0[2], 0x18, v1 + 0xa);
-    LoadPictureFiles(&b0[0], &data_0210de50);
-    LoadPictureFiles(&b0[1], &data_0210deb8);
-    LoadPictureFiles(&b0[2], &data_0210df20);
-    LoadPictureFiles(&b0[3], &data_0210df88);
-    LoadPictureFiles(&b0[4], &data_0210dff0);
+    func_020379c8(&names[2], 0x18, variant + 0xa);
+    LoadPictureFiles(&names[0], &gTossPanKsp00Files);
+    LoadPictureFiles(&names[1], &gTossPanSp00Files);
+    LoadPictureFiles(&names[2], &gTossPanSp10Files);
+    LoadPictureFiles(&names[3], &gTossPanMainFontFiles);
+    LoadPictureFiles(&names[4], &gTossPanFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_0203ff08(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void TossPanRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210de50;
-    v2 = 0;
+    files = &gTossPanKsp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_0203fecc(void) {
-    struct Unk0203feccZ *v1;
+void TossPanStart(void) {
+    struct Unk0203feccZ *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2a = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_2e = 0;
-    func_0203fe88();
-    func_0203fac4();
-    v1->mUnk_00 = func_0203fe9c;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mStateFrames = 0;
+    work->mShakeCount = 0;
+    work->mNoShakeCount = 0;
+    work->mPieceCount = 0;
+    TossPanPrintTitle();
+    TossPanCreatePictures();
+    work->mUpdateCallback = TossPanWaitStart;
 }
 
-void func_0203fe9c(void) {
-    void (**v1)();
+void TossPanWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     PlaySoundEffect(0x2c);
-    *v1 = func_0203f31c;
+    *updateCallback = TossPanPlay;
 }
 
-s32 func_0203fe88(void) {
-    return PrintStepTitle(&data_0210dff0);
+s32 TossPanPrintTitle(void) {
+    return PrintStepTitle(&gTossPanFontFiles);
 }
 
-void func_0203fac4(void) {
-    s32 v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    struct Unk0210bc6c *v17;
-    struct Unk0210bc6c *v18;
+void TossPanCreatePictures(void) {
+    s32 i;
+    s32 effect;
+    struct Unk0210bc6c *picture0;
+    struct Unk0210bc6c *picture1;
+    struct Unk0210bc6c *picture2;
+    struct Unk0210bc6c *picture3;
+    struct Unk0210bc6c *picture4;
+    struct Unk0210bc6c *picture5;
+    struct Unk0210bc6c *picture6;
+    struct Unk0210bc6c *picture7;
+    struct Unk0210bc6c *middle;
+    struct Unk0210bc6c *middle2;
+    struct Unk0210bc6c *pan;
+    struct Unk0210bc6c *switchPicture;
+    struct Unk0210bc6c *switchBase;
+    struct Unk0210bc6c *fading;
+    struct Unk0210bc6c *food;
+    struct Unk0210bc6c *panView;
 
-    for (v1 = 0; v1 < 0xa; v1++) {
-        v2 = v1 + 0xb;
-        data_0210ddc4.mUnk_00[v2] = CreatePicture(1, &data_0210de50, -1, 6, 0);
-        PlacePicture(data_0210ddc4.mUnk_00[v2], -0x32, 0x4c, 1);
+    for (i = 0; i < 0xa; i++) {
+        effect = i + 0xb;
+        gTossPanPictures.mPictures[effect] = CreatePicture(1, &gTossPanKsp00Files, -1, 6, 0);
+        PlacePicture(gTossPanPictures.mPictures[effect], -0x32, 0x4c, 1);
     }
-    v3 = CreatePicture(1, &data_0210de50, -1, 8, 0x10);
-    data_0210ddc4.mUnk_64 = v3;
-    PlacePicture(v3, 0xb5, 0x77, 2);
-    v4 = CreatePicture(1, &data_0210de50, -1, 8, 0);
-    data_0210ddc4.mUnk_68 = v4;
-    PlacePicture(v4, 0xcf, 0x77, 2);
-    v5 = CreatePicture(1, &data_0210de50, -1, 0xb, 0x10);
-    data_0210ddc4.mUnk_6c = v5;
-    PlacePicture(v5, 0xa1, 0x63, 0x16);
-    v6 = CreatePicture(1, &data_0210de50, -1, 0xb, 0);
-    data_0210ddc4.mUnk_70 = v6;
-    PlacePicture(v6, 0xe3, 0x63, 0x16);
-    v7 = CreatePicture(1, &data_0210de50, -1, 8, 0x10);
-    data_0210ddc4.mUnk_74 = v7;
-    PlacePicture(v7, 0xb5, 0x54, 0x16);
-    v8 = CreatePicture(1, &data_0210de50, -1, 0xb, 0);
-    data_0210ddc4.mUnk_78 = v8;
-    PlacePicture(v8, 0xcf, 0x54, 0x16);
-    v9 = CreatePicture(1, &data_0210de50, -1, 0xd, 0x10);
-    data_0210ddc4.mUnk_7c = v9;
-    PlacePicture(v9, 0xb5, 0x6c, 0x16);
-    v10 = CreatePicture(1, &data_0210de50, -1, 0xd, 0);
-    data_0210ddc4.mUnk_80 = v10;
-    PlacePicture(v10, 0xcf, 0x6c, 0x16);
-    v11 = CreatePicture(1, &data_0210deb8, 5, -1, 0);
-    data_0210ddc4.mUnk_84 = v11;
-    PlacePicture(v11, 0x80, 0x60, 0x19);
-    v12 = CreatePicture(1, &data_0210deb8, 4, -1, 0);
-    data_0210ddc4.mUnk_88 = v12;
-    PlacePicture(v12, 0x80, 0x60, 0x16);
-    v13 = CreatePicture(1, &data_0210deb8, 0, -1, 2);
-    data_0210ddc4.mUnk_28 = v13;
-    PlacePicture(v13, 0xc1, 0x4c, 0x14);
-    v14 = CreatePicture(1, &data_0210deb8, 7, -1, 0);
-    data_0210ddc4.mUnk_54 = v14;
-    PlacePicture(v14, 0xc1, 0x11, 0x14);
-    v15 = CreatePicture(1, &data_0210deb8, 6, -1, 0);
-    data_0210ddc4.mUnk_5c = v15;
-    PlacePicture(v15, 0xc1, 0x11, 0x12);
-    v16 = CreatePicture(1, &data_0210deb8, 3, -1, 9);
-    data_0210ddc4.mUnk_58 = v16;
-    PlacePicture(v16, 0xc1, 0x4c, 0x12);
-    data_0210ddc4.mUnk_58->mScaleX = 0;
-    data_0210ddc4.mUnk_58->mScaleY = 0;
-    v17 = CreatePicture(1, &data_0210df20, 1, -1, 2);
-    v18 = data_0210ddc4.mUnk_28;
-    data_0210ddc4.mUnk_60 = v17;
-    PlacePicture(v17, v18->mX, v18->mY, (s16) (v18->mPriority - 1));
+    picture0 = CreatePicture(1, &gTossPanKsp00Files, -1, 8, 0x10);
+    gTossPanPictures.mUnk_64 = picture0;
+    PlacePicture(picture0, 0xb5, 0x77, 2);
+    picture1 = CreatePicture(1, &gTossPanKsp00Files, -1, 8, 0);
+    gTossPanPictures.mUnk_68 = picture1;
+    PlacePicture(picture1, 0xcf, 0x77, 2);
+    picture2 = CreatePicture(1, &gTossPanKsp00Files, -1, 0xb, 0x10);
+    gTossPanPictures.mUnk_6c = picture2;
+    PlacePicture(picture2, 0xa1, 0x63, 0x16);
+    picture3 = CreatePicture(1, &gTossPanKsp00Files, -1, 0xb, 0);
+    gTossPanPictures.mUnk_70 = picture3;
+    PlacePicture(picture3, 0xe3, 0x63, 0x16);
+    picture4 = CreatePicture(1, &gTossPanKsp00Files, -1, 8, 0x10);
+    gTossPanPictures.mUnk_74 = picture4;
+    PlacePicture(picture4, 0xb5, 0x54, 0x16);
+    picture5 = CreatePicture(1, &gTossPanKsp00Files, -1, 0xb, 0);
+    gTossPanPictures.mUnk_78 = picture5;
+    PlacePicture(picture5, 0xcf, 0x54, 0x16);
+    picture6 = CreatePicture(1, &gTossPanKsp00Files, -1, 0xd, 0x10);
+    gTossPanPictures.mUnk_7c = picture6;
+    PlacePicture(picture6, 0xb5, 0x6c, 0x16);
+    picture7 = CreatePicture(1, &gTossPanKsp00Files, -1, 0xd, 0);
+    gTossPanPictures.mUnk_80 = picture7;
+    PlacePicture(picture7, 0xcf, 0x6c, 0x16);
+    middle = CreatePicture(1, &gTossPanSp00Files, 5, -1, 0);
+    gTossPanPictures.mUnk_84 = middle;
+    PlacePicture(middle, 0x80, 0x60, 0x19);
+    middle2 = CreatePicture(1, &gTossPanSp00Files, 4, -1, 0);
+    gTossPanPictures.mUnk_88 = middle2;
+    PlacePicture(middle2, 0x80, 0x60, 0x16);
+    pan = CreatePicture(1, &gTossPanSp00Files, 0, -1, 2);
+    gTossPanPictures.mPanPicture = pan;
+    PlacePicture(pan, 0xc1, 0x4c, 0x14);
+    switchPicture = CreatePicture(1, &gTossPanSp00Files, 7, -1, 0);
+    gTossPanPictures.mSwitchPicture = switchPicture;
+    PlacePicture(switchPicture, 0xc1, 0x11, 0x14);
+    switchBase = CreatePicture(1, &gTossPanSp00Files, 6, -1, 0);
+    gTossPanPictures.mUnk_5c = switchBase;
+    PlacePicture(switchBase, 0xc1, 0x11, 0x12);
+    fading = CreatePicture(1, &gTossPanSp00Files, 3, -1, 9);
+    gTossPanPictures.mUnk_58 = fading;
+    PlacePicture(fading, 0xc1, 0x4c, 0x12);
+    gTossPanPictures.mUnk_58->mScaleX = 0;
+    gTossPanPictures.mUnk_58->mScaleY = 0;
+    food = CreatePicture(1, &gTossPanSp10Files, 1, -1, 2);
+    panView = gTossPanPictures.mPanPicture;
+    gTossPanPictures.mFoodPicture = food;
+    PlacePicture(food, panView->mX, panView->mY, (s16) (panView->mPriority - 1));
     ShowYajiAnim0(0xc1, 0x14);
 }

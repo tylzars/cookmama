@@ -3,43 +3,43 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk02041d78Z;
+struct CoatFoodsWork;
 struct Unk02041fbcY;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk02041d78Z {
-    /* 00 */ void (*mUnk_00)();
+struct CoatFoodsWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mFlags;
+    /* 20 */ s32 mStateFrames;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
+    /* 28 */ s16 mRollCount;
+    /* 2a */ s16 mPieceIndex;
+    /* 2c */ s16 mState;
+    /* 2e */ s16 mRollDirection;
     /* 30 */ u8 pad_30[0x8];
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ s16 mUnk_44;
+    /* 38 */ s16 mTargetX;
+    /* 3a */ s16 mTargetY;
+    /* 3c */ s16 mXPerFrame;
+    /* 3e */ s16 mYPerFrame;
+    /* 40 */ s16 mAnglePerFrame;
+    /* 42 */ s16 mPrevSector;
+    /* 44 */ s16 mHalfTurnSector;
     /* 46 */ u8 pad_46[0x2];
-    /* 48 */ s16 mUnk_48;
+    /* 48 */ s16 mSpinSpeed;
     /* 4a */ u8 pad_4a[0x6];
-    /* 50 */ s32 mUnk_50;
+    /* 50 */ s32 mWrapped;
 };
 
 struct Unk02041fbcY {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s16 mUnk_1c;
+    /* 1c */ s16 mPieceIndex;
 };
 
 extern struct PictureFiles data_0210e418;
 extern struct PictureFiles data_0210e480;
 
-void func_020418e0(void);
-void func_02041d78(void);
-void func_02041fbc(void);
+void CoatFoodsPlayCircle(void);
+void CoatFoodsPlaySwipe(void);
+void CoatFoodsMovePiece(void);

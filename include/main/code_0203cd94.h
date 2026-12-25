@@ -3,27 +3,27 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0203cd94X;
+struct PlaceOnStickWork;
 struct PictureFiles;
 
-struct Unk0203cd94X {
-    /* 00 */ void (*mUnk_00)();
+struct PlaceOnStickWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ u8 pad_04[0x20];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32[3][4];
-    /* 4a */ s16 mUnk_4a[3][4];
-    /* 62 */ s16 mUnk_62[3];
-    /* 68 */ s16 mUnk_68;
-    /* 6a */ s16 mUnk_6a;
+    /* 24 */ s16 mFlags;
+    /* 26 */ u16 mStateFrames;
+    /* 28 */ s16 mHeldPieceIndex;
+    /* 2a */ s16 mStickCount;
+    /* 2c */ s16 mStackedCount;
+    /* 2e */ s16 mSpareUsedCount;
+    /* 30 */ s16 mCorrectLimit;
+    /* 32 */ s16 mWantedKinds[3][4];
+    /* 4a */ s16 mPlacedKinds[3][4];
+    /* 62 */ s16 mStackCounts[3];
+    /* 68 */ s16 mRoundCount;
+    /* 6a */ s16 mCorrectCount;
 };
 
-extern struct PictureFiles data_0210d650;
-extern struct PictureFiles data_0210d6b8;
+extern struct PictureFiles gPlaceOnStickSp00Files;
+extern struct PictureFiles gPlaceOnStickSp10Files;
 
-void func_0203cd94(void);
+void PlaceOnStickJudge(void);

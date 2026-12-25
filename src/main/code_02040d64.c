@@ -25,147 +25,147 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-u8 data_020b7fd4[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-char data_0210e074[32];
-struct PictureFiles data_0210e19c;
-struct PictureFiles data_0210e204;
-struct PictureFiles data_0210e26c;
-struct PictureFiles data_0210e2d4;
-struct PictureFiles data_0210e33c;
+u8 gCookAmountBgPaletteName[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+char gCookAmountMamaText[32];
+struct PictureFiles gCookAmountSp10Files;
+struct PictureFiles gCookAmountSp00Files;
+struct PictureFiles gCookAmountSp01Files;
+struct PictureFiles gCookAmountMainFontFiles;
+struct PictureFiles gCookAmountFontFiles;
 
-static inline s32 func_020416dc_inline(s32 a0) {
-    return a0 < 0 ? -a0 : a0;
+static inline s32 CoatFoodsAbs(s32 value) {
+    return value < 0 ? -value : value;
 }
 
-static inline u16 func_020416dc_inline2(u16 a0, s16 a1) {
-    return a0 - a1 >= 0 ? (u16) (a0 - a1) : (u16) (0xffff - a0);
+static inline u16 CoatFoodsSubAngle(u16 angle, s16 amount) {
+    return angle - amount >= 0 ? (u16) (angle - amount) : (u16) (0xffff - angle);
 }
 
-static inline u16 func_020416dc_inline3(s32 a0, s32 a1) {
-    return a0 + a1 <= 0xffff ? (u16) (a0 + a1) : (u16) (a0 + a1 - 0xffff);
+static inline u16 CoatFoodsAddAngle(s32 angle, s32 amount) {
+    return angle + amount <= 0xffff ? (u16) (angle + amount) : (u16) (angle + amount - 0xffff);
 }
 
-void func_020416dc(void) {
-    struct Unk020416dcX *v1;
-    s16 v2;
-    s16 v3;
-    struct Unk020416dcY *v4;
-    struct Unk020416dcZ *v5;
+void CoatFoodsUpdateSpin(void) {
+    struct Unk020416dcX *work;
+    s16 index;
+    s16 amount;
+    struct Unk020416dcY *picture;
+    struct Unk020416dcZ *piece;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2a + 6;
-    if (v1->mUnk_48 > 0) {
-        v1->mUnk_46 = 0;
+    work = GetCurrentTask();
+    index = work->mPieceIndex + 6;
+    if (work->mSpinSpeed > 0) {
+        work->mAngleIncreasing = 0;
     } else {
-        v1->mUnk_46 = 1;
+        work->mAngleIncreasing = 1;
     }
-    if (func_020416dc_inline(v1->mUnk_48) > 0) {
-        v3 = (func_020416dc_inline(v1->mUnk_48) + 1) * 0x64;
-        if (v1->mUnk_46 == 0) {
-            v4 = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_28;
-            v4->mUnk_10 = func_020416dc_inline2(v4->mUnk_10, v3);
-            v3 = (func_020416dc_inline(v1->mUnk_48) + 1) * 0xc8;
-            v5 = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_00[v2];
-            if (v5->mUnk_06 == 0xbe && v5->mUnk_08 == 0x87) {
-                v5->mUnk_10 = func_020416dc_inline2(v5->mUnk_10, v3);
+    if (CoatFoodsAbs(work->mSpinSpeed) > 0) {
+        amount = (CoatFoodsAbs(work->mSpinSpeed) + 1) * 0x64;
+        if (work->mAngleIncreasing == 0) {
+            picture = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_28;
+            picture->mUnk_10 = CoatFoodsSubAngle(picture->mUnk_10, amount);
+            amount = (CoatFoodsAbs(work->mSpinSpeed) + 1) * 0xc8;
+            piece = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_00[index];
+            if (piece->mUnk_06 == 0xbe && piece->mUnk_08 == 0x87) {
+                piece->mUnk_10 = CoatFoodsSubAngle(piece->mUnk_10, amount);
             }
         } else {
-            v4 = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_28;
-            v4->mUnk_10 = func_020416dc_inline3(v4->mUnk_10, v3);
-            v3 = (func_020416dc_inline(v1->mUnk_48) + 1) * 0xc8;
-            v5 = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_00[v2];
-            if (v5->mUnk_06 == 0xbe && v5->mUnk_08 == 0x87) {
-                v5->mUnk_10 = func_020416dc_inline3(v3, v5->mUnk_10);
+            picture = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_28;
+            picture->mUnk_10 = CoatFoodsAddAngle(picture->mUnk_10, amount);
+            amount = (CoatFoodsAbs(work->mSpinSpeed) + 1) * 0xc8;
+            piece = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_00[index];
+            if (piece->mUnk_06 == 0xbe && piece->mUnk_08 == 0x87) {
+                piece->mUnk_10 = CoatFoodsAddAngle(amount, piece->mUnk_10);
             }
         }
     }
-    v1->mUnk_4c++;
-    if (v1->mUnk_4c < 0x32) {
+    work->mSpinFrames++;
+    if (work->mSpinFrames < 0x32) {
         return;
     }
-    if (v1->mUnk_48 != 0) {
-        v1->mUnk_48 += v1->mUnk_48 > 0 ? -1 : 1;
+    if (work->mSpinSpeed != 0) {
+        work->mSpinSpeed += work->mSpinSpeed > 0 ? -1 : 1;
     }
-    v1->mUnk_4c = 0;
+    work->mSpinFrames = 0;
 }
 
-void func_02041654(void) {
-    struct Unk020327f8Z *v1;
-    struct Unk02041654Y *v2;
-    struct Unk02041654Y *v3;
-    struct Unk02041654Y *v4;
+void CoatFoodsGrowPicture(void) {
+    struct Unk020327f8Z *work;
+    struct Unk02041654Y *picture;
+    struct Unk02041654Y *second;
+    struct Unk02041654Y *third;
 
-    v1 = GetCurrentTask();
-    v2 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb];
-    v2->mUnk_0c = v2->mUnk_0c + 0xc8;
-    v3 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb];
-    v3->mUnk_0e = v3->mUnk_0e + 0xc8;
-    v4 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb];
-    if (v4->mUnk_0c < 0x1000) {
+    work = GetCurrentTask();
+    picture = ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb];
+    picture->mUnk_0c = picture->mUnk_0c + 0xc8;
+    second = ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb];
+    second->mUnk_0e = second->mUnk_0e + 0xc8;
+    third = ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb];
+    if (third->mUnk_0c < 0x1000) {
         return;
     }
-    v4->mUnk_0c = 0x1000;
-    ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb]->mUnk_0e = 0x1000;
-    v1->mRemoveRequested = 1;
+    third->mUnk_0c = 0x1000;
+    ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb]->mUnk_0e = 0x1000;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_02041620(void) {
-    struct Unk02031a8cZ *v1;
+void CoatFoodsWaitEnd(void) {
+    struct Unk02031a8cZ *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    task->mUnk_10 = TRUE;
 }
 
-void func_02041548(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
-    s32 v3;
+void CookAmountInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_0210e05c = &v2->mStage;
-    if (v2->mCookMode != 4) {
-        v3 = v2->mUnk_14;
-        if (v3 >= 2) {
-            v3 = 1;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gCookAmountStage = &cooking->mStage;
+    if (cooking->mCookMode != 4) {
+        variant = cooking->mUnk_14;
+        if (variant >= 2) {
+            variant = 1;
         }
-        data_0210e058 = v3;
+        gCookAmountVariant = variant;
     } else {
-        data_0210e058 = 0;
+        gCookAmountVariant = 0;
     }
-    func_02041454();
-    func_02041398();
+    CookAmountLoadScreen();
+    CookAmountLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     LoadYaji();
-    func_020380f0(0);
-    AddTask(func_02041190, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_0204150c;
-    SetDisplaysOn(1);
+    func_020380f0(NULL);
+    AddTask(CookAmountStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = CookAmountExit;
+    SetDisplaysOn(TRUE);
 }
 
-void func_0204150c(void) {
-    s32 v1;
+void CookAmountExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x20; v1++) {
-        ((s32 *) data_0210e0b4)[v1] = 0;
+    for (i = 0; i < 0x20; i++) {
+        ((s32 *) gCookAmountPictures)[i] = 0;
     }
-    func_02041364();
+    CookAmountRelease();
 }
 
-s32 func_02041454(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 CookAmountLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
          0,
          0,
@@ -176,18 +176,18 @@ s32 func_02041454(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     *(volatile s32 *) 0x4000018 = 0x28;
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b7fd4));
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gCookAmountBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02041398(void) {
-    struct PictureFileNames b0[6] = {
+void CookAmountLoad(void) {
+    struct PictureFileNames names[6] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG039_sp10.NCBR", "data/tonaki/obj/MG039_sp10.NCER", 0,
@@ -200,153 +200,154 @@ void func_02041398(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_0210e058 + 0xa);
-    LoadPictureFiles(&b0[0], &data_0210e134);
-    LoadPictureFiles(&b0[1], &data_0210e19c);
-    LoadPictureFiles(&b0[2], &data_0210e204);
-    LoadPictureFiles(&b0[3], &data_0210e26c);
-    LoadPictureFiles(&b0[4], &data_0210e2d4);
-    LoadPictureFiles(&b0[5], &data_0210e33c);
+    func_020379c8(&names[1], 0x18, gCookAmountVariant + 0xa);
+    LoadPictureFiles(&names[0], &gCookAmountKsp00Files);
+    LoadPictureFiles(&names[1], &gCookAmountSp10Files);
+    LoadPictureFiles(&names[2], &gCookAmountSp00Files);
+    LoadPictureFiles(&names[3], &gCookAmountSp01Files);
+    LoadPictureFiles(&names[4], &gCookAmountMainFontFiles);
+    LoadPictureFiles(&names[5], &gCookAmountFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_02041364(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void CookAmountRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210e134;
-    v2 = 0;
+    files = &gCookAmountKsp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 6);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 6);
 }
 
-static inline u16 func_02041190_inline(u16 a0) {
-    struct RandomState *v1;
+static inline u16 CookAmountRandom(u16 range) {
+    struct RandomState *random;
 
-    v1 = GetRandomState();
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (a0 == 0) {
-        return v1->mValue >> 0x10;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (range == 0) {
+        return random->mValue >> 0x10;
     }
-    return ((v1->mValue >> 0x10) * a0) >> 0x10;
+    return ((random->mValue >> 0x10) * range) >> 0x10;
 }
 
-void func_02041190(void) {
-    struct Unk02041190Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CookAmountStart(void) {
+    struct CookAmountWork *work;
+    s32 i;
+    s32 total;
+    s32 sum;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetCooking();
-    data_0210e05c->mStageCount = 3;
-    v1->mUnk_38 = 3;
-    if (data_0210e058 == 0) {
-        v3 = (s16) (v1->mUnk_38 + func_02041190_inline(0xa - v1->mUnk_38));
+    gCookAmountStage->mStageCount = 3;
+    work->mAmountCount = 3;
+    if (gCookAmountVariant == 0) {
+        total = (s16) (work->mAmountCount + CookAmountRandom(0xa - work->mAmountCount));
     } else {
-        v3 = (s16) (v1->mUnk_38 + func_02041190_inline(5 - v1->mUnk_38));
+        total = (s16) (work->mAmountCount + CookAmountRandom(5 - work->mAmountCount));
     }
     do {
-        v4 = 0;
-        for (v2 = 0; v2 < 5; v2++) {
-            if (v2 >= v1->mUnk_38) {
-                v1->mUnk_2a[v2] = 0;
+        sum = 0;
+        for (i = 0; i < 5; i++) {
+            if (i >= work->mAmountCount) {
+                work->mAmounts[i] = 0;
             } else {
-                v1->mUnk_2a[v2] = func_02041190_inline(8) + 1;
+                work->mAmounts[i] = CookAmountRandom(8) + 1;
             }
-            v4 += v1->mUnk_2a[v2];
+            sum += work->mAmounts[i];
         }
-    } while (v4 != v3);
-    for (v2 = 0; v2 < 0xa; v2++) {
-        data_0210e060[v2] = 0;
+    } while (sum != total);
+    for (i = 0; i < 0xa; i++) {
+        gCookAmountPieceInPan[i] = 0;
     }
-    func_02041094();
-    func_02040d64();
-    func_02037fd8(&data_0210e33c);
-    v1->mUnk_00 = func_020410b4;
+    CookAmountPrintTitle();
+    CookAmountCreatePictures();
+    func_02037fd8(&gCookAmountFontFiles);
+    work->mUpdateCallback = CookAmountWaitStart;
 }
 
-void func_020410b4(void) {
-    struct Unk02041190Z *v1 = GetCurrentTask();
-    struct Unk02040c0cZ *v2;
-    s32 v3;
-    char *b0[5] = {"%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama"};
+void CookAmountWaitStart(void) {
+    struct CookAmountWork *work = GetCurrentTask();
+    struct CookAmountTextWork *textWork;
+    s32 i;
+    char *texts[5] = {"%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama"};
 
-    func_020537c4(data_0210e074, 0x20, 0x20);
-    func_020537ac(data_0210e074, b0[GetLanguage()]);
+    func_020537c4(gCookAmountMamaText, 0x20, 0x20);
+    func_020537ac(gCookAmountMamaText, texts[GetLanguage()]);
     if (IsIntroPlaying() != 0) {
         return;
     }
     PlaySoundEffect(0x26);
-    InsertNumber((char *) data_0210e074, v1->mUnk_2a[0]);
-    func_02037f5c(data_0210e074);
-    v2 = (struct Unk02040c0cZ *) AddTask(func_02040c0c, 0x15);
-    v2->mUnk_1c = &v1->mUnk_24;
-    v2->mUnk_20 = 0;
-    v2->mUnk_2c = v1->mUnk_38;
-    for (v3 = 0; v3 < 5; v3++) {
-        v2->mUnk_22[v3] = v1->mUnk_2a[v3];
+    InsertNumber((char *) gCookAmountMamaText, work->mAmounts[0]);
+    func_02037f5c(gCookAmountMamaText);
+    textWork = (struct CookAmountTextWork *) AddTask(CookAmountShowAmounts, 0x15);
+    textWork->mFlagsPtr = &work->mFlags;
+    textWork->mTextFrames = 0;
+    textWork->mAmountCount = work->mAmountCount;
+    for (i = 0; i < 5; i++) {
+        textWork->mAmounts[i] = work->mAmounts[i];
     }
-    v1->mUnk_00 = func_020408f4;
+    work->mUpdateCallback = CookAmountPlay;
 }
 
-s32 func_02041094(void) {
+s32 CookAmountPrintTitle(void) {
     GetCurrentTask();
-    return PrintStepTitle(&data_0210e33c);
+    return PrintStepTitle(&gCookAmountFontFiles);
 }
 
-void func_02040d64(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
+void CookAmountCreatePictures(void) {
+    struct Unk0210bc6c *pan;
+    struct Unk0210bc6c *under;
+    struct Unk0210bc6c *picture0;
+    struct Unk0210bc6c *picture1;
+    struct Unk0210bc6c *picture2;
+    struct Unk0210bc6c *picture3;
+    s32 i;
+    struct Unk0210bc6c *lid;
+    struct Unk0210bc6c *switchPicture;
+    struct Unk0210bc6c *other;
 
-    v1 = CreatePicture(1, &data_0210e134, 2, -1, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_48 = v1;
-    PlacePicture(v1, 0x59, 0x47, 0x1f);
-    v2 = CreatePicture(1, &data_0210e134, 5, -1, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_7c = v2;
-    PlacePicture(v2, 0x59, 0x47, 0x1e);
-    v3 = CreatePicture(1, &data_0210e134, -1, 8, 0x10);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_4c = v3;
-    PlacePicture(v3, 0x4c, 0x77, 2);
-    v4 = CreatePicture(1, &data_0210e134, -1, 8, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_50 = v4;
-    PlacePicture(v4, 0x66, 0x77, 2);
-    v5 = CreatePicture(1, &data_0210e134, -1, 0xb, 0x10);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_54 = v5;
-    PlacePicture(v5, 0x38, 0x63, 0x20);
-    v6 = CreatePicture(1, &data_0210e134, -1, 0xb, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_58 = v6;
-    PlacePicture(v6, 0x7a, 0x63, 0x20);
-    for (v7 = 0; v7 < data_020b7b40[data_0210e058]; v7++) {
-        (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_00[v7 + 1] = CreatePicture(1, &data_0210e19c, 0, -1, 0);
-        if (data_0210e058 == 0) {
-            PlacePicture((*(struct Unk02040d64Z *) data_0210e0b4).mUnk_00[v7 + 1],
-                         (s16) (0xe1 + v7 / 5 * 0x10 - v7 % 5 * 2), (s16) (0x84 - v7 % 5 * 0x10), 1);
+    pan = CreatePicture(1, &gCookAmountKsp00Files, 2, -1, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mPanPicture = pan;
+    PlacePicture(pan, 0x59, 0x47, 0x1f);
+    under = CreatePicture(1, &gCookAmountKsp00Files, 5, -1, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_7c = under;
+    PlacePicture(under, 0x59, 0x47, 0x1e);
+    picture0 = CreatePicture(1, &gCookAmountKsp00Files, -1, 8, 0x10);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_4c = picture0;
+    PlacePicture(picture0, 0x4c, 0x77, 2);
+    picture1 = CreatePicture(1, &gCookAmountKsp00Files, -1, 8, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_50 = picture1;
+    PlacePicture(picture1, 0x66, 0x77, 2);
+    picture2 = CreatePicture(1, &gCookAmountKsp00Files, -1, 0xb, 0x10);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_54 = picture2;
+    PlacePicture(picture2, 0x38, 0x63, 0x20);
+    picture3 = CreatePicture(1, &gCookAmountKsp00Files, -1, 0xb, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_58 = picture3;
+    PlacePicture(picture3, 0x7a, 0x63, 0x20);
+    for (i = 0; i < gCookAmountPieceCounts[gCookAmountVariant]; i++) {
+        (*(struct CookAmountPictures *) gCookAmountPictures).mPictures[i + 1] =
+            CreatePicture(1, &gCookAmountSp10Files, 0, -1, 0);
+        if (gCookAmountVariant == 0) {
+            PlacePicture((*(struct CookAmountPictures *) gCookAmountPictures).mPictures[i + 1],
+                         (s16) (0xe1 + i / 5 * 0x10 - i % 5 * 2), (s16) (0x84 - i % 5 * 0x10), 1);
         } else {
-            PlacePicture((*(struct Unk02040d64Z *) data_0210e0b4).mUnk_00[v7 + 1], (s16) (0xeb - v7 % 5 * 2),
-                         (s16) (0x84 - v7 % 5 * 0x10), 1);
+            PlacePicture((*(struct CookAmountPictures *) gCookAmountPictures).mPictures[i + 1],
+                         (s16) (0xeb - i % 5 * 2), (s16) (0x84 - i % 5 * 0x10), 1);
         }
     }
-    func_02037748(data_0210e0b4, data_020b7b40[data_0210e058], 1, 5);
-    v8 = CreatePicture(1, &data_0210e204, 0x12, -1, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_68 = v8;
-    PlacePicture(v8, 0xc8, 1, 5);
-    v9 = CreatePicture(1, &data_0210e204, 0x13, -1, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_6c = v9;
-    PlacePicture(v9, 0x14, 0xaa, 5);
-    v10 = CreatePicture(1, &data_0210e26c, 0, -1, 0);
-    (*(struct Unk02040d64Z *) data_0210e0b4).mUnk_70 = v10;
-    PlacePicture(v10, 0xe6, 0x63, 0x28);
+    func_02037748(gCookAmountPictures, gCookAmountPieceCounts[gCookAmountVariant], 1, 5);
+    lid = CreatePicture(1, &gCookAmountSp00Files, 0x12, -1, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mLidPicture = lid;
+    PlacePicture(lid, 0xc8, 1, 5);
+    switchPicture = CreatePicture(1, &gCookAmountSp00Files, 0x13, -1, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mSwitchPicture = switchPicture;
+    PlacePicture(switchPicture, 0x14, 0xaa, 5);
+    other = CreatePicture(1, &gCookAmountSp01Files, 0, -1, 0);
+    (*(struct CookAmountPictures *) gCookAmountPictures).mUnk_70 = other;
+    PlacePicture(other, 0xe6, 0x63, 0x28);
 }

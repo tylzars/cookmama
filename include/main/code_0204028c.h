@@ -4,45 +4,45 @@
 #include "main/code_020194b8.h"
 
 struct Unk020408f4Z;
-struct Unk02040c0cZ;
+struct CookAmountTextWork;
 struct PictureFiles;
 struct StageProgress;
 struct Unk0210bc6c;
 
 struct Unk020408f4Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a[6];
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s16 mStateFrames;
+    /* 2a */ s16 mAmounts[6];
+    /* 36 */ s16 mDraggedIndex;
+    /* 38 */ s16 mAmountCount;
 };
 
-struct Unk02040c0cZ {
+struct CookAmountTextWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22[5];
-    /* 2c */ s16 mUnk_2c;
+    /* 1c */ s32 *mFlagsPtr;
+    /* 20 */ s16 mTextFrames;
+    /* 22 */ s16 mAmounts[5];
+    /* 2c */ s16 mAmountCount;
 };
 
-extern s32 data_020b7b40[];
-extern char data_020b7fc4[];
-extern char data_020b7fcc[];
-extern struct StageProgress *data_0210e05c;
-extern s16 data_0210e060[];
-extern char data_0210e094[];
-extern struct PictureFiles data_0210e134;
-extern struct PictureFiles data_0210e204;
-extern struct PictureFiles data_0210e26c;
-extern struct PictureFiles data_0210e2d4;
+extern s32 gCookAmountPieceCounts[];
+extern char gCookAmountFriedFormat[];
+extern char gCookAmountAnswerFormat[];
+extern struct StageProgress *gCookAmountStage;
+extern s16 gCookAmountPieceInPan[];
+extern char gCookAmountNextText[];
+extern struct PictureFiles gCookAmountKsp00Files;
+extern struct PictureFiles gCookAmountSp00Files;
+extern struct PictureFiles gCookAmountSp01Files;
+extern struct PictureFiles gCookAmountMainFontFiles;
 
-void func_0204028c(void);
-void func_0204054c(void);
-void func_0204072c(void);
-void func_02040810(void);
-void func_020408f4(void);
-void func_02040c0c(void);
+void CookAmountShowResult(void);
+void CookAmountFry(void);
+void CookAmountCloseLid(void);
+void CookAmountWaitSwitchAnims(void);
+void CookAmountPlay(void);
+void CookAmountShowAmounts(void);

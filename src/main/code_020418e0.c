@@ -9,266 +9,268 @@
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
 #include "main/code_0202ec14.h"
+#define COAT_FOODS_DRAGGING 2
 #include "main/code_02040d64.h"
 #include "main/code_020422b4.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-void func_02041fbc(void) {
-    struct Unk02041d78Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    struct RandomState *v4;
-    u16 v5;
-    struct RandomState *v6;
-    u16 v7;
+void CoatFoodsMovePiece(void) {
+    struct CoatFoodsWork *work;
+    struct TouchState *touch;
+    s32 i;
+    struct RandomState *random;
+    u16 xOffset;
+    struct RandomState *random2;
+    u16 yOffset;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    data_0210e3a8[v1->mUnk_2a + 6]->mX += v1->mUnk_3c;
-    data_0210e3a8[v1->mUnk_2a + 6]->mY += v1->mUnk_3e;
-    data_0210e3a8[v1->mUnk_2a + 6]->mAngle += v1->mUnk_40;
-    v1->mUnk_20 = v1->mUnk_20 + 1;
-    if (v1->mUnk_20 >= 0xf) {
-        data_0210e3a8[v1->mUnk_2a + 6]->mX = v1->mUnk_38;
-        data_0210e3a8[v1->mUnk_2a + 6]->mY = v1->mUnk_3a;
-        if ((u16) (s16) (v1->mUnk_2c - 1) <= 2) {
-            for (v3 = 0; v3 < 3; v3++) {
-                SetPictureAnim(data_0210e3a8[v3 + 0xf], 0);
-                v4 = GetRandomState();
-                v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
-                v5 = ((v4->mValue >> 0x10) * 0x14) >> 0x10;
-                v6 = GetRandomState();
-                v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-                v7 = ((v6->mValue >> 0x10) * 0x14) >> 0x10;
-                PlacePicture(data_0210e3a8[v3 + 0xf], data_0210e3a8[v1->mUnk_2a + 6]->mX - 0xa + v5,
-                             data_0210e3a8[v1->mUnk_2a + 6]->mY - 0xa + v7, 1);
+    work = GetCurrentTask();
+    touch = GetTouch();
+    data_0210e3a8[work->mPieceIndex + 6]->mX += work->mXPerFrame;
+    data_0210e3a8[work->mPieceIndex + 6]->mY += work->mYPerFrame;
+    data_0210e3a8[work->mPieceIndex + 6]->mAngle += work->mAnglePerFrame;
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames >= 0xf) {
+        data_0210e3a8[work->mPieceIndex + 6]->mX = work->mTargetX;
+        data_0210e3a8[work->mPieceIndex + 6]->mY = work->mTargetY;
+        if ((u16) (s16) (work->mState - 1) <= 2) {
+            for (i = 0; i < 3; i++) {
+                SetPictureAnim(data_0210e3a8[i + 0xf], 0);
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                xOffset = ((random->mValue >> 0x10) * 0x14) >> 0x10;
+                random2 = GetRandomState();
+                random2->mValue = random2->mMultiplier * random2->mValue + random2->mIncrement;
+                yOffset = ((random2->mValue >> 0x10) * 0x14) >> 0x10;
+                PlacePicture(data_0210e3a8[i + 0xf], data_0210e3a8[work->mPieceIndex + 6]->mX - 0xa + xOffset,
+                             data_0210e3a8[work->mPieceIndex + 6]->mY - 0xa + yOffset, 1);
             }
-            if (v1->mUnk_2c == 3) {
-                FreePictureAndClearPointer((&data_0210e3a8[v1->mUnk_2a + 6]));
-                data_0210e3a8[v1->mUnk_2a + 6] = CreatePicture(1, &data_0210e480, 5, -1, 0x82);
-                PlacePicture(data_0210e3a8[v1->mUnk_2a + 6], 0x3c, 0x37, 1);
-            } else if (v2->mTouch != 1) {
+            if (work->mState == 3) {
+                FreePictureAndClearPointer((&data_0210e3a8[work->mPieceIndex + 6]));
+                data_0210e3a8[work->mPieceIndex + 6] = CreatePicture(1, &data_0210e480, 5, -1, 0x82);
+                PlacePicture(data_0210e3a8[work->mPieceIndex + 6], 0x3c, 0x37, 1);
+            } else if (touch->mTouch != 1) {
                 SetYajiState(1);
             }
         }
-        if (v1->mUnk_2c == 4) {
+        if (work->mState == 4) {
             PlaySoundEffect(0x32);
         }
-        if (v1->mUnk_2c == 0) {
-            data_0210e3a8[v1->mUnk_2a + 0xb] = CreatePicture(1, &data_0210e418, 3, -1, 1);
-            PlacePicture(data_0210e3a8[v1->mUnk_2a + 0xb], data_0210e3a8[v1->mUnk_2a + 6]->mX - 0xa,
-                         data_0210e3a8[v1->mUnk_2a + 6]->mY, 0xc);
-            data_0210e3a8[v1->mUnk_2a + 0xb]->mScaleX = 0x190;
-            data_0210e3a8[v1->mUnk_2a + 0xb]->mScaleY = 0x190;
-            ((struct Unk02041fbcY *) AddTask(func_02041654, 0x15))->mUnk_1c = v1->mUnk_2a;
+        if (work->mState == 0) {
+            data_0210e3a8[work->mPieceIndex + 0xb] = CreatePicture(1, &data_0210e418, 3, -1, 1);
+            PlacePicture(data_0210e3a8[work->mPieceIndex + 0xb], data_0210e3a8[work->mPieceIndex + 6]->mX - 0xa,
+                         data_0210e3a8[work->mPieceIndex + 6]->mY, 0xc);
+            data_0210e3a8[work->mPieceIndex + 0xb]->mScaleX = 0x190;
+            data_0210e3a8[work->mPieceIndex + 0xb]->mScaleY = 0x190;
+            ((struct Unk02041fbcY *) AddTask(CoatFoodsGrowPicture, 0x15))->mPieceIndex = work->mPieceIndex;
         }
-        v1->mUnk_00 = func_020422b4;
+        work->mUpdateCallback = func_020422b4;
     }
-    func_020416dc();
+    CoatFoodsUpdateSpin();
 }
 
-void func_02041d78(void) {
-    struct Unk02041d78Z *v1;
-    struct TouchState *v2;
+void CoatFoodsPlaySwipe(void) {
+    struct CoatFoodsWork *work;
+    struct TouchState *touch;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (data_0210e3a8[v1->mUnk_2a + 6]->mY != 0x37) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (data_0210e3a8[work->mPieceIndex + 6]->mY != 0x37) {
         return;
     }
-    if (IsPictureDown(data_0210e3a8[v1->mUnk_2a + 6], 0) != 0 && (v1->mUnk_1c & 2) == 0) {
-        v1->mUnk_20 = 0;
-        v1->mUnk_38 = v2->mX;
-        v1->mUnk_1c |= 2;
+    if (IsPictureDown(data_0210e3a8[work->mPieceIndex + 6], 0) != 0 && (work->mFlags & COAT_FOODS_DRAGGING) == 0) {
+        work->mStateFrames = 0;
+        work->mTargetX = touch->mX;
+        work->mFlags |= COAT_FOODS_DRAGGING;
         SetYajiState(2);
     }
-    if ((v1->mUnk_1c & 2) == 0) {
+    if ((work->mFlags & COAT_FOODS_DRAGGING) == 0) {
         return;
     }
-    if (v2->mTouch != 1) {
-        v1->mUnk_1c &= 0xfffd;
+    if (touch->mTouch != 1) {
+        work->mFlags &= 0xfffd;
         SetYajiState(1);
         return;
     }
-    if ((v2->mX > v1->mUnk_38 - 5 || v1->mUnk_2e != 1) && (v1->mUnk_38 + 5 > v2->mX || v1->mUnk_2e != 0)) {
+    if ((touch->mX > work->mTargetX - 5 || work->mRollDirection != 1) &&
+        (work->mTargetX + 5 > touch->mX || work->mRollDirection != 0)) {
         return;
     }
-    v1->mUnk_20 = 0;
-    v1->mUnk_1c &= 0xfffd;
+    work->mStateFrames = 0;
+    work->mFlags &= 0xfffd;
     PlaySoundEffect(0x34);
-    if (v1->mUnk_2e == 1) {
-        SetPictureAnim(data_0210e3a8[v1->mUnk_2a + 6], (v1->mUnk_1c << 1) + 1);
+    if (work->mRollDirection == 1) {
+        SetPictureAnim(data_0210e3a8[work->mPieceIndex + 6], (work->mFlags << 1) + 1);
     } else {
-        SetPictureAnim(data_0210e3a8[v1->mUnk_2a + 6], v1->mUnk_1c << 1);
+        SetPictureAnim(data_0210e3a8[work->mPieceIndex + 6], work->mFlags << 1);
     }
     SetYajiState(2);
-    v1->mUnk_3c = v1->mUnk_2e == 1 ? -2 : 2;
-    v1->mUnk_3e = 0;
-    v1->mUnk_38 = data_0210e3a8[v1->mUnk_2a + 6]->mX + v1->mUnk_3c * 0xf;
-    v1->mUnk_3a = data_0210e3a8[v1->mUnk_2a + 6]->mY;
-    v1->mUnk_2e = v1->mUnk_2e == 1 ? 0 : 1;
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (v1->mUnk_28 >= 4) {
-        v1->mUnk_28 = 0;
-        v1->mUnk_2c = 3;
+    work->mXPerFrame = work->mRollDirection == 1 ? -2 : 2;
+    work->mYPerFrame = 0;
+    work->mTargetX = data_0210e3a8[work->mPieceIndex + 6]->mX + work->mXPerFrame * 0xf;
+    work->mTargetY = data_0210e3a8[work->mPieceIndex + 6]->mY;
+    work->mRollDirection = work->mRollDirection == 1 ? 0 : 1;
+    work->mRollCount = work->mRollCount + 1;
+    if (work->mRollCount >= 4) {
+        work->mRollCount = 0;
+        work->mState = 3;
         SetYajiState(2);
         SetPictureCell(data_0210e3a8[0x12], 7);
         PlacePicture(data_0210e3a8[0x12], 0x64, 0x5f, 1);
     }
-    v1->mUnk_1c = 1;
-    v1->mUnk_00 = func_02041fbc;
+    work->mFlags = 1;
+    work->mUpdateCallback = CoatFoodsMovePiece;
 }
 
-void func_020418e0(void) {
-    struct Unk02041d78Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s16 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s16 v8;
-    s32 v9;
-    s16 v10;
-    s32 v11;
-    s16 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s16 v17;
-    s32 v18;
-    s32 v19;
-    s16 v20;
-    s32 v21;
+void CoatFoodsPlayCircle(void) {
+    struct CoatFoodsWork *work;
+    struct TouchState *touch;
+    s32 angle;
+    s16 k;
+    s32 flags;
+    s32 dragging;
+    s32 yDiff;
+    s16 yShort;
+    s32 xDiff;
+    s16 xShort;
+    s32 dragAngle;
+    s16 sector;
+    s32 index;
+    s32 direction;
+    s32 temp;
+    s32 raised;
+    s16 raisedSpeed;
+    s32 count;
+    s32 lowered;
+    s16 loweredSpeed;
+    s32 turns;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
+    work = GetCurrentTask();
+    touch = GetTouch();
     if (IsPicturePressed(data_0210e3a8[0xa], 0) != 0) {
-        v3 = FX_Atan2Idx(v2->mX - 0xbe, v2->mY - 0xbe);
-        for (v4 = 0; v4 < 0x20; v4++) {
-            if (v4 * 0xffff / 0x20 <= v3 && v3 <= (v4 + 1) * 0xffff / 0x20) {
-                v1->mUnk_42 = v4;
-                v1->mUnk_44 = 0x10;
+        angle = FX_Atan2Idx(touch->mX - 0xbe, touch->mY - 0xbe);
+        for (k = 0; k < 0x20; k++) {
+            if (k * 0xffff / 0x20 <= angle && angle <= (k + 1) * 0xffff / 0x20) {
+                work->mPrevSector = k;
+                work->mHalfTurnSector = 0x10;
                 break;
             }
         }
-        v1->mUnk_38 = v2->mX;
-        v1->mUnk_3a = v2->mY;
-        v1->mUnk_1c = v1->mUnk_1c | 2;
+        work->mTargetX = touch->mX;
+        work->mTargetY = touch->mY;
+        work->mFlags = work->mFlags | COAT_FOODS_DRAGGING;
         SetYajiState(2);
         return;
     }
-    v5 = v1->mUnk_1c;
-    v6 = v5 & 2;
-    if (v6 == 0) {
+    flags = work->mFlags;
+    dragging = flags & COAT_FOODS_DRAGGING;
+    if (dragging == 0) {
         return;
     }
-    if (v2->mTouch != 1) {
-        v1->mUnk_1c = v5 & 0xfffd;
+    if (touch->mTouch != 1) {
+        work->mFlags = flags & 0xfffd;
         SetYajiState(1);
         return;
     }
-    v7 = v2->mY - 0x87;
-    v8 = v7;
-    v9 = v2->mX - 0xbe;
-    v10 = v9;
-    if (v10 * v10 + v8 * v8 >= 0x510) {
+    yDiff = touch->mY - 0x87;
+    yShort = yDiff;
+    xDiff = touch->mX - 0xbe;
+    xShort = xDiff;
+    if (xShort * xShort + yShort * yShort >= 0x510) {
         return;
     }
-    v11 = FX_Atan2Idx(v9, v7);
-    for (v12 = 0; v12 < 0x20; v12++) {
-        if (v12 * 0xffff / 0x20 <= v11 && v11 <= (v12 + 1) * 0xffff / 0x20) {
-            v13 = v12;
+    dragAngle = FX_Atan2Idx(xDiff, yDiff);
+    for (sector = 0; sector < 0x20; sector++) {
+        if (sector * 0xffff / 0x20 <= dragAngle && dragAngle <= (sector + 1) * 0xffff / 0x20) {
+            index = sector;
             break;
         }
     }
-    v14 = v1->mUnk_2e;
-    if (v14 == -1) {
-        if ((v13 < 8 && v1->mUnk_42 > 0x18) || (v15 = v1->mUnk_42) < v13) {
-            v15 = 0;
-            v1->mUnk_2e = v15;
-        } else if ((v13 > 0x18 && v15 < 8) || v15 > v13) {
-            v15 = 1;
-            v1->mUnk_2e = v15;
+    direction = work->mRollDirection;
+    if (direction == -1) {
+        if ((index < 8 && work->mPrevSector > 0x18) || (temp = work->mPrevSector) < index) {
+            temp = 0;
+            work->mRollDirection = temp;
+        } else if ((index > 0x18 && temp < 8) || temp > index) {
+            temp = 1;
+            work->mRollDirection = temp;
         }
-    } else if (v14 == 0) {
-        if ((v13 < 8 && v1->mUnk_42 > 0x18) || (v15 = v1->mUnk_42) < v13) {
-            if (v1->mUnk_48 == 0) {
-                v1->mUnk_48 = 1;
+    } else if (direction == 0) {
+        if ((index < 8 && work->mPrevSector > 0x18) || (temp = work->mPrevSector) < index) {
+            if (work->mSpinSpeed == 0) {
+                work->mSpinSpeed = 1;
             }
-            if (v13 < 8 && v1->mUnk_42 > 0x18) {
-                v1->mUnk_50 = 1;
+            if (index < 8 && work->mPrevSector > 0x18) {
+                work->mWrapped = 1;
             }
-            v15 = v1->mUnk_50;
-            if (v15 == 1 && (v15 = v1->mUnk_44) < v13) {
+            temp = work->mWrapped;
+            if (temp == 1 && (temp = work->mHalfTurnSector) < index) {
                 PlaySoundEffect(0x3c);
-                v1->mUnk_48 = v1->mUnk_48 + 1;
-                v1->mUnk_28 = v1->mUnk_28 + 1;
-                v21 = v1->mUnk_28;
-                if (v21 % 2 == 0) {
-                    SetPictureCell(data_0210e3a8[v1->mUnk_2a + 6], v21 / 2 + 1);
+                work->mSpinSpeed = work->mSpinSpeed + 1;
+                work->mRollCount = work->mRollCount + 1;
+                turns = work->mRollCount;
+                if (turns % 2 == 0) {
+                    SetPictureCell(data_0210e3a8[work->mPieceIndex + 6], turns / 2 + 1);
                 }
-                if (v1->mUnk_28 >= 6) {
-                    v1->mUnk_28 = 0;
-                    v1->mUnk_2c = 6;
+                if (work->mRollCount >= 6) {
+                    work->mRollCount = 0;
+                    work->mState = 6;
                     SetYajiState(2);
                     SetPictureCell(data_0210e3a8[0x12], 8);
                     PlacePicture(data_0210e3a8[0x12], 0xbe, 0x50, 1);
                 }
-                v15 = 0;
-                v1->mUnk_50 = v15;
+                temp = 0;
+                work->mWrapped = temp;
             }
-        } else if ((v13 > 0x18 && v15 < 8) || v15 > v13) {
-            v19 = v1->mUnk_48 - 2;
-            if (v19 >= 0) {
-                v20 = v19;
+        } else if ((index > 0x18 && temp < 8) || temp > index) {
+            lowered = work->mSpinSpeed - 2;
+            if (lowered >= 0) {
+                loweredSpeed = lowered;
             } else {
-                v20 = 0;
+                loweredSpeed = 0;
             }
-            v1->mUnk_48 = v20;
-            v1->mUnk_2e = -1;
-            v15 = 0;
-            v1->mUnk_50 = v15;
+            work->mSpinSpeed = loweredSpeed;
+            work->mRollDirection = -1;
+            temp = 0;
+            work->mWrapped = temp;
         }
-    } else if ((v13 > 0x18 && v1->mUnk_42 < 8) || (v15 = v1->mUnk_42) > v13) {
-        if (v1->mUnk_48 == 0) {
-            v1->mUnk_48 = -1;
+    } else if ((index > 0x18 && work->mPrevSector < 8) || (temp = work->mPrevSector) > index) {
+        if (work->mSpinSpeed == 0) {
+            work->mSpinSpeed = -1;
         }
-        if (v13 > 0x18 && v1->mUnk_42 < 8) {
-            v1->mUnk_50 = 1;
+        if (index > 0x18 && work->mPrevSector < 8) {
+            work->mWrapped = 1;
         }
-        v15 = v1->mUnk_50;
-        if (v15 == 1 && (v15 = v1->mUnk_44) > v13) {
+        temp = work->mWrapped;
+        if (temp == 1 && (temp = work->mHalfTurnSector) > index) {
             PlaySoundEffect(0x3c);
-            v1->mUnk_48 = v1->mUnk_48 - 1;
-            v1->mUnk_28 = v1->mUnk_28 + 1;
-            v18 = v1->mUnk_28;
-            if (v18 % 2 == 0) {
-                SetPictureCell(data_0210e3a8[v1->mUnk_2a + 6], v18 / 2 + 1);
+            work->mSpinSpeed = work->mSpinSpeed - 1;
+            work->mRollCount = work->mRollCount + 1;
+            count = work->mRollCount;
+            if (count % 2 == 0) {
+                SetPictureCell(data_0210e3a8[work->mPieceIndex + 6], count / 2 + 1);
             }
-            if (v1->mUnk_28 >= 6) {
-                v1->mUnk_28 = 0;
-                v1->mUnk_2c = 6;
+            if (work->mRollCount >= 6) {
+                work->mRollCount = 0;
+                work->mState = 6;
                 SetYajiState(2);
                 SetPictureCell(data_0210e3a8[0x12], 8);
                 PlacePicture(data_0210e3a8[0x12], 0xbe, 0x50, 1);
             }
-            v15 = 0;
-            v1->mUnk_50 = v15;
+            temp = 0;
+            work->mWrapped = temp;
         }
-    } else if ((v13 < 8 && v15 > 0x18) || v15 < v13) {
-        v16 = v1->mUnk_48 + 2;
-        if (v16 <= 0) {
-            v17 = v16;
+    } else if ((index < 8 && temp > 0x18) || temp < index) {
+        raised = work->mSpinSpeed + 2;
+        if (raised <= 0) {
+            raisedSpeed = raised;
         } else {
-            v17 = 0;
+            raisedSpeed = 0;
         }
-        v1->mUnk_48 = v17;
-        v1->mUnk_2e = -1;
-        v15 = 0;
-        v1->mUnk_50 = v15;
+        work->mSpinSpeed = raisedSpeed;
+        work->mRollDirection = -1;
+        temp = 0;
+        work->mWrapped = temp;
     }
-    v1->mUnk_42 = v13;
+    work->mPrevSector = index;
 }

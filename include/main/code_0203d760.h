@@ -8,64 +8,64 @@ struct PictureFileNames;
 struct Unk0203d760Y;
 struct Unk0203ddb4W;
 struct Unk0203e074Z;
-struct Unk020b77b0;
-struct Unk0203e42cV;
+struct CoatVariant;
+struct CoatIngredient;
 struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0203d760Y {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ u8 pad_04[0x26];
-    /* 2a */ s16 mUnk_2a;
+    /* 2a */ s16 mStickCount;
 };
 
 struct Unk0203ddb4W {
     /* 00 */ s32 pad_00[26];
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
+    /* 68 */ u16 mRoundCount;
+    /* 6a */ u16 mCorrectCount;
 };
 
 struct Unk0203e074Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[4];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s16 mIngredientIndex;
+    /* 26 */ s16 mDoneLimit;
+    /* 28 */ s32 mDoneCount;
 };
 
-struct Unk020b77b0 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+struct CoatVariant {
+    /* 0 */ s16 mIngredientCount;
+    /* 2 */ s16 mSp10FileNumber;
+    /* 4 */ s16 mSp00FileNumber;
 };
 
-struct Unk0203e42cV {
-    /* 0 */ struct Unk0210bc6c *mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
+struct CoatIngredient {
+    /* 0 */ struct Unk0210bc6c *mPicture;
+    /* 4 */ s16 mTurnCount;
+    /* 6 */ u16 mTurningLeft;
+    /* 8 */ s16 mTurning;
     /* a */ u8 pad_0a[0x2];
 };
 
-extern u8 data_020b74f0[];
-extern struct Unk020b77b0 data_020b77b0[];
-extern s16 data_0210d514;
-extern struct PictureFiles data_0210d720;
-extern struct PictureFiles data_0210d788;
-extern s32 data_0210db50;
-extern struct PictureFiles data_0210dba8[5];
-extern struct Unk0203e42cV data_0210db54[2];
+extern u8 gPlaceOnStickBgPaletteName[];
+extern struct CoatVariant gCoatVariants[];
+extern s16 gPlaceOnStickVariant;
+extern struct PictureFiles gPlaceOnStickMainFontFiles;
+extern struct PictureFiles gPlaceOnStickFontFiles;
+extern s32 gCoatVariant;
+extern struct PictureFiles gCoatFiles[5];
+extern struct CoatIngredient gCoatIngredients[2];
 
-void func_0203d760(void);
-void func_0203d810(void);
-void func_0203d9f0(void);
-void func_0203da04(void);
-void func_0203da40(void);
-void func_0203dbe4(void);
-void func_0203dc18(void);
-s32 func_0203dcd0(void);
-void func_0203dd78(void);
-void func_0203ddb4(void);
-void func_0203e040(void);
-void func_0203e074(void);
+void PlaceOnStickWaitTouch(void);
+void PlaceOnStickCreatePictures(void);
+void PlaceOnStickPrintTitle(void);
+void PlaceOnStickWaitStart(void);
+void PlaceOnStickStart(void);
+void PlaceOnStickRelease(void);
+void PlaceOnStickLoad(void);
+s32 PlaceOnStickLoadScreen(void);
+void PlaceOnStickExit(void);
+void PlaceOnStickInit(void);
+void CoatWaitEnd(void);
+void CoatNextIngredient(void);

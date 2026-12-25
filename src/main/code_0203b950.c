@@ -44,7 +44,7 @@ void func_0203c10c(void) {
     v1->mUnk_28 = 0;
     FreePictureAndClearPointer(&data_0210d364[2]);
     FreePictureAndClearPointer(&data_0210d364[3]);
-    if ((v1->mUnk_24 & 2) == 0) {
+    if ((v1->mUnk_24 & SEPARATE_YOLK_DROPPED) == 0) {
         v1->mUnk_00 = func_0203c058;
         return;
     }
@@ -92,7 +92,7 @@ void func_0203bf5c(void) {
         ShowYaji((s16) (data_0210d364[1]->mX + 0x32), 0x7d, 0, 4);
     }
     SetYajiState(1);
-    v1->mUnk_00 = func_0203c4b4;
+    v1->mUnk_00 = SeparateYolkPlay;
 }
 
 void func_0203bf28(void) {
@@ -117,7 +117,7 @@ void func_0203be8c(void) {
     s32 v7;
 
     v1 = GetCurrentTask();
-    if ((v1->mUnk_24 & 2) != 0) {
+    if ((v1->mUnk_24 & SEPARATE_YOLK_DROPPED) != 0) {
         v2 = 2;
     } else {
         v3 = v1->mUnk_2c;

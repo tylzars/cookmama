@@ -26,144 +26,145 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0210d7f0 data_0210d7f0[36];
+struct PlaceOnStickPiece gPlaceOnStickPieces[36];
 
-s16 data_020b7120[6] = {0x5dc, 0x3e8, 0x2bc, 0x1c2, 0x168, 0};
-struct PictureFiles data_0210d374;
-struct PictureFiles data_0210d3dc;
-struct PictureFiles data_0210d444;
-struct PictureFiles data_0210d4ac;
+s16 gSeparateYolkClockFrameCounts[6] = {0x5dc, 0x3e8, 0x2bc, 0x1c2, 0x168, 0};
+struct PictureFiles gSeparateYolkSp00Files;
+struct PictureFiles gSeparateYolkUp00Files;
+struct PictureFiles gSeparateYolkMainFontFiles;
+struct PictureFiles gSeparateYolkFontFiles;
 
-void func_0203cb6c(void) {
-    struct Unk0203cb6cZ *v1;
-    struct TouchPoint *v2;
+void PlaceOnStickShowAnswer(void) {
+    struct Unk0203cb6cZ *work;
+    struct TouchPoint *press;
     s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = GetPressedTouch();
-    v1->mUnk_26 = v1->mUnk_26 + 1;
-    if (v1->mUnk_26 <= 0x1e) {
-        for (i = 0; i < v1->mUnk_2a * 4; i++) {
-            data_0210d540.mUnk_00[i]->mX -= 1;
-            data_0210d540.mUnk_00[i]->mAlpha = v1->mUnk_26 * 0x1f / 0x1e;
+    work = GetCurrentTask();
+    press = GetPressedTouch();
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames <= 0x1e) {
+        for (i = 0; i < work->mStickCount * 4; i++) {
+            gPlaceOnStickPictures.mPictures[i]->mX -= 1;
+            gPlaceOnStickPictures.mPictures[i]->mAlpha = work->mStateFrames * 0x1f / 0x1e;
         }
     }
-    if (v2->mPressed != 1 && v1->mUnk_26 < 0x190) {
+    if (press->mPressed != 1 && work->mStateFrames < 0x190) {
         return;
     }
-    v1->mUnk_26 = 0;
-    if (v1->mUnk_6a >= v1->mUnk_30) {
-        v1->mUnk_00 = func_0203cae8;
+    work->mStateFrames = 0;
+    if (work->mCorrectCount >= work->mCorrectLimit) {
+        work->mUpdateCallback = PlaceOnStickSetResult;
         return;
     }
-    if ((v1->mUnk_24 & 2) != 0) {
-        v1->mUnk_00 = func_0203cae8;
+    if ((work->mFlags & PLACE_ON_STICK_FAILED) != 0) {
+        work->mUpdateCallback = PlaceOnStickSetResult;
         return;
     }
     for (i = 0; i < 0x44; i++) {
         if (i < 0xc || i >= 0x30) {
-            FreePictureAndClearPointer(&data_0210d540.mUnk_00[i]);
+            FreePictureAndClearPointer(&gPlaceOnStickPictures.mPictures[i]);
         }
     }
     for (i = 0; i < 0xc; i++) {
-        PlacePicture(data_0210d540.mUnk_00[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), (s16) (i % 6 * 0x14 + 0x28), 2);
-        data_0210d7f0[i].mUnk_06 = i;
-        data_0210d51c[i] = 1;
+        PlacePicture(gPlaceOnStickPictures.mPictures[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), (s16) (i % 6 * 0x14 + 0x28),
+                     2);
+        gPlaceOnStickPieces[i].mTraySpot = i;
+        gPlaceOnStickTraySpotTaken[i] = 1;
     }
     for (i = 0xc; i < 0x24; i++) {
-        PlacePicture(data_0210d540.mUnk_00[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), -0x14, 2);
+        PlacePicture(gPlaceOnStickPictures.mPictures[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), -0x14, 2);
     }
     func_0203830c(0);
-    v1->mUnk_00 = func_0203da40;
+    work->mUpdateCallback = PlaceOnStickStart;
 }
 
-void func_0203cae8(void) {
-    struct Unk0203cae8Z *v1;
-    s32 v2;
-    s32 v3;
-    struct CookingState *v4;
-    s32 v5;
-    s32 v6;
+void PlaceOnStickSetResult(void) {
+    struct Unk0203cae8Z *work;
+    s32 correct;
+    s32 result;
+    struct CookingState *cooking;
+    s32 stage;
+    s32 lastStage;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_6a;
-    if (v2 >= v1->mUnk_30) {
-        v4 = data_0210d518;
-        v5 = v4->mStage.mStageIndex;
-        v6 = v4->mStage.mStageCount - 1;
-        if (v6 <= v5) {
-            v4->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    correct = work->mCorrectCount;
+    if (correct >= work->mCorrectLimit) {
+        cooking = gPlaceOnStickCooking;
+        stage = cooking->mStage.mStageIndex;
+        lastStage = cooking->mStage.mStageCount - 1;
+        if (lastStage <= stage) {
+            cooking->mStage.mOutcome = 2;
         }
-        v3 = 0;
-    } else if (v2 >= 2) {
-        v3 = 1;
-        data_0210d518->mStage.mOutcome = v3;
+        result = 0;
+    } else if (correct >= 2) {
+        result = 1;
+        gPlaceOnStickCooking->mStage.mOutcome = result;
     } else {
-        v3 = 2;
-        data_0210d518->mStage.mOutcome = 1;
+        result = 2;
+        gPlaceOnStickCooking->mStage.mOutcome = 1;
     }
-    func_0203773c(v3);
-    v1->mUnk_00 = func_0203cab4;
+    func_0203773c(result);
+    work->mUpdateCallback = PlaceOnStickWaitEnd;
 }
 
-void func_0203cab4(void) {
-    struct Unk02031a8cZ *v1;
+void PlaceOnStickWaitEnd(void) {
+    struct Unk02031a8cZ *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    task->mUnk_10 = TRUE;
 }
 
-s32 func_0203ca80(struct Unk0202ae20 *a0, struct Unk0202ae20 *a1) {
-    u8 b0[8];
-    u8 b8[8];
+BOOL PlaceOnStickDoPicturesOverlap(struct Unk0202ae20 *first, struct Unk0202ae20 *second) {
+    u8 firstRect[8];
+    u8 secondRect[8];
 
-    GetPictureRect(a0, (struct Rect *) b0);
-    GetPictureRect(a1, (struct Rect *) b8);
-    return DoRectsOverlap((struct Rect *) b0, (struct Rect *) b8);
+    GetPictureRect(first, (struct Rect *) firstRect);
+    GetPictureRect(second, (struct Rect *) secondRect);
+    return DoRectsOverlap((struct Rect *) firstRect, (struct Rect *) secondRect);
 }
 
-void func_0203c9d0(void) {
-    struct Unk02008cf8B *v1;
-    struct StageProgress *v2;
+void SeparateYolkInit(void) {
+    struct Unk02008cf8B *task;
+    struct StageProgress *stage;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetCooking();
-    v2 = &GetCooking()->mStage;
-    data_0210d360 = v2;
-    v2->mStageCount = 5;
-    func_0203c90c();
-    func_0203c88c();
+    stage = &GetCooking()->mStage;
+    data_0210d360 = stage;
+    stage->mStageCount = 5;
+    SeparateYolkLoadScreen();
+    SeparateYolkLoad();
     LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_0203c7a8, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_0203c994;
-    SetDisplaysOn(1);
+    func_020380f0(NULL);
+    AddTask(SeparateYolkStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = SeparateYolkExit;
+    SetDisplaysOn(TRUE);
 }
 
-void func_0203c994(void) {
-    s32 v1;
+void SeparateYolkExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 4; v1++) {
-        ((s32 *) data_0210d364)[v1] = 0;
+    for (i = 0; i < 4; i++) {
+        ((s32 *) data_0210d364)[i] = 0;
     }
-    func_0203c858();
+    SeparateYolkRelease();
 }
 
-s32 func_0203c90c(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 SeparateYolkLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
         0,
         0,
@@ -172,16 +173,16 @@ s32 func_0203c90c(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0x18, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0203c88c(void) {
-    struct PictureFileNames b0[4] = {
+void SeparateYolkLoad(void) {
+    struct PictureFileNames names[4] = {
         {{0, 0, "data/tonaki/obj/MG037_sp00.NCBR", "data/tonaki/obj/MG037_sp00.NCER", "data/tonaki/obj/MG037_sp00.NANR",
           "data/tonaki/obj/MG037_sp00.NCLR"}},
         {{2, "data/tonaki/obj/MG037_up00.NCGR", 0, "data/tonaki/obj/MG037_up00.NCER", "data/tonaki/obj/MG037_up00.NANR",
@@ -190,201 +191,202 @@ void func_0203c88c(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210d374);
-    LoadPictureFiles(&b0[1], &data_0210d3dc);
-    LoadPictureFiles(&b0[2], &data_0210d444);
-    LoadPictureFiles(&b0[3], &data_0210d4ac);
+    LoadPictureFiles(&names[0], &gSeparateYolkSp00Files);
+    LoadPictureFiles(&names[1], &gSeparateYolkUp00Files);
+    LoadPictureFiles(&names[2], &gSeparateYolkMainFontFiles);
+    LoadPictureFiles(&names[3], &gSeparateYolkFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_0203c858(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void SeparateYolkRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210d374;
-    v2 = 0;
+    files = &gSeparateYolkSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_0203c7a8(void) {
-    struct Unk0203c7a8Z *v1;
-    struct CookingState *v2;
+void SeparateYolkStart(void) {
+    struct Unk0203c7a8Z *work;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    v1->mUnk_28 = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_30 = 0;
-    v1->mUnk_2c = 0x40;
-    func_0203c764();
-    func_0203c6c0();
-    func_0206ce78(&v1->mUnk_30, v1->mUnk_2c);
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    work->mStateFrames = 0;
+    work->mFlags = 0;
+    work->mAmount = 0;
+    work->mGoal = 0x40;
+    SeparateYolkPrintTitle();
+    SeparateYolkCreatePictures();
+    func_0206ce78(&work->mAmount, work->mGoal);
     AddTask(func_02038288, 0x15);
     func_02038384(0);
-    if (v2->mCookMode != 4) {
+    if (cooking->mCookMode != 4) {
         func_02038394(0x5dc);
     } else {
-        func_02038394(data_020b7120[data_0210d360->mStageIndex]);
+        func_02038394(gSeparateYolkClockFrameCounts[data_0210d360->mStageIndex]);
     }
-    v1->mUnk_00 = func_0203c778;
+    work->mUpdateCallback = SeparateYolkWaitStart;
 }
 
-void func_0203c778(void) {
-    void (**v1)();
+void SeparateYolkWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);
-    *v1 = func_0203c4b4;
+    *updateCallback = SeparateYolkPlay;
 }
 
-s32 func_0203c764(void) {
-    return PrintStepTitle(&data_0210d4ac);
+s32 SeparateYolkPrintTitle(void) {
+    return PrintStepTitle(&gSeparateYolkFontFiles);
 }
 
-void func_0203c6c0(void) {
-    s32 v1;
-    s32 v2;
+void SeparateYolkCreatePictures(void) {
+    s32 i;
+    s32 xPos;
 
-    v1 = 0;
-    v2 = 0x5a;
+    i = 0;
+    xPos = 0x5a;
     do {
-        data_0210d364[v1] = CreatePicture(1, &data_0210d374, v1, -1, 2);
-        PlacePicture(data_0210d364[v1], (s16) v2, 0x60, 0xc);
-        v1++;
-        v2 += 0x3c;
-    } while (v1 < 2);
+        data_0210d364[i] = CreatePicture(1, &gSeparateYolkSp00Files, i, -1, 2);
+        PlacePicture(data_0210d364[i], (s16) xPos, 0x60, 0xc);
+        i++;
+        xPos += 0x3c;
+    } while (i < 2);
     ShowYaji((s16) (data_0210d364[0]->mX - 0x32), 0x7d, 0, 5);
 }
 
-void func_0203c4b4(void) {
-    struct Unk0203c170Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s16 v6;
-    s16 v7;
-    s16 v12;
+void SeparateYolkPlay(void) {
+    struct Unk0203c170Z *work;
+    struct TouchState *touch;
+    struct TouchPoint *press;
+    s32 side;
+    s16 shellX;
+    s16 shellY;
+    s16 newX;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    v4 = v1->mUnk_34;
-    if (func_02038374() == 2 || v1->mUnk_30 >= v1->mUnk_2c) {
-        if (v1->mUnk_30 >= v1->mUnk_2c) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    press = GetPressedTouch();
+    side = work->mSide;
+    if (func_02038374() == 2 || work->mAmount >= work->mGoal) {
+        if (work->mAmount >= work->mGoal) {
             SetYajiState(2);
         }
         func_0203be8c();
         return;
     }
-    if (v1->mUnk_34 == 0) {
-        v6 = data_0210d364[v4]->mX - 0x30;
+    if (work->mSide == 0) {
+        shellX = data_0210d364[side]->mX - 0x30;
     } else {
-        v6 = data_0210d364[v4]->mX + 0x30;
+        shellX = data_0210d364[side]->mX + 0x30;
     }
-    v7 = data_0210d364[v4]->mY + 0x20;
-    if (v3->mPressed == 1 && v6 - 0x30 <= v2->mX && v2->mX <= v6 + 0x30 && v7 - 0x20 <= v2->mY && v2->mY <= v7 + 0x20) {
-        v1->mUnk_24 = v1->mUnk_24 | 1;
+    shellY = data_0210d364[side]->mY + 0x20;
+    if (press->mPressed == 1 && shellX - 0x30 <= touch->mX && touch->mX <= shellX + 0x30 &&
+        shellY - 0x20 <= touch->mY && touch->mY <= shellY + 0x20) {
+        work->mFlags = work->mFlags | SEPARATE_YOLK_DRAGGING;
         SetYajiState(2);
     }
-    if (v2->mTouch != 1 && (v1->mUnk_24 & 1) != 0) {
-        v1->mUnk_28 = 0;
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
-        v1->mUnk_00 = func_0203c170;
+    if (touch->mTouch != 1 && (work->mFlags & SEPARATE_YOLK_DRAGGING) != 0) {
+        work->mStateFrames = 0;
+        work->mFlags = work->mFlags & 0xfffe;
+        work->mUpdateCallback = SeparateYolkPour;
         PlaySoundEffect(0x1a);
         return;
     }
-    if ((v1->mUnk_24 & 1) == 0) {
+    if ((work->mFlags & SEPARATE_YOLK_DRAGGING) == 0) {
         return;
     }
-    if ((v1->mUnk_34 == 0 && v2->mX + 0x30 < data_0210d364[1]->mX) ||
-        (v1->mUnk_34 == 1 && v2->mX - 0x30 > data_0210d364[0]->mX)) {
-        if (v1->mUnk_34 == 0) {
-            v12 = v2->mX + 0x30;
+    if ((work->mSide == 0 && touch->mX + 0x30 < data_0210d364[1]->mX) ||
+        (work->mSide == 1 && touch->mX - 0x30 > data_0210d364[0]->mX)) {
+        if (work->mSide == 0) {
+            newX = touch->mX + 0x30;
         } else {
-            v12 = v2->mX - 0x30;
+            newX = touch->mX - 0x30;
         }
-        data_0210d364[v4]->mX = v12;
+        data_0210d364[side]->mX = newX;
     } else {
-        data_0210d364[v4]->mX = data_0210d364[v1->mUnk_34 ^ 1]->mX;
+        data_0210d364[side]->mX = data_0210d364[work->mSide ^ 1]->mX;
     }
 }
 
-void func_0203c170(void) {
-    s32 v3;
-    u16 v7;
-    struct Unk0203c170Z *v1;
-    s32 v9;
-    s16 v10;
-    s16 v11;
-    s16 v12;
+void SeparateYolkPour(void) {
+    s32 side;
+    u16 flags;
+    struct Unk0203c170Z *work;
+    s32 distance;
+    s16 gap;
+    s16 xPos;
+    s16 midX;
 
-    v1 = GetCurrentTask();
-    v3 = v1->mUnk_34;
-    if (v1->mUnk_28 <= 0x10) {
-        if (v1->mUnk_28 % 4 == 0) {
-            data_0210d364[v3]->mAngle += v3 == 0 ? 0xccc : -0xccc;
-            data_0210d364[v3]->mY -= 4;
+    work = GetCurrentTask();
+    side = work->mSide;
+    if (work->mStateFrames <= 0x10) {
+        if (work->mStateFrames % 4 == 0) {
+            data_0210d364[side]->mAngle += side == 0 ? 0xccc : -0xccc;
+            data_0210d364[side]->mY -= 4;
         }
     } else {
-        v1->mUnk_28 = 0;
-        data_0210d364[v3]->mY = 0x50;
-        v7 = 0;
-        if (v1->mUnk_34 != 0) {
-            v7 = 0x10;
+        work->mStateFrames = 0;
+        data_0210d364[side]->mY = 0x50;
+        flags = 0;
+        if (work->mSide != 0) {
+            flags = 0x10;
         }
-        v9 = data_0210d364[1]->mX - data_0210d364[0]->mX;
-        if (v9 <= 0xa) {
-            if (v1->mUnk_34 == 0) {
-                v11 = data_0210d364[v3]->mX + 0x10;
+        distance = data_0210d364[1]->mX - data_0210d364[0]->mX;
+        if (distance <= 0xa) {
+            if (work->mSide == 0) {
+                xPos = data_0210d364[side]->mX + 0x10;
             } else {
-                v11 = data_0210d364[v3]->mX - 0x10;
+                xPos = data_0210d364[side]->mX - 0x10;
             }
-            data_0210d364[2] = CreatePicture(1, &data_0210d374, -1, 3, v7);
-            PlacePicture(data_0210d364[2], v11, 0x5d, 0xd);
-            data_0210d364[3] = CreatePicture(1, &data_0210d374, -1, v1->mUnk_34, v7);
-            PlacePicture(data_0210d364[3], v11, 0x60, 0xe);
+            data_0210d364[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 3, flags);
+            PlacePicture(data_0210d364[2], xPos, 0x5d, 0xd);
+            data_0210d364[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide, flags);
+            PlacePicture(data_0210d364[3], xPos, 0x60, 0xe);
             PlaySoundEffect(0x32);
-        } else if (v9 <= 0x20) {
-            v10 = v9;
-            if (v1->mUnk_34 == 0) {
-                v12 = data_0210d364[v3]->mX + v10 / 2;
+        } else if (distance <= 0x20) {
+            gap = distance;
+            if (work->mSide == 0) {
+                midX = data_0210d364[side]->mX + gap / 2;
             } else {
-                v12 = data_0210d364[v3]->mX - v10 / 2;
+                midX = data_0210d364[side]->mX - gap / 2;
             }
-            data_0210d364[2] = CreatePicture(1, &data_0210d374, -1, 2, (u16) (v7 | 1));
-            PlacePicture(data_0210d364[2], v12, 0x5d, 0xd);
-            data_0210d364[2]->mScaleX = (v10 << 0xc) / 0x20;
-            data_0210d364[3] = CreatePicture(1, &data_0210d374, -1, v1->mUnk_34, v7);
-            PlacePicture(data_0210d364[3], v12, 0x60, 0xe);
-            v1->mUnk_30 += data_0210d364[1]->mX - data_0210d364[0]->mX;
-            if (v1->mUnk_30 >= v1->mUnk_2c) {
-                v1->mUnk_30 = v1->mUnk_2c;
+            data_0210d364[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 2, (u16) (flags | 1));
+            PlacePicture(data_0210d364[2], midX, 0x5d, 0xd);
+            data_0210d364[2]->mScaleX = (gap << 0xc) / 0x20;
+            data_0210d364[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide, flags);
+            PlacePicture(data_0210d364[3], midX, 0x60, 0xe);
+            work->mAmount += data_0210d364[1]->mX - data_0210d364[0]->mX;
+            if (work->mAmount >= work->mGoal) {
+                work->mAmount = work->mGoal;
                 func_02038384(0);
             }
             PlaySoundEffect(0x32);
         } else {
-            if (v1->mUnk_34 == 0) {
-                v11 = data_0210d364[v3]->mX + 0x10;
+            if (work->mSide == 0) {
+                xPos = data_0210d364[side]->mX + 0x10;
             } else {
-                v11 = data_0210d364[v3]->mX - 0x10;
+                xPos = data_0210d364[side]->mX - 0x10;
             }
-            data_0210d364[2] = CreatePicture(1, &data_0210d374, -1, 6, v7);
-            PlacePicture(data_0210d364[2], v11, 0x5d, 0xc);
-            data_0210d364[3] = CreatePicture(1, &data_0210d374, -1, v1->mUnk_34 + 4, v7);
-            PlacePicture(data_0210d364[3], v11, 0x60, 0xd);
-            v1->mUnk_24 = v1->mUnk_24 | 2;
+            data_0210d364[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 6, flags);
+            PlacePicture(data_0210d364[2], xPos, 0x5d, 0xc);
+            data_0210d364[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide + 4, flags);
+            PlacePicture(data_0210d364[3], xPos, 0x60, 0xd);
+            work->mFlags = work->mFlags | SEPARATE_YOLK_DROPPED;
             PlaySoundEffect(0x19);
         }
-        v1->mUnk_00 = func_0203c10c;
+        work->mUpdateCallback = func_0203c10c;
         return;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
 }

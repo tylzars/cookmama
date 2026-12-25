@@ -26,124 +26,125 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct CookingState *data_0210d518;
-s16 data_0210d51c[18];
-struct Unk0210d540 data_0210d540;
-struct PictureFiles data_0210d650;
-struct PictureFiles data_0210d6b8;
-s32 data_0210db50;
+struct CookingState *gPlaceOnStickCooking;
+s16 gPlaceOnStickTraySpotTaken[18];
+struct PlaceOnStickPictures gPlaceOnStickPictures;
+struct PictureFiles gPlaceOnStickSp00Files;
+struct PictureFiles gPlaceOnStickSp10Files;
+s32 gCoatVariant;
 
-u8 data_020b74f0[32] = "data/com/bg/MG_bg01_a00b.NCLR";
-s16 data_0210d514;
-struct PictureFiles data_0210d720;
-struct PictureFiles data_0210d788;
+u8 gPlaceOnStickBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+s16 gPlaceOnStickVariant;
+struct PictureFiles gPlaceOnStickMainFontFiles;
+struct PictureFiles gPlaceOnStickFontFiles;
 
-void func_0203e074(void) {
-    struct Unk0203e074Z *v1;
-    s32 v2;
+void CoatNextIngredient(void) {
+    struct Unk0203e074Z *work;
+    s32 ingredient;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    data_0210db54[v2].mUnk_00->mY -= 5;
-    if (data_0210db54[v2].mUnk_00->mY >= -0x1e) {
+    work = GetCurrentTask();
+    ingredient = work->mIngredientIndex;
+    gCoatIngredients[ingredient].mPicture->mY -= 5;
+    if (gCoatIngredients[ingredient].mPicture->mY >= -0x1e) {
         return;
     }
-    FreePictureAndClearPointer(&data_0210db54[v2].mUnk_00);
-    if (v2 == 0) {
-        data_0210db54[v2].mUnk_00 = CreatePicture(1, &data_0210dba8[1], 4, -1, 0);
-        if (data_020b77b0[data_0210db50].mUnk_00 == 2) {
-            PlacePicture(data_0210db54[v2].mUnk_00, 0x80, 0x42, 2);
+    FreePictureAndClearPointer(&gCoatIngredients[ingredient].mPicture);
+    if (ingredient == 0) {
+        gCoatIngredients[ingredient].mPicture = CreatePicture(1, &gCoatFiles[1], 4, -1, 0);
+        if (gCoatVariants[gCoatVariant].mIngredientCount == 2) {
+            PlacePicture(gCoatIngredients[ingredient].mPicture, 0x80, 0x42, 2);
         } else {
-            PlacePicture(data_0210db54[v2].mUnk_00, 0x80, 0x60, 2);
+            PlacePicture(gCoatIngredients[ingredient].mPicture, 0x80, 0x60, 2);
         }
     } else {
-        data_0210db54[v2].mUnk_00 = CreatePicture(1, &data_0210dba8[1], 0x24, -1, 0);
-        PlacePicture(data_0210db54[v2].mUnk_00, 0x80, 0x7e, 2);
+        gCoatIngredients[ingredient].mPicture = CreatePicture(1, &gCoatFiles[1], 0x24, -1, 0);
+        PlacePicture(gCoatIngredients[ingredient].mPicture, 0x80, 0x7e, 2);
     }
-    if ((data_020b77b0[data_0210db50].mUnk_00 == 2 && v1->mUnk_28 >= v1->mUnk_26 - 1) ||
-        (data_020b77b0[data_0210db50].mUnk_00 == 1 && v1->mUnk_28 >= v1->mUnk_26)) {
-        data_0210db54[v2].mUnk_00->mX = -0x32;
+    if ((gCoatVariants[gCoatVariant].mIngredientCount == 2 && work->mDoneCount >= work->mDoneLimit - 1) ||
+        (gCoatVariants[gCoatVariant].mIngredientCount == 1 && work->mDoneCount >= work->mDoneLimit)) {
+        gCoatIngredients[ingredient].mPicture->mX = -0x32;
     }
-    data_0210db54[v2].mUnk_04 = 0;
-    data_0210db54[v2].mUnk_08 = 0;
-    v1->mUnk_10 = 1;
+    gCoatIngredients[ingredient].mTurnCount = 0;
+    gCoatIngredients[ingredient].mTurning = 0;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_0203e040(void) {
-    struct Unk02031a8cZ *v1;
+void CoatWaitEnd(void) {
+    struct Unk02031a8cZ *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    task->mUnk_10 = TRUE;
 }
 
-void func_0203ddb4(void) {
-    struct Unk02008cf8B *v1;
-    struct Unk0203ddb4W *v2;
-    s16 v3;
+void PlaceOnStickInit(void) {
+    struct Unk02008cf8B *task;
+    struct Unk0203ddb4W *work;
+    s16 i;
 
-    v1 = GetCurrentTask();
-    data_0210d518 = GetCooking();
-    if (data_0210d518->mCookMode != 4) {
-        data_0210d514 = data_0210d518->mUnk_14 >= 2 ? 1 : data_0210d518->mUnk_14;
+    task = GetCurrentTask();
+    gPlaceOnStickCooking = GetCooking();
+    if (gPlaceOnStickCooking->mCookMode != 4) {
+        gPlaceOnStickVariant = gPlaceOnStickCooking->mUnk_14 >= 2 ? 1 : gPlaceOnStickCooking->mUnk_14;
     } else {
-        data_0210d514 = 0;
+        gPlaceOnStickVariant = 0;
     }
-    data_0210d518->mStage.mStageCount = 3;
-    func_0203dcd0();
-    func_0203dc18();
+    gPlaceOnStickCooking->mStage.mStageCount = 3;
+    PlaceOnStickLoadScreen();
+    PlaceOnStickLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_0203d9f0();
-    for (v3 = 0; v3 < 0x12; v3++) {
-        data_0210d51c[v3] = 0;
+    PlaceOnStickPrintTitle();
+    for (i = 0; i < 0x12; i++) {
+        gPlaceOnStickTraySpotTaken[i] = 0;
     }
-    for (v3 = 0; v3 < 0x24; v3++) {
-        data_0210d7f0[v3].mUnk_04 = v3 % 3;
-        data_0210d7f0[v3].mUnk_00 = -1;
-        data_0210d7f0[v3].mUnk_02 = -1;
-        data_0210d540.mUnk_00[v3 + 0xc] = CreatePicture(1, &data_0210d6b8, data_0210d7f0[v3].mUnk_04 << 1, -1, 0);
-        if (v3 < 0xc) {
-            data_0210d51c[v3] = 1;
-            data_0210d7f0[v3].mUnk_06 = v3;
-            PlacePicture(data_0210d540.mUnk_00[v3 + 0xc], (s16) (v3 / 6 * 0x16 + 0xdc), (s16) (v3 % 6 * 0x14 + 0x28),
-                         2);
+    for (i = 0; i < 0x24; i++) {
+        gPlaceOnStickPieces[i].mKind = i % 3;
+        gPlaceOnStickPieces[i].mStickIndex = -1;
+        gPlaceOnStickPieces[i].mStackPos = -1;
+        gPlaceOnStickPictures.mPictures[i + 0xc] =
+            CreatePicture(1, &gPlaceOnStickSp10Files, gPlaceOnStickPieces[i].mKind << 1, -1, 0);
+        if (i < 0xc) {
+            gPlaceOnStickTraySpotTaken[i] = 1;
+            gPlaceOnStickPieces[i].mTraySpot = i;
+            PlacePicture(gPlaceOnStickPictures.mPictures[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc),
+                         (s16) (i % 6 * 0x14 + 0x28), 2);
         } else {
-            PlacePicture(data_0210d540.mUnk_00[v3 + 0xc], (s16) (v3 / 6 * 0x16 + 0xdc), -0x32, 2);
+            PlacePicture(gPlaceOnStickPictures.mPictures[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), -0x32, 2);
         }
     }
     AddTask(func_02038288, 0x15);
     func_02038384(1);
     func_0206d550(0x1d, 3);
-    func_020380f0(0);
-    v2 = (struct Unk0203ddb4W *) AddTask(func_0203da40, 0x10);
-    v2->mUnk_6a = 0;
-    v2->mUnk_68 = 0;
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_0203dd78;
-    SetDisplaysOn(1);
+    func_020380f0(NULL);
+    work = (struct Unk0203ddb4W *) AddTask(PlaceOnStickStart, 0x10);
+    work->mCorrectCount = 0;
+    work->mRoundCount = 0;
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = PlaceOnStickExit;
+    SetDisplaysOn(TRUE);
 }
 
-void func_0203dd78(void) {
-    s32 v1;
+void PlaceOnStickExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x44; v1++) {
-        data_0210d540.mUnk_00[v1] = 0;
+    for (i = 0; i < 0x44; i++) {
+        gPlaceOnStickPictures.mPictures[i] = NULL;
     }
-    func_0203dbe4();
+    PlaceOnStickRelease();
 }
 
-s32 func_0203dcd0(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 PlaceOnStickLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
          0,
          0,
@@ -153,18 +154,18 @@ s32 func_0203dcd0(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     func_02038554();
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b74f0));
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gPlaceOnStickBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0203dc18(void) {
-    struct PictureFileNames b0[4] = {
+void PlaceOnStickLoad(void) {
+    struct PictureFileNames names[4] = {
         {{0, 0, "data/tonaki/obj/MG029_sp00*.NCBR", "data/tonaki/obj/MG029_sp00.NCER", 0,
           "data/tonaki/obj/MG029_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG029_sp10.NCBR", "data/tonaki/obj/MG029_sp10.NCER", 0,
@@ -173,147 +174,152 @@ void func_0203dc18(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    if (data_0210d514 == 0) {
-        func_020379c8(&b0[1], 0x18, 0xb);
+    if (gPlaceOnStickVariant == 0) {
+        func_020379c8(&names[1], 0x18, 0xb);
     } else {
-        func_020379c8(&b0[1], 0x18, 0xa);
+        func_020379c8(&names[1], 0x18, 0xa);
     }
-    LoadPictureFiles(&b0[0], &data_0210d650);
-    LoadPictureFiles(&b0[1], &data_0210d6b8);
-    LoadPictureFiles(&b0[2], &data_0210d720);
-    LoadPictureFiles(&b0[3], &data_0210d788);
+    LoadPictureFiles(&names[0], &gPlaceOnStickSp00Files);
+    LoadPictureFiles(&names[1], &gPlaceOnStickSp10Files);
+    LoadPictureFiles(&names[2], &gPlaceOnStickMainFontFiles);
+    LoadPictureFiles(&names[3], &gPlaceOnStickFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_0203dbe4(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void PlaceOnStickRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210d650;
-    v2 = 0;
+    files = &gPlaceOnStickSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_0203da40(void) {
-    struct Unk0203cd94X *v1;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct RandomState *v9;
+void PlaceOnStickStart(void) {
+    struct PlaceOnStickWork *work;
+    s32 i;
+    s32 stick;
+    s32 level;
+    struct RandomState *random;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_26 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2e = 0;
-    if (data_0210d518->mCookMode == 4) {
-        v1->mUnk_2a = data_0210d518->mStage.mStageIndex + 1;
-        if (data_0210d518->mStage.mStageIndex == 0) {
-            v1->mUnk_30 = 7;
-        } else if (data_0210d518->mStage.mStageIndex == 0) {
-            v1->mUnk_30 = 8;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mStateFrames = 0;
+    work->mStackedCount = 0;
+    work->mHeldPieceIndex = 0;
+    work->mSpareUsedCount = 0;
+    if (gPlaceOnStickCooking->mCookMode == 4) {
+        work->mStickCount = gPlaceOnStickCooking->mStage.mStageIndex + 1;
+        if (gPlaceOnStickCooking->mStage.mStageIndex == 0) {
+            work->mCorrectLimit = 7;
+        } else if (gPlaceOnStickCooking->mStage.mStageIndex == 0) {
+            work->mCorrectLimit = 8;
         } else {
-            v1->mUnk_30 = 9;
+            work->mCorrectLimit = 9;
         }
     } else {
-        v1->mUnk_2a = 1;
-        v1->mUnk_30 = 3;
+        work->mStickCount = 1;
+        work->mCorrectLimit = 3;
     }
-    if (v1->mUnk_2a > 3) {
-        v1->mUnk_2a = 3;
+    if (work->mStickCount > 3) {
+        work->mStickCount = 3;
     }
-    if (v1->mUnk_2a > 3) {
-        v1->mUnk_2a = 3;
+    if (work->mStickCount > 3) {
+        work->mStickCount = 3;
     }
-    for (v5 = 0; v5 < 0x24; v5++) {
-        data_0210d7f0[v5].mUnk_00 = -1;
-        data_0210d7f0[v5].mUnk_02 = -1;
-        data_0210d7f0[v5].mUnk_08 = 0;
-        data_0210d7f0[v5].mUnk_0c = 0;
-        data_0210d7f0[v5].mUnk_14 = 0;
-        data_0210d7f0[v5].mUnk_10 = 0;
+    for (i = 0; i < 0x24; i++) {
+        gPlaceOnStickPieces[i].mStickIndex = -1;
+        gPlaceOnStickPieces[i].mStackPos = -1;
+        gPlaceOnStickPieces[i].mSpareAdded = 0;
+        gPlaceOnStickPieces[i].mSnapLatch = 0;
+        gPlaceOnStickPieces[i].mTakenFromTray = 0;
+        gPlaceOnStickPieces[i].mStacked = 0;
     }
-    func_02038394((s16) (v1->mUnk_2a * 0x4b0));
+    func_02038394((s16) (work->mStickCount * 0x4b0));
     func_02038384(1);
-    for (v6 = 0; v6 < v1->mUnk_2a; v6++) {
-        for (v7 = 0; v7 < 4; v7++) {
-            v1->mUnk_4a[v6][v7] = -1;
-            v9 = GetRandomState();
-            v9->mValue = v9->mMultiplier * v9->mValue + v9->mIncrement;
-            v1->mUnk_32[v6][v7] = ((v9->mValue >> 0x10) * 3) >> 0x10;
+    for (stick = 0; stick < work->mStickCount; stick++) {
+        for (level = 0; level < 4; level++) {
+            work->mPlacedKinds[stick][level] = -1;
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            work->mWantedKinds[stick][level] = ((random->mValue >> 0x10) * 3) >> 0x10;
         }
-        v1->mUnk_62[v6] = 0;
+        work->mStackCounts[stick] = 0;
     }
-    func_0203d810();
-    v1->mUnk_00 = func_0203da04;
+    PlaceOnStickCreatePictures();
+    work->mUpdateCallback = PlaceOnStickWaitStart;
 }
 
-void func_0203da04(void) {
-    void (**v1)();
+void PlaceOnStickWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
-    data_0210d540.mUnk_10c->mY = 0xb0;
-    *v1 = func_0203d760;
+    gPlaceOnStickPictures.mPromptPicture->mY = 0xb0;
+    *updateCallback = PlaceOnStickWaitTouch;
 }
 
-void func_0203d9f0(void) {
-    PrintStepTitle(&data_0210d788);
+void PlaceOnStickPrintTitle(void) {
+    PrintStepTitle(&gPlaceOnStickFontFiles);
 }
 
-void func_0203d810(void) {
-    struct Unk0203cd94X *v1;
-    s32 v2;
-    s32 v3;
+void PlaceOnStickCreatePictures(void) {
+    struct PlaceOnStickWork *work;
+    s32 i;
+    s32 stick;
 
-    v1 = GetCurrentTask();
-    for (v2 = 0; v2 < v1->mUnk_2a; v2++) {
-        data_0210d540.mUnk_00[v2 + 0x3c] = CreatePicture(1, &data_0210d650, 0, -1, 0);
-        PlacePicture(data_0210d540.mUnk_00[v2 + 0x3c], (s16) ((v2 == 0 ? 0 : v2 == 1 ? -0x3c : 0x3c) + 0x78), 0x64, 4);
+    work = GetCurrentTask();
+    for (i = 0; i < work->mStickCount; i++) {
+        gPlaceOnStickPictures.mPictures[i + 0x3c] = CreatePicture(1, &gPlaceOnStickSp00Files, 0, -1, 0);
+        PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x3c],
+                     (s16) ((i == 0   ? 0
+                             : i == 1 ? -0x3c
+                                      : 0x3c) +
+                            0x78),
+                     0x64, 4);
     }
-    for (v3 = 0; v3 < v1->mUnk_2a; v3++) {
-        for (v2 = 0; v2 < 4; v2++) {
-            data_0210d540.mUnk_00[v2 + 0x30 + v3 * 4] =
-                CreatePicture(1, &data_0210d6b8, v1->mUnk_32[v3][v2] << 1, -1, 0x8008);
-            PlacePicture(data_0210d540.mUnk_00[v2 + 0x30 + v3 * 4], data_0210d540.mUnk_00[v3 + 0x3c]->mX,
-                         (s16) (0x78 - v2 * 0x14), 1);
+    for (stick = 0; stick < work->mStickCount; stick++) {
+        for (i = 0; i < 4; i++) {
+            gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4] =
+                CreatePicture(1, &gPlaceOnStickSp10Files, work->mWantedKinds[stick][i] << 1, -1, 0x8008);
+            PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4],
+                         gPlaceOnStickPictures.mPictures[stick + 0x3c]->mX, (s16) (0x78 - i * 0x14), 1);
         }
     }
-    data_0210d540.mUnk_108 = CreatePicture(1, &data_0210d650, 1, -1, 0);
-    PlacePicture(data_0210d540.mUnk_108, 0xf2, 0x60, 0x14);
-    data_0210d540.mUnk_10c = CreatePicture(1, &data_0210d650, 4, -1, 0);
-    PlacePicture(data_0210d540.mUnk_10c, 0x80, 0xc8, 0xa);
+    gPlaceOnStickPictures.mUnk_108 = CreatePicture(1, &gPlaceOnStickSp00Files, 1, -1, 0);
+    PlacePicture(gPlaceOnStickPictures.mUnk_108, 0xf2, 0x60, 0x14);
+    gPlaceOnStickPictures.mPromptPicture = CreatePicture(1, &gPlaceOnStickSp00Files, 4, -1, 0);
+    PlacePicture(gPlaceOnStickPictures.mPromptPicture, 0x80, 0xc8, 0xa);
 }
 
-void func_0203d760(void) {
-    struct Unk0203d760Y *v1;
-    struct TouchPoint *v2;
-    s32 v3;
+void PlaceOnStickWaitTouch(void) {
+    struct Unk0203d760Y *work;
+    struct TouchPoint *press;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = GetPressedTouch();
+    work = GetCurrentTask();
+    press = GetPressedTouch();
     if (func_02038374() == 2) {
-        v1->mUnk_00 = func_0203cae8;
+        work->mUpdateCallback = PlaceOnStickSetResult;
         return;
     }
-    if (v2->mPressed != 1) {
+    if (press->mPressed != 1) {
         return;
     }
-    for (v3 = 0; v3 < v1->mUnk_2a << 2; v3++) {
-        FreePictureAndClearPointer(&data_0210d540.mUnk_00[v3 + 0x30]);
+    for (i = 0; i < work->mStickCount << 2; i++) {
+        FreePictureAndClearPointer(&gPlaceOnStickPictures.mPictures[i + 0x30]);
     }
-    data_0210d540.mUnk_10c->mY = 0xc8;
+    gPlaceOnStickPictures.mPromptPicture->mY = 0xc8;
     func_02038384(0);
     StopSound(0xe);
     StopSound(0xf);
     StopSound(0x10);
-    v1->mUnk_00 = func_0203cf70;
+    work->mUpdateCallback = PlaceOnStickPlay;
 }

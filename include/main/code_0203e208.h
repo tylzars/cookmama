@@ -4,50 +4,50 @@
 #include "main/code_020194b8.h"
 #include "main/code_02031cc4.h"
 
-struct Unk0203e208X;
+struct CoatTurnWork;
 struct Unk0203e42cU;
 struct Unk0203e42cY;
 struct Unk0203e42cZ;
-struct Unk0203e9b4Z;
+struct CoatWork;
 struct Unk02081d30B;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210db6c;
-struct Unk0210ddc4;
+struct CoatPictures;
+struct TossPanPictures;
 
-struct Unk0203e208X {
-    /* 00 */ void (*mUnk_00)();
+struct CoatTurnWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 *mUnk_20;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 *mUnk_2c;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 *mDoneCountPtr;
+    /* 24 */ s16 mIngredientIndex;
+    /* 26 */ s16 mDoneLimit;
+    /* 28 */ s32 mDoneCount;
+    /* 2c */ s16 *mTurningCountPtr;
 };
 
 struct Unk0203e42cU {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 *mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 *mDoneCountPtr;
+    /* 24 */ u16 mIngredientIndex;
+    /* 26 */ u16 mDoneLimit;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ s16 *mUnk_2c;
+    /* 2c */ s16 *mTurningCountPtr;
 };
 
 struct Unk0203e42cY {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mFlags;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
+    /* 24 */ s32 mDoneCount;
+    /* 28 */ s16 mHeldIndex;
+    /* 2a */ s16 mDragStartX;
+    /* 2c */ s16 mDoneLimit;
+    /* 2e */ s16 mTurningCount;
 };
 
 struct Unk0203e42cZ {
@@ -55,30 +55,30 @@ struct Unk0203e42cZ {
     /* 6 */ s16 mUnk_06;
 };
 
-struct Unk0203e9b4Z {
-    /* 00 */ void (*mUnk_00)();
+struct CoatWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mFlags;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mDoneCount;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
+    /* 2c */ s16 mDoneLimit;
+    /* 2e */ u16 mTurningCount;
 };
 
-struct Unk0210db6c {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[14];
+struct CoatPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[14];
     /* 38 */ struct Unk0210bc6c *mUnk_38;
 };
 
-struct Unk0210ddc4 {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[10];
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
+struct TossPanPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[10];
+    /* 28 */ struct Unk0210bc6c *mPanPicture;
     /* 2c */ u8 pad_2c[0x28];
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
+    /* 54 */ struct Unk0210bc6c *mSwitchPicture;
     /* 58 */ struct Unk0210bc6c *mUnk_58;
     /* 5c */ struct Unk0210bc6c *mUnk_5c;
-    /* 60 */ struct Unk0210bc6c *mUnk_60;
+    /* 60 */ struct Unk0210bc6c *mFoodPicture;
     /* 64 */ struct Unk0210bc6c *mUnk_64;
     /* 68 */ struct Unk0210bc6c *mUnk_68;
     /* 6c */ struct Unk0210bc6c *mUnk_6c;
@@ -91,19 +91,19 @@ struct Unk0210ddc4 {
     /* 88 */ struct Unk0210bc6c *mUnk_88;
 };
 
-extern struct Unk0210db6c data_0210db6c;
-extern struct Unk0210ddc4 data_0210ddc4;
+extern struct CoatPictures gCoatPictures;
+extern struct TossPanPictures gTossPanPictures;
 
-void func_0203e208(void);
-void func_0203e42c(void);
-void func_0203e768(void);
-void func_0203e904(void);
-void func_0203e984(void);
-void func_0203e9b4(void);
-void func_0203ea6c(void);
-void func_0203eaa0(void);
-s32 func_0203eb8c(void);
-void func_0203ec34(void);
-void func_0203ec70(void);
-s32 func_0203ed34(s32 a0, s32 a1);
-void func_0203edf4(void);
+void CoatTurnIngredient(void);
+void CoatPlay(void);
+void CoatCreatePictures(void);
+void CoatPrintTitleAndPictures(void);
+void CoatWaitStart(void);
+void CoatStart(void);
+void CoatRelease(void);
+void CoatLoad(void);
+s32 CoatLoadScreen(void);
+void CoatExit(void);
+void CoatInit(void);
+BOOL TossPanIsInPan(s32 xPos, s32 yPos);
+void TossPanUpdateEffects(void);

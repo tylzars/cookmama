@@ -2,20 +2,20 @@
 
 #include "types.h"
 
-struct Unk0203f31cV;
+struct TossPanWork;
 
-struct Unk0203f31cV {
-    /* 00 */ void (*mUnk_00)();
+struct TossPanWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ u16 mUnk_30;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s16 mStateFrames;
+    /* 2a */ s16 mShakeCount;
+    /* 2c */ s16 mNoShakeCount;
+    /* 2e */ s16 mPieceCount;
+    /* 30 */ u16 mSlideXPerFrame;
 };
 
-extern s16 data_0210ddb0[];
-extern struct PictureFiles data_0210deb8;
+extern s16 gTossPanPieceOffsetY[];
+extern struct PictureFiles gTossPanSp00Files;
 
-void func_0203f31c(void);
+void TossPanPlay(void);

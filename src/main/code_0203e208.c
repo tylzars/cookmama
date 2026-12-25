@@ -25,87 +25,90 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020b77b0 data_020b77b0[9] = {{2, 10, 0}, {2, 10, 0}, {1, 11, 0}, {1, 12, 0}, {2, 10, 0},
+struct CoatVariant gCoatVariants[9] = {{2, 10, 0}, {2, 10, 0}, {1, 11, 0}, {1, 12, 0}, {2, 10, 0},
                                        {1, 13, 0}, {1, 14, 1}, {1, 15, 1}, {2, 16, 0}};
-struct Unk0203e42cV data_0210db54[2];
-struct Unk0210db6c data_0210db6c;
-struct PictureFiles data_0210dba8[5];
+struct CoatIngredient gCoatIngredients[2];
+struct CoatPictures gCoatPictures;
+struct PictureFiles gCoatFiles[5];
+#define COAT_DRAGGING 4
 
-void func_0203edf4(void) {
-    s32 v1;
-    s32 v2;
-    struct RandomState *v3;
-    struct RandomState *v4;
+void TossPanUpdateEffects(void) {
+    s32 i;
+    s32 effect;
+    struct RandomState *random;
+    struct RandomState *randomX;
 
     GetCurrentTask();
-    for (v1 = 0; v1 < 0xa; v1++) {
-        v2 = v1 + 0xb;
-        if (IsPictureAnimFinished(data_0210ddc4.mUnk_00[v2]) != 0) {
-            v3 = GetRandomState();
-            v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-            if ((u16) ((u32) ((v3->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
-                SetPictureAnim(data_0210ddc4.mUnk_00[v2], 6);
-                v4 = GetRandomState();
-                v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
-                data_0210ddc4.mUnk_00[v2]->mX = (u16) ((u32) ((v4->mValue >> 0x10) * 0x50) >> 0x10) + 0x26;
+    for (i = 0; i < 0xa; i++) {
+        effect = i + 0xb;
+        if (IsPictureAnimFinished(gTossPanPictures.mPictures[effect]) != 0) {
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            if ((u16) ((u32) ((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
+                SetPictureAnim(gTossPanPictures.mPictures[effect], 6);
+                randomX = GetRandomState();
+                randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                gTossPanPictures.mPictures[effect]->mX =
+                    (u16) ((u32) ((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x26;
             }
         }
     }
 }
 
-s32 func_0203ed34(s32 a0, s32 a1) {
-    s32 v1;
+BOOL TossPanIsInPan(s32 xPos, s32 yPos) {
+    s32 offsetX;
     s32 x;
     s32 y;
-    s32 v2;
+    s32 offsetY;
 
-    v1 = a0 - data_0210ddc4.mUnk_28->mX;
-    x = ((s16 *) data_0207c53c)[(FX_Atan2Idx((a1 - data_0210ddc4.mUnk_28->mY) << 1, v1) >> 4) * 2 + 1] * 0x30 / 0x1000;
-    v2 = a1 - data_0210ddc4.mUnk_28->mY;
-    y = ((s16 *) data_0207c53c)[(FX_Atan2Idx(v2, v1) >> 4) * 2] * 0x18 / 0x1000;
-    return v1 * v1 + v2 * v2 < x * x + y * y;
+    offsetX = xPos - gTossPanPictures.mPanPicture->mX;
+    x = ((s16 *) data_0207c53c)[(FX_Atan2Idx((yPos - gTossPanPictures.mPanPicture->mY) << 1, offsetX) >> 4) * 2 + 1] *
+        0x30 / 0x1000;
+    offsetY = yPos - gTossPanPictures.mPanPicture->mY;
+    y = ((s16 *) data_0207c53c)[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] * 0x18 / 0x1000;
+    return offsetX * offsetX + offsetY * offsetY < x * x + y * y;
 }
 
-void func_0203ec70(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void CoatInit(void) {
+    struct Unk02008cf8B *task;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    if (v2 >= 9) {
-        v2 = 8;
+    task = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 9) {
+        variant = 8;
     }
-    data_0210db50 = v2;
-    if (v2 == 0 || v2 == 4) {
-        data_0210db50 = 8;
+    gCoatVariant = variant;
+    if (variant == 0 || variant == 4) {
+        gCoatVariant = 8;
     }
-    func_0203eb8c();
-    func_0203eaa0();
+    CoatLoadScreen();
+    CoatLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_0203e9b4, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_0203ec34;
-    SetDisplaysOn(1);
+    func_020380f0(NULL);
+    AddTask(CoatStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = CoatExit;
+    SetDisplaysOn(TRUE);
 }
 
-void func_0203ec34(void) {
-    s32 v1;
+void CoatExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0xf; v1++) {
-        data_0210db6c.mUnk_00[v1] = 0;
+    for (i = 0; i < 0xf; i++) {
+        gCoatPictures.mPictures[i] = NULL;
     }
-    func_0203ea6c();
+    CoatRelease();
 }
 
-s32 func_0203eb8c(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 CoatLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -116,17 +119,17 @@ s32 func_0203eb8c(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = *(vu16 *) 0x4000304 & ~0x8000;
-    *(vu16 *) 0x4000304 = v1;
-    return v1;
+    power = *(vu16 *) 0x4000304 & ~0x8000;
+    *(vu16 *) 0x4000304 = power;
+    return power;
 }
 
-void func_0203eaa0(void) {
-    struct PictureFileNames b0[5] = {
+void CoatLoad(void) {
+    struct PictureFileNames names[5] = {
         {{0, 0, "data/tonaki/obj/MG009_sp00.NCBR", "data/tonaki/obj/MG009_sp00.NCER", "data/tonaki/obj/MG009_sp00.NANR",
           "data/tonaki/obj/MG009_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG009_sp10.NCBR", "data/tonaki/obj/MG009_sp10.NCER", "data/tonaki/obj/MG009_sp10.NANR",
@@ -137,198 +140,198 @@ void func_0203eaa0(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_020b77b0[data_0210db50].mUnk_02);
-    func_020379c8(&b0[0], 0x18, data_020b77b0[data_0210db50].mUnk_04);
-    LoadPictureFiles(&b0[0], &data_0210dba8[0]);
-    LoadPictureFiles(&b0[1], &data_0210dba8[1]);
-    LoadPictureFiles(&b0[3], &data_0210dba8[3]);
-    LoadPictureFiles(&b0[4], &data_0210dba8[4]);
-    LoadPictureFiles(&b0[2], &data_0210dba8[2]);
+    func_020379c8(&names[1], 0x18, gCoatVariants[gCoatVariant].mSp10FileNumber);
+    func_020379c8(&names[0], 0x18, gCoatVariants[gCoatVariant].mSp00FileNumber);
+    LoadPictureFiles(&names[0], &gCoatFiles[0]);
+    LoadPictureFiles(&names[1], &gCoatFiles[1]);
+    LoadPictureFiles(&names[3], &gCoatFiles[3]);
+    LoadPictureFiles(&names[4], &gCoatFiles[4]);
+    LoadPictureFiles(&names[2], &gCoatFiles[2]);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_0203ea6c(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void CoatRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210dba8[0];
-    v2 = 0;
+    files = &gCoatFiles[0];
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_0203e9b4(void) {
-    struct Unk0203e9b4Z *v1;
+void CoatStart(void) {
+    struct CoatWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_2c = data_020b77b0[data_0210db50].mUnk_00 << 2;
-    v1->mUnk_2e = 0;
-    func_0203e904();
-    func_0203e768();
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mDoneCount = 0;
+    work->mDoneLimit = gCoatVariants[gCoatVariant].mIngredientCount << 2;
+    work->mTurningCount = 0;
+    CoatPrintTitleAndPictures();
+    CoatCreatePictures();
     AddTask(func_02038288, 0x15);
     func_02038384(0);
-    if (data_020b77b0[data_0210db50].mUnk_00 == 1) {
+    if (gCoatVariants[gCoatVariant].mIngredientCount == 1) {
         func_02038394(0x384);
     } else {
         func_02038394(0x5dc);
     }
-    func_0206d550(9, v1->mUnk_2c);
-    v1->mUnk_00 = func_0203e984;
+    func_0206d550(9, work->mDoneLimit);
+    work->mUpdateCallback = CoatWaitStart;
 }
 
-void func_0203e984(void) {
-    void (**v1)();
+void CoatWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);
-    *v1 = func_0203e42c;
+    *updateCallback = CoatPlay;
 }
 
-void func_0203e904(void) {
-    s32 v1;
+void CoatPrintTitleAndPictures(void) {
+    s32 i;
 
-    PrintStepTitle(&data_0210dba8[4]);
-    for (v1 = 0; v1 < 8; v1++) {
-        ((s32 *) &data_0210db6c)[v1] = (s32) CreatePicture(4, &data_0210dba8[2], 4, -1, 0);
-        PlacePicture((struct Unk0210bc6c *) ((s32 *) &data_0210db6c)[v1], -0x32, -0x50, 0);
+    PrintStepTitle(&gCoatFiles[4]);
+    for (i = 0; i < 8; i++) {
+        ((s32 *) &gCoatPictures)[i] = (s32) CreatePicture(4, &gCoatFiles[2], 4, -1, 0);
+        PlacePicture((struct Unk0210bc6c *) ((s32 *) &gCoatPictures)[i], -0x32, -0x50, 0);
     }
 }
 
-void func_0203e768(void) {
-    struct Unk0210bc6c *v6;
-    struct Unk0203e42cV *v9;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v1;
-    s32 v3;
-    s32 v7;
-    s32 v8;
-    s32 v2;
+void CoatCreatePictures(void) {
+    struct Unk0210bc6c *second;
+    struct CoatIngredient *ingredient;
+    struct Unk0210bc6c *first;
+    s32 count;
+    struct Unk0210bc6c *back;
+    s32 slot;
+    s32 total;
+    s32 k;
+    s32 i;
 
-    v1 = CreatePicture(1, &data_0210dba8[0], 0, -1, 0);
-    data_0210db6c.mUnk_38 = v1;
-    PlacePicture(v1, 0x80, 0x60, 0xa);
-    for (v2 = 0; v2 < 6; v2++) {
-        v3 = v2 + 8;
-        data_0210db6c.mUnk_00[v3] = CreatePicture(1, &data_0210dba8[0], -1, 0, 0);
-        PlacePicture(data_0210db6c.mUnk_00[v3], -0x32, 0x60, 4);
+    back = CreatePicture(1, &gCoatFiles[0], 0, -1, 0);
+    gCoatPictures.mUnk_38 = back;
+    PlacePicture(back, 0x80, 0x60, 0xa);
+    for (i = 0; i < 6; i++) {
+        slot = i + 8;
+        gCoatPictures.mPictures[slot] = CreatePicture(1, &gCoatFiles[0], -1, 0, 0);
+        PlacePicture(gCoatPictures.mPictures[slot], -0x32, 0x60, 4);
     }
-    v4 = CreatePicture(1, &data_0210dba8[1], 4, -1, 0);
-    v5 = data_020b77b0[data_0210db50].mUnk_00;
-    data_0210db54[0].mUnk_00 = v4;
-    if (v5 == 2) {
-        PlacePicture(v4, 0x80, 0x42, 5);
-        v6 = CreatePicture(1, &data_0210dba8[1], 0x24, -1, 0);
-        data_0210db54[1].mUnk_00 = v6;
-        PlacePicture(v6, 0x80, 0x7e, 5);
+    first = CreatePicture(1, &gCoatFiles[1], 4, -1, 0);
+    count = gCoatVariants[gCoatVariant].mIngredientCount;
+    gCoatIngredients[0].mPicture = first;
+    if (count == 2) {
+        PlacePicture(first, 0x80, 0x42, 5);
+        second = CreatePicture(1, &gCoatFiles[1], 0x24, -1, 0);
+        gCoatIngredients[1].mPicture = second;
+        PlacePicture(second, 0x80, 0x7e, 5);
     } else {
-        PlacePicture(v4, 0x80, 0x60, 5);
+        PlacePicture(first, 0x80, 0x60, 5);
     }
-    v7 = data_020b77b0[data_0210db50].mUnk_00;
-    v8 = 0;
-    if (v7 <= 0) {
+    total = gCoatVariants[gCoatVariant].mIngredientCount;
+    k = 0;
+    if (total <= 0) {
         return;
     }
-    v9 = data_0210db54;
+    ingredient = gCoatIngredients;
     do {
-        v9->mUnk_08 = 0;
-        v8++;
-        v9->mUnk_04 = 0;
-        v9++;
-    } while (v8 < v7);
+        ingredient->mTurning = 0;
+        k++;
+        ingredient->mTurnCount = 0;
+        ingredient++;
+    } while (k < total);
 }
 
-void func_0203e42c(void) {
-    struct Unk0203e42cY *v1;
-    struct TouchState *v2;
-    s32 v4;
-    s16 v5;
-    s16 n;
-    struct Unk0210bc6c *v3;
-    s32 v6;
-    s16 v7;
-    struct Unk0203e42cU *v21;
+void CoatPlay(void) {
+    struct Unk0203e42cY *work;
+    struct TouchState *touch;
+    s32 result;
+    s16 i;
+    s16 held;
+    struct Unk0210bc6c *picture;
+    s32 base;
+    s16 anim;
+    struct Unk0203e42cU *turn;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_24 == v1->mUnk_2c || func_02038374() == 2) {
-        if (v1->mUnk_2e != 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mDoneCount == work->mDoneLimit || func_02038374() == 2) {
+        if (work->mTurningCount != 0) {
             return;
         }
-        if (v1->mUnk_24 == v1->mUnk_2c) {
-            v4 = 0;
-        } else if (v1->mUnk_24 > 1) {
-            v4 = 1;
+        if (work->mDoneCount == work->mDoneLimit) {
+            result = 0;
+        } else if (work->mDoneCount > 1) {
+            result = 1;
         } else {
-            v4 = 2;
+            result = 2;
         }
-        func_0203773c(v4);
+        func_0203773c(result);
         func_02038384(0);
-        v1->mUnk_00 = func_0203e040;
+        work->mUpdateCallback = CoatWaitEnd;
         return;
     }
-    for (v5 = 0; v5 < data_020b77b0[data_0210db50].mUnk_00; v5++) {
-        if (IsPictureDown(data_0210db54[v5].mUnk_00, 0) != 0 && (v1->mUnk_1c & 4) == 0 &&
-            data_0210db54[v5].mUnk_08 == 0) {
-            v1->mUnk_20 = 0;
-            v1->mUnk_2a = v2->mX;
-            v1->mUnk_1c |= 4;
-            v1->mUnk_28 = v5;
+    for (i = 0; i < gCoatVariants[gCoatVariant].mIngredientCount; i++) {
+        if (IsPictureDown(gCoatIngredients[i].mPicture, 0) != 0 && (work->mFlags & COAT_DRAGGING) == 0 &&
+            gCoatIngredients[i].mTurning == 0) {
+            work->mUnk_20 = 0;
+            work->mDragStartX = touch->mX;
+            work->mFlags |= COAT_DRAGGING;
+            work->mHeldIndex = i;
         }
     }
-    if ((v1->mUnk_1c & 4) == 0) {
+    if ((work->mFlags & COAT_DRAGGING) == 0) {
         return;
     }
-    if (v2->mTouch != 1) {
-        v1->mUnk_1c &= 0xfffb;
+    if (touch->mTouch != 1) {
+        work->mFlags &= 0xfffb;
         return;
     }
-    if ((s16) data_0210db54[v1->mUnk_28].mUnk_08 != 0) {
+    if ((s16) gCoatIngredients[work->mHeldIndex].mTurning != 0) {
         return;
     }
-    if (v2->mX > v1->mUnk_2a - 5 || data_0210db54[v1->mUnk_28].mUnk_00->mX < 0x80) {
-        if (v1->mUnk_2a + 5 > v2->mX) {
+    if (touch->mX > work->mDragStartX - 5 || gCoatIngredients[work->mHeldIndex].mPicture->mX < 0x80) {
+        if (work->mDragStartX + 5 > touch->mX) {
             return;
         }
-        if (data_0210db54[v1->mUnk_28].mUnk_00->mX > 0x80) {
+        if (gCoatIngredients[work->mHeldIndex].mPicture->mX > 0x80) {
             return;
         }
     }
-    v1->mUnk_1c &= 0xfffb;
-    data_0210db54[v1->mUnk_28].mUnk_06 = v2->mX <= v1->mUnk_2a - 5 ? 1 : 0;
-    n = (s16) v1->mUnk_28;
-    v6 = n == 0 ? 0 : 8;
-    v3 = data_0210db54[n].mUnk_00;
-    if (v3->mX <= 0x76) {
-        v7 = v6 + (data_0210db54[n].mUnk_04 + 4);
-    } else if (v3->mX <= 0x8a) {
-        if (v2->mX <= v1->mUnk_2a - 5) {
-            v7 = v6 + (data_0210db54[n].mUnk_04 + 4);
+    work->mFlags &= 0xfffb;
+    gCoatIngredients[work->mHeldIndex].mTurningLeft = touch->mX <= work->mDragStartX - 5 ? 1 : 0;
+    held = (s16) work->mHeldIndex;
+    base = held == 0 ? 0 : 8;
+    picture = gCoatIngredients[held].mPicture;
+    if (picture->mX <= 0x76) {
+        anim = base + (gCoatIngredients[held].mTurnCount + 4);
+    } else if (picture->mX <= 0x8a) {
+        if (touch->mX <= work->mDragStartX - 5) {
+            anim = base + (gCoatIngredients[held].mTurnCount + 4);
         } else {
-            v7 = v6 + data_0210db54[n].mUnk_04;
+            anim = base + gCoatIngredients[held].mTurnCount;
         }
     } else {
-        v7 = v6 + data_0210db54[n].mUnk_04;
+        anim = base + gCoatIngredients[held].mTurnCount;
     }
-    SetPictureAnim(v3, v7);
-    data_0210db54[v1->mUnk_28].mUnk_08 = 1;
+    SetPictureAnim(picture, anim);
+    gCoatIngredients[work->mHeldIndex].mTurning = 1;
     PlaySoundEffect(0x34);
-    v1->mUnk_2e++;
-    v21 = (struct Unk0203e42cU *) AddTask(func_0203e208, 0x15);
-    v21->mUnk_24 = v1->mUnk_28;
-    v21->mUnk_1c = 0;
-    v21->mUnk_20 = &v1->mUnk_24;
-    v21->mUnk_26 = v1->mUnk_2c;
-    v21->mUnk_2c = &v1->mUnk_2e;
+    work->mTurningCount++;
+    turn = (struct Unk0203e42cU *) AddTask(CoatTurnIngredient, 0x15);
+    turn->mIngredientIndex = work->mHeldIndex;
+    turn->mStateFrames = 0;
+    turn->mDoneCountPtr = &work->mDoneCount;
+    turn->mDoneLimit = work->mDoneLimit;
+    turn->mTurningCountPtr = &work->mTurningCount;
 }
 
 static inline u16 Unk0203e208Rand(struct RandomState *ctx, u32 max) {
@@ -336,44 +339,45 @@ static inline u16 Unk0203e208Rand(struct RandomState *ctx, u32 max) {
     return (u16) (((ctx->mValue >> 0x10) * max) >> 0x10);
 }
 
-void func_0203e208(void) {
-    struct Unk0203e208X *v1;
-    s32 v2;
-    s32 v13;
-    s32 v15;
-    u16 v17;
-    s32 *v20;
+void CoatTurnIngredient(void) {
+    struct CoatTurnWork *work;
+    s32 ingredient;
+    s32 i;
+    s32 slot;
+    u16 xOffset;
+    s32 *doneCount;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    v1->mUnk_1c++;
-    data_0210db54[v2].mUnk_00->mX += (s16) data_0210db54[v2].mUnk_06 == 1 ? -1 : 1;
-    if (v1->mUnk_1c <= 0x1e) {
+    work = GetCurrentTask();
+    ingredient = work->mIngredientIndex;
+    work->mStateFrames++;
+    gCoatIngredients[ingredient].mPicture->mX += (s16) gCoatIngredients[ingredient].mTurningLeft == 1 ? -1 : 1;
+    if (work->mStateFrames <= 0x1e) {
         return;
     }
-    v1->mUnk_1c = 0;
-    data_0210db54[v2].mUnk_04++;
-    (*v1->mUnk_2c)--;
-    if (data_0210db54[v2].mUnk_04 < 4) {
-        for (v13 = v2 * 6 / 2; v13 < (v2 + 1) * 6 / 2; v13++) {
-            v15 = v13 + 8;
-            SetPictureAnim(data_0210db6c.mUnk_00[v15], 0);
-            v17 = Unk0203e208Rand(GetRandomState(), 0x20);
-            PlacePicture(data_0210db6c.mUnk_00[v15], (s16) (data_0210db54[v2].mUnk_00->mX - 0x10 + v17),
-                         (s16) (data_0210db54[v2].mUnk_00->mY - 0x10 + Unk0203e208Rand(GetRandomState(), 0x20)), 2);
+    work->mStateFrames = 0;
+    gCoatIngredients[ingredient].mTurnCount++;
+    (*work->mTurningCountPtr)--;
+    if (gCoatIngredients[ingredient].mTurnCount < 4) {
+        for (i = ingredient * 6 / 2; i < (ingredient + 1) * 6 / 2; i++) {
+            slot = i + 8;
+            SetPictureAnim(gCoatPictures.mPictures[slot], 0);
+            xOffset = Unk0203e208Rand(GetRandomState(), 0x20);
+            PlacePicture(
+                gCoatPictures.mPictures[slot], (s16) (gCoatIngredients[ingredient].mPicture->mX - 0x10 + xOffset),
+                (s16) (gCoatIngredients[ingredient].mPicture->mY - 0x10 + Unk0203e208Rand(GetRandomState(), 0x20)), 2);
         }
-        data_0210db54[v2].mUnk_08 = 0;
-        v1->mUnk_10 = 1;
+        gCoatIngredients[ingredient].mTurning = 0;
+        work->mRemoveRequested = TRUE;
         return;
     }
-    if (*v1->mUnk_20 < v1->mUnk_26) {
+    if (*work->mDoneCountPtr < work->mDoneLimit) {
         if (func_02038374() != 2) {
             func_0206ce88();
         }
-        v20 = v1->mUnk_20;
-        *v20 = *v20 + 1;
+        doneCount = work->mDoneCountPtr;
+        *doneCount = *doneCount + 1;
     }
-    v1->mUnk_28 = *v1->mUnk_20;
-    data_0210db54[v2].mUnk_00->mPriority = 0;
-    v1->mUnk_00 = func_0203e074;
+    work->mDoneCount = *work->mDoneCountPtr;
+    gCoatIngredients[ingredient].mPicture->mPriority = 0;
+    work->mUpdateCallback = CoatNextIngredient;
 }

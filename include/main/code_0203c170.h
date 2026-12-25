@@ -1,6 +1,10 @@
 #pragma once
 
 #include "types.h"
+#define SEPARATE_YOLK_DRAGGING 1
+#define SEPARATE_YOLK_DROPPED 2
+#define PLACE_ON_STICK_DRAGGING 1
+#define PLACE_ON_STICK_FAILED 2
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
@@ -14,26 +18,26 @@ struct Unk0203cb6cZ;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210d540;
-struct Unk0210d7f0;
+struct PlaceOnStickPictures;
+struct PlaceOnStickPiece;
 
 struct Unk0203c170Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mStateFrames;
+    /* 2c */ s32 mGoal;
+    /* 30 */ s32 mAmount;
+    /* 34 */ s16 mSide;
 };
 
 struct Unk0203c7a8Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mStateFrames;
+    /* 2c */ s32 mGoal;
+    /* 30 */ s32 mAmount;
 };
 
 struct Unk0203c90cZ {
@@ -41,65 +45,65 @@ struct Unk0203c90cZ {
 };
 
 struct Unk0203cae8Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[11];
-    /* 30 */ s16 mUnk_30;
+    /* 30 */ s16 mCorrectLimit;
     /* 32 */ u8 pad_32[0x38];
-    /* 6a */ s16 mUnk_6a;
+    /* 6a */ s16 mCorrectCount;
 };
 
 struct Unk0203cb6cZ {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
+    /* 24 */ s16 mFlags;
+    /* 26 */ s16 mStateFrames;
     /* 28 */ u8 pad_28[0x2];
-    /* 2a */ s16 mUnk_2a;
+    /* 2a */ s16 mStickCount;
     /* 2c */ s32 pad_2c[1];
-    /* 30 */ s16 mUnk_30;
+    /* 30 */ s16 mCorrectLimit;
     /* 32 */ u8 pad_32[0x38];
-    /* 6a */ s16 mUnk_6a;
+    /* 6a */ s16 mCorrectCount;
 };
 
-struct Unk0210d540 {
-    /* 000 */ struct Unk0210bc6c *mUnk_00[66];
+struct PlaceOnStickPictures {
+    /* 000 */ struct Unk0210bc6c *mPictures[66];
     /* 108 */ struct Unk0210bc6c *mUnk_108;
-    /* 10c */ struct Unk0210bc6c *mUnk_10c;
+    /* 10c */ struct Unk0210bc6c *mPromptPicture;
 };
 
-struct Unk0210d7f0 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct PlaceOnStickPiece {
+    /* 00 */ s16 mStickIndex;
+    /* 02 */ s16 mStackPos;
+    /* 04 */ s16 mKind;
+    /* 06 */ s16 mTraySpot;
+    /* 08 */ s32 mSpareAdded;
+    /* 0c */ s32 mSnapLatch;
+    /* 10 */ s32 mStacked;
+    /* 14 */ s32 mTakenFromTray;
 };
 
-extern s16 data_020b7120[];
-extern struct PictureFiles data_0210d374;
-extern struct PictureFiles data_0210d3dc;
-extern struct PictureFiles data_0210d444;
-extern struct PictureFiles data_0210d4ac;
-extern struct CookingState *data_0210d518;
-extern s16 data_0210d51c[];
-extern struct Unk0210d540 data_0210d540;
-extern struct Unk0210d7f0 data_0210d7f0[];
+extern s16 gSeparateYolkClockFrameCounts[];
+extern struct PictureFiles gSeparateYolkSp00Files;
+extern struct PictureFiles gSeparateYolkUp00Files;
+extern struct PictureFiles gSeparateYolkMainFontFiles;
+extern struct PictureFiles gSeparateYolkFontFiles;
+extern struct CookingState *gPlaceOnStickCooking;
+extern s16 gPlaceOnStickTraySpotTaken[];
+extern struct PlaceOnStickPictures gPlaceOnStickPictures;
+extern struct PlaceOnStickPiece gPlaceOnStickPieces[];
 
-void func_0203c170(void);
-void func_0203c4b4(void);
-void func_0203c6c0(void);
-s32 func_0203c764(void);
-void func_0203c778(void);
-void func_0203c7a8(void);
-void func_0203c858(void);
-void func_0203c88c(void);
-s32 func_0203c90c(void);
-void func_0203c994(void);
-void func_0203c9d0(void);
-s32 func_0203ca80(struct Unk0202ae20 *a0, struct Unk0202ae20 *a1);
-void func_0203cab4(void);
-void func_0203cae8(void);
-void func_0203cb6c(void);
+void SeparateYolkPour(void);
+void SeparateYolkPlay(void);
+void SeparateYolkCreatePictures(void);
+s32 SeparateYolkPrintTitle(void);
+void SeparateYolkWaitStart(void);
+void SeparateYolkStart(void);
+void SeparateYolkRelease(void);
+void SeparateYolkLoad(void);
+s32 SeparateYolkLoadScreen(void);
+void SeparateYolkExit(void);
+void SeparateYolkInit(void);
+BOOL PlaceOnStickDoPicturesOverlap(struct Unk0202ae20 *first, struct Unk0202ae20 *second);
+void PlaceOnStickWaitEnd(void);
+void PlaceOnStickSetResult(void);
+void PlaceOnStickShowAnswer(void);

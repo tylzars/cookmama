@@ -294,7 +294,7 @@ void func_020422b4(void) {
         v3 = v2 == 4 ? 0 : v2 > 1 ? 1 : 2;
         func_0203773c(v3);
         func_02038384(0);
-        v1->mUnk_00 = func_02041620;
+        v1->mUnk_00 = CoatFoodsWaitEnd;
         return;
     }
     v4 = v1->mUnk_2c;
@@ -324,7 +324,7 @@ void func_020422b4(void) {
                         PlaySoundEffect(0xb);
                         v1->mUnk_2c = 1;
                         (*(struct Unk020422b4W *) data_0210e3a8).mUnk_48->mX = v8;
-                        v1->mUnk_00 = func_02041fbc;
+                        v1->mUnk_00 = CoatFoodsMovePiece;
                     }
                 }
                 v5++;
@@ -334,7 +334,7 @@ void func_020422b4(void) {
             ShowYaji(0x46, 0x23, 6, -1);
             v1->mUnk_2c = 2;
         case 2:
-            func_02041d78();
+            CoatFoodsPlaySwipe();
             break;
         case 3:
             if (IsPicturePressed((*(struct Unk020422b4W *) data_0210e3a8).mUnk_00[v1->mUnk_2a + 6], 0) != 0) {
@@ -347,7 +347,7 @@ void func_020422b4(void) {
                 v1->mUnk_38 = 0xbe;
                 v1->mUnk_3a = 0x87;
                 v1->mUnk_40 = 0;
-                v1->mUnk_00 = func_02041fbc;
+                v1->mUnk_00 = CoatFoodsMovePiece;
                 PlaySoundEffect(0xb);
                 v1->mUnk_2c = 4;
                 (*(struct Unk020422b4W *) data_0210e3a8).mUnk_48->mX = -0x32;
@@ -357,7 +357,7 @@ void func_020422b4(void) {
             ShowYaji(0xbe, 0x87, 4, -1);
             v1->mUnk_2c = 5;
         case 5:
-            func_020418e0();
+            CoatFoodsPlayCircle();
             break;
         case 6:
             if (IsPicturePressed((*(struct Unk020422b4W *) data_0210e3a8).mUnk_28, 0) != 0) {
@@ -386,9 +386,9 @@ void func_020422b4(void) {
                     PlacePicture((*(struct Unk020422b4W *) data_0210e3a8).mUnk_48, 0x3c, 0x5f, 1);
                 }
                 PlaySoundEffect(0xb);
-                v1->mUnk_00 = func_02041fbc;
+                v1->mUnk_00 = CoatFoodsMovePiece;
             }
             break;
     }
-    func_020416dc();
+    CoatFoodsUpdateSpin();
 }

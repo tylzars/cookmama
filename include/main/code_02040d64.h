@@ -5,8 +5,8 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk02040d64Z;
-struct Unk02041190Z;
+struct CookAmountPictures;
+struct CookAmountWork;
 struct Unk02041654Y;
 struct Unk020416dcW;
 struct Unk020416dcX;
@@ -15,28 +15,28 @@ struct Unk020416dcZ;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk02040d64Z {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[18];
-    /* 48 */ struct Unk0210bc6c *mUnk_48;
+struct CookAmountPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[18];
+    /* 48 */ struct Unk0210bc6c *mPanPicture;
     /* 4c */ struct Unk0210bc6c *mUnk_4c;
     /* 50 */ struct Unk0210bc6c *mUnk_50;
     /* 54 */ struct Unk0210bc6c *mUnk_54;
     /* 58 */ struct Unk0210bc6c *mUnk_58;
     /* 5c */ s32 pad_5c[3];
-    /* 68 */ struct Unk0210bc6c *mUnk_68;
-    /* 6c */ struct Unk0210bc6c *mUnk_6c;
+    /* 68 */ struct Unk0210bc6c *mLidPicture;
+    /* 6c */ struct Unk0210bc6c *mSwitchPicture;
     /* 70 */ struct Unk0210bc6c *mUnk_70;
     /* 74 */ s32 pad_74[2];
     /* 7c */ struct Unk0210bc6c *mUnk_7c;
 };
 
-struct Unk02041190Z {
-    /* 00 */ void (*mUnk_00)();
+struct CookAmountWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ u8 pad_28[0x2];
-    /* 2a */ s16 mUnk_2a[7];
-    /* 38 */ s16 mUnk_38;
+    /* 2a */ s16 mAmounts[7];
+    /* 38 */ s16 mAmountCount;
 };
 
 struct Unk02041654Y {
@@ -52,12 +52,12 @@ struct Unk020416dcW {
 
 struct Unk020416dcX {
     /* 00 */ u8 pad_00[0x2a];
-    /* 2a */ s16 mUnk_2a;
+    /* 2a */ s16 mPieceIndex;
     /* 2c */ u8 pad_2c[0x1a];
-    /* 46 */ s16 mUnk_46;
-    /* 48 */ s16 mUnk_48;
+    /* 46 */ s16 mAngleIncreasing;
+    /* 48 */ s16 mSpinSpeed;
     /* 4a */ u8 pad_4a[0x2];
-    /* 4c */ s16 mUnk_4c;
+    /* 4c */ s16 mSpinFrames;
 };
 
 struct Unk020416dcY {
@@ -73,21 +73,21 @@ struct Unk020416dcZ {
     /* 10 */ u16 mUnk_10;
 };
 
-extern u8 data_020b7fd4[];
-extern char data_0210e074[];
-extern struct PictureFiles data_0210e19c;
-extern struct PictureFiles data_0210e33c;
+extern u8 gCookAmountBgPaletteName[];
+extern char gCookAmountMamaText[];
+extern struct PictureFiles gCookAmountSp10Files;
+extern struct PictureFiles gCookAmountFontFiles;
 extern struct Unk0210bc6c *data_0210e3a8[0x1c];
 
-void func_02040d64(void);
-s32 func_02041094(void);
-void func_020410b4(void);
-void func_02041190(void);
-void func_02041364(void);
-void func_02041398(void);
-s32 func_02041454(void);
-void func_0204150c(void);
-void func_02041548(void);
-void func_02041620(void);
-void func_02041654(void);
-void func_020416dc(void);
+void CookAmountCreatePictures(void);
+s32 CookAmountPrintTitle(void);
+void CookAmountWaitStart(void);
+void CookAmountStart(void);
+void CookAmountRelease(void);
+void CookAmountLoad(void);
+s32 CookAmountLoadScreen(void);
+void CookAmountExit(void);
+void CookAmountInit(void);
+void CoatFoodsWaitEnd(void);
+void CoatFoodsGrowPicture(void);
+void CoatFoodsUpdateSpin(void);

@@ -13,124 +13,125 @@
 #include "main/code_0203e208.h"
 #include "main/code_0206e6a4.h"
 
-void func_0203f090(void) {
-    struct Unk0203f090Z *v1;
-    s32 v6;
+void TossPanServe(void) {
+    struct Unk0203f090Z *work;
+    s32 slideX;
 
-    v1 = GetCurrentTask();
-    if ((v1->mUnk_24 & 0x20) == 0) {
-        data_0210ddc4.mUnk_60->mAngle -= 0x222;
-        data_0210ddc4.mUnk_28->mAngle -= 0x222;
-        v6 = v1->mUnk_30;
-        if ((v6 < 0 && data_0210ddc4.mUnk_28->mX <= 0x58) || (v6 > 0 && data_0210ddc4.mUnk_28->mX >= 0x58)) {
-            data_0210ddc4.mUnk_28->mX = 0x58;
-            data_0210ddc4.mUnk_60->mX = data_0210ddc4.mUnk_28->mX;
+    work = GetCurrentTask();
+    if ((work->mFlags & TOSS_PAN_SERVE_SLID) == 0) {
+        gTossPanPictures.mFoodPicture->mAngle -= 0x222;
+        gTossPanPictures.mPanPicture->mAngle -= 0x222;
+        slideX = work->mSlideXPerFrame;
+        if ((slideX < 0 && gTossPanPictures.mPanPicture->mX <= 0x58) ||
+            (slideX > 0 && gTossPanPictures.mPanPicture->mX >= 0x58)) {
+            gTossPanPictures.mPanPicture->mX = 0x58;
+            gTossPanPictures.mFoodPicture->mX = gTossPanPictures.mPanPicture->mX;
         } else {
-            data_0210ddc4.mUnk_60->mX += v6;
-            data_0210ddc4.mUnk_28->mX = data_0210ddc4.mUnk_60->mX;
+            gTossPanPictures.mFoodPicture->mX += slideX;
+            gTossPanPictures.mPanPicture->mX = gTossPanPictures.mFoodPicture->mX;
         }
-        v1->mUnk_28 += 1;
-        if (v1->mUnk_28 < 0xa) {
+        work->mStateFrames += 1;
+        if (work->mStateFrames < 0xa) {
             return;
         }
-        if ((v1->mUnk_24 & 0x100) != 0) {
-            data_0210ddc4.mUnk_28->mX = 0x58;
-            data_0210ddc4.mUnk_60->mX = data_0210ddc4.mUnk_28->mX;
+        if ((work->mFlags & TOSS_PAN_ON_TARGET) != 0) {
+            gTossPanPictures.mPanPicture->mX = 0x58;
+            gTossPanPictures.mFoodPicture->mX = gTossPanPictures.mPanPicture->mX;
         }
-        v1->mUnk_28 = 0;
-        v1->mUnk_24 = v1->mUnk_24 | 0x20;
+        work->mStateFrames = 0;
+        work->mFlags = work->mFlags | TOSS_PAN_SERVE_SLID;
         return;
     }
-    if ((v1->mUnk_24 & 0x40) == 0) {
-        data_0210ddc4.mUnk_60->mX -= 2;
-        data_0210ddc4.mUnk_60->mY += 1;
-        data_0210ddc4.mUnk_28->mX += 4;
-        v1->mUnk_28 += 1;
-        if (v1->mUnk_28 == 0xa && (v1->mUnk_24 & 0x100) != 0) {
-            data_0210ddc4.mUnk_60->mPriority = data_0210ddc4.mUnk_84->mPriority - 1;
+    if ((work->mFlags & TOSS_PAN_SERVE_TIPPED) == 0) {
+        gTossPanPictures.mFoodPicture->mX -= 2;
+        gTossPanPictures.mFoodPicture->mY += 1;
+        gTossPanPictures.mPanPicture->mX += 4;
+        work->mStateFrames += 1;
+        if (work->mStateFrames == 0xa && (work->mFlags & TOSS_PAN_ON_TARGET) != 0) {
+            gTossPanPictures.mFoodPicture->mPriority = gTossPanPictures.mUnk_84->mPriority - 1;
         }
-        if (v1->mUnk_28 >= 0xa && (v1->mUnk_24 & 0x200) != 0) {
-            data_0210ddc4.mUnk_60->mAngle -= 0x1ff;
+        if (work->mStateFrames >= 0xa && (work->mFlags & TOSS_PAN_MISSED) != 0) {
+            gTossPanPictures.mFoodPicture->mAngle -= 0x1ff;
         }
-        if (v1->mUnk_28 < 0x14) {
+        if (work->mStateFrames < 0x14) {
             return;
         }
-        v1->mUnk_28 = 0;
-        v1->mUnk_24 = v1->mUnk_24 | 0x40;
+        work->mStateFrames = 0;
+        work->mFlags = work->mFlags | TOSS_PAN_SERVE_TIPPED;
         return;
     }
-    if ((v1->mUnk_24 & 0x100) != 0) {
-        data_0210ddc4.mUnk_28->mX += 4;
-        data_0210ddc4.mUnk_60->mAngle += 0x222;
-        data_0210ddc4.mUnk_60->mY += 3;
-        AddTask(func_0203edf4, 0x15);
-        data_0210ddc4.mUnk_60->mY = 0x5c;
-        data_0210ddc4.mUnk_60->mAngle = 0;
+    if ((work->mFlags & TOSS_PAN_ON_TARGET) != 0) {
+        gTossPanPictures.mPanPicture->mX += 4;
+        gTossPanPictures.mFoodPicture->mAngle += 0x222;
+        gTossPanPictures.mFoodPicture->mY += 3;
+        AddTask(TossPanUpdateEffects, 0x15);
+        gTossPanPictures.mFoodPicture->mY = 0x5c;
+        gTossPanPictures.mFoodPicture->mAngle = 0;
         func_0203773c(0);
-        v1->mUnk_00 = func_0203eebc;
+        work->mUpdateCallback = TossPanWaitEnd;
         return;
     }
-    AddTask(func_0203f020, 0x15);
+    AddTask(TossPanDropFood, 0x15);
     func_0203773c(2);
-    v1->mUnk_00 = func_0203eebc;
+    work->mUpdateCallback = TossPanWaitEnd;
 }
 
-void func_0203f020(void) {
-    struct Unk0210bc6c *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
+void TossPanDropFood(void) {
+    struct Unk0210bc6c *food;
+    s32 yPos;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_0210ddc4.mUnk_60;
-    v2 = v1->mY;
-    if (v2 < 0xf2) {
-        v1->mY = v2 + 6;
-        if (data_0210ddc4.mUnk_60->mY >= 0xf2) {
+    food = gTossPanPictures.mFoodPicture;
+    yPos = food->mY;
+    if (yPos < 0xf2) {
+        food->mY = yPos + 6;
+        if (gTossPanPictures.mFoodPicture->mY >= 0xf2) {
             PlaySoundEffect(0x24);
         }
     }
-    v3 = data_0210ddc4.mUnk_60;
-    if (v3->mAngle > 0xbfff) {
-        v3->mAngle -= 0x1ff;
+    picture = gTossPanPictures.mFoodPicture;
+    if (picture->mAngle > 0xbfff) {
+        picture->mAngle -= 0x1ff;
     }
 }
 
-void func_0203eebc(void) {
-    struct Unk0203058cZ *v1;
-    struct Unk0210bc6c *v2;
-    s32 v3;
-    struct Unk0210bc6c *v5;
-    s32 v6;
-    struct RandomState *v9;
-    struct RandomState *v10;
+void TossPanWaitEnd(void) {
+    struct Unk0203058cZ *work;
+    struct Unk0210bc6c *pan;
+    s32 panX;
+    struct Unk0210bc6c *fading;
+    s32 i;
+    struct RandomState *random;
+    struct RandomState *randomX;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
-    if ((v1->mUnk_24 & 4) != 0) {
-        v2 = data_0210ddc4.mUnk_28;
-        v3 = v2->mX;
-        if (v3 < 0x13c) {
-            v2->mX = v3 + 2;
+    if ((work->mUnk_24 & TOSS_PAN_FRIED) != 0) {
+        pan = gTossPanPictures.mPanPicture;
+        panX = pan->mX;
+        if (panX < 0x13c) {
+            pan->mX = panX + 2;
         }
     }
-    if ((v1->mUnk_24 & 0x800) != 0) {
-        v5 = data_0210ddc4.mUnk_58;
-        if (v5->mAlpha >= 2) {
-            v5->mAlpha -= 1;
+    if ((work->mUnk_24 & TOSS_PAN_BURNT) != 0) {
+        fading = gTossPanPictures.mUnk_58;
+        if (fading->mAlpha >= 2) {
+            fading->mAlpha -= 1;
         } else {
-            v5->mAlpha = 0;
+            fading->mAlpha = 0;
         }
-        for (v6 = 0; v6 < 0xa; v6++) {
-            if (IsPictureAnimFinished(data_0210ddc4.mUnk_00[v6 + 0xb]) != 0) {
-                v9 = GetRandomState();
-                v9->mValue = v9->mMultiplier * v9->mValue + v9->mIncrement;
-                if ((u16) ((u32) ((v9->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
-                    v10 = GetRandomState();
-                    v10->mValue = v10->mMultiplier * v10->mValue + v10->mIncrement;
-                    PlacePicture(
-                        data_0210ddc4.mUnk_00[v6 + 0xb],
-                        (s16) (data_0210ddc4.mUnk_28->mX - 0x14 + (u16) ((u32) ((v10->mValue >> 0x10) * 0x28) >> 0x10)),
-                        0x4c, 1);
-                    SetPictureAnim(data_0210ddc4.mUnk_00[v6 + 0xb], 7);
+        for (i = 0; i < 0xa; i++) {
+            if (IsPictureAnimFinished(gTossPanPictures.mPictures[i + 0xb]) != 0) {
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                if ((u16) ((u32) ((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
+                    randomX = GetRandomState();
+                    randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                    PlacePicture(gTossPanPictures.mPictures[i + 0xb],
+                                 (s16) (gTossPanPictures.mPanPicture->mX - 0x14 +
+                                        (u16) ((u32) ((randomX->mValue >> 0x10) * 0x28) >> 0x10)),
+                                 0x4c, 1);
+                    SetPictureAnim(gTossPanPictures.mPictures[i + 0xb], 7);
                 }
             }
         }
@@ -139,5 +140,5 @@ void func_0203eebc(void) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
