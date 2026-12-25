@@ -10,11 +10,10 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: regs: 9 words differ (first +0x1c)
 void func_020306d0(void) {
     s32 v5;
-    s32 v4;
     s32 v6;
+    s32 v4;
     s32 v7;
     s32 v8;
     s32 v9;
