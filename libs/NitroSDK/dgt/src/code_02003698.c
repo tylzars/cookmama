@@ -3,8 +3,8 @@
 u32 OS_DisableInterrupts(void);
 extern char HW_DTCM[];
 u32 OS_RestoreInterrupts(u32 a);
-extern Unk027e0000 OSi_IrqThreadQueue;
-void OS_SleepThread(u16 *queue);
+extern OSThreadQueue OSi_IrqThreadQueue;
+void OS_SleepThread(OSThreadQueue *queue);
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {
     u32 v1 = OS_DisableInterrupts();
@@ -21,6 +21,6 @@ void OS_WaitIrq(s32 clear, s32 irqFlags) {
     }
     v2 = &v3->mUnk_3ff8;
     do {
-        OS_SleepThread(&OSi_IrqThreadQueue.mUnk_00);
+        OS_SleepThread(&OSi_IrqThreadQueue);
     } while ((irqFlags & *v2) == 0);
 }
