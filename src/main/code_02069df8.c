@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02069df8.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -197,7 +198,7 @@ void PoundRicePlay(void) {
             }
             handFrames = work->mHandFrames;
             shakePhase = handFrames % 0x1e;
-            shakeOffset = data_0207c53c[(shakePhase << 0x10) / 0x1e >> 4].mUnk_00[0] << 4;
+            shakeOffset = FX_SinIdx((shakePhase << 0x10) / 0x1e) << 4;
             work->mHandPicture->mX = shakeOffset / 0x1000 + 0x80;
             raisedHand = work->mHandPicture;
             raisedHand->mY = raisedHand->mY - 2;
@@ -314,7 +315,7 @@ void PoundRiceUpdateHand(void) {
             work->mHandFrames = work->mHandFrames + 1;
             scaledFrames = work->mHandDurationPercent * 0x1e;
             reachFrameCount = scaledFrames / 0x64;
-            reachOffset = data_0207c53c[(work->mHandFrames << 0xe) / reachFrameCount >> 4].mUnk_00[0] * 0x90;
+            reachOffset = FX_SinIdx((work->mHandFrames << 0xe) / reachFrameCount) * 0x90;
             work->mHandPicture->mY = reachOffset / 0x1000 - 0x30;
             if (work->mHandFrames != reachFrameCount) {
                 return;
@@ -337,7 +338,7 @@ void PoundRiceUpdateHand(void) {
             work->mHandFrames = work->mHandFrames + 1;
             scaledReturnFrames = work->mHandDurationPercent * 0x1e;
             returnFrameCount = scaledReturnFrames / 0x64;
-            returnOffset = data_0207c53c[(work->mHandFrames << 0xe) / returnFrameCount >> 4].mUnk_00[0] * 0x90;
+            returnOffset = FX_SinIdx((work->mHandFrames << 0xe) / returnFrameCount) * 0x90;
             work->mHandPicture->mY = 0x60 - returnOffset / 0x1000;
             if (work->mHandFrames == returnFrameCount) {
                 work->mHandFrames = 0;
@@ -401,7 +402,7 @@ void PoundRiceUpdateMallet(void) {
             break;
         case POUND_RICE_MALLET_SWING:
             work->mMalletFrames++;
-            swingOffset = ((s16 *) data_0207c53c)[(((work->mMalletFrames << 0xe) / 2) >> 4) * 2 + 1] * 0x18;
+            swingOffset = FX_CosIdx((work->mMalletFrames << 0xe) / 2) * 0x18;
             work->mMalletPicture->mY = 0x58 - swingOffset / 0x1000;
             if (work->mMalletFrames != 2) {
                 return;
@@ -424,10 +425,10 @@ void PoundRiceUpdateMallet(void) {
             frames = work->mMalletFrames;
             bounceFrameCount = squashFrameCount / 4;
             if (frames <= bounceFrameCount) {
-                bounceOffset = data_0207c53c[(u16) ((frames << 0x10) / bounceFrameCount) >> 4].mUnk_00[0] << 2;
+                bounceOffset = FX_SinIdx((u16) ((frames << 0x10) / bounceFrameCount)) << 2;
                 work->mRicePicture->mY = 0x60 - bounceOffset / 0x1000;
             }
-            scale = data_0207c53c[(work->mMalletFrames << 0xf) / squashFrameCount >> 4].mUnk_00[0] + 0x1000;
+            scale = FX_SinIdx((work->mMalletFrames << 0xf) / squashFrameCount) + 0x1000;
             work->mRicePicture->mScaleY = scale > 0x1200 ? 0x1200 : scale;
             rice = work->mRicePicture;
             rice->mScaleX = rice->mScaleY;
@@ -444,7 +445,7 @@ void PoundRiceUpdateMallet(void) {
             work->mMalletFrames++;
             scaledLiftFrames = work->mMalletDurationPercent * 0x1e;
             liftFrameCount = scaledLiftFrames / 0x64;
-            liftOffset = data_0207c53c[(work->mMalletFrames << 0xe) / liftFrameCount >> 4].mUnk_00[0] * 0x78;
+            liftOffset = FX_SinIdx((work->mMalletFrames << 0xe) / liftFrameCount) * 0x78;
             work->mMalletPicture->mY = 0x58 - liftOffset / 0x1000;
             if (work->mMalletFrames == liftFrameCount) {
                 work->mMalletFrames = 0;

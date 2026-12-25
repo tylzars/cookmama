@@ -121,7 +121,7 @@ void KneadLoad(void) {
         variant = 0;
     }
     digit = variant + 0x30;
-    ((s8 *) names[2].mSource.mNcbrName)[0x16] = digit;
+    (names[2].mSource.mNcbrName)[0x16] = digit;
     ((s8 *) names[2].mSource.mCellsName)[0x16] = digit;
     ((s8 *) names[2].mSource.mPaletteName)[0x16] = digit;
     LoadPictureFiles(&names[0], &gKneadKsp01Files);
@@ -156,7 +156,7 @@ void KneadStart(void) {
     CreateFirstYaji(&gKneadSp00Files);
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-    work->mStrokeIndex = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10);
+    work->mStrokeIndex = (u16) (((random->mValue >> 0x10) * 3) >> 0x10);
     KneadCreatePictures();
     work->mUpdateCallback = KneadWaitStart;
 }
@@ -191,18 +191,18 @@ void KneadCreatePictures(void) {
     pairPriority = 0x14;
     do {
         work->mPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadSp10Files, image, -1, PICTURE_SCALED);
-        scaledX = data_0207c53c->mUnk_00[((i * 0x10000 / 8) >> 4 << 1) + 1] * 0x18;
+        scaledX = FX_CosIdx(i * 0x10000 / 8) * 0x18;
         work->mPictures[i + 3]->mX = scaledX / 0x1000 + 0x80;
-        scaledY = -data_0207c53c->mUnk_00[(i * 0x10000 / 8) >> 4 << 1] * 0x18;
+        scaledY = -FX_SinIdx(i * 0x10000 / 8) * 0x18;
         work->mPictures[i + 3]->mY = scaledY / 0x1000 + 0x60;
         work->mPictures[i + 3]->mPriority = 0xd;
         randomX = GetRandomState();
         randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
-        spreadX = (u16) ((u32) ((randomX->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+        spreadX = (u16) (((randomX->mValue >> 0x10) * 3) >> 0x10) * 0x418;
         work->mPictures[i + 3]->mScaleX = 0x1000 - spreadX / 2;
         randomY = GetRandomState();
         randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
-        spreadY = (u16) ((u32) ((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+        spreadY = (u16) (((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
         work->mPictures[i + 3]->mScaleY = 0x1000 - spreadY / 2;
         work->mPictures[i + 0xb] = CreatePicture(PICTURE_KIND_3D_CELL, &gKneadSp10Files, 1, -1, PICTURE_SCALED);
         work->mPictures[i + 0xb]->mX = work->mPictures[i + 3]->mX;
@@ -239,7 +239,7 @@ void KneadPlay(void) {
         } else {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-            work->mStrokeIndex = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10);
+            work->mStrokeIndex = (u16) (((random->mValue >> 0x10) * 3) >> 0x10);
             ShowYaji(0x80, 0x60, work->mStrokeIndex + 4, -1);
         }
     }
@@ -307,8 +307,7 @@ BOOL AdvanceKneadStrokeUnder(void) {
     dragState = work->mDragState;
     if (dragState == KNEAD_DRAG_IDLE) {
         if (touch->mTouch == 1 &&
-            (u32) (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >=
-                0x1000 &&
+            (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >= 0x1000 &&
             startAngle <= 0x3000) {
             work->mDragState = KNEAD_DRAG_ACTIVE;
             work->mPrevAngle = startAngle;
@@ -340,42 +339,42 @@ BOOL AdvanceKneadStrokeUnder(void) {
         work->mStateFrames = work->mStateFrames + 1;
         shifted = work->mStateFrames << 0x10;
         turn = shifted / 0x16;
-        scaledX = -data_0207c53c->mUnk_00[turn >> 4 << 1] << 4;
+        scaledX = -FX_SinIdx(turn) << 4;
         work->mPictures[1]->mX = scaledX / 0x1000 + 0x80;
-        scaledY = -data_0207c53c->mUnk_00[(turn >> 4 << 1) + 1] << 4;
+        scaledY = -FX_CosIdx(turn) << 4;
         work->mPictures[1]->mY = scaledY / 0x1000 + 0x60;
         do {
             pieceAngle = piece * 0x10000 / 8;
             if (GetCooking()->mUnk_14 == 2) {
                 slot = piece + 3;
-                pieceX = data_0207c53c->mUnk_00[(pieceAngle >> 4 << 1) + 1] << 4;
+                pieceX = FX_CosIdx(pieceAngle) << 4;
                 work->mPictures[slot]->mX = pieceX / 0x1000 + 0x80;
-                pieceY = -data_0207c53c->mUnk_00[pieceAngle >> 4 << 1] << 4;
+                pieceY = -FX_SinIdx(pieceAngle) << 4;
                 work->mPictures[slot]->mY = pieceY / 0x1000 + 0x60;
             } else {
                 slot = piece + 3;
-                ringX = (0x10 - work->mStrokeCount) * data_0207c53c->mUnk_00[(pieceAngle >> 4 << 1) + 1];
+                ringX = (0x10 - work->mStrokeCount) * FX_CosIdx(pieceAngle);
                 work->mPictures[slot]->mX = ringX / 0x1000 + 0x80;
-                ringY = (0x10 - work->mStrokeCount) * -data_0207c53c->mUnk_00[pieceAngle >> 4 << 1];
+                ringY = (0x10 - work->mStrokeCount) * -FX_SinIdx(pieceAngle);
                 work->mPictures[slot]->mY = ringY / 0x1000 + 0x60;
             }
             xPicture = work->mPictures[slot];
-            wobbleX = data_0207c53c->mUnk_00[((u16) (turn + pieceAngle) >> 4 << 1) + 1] << 3;
+            wobbleX = FX_CosIdx((u16) (turn + pieceAngle)) << 3;
             xPicture->mX += (s16) (wobbleX / 0x1000);
             yPicture = work->mPictures[slot];
             pairSlot = piece + 0xb;
-            wobbleY = -data_0207c53c->mUnk_00[(u16) (turn + pieceAngle) >> 4 << 1] << 3;
+            wobbleY = -FX_SinIdx((u16) (turn + pieceAngle)) << 3;
             yPicture->mY += (s16) (wobbleY / 0x1000);
             work->mPictures[pairSlot]->mX = work->mPictures[slot]->mX;
             work->mPictures[pairSlot]->mY = work->mPictures[slot]->mY;
             if (work->mStateFrames == 0xb) {
                 randomX = GetRandomState();
                 randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
-                spreadX = (u16) ((u32) ((randomX->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                spreadX = (u16) (((randomX->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 work->mPictures[slot]->mScaleX = 0x1000 - spreadX / 2;
                 randomY = GetRandomState();
                 randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
-                spreadY = (u16) ((u32) ((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                spreadY = (u16) (((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 work->mPictures[slot]->mScaleY = 0x1000 - spreadY / 2;
                 work->mPictures[pairSlot]->mScaleX = work->mPictures[slot]->mScaleX;
                 work->mPictures[pairSlot]->mScaleY = work->mPictures[slot]->mScaleY;

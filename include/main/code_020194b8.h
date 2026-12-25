@@ -155,7 +155,7 @@ extern struct CookingState gCooking;
 s32 GetUnlockedRecipeCount(void);
 s32 GetSingleStepIndex(s32 stepId);
 struct SingleStep *GetSingleStepByStepId(s32 stepId);
-void *GetSingleStep(s32 index);
+struct SingleStep *GetSingleStep(s32 index);
 void *GetRecipeChange(s32 index);
 struct StepInfo *GetStepInfo(s32 stepId);
 s32 *GetStarterRecipeIds(s32 first);

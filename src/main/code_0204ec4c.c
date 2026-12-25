@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0204ec4c.h"
 #include "main/code_020166d8.h"
 #include "main/code_020187d8.h"
@@ -35,11 +36,11 @@ void WashRiceCreatePictures(void) {
     cooking = GetCooking();
     for (i = 0; i < 3; i++) {
         gWashRicePictures.mLayerPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, i, -1, 0xa);
-        PlacePicture(gWashRicePictures.mLayerPictures[i], 0x80, 0x60, (s16) (i * 2 + 0x14));
+        PlacePicture(gWashRicePictures.mLayerPictures[i], 0x80, 0x60, i * 2 + 0x14);
         gWashRicePictures.mLayerPictures[i]->mAlpha = 0x1f;
         if (gWashRiceVariants[gWashRiceVariant].mHasSecondLayers == TRUE) {
             gWashRicePictures.mLayerPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, i + 3, -1, 0xa);
-            PlacePicture(gWashRicePictures.mLayerPictures[i + 3], 0x80, 0x60, (s16) (i * 2 + 0x13));
+            PlacePicture(gWashRicePictures.mLayerPictures[i + 3], 0x80, 0x60, i * 2 + 0x13);
             gWashRicePictures.mLayerPictures[i + 3]->mAlpha = 0x1f;
         }
     }
@@ -67,25 +68,20 @@ void WashRiceCreatePictures(void) {
         } else {
             gWashRicePictures.mVariantPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceKsp01Files, 0, -1, 0);
         }
-        PlacePicture(gWashRicePictures.mVariantPicture, 0x80, 0x60,
-                     (s16) (gWashRicePictures.mLastLayerPicture->mPriority + 1));
+        PlacePicture(gWashRicePictures.mVariantPicture, 0x80, 0x60, gWashRicePictures.mLastLayerPicture->mPriority + 1);
     }
     for (i = 0; i < 0xa; i++) {
         gWashRiceSwirlPieces.mPieces[i].mPicture = CreatePicture(
-            PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, work->mMode != 0 ? (s16) 0xb : (s16) (WashRiceCreateRandom(2) + 0xb), -1, 0);
+            PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, work->mMode != 0 ? 0xb : (s16) (WashRiceCreateRandom(2) + 0xb), -1, 0);
         gWashRiceSwirlPieces.mPieces[i].mRadius = WashRiceCreateRandom(work->mRadiusMax);
         gWashRiceSwirlPieces.mPieces[i].mAngle = WashRiceCreateRandom(0xffff);
         gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
-            work->mMode != 0
-                ? (s16) -0x32
-                : (s16) ((s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                             (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
-                             0x1000 +
-                         0x80);
+            work->mMode != 0 ? -0x32
+                             : (s16) (gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                          FX_CosIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) / 0x1000 +
+                                      0x80);
         gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
-            (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
-            0x60;
+            gWashRiceSwirlPieces.mPieces[i].mRadius * FX_SinIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) / 0x1000 + 0x60;
         gWashRiceSwirlPieces.mPieces[i].mPicture->mPriority = i * 2 + 2;
     }
     if (gWashRiceVariant == 0xb) {

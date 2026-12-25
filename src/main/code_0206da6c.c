@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0206da6c.h"
 #include "code_02006440.h"
 #include "code_020084c8.h"
@@ -295,7 +296,7 @@ void CreateYaji(void *files, s32 slot) {
     if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (((struct Unk0206de84Z **) gYajiTasks)[slot]) {
+    if (gYajiTasks[slot]) {
         return;
     }
     ((struct Unk0206de84Z **) gYajiTasks)[slot] = (struct Unk0206de84Z *) AddTask(UpdateYaji, 0x12);
@@ -440,7 +441,6 @@ void UpdateYaji(void) {
         if (work->mUnk_28 >= 0x20) {
             work->mUnk_28 = 0;
         }
-        work->mUnk_20->mAlpha =
-            ((struct Unk0206da6cX *) data_0207c53c)[(work->mUnk_28 << 0xf) / 32 >> 4].mUnk_00 * 0x1f / 0x1000;
+        work->mUnk_20->mAlpha = FX_SinIdx((work->mUnk_28 << 0xf) / 32) * 0x1f / 0x1000;
     }
 }

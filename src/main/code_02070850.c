@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02070850.h"
 #include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
@@ -271,12 +272,12 @@ void SautePlay(void) {
         if (work->mBobAngle == 0) {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-            speed = (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10) == 0 ? 0x800 : 0x1000;
+            speed = (u16) (((random->mValue >> 0x10) * 2) >> 0x10) == 0 ? 0x800 : 0x1000;
             work->mBobAnglePerFrame = speed;
         }
         work->mBobAngle = work->mBobAngle + work->mBobAnglePerFrame;
         work->mPanMoveY = work->mPanPicture->mY;
-        shake = ((struct Unk02070d0cS *) data_0207c53c)[work->mBobAngle >> 4].mUnk_00 << 3;
+        shake = FX_SinIdx(work->mBobAngle) << 3;
         work->mPanPicture->mY = shake / 0x1000 + 0x58;
         work->mPanMoveY = work->mPanPicture->mY - work->mPanMoveY;
     }
@@ -381,8 +382,8 @@ void SautePieceInit(void) {
     if (gSauteIngredientCount + gSauteSeasoningCount == 1) {
         pickRandom = GetRandomState();
         pickRandom->mValue = pickRandom->mMultiplier * pickRandom->mValue + pickRandom->mIncrement;
-        ingredient = gSauteRecipe->mIngredients[work->mIngredientIndex] +
-                     (u16) ((u32) ((pickRandom->mValue >> 0x10) * 3) >> 0x10);
+        ingredient =
+            gSauteRecipe->mIngredients[work->mIngredientIndex] + (u16) (((pickRandom->mValue >> 0x10) * 3) >> 0x10);
     } else {
         ingredient = gSauteRecipe->mIngredients[work->mIngredientIndex];
     }
@@ -392,24 +393,24 @@ void SautePieceInit(void) {
         work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0x21, -1, 3);
         bigRandom = GetRandomState();
         bigRandom->mValue = bigRandom->mMultiplier * bigRandom->mValue + bigRandom->mIncrement;
-        radius = (u16) ((u32) ((bigRandom->mValue >> 0x10) * 0x10) >> 0x10);
+        radius = ((bigRandom->mValue >> 0x10) * 0x10) >> 0x10;
     } else {
         work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, work->mIngredient * 5 + 8, -1, 3);
         radiusRandom = GetRandomState();
         radiusRandom->mValue = radiusRandom->mMultiplier * radiusRandom->mValue + radiusRandom->mIncrement;
-        radius = (u32) ((radiusRandom->mValue >> 0x10) * 0x30) >> 0x10;
+        radius = ((radiusRandom->mValue >> 0x10) * 0x30) >> 0x10;
     }
     angleRandom = GetRandomState();
     angleRandom->mValue = angleRandom->mMultiplier * angleRandom->mValue + angleRandom->mIncrement;
-    angle = (u16) ((u32) ((angleRandom->mValue >> 0x10) * 0xffff) >> 0x10) >> 4 << 1;
-    cosX = radius * ((s16 *) data_0207c53c)[angle + 1];
+    angle = (u16) (((angleRandom->mValue >> 0x10) * 0xffff) >> 0x10);
+    cosX = radius * FX_CosIdx(angle);
     work->mPicture->mX = cosX / 0x1000 + 0x80;
-    sinY = radius * ((s16 *) data_0207c53c)[angle];
+    sinY = radius * FX_SinIdx(angle);
     work->mPicture->mY = sinY / 0x1000 + 0x58;
     work->mPicture->mPriority = 0xf;
     frameRandom = GetRandomState();
     frameRandom->mValue = frameRandom->mMultiplier * frameRandom->mValue + frameRandom->mIncrement;
-    work->mPicture->mAngle = (u16) ((u32) ((frameRandom->mValue >> 0x10) * 8) >> 0x10) * 0x2000;
+    work->mPicture->mAngle = (u16) (((frameRandom->mValue >> 0x10) * 8) >> 0x10) * 0x2000;
     work->mPicture->mAlpha = 0;
     work->mShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0, work->mIngredient * 6 + 5, PICTURE_ROTATED);
     work->mShadowPicture->mX = work->mPicture->mX;
@@ -419,7 +420,7 @@ void SautePieceInit(void) {
     work->mShadowPicture->mAlpha = 0;
     spinRandom = GetRandomState();
     spinRandom->mValue = spinRandom->mMultiplier * spinRandom->mValue + spinRandom->mIncrement;
-    spin = (u16) ((u32) ((spinRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
+    spin = (u16) (((spinRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
     work->mSpinDirection = spin;
     work->mUpdateCallback = SautePieceAppear;
 }

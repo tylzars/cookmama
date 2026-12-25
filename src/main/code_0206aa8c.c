@@ -153,7 +153,7 @@ void AdvanceSushiRiceFanIn(void) {
     }
     work->mStateFrames = work->mStateFrames + 1;
     frames = work->mStateFrames;
-    offset = data_0207c53c[(frames << 0xe) / 0x1e >> 4].mUnk_00[0] * 0x58;
+    offset = FX_SinIdx((frames << 0xe) / 0x1e) * 0x58;
     work->mFanPicture->mX = offset / 0x1000 - 0x18;
     if (work->mStateFrames != 0x1e) {
         return;
@@ -280,7 +280,7 @@ void AdvanceSushiRiceFanOut(void) {
     }
     work->mStateFrames = work->mStateFrames + 1;
     frames = work->mStateFrames;
-    offset = data_0207c53c[(frames << 0xe) / 0x1e >> 4].mUnk_00[0] * 0x58;
+    offset = FX_SinIdx((frames << 0xe) / 0x1e) * 0x58;
     work->mFanPicture->mX = 0x40 - offset / 0x1000;
     if (work->mStateFrames == 0x1e) {
         work->mStateFrames = 0;
@@ -310,10 +310,8 @@ void SushiRicePieceInit(void) {
         ringCount = 4;
         radius = 0x10;
     }
-    work->mPicture->mX =
-        radius * ((s16 *) data_0207c53c)[(u16) ((index << 0x10) / ringCount) >> 4 << 1] / 0x1000 + 0x80;
-    work->mPicture->mY =
-        radius * ((s16 *) data_0207c53c)[((u16) ((index << 0x10) / ringCount) >> 4 << 1) + 1] / 0x1000 + 0x60;
+    work->mPicture->mX = radius * FX_SinIdx((u16) ((index << 0x10) / ringCount)) / 0x1000 + 0x80;
+    work->mPicture->mY = radius * FX_CosIdx((u16) ((index << 0x10) / ringCount)) / 0x1000 + 0x60;
     work->mPicture->mPriority = 0x28;
     work->mBackPicture->mX = work->mPicture->mX;
     work->mBackPicture->mY = work->mPicture->mY;
@@ -436,7 +434,7 @@ void AdvanceSushiRiceGuide(void) {
         work->mBlinkFrames = 0;
     }
     phase = work->mBlinkFrames << 0xf;
-    alpha = data_0207c53c[phase / 32 >> 4].mUnk_00[0] * 0x1f;
+    alpha = FX_SinIdx(phase / 32) * 0x1f;
     work->mPicture->mAlpha = alpha / 0x1000;
 }
 
@@ -477,7 +475,6 @@ void SushiRiceCirclerInit(void) {
 void AdvanceSushiRiceCircler(void) {
     struct SushiRiceCirclerWork *work;
     s32 frames;
-    const struct Unk0207c53c *sineTable;
     s32 offsetX;
     s32 offsetY;
 
@@ -485,10 +482,9 @@ void AdvanceSushiRiceCircler(void) {
     work->mTurnFrames = work->mTurnFrames + 1;
     frames = work->mTurnFrames;
     work->mRiceWork->mCircleAngle = (frames << 0x10) / 0x78;
-    sineTable = data_0207c53c;
-    offsetX = sineTable->mUnk_00[((u16) work->mRiceWork->mCircleAngle >> 4 << 1) + 1] * 0x30;
+    offsetX = FX_CosIdx((u16) work->mRiceWork->mCircleAngle) * 0x30;
     work->mPicture->mX = offsetX / 0x1000 + 0xa0;
-    offsetY = sineTable->mUnk_00[(u16) work->mRiceWork->mCircleAngle >> 4 << 1] * 0x30;
+    offsetY = FX_SinIdx((u16) work->mRiceWork->mCircleAngle) * 0x30;
     work->mPicture->mY = 0x60 - offsetY / 0x1000;
     if (work->mTurnFrames != 0x78) {
         return;

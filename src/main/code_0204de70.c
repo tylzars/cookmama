@@ -124,7 +124,7 @@ void WashRicePlay(void) {
                 }
                 if (work->mCrossedZero == TRUE && work->mTurnSector < sector) {
                     if (work->mStirSpeed < 0) {
-                        work->mStirSpeed = work->mStirSpeed + 5 < 0 ? (s16) (work->mStirSpeed + 5) : (s16) 0;
+                        work->mStirSpeed = work->mStirSpeed + 5 < 0 ? (s16) (work->mStirSpeed + 5) : 0;
                     }
                     work->mStirSpeed++;
                     work->mCrossedZero = FALSE;
@@ -144,7 +144,7 @@ void WashRicePlay(void) {
             }
             if (work->mCrossedZero == TRUE && work->mTurnSector > sector) {
                 if (work->mStirSpeed > 0) {
-                    work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : (s16) 0;
+                    work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : 0;
                 }
                 work->mStirSpeed--;
                 work->mCrossedZero = FALSE;
@@ -191,13 +191,12 @@ void WashRicePlay(void) {
                             ? (u16) (gWashRiceSwirlPieces.mPieces[i].mAngle - swirlTurn)
                             : (u16) (0xffff - gWashRiceSwirlPieces.mPieces[i].mAngle);
                     gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
-                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
+                        gWashRiceSwirlPieces.mPieces[i].mRadius * FX_CosIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
                             0x1000 +
                         0x80;
                     gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
-                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
+                        gWashRiceSwirlPieces.mPieces[i].mRadius * FX_SinIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
+                            0x1000 +
                         0x60;
                 }
             }
@@ -222,13 +221,12 @@ void WashRicePlay(void) {
                             ? (u16) (swirlTurn + gWashRiceSwirlPieces.mPieces[i].mAngle)
                             : (u16) (swirlTurn + gWashRiceSwirlPieces.mPieces[i].mAngle - 0xffff);
                     gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
-                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
+                        gWashRiceSwirlPieces.mPieces[i].mRadius * FX_CosIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
                             0x1000 +
                         0x80;
                     gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
-                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
+                        gWashRiceSwirlPieces.mPieces[i].mRadius * FX_SinIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
+                            0x1000 +
                         0x60;
                 }
             }
@@ -256,7 +254,7 @@ void WashRicePlay(void) {
         } else {
             gWashRicePictures.mIndicatorPicture->mX = gWashRicePictures.mIndicatorPicture->mX - 1 > 0x10
                                                           ? (s16) (gWashRicePictures.mIndicatorPicture->mX - 1)
-                                                          : (s16) 0x10;
+                                                          : 0x10;
         }
         gWashRicePictures.mIndicatorPicture->mX += advance;
         if (gWashRicePictures.mIndicatorPicture->mX > WASH_RICE_INDICATOR_MAX) {
@@ -278,16 +276,15 @@ void WashRicePlay(void) {
                         PlacePicture(gWashRicePictures.mLayerPictures[i + 0x12],
                                      gWashRiceSwirlPieces.mPieces[i].mPicture->mX,
                                      gWashRiceSwirlPieces.mPieces[i].mPicture->mY,
-                                     (s16) (gWashRiceSwirlPieces.mPieces[i].mPicture->mPriority + 1));
+                                     gWashRiceSwirlPieces.mPieces[i].mPicture->mPriority + 1);
                     }
                 } else {
                     for (i = 0; i < 0xa; i++) {
                         gWashRiceSwirlPieces.mPieces[i].mPicture =
                             CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, -1, WashRicePlayRandom(2) + 1, PICTURE_ROTATED);
                         gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
-                            (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
-                                (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
-                                0x1000 +
+                            gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                FX_CosIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) / 0x1000 +
                             0x80;
                     }
                 }
@@ -316,10 +313,10 @@ void WashRicePlay(void) {
     }
     if ((work->mFlags & WASH_RICE_TURNED) == 0) {
         if (work->mStirSpeed < 0) {
-            work->mStirSpeed = work->mStirSpeed + 5 < 0 ? (s16) (work->mStirSpeed + 5) : (s16) 0;
+            work->mStirSpeed = work->mStirSpeed + 5 < 0 ? (s16) (work->mStirSpeed + 5) : 0;
         }
         if (work->mStirSpeed > 0) {
-            work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : (s16) 0;
+            work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : 0;
         }
     } else {
         work->mFlags &= 0xfff7;

@@ -107,8 +107,7 @@ void FryDumplingCheckTurn(void) {
     FreePictureAndClearPointer(&(gFryDumplingPictures)[work->mHeldIndex + 1]);
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-    SetPictureAnim(gFryDumplingPictures[work->mHeldIndex + 0x1d],
-                   (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10) + 1);
+    SetPictureAnim(gFryDumplingPictures[work->mHeldIndex + 0x1d], (u16) (((random->mValue >> 0x10) * 2) >> 0x10) + 1);
     IncrementPieceCounter();
     work->mTurnedCount = work->mTurnedCount + 1;
 }
@@ -157,15 +156,15 @@ void AdvanceFryDumplingEffects(void) {
         if (IsPictureAnimFinished(gFryDumplingPictures[slot]) != 0) {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-            if ((u16) ((u32) ((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
+            if ((u16) (((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
                 SetPictureAnim(gFryDumplingPictures[slot], 1);
                 randomX = GetRandomState();
                 randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
-                offsetX = (u32) ((randomX->mValue >> 0x10) * 0xa0) >> 0x10;
+                offsetX = ((randomX->mValue >> 0x10) * 0xa0) >> 0x10;
                 randomY = GetRandomState();
                 randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
-                PlacePicture(gFryDumplingPictures[slot], (s16) (offsetX + 0x30),
-                             (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x4c), 0xa);
+                PlacePicture(gFryDumplingPictures[slot], offsetX + 0x30,
+                             (u16) (((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x4c, 0xa);
             }
         }
     }
@@ -300,71 +299,69 @@ void RiceBallCreatePictures(void) {
     struct RandomState *randomY;
     u16 randomX;
 
-    ((struct Picture **) &gRiceBallPictures)[0] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp00Files, 0, -1, 0);
-    PlacePicture(((struct Picture **) &gRiceBallPictures)[0], 0x78, 0x78, 0xa);
-    ((struct Picture **) &gRiceBallPictures)[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp00Files, 2, -1, 0);
-    PlacePicture(((struct Picture **) &gRiceBallPictures)[1], 0xf0, 0x78, 5);
-    ((struct Picture **) &gRiceBallPictures)[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 0, -1, 0);
-    PlacePicture(((struct Picture **) &gRiceBallPictures)[2], -0x32, 0x78, 9);
+    gRiceBallPictures.mBallPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp00Files, 0, -1, 0);
+    PlacePicture(gRiceBallPictures.mBallPicture, 0x78, 0x78, 0xa);
+    gRiceBallPictures.mUnk_04 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp00Files, 2, -1, 0);
+    PlacePicture(gRiceBallPictures.mUnk_04, 0xf0, 0x78, 5);
+    gRiceBallPictures.mUnk_08 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 0, -1, 0);
+    PlacePicture(gRiceBallPictures.mUnk_08, -0x32, 0x78, 9);
     for (i = 0; i < 3; i++) {
         ((struct Picture **) &gRiceBallPictures)[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 6, -1, 0);
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-        randomX = (u32) ((random->mValue >> 0x10) * 0x28) >> 0x10;
+        randomX = ((random->mValue >> 0x10) * 0x28) >> 0x10;
         randomY = GetRandomState();
         randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
-        PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 3], (s16) (randomX + 0x6e),
-                     (s16) ((u16) ((u32) ((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e), 0xb);
+        PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 3], randomX + 0x6e,
+                     (u16) (((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e, 0xb);
         ((struct Picture **) &gRiceBallPictures)[i + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 7, -1, 0);
         PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 6],
                      ((struct Picture **) &gRiceBallPictures)[i + 3]->mX,
                      ((struct Picture **) &gRiceBallPictures)[i + 3]->mY, 0xc);
     }
-    ((struct Picture **) &gRiceBallPictures)[9] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 9, -1, 0);
-    PlacePicture(((struct Picture **) &gRiceBallPictures)[9], -0x32, 0x32, 8);
-    ((struct Picture **) &gRiceBallPictures)[10] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 9, -1, 0);
-    PlacePicture(((struct Picture **) &gRiceBallPictures)[10], -0x32, 0x32, 3);
-    ((struct Picture **) &gRiceBallPictures)[12] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallAKsp01Files, 0, -1, 0);
-    PlacePicture(((struct Picture **) &gRiceBallPictures)[12], 0x82, 0x32, 0xd);
+    gRiceBallPictures.mFillingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 9, -1, 0);
+    PlacePicture(gRiceBallPictures.mFillingPicture, -0x32, 0x32, 8);
+    gRiceBallPictures.mArrowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 9, -1, 0);
+    PlacePicture(gRiceBallPictures.mArrowPicture, -0x32, 0x32, 3);
+    gRiceBallPictures.mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallAKsp01Files, 0, -1, 0);
+    PlacePicture(gRiceBallPictures.mUnk_30, 0x82, 0x32, 0xd);
 }
 
 void RiceBallPlayPrepare(void) {
-    void *work;
+    struct RiceBallWork *work;
     s32 frames;
-    s32 slidPicture;
+    struct Picture *slidPicture;
     s32 i;
     s32 y;
-    s32 loweredPicture;
-    s32 movedPicture;
-    s32 raisedPicture;
+    struct Picture *loweredPicture;
+    struct Picture *movedPicture;
+    struct Picture *raisedPicture;
 
     work = GetCurrentTask();
-    frames = *(s32 *) ((u8 *) work + 0x28);
+    frames = work->mStateFrames;
     if (frames < 0x14) {
-        movedPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
-        *(u16 *) ((u8 *) movedPicture + 6) = *(s16 *) ((u8 *) movedPicture + 6) - 5;
-        raisedPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
-        *(u16 *) ((u8 *) raisedPicture + 8) = *(s16 *) ((u8 *) raisedPicture + 8) - 3;
+        movedPicture = gRiceBallPictures.mUnk_04;
+        movedPicture->mX = movedPicture->mX - 5;
+        raisedPicture = gRiceBallPictures.mUnk_04;
+        raisedPicture->mY = raisedPicture->mY - 3;
     } else if (frames == 0x14) {
-        SetPictureAnim((struct Picture *) (*(s32 *) ((u8 *) &gRiceBallPictures + 4)), 0);
+        SetPictureAnim(gRiceBallPictures.mUnk_04, 0);
     } else if (frames >= 0x34) {
         if (frames < 0x44) {
-            if (frames == 0x34 && *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallCooking) + 0x16) != 4) {
-                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + (*(s16 *) ((u8 *) work + 0x34) + 3 << 2)) + 6) =
-                    -0x32;
-                *(s16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + (*(s16 *) ((u8 *) work + 0x34) + 6 << 2)) + 6) =
-                    -0x32;
+            if (frames == 0x34 && gRiceBallCooking->mCookMode != 4) {
+                ((struct Picture **) &gRiceBallPictures)[work->mBallCount + 3]->mX = -0x32;
+                ((struct Picture **) &gRiceBallPictures)[work->mBallCount + 6]->mX = -0x32;
             }
-            loweredPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
-            *(u16 *) ((u8 *) loweredPicture + 8) = *(s16 *) ((u8 *) loweredPicture + 8) + 4;
+            loweredPicture = gRiceBallPictures.mUnk_04;
+            loweredPicture->mY = loweredPicture->mY + 4;
         } else if (frames == 0x44) {
-            PlacePicture((struct Picture *) (*(s32 *) ((u8 *) &gRiceBallPictures + 8)), 0x78, 0x78, 9);
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + 4) + 6) = 0x78;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) &gRiceBallPictures + 4) + 8) = 0x78;
+            PlacePicture(gRiceBallPictures.mUnk_08, 0x78, 0x78, 9);
+            gRiceBallPictures.mUnk_04->mX = 0x78;
+            gRiceBallPictures.mUnk_04->mY = 0x78;
         } else if (frames >= 0x44) {
             if (frames < 0x58) {
-                slidPicture = *(s32 *) ((u8 *) &gRiceBallPictures + 4);
-                *(u16 *) ((u8 *) slidPicture + 6) = *(s16 *) ((u8 *) slidPicture + 6) + 6;
+                slidPicture = gRiceBallPictures.mUnk_04;
+                slidPicture->mX = slidPicture->mX + 6;
             } else {
                 i = 0;
                 y = 0x10;
@@ -373,13 +370,13 @@ void RiceBallPlayPrepare(void) {
                     i++;
                     y += 0x20;
                 } while (i < 3);
-                *(s32 *) ((u8 *) work + 0x28) = 0;
-                *(s32 *) ((u8 *) work) = (s32) RiceBallPlayChoose;
+                work->mStateFrames = 0;
+                work->mUpdateCallback = RiceBallPlayChoose;
                 return;
             }
         }
     }
-    (*(s32 *) ((u8 *) work + 0x28))++;
+    work->mStateFrames++;
 }
 
 void RiceBallPlayChoose(void) {

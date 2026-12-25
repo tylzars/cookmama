@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02055e74.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -140,19 +141,16 @@ void MakeShapePlay(void) {
         }
         work->mStateFrames++;
         if (work->mStateFrames <= 0x18 && work->mTossCount != 0) {
-            work->mRightHandPicture->mX =
-                0xc8 - data_0207c53c[(work->mStateFrames << 0xf) / 0x18 >> 4].mUnk_00[0] * 0x30 / 0x1000;
+            work->mRightHandPicture->mX = 0xc8 - FX_SinIdx((work->mStateFrames << 0xf) / 0x18) * 0x30 / 0x1000;
         }
-        work->mLeftHandPicture->mX =
-            0x38 - data_0207c53c[(work->mStateFrames << 0xf) / 0x1e >> 4].mUnk_00[0] * 0x40 / 0x1000;
+        work->mLeftHandPicture->mX = 0x38 - FX_SinIdx((work->mStateFrames << 0xf) / 0x1e) * 0x40 / 0x1000;
         if (work->mStateFrames <= 0x10) {
             if (work->mStateFrames == 0x10) {
                 SetPictureAnim(work->mLeftHandPicture, 0);
                 work->mShapeCount++;
                 IncrementPieceCounter();
             }
-            work->mFoodPicture->mX =
-                0x20 - data_0207c53c[(work->mStateFrames << 0xf) / 0x1e >> 4].mUnk_00[0] * 0x40 / 0x1000;
+            work->mFoodPicture->mX = 0x20 - FX_SinIdx((work->mStateFrames << 0xf) / 0x1e) * 0x40 / 0x1000;
         } else if (work->mStateFrames == 0x19) {
             SetPictureCell(work->mFoodPicture, 0);
             work->mFoodPicture->mX = 0xe0;
@@ -232,9 +230,9 @@ void MakeShapePieceInit(void) {
     work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gMakeShapeSp10Files, 0xe, -1, 0);
     angle = (u16) ((work->mIndex << 0x10) / 5);
     radius = MakeShapeRandom(8) + 0x10;
-    work->mPicture->mX = radius * ((s16 *) data_0207c53c)[(angle >> 4) * 2] / 0x1000 + 0x80;
+    work->mPicture->mX = radius * FX_SinIdx(angle) / 0x1000 + 0x80;
     radius = MakeShapeRandom(8) + 8;
-    work->mPicture->mY = radius * ((s16 *) data_0207c53c)[(angle >> 4) * 2 + 1] / 0x1000 + 0x60;
+    work->mPicture->mY = radius * FX_CosIdx(angle) / 0x1000 + 0x60;
     work->mPicture->mPriority = 0x1e;
     work->mBackPicture->mX = work->mPicture->mX;
     work->mBackPicture->mY = work->mPicture->mY;

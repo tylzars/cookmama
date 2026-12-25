@@ -355,9 +355,9 @@ void AddToppingsDrag(void) {
                             (s16) (touch->mX - gAddToppingsLayouts[gAddToppingsVariant].mCenterX)) >>
                 4 << 1;
     gAddToppingsPictures[work->mDragIndex]->mX =
-        gAddToppingsLayouts[gAddToppingsVariant].mCenterX + (data_0207c53c->mUnk_00[sineIndex + 1] << 6) / 0x1000;
+        gAddToppingsLayouts[gAddToppingsVariant].mCenterX + (FX_SinCosTable_[sineIndex + 1] << 6) / 0x1000;
     gAddToppingsPictures[work->mDragIndex]->mY =
-        gAddToppingsLayouts[gAddToppingsVariant].mCenterY + (data_0207c53c->mUnk_00[sineIndex] << 6) / 0x1000;
+        gAddToppingsLayouts[gAddToppingsVariant].mCenterY + (FX_SinCosTable_[sineIndex] << 6) / 0x1000;
 }
 BOOL AddToppingsIsOnArea(s32 x, s32 y) {
     s32 offsetX;

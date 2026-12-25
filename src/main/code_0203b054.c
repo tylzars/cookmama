@@ -32,10 +32,9 @@ static inline u16 WrapBeatEggAngle(s32 angle) {
 
 static inline void PlaceBeatEggPiece(s16 index) {
     gBeatEggPieces[index].mSprite->mX =
-        gBeatEggPieces[index].mRadius * ((s16 *) data_0207c53c)[(gBeatEggPieces[index].mAngle >> 4) * 2 + 1] / 0x1000 +
-        0x82;
+        gBeatEggPieces[index].mRadius * FX_CosIdx(gBeatEggPieces[index].mAngle) / 0x1000 + 0x82;
     gBeatEggPieces[index].mSprite->mY =
-        gBeatEggPieces[index].mRadius * data_0207c53c[gBeatEggPieces[index].mAngle >> 4].mUnk_00[0] / 0x1000 + 0x50;
+        gBeatEggPieces[index].mRadius * FX_SinIdx(gBeatEggPieces[index].mAngle) / 0x1000 + 0x50;
 }
 
 void BeatEggPlay(void) {

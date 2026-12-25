@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_020717b0.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
@@ -107,7 +108,7 @@ void AddIngredientsItemAnimate(void) {
     s32 frames;
     struct Picture *picture;
     struct Picture *done;
-    const struct Unk0207c53c *sinTable;
+    const s16 *sinTable;
     s32 sinIndex;
     s32 cosX;
     s32 sinY;
@@ -137,11 +138,11 @@ void AddIngredientsItemAnimate(void) {
     done = work->mPicture;
     done->mFlags = done->mFlags & ~PICTURE_FLIP_X;
     SetPictureCell(work->mPicture, gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex);
-    sinTable = data_0207c53c;
+    sinTable = FX_SinCosTable_;
     sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
-    cosX = -sinTable->mUnk_00[sinIndex + 1] * 0x60;
+    cosX = -sinTable[sinIndex + 1] * 0x60;
     work->mPicture->mX = cosX / 0x1000 + 0x80;
-    sinY = -sinTable->mUnk_00[sinIndex] * 0x60;
+    sinY = -sinTable[sinIndex] * 0x60;
     work->mPicture->mY = sinY / 0x1000 + 0x88;
     work->mPicture->mPriority = 0xd;
     work->mStateFrames = work->mStateFrames + 1;
@@ -175,8 +176,8 @@ void AddIngredientsItemRefuse(void) {
     }
     work->mStateFrames = 0;
     sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
-    work->mPicture->mX = -((s16 *) data_0207c53c)[sinIndex + 1] * 0x60 / 0x1000 + 0x80;
-    work->mPicture->mY = -((s16 *) data_0207c53c)[sinIndex] * 0x60 / 0x1000 + 0x88;
+    work->mPicture->mX = -FX_SinCosTable_[sinIndex + 1] * 0x60 / 0x1000 + 0x80;
+    work->mPicture->mY = -FX_SinCosTable_[sinIndex] * 0x60 / 0x1000 + 0x88;
     work->mPicture->mPriority = 0xd;
     work->mPicture->mAngle = 0;
     work->mOverlayPicture->mX = work->mPicture->mX;
@@ -189,18 +190,18 @@ void AddIngredientsItemRefuse(void) {
 
 void AddIngredientsItemReturn(void) {
     struct AddIngredientsItemWork *work;
-    const struct Unk0207c53c *sinTable;
+    const s16 *sinTable;
     s32 sinIndex;
     s32 cosX;
     s32 sinY;
 
     work = GetCurrentTask();
     work->mStateFrames = 0;
-    sinTable = data_0207c53c;
+    sinTable = FX_SinCosTable_;
     sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
-    cosX = -sinTable->mUnk_00[sinIndex + 1] * 0x60;
+    cosX = -sinTable[sinIndex + 1] * 0x60;
     work->mPicture->mX = cosX / 0x1000 + 0x80;
-    sinY = -sinTable->mUnk_00[sinIndex] * 0x60;
+    sinY = -sinTable[sinIndex] * 0x60;
     work->mPicture->mY = sinY / 0x1000 + 0x88;
     work->mPicture->mPriority = 0xd;
     work->mPicture->mAngle = 0;

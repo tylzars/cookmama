@@ -4,7 +4,6 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct TearLeafSinView;
 struct TearLeafSlideView;
 struct TearLeafPieceWork;
 struct TearLeafPieceInitView;
@@ -16,11 +15,6 @@ struct TearLeafPlaceView;
 struct RiceTimerEndView;
 struct PictureFiles;
 struct Picture;
-
-struct TearLeafSinView {
-    /* 0 */ s16 mSin;
-    /* 2 */ u8 pad_02[0x2];
-};
 
 struct TearLeafSlideView {
     /* 00 */ s32 pad_00[7];

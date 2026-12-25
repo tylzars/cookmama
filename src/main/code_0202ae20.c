@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0202ae20.h"
 #include "cell_data_unpack.h"
 #include "code_02006440.h"
@@ -222,13 +223,9 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
 }
 
 void ApplyPictureTransform(struct Picture *picture) {
-    const struct Unk0207c53c *sinCos;
-    s32 tableIndex;
 
     if ((picture->mFlags & PICTURE_ROTATED) != 0) {
-        sinCos = data_0207c53c;
-        tableIndex = picture->mAngle >> 4 << 1;
-        func_02078b4c(sinCos->mUnk_00[tableIndex], sinCos->mUnk_00[tableIndex + 1]);
+        func_02078b4c(FX_SinIdx(picture->mAngle), FX_CosIdx(picture->mAngle));
     }
     if ((picture->mFlags & PICTURE_SCALED) == 0) {
         return;
@@ -433,7 +430,7 @@ void *CreatePicture(s32 kind, void *files, s32 cell, s32 anim, u16 flags) {
     picture = (struct Picture *) gLastPicture + 1;
     while (picture != gLastPicture) {
         if (gPicturesStart != picture) {
-            if (picture >= (struct Picture *) gPicturesEnd) {
+            if (picture >= gPicturesEnd) {
                 picture = gPicturesStart - 1;
             } else if (picture->mKind == 0) {
                 break;
@@ -448,7 +445,7 @@ void *CreatePicture(s32 kind, void *files, s32 cell, s32 anim, u16 flags) {
     if ((u32) (kind - 3) <= 1) {
         gObjPictureCount = gObjPictureCount + 1;
     }
-    InitPicture(kind, (struct Picture *) picture, files, cell, anim, flags);
+    InitPicture(kind, picture, files, cell, anim, flags);
     return picture;
 }
 

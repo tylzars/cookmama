@@ -4,7 +4,6 @@
 #include "main/code_020194b8.h"
 
 struct Unk02070b6cY;
-struct Unk02070d0cS;
 struct Unk020713c0Y;
 struct PictureFiles;
 struct Picture;
@@ -12,11 +11,6 @@ struct Picture;
 struct Unk02070b6cY {
     /* 00 */ s32 pad_00[7];
     /* 1c */ struct Picture *mPictures[1];
-};
-
-struct Unk02070d0cS {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
 };
 
 struct Unk020713c0Y {

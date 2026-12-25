@@ -252,7 +252,7 @@ void AdvanceCutSquidGuide(void) {
         guide->mBlinkFrames = 0;
     }
     angle = guide->mBlinkFrames << 0xf;
-    scaled = data_0207c53c[angle / 32 >> 4].mUnk_00[0] * 0x1f;
+    scaled = FX_SinIdx(angle / 32) * 0x1f;
     guide->mPicture->mAlpha = scaled / 0x1000;
 }
 
@@ -349,10 +349,10 @@ void ChopLoad(void) {
           97280}},
     };
 
-    OS_SPrintf((char *) (names[1].mSource.mNcbrName + 0x15), gChopSpNcbrFormat, gChopParams->mFileNumber);
-    OS_SPrintf((char *) (names[1].mSource.mCellsName + 0x15), gChopSpNcerFormat, gChopParams->mFileNumber);
-    OS_SPrintf((char *) (names[1].mSource.mCellAnimsName + 0x15), gChopSpNanrFormat, gChopParams->mFileNumber);
-    OS_SPrintf((char *) (names[1].mSource.mPaletteName + 0x15), gChopSpNclrFormat, gChopParams->mFileNumber);
+    OS_SPrintf(names[1].mSource.mNcbrName + 0x15, gChopSpNcbrFormat, gChopParams->mFileNumber);
+    OS_SPrintf(names[1].mSource.mCellsName + 0x15, gChopSpNcerFormat, gChopParams->mFileNumber);
+    OS_SPrintf(names[1].mSource.mCellAnimsName + 0x15, gChopSpNanrFormat, gChopParams->mFileNumber);
+    OS_SPrintf(names[1].mSource.mPaletteName + 0x15, gChopSpNclrFormat, gChopParams->mFileNumber);
     LoadPictureFiles(&names[0], &gChopSp00Files);
     LoadPictureFiles(&names[1], &gChopSp10Files);
     CreateCookUPictures(0);

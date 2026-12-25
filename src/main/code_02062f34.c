@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02062f34.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -135,9 +136,9 @@ void FoldDumplingArcInit(void) {
     work = GetCurrentTask();
     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gFoldDumplingSp01Files, 0, 1, 0);
     angleIndex = (u16) ((work->mIndex << 0x10) / 0x10 + 0x8800) >> 4 << 1;
-    work->mPicture->mX = (s16) ((s16 *) data_0207c53c)[angleIndex + 1] * 0x30 / 0x1000 + 0x80;
+    work->mPicture->mX = FX_SinCosTable_[angleIndex + 1] * 0x30 / 0x1000 + 0x80;
     value = 5;
-    work->mPicture->mY = (s16) ((s16 *) data_0207c53c)[angleIndex] * 0x30 / 0x1000 + 0x80;
+    work->mPicture->mY = FX_SinCosTable_[angleIndex] * 0x30 / 0x1000 + 0x80;
     work->mPicture->mPriority = value;
     value = work->mIndex == 0 ? 0x1f : 0;
     work->mPicture->mAlpha = value;

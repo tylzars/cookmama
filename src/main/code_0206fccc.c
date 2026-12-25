@@ -111,7 +111,7 @@ void SautePieceCook(void) {
     struct RandomState *sideRandom;
     s32 side;
     struct RandomState *spreadRandom;
-    const struct Unk0207c53c *sinTable;
+    const s16 *sinTable;
     s32 sinIndex;
     s32 cosX;
     s32 sinY;
@@ -124,7 +124,7 @@ void SautePieceCook(void) {
     s32 panDx;
     s32 panDy;
     s32 edgeIndex;
-    const struct Unk0207c53c *edgeTable;
+    const s16 *edgeTable;
     s32 edgeX;
     s32 edgeY;
     s32 cooked;
@@ -163,13 +163,13 @@ void SautePieceCook(void) {
             sideRandom->mValue = sideRandom->mMultiplier * sideRandom->mValue + sideRandom->mIncrement;
             side = (u16) (((sideRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
             spreadRandom = GetRandomState();
-            sinTable = data_0207c53c;
+            sinTable = FX_SinCosTable_;
             spreadRandom->mValue = spreadRandom->mMultiplier * spreadRandom->mValue + spreadRandom->mIncrement;
             spread = (u16) (((spreadRandom->mValue >> 0x10) * 0x400) >> 0x10);
             sinIndex = (u16) (touchAngle + spread * side) >> 4 << 1;
-            cosX = sinTable->mUnk_00[sinIndex + 1] << 5;
+            cosX = sinTable[sinIndex + 1] << 5;
             work->mPicture->mX = touch->mX + cosX / 0x1000;
-            sinY = sinTable->mUnk_00[sinIndex] << 5;
+            sinY = sinTable[sinIndex] << 5;
             work->mPicture->mY = touch->mY + sinY / 0x1000;
             piece = work->mPicture;
             piece->mAngle = piece->mAngle + (work->mSpinDirection << 9);
@@ -197,10 +197,10 @@ void SautePieceCook(void) {
     panDy = picture->mY - work->mSauteWork->mPanPicture->mY;
     if (panDx * panDx + panDy * panDy > 0x900) {
         edgeIndex = FX_Atan2Idx(panDy, panDx) >> 4 << 1;
-        edgeTable = data_0207c53c;
-        edgeX = edgeTable->mUnk_00[edgeIndex + 1] * 0x30;
+        edgeTable = FX_SinCosTable_;
+        edgeX = edgeTable[edgeIndex + 1] * 0x30;
         work->mPicture->mX = edgeX / 0x1000 + 0x80;
-        edgeY = edgeTable->mUnk_00[edgeIndex] * 0x30;
+        edgeY = edgeTable[edgeIndex] * 0x30;
         work->mPicture->mY = work->mSauteWork->mPanPicture->mY + edgeY / 0x1000;
     }
     work->mShadowPicture->mX = work->mPicture->mX;

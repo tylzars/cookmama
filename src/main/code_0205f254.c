@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0205f254.h"
 #include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
@@ -249,7 +250,7 @@ void CharcoalGrillAddSmoke(s32 stage) {
     state = GetRandomState();
     multiplierOrAnim = state->mMultiplier;
     state->mValue = multiplierOrAnim * state->mValue + state->mIncrement;
-    if ((u16) ((u32) ((state->mValue >> 0x10) * 0x14) >> 0x10) != 0) {
+    if ((u16) (((state->mValue >> 0x10) * 0x14) >> 0x10) != 0) {
         return;
     }
     if (stage == 4) {
@@ -264,7 +265,7 @@ void CharcoalGrillAddSmoke(s32 stage) {
     if (width == 0) {
         randomX = xState->mValue >> 0x10;
     } else {
-        randomX = (u32) ((xState->mValue >> 0x10) * width) >> 0x10;
+        randomX = ((xState->mValue >> 0x10) * width) >> 0x10;
     }
     foodPicture = work->mFoodPicture;
     left = foodPicture->mX - foodPicture->mWidth / 2;
@@ -275,7 +276,7 @@ void CharcoalGrillAddSmoke(s32 stage) {
     if (height == 0) {
         randomY = yState->mValue >> 0x10;
     } else {
-        randomY = (u32) ((yState->mValue >> 0x10) * height) >> 0x10;
+        randomY = ((yState->mValue >> 0x10) * height) >> 0x10;
     }
     yPicture = work->mFoodPicture;
     top = yPicture->mY - yPicture->mHeight / 2;
@@ -299,7 +300,7 @@ void AdvanceCharcoalGrillLift(void) {
     work = GetCurrentTask();
     work->mStateFrames = work->mStateFrames + 1;
     frames = work->mStateFrames;
-    wave = data_0207c53c[(frames << 0xf) / 0x3c >> 4].mUnk_00[0] * 0x70;
+    wave = FX_SinIdx((frames << 0xf) / 0x3c) * 0x70;
     work->mFoodPicture->mY = 0x30 - wave / 0x1000;
     if (gCharcoalGrillVariant != 1) {
         work->mBackPicture->mY = work->mFoodPicture->mY;

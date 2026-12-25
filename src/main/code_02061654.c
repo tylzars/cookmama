@@ -214,16 +214,16 @@ void AdvanceWeighMeatShowTarget(void) {
     char *timesTexts[5] = {" times.", " times.", " times.", " times.", " times."};
 
     work->mStateFrames++;
-    work->mScalePicture->mY = (data_0207c53c[(work->mStateFrames << 15) / 8 >> 4].mUnk_00[0] << 2) / 0x1000 + 0x48;
+    work->mScalePicture->mY = (FX_SinIdx((work->mStateFrames << 15) / 8) << 2) / 0x1000 + 0x48;
     if (work->mStateFrames != 8) {
         return;
     }
     work->mStateFrames = 0;
     SetClockState(CLOCK_RUNNING);
     if (work->mTriesRemaining == 1) {
-        OS_SPrintf((char *) gWeighMeatText, onceTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, NUMBER_PAD_NONE));
+        OS_SPrintf(gWeighMeatText, onceTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, NUMBER_PAD_NONE));
     } else {
-        OS_SPrintf((char *) gWeighMeatText, manyTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, NUMBER_PAD_NONE));
+        OS_SPrintf(gWeighMeatText, manyTexts[GetLanguage()], FormatPaddedNumber(work->mTargetWeight, NUMBER_PAD_NONE));
     }
     StrcatWrapper(gWeighMeatText, FormatPaddedNumber(work->mTriesRemaining, NUMBER_PAD_NONE));
     StrcatWrapper(gWeighMeatText, timesTexts[GetLanguage()]);
@@ -246,7 +246,6 @@ void WeighMeatPlay(void) {
     s32 touchAngle;
     s32 cosine;
     s32 sine;
-    s32 sineIndex;
     s32 startX;
     s32 startY;
     s32 stepX;
@@ -309,9 +308,8 @@ void WeighMeatPlay(void) {
                 startY = work->mTrailY;
                 distance = 0;
                 if (distanceSquared > 0) {
-                    sineIndex = touchAngle >> 4 << 1;
-                    cosine = ((s16 *) data_0207c53c)[sineIndex + 1];
-                    sine = ((s16 *) data_0207c53c)[sineIndex];
+                    cosine = FX_CosIdx(touchAngle);
+                    sine = FX_SinIdx(touchAngle);
                     do {
                         stepX = (s32) (u32) distance * cosine;
                         stepY = (s32) (u32) distance * sine;
@@ -434,9 +432,9 @@ void WeighMeatPieceInit(void) {
         ringCount = 4;
         radius = 0xa;
     }
-    scaledX = radius * ((s16 *) data_0207c53c)[(u16) ((ringIndex << 0x10) / ringCount) >> 4 << 1];
+    scaledX = radius * FX_SinIdx((u16) ((ringIndex << 0x10) / ringCount));
     work->mPicture->mX = scaledX / 0x1000 + 0x80;
-    scaledY = radius / 2 * ((s16 *) data_0207c53c)[((u16) ((ringIndex << 0x10) / ringCount) >> 4 << 1) + 1];
+    scaledY = radius / 2 * FX_CosIdx((u16) ((ringIndex << 0x10) / ringCount));
     work->mOffsetY = scaledY / 0x1000;
     work->mPicture->mY = work->mOffsetY - 0x3c;
     work->mPicture->mPriority = 0x17;

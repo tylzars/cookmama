@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0203b950.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
@@ -286,10 +287,8 @@ void BeatEggCreatePictures(void) {
         gBeatEggPieces[i].mSprite = CreatePicture(PICTURE_KIND_3D_CELL, &gBeatEggSp00Files, 0, -1, 0);
         gBeatEggPieces[i].mRadius = 0x14;
         gBeatEggPieces[i].mAngle = i * 0xffff / 4;
-        gBeatEggPieces[i].mSprite->mX =
-            gBeatEggPieces[i].mRadius * data_0207c53c->mUnk_00[(gBeatEggPieces[i].mAngle >> 4) * 2 + 1] / 0x1000 + 0x82;
-        gBeatEggPieces[i].mSprite->mY =
-            gBeatEggPieces[i].mRadius * data_0207c53c->mUnk_00[(gBeatEggPieces[i].mAngle >> 4) * 2] / 0x1000 + 0x50;
+        gBeatEggPieces[i].mSprite->mX = gBeatEggPieces[i].mRadius * FX_CosIdx(gBeatEggPieces[i].mAngle) / 0x1000 + 0x82;
+        gBeatEggPieces[i].mSprite->mY = gBeatEggPieces[i].mRadius * FX_SinIdx(gBeatEggPieces[i].mAngle) / 0x1000 + 0x50;
         gBeatEggPieces[i].mSprite->mPriority = i * 5 + 0xf;
     }
     ShowYaji(0x80, 0x51, 4, -1);

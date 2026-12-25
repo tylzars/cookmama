@@ -238,7 +238,7 @@ void AdvanceFoldDumplingGuide(void) {
         work->mBlinkFrames = 0;
     }
     angle = work->mBlinkFrames << 0xf;
-    alpha = data_0207c53c[angle / 0x20 >> 4].mUnk_00[0] * 0x1f;
+    alpha = FX_SinIdx(angle / 0x20) * 0x1f;
     work->mPicture->mAlpha = alpha / 0x1000;
 }
 
@@ -330,8 +330,8 @@ void AdvanceFoldDumplingFoldRound(void) {
                     moveAngle = FX_Atan2Idx(moveY, moveX);
                     covered = 0;
                     if (moveSquared > 0) {
-                        cosine = ((s16 *) data_0207c53c)[(moveAngle >> 4 << 1) + 1];
-                        sine = ((s16 *) data_0207c53c)[moveAngle >> 4 << 1];
+                        cosine = FX_CosIdx(moveAngle);
+                        sine = FX_SinIdx(moveAngle);
                         if (moveSquared > 0) {
                             stepX = cosine << 2;
                             stepY = sine << 2;
@@ -469,8 +469,8 @@ void AdvanceFoldDumplingFoldTriangle(void) {
                     moveAngle = FX_Atan2Idx(moveY, moveX);
                     covered = 0;
                     if (moveSquared > 0) {
-                        cosine = ((s16 *) data_0207c53c)[(moveAngle >> 4 << 1) + 1];
-                        sine = ((s16 *) data_0207c53c)[moveAngle >> 4 << 1];
+                        cosine = FX_CosIdx(moveAngle);
+                        sine = FX_SinIdx(moveAngle);
                         if (moveSquared > 0) {
                             stepX = cosine << 2;
                             stepY = sine << 2;

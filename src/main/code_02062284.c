@@ -210,7 +210,7 @@ void AdvancePeelPotatoPeeled(void) {
             work->mPictures[0]->mFiles = &gPeelPotatoSp00Files;
             SetPictureCell(work->mPictures[0], 3);
         }
-        wave = data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0] << 7;
+        wave = FX_SinIdx((slideFrames << 0xf) / 0x3c) << 7;
         offset = wave / 0x1000;
         work->mPictures[1]->mX = 0x40 - offset;
         work->mPictures[0]->mX = work->mPictures[1]->mX;
@@ -267,7 +267,7 @@ void AdvancePeelPotatoBurned(void) {
     nextFrames = work->mStateFrames;
     if (nextFrames <= 0xb4) {
         phase = nextFrames * 0xa0000;
-        wave = data_0207c53c[(u16) (phase / 0xb4) >> 4].mUnk_00[0] << 6;
+        wave = FX_SinIdx((u16) (phase / 0xb4)) << 6;
         work->mPictures[1]->mX = wave / 0x1000 + 0x40;
         return;
     }

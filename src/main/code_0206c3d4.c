@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0206c3d4.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -305,8 +306,7 @@ void RollSushiCreatePictures(void) {
 }
 
 void RollSushiItemInit(void) {
-    void *item = GetCurrentTask();
-    s32 cells;
+    struct RollSushiItemWork *item = GetCurrentTask();
     s32 kind;
     s32 ringAngleX;
     s32 ringX;
@@ -316,33 +316,30 @@ void RollSushiItemInit(void) {
     s32 rowIndex;
     s32 itemCells[3] = {0, 4, 1};
 
-    cells = (s32) itemCells;
-    *(s32 *) ((u8 *) item + 0x1c) =
-        (s32) CreatePicture(PICTURE_KIND_3D_CELL, (void *) ((s32) &gRollSushiSp10Files),
-                            *(s32 *) ((u8 *) cells + (*(s32 *) ((u8 *) item + 0x28) - 1 << 2)), -1, 0);
-    kind = *(s32 *) ((u8 *) item + 0x28);
+    item->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollSushiSp10Files, itemCells[item->mKind - 1], -1, 0);
+    kind = item->mKind;
     switch (kind) {
         case ROLL_SUSHI_KIND_SEAWEED:
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = (*(s32 *) ((u8 *) item + 0x24) << 1) + 0xc0;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = 0x30;
+            item->mPicture->mX = (item->mUnk_24 << 1) + 0xc0;
+            item->mPicture->mY = 0x30;
             break;
         case ROLL_SUSHI_KIND_FIRST_FILLING:
-            ringAngleX = *(s32 *) ((u8 *) item + 0x24) << 0x10;
-            ringX = *(s16 *) ((u8 *) data_0207c53c + (ringAngleX / 6 >> 4 << 2)) << 3;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = ringX / 0x1000 + 0xa0;
-            ringAngleY = *(s32 *) ((u8 *) item + 0x24) << 0x10;
-            ringY = *(s16 *) ((u8 *) data_0207c53c + ((ringAngleY / 6 >> 4 << 1) + 1 << 1)) << 3;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = 0x90 - ringY / 0x1000;
+            ringAngleX = item->mUnk_24 << 0x10;
+            ringX = FX_SinIdx(ringAngleX / 6) << 3;
+            item->mPicture->mX = ringX / 0x1000 + 0xa0;
+            ringAngleY = item->mUnk_24 << 0x10;
+            ringY = FX_CosIdx(ringAngleY / 6) << 3;
+            item->mPicture->mY = 0x90 - ringY / 0x1000;
             break;
         case ROLL_SUSHI_KIND_SECOND_FILLING:
-            columnIndex = *(s32 *) ((u8 *) item + 0x24);
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = (columnIndex % 3 << 4) + 0xd0;
-            rowIndex = *(s32 *) ((u8 *) item + 0x24);
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = (rowIndex / 3 << 5) + 0x80;
+            columnIndex = item->mUnk_24;
+            item->mPicture->mX = (columnIndex % 3 << 4) + 0xd0;
+            rowIndex = item->mUnk_24;
+            item->mPicture->mY = (rowIndex / 3 << 5) + 0x80;
             break;
     }
-    *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 0xa) = *(s32 *) ((u8 *) item + 0x24) + 0x28;
-    *(s32 *) ((u8 *) item) = (s32) AdvanceRollSushiItem;
+    item->mPicture->mPriority = item->mUnk_24 + 0x28;
+    item->mUpdateCallback = AdvanceRollSushiItem;
 }
 
 void AdvanceRollSushiItem(void) {

@@ -382,8 +382,8 @@ void MeltButterPlay(void) {
         y = touch->mY;
     } else {
         angle = FX_Atan2Idx(deltaY, deltaX);
-        x = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1] * 0x3c / 0x1000 + 0x80;
-        y = data_0207c53c->mUnk_00[(angle >> 4) * 2] * 0x3c / 0x1000 + 0x58;
+        x = FX_CosIdx(angle) * 0x3c / 0x1000 + 0x80;
+        y = FX_SinIdx(angle) * 0x3c / 0x1000 + 0x58;
     }
     gMeltButterSprites.mButterSprite->mX = x;
     gMeltButterSprites.mButterSprite->mY = y;
@@ -403,8 +403,8 @@ void MeltButterPlay(void) {
     startY = work->mTrailY;
     i = 1;
     if (distanceSquared > 1) {
-        offsetX = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1];
-        offsetY = data_0207c53c->mUnk_00[(angle >> 4) * 2];
+        offsetX = FX_CosIdx(angle);
+        offsetY = FX_SinIdx(angle);
         if (i * i < distanceSquared) {
             offsetStepX = offsetX * 6;
             offsetStepY = offsetY * 6;

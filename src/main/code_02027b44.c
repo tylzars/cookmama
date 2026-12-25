@@ -85,7 +85,7 @@ s32 BuildSingleStepTable(void) {
     if (unlockedCount > 0) {
         do {
             singleStep = &singleSteps[GetSingleStepIndexByOrder(i + 1)];
-            ((u16 *) gSingleStepTable)[gSingleStepTableCount] = singleStep->mStepId;
+            gSingleStepTable[gSingleStepTableCount] = singleStep->mStepId;
             gSingleStepTableCount++;
             i++;
         } while (i < unlockedCount);

@@ -54,8 +54,7 @@ BOOL AdvanceKneadStrokeDownRight(void) {
     state = work->mDragState;
     if (state == 0) {
         if (touch->mTouch == 1 &&
-            (u32) (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >=
-                0x1000 &&
+            (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >= 0x1000 &&
             startAngle <= 0x3000) {
             work->mDragState = 1;
             work->mPrevTouchX = touch->mX;
@@ -92,7 +91,7 @@ BOOL AdvanceKneadStrokeDownRight(void) {
         work->mStateFrames = work->mStateFrames + 1;
         turn = work->mStateFrames << 0x10;
         turnAngle = turn / 0x16;
-        wave = -data_0207c53c->mUnk_00[(turnAngle >> 4 << 1) + 1];
+        wave = -FX_CosIdx(turnAngle);
         swayX = wave << 3;
         swayY = wave << 4;
         work->mStrokePicture->mX = swayX / 0x1000 + 0x88;
@@ -100,30 +99,30 @@ BOOL AdvanceKneadStrokeDownRight(void) {
         for (i = 0; i < 8; i++) {
             ringAngle = i * 0x10000 / 8;
             if (GetCooking()->mUnk_14 == 2) {
-                ringX = data_0207c53c->mUnk_00[(ringAngle >> 4 << 1) + 1] << 4;
+                ringX = FX_CosIdx(ringAngle) << 4;
                 work->mPictures[i + 3]->mX = ringX / 0x1000 + 0x80;
-                ringY = -data_0207c53c->mUnk_00[ringAngle >> 4 << 1] << 4;
+                ringY = -FX_SinIdx(ringAngle) << 4;
                 work->mPictures[i + 3]->mY = ringY / 0x1000 + 0x60;
             } else {
-                pulledX = (0x10 - work->mStrokeCount) * data_0207c53c->mUnk_00[(ringAngle >> 4 << 1) + 1];
+                pulledX = (0x10 - work->mStrokeCount) * FX_CosIdx(ringAngle);
                 work->mPictures[i + 3]->mX = pulledX / 0x1000 + 0x80;
-                pulledY = (0x10 - work->mStrokeCount) * -data_0207c53c->mUnk_00[ringAngle >> 4 << 1];
+                pulledY = (0x10 - work->mStrokeCount) * -FX_SinIdx(ringAngle);
                 work->mPictures[i + 3]->mY = pulledY / 0x1000 + 0x60;
             }
-            wobbleX = data_0207c53c->mUnk_00[((u16) (turnAngle + ringAngle) >> 4 << 1) + 1] << 3;
+            wobbleX = FX_CosIdx((u16) (turnAngle + ringAngle)) << 3;
             work->mPictures[i + 3]->mX += (s16) (wobbleX / 0x1000);
-            wobbleY = -data_0207c53c->mUnk_00[(u16) (turnAngle + ringAngle) >> 4 << 1] << 3;
+            wobbleY = -FX_SinIdx((u16) (turnAngle + ringAngle)) << 3;
             work->mPictures[i + 3]->mY += (s16) (wobbleY / 0x1000);
             work->mPictures[i + 0xb]->mX = work->mPictures[i + 3]->mX;
             work->mPictures[i + 0xb]->mY = work->mPictures[i + 3]->mY;
             if (work->mStateFrames == 0xb) {
                 random = GetRandomState();
                 random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-                shrinkX = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                shrinkX = (u16) (((random->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 work->mPictures[i + 3]->mScaleX = 0x1000 - shrinkX / 2;
                 otherRandom = GetRandomState();
                 otherRandom->mValue = otherRandom->mMultiplier * otherRandom->mValue + otherRandom->mIncrement;
-                shrinkY = (u16) ((u32) ((otherRandom->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                shrinkY = (u16) (((otherRandom->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 work->mPictures[i + 3]->mScaleY = 0x1000 - shrinkY / 2;
                 work->mPictures[i + 0xb]->mScaleX = work->mPictures[i + 3]->mScaleX;
                 work->mPictures[i + 0xb]->mScaleY = work->mPictures[i + 3]->mScaleY;
@@ -170,7 +169,7 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
     state = work->mDragState;
     if (state == 0) {
         if (touch->mTouch == 1 &&
-            (u32) (startAngle = (u16) (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000)) >= 0x1000 &&
+            (startAngle = (u16) (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000)) >= 0x1000 &&
             startAngle <= 0x3000) {
             work->mDragState = 1;
             work->mPrevTouchX = touch->mX;
@@ -207,7 +206,7 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
         work->mStateFrames = work->mStateFrames + 1;
         turn = work->mStateFrames << 0x10;
         turnAngle = turn / 0x16;
-        wave = data_0207c53c->mUnk_00[(turnAngle >> 4 << 1) + 1];
+        wave = FX_CosIdx(turnAngle);
         swayX = wave << 3;
         swayY = -wave << 4;
         work->mStrokePicture->mX = swayX / 0x1000 + 0x78;
@@ -215,30 +214,30 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
         for (i = 0; i < 8; i++) {
             ringAngle = i * 0x10000 / 8;
             if (GetCooking()->mUnk_14 == 2) {
-                ringX = data_0207c53c->mUnk_00[(ringAngle >> 4 << 1) + 1] << 4;
+                ringX = FX_CosIdx(ringAngle) << 4;
                 work->mPictures[i + 3]->mX = ringX / 0x1000 + 0x80;
-                ringY = -data_0207c53c->mUnk_00[ringAngle >> 4 << 1] << 4;
+                ringY = -FX_SinIdx(ringAngle) << 4;
                 work->mPictures[i + 3]->mY = ringY / 0x1000 + 0x60;
             } else {
-                pulledX = (0x10 - work->mStrokeCount) * data_0207c53c->mUnk_00[(ringAngle >> 4 << 1) + 1];
+                pulledX = (0x10 - work->mStrokeCount) * FX_CosIdx(ringAngle);
                 work->mPictures[i + 3]->mX = pulledX / 0x1000 + 0x80;
-                pulledY = (0x10 - work->mStrokeCount) * -data_0207c53c->mUnk_00[ringAngle >> 4 << 1];
+                pulledY = (0x10 - work->mStrokeCount) * -FX_SinIdx(ringAngle);
                 work->mPictures[i + 3]->mY = pulledY / 0x1000 + 0x60;
             }
-            wobbleX = data_0207c53c->mUnk_00[((u16) (turnAngle + ringAngle) >> 4 << 1) + 1] << 3;
+            wobbleX = FX_CosIdx((u16) (turnAngle + ringAngle)) << 3;
             work->mPictures[i + 3]->mX += (s16) (wobbleX / 0x1000);
-            wobbleY = -data_0207c53c->mUnk_00[(u16) (turnAngle + ringAngle) >> 4 << 1] << 3;
+            wobbleY = -FX_SinIdx((u16) (turnAngle + ringAngle)) << 3;
             work->mPictures[i + 3]->mY += (s16) (wobbleY / 0x1000);
             work->mPictures[i + 0xb]->mX = work->mPictures[i + 3]->mX;
             work->mPictures[i + 0xb]->mY = work->mPictures[i + 3]->mY;
             if (work->mStateFrames == 0xb) {
                 random = GetRandomState();
                 random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-                shrinkX = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                shrinkX = (u16) (((random->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 work->mPictures[i + 3]->mScaleX = 0x1000 - shrinkX / 2;
                 otherRandom = GetRandomState();
                 otherRandom->mValue = otherRandom->mMultiplier * otherRandom->mValue + otherRandom->mIncrement;
-                shrinkY = (u16) ((u32) ((otherRandom->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                shrinkY = (u16) (((otherRandom->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 work->mPictures[i + 3]->mScaleY = 0x1000 - shrinkY / 2;
                 work->mPictures[i + 0xb]->mScaleX = work->mPictures[i + 3]->mScaleX;
                 work->mPictures[i + 0xb]->mScaleY = work->mPictures[i + 3]->mScaleY;

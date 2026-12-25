@@ -125,8 +125,8 @@ void AdvanceStepResult(void) {
                 } else {
                     switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                         case 0:
-                            cell = *(s32 *) (GetSingleStep(
-                                       GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId))) == 0
+                            cell = GetSingleStep(GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId))
+                                               ->mRecordKind == 0
                                        ? 3
                                        : 4;
                             break;
@@ -210,7 +210,7 @@ void AdvanceStepResult(void) {
                 shrinkingPicture = work->mResultPicture;
                 shrinkingPicture->mScaleY -= 0x40;
                 smallPicture = work->mResultPicture;
-                if ((u32) smallPicture->mScaleX < 0xf40 || (u32) smallPicture->mScaleY < 0xf40) {
+                if (smallPicture->mScaleX < 0xf40 || smallPicture->mScaleY < 0xf40) {
                     work->mShrinking = work->mShrinking == 0;
                     work->mScaleTurnCount++;
                 }
@@ -220,7 +220,7 @@ void AdvanceStepResult(void) {
                 enlargingPicture = work->mResultPicture;
                 enlargingPicture->mScaleY += 0x40;
                 bigPicture = work->mResultPicture;
-                if ((u32) bigPicture->mScaleX > 0x10c0 || (u32) bigPicture->mScaleY > 0x10c0) {
+                if (bigPicture->mScaleX > 0x10c0 || bigPicture->mScaleY > 0x10c0) {
                     work->mShrinking = work->mShrinking == 0;
                     work->mScaleTurnCount++;
                 }

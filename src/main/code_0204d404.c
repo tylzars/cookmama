@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0204d404.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
@@ -78,27 +79,27 @@ void WashRiceScatter(void) {
                 gWashRiceSwirlPieces.mPieces[i].mAngle = gWashRiceSwirlPieces.mPieces[i].mAngle - turn >= 0
                                                              ? (u16) (gWashRiceSwirlPieces.mPieces[i].mAngle - turn)
                                                              : (u16) (0xffff - gWashRiceSwirlPieces.mPieces[i].mAngle);
-                gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
-                    gWashRiceSwirlPieces.mPieces[i].mRadius *
-                        data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] / 0x1000 +
-                    0x80;
-                gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
-                    gWashRiceSwirlPieces.mPieces[i].mRadius *
-                        data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
-                    0x60;
+                gWashRiceSwirlPieces.mPieces[i].mPicture->mX = gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                                                   FX_CosIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
+                                                                   0x1000 +
+                                                               0x80;
+                gWashRiceSwirlPieces.mPieces[i].mPicture->mY = gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                                                   FX_SinIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
+                                                                   0x1000 +
+                                                               0x60;
             } else {
                 gWashRiceSwirlPieces.mPieces[i].mAngle =
                     turn + gWashRiceSwirlPieces.mPieces[i].mAngle <= 0xffff
                         ? (u16) (turn + gWashRiceSwirlPieces.mPieces[i].mAngle)
                         : (u16) (turn + gWashRiceSwirlPieces.mPieces[i].mAngle - 0xffff);
-                gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
-                    gWashRiceSwirlPieces.mPieces[i].mRadius *
-                        data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] / 0x1000 +
-                    0x80;
-                gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
-                    gWashRiceSwirlPieces.mPieces[i].mRadius *
-                        data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
-                    0x60;
+                gWashRiceSwirlPieces.mPieces[i].mPicture->mX = gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                                                   FX_CosIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
+                                                                   0x1000 +
+                                                               0x80;
+                gWashRiceSwirlPieces.mPieces[i].mPicture->mY = gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                                                   FX_SinIdx(gWashRiceSwirlPieces.mPieces[i].mAngle) /
+                                                                   0x1000 +
+                                                               0x60;
             }
             if (work->mMode == 0) {
                 PlacePicture(gWashRicePictures.mLayerPictures[i + 0x12], gWashRiceSwirlPieces.mPieces[i].mPicture->mX,

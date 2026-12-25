@@ -2548,7 +2548,7 @@ DrawFlippedOamQuad kind:function(arm,size=0x260) addr:0x0207bb28
 DrawCellOam kind:function(arm,size=0x430) addr:0x0207bd88
 TransformOamByMtx kind:function(arm,size=0x2e8) addr:0x0207c1b8
 GetBgScreenSize kind:function(arm,size=0x9c) addr:0x0207c4a0
-data_0207c53c kind:data(any) addr:0x0207c53c
+FX_SinCosTable_ kind:data(any) addr:0x0207c53c
 FX_AtanIdxTable_ kind:data(any) addr:0x0208053c
 gTexturePaletteBaseTable kind:data(any) addr:0x02080640
 gTextureBlockTable kind:data(any) addr:0x02080650
@@ -2721,9 +2721,9 @@ data_02084594 kind:data(any) addr:0x02084594
 data_020845b0 kind:data(any) addr:0x020845b0
 data_02084600 kind:data(any) addr:0x02084600
 data_0208461c kind:data(any) addr:0x0208461c
-@530 kind:data(any) addr:0x02084694 local
-@528 kind:data(any) addr:0x0208469c local
-@532 kind:data(any) addr:0x020846a4 local
+@540 kind:data(any) addr:0x02084694 local
+@538 kind:data(any) addr:0x0208469c local
+@542 kind:data(any) addr:0x020846a4 local
 data_020846b0 kind:data(any) addr:0x020846b0
 data_020846e8 kind:data(any) addr:0x020846e8
 data_02084760 kind:data(any) addr:0x02084760

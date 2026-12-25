@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0206ce88.h"
 #include "code_02003d08.h"
 #include "code_02006440.h"
@@ -162,7 +163,7 @@ void AdvanceButtonGrow(void) {
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
-    work->mPicture->mScaleY = data_0207c53c[(work->mStateFrames << 0xe) / 16 >> 4].mUnk_00[0];
+    work->mPicture->mScaleY = FX_SinIdx((work->mStateFrames << 0xe) / 16);
     work->mPicture->mScaleX = work->mPicture->mScaleY;
     if (work->mStateFrames == 0x10) {
         work->mStateFrames = 0;
@@ -182,7 +183,7 @@ void AdvanceButtonPulse(void) {
         work->mStateFrames = 0;
     }
     frames = work->mStateFrames;
-    scale = ((s16 *) data_0207c53c)[((frames << 0x10) / 0x1e >> 4 << 1) + 1] << 0xa;
+    scale = FX_CosIdx((frames << 0x10) / 0x1e) << 0xa;
     work->mPicture->mScaleY = scale / 0x1000 + 0xc00;
     picture = work->mPicture;
     picture->mScaleX = picture->mScaleY;
@@ -249,10 +250,8 @@ void LoadPieceCounter(s32 stepNumber) {
 
     cooking = GetCooking();
     if (stepNumber != 0) {
-        OS_SPrintf((char *) (names[0].mSource.mCharsName + 0x11), gPieceCounterCharsFormat, stepNumber,
-                   cooking->mUnk_14);
-        OS_SPrintf((char *) (names[0].mSource.mCellsName + 0x11), gPieceCounterCellsFormat, stepNumber,
-                   cooking->mUnk_14);
+        OS_SPrintf(names[0].mSource.mCharsName + 0x11, gPieceCounterCharsFormat, stepNumber, cooking->mUnk_14);
+        OS_SPrintf(names[0].mSource.mCellsName + 0x11, gPieceCounterCellsFormat, stepNumber, cooking->mUnk_14);
         OS_SPrintf(gPieceCounterPaletteName + 0x11, gPieceCounterPaletteFormat, stepNumber, cooking->mUnk_14);
         LoadPictureFiles(&names[0], &gPieceCounterFiles);
         LoadPaletteRange(1, 2, 8, 1, gPieceCounterPaletteName);

@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0205cc84.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -428,7 +429,7 @@ void AdvanceStuffCabbageGuide(void) {
         guide->mBlinkFrames = 0;
     }
     angle = guide->mBlinkFrames << 0xf;
-    scaled = data_0207c53c[angle / 32 >> 4].mUnk_00[0] * 0x1f;
+    scaled = FX_SinIdx(angle / 32) * 0x1f;
     guide->mPicture->mAlpha = scaled / 0x1000;
 }
 

@@ -186,7 +186,7 @@ void AdvanceStuffAddGarnish(void) {
     }
     work->mStateFrames = work->mStateFrames + 1;
     angle = work->mStateFrames << 0xe;
-    lift = ((s16 *) data_0207c53c)[(angle / 16 >> 4 << 1) + 1] << 4;
+    lift = FX_CosIdx(angle / 16) << 4;
     work->mGarnishPicture->mY = 0x78 - lift / 0x1000;
     fade = work->mStateFrames * 0x1f;
     work->mGarnishPicture->mAlpha = fade / 0x10;
@@ -230,7 +230,7 @@ void AdvanceStuffSlideOut(void) {
                 work->mWrapPicture->mAlpha = 0;
             }
         }
-        offset = (work->mBasePicture->mWidth + 8) * data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0];
+        offset = (work->mBasePicture->mWidth + 8) * FX_SinIdx((slideFrames << 0xf) / 0x3c);
         work->mFillingPicture->mX = 0x40 - offset / 0x1000;
         work->mWrapPicture->mX = work->mFillingPicture->mX;
         work->mBasePicture->mX = work->mWrapPicture->mX;
@@ -300,9 +300,9 @@ void StuffPieceInit(void) {
         spotCount = 4;
         radius = 8;
     }
-    offsetX = radius * ((s16 *) data_0207c53c)[(u16) ((index << 0x10) / spotCount) >> 4 << 1];
+    offsetX = radius * FX_SinIdx((u16) ((index << 0x10) / spotCount));
     work->mPicture->mX = offsetX / 0x1000 + 0xb8;
-    offsetY = radius * ((s16 *) data_0207c53c)[((u16) ((index << 0x10) / spotCount) >> 4 << 1) + 1];
+    offsetY = radius * FX_CosIdx((u16) ((index << 0x10) / spotCount));
     work->mPicture->mY = offsetY / 0x1000 + 0x60;
     work->mPicture->mPriority = 0x14;
     work->mSecondPicture->mX = work->mPicture->mX;

@@ -91,7 +91,7 @@ s32 CutShapeLoadScreen(void) {
     LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], 0);
     LoadBackground(&backgrounds[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gCutShapeBgPaletteName));
+    LoadPaletteRange(0, 1, 5, 8, gCutShapeBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     power = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = power;
@@ -146,7 +146,7 @@ void CutShapeStart(void) {
 }
 
 void CutShapeWaitStart(void) {
-    void *work;
+    struct CutShapeWork *work;
     char *bubbleTexts[5] = {"How many $can you take?", "How many $can you take?", "How many $can you take?",
                             "How many $can you take?", "How many $can you take?"};
 
@@ -155,7 +155,7 @@ void CutShapeWaitStart(void) {
         return;
     }
     SetClockState(CLOCK_RUNNING);
-    *(s32 *) ((u8 *) work) = (s32) CutShapePlay;
+    work->mUpdateCallback = CutShapePlay;
     ShowBubble(bubbleTexts[GetLanguage()]);
 }
 
@@ -331,9 +331,9 @@ s32 AddToppingsLoadScreen(void) {
         {{1, "data/tonaki/bg/MG_bg53_a00.NCGR", 0, "data/tonaki/bg/MG_bg53_a00.NSCR"}, 0, 3, 6},
     };
 
-    OS_SPrintf((char *) (backgrounds[2].mSource.mCharsName + 0x19), (char *) gAddToppingsNcgrFormat,
+    OS_SPrintf(backgrounds[2].mSource.mCharsName + 0x19, (char *) gAddToppingsNcgrFormat,
                gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
-    OS_SPrintf((char *) (backgrounds[2].mSource.mScreenMapName + 0x19), (char *) gAddToppingsNscrFormat,
+    OS_SPrintf(backgrounds[2].mSource.mScreenMapName + 0x19, (char *) gAddToppingsNscrFormat,
                gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();

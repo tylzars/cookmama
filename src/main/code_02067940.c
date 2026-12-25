@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02067940.h"
 #include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
@@ -247,7 +248,7 @@ void SauteTossPlay(void) {
         }
         work->mStateFrames = liftFrames + 1;
         angle = work->mStateFrames << 0xf;
-        lift = data_0207c53c[angle / 0xa >> 4].mUnk_00[0] * 0x18;
+        lift = FX_SinIdx(angle / 0xa) * 0x18;
         work->mPictures[2]->mY = 0x48 - lift / 0x1000;
         work->mPictures[1]->mY = work->mPictures[2]->mY;
         work->mPictures[0]->mY = work->mPictures[1]->mY;
@@ -426,7 +427,7 @@ void AdvanceSauteTossAdd(void) {
         if (gSauteTossRecipe->mAdds[work->mIndex].mKind == 2) {
             return;
         }
-        drop = ((s16 *) data_0207c53c)[((frames << 0xe) / 0x1e >> 4 << 1) + 1] * 0x58;
+        drop = FX_CosIdx((frames << 0xe) / 0x1e) * 0x58;
         work->mPicture->mY = 0x48 - drop / 0x1000;
         return;
     }

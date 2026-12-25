@@ -296,7 +296,6 @@ void AdvanceStuffCircle(void) {
     s32 angle;
     s32 cosine;
     s32 sine;
-    s32 tableIndex;
     s32 startX;
     s32 startY;
     s32 offsetX;
@@ -366,9 +365,8 @@ void AdvanceStuffCircle(void) {
             startY = work->mLastTouchY;
             distance = 0;
             if (distanceSquared > 0) {
-                tableIndex = angle >> 4 << 1;
-                cosine = ((s16 *) data_0207c53c)[tableIndex + 1];
-                sine = ((s16 *) data_0207c53c)[tableIndex];
+                cosine = FX_CosIdx(angle);
+                sine = FX_SinIdx(angle);
                 do {
                     offsetX = (s32) (u32) distance * cosine;
                     offsetY = (s32) (u32) distance * sine;

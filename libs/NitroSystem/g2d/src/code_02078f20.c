@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "code_02078f20.h"
 #include "cell_data_unpack.h"
 #include "code_020066a0.h"
@@ -138,8 +139,6 @@ void func_020794fc(struct Unk0207754c *a0) {
     void *v1;
     s32 v2;
     s32 v3;
-    const struct Unk0207c53c *v4;
-    s32 v5;
 
     v1 = a0->mUnk_2c;
     if (a0->mUnk_38.mUnk_12 == 0) {
@@ -159,9 +158,7 @@ void func_020794fc(struct Unk0207754c *a0) {
         func_02078dc8(v3 << 0xc, v2 << 0xc, 0);
     }
     if ((a0->mUnk_38.mUnk_12 & 4) != 0) {
-        v4 = data_0207c53c;
-        v5 = a0->mUnk_38.mUnk_10 >> 4 << 1;
-        func_02078b4c(v4->mUnk_00[v5], v4->mUnk_00[v5 + 1]);
+        func_02078b4c(FX_SinIdx(a0->mUnk_38.mUnk_10), FX_CosIdx(a0->mUnk_38.mUnk_10));
     }
     if ((a0->mUnk_38.mUnk_12 & 2) != 0) {
         func_02078c70(a0->mUnk_38.mUnk_04, a0->mUnk_38.mUnk_08, 0x1000);

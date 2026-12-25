@@ -140,8 +140,8 @@ void DrawSaucePlay(void) {
 
                 t = 0;
                 if (lengthSquared > 0) {
-                    s16 cosine = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1];
-                    s16 sine = data_0207c53c->mUnk_00[(angle >> 4) * 2];
+                    s16 cosine = FX_CosIdx(angle);
+                    s16 sine = FX_SinIdx(angle);
 
                     do {
                         x = work->mPrevTouchX + t * cosine / 0x1000;
@@ -232,10 +232,10 @@ BOOL DrawSauceIsSpotBlocked(s32 spotX, s32 spotY) {
     }
     offsetX = spotX - 0x80;
     offsetY = spotY - 0x75;
-    x = radiusX * data_0207c53c->mUnk_00[(FX_Atan2Idx(offsetY * (radiusX / radiusY), offsetX) >> 4) * 2 + 1] / 0x1000;
+    x = radiusX * FX_CosIdx(FX_Atan2Idx(offsetY * (radiusX / radiusY), offsetX)) / 0x1000;
     offsetX = spotX - 0x80;
     offsetY = spotY - 0x75;
-    y = radiusY * data_0207c53c->mUnk_00[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] / 0x1000;
+    y = radiusY * FX_SinIdx(FX_Atan2Idx(offsetY, offsetX)) / 0x1000;
     return offsetX * offsetX + offsetY * offsetY >= x * x + y * y;
 }
 
@@ -372,7 +372,7 @@ void MakeShapeLoad(void) {
         variant = 0;
     }
     digit = variant + 0x30;
-    ((s8 *) fileNames[1].mSource.mNcbrName)[0x16] = digit;
+    (fileNames[1].mSource.mNcbrName)[0x16] = digit;
     ((s8 *) fileNames[1].mSource.mCellsName)[0x16] = digit;
     ((s8 *) fileNames[1].mSource.mPaletteName)[0x16] = digit;
     LoadPictureFiles(&fileNames[0], &gMakeShapeSp00Files);

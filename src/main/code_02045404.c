@@ -234,10 +234,8 @@ void ArrangePlateDrag(void) {
     }
     x = touch->mX - 0x80;
     y = touchY - 0x60;
-    gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mX =
-        data_0207c53c->mUnk_00[(FX_Atan2Idx(y, x) >> 4) * 2 + 1] * 0x50 / 0x1000 + 0x80;
-    gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mY =
-        data_0207c53c->mUnk_00[(FX_Atan2Idx(y, x) >> 4) * 2] * 0x3c / 0x1000 + 0x60;
+    gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mX = FX_CosIdx(FX_Atan2Idx(y, x)) * 0x50 / 0x1000 + 0x80;
+    gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mY = FX_SinIdx(FX_Atan2Idx(y, x)) * 0x3c / 0x1000 + 0x60;
 }
 
 void ArrangePlateWaitEnd(void) {
@@ -311,8 +309,8 @@ BOOL ArrangePlateIsOnPlate(s32 pointX, s32 pointY) {
     s32 edgeY;
 
     offsetX = pointX - 0x80;
-    edgeX = data_0207c53c->mUnk_00[(FX_Atan2Idx(pointY - 0x60, offsetX) >> 4) * 2 + 1] * 0x50 / 0x1000;
+    edgeX = FX_CosIdx(FX_Atan2Idx(pointY - 0x60, offsetX)) * 0x50 / 0x1000;
     offsetY = pointY - 0x60;
-    edgeY = data_0207c53c->mUnk_00[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] * 0x3c / 0x1000;
+    edgeY = FX_SinIdx(FX_Atan2Idx(offsetY, offsetX)) * 0x3c / 0x1000;
     return offsetX * offsetX + offsetY * offsetY < edgeX * edgeX + edgeY * edgeY;
 }

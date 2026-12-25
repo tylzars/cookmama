@@ -295,10 +295,8 @@ void AdvancePeelShrimpPullRight(void) {
         work->mPictures[6]->mAlpha = 0x1f - fade / 0x20;
     } else if (step == 3) {
         work->mStateFrames++;
-        work->mPictures[6]->mX =
-            work->mStateFrames * ((s16 *) data_0207c53c)[(work->mPrevAngle >> 4) * 2] * 2 / 0x1000 + 0x80;
-        work->mPictures[6]->mY =
-            work->mStateFrames * -((s16 *) data_0207c53c)[(work->mPrevAngle >> 4) * 2 + 1] * 2 / 0x1000 + 0x60;
+        work->mPictures[6]->mX = work->mStateFrames * FX_SinIdx(work->mPrevAngle) * 2 / 0x1000 + 0x80;
+        work->mPictures[6]->mY = work->mStateFrames * -FX_CosIdx(work->mPrevAngle) * 2 / 0x1000 + 0x60;
         fade = work->mStateFrames * 0x1f;
         work->mPictures[6]->mAlpha = 0x1f - fade / 0x20;
     }
@@ -365,7 +363,7 @@ void AdvancePeelShrimpGuide(void) {
         work->mBlinkFrames = 0;
     }
     angle = work->mBlinkFrames << 0xf;
-    alpha = data_0207c53c[angle / 32 >> 4].mUnk_00[0] * 0x1f;
+    alpha = FX_SinIdx(angle / 32) * 0x1f;
     work->mPicture->mAlpha = alpha / 0x1000;
 }
 

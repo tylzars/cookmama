@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02020080.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201a04c.h"
@@ -24,8 +25,8 @@ static inline s32 ComputePourPotTangent(s32 angle) {
     s16 sine;
     s16 cosine;
 
-    sine = data_0207c53c->mUnk_00[(angle >> 4) * 2] * 1000 / 0x1000;
-    cosine = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1] * 1000 / 0x1000;
+    sine = FX_SinIdx(angle) * 1000 / 0x1000;
+    cosine = FX_CosIdx(angle) * 1000 / 0x1000;
     return sine * 100 / cosine * 1000 / 2 / 10;
 }
 

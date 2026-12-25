@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0205d8ec.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -41,7 +42,6 @@ struct PictureFiles gStuffCabbageFontFiles;
 void AdvancePeelSlideIn(void) {
     struct Unk0205e4d8Y *work;
     s32 frames;
-    const struct Unk0207c53c *sinTable;
     s32 scaledX;
     s32 yFrames;
     s32 scaledY;
@@ -57,11 +57,10 @@ void AdvancePeelSlideIn(void) {
         work->mUpdateCallback = PeelPlay;
         return;
     }
-    sinTable = data_0207c53c;
-    scaledX = sinTable->mUnk_00[((frames << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
+    scaledX = FX_CosIdx((frames << 0xe) / 0x1e) << 8;
     work->mFoodPicture->mX = scaledX / 0x1000 + 0x80;
     yFrames = work->mStateFrames;
-    scaledY = -sinTable[(yFrames << 0xf) / 0x1e >> 4].mUnk_00[0] << 6;
+    scaledY = -FX_SinIdx((yFrames << 0xf) / 0x1e) << 6;
     work->mFoodPicture->mY = scaledY / 0x1000 + 0x60;
 }
 

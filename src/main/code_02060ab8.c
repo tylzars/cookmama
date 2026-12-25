@@ -40,7 +40,7 @@ void AdvanceWeighMeatPieceDrop(void) {
     }
     work->mStateFrames = work->mStateFrames + 1;
     phase = work->mStateFrames << 0xe;
-    wave = data_0207c53c[phase / 0x18 + 0x4000 >> 4].mUnk_00[0] * 0x84;
+    wave = FX_SinIdx(phase / 0x18 + 0x4000) * 0x84;
     work->mPicture->mY = work->mOffsetY + 0x48 - wave / 0x1000;
     work->mShadowPicture->mY = work->mPicture->mY;
     if (work->mStateFrames != 0x18) {
@@ -63,7 +63,7 @@ void AdvanceWeighMeatPieceBounce(void) {
     }
     work->mStateFrames = work->mStateFrames + 1;
     phase = work->mStateFrames << 0xf;
-    wave = data_0207c53c[phase / 8 >> 4].mUnk_00[0] << 2;
+    wave = FX_SinIdx(phase / 8) << 2;
     work->mPicture->mY = work->mOffsetY + 0x48 + wave / 0x1000;
     work->mShadowPicture->mY = work->mPicture->mY;
     if (work->mStateFrames == 8) {
@@ -421,9 +421,9 @@ void RemoveFoamCreatePictures(void) {
         radiusState = GetRandomState();
         radiusState->mValue = radiusState->mMultiplier * radiusState->mValue + radiusState->mIncrement;
         radius = (u16) (((radiusState->mValue >> 0x10) * 0x28) >> 0x10) + 0x10;
-        scaledX = radius * ((s16 *) data_0207c53c)[angle >> 4 << 1];
+        scaledX = radius * FX_SinIdx(angle);
         piece->mX = scaledX / 0x1000 + 0x80;
-        scaledY = radius * ((s16 *) data_0207c53c)[(angle >> 4 << 1) + 1];
+        scaledY = radius * FX_CosIdx(angle);
         pieceY = scaledY / 0x1000 + 0x60;
         piece->mY = pieceY;
         piece->mPriority = 0xf;

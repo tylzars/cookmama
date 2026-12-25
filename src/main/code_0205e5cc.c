@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0205e5cc.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
@@ -107,7 +108,7 @@ void PeelInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     variant = 0;
-    *(s32 *) ((u8 *) &gPeelNextScene) = variant;
+    gPeelNextScene = NULL;
     if (cooking->mCookMode == 4) {
         cooking->mStage.mStageCount = 3;
         gPeelVariant = &gPeelVariants[0];
@@ -186,7 +187,7 @@ void PeelLoad(void) {
     s8 fileDigit;
 
     fileDigit = (GetCooking()->mUnk_14 == 0 ? 0 : 2) + 0x30;
-    ((s8 *) names[1].mSource.mNcbrName)[0x16] = fileDigit;
+    (names[1].mSource.mNcbrName)[0x16] = fileDigit;
     ((s8 *) names[1].mSource.mCellsName)[0x16] = fileDigit;
     ((s8 *) names[1].mSource.mCellAnimsName)[0x16] = fileDigit;
     ((s8 *) names[1].mSource.mPaletteName)[0x16] = fileDigit;
@@ -413,7 +414,6 @@ void PeelPlay(void) {
 void AdvancePeelSlideOut(void) {
     struct Unk0205e5ccY *work;
     s32 frames;
-    const struct Unk0207c53c *sinTable;
     s32 scaledX;
     s32 yFrames;
     s32 scaledY;
@@ -422,11 +422,10 @@ void AdvancePeelSlideOut(void) {
     work->mStateFrames = work->mStateFrames + 1;
     frames = work->mStateFrames;
     if (frames <= 0x1e) {
-        sinTable = data_0207c53c;
-        scaledX = sinTable->mUnk_00[((frames << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
+        scaledX = FX_CosIdx((frames << 0xe) / 0x1e) << 8;
         work->mFoodPicture->mX = scaledX / 0x1000 - 0x80;
         yFrames = work->mStateFrames;
-        scaledY = -sinTable[(yFrames << 0xf) / 0x1e >> 4].mUnk_00[0] << 6;
+        scaledY = -FX_SinIdx((yFrames << 0xf) / 0x1e) << 6;
         work->mFoodPicture->mY = scaledY / 0x1000 + 0x60;
         return;
     }

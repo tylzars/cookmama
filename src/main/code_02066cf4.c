@@ -319,8 +319,8 @@ void AdvanceRollMeatballRoll(void) {
             if (ballAngle < 0) {
                 ballAngle += 0x1001b;
             }
-            work->mBallPicture->mX = ((s16 *) data_0207c53c)[ballAngle >> 4 << 1] * 6 / 0x1000 + 0x40;
-            work->mBallPicture->mY = -((s16 *) data_0207c53c)[(ballAngle >> 4 << 1) + 1] * 6 / 0x1000 + 0x68;
+            work->mBallPicture->mX = FX_SinIdx(ballAngle) * 6 / 0x1000 + 0x40;
+            work->mBallPicture->mY = -FX_CosIdx(ballAngle) * 6 / 0x1000 + 0x68;
             if (ballAngle < 0) {
                 ballAngle += 0x1001b;
             }
@@ -357,7 +357,7 @@ void AdvanceRollMeatballSlideOut(void) {
             SetPictureCell(work->mBallPicture, 3);
         }
         hand = work->mHandPicture;
-        offset = (hand->mWidth + 8) * data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0];
+        offset = (hand->mWidth + 8) * FX_SinIdx((slideFrames << 0xf) / 0x3c);
         hand->mX = 0x40 - offset / 0x1000;
         work->mBallPicture->mX = work->mHandPicture->mX;
         return;
@@ -397,9 +397,9 @@ void RollMeatballPieceInit(void) {
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         radius = (u16) (((random->mValue >> 0x10) * 8) >> 0x10) + 0x10;
     }
-    offsetX = radius * ((s16 *) data_0207c53c)[(u16) ((spot << 0x10) / spotCount) >> 4 << 1];
+    offsetX = radius * FX_SinIdx((u16) ((spot << 0x10) / spotCount));
     work->mPicture->mX = offsetX / 0x1000 + 0xb8;
-    offsetY = radius * ((s16 *) data_0207c53c)[((u16) ((spot << 0x10) / spotCount) >> 4 << 1) + 1];
+    offsetY = radius * FX_CosIdx((u16) ((spot << 0x10) / spotCount));
     work->mPicture->mY = offsetY / 0x1000 + 0x60;
     work->mPicture->mPriority = 0x17;
     work->mSecondPicture->mX = work->mPicture->mX;

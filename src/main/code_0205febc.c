@@ -42,10 +42,10 @@ void RemoveFoamPieceInit(void) {
     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveFoamSp00Files, 0, 0, PICTURE_ROTATED);
     state = GetRandomState();
     state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
-    work->mAngle = (u16) ((u32) ((state->mValue >> 0x10) * 0x8000) >> 0x10) * 2;
-    scaledX = -data_0207c53c[work->mAngle >> 4].mUnk_00[0] * 0x28;
+    work->mAngle = (u16) (((state->mValue >> 0x10) * 0x8000) >> 0x10) * 2;
+    scaledX = -FX_SinIdx(work->mAngle) * 0x28;
     work->mPicture->mX = scaledX / 0x1000 + 0x80;
-    scaledY = data_0207c53c->mUnk_00[(work->mAngle >> 4) * 2 + 1] * 0x28;
+    scaledY = FX_CosIdx(work->mAngle) * 0x28;
     work->mPicture->mY = scaledY / 0x1000 + 0x60;
     work->mPicture->mPriority = 6;
     work->mPicture->mAngle = work->mAngle;
@@ -65,9 +65,9 @@ void AdvanceRemoveFoamDrift(void) {
     frames = work->mStateFrames;
     if (frames <= 0x3c) {
         radius = frames * 0x12 / 0x3c + 0x28;
-        scaledX = radius * -data_0207c53c[work->mAngle >> 4].mUnk_00[0];
+        scaledX = radius * -FX_SinIdx(work->mAngle);
         work->mPicture->mX = scaledX / 0x1000 + 0x80;
-        scaledY = radius * data_0207c53c->mUnk_00[(work->mAngle >> 4) * 2 + 1];
+        scaledY = radius * FX_CosIdx(work->mAngle);
         work->mPicture->mY = scaledY / 0x1000 + 0x60;
         return;
     }
@@ -179,7 +179,6 @@ void RemoveFoamPlay(void) {
     s32 deltaX;
     s32 cosine;
     s32 sine;
-    s32 sineIndex;
     s32 startX;
     s32 startY;
     s32 touchAngle;
@@ -231,9 +230,8 @@ void RemoveFoamPlay(void) {
                 startY = work->mTrailY;
                 distance = 0;
                 if (distanceSquared > 0) {
-                    sineIndex = touchAngle >> 4 << 1;
-                    cosine = data_0207c53c->mUnk_00[sineIndex + 1];
-                    sine = data_0207c53c->mUnk_00[sineIndex];
+                    cosine = FX_CosIdx(touchAngle);
+                    sine = FX_SinIdx(touchAngle);
                     trailCount = &work->mTrailCount;
                     do {
                         stepX = (s32) (u32) distance * cosine;
@@ -460,7 +458,7 @@ void CharcoalGrillStart(void) {
     for (i = 0; i < 4; i++) {
         state = GetRandomState();
         state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
-        work->mFireLevels[i] = (u16) ((u32) ((state->mValue >> 0x10) * 0x12c) >> 0x10);
+        work->mFireLevels[i] = (u16) (((state->mValue >> 0x10) * 0x12c) >> 0x10);
     }
     work->mHighestFireIndex = 0;
     for (i = 1; i < 4; i++) {

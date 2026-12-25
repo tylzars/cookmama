@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0206b714.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -416,7 +417,7 @@ void AdvanceRollSushiGuide(void) {
         work->mBlinkFrames = 0;
     }
     phase = work->mBlinkFrames << 0xf;
-    alpha = data_0207c53c[phase / 32 >> 4].mUnk_00[0] * 0x1f;
+    alpha = FX_SinIdx(phase / 32) * 0x1f;
     work->mPicture->mAlpha = alpha / 0x1000;
 }
 

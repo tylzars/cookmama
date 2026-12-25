@@ -176,8 +176,7 @@ void AdvanceSingleStepDetail(void) {
                 return;
             }
             params = SetupTextParams(0x33);
-            params->mString =
-                ((struct SingleStep *) GetSingleStep(GetInfoMenuSingleStepIndex(cooking->mStepId)))->mText;
+            params->mString = GetSingleStep(GetInfoMenuSingleStepIndex(cooking->mStepId))->mText;
             CreateTextFromTable(0x33, &gInfoMenuFontFiles);
             work->mStateFrames = 0;
             work->mState = 1;

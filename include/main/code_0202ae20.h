@@ -9,7 +9,6 @@ struct FlipFlags;
 struct Unk0207754c;
 struct Unk0207b900;
 struct Unk0207ba00;
-struct Unk0207c53c;
 struct Picture;
 
 struct ImageQuad {
@@ -51,11 +50,6 @@ struct Unk0207ba00 {
     /* c */ struct Unk020780bcB *mUnk_0c;
 };
 
-struct Unk0207c53c {
-    /* 0 */ s16 mUnk_00[2];
-};
-
-extern const struct Unk0207c53c data_0207c53c[];
 extern struct ImageQuad **gFreeImageQuadTop;
 extern struct Unk0207754c **gFreeCellAnimTop;
 extern s32 gObjPictureCount;

@@ -5637,7 +5637,7 @@ void RecordStepResult(s32 result) {
     if (cooking->mCookMode == 4) {
         if (cooking->mStage.mOutcome != 0) {
             cooking->mGoalWithoutRecord = FALSE;
-            records = ((struct SaveData *) GetSaveData())->mSingleSteps;
+            records = (GetSaveData())->mSingleSteps;
             singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
             singleStep = GetSingleStep(singleIndex);
             record = &records[singleIndex];
@@ -5651,7 +5651,7 @@ void RecordStepResult(s32 result) {
                     stage = cooking->mStage.mStageIndex;
                     recordAddress = recordBase + singleIndex * 3;
                     if (*(s8 *) ((u8 *) recordBase + singleIndex * 3) < stage) {
-                        *(u8 *) ((u8 *) recordAddress) = stage;
+                        *((u8 *) recordAddress) = stage;
                         cooking->mSteps[cooking->mStepIndex].mResult = 1;
                     } else {
                         cooking->mSteps[cooking->mStepIndex].mResult = 2;
@@ -5663,7 +5663,7 @@ void RecordStepResult(s32 result) {
                 points = (s8) cooking->mStage.mPoints;
                 pointAddress = pointBase + singleIndex * 3;
                 if (*(s8 *) ((u8 *) pointBase + singleIndex * 3) < points) {
-                    *(u8 *) ((u8 *) pointAddress) = points;
+                    *((u8 *) pointAddress) = points;
                     recordIndex = cooking->mStepIndex;
 
                     cooking->mSteps[recordIndex].mResult--;
@@ -5750,7 +5750,7 @@ void *GetRecipeChange(s32 index) {
     return &gRecipeChanges[index];
 }
 
-void *GetSingleStep(s32 index) {
+struct SingleStep *GetSingleStep(s32 index) {
     gSingleSteps[index].mText = gSingleStepTexts[index].mUnk_00[GetLanguage()];
     return &gSingleSteps[index];
 }
@@ -5782,7 +5782,7 @@ s32 GetUnlockedRecipeCount(void) {
     s32 highest;
     struct SaveData *save;
 
-    save = (struct SaveData *) GetSaveData();
+    save = GetSaveData();
     highest = 0;
     i = 0;
     do {

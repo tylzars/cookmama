@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_02072074.h"
 #include "main/code_02000b44.h"
 #include "main/code_020166d8.h"
@@ -180,9 +181,9 @@ void AddIngredientsItemInit(void) {
     if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind < INGREDIENT_KIND_SALT) {
         work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gAddIngredientsBKsp01Files, 1, -1, PICTURE_ROTATED);
         sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
-        cosX = -((s16 *) data_0207c53c)[sinIndex + 1] * 0x60;
+        cosX = -FX_SinCosTable_[sinIndex + 1] * 0x60;
         work->mPicture->mX = cosX / 0x1000 + 0x80;
-        sinY = -((s16 *) data_0207c53c)[sinIndex] * 0x60;
+        sinY = -FX_SinCosTable_[sinIndex] * 0x60;
         work->mPicture->mY = sinY / 0x1000 + 0x88;
         work->mPicture->mPriority = 0xd;
         work->mOverlayPicture =
@@ -196,9 +197,9 @@ void AddIngredientsItemInit(void) {
             CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files,
                           gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1, PICTURE_ROTATED);
         itemIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
-        itemX = -((s16 *) data_0207c53c)[itemIndex + 1] * 0x60;
+        itemX = -FX_SinCosTable_[itemIndex + 1] * 0x60;
         work->mPicture->mX = itemX / 0x1000 + 0x80;
-        itemY = -((s16 *) data_0207c53c)[itemIndex] * 0x60;
+        itemY = -FX_SinCosTable_[itemIndex] * 0x60;
         work->mPicture->mY = itemY / 0x1000 + 0x88;
         work->mPicture->mPriority = 0xd;
         work->mOverlayPicture =
@@ -342,16 +343,16 @@ void AddIngredientsItemPour(void) {
         tilt = picture->mX < 0x80 ? 0x6000 : 0xa000;
         picture->mAngle = tilt;
         sinIndex = 0x10000 / gAddIngredientsCount * work->mIndex >> 4 << 1;
-        sinX = ((s16 *) data_0207c53c)[sinIndex] << 4;
+        sinX = FX_SinCosTable_[sinIndex] << 4;
         work->mOverlayPicture->mX = sinX / 0x1000 + 0x80;
-        cosY = -((s16 *) data_0207c53c)[sinIndex + 1] << 4;
+        cosY = -FX_SinCosTable_[sinIndex + 1] << 4;
         work->mOverlayPicture->mY = cosY / 0x1000 + 0x90;
         work->mOverlayPicture->mPriority = gAddIngredientsCount - work->mAddIngredientsWork->mAddedCount + 0x14;
     } else if (frames == 0x14) {
         homeIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
-        homeX = -((s16 *) data_0207c53c)[homeIndex + 1] * 0x60;
+        homeX = -FX_SinCosTable_[homeIndex + 1] * 0x60;
         work->mPicture->mX = homeX / 0x1000 + 0x80;
-        homeY = -((s16 *) data_0207c53c)[homeIndex] * 0x60;
+        homeY = -FX_SinCosTable_[homeIndex] * 0x60;
         work->mPicture->mY = homeY / 0x1000 + 0x88;
         work->mPicture->mPriority = 0xd;
         work->mPicture->mAngle = 0;

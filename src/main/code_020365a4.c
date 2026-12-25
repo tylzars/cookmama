@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_020365a4.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
@@ -179,8 +180,8 @@ void MeltButterAddTrailSprite(void) {
         work->mMarkCount = work->mMarkCount + 1;
     }
     for (i = 0; i < 0x10; i++) {
-        xFactor = ((s16 *) data_0207c53c)[(i * 0xffff / 16 >> 4) * 2 + 1];
-        yFactor = ((s16 *) data_0207c53c)[(i * 0xffff / 16 >> 4) * 2];
+        xFactor = FX_CosIdx(i * 0xffff / 16);
+        yFactor = FX_SinIdx(i * 0xffff / 16);
         for (ring = 0; ring < 5; ring++) {
             radius = ring * 0x3c / 5;
             ringX = radius * xFactor / 0x1000 + 0x80;
@@ -214,7 +215,7 @@ void PanFryInit(void) {
         do {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-            index = (u32) ((random->mValue >> 0x10) * 0xc) >> 0x10;
+            index = ((random->mValue >> 0x10) * 0xc) >> 0x10;
             gPanFryRecipeIndex = index;
         } while (index == 3 || index == 9 || (gPanFryStage->mStageIndex != 0 && gPanFryRecipes[index].mNoteCount <= 8));
     }
@@ -263,7 +264,7 @@ s32 PanFryLoadScreen(void) {
     LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gPanFryBgPaletteName));
+    LoadPaletteRange(0, 1, 5, 8, gPanFryBgPaletteName);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     power = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = power;

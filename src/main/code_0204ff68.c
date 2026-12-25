@@ -41,7 +41,6 @@ struct PictureFiles gSteamFontFiles;
 
 void RemoveTendonCreateCutPicture(void) {
     struct RemoveTendonCutWork *work;
-    s32 offset;
     struct Picture *picture;
     s16 oldX;
     s16 oldY;
@@ -51,11 +50,10 @@ void RemoveTendonCreateCutPicture(void) {
     if (IsPictureAnimFinished(gRemoveTendonTendons[work->mTendonIndex].mPicture) == 0) {
         return;
     }
-    offset = work->mTendonIndex * 0x14;
-    picture = *(struct Picture **) ((u8 *) gRemoveTendonTendons + offset);
+    picture = gRemoveTendonTendons[work->mTendonIndex].mPicture;
     oldX = picture->mX;
     oldY = picture->mY;
-    FreePictureAndClearPointer((struct Picture **) ((u8 *) gRemoveTendonTendons + offset));
+    FreePictureAndClearPointer(&gRemoveTendonTendons[work->mTendonIndex].mPicture);
     anim = gRemoveTendonTendons[work->mTendonIndex].mIsSideways == FALSE ? 5 : 1;
     gRemoveTendonTendons[work->mTendonIndex].mPicture = CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonMainSp00Files, anim, -1, 0);
     PlacePicture(gRemoveTendonTendons[work->mTendonIndex].mPicture, oldX, oldY, 1);
@@ -164,7 +162,7 @@ s32 SteamLoadScreen(void) {
     LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], 0);
     LoadBackground(&backgrounds[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gSteamBgPaletteName));
+    LoadPaletteRange(0, 1, 5, 8, gSteamBgPaletteName);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     powerControl = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = powerControl;
@@ -223,11 +221,11 @@ void SteamStart(void) {
     if (gSteamVariant == 0) {
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-        work->mItemCount = (u16) ((u32) ((random->mValue >> 0x10) * 5) >> 0x10) + 3;
+        work->mItemCount = (u16) (((random->mValue >> 0x10) * 5) >> 0x10) + 3;
     } else {
         otherRandom = GetRandomState();
         otherRandom->mValue = otherRandom->mMultiplier * otherRandom->mValue + otherRandom->mIncrement;
-        work->mItemCount = (u16) ((u32) ((otherRandom->mValue >> 0x10) * 3) >> 0x10) + 2;
+        work->mItemCount = (u16) (((otherRandom->mValue >> 0x10) * 3) >> 0x10) + 2;
     }
     work->mUnk_30 = work->mItemCount + 5;
     work->mStagePlacedCount = 0;

@@ -53,10 +53,9 @@ BOOL CookAmountIsInPan(s32 xPos, s32 yPos) {
 
     radiusX = gCookAmountVariant == 0 ? 0x30 : 0x24;
     offsetX = xPos - gCookAmountPictures[18]->mX;
-    radiusX = radiusX * ((s16 *) data_0207c53c)[(FX_Atan2Idx((yPos - 0x3b) * (radiusX / 0x18), offsetX) >> 4) * 2 + 1] /
-              0x1000;
+    radiusX = radiusX * FX_CosIdx(FX_Atan2Idx((yPos - 0x3b) * (radiusX / 0x18), offsetX)) / 0x1000;
     offsetY = yPos - 0x3b;
-    radiusY = ((s16 *) data_0207c53c)[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] * 0x18 / 0x1000;
+    radiusY = FX_SinIdx(FX_Atan2Idx(offsetY, offsetX)) * 0x18 / 0x1000;
     return offsetX * offsetX + offsetY * offsetY < radiusX * radiusX + radiusY * radiusY;
 }
 
@@ -105,7 +104,7 @@ s32 TossPanLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     *(volatile s32 *) 0x4000018 = 0x1bf;
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gTossPanBgPaletteName));
+    LoadPaletteRange(0, 1, 5, 8, gTossPanBgPaletteName);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     power = *(vu16 *) 0x4000304 & ~0x8000;
     *(vu16 *) 0x4000304 = power;
@@ -253,6 +252,6 @@ void TossPanCreatePictures(void) {
     food = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanSp10Files, 1, -1, PICTURE_ROTATED);
     panView = gTossPanPictures.mPanPicture;
     gTossPanPictures.mFoodPicture = food;
-    PlacePicture(food, panView->mX, panView->mY, (s16) (panView->mPriority - 1));
+    PlacePicture(food, panView->mX, panView->mY, panView->mPriority - 1);
     ShowYajiAnim0(0xc1, 0x14);
 }

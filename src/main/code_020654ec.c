@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_020654ec.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -230,7 +231,7 @@ s32 PeelShrimpLoadScreen(void) {
     LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
-    LoadPaletteRange(0, 1, 5, 2, (void *) ((s32) gPeelShrimpBgPaletteName));
+    LoadPaletteRange(0, 1, 5, 2, gPeelShrimpBgPaletteName);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
     power = reg_GX_POWCNT & ~0x8000;
@@ -329,10 +330,8 @@ void AdvancePeelShrimpSlideIn(void) {
     if (work->mStateFrames <= 0x1e) {
         count = gPeelShrimpVariant == 0 ? 7 : 2;
         for (i = 0; i < count; i++) {
-            work->mPictures[i]->mX =
-                (((s16 *) data_0207c53c)[((work->mStateFrames << 0xe) / 0x1e >> 4) * 2 + 1] << 8) / 0x1000 + 0x80;
-            work->mPictures[i]->mY =
-                (-((s16 *) data_0207c53c)[((work->mStateFrames << 0xf) / 0x1e >> 4) * 2] << 6) / 0x1000 + 0x60;
+            work->mPictures[i]->mX = (FX_CosIdx((work->mStateFrames << 0xe) / 0x1e) << 8) / 0x1000 + 0x80;
+            work->mPictures[i]->mY = (-FX_SinIdx((work->mStateFrames << 0xf) / 0x1e) << 6) / 0x1000 + 0x60;
         }
         return;
     }
@@ -363,7 +362,6 @@ void PeelShrimpPlay(void) {
 void AdvancePeelShrimpSlideOut(void) {
     struct Unk020654ecW *work;
     s32 frames;
-    const struct Unk0207c53c *table;
     s32 offsetX;
     s32 waveFrames;
     s32 offsetY;
@@ -372,11 +370,10 @@ void AdvancePeelShrimpSlideOut(void) {
     work->mStateFrames = work->mStateFrames + 1;
     frames = work->mStateFrames;
     if (frames <= 0x1e) {
-        table = data_0207c53c;
-        offsetX = table->mUnk_00[((frames << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
+        offsetX = FX_CosIdx((frames << 0xe) / 0x1e) << 8;
         work->mFirstPicture->mX = offsetX / 0x1000 - 0x80;
         waveFrames = work->mStateFrames;
-        offsetY = -*(s16 *) ((u8 *) table + ((waveFrames << 0xf) / 0x1e >> 4 << 2)) << 6;
+        offsetY = -FX_SinIdx((waveFrames << 0xf) / 0x1e) << 6;
         work->mFirstPicture->mY = offsetY / 0x1000 + 0x60;
         if (gPeelShrimpVariant != 0) {
             return;

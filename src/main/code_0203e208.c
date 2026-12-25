@@ -44,12 +44,11 @@ void TossPanUpdateEffects(void) {
         if (IsPictureAnimFinished(gTossPanPictures.mPictures[effect]) != 0) {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-            if ((u16) ((u32) ((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
+            if ((u16) (((random->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
                 SetPictureAnim(gTossPanPictures.mPictures[effect], 6);
                 randomX = GetRandomState();
                 randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
-                gTossPanPictures.mPictures[effect]->mX =
-                    (u16) ((u32) ((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x26;
+                gTossPanPictures.mPictures[effect]->mX = (u16) (((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x26;
             }
         }
     }
@@ -62,10 +61,9 @@ BOOL TossPanIsInPan(s32 xPos, s32 yPos) {
     s32 offsetY;
 
     offsetX = xPos - gTossPanPictures.mPanPicture->mX;
-    x = ((s16 *) data_0207c53c)[(FX_Atan2Idx((yPos - gTossPanPictures.mPanPicture->mY) << 1, offsetX) >> 4) * 2 + 1] *
-        0x30 / 0x1000;
+    x = FX_CosIdx(FX_Atan2Idx((yPos - gTossPanPictures.mPanPicture->mY) << 1, offsetX)) * 0x30 / 0x1000;
     offsetY = yPos - gTossPanPictures.mPanPicture->mY;
-    y = ((s16 *) data_0207c53c)[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] * 0x18 / 0x1000;
+    y = FX_SinIdx(FX_Atan2Idx(offsetY, offsetX)) * 0x18 / 0x1000;
     return offsetX * offsetX + offsetY * offsetY < x * x + y * y;
 }
 
@@ -295,7 +293,7 @@ void CoatPlay(void) {
         work->mFlags &= 0xfffb;
         return;
     }
-    if ((s16) gCoatIngredients[work->mHeldIndex].mTurning != 0) {
+    if (gCoatIngredients[work->mHeldIndex].mTurning != 0) {
         return;
     }
     if (touch->mX > work->mDragStartX - 5 || gCoatIngredients[work->mHeldIndex].mPicture->mX < 0x80) {
@@ -308,7 +306,7 @@ void CoatPlay(void) {
     }
     work->mFlags &= 0xfffb;
     gCoatIngredients[work->mHeldIndex].mTurningLeft = touch->mX <= work->mDragStartX - 5 ? 1 : 0;
-    held = (s16) work->mHeldIndex;
+    held = work->mHeldIndex;
     base = held == 0 ? 0 : 8;
     picture = gCoatIngredients[held].mPicture;
     if (picture->mX <= 0x76) {
@@ -362,9 +360,8 @@ void CoatTurnIngredient(void) {
             slot = i + 8;
             SetPictureAnim(gCoatPictures.mPictures[slot], 0);
             xOffset = CoatRandom(GetRandomState(), 0x20);
-            PlacePicture(
-                gCoatPictures.mPictures[slot], (s16) (gCoatIngredients[ingredient].mPicture->mX - 0x10 + xOffset),
-                (s16) (gCoatIngredients[ingredient].mPicture->mY - 0x10 + CoatRandom(GetRandomState(), 0x20)), 2);
+            PlacePicture(gCoatPictures.mPictures[slot], gCoatIngredients[ingredient].mPicture->mX - 0x10 + xOffset,
+                         (gCoatIngredients[ingredient].mPicture->mY - 0x10 + CoatRandom(GetRandomState(), 0x20)), 2);
         }
         gCoatIngredients[ingredient].mTurning = 0;
         work->mRemoveRequested = TRUE;

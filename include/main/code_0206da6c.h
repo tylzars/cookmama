@@ -19,7 +19,6 @@
 
 struct PictureSource;
 struct Unk0202e6ac;
-struct Unk0206da6cX;
 struct Unk0206da6cY;
 struct Unk0206dbb0Z;
 struct Unk0206de84Z;
@@ -28,11 +27,6 @@ struct PictureFiles;
 struct Picture;
 struct KeyState;
 struct Unk02113978;
-
-struct Unk0206da6cX {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-};
 
 struct Unk0206da6cY {
     /* 00 */ s32 pad_00[8];

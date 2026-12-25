@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_020590d4.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
@@ -146,7 +147,7 @@ void TearLeafLoad(void) {
         variant = 0;
     }
     digit = variant + 0x30;
-    ((s8 *) names[1].mSource.mNcbrName)[0x16] = digit;
+    (names[1].mSource.mNcbrName)[0x16] = digit;
     ((s8 *) names[1].mSource.mCellsName)[0x16] = digit;
     ((s8 *) names[1].mSource.mPaletteName)[0x16] = digit;
     LoadPictureFiles(&names[0], &gTearLeafSp00Files);
@@ -431,11 +432,11 @@ void AdvanceTearLeafPieceSlideOff(void) {
     piece->mStateFrames = frames + 1;
     if ((piece->mPieceIndex & 1) != 0) {
         angle = piece->mStateFrames << 0xe;
-        offsetX = ((struct TearLeafSinView *) data_0207c53c)[angle / 32 >> 4].mSin << 6;
+        offsetX = FX_SinIdx(angle / 32) << 6;
         piece->mPicture->mX = offsetX / 0x1000 + 0x80;
     } else {
         leftAngle = piece->mStateFrames << 0xe;
-        leftOffsetX = ((struct TearLeafSinView *) data_0207c53c)[leftAngle / 32 >> 4].mSin << 6;
+        leftOffsetX = FX_SinIdx(leftAngle / 32) << 6;
         piece->mPicture->mX = 0x80 - leftOffsetX / 0x1000;
     }
     scaled = piece->mStateFrames * 0x1f;

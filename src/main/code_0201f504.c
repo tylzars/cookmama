@@ -1,3 +1,4 @@
+#include "fixed_arctangent.h"
 #include "main/code_0201f504.h"
 #include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
@@ -29,12 +30,12 @@ static inline s32 ComputeSeparateStockTarget(u16 angle) {
         if (angle != 0 && tilt > 0x666) {
             if (tilt > 0x1fff) {
                 tilt = 0x3fff - tilt;
-                sine = data_0207c53c->mUnk_00[(tilt >> 4) * 2] * 1000 / 0x1000;
-                cosine = data_0207c53c->mUnk_00[(tilt >> 4) * 2 + 1] * 1000 / 0x1000;
+                sine = FX_SinIdx(tilt) * 1000 / 0x1000;
+                cosine = FX_CosIdx(tilt) * 1000 / 0x1000;
                 result = 10000 - sine * 100 / cosine * 1000 / 2 / 10;
             } else {
-                sine = data_0207c53c->mUnk_00[(tilt >> 4) * 2] * 1000 / 0x1000;
-                cosine = data_0207c53c->mUnk_00[(tilt >> 4) * 2 + 1] * 1000 / 0x1000;
+                sine = FX_SinIdx(tilt) * 1000 / 0x1000;
+                cosine = FX_CosIdx(tilt) * 1000 / 0x1000;
                 result = sine * 100 / cosine * 1000 / 2 / 10;
                 if (gSeparateStockRemaining > 0x26d0) {
                     result = 0xf9;
