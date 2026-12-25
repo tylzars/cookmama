@@ -83,15 +83,15 @@ void func_0204b8b4(void) {
     for (v2 = 0; v2 < 0x14; v2++) {
         data_0210fab0[v2] = 0;
     }
-    v1->mUnk_00 = (s32(*)()) func_0204b890;
+    v1->mUnk_00 = func_0204b890;
 }
 
 void func_0204b890(void) {
-    s32 (**v1)();
+    void (**v1)();
 
     v1 = func_0202f368();
     if (func_0201e140() == 0) {
-        *v1 = (s32(*)()) func_0204a7e4;
+        *v1 = func_0204a7e4;
     }
 }
 

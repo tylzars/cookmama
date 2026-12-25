@@ -9,7 +9,7 @@ struct Unk0201be28Y {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 (*mUnk_24)();
+    /* 24 */ void (*mUnk_24)();
     /* 28 */ s32 pad_28[1];
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;

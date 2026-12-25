@@ -20,16 +20,16 @@ struct Unk020084f8Z {
 };
 
 struct Unk02008cf8B {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 (*mUnk_08)();
+    /* 08 */ void (*mUnk_08)();
     /* 0c */ s32 pad_0c[2];
-    /* 14 */ s32 (*mUnk_14)();
+    /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ s32 (*mUnk_1c)();
+    /* 1c */ void (*mUnk_1c)();
     /* 20 */ s32 pad_20[10];
-    /* 48 */ s32 (*mUnk_48)();
-    /* 4c */ s32 (*mUnk_4c)();
+    /* 48 */ void (*mUnk_48)();
+    /* 4c */ void (*mUnk_4c)();
 };
 
 struct Unk02008d9c {

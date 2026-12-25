@@ -318,10 +318,10 @@ void func_02018dc0(void) {
     data_020d3310 = 0;
     func_02018ea0();
     func_02018e28();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
+    func_0202f564(func_0202caf0, 0xff01);
     func_0202f224(0);
-    v1->mUnk_00 = (s32(*)()) func_02018d50;
-    v1->mUnk_14 = (s32(*)()) func_02018e24;
+    v1->mUnk_00 = func_02018d50;
+    v1->mUnk_14 = func_02018e24;
     func_0202c1a0(1);
 }
 
@@ -332,10 +332,10 @@ void func_02018d5c(void) {
     data_020d3310 = 1;
     func_02018ea0();
     func_02018e28();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
+    func_0202f564(func_0202caf0, 0xff01);
     func_0202f224(0);
-    v1->mUnk_00 = (s32(*)()) func_02018d50;
-    v1->mUnk_14 = (s32(*)()) func_02018e24;
+    v1->mUnk_00 = func_02018d50;
+    v1->mUnk_14 = func_02018e24;
     func_0202c1a0(1);
 }
 

@@ -13,7 +13,7 @@ void MBi_InitTaskThread(Unk02011324D *a0, u32 a1) {
 
     v1 = OS_DisableInterrupts();
     if (!mbi_task_work) {
-        mbi_task_work = (struct Unk020c6160 *) a0;
+        mbi_task_work = a0;
         MBi_InitTaskInfo(&a0->mUnk_c4);
         a0->mUnk_c0 = 0;
         v2 = (a1 - 0xe4) & ~3;

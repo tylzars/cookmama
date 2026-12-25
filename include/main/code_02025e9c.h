@@ -21,7 +21,7 @@ struct Unk02026428Z {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 pad_28[4];
     /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ u8 mUnk_3c[0x4];
+    /* 3c */ struct Unk0210bc6c *mUnk_3c;
 };
 
 struct Unk020265b8Y {

@@ -115,7 +115,7 @@ void func_0204684c(void) {
     }
     func_0203773c(v3);
     func_02038384(0);
-    v1->mUnk_00 = (s32(*)()) func_02046818;
+    v1->mUnk_00 = func_02046818;
 }
 
 void func_02046818(void) {
@@ -148,14 +148,14 @@ void func_02046750(void) {
     data_0210ef28 = v4;
     func_02046654();
     func_020465b8();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
     func_020380f0(0);
-    func_0202f564((s32(*)()) func_0204654c, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_02038100;
-    v1->mUnk_14 = (s32(*)()) func_020466c0;
+    func_0202f564(func_0204654c, 0x10);
+    v1->mUnk_00 = func_02038100;
+    v1->mUnk_14 = func_020466c0;
     func_0202c1a0(1);
 }
 
@@ -180,7 +180,7 @@ void func_020466c0(void) {
             v3++;
             v2++;
         } while (v3 < 4);
-        v1->mUnk_17c = (s32(*)()) func_020453e0;
+        v1->mUnk_17c = func_020453e0;
         return;
     }
     func_0202b0f0();
@@ -246,12 +246,12 @@ void func_0204654c(void) {
         data_0210ef38[v2] = -1;
         v1->mUnk_38[v2] = 0;
     }
-    *(s32(**)()) v1 = (s32(*)()) func_02046440;
+    *(void (**)()) v1 = func_02046440;
 }
 
 void func_02046440(void) {
     s32 v2;
-    s32 (**v1)();
+    void (**v1)();
 
     v1 = func_0202f368();
     if (func_0201e140() != 0) {
@@ -265,7 +265,7 @@ void func_02046440(void) {
         func_0206d8e0(6, &data_0210f03c, 0xd0, 0x30, 9);
     }
     func_0206d8e0(8, &data_0210f03c, 0x10, 0x10, 0xa);
-    *v1 = (s32(*)()) func_02045f20;
+    *v1 = func_02045f20;
 }
 
 s32 func_0204642c(void) {
@@ -322,7 +322,7 @@ void func_02045f20(void) {
         func_0202c03c(data_0210ef60.mUnk_6c, 0x16);
         v2 = (v1->mUnk_24 & 1) != 0 ? 0 : 2;
         func_0203773c(v2);
-        v1->mUnk_00 = (s32(*)()) func_02045644;
+        v1->mUnk_00 = func_02045644;
         return;
     }
     v3 = v1->mUnk_28;

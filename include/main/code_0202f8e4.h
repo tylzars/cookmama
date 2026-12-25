@@ -39,7 +39,7 @@ extern const MBGameRegistry data_02081b18;
 extern u8 data_020b0130[];
 extern u8 data_020b0154[];
 extern s32 data_0210aeb8;
-extern s32 (*data_0210aebc)();
+extern void (*data_0210aebc)();
 extern struct Unk020d34c4 data_0210aec0;
 extern u8 data_0210af28[];
 extern u8 data_0210aff8[];

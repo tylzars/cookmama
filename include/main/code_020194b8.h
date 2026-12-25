@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "animation_data_unpack.h"
+#include "cell_data_unpack.h"
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
 #include "main/code_020187d8.h"
@@ -178,8 +180,8 @@ struct Unk020d34c4 {
     /* 14 */ struct Unk0207a9cc *mUnk_14;
     /* 18 */ struct Unk020780bc *mUnk_18;
     /* 1c */ struct Unk020781c0 *mUnk_1c;
-    /* 20 */ u8 mUnk_20[0x4];
-    /* 24 */ u8 mUnk_24[0x4];
+    /* 20 */ NNSG2dCellDataBank *mUnk_20;
+    /* 24 */ AnimBank *mUnk_24;
     /* 28 */ struct Unk020781c0B mUnk_28;
     /* 4c */ struct Unk020780bcB mUnk_4c;
     /* 58 */ u8 pad_58[0x8];
@@ -208,7 +210,7 @@ extern struct Unk020a7358 data_020a7358[];
 extern struct Unk020a735c data_020a735c[];
 extern struct Unk020a7360 data_020a7360[];
 extern struct Unk020a7364 data_020a7364[];
-extern s32 (*data_020d3318)();
+extern void (*data_020d3318)();
 extern s32 data_020d331c;
 extern struct Unk020d3320 data_020d3320;
 extern struct Unk020d3328 data_020d3328;

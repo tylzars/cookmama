@@ -250,12 +250,12 @@ void func_0204f73c(void) {
     func_0204f588();
     func_0204f49c();
     func_0206df2c();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
     func_020380f0(0);
-    func_0202f564((s32(*)()) func_0204f3d4, 0x10)->mUnk_30 = v1->mUnk_30;
+    func_0202f564(func_0204f3d4, 0x10)->mUnk_30 = v1->mUnk_30;
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_0204f700;
     func_0202c1a0(1);

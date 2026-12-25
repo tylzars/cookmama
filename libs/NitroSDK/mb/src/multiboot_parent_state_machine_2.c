@@ -3,6 +3,7 @@
 #include "code_02012770.h"
 #include "code_02014400.h"
 #include "code_0201478c.h"
+#include "code_020145a8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_request_data_pieces.h"
 
@@ -12,10 +13,8 @@ u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
 s32 MBi_get_blockinfo(Unk0200fbc4B *a, Unk0200fbc4C *b, u32 c, Unk0200fbc4D *d);
 extern Unk0200ff24 *mbc;
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
-u32 MBi_IsTaskBusy(Unk0200fbc4F *a);
 void MBi_calc_sendblock(u32 a);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
-void MBi_SetTask(Unk0200fbc4F *a, void *b, void (*c)(void), u32 d);
 
 s32 MBi_CommParentSendBlock(void) {
     Unk0200ff24B m;

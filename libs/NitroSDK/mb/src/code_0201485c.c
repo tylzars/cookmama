@@ -5,24 +5,24 @@
 #include "code_02004d2c.h"
 #include "thread_scheduler_2.h"
 
-void func_0201485c(struct Unk020c6160 *a0) {
+void func_0201485c(Unk02011324D *a0) {
     s32 v2;
-    struct Unk0201478c *v3;
-    s32 (*v4)();
+    Unk0200fbc4F *v3;
+    void (*v4)();
     s32 v5;
-    s32 (*v6)();
+    void (*v6)();
     u32 v7;
     s32 v8;
 
     while (TRUE) {
         v2 = OS_DisableInterrupts();
         while (!a0->mUnk_c0) {
-            OS_SetThreadPriority((OSThread *) a0, 0);
+            OS_SetThreadPriority(&a0->mUnk_00, 0);
             OS_SleepThread(0);
         }
         v3 = a0->mUnk_c0;
         a0->mUnk_c0 = a0->mUnk_c0->mUnk_00;
-        OS_SetThreadPriority((OSThread *) a0, v3->mUnk_04 >> 1);
+        OS_SetThreadPriority(&a0->mUnk_00, v3->mUnk_04b);
         OS_RestoreInterrupts(v2);
         v4 = v3->mUnk_08;
         if (v4 != 0) {
@@ -30,13 +30,13 @@ void func_0201485c(struct Unk020c6160 *a0) {
         }
         v5 = OS_DisableInterrupts();
         v6 = v3->mUnk_0c;
-        v7 = OS_GetThreadPriority((OSThread *) a0);
-        v8 = !a0->mUnk_c0 ? 0 : v7 < (u32) (a0->mUnk_c0->mUnk_04 >> 1) ? a0->mUnk_c0->mUnk_04 >> 1 : v7;
+        v7 = OS_GetThreadPriority(&a0->mUnk_00);
+        v8 = !a0->mUnk_c0 ? 0 : v7 < a0->mUnk_c0->mUnk_04b ? a0->mUnk_c0->mUnk_04b : v7;
         if (v8 != v7) {
-            OS_SetThreadPriority((OSThread *) a0, v8);
+            OS_SetThreadPriority(&a0->mUnk_00, v8);
         }
         v3->mUnk_00 = 0;
-        v3->mUnk_04 = v3->mUnk_04 & ~1;
+        v3->mUnk_04a = 0;
         if (v6 != 0) {
             v6(v3);
         }

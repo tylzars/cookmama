@@ -3,9 +3,9 @@
 #include "code_0200563c.h"
 
 void func_02007088(void) {
-    func_0200573c((struct Unk020054b8 *) sSndMutex);
+    func_0200573c(&sSndMutex);
 }
 
 void func_02007074(void) {
-    func_020056cc((struct Unk020054b8 *) sSndMutex);
+    func_020056cc(&sSndMutex);
 }

@@ -28,7 +28,8 @@ typedef struct GameInfoBlock {
 } GameInfoBlock;
 
 typedef struct WMBssDesc {
-    /* 00 */ u8 mUnk_00[4];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
     /* 04 */ u8 mBssid[6];
     /* 0a */ u16 mSsidLength;
     /* 0c */ u16 mUnk_0c;

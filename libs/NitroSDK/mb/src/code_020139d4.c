@@ -11,7 +11,7 @@ void func_020139d4(struct Unk020139d4 *a0) {
         case 9:
             break;
         case 21:
-            p_mbi_param->mUnk_51c(9, a0);
+            p_mbi_param->mCallback(9, a0);
             break;
         case 25:
             break;

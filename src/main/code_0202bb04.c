@@ -199,42 +199,36 @@ void func_0202c0ac(s32 a0, struct Unk0210bc6c *a1, void *a2, s32 a3, s32 a4, u16
 }
 
 void func_0202c03c(struct Unk0210bc6c *a0, s32 a1) {
-    struct Unk0202bf38 *v1;
+    s16 *v1;
 
     a0->mUnk_18 = a1 & 0xff;
-    v1 = &((struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18))->mUnk_08;
-    a0->mUnk_14 =
-        ((v1->mUnk_00 < 0 ? -v1->mUnk_00 : v1->mUnk_00) + (v1->mUnk_04 < 0 ? -v1->mUnk_04 : v1->mUnk_04)) & 0xff;
-    a0->mUnk_16 =
-        ((v1->mUnk_02 < 0 ? -v1->mUnk_02 : v1->mUnk_02) + (v1->mUnk_06 < 0 ? -v1->mUnk_06 : v1->mUnk_06)) & 0xff;
+    v1 = &NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18)->mMaxX;
+    a0->mUnk_14 = ((v1[0] < 0 ? -v1[0] : v1[0]) + (v1[2] < 0 ? -v1[2] : v1[2])) & 0xff;
+    a0->mUnk_16 = ((v1[1] < 0 ? -v1[1] : v1[1]) + (v1[3] < 0 ? -v1[3] : v1[3])) & 0xff;
 }
 
 void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1) {
-    struct Unk021127ec *v1;
+    struct Unk020d34c4 *v1;
 
     if (a0->mUnk_28) {
         func_0202b33c(&a0->mUnk_28);
     }
     a0->mUnk_28 = func_0202b364();
     v1 = a0->mUnk_20;
-    NNS_G2dInitCellAnimation((NNSG2dCellAnimation *) a0->mUnk_28, v1->mUnk_24->mUnk_04,
-                             (NNSG2dCellDataBank *) v1->mUnk_20);
+    NNS_G2dInitCellAnimation((NNSG2dCellAnimation *) a0->mUnk_28, v1->mUnk_24->mPSequenceArrayHead, v1->mUnk_20);
     func_0202bf38(a0, a1);
 }
 
 void func_0202bf38(struct Unk0210bc6c *a0, s32 a1) {
-    struct Unk0202bf38 *v1;
+    s16 *v1;
 
-    func_020789b4((NNSG2dCellAnimation *) (a0->mUnk_28),
-                  NNS_G2dGetAnimSequenceByIdx((AnimBank *) a0->mUnk_20->mUnk_24, (u16) a1));
+    func_020789b4((NNSG2dCellAnimation *) (a0->mUnk_28), NNS_G2dGetAnimSequenceByIdx(a0->mUnk_20->mUnk_24, (u16) a1));
     func_02078964(a0->mUnk_28, 0);
     a0->mUnk_28->mUnk_08 = 1;
     a0->mUnk_18 = a1 & 0xff;
-    v1 = &a0->mUnk_28->mUnk_2c->mUnk_08;
-    a0->mUnk_14 =
-        ((v1->mUnk_00 < 0 ? -v1->mUnk_00 : v1->mUnk_00) + (v1->mUnk_04 < 0 ? -v1->mUnk_04 : v1->mUnk_04)) & 0xff;
-    a0->mUnk_16 =
-        ((v1->mUnk_02 < 0 ? -v1->mUnk_02 : v1->mUnk_02) + (v1->mUnk_06 < 0 ? -v1->mUnk_06 : v1->mUnk_06)) & 0xff;
+    v1 = &a0->mUnk_28->mUnk_2c->mMaxX;
+    a0->mUnk_14 = ((v1[0] < 0 ? -v1[0] : v1[0]) + (v1[2] < 0 ? -v1[2] : v1[2])) & 0xff;
+    a0->mUnk_16 = ((v1[1] < 0 ? -v1[1] : v1[1]) + (v1[3] < 0 ? -v1[3] : v1[3])) & 0xff;
 }
 
 void func_0202beb4(struct Unk0210bc6c *a0) {
@@ -321,8 +315,8 @@ void func_0202bda4(struct Unk0210bc6c *a0) {
 void func_0202bd2c(struct Unk0210bc6c *a0) {
     s32 v4;
     s32 v3;
-    struct Unk0202bb50 *v2;
-    struct Unk02076e58 *v1;
+    NNSG2dCellOAMAttrData *v2;
+    NNSG2dCellDataWithBR *v1;
 
     if (a0->mUnk_00 == 1) {
         return;
@@ -330,25 +324,25 @@ void func_0202bd2c(struct Unk0210bc6c *a0) {
     if (a0->mUnk_28 != 0) {
         return;
     }
-    v1 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v2 = v1->mUnk_04;
+    v1 = NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v2 = v1->mPOamAttrArray;
     v3 = 0;
-    v4 = v1->mUnk_00;
+    v4 = v1->mNumOAMAttrs;
     if (v4 <= 0) {
         return;
     }
     do {
         v3++;
-        v2->mUnk_00 = (v2->mUnk_00 & ~0xc00) | 0x800;
+        v2->mAttr0 = (v2->mAttr0 & ~0xc00) | 0x800;
         v2++;
-    } while (v3 < v1->mUnk_00);
+    } while (v3 < v1->mNumOAMAttrs);
 }
 
 void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
     s32 i;
     s32 v1;
-    struct Unk0202bb50 *v3;
-    struct Unk02076e58 *v2;
+    NNSG2dCellOAMAttrData *v3;
+    NNSG2dCellDataWithBR *v2;
 
     v1 = 1;
     if (a0->mUnk_00 == 1) {
@@ -360,10 +354,10 @@ void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
     if (a1 == 0 && a2 == 0) {
         v1 = 0;
     }
-    v2 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v3 = v2->mUnk_04;
-    for (i = 0; i < v2->mUnk_00; i++) {
-        v3->mUnk_00 = (v3->mUnk_00 & ~0x1000) | (v1 << 0xc);
+    v2 = NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v3 = v2->mPOamAttrArray;
+    for (i = 0; i < v2->mNumOAMAttrs; i++) {
+        v3->mAttr0 = (v3->mAttr0 & ~0x1000) | (v1 << 0xc);
         v3++;
     }
     if (a0->mUnk_00 == 3) {
@@ -385,34 +379,32 @@ struct Unk0210bc6c *func_0202bc44(struct Unk0210bc6c *a0, s32 a1) {
 
 void func_0202bbc0(struct Unk0210bc6c *a0) {
     s32 i;
-    struct Unk0202bb50 *v4;
-    struct Unk02076e58 *v3;
+    NNSG2dCellOAMAttrData *v4;
+    NNSG2dCellDataWithBR *v3;
 
     if (a0->mUnk_00 == 1) {
         return;
     }
     func_0202ad9c(&a0->mUnk_0a, 0, 3);
-    v3 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c
-                          : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v4 = v3->mUnk_04;
-    for (i = 0; i < v3->mUnk_00; i++, v4++) {
-        v4->mUnk_04 = (v4->mUnk_04 & ~0xc00) | (a0->mUnk_0a << 0xa);
+    v3 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c : NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v4 = v3->mPOamAttrArray;
+    for (i = 0; i < v3->mNumOAMAttrs; i++, v4++) {
+        v4->mAttr2 = (v4->mAttr2 & ~0xc00) | (a0->mUnk_0a << 0xa);
     }
 }
 
 void func_0202bb50(struct Unk0210bc6c *a0, s32 a1) {
     s32 i;
-    struct Unk0202bb50 *v3;
-    struct Unk02076e58 *v2;
+    NNSG2dCellOAMAttrData *v3;
+    NNSG2dCellDataWithBR *v2;
 
     if ((a0->mUnk_04 & 0x800) != 0) {
         return;
     }
-    v2 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c
-                          : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v3 = v2->mUnk_04;
-    for (i = 0; i < v2->mUnk_00; i++) {
-        v3->mUnk_00 = (v3->mUnk_00 & ~0xc00) | (a1 << 0xa);
+    v2 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c : NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v3 = v2->mPOamAttrArray;
+    for (i = 0; i < v2->mNumOAMAttrs; i++) {
+        v3->mAttr0 = (v3->mAttr0 & ~0xc00) | (a1 << 0xa);
         v3++;
     }
 }

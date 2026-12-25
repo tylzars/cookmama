@@ -169,8 +169,8 @@ void func_0205adb8(void) {
     struct Unk020bc3f8 *v5;
 
     v1 = func_0202f368();
-    v2 = (struct Unk0205a794Y *) (data_02111cf0->mUnk_0e == 0 ? func_0202f564((s32(*)()) func_0205a8b0, 0x10)
-                                                              : func_0202f564((s32(*)()) func_0205a794, 0x10));
+    v2 = (struct Unk0205a794Y *) (data_02111cf0->mUnk_0e == 0 ? func_0202f564(func_0205a8b0, 0x10)
+                                                              : func_0202f564(func_0205a794, 0x10));
     v3 = data_02111cf0;
     v2->mUnk_24 = (v3->mUnk_08 / 2) + 0x68 - v3->mUnk_0c * v1->mUnk_30;
     v2->mUnk_26 = 0x58;

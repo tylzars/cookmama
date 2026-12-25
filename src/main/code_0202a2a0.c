@@ -148,27 +148,27 @@ void func_0202ab04(void) {
     func_0202aa1c();
     func_0202a970();
     func_0202a888();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(0);
-    func_0202f564((s32(*)()) func_0202a458, 0x10);
-    func_0202f564((s32(*)()) func_0202a824, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_0202aad0;
-    v1->mUnk_14 = (s32(*)()) func_0202aa90;
+    func_0202f564(func_0202a458, 0x10);
+    func_0202f564(func_0202a824, 0x10);
+    v1->mUnk_00 = func_0202aad0;
+    v1->mUnk_14 = func_0202aa90;
     func_0202c1a0(1);
     func_0202edb0(1);
 }
 
 void func_0202aad0(void) {
     struct Unk02008cf8B *v1;
-    s32 (*v2)();
+    void (*v2)();
 
     v1 = func_0202f368();
     v2 = data_020d4ee8;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = (s32(*)()) func_0202f834;
+        v1->mUnk_00 = func_0202f834;
     }
 }
 
@@ -289,10 +289,10 @@ void func_0202a458(void) {
             v2->mUnk_1a = 0;
             data_020d4efc = 1;
             func_0202a2a0(v1);
-            func_0202f564((s32(*)()) func_02028a64, 0x10);
-            func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 3;
-            func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 2;
-            func_0202f564((s32(*)()) func_02027fac, 0x10)->mUnk_24 = 0;
+            func_0202f564(func_02028a64, 0x10);
+            func_0202f564(func_02027fac, 0x10)->mUnk_24 = 3;
+            func_0202f564(func_02027fac, 0x10)->mUnk_24 = 2;
+            func_0202f564(func_02027fac, 0x10)->mUnk_24 = 0;
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 1:
@@ -357,9 +357,9 @@ void func_0202a458(void) {
                         func_0202be24(1, v1->mUnk_2c);
                         data_020d4f0c = 0;
                         if (data_020d4ef8 == 3) {
-                            func_0202f564((s32(*)()) func_02029d08, 0x10);
+                            func_0202f564(func_02029d08, 0x10);
                         } else if (data_020d4ef8 == 2) {
-                            func_0202f564((s32(*)()) func_02029b50, 0x10);
+                            func_0202f564(func_02029b50, 0x10);
                         } else {
                             func_020296cc(data_020d4f08);
                         }
@@ -367,7 +367,7 @@ void func_0202a458(void) {
                         v1->mUnk_20 = 2;
                         break;
                     case 1:
-                        func_0202f564((s32(*)()) func_02029790, 0x10);
+                        func_0202f564(func_02029790, 0x10);
                         func_0202ed64();
                         v1->mUnk_20 = 0x58;
                         break;

@@ -63,7 +63,7 @@ void func_0201d61c(s32 a0) {
         return;
     }
     do {
-        v3 = func_0202f564((s32(*)()) func_0201d400, 0x10);
+        v3 = func_0202f564(func_0201d400, 0x10);
         v3->mUnk_24 = v2;
         v2++;
         v3->mUnk_28 = v1;
@@ -251,9 +251,9 @@ void func_0201d068(void) {
         case 4:
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_50));
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_54));
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_58));
+            func_0202b1a0((&v1->mUnk_50));
+            func_0202b1a0((&v1->mUnk_54));
+            func_0202b1a0((&v1->mUnk_58));
             v1->mUnk_10 = 1;
             break;
     }

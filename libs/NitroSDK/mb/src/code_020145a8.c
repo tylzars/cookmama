@@ -6,24 +6,24 @@
 #include "code_0201478c.h"
 #include "thread_scheduler_2.h"
 
-void MBi_SetTask(Unk0200fbc4F *a0, void *a1, void (*a2)(void), u32 a3) {
+void MBi_SetTask(Unk0200fbc4F *a0, void (*a1)(), void (*a2)(), u32 a3) {
     u32 v1;
-    struct Unk020c6160 *v2;
+    Unk02011324D *v2;
     u32 v3;
     s32 v4;
-    struct Unk0201478c *v5;
-    struct Unk0201478c *v6;
+    Unk0200fbc4F *v5;
+    Unk0200fbc4F *v6;
 
     v1 = a3;
     v2 = mbi_task_work;
     if (MBi_IsTaskAvailable() == 0) {
         func_02006440();
     }
-    if ((u32) (((struct Unk0201478c *) a0)->mUnk_04 << 0x1f) >> 0x1f != 0) {
+    if (a0->mUnk_04a != 0) {
         func_02006440();
     }
     if (v1 > 0x1f) {
-        v3 = OS_GetThreadPriority((OSThread *) v2);
+        v3 = OS_GetThreadPriority(&v2->mUnk_00);
         if (v1 == 0x20) {
             if (v3 != 0) {
                 v1 = v3 - 1;
@@ -43,33 +43,33 @@ void MBi_SetTask(Unk0200fbc4F *a0, void *a1, void (*a2)(void), u32 a3) {
         }
     }
     v4 = OS_DisableInterrupts();
-    ((struct Unk0201478c *) a0)->mUnk_04 = (((struct Unk0201478c *) a0)->mUnk_04 & ~1) | 1;
-    ((struct Unk0201478c *) a0)->mUnk_04 = (((struct Unk0201478c *) a0)->mUnk_04 & 1) | (v1 & -0x80000001) << 1;
-    ((struct Unk0201478c *) a0)->mUnk_08 = ((s32(*)()) a1);
-    ((struct Unk0201478c *) a0)->mUnk_0c = ((s32(*)()) a2);
+    a0->mUnk_04a = 1;
+    a0->mUnk_04b = v1;
+    a0->mUnk_08 = a1;
+    a0->mUnk_0c = a2;
     if (!v2->mUnk_c0) {
-        if (((struct Unk0201478c *) a0) == &v2->mUnk_c4) {
+        if (a0 == &v2->mUnk_c4) {
             mbi_task_work = 0;
         }
-        v2->mUnk_c0 = ((struct Unk0201478c *) a0);
-        OS_WakeupThreadDirect((OSThread *) v2);
+        v2->mUnk_c0 = a0;
+        OS_WakeupThreadDirect(&v2->mUnk_00);
     } else {
         v5 = v2->mUnk_c0;
-        if (((struct Unk0201478c *) a0) == &v2->mUnk_c4) {
+        if (a0 == &v2->mUnk_c4) {
             while (v5->mUnk_00 != 0) {
                 v5 = v5->mUnk_00;
             }
-            v5->mUnk_00 = ((struct Unk0201478c *) a0);
+            v5->mUnk_00 = a0;
             mbi_task_work = 0;
-        } else if ((u32) (v5->mUnk_04 >> 1) > v1) {
-            v2->mUnk_c0 = ((struct Unk0201478c *) a0);
-            ((struct Unk0201478c *) a0)->mUnk_00 = v5;
+        } else if (v5->mUnk_04b > v1) {
+            v2->mUnk_c0 = a0;
+            a0->mUnk_00 = v5;
         } else {
-            while ((v6 = v5->mUnk_00) != 0 && v6->mUnk_04 >> 1 <= v1) {
+            while ((v6 = v5->mUnk_00) != 0 && v6->mUnk_04b <= v1) {
                 v5 = v6;
             }
-            ((struct Unk0201478c *) a0)->mUnk_00 = v6;
-            v5->mUnk_00 = ((struct Unk0201478c *) a0);
+            a0->mUnk_00 = v6;
+            v5->mUnk_00 = a0;
         }
     }
     OS_RestoreInterrupts(v4);
@@ -80,7 +80,7 @@ void func_020145a8(void (*a0)()) {
 
     v1 = OS_DisableInterrupts();
     if (MBi_IsTaskAvailable() != 0) {
-        MBi_SetTask((Unk0200fbc4F *) (&mbi_task_work->mUnk_c4), 0, (void (*)(void))((s32(*)()) a0), 0);
+        MBi_SetTask(&mbi_task_work->mUnk_c4, 0, a0, 0);
     }
     OS_RestoreInterrupts(v1);
 }

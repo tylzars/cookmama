@@ -4,14 +4,11 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020553c0Y;
 struct Unk020590d4X;
 struct Unk020590d4Y;
 struct Unk020590d4Z;
-struct Unk02059208X;
 struct Unk02059208Y;
 struct Unk02059408Y;
-struct Unk02059408Z;
 struct Unk020594ccZ;
 struct Unk020595a8Y;
 struct Unk020595a8Z;
@@ -42,14 +39,8 @@ struct Unk020590d4Z {
     /* 1a */ u16 mUnk_1a;
 };
 
-struct Unk02059208X {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-};
-
 struct Unk02059208Y {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ s32 pad_20[1];
@@ -61,21 +52,12 @@ struct Unk02059208Y {
 };
 
 struct Unk02059408Y {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk02059408Z *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ s16 mUnk_20;
     /* 22 */ s16 mUnk_22;
     /* 24 */ s16 mUnk_24;
-};
-
-struct Unk02059408Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
 };
 
 struct Unk020594ccZ {
@@ -87,7 +69,7 @@ struct Unk020594ccZ {
 };
 
 struct Unk020595a8Y {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[7];
     /* 20 */ struct Unk020595a8Z *mUnk_20[12];
     /* 50 */ s32 mUnk_50;
@@ -108,7 +90,7 @@ struct Unk020595a8Z {
 
 struct Unk020597acX {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk020553c0Y *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ struct Unk020597acY *mUnk_20[1];
 };
 
@@ -132,7 +114,7 @@ struct Unk02059b8cZ {
 };
 
 extern u8 data_020bc0d0[];
-extern s32 (*data_02111ab8)();
+extern void (*data_02111ab8)();
 extern struct Unk020d34c4 data_02111abc;
 extern struct Unk020d34c4 data_02111b24;
 extern u8 data_02111b8c[];

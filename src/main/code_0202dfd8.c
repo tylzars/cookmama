@@ -177,15 +177,15 @@ void func_0202e848(void *a0, struct Unk0202e848B *a1, struct Unk0202e848B *a2) {
     a1->mUnk_00 = b0;
     a1->mUnk_08 = 0x100000;
     a1->mUnk_0c = 0xc0000;
-    a1->mUnk_28 = (s32(*)()) func_0202e828;
-    a1->mUnk_2c = (s32(*)()) func_0202e7f0;
+    a1->mUnk_28 = func_0202e828;
+    a1->mUnk_2c = func_0202e7f0;
     a1->mUnk_34 = func_0202e9ac;
     a1->mUnk_14 = 1;
     a2->mUnk_00 = data_020819c0.mUnk_00;
     a2->mUnk_08 = 0x100000;
     a2->mUnk_0c = 0xc0000;
-    a2->mUnk_28 = (s32(*)()) func_0202e808;
-    a2->mUnk_2c = (s32(*)()) func_0202e7d8;
+    a2->mUnk_28 = func_0202e808;
+    a2->mUnk_2c = func_0202e7d8;
     a2->mUnk_34 = func_0202e9ac;
     a2->mUnk_34 = 0;
     a2->mUnk_14 = 2;
@@ -195,20 +195,20 @@ void func_0202e848(void *a0, struct Unk0202e848B *a1, struct Unk0202e848B *a2) {
     func_02079414((struct Unk0202e848 *) data_021009dc, a2);
 }
 
-void func_0202e828(struct Unk02077978B *a0, s32 a1) {
-    func_02077d70(&data_021008e8, a0, a1);
+s32 func_0202e828(struct Unk02077978B *a0, s32 a1) {
+    return func_02077d70(&data_021008e8, a0, a1);
 }
 
-void func_0202e808(struct Unk02077978B *a0, s32 a1) {
-    func_02077d70(&data_021008cc, a0, a1);
+s32 func_0202e808(struct Unk02077978B *a0, s32 a1) {
+    return func_02077d70(&data_021008cc, a0, a1);
 }
 
-void func_0202e7f0(struct Unk02077c9cY *a0) {
-    func_02077c9c(&data_021008e8, a0);
+s32 func_0202e7f0(struct Unk02077c9cY *a0) {
+    return func_02077c9c(&data_021008e8, a0);
 }
 
-void func_0202e7d8(struct Unk02077c9cY *a0) {
-    func_02077c9c(&data_021008cc, a0);
+s32 func_0202e7d8(struct Unk02077c9cY *a0) {
+    return func_02077c9c(&data_021008cc, a0);
 }
 
 void func_0202e770(void) {
@@ -447,13 +447,13 @@ void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
     }
     v12 = a0->mUnk_00.mUnk_0c;
     if (v12 != 0) {
-        a1->mUnk_0c = func_0202dfa0(v12, a1->mUnk_20, 0);
+        a1->mUnk_0c = func_0202dfa0(v12, &a1->mUnk_20, 0);
     }
     v13 = a0->mUnk_00.mUnk_10;
     if (v13 == 0) {
         return;
     }
-    a1->mUnk_10 = func_0202df68(v13, a1->mUnk_24, 0);
+    a1->mUnk_10 = func_0202df68(v13, &a1->mUnk_24, 0);
 }
 
 NNSG2dBinaryFileHeader *func_0202e080(char *a0, void *a1, s32 a2) {

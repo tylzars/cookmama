@@ -121,7 +121,7 @@ void func_0207bd88(struct Unk0202e848B *a0, struct Unk0207bd88X *a1) {
     struct Unk0207bd88S *v9;
     struct Unk0207bd88Y *v13;
     struct Unk0207bd88Y *v14;
-    s32 (*v15)();
+    void (*v15)();
     s32 v16;
     s32 v17;
     struct Unk0202e848 *v18;
@@ -133,7 +133,7 @@ void func_0207bd88(struct Unk0202e848B *a0, struct Unk0207bd88X *a1) {
     s32 v29;
     s32 v31;
     s32 v32;
-    s32 (*v34)();
+    void (*v34)();
     struct Unk0207bd88_109 b24;
     struct Unk0207bd88_110 b32;
     struct Unk0207bd88_111 b48;
@@ -334,7 +334,7 @@ void func_0207ba0c(struct Unk0202e848 *a0) {
     a0->mUnk_28 = 0;
 }
 
-void func_0207ba00(struct Unk0207ba00 *a0, u8 *a1, u8 *a2) {
+void func_0207ba00(struct Unk0207ba00 *a0, struct Unk020781c0B *a1, struct Unk020780bcB *a2) {
     a0->mUnk_08 = a1;
     a0->mUnk_0c = a2;
 }

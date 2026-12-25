@@ -35,6 +35,6 @@ void func_0203cd94(void) {
         func_0202b014(data_0210d540.mUnk_00[i + 0x3f], data_0210d540.mUnk_00[i + 0x3c]->mUnk_06, 0x19, 1);
     }
     p->mUnk_68++;
-    p->mUnk_00 = (s32(*)()) func_0203cb6c;
+    p->mUnk_00 = func_0203cb6c;
     p->mUnk_26 = 0;
 }

@@ -1,45 +1,45 @@
 #include "code_02005040.h"
 #include "code_02004850.h"
 
-struct Unk020050c4 *func_020050c4(struct Unk020054b8 *a0) {
-    struct Unk020050c4 *v1;
-    struct Unk020050c4 *v2;
+OSThread *func_020050c4(OSThreadQueue *a0) {
+    OSThread *v1;
+    OSThread *v2;
 
-    v1 = a0->mUnk_00;
+    v1 = a0->mHead;
     if (v1) {
-        v2 = v1->mUnk_80;
-        a0->mUnk_00 = v2;
+        v2 = v1->mLinkNext;
+        a0->mHead = v2;
         if (v2) {
-            v2->mUnk_7c = 0;
+            v2->mLinkPrev = 0;
         } else {
-            a0->mUnk_04 = 0;
-            v1->mUnk_78 = 0;
+            a0->mTail = 0;
+            v1->mQueue = 0;
         }
     }
     return v1;
 }
 
-struct Unk0200563c *func_02005070(struct Unk02005070 *a0, struct Unk0200563c *a1) {
-    struct Unk0200563c *v1;
-    struct Unk0200563c *v2;
-    struct Unk0200563c *v3;
-    struct Unk0200563c *v4;
+OSThread *func_02005070(OSThreadQueue *a0, OSThread *a1) {
+    OSThread *v1;
+    OSThread *v2;
+    OSThread *v3;
+    OSThread *v4;
 
-    v1 = a0->mUnk_00;
+    v1 = a0->mHead;
     v2 = v1;
     while (v2) {
-        v3 = v2->mUnk_80;
+        v3 = v2->mLinkNext;
         if (v2 == a1) {
-            v4 = v2->mUnk_7c;
+            v4 = v2->mLinkPrev;
             if (v1 == v2) {
-                a0->mUnk_00 = v3;
+                a0->mHead = v3;
             } else {
-                v4->mUnk_80 = v3;
+                v4->mLinkNext = v3;
             }
-            if (a0->mUnk_04 == v2) {
-                a0->mUnk_04 = v4;
+            if (a0->mTail == v2) {
+                a0->mTail = v4;
             } else {
-                v3->mUnk_7c = v4;
+                v3->mLinkPrev = v4;
             }
             break;
         }
@@ -48,18 +48,18 @@ struct Unk0200563c *func_02005070(struct Unk02005070 *a0, struct Unk0200563c *a1
     return v2;
 }
 
-struct Unk020054b8 *func_02005040(struct Unk02005040 *a0) {
-    struct Unk020054b8 *v1;
-    struct Unk020054b8 *v2;
+OSMutex *func_02005040(OSMutexQueue *a0) {
+    OSMutex *v1;
+    OSMutex *v2;
 
-    v1 = a0->mUnk_00;
+    v1 = a0->mHead;
     if (v1) {
-        v2 = v1->mUnk_10;
-        a0->mUnk_00 = v2;
+        v2 = v1->mNext;
+        a0->mHead = v2;
         if (v2) {
-            v2->mUnk_14 = 0;
+            v2->mPrev = 0;
         } else {
-            a0->mUnk_04 = 0;
+            a0->mTail = 0;
         }
     }
     return v1;

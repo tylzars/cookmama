@@ -101,7 +101,7 @@ extern const struct Unk02084d4c data_02084d4c[];
 extern const struct Unk02084d7c data_02084d7c[];
 extern s32 data_020c2b30;
 extern s32 data_021174e0;
-extern s32 (*data_021174e4)();
+extern void (*data_021174e4)();
 extern s32 data_021174e8;
 
 void func_0207a3a8(s32 a0, s32 a1, s32 a2, void *a3, struct Unk0207a688B *a4, s32 a5, s32 a6);

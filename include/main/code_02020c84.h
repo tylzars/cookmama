@@ -67,7 +67,7 @@ extern s32 data_020d4148;
 extern s32 data_020d4360;
 extern s32 data_020d4364;
 extern s32 data_020d4368;
-extern s32 (*data_020d436c)();
+extern void (*data_020d436c)();
 extern struct Unk020d34c4 data_020d4370;
 extern u8 data_020d43d8[];
 extern u8 data_020d4440[];

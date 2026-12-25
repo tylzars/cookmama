@@ -10,6 +10,6 @@ struct Unk0202750cZ {
     /* 20 */ s32 mUnk_20;
 };
 
-extern s32 (*data_020d4c74)();
+extern void (*data_020d4c74)();
 
 void func_0202750c(void);

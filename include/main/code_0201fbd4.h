@@ -18,7 +18,7 @@ struct Unk0201fbf8Z {
 };
 
 extern s32 data_020d3f04;
-extern s32 (*data_020d3f08)();
+extern void (*data_020d3f08)();
 extern s32 data_020d3f0c;
 extern s32 data_020d3f10;
 extern s32 data_020d3f14[];

@@ -4,14 +4,6 @@
 #include "code_02004850.h"
 #include "code_0200c754.h"
 
-struct Unk0200563c;
-struct Unk0200d360B;
-
-struct Unk0200d360B {
-    /* 000 */ s32 mUnk_00[128];
-    /* 200 */ u8 mUnk_200[0x4];
-};
-
 struct Unk0200c768Z;
 struct Unk0200c768Y;
 

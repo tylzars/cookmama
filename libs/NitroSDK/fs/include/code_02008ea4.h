@@ -4,35 +4,6 @@
 #include "code_02004850.h"
 #include "code_020091a8.h"
 
-struct Unk020054b8;
-struct Unk020082e8;
-struct Unk02009230;
-struct Unk02009828;
-
-struct Unk020082e8 {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unk02009230 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct Unk020082e8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0xf];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 mUnk_20[0x38];
-    /* 58 */ s32 mUnk_58;
-};
-
-struct Unk02009828 {
-    /* 00 */ struct Unk02009828 *mUnk_00;
-    /* 04 */ struct Unk02009828 *mUnk_04;
-    /* 08 */ struct Unk02009230 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020054b8 mUnk_18;
-    /* 38 */ s32 mUnk_38;
-};
-
 extern FSArchive *arc_list;
 extern FileCommandData data_020c4b2c;
 void MI_CpuFill8(void *, u32, u32);

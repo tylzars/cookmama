@@ -48,7 +48,7 @@ void func_02021b44(void) {
             v5 = v3->mUnk_1c;
             if (v5 == 0) {
                 func_02038384(0);
-                v3->mUnk_14 = (s32(*)()) func_02021ae8;
+                v3->mUnk_14 = func_02021ae8;
                 func_0202ed64();
             } else if (v5 == 0x1b) {
                 func_0202ebc4(-1);

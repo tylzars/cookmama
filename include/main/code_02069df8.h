@@ -4,12 +4,11 @@
 #include "main/code_0201c690.h"
 
 struct Unk02025f2cZ;
-struct Unk02067af4Z;
 struct Unk0206a518Y;
 struct Unk0210bc6c;
 
 struct Unk0206a518Y {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
@@ -28,7 +27,7 @@ struct Unk0206a518Y {
     /* 4c */ s32 mUnk_4c;
 };
 
-extern s32 (*data_021132a8)();
+extern void (*data_021132a8)();
 extern u8 data_02113314[];
 
 void func_02069df8(void);

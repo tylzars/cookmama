@@ -5,33 +5,16 @@
 #include "main/code_0201c690.h"
 
 struct Unk020226d0;
-struct Unk0204ff68S;
-struct Unk0204ff68T;
 struct Unk0204ff68W;
 struct Unk0204ff68Z;
-struct Unk02050234X;
 struct Unk02050234Z;
 struct Unk02050584Y;
 struct Unk0205094cZ;
-struct Unk02050a1cX;
-struct Unk02050a1cZ;
 struct Unk020d34c4;
 struct Unk0210b878B;
 struct Unk0210bc6c;
 struct Unk02050af8V;
 struct Unk021108c4;
-
-struct Unk0204ff68S {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[13];
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
-    /* 38 */ s32 pad_38[4];
-    /* 48 */ struct Unk0204ff68T *mUnk_48;
-};
-
-struct Unk0204ff68T {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-};
 
 struct Unk0204ff68W {
     /* 0 */ s16 mUnk_00;
@@ -41,7 +24,7 @@ struct Unk0204ff68W {
 };
 
 struct Unk0204ff68Z {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0xa];
@@ -51,26 +34,13 @@ struct Unk0204ff68Z {
     /* 38 */ s16 mUnk_38[1];
 };
 
-struct Unk02050234X {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[1];
-    /* 04 */ struct Unk0210bc6c *mUnk_04;
-    /* 08 */ struct Unk0210bc6c *mUnk_08;
-    /* 0c */ struct Unk0210bc6c *mUnk_0c;
-    /* 10 */ struct Unk0210bc6c *mUnk_10;
-    /* 14 */ s32 pad_14[8];
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ s32 pad_3c[7];
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
-};
-
 struct Unk02050234Z {
     /* 00 */ s32 pad_00[13];
     /* 34 */ s16 mUnk_34;
 };
 
 struct Unk02050584Y {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -83,21 +53,10 @@ struct Unk02050584Y {
 };
 
 struct Unk0205094cZ {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[10];
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-};
-
-struct Unk02050a1cX {
-    /* 0 */ struct Unk0210bc6c *mUnk_00;
-    /* 4 */ s32 pad_04[4];
-};
-
-struct Unk02050a1cZ {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
 };
 
 struct Unk021108c4 {

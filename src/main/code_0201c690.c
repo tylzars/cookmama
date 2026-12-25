@@ -49,9 +49,9 @@ void *func_0201cfa4(u8 *a0) {
     if (v4 > 0) {
         do {
             if (func_020197fc()->mUnk_16 == 3) {
-                v6 = (struct Unk0201cfa4Z *) func_0202f564((s32(*)()) func_0201c9bc, 0x10);
+                v6 = (struct Unk0201cfa4Z *) func_0202f564(func_0201c9bc, 0x10);
             } else {
-                v6 = (struct Unk0201cfa4Z *) func_0202f564((s32(*)()) func_0201ccd8, 0x10);
+                v6 = (struct Unk0201cfa4Z *) func_0202f564(func_0201ccd8, 0x10);
                 v6->mUnk_24 = v1->mUnk_24->mUnk_14;
             }
             v5++;
@@ -131,7 +131,7 @@ void func_0201ccd8(void) {
             v1->mUnk_20 = -1;
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
+            func_0202b1a0((&v1->mUnk_30));
             v1->mUnk_10 = 1;
             break;
     }
@@ -214,7 +214,7 @@ void func_0201c9bc(void) {
             }
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
+            func_0202b1a0((&v1->mUnk_30));
             v1->mUnk_10 = 1;
             break;
     }
@@ -234,27 +234,27 @@ void func_0201c8e8(void) {
     func_0201c800();
     func_0201c7a4();
     func_0201c690();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(0);
-    func_0202f564((s32(*)()) func_0201c078, 0x10);
-    func_0202f564((s32(*)()) func_0201c740, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_0201c8b4;
-    v1->mUnk_14 = (s32(*)()) func_0201c874;
+    func_0202f564(func_0201c078, 0x10);
+    func_0202f564(func_0201c740, 0x10);
+    v1->mUnk_00 = func_0201c8b4;
+    v1->mUnk_14 = func_0201c874;
     func_0202c1a0(1);
     func_0202edb0(1);
 }
 
 void func_0201c8b4(void) {
     struct Unk02008cf8B *v1;
-    s32 (*v2)();
+    void (*v2)();
 
     v1 = func_0202f368();
     v2 = data_020d34b8;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = (s32(*)()) func_0202f834;
+        v1->mUnk_00 = func_0202f834;
     }
 }
 

@@ -249,7 +249,7 @@ void func_02067e54(void) {
     if (v14 != -1) {
         func_020342ec((u8 *) data_020be46c[func_0202f6d0()][data_02112ef0][v14], 0x80);
         func_0206dc78(2);
-        v15 = (struct Unk02067940X *) func_0202f564((s32(*)()) func_02067af4, 0x11);
+        v15 = (struct Unk02067940X *) func_0202f564(func_02067af4, 0x11);
         v15->mUnk_20 = v1;
         v15->mUnk_24 = v14;
         v1->mUnk_44 = 3;

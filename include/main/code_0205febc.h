@@ -7,7 +7,6 @@
 struct Unk0205febcZ;
 struct Unk0205fffcX;
 struct Unk020600b4X;
-struct Unk020600b4Y;
 struct Unk020600b4Z;
 struct Unk02060390Z;
 struct Unk02060778X;
@@ -37,11 +36,6 @@ struct Unk020600b4Z {
 
 struct Unk020600b4X {
     /* 0 */ struct Unk020600b4Z mUnk_00;
-};
-
-struct Unk020600b4Y {
-    /* 00 */ struct Unk020600b4Z mUnk_00;
-    /* 1c */ s32 pad_1c[1];
 };
 
 struct Unk02060390Z {

@@ -23,89 +23,90 @@ void MBi_ParentCallback(WirelessMessage *a0) {
     switch (a0->mCommand) {
         case 0:
             if (a0->mResultCode != 0) {
-                p_mbi_param->mUnk_51c(0x100, a0);
+                p_mbi_param->mCallback(0x100, a0);
                 return;
             }
             MBi_OnInitializeDone();
             return;
         case 0x1d:
             if (a0->mResultCode != 0) {
-                p_mbi_param->mUnk_51c(0x100, a0);
+                p_mbi_param->mCallback(0x100, a0);
                 return;
             }
             MBi_CheckWmErrcode(7, WM_SetParentParameter(MBi_ParentCallback, (ParentParameter *) p_mbi_param));
             return;
         case 7:
-            p_mbi_param->mUnk_51c(0x15, a0);
+            p_mbi_param->mCallback(0x15, a0);
             MBi_CheckWmErrcode(0x19, WM_SetBeaconIndication(MBi_ParentCallback, 1));
             return;
         case 0x19:
             if (a0->mResultCode != 0) {
-                p_mbi_param->mUnk_51c(0x100, a0);
+                p_mbi_param->mCallback(0x100, a0);
                 return;
             }
             MBi_CheckWmErrcode(8, WMi_StartParentEx(MBi_ParentCallback, data_02084ec8));
             return;
         case 8:
             if (a0->mResultCode != 0) {
-                p_mbi_param->mUnk_51c(0x100, a0);
+                p_mbi_param->mCallback(0x100, a0);
                 return;
             }
             switch (a0->mReplyState) {
                 case 0:
-                    p_mbi_param->mUnk_52a = 0;
-                    p_mbi_param->mUnk_528 = 0;
+                    p_mbi_param->mConnectedAids = 0;
+                    p_mbi_param->mMPStarted = 0;
                     return;
                 case 7:
-                    if (p_mbi_param->mUnk_526 == 1) {
+                    if (p_mbi_param->mResetting == 1) {
                         return;
                     }
-                    p_mbi_param->mUnk_52a |= 1 << a0->mLength;
-                    p_mbi_param->mUnk_51c(0, a0);
-                    if (p_mbi_param->mUnk_528 == 0 && mbc->mUnk_131c == 0) {
+                    p_mbi_param->mConnectedAids |= 1 << a0->mLength;
+                    p_mbi_param->mCallback(0, a0);
+                    if (p_mbi_param->mMPStarted == 0 && mbc->mUnk_131c == 0) {
                         mbc->mUnk_131c = 1;
                         e = 1;
-                        if (p_mbi_param->mUnk_52c != 0) {
+                        if (p_mbi_param->mContSend != 0) {
                             e = 0;
                         }
-                        MBi_CheckWmErrcode(0xe, WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mUnk_504,
-                                                             p_mbi_param->mUnk_51a, (u32) p_mbi_param->mUnk_40,
-                                                             p_mbi_param->mUnk_518, e, 0, 0, 0, 1, 1));
+                        MBi_CheckWmErrcode(0xe,
+                                           WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mReceiveBuffer,
+                                                        p_mbi_param->mReceiveBufferSize, (u32) p_mbi_param->mSendBuffer,
+                                                        p_mbi_param->mSendBufferSize, e, 0, 0, 0, 1, 1));
                         return;
                     }
                     if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
-                    p_mbi_param->mUnk_51c(0x19, 0);
+                    p_mbi_param->mCallback(0x19, 0);
                     return;
                 case 9:
-                    p_mbi_param->mUnk_52a &= ~(1 << a0->mLength);
-                    p_mbi_param->mUnk_51c(1, a0);
+                    p_mbi_param->mConnectedAids &= ~(1 << a0->mLength);
+                    p_mbi_param->mCallback(1, a0);
                     return;
                 case 2:
-                    if (p_mbi_param->mUnk_526 == 1) {
+                    if (p_mbi_param->mResetting == 1) {
                         return;
                     }
-                    p_mbi_param->mUnk_51c(0x1c, a0);
+                    p_mbi_param->mCallback(0x1c, a0);
                     return;
                 case 0x1a:
                     return;
                 default:
-                    p_mbi_param->mUnk_51c(0x100, a0);
+                    p_mbi_param->mCallback(0x100, a0);
                     return;
             }
         case 0xe:
             mbc->mUnk_131c = 0;
             switch (a0->mState) {
                 case 0xa:
-                    p_mbi_param->mUnk_528 = 1;
-                    p_mbi_param->mUnk_51c(0x19, 0);
+                    p_mbi_param->mMPStarted = 1;
+                    p_mbi_param->mCallback(0x19, 0);
                     return;
                 case 0xb:
-                    p_mbi_param->mUnk_51c(3, a0->mRecvBuf);
+                    p_mbi_param->mCallback(3, a0->mRecvBuf);
                     return;
                 default:
-                    p_mbi_param->mUnk_51c(0x100, a0);
+                    p_mbi_param->mCallback(0x100, a0);
                     return;
             }
         case 0xf:
@@ -124,28 +125,28 @@ void MBi_ParentCallback(WirelessMessage *a0) {
                     OS_SpinWait(0x32c8);
                 }
             }
-            p_mbi_param->mUnk_50c = 0;
+            p_mbi_param->mDataQueued = 0;
             if (a0->mResultCode == 0) {
-                p_mbi_param->mUnk_51c(2, a0);
-                p_mbi_param->mUnk_51c(0x19, 0);
+                p_mbi_param->mCallback(2, a0);
+                p_mbi_param->mCallback(0x19, 0);
                 return;
             }
             if (a0->mResultCode == 0xa) {
-                p_mbi_param->mUnk_51c(0x2a, a0);
+                p_mbi_param->mCallback(0x2a, a0);
                 return;
             }
-            p_mbi_param->mUnk_51c(0x13, a0);
-            p_mbi_param->mUnk_51c(0x19, 0);
+            p_mbi_param->mCallback(0x13, a0);
+            p_mbi_param->mCallback(0x19, 0);
             return;
         case 1:
             if (mbc->mUnk_1320 == 0) {
                 if (a0->mResultCode != 0) {
-                    p_mbi_param->mUnk_526 = 0;
-                    p_mbi_param->mUnk_51c(0x100, a0);
+                    p_mbi_param->mResetting = 0;
+                    p_mbi_param->mCallback(0x100, a0);
                     return;
                 }
-                p_mbi_param->mUnk_52a = 0;
-                p_mbi_param->mUnk_528 = 0;
+                p_mbi_param->mConnectedAids = 0;
+                p_mbi_param->mMPStarted = 0;
                 MBi_CheckWmErrcode(2, WM_End(MBi_ParentCallback));
                 return;
             }
@@ -153,33 +154,33 @@ void MBi_ParentCallback(WirelessMessage *a0) {
             WM_SetIndCallback(NULL);
         case 2:
             if (a0->mResultCode != 0) {
-                p_mbi_param->mUnk_526 = 0;
-                p_mbi_param->mUnk_51c(0x100, a0);
+                p_mbi_param->mResetting = 0;
+                p_mbi_param->mCallback(0x100, a0);
                 return;
             }
-            p_mbi_param->mUnk_50d = 0;
+            p_mbi_param->mMbIsStarted = 0;
             mbc->mUnk_1316 = 0;
-            p_mbi_param->mUnk_51c(0x11, a0);
+            p_mbi_param->mCallback(0x11, a0);
             return;
         case 0xd:
             if (a0->mResultCode != 0) {
                 return;
             }
-            p_mbi_param->mUnk_52a &= ~a0->mAidBitmap;
+            p_mbi_param->mConnectedAids &= ~a0->mAidBitmap;
             return;
         case 0x80:
             switch (a0->mState) {
                 case 0x10:
-                    p_mbi_param->mUnk_51c(0x1d, a0);
+                    p_mbi_param->mCallback(0x1d, a0);
                     return;
                 case 0x11:
-                    p_mbi_param->mUnk_51c(0x1f, a0);
+                    p_mbi_param->mCallback(0x1f, a0);
                     return;
                 case 0x12:
-                    p_mbi_param->mUnk_51c(0x20, a0);
+                    p_mbi_param->mCallback(0x20, a0);
                     return;
                 case 0x13:
-                    p_mbi_param->mUnk_51c(0x21, a0);
+                    p_mbi_param->mCallback(0x21, a0);
                     return;
                 case 0x16:
                     func_02006440();
@@ -189,7 +190,7 @@ void MBi_ParentCallback(WirelessMessage *a0) {
             }
             break;
         default:
-            p_mbi_param->mUnk_51c(0x100, a0);
+            p_mbi_param->mCallback(0x100, a0);
             return;
     }
 }

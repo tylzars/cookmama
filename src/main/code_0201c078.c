@@ -34,8 +34,8 @@ void func_0201c078(void) {
             func_0201be28(v1);
             func_0201b96c(0);
             data_020d34ac = 1;
-            func_0202f564((s32(*)()) func_0201a7bc, 0x10);
-            func_0202f564((s32(*)()) func_0201a50c, 0x10);
+            func_0202f564(func_0201a7bc, 0x10);
+            func_0202f564(func_0201a50c, 0x10);
             v1->mUnk_20++;
             break;
         case 1:
@@ -64,7 +64,7 @@ void func_0201c078(void) {
                     v1->mUnk_20 = 4;
                     return;
                 }
-                func_0202f564((s32(*)()) func_0201aac4, 0x10);
+                func_0202f564(func_0201aac4, 0x10);
                 v1->mUnk_20 = 5;
                 return;
             }

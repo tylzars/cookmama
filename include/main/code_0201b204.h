@@ -25,7 +25,7 @@ struct Unk0201b204 {
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 (*mUnk_50)();
+    /* 50 */ void (*mUnk_50)();
     /* 54 */ struct Unk0210bc6c *mUnk_54;
 };
 

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0206dd7c;
 struct Unk02070850Y;
 struct Unk02070850Z;
 struct Unk02070b6cY;
@@ -16,7 +15,7 @@ struct Unk020d34c4;
 struct Unk0210bc6c;
 
 struct Unk02070850Y {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct Unk02070850Z *mUnk_1c;
     /* 20 */ struct Unk02070850Z *mUnk_20;
@@ -40,7 +39,7 @@ struct Unk02070850Z {
 
 struct Unk02070b6cY {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0206dd7c *mUnk_1c[1];
+    /* 1c */ struct Unk0210bc6c *mUnk_1c[1];
 };
 
 struct Unk02070c50Z {
@@ -60,7 +59,7 @@ struct Unk02070d0cS {
 };
 
 struct Unk02070d0cX {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct Unk02070d0cY *mUnk_1c;
     /* 20 */ struct Unk0210bc6c *mUnk_20;
@@ -87,7 +86,7 @@ struct Unk02070d0cY {
 
 struct Unk020713c0Y {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 (**mUnk_24)();
+    /* 24 */ void (**mUnk_24)();
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
 };

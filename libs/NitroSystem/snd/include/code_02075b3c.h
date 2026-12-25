@@ -5,21 +5,12 @@
 #include "code_020730bc.h"
 
 struct Unk02075e58;
-struct Unk02114f80;
 struct Unk02114aa8;
 struct Unk02114fa4;
 
-struct Unk02114f80 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 struct Unk02114aa8 {
     /* 000 */ u8 pad_00[0x4c8];
-    /* 4c8 */ struct Unk02114f80 mUnk_4c8;
+    /* 4c8 */ OSMutex mUnk_4c8;
     /* 4e0 */ NNSFndList mUnk_4e0;
 };
 
@@ -53,7 +44,7 @@ struct Unk02114fa4 {
 };
 
 extern struct Unk02114aa8 *data_02114aa8;
-extern struct Unk02114f80 data_02114f80;
+extern OSMutex data_02114f80;
 extern u8 data_02114f98[];
 extern struct Unk02114fa4 data_02114fa4[4];
 extern s16 gVolumeDecibelTable[];

@@ -14,6 +14,6 @@ void MBi_CheckWmErrcode(u16 command, s32 resultCode) {
     if (resultCode != 2 && resultCode != 0) {
         report[0] = command;
         report[1] = resultCode;
-        p_mbi_param->mCallback(MULTIBOOT_PARENT_EVENT_CALL_ERROR, (WirelessMessage *) report);
+        p_mbi_param->mCallback(MULTIBOOT_PARENT_EVENT_CALL_ERROR, report);
     }
 }

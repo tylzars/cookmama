@@ -5,8 +5,6 @@
 #include "main/code_0201c690.h"
 
 struct Unk0206ce88X;
-struct Unk0206d6a4X;
-struct Unk0206dd7c;
 struct Unk0210bc6c;
 struct Unk02113804;
 struct Unk02113844B;
@@ -22,17 +20,12 @@ struct Unk0206ce88X {
     /* 74 */ s32 mUnk_74;
 };
 
-struct Unk0206d6a4X {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-};
-
 struct Unk02113844B {
     /* 00 */ s32 pad_00[5];
     /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 pad_18[1];
     /* 1c */ void *mUnk_1c;
-    /* 20 */ struct Unk0206dd7c *mUnk_20;
+    /* 20 */ struct Unk0210bc6c *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;

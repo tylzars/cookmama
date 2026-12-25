@@ -13,13 +13,13 @@ void main(void) {
     func_0202f07c();
     func_0202f8b4();
     if (func_0202f0c4() != 0) {
-        func_0202f564((s32(*)()) func_02018dc0, 0xff02);
+        func_0202f564(func_02018dc0, 0xff02);
     } else {
         if (func_0202f770() == 0) {
             func_02018f1c();
         }
         func_0202f74c(&data_0210adb0, data_0210aca0);
-        func_0202f564((s32(*)()) func_02027d70, 0xff02);
+        func_0202f564(func_02027d70, 0xff02);
     }
     while (TRUE) {
         if ((*HW_BUTTON_XY_BUF & 0x8000) >> 0xf == 1) {

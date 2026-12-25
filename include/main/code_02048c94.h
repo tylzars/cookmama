@@ -5,20 +5,14 @@
 #include "main/code_0201c690.h"
 
 struct Unk02025f2cZ;
-struct Unk02048c94X;
 struct Unk020492e4Z;
 struct Unk02049594Z;
 struct Unk020d34c4;
 struct Unk0210bc6c;
 struct Unk0210f8a8;
 
-struct Unk02048c94X {
-    /* 0 */ u8 pad_00[0xa];
-    /* a */ s16 mUnk_0a;
-};
-
 struct Unk020492e4Z {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;

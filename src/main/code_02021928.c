@@ -21,7 +21,7 @@ void func_02021ae8(struct Unk02021928Z *a0) {
     v1 = 0;
     v2 = &a0->mUnk_38;
     do {
-        func_0202b1a0((struct Unk0206dd7c **) v2);
+        func_0202b1a0(v2);
         v1++;
         v2++;
     } while (v1 < 0xa);

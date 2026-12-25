@@ -4,14 +4,13 @@
 
 struct Unk0205b010V;
 struct Unk0210bc6c;
-struct Unk0210c0bc;
 
 struct Unk0205b010V {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210c0bc *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ struct Unk0210bc6c *mUnk_20;
     /* 24 */ struct Unk0210bc6c *mUnk_24;
     /* 28 */ struct Unk0210bc6c *mUnk_28;

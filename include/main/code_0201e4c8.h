@@ -34,7 +34,7 @@ struct Unk0201e4c8 {
     /* 64 */ s32 pad_64[1];
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 pad_6c[5];
-    /* 80 */ s32 (*mUnk_80)();
+    /* 80 */ void (*mUnk_80)();
 };
 
 struct Unk020aa3ec {

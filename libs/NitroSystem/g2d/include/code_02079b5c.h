@@ -4,12 +4,7 @@
 
 struct Unk02079c14;
 struct Unk0202e848;
-struct Unk0207a178Z;
 struct Unk0207bd88T;
-
-struct Unk0207a178Z {
-    /* 0 */ s32 mUnk_00[2];
-};
 
 void func_02079b5c(s32 a0, s32 a1, s32 a2);
 void func_02079c14(struct Unk02079c14 *a0, s32 a1, s32 a2);

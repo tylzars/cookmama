@@ -144,6 +144,6 @@ u16 *func_02078b38(struct Unk0202e848 *a0) {
     return a0->mUnk_78;
 }
 
-void func_02078b2c(struct Unk0207ba00 *a0, u8 *a1, u8 *a2) {
+void func_02078b2c(struct Unk0207ba00 *a0, struct Unk020781c0B *a1, struct Unk020780bcB *a2) {
     func_0207ba00(a0, a1, a2);
 }

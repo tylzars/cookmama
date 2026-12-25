@@ -110,7 +110,7 @@ void func_0206b464(void) {
 
     v1 = func_0202f368();
     if (v1->mUnk_34 == 0) {
-        func_0202f564((s32(*)()) func_0206ac34, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) v1;
+        func_0202f564(func_0206ac34, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) v1;
         v1->mUnk_34 = 1;
     }
     if (v1->mUnk_2c != 0) {
@@ -435,7 +435,7 @@ void func_0206abe4(void) {
         return;
     }
     func_0202ec14(0x40);
-    func_0202f564((s32(*)()) func_0206ab88, 0x11)->mUnk_20 = v1->mUnk_20;
+    func_0202f564(func_0206ab88, 0x11)->mUnk_20 = v1->mUnk_20;
     v1->mUnk_10 = 1;
 }
 

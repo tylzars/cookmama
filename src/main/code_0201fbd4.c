@@ -22,7 +22,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-s32 (*data_020d3f08)();
+void (*data_020d3f08)();
 u8 data_020d3fa4[104];
 u8 data_020d4074[104];
 u8 data_020d40dc[104];
@@ -38,25 +38,25 @@ void func_0201ffb8(void) {
     func_0201fee8();
     func_0201fea8();
     func_0201fe1c();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
-    func_0202f564((s32(*)()) func_0201fcb0, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_0201ff84;
-    v1->mUnk_14 = (s32(*)()) func_0201ff44;
+    func_0202f564(func_0201fcb0, 0x10);
+    v1->mUnk_00 = func_0201ff84;
+    v1->mUnk_14 = func_0201ff44;
     func_0202c1a0(1);
 }
 
 void func_0201ff84(void) {
     struct Unk02008cf8B *v1;
-    s32 (*v2)();
+    void (*v2)();
 
     v1 = func_0202f368();
     v2 = data_020d3f08;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = (s32(*)()) func_0202f834;
+        v1->mUnk_00 = func_0202f834;
     }
 }
 
@@ -137,7 +137,7 @@ void func_0201fcb0(void) {
             func_0201fbf8(v1);
             func_02019b4c(data_020d40dc);
             func_0201fbd4();
-            func_0202f564((s32(*)()) func_02038288, 0x15);
+            func_0202f564(func_02038288, 0x15);
             func_02038394(0x474);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
@@ -167,7 +167,7 @@ void func_0201fcb0(void) {
             break;
         case 4:
             if (func_02019808() == 3) {
-                data_020d3f08 = (s32(*)()) func_02019c34;
+                data_020d3f08 = func_02019c34;
                 v1->mUnk_20 = 0x63;
             }
             break;
@@ -185,5 +185,5 @@ void func_0201fbf8(struct Unk0201fbf8Z *a0) {
 
 void func_0201fbd4(void) {
     func_020197fc();
-    func_0202f564((s32(*)()) func_0201f504, 0x10);
+    func_0202f564(func_0201f504, 0x10);
 }

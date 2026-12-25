@@ -10,7 +10,7 @@
 #include "sound_fader.h"
 
 struct Unk02114aa8 *data_02114aa8;
-struct Unk02114f80 data_02114f80;
+struct OSMutex data_02114f80;
 u8 data_02114f98[12];
 struct Unk02114fa4 data_02114fa4[4];
 
@@ -67,10 +67,10 @@ void func_02075bf0(struct Unk02114fa4 *a0) {
     struct Unk02114aa8 *v1;
     struct Unk02114aa8 *v2;
 
-    func_0200573c((struct Unk020054b8 *) (&data_02114f80));
+    func_0200573c(&data_02114f80);
     v1 = data_02114aa8;
     if (v1 != 0) {
-        func_0200573c((struct Unk020054b8 *) (&v1->mUnk_4c8));
+        func_0200573c(&v1->mUnk_4c8);
     }
     if (a0->mUnk_110 << 0x1e >> 0x1f != 0) {
         NNS_SndStrmStop((NNSSndStrm *) a0);
@@ -79,12 +79,12 @@ void func_02075bf0(struct Unk02114fa4 *a0) {
         a0->mUnk_16c(a0);
     }
     func_02075b84(a0);
-    func_020056cc((struct Unk020054b8 *) (&data_02114f80));
+    func_020056cc(&data_02114f80);
     v2 = data_02114aa8;
     if (v2 == 0) {
         return;
     }
-    func_020056cc((struct Unk020054b8 *) (&v2->mUnk_4c8));
+    func_020056cc(&v2->mUnk_4c8);
 }
 
 void func_02075b84(struct Unk02114fa4 *a0) {

@@ -10,7 +10,7 @@ struct Unk020d34c4;
 
 extern s32 data_020d414c;
 extern s32 data_020d4150;
-extern s32 (*data_020d4154)();
+extern void (*data_020d4154)();
 extern struct Unk020d34c4 data_020d4158[];
 extern u8 data_020d41c0[];
 extern u8 data_020d4290[];

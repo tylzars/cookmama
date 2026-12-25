@@ -180,7 +180,7 @@ void func_0201aac4(void) {
             break;
         case 0x63:
             for (v5 = 0; v5 < 5; v5++) {
-                func_0202b1a0((struct Unk0206dd7c **) &v2->mUnk_50[v5]);
+                func_0202b1a0(&v2->mUnk_50[v5]);
             }
             func_0202ddc4(3, 1);
             v2->mUnk_20 = v2->mUnk_20 + 1;

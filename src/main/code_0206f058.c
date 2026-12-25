@@ -101,7 +101,7 @@ void func_0206fa5c(void) {
     v1 = func_0202f368();
     func_02019b4c(data_02113af4);
     func_0206ce78(v1 + 18, data_02113a20->mUnk_1c);
-    func_0202f564((s32(*)()) func_02038288, 0x15);
+    func_0202f564(func_02038288, 0x15);
     func_02038394(data_02113a20->mUnk_00);
     func_0206df1c(&data_02113a24);
     func_0206f7c4();

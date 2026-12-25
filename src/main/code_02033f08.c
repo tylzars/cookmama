@@ -277,7 +277,7 @@ struct Unk02032a5cY data_020b34e4[36][20] = {
 struct Unk0210bc68 *data_0210bc68;
 struct Unk0210bc6c *data_0210bc6c;
 s32 data_0210bc70;
-u8 data_0210bdcc[8];
+struct Unk0210bc6c *data_0210bdcc[2];
 
 void func_02034a8c(void) {
     struct Unk0203270cZ *v1;
@@ -360,7 +360,7 @@ void func_02034900(void) {
         return;
     }
     func_0202ec14(0x29);
-    func_0202b1a0((struct Unk0206dd7c **) data_0210bdcc);
+    func_0202b1a0(data_0210bdcc);
     data_0210bcb4.mUnk_00->mUnk_06 = 0x81;
     data_0210bcb4.mUnk_04->mUnk_06 = 0x81;
     func_0202ec14(0x26);
@@ -470,7 +470,7 @@ void func_020346a0(void) {
     if (data_0210bcb4.mUnk_118->mUnk_0c < 0x1000) {
         return;
     }
-    func_0202b1a0((struct Unk0206dd7c **) data_0210bdcc);
+    func_0202b1a0(data_0210bdcc);
     data_0210bcb4.mUnk_00->mUnk_06 = 0x81;
     if (data_0210bc84 != 8) {
         data_0210bcb4.mUnk_04->mUnk_06 = 0x81;
@@ -557,7 +557,7 @@ struct Unk0210bc68 *func_02034394(void *a0, void *a1) {
     v2 = data_0210bc6c;
     v2->mUnk_0c = v2->mUnk_0e;
     data_0210bc70 = -1;
-    v3 = (struct Unk0210bc68 *) func_0202f564((s32(*)()) func_020341bc, 0x15);
+    v3 = (struct Unk0210bc68 *) func_0202f564(func_020341bc, 0x15);
     data_0210bc68 = v3;
     v3->mUnk_28 = a1;
     v4 = data_0210bc68;
@@ -632,7 +632,7 @@ void func_02034174(void) {
         func_0202dcb0(3, v1);
         data_0210bc70 = -1;
     }
-    func_0202b1a0((struct Unk0206dd7c **) (&data_0210bc6c));
+    func_0202b1a0((&data_0210bc6c));
 }
 
 s32 func_020340d0(s32 a0, s32 a1) {
@@ -701,12 +701,12 @@ void func_02033f08(void) {
     func_02033e20();
     func_02033d64();
     func_0206df2c();
-    func_0202f564((s32(*)())((s32) func_0202caf0), 0xff01);
-    func_0202f564((s32(*)())((s32) func_0206e77c), 5);
-    func_0202f564((s32(*)())((s32) func_0206e494), 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
     func_020380f0(0);
-    func_0202f564((s32(*)())((s32) func_02033c40), 0x10);
+    func_0202f564(func_02033c40, 0x10);
     *(s32 *) ((u8 *) v1) = (s32) func_02038100;
     *(s32 *) ((u8 *) v1 + 0x14) = (s32) func_02033ec8;
     func_0202c1a0(1);

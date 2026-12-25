@@ -23,14 +23,14 @@
 #include "registers.h"
 
 u8 data_020a9e14[40] = "data/is/menu/obj/info_U01_oj000.NCLR";
-s32 (*data_020d379c)();
+void (*data_020d379c)();
 u8 data_020d3874[104];
 u8 data_020d38dc[208];
 s32 data_020d3ae4;
 
 void func_0201e490(void) {
     struct Unk020d3328 *v1;
-    s32 (**v2)();
+    void (**v2)();
 
     v1 = func_020197fc();
     v2 = func_0202f368();
@@ -38,7 +38,7 @@ void func_0201e490(void) {
         return;
     }
     func_0201e130(1);
-    *v2 = (s32(*)()) func_0201e150;
+    *v2 = func_0201e150;
 }
 
 void func_0201e150(void) {
@@ -146,7 +146,7 @@ void func_0201e150(void) {
             }
             break;
         case 5:
-            func_0202b1a0((struct Unk0206dd7c **) (&v2->mUnk_28));
+            func_0202b1a0((&v2->mUnk_28));
             func_0202bab0(4, 0);
             func_0202bab0(1, 0);
             func_0202f318(0);
@@ -185,13 +185,13 @@ void func_0201e07c(void) {
     if (func_020197fc()->mUnk_16 == 3) {
         func_0201dd98();
     }
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(0);
-    func_0202f564((s32(*)()) func_0201d884, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_0201e03c;
-    v1->mUnk_14 = (s32(*)()) func_0201dfd0;
+    func_0202f564(func_0201d884, 0x10);
+    v1->mUnk_00 = func_0201e03c;
+    v1->mUnk_14 = func_0201dfd0;
     func_0202c1a0(1);
     func_0202edb0(7);
 }
@@ -205,13 +205,13 @@ void func_0201e03c(void) {
     }
     func_0202ed64();
     v1->mUnk_1c = data_020d379c;
-    v1->mUnk_00 = (s32(*)()) func_0202f834;
+    v1->mUnk_00 = func_0202f834;
 }
 
 void func_0201dfd0(void) {
     s32 v4;
     struct Unk020d34c4 *v3;
-    s32 (*v2)();
+    void (*v2)();
     struct Unk020d3328 *v1;
 
     v1 = func_020197fc();
@@ -415,21 +415,21 @@ void func_0201d884(void) {
             if (func_0202bdf4(v2->mUnk_5c) != 1) {
                 return;
             }
-            func_0202f564((s32(*)()) func_0201d068, 0x10);
+            func_0202f564(func_0201d068, 0x10);
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 5:
             v2->mUnk_1c = v2->mUnk_1c + 1;
             if (v2->mUnk_1c >= 0x474) {
                 func_0202ec14(2);
-                v2->mUnk_28 = (s32(*)()) func_02026298;
+                v2->mUnk_28 = func_02026298;
                 v2->mUnk_20 = 0x63;
             }
             if (v1->mUnk_04 != 1) {
                 return;
             }
             func_0202ec14(2);
-            v2->mUnk_28 = (s32(*)()) func_02026298;
+            v2->mUnk_28 = func_02026298;
             v2->mUnk_20 = 0x63;
             break;
         case 0x63:

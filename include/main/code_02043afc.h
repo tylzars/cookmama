@@ -3,8 +3,6 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk02043c30Z;
-struct Unk02043db4Z;
 struct Unk02044204Z;
 struct Unk020b855c;
 struct Unk020b8560;
@@ -12,20 +10,8 @@ struct Unk020d34c4;
 struct Unk0210bc6c;
 struct Unk02113804;
 
-struct Unk02043c30Z {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 pad_04[11];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-};
-
-struct Unk02043db4Z {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s16 mUnk_30;
-};
-
 struct Unk02044204Z {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;

@@ -56,7 +56,7 @@ void func_020306d0(void) {
         if (v1->mUnk_3e < 4 && v2->mUnk_02 >= v1->mUnk_3c + 0x32) {
             func_0203773c(2);
             func_0202bfe4(data_0210b1cc.mUnk_00[0], (v1->mUnk_3e << 1) + 1);
-            v1->mUnk_00 = (s32(*)()) func_0203058c;
+            v1->mUnk_00 = func_0203058c;
             return;
         }
         v10 = v1->mUnk_3c + 3;

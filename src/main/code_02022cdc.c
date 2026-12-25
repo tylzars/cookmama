@@ -140,8 +140,8 @@ void func_02022cdc(void) {
             v2->mUnk_1c = v2->mUnk_1c + 1;
             if (v2->mUnk_1c > 0xc) {
                 data_020d4590 = 3;
-                func_0202b1a0((struct Unk0206dd7c **) (&v2->mUnk_28));
-                func_0202b1a0((struct Unk0206dd7c **) (&v2->mUnk_2c));
+                func_0202b1a0((&v2->mUnk_28));
+                func_0202b1a0((&v2->mUnk_2c));
                 v2->mUnk_10 = 1;
             }
             break;

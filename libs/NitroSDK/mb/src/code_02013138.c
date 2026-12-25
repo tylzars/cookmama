@@ -18,7 +18,7 @@
 #include "wireless_beacon_wep_settings.h"
 
 void func_02013138(WirelessMessage *a0) {
-    struct Unk020c6138 *b;
+    MBiParam *b;
     ScanEntry *f;
     s32 e;
     ScanEntry *c;
@@ -27,19 +27,19 @@ void func_02013138(WirelessMessage *a0) {
     switch (a0->mCommand) {
         case 0:
             if (a0->mResultCode != 0) {
-                b->mUnk_51c(0x100, a0);
+                b->mCallback(0x100, a0);
                 return;
             }
-            b->mUnk_51c(0x15, a0);
+            b->mCallback(0x15, a0);
             MBi_CheckWmErrcode(
                 0x1d, WM_SetLifeTime(func_02013138, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
         case 0x1d:
             if (a0->mResultCode != 0) {
-                b->mUnk_51c(0x100, a0);
+                b->mCallback(0x100, a0);
                 return;
             }
-            gScanParams.mScanBuf = b->mUnk_440;
+            gScanParams.mScanBuf = b->mScanBuffer;
             if (gScanParams.mChannel == 0) {
                 gScanParams.mChannel = 1;
             }
@@ -52,21 +52,21 @@ void func_02013138(WirelessMessage *a0) {
             gScanParams.mUnk_0b = 0xff;
             gScanParams.mUnk_0c = 0xff;
             gScanParams.mUnk_0d = 0xff;
-            b->mUnk_5e4 = 1;
-            b->mUnk_5e8 = 1;
+            b->mRepeatScan = 1;
+            b->mScanChannelFlag = 1;
             MBi_CheckWmErrcode(0xa, WM_StartScan(func_02013138, &gScanParams));
             return;
         case 0xa:
             if (a0->mResultCode != 0) {
-                b->mUnk_51c(0x100, a0);
+                b->mCallback(0x100, a0);
                 return;
             }
             switch (a0->mReplyState) {
                 case 3:
                     return;
                 case 5:
-                    f = b->mUnk_600;
-                    for (e = 0; e < b->mUnk_5e0; e++) {
+                    f = b->mScanEntries;
+                    for (e = 0; e < b->mScanEntryCount; e++) {
                         if (a0->mMacAddress[0] == f[e].mMessage.mMacAddress[0] &&
                             a0->mMacAddress[1] == f[e].mMessage.mMacAddress[1] &&
                             a0->mMacAddress[2] == f[e].mMessage.mMacAddress[2] &&
@@ -75,28 +75,28 @@ void func_02013138(WirelessMessage *a0) {
                             a0->mMacAddress[5] == f[e].mMessage.mMacAddress[5]) {
                             f[e].mMessage.mGameInfoLength = a0->mGameInfoLength;
                             f[e].mMessage.mGameInfo = a0->mGameInfo;
-                            c = &b->mUnk_600[e];
+                            c = &b->mScanEntries[e];
                             DC_InvalidateRange(c, 0xc0);
-                            MI_DmaCopy16(data_020c6130, b->mUnk_440, c, 0xc0);
-                            b->mUnk_5ec = e;
+                            MI_DmaCopy16(data_020c6130, b->mScanBuffer, c, 0xc0);
+                            b->mLastScanEntry = e;
                             goto done;
                         }
                     }
                     if (e < 16) {
                         c = &f[e];
-                        b->mUnk_5e0 = e + 1;
+                        b->mScanEntryCount = e + 1;
                         MIi_CpuCopy16(a0, &c->mMessage, 0xb8);
-                        c = &b->mUnk_600[e];
+                        c = &b->mScanEntries[e];
                         DC_InvalidateRange(c, 0xc0);
-                        MI_DmaCopy16(data_020c6130, b->mUnk_440, c, 0xc0);
-                        b->mUnk_5ec = e;
+                        MI_DmaCopy16(data_020c6130, b->mScanBuffer, c, 0xc0);
+                        b->mLastScanEntry = e;
                     }
                 done:
-                    b->mUnk_51c(4, a0);
-                    if (b->mUnk_5e4 == 0) {
+                    b->mCallback(4, a0);
+                    if (b->mRepeatScan == 0) {
                         return;
                     }
-                    if (b->mUnk_5e8 != 0) {
+                    if (b->mScanChannelFlag != 0) {
                         if (changeScanChannel(&gScanParams) == 0) {
                             func_020129bc();
                         }
@@ -104,11 +104,11 @@ void func_02013138(WirelessMessage *a0) {
                     MBi_CheckWmErrcode(0xa, WM_StartScan(func_02013138, &gScanParams));
                     return;
                 case 4:
-                    b->mUnk_51c(5, a0);
-                    if (b->mUnk_5e4 == 0) {
+                    b->mCallback(5, a0);
+                    if (b->mRepeatScan == 0) {
                         return;
                     }
-                    if (b->mUnk_5e8 != 0) {
+                    if (b->mScanChannelFlag != 0) {
                         if (changeScanChannel(&gScanParams) == 0) {
                             func_020129bc();
                         }
@@ -116,101 +116,102 @@ void func_02013138(WirelessMessage *a0) {
                     MBi_CheckWmErrcode(0xa, WM_StartScan(func_02013138, &gScanParams));
                     return;
                 default:
-                    b->mUnk_51c(0x100, a0);
+                    b->mCallback(0x100, a0);
                     return;
             }
         case 0xb:
             if (a0->mResultCode != 0) {
-                b->mUnk_51c(0x100, a0);
+                b->mCallback(0x100, a0);
                 return;
             }
-            MBi_CheckWmErrcode(0xc, func_0200ed00(func_02013138, b->mUnk_520, NULL, 1, 0));
+            MBi_CheckWmErrcode(0xc, func_0200ed00(func_02013138, &b->mPInfo->mUnk_00, NULL, 1, 0));
             return;
         case 0xc:
             if (a0->mResultCode != 0) {
-                b->mUnk_5e0 = 0;
-                b->mUnk_51c(0xb, a0);
+                b->mScanEntryCount = 0;
+                b->mCallback(0xb, a0);
                 return;
             }
             switch (a0->mReplyState) {
                 case 6:
-                    b->mUnk_52a = 0;
-                    b->mUnk_528 = 1;
+                    b->mConnectedAids = 0;
+                    b->mMPStarted = 1;
                     return;
                 case 7:
-                    b->mUnk_5e2 = a0->mOwnAid;
-                    b->mUnk_51c(6, a0);
-                    b->mUnk_52a = 1;
+                    b->mMyAid = a0->mOwnAid;
+                    b->mCallback(6, a0);
+                    b->mConnectedAids = 1;
                     if (func_0200eacc(1, func_020139d4, 0) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(0xe, WM_StartMPEx(func_02013138, b->mUnk_504, b->mUnk_51a, (u32) b->mUnk_40,
-                                                         b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
+                    MBi_CheckWmErrcode(0xe, WM_StartMPEx(func_02013138, b->mReceiveBuffer, b->mReceiveBufferSize,
+                                                         (u32) b->mSendBuffer, b->mSendBufferSize, b->mContSend == 0, 0,
+                                                         0, 0, 1, 1));
                     return;
                 case 9:
-                    b->mUnk_51c(0xa, a0);
-                    b->mUnk_52a = 0;
-                    b->mUnk_528 = 0;
+                    b->mCallback(0xa, a0);
+                    b->mConnectedAids = 0;
+                    b->mMPStarted = 0;
                     return;
                 case 0x1a:
                     return;
                 default:
-                    b->mUnk_51c(0x100, a0);
+                    b->mCallback(0x100, a0);
                     return;
             }
         case 0xe:
             switch (a0->mState) {
                 case 0xa:
-                    b->mUnk_528 = 1;
+                    b->mMPStarted = 1;
                     if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
-                    b->mUnk_51c(0x19, 0);
+                    b->mCallback(0x19, 0);
                     return;
                 case 0xc:
                     return;
                 case 0xd:
                     return;
                 default:
-                    b->mUnk_51c(0x100, a0);
+                    b->mCallback(0x100, a0);
                     return;
             }
         case 0xf:
-            b->mUnk_50c = 0;
+            b->mDataQueued = 0;
             if (a0->mResultCode == 0) {
-                b->mUnk_51c(8, a0);
+                b->mCallback(8, a0);
             } else if (a0->mResultCode == 9) {
-                b->mUnk_51c(0x29, a0);
+                b->mCallback(0x29, a0);
             } else {
-                b->mUnk_51c(0x12, a0);
+                b->mCallback(0x12, a0);
             }
-            b->mUnk_51c(0x19, 0);
+            b->mCallback(0x19, 0);
             return;
         case 1:
             if (a0->mResultCode != 0) {
-                b->mUnk_526 = 0;
-                b->mUnk_51c(0x100, a0);
+                b->mResetting = 0;
+                b->mCallback(0x100, a0);
                 return;
             }
-            b->mUnk_52a = 0;
-            p_mbi_param->mUnk_528 = 0;
+            b->mConnectedAids = 0;
+            p_mbi_param->mMPStarted = 0;
             MBi_CheckWmErrcode(2, WM_End(func_02013138));
             return;
         case 2:
             if (a0->mResultCode != 0) {
-                b->mUnk_526 = 0;
-                b->mUnk_51c(0x100, a0);
+                b->mResetting = 0;
+                b->mCallback(0x100, a0);
                 return;
             }
-            b->mUnk_50d = 0;
+            b->mMbIsStarted = 0;
             mbc->mUnk_1316 = 0;
-            b->mUnk_51c(0x11, a0);
+            b->mCallback(0x11, a0);
             return;
         case 0x15:
             if (MBi_IsSendEnabled() == 0) {
                 return;
             }
-            b->mUnk_51c(0x19, 0);
+            b->mCallback(0x19, 0);
             return;
         case 0x80:
             switch (a0->mState) {
@@ -222,7 +223,7 @@ void func_02013138(WirelessMessage *a0) {
             }
             return;
         default:
-            b->mUnk_51c(0x100, a0);
+            b->mCallback(0x100, a0);
             return;
     }
 }

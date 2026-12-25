@@ -102,7 +102,7 @@ struct Unk02080adc {
 struct Unk020a5780 {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
+    /* 08 */ void (*mUnk_08)();
     /* 0c */ s16 mUnk_0c;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ char *mUnk_10;
@@ -146,7 +146,7 @@ struct Unk020d3328 {
     /* 038 */ s16 mUnk_38;
     /* 03a */ s16 mUnk_3a;
     /* 03c */ struct Unk02019290 mUnk_3c[0x28];
-    /* 17c */ s32 (*mUnk_17c)();
+    /* 17c */ void (*mUnk_17c)();
 };
 
 extern struct Unk02080adc data_02080adc;

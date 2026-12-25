@@ -77,9 +77,9 @@ void func_0207b760(void) {
 void func_0207b690(struct Unk0207bd88X *a0) {
     struct Unk0202e848 *v1;
     struct Unk0202e848B *v2;
-    s32 (*v3)();
+    void (*v3)();
     s32 v4;
-    s32 (*v5)();
+    void (*v5)();
 
     v1 = data_021174f0;
     v2 = v1->mUnk_00;
@@ -115,11 +115,11 @@ void func_0207b690(struct Unk0207bd88X *a0) {
 void func_0207b59c(struct Unk0207bd88X *a0, s32 a1) {
     struct Unk0202e848 *v1;
     struct Unk0202e848B *v2;
-    s32 (*v3)();
+    void (*v3)();
     s32 v4;
     struct Unk0207a390 *v5;
     s32 v6;
-    s32 (*v7)();
+    void (*v7)();
 
     v1 = data_021174f0;
     v2 = v1->mUnk_00;

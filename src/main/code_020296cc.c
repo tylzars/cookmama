@@ -28,7 +28,7 @@ void func_0202a244(void) {
         return;
     }
     for (v1 = 0; v1 < 2; v1++) {
-        func_0202f564((s32(*)()) func_02029f20, 0x20)->mUnk_24 = v1;
+        func_0202f564(func_02029f20, 0x20)->mUnk_24 = v1;
     }
 }
 
@@ -143,7 +143,7 @@ void func_02029f20(void) {
             break;
         case 0x63:
             data_020d4f00 = 0;
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_28));
+            func_0202b1a0((&v1->mUnk_28));
             v1->mUnk_10 = 1;
             break;
     }
@@ -191,16 +191,16 @@ void func_02029d08(void) {
             }
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v2->mUnk_58));
-            func_0202b1a0((struct Unk0206dd7c **) (&v2->mUnk_5c));
-            func_0202b1a0((struct Unk0206dd7c **) (&v2->mUnk_60));
+            func_0202b1a0((&v2->mUnk_58));
+            func_0202b1a0((&v2->mUnk_5c));
+            func_0202b1a0((&v2->mUnk_60));
             v2->mUnk_10 = 1;
             break;
     }
 }
 
 void func_02029b50(void) {
-    s32 *v7;
+    struct Unk0210bc6c **v7;
     s32 v6;
     s32 v5;
     s32 v4;
@@ -248,9 +248,9 @@ void func_02029b50(void) {
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             v6 = 0;
             *(volatile s32 *) 0x4000018 = v6;
-            v7 = (s32 *) v1->mUnk_58;
+            v7 = v1->mUnk_58;
             do {
-                func_0202b1a0((struct Unk0206dd7c **) v7);
+                func_0202b1a0(v7);
                 v6++;
                 v7++;
             } while (v6 < 6);
@@ -277,7 +277,7 @@ void func_02029790(void) {
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
-            func_0202f564((s32(*)()) func_02030368, 0x10);
+            func_0202f564(func_02030368, 0x10);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             func_0201f4a0(0x25);
@@ -323,7 +323,7 @@ void func_02029790(void) {
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
             for (v3 = 0; v3 < 0x10; v3++) {
-                func_0202b1a0((struct Unk0206dd7c **) &v1->mUnk_28[v3]);
+                func_0202b1a0(&v1->mUnk_28[v3]);
             }
             v1->mUnk_10 = 1;
             func_0202ee28();
@@ -373,7 +373,7 @@ void func_020296cc(s32 a0) {
     func_020197fc();
     v1 = 4;
     if (data_020d4ef4 == 0 && data_020d4eec == 0) {
-        func_0202f564((s32(*)()) func_02029600, 0x20);
+        func_0202f564(func_02029600, 0x20);
         return;
     }
     if (a0 == data_020d4eec - 1) {
@@ -388,7 +388,7 @@ void func_020296cc(s32 a0) {
         return;
     }
     do {
-        func_0202f564((s32(*)()) func_0202907c, 0x20)->mUnk_24 = v4;
+        func_0202f564(func_0202907c, 0x20)->mUnk_24 = v4;
         v4++;
     } while (v4 < v1);
 }

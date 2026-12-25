@@ -30,8 +30,8 @@ void func_02004e34(void) {
     data_020c2ce4.mState = 1;
     data_020c2ce4.mNext = 0;
     data_020c2ce4.mProfiler = 0;
-    OSi_ThreadInfo.mUnk_08 = (struct Unk0200563c *) &data_020c2ce4;
-    OSi_ThreadInfo.mUnk_04 = (struct Unk0200563c *) &data_020c2ce4;
+    OSi_ThreadInfo.mUnk_08 = &data_020c2ce4;
+    OSi_ThreadInfo.mUnk_04 = &data_020c2ce4;
     if ((s32) SDK_SYS_STACKSIZE <= 0) {
         v1 = (u8 *) 0x27e0060 - (s32) SDK_SYS_STACKSIZE;
     } else {

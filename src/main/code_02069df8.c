@@ -22,7 +22,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-s32 (*data_021132a8)();
+void (*data_021132a8)();
 u8 data_02113314[104];
 
 void func_0206a9e4(void) {
@@ -37,25 +37,25 @@ void func_0206a9e4(void) {
     }
     func_0206a904();
     func_0206a8a0();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
-    func_0202f564((s32(*)()) func_0206a7b8, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_0206a9a8;
-    v1->mUnk_14 = (s32(*)()) func_0206a98c;
+    func_0202f564(func_0206a7b8, 0x10);
+    v1->mUnk_00 = func_0206a9a8;
+    v1->mUnk_14 = func_0206a98c;
     func_0202c1a0(1);
 }
 
 void func_0206a9a8(void) {
     struct Unk02008cf8B *v1;
-    s32 (*v2)();
+    void (*v2)();
 
     v1 = func_0202f368();
     v2 = data_021132a8;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = (s32(*)()) func_0202f834;
+        v1->mUnk_00 = func_0202f834;
         data_021132a8 = 0;
     }
 }
@@ -115,14 +115,14 @@ void func_0206a7b8(void) {
 
     func_02019b4c(data_02113314);
     func_0206ce78(&v1->mUnk_48, 0x1e);
-    func_0202f564((s32(*)()) func_02038288, 0x15);
+    func_0202f564(func_02038288, 0x15);
     if (v2->mUnk_16 == 4) {
         func_02038394(b0[v2->mUnk_30.mUnk_00]);
     } else {
         func_02038394(0xe10);
     }
     func_0206a6a4();
-    v1->mUnk_00 = (s32(*)()) func_0206a668;
+    v1->mUnk_00 = func_0206a668;
 }
 
 void func_0206a6a4(void) {
@@ -157,7 +157,7 @@ void func_0206a668(void) {
     }
     func_02038384(1);
     func_0206dd6c(0x80, 0x60);
-    v1->mUnk_00 = (s32(*)()) func_0206a518;
+    v1->mUnk_00 = func_0206a518;
 }
 
 void func_0206a518(void) {
@@ -204,7 +204,7 @@ void func_0206a518(void) {
         return;
     }
     func_02038384(0);
-    v1->mUnk_00 = (s32(*)()) func_0206a430;
+    v1->mUnk_00 = func_0206a430;
 }
 
 void func_0206a430(void) {
@@ -239,7 +239,7 @@ void func_0206a430(void) {
     }
     v1->mUnk_44 = v1->mUnk_44 + 1;
     if (func_02019808() == 3) {
-        data_021132a8 = (s32(*)()) func_02019c34;
+        data_021132a8 = func_02019c34;
         v1->mUnk_10 = 1;
     }
 }

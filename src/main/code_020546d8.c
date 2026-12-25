@@ -118,13 +118,13 @@ void func_02055010(void) {
     data_02110ff0 = v2;
     func_02054f18();
     func_02054e34();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
     func_0206d550(2, data_020bb706[data_02110ff0].mUnk_00);
     func_020380f0(0);
-    func_0202f564((s32(*)()) func_02054cf0, 0x10);
+    func_0202f564(func_02054cf0, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_02054fd4;
     func_0202c1a0(1);

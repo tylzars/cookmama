@@ -76,7 +76,7 @@ void func_0203285c(void) {
     func_0202ec14(0x3c);
     func_0202bfe4((*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0, 0);
     (*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0->mUnk_0a = 4;
-    ((struct Unk020327f8Z *) func_0202f564((s32(*)()) func_020327f8, 0x15))->mUnk_1c = 0;
+    ((struct Unk020327f8Z *) func_0202f564(func_020327f8, 0x15))->mUnk_1c = 0;
     for (v14 = 0; v14 < v1->mUnk_3e * 3; v14++) {
         v16 = v14 / 3 + data_0210b87c->mUnk_06;
         v17 = func_0206eab8();

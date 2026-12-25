@@ -7,7 +7,7 @@ struct Unk020b9878;
 struct Unk020b9878B;
 
 struct Unk0204a7e4Z {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;

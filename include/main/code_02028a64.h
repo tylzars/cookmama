@@ -32,7 +32,7 @@ struct Unk02029600Z {
     /* 20 */ s32 mUnk_20;
 };
 
-extern s32 (*data_020af3d8[])();
+extern void (*data_020af3d8[])();
 extern s32 data_020d4f00;
 extern u8 data_020d5020[];
 extern u8 data_020d5088[];

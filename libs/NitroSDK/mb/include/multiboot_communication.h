@@ -43,7 +43,7 @@ typedef struct MBiParam {
     /* 50e */ u8 mReserved0[0x518 - 0x50e];
     /* 518 */ u16 mSendBufferSize;
     /* 51a */ u16 mReceiveBufferSize;
-    /* 51c */ void (*mCallback)(s32, WirelessMessage *);
+    /* 51c */ void (*mCallback)(s32, void *);
     /* 520 */ WMBssDesc *mPInfo;
     /* 524 */ u16 mMode;
     /* 526 */ u16 mResetting;

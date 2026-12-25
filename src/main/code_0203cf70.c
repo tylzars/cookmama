@@ -31,7 +31,7 @@ void func_0203cf70(void) {
     v2 = func_0206e770();
     v3 = 0;
     if (func_02038374() == 2) {
-        v1->mUnk_00 = (s32(*)()) func_0203cae8;
+        v1->mUnk_00 = func_0203cae8;
         return;
     }
     if ((v1->mUnk_24 & 1) == 0) {

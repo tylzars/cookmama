@@ -10,13 +10,13 @@
 #include "thread_scheduler_2.h"
 
 void OSi_ExitThread(u32 a0) {
-    struct Unk0200563c *v1;
-    s32 (*v2)();
+    OSThread *v1;
+    void (*v2)();
 
     v1 = *data_020c2c0c;
-    v2 = v1->mUnk_9c.mUnk_18;
+    v2 = v1->mDestructor;
     if (v2 != 0) {
-        v1->mUnk_9c.mUnk_18 = 0;
+        v1->mDestructor = 0;
         v2(a0, 0);
         OS_DisableInterrupts();
     }
@@ -24,19 +24,19 @@ void OSi_ExitThread(u32 a0) {
 }
 
 void func_02004bec(void) {
-    struct Unk0200563c *v1;
-    struct Unk02005070 *v2;
+    OSThread *v1;
+    OSThreadQueue *v2;
 
     v1 = *data_020c2c0c;
     OS_DisableScheduler();
     func_02005684(v1);
-    v2 = v1->mUnk_78;
+    v2 = v1->mQueue;
     if (v2 != 0) {
         func_02005070(v2, v1);
     }
-    OSi_RemoveThreadFromList((OSThread *) v1);
-    v1->mUnk_64 = 2;
-    OS_WakeupThread((OSThreadQueue *) (&v1->mUnk_9c));
+    OSi_RemoveThreadFromList(v1);
+    v1->mState = 2;
+    OS_WakeupThread(&v1->mExitQueue);
     OS_EnableScheduler();
     OSi_RescheduleThread();
     func_02006440();
@@ -44,30 +44,30 @@ void func_02004bec(void) {
 
 void OS_SleepThread(OSThreadQueue *a0) {
     s32 v1;
-    struct Unk0200563c *v2;
+    OSThread *v2;
 
     v1 = OS_DisableInterrupts();
     v2 = *data_020c2c0c;
-    if (((void *) a0) != 0) {
-        v2->mUnk_78 = ((void *) a0);
-        func_020050f8(((void *) a0), v2);
+    if (a0 != 0) {
+        v2->mQueue = a0;
+        func_020050f8(a0, v2);
     }
-    v2->mUnk_64 = 0;
+    v2->mState = 0;
     OSi_RescheduleThread();
     OS_RestoreInterrupts(v1);
 }
 
 void OS_WakeupThread(OSThreadQueue *a0) {
     s32 v1;
-    struct Unk020050c4 *v2;
+    OSThread *v2;
 
     v1 = OS_DisableInterrupts();
     if (a0->mHead != 0) {
         while (a0->mHead != 0) {
-            v2 = func_020050c4(((struct Unk020054b8 *) a0));
-            v2->mUnk_64 = 1;
-            v2->mUnk_78 = 0;
-            v2->mUnk_7c = v2->mUnk_80 = 0;
+            v2 = func_020050c4(a0);
+            v2->mState = 1;
+            v2->mQueue = 0;
+            v2->mLinkPrev = v2->mLinkNext = 0;
         }
         a0->mTail = 0;
         a0->mHead = a0->mTail;

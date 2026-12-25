@@ -126,19 +126,19 @@ void func_02033c40(void) {
     func_02033b1c();
     func_020335b0();
     func_02034394(&data_0210b9f8, data_0210bc00);
-    func_0202f564((s32(*)()) func_0206e510, 0x15);
-    v1->mUnk_00 = (s32(*)()) func_02033c10;
+    func_0202f564(func_0206e510, 0x15);
+    v1->mUnk_00 = func_02033c10;
 }
 
 void func_02033c10(void) {
-    s32 (**v1)();
+    void (**v1)();
 
     v1 = func_0202f368();
     if (func_0201e140() != 0) {
         return;
     }
     func_0202ec14(0x2e);
-    *v1 = (s32(*)()) func_02032a5c;
+    *v1 = func_02032a5c;
 }
 
 void func_02033b1c(void) {

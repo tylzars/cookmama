@@ -124,7 +124,7 @@ void func_0201a7bc(void) {
             func_0202ec14(3);
             func_0202bda4(v1->mUnk_30);
             func_0202c03c(v1->mUnk_30, 6);
-            v1->mUnk_2c = (s32(*)()) func_02026298;
+            v1->mUnk_2c = func_02026298;
             data_020d34b0 = 1;
             v1->mUnk_20 = 2;
             break;
@@ -247,7 +247,7 @@ void func_0201a50c(void) {
             }
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_40));
+            func_0202b1a0((&v1->mUnk_40));
             v1->mUnk_10 = 1;
             break;
     }
@@ -371,9 +371,9 @@ void func_0201a04c(void) {
             v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_34));
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_38));
+            func_0202b1a0((&v1->mUnk_30));
+            func_0202b1a0((&v1->mUnk_34));
+            func_0202b1a0((&v1->mUnk_38));
             v1->mUnk_10 = 1;
             break;
     }

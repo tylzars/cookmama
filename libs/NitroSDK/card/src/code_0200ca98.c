@@ -37,7 +37,7 @@ void func_0200d250(CARDiCommon *a0) {
     v4 = v2->mUnk_3c;
     v5 = OS_DisableInterrupts();
     v2->mUnk_114 = v2->mUnk_114 & ~0x4c;
-    OS_WakeupThread((OSThreadQueue *) ((struct Unk020054b8 *) v2->mUnk_10c));
+    OS_WakeupThread((OSThreadQueue *) v2->mUnk_10c);
     if ((v2->mUnk_114 & 0x10) != 0) {
         OS_WakeupThreadDirect((OSThread *) v2->mUnk_44);
     }
@@ -217,7 +217,7 @@ s32 func_0200cddc(u16 *a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 
         func_0200ca50(func_0200ced0);
         return 1;
     }
-    gAccessState.mCurTh = (OSThread *) OSi_ThreadInfo.mUnk_04;
+    gAccessState.mCurTh = OSi_ThreadInfo.mUnk_04;
     func_0200ced0((CARDiCommon *) v1);
     return *v1->mUnk_00 == 0;
 }
@@ -248,7 +248,7 @@ s32 func_0200cc94(s32 a0) {
     v1->mCallbackArg = 0;
     OS_RestoreInterrupts(v2);
     func_0200ca98(a0);
-    gAccessState.mCurTh = (OSThread *) OSi_ThreadInfo.mUnk_04;
+    gAccessState.mCurTh = OSi_ThreadInfo.mUnk_04;
     func_0200d82c(v1, 2, 1);
     v1->mCmd->mUnk_0c = 0;
     v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;

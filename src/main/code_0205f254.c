@@ -35,14 +35,14 @@ struct Unk0202f35c *func_0205fde8(void) {
     v3 = data_0211224c == 1 ? 2 : 4;
     for (v4 = 0; v4 < 4; v4++) {
         if (v4 < v3) {
-            v5 = func_0202f564((s32(*)()) func_0205fd40, 0x10);
+            v5 = func_0202f564(func_0205fd40, 0x10);
             v5->mUnk_1c = v1;
             v5->mUnk_28 = v4;
-            v6 = func_0202f564((s32(*)()) func_0205fa38, 0x10);
+            v6 = func_0202f564(func_0205fa38, 0x10);
             v6->mUnk_1c = v1;
             v6->mUnk_28 = v4;
         }
-        v7 = func_0202f564((s32(*)()) func_0205f3fc, 0x10);
+        v7 = func_0202f564(func_0205f3fc, 0x10);
         v7->mUnk_1c = v1;
         v7->mUnk_28 = v4;
     }

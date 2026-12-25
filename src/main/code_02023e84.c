@@ -188,7 +188,7 @@ void func_02023e84(void) {
             v1->mUnk_20 = 2;
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_50));
+            func_0202b1a0((&v1->mUnk_50));
             v1->mUnk_10 = 1;
             break;
     }

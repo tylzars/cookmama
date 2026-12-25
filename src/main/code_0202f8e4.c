@@ -37,7 +37,7 @@ const MBGameRegistry data_02081b18 = {
 u8 data_020b0130[36] = "data/is/menu/obj/info_U01_oj02.NCLR";
 u8 data_020b0154[36] = "data/is/menu/obj/info_U02_oj00.NCLR";
 s32 data_0210aeb8;
-s32 (*data_0210aebc)();
+void (*data_0210aebc)();
 struct Unk020d34c4 data_0210aec0;
 u8 data_0210af28[208];
 u8 data_0210aff8[104];
@@ -120,7 +120,7 @@ void func_02030368(void) {
             }
             break;
         case 2:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_30));
+            func_0202b1a0((&v1->mUnk_30));
             v1->mUnk_10 = 1;
             break;
     }
@@ -139,26 +139,26 @@ void func_020302a0(void) {
     func_020301b4();
     func_0203014c();
     func_0203009c();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(0);
-    func_0202f564((s32(*)()) func_0202fd50, 0x10);
-    func_0202f564((s32(*)()) func_02030054, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_0203026c;
-    v1->mUnk_14 = (s32(*)()) func_0203022c;
+    func_0202f564(func_0202fd50, 0x10);
+    func_0202f564(func_02030054, 0x10);
+    v1->mUnk_00 = func_0203026c;
+    v1->mUnk_14 = func_0203022c;
     func_0202c1a0(1);
 }
 
 void func_0203026c(void) {
     struct Unk02008cf8B *v1;
-    s32 (*v2)();
+    void (*v2)();
 
     v1 = func_0202f368();
     v2 = data_0210aebc;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = (s32(*)()) func_0202f834;
+        v1->mUnk_00 = func_0202f834;
     }
 }
 
@@ -333,7 +333,7 @@ void func_0202fd50(void) {
             }
             if (v5 > 0x3c) {
                 v2->mUnk_20 = 0x63;
-                data_0210aebc = (s32(*)()) func_0202abf8;
+                data_0210aebc = func_0202abf8;
             }
             break;
     }
@@ -367,7 +367,7 @@ void func_0202fb50(void) {
 
     v1 = 0;
     do {
-        v2 = func_0202f564((s32(*)()) func_0202f934, 0x10);
+        v2 = func_0202f564(func_0202f934, 0x10);
         v2->mUnk_24 = v1;
         v1++;
         v2->mUnk_28 = 0xa;

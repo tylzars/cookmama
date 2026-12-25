@@ -60,7 +60,7 @@ void func_0203b054(void) {
         v1->mUnk_34 |= 2;
         func_0203773c(v6);
         func_02038384(0);
-        v1->mUnk_00 = (s32(*)()) func_0203af04;
+        v1->mUnk_00 = func_0203af04;
         return;
     }
     if (func_0202ac30(data_0210d114[0x2a], 0) != 0) {

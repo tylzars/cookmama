@@ -431,11 +431,11 @@ void func_020688c4(void) {
     data_02112ef4 = &data_020be37c[data_02112ef0];
     func_020687c0();
     func_02068688();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
-    func_0202f564((s32(*)()) func_020685ec, 0x10);
+    func_0202f564(func_020685ec, 0x10);
     v1->mUnk_00 = func_02068888;
     v1->mUnk_14 = func_02068868;
     func_0202c1a0(1);
@@ -534,7 +534,7 @@ void func_020685ec(void) {
     v1 = func_0202f368();
     func_02019b4c(data_02113030);
     func_02034394(&data_02112ef8, data_02113098);
-    func_0202f564((s32(*)()) func_02038288, 0x15);
+    func_0202f564(func_02038288, 0x15);
     func_02038394(0x708);
     func_0206df1c(data_02112f60);
     func_02068368();

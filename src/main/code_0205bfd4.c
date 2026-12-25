@@ -40,7 +40,7 @@ void func_0205cb64(void) {
         return;
     }
     func_02038384(1);
-    v1->mUnk_48 = (struct Unk0205ba0cY *) func_0202f564((s32(*)()) func_0205bba8, 0x15);
+    v1->mUnk_48 = (struct Unk0205ba0cY *) func_0202f564(func_0205bba8, 0x15);
     v1->mUnk_00 = func_0205cb08;
 }
 

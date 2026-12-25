@@ -5,8 +5,6 @@
 #include "main/code_02031cc4.h"
 
 struct Unk0203e208X;
-struct Unk0203e208Y;
-struct Unk0203e208Z;
 struct Unk0203e42cU;
 struct Unk0203e42cY;
 struct Unk0203e42cZ;
@@ -18,7 +16,7 @@ struct Unk0210db6c;
 struct Unk0210ddc4;
 
 struct Unk0203e208X {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
@@ -28,18 +26,6 @@ struct Unk0203e208X {
     /* 26 */ s16 mUnk_26;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s16 *mUnk_2c;
-};
-
-struct Unk0203e208Y {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unk0203e208Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
 };
 
 struct Unk0203e42cU {
@@ -53,7 +39,7 @@ struct Unk0203e42cU {
 };
 
 struct Unk0203e42cY {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -70,7 +56,7 @@ struct Unk0203e42cZ {
 };
 
 struct Unk0203e9b4Z {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 pad_20[1];

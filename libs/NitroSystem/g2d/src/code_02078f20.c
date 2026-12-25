@@ -202,10 +202,10 @@ void func_020793b4(struct Unk0202e848B *a0) {
     MIi_CpuClear16(0, a0, 0x48);
     a0->mUnk_10 = 1;
     a0->mUnk_14 = 3;
-    a0->mUnk_18 = (s32(*)()) func_02079ec4;
-    a0->mUnk_1c = (s32(*)()) func_02079e24;
-    a0->mUnk_20 = (s32(*)()) func_02079c14;
-    a0->mUnk_24 = (s32(*)()) func_02079b5c;
+    a0->mUnk_18 = func_02079ec4;
+    a0->mUnk_1c = func_02079e24;
+    a0->mUnk_20 = func_02079c14;
+    a0->mUnk_24 = func_02079b5c;
 }
 
 void func_020792e8(struct Unk0202e848 *a0) {

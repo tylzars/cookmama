@@ -19,7 +19,7 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
-s32 (*data_020af3d8[4])() = {(s32(*)()) func_02027d70, 0, 0, (s32(*)()) func_020302a0};
+void (*data_020af3d8[4])() = {func_02027d70, 0, 0, func_020302a0};
 
 void func_02029600(void) {
     struct Unk02029600Z *v1;
@@ -60,7 +60,7 @@ void func_0202907c(void) {
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 (*v10)();
+    void (*v10)();
     s32 v11;
     struct Unk0210bc6c *v12;
     struct Unk0210bc6c *v13;
@@ -130,7 +130,7 @@ void func_0202907c(void) {
                     }
                 } else {
                     func_0202ec14(2);
-                    v10 = (s32(*)())((s32 *) data_020af3d8)[v3->mUnk_24];
+                    v10 = data_020af3d8[v3->mUnk_24];
                     if (v10 != 0) {
                         v3->mUnk_80 = v10;
                         data_020d4f0c = 1;
@@ -171,9 +171,9 @@ void func_0202907c(void) {
             }
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v3->mUnk_58));
-            func_0202b1a0((struct Unk0206dd7c **) (&v3->mUnk_5c));
-            func_0202b1a0((struct Unk0206dd7c **) (&v3->mUnk_60));
+            func_0202b1a0((&v3->mUnk_58));
+            func_0202b1a0((&v3->mUnk_5c));
+            func_0202b1a0((&v3->mUnk_60));
             v3->mUnk_10 = 1;
             break;
         case 0xc7:
@@ -388,7 +388,7 @@ void func_02028a64(void) {
             v1->mUnk_20 = 2;
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0206dd7c **) (&v1->mUnk_50));
+            func_0202b1a0((&v1->mUnk_50));
             v1->mUnk_10 = 1;
             break;
     }

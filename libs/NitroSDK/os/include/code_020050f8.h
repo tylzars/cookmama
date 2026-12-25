@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
+#include "thread_scheduler_2.h"
 
-struct Unk020050f8;
-struct Unk0200563c;
-
-void func_020050f8(struct Unk020050f8 *a0, struct Unk0200563c *a1);
+void func_020050f8(OSThreadQueue *a0, OSThread *a1);

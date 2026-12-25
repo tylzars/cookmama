@@ -19,7 +19,6 @@ struct Unk0202ea34B;
 struct Unk0202ea34C;
 struct Unk0206eaec;
 struct Unk02077c9cY;
-struct Unk02077c9cZ;
 struct Unk02077978B;
 struct Unk02077e54;
 struct Unk02078888;
@@ -102,18 +101,18 @@ struct Unk0202e848B {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 (*mUnk_18)();
-    /* 1c */ s32 (*mUnk_1c)();
-    /* 20 */ s32 (*mUnk_20)();
-    /* 24 */ s32 (*mUnk_24)();
+    /* 18 */ void (*mUnk_18)();
+    /* 1c */ void (*mUnk_1c)();
+    /* 20 */ void (*mUnk_20)();
+    /* 24 */ void (*mUnk_24)();
     /* 28 */ s32 (*mUnk_28)();
     /* 2c */ s32 (*mUnk_2c)();
     /* 30 */ struct Unk0202e848B *mUnk_30;
     /* 34 */ s32 (*mUnk_34)();
-    /* 38 */ s32 (*mUnk_38)();
-    /* 3c */ s32 (*mUnk_3c)();
-    /* 40 */ s32 (*mUnk_40)();
-    /* 44 */ s32 (*mUnk_44)();
+    /* 38 */ void (*mUnk_38)();
+    /* 3c */ void (*mUnk_3c)();
+    /* 40 */ void (*mUnk_40)();
+    /* 44 */ void (*mUnk_44)();
 };
 
 struct Unk0202e848V {
@@ -168,14 +167,6 @@ struct Unk02077c9cY {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
-};
-
-struct Unk02077c9cZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x6];
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
 };
 
 enum Unk02077e54C { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
@@ -282,10 +273,10 @@ void *func_0202e6ac(s32 a0, s32 a1, s32 a2);
 void *func_0202e6ec(s32 *a0);
 s32 func_0202e710(void);
 void func_0202e770(void);
-void func_0202e7d8(struct Unk02077c9cY *a0);
-void func_0202e7f0(struct Unk02077c9cY *a0);
-void func_0202e808(struct Unk02077978B *a0, s32 a1);
-void func_0202e828(struct Unk02077978B *a0, s32 a1);
+s32 func_0202e7d8(struct Unk02077c9cY *a0);
+s32 func_0202e7f0(struct Unk02077c9cY *a0);
+s32 func_0202e808(struct Unk02077978B *a0, s32 a1);
+s32 func_0202e828(struct Unk02077978B *a0, s32 a1);
 void func_0202e848(void *a0, struct Unk0202e848B *a1, struct Unk0202e848B *a2);
 void func_0202e944(struct Unk0202e848 *a0, struct Unk0202e848B *a1);
 s32 func_0202e9ac(struct Unk0202e9ac *a0, struct Unk0202e9acB *a1, struct Unk0202e9acC *a2);

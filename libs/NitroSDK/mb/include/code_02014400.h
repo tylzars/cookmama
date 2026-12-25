@@ -19,11 +19,6 @@ typedef struct MBiCacheList {
     /* 30 */ Unk02014400 mList[4];
 } MBiCacheList;
 
-typedef struct WMscanParam {
-    /* 00 */ u8 mScanBuf[4];
-    /* 04 */ u16 mChannel;
-} WMscanParam;
-
 u32 changeScanChannel(ScanParam *scanParams);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, u32 value);

@@ -224,7 +224,7 @@ void func_020232a0(void) {
                         if (v2->mUnk_24 == 1) {
                             v1->mUnk_16 = 2;
                         }
-                        v2->mUnk_40 = (s32(*)()) func_02019c34;
+                        v2->mUnk_40 = func_02019c34;
                         data_020d4594 = 1;
                         v2->mUnk_20 = 2;
                     } else if (data_020d457c != 0) {
@@ -233,7 +233,7 @@ void func_020232a0(void) {
                             v1->mUnk_16 = 3;
                             v1->mUnk_00 = data_020d45a4;
                             v1->mUnk_04 = data_020d457c;
-                            v2->mUnk_40 = (s32(*)()) func_02019c34;
+                            v2->mUnk_40 = func_02019c34;
                             data_020d4594 = 1;
                             v2->mUnk_20 = 2;
                         } else {
@@ -276,7 +276,7 @@ void func_020232a0(void) {
                     data_020d45a0 = 0;
                     data_020d458c = 0;
                     data_020d4590 = 0;
-                    v2->mUnk_40 = (s32(*)()) func_0201f3dc;
+                    v2->mUnk_40 = func_0201f3dc;
                     func_0202ec14(3);
                     data_020d4594 = 1;
                     v2->mUnk_20 = 2;

@@ -26,7 +26,7 @@ struct Unk0202274c {
 };
 
 extern u8 data_020a9e14[];
-extern s32 (*data_020d379c)();
+extern void (*data_020d379c)();
 extern u8 data_020d3874[];
 extern u8 data_020d38dc[];
 extern s32 data_020d3ae4;

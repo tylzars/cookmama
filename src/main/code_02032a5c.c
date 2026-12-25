@@ -404,10 +404,9 @@ void func_02032a5c(void) {
                                 data_0210b8ac[0x51] = v54;
                                 func_0202b014(v54, 0x81, 0, 4);
                                 v55 = data_0210b880[v39].mUnk_00;
-                                v56 = (struct Unk0203270cZ *) (v55 == 5 ? func_0202f564((s32(*)()) func_0203270c, 0x15)
-                                                               : v55 == 7
-                                                                   ? func_0202f564((s32(*)()) func_02032598, 0x15)
-                                                                   : func_0202f564((s32(*)()) func_020326c0, 0x15));
+                                v56 = (struct Unk0203270cZ *) (v55 == 5   ? func_0202f564(func_0203270c, 0x15)
+                                                               : v55 == 7 ? func_0202f564(func_02032598, 0x15)
+                                                                          : func_0202f564(func_020326c0, 0x15));
                                 v56->mUnk_24 = &v1->mUnk_24;
                                 v56->mUnk_34 = &v1->mUnk_3e;
                                 v2 = 1;
@@ -456,13 +455,13 @@ void func_02032a5c(void) {
                         func_0202b014(v63, 0x81, (s16) v62, 1);
                     }
                     func_02032464();
-                    v1->mUnk_00 = (s32(*)()) func_02032430;
+                    v1->mUnk_00 = func_02032430;
                     return;
                 }
             }
             if (v47 + data_0210b8ac[v39 + 0x16]->mUnk_06 <= -0x50) {
-                func_0202b1a0((struct Unk0206dd7c **) &data_0210b8ac[v39 + 2]);
-                func_0202b1a0((struct Unk0206dd7c **) &data_0210b8ac[v39 + 0x16]);
+                func_0202b1a0(&data_0210b8ac[v39 + 2]);
+                func_0202b1a0(&data_0210b8ac[v39 + 0x16]);
                 v1->mUnk_3a = v1->mUnk_3a + 1;
                 if (v1->mUnk_3a >= v1->mUnk_38) {
                     if ((v1->mUnk_24 & 0x80) == 0) {
@@ -476,7 +475,7 @@ void func_02032a5c(void) {
                         v60 = 1;
                     }
                     func_0203773c(v60);
-                    v1->mUnk_00 = (s32(*)()) func_02032430;
+                    v1->mUnk_00 = func_02032430;
                     func_02032464();
                     return;
                 }
@@ -500,7 +499,7 @@ void func_02032a5c(void) {
         if (v7->mUnk_16 == 4) {
             data_0210b878->mUnk_04 = 1;
             func_0203773c(2);
-            v1->mUnk_00 = (s32(*)()) func_02032430;
+            v1->mUnk_00 = func_02032430;
             return;
         }
     } else {

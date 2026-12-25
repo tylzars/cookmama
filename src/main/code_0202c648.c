@@ -184,7 +184,7 @@ NNSG2dBinaryFileHeader *func_0202cd5c(NNSG2dBinaryFileHeader *a0) {
     if (v1 != -1) {
         v2 = (data_020e835c[v1].mUnk_08.mStat & 1) ? 1 : 0;
         if (v2 == 0) {
-            FS_CloseFile((FSFile *) &data_020e835c[v1].mUnk_08);
+            FS_CloseFile(&data_020e835c[v1].mUnk_08);
             return a0;
         }
     }
@@ -275,7 +275,7 @@ void func_0202caf0(void) {
     if (v1->mUnk_1c == 0) {
         data_020e8354 = 1;
         v1->mUnk_1c = 1;
-        v1->mUnk_14 = (s32(*)()) func_0202cac4;
+        v1->mUnk_14 = func_0202cac4;
     }
     if (v1->mUnk_22 != 0) {
         v1->mUnk_1c = v1->mUnk_1c + 1;

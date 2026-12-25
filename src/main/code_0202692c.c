@@ -97,7 +97,7 @@ void func_0202692c(void) {
             v11 = v1->mUnk_2c;
             v12 = 0;
             do {
-                func_0202b1a0((struct Unk0206dd7c **) v11);
+                func_0202b1a0(v11);
                 v12++;
                 v11++;
             } while (v12 < 0x14);

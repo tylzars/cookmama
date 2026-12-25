@@ -12,11 +12,11 @@ struct Unk020232a0X {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 pad_2c[5];
-    /* 40 */ s32 (*mUnk_40)();
+    /* 40 */ void (*mUnk_40)();
     /* 44 */ struct Unk0210bc6c *mUnk_44;
 };
 
-extern s32 (*data_020d4578)();
+extern void (*data_020d4578)();
 extern s32 data_020d457c;
 extern s32 data_020d4580;
 extern s32 data_020d4588;

@@ -9,7 +9,7 @@
 s32 func_02012a50(void) {
     s32 v1;
 
-    v1 = WM_Reset(p_mbi_param->mUnk_508);
+    v1 = WM_Reset(p_mbi_param->mCommandCallback);
     MBi_CheckWmErrcode(1, v1);
     if (v1 == 2) {
         v1 = 0;
@@ -24,14 +24,14 @@ void func_02012a44(void) {
 u32 func_020129bc(void) {
     s32 v1;
     s32 v2;
-    struct Unk020c6138 *v3;
+    MBiParam *v3;
 
     v1 = 1;
     v2 = OS_DisableInterrupts();
     v3 = p_mbi_param;
-    if (v3->mUnk_526 == 0) {
-        v3->mUnk_5e4 = 0;
-        p_mbi_param->mUnk_526 = v1;
+    if (v3->mResetting == 0) {
+        v3->mRepeatScan = 0;
+        p_mbi_param->mResetting = v1;
         if (MBi_IsTaskAvailable() != 0) {
             func_020145a8(func_02012a44);
             v1 = 0;

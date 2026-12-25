@@ -42,7 +42,7 @@ struct Unk0206dbb0Z {
 
 struct Unk0206de84Z {
     /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)();
+    /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 pad_18[1];
     /* 1c */ u8 *mUnk_1c;
     /* 20 */ s32 pad_20[1];
@@ -112,7 +112,7 @@ struct Unk02113978 {
     /* 18 */ s32 mUnk_18;
 };
 
-extern s32 (*data_021138d4)();
+extern void (*data_021138d4)();
 extern struct Unk020d34c4 data_021138d8;
 extern struct Unk02113940 data_02113940;
 extern u16 data_02113948[];

@@ -150,7 +150,7 @@ void func_02065cfc(void) {
     v1->mUnk_1c->mUnk_06 = v1->mUnk_28;
     v1->mUnk_1c->mUnk_08 = v1->mUnk_2a;
     v1->mUnk_1c->mUnk_0a = 0xf;
-    v1->mUnk_00 = (s32(*)()) func_02065ca4;
+    v1->mUnk_00 = func_02065ca4;
 }
 
 void func_02065ca4(void) {
@@ -183,13 +183,13 @@ void func_02065be4(void) {
     }
     func_02065ac8();
     func_02065a18();
-    func_0202f564((s32(*)()) func_0202caf0, 0xff01);
-    func_0202f564((s32(*)()) func_0206e77c, 5);
-    func_0202f564((s32(*)()) func_0206e494, 5);
+    func_0202f564(func_0202caf0, 0xff01);
+    func_0202f564(func_0206e77c, 5);
+    func_0202f564(func_0206e494, 5);
     func_0202f224(1);
-    func_0202f564((s32(*)()) func_02065958, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_02065ba8;
-    v1->mUnk_14 = (s32(*)()) func_02065b8c;
+    func_0202f564(func_02065958, 0x10);
+    v1->mUnk_00 = func_02065ba8;
+    v1->mUnk_14 = func_02065b8c;
     func_0202c1a0(1);
 }
 
@@ -272,7 +272,7 @@ void func_02065958(void) {
 
     v1 = func_0202f368();
     func_02019b4c(&data_02112ba4);
-    func_0202f564((s32(*)()) func_02038288, 0x15);
+    func_0202f564(func_02038288, 0x15);
     if (func_020197fc()->mUnk_16 == 4) {
         func_02038394(0xe10);
     } else {
@@ -309,8 +309,8 @@ void func_02065820(void) {
         return;
     }
     func_02038384(1);
-    v1->mUnk_38 = func_0202f564((s32(*)()) func_02064cc0, 0x15);
-    v1->mUnk_00 = (s32(*)()) func_0206565c;
+    v1->mUnk_38 = func_0202f564(func_02064cc0, 0x15);
+    v1->mUnk_00 = func_0206565c;
 }
 
 void func_020656c4(void) {
@@ -333,9 +333,9 @@ void func_020656c4(void) {
         }
         return;
     }
-    v1->mUnk_38 = func_0202f564((s32(*)()) func_02064cc0, 0x15);
+    v1->mUnk_38 = func_0202f564(func_02064cc0, 0x15);
     v1->mUnk_58 = 0;
-    v1->mUnk_00 = (s32(*)()) func_0206565c;
+    v1->mUnk_00 = func_0206565c;
 }
 
 void func_0206565c(void) {
@@ -344,7 +344,7 @@ void func_0206565c(void) {
     v1 = func_0202f368();
     data_020bd658[v1->mUnk_3c]();
     if (v1->mUnk_3c == 5) {
-        v1->mUnk_00 = (s32(*)()) func_020654ec;
+        v1->mUnk_00 = func_020654ec;
         return;
     }
     if (v1->mUnk_44 >= 2) {
@@ -354,7 +354,7 @@ void func_0206565c(void) {
         return;
     }
     func_02038384(0);
-    v1->mUnk_00 = (s32(*)()) func_02065420;
+    v1->mUnk_00 = func_02065420;
 }
 
 void func_020654ec(void) {
@@ -388,9 +388,9 @@ void func_020654ec(void) {
     v1->mUnk_54 = v1->mUnk_54 + 1;
     if (v1->mUnk_54 < v1->mUnk_5c || func_020197fc()->mUnk_16 == 4) {
         v1->mUnk_3c = 0;
-        v1->mUnk_00 = (s32(*)()) func_020656c4;
+        v1->mUnk_00 = func_020656c4;
         return;
     }
     func_02038384(0);
-    v1->mUnk_00 = (s32(*)()) func_02065420;
+    v1->mUnk_00 = func_02065420;
 }

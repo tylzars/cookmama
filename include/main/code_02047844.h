@@ -11,7 +11,7 @@ struct Unk020d34c4;
 struct Unk0210bc6c;
 
 struct Unk02048194Z {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[12];
     /* 34 */ s16 mUnk_34[1];
 };
