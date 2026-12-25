@@ -24,9 +24,9 @@ void func_02024340(struct Unk020241f0 *a0) {
         v2 = (v1 - 7) * 0x28 + 0x80;
         v3 = 0x98;
     }
-    func_0202b014(a0->mUnk_50, v2, v3, 0x28);
-    a0->mUnk_4c = a0->mUnk_50->mUnk_06;
-    a0->mUnk_4e = a0->mUnk_50->mUnk_08;
+    PlacePicture(a0->mUnk_50, v2, v3, 0x28);
+    a0->mUnk_4c = a0->mUnk_50->mX;
+    a0->mUnk_4e = a0->mUnk_50->mY;
     func_020241f0(a0);
 }
 
@@ -60,8 +60,8 @@ void func_020241f0(struct Unk020241f0 *a0) {
     a0->mUnk_34 = a0->mUnk_38;
     a0->mUnk_48 = 0;
     a0->mUnk_44 = a0->mUnk_48;
-    a0->mUnk_50->mUnk_0c = 0x1000;
-    a0->mUnk_50->mUnk_0e = 0x1000;
+    a0->mUnk_50->mScaleX = 0x1000;
+    a0->mUnk_50->mScaleY = 0x1000;
 }
 
 void func_02023e84(void) {
@@ -84,11 +84,11 @@ void func_02023e84(void) {
     v1 = GetCurrentTask();
     switch (v1->mUnk_20) {
         case 0:
-            v1->mUnk_50 = func_0202b024(4, data_020d4b2c, 1, -1, 1);
-            func_0202b014(v1->mUnk_50, 0x80, 0x60, 2);
-            v1->mUnk_50->mUnk_0e = 0;
+            v1->mUnk_50 = CreatePicture(4, data_020d4b2c, 1, -1, 1);
+            PlacePicture(v1->mUnk_50, 0x80, 0x60, 2);
+            v1->mUnk_50->mScaleY = 0;
             v3 = v1->mUnk_50;
-            v3->mUnk_0c = v3->mUnk_0e;
+            v3->mScaleX = v3->mScaleY;
             v1->mUnk_20 = -1;
             break;
         case -1:
@@ -106,9 +106,9 @@ void func_02023e84(void) {
             v4 = v1->mUnk_1c;
             if (v4 <= 9) {
                 v5 = v1->mUnk_50;
-                v5->mUnk_0c = v5->mUnk_0c + 0x200;
+                v5->mScaleX = v5->mScaleX + 0x200;
                 v6 = v1->mUnk_50;
-                v6->mUnk_0e = v6->mUnk_0c;
+                v6->mScaleY = v6->mScaleX;
                 if (v1->mUnk_1c != 6) {
                     return;
                 }
@@ -117,14 +117,14 @@ void func_02023e84(void) {
             }
             if (v4 <= 0xb) {
                 v7 = v1->mUnk_50;
-                v7->mUnk_0c = v7->mUnk_0c - 0x100;
+                v7->mScaleX = v7->mScaleX - 0x100;
                 v8 = v1->mUnk_50;
-                v8->mUnk_0e = v8->mUnk_0c;
+                v8->mScaleY = v8->mScaleX;
                 return;
             }
-            v1->mUnk_50->mUnk_0e = 0x1000;
+            v1->mUnk_50->mScaleY = 0x1000;
             v9 = v1->mUnk_50;
-            v9->mUnk_0c = v9->mUnk_0e;
+            v9->mScaleX = v9->mScaleY;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 3;
             break;
@@ -133,25 +133,25 @@ void func_02023e84(void) {
             v10 = v1->mUnk_1c;
             if (v10 <= 2) {
                 v11 = v1->mUnk_50;
-                v11->mUnk_0c = v11->mUnk_0c + 0x100;
+                v11->mScaleX = v11->mScaleX + 0x100;
                 v12 = v1->mUnk_50;
-                v12->mUnk_0e = v12->mUnk_0c;
+                v12->mScaleY = v12->mScaleX;
                 return;
             }
             if (v10 <= 9) {
                 v13 = v1->mUnk_50;
-                v13->mUnk_0c = v13->mUnk_0c - 0x200;
+                v13->mScaleX = v13->mScaleX - 0x200;
                 v14 = v1->mUnk_50;
-                v14->mUnk_0e = v14->mUnk_0c;
+                v14->mScaleY = v14->mScaleX;
                 if (v1->mUnk_1c != 4) {
                     return;
                 }
-                func_0202dd68(4);
+                DeleteTextsOfKind(4);
                 return;
             }
-            v1->mUnk_50->mUnk_0e = 0;
+            v1->mUnk_50->mScaleY = 0;
             v15 = v1->mUnk_50;
-            v15->mUnk_0c = v15->mUnk_0e;
+            v15->mScaleX = v15->mScaleY;
             v1->mUnk_1c = 0;
             if (v1->mUnk_2c == 3) {
                 v1->mUnk_20 = -1;
@@ -190,7 +190,7 @@ void func_02023e84(void) {
             v1->mUnk_20 = 2;
             break;
         case 0x63:
-            func_0202b1a0((&v1->mUnk_50));
+            FreePictureAndClearPointer((&v1->mUnk_50));
             v1->mUnk_10 = 1;
             break;
     }

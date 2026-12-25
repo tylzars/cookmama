@@ -13,503 +13,503 @@
 #include "main/code_02053080.h"
 #include "sprite_animation_control.h"
 
-struct Unk0202b4b8X **data_020afa44 = data_020d56a0;
-struct Unk0207754c **data_020afa48 = data_020d52a0;
-struct Unk0210bc6c data_020db2a0[512];
+struct ImageQuad **gFreeImageQuadTop = gFreeImageQuads;
+struct Unk0207754c **gFreeCellAnimTop = gFreeCellAnims;
+struct Unk0210bc6c gPictures[512];
 
-s32 data_020d5290;
-void *data_020d5294;
-struct Unk0210bc6c *data_020d5298;
-void *data_020d529c;
-struct Unk0207754c *data_020d52a0[255];
-struct Unk0207754c *data_020d569c[1];
-struct Unk0202b4b8X *data_020d56a0[511];
-struct Unk0202b4b8X *data_020d5e9c[1];
-struct Unk0207754c data_020d5ea0[256];
-struct Unk0202b4b8X data_020e0aa0[512];
+s32 gObjPictureCount;
+void *gPicturesEnd;
+struct Unk0210bc6c *gPicturesStart;
+void *gLastPicture;
+struct Unk0207754c *gFreeCellAnims[255];
+struct Unk0207754c *gFreeCellAnimsEnd[1];
+struct ImageQuad *gFreeImageQuads[511];
+struct ImageQuad *gFreeImageQuadsEnd[1];
+struct Unk0207754c gCellAnimPool[256];
+struct ImageQuad gImageQuadPool[512];
 
-void func_0202bab0(s32 a0, s32 a1) {
-    s32 v2;
-    struct Unk0210bc6c *v1;
+void SetPictureAnimsPaused(s32 kind, s32 paused) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_020db2a0;
-    v2 = 0;
+    picture = gPictures;
+    index = 0;
     do {
-        if (a0 == v1->mUnk_00 && v1->mUnk_28 != 0) {
-            if (a1 != 0) {
-                v1->mUnk_04 |= 0x100;
+        if (kind == picture->mKind && picture->mCellAnim != NULL) {
+            if (paused != 0) {
+                picture->mFlags |= 0x100;
             } else {
-                v1->mUnk_04 &= ~0x100;
+                picture->mFlags &= ~0x100;
             }
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
+        index++;
+        picture++;
+    } while (index < 0x200);
 }
 
-void func_0202ba58(s32 a0, s32 a1) {
-    s32 v2;
-    struct Unk0210bc6c *v1;
+void SetPicturesHiddenByFlags(s32 mask, s32 hidden) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_020db2a0;
-    v2 = 0;
+    picture = gPictures;
+    index = 0;
     do {
-        if (v1->mUnk_00 != 0) {
-            if ((a0 & v1->mUnk_04) != 0) {
-                if (a1 != 0) {
-                    v1->mUnk_04 |= 0x200;
+        if (picture->mKind != 0) {
+            if ((mask & picture->mFlags) != 0) {
+                if (hidden != 0) {
+                    picture->mFlags |= 0x200;
                 } else {
-                    v1->mUnk_04 &= ~0x200;
+                    picture->mFlags &= ~0x200;
                 }
             }
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
+        index++;
+        picture++;
+    } while (index < 0x200);
 }
 
-void func_0202ba04(void) {
-    s32 v2;
-    struct Unk0210bc6c *v1;
+void DrawMainPictures(void) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_020db2a0;
-    v2 = 0;
+    picture = gPictures;
+    index = 0;
     do {
-        if (v1->mUnk_00 == 3) {
-            func_0202b694(3, gRendererMain, v1);
+        if (picture->mKind == 3) {
+            DrawPicture(3, gRendererMain, picture);
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
+        index++;
+        picture++;
+    } while (index < 0x200);
 }
 
-void func_0202b9b0(void) {
-    s32 v2;
-    struct Unk0210bc6c *v1;
+void DrawSubPictures(void) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_020db2a0;
-    v2 = 0;
+    picture = gPictures;
+    index = 0;
     do {
-        if (v1->mUnk_00 == 4) {
-            func_0202b694(4, gRendererSub, v1);
+        if (picture->mKind == 4) {
+            DrawPicture(4, gRendererSub, picture);
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
+        index++;
+        picture++;
+    } while (index < 0x200);
 }
 
-void func_0202b95c(void) {
-    s32 v2;
-    struct Unk0210bc6c *v1;
+void Draw3dCellPictures(void) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_020db2a0;
-    v2 = 0;
+    picture = gPictures;
+    index = 0;
     do {
-        if (v1->mUnk_00 == 1) {
-            func_0202b694(1, gRenderer3d, v1);
+        if (picture->mKind == 1) {
+            DrawPicture(1, gRenderer3d, picture);
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
+        index++;
+        picture++;
+    } while (index < 0x200);
 }
 
-void func_0202b910(void) {
-    s32 v2;
-    struct Unk0210bc6c *v1;
+void DrawImagePictures(void) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    v1 = data_020db2a0;
-    v2 = 0;
+    picture = gPictures;
+    index = 0;
     do {
-        if (v1->mUnk_00 == 2 && v1->mUnk_24) {
-            func_0202b544(v1);
+        if (picture->mKind == 2 && picture->mQuad) {
+            DrawImagePicture(picture);
         }
-        v2++;
-        v1++;
-    } while (v2 < 0x200);
+        index++;
+        picture++;
+    } while (index < 0x200);
 }
 
-void func_0202b694(s32 a0, u8 *a1, struct Unk0210bc6c *a2) {
-    s32 *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk020d34c4 *v4;
-    s32 v5;
-    s32 v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0207754c *v12;
-    struct Unk0210bc6c *v13;
-    s32 v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0202b694Z b0;
+void DrawPicture(s32 kind, u8 *surface, struct Unk0210bc6c *picture) {
+    s32 *flipWords;
+    struct Unk0210bc6c *flagPicture;
+    struct Unk0210bc6c *deletePicture;
+    struct PictureFiles *files;
+    s32 flags;
+    s32 polygonId;
+    struct Unk0210bc6c *picture3d;
+    struct Unk0210bc6c *mainPicture;
+    struct Unk0210bc6c *subPicture;
+    struct Unk0210bc6c *animPicture;
+    struct Unk0207754c *cellAnim;
+    struct Unk0210bc6c *pausePicture;
+    s32 animFlags;
+    struct Unk0210bc6c *cellPicture;
+    struct FlipFlags flip;
 
-    v1 = (s32 *) &b0;
-    v1[0] = 0;
-    v1[1] = 0;
-    if (func_0202b5ec(a2) != 0) {
-        v2 = a2;
-        if ((v2->mUnk_04 & 0x40) != 0 && func_0202bdf4(v2) == 1) {
-            v3 = a2;
-            v3->mUnk_04 = v3->mUnk_04 | 4;
+    flipWords = (s32 *) &flip;
+    flipWords[0] = 0;
+    flipWords[1] = 0;
+    if (IsPictureDrawable(picture) != 0) {
+        flagPicture = picture;
+        if ((flagPicture->mFlags & 0x40) != 0 && IsPictureAnimFinished(flagPicture) == 1) {
+            deletePicture = picture;
+            deletePicture->mFlags = deletePicture->mFlags | 4;
         } else {
-            v4 = a2->mUnk_20;
-            func_02078b2c((struct Unk0207ba00 *) a1, &v4->mUnk_28, &v4->mUnk_4c);
+            files = picture->mFiles;
+            func_02078b2c((struct Unk0207ba00 *) surface, &files->mCharsVram, &files->mPaletteVram);
             func_02078f20();
-            switch (a0) {
+            switch (kind) {
                 case 1:
-                    v5 = a2->mUnk_04;
-                    if ((v5 & 0x30) != 0) {
-                        if ((v5 & 0x10) != 0) {
-                            b0.mUnk_00 = 1;
-                        } else if ((v5 & 0x20) != 0) {
-                            b0.mUnk_04 = 1;
+                    flags = picture->mFlags;
+                    if ((flags & 0x30) != 0) {
+                        if ((flags & 0x10) != 0) {
+                            flip.mX = 1;
+                        } else if ((flags & 0x20) != 0) {
+                            flip.mY = 1;
                         }
                     }
-                    func_02078b40((struct Unk0207b900 *) a1, b0.mUnk_00, b0.mUnk_04);
-                    v7 = a2->mUnk_0a;
-                    *(volatile u32 *) 0x4000480 = a2->mUnk_1c;
-                    *(volatile u32 *) 0x40004a4 = (a2->mUnk_1a << 0x10) | ((v7 << 0x18) | 0x80);
-                    v8 = a2;
-                    func_02078dc8(v8->mUnk_06 << 0xc, v8->mUnk_08 << 0xc, 0x3f - v8->mUnk_0a << 0xc);
-                    func_0202b634(a2);
+                    func_02078b40((struct Unk0207b900 *) surface, flip.mX, flip.mY);
+                    polygonId = picture->mPriority;
+                    *(volatile u32 *) 0x4000480 = picture->mColor;
+                    *(volatile u32 *) 0x40004a4 = (picture->mAlpha << 0x10) | ((polygonId << 0x18) | 0x80);
+                    picture3d = picture;
+                    func_02078dc8(picture3d->mX << 0xc, picture3d->mY << 0xc, 0x3f - picture3d->mPriority << 0xc);
+                    ApplyPictureTransform(picture);
                     break;
                 case 3:
-                    v9 = a2;
-                    func_02078dc8(v9->mUnk_06 << 0xc, v9->mUnk_08 << 0xc, 0);
-                    func_0202b634(a2);
+                    mainPicture = picture;
+                    func_02078dc8(mainPicture->mX << 0xc, mainPicture->mY << 0xc, 0);
+                    ApplyPictureTransform(picture);
                     break;
                 case 4:
-                    v10 = a2;
-                    func_02078dc8(v10->mUnk_06 << 0xc, v10->mUnk_08 + 0xc0 << 0xc, 0);
-                    func_0202b634(a2);
+                    subPicture = picture;
+                    func_02078dc8(subPicture->mX << 0xc, subPicture->mY + 0xc0 << 0xc, 0);
+                    ApplyPictureTransform(picture);
                     break;
             }
-            v11 = a2;
-            v12 = v11->mUnk_28;
-            if (v12 != 0) {
-                if ((v11->mUnk_04 & 0x200) == 0) {
-                    func_02079170(v12);
+            animPicture = picture;
+            cellAnim = animPicture->mCellAnim;
+            if (cellAnim != NULL) {
+                if ((animPicture->mFlags & 0x200) == 0) {
+                    func_02079170(cellAnim);
                 }
-                v13 = a2;
-                v14 = v13->mUnk_04;
-                if ((v14 & 0x100) != 0) {
-                    if (a0 == 4 && func_020197fc()->mUnk_1a != 0) {
-                        func_0202bb50(a2, 1);
+                pausePicture = picture;
+                animFlags = pausePicture->mFlags;
+                if ((animFlags & 0x100) != 0) {
+                    if (kind == 4 && func_020197fc()->mUnk_1a != 0) {
+                        SetPictureObjMode(picture, 1);
                     }
                 } else {
-                    if (a0 == 4 && (v14 & 8) != 0) {
-                        func_0202bb50(v13, 1);
+                    if (kind == 4 && (animFlags & 8) != 0) {
+                        SetPictureObjMode(pausePicture, 1);
                     }
-                    NNS_G2dTickCellAnimation((NNSG2dCellAnimation *) a2->mUnk_28, 0x1000);
+                    NNS_G2dTickCellAnimation((NNSG2dCellAnimation *) picture->mCellAnim, 0x1000);
                 }
-                func_0202bbc0(a2);
+                ApplyPicturePriority(picture);
             } else {
-                func_0202bbc0(v11);
-                v15 = a2;
-                if ((v15->mUnk_04 & 0x200) == 0) {
-                    func_020791ec(NNS_G2dGetCellDataByIdx(v15->mUnk_20->mUnk_20, v15->mUnk_18));
+                ApplyPicturePriority(animPicture);
+                cellPicture = picture;
+                if ((cellPicture->mFlags & 0x200) == 0) {
+                    func_020791ec(NNS_G2dGetCellDataByIdx(cellPicture->mFiles->mCells, cellPicture->mImageIndex));
                 }
             }
             func_02078ed0();
         }
     }
-    if ((a2->mUnk_04 & 4) == 0) {
+    if ((picture->mFlags & 4) == 0) {
         return;
     }
-    func_0202b1a0((&a2));
+    FreePictureAndClearPointer((&picture));
 }
 
-void func_0202b634(struct Unk0210bc6c *a0) {
-    const struct Unk0207c53c *v1;
-    s32 v2;
+void ApplyPictureTransform(struct Unk0210bc6c *picture) {
+    const struct Unk0207c53c *sinCos;
+    s32 tableIndex;
 
-    if ((a0->mUnk_04 & 2) != 0) {
-        v1 = data_0207c53c;
-        v2 = a0->mUnk_10 >> 4 << 1;
-        func_02078b4c(v1->mUnk_00[v2], v1->mUnk_00[v2 + 1]);
+    if ((picture->mFlags & 2) != 0) {
+        sinCos = data_0207c53c;
+        tableIndex = picture->mAngle >> 4 << 1;
+        func_02078b4c(sinCos->mUnk_00[tableIndex], sinCos->mUnk_00[tableIndex + 1]);
     }
-    if ((a0->mUnk_04 & 1) == 0) {
+    if ((picture->mFlags & 1) == 0) {
         return;
     }
-    func_02078c70(a0->mUnk_0c, a0->mUnk_0e, 0x1000);
+    func_02078c70(picture->mScaleX, picture->mScaleY, 0x1000);
 }
 
-s32 func_0202b5ec(struct Unk0210bc6c *a0) {
-    if (!a0->mUnk_20) {
-        return 0;
+BOOL IsPictureDrawable(struct Unk0210bc6c *picture) {
+    if (!picture->mFiles) {
+        return FALSE;
     }
-    if (a0->mUnk_1a == 0) {
-        return 0;
+    if (picture->mAlpha == 0) {
+        return FALSE;
     }
-    if (a0->mUnk_0c == 0 || a0->mUnk_0e == 0) {
-        return 0;
+    if (picture->mScaleX == 0 || picture->mScaleY == 0) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0202b544(struct Unk0210bc6c *a0) {
-    s32 v1;
-    struct Unk0202b4b8X *v2;
+void DrawImagePicture(struct Unk0210bc6c *picture) {
+    s32 drawMask;
+    struct ImageQuad *quad;
 
-    v1 = 0xf;
-    if ((a0->mUnk_04 & 2) != 0) {
-        v1 |= 0x40;
+    drawMask = 0xf;
+    if ((picture->mFlags & 2) != 0) {
+        drawMask |= 0x40;
     }
-    func_0207712c(v1);
-    a0->mUnk_24->mUnk_1a = a0->mUnk_1c;
-    a0->mUnk_24->mUnk_00 = a0->mUnk_06;
-    a0->mUnk_24->mUnk_02 = a0->mUnk_08;
-    a0->mUnk_24->mUnk_04 = a0->mUnk_14;
-    a0->mUnk_24->mUnk_06 = a0->mUnk_16;
-    a0->mUnk_24->mUnk_08 = 0;
-    a0->mUnk_24->mUnk_0a = 0x3f - a0->mUnk_0a;
-    a0->mUnk_24->mUnk_0b = a0->mUnk_1a;
-    v2 = a0->mUnk_24;
+    func_0207712c(drawMask);
+    picture->mQuad->mColor = picture->mColor;
+    picture->mQuad->mX = picture->mX;
+    picture->mQuad->mY = picture->mY;
+    picture->mQuad->mWidth = picture->mWidth;
+    picture->mQuad->mHeight = picture->mHeight;
+    picture->mQuad->mAngle = 0;
+    picture->mQuad->mDepth = 0x3f - picture->mPriority;
+    picture->mQuad->mAlpha = picture->mAlpha;
+    quad = picture->mQuad;
     *(volatile s32 *) 0x4000444 = 0;
-    func_02077104(v2);
+    func_02077104(quad);
     *(volatile s32 *) 0x4000448 = 1;
 }
 
-void func_0202b4b8(struct Unk0210bc6c *a0) {
-    a0->mUnk_24 = func_0202b3f8();
-    func_020537c4(a0->mUnk_24, 0, 0x3c);
-    a0->mUnk_24->mUnk_1a = 0x7fff;
-    a0->mUnk_24->mUnk_2c = 0;
-    a0->mUnk_24->mUnk_30 = 0;
-    a0->mUnk_24->mUnk_0c = &a0->mUnk_20->mUnk_28.mUnk_0c;
-    a0->mUnk_24->mUnk_10 = a0->mUnk_20->mUnk_28.mUnk_00[0];
-    a0->mUnk_24->mUnk_14 = a0->mUnk_20->mUnk_4c.mUnk_08[0];
-    a0->mUnk_24->mUnk_18 = 0;
-    a0->mUnk_24->mUnk_0b = 0x1f;
+void InitImagePicture(struct Unk0210bc6c *picture) {
+    picture->mQuad = AllocImageQuad();
+    func_020537c4(picture->mQuad, 0, 0x3c);
+    picture->mQuad->mColor = 0x7fff;
+    picture->mQuad->mFlipX = 0;
+    picture->mQuad->mFlipY = 0;
+    picture->mQuad->mImage = &picture->mFiles->mCharsVram.mUnk_0c;
+    picture->mQuad->mImageAddress = picture->mFiles->mCharsVram.mUnk_00[0];
+    picture->mQuad->mPaletteAddress = picture->mFiles->mPaletteVram.mUnk_08[0];
+    picture->mQuad->mPaletteNumber = 0;
+    picture->mQuad->mAlpha = 0x1f;
 }
 
-void func_0202b464(struct Unk0210bc6c *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
-    a0->mUnk_14 = a3;
-    a0->mUnk_16 = a4;
-    a0->mUnk_24->mUnk_1c = a1 << 0xc;
-    a0->mUnk_24->mUnk_20 = a2 << 0xc;
-    a0->mUnk_24->mUnk_24 = a1 + a3 << 0xc;
-    a0->mUnk_24->mUnk_28 = a2 + a4 << 0xc;
+void SetImagePictureRect(struct Unk0210bc6c *picture, s32 left, s32 top, s32 width, u16 height) {
+    picture->mWidth = width;
+    picture->mHeight = height;
+    picture->mQuad->mSourceLeft = left << 0xc;
+    picture->mQuad->mSourceTop = top << 0xc;
+    picture->mQuad->mSourceRight = left + width << 0xc;
+    picture->mQuad->mSourceBottom = top + height << 0xc;
 }
 
-void func_0202b438(void) {
-    u32 v1;
+void InitImageQuadPool(void) {
+    u32 index;
 
-    for (v1 = 0; v1 < 0x200; v1++) {
-        data_020d56a0[v1] = &data_020e0aa0[v1];
+    for (index = 0; index < 0x200; index++) {
+        gFreeImageQuads[index] = &gImageQuadPool[index];
     }
 }
 
-struct Unk0202b4b8X *func_0202b3f8(void) {
-    struct Unk0202b4b8X **v1;
-    struct Unk0202b4b8X *v2;
+struct ImageQuad *AllocImageQuad(void) {
+    struct ImageQuad **top;
+    struct ImageQuad *quad;
 
-    if (data_020afa44 == data_020d5e9c) {
+    if (gFreeImageQuadTop == gFreeImageQuadsEnd) {
         OS_Terminate();
     }
-    v1 = data_020afa44;
-    v2 = *v1;
-    data_020afa44 = v1 + 1;
-    return v2;
+    top = gFreeImageQuadTop;
+    quad = *top;
+    gFreeImageQuadTop = top + 1;
+    return quad;
 }
 
-void func_0202b3d0(struct Unk0202b4b8X **a0) {
-    *--data_020afa44 = *a0;
-    *a0 = 0;
+void FreeImageQuadAndClearPointer(struct ImageQuad **quad) {
+    *--gFreeImageQuadTop = *quad;
+    *quad = NULL;
 }
 
-void func_0202b3a4(void) {
-    u32 v1;
+void InitCellAnimPool(void) {
+    u32 index;
 
-    for (v1 = 0; v1 < 0x100; v1++) {
-        data_020d52a0[v1] = &data_020d5ea0[v1];
+    for (index = 0; index < 0x100; index++) {
+        gFreeCellAnims[index] = &gCellAnimPool[index];
     }
 }
 
-struct Unk0207754c *func_0202b364(void) {
-    struct Unk0207754c **v1;
-    struct Unk0207754c *v2;
+struct Unk0207754c *AllocCellAnim(void) {
+    struct Unk0207754c **top;
+    struct Unk0207754c *cellAnim;
 
-    if (data_020afa48 == data_020d569c) {
+    if (gFreeCellAnimTop == gFreeCellAnimsEnd) {
         OS_Terminate();
     }
-    v1 = data_020afa48;
-    v2 = *v1;
-    data_020afa48 = v1 + 1;
-    return v2;
+    top = gFreeCellAnimTop;
+    cellAnim = *top;
+    gFreeCellAnimTop = top + 1;
+    return cellAnim;
 }
 
-void func_0202b33c(struct Unk0207754c **a0) {
-    *--data_020afa48 = *a0;
-    *a0 = 0;
+void FreeCellAnimAndClearPointer(struct Unk0207754c **cellAnim) {
+    *--gFreeCellAnimTop = *cellAnim;
+    *cellAnim = NULL;
 }
 
-void func_0202b2e8(void) {
-    data_020d529c = data_020db2a0;
-    data_020d5298 = data_020db2a0;
-    data_020d5294 = data_020e0aa0;
-    data_020d5290 = 0;
-    func_0202b3a4();
-    func_0202b438();
+void InitPictures(void) {
+    gLastPicture = gPictures;
+    gPicturesStart = gPictures;
+    gPicturesEnd = gImageQuadPool;
+    gObjPictureCount = 0;
+    InitCellAnimPool();
+    InitImageQuadPool();
 }
 
-void func_0202b284(s32 a0) {
-    s32 v1;
-    struct Unk0210bc6c *b0;
+void FreePicturesWithFlags(s32 mask) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    for (v1 = 0; v1 < 0x200; v1++) {
-        b0 = &data_020d5298[v1];
-        if (b0->mUnk_00 != 0 && (b0->mUnk_04 & a0) != 0) {
-            func_0202b1a0(&b0);
+    for (index = 0; index < 0x200; index++) {
+        picture = &gPicturesStart[index];
+        if (picture->mKind != 0 && (picture->mFlags & mask) != 0) {
+            FreePictureAndClearPointer(&picture);
         }
     }
 }
 
-void func_0202b220(s32 a0) {
-    s32 v1;
-    struct Unk0210bc6c *b0;
+void FreePicturesWithoutFlags(s32 mask) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    for (v1 = 0; v1 < 0x200; v1++) {
-        b0 = &data_020d5298[v1];
-        if (b0->mUnk_00 != 0 && (b0->mUnk_04 & a0) == 0) {
-            func_0202b1a0(&b0);
+    for (index = 0; index < 0x200; index++) {
+        picture = &gPicturesStart[index];
+        if (picture->mKind != 0 && (picture->mFlags & mask) == 0) {
+            FreePictureAndClearPointer(&picture);
         }
     }
 }
 
-struct Unk0210bc6c *func_0202b1a0(struct Unk0210bc6c **a0) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+struct Unk0210bc6c *FreePictureAndClearPointer(struct Unk0210bc6c **pictureSlot) {
+    struct Unk0210bc6c *picture;
+    struct Unk0210bc6c *animOwner;
+    struct Unk0210bc6c *quadOwner;
 
-    v1 = *a0;
-    if (!v1) {
-        return v1;
+    picture = *pictureSlot;
+    if (!picture) {
+        return picture;
     }
-    if ((u32) (v1->mUnk_00 - 3) <= 1) {
-        data_020d5290 = data_020d5290 - 1;
+    if ((u32) (picture->mKind - 3) <= 1) {
+        gObjPictureCount = gObjPictureCount - 1;
     }
-    v2 = *a0;
-    if (v2->mUnk_28 != 0) {
-        func_0202b33c(&v2->mUnk_28);
+    animOwner = *pictureSlot;
+    if (animOwner->mCellAnim != NULL) {
+        FreeCellAnimAndClearPointer(&animOwner->mCellAnim);
     }
-    v3 = *a0;
-    if (v3->mUnk_24 != 0) {
-        func_0202b3d0(&v3->mUnk_24);
+    quadOwner = *pictureSlot;
+    if (quadOwner->mQuad != NULL) {
+        FreeImageQuadAndClearPointer(&quadOwner->mQuad);
     }
-    func_020537c4(*a0, 0, 0x2c);
-    *a0 = 0;
-    return 0;
+    func_020537c4(*pictureSlot, 0, 0x2c);
+    *pictureSlot = NULL;
+    return NULL;
 }
 
-void func_0202b148(s32 a0) {
-    s32 v1;
-    struct Unk0210bc6c *b0;
+void FreePicturesOfKind(s32 kind) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    for (v1 = 0; v1 < 0x200; v1++) {
-        b0 = &data_020d5298[v1];
-        if (b0->mUnk_00 == a0) {
-            func_0202b1a0(&b0);
+    for (index = 0; index < 0x200; index++) {
+        picture = &gPicturesStart[index];
+        if (picture->mKind == kind) {
+            FreePictureAndClearPointer(&picture);
         }
     }
 }
 
-void func_0202b0f0(void) {
-    s32 v1;
-    struct Unk0210bc6c *b0;
+void FreeAllPictures(void) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    for (v1 = 0; v1 < 0x200; v1++) {
-        b0 = &data_020d5298[v1];
-        func_0202b1a0(&b0);
+    for (index = 0; index < 0x200; index++) {
+        picture = &gPicturesStart[index];
+        FreePictureAndClearPointer(&picture);
     }
-    data_020d5290 = 0;
+    gObjPictureCount = 0;
 }
 
-void *func_0202b024(s32 a0, void *a1, s32 a2, s32 a3, u16 a4) {
-    struct Unk0210bc6c *v2;
+void *CreatePicture(s32 kind, void *files, s32 cell, s32 anim, u16 flags) {
+    struct Unk0210bc6c *picture;
 
-    v2 = (struct Unk0210bc6c *) data_020d529c + 1;
-    while (v2 != data_020d529c) {
-        if (data_020d5298 != v2) {
-            if (v2 >= (struct Unk0210bc6c *) data_020d5294) {
-                v2 = data_020d5298 - 1;
-            } else if (v2->mUnk_00 == 0) {
+    picture = (struct Unk0210bc6c *) gLastPicture + 1;
+    while (picture != gLastPicture) {
+        if (gPicturesStart != picture) {
+            if (picture >= (struct Unk0210bc6c *) gPicturesEnd) {
+                picture = gPicturesStart - 1;
+            } else if (picture->mKind == 0) {
                 break;
             }
         }
-        v2++;
+        picture++;
     }
-    if (v2 == data_020d529c) {
-        return 0;
+    if (picture == gLastPicture) {
+        return NULL;
     }
-    data_020d529c = v2;
-    if ((u32) (a0 - 3) <= 1) {
-        data_020d5290 = data_020d5290 + 1;
+    gLastPicture = picture;
+    if ((u32) (kind - 3) <= 1) {
+        gObjPictureCount = gObjPictureCount + 1;
     }
-    func_0202c0ac(a0, (struct Unk0210bc6c *) v2, a1, a2, a3, a4);
-    return v2;
+    InitPicture(kind, (struct Unk0210bc6c *) picture, files, cell, anim, flags);
+    return picture;
 }
 
-void func_0202b014(struct Unk0210bc6c *a0, s16 a1, s16 a2, s16 a3) {
-    a0->mUnk_06 = a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_0a = a3;
+void PlacePicture(struct Unk0210bc6c *picture, s16 x, s16 y, s16 priority) {
+    picture->mX = x;
+    picture->mY = y;
+    picture->mPriority = priority;
 }
 
-struct Unk0210bc6c *func_0202b004(struct Unk0210bc6c *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_1c = a1 | (a2 << 5) | (a3 << 0xa);
-    return a0;
+struct Unk0210bc6c *SetPictureColor(struct Unk0210bc6c *picture, s32 red, s32 green, s32 blue) {
+    picture->mColor = red | (green << 5) | (blue << 0xa);
+    return picture;
 }
 
-void func_0202afa0(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    struct Unk0210bc6c *v3;
+void ShiftPictures(s32 mask, s32 addX, s32 addY) {
+    s32 index;
+    struct Unk0210bc6c *picture;
 
-    for (v1 = 0; v1 < 0x200; v1++) {
-        v3 = &data_020d5298[v1];
-        if (v3->mUnk_00 != 0) {
-            if ((v3->mUnk_04 & a0) == 0) {
-                v3->mUnk_06 = v3->mUnk_06 + a1;
+    for (index = 0; index < 0x200; index++) {
+        picture = &gPicturesStart[index];
+        if (picture->mKind != 0) {
+            if ((picture->mFlags & mask) == 0) {
+                picture->mX = picture->mX + addX;
             }
-            v3->mUnk_08 = v3->mUnk_08 + a2;
+            picture->mY = picture->mY + addY;
         }
     }
 }
 
-void func_0202ae20(struct Unk0202ae20 *a0, struct Unk0202add4 *a1) {
-    s32 v1;
-    s32 v2;
-    s16 *v3;
+void GetPictureRect(struct Unk0202ae20 *picture, struct Rect *rect) {
+    s32 width;
+    s32 height;
+    s16 *bounds;
 
-    if (a0->mUnk_00 == 2) {
-        a1->mUnk_00 = a0->mUnk_06;
-        func_0202ad9c(&a1->mUnk_00, 0, 0x100);
-        a1->mUnk_02 = a0->mUnk_08;
-        func_0202ad9c(&a1->mUnk_02, 0, 0xc0);
-        a1->mUnk_04 = a0->mUnk_06 + a0->mUnk_14;
-        func_0202ad9c(&a1->mUnk_04, 0, 0x100);
-        a1->mUnk_06 = a0->mUnk_08 + a0->mUnk_16;
-        func_0202ad9c(&a1->mUnk_06, 0, 0xc0);
+    if (picture->mUnk_00 == 2) {
+        rect->mLeft = picture->mUnk_06;
+        ClampS16(&rect->mLeft, 0, 0x100);
+        rect->mTop = picture->mUnk_08;
+        ClampS16(&rect->mTop, 0, 0xc0);
+        rect->mRight = picture->mUnk_06 + picture->mUnk_14;
+        ClampS16(&rect->mRight, 0, 0x100);
+        rect->mBottom = picture->mUnk_08 + picture->mUnk_16;
+        ClampS16(&rect->mBottom, 0, 0xc0);
         return;
     }
-    v1 = a0->mUnk_14;
-    v2 = a0->mUnk_16;
-    if ((a0->mUnk_04 & 0x80) != 0) {
-        v3 = &NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18)->mMaxX;
-        a1->mUnk_00 = a0->mUnk_06 + v3[2];
-        a1->mUnk_02 = a0->mUnk_08 + v3[3];
-        a1->mUnk_04 = a1->mUnk_00 + a0->mUnk_14;
-        a1->mUnk_06 = a1->mUnk_02 + a0->mUnk_16;
+    width = picture->mUnk_14;
+    height = picture->mUnk_16;
+    if ((picture->mUnk_04 & 0x80) != 0) {
+        bounds = &NNS_G2dGetCellDataByIdx(picture->mUnk_20->mUnk_20, picture->mUnk_18)->mMaxX;
+        rect->mLeft = picture->mUnk_06 + bounds[2];
+        rect->mTop = picture->mUnk_08 + bounds[3];
+        rect->mRight = rect->mLeft + picture->mUnk_14;
+        rect->mBottom = rect->mTop + picture->mUnk_16;
     } else {
-        a1->mUnk_00 = a0->mUnk_06 - v1 / 2;
-        a1->mUnk_02 = a0->mUnk_08 - v2 / 2;
-        a1->mUnk_04 = a0->mUnk_06 + v1 / 2;
-        a1->mUnk_06 = a0->mUnk_08 + v2 / 2;
+        rect->mLeft = picture->mUnk_06 - width / 2;
+        rect->mTop = picture->mUnk_08 - height / 2;
+        rect->mRight = picture->mUnk_06 + width / 2;
+        rect->mBottom = picture->mUnk_08 + height / 2;
     }
-    func_0202ad9c(&a1->mUnk_00, 0, 0x100);
-    func_0202ad9c(&a1->mUnk_02, 0, 0xc0);
-    func_0202ad9c(&a1->mUnk_04, 0, 0x100);
-    func_0202ad9c(&a1->mUnk_06, 0, 0xc0);
+    ClampS16(&rect->mLeft, 0, 0x100);
+    ClampS16(&rect->mTop, 0, 0xc0);
+    ClampS16(&rect->mRight, 0, 0x100);
+    ClampS16(&rect->mBottom, 0, 0xc0);
 }

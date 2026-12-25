@@ -5,8 +5,8 @@
 #include "main/code_0201c690.h"
 
 struct Unk0201fbf8Z;
-struct Unk020226d0;
-struct Unk020d34c4;
+struct PictureFileNames;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0201fbf8Z {
@@ -22,7 +22,7 @@ extern void (*data_020d3f08)();
 extern s32 data_020d3f0c;
 extern s32 data_020d3f10;
 extern s32 data_020d3f14[];
-extern struct Unk020d34c4 data_020d3f3c[];
+extern struct PictureFiles data_020d3f3c[];
 extern u8 data_020d3fa4[];
 extern u8 data_020d4074[];
 extern u8 data_020d40dc[];

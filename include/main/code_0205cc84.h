@@ -6,8 +6,8 @@
 struct Unk0205ba0cY;
 
 extern u8 data_020bc7f0[];
-extern struct Unk020d34c4 data_02111f00;
-extern struct Unk020d34c4 data_02111fd4;
+extern struct PictureFiles data_02111f00;
+extern struct PictureFiles data_02111fd4;
 
 void func_0205cc84(void);
 void func_0205ccc8(void);

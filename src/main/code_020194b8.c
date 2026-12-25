@@ -5514,7 +5514,7 @@ void func_02019c34(void) {
     } else if (v2->mUnk_16 == 4) {
         v2->mUnk_30.mUnk_00++;
         if (v2->mUnk_30.mUnk_04 != 0) {
-            data_020d3318 = func_0202ac14;
+            data_020d3318 = InitInfoMenuMode0;
         } else {
             data_020d3318 = func_0206e2e8;
             v2->mUnk_1a = 1;
@@ -5549,7 +5549,7 @@ s32 func_02019bc8(void) {
 
 s32 func_02019b4c(void *a0) {
     struct Unk020d3328 *v1;
-    struct Unk0202d4f8 *v2;
+    struct TextParams *v2;
     s32 v3;
 
     v1 = func_020197fc();
@@ -5558,26 +5558,26 @@ s32 func_02019b4c(void *a0) {
     }
     data_020d331c = 0;
     v2 = func_0201f4a0(0xb);
-    v2->mUnk_18 = v1->mUnk_28->mUnk_10;
+    v2->mString = v1->mUnk_28->mUnk_10;
     v3 = func_0201f4ec(0xb, a0);
-    func_0202de6c(v2->mUnk_00, v3, 0x800);
+    ResetTextModeAndAddFlags(v2->mPictureKind, v3, 0x800);
     return v3;
 }
 
 void func_02019a14(void) {
     struct Unk020d3328 *v1;
-    struct Unk020d34c4 *v2;
-    struct Unk0202d4f8 *v3;
+    struct PictureFiles *v2;
+    struct TextParams *v3;
     s32 v4;
-    struct Unk0202d4f8 *v5;
+    struct TextParams *v5;
     s32 v6;
-    struct Unk0202d4f8 *v7;
+    struct TextParams *v7;
     s32 v8;
-    struct Unk0202d4f8 *v9;
+    struct TextParams *v9;
     s32 v10;
 
     v1 = func_020197fc();
-    v2 = func_0202df58(2);
+    v2 = GetFontFiles(2);
     if (!v1->mUnk_28) {
         return;
     }
@@ -5587,12 +5587,12 @@ void func_02019a14(void) {
         v3 = func_0201f4a0(0xd);
         v4 = func_0201f4ec(0xd, v2);
         data_020d3320.mUnk_00 = v4;
-        func_0202de6c(v3->mUnk_00, v4, 0x800);
+        ResetTextModeAndAddFlags(v3->mPictureKind, v4, 0x800);
         v5 = func_0201f4a0(0xe);
-        v5->mUnk_18 = func_02019544(v1->mUnk_10)->mUnk_0c;
+        v5->mString = func_02019544(v1->mUnk_10)->mUnk_0c;
         v6 = func_0201f4ec(0xe, v2);
         data_020d3320.mUnk_04 = v6;
-        func_0202de6c(v5->mUnk_00, v6, 0x800);
+        ResetTextModeAndAddFlags(v5->mPictureKind, v6, 0x800);
         return;
     }
     data_020d3320.mUnk_04 = 0;
@@ -5600,17 +5600,17 @@ void func_02019a14(void) {
     v7 = func_0201f4a0(0xd);
     v8 = func_0201f4ec(0xd, v2);
     data_020d3320.mUnk_00 = v8;
-    func_0202de6c(v7->mUnk_00, v8, 0x800);
+    ResetTextModeAndAddFlags(v7->mPictureKind, v8, 0x800);
     v9 = func_0201f4a0(0xe);
-    v9->mUnk_18 = v1->mUnk_28->mUnk_14;
+    v9->mString = v1->mUnk_28->mUnk_14;
     v10 = func_0201f4ec(0xe, v2);
     data_020d3320.mUnk_04 = v10;
-    func_0202de6c(v9->mUnk_00, v10, 0x800);
+    ResetTextModeAndAddFlags(v9->mPictureKind, v10, 0x800);
 }
 
 void func_020199d0(void) {
-    func_0202dcb0(func_0201f4a0(0xd)->mUnk_00, data_020d3320.mUnk_00);
-    func_0202dcb0(func_0201f4a0(0xe)->mUnk_00, data_020d3320.mUnk_04);
+    DeleteText(func_0201f4a0(0xd)->mPictureKind, data_020d3320.mUnk_00);
+    DeleteText(func_0201f4a0(0xe)->mPictureKind, data_020d3320.mUnk_04);
 }
 
 void func_02019818(s32 a0) {

@@ -4,7 +4,7 @@
 #include "main/code_020187d8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Unk02057ae0Z;
 struct Unk02057b18X;
 struct Unk02057b18Z;
@@ -41,7 +41,7 @@ struct Unk02057b18Z {
     /* e */ u16 mUnk_0e;
 };
 
-extern struct Unk020d34c4 data_021118ac;
+extern struct PictureFiles data_021118ac;
 
 void func_0205781c(void);
 void func_02057860(void);

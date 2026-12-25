@@ -35,7 +35,7 @@ extern u8 *data_020b4ea4[5][12][5];
 extern struct Unk020b4cf4 *data_0210bc74;
 extern struct Unk020b5354 *data_0210bc88;
 extern s16 data_0210bc8c[];
-extern struct Unk020d34c4 data_0210bf0c;
-extern struct Unk020d34c4 data_0210bf74;
+extern struct PictureFiles data_0210bf0c;
+extern struct PictureFiles data_0210bf74;
 
 void func_020352f4(void);

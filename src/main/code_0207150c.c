@@ -22,15 +22,15 @@ u8 data_020bff0c[32] = "data/com/bg/MG_bg02_a00b.NCLR";
 
 s32 func_020716e8(void) {
     s32 v1;
-    struct Unk02019338 b4[2] = {
+    struct BackgroundFileNames b4[2] = {
         {{3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
          0,
          0,
          1},
         {{2, "data/com/bg/MG_bg02_a00b.NCGR", 0, "data/com/bg/MG_bg02_a00b.NSCR"}, 0, 2, 4}};
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     func_02038554();
@@ -42,7 +42,7 @@ s32 func_020716e8(void) {
 }
 
 void func_0207150c(void) {
-    struct Unk020226d0 b0[4] = {
+    struct PictureFileNames b0[4] = {
         {{0, 0, "data/com/obj/MG_a_ksp00*.NCBR", "data/com/obj/MG_a_ksp00.NCER", "data/com/obj/MG_a_ksp00.NANR",
           "data/com/obj/MG_a_ksp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG003_sp10.NCBR", "data/yama/sp/MG003_sp10.NCER", "data/yama/sp/MG003_sp10.NANR",
@@ -51,23 +51,23 @@ void func_0207150c(void) {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", 0, "data/com/obj/MG_b_ksp00.NCLR"}}};
 
     if (data_02113b5c->mUnk_00 == 1) {
-        b0[0].mUnk_00.mUnk_08[0x16] = 0x34;
-        b0[0].mUnk_00.mUnk_0c[0x16] = 0x34;
-        b0[0].mUnk_00.mUnk_10[0x16] = 0x34;
-        b0[0].mUnk_00.mUnk_14[0x16] = 0x34;
+        b0[0].mSource.mNcbrName[0x16] = 0x34;
+        b0[0].mSource.mCellsName[0x16] = 0x34;
+        b0[0].mSource.mCellAnimsName[0x16] = 0x34;
+        b0[0].mSource.mPaletteName[0x16] = 0x34;
     } else {
-        b0[0].mUnk_00.mUnk_08[0x16] = 0x30;
-        b0[0].mUnk_00.mUnk_0c[0x16] = 0x30;
-        b0[0].mUnk_00.mUnk_10[0x16] = 0x30;
-        b0[0].mUnk_00.mUnk_14[0x16] = 0x30;
+        b0[0].mSource.mNcbrName[0x16] = 0x30;
+        b0[0].mSource.mCellsName[0x16] = 0x30;
+        b0[0].mSource.mCellAnimsName[0x16] = 0x30;
+        b0[0].mSource.mPaletteName[0x16] = 0x30;
     }
-    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_08 + 0x15), data_020bfeb8, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_0c + 0x15), data_020bfec4, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_10 + 0x15), data_020bfed0, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[1].mUnk_00.mUnk_14 + 0x15), data_020bfedc, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[2].mUnk_00.mUnk_04 + 0x16), data_020bfee8, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[2].mUnk_00.mUnk_0c + 0x16), data_020bfef4, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[2].mUnk_00.mUnk_14 + 0x16), data_020bff00, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[1].mSource.mNcbrName + 0x15), data_020bfeb8, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[1].mSource.mCellsName + 0x15), data_020bfec4, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[1].mSource.mCellAnimsName + 0x15), data_020bfed0, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[1].mSource.mPaletteName + 0x15), data_020bfedc, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[2].mSource.mCharsName + 0x16), data_020bfee8, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[2].mSource.mCellsName + 0x16), data_020bfef4, data_02113b5c->mUnk_04);
+    OS_SPrintf((char *) (b0[2].mSource.mPaletteName + 0x16), data_020bff00, data_02113b5c->mUnk_04);
     LoadPictureFiles(&b0[0], &data_02113b6c);
     LoadPictureFiles(&b0[1], &data_02113bd4);
     LoadPictureFiles(&b0[2], &data_02113c3c);

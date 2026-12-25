@@ -26,50 +26,50 @@
 #include "sprite_animation_control.h"
 #include "registers.h"
 
-struct Unk0202c610 *data_020e82a0;
+struct Shape *gShapesStart;
 
-s32 func_0202c610(struct Unk0202c610 *a0) {
-    if (a0->mUnk_1c == 0) {
-        return 0;
+BOOL IsShapeDrawable(struct Shape *shape) {
+    if (shape->mAlpha == 0) {
+        return FALSE;
     }
-    if (a0->mUnk_10 == 0 || a0->mUnk_12 == 0) {
-        return 0;
+    if (shape->mUnk_10 == 0 || shape->mUnk_12 == 0) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0202c5e4(struct Unk0202c610 **a0) {
-    struct Unk0202c610 *v1;
+void FreeShapeAndClearPointer(struct Shape **shapeSlot) {
+    struct Shape *shape;
 
-    v1 = *a0;
-    if (v1 == 0) {
+    shape = *shapeSlot;
+    if (shape == NULL) {
         return;
     }
-    func_020537c4(v1, 0, 0x28);
-    *a0 = 0;
+    func_020537c4(shape, 0, 0x28);
+    *shapeSlot = NULL;
 }
 
-void func_0202c59c(void) {
+void FreeAllShapes(void) {
     s32 i;
-    struct Unk0202c610 *b0;
+    struct Shape *shape;
 
     for (i = 0; i < 4; i++) {
-        b0 = &data_020e82a0[i];
-        func_0202c5e4(&b0);
+        shape = &gShapesStart[i];
+        FreeShapeAndClearPointer(&shape);
     }
 }
 
-void func_0202c570(void) {
+void InitGraphics(void) {
     G3X_Init();
     G3X_InitMtxStack();
-    func_0202c4f8();
-    func_0202c1e8();
+    ClearVram();
+    InitScreens();
     InitRenderers();
-    func_0202c15c();
+    InitState3d();
     InitVBlankIntr();
 }
 
-void func_0202c4f8(void) {
+void ClearVram(void) {
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
@@ -79,7 +79,7 @@ void func_0202c4f8(void) {
     MIi_CpuClearFast(0, (void *) HW_DB_BG_PLTT, 0x400);
 }
 
-void func_0202c490(void) {
+void ResetDisplayAndVramPools(void) {
     GX_DisableBankForARM7();
     GX_DisableBankForBG();
     GX_DisableBankForBGExtPltt();
@@ -93,13 +93,13 @@ void func_0202c490(void) {
     GX_DisableBankForSubOBJExtPltt();
     GX_DisableBankForTex();
     GX_DisableBankForTexPltt();
-    func_0202c4f8();
+    ClearVram();
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
     func_0206ecb8();
 }
 
-void func_0202c3c4(void) {
+void InitDisplayAndVramPools(void) {
     GX_SetBankForTex(1);
     GX_SetBankForBG(2);
     GX_SetBankForOBJ(0x50);
@@ -110,14 +110,14 @@ void func_0202c3c4(void) {
     GX_SetBankForSubOBJ(8);
     GXS_SetGraphicsMode(0);
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & 0xffcfffef;
-    func_0202c240();
+    ResetBgRegisters();
     func_0206ed08(0, 0xb, 0x20000);
     func_0206ed08(1, 0xb, 0x4000);
     func_0206ed08(2, 7, 0x14000);
     func_0206ed08(3, 7, 0x20000);
 }
 
-void func_0202c240(void) {
+void ResetBgRegisters(void) {
     *(volatile s32 *) 0x4000014 = 0;
     *(volatile s32 *) 0x4000018 = 0;
     *(volatile s32 *) 0x400001c = 0;
@@ -140,287 +140,290 @@ void func_0202c240(void) {
     reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
 }
 
-void func_0202c1e8(void) {
-    func_0202c3c4();
+void InitScreens(void) {
+    InitDisplayAndVramPools();
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
     func_0207713c();
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_0202cc20(-0x10);
-    func_0202cc20(0x10);
+    SetBrightness(-0x10);
+    SetBrightness(0x10);
 }
 
-s32 func_0202c1a0(s32 a0) {
-    s32 v1;
-    s32 v2;
+s32 SetDisplaysOn(s32 displaysOn) {
+    s32 onValue;
+    s32 offValue;
 
     OS_WaitVBlankIntr();
-    if (a0 == 1) {
+    if (displaysOn == 1) {
         GX_DispOn();
-        v1 = *(volatile s32 *) 0x4001000 | 0x10000;
-        *(volatile s32 *) 0x4001000 = v1;
-        return v1;
+        onValue = *(volatile s32 *) 0x4001000 | 0x10000;
+        *(volatile s32 *) 0x4001000 = onValue;
+        return onValue;
     }
     GX_DispOff();
-    v2 = *(volatile s32 *) 0x4001000 & ~0x10000;
-    *(volatile s32 *) 0x4001000 = v2;
-    return v2;
+    offValue = *(volatile s32 *) 0x4001000 & ~0x10000;
+    *(volatile s32 *) 0x4001000 = offValue;
+    return offValue;
 }
 
-s32 func_0202c15c(void) {
-    s32 v1;
+s32 InitState3d(void) {
+    s32 control;
 
     *(volatile s32 *) 0x40004c0 = 0x4210ffff;
     *(volatile s32 *) 0x40004c4 = 0x4210;
-    v1 = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    reg_G3X_DISP3DCNT = v1;
-    return v1;
+    control = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
+    reg_G3X_DISP3DCNT = control;
+    return control;
 }
 
-void func_0202c0ac(s32 a0, struct Unk0210bc6c *a1, void *a2, s32 a3, s32 a4, u16 a5) {
-    a1->mUnk_00 = a0;
-    a1->mUnk_20 = a2;
-    if (a1->mUnk_00 == 2) {
-        func_0202b4b8(a1);
-    } else if (a4 != -1) {
-        func_0202bfe4(a1, a4);
+void InitPicture(s32 kind, struct Unk0210bc6c *picture, void *files, s32 cell, s32 anim, u16 flags) {
+    picture->mKind = kind;
+    picture->mFiles = files;
+    if (picture->mKind == 2) {
+        InitImagePicture(picture);
+    } else if (anim != -1) {
+        SetPictureAnim(picture, anim);
     } else {
-        func_0202c03c(a1, a3);
+        SetPictureCell(picture, cell);
     }
-    a1->mUnk_0e = 0x1000;
-    a1->mUnk_0c = a1->mUnk_0e;
-    a1->mUnk_1a = 0x1f;
-    func_0202b004(a1, 0x1f, 0x1f, 0x1f);
-    func_0202bc44(a1, a5);
+    picture->mScaleY = 0x1000;
+    picture->mScaleX = picture->mScaleY;
+    picture->mAlpha = 0x1f;
+    SetPictureColor(picture, 0x1f, 0x1f, 0x1f);
+    SetPictureFlags(picture, flags);
     if (func_020197fc()->mUnk_1a != 1) {
         return;
     }
-    if (a1->mUnk_00 != 4) {
+    if (picture->mKind != 4) {
         return;
     }
-    func_0202bb50(a1, 1);
+    SetPictureObjMode(picture, 1);
 }
 
-void func_0202c03c(struct Unk0210bc6c *a0, s32 a1) {
-    s16 *v1;
+void SetPictureCell(struct Unk0210bc6c *picture, s32 cell) {
+    s16 *bounds;
 
-    a0->mUnk_18 = a1 & 0xff;
-    v1 = &NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18)->mMaxX;
-    a0->mUnk_14 = ((v1[0] < 0 ? -v1[0] : v1[0]) + (v1[2] < 0 ? -v1[2] : v1[2])) & 0xff;
-    a0->mUnk_16 = ((v1[1] < 0 ? -v1[1] : v1[1]) + (v1[3] < 0 ? -v1[3] : v1[3])) & 0xff;
+    picture->mImageIndex = cell & 0xff;
+    bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
+    picture->mWidth = ((bounds[0] < 0 ? -bounds[0] : bounds[0]) + (bounds[2] < 0 ? -bounds[2] : bounds[2])) & 0xff;
+    picture->mHeight = ((bounds[1] < 0 ? -bounds[1] : bounds[1]) + (bounds[3] < 0 ? -bounds[3] : bounds[3])) & 0xff;
 }
 
-void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1) {
-    struct Unk020d34c4 *v1;
+void SetPictureAnim(struct Unk0210bc6c *picture, s32 sequence) {
+    struct PictureFiles *files;
 
-    if (a0->mUnk_28) {
-        func_0202b33c(&a0->mUnk_28);
+    if (picture->mCellAnim) {
+        FreeCellAnimAndClearPointer(&picture->mCellAnim);
     }
-    a0->mUnk_28 = func_0202b364();
-    v1 = a0->mUnk_20;
-    NNS_G2dInitCellAnimation((NNSG2dCellAnimation *) a0->mUnk_28, v1->mUnk_24->mPSequenceArrayHead, v1->mUnk_20);
-    func_0202bf38(a0, a1);
+    picture->mCellAnim = AllocCellAnim();
+    files = picture->mFiles;
+    NNS_G2dInitCellAnimation((NNSG2dCellAnimation *) picture->mCellAnim, files->mCellAnims->mPSequenceArrayHead,
+                             files->mCells);
+    SetPictureAnimSequence(picture, sequence);
 }
 
-void func_0202bf38(struct Unk0210bc6c *a0, s32 a1) {
-    s16 *v1;
+void SetPictureAnimSequence(struct Unk0210bc6c *picture, s32 sequence) {
+    s16 *bounds;
 
-    NNS_G2dSetCellAnimationSequence((NNSG2dCellAnimation *) (a0->mUnk_28),
-                                    NNS_G2dGetAnimSequenceByIdx(a0->mUnk_20->mUnk_24, (u16) a1));
-    NNS_G2dSetCellAnimationCurrentFrame(a0->mUnk_28, 0);
-    a0->mUnk_28->mUnk_08 = 1;
-    a0->mUnk_18 = a1 & 0xff;
-    v1 = &a0->mUnk_28->mUnk_2c->mMaxX;
-    a0->mUnk_14 = ((v1[0] < 0 ? -v1[0] : v1[0]) + (v1[2] < 0 ? -v1[2] : v1[2])) & 0xff;
-    a0->mUnk_16 = ((v1[1] < 0 ? -v1[1] : v1[1]) + (v1[3] < 0 ? -v1[3] : v1[3])) & 0xff;
+    NNS_G2dSetCellAnimationSequence((NNSG2dCellAnimation *) (picture->mCellAnim),
+                                    NNS_G2dGetAnimSequenceByIdx(picture->mFiles->mCellAnims, (u16) sequence));
+    NNS_G2dSetCellAnimationCurrentFrame(picture->mCellAnim, 0);
+    picture->mCellAnim->mUnk_08 = 1;
+    picture->mImageIndex = sequence & 0xff;
+    bounds = &picture->mCellAnim->mUnk_2c->mMaxX;
+    picture->mWidth = ((bounds[0] < 0 ? -bounds[0] : bounds[0]) + (bounds[2] < 0 ? -bounds[2] : bounds[2])) & 0xff;
+    picture->mHeight = ((bounds[1] < 0 ? -bounds[1] : bounds[1]) + (bounds[3] < 0 ? -bounds[3] : bounds[3])) & 0xff;
 }
 
-void func_0202beb4(struct Unk0210bc6c *a0) {
-    struct Unk0207754c *v1;
-    s32 v2;
-    struct Unk021139dc *v3;
-    u16 v4;
+void RandomizePictureAnimTime(struct Unk0210bc6c *picture) {
+    struct Unk0207754c *cellAnim;
+    s32 range;
+    struct Unk021139dc *random;
+    u16 frames;
 
-    v1 = a0->mUnk_28;
-    if (!v1) {
+    cellAnim = picture->mCellAnim;
+    if (!cellAnim) {
         return;
     }
-    v2 = v1->mUnk_18->mUnk_0c->mUnk_04;
-    v3 = func_0206eab8();
-    v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-    if (v2 == 0) {
-        v4 = v3->mUnk_00 >> 0x10;
+    range = cellAnim->mUnk_18->mUnk_0c->mUnk_04;
+    random = func_0206eab8();
+    random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+    if (range == 0) {
+        frames = random->mUnk_00 >> 0x10;
     } else {
-        v4 = (u32) ((v3->mUnk_00 >> 0x10) * v2) >> 0x10;
+        frames = (u32) ((random->mUnk_00 >> 0x10) * range) >> 0x10;
     }
-    NNS_G2dTickAnimCtrl((NNSG2dCellAnimation *) a0->mUnk_28, v4 << 0xc);
+    NNS_G2dTickAnimCtrl((NNSG2dCellAnimation *) picture->mCellAnim, frames << 0xc);
 }
 
-void func_0202bea8(struct Unk0210bc6c *a0, s32 a1) {
-    a0->mUnk_28->mUnk_10 = a1;
+void SetPictureAnimSpeed(struct Unk0210bc6c *picture, s32 speed) {
+    picture->mCellAnim->mUnk_10 = speed;
 }
 
-void func_0202be24(s32 a0, struct Unk0210bc6c *a1) {
-    s32 v1;
+void RestartPictureAnim(s32 playMode, struct Unk0210bc6c *picture) {
+    s32 speed;
 
-    v1 = a1->mUnk_28->mUnk_10;
-    if (a0 == 1) {
-        if (v1 < 0) {
-            func_0202bea8(a1, -v1);
+    speed = picture->mCellAnim->mUnk_10;
+    if (playMode == 1) {
+        if (speed < 0) {
+            SetPictureAnimSpeed(picture, -speed);
         }
-        a1->mUnk_28->mUnk_04 = 0;
-        a1->mUnk_28->mUnk_14 = 0;
+        picture->mCellAnim->mUnk_04 = 0;
+        picture->mCellAnim->mUnk_14 = 0;
     } else {
-        if (v1 > 0) {
-            func_0202bea8(a1, -v1);
+        if (speed > 0) {
+            SetPictureAnimSpeed(picture, -speed);
         }
-        a1->mUnk_28->mUnk_14 = a0;
+        picture->mCellAnim->mUnk_14 = playMode;
     }
-    NNS_G2dResetAnimCtrlState((NNSG2dCellAnimation *) a1->mUnk_28);
-    a1->mUnk_28->mUnk_08 = 1;
+    NNS_G2dResetAnimCtrlState((NNSG2dCellAnimation *) picture->mCellAnim);
+    picture->mCellAnim->mUnk_08 = 1;
 }
 
-s32 func_0202bdf4(struct Unk0210bc6c *a0) {
-    struct Unk0207754c *v1;
-    s32 v2;
+BOOL IsPictureAnimFinished(struct Unk0210bc6c *picture) {
+    struct Unk0207754c *cellAnim;
+    s32 finished;
 
-    if (!a0) {
-        return 1;
+    if (!picture) {
+        return TRUE;
     }
-    v1 = a0->mUnk_28;
-    if (!v1) {
-        return 1;
+    cellAnim = picture->mCellAnim;
+    if (!cellAnim) {
+        return TRUE;
     }
-    if (v1->mUnk_08 == 0) {
-        v2 = 1;
+    if (cellAnim->mUnk_08 == 0) {
+        finished = TRUE;
     } else {
-        v2 = 0;
+        finished = FALSE;
     }
-    return v2;
+    return finished;
 }
 
-s32 func_0202bdcc(struct Unk0210bc6c *a0) {
-    struct Unk0207754c *v1;
+s32 GetPictureAnimFrame(struct Unk0210bc6c *picture) {
+    struct Unk0207754c *cellAnim;
 
-    v1 = a0->mUnk_28;
-    if (!v1) {
+    cellAnim = picture->mCellAnim;
+    if (!cellAnim) {
         return 0;
     }
-    return NNS_G2dGetAnimCtrlCurrentFrame((NNSG2dCellAnimation *) v1);
+    return NNS_G2dGetAnimCtrlCurrentFrame((NNSG2dCellAnimation *) cellAnim);
 }
 
-void func_0202bda4(struct Unk0210bc6c *a0) {
-    if (!a0->mUnk_28) {
+void FreePictureAnim(struct Unk0210bc6c *picture) {
+    if (!picture->mCellAnim) {
         return;
     }
-    func_0202b33c(&a0->mUnk_28);
+    FreeCellAnimAndClearPointer(&picture->mCellAnim);
 }
 
-void func_0202bd2c(struct Unk0210bc6c *a0) {
-    s32 v4;
-    s32 v3;
-    NNSG2dCellOAMAttrData *v2;
-    NNSG2dCellDataWithBR *v1;
+void SetPictureWindowMode(struct Unk0210bc6c *picture) {
+    s32 count;
+    s32 index;
+    NNSG2dCellOAMAttrData *oam;
+    NNSG2dCellDataWithBR *cell;
 
-    if (a0->mUnk_00 == 1) {
+    if (picture->mKind == 1) {
         return;
     }
-    if (a0->mUnk_28 != 0) {
+    if (picture->mCellAnim != NULL) {
         return;
     }
-    v1 = NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v2 = v1->mPOamAttrArray;
-    v3 = 0;
-    v4 = v1->mNumOAMAttrs;
-    if (v4 <= 0) {
+    cell = NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex);
+    oam = cell->mPOamAttrArray;
+    index = 0;
+    count = cell->mNumOAMAttrs;
+    if (count <= 0) {
         return;
     }
     do {
-        v3++;
-        v2->mAttr0 = (v2->mAttr0 & ~0xc00) | 0x800;
-        v2++;
-    } while (v3 < v1->mNumOAMAttrs);
+        index++;
+        oam->mAttr0 = (oam->mAttr0 & ~0xc00) | 0x800;
+        oam++;
+    } while (index < cell->mNumOAMAttrs);
 }
 
-void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
+void SetPictureMosaic(struct Unk0210bc6c *picture, s32 mosaicX, s32 mosaicY) {
     s32 i;
-    s32 v1;
-    NNSG2dCellOAMAttrData *v3;
-    NNSG2dCellDataWithBR *v2;
+    s32 enable;
+    NNSG2dCellOAMAttrData *oam;
+    NNSG2dCellDataWithBR *cell;
 
-    v1 = 1;
-    if (a0->mUnk_00 == 1) {
+    enable = 1;
+    if (picture->mKind == 1) {
         return;
     }
-    if (a0->mUnk_28 != 0) {
+    if (picture->mCellAnim != NULL) {
         return;
     }
-    if (a1 == 0 && a2 == 0) {
-        v1 = 0;
+    if (mosaicX == 0 && mosaicY == 0) {
+        enable = 0;
     }
-    v2 = NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v3 = v2->mPOamAttrArray;
-    for (i = 0; i < v2->mNumOAMAttrs; i++) {
-        v3->mAttr0 = (v3->mAttr0 & ~0x1000) | (v1 << 0xc);
-        v3++;
+    cell = NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex);
+    oam = cell->mPOamAttrArray;
+    for (i = 0; i < cell->mNumOAMAttrs; i++) {
+        oam->mAttr0 = (oam->mAttr0 & ~0x1000) | (enable << 0xc);
+        oam++;
     }
-    if (a0->mUnk_00 == 3) {
-        ((vu8 *) &reg_G2_MOSAIC)[1] = a1 | (a2 << 4);
+    if (picture->mKind == 3) {
+        ((vu8 *) &reg_G2_MOSAIC)[1] = mosaicX | (mosaicY << 4);
     } else {
-        ((vu8 *) &reg_G2S_DB_MOSAIC)[1] = a1 | (a2 << 4);
+        ((vu8 *) &reg_G2S_DB_MOSAIC)[1] = mosaicX | (mosaicY << 4);
     }
 }
 
-void func_0202bc4c(struct Unk0210bc6c *a0, s32 a1) {
-    a0->mUnk_1a = a1 & 0xff;
-    func_0202ad64((s8 *) (&a0->mUnk_1a), 0, 0x1f);
+void SetPictureAlpha(struct Unk0210bc6c *picture, s32 alpha) {
+    picture->mAlpha = alpha & 0xff;
+    ClampS8((s8 *) (&picture->mAlpha), 0, 0x1f);
 }
 
-struct Unk0210bc6c *func_0202bc44(struct Unk0210bc6c *a0, s32 a1) {
-    a0->mUnk_04 = a1;
-    return a0;
+struct Unk0210bc6c *SetPictureFlags(struct Unk0210bc6c *picture, s32 flags) {
+    picture->mFlags = flags;
+    return picture;
 }
 
-void func_0202bbc0(struct Unk0210bc6c *a0) {
+void ApplyPicturePriority(struct Unk0210bc6c *picture) {
     s32 i;
-    NNSG2dCellOAMAttrData *v4;
-    NNSG2dCellDataWithBR *v3;
+    NNSG2dCellOAMAttrData *oam;
+    NNSG2dCellDataWithBR *cell;
 
-    if (a0->mUnk_00 == 1) {
+    if (picture->mKind == 1) {
         return;
     }
-    func_0202ad9c(&a0->mUnk_0a, 0, 3);
-    v3 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c : NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v4 = v3->mPOamAttrArray;
-    for (i = 0; i < v3->mNumOAMAttrs; i++, v4++) {
-        v4->mAttr2 = (v4->mAttr2 & ~0xc00) | (a0->mUnk_0a << 0xa);
+    ClampS16(&picture->mPriority, 0, 3);
+    cell = picture->mCellAnim != NULL ? picture->mCellAnim->mUnk_2c
+                                      : NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex);
+    oam = cell->mPOamAttrArray;
+    for (i = 0; i < cell->mNumOAMAttrs; i++, oam++) {
+        oam->mAttr2 = (oam->mAttr2 & ~0xc00) | (picture->mPriority << 0xa);
     }
 }
 
-void func_0202bb50(struct Unk0210bc6c *a0, s32 a1) {
+void SetPictureObjMode(struct Unk0210bc6c *picture, s32 mode) {
     s32 i;
-    NNSG2dCellOAMAttrData *v3;
-    NNSG2dCellDataWithBR *v2;
+    NNSG2dCellOAMAttrData *oam;
+    NNSG2dCellDataWithBR *cell;
 
-    if ((a0->mUnk_04 & 0x800) != 0) {
+    if ((picture->mFlags & 0x800) != 0) {
         return;
     }
-    v2 = a0->mUnk_28 != 0 ? a0->mUnk_28->mUnk_2c : NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
-    v3 = v2->mPOamAttrArray;
-    for (i = 0; i < v2->mNumOAMAttrs; i++) {
-        v3->mAttr0 = (v3->mAttr0 & ~0xc00) | (a1 << 0xa);
-        v3++;
+    cell = picture->mCellAnim != NULL ? picture->mCellAnim->mUnk_2c
+                                      : NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex);
+    oam = cell->mPOamAttrArray;
+    for (i = 0; i < cell->mNumOAMAttrs; i++) {
+        oam->mAttr0 = (oam->mAttr0 & ~0xc00) | (mode << 0xa);
+        oam++;
     }
 }
 
-void func_0202bb04(s32 a0) {
+void SetSubPicturesHidden(s32 hidden) {
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
-        if (data_020db2a0[i].mUnk_00 == 4 && (data_020db2a0[i].mUnk_04 & 0x800) == 0) {
-            if (a0 != 0) {
-                data_020db2a0[i].mUnk_04 |= 0x200;
+        if (gPictures[i].mKind == 4 && (gPictures[i].mFlags & 0x800) == 0) {
+            if (hidden != 0) {
+                gPictures[i].mFlags |= 0x200;
             } else {
-                data_020db2a0[i].mUnk_04 &= ~0x200;
+                gPictures[i].mFlags &= ~0x200;
             }
         }
     }

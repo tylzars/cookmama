@@ -22,8 +22,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020d34c4 data_0210d024;
-struct Unk020d34c4 data_0210d08c;
+struct PictureFiles data_0210d024;
+struct PictureFiles data_0210d08c;
 
 struct Unk0210bc6c *data_0210d114[0x2b];
 
@@ -40,17 +40,17 @@ void func_0203af38(s32 a0) {
     do {
         v3 = func_0206eab8();
         v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-        data_0210d114[a0]->mUnk_06 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x8c) >> 0x10) + 0x3c;
+        data_0210d114[a0]->mX = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x8c) >> 0x10) + 0x3c;
         v4 = func_0206eab8();
         v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-        data_0210d114[a0]->mUnk_08 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x8c) >> 0x10) + 0xa;
+        data_0210d114[a0]->mY = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x8c) >> 0x10) + 0xa;
         v5 = data_0210d114[a0];
-        v8 = v5->mUnk_06 - 0x82;
-        v7 = v5->mUnk_08 - 0x50;
+        v8 = v5->mX - 0x82;
+        v7 = v5->mY - 0x50;
     } while (v8 * v8 + v7 * v7 > v1->mUnk_3c * v1->mUnk_3c);
     v9 = func_0206eab8();
     v9->mUnk_00 = v9->mUnk_04 * v9->mUnk_00 + v9->mUnk_08;
-    func_0202bfe4(data_0210d114[a0], (u16) ((u32) ((v9->mUnk_00 >> 0x10) * 2) >> 0x10));
+    SetPictureAnim(data_0210d114[a0], (u16) ((u32) ((v9->mUnk_00 >> 0x10) * 2) >> 0x10));
     PlaySoundEffect(0x67);
 }
 
@@ -81,7 +81,7 @@ void func_0203ad5c(void) {
     v2 = func_020197fc();
     data_0210ceb0 = v2;
     v2->mUnk_30.mUnk_01 = 4;
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
@@ -103,14 +103,14 @@ void func_0203ad5c(void) {
         v7 = v4 + 0x11;
         v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
         ((s32 *) &data_0210cf34)[v7] =
-            (s32) func_0202b024(1, &data_0210cfbc, -1, (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 2) >> 0x10), 0);
-        func_0202b014((struct Unk0210bc6c *) ((s32 *) &data_0210cf34)[v7], -0x32, 0, 7);
+            (s32) CreatePicture(1, &data_0210cfbc, -1, (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 2) >> 0x10), 0);
+        PlacePicture((struct Unk0210bc6c *) ((s32 *) &data_0210cf34)[v7], -0x32, 0, 7);
         data_0210ceb4[v4].mUnk_00 = 0;
         v4++;
     } while (v4 < 0x10);
     func_0203ab9c();
     func_0203aa48();
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_0203ad38(void) {
@@ -125,8 +125,8 @@ void func_0203ad38(void) {
 void func_0203acfc(void) {
     s32 v1;
 
-    func_0202dd48();
-    func_0202b0f0();
+    DeleteAllTexts();
+    FreeAllPictures();
     for (v1 = 0; v1 < 0x22; v1++) {
         data_0210cf34.mUnk_00[v1] = 0;
     }
@@ -135,14 +135,14 @@ void func_0203acfc(void) {
 
 s32 func_0203ac90(void) {
     s32 v1;
-    struct Unk02019338 b0 = {
+    struct BackgroundFileNames b0 = {
         {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
         0,
         0,
         1};
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     func_02038554();
     LoadBackground(&b0, 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
@@ -152,7 +152,7 @@ s32 func_0203ac90(void) {
 }
 
 void func_0203ac18(void) {
-    struct Unk020226d0 b0[3] = {
+    struct PictureFileNames b0[3] = {
         {{0, 0, "data/tonaki/obj/MG033_sp00.NCBR", "data/tonaki/obj/MG033_sp00.NCER", "data/tonaki/obj/MG033_sp00.NANR",
           "data/tonaki/obj/MG033_sp00.NCLR"}},
         {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},

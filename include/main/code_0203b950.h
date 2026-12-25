@@ -4,14 +4,14 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk0203bc00Z;
 struct Unk0203bd34Z;
 struct Unk0203be8cZ;
 struct Unk0203bf5cZ;
 struct Unk0203c058Z;
 struct Unk0203c10cZ;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210b878B;
 struct Unk0210bc6c;
 
@@ -70,10 +70,10 @@ struct Unk0203c10cZ {
 };
 
 extern u8 data_020b7100[];
-extern struct Unk020d34c4 data_0210d1c0;
-extern struct Unk020d34c4 data_0210d228;
-extern struct Unk020d34c4 data_0210d290;
-extern struct Unk020d34c4 data_0210d2f8;
+extern struct PictureFiles data_0210d1c0;
+extern struct PictureFiles data_0210d228;
+extern struct PictureFiles data_0210d290;
+extern struct PictureFiles data_0210d2f8;
 extern struct Unk0210b878B *data_0210d360;
 extern struct Unk0210bc6c *data_0210d364[4];
 

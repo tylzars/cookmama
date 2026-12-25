@@ -30,30 +30,30 @@ void func_0202692c(void) {
         case 0:
             v3 = data_020d4c6c;
             if (v3 == 1 || v3 == 3) {
-                v1->mUnk_2c[0] = func_0202b024(3, data_020d4ce0, -1, 0, 0x800);
-                func_0202b014(v1->mUnk_2c[0], 0x80, 0x60, 2);
-                v1->mUnk_30 = func_0202b024(3, data_020d4ce0, -1, 1, 0);
-                func_0202b014(v1->mUnk_30, 0x80, 0x60, 1);
-                v1->mUnk_34 = func_0202b024(3, data_020d4ce0, -1, 2, 0);
-                func_0202b014(v1->mUnk_34, 0x80, 0x60, 1);
-                v1->mUnk_38 = func_0202b024(3, data_020d4ce0, 2, -1, 8);
-                func_0202b014(v1->mUnk_38, 0x80, 0x60, 3);
-                func_0202bc4c(v1->mUnk_38, 5);
-                func_0202bb50(v1->mUnk_38, 1);
+                v1->mUnk_2c[0] = CreatePicture(3, data_020d4ce0, -1, 0, 0x800);
+                PlacePicture(v1->mUnk_2c[0], 0x80, 0x60, 2);
+                v1->mUnk_30 = CreatePicture(3, data_020d4ce0, -1, 1, 0);
+                PlacePicture(v1->mUnk_30, 0x80, 0x60, 1);
+                v1->mUnk_34 = CreatePicture(3, data_020d4ce0, -1, 2, 0);
+                PlacePicture(v1->mUnk_34, 0x80, 0x60, 1);
+                v1->mUnk_38 = CreatePicture(3, data_020d4ce0, 2, -1, 8);
+                PlacePicture(v1->mUnk_38, 0x80, 0x60, 3);
+                SetPictureAlpha(v1->mUnk_38, 5);
+                SetPictureObjMode(v1->mUnk_38, 1);
             }
             if ((u32) (data_020d4c6c - 2) <= 1) {
-                v1->mUnk_3c = func_0202b024(3, data_020d4ce0, -1, 3, 0x800);
-                func_0202b014(v1->mUnk_3c, 0x80, 0x60, 2);
-                v1->mUnk_40 = func_0202b024(3, data_020d4ce0, -1, 4, 0);
-                func_0202b014(v1->mUnk_40, 0x80, 0x60, 1);
-                v1->mUnk_44 = func_0202b024(3, data_020d4ce0, -1, 5, 0);
-                func_0202b014(v1->mUnk_44, 0x80, 0x60, 1);
-                v1->mUnk_48 = func_0202b024(3, data_020d4ce0, -1, 6, 0);
-                func_0202b014(v1->mUnk_48, 0x80, 0x60, 1);
-                v1->mUnk_4c = func_0202b024(3, data_020d4ce0, 3, -1, 8);
-                func_0202b014(v1->mUnk_4c, 0x80, 0x60, 3);
-                func_0202bc4c(v1->mUnk_4c, 5);
-                func_0202bb50(v1->mUnk_4c, 1);
+                v1->mUnk_3c = CreatePicture(3, data_020d4ce0, -1, 3, 0x800);
+                PlacePicture(v1->mUnk_3c, 0x80, 0x60, 2);
+                v1->mUnk_40 = CreatePicture(3, data_020d4ce0, -1, 4, 0);
+                PlacePicture(v1->mUnk_40, 0x80, 0x60, 1);
+                v1->mUnk_44 = CreatePicture(3, data_020d4ce0, -1, 5, 0);
+                PlacePicture(v1->mUnk_44, 0x80, 0x60, 1);
+                v1->mUnk_48 = CreatePicture(3, data_020d4ce0, -1, 6, 0);
+                PlacePicture(v1->mUnk_48, 0x80, 0x60, 1);
+                v1->mUnk_4c = CreatePicture(3, data_020d4ce0, 3, -1, 8);
+                PlacePicture(v1->mUnk_4c, 0x80, 0x60, 3);
+                SetPictureAlpha(v1->mUnk_4c, 5);
+                SetPictureObjMode(v1->mUnk_4c, 1);
             }
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
@@ -71,7 +71,7 @@ void func_0202692c(void) {
                 v5 = v1->mUnk_2c[v4];
                 if (v5) {
                     v6 = data_020d4c64;
-                    func_0202b014(v5, 0x80, (s16) (0x61 - v6 / 2), v5->mUnk_0a);
+                    PlacePicture(v5, 0x80, (s16) (0x61 - v6 / 2), v5->mPriority);
                 }
             }
             if (data_020d4c70 != 5) {
@@ -81,7 +81,7 @@ void func_0202692c(void) {
                 v8 = v1->mUnk_2c[v7];
                 if (v8) {
                     v9 = data_020d4c64;
-                    func_0202b014(v8, 0x80, (s16) (0x60 - v9 / 2), v8->mUnk_0a);
+                    PlacePicture(v8, 0x80, (s16) (0x60 - v9 / 2), v8->mPriority);
                 }
             }
             v1->mUnk_20 = v1->mUnk_20 + 1;
@@ -100,7 +100,7 @@ void func_0202692c(void) {
             v11 = v1->mUnk_2c;
             v12 = 0;
             do {
-                func_0202b1a0(v11);
+                FreePictureAndClearPointer(v11);
                 v12++;
                 v11++;
             } while (v12 < 0x14);

@@ -10,7 +10,7 @@ struct Unk0203e42cY;
 struct Unk0203e42cZ;
 struct Unk0203e9b4Z;
 struct Unk02081d30B;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210db6c;
 struct Unk0210ddc4;

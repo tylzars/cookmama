@@ -29,9 +29,9 @@ struct Unk0206191cZ {
 
 extern void (*data_02112598)();
 extern char data_0211259c[];
-extern struct Unk020d34c4 data_02112644[];
-extern struct Unk020d34c4 data_021126ac[];
-extern struct Unk020d34c4 data_02112714[];
+extern struct PictureFiles data_02112644[];
+extern struct PictureFiles data_021126ac[];
+extern struct PictureFiles data_02112714[];
 
 void func_02061654(void);
 void func_02061814(void);

@@ -8,13 +8,13 @@
 #include "main/code_0201c690.h"
 #include "main/code_02020c84.h"
 
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Unk0206e94cZ;
 struct Unk0206eaec;
 struct Unk0206ed6cZ;
 struct Unk0206ef28Z;
 struct Unk020bf1b4;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0211399c;
 struct Unk021139ac;
@@ -77,7 +77,7 @@ extern struct Unk02113a08 data_02113a08;
 extern void (*data_02113a18)();
 extern s32 data_02113a1c;
 extern struct Unk020bf1b4 *data_02113a20;
-extern struct Unk020d34c4 data_02113a8c;
+extern struct PictureFiles data_02113a8c;
 
 void func_0206e6a4(void);
 struct Unk021139ac *func_0206e764(void);
@@ -86,7 +86,7 @@ void func_0206e77c(void);
 u8 *func_0206e8b4(void);
 u8 *func_0206e908(void);
 void *func_0206e94c(s32 a0, s32 a1);
-void func_0206ea34(s32 a0, struct Unk020d34c4 *a1);
+void func_0206ea34(s32 a0, struct PictureFiles *a1);
 struct Unk021139dc *func_0206eab8(void);
 s32 func_0206eac4(s32 a0);
 void func_0206eaec(struct Unk0206eaec *a0);

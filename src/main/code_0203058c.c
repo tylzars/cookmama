@@ -57,7 +57,7 @@ void func_020306d0(void) {
     if (v9 != 0 && v5 == 1 && data_0210b1a0 == 5) {
         if (v1->mUnk_3e < 4 && v2->mUnk_02 >= v1->mUnk_3c + 0x32) {
             func_0203773c(2);
-            func_0202bfe4(data_0210b1cc.mUnk_00[0], (v1->mUnk_3e << 1) + 1);
+            SetPictureAnim(data_0210b1cc.mUnk_00[0], (v1->mUnk_3e << 1) + 1);
             v1->mUnk_00 = func_0203058c;
             return;
         }
@@ -92,28 +92,27 @@ void func_0203058c(void) {
         if ((v2 & 0x400) != 0) {
             for (v3 = 0; v3 <= 1; v3++) {
                 v4 = v3 + 0x2e;
-                if (func_0202bdf4(data_0210b1cc.mUnk_00[v4]) != 0) {
+                if (IsPictureAnimFinished(data_0210b1cc.mUnk_00[v4]) != 0) {
                     v5 = func_0206eab8();
                     v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
                     if ((u16) ((u32) ((v5->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
                         if ((v1->mUnk_24 & 1) != 0) {
-                            func_0202bfe4(data_0210b1cc.mUnk_00[v4], 6);
+                            SetPictureAnim(data_0210b1cc.mUnk_00[v4], 6);
                         } else {
-                            func_0202bfe4(data_0210b1cc.mUnk_00[v4], 7);
+                            SetPictureAnim(data_0210b1cc.mUnk_00[v4], 7);
                         }
                         v6 = func_0206eab8();
                         v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-                        data_0210b1cc.mUnk_00[v4]->mUnk_06 =
-                            (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+                        data_0210b1cc.mUnk_00[v4]->mX = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
                     }
                 }
             }
         }
     } else {
         v7 = data_0210b1cc.mUnk_00[0];
-        v8 = v7->mUnk_08;
+        v8 = v7->mY;
         if (v8 < 0xfa) {
-            v7->mUnk_08 = v8 + 2;
+            v7->mY = v8 + 2;
         }
     }
     if (func_02019808() != 3) {

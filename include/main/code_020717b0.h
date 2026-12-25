@@ -38,10 +38,10 @@ extern char *data_020c1fb4[][5];
 extern s32 data_02113ddc;
 extern struct Unk02071e7c *data_02113de4;
 extern struct Unk020722b8S *data_02113de8;
-extern struct Unk020d34c4 data_02113e54[];
-extern struct Unk020d34c4 data_02113ebc[];
-extern struct Unk020d34c4 data_02113f24[];
-extern struct Unk020d34c4 data_02113ff4[];
+extern struct PictureFiles data_02113e54[];
+extern struct PictureFiles data_02113ebc[];
+extern struct PictureFiles data_02113f24[];
+extern struct PictureFiles data_02113ff4[];
 
 void func_020717b0(void);
 void func_020717ec(void);

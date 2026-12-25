@@ -11,7 +11,7 @@ struct Unk02070d0cS;
 struct Unk02070d0cX;
 struct Unk02070d0cY;
 struct Unk020713c0Y;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02070850Y {
@@ -96,11 +96,11 @@ extern char *data_020bf978[][24][4];
 extern void (*data_02113b60)();
 extern s32 data_02113b64;
 extern s32 data_02113b68;
-extern struct Unk020d34c4 data_02113bd4;
-extern struct Unk020d34c4 data_02113c3c;
-extern struct Unk020d34c4 data_02113ca4;
-extern struct Unk020d34c4 data_02113d0c;
-extern struct Unk020d34c4 data_02113d74;
+extern struct PictureFiles data_02113bd4;
+extern struct PictureFiles data_02113c3c;
+extern struct PictureFiles data_02113ca4;
+extern struct PictureFiles data_02113d0c;
+extern struct PictureFiles data_02113d74;
 
 void func_02070850(void);
 void func_02070b6c(s32 a0, s32 a1);

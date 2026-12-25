@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0201c690.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 
 extern char data_020bfeb8[];
 extern char data_020bfec4[];

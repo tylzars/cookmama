@@ -6,14 +6,14 @@
 struct Unk020187d8;
 struct Unk02018c0cZ;
 struct Unk02019290;
-struct Unk02019338;
+struct BackgroundFileNames;
 struct Unk020193bc;
 struct Unk02019480Y;
 struct Unk02019480Z;
 struct Unk0201aac4;
 struct Unk0201aac4B;
-struct Unk02080cd0B;
-struct Unk0202d4f8;
+struct BackgroundSource;
+struct TextParams;
 struct Unk020a5780;
 struct Unk020a7358;
 struct Unk020c8198;
@@ -35,18 +35,18 @@ struct Unk02019290 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk02080cd0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ char *mUnk_04;
-    /* 8 */ char *mUnk_08;
-    /* c */ char *mUnk_0c;
+struct BackgroundSource {
+    /* 0 */ s32 mBg;
+    /* 4 */ char *mCharsName;
+    /* 8 */ char *mPaletteName;
+    /* c */ char *mScreenMapName;
 };
 
-struct Unk02019338 {
-    /* 00 */ struct Unk02080cd0B mUnk_00;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+struct BackgroundFileNames {
+    /* 00 */ struct BackgroundSource mSource;
+    /* 10 */ s32 mKeepFiles;
+    /* 14 */ s32 mScreenBase;
+    /* 18 */ s32 mCharBase;
 };
 
 struct Unk02019480Z {
@@ -82,17 +82,17 @@ struct Unk0201aac4 {
     /* 8 */ struct Unk0201aac4B mUnk_08[4];
 };
 
-struct Unk0202d4f8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
+struct TextParams {
+    /* 00 */ s32 mPictureKind;
+    /* 04 */ s16 mX;
+    /* 06 */ s16 mY;
+    /* 08 */ s16 mPriority;
+    /* 0a */ s16 mRevealDelay;
+    /* 0c */ s16 mCharWidth;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ char *mUnk_18;
+    /* 10 */ s32 mCentered;
+    /* 14 */ s32 mBounces;
+    /* 18 */ char *mString;
 };
 
 struct Unk020a5780 {
@@ -169,7 +169,7 @@ void func_02019118(void);
 void func_020191f0(void);
 s32 func_02019290(void);
 s32 func_020192e8(s32 a0);
-s32 func_02019338(struct Unk02019338 *a0);
+s32 func_02019338(struct BackgroundFileNames *a0);
 s32 func_020193bc(s32 a0);
 s32 func_020193f4(void);
 s32 func_0201943c(void);

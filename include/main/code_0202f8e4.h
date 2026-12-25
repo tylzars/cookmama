@@ -8,7 +8,7 @@
 struct Unk0201d3b0;
 struct Unk0202fb94Z;
 struct Unk02030368Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0202fb94Z {
@@ -40,7 +40,7 @@ extern u8 gInfoU01Oj02NclrName[];
 extern u8 gInfoU02Oj00NclrName[];
 extern s32 gInfoPagesAdvance;
 extern void (*gInfoPagesNextScene)();
-extern struct Unk020d34c4 gInfoPagesPictures;
+extern struct PictureFiles gInfoPagesPictures;
 extern u8 data_0210af28[];
 extern u8 data_0210aff8[];
 extern u8 data_0210b060[];

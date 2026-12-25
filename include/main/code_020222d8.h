@@ -6,12 +6,12 @@
 struct Unk020222d8Z;
 struct Unk020225acZ;
 struct Unk0202262cW;
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk0202274c;
 struct Unk020227c4X;
 struct Unk020227c4Y;
 struct Unk020228b4Y;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk020222d8Z {
@@ -67,12 +67,12 @@ struct Unk020228b4Y {
 
 extern s32 data_020d4590;
 extern s32 data_020d45a4;
-extern struct Unk020d34c4 data_020d471c[6];
+extern struct PictureFiles data_020d471c[6];
 
 void func_020222d8(void);
 void func_020225ac(void);
 s32 func_0202262c(s32 a0);
-s32 func_020226d0(struct Unk020226d0 *a0, s32 a1);
+s32 func_020226d0(struct PictureFileNames *a0, s32 a1);
 void func_0202274c(struct Unk0202274c *a0, s32 a1);
 s32 func_020227c4(s32 a0, s32 a1);
 void func_020228b4(void);

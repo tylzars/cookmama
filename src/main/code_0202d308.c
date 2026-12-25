@@ -13,413 +13,417 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk020d34c4 *data_021008bc[3];
+struct PictureFiles *gFontFiles[3];
 
-char data_020afa78[16] = "????????????";
+char gNumberString[16] = "????????????";
 
-NNSG2dBinaryFileHeader *func_0202dfa0(char *a0, void *a1, s32 a2) {
-    NNSG2dBinaryFileHeader *v1;
+NNSG2dBinaryFileHeader *LoadNcerFile(char *path, void *cells, s32 fromEnd) {
+    NNSG2dBinaryFileHeader *data;
 
-    v1 = func_0202cefc(a0, a2);
-    if (v1 == 0) {
-        return 0;
+    data = LoadFile(path, fromEnd);
+    if (data == NULL) {
+        return NULL;
     }
-    func_02076e84(v1, a1);
-    return v1;
+    func_02076e84(data, cells);
+    return data;
 }
 
-NNSG2dBinaryFileHeader *func_0202df68(char *a0, void *a1, s32 a2) {
-    NNSG2dBinaryFileHeader *v1;
+NNSG2dBinaryFileHeader *LoadNanrFile(char *path, void *cellAnims, s32 fromEnd) {
+    NNSG2dBinaryFileHeader *data;
 
-    v1 = func_0202cefc(a0, a2);
-    if (v1 == 0) {
-        return 0;
+    data = LoadFile(path, fromEnd);
+    if (data == NULL) {
+        return NULL;
     }
-    func_02076d50(v1, a1);
-    return v1;
+    func_02076d50(data, cellAnims);
+    return data;
 }
 
-struct Unk020d34c4 *func_0202df58(s32 a0) {
-    return data_021008bc[a0];
+struct PictureFiles *GetFontFiles(s32 target) {
+    return gFontFiles[target];
 }
 
-s32 func_0202df00(s32 a0) {
-    s32 v2;
-    struct Unk020e8fdcB *v1;
-    s32 k = a0 - 3;
+s32 FindFreeTextEntry(s32 pictureKind) {
+    s32 index;
+    struct TextEntry *text;
+    s32 k = pictureKind - 3;
 
-    for (v2 = 1; v2 < 0x14; v2++) {
-        v1 = &data_020e8fdc[k].mUnk_00[v2];
-        if (v1->mUnk_00 == 0 && v1->mUnk_0c[0].mUnk_03 == 0) {
-            return v2;
+    for (index = 1; index < 0x14; index++) {
+        text = &gTextTables[k].mEntries[index];
+        if (text->mStatus == 0 && text->mChars[0].mMoveInterval == 0) {
+            return index;
         }
     }
     return -1;
 }
 
-void func_0202de6c(s32 a0, s32 a1, s32 a2) {
-    s32 v2;
-    s32 v1 = a0 - 3;
+void ResetTextModeAndAddFlags(s32 pictureKind, s32 textIndex, s32 flags) {
+    s32 index;
+    s32 tableIndex = pictureKind - 3;
 
-    if (a1 < 0) {
+    if (textIndex < 0) {
         return;
     }
-    for (v2 = 0; v2 < data_020e8fdc[v1].mUnk_00[a1].mUnk_0a; v2++) {
-        func_0202bb50(data_020e8fdc[v1].mUnk_00[a1].mUnk_0c[v2].mUnk_10, 0);
-        data_020e8fdc[v1].mUnk_00[a1].mUnk_0c[v2].mUnk_10->mUnk_04 |= a2;
+    for (index = 0; index < gTextTables[tableIndex].mEntries[textIndex].mCharCount; index++) {
+        SetPictureObjMode(gTextTables[tableIndex].mEntries[textIndex].mChars[index].mPicture, 0);
+        gTextTables[tableIndex].mEntries[textIndex].mChars[index].mPicture->mFlags |= flags;
     }
 }
 
-void func_0202ddc4(s32 a0, s32 a1) {
-    s32 v2;
-    s32 v4;
-    s32 v1 = a0 - 3;
-    u16 b0[2] = {0, 0x1f};
+void SetTextsVisible(s32 pictureKind, s32 visible) {
+    s32 textIndex;
+    s32 charIndex;
+    s32 tableIndex = pictureKind - 3;
+    u16 alphas[2] = {0, 0x1f};
 
-    for (v2 = 0; v2 < 0x14; v2++) {
-        if (data_020e8fdc[v1].mUnk_00[v2].mUnk_00 != 0) {
-            for (v4 = 0; v4 < data_020e8fdc[v1].mUnk_00[v2].mUnk_0a; v4++) {
-                data_020e8fdc[v1].mUnk_00[v2].mUnk_0c[v4].mUnk_10->mUnk_1a = b0[a1];
+    for (textIndex = 0; textIndex < 0x14; textIndex++) {
+        if (gTextTables[tableIndex].mEntries[textIndex].mStatus != 0) {
+            for (charIndex = 0; charIndex < gTextTables[tableIndex].mEntries[textIndex].mCharCount; charIndex++) {
+                gTextTables[tableIndex].mEntries[textIndex].mChars[charIndex].mPicture->mAlpha = alphas[visible];
             }
         }
     }
 }
 
-void func_0202dd68(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Unk020e8fdcB *v4;
+void DeleteTextsOfKind(s32 pictureKind) {
+    s32 kindEnd;
+    s32 tableIndex;
+    s32 index;
+    struct TextEntry *text;
 
-    v1 = a0 + 1;
-    v2 = a0 - 3;
-    if (a0 >= v1) {
+    kindEnd = pictureKind + 1;
+    tableIndex = pictureKind - 3;
+    if (pictureKind >= kindEnd) {
         return;
     }
-    v3 = 0;
-    v4 = data_020e8fdc[v2].mUnk_00;
+    index = 0;
+    text = gTextTables[tableIndex].mEntries;
     do {
-        func_0202dcb0(a0, v3);
-        v3++;
-        v4->mUnk_00 = 0;
-        v4++;
-    } while (v3 < 0x14);
+        DeleteText(pictureKind, index);
+        index++;
+        text->mStatus = 0;
+        text++;
+    } while (index < 0x14);
 }
 
-void func_0202dd48(void) {
-    func_0202dd68(3);
-    func_0202dd68(4);
+void DeleteAllTexts(void) {
+    DeleteTextsOfKind(3);
+    DeleteTextsOfKind(4);
 }
 
-void func_0202dcb0(s32 a0, s32 a1) {
-    s32 v4;
-    s32 v1 = a0 - 3;
+void DeleteText(s32 pictureKind, s32 textIndex) {
+    s32 index;
+    s32 tableIndex = pictureKind - 3;
 
-    if (data_020e8fdc[v1].mUnk_00[a1].mUnk_00 == 0) {
+    if (gTextTables[tableIndex].mEntries[textIndex].mStatus == 0) {
         return;
     }
-    for (v4 = 0; v4 < data_020e8fdc[v1].mUnk_00[a1].mUnk_0a; v4++) {
-        func_0202b1a0((&data_020e8fdc[v1].mUnk_00[a1].mUnk_0c[v4].mUnk_10));
+    for (index = 0; index < gTextTables[tableIndex].mEntries[textIndex].mCharCount; index++) {
+        FreePictureAndClearPointer((&gTextTables[tableIndex].mEntries[textIndex].mChars[index].mPicture));
     }
-    data_020e8fdc[v1].mUnk_00[a1].mUnk_00 = 0;
-    func_020537c4(&data_020e8fdc[v1].mUnk_00[a1], 0, 0x96c);
+    gTextTables[tableIndex].mEntries[textIndex].mStatus = 0;
+    func_020537c4(&gTextTables[tableIndex].mEntries[textIndex], 0, 0x96c);
 }
 
-void func_0202dc24(void) {
-    struct Unk0202dc24W *v1;
-    struct Unk020e8fdcB *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void AdvanceTextReveal(void) {
+    struct TextRevealTask *task;
+    struct TextEntry *text;
+    s32 delay;
+    s32 frames;
+    s32 index;
+    s32 count;
+    s32 nextIndex;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_0c;
-    if (v2->mUnk_00 == 0) {
-        v1->mUnk_10 = 1;
+    task = GetCurrentTask();
+    text = task->mText;
+    if (text->mStatus == 0) {
+        task->mFinished = 1;
         return;
     }
-    v1->mUnk_1c = v1->mUnk_1c + 1;
-    v3 = v2->mUnk_08;
-    v4 = v1->mUnk_1c;
-    if (v4 < v3) {
+    task->mRevealFrames = task->mRevealFrames + 1;
+    delay = text->mRevealDelay;
+    frames = task->mRevealFrames;
+    if (frames < delay) {
         return;
     }
-    v5 = v1->mUnk_20;
-    v1->mUnk_20 = v5 + 1;
-    v2->mUnk_0c[(s16) v5].mUnk_10->mUnk_1a = 0x1f;
-    v6 = v2->mUnk_0a;
-    v7 = v1->mUnk_20;
-    if (v7 >= v6) {
-        v1->mUnk_10 = 1;
-        v2->mUnk_00 = 2;
+    index = task->mNextChar;
+    task->mNextChar = index + 1;
+    text->mChars[(s16) index].mPicture->mAlpha = 0x1f;
+    count = text->mCharCount;
+    nextIndex = task->mNextChar;
+    if (nextIndex >= count) {
+        task->mFinished = 1;
+        text->mStatus = 2;
     }
 }
 
-void func_0202db24(char *a0, s32 a1) {
-    s32 v6 = 0;
-    u32 v2;
-    u32 v1;
-    u32 v5;
-    u32 v3;
-    u32 v4;
-    char *v7;
-    char b0[240];
+void InsertNumber(char *text, s32 number) {
+    s32 tail = 0;
+    u32 length;
+    u32 index;
+    u32 from;
+    u32 digit;
+    u32 digitCount;
+    char *digitText;
+    char copy[240];
 
-    v2 = func_020537a0(a0);
-    func_020537c4(b0, 0, 0xf0);
-    for (v5 = 0; v5 < v2; v5++) {
-        b0[v5] = a0[v5];
+    length = func_020537a0(text);
+    func_020537c4(copy, 0, 0xf0);
+    for (from = 0; from < length; from++) {
+        copy[from] = text[from];
     }
-    for (v1 = 0; v1 < v2; v1++) {
-        if (b0[v1] == 'n') {
-            v7 = func_0202da0c(a1);
-            v4 = func_020537a0(v7);
-            for (v3 = 0; v3 < v4; v3++) {
-                a0[v1 + v3] = v7[v3];
+    for (index = 0; index < length; index++) {
+        if (copy[index] == 'n') {
+            digitText = BuildNumberString(number);
+            digitCount = func_020537a0(digitText);
+            for (digit = 0; digit < digitCount; digit++) {
+                text[index + digit] = digitText[digit];
             }
-            v5 = v1 + 1;
-            v1 += v3;
-            for (; v5 < v2; v5++) {
-                a0[v1 + v6] = b0[v5];
-                v6++;
+            from = index + 1;
+            index += digit;
+            for (; from < length; from++) {
+                text[index + tail] = copy[from];
+                tail++;
             }
             return;
         }
     }
 }
 
-char *func_0202da0c(s32 a0) {
-    s32 v2;
-    char *b0[10] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
-    char *v3 = data_020afa78;
-    s32 v1 = 1;
+char *BuildNumberString(s32 number) {
+    s32 digit;
+    char *digits[10] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    char *buffer = gNumberString;
+    s32 divisor = 1;
 
-    while (a0 / v1 > 0) {
-        v1 = v1 * 10;
+    while (number / divisor > 0) {
+        divisor = divisor * 10;
     }
-    v1 = v1 / 10;
-    func_020537c4(v3, 0, 4);
-    if (a0 == 0) {
-        func_020537b8(v3, b0[0]);
-    } else if (a0 > 0) {
+    divisor = divisor / 10;
+    func_020537c4(buffer, 0, 4);
+    if (number == 0) {
+        func_020537b8(buffer, digits[0]);
+    } else if (number > 0) {
         while (TRUE) {
-            v2 = a0 / v1;
-            func_020537b8(v3, b0[v2 % 10]);
-            if (v1 <= 1) {
+            digit = number / divisor;
+            func_020537b8(buffer, digits[digit % 10]);
+            if (divisor <= 1) {
                 break;
             }
-            v1 = v1 / 10;
+            divisor = divisor / 10;
         }
     }
-    return v3;
+    return buffer;
 }
 
-void func_0202d948(s32 a0, s32 a1) {
-    s32 v2;
-    s32 v1 = a0 - 3;
+void StartTextBounce(s32 pictureKind, s32 textIndex) {
+    s32 index;
+    s32 tableIndex = pictureKind - 3;
 
-    for (v2 = 0; v2 < data_020e8fdc[v1].mUnk_00[a1].mUnk_0a; v2++) {
-        func_0202d74c(&data_020e8fdc[v1].mUnk_00[a1], v2);
+    for (index = 0; index < gTextTables[tableIndex].mEntries[textIndex].mCharCount; index++) {
+        SetupCharBounce(&gTextTables[tableIndex].mEntries[textIndex], index);
     }
-    data_020e8fdc[v1].mUnk_00[a1].mUnk_02 = 1;
-    AddTaskWithArg(func_0202d574, 0x10, &data_020e8fdc[v1].mUnk_00[a1])->mExitCallback = func_0202d92c;
+    gTextTables[tableIndex].mEntries[textIndex].mLoopsBounce = 1;
+    AddTaskWithArg(AdvanceTextBounce, 0x10, &gTextTables[tableIndex].mEntries[textIndex])->mExitCallback =
+        ClearTextChars;
 }
 
-void func_0202d92c(struct Unk0202d92cZ *a0) {
-    func_020537c4(a0->mUnk_0c->mUnk_0c, 0, 0x960);
+void ClearTextChars(struct TextClearTask *task) {
+    func_020537c4(task->mText->mChars, 0, 0x960);
 }
 
-void func_0202d74c(struct Unk020e8fdcB *a0, s32 a1) {
-    struct Unk020e8fdcC *v2;
-    struct Unk021139dc *v3;
-    u16 v4;
-    struct Unk021139dc *v5;
-    struct Unk021139dc *v6;
-    struct Unk021139dc *v7;
-    s32 v8;
+void SetupCharBounce(struct TextEntry *text, s32 index) {
+    struct TextChar *textChar;
+    struct Unk021139dc *random;
+    u16 roll;
+    struct Unk021139dc *delayRandom;
+    struct Unk021139dc *intervalRandom;
+    struct Unk021139dc *coinRandom;
+    s32 leadDelay;
 
-    v2 = &a0->mUnk_0c[a1];
-    v2->mUnk_00 = v2->mUnk_10->mUnk_08;
-    v2->mUnk_01 = v2->mUnk_10->mUnk_08 - 6;
-    v2->mUnk_02 = 1;
-    v2->mUnk_08 = 0;
-    v2->mUnk_05 = 1;
-    v2->mUnk_0c = a1;
-    if (v2->mUnk_04 != 0) {
-        if (a1 == 0) {
-            if (a0->mUnk_0c[a0->mUnk_0a - 1].mUnk_04 == 4) {
-                v3 = func_0206eab8();
-                v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-                v4 = (u32) ((v3->mUnk_00 >> 0x10) * 0xa) >> 0x10;
-                if (v4 % 3 == 0) {
-                    v5 = func_0206eab8();
-                    v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-                    v2->mUnk_06 = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 0x3c) >> 0x10) + 0x10;
-                    v6 = func_0206eab8();
-                    v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-                    if ((u16) ((u32) ((v6->mUnk_00 >> 0x10) * 3) >> 0x10) != 0) {
-                        v2->mUnk_03 = 2;
+    textChar = &text->mChars[index];
+    textChar->mFromY = textChar->mPicture->mY;
+    textChar->mToY = textChar->mPicture->mY - 6;
+    textChar->mYPerMove = 1;
+    textChar->mDelayFrames = 0;
+    textChar->mUnk_05 = 1;
+    textChar->mIndex = index;
+    if (textChar->mBounceLegs != 0) {
+        if (index == 0) {
+            if (text->mChars[text->mCharCount - 1].mBounceLegs == 4) {
+                random = func_0206eab8();
+                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+                roll = (u32) ((random->mUnk_00 >> 0x10) * 0xa) >> 0x10;
+                if (roll % 3 == 0) {
+                    delayRandom = func_0206eab8();
+                    delayRandom->mUnk_00 = delayRandom->mUnk_04 * delayRandom->mUnk_00 + delayRandom->mUnk_08;
+                    textChar->mDelay = (u16) ((u32) ((delayRandom->mUnk_00 >> 0x10) * 0x3c) >> 0x10) + 0x10;
+                    intervalRandom = func_0206eab8();
+                    intervalRandom->mUnk_00 =
+                        intervalRandom->mUnk_04 * intervalRandom->mUnk_00 + intervalRandom->mUnk_08;
+                    if ((u16) ((u32) ((intervalRandom->mUnk_00 >> 0x10) * 3) >> 0x10) != 0) {
+                        textChar->mMoveInterval = 2;
                     } else {
-                        v7 = func_0206eab8();
-                        v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-                        v2->mUnk_03 = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 2) >> 0x10) + 1;
+                        coinRandom = func_0206eab8();
+                        coinRandom->mUnk_00 = coinRandom->mUnk_04 * coinRandom->mUnk_00 + coinRandom->mUnk_08;
+                        textChar->mMoveInterval = (u16) ((u32) ((coinRandom->mUnk_00 >> 0x10) * 2) >> 0x10) + 1;
                     }
-                    v2->mUnk_08 = 0;
-                    v2->mUnk_04 = 0;
+                    textChar->mDelayFrames = 0;
+                    textChar->mBounceLegs = 0;
                     return;
                 }
             }
-            v2->mUnk_06 = 0;
+            textChar->mDelay = 0;
         } else {
-            v8 = a0->mUnk_0c[0].mUnk_06;
-            if (v8 != 0) {
-                v2->mUnk_06 = v8 + (a1 << 2);
-                v2->mUnk_03 = a0->mUnk_0c[0].mUnk_03;
-                v2->mUnk_08 = 0;
-                v2->mUnk_04 = 0;
+            leadDelay = text->mChars[0].mDelay;
+            if (leadDelay != 0) {
+                textChar->mDelay = leadDelay + (index << 2);
+                textChar->mMoveInterval = text->mChars[0].mMoveInterval;
+                textChar->mDelayFrames = 0;
+                textChar->mBounceLegs = 0;
                 return;
             }
         }
-        v2->mUnk_06 = 0;
+        textChar->mDelay = 0;
         return;
     }
-    v2->mUnk_06 = (a1 << 2) + 0xa;
+    textChar->mDelay = (index << 2) + 0xa;
 }
 
-void func_0202d574(void) {
-    s32 v3;
-    struct Unk0202d574X *v1;
-    struct Unk020e8fdcB *v2;
-    s32 v4;
+void AdvanceTextBounce(void) {
+    s32 index;
+    struct TextBounceTask *task;
+    struct TextEntry *text;
+    s32 swapY;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_0c;
-    if (v2->mUnk_00 == 0) {
-        v1->mUnk_10 = 1;
+    task = GetCurrentTask();
+    text = task->mText;
+    if (text->mStatus == 0) {
+        task->mFinished = 1;
         return;
     }
-    for (v3 = 0; v3 < v2->mUnk_0a; v3++) {
-        if (v2->mUnk_0c[v3].mUnk_04 == 4) {
-            func_0202d74c(v2, v3);
+    for (index = 0; index < text->mCharCount; index++) {
+        if (text->mChars[index].mBounceLegs == 4) {
+            SetupCharBounce(text, index);
             continue;
         }
-        if (v2->mUnk_0c[v3].mUnk_08 > v2->mUnk_0c[v3].mUnk_06 && v1->mUnk_1c % v2->mUnk_0c[v3].mUnk_03 == 0) {
-            if (v2->mUnk_0c[v3].mUnk_00 > v2->mUnk_0c[v3].mUnk_01) {
-                v2->mUnk_0c[v3].mUnk_10->mUnk_08 -= v2->mUnk_0c[v3].mUnk_02;
-                if (v2->mUnk_0c[v3].mUnk_10->mUnk_08 <= v2->mUnk_0c[v3].mUnk_01) {
-                    v2->mUnk_0c[v3].mUnk_10->mUnk_08 = v2->mUnk_0c[v3].mUnk_01;
-                    if (v2->mUnk_0c[v3].mUnk_04 >= 3) {
-                        v2->mUnk_0c[v3].mUnk_04 = 4;
-                        if (v2->mUnk_02 == 0) {
-                            if (v3 == v2->mUnk_0a - 1) {
-                                v1->mUnk_10 = 1;
+        if (text->mChars[index].mDelayFrames > text->mChars[index].mDelay &&
+            task->mBounceFrames % text->mChars[index].mMoveInterval == 0) {
+            if (text->mChars[index].mFromY > text->mChars[index].mToY) {
+                text->mChars[index].mPicture->mY -= text->mChars[index].mYPerMove;
+                if (text->mChars[index].mPicture->mY <= text->mChars[index].mToY) {
+                    text->mChars[index].mPicture->mY = text->mChars[index].mToY;
+                    if (text->mChars[index].mBounceLegs >= 3) {
+                        text->mChars[index].mBounceLegs = 4;
+                        if (text->mLoopsBounce == 0) {
+                            if (index == text->mCharCount - 1) {
+                                task->mFinished = 1;
                             }
                         } else {
-                            func_0202d74c(v2, v3);
+                            SetupCharBounce(text, index);
                         }
                     } else {
-                        v2->mUnk_0c[v3].mUnk_04++;
-                        v4 = v2->mUnk_0c[v3].mUnk_00;
-                        v2->mUnk_0c[v3].mUnk_00 = v2->mUnk_0c[v3].mUnk_01;
-                        v2->mUnk_0c[v3].mUnk_01 = v4;
+                        text->mChars[index].mBounceLegs++;
+                        swapY = text->mChars[index].mFromY;
+                        text->mChars[index].mFromY = text->mChars[index].mToY;
+                        text->mChars[index].mToY = swapY;
                     }
                 }
             } else {
-                v2->mUnk_0c[v3].mUnk_10->mUnk_08 += v2->mUnk_0c[v3].mUnk_02;
-                if (v2->mUnk_0c[v3].mUnk_10->mUnk_08 >= v2->mUnk_0c[v3].mUnk_01) {
-                    v2->mUnk_0c[v3].mUnk_10->mUnk_08 = v2->mUnk_0c[v3].mUnk_01;
-                    if (v2->mUnk_0c[v3].mUnk_04 >= 3) {
-                        v2->mUnk_0c[v3].mUnk_04 = 4;
-                        if (v2->mUnk_02 == 0) {
-                            if (v3 == v2->mUnk_0a - 1) {
-                                v1->mUnk_10 = 1;
+                text->mChars[index].mPicture->mY += text->mChars[index].mYPerMove;
+                if (text->mChars[index].mPicture->mY >= text->mChars[index].mToY) {
+                    text->mChars[index].mPicture->mY = text->mChars[index].mToY;
+                    if (text->mChars[index].mBounceLegs >= 3) {
+                        text->mChars[index].mBounceLegs = 4;
+                        if (text->mLoopsBounce == 0) {
+                            if (index == text->mCharCount - 1) {
+                                task->mFinished = 1;
                             }
                         } else {
-                            func_0202d74c(v2, v3);
+                            SetupCharBounce(text, index);
                         }
                     } else {
-                        v2->mUnk_0c[v3].mUnk_04++;
-                        v4 = v2->mUnk_0c[v3].mUnk_00;
-                        v2->mUnk_0c[v3].mUnk_00 = v2->mUnk_0c[v3].mUnk_01;
-                        v2->mUnk_0c[v3].mUnk_01 = v4;
+                        text->mChars[index].mBounceLegs++;
+                        swapY = text->mChars[index].mFromY;
+                        text->mChars[index].mFromY = text->mChars[index].mToY;
+                        text->mChars[index].mToY = swapY;
                     }
                 }
             }
         }
-        v2->mUnk_0c[v3].mUnk_08++;
+        text->mChars[index].mDelayFrames++;
     }
-    v1->mUnk_1c++;
+    task->mBounceFrames++;
 }
 
-s32 func_0202d4f8(struct Unk0202d4f8 *a0, void *a1) {
-    s32 v1;
+s32 CreateTextFromParams(struct TextParams *params, void *font) {
+    s32 textIndex;
 
-    v1 = func_0202d308(a0->mUnk_00, a0->mUnk_04, a0->mUnk_06, a0->mUnk_08, a1, (u8 *) a0->mUnk_18, a0->mUnk_0a,
-                       a0->mUnk_0c, a0->mUnk_10);
-    if (a0->mUnk_14 == 1) {
-        func_0202d948(a0->mUnk_00, v1);
+    textIndex = CreateText(params->mPictureKind, params->mX, params->mY, params->mPriority, font,
+                           (u8 *) params->mString, params->mRevealDelay, params->mCharWidth, params->mCentered);
+    if (params->mBounces == 1) {
+        StartTextBounce(params->mPictureKind, textIndex);
     }
-    func_0202de6c(a0->mUnk_00, v1, 0x800);
-    return v1;
+    ResetTextModeAndAddFlags(params->mPictureKind, textIndex, 0x800);
+    return textIndex;
 }
 
-s32 func_0202d308(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8) {
-    s32 v1 = 0;
-    s32 v2 = 0;
-    s32 v3;
-    s32 v4;
-    s32 v5 = a0 - 3;
-    char b0[240];
+s32 CreateText(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 *text, s32 revealDelay, s32 charWidth,
+               s32 centered) {
+    s32 scanLine = 0;
+    s32 line = 0;
+    s32 textIndex;
+    s32 length;
+    s32 tableIndex = pictureKind - 3;
+    char lineText[240];
 
-    v3 = func_0202df00(a0);
-    if (v3 == -1) {
-        return v3;
+    textIndex = FindFreeTextEntry(pictureKind);
+    if (textIndex == -1) {
+        return textIndex;
     }
-    data_020e8fdc[v5].mUnk_00[v3].mUnk_00 = 1;
-    data_020e8fdc[v5].mUnk_00[v3].mUnk_08 = a6;
-    data_020e8fdc[v5].mUnk_00[v3].mUnk_04 = a0;
-    data_020e8fdc[v5].mUnk_00[v3].mUnk_0a = 0;
+    gTextTables[tableIndex].mEntries[textIndex].mStatus = 1;
+    gTextTables[tableIndex].mEntries[textIndex].mRevealDelay = revealDelay;
+    gTextTables[tableIndex].mEntries[textIndex].mPictureKind = pictureKind;
+    gTextTables[tableIndex].mEntries[textIndex].mCharCount = 0;
     while (TRUE) {
-        func_020537c4(b0, 0, 0xf0);
-        v4 = 0;
-        while (v1 <= v2) {
-            if (*(s8 *) a5 == 0) {
+        func_020537c4(lineText, 0, 0xf0);
+        length = 0;
+        while (scanLine <= line) {
+            if (*(s8 *) text == 0) {
                 break;
             }
-            if (*(s8 *) a5 == '$' || *(s8 *) a5 == '\n') {
-                if (*(s8 *) a5 == '\n') {
-                    a5++;
+            if (*(s8 *) text == '$' || *(s8 *) text == '\n') {
+                if (*(s8 *) text == '\n') {
+                    text++;
                 }
-                v1++;
-                a5++;
-                if (b0[v4] == ' ') {
-                    b0[v4] = 0;
+                scanLine++;
+                text++;
+                if (lineText[length] == ' ') {
+                    lineText[length] = 0;
                 }
             }
-            if (v1 == v2) {
-                if (v4 == 0 && *(s8 *) a5 == ' ') {
-                    a5++;
+            if (scanLine == line) {
+                if (length == 0 && *(s8 *) text == ' ') {
+                    text++;
                     continue;
                 }
-                b0[v4] = *(s8 *) a5;
-                v4++;
+                lineText[length] = *(s8 *) text;
+                length++;
             }
-            if (v1 > v2) {
+            if (scanLine > line) {
                 break;
             }
-            a5++;
+            text++;
         }
-        if (v4 == 0) {
+        if (length == 0) {
             break;
         }
-        func_0202cfb4(a0, a1, a2, a3, a4, (u8 *) b0, a6, a7, a8, v3);
-        a2 = (s16) (a2 + 0x11);
-        v2++;
+        CreateTextLine(pictureKind, x, y, priority, font, (u8 *) lineText, revealDelay, charWidth, centered, textIndex);
+        y = (s16) (y + 0x11);
+        line++;
     }
-    if (a6 >= 0) {
-        AddTaskWithArg(func_0202dc24, 0x10, &data_020e8fdc[v5].mUnk_00[v3]);
+    if (revealDelay >= 0) {
+        AddTaskWithArg(AdvanceTextReveal, 0x10, &gTextTables[tableIndex].mEntries[textIndex]);
     }
-    return v3;
+    return textIndex;
 }

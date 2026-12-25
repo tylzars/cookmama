@@ -11,11 +11,11 @@
 #include "main/code_0204de70.h"
 #include "main/code_0204ec4c.h"
 
-struct Unk020d34c4 data_021104b0;
+struct PictureFiles data_021104b0;
 
 void func_0204f468(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
     v1 = &data_021103e0;
     v2 = 0;
@@ -70,16 +70,16 @@ void func_0204f2b8(void) {
     struct Unk0210bc6c *v4;
 
     func_02019b4c(&data_02110580);
-    v1 = func_0202b024(4, &data_021104b0, 0, -1, 0);
+    v1 = CreatePicture(4, &data_021104b0, 0, -1, 0);
     data_0211031c.mUnk_44 = v1;
-    func_0202b014(v1, 0x80, 0x60, 2);
-    v2 = func_0202b024(4, &data_021104b0, 1, -1, 0);
+    PlacePicture(v1, 0x80, 0x60, 2);
+    v2 = CreatePicture(4, &data_021104b0, 1, -1, 0);
     data_0211031c.mUnk_70 = v2;
-    func_0202b014(v2, 0x80, 0x78, 1);
-    v3 = func_0202b024(4, &data_021104b0, -1, 0, 0);
+    PlacePicture(v2, 0x80, 0x78, 1);
+    v3 = CreatePicture(4, &data_021104b0, -1, 0, 0);
     data_0211031c.mUnk_74 = v3;
-    func_0202b014(v3, 0x10, 0xb4, 0);
-    v4 = func_0202b024(4, &data_021104b0, 0x1c, -1, 0);
+    PlacePicture(v3, 0x10, 0xb4, 0);
+    v4 = CreatePicture(4, &data_021104b0, 0x1c, -1, 0);
     data_0211031c.mUnk_90 = v4;
-    func_0202b014(v4, 0x80, 0x60, 1);
+    PlacePicture(v4, 0x80, 0x60, 1);
 }

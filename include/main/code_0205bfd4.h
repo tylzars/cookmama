@@ -5,7 +5,7 @@
 
 struct Unk0205ba0cY;
 struct Unk0205bfd4W;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0205bfd4W {
@@ -28,7 +28,7 @@ struct Unk0205bfd4W {
 
 extern void (*data_020bc7c8[])();
 extern void (*data_02111e2c)();
-extern struct Unk020d34c4 data_02111e30;
+extern struct PictureFiles data_02111e30;
 
 void func_0205bfd4(void);
 void func_0205c310(void);

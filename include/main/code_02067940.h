@@ -7,7 +7,7 @@ struct Unk02067940W;
 struct Unk02067940X;
 struct Unk02067e54V;
 struct Unk020be37c;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02067940W {
@@ -52,8 +52,8 @@ extern char *data_020be46c[][12][2];
 extern void (*data_02112eec)();
 extern s32 data_02112ef0;
 extern struct Unk020be37c *data_02112ef4;
-extern struct Unk020d34c4 data_02112ef8;
-extern struct Unk020d34c4 data_02112fc8[];
+extern struct PictureFiles data_02112ef8;
+extern struct PictureFiles data_02112fc8[];
 
 void func_02067940(void);
 void func_02067af4(void);

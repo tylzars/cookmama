@@ -5,7 +5,7 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Unk0202e6ac;
 struct Unk0206da6cX;
 struct Unk0206da6cY;
@@ -17,7 +17,7 @@ struct Unk0206df94Y;
 struct Unk0206df94Z;
 struct Unk0206e0b4Y;
 struct Unk0206e0b4Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk02113940;
 struct Unk02113978;
@@ -113,7 +113,7 @@ struct Unk02113978 {
 };
 
 extern void (*data_021138d4)();
-extern struct Unk020d34c4 data_021138d8;
+extern struct PictureFiles data_021138d8;
 extern struct Unk02113940 data_02113940;
 extern u16 data_02113948[];
 extern s8 data_02113960;

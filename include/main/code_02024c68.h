@@ -5,7 +5,7 @@
 
 struct Unk02024c68X;
 struct Unk02024f6cY;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02024c68X {
@@ -30,7 +30,7 @@ struct Unk02024f6cY {
     /* 30 */ struct Unk0210bc6c *mUnk_30;
 };
 
-extern struct Unk020d34c4 data_020d464c[2];
+extern struct PictureFiles data_020d464c[2];
 extern u8 data_020d49f4[];
 extern u8 data_020d4a5c[];
 

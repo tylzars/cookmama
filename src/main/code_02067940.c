@@ -19,8 +19,8 @@
 void (*data_02112eec)();
 s32 data_02112ef0;
 struct Unk020be37c *data_02112ef4;
-struct Unk020d34c4 data_02112ef8;
-struct Unk020d34c4 data_02112fc8[1];
+struct PictureFiles data_02112ef8;
+struct PictureFiles data_02112fc8[1];
 
 char *data_020be46c[5][12][2] = {
     {
@@ -107,34 +107,34 @@ void func_02068368(void) {
     s16 b30[3] = {0x77, 0x63, 0x6c};
     s32 b36[3] = {8, 11, 13};
 
-    v1->mUnk_1c[0] = func_0202b024(1, &data_02112ef8, 2, -1, 0);
-    v1->mUnk_1c[0]->mUnk_06 = 0x80;
-    v1->mUnk_1c[0]->mUnk_08 = 0x48;
-    v1->mUnk_1c[0]->mUnk_0a = 0x32;
-    v1->mUnk_1c[1] = func_0202b024(1, &data_02112ef8, 5, -1, 0);
-    v1->mUnk_1c[1]->mUnk_06 = 0x80;
-    v1->mUnk_1c[1]->mUnk_08 = 0x48;
-    v1->mUnk_1c[1]->mUnk_0a = 0x2d;
-    v1->mUnk_1c[2] = func_0202b024(1, data_02112f60, 0, 2, 0);
-    v1->mUnk_1c[2]->mUnk_06 = 0x80;
-    v1->mUnk_1c[2]->mUnk_08 = 0x48;
-    v1->mUnk_1c[2]->mUnk_0a = 0x2b;
-    v1->mUnk_1c[3] = func_0202b024(1, data_02112fc8, 0, -1, 0);
-    v1->mUnk_1c[3]->mUnk_06 = 0x80;
-    v1->mUnk_1c[3]->mUnk_08 = 0x40;
-    v1->mUnk_1c[3]->mUnk_0a = 0x1e;
+    v1->mUnk_1c[0] = CreatePicture(1, &data_02112ef8, 2, -1, 0);
+    v1->mUnk_1c[0]->mX = 0x80;
+    v1->mUnk_1c[0]->mY = 0x48;
+    v1->mUnk_1c[0]->mPriority = 0x32;
+    v1->mUnk_1c[1] = CreatePicture(1, &data_02112ef8, 5, -1, 0);
+    v1->mUnk_1c[1]->mX = 0x80;
+    v1->mUnk_1c[1]->mY = 0x48;
+    v1->mUnk_1c[1]->mPriority = 0x2d;
+    v1->mUnk_1c[2] = CreatePicture(1, data_02112f60, 0, 2, 0);
+    v1->mUnk_1c[2]->mX = 0x80;
+    v1->mUnk_1c[2]->mY = 0x48;
+    v1->mUnk_1c[2]->mPriority = 0x2b;
+    v1->mUnk_1c[3] = CreatePicture(1, data_02112fc8, 0, -1, 0);
+    v1->mUnk_1c[3]->mX = 0x80;
+    v1->mUnk_1c[3]->mY = 0x40;
+    v1->mUnk_1c[3]->mPriority = 0x1e;
     for (v2 = 0, v3 = 4, v4 = 5; v2 < 3; v2++) {
         v8 = b36[v2];
-        v1->mUnk_1c[v3] = func_0202b024(1, &data_02112ef8, 0, v8, 0x10);
+        v1->mUnk_1c[v3] = CreatePicture(1, &data_02112ef8, 0, v8, 0x10);
         v9 = b24[v2];
-        v1->mUnk_1c[v3]->mUnk_06 = 0x80 - v9;
+        v1->mUnk_1c[v3]->mX = 0x80 - v9;
         v12 = b30[v2];
-        v1->mUnk_1c[v3]->mUnk_08 = v12;
-        v1->mUnk_1c[v3]->mUnk_0a = v2 == 0 ? 0x28 : 0x37;
-        v1->mUnk_1c[v4] = func_0202b024(1, &data_02112ef8, 0, v8, 0);
-        v1->mUnk_1c[v4]->mUnk_06 = v9 + 0x80;
-        v1->mUnk_1c[v4]->mUnk_08 = v12;
-        v1->mUnk_1c[v4]->mUnk_0a = v2 == 0 ? 0x28 : 0x37;
+        v1->mUnk_1c[v3]->mY = v12;
+        v1->mUnk_1c[v3]->mPriority = v2 == 0 ? 0x28 : 0x37;
+        v1->mUnk_1c[v4] = CreatePicture(1, &data_02112ef8, 0, v8, 0);
+        v1->mUnk_1c[v4]->mX = v9 + 0x80;
+        v1->mUnk_1c[v4]->mY = v12;
+        v1->mUnk_1c[v4]->mPriority = v2 == 0 ? 0x28 : 0x37;
         v3 += 2;
         v4 += 2;
     }
@@ -210,10 +210,10 @@ void func_02067e54(void) {
                     v1->mUnk_44 = 4;
                     if (v1->mUnk_50 != 1) {
                         v7 = v1->mUnk_4c;
-                        func_0202bfe4(v1->mUnk_1c[3], v7 / 0xf0);
+                        SetPictureAnim(v1->mUnk_1c[3], v7 / 0xf0);
                     } else {
                         v8 = v1->mUnk_4c;
-                        func_0202bfe4(v1->mUnk_1c[3], v8 / 0xf0 + 4);
+                        SetPictureAnim(v1->mUnk_1c[3], v8 / 0xf0 + 4);
                     }
                     PlaySoundEffect(0x2b);
                 }
@@ -226,7 +226,7 @@ void func_02067e54(void) {
     }
     v9 = v1->mUnk_44;
     if (v9 == 4) {
-        if (func_0202bdf4(v1->mUnk_1c[3]) == 1) {
+        if (IsPictureAnimFinished(v1->mUnk_1c[3]) == 1) {
             v10 = v1->mUnk_4c;
             func_02067bcc(-(v10 / 0xf0));
             PlaySoundEffect(0x29);
@@ -242,10 +242,10 @@ void func_02067e54(void) {
         v1->mUnk_54 = v11 + 1;
         v12 = v1->mUnk_54 << 0xf;
         v13 = data_0207c53c[v12 / 0xa >> 4].mUnk_00[0] * 0x18;
-        v1->mUnk_1c[2]->mUnk_08 = 0x48 - v13 / 0x1000;
-        v1->mUnk_1c[1]->mUnk_08 = v1->mUnk_1c[2]->mUnk_08;
-        v1->mUnk_1c[0]->mUnk_08 = v1->mUnk_1c[1]->mUnk_08;
-        v1->mUnk_1c[3]->mUnk_08 = v1->mUnk_1c[0]->mUnk_08 - 8;
+        v1->mUnk_1c[2]->mY = 0x48 - v13 / 0x1000;
+        v1->mUnk_1c[1]->mY = v1->mUnk_1c[2]->mY;
+        v1->mUnk_1c[0]->mY = v1->mUnk_1c[1]->mY;
+        v1->mUnk_1c[3]->mY = v1->mUnk_1c[0]->mY - 8;
         return;
     }
     if (v9 == 3) {
@@ -279,13 +279,13 @@ void func_02067e54(void) {
                     func_0206d76c(0);
                     func_0206d76c(1);
                 }
-                func_0202bda4(v1->mUnk_1c[3]);
+                FreePictureAnim(v1->mUnk_1c[3]);
                 if (v1->mUnk_50 != 1) {
                     v20 = v1->mUnk_4c * 0xa;
-                    func_0202c03c(v1->mUnk_1c[3], v20 / 0xf0);
+                    SetPictureCell(v1->mUnk_1c[3], v20 / 0xf0);
                 } else {
                     v21 = v1->mUnk_4c * 0xa;
-                    func_0202c03c(v1->mUnk_1c[3], v21 / 0xf0 + 0x28);
+                    SetPictureCell(v1->mUnk_1c[3], v21 / 0xf0 + 0x28);
                 }
             }
         }
@@ -372,13 +372,13 @@ void func_02067bcc(s32 a0) {
     v7 = 0;
     v8 = 0;
     do {
-        v9 = func_0202b024(1, &data_02112ef8, v8, v5, 0x40);
-        v9->mUnk_06 = v2->mUnk_1c[3]->mUnk_06 - ((u32) v2->mUnk_1c[3]->mUnk_14 >> 1) +
-                      func_02067bcc_inline(func_0206eab8(), v2->mUnk_1c[3]->mUnk_14);
-        v9->mUnk_08 = v2->mUnk_1c[3]->mUnk_08 - ((u32) v2->mUnk_1c[3]->mUnk_16 >> 1) +
-                      func_02067bcc_inline(func_0206eab8(), v2->mUnk_1c[3]->mUnk_16);
+        v9 = CreatePicture(1, &data_02112ef8, v8, v5, 0x40);
+        v9->mX = v2->mUnk_1c[3]->mX - ((u32) v2->mUnk_1c[3]->mWidth >> 1) +
+                 func_02067bcc_inline(func_0206eab8(), v2->mUnk_1c[3]->mWidth);
+        v9->mY = v2->mUnk_1c[3]->mY - ((u32) v2->mUnk_1c[3]->mHeight >> 1) +
+                 func_02067bcc_inline(func_0206eab8(), v2->mUnk_1c[3]->mHeight);
         v6++;
-        v9->mUnk_0a = v7;
+        v9->mPriority = v7;
     } while (v6 < v4);
 }
 
@@ -389,15 +389,15 @@ void func_02067af4(void) {
     v1 = GetCurrentTask();
     v2 = v1->mUnk_24;
     if (data_02112ef4->mUnk_04[v2].mUnk_02 == 2) {
-        v1->mUnk_1c = func_0202b024(1, data_02112f60, 0, 1, 0);
-        v1->mUnk_1c->mUnk_06 = 0x80;
-        v1->mUnk_1c->mUnk_08 = 0x48;
-        v1->mUnk_1c->mUnk_0a = 0x14;
+        v1->mUnk_1c = CreatePicture(1, data_02112f60, 0, 1, 0);
+        v1->mUnk_1c->mX = 0x80;
+        v1->mUnk_1c->mY = 0x48;
+        v1->mUnk_1c->mPriority = 0x14;
     } else {
-        v1->mUnk_1c = func_0202b024(1, data_02112f60, v2 + 2, -1, 0);
-        v1->mUnk_1c->mUnk_06 = 0x80;
-        v1->mUnk_1c->mUnk_08 = -0x10;
-        v1->mUnk_1c->mUnk_0a = 0x14;
+        v1->mUnk_1c = CreatePicture(1, data_02112f60, v2 + 2, -1, 0);
+        v1->mUnk_1c->mX = 0x80;
+        v1->mUnk_1c->mY = -0x10;
+        v1->mUnk_1c->mPriority = 0x14;
         PlaySoundEffect(0x19);
     }
     v1->mUnk_00 = func_02067940;
@@ -421,25 +421,25 @@ void func_02067940(void) {
             return;
         }
         v3 = ((s16 *) data_0207c53c)[((v2 << 0xe) / 0x1e >> 4 << 1) + 1] * 0x58;
-        v1->mUnk_1c->mUnk_08 = 0x48 - v3 / 0x1000;
+        v1->mUnk_1c->mY = 0x48 - v3 / 0x1000;
         return;
     }
     if (data_02112ef4->mUnk_04[v1->mUnk_24].mUnk_00 == 0) {
         v4 = v1->mUnk_20;
         if (v4->mUnk_50 != 1) {
             v5 = v4->mUnk_4c;
-            func_0202bfe4(v4->mUnk_1c[3], v5 / 0xf0);
+            SetPictureAnim(v4->mUnk_1c[3], v5 / 0xf0);
         } else {
             v6 = v4->mUnk_4c;
-            func_0202bfe4(v4->mUnk_1c[3], v6 / 0xf0 + 4);
+            SetPictureAnim(v4->mUnk_1c[3], v6 / 0xf0 + 4);
         }
     } else {
         v7 = v1->mUnk_20;
         v8 = v7->mUnk_4c;
-        func_0202bfe4(v7->mUnk_1c[3], v8 / 0xf0 + 7);
+        SetPictureAnim(v7->mUnk_1c[3], v8 / 0xf0 + 7);
         v1->mUnk_20->mUnk_50 = 1;
     }
-    func_0202b1a0(&v1->mUnk_1c);
+    FreePictureAndClearPointer(&v1->mUnk_1c);
     if (data_02112ef4->mUnk_04[v1->mUnk_24].mUnk_02 != 3) {
         v1->mUnk_10 = 1;
     } else {

@@ -39,21 +39,21 @@ void func_0201c078(void) {
             v1->mUnk_20++;
             break;
         case 1:
-            if (func_0202cab4() != 0) {
+            if (IsFadingIn() != 0) {
                 return;
             }
-            if (func_0202bdcc(v1->mUnk_44) < 9) {
+            if (GetPictureAnimFrame(v1->mUnk_44) < 9) {
                 return;
             }
-            func_0202bea8(v1->mUnk_48, 0x3000);
-            v1->mUnk_48->mUnk_1a = 0x1f;
+            SetPictureAnimSpeed(v1->mUnk_48, 0x3000);
+            v1->mUnk_48->mAlpha = 0x1f;
             func_0201b174();
             v1->mUnk_20++;
             break;
         case 2:
             if (v3->mUnk_24->mUnk_18[v3->mUnk_20] < 0x129) {
-                func_0202bea8(v1->mUnk_2c, 0x2000);
-                func_0202bea8(v1->mUnk_30, 0x2000);
+                SetPictureAnimSpeed(v1->mUnk_2c, 0x2000);
+                SetPictureAnimSpeed(v1->mUnk_30, 0x2000);
                 PlaySoundEffect(5);
             }
             v1->mUnk_20++;
@@ -71,7 +71,7 @@ void func_0201c078(void) {
             v1->mUnk_20 = 4;
             break;
         case 4:
-            if (func_0202bdcc(v1->mUnk_2c) < 3) {
+            if (GetPictureAnimFrame(v1->mUnk_2c) < 3) {
                 return;
             }
             func_0201b118();
@@ -122,8 +122,8 @@ void func_0201c078(void) {
                 return;
             }
             PlaySoundEffect(5);
-            func_0202bea8(v1->mUnk_2c, 0x2000);
-            func_0202bea8(v1->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(v1->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(v1->mUnk_30, 0x2000);
             v1->mUnk_20 = 4;
             break;
         case 0xa:
@@ -134,10 +134,10 @@ void func_0201c078(void) {
             if (data_020d34b0 != 1) {
                 return;
             }
-            func_0202be24(3, v1->mUnk_2c);
-            func_0202be24(3, v1->mUnk_30);
-            func_0202bea8(v1->mUnk_2c, 0x2000);
-            func_0202bea8(v1->mUnk_30, 0x2000);
+            RestartPictureAnim(3, v1->mUnk_2c);
+            RestartPictureAnim(3, v1->mUnk_30);
+            SetPictureAnimSpeed(v1->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(v1->mUnk_30, 0x2000);
             PlaySoundEffect(0x16);
             data_020d34ac = 0;
             v1->mUnk_1c = 0;
@@ -146,36 +146,36 @@ void func_0201c078(void) {
         case 0x58:
             func_0201b96c(v3->mUnk_38);
             data_020d34bc = 0;
-            func_0202be24(3, v1->mUnk_3c);
-            func_0202bea8(v1->mUnk_3c, 0x4000);
-            func_0202dd68(4);
+            RestartPictureAnim(3, v1->mUnk_3c);
+            SetPictureAnimSpeed(v1->mUnk_3c, 0x4000);
+            DeleteTextsOfKind(4);
             v1->mUnk_20--;
             break;
         case 0x57:
-            if (func_0202bdf4(v1->mUnk_3c) != 1) {
+            if (IsPictureAnimFinished(v1->mUnk_3c) != 1) {
                 return;
             }
             v13 = v1->mUnk_3c;
-            func_0202bfe4(v13, v13->mUnk_18);
-            func_0202bea8(v1->mUnk_3c, 0x4000);
+            SetPictureAnim(v13, v13->mImageIndex);
+            SetPictureAnimSpeed(v1->mUnk_3c, 0x4000);
             v1->mUnk_20--;
             break;
         case 0x56:
-            if (func_0202bdf4(v1->mUnk_3c) != 1) {
+            if (IsPictureAnimFinished(v1->mUnk_3c) != 1) {
                 return;
             }
             func_0201b174();
             PlaySoundEffect(5);
-            func_0202bea8(v1->mUnk_2c, 0x2000);
-            func_0202bea8(v1->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(v1->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(v1->mUnk_30, 0x2000);
             v1->mUnk_20 = 3;
             break;
         case 0x63:
-            if (func_0202bdcc(v1->mUnk_2c) == 6 && v1->mUnk_1c == 0) {
+            if (GetPictureAnimFrame(v1->mUnk_2c) == 6 && v1->mUnk_1c == 0) {
                 PlaySoundEffect(6);
                 v1->mUnk_1c = 1;
             }
-            if (func_0202bdf4(v1->mUnk_2c) == 1) {
+            if (IsPictureAnimFinished(v1->mUnk_2c) == 1) {
                 data_020d34b0 = 2;
                 if (v1->mUnk_24 != 0) {
                     v1->mUnk_1c++;
@@ -185,10 +185,10 @@ void func_0201c078(void) {
                     }
                 }
             }
-            if (func_0202bdcc(v1->mUnk_2c) != 5) {
+            if (GetPictureAnimFrame(v1->mUnk_2c) != 5) {
                 return;
             }
-            func_0202dd68(3);
+            DeleteTextsOfKind(3);
             break;
     }
 }

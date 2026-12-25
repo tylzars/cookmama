@@ -4,27 +4,27 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Task;
 struct Unk02037fd8V;
 struct Unk020383bcT;
 struct Unk020383bcU;
 struct Unk02038698Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210c8f0B;
 struct Unk0210c900;
 
 struct Unk02037fd8V {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct PictureSource mUnk_00;
 };
 
 struct Unk020383bcT {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct PictureSource mUnk_00;
 };
 
 struct Unk020383bcU {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct PictureSource mUnk_00;
 };
 
 struct Unk02038698Z {
@@ -63,11 +63,11 @@ extern s32 data_0210c8f4;
 extern void (*data_0210c8f8)();
 extern s32 data_0210c8fc;
 extern struct Unk0210c900 data_0210c900;
-extern struct Unk020d34c4 data_0210c918;
-extern struct Unk020d34c4 data_0210c980;
-extern struct Unk020d34c4 data_0210c9e8;
+extern struct PictureFiles data_0210c918;
+extern struct PictureFiles data_0210c980;
+extern struct PictureFiles data_0210c9e8;
 extern struct Unk0210bc6c *data_0210ca5c[9];
-extern struct Unk020d34c4 data_0210ca80;
+extern struct PictureFiles data_0210ca80;
 
 void func_02037b8c(void);
 void func_02037c34(void);

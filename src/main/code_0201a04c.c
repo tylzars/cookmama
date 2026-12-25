@@ -44,13 +44,13 @@ void func_0201a7bc(void) {
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
-            v1->mUnk_30 = func_0202b024(1, &data_020d34c4, -1, 4, 1);
-            func_0202b014(v1->mUnk_30, 0x30, 0xb4, 0x1f);
+            v1->mUnk_30 = CreatePicture(1, &data_020d34c4, -1, 4, 1);
+            PlacePicture(v1->mUnk_30, 0x30, 0xb4, 0x1f);
             v1->mUnk_28 = 5;
-            func_0202beb4(v1->mUnk_30);
-            v1->mUnk_30->mUnk_0e = 0;
+            RandomizePictureAnimTime(v1->mUnk_30);
+            v1->mUnk_30->mScaleY = 0;
             v3 = v1->mUnk_30;
-            v3->mUnk_0c = v3->mUnk_0e;
+            v3->mScaleX = v3->mScaleY;
             v1->mUnk_20 = -1;
             break;
         case -1:
@@ -69,26 +69,26 @@ void func_0201a7bc(void) {
             v6 = v5 - v4;
             if (v6 <= 9) {
                 v7 = v1->mUnk_30;
-                v7->mUnk_0c = v7->mUnk_0c + 0x200;
+                v7->mScaleX = v7->mScaleX + 0x200;
                 v8 = v1->mUnk_30;
-                v8->mUnk_0e = v8->mUnk_0c;
+                v8->mScaleY = v8->mScaleX;
                 return;
             }
             if (v6 <= 0xb) {
                 v9 = v1->mUnk_30;
-                v9->mUnk_0c = v9->mUnk_0c - 0x100;
+                v9->mScaleX = v9->mScaleX - 0x100;
                 v10 = v1->mUnk_30;
-                v10->mUnk_0e = v10->mUnk_0c;
+                v10->mScaleY = v10->mScaleX;
                 return;
             }
-            v1->mUnk_30->mUnk_0e = 0x1000;
+            v1->mUnk_30->mScaleY = 0x1000;
             v11 = v1->mUnk_30;
-            v11->mUnk_0c = v11->mUnk_0e;
+            v11->mScaleX = v11->mScaleY;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 3;
             break;
         case 2:
-            if (v1->mUnk_30->mUnk_0c == 0) {
+            if (v1->mUnk_30->mScaleX == 0) {
                 return;
             }
             v1->mUnk_1c = v1->mUnk_1c + 1;
@@ -100,21 +100,21 @@ void func_0201a7bc(void) {
             v14 = v13 - v12;
             if (v14 <= 2) {
                 v15 = v1->mUnk_30;
-                v15->mUnk_0c = v15->mUnk_0c + 0x100;
+                v15->mScaleX = v15->mScaleX + 0x100;
                 v16 = v1->mUnk_30;
-                v16->mUnk_0e = v16->mUnk_0c;
+                v16->mScaleY = v16->mScaleX;
                 return;
             }
             if (v14 <= 9) {
                 v17 = v1->mUnk_30;
-                v17->mUnk_0c = v17->mUnk_0c - 0x200;
+                v17->mScaleX = v17->mScaleX - 0x200;
                 v18 = v1->mUnk_30;
-                v18->mUnk_0e = v18->mUnk_0c;
+                v18->mScaleY = v18->mScaleX;
                 return;
             }
-            v1->mUnk_30->mUnk_0e = 0;
+            v1->mUnk_30->mScaleY = 0;
             v19 = v1->mUnk_30;
-            v19->mUnk_0c = v19->mUnk_0e;
+            v19->mScaleX = v19->mScaleY;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 0x63;
             break;
@@ -123,12 +123,12 @@ void func_0201a7bc(void) {
                 v1->mUnk_20 = 2;
                 return;
             }
-            if (func_0202ac30(v1->mUnk_30, 0) == 0) {
+            if (IsPicturePressed(v1->mUnk_30, 0) == 0) {
                 return;
             }
             PlaySoundEffect(3);
-            func_0202bda4(v1->mUnk_30);
-            func_0202c03c(v1->mUnk_30, 6);
+            FreePictureAnim(v1->mUnk_30);
+            SetPictureCell(v1->mUnk_30, 6);
             v1->mUnk_2c = func_02026298;
             data_020d34b0 = 1;
             v1->mUnk_20 = 2;
@@ -168,11 +168,11 @@ void func_0201a50c(void) {
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
-            v1->mUnk_40 = func_0202b024(4, data_020d36cc, 9, -1, 1);
-            func_0202b014(v1->mUnk_40, 0x80, 0x60, 1);
-            v1->mUnk_40->mUnk_0e = 0;
+            v1->mUnk_40 = CreatePicture(4, data_020d36cc, 9, -1, 1);
+            PlacePicture(v1->mUnk_40, 0x80, 0x60, 1);
+            v1->mUnk_40->mScaleY = 0;
             v3 = v1->mUnk_40;
-            v3->mUnk_0c = v3->mUnk_0e;
+            v3->mScaleX = v3->mScaleY;
             v1->mUnk_20 = -1;
             break;
         case -1:
@@ -195,9 +195,9 @@ void func_0201a50c(void) {
             v4 = v1->mUnk_1c;
             if (v4 <= 9) {
                 v5 = v1->mUnk_40;
-                v5->mUnk_0c = v5->mUnk_0c + 0x200;
+                v5->mScaleX = v5->mScaleX + 0x200;
                 v6 = v1->mUnk_40;
-                v6->mUnk_0e = v6->mUnk_0c;
+                v6->mScaleY = v6->mScaleX;
                 if (v1->mUnk_1c != 6) {
                     return;
                 }
@@ -206,14 +206,14 @@ void func_0201a50c(void) {
             }
             if (v4 <= 0xb) {
                 v7 = v1->mUnk_40;
-                v7->mUnk_0c = v7->mUnk_0c - 0x100;
+                v7->mScaleX = v7->mScaleX - 0x100;
                 v8 = v1->mUnk_40;
-                v8->mUnk_0e = v8->mUnk_0c;
+                v8->mScaleY = v8->mScaleX;
                 return;
             }
-            v1->mUnk_40->mUnk_0e = 0x1000;
+            v1->mUnk_40->mScaleY = 0x1000;
             v9 = v1->mUnk_40;
-            v9->mUnk_0c = v9->mUnk_0e;
+            v9->mScaleX = v9->mScaleY;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 3;
             break;
@@ -222,25 +222,25 @@ void func_0201a50c(void) {
             v10 = v1->mUnk_1c;
             if (v10 <= 2) {
                 v11 = v1->mUnk_40;
-                v11->mUnk_0c = v11->mUnk_0c + 0x100;
+                v11->mScaleX = v11->mScaleX + 0x100;
                 v12 = v1->mUnk_40;
-                v12->mUnk_0e = v12->mUnk_0c;
+                v12->mScaleY = v12->mScaleX;
                 return;
             }
             if (v10 <= 9) {
                 v13 = v1->mUnk_40;
-                v13->mUnk_0c = v13->mUnk_0c - 0x200;
+                v13->mScaleX = v13->mScaleX - 0x200;
                 v14 = v1->mUnk_40;
-                v14->mUnk_0e = v14->mUnk_0c;
+                v14->mScaleY = v14->mScaleX;
                 if (v1->mUnk_1c != 4) {
                     return;
                 }
-                func_0202dcb0(4, v1->mUnk_24);
+                DeleteText(4, v1->mUnk_24);
                 return;
             }
-            v1->mUnk_40->mUnk_0e = 0;
+            v1->mUnk_40->mScaleY = 0;
             v15 = v1->mUnk_40;
-            v15->mUnk_0c = v15->mUnk_0e;
+            v15->mScaleX = v15->mScaleY;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = -1;
             break;
@@ -252,7 +252,7 @@ void func_0201a50c(void) {
             }
             break;
         case 0x63:
-            func_0202b1a0((&v1->mUnk_40));
+            FreePictureAndClearPointer((&v1->mUnk_40));
             v1->mUnk_10 = 1;
             break;
     }
@@ -267,7 +267,7 @@ void func_0201a3b0(struct Unk0201a3b0 *a0) {
     s32 v6;
 
     v1 = func_020197fc();
-    func_0202dcb0(4, a0->mUnk_24);
+    DeleteText(4, a0->mUnk_24);
     v2 = v1->mUnk_16;
     if (v2 == 2) {
         v3 = func_0206eab8();
@@ -318,17 +318,17 @@ void func_0201a04c(void) {
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
-            v1->mUnk_30 = func_0202b024(1, &data_020d34c4, 0x4b, -1, 2);
-            func_0202b014(v1->mUnk_30, 0x80, 0x98, 0x25);
-            func_0202bc4c(v1->mUnk_30, 0x1b);
-            v1->mUnk_34 = func_0202b024(1, &data_020d34c4, 0x4a, -1, 2);
-            func_0202b014(v1->mUnk_34, 0x80, 0x98, 0x26);
-            v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-            func_0202bc4c(v1->mUnk_34, 0);
-            v1->mUnk_38 = func_0202b024(1, &data_020d34c4, 0x49, -1, 2);
-            func_0202b014(v1->mUnk_38, 0x80, 0x98, 0x27);
-            v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
-            func_0202bc4c(v1->mUnk_38, 0);
+            v1->mUnk_30 = CreatePicture(1, &data_020d34c4, 0x4b, -1, 2);
+            PlacePicture(v1->mUnk_30, 0x80, 0x98, 0x25);
+            SetPictureAlpha(v1->mUnk_30, 0x1b);
+            v1->mUnk_34 = CreatePicture(1, &data_020d34c4, 0x4a, -1, 2);
+            PlacePicture(v1->mUnk_34, 0x80, 0x98, 0x26);
+            v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+            SetPictureAlpha(v1->mUnk_34, 0);
+            v1->mUnk_38 = CreatePicture(1, &data_020d34c4, 0x49, -1, 2);
+            PlacePicture(v1->mUnk_38, 0x80, 0x98, 0x27);
+            v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
+            SetPictureAlpha(v1->mUnk_38, 0);
             v1->mUnk_20 = (u32) v1->mUnk_20 + 1;
             break;
         case 1:
@@ -336,12 +336,12 @@ void func_0201a04c(void) {
             v3 = v1->mUnk_1c;
             if (v3 % 3 == 0) {
                 v4 = v1->mUnk_30;
-                v4->mUnk_10 = v4->mUnk_10 + 0x1ffe;
-                v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-                v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
+                v4->mAngle = v4->mAngle + 0x1ffe;
+                v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+                v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
             }
-            func_0202bc4c(v1->mUnk_34, 0x17);
-            func_0202bc4c(v1->mUnk_38, 0x13);
+            SetPictureAlpha(v1->mUnk_34, 0x17);
+            SetPictureAlpha(v1->mUnk_38, 0x13);
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 3;
             break;
@@ -350,9 +350,9 @@ void func_0201a04c(void) {
             v5 = v1->mUnk_1c;
             if (v5 % 3 == 0) {
                 v6 = v1->mUnk_30;
-                v6->mUnk_10 = v6->mUnk_10 + 0x1ffe;
-                v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-                v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
+                v6->mAngle = v6->mAngle + 0x1ffe;
+                v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+                v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
             }
             v7 = v1->mUnk_1c;
             if (0x1f - (v7 << 1) <= 0) {
@@ -360,9 +360,9 @@ void func_0201a04c(void) {
                 v1->mUnk_20 = 0x63;
                 return;
             }
-            func_0202bc4c(v1->mUnk_30, 0x1f - v7);
-            func_0202bc4c(v1->mUnk_34, 0x1f - v1->mUnk_1c);
-            func_0202bc4c(v1->mUnk_38, 0x1f - v1->mUnk_1c);
+            SetPictureAlpha(v1->mUnk_30, 0x1f - v7);
+            SetPictureAlpha(v1->mUnk_34, 0x1f - v1->mUnk_1c);
+            SetPictureAlpha(v1->mUnk_38, 0x1f - v1->mUnk_1c);
             break;
         case 3:
             v1->mUnk_1c = v1->mUnk_1c + 1;
@@ -371,14 +371,14 @@ void func_0201a04c(void) {
                 return;
             }
             v9 = v1->mUnk_30;
-            v9->mUnk_10 = v9->mUnk_10 + 0x1ffe;
-            v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-            v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
+            v9->mAngle = v9->mAngle + 0x1ffe;
+            v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+            v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
             break;
         case 0x63:
-            func_0202b1a0((&v1->mUnk_30));
-            func_0202b1a0((&v1->mUnk_34));
-            func_0202b1a0((&v1->mUnk_38));
+            FreePictureAndClearPointer((&v1->mUnk_30));
+            FreePictureAndClearPointer((&v1->mUnk_34));
+            FreePictureAndClearPointer((&v1->mUnk_38));
             v1->mUnk_10 = 1;
             break;
     }

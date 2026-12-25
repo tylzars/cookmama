@@ -5,26 +5,26 @@
 #include "code_02076fc8.h"
 #include "main/code_0202bb04.h"
 
-struct Unk0202c610;
-struct Unk0202caf0Z;
+struct Shape;
+struct FadeInTask;
 struct Unk0202e6ac;
-struct Unk020e835c;
+struct FileSlot;
 struct Unk020e8fe6B;
 
-struct Unk0202caf0Z {
+struct FadeInTask {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void (*mUnk_14)();
+    /* 10 */ s32 mFinished;
+    /* 14 */ void (*mExitFunc)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ s16 mUnk_1c;
+    /* 1c */ s16 mFadeFrames;
     /* 1e */ u8 pad_1e[0x4];
-    /* 22 */ s16 mUnk_22;
+    /* 22 */ s16 mFadeInterval;
 };
 
-struct Unk020e835c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ NNSG2dBinaryFileHeader *mUnk_04;
-    /* 08 */ FSFile mUnk_08;
+struct FileSlot {
+    /* 00 */ s32 mUsed;
+    /* 04 */ NNSG2dBinaryFileHeader *mData;
+    /* 08 */ FSFile mFile;
 };
 
 struct Unk020e8fe6B {
@@ -32,34 +32,35 @@ struct Unk020e8fe6B {
     /* 2 */ u8 pad_02[0x96a];
 };
 
-extern char data_020afa4c[];
-extern struct Unk0202c610 *data_020e82a4;
+extern char gLanguageMark[];
+extern struct Shape *data_020e82a4;
 extern s8 *data_020e82a8;
-extern struct Unk0202c610 data_020e82ac[];
-extern s8 data_020e834c;
-extern s8 data_020e8350;
-extern s32 data_020e8354;
-extern struct Unk0202e6ac *data_020e8358;
-extern struct Unk020e835c data_020e835c[];
+extern struct Shape gShapes[];
+extern s8 gMainBrightness;
+extern s8 gSubBrightness;
+extern s32 gFadingIn;
+extern struct Unk0202e6ac *gFileTable;
+extern struct FileSlot gFileSlots[];
 
-void func_0202c648(struct Unk0202c610 *a0);
-void func_0202c890(void);
-void func_0202c918(void);
-s32 func_0202c950(s32 a0);
-s32 func_0202ca14(void);
-s32 func_0202cab4(void);
-void func_0202cac4(void);
-void func_0202caf0(void);
-void func_0202cbd8(s32 a0);
-void func_0202cbfc(s32 a0);
-void func_0202cc20(s32 a0);
-s32 func_0202cc38(NNSG2dBinaryFileHeader *a0);
-s32 func_0202cc6c(void);
-void func_0202cc9c(s32 *a0);
-void func_0202cd08(void *a0);
-NNSG2dBinaryFileHeader *func_0202cd5c(NNSG2dBinaryFileHeader *a0);
-NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1);
-NNSG2dBinaryFileHeader *func_0202cefc(char *a0, s32 a1);
-s32 func_0202cf28(void);
-s32 func_0202cf70(u8 *a0);
-void func_0202cfb4(s32 a0, s16 a1, s16 a2, s16 a3, void *a4, u8 *a5, s32 a6, s32 a7, s32 a8, s32 a9);
+void DrawShape(struct Shape *shape);
+void DrawAllShapes(void);
+void InitShapePointers(void);
+s32 AdvanceScreenFadeIn(s32 screens);
+s32 AdvanceFadeOut(void);
+BOOL IsFadingIn(void);
+void ExitFadeIn(void);
+void AdvanceFadeIn(void);
+void SetSubBrightness(s32 level);
+void SetMainBrightness(s32 level);
+void SetBrightness(s32 level);
+s32 FindFileSlot(NNSG2dBinaryFileHeader *data);
+s32 FindFreeFileSlot(void);
+void FreeFileAndClearPointer(s32 *dataSlot);
+void FreeFile(void *data);
+NNSG2dBinaryFileHeader *FinishFileLoad(NNSG2dBinaryFileHeader *data);
+NNSG2dBinaryFileHeader *StartFileLoad(char *path, s32 fromEnd);
+NNSG2dBinaryFileHeader *LoadFile(char *path, s32 fromEnd);
+s32 InitFileSystem(void);
+s32 GetFontCellIndex(u8 *text);
+void CreateTextLine(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 *text, s32 revealDelay, s32 charWidth,
+                    s32 centered, s32 textIndex);

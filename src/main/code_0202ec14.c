@@ -95,8 +95,8 @@ void InitGame(void) {
     gLanguagePlusOne = 1;
     InitTaskList();
     InitSound();
-    func_0202b2e8();
-    func_0202c918();
+    InitPictures();
+    InitShapePointers();
 }
 
 void FadeOutToNextScene(void) {
@@ -104,13 +104,13 @@ void FadeOutToNextScene(void) {
     struct Task *task;
 
     work = GetCurrentTask();
-    if (func_0202cab4() != 0) {
+    if (IsFadingIn() != 0) {
         return;
     }
-    if (work->mSkipFadeOut == 0 && func_0202ca14() != 0x10) {
+    if (work->mSkipFadeOut == 0 && AdvanceFadeOut() != 0x10) {
         return;
     }
-    func_0202cc20(0x10);
+    SetBrightness(0x10);
     RequestRemoveAllTasks();
     if (work->mNextSceneFunc == NULL) {
         return;
@@ -232,7 +232,7 @@ struct Task *AddTask(void (*callback)(), u32 priority) {
     return next->mPrev;
 }
 
-struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct Unk020e8fdcB *arg) {
+struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct TextEntry *arg) {
     struct Task *next;
 
     next = GetTaskListHead();
@@ -340,16 +340,16 @@ void SetTasksPaused(s32 paused) {
 
 void AddCommonTasks(s32 withPauseTasks) {
     AddTask(BeginRenderMain, 0x50);
-    AddTask(func_0202ba04, 0x51);
+    AddTask(DrawMainPictures, 0x51);
     AddTask(EndRenderMain, 0x52);
     AddTask(BeginRenderSub, 0x5a);
-    AddTask(func_0202b9b0, 0x5b);
+    AddTask(DrawSubPictures, 0x5b);
     AddTask(EndRenderSub, 0x5c);
     AddTask(BeginRender3d, 0x60);
-    AddTask(func_0202b95c, 0x61);
+    AddTask(Draw3dCellPictures, 0x61);
     AddTask(EndRender3d, 0x62);
-    AddTask(func_0202b910, 0x70);
-    AddTask(func_0202c890, 0x70);
+    AddTask(DrawImagePictures, 0x70);
+    AddTask(DrawAllShapes, 0x70);
     if (withPauseTasks == 0) {
         return;
     }
@@ -406,8 +406,8 @@ BOOL ReadSaveData(void) {
 void InitSystem(void) {
     InitOs();
     InitMainHeap();
-    func_0202c570();
-    func_0202cf28();
+    InitGraphics();
+    InitFileSystem();
     func_0206e908();
     func_0206e8b4();
     func_0206e644();

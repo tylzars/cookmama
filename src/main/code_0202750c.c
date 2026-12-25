@@ -52,7 +52,7 @@ void func_0202750c(void) {
             if (v4 % 3 != 0) {
                 return;
             }
-            if (func_0202c950(3) == 0) {
+            if (AdvanceScreenFadeIn(3) == 0) {
                 v1->mUnk_1c = 0;
                 v1->mUnk_20 = -3;
             }
@@ -70,7 +70,7 @@ void func_0202750c(void) {
             if (v5 % 4 != 0) {
                 return;
             }
-            if (func_0202ca14() != 0x10) {
+            if (AdvanceFadeOut() != 0x10) {
                 return;
             }
             v1->mUnk_1c = 0;
@@ -85,7 +85,7 @@ void func_0202750c(void) {
             if (v6 % 4 != 0) {
                 return;
             }
-            if (func_0202c950(1) == 0) {
+            if (AdvanceScreenFadeIn(1) == 0) {
                 v1->mUnk_1c = 0;
                 v1->mUnk_20 = 4;
             }
@@ -99,7 +99,7 @@ void func_0202750c(void) {
             if (v7 % 3 != 0) {
                 return;
             }
-            if (func_0202c950(1) != 0) {
+            if (AdvanceScreenFadeIn(1) != 0) {
                 return;
             }
             v1->mUnk_1c = 0;
@@ -114,7 +114,7 @@ void func_0202750c(void) {
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 8:
-            if (func_0202ca14() != 0x10) {
+            if (AdvanceFadeOut() != 0x10) {
                 return;
             }
             data_020d4c64 = 0x24;
@@ -145,7 +145,7 @@ void func_0202750c(void) {
             if (v10 % 3 != 0) {
                 return;
             }
-            if (func_0202c950(3) != 0) {
+            if (AdvanceScreenFadeIn(3) != 0) {
                 return;
             }
             v1->mUnk_1c = 0;
@@ -217,10 +217,10 @@ void func_0202750c(void) {
             if (v1->mUnk_1c <= 0x3c) {
                 return;
             }
-            if (func_0202ca14() != 0x10) {
+            if (AdvanceFadeOut() != 0x10) {
                 return;
             }
-            func_0202b0f0();
+            FreeAllPictures();
             data_020d4c70 = 9;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = v1->mUnk_20 + 1;

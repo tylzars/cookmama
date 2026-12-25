@@ -8,7 +8,7 @@
 struct Unk0205b34cX;
 struct Unk0205ba0cY;
 struct Unk020bc3f8;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0205b34cX {
@@ -39,9 +39,9 @@ extern char data_020bc5e4[];
 extern char data_020bc5f0[];
 extern char data_020bc5fc[];
 extern u8 data_020bc608[];
-extern struct Unk020d34c4 data_02111cf4;
-extern struct Unk020d34c4 data_02111dc4;
-extern struct Unk020d34c4 data_02111e98;
+extern struct PictureFiles data_02111cf4;
+extern struct PictureFiles data_02111dc4;
+extern struct PictureFiles data_02111e98;
 
 void func_0205b34c(void);
 void func_0205b630(void);

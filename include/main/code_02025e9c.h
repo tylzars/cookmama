@@ -5,11 +5,11 @@
 #include "main/code_0201c690.h"
 #include "main/code_0201d884.h"
 
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Unk02026428Z;
 struct Unk020265b8Y;
 struct Unk020812e8B;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02026428Z {
@@ -42,7 +42,7 @@ extern u8 data_020aed74[];
 extern s32 data_020d4584;
 extern s32 data_020d4c68;
 extern s32 data_020d4c70;
-extern struct Unk020d34c4 data_020d4c78;
+extern struct PictureFiles data_020d4c78;
 
 void func_02025e9c(void);
 void func_02025f18(void);

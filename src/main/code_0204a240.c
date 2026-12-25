@@ -43,7 +43,7 @@ void func_0204a5b4(void) {
     v2 = func_0206e770();
     v3 = func_0206e764();
     v4 = 0;
-    v5 = data_0210fad8.mUnk_d0->mUnk_06;
+    v5 = data_0210fad8.mUnk_d0->mX;
     v6 = v2->mUnk_00;
     v7 = 0;
     v8 = v5 - 0x18;
@@ -72,7 +72,7 @@ void func_0204a5b4(void) {
         v13 = v1->mUnk_24;
         if ((v13 & 0x10) != 0 && (v13 & 0x800) != 0) {
             func_0203773c(2);
-            func_0202b1a0(&data_0210fad8.mUnk_f4);
+            FreePictureAndClearPointer(&data_0210fad8.mUnk_f4);
             v1->mUnk_00 = func_0204a1a0;
             v1->mUnk_24 = v1->mUnk_24 | 4;
             return;
@@ -139,9 +139,9 @@ void func_0204a3c8(void) {
     if ((v3 & 0x8000) != 0) {
         return;
     }
-    if ((v3 & 0x4000) != 0 && func_0202bdf4(data_0210fad8.mUnk_00[0]) != 0) {
+    if ((v3 & 0x4000) != 0 && IsPictureAnimFinished(data_0210fad8.mUnk_00[0]) != 0) {
         v5 = data_0210fad8.mUnk_00[0];
-        func_0202b014(data_0210fad8.mUnk_104, 0x80, (s16) (v5->mUnk_08 + 0x14), (s16) (v5->mUnk_0a - 1));
+        PlacePicture(data_0210fad8.mUnk_104, 0x80, (s16) (v5->mY + 0x14), (s16) (v5->mPriority - 1));
     }
     if (v2->mUnk_04 != 1) {
         v6 = v1->mUnk_24;
@@ -153,10 +153,10 @@ void func_0204a3c8(void) {
     if (v4->mUnk_04 == 1) {
         v7 = v2->mUnk_00;
         v8 = data_0210fad8.mUnk_104;
-        v9 = v8->mUnk_06;
+        v9 = v8->mX;
         if (v9 - 0x32 <= v7 && v7 <= v9 + 0x32) {
             v11 = v2->mUnk_02;
-            v10 = v8->mUnk_08;
+            v10 = v8->mY;
             if (v10 - 0x32 <= v11 && v11 <= v10 + 0x32) {
                 v1->mUnk_3e = v4->mUnk_02;
                 v1->mUnk_24 = v1->mUnk_24 | 0x200;
@@ -173,11 +173,11 @@ void func_0204a3c8(void) {
         if ((v12 & 0x200) == 0) {
             return;
         }
-        func_0202bfe4(data_0210fad8.mUnk_00[0], 0);
+        SetPictureAnim(data_0210fad8.mUnk_00[0], 0);
         PlaySoundEffect(0x21);
         v1->mUnk_24 = v1->mUnk_24 | 0x4000;
-        data_0210fad8.mUnk_104->mUnk_08 = -0x32;
-        data_0210fad8.mUnk_104->mUnk_10 = 0x7fff;
+        data_0210fad8.mUnk_104->mY = -0x32;
+        data_0210fad8.mUnk_104->mAngle = 0x7fff;
         v1->mUnk_24 = v1->mUnk_24 & 0xfdff;
         return;
     }
@@ -189,10 +189,10 @@ void func_0204a3c8(void) {
     if ((v12 & 0x200) == 0) {
         return;
     }
-    func_0202bfe4(data_0210fad8.mUnk_00[0], 1);
+    SetPictureAnim(data_0210fad8.mUnk_00[0], 1);
     PlaySoundEffect(0x22);
     v1->mUnk_24 = v1->mUnk_24 | 0x8000;
-    data_0210fad8.mUnk_104->mUnk_08 = -0x32;
+    data_0210fad8.mUnk_104->mY = -0x32;
     v1->mUnk_24 = v1->mUnk_24 & 0xfdff;
 }
 
@@ -219,20 +219,20 @@ void func_0204a240(void) {
     data_0210faa8 = v2;
     if (v2 < 5) {
         v3 = data_0210fad8.mUnk_d0;
-        v3->mUnk_08 = v3->mUnk_08 - 5;
+        v3->mY = v3->mY - 5;
         v4 = data_0210fad8.mUnk_04;
-        v4->mUnk_08 = v4->mUnk_08 - 5;
+        v4->mY = v4->mY - 5;
         v5 = data_0210fad8.mUnk_00[0];
-        v5->mUnk_08 = v5->mUnk_08 - 5;
+        v5->mY = v5->mY - 5;
     } else {
         v6 = data_0210fad8.mUnk_d0;
-        v7 = v6->mUnk_08;
+        v7 = v6->mY;
         if (v7 < 0x47) {
-            v6->mUnk_08 = v7 + 5;
+            v6->mY = v7 + 5;
             v8 = data_0210fad8.mUnk_04;
-            v8->mUnk_08 = v8->mUnk_08 + 5;
+            v8->mY = v8->mY + 5;
             v9 = data_0210fad8.mUnk_00[0];
-            v9->mUnk_08 = v9->mUnk_08 + 5;
+            v9->mY = v9->mY + 5;
         }
     }
     v10 = *v1->mUnk_24;
@@ -243,11 +243,11 @@ void func_0204a240(void) {
         v11 = 2;
         do {
             v12 = v11 + 0x2e;
-            func_0202bfe4(data_0210fad8.mUnk_00[v12], 6);
+            SetPictureAnim(data_0210fad8.mUnk_00[v12], 6);
             v13 = func_0206eab8();
             v11++;
             v13->mUnk_00 = v13->mUnk_04 * v13->mUnk_00 + v13->mUnk_08;
-            data_0210fad8.mUnk_00[v12]->mUnk_06 = (u16) ((u32) ((v13->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+            data_0210fad8.mUnk_00[v12]->mX = (u16) ((u32) ((v13->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
         } while (v11 < 6);
     }
     data_0210faa8 = 0;

@@ -8,13 +8,13 @@
 struct Unk0201a04cY;
 struct Unk0201a3b0;
 struct Unk0201a7bcY;
-struct Unk0202b4b8X;
+struct ImageQuad;
 struct Unk0202beb4;
 struct Unk0207754c;
 struct Unk020775bc;
 struct Unk02077834;
 struct Unk020788f8;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0201a04cY {
@@ -99,31 +99,31 @@ struct Unk02077834 {
 };
 
 struct Unk0210bc6c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+    /* 00 */ s32 mKind;
+    /* 04 */ u16 mFlags;
+    /* 06 */ s16 mX;
+    /* 08 */ s16 mY;
+    /* 0a */ s16 mPriority;
+    /* 0c */ u16 mScaleX;
+    /* 0e */ u16 mScaleY;
+    /* 10 */ u16 mAngle;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
+    /* 14 */ u16 mWidth;
+    /* 16 */ u16 mHeight;
+    /* 18 */ u16 mImageIndex;
+    /* 1a */ u16 mAlpha;
+    /* 1c */ u16 mColor;
     /* 1e */ u8 pad_1e[0x2];
-    /* 20 */ struct Unk020d34c4 *mUnk_20;
-    /* 24 */ struct Unk0202b4b8X *mUnk_24;
-    /* 28 */ struct Unk0207754c *mUnk_28;
+    /* 20 */ struct PictureFiles *mFiles;
+    /* 24 */ struct ImageQuad *mQuad;
+    /* 28 */ struct Unk0207754c *mCellAnim;
 };
 
 extern s32 data_020d34a8;
 extern s32 data_020d34ac;
 extern s32 data_020d34b0;
 extern void (*data_020d34b8)();
-extern struct Unk020d34c4 data_020d34c4;
+extern struct PictureFiles data_020d34c4;
 extern u8 data_020d36cc[];
 extern u8 data_020d3734[];
 

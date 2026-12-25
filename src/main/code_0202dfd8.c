@@ -261,74 +261,74 @@ void FreeMemory(void *block) {
     NNS_FndFreeToExpHeap((NNSFndHeapHandle) gMainHeap, block);
 }
 
-struct Unk0206eaec *ReleasePictureFiles(struct Unk020d34c4 *files) {
+struct Unk0206eaec *ReleasePictureFiles(struct PictureFiles *files) {
     struct Unk0206eaec *paletteBlock;
     struct Unk0206eaec *charsBlock;
 
-    if (files->mUnk_04 != NULL) {
-        func_0202cc9c((s32 *) (&files->mUnk_04));
+    if (files->mCharsFile != NULL) {
+        FreeFileAndClearPointer((s32 *) (&files->mCharsFile));
     }
-    if (files->mUnk_00 != NULL) {
-        func_0202cc9c((s32 *) files);
+    if (files->mPaletteFile != NULL) {
+        FreeFileAndClearPointer((s32 *) files);
     }
-    if (files->mUnk_08 != 0) {
-        func_0202cc9c(&files->mUnk_08);
+    if (files->mScreenMapFile != 0) {
+        FreeFileAndClearPointer(&files->mScreenMapFile);
     }
-    if (files->mUnk_0c != NULL) {
-        func_0202cc9c((s32 *) (&files->mUnk_0c));
+    if (files->mCellsFile != NULL) {
+        FreeFileAndClearPointer((s32 *) (&files->mCellsFile));
     }
-    if (files->mUnk_10 != NULL) {
-        func_0202cc9c((s32 *) (&files->mUnk_10));
+    if (files->mCellAnimsFile != NULL) {
+        FreeFileAndClearPointer((s32 *) (&files->mCellAnimsFile));
     }
-    paletteBlock = files->mUnk_64;
+    paletteBlock = files->mPaletteBlock;
     if (paletteBlock) {
         func_0206eaec(paletteBlock);
-        files->mUnk_64 = NULL;
+        files->mPaletteBlock = NULL;
     }
-    charsBlock = files->mUnk_60;
+    charsBlock = files->mCharsBlock;
     if (!charsBlock) {
         return charsBlock;
     }
     func_0206eaec(charsBlock);
-    files->mUnk_60 = NULL;
+    files->mCharsBlock = NULL;
     return NULL;
 }
 
 void LoadBackground(void *names, void *keepOut) {
-    struct Unk020226d0 *record;
+    struct PictureFileNames *record;
     enum { UNK0202E4C4_0 } fromEnd;
-    struct Unk020d34c4 files;
+    struct PictureFiles files;
 
     record = names;
     func_020537c4(&files, 0, 0x68);
     fromEnd = UNK0202E4C4_0;
-    if (record->mUnk_00.mUnk_0c != NULL) {
-        files.mUnk_08 = (s32) LoadScreenMapFile(record->mUnk_00.mUnk_0c, &files.mUnk_14, fromEnd);
-        if (files.mUnk_08 == 0) {
+    if (record->mSource.mCellsName != NULL) {
+        files.mScreenMapFile = (s32) LoadScreenMapFile(record->mSource.mCellsName, &files.mScreenMap, fromEnd);
+        if (files.mScreenMapFile == 0) {
             return;
         }
     }
-    if (record->mUnk_00.mUnk_04 != NULL) {
-        files.mUnk_04 = LoadBgCharsFile(record->mUnk_00.mUnk_04, (s32 *) &files.mUnk_1c, fromEnd);
-        if (files.mUnk_04 == NULL) {
+    if (record->mSource.mCharsName != NULL) {
+        files.mCharsFile = LoadBgCharsFile(record->mSource.mCharsName, (s32 *) &files.mChars, fromEnd);
+        if (files.mCharsFile == NULL) {
             return;
         }
     }
-    if (record->mUnk_00.mUnk_08 != NULL) {
-        files.mUnk_00 = LoadPaletteFile(record->mUnk_00.mUnk_08, &files.mUnk_18, 1);
-        if (files.mUnk_00 == NULL) {
+    if (record->mSource.mNcbrName != NULL) {
+        files.mPaletteFile = LoadPaletteFile(record->mSource.mNcbrName, &files.mPalette, 1);
+        if (files.mPaletteFile == NULL) {
             return;
         }
     }
-    func_0207a9cc(record->mUnk_00.mUnk_00, files.mUnk_14, (struct Unk0207ae64 *) files.mUnk_1c,
-                  (struct Unk0207b398 *) files.mUnk_18, NULL, NULL, (s32) record->mUnk_00.mUnk_14,
-                  record->mUnk_00.pad_18[0]);
-    if (record->mUnk_00.mUnk_10 == NULL || keepOut == NULL) {
+    func_0207a9cc(record->mSource.mTarget, files.mScreenMap, (struct Unk0207ae64 *) files.mChars,
+                  (struct Unk0207b398 *) files.mPalette, NULL, NULL, (s32) record->mSource.mPaletteName,
+                  record->mSource.pad_18[0]);
+    if (record->mSource.mCellAnimsName == NULL || keepOut == NULL) {
         ReleasePictureFiles(&files);
         return;
     }
-    if (files.mUnk_00 != NULL) {
-        func_0202cc9c((s32 *) &files.mUnk_00);
+    if (files.mPaletteFile != NULL) {
+        FreeFileAndClearPointer((s32 *) &files.mPaletteFile);
     }
     func_020537dc(keepOut, &files, 0x68);
 }
@@ -337,11 +337,11 @@ void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *p
     u8 *source;
     s32 size;
     s32 offset;
-    struct Unk020d34c4 files;
+    struct PictureFiles files;
 
-    files.mUnk_00 = LoadPaletteFile(path, &files.mUnk_18, 1);
+    files.mPaletteFile = LoadPaletteFile(path, &files.mPalette, 1);
     size = rowCount << 5;
-    source = (u8 *) files.mUnk_18->mUnk_0c + (firstRow << 5);
+    source = (u8 *) files.mPalette->mUnk_0c + (firstRow << 5);
     offset = firstRow << 5;
     DC_FlushRange(source, size);
     if (screen == 1) {
@@ -355,15 +355,15 @@ void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *p
     } else {
         GXS_LoadOBJPltt(source, offset, size);
     }
-    func_0202cd08(files.mUnk_00);
+    FreeFile(files.mPaletteFile);
 }
 
 void LoadFontPalette(s32 screens) {
     u8 *palette;
-    struct Unk020d34c4 files;
+    struct PictureFiles files;
 
-    files.mUnk_00 = LoadPaletteFile(gFontBase00NclrName, &files.mUnk_18, 1);
-    palette = files.mUnk_18->mUnk_0c;
+    files.mPaletteFile = LoadPaletteFile(gFontBase00NclrName, &files.mPalette, 1);
+    palette = files.mPalette->mUnk_0c;
     DC_FlushRange(palette + 0x1a0, 0x60);
     if ((screens & 1) != 0) {
         GX_LoadOBJPltt(palette + 0x1a0, 0x1a0, 0x60);
@@ -371,10 +371,10 @@ void LoadFontPalette(s32 screens) {
     if ((screens & 2) != 0) {
         GXS_LoadOBJPltt(palette + 0x1a0, 0x1a0, 0x60);
     }
-    func_0202cd08(files.mUnk_00);
+    FreeFile(files.mPaletteFile);
 }
 
-void LoadPictureFiles(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
+void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
     char *v1;
     struct Unk020780bc *v2;
     s32 v3;
@@ -389,82 +389,82 @@ void LoadPictureFiles(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
     char *v12;
     char *v13;
 
-    a1->mUnk_64 = NULL;
-    a1->mUnk_60 = NULL;
-    func_020788b0(&a1->mUnk_28);
-    func_02078868(&a1->mUnk_4c);
-    v1 = a0->mUnk_00.mUnk_14;
+    a1->mPaletteBlock = NULL;
+    a1->mCharsBlock = NULL;
+    func_020788b0(&a1->mCharsVram);
+    func_02078868(&a1->mPaletteVram);
+    v1 = a0->mSource.mPaletteName;
     if (v1 != NULL) {
-        a1->mUnk_00 = LoadPaletteFile(v1, &a1->mUnk_18, 1);
-        v2 = a1->mUnk_18;
+        a1->mPaletteFile = LoadPaletteFile(v1, &a1->mPalette, 1);
+        v2 = a1->mPalette;
         DC_FlushRange(v2->mUnk_0c, v2->mUnk_08);
-        v3 = a0->mUnk_00.mUnk_00;
+        v3 = a0->mSource.mTarget;
         if (v3 == 0) {
-            a1->mUnk_64 = func_0206ebf8(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mUnk_00) + 0x3ff) & ~0x3ff);
-            func_020780bc(a1->mUnk_18, a1->mUnk_64->mUnk_08, a0->mUnk_00.mUnk_00, &a1->mUnk_4c);
+            a1->mPaletteBlock = func_0206ebf8(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
+            func_020780bc(a1->mPalette, a1->mPaletteBlock->mUnk_08, a0->mSource.mTarget, &a1->mPaletteVram);
         } else if (v3 == 2) {
-            v4 = a1->mUnk_18;
+            v4 = a1->mPalette;
             GXS_LoadOBJPltt(v4->mUnk_0c, 0, v4->mUnk_08 - 0x60);
         } else {
-            func_020780bc(a1->mUnk_18, a0->mUnk_00.mUnk_20, v3, &a1->mUnk_4c);
+            func_020780bc(a1->mPalette, a0->mSource.mPaletteAddress, v3, &a1->mPaletteVram);
         }
-        func_0202cc9c((s32 *) a1);
+        FreeFileAndClearPointer((s32 *) a1);
     }
-    v5 = a0->mUnk_00.mUnk_04;
+    v5 = a0->mSource.mCharsName;
     if (v5 != NULL) {
-        a1->mUnk_04 = LoadObjCharsFile(v5, &a1->mUnk_1c, 1);
-        v6 = a1->mUnk_1c;
+        a1->mCharsFile = LoadObjCharsFile(v5, &a1->mChars, 1);
+        v6 = a1->mChars;
         DC_FlushRange(v6->mUnk_14, v6->mUnk_10);
-        v7 = a1->mUnk_1c;
+        v7 = a1->mChars;
         if (v7->mUnk_08 == 0) {
-            func_020783ac(v7, a0->mUnk_00.mUnk_1c, a0->mUnk_00.mUnk_00, &a1->mUnk_28);
+            func_020783ac(v7, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
         } else {
-            v8 = NNS_FndGetSizeForMBlockExpHeap(a1->mUnk_04);
-            if (a0->mUnk_00.mUnk_00 == 1) {
-                a1->mUnk_60 = func_0206ebf8(2, (v8 + 0x3ff) & ~0x3ff);
+            v8 = NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile);
+            if (a0->mSource.mTarget == 1) {
+                a1->mCharsBlock = func_0206ebf8(2, (v8 + 0x3ff) & ~0x3ff);
             } else {
-                a1->mUnk_60 = func_0206ebf8(3, (v8 + 0x3ff) & ~0x3ff);
+                a1->mCharsBlock = func_0206ebf8(3, (v8 + 0x3ff) & ~0x3ff);
             }
-            func_020785f0(a1->mUnk_1c, a1->mUnk_60->mUnk_08, a0->mUnk_00.mUnk_00, &a1->mUnk_28);
+            func_020785f0(a1->mChars, a1->mCharsBlock->mUnk_08, a0->mSource.mTarget, &a1->mCharsVram);
         }
-        func_0202cc9c((s32 *) (&a1->mUnk_04));
-        if (func_02053788(a0->mUnk_00.mUnk_04, gFontName)) {
-            data_021008bc[a0->mUnk_00.mUnk_00] = a1;
+        FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
+        if (func_02053788(a0->mSource.mCharsName, gFontName)) {
+            gFontFiles[a0->mSource.mTarget] = a1;
         }
     }
-    v9 = a0->mUnk_00.mUnk_08;
+    v9 = a0->mSource.mNcbrName;
     if (v9 != NULL) {
-        a1->mUnk_04 = LoadObjCharsFile(v9, &a1->mUnk_1c, 1);
-        v10 = a1->mUnk_1c;
+        a1->mCharsFile = LoadObjCharsFile(v9, &a1->mChars, 1);
+        v10 = a1->mChars;
         DC_FlushRange(v10->mUnk_14, v10->mUnk_10);
-        v11 = a1->mUnk_1c;
+        v11 = a1->mChars;
         if (((v11->mUnk_0c >> 8) & 1) != 0) {
-            func_020781c0(v11, a0->mUnk_00.mUnk_1c, a0->mUnk_00.mUnk_00, &a1->mUnk_28);
+            func_020781c0(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
         } else {
             if (v11->mUnk_08 == 0) {
-                func_020783ac(v11, a0->mUnk_00.mUnk_1c, a0->mUnk_00.mUnk_00, &a1->mUnk_28);
+                func_020783ac(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
             } else {
-                a1->mUnk_60 = func_0206ebf8(0, (NNS_FndGetSizeForMBlockExpHeap(a1->mUnk_04) + 0x3ff) & ~0x3ff);
-                func_020785f0(a1->mUnk_1c, a1->mUnk_60->mUnk_08, a0->mUnk_00.mUnk_00, &a1->mUnk_28);
+                a1->mCharsBlock = func_0206ebf8(0, (NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile) + 0x3ff) & ~0x3ff);
+                func_020785f0(a1->mChars, a1->mCharsBlock->mUnk_08, a0->mSource.mTarget, &a1->mCharsVram);
             }
-            func_0202cc9c((s32 *) (&a1->mUnk_04));
+            FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
         }
     }
-    v12 = a0->mUnk_00.mUnk_0c;
+    v12 = a0->mSource.mCellsName;
     if (v12 != NULL) {
-        a1->mUnk_0c = func_0202dfa0(v12, &a1->mUnk_20, 0);
+        a1->mCellsFile = LoadNcerFile(v12, &a1->mCells, 0);
     }
-    v13 = a0->mUnk_00.mUnk_10;
+    v13 = a0->mSource.mCellAnimsName;
     if (v13 == NULL) {
         return;
     }
-    a1->mUnk_10 = func_0202df68(v13, &a1->mUnk_24, 0);
+    a1->mCellAnimsFile = LoadNanrFile(v13, &a1->mCellAnims, 0);
 }
 
 NNSG2dBinaryFileHeader *LoadScreenMapFile(char *path, void *screenData, s32 fromEnd) {
     NNSG2dBinaryFileHeader *file;
 
-    file = func_0202cefc(path, fromEnd);
+    file = LoadFile(path, fromEnd);
     if (file == NULL) {
         return NULL;
     }
@@ -475,7 +475,7 @@ NNSG2dBinaryFileHeader *LoadScreenMapFile(char *path, void *screenData, s32 from
 void *LoadBgCharsFile(char *path, s32 *charData, s32 fromEnd) {
     NNSG2dBinaryFileHeader *file;
 
-    file = func_0202cefc(path, fromEnd);
+    file = LoadFile(path, fromEnd);
     if (file == NULL) {
         return NULL;
     }
@@ -486,7 +486,7 @@ void *LoadBgCharsFile(char *path, s32 *charData, s32 fromEnd) {
 NNSFndList *LoadObjCharsFile(char *path, void *charData, s32 fromEnd) {
     NNSG2dBinaryFileHeader *file;
 
-    file = func_0202cefc(path, fromEnd);
+    file = LoadFile(path, fromEnd);
     if (file == NULL) {
         return NULL;
     }
@@ -497,7 +497,7 @@ NNSFndList *LoadObjCharsFile(char *path, void *charData, s32 fromEnd) {
 void *LoadPaletteFile(char *path, void *paletteData, s32 fromEnd) {
     NNSG2dBinaryFileHeader *file;
 
-    file = func_0202cefc(path, fromEnd);
+    file = LoadFile(path, fromEnd);
     if (file == NULL) {
         return NULL;
     }

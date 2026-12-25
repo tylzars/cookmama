@@ -7,7 +7,7 @@
 struct Unk02056b40Y;
 struct Unk02056c6cZ;
 struct Unk02057280X;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk02111840B;
 
@@ -45,12 +45,12 @@ struct Unk02111840B {
     /* 2 */ u16 mUnk_02;
 };
 
-extern struct Unk020d34c4 data_0211169c;
-extern struct Unk020d34c4 data_0211176c;
-extern struct Unk020d34c4 data_021117d4;
+extern struct PictureFiles data_0211169c;
+extern struct PictureFiles data_0211176c;
+extern struct PictureFiles data_021117d4;
 extern void (*data_0211183c)();
 extern struct Unk02111840B *data_02111840;
-extern struct Unk020d34c4 data_02111844;
+extern struct PictureFiles data_02111844;
 
 void func_02056b40(void);
 void func_02056c6c(void);

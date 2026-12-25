@@ -26,13 +26,13 @@
 
 #pragma opt_strength_reduction off
 
-struct Unk020d34c4 data_0211169c;
-struct Unk020d34c4 data_02111704;
-struct Unk020d34c4 data_0211176c;
-struct Unk020d34c4 data_021117d4;
+struct PictureFiles data_0211169c;
+struct PictureFiles data_02111704;
+struct PictureFiles data_0211176c;
+struct PictureFiles data_021117d4;
 void (*data_0211183c)();
 struct Unk02111840B *data_02111840;
-struct Unk020d34c4 data_02111844;
+struct PictureFiles data_02111844;
 
 void func_02057754(void) {
     struct Unk02057280X *v1;
@@ -53,13 +53,13 @@ void func_02057754(void) {
             v3 = 0x1c;
             break;
     }
-    v1->mUnk_1c = func_0202b024(1, &data_02111844, v3, -1, 0);
-    v1->mUnk_1c->mUnk_0a = 0xa;
-    v1->mUnk_1c->mUnk_1a = 0;
-    v1->mUnk_20 = func_0202b024(1, &data_02111844, 9, -1, 0);
-    v1->mUnk_20->mUnk_06 = 0x28;
-    v1->mUnk_20->mUnk_08 = 0xa8;
-    v1->mUnk_20->mUnk_0a = 0xb;
+    v1->mUnk_1c = CreatePicture(1, &data_02111844, v3, -1, 0);
+    v1->mUnk_1c->mPriority = 0xa;
+    v1->mUnk_1c->mAlpha = 0;
+    v1->mUnk_20 = CreatePicture(1, &data_02111844, 9, -1, 0);
+    v1->mUnk_20->mX = 0x28;
+    v1->mUnk_20->mY = 0xa8;
+    v1->mUnk_20->mPriority = 0xb;
 }
 
 void func_02057724(void) {
@@ -89,7 +89,7 @@ static inline void Unk02057280Frame(struct Unk02057280X *v1) {
                 base = 0x1c;
                 break;
         }
-        func_0202c03c(v1->mUnk_1c, base + v1->mUnk_2c / 30);
+        SetPictureCell(v1->mUnk_1c, base + v1->mUnk_2c / 30);
     }
 }
 
@@ -101,15 +101,15 @@ void func_02057280(void) {
     v1 = GetCurrentTask();
     v2 = func_0206e770();
     v3 = 0;
-    if (func_0202ac30(v1->mUnk_20, v3) != 0) {
+    if (IsPicturePressed(v1->mUnk_20, v3) != 0) {
         PlaySoundEffect(1);
-        func_0202c03c(v1->mUnk_20, 0xa);
+        SetPictureCell(v1->mUnk_20, 0xa);
         v3 = 1;
     } else if (v2->mUnk_04 == 1) {
-        v1->mUnk_1c->mUnk_06 = v2->mUnk_00;
-        v1->mUnk_1c->mUnk_08 = v2->mUnk_02;
+        v1->mUnk_1c->mX = v2->mUnk_00;
+        v1->mUnk_1c->mY = v2->mUnk_02;
         if (v1->mUnk_24 == 0) {
-            v1->mUnk_1c->mUnk_1a = 0x1f;
+            v1->mUnk_1c->mAlpha = 0x1f;
             v1->mUnk_28 = v2->mUnk_00;
             v1->mUnk_2a = v2->mUnk_02;
             if (func_02057128(v1->mUnk_28, v1->mUnk_2a) == 0) {
@@ -177,15 +177,15 @@ void func_02057280(void) {
         }
     } else {
         StopSound(0x50);
-        v1->mUnk_1c->mUnk_1a = 0;
+        v1->mUnk_1c->mAlpha = 0;
         v1->mUnk_24 = 0;
     }
     if (func_02038374() != 2 && v3 != 1) {
         return;
     }
     if (v1->mUnk_2c >= 0xb4) {
-        v1->mUnk_1c->mUnk_04 |= 0x40;
-        func_0202bfe4(v1->mUnk_1c, 0);
+        v1->mUnk_1c->mFlags |= 0x40;
+        SetPictureAnim(v1->mUnk_1c, 0);
     }
     func_02038384(0);
     StopSound(0x50);
@@ -275,22 +275,22 @@ void func_02056fac(s32 a0, s32 a1) {
             v2 = 6;
             break;
     }
-    v3 = func_0202b024(2, &data_02111844, 0, -1, 0x2000);
-    v3->mUnk_06 = a0 - 8;
-    v3->mUnk_08 = a1 - 8;
-    v3->mUnk_0a = 0x19;
-    func_0202b464(v3, 0x20, 0x40, 0x10, 0x10);
-    v3->mUnk_24->mUnk_18 = v2;
-    v4 = func_0202b024(2, &data_02111844, 0, -1, 0x2000);
-    v4->mUnk_06 = a0 - 8;
-    v4->mUnk_08 = a1 - 8;
-    v4->mUnk_0a = 0x14;
-    func_0202b464(v4, 0x30, 0x40, 0x10, 0x10);
-    v4->mUnk_24->mUnk_18 = v2;
+    v3 = CreatePicture(2, &data_02111844, 0, -1, 0x2000);
+    v3->mX = a0 - 8;
+    v3->mY = a1 - 8;
+    v3->mPriority = 0x19;
+    SetImagePictureRect(v3, 0x20, 0x40, 0x10, 0x10);
+    v3->mQuad->mPaletteNumber = v2;
+    v4 = CreatePicture(2, &data_02111844, 0, -1, 0x2000);
+    v4->mX = a0 - 8;
+    v4->mY = a1 - 8;
+    v4->mPriority = 0x14;
+    SetImagePictureRect(v4, 0x30, 0x40, 0x10, 0x10);
+    v4->mQuad->mPaletteNumber = v2;
 }
 
 void func_02056f88(void) {
-    func_0202b284(0x2000);
+    FreePicturesWithFlags(0x2000);
     ReleasePictureFiles(&data_02111844);
 }
 
@@ -306,14 +306,14 @@ void func_02056ee0(void) {
     }
     func_02056e00();
     func_02056d48();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
     AddTask(func_02056c6c, 0x10);
     v1->mUpdateCallback = func_02056ea4;
     v1->mExitCallback = func_02056e88;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_02056ea4(void) {
@@ -330,21 +330,21 @@ void func_02056ea4(void) {
 }
 
 void func_02056e88(void) {
-    func_0202dd48();
-    func_0202b0f0();
+    DeleteAllTexts();
+    FreeAllPictures();
     func_02056d14();
 }
 
 s32 func_02056e00(void) {
     s32 v1;
-    struct Unk02019338 b4 = {
+    struct BackgroundFileNames b4 = {
         {3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
         0,
         0,
         1};
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     func_02038554();
     LoadBackground(&b4, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
@@ -355,7 +355,7 @@ s32 func_02056e00(void) {
 }
 
 void func_02056d48(void) {
-    struct Unk020226d0 b0[3] = {
+    struct PictureFileNames b0[3] = {
         {{0, 0, "data/yama/sp/MG010_sp00.NCBR", "data/yama/sp/MG010_sp00.NCER", "data/yama/sp/MG010_sp00.NANR",
           "data/yama/sp/MG010_sp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG010_sp10.NCBR", "data/yama/sp/MG010_sp10.NCER", 0, "data/yama/sp/MG010_sp10.NCLR"}},
@@ -369,9 +369,9 @@ void func_02056d48(void) {
         v3 = 0;
     }
     v5 = v3 + 0x30;
-    ((s8 *) b0[1].mUnk_00.mUnk_08)[0x16] = v5;
-    ((s8 *) b0[1].mUnk_00.mUnk_0c)[0x16] = v5;
-    ((s8 *) b0[1].mUnk_00.mUnk_14)[0x16] = v5;
+    ((s8 *) b0[1].mSource.mNcbrName)[0x16] = v5;
+    ((s8 *) b0[1].mSource.mCellsName)[0x16] = v5;
+    ((s8 *) b0[1].mSource.mPaletteName)[0x16] = v5;
     LoadPictureFiles(&b0[0], &data_0211169c);
     LoadPictureFiles(&b0[1], &data_02111704);
     LoadPictureFiles(&b0[2], &data_0211176c);
@@ -382,7 +382,7 @@ void func_02056d48(void) {
 
 void func_02056d14(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
     v1 = &data_0211169c;
     v2 = 0;
@@ -420,20 +420,20 @@ void func_02056b40(void) {
     struct Unk02056b40Y *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = func_0202b024(1, &data_0211169c, 2, -1, 0);
-    v1->mUnk_1c->mUnk_06 = 0x38;
-    v1->mUnk_1c->mUnk_08 = 0x78;
-    v1->mUnk_1c->mUnk_0a = 0xf;
-    v1->mUnk_20 = func_0202b024(1, &data_0211169c, 3, -1, 0);
-    v1->mUnk_20->mUnk_06 = 0xc8;
-    v1->mUnk_20->mUnk_08 = 0x78;
-    v1->mUnk_20->mUnk_0a = 0xf;
-    v1->mUnk_24 = func_0202b024(1, &data_02111704, 0, -1, 0);
-    v1->mUnk_24->mUnk_06 = 0xe0;
-    v1->mUnk_24->mUnk_08 = 0x60;
-    v1->mUnk_24->mUnk_0a = 0x14;
-    v1->mUnk_28 = func_0202b024(1, &data_0211176c, 0, -1, 0);
-    v1->mUnk_28->mUnk_06 = 0x80;
-    v1->mUnk_28->mUnk_08 = 0x60;
-    v1->mUnk_28->mUnk_0a = 0x32;
+    v1->mUnk_1c = CreatePicture(1, &data_0211169c, 2, -1, 0);
+    v1->mUnk_1c->mX = 0x38;
+    v1->mUnk_1c->mY = 0x78;
+    v1->mUnk_1c->mPriority = 0xf;
+    v1->mUnk_20 = CreatePicture(1, &data_0211169c, 3, -1, 0);
+    v1->mUnk_20->mX = 0xc8;
+    v1->mUnk_20->mY = 0x78;
+    v1->mUnk_20->mPriority = 0xf;
+    v1->mUnk_24 = CreatePicture(1, &data_02111704, 0, -1, 0);
+    v1->mUnk_24->mX = 0xe0;
+    v1->mUnk_24->mY = 0x60;
+    v1->mUnk_24->mPriority = 0x14;
+    v1->mUnk_28 = CreatePicture(1, &data_0211176c, 0, -1, 0);
+    v1->mUnk_28->mX = 0x80;
+    v1->mUnk_28->mY = 0x60;
+    v1->mUnk_28->mPriority = 0x32;
 }

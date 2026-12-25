@@ -6,8 +6,8 @@ struct Unk0201c740Z;
 struct Unk0201ccd8W;
 struct Unk0201ccd8Y;
 struct Unk0201cfa4Z;
-struct Unk020226d0;
-struct Unk02025f2cZ;
+struct PictureFileNames;
+struct PictureSource;
 struct Unk020812e8B;
 struct Unk020a7358;
 struct Unk0210bc6c;
@@ -44,21 +44,21 @@ struct Unk0201cfa4Z {
     /* 2c */ u8 *mUnk_2c;
 };
 
-struct Unk02025f2cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
-    /* 10 */ char *mUnk_10;
-    /* 14 */ char *mUnk_14;
+struct PictureSource {
+    /* 00 */ s32 mTarget;
+    /* 04 */ char *mCharsName;
+    /* 08 */ char *mNcbrName;
+    /* 0c */ char *mCellsName;
+    /* 10 */ char *mCellAnimsName;
+    /* 14 */ char *mPaletteName;
     /* 18 */ s32 pad_18[1];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mCharsAddress;
+    /* 20 */ s32 mPaletteAddress;
     /* 24 */ s32 pad_24[1];
 };
 
-struct Unk020226d0 {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+struct PictureFileNames {
+    /* 0 */ struct PictureSource mSource;
 };
 
 struct Unk020812e8B {

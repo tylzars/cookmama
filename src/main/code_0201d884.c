@@ -66,21 +66,21 @@ void func_0201e150(void) {
     switch (v2->mUnk_20) {
         case 0:
             StopMusic();
-            func_0202bab0(4, 1);
-            func_0202bab0(1, 1);
+            SetPictureAnimsPaused(4, 1);
+            SetPictureAnimsPaused(1, 1);
             SetTasksPaused(1);
             v2->mUnk_20 = v2->mUnk_20 + 1;
             v2->mUnk_24 = 0;
             break;
         case 1:
-            if (func_0202cab4() != 0) {
+            if (IsFadingIn() != 0) {
                 return;
             }
-            v2->mUnk_28 = func_0202b024(1, func_020383a4(), v2->mUnk_24, -1, 1);
-            func_0202b014(v2->mUnk_28, 0x80, 0x60, 0);
-            v2->mUnk_28->mUnk_0e = 0;
+            v2->mUnk_28 = CreatePicture(1, func_020383a4(), v2->mUnk_24, -1, 1);
+            PlacePicture(v2->mUnk_28, 0x80, 0x60, 0);
+            v2->mUnk_28->mScaleY = 0;
             v4 = v2->mUnk_28;
-            v4->mUnk_0c = v4->mUnk_0e;
+            v4->mScaleX = v4->mScaleY;
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 2:
@@ -88,21 +88,21 @@ void func_0201e150(void) {
             v5 = v2->mUnk_1c;
             if (v5 <= 9) {
                 v6 = v2->mUnk_28;
-                v6->mUnk_0c = v6->mUnk_0c + 0x200;
+                v6->mScaleX = v6->mScaleX + 0x200;
                 v7 = v2->mUnk_28;
-                v7->mUnk_0e = v7->mUnk_0c;
+                v7->mScaleY = v7->mScaleX;
                 return;
             }
             if (v5 <= 0xb) {
                 v8 = v2->mUnk_28;
-                v8->mUnk_0c = v8->mUnk_0c - 0x100;
+                v8->mScaleX = v8->mScaleX - 0x100;
                 v9 = v2->mUnk_28;
-                v9->mUnk_0e = v9->mUnk_0c;
+                v9->mScaleY = v9->mScaleX;
                 return;
             }
-            v2->mUnk_28->mUnk_0e = 0x1000;
+            v2->mUnk_28->mScaleY = 0x1000;
             v10 = v2->mUnk_28;
-            v10->mUnk_0c = v10->mUnk_0e;
+            v10->mScaleX = v10->mScaleY;
             v2->mUnk_1c = 0;
             v2->mUnk_20 = v2->mUnk_20 + 1;
             PlaySoundEffect(0xd);
@@ -120,35 +120,35 @@ void func_0201e150(void) {
             v11 = v2->mUnk_1c;
             if (v11 <= 4) {
                 v12 = v2->mUnk_28;
-                v12->mUnk_0c = v12->mUnk_0c + 0x100;
+                v12->mScaleX = v12->mScaleX + 0x100;
                 v13 = v2->mUnk_28;
-                v13->mUnk_0e = v13->mUnk_0c;
+                v13->mScaleY = v13->mScaleX;
                 return;
             }
             if (v11 <= 0xb) {
                 v14 = v2->mUnk_28;
-                v14->mUnk_0c = v14->mUnk_0c - 0x200;
+                v14->mScaleX = v14->mScaleX - 0x200;
                 v15 = v2->mUnk_28;
-                v15->mUnk_0e = v15->mUnk_0c;
+                v15->mScaleY = v15->mScaleX;
                 return;
             }
-            v2->mUnk_28->mUnk_0e = 0;
+            v2->mUnk_28->mScaleY = 0;
             v16 = v2->mUnk_28;
-            v16->mUnk_0c = v16->mUnk_0e;
+            v16->mScaleX = v16->mScaleY;
             v2->mUnk_1c = 0;
             v2->mUnk_24 = v2->mUnk_24 + 1;
             v17 = v2->mUnk_24;
             if (v17 > 2) {
                 v2->mUnk_20 = v2->mUnk_20 + 1;
             } else {
-                v2->mUnk_28->mUnk_18 = v17;
+                v2->mUnk_28->mImageIndex = v17;
                 v2->mUnk_20 = 2;
             }
             break;
         case 5:
-            func_0202b1a0((&v2->mUnk_28));
-            func_0202bab0(4, 0);
-            func_0202bab0(1, 0);
+            FreePictureAndClearPointer((&v2->mUnk_28));
+            SetPictureAnimsPaused(4, 0);
+            SetPictureAnimsPaused(1, 0);
             SetTasksPaused(0);
             if (v1->mUnk_16 == 4) {
                 PlayMusic(2);
@@ -185,14 +185,14 @@ void func_0201e07c(void) {
     if (func_020197fc()->mUnk_16 == 3) {
         func_0201dd98();
     }
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(0);
     AddTask(func_0201d884, 0x10);
     v1->mUnk_00 = func_0201e03c;
     v1->mUnk_14 = func_0201dfd0;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
     PlayMusic(7);
 }
 
@@ -210,7 +210,7 @@ void func_0201e03c(void) {
 
 void func_0201dfd0(void) {
     s32 v4;
-    struct Unk020d34c4 *v3;
+    struct PictureFiles *v3;
     void (*v2)();
     struct Unk020d3328 *v1;
 
@@ -220,9 +220,9 @@ void func_0201dfd0(void) {
         v2();
         v1->mUnk_17c = 0;
     }
-    func_0202dd48();
-    func_0202b0f0();
-    func_0202c59c();
+    DeleteAllTexts();
+    FreeAllPictures();
+    FreeAllShapes();
     v3 = &data_020d380c;
     v4 = 0;
     do {
@@ -237,8 +237,8 @@ s32 func_0201df2c(void) {
     s32 v1;
 
     if (func_020197fc()->mUnk_17c == 0) {
-        func_0202c490();
-        func_0202c3c4();
+        ResetDisplayAndVramPools();
+        InitDisplayAndVramPools();
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
@@ -250,7 +250,7 @@ s32 func_0201df2c(void) {
 }
 
 void func_0201de94(void) {
-    struct Unk02019338 b0[3] = {
+    struct BackgroundFileNames b0[3] = {
         {{3, "data/is/food/bg/menu_000a.NCGR", "data/is/food/bg/menu_000a.NCLR", "data/is/food/bg/menu_000a.NSCR"},
          0,
          0,
@@ -279,7 +279,7 @@ void func_0201de94(void) {
 
 void func_0201de04(void) {
     s32 v5;
-    struct Unk020226d0 b4[7] = {
+    struct PictureFileNames b4[7] = {
         {{0, 0, "data/is/menu/obj/info_D00_oj00*.NCBR", "data/is/menu/obj/info_D00_oj000.NCER",
           "data/is/menu/obj/info_D00_oj000.NANR", "data/is/menu/obj/info_D00_oj000.NCLR"}},
         {{0, 0, "data/is/menu/obj/info_D02_oj00*.NCBR", "data/is/menu/obj/info_D02_oj000.NCER",
@@ -302,7 +302,7 @@ void func_0201de04(void) {
 }
 
 void func_0201dd98(void) {
-    struct Unk020226d0 b0[2] = {
+    struct PictureFileNames b0[2] = {
         {{0, 0, "data/is/food/obj/menu_120c.NCBR", "data/is/food/obj/menu_120c.NCER", 0,
           "data/is/food/obj/menu_120c.NCLR"}},
         {{0, 0, "data/is/food/obj/menu_120c.NCBR", "data/is/food/obj/menu_120c.NCER", 0,
@@ -332,7 +332,7 @@ void func_0201d884(void) {
         case 0:
             if (v3->mUnk_17c != 0 &&
                 (func_020195ac(v3->mUnk_10)->mUnk_04 == 0x38 || func_020195ac(v3->mUnk_10)->mUnk_04 == 0x43)) {
-                func_0202afa0(0x2000, 0, 0x10);
+                ShiftPictures(0x2000, 0, 0x10);
             }
             func_0201d700(v2);
             if (v3->mUnk_24->mUnk_14 != 5) {
@@ -343,7 +343,7 @@ void func_0201d884(void) {
             v2->mUnk_20 = v2->mUnk_20 - 1;
             break;
         case -1:
-            if (func_0202cab4() != 0) {
+            if (IsFadingIn() != 0) {
                 return;
             }
             v2->mUnk_1c = v2->mUnk_1c + 1;
@@ -352,28 +352,28 @@ void func_0201d884(void) {
             }
             v2->mUnk_1c = 0;
             for (v9 = 0; v9 < 6; v9++) {
-                v2->mUnk_2c[v9 + 5] = func_0202b024(1, data_020d3874, -1, v9, 0);
-                func_0202b014(v2->mUnk_2c[v9 + 5], 0x80, 0x60, 0);
+                v2->mUnk_2c[v9 + 5] = CreatePicture(1, data_020d3874, -1, v9, 0);
+                PlacePicture(v2->mUnk_2c[v9 + 5], 0x80, 0x60, 0);
             }
             v2->mUnk_20 = v2->mUnk_20 - 1;
             break;
         case -2:
-            if (func_0202bdf4(v2->mUnk_50) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_50) != 1) {
                 return;
             }
-            func_0202bea8(v2->mUnk_30, 0x2000);
-            func_0202bea8(v2->mUnk_34, 0x2000);
+            SetPictureAnimSpeed(v2->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(v2->mUnk_34, 0x2000);
             PlaySoundEffect(5);
             v2->mUnk_20 = 1;
             break;
         case 1:
-            if (func_0202bdf4(v2->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_30) != 1) {
                 return;
             }
             if (v2->mUnk_1c == 0) {
                 PlaySoundEffect(8);
                 for (v14 = 0; v14 < 6; v14++) {
-                    func_0202be24(3, v2->mUnk_2c[v14 + 5]);
+                    RestartPictureAnim(3, v2->mUnk_2c[v14 + 5]);
                 }
             }
             v2->mUnk_1c = v2->mUnk_1c + 1;
@@ -382,14 +382,14 @@ void func_0201d884(void) {
             }
             func_0201d61c(v2->mUnk_24);
             if (v2->mUnk_24 > 0x63) {
-                v2->mUnk_54 = func_0202b024(4, data_020d39ac, -1, 1, 0);
-                func_0202b014(v2->mUnk_54, 0x80, 0x78, 0x1e);
+                v2->mUnk_54 = CreatePicture(4, data_020d39ac, -1, 1, 0);
+                PlacePicture(v2->mUnk_54, 0x80, 0x78, 0x1e);
             }
             v2->mUnk_1c = 0;
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 2:
-            if (func_0202bdf4(v2->mUnk_54) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_54) != 1) {
                 return;
             }
             v18 = v2->mUnk_24;
@@ -398,21 +398,21 @@ void func_0201d884(void) {
                 if (v18 < 0x64) {
                     v19 = v18 / 0xa;
                 }
-                v2->mUnk_58 = func_0202b024(4, data_020d39ac, -1, v19, 0);
-                func_0202b014(v2->mUnk_58, 0x9c, 0x78, 0x1e);
+                v2->mUnk_58 = CreatePicture(4, data_020d39ac, -1, v19, 0);
+                PlacePicture(v2->mUnk_58, 0x9c, 0x78, 0x1e);
             }
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 3:
-            if (func_0202bdf4(v2->mUnk_58) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_58) != 1) {
                 return;
             }
-            v2->mUnk_5c = func_0202b024(4, data_020d39ac, -1, v2->mUnk_24 % 0xa, 0);
-            func_0202b014(v2->mUnk_5c, 0xb8, 0x78, 0x1e);
+            v2->mUnk_5c = CreatePicture(4, data_020d39ac, -1, v2->mUnk_24 % 0xa, 0);
+            PlacePicture(v2->mUnk_5c, 0xb8, 0x78, 0x1e);
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 4:
-            if (func_0202bdf4(v2->mUnk_5c) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_5c) != 1) {
                 return;
             }
             AddTask(func_0201d068, 0x10);
@@ -433,19 +433,19 @@ void func_0201d884(void) {
             v2->mUnk_20 = 0x63;
             break;
         case 0x63:
-            func_0202be24(3, v2->mUnk_30);
-            func_0202be24(3, v2->mUnk_34);
-            func_0202bea8(v2->mUnk_30, 0x2000);
-            func_0202bea8(v2->mUnk_34, 0x2000);
+            RestartPictureAnim(3, v2->mUnk_30);
+            RestartPictureAnim(3, v2->mUnk_34);
+            SetPictureAnimSpeed(v2->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(v2->mUnk_34, 0x2000);
             v2->mUnk_1c = 0;
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 0x64:
-            if (func_0202bdcc(v2->mUnk_30) == 6 && v2->mUnk_1c == 0) {
+            if (GetPictureAnimFrame(v2->mUnk_30) == 6 && v2->mUnk_1c == 0) {
                 PlaySoundEffect(6);
                 v2->mUnk_1c = 1;
             }
-            if (func_0202bdf4(v2->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_30) != 1) {
                 return;
             }
             data_020d379c = v2->mUnk_28;

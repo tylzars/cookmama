@@ -10,7 +10,7 @@ struct Unk0204c54c;
 struct Unk0204c70cZ;
 struct Unk020b9878;
 struct Unk020b9ba8;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210fed0;
 
@@ -54,8 +54,8 @@ extern s32 data_0210fec4;
 extern struct Unk0204bf10U data_0210fec8;
 extern struct Unk0210bc6c *data_0210fed0[];
 extern struct Unk0210bc6c *data_0210feec[15];
-extern struct Unk020d34c4 data_0210ff28;
-extern struct Unk020d34c4 data_0210ff90;
+extern struct PictureFiles data_0210ff28;
+extern struct PictureFiles data_0210ff90;
 
 s32 func_0204ba60(void);
 void func_0204bb08(void);

@@ -9,7 +9,7 @@ struct Task;
 struct Unk02063be0Y;
 struct Unk02064454X;
 struct Unk02064668Y;
-struct Unk020d34c4;
+struct PictureFiles;
 
 struct Unk02063be0Y {
     /* 00 */ void (*mUnk_00)();
@@ -52,7 +52,7 @@ struct Unk02064668Y {
 
 extern void (*data_020bd638[])();
 extern void (*data_0211298c)();
-extern struct Unk020d34c4 data_021129fc;
+extern struct PictureFiles data_021129fc;
 
 void func_02063be0(void);
 void func_02063c4c(void);

@@ -17,7 +17,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020d34c4 data_020d471c[6];
+struct PictureFiles data_020d471c[6];
 
 void func_020228b4(void) {
     struct Unk020228b4Y *v1;
@@ -32,21 +32,21 @@ void func_020228b4(void) {
     v1 = GetCurrentTask();
     switch (v1->mUnk_20) {
         case 0:
-            v1->mUnk_30 = func_0202b024(1, data_020d471c, -1, 0xc, 2);
-            func_0202b014(v1->mUnk_30, v1->mUnk_28, v1->mUnk_2a, 0x29);
-            func_0202bc4c(v1->mUnk_30, 0x19);
-            v1->mUnk_34 = func_0202b024(1, data_020d471c, 0x4a, -1, 2);
-            func_0202b014(v1->mUnk_34, v1->mUnk_28, v1->mUnk_2a, 0x2a);
-            v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-            func_0202bc4c(v1->mUnk_34, 0);
-            v1->mUnk_38 = func_0202b024(1, data_020d471c, 0x49, -1, 2);
-            func_0202b014(v1->mUnk_38, v1->mUnk_28, v1->mUnk_2a, 0x2b);
-            v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
-            func_0202bc4c(v1->mUnk_38, 0);
+            v1->mUnk_30 = CreatePicture(1, data_020d471c, -1, 0xc, 2);
+            PlacePicture(v1->mUnk_30, v1->mUnk_28, v1->mUnk_2a, 0x29);
+            SetPictureAlpha(v1->mUnk_30, 0x19);
+            v1->mUnk_34 = CreatePicture(1, data_020d471c, 0x4a, -1, 2);
+            PlacePicture(v1->mUnk_34, v1->mUnk_28, v1->mUnk_2a, 0x2a);
+            v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+            SetPictureAlpha(v1->mUnk_34, 0);
+            v1->mUnk_38 = CreatePicture(1, data_020d471c, 0x49, -1, 2);
+            PlacePicture(v1->mUnk_38, v1->mUnk_28, v1->mUnk_2a, 0x2b);
+            v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
+            SetPictureAlpha(v1->mUnk_38, 0);
             if (func_020197fc()->mUnk_16 == 1 && func_0202262c(data_020d45a4) == 2) {
-                func_0202b004(v1->mUnk_30, 0x1a, 0x1b, 0x1e);
-                func_0202b004(v1->mUnk_34, 0x18, 0x19, 0x1c);
-                func_0202b004(v1->mUnk_38, 0x18, 0x19, 0x1c);
+                SetPictureColor(v1->mUnk_30, 0x1a, 0x1b, 0x1e);
+                SetPictureColor(v1->mUnk_34, 0x18, 0x19, 0x1c);
+                SetPictureColor(v1->mUnk_38, 0x18, 0x19, 0x1c);
             }
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
@@ -55,17 +55,17 @@ void func_020228b4(void) {
             v3 = v1->mUnk_1c;
             if (v3 % 6 == 0) {
                 v4 = v1->mUnk_30;
-                v4->mUnk_10 = v4->mUnk_10 + 0x1ffe;
-                v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-                v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
+                v4->mAngle = v4->mAngle + 0x1ffe;
+                v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+                v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
             }
-            if (func_0202bdf4(v1->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(v1->mUnk_30) != 1) {
                 return;
             }
-            func_0202bda4(v1->mUnk_30);
-            func_0202c03c(v1->mUnk_30, 0x4b);
-            func_0202bc4c(v1->mUnk_34, 0x13);
-            func_0202bc4c(v1->mUnk_38, 0xd);
+            FreePictureAnim(v1->mUnk_30);
+            SetPictureCell(v1->mUnk_30, 0x4b);
+            SetPictureAlpha(v1->mUnk_34, 0x13);
+            SetPictureAlpha(v1->mUnk_38, 0xd);
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 3;
             break;
@@ -74,9 +74,9 @@ void func_020228b4(void) {
             v5 = v1->mUnk_1c;
             if (v5 % 6 == 0) {
                 v6 = v1->mUnk_30;
-                v6->mUnk_10 = v6->mUnk_10 + 0x1ffe;
-                v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-                v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
+                v6->mAngle = v6->mAngle + 0x1ffe;
+                v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+                v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
             }
             v7 = v1->mUnk_1c;
             if (0x1f - (v7 << 1) <= 0) {
@@ -84,18 +84,18 @@ void func_020228b4(void) {
                 v1->mUnk_20 = 0x63;
                 return;
             }
-            func_0202bc4c(v1->mUnk_30, 0x1f - v7);
-            func_0202bc4c(v1->mUnk_34, 0x1f - v1->mUnk_1c);
-            func_0202bc4c(v1->mUnk_38, 0x1f - v1->mUnk_1c);
+            SetPictureAlpha(v1->mUnk_30, 0x1f - v7);
+            SetPictureAlpha(v1->mUnk_34, 0x1f - v1->mUnk_1c);
+            SetPictureAlpha(v1->mUnk_38, 0x1f - v1->mUnk_1c);
             break;
         case 3:
             v1->mUnk_1c = v1->mUnk_1c + 1;
             v8 = v1->mUnk_1c;
             if (v8 % 6 == 0) {
                 v9 = v1->mUnk_30;
-                v9->mUnk_10 = v9->mUnk_10 + 0x1ffe;
-                v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
-                v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
+                v9->mAngle = v9->mAngle + 0x1ffe;
+                v1->mUnk_34->mAngle = v1->mUnk_30->mAngle + 0xffffe002;
+                v1->mUnk_38->mAngle = v1->mUnk_34->mAngle + 0xffffe002;
             }
             if (v1->mUnk_24 == data_020d45a4 && data_020d4590 != 3) {
                 return;
@@ -104,9 +104,9 @@ void func_020228b4(void) {
             v1->mUnk_20 = 2;
             break;
         case 0x63:
-            func_0202b1a0((struct Unk0210bc6c **) (&v1->mUnk_30));
-            func_0202b1a0((struct Unk0210bc6c **) (&v1->mUnk_34));
-            func_0202b1a0((struct Unk0210bc6c **) (&v1->mUnk_38));
+            FreePictureAndClearPointer((struct Unk0210bc6c **) (&v1->mUnk_30));
+            FreePictureAndClearPointer((struct Unk0210bc6c **) (&v1->mUnk_34));
+            FreePictureAndClearPointer((struct Unk0210bc6c **) (&v1->mUnk_38));
             v1->mUnk_10 = 1;
             break;
     }
@@ -175,18 +175,18 @@ void func_0202274c(struct Unk0202274c *a0, s32 a1) {
     func_020537dc((void *) (v4 + (func_020537a0((char *) v4) - 9)), v2->mUnk_00, 3);
 }
 
-s32 func_020226d0(struct Unk020226d0 *a0, s32 a1) {
+s32 func_020226d0(struct PictureFileNames *a0, s32 a1) {
     char *v1;
     struct Unk020a7358 *v2;
     char *v3;
     char *v4;
 
     v2 = func_02019758(a1);
-    v1 = a0->mUnk_00.mUnk_08;
+    v1 = a0->mSource.mNcbrName;
     func_020537dc(v1 + (func_020537a0(v1) - 9), v2->mUnk_00, 3);
-    v3 = a0->mUnk_00.mUnk_14;
+    v3 = a0->mSource.mPaletteName;
     func_020537dc(v3 + (func_020537a0(v3) - 9), v2->mUnk_00, 3);
-    v4 = a0->mUnk_00.mUnk_0c;
+    v4 = a0->mSource.mCellsName;
     func_020537dc(v4 + (func_020537a0(v4) - 9), v2->mUnk_00, 3);
     return 1;
 }
@@ -256,15 +256,15 @@ void func_020222d8(void) {
             }
             v1->mUnk_1c = 0;
             v1->mUnk_20 = -1;
-            func_0202bab0(4, 1);
-            func_0202bab0(1, 1);
-            func_0202ba58(0x8000, 1);
+            SetPictureAnimsPaused(4, 1);
+            SetPictureAnimsPaused(1, 1);
+            SetPicturesHiddenByFlags(0x8000, 1);
             break;
         case -1:
             v1->mUnk_24 = 0xf - v1->mUnk_1c;
-            func_0202adb8(&v1->mUnk_24, 1, 0xf);
+            ClampS32(&v1->mUnk_24, 1, 0xf);
             v1->mUnk_28 = v1->mUnk_1c;
-            func_0202adb8(&v1->mUnk_28, 0, 0xf);
+            ClampS32(&v1->mUnk_28, 0, 0xf);
             G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 0xe, v1->mUnk_24, v1->mUnk_28);
             v1->mUnk_1c = v1->mUnk_1c + 2;
             if (v1->mUnk_24 != 1) {
@@ -273,12 +273,12 @@ void func_020222d8(void) {
             if (v1->mUnk_28 != 0xf) {
                 return;
             }
-            func_0202bb04(1);
+            SetSubPicturesHidden(1);
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 1;
             func_02019a14();
-            v1->mUnk_30 = func_0202b024(4, func_020383b0(), 4, -1, 0x800);
-            func_0202b014(v1->mUnk_30, 0x80, 0x60, 1);
+            v1->mUnk_30 = CreatePicture(4, func_020383b0(), 4, -1, 0x800);
+            PlacePicture(v1->mUnk_30, 0x80, 0x60, 1);
             SetMasterVolume(0);
             break;
         case 1:
@@ -291,14 +291,14 @@ void func_020222d8(void) {
             v1->mUnk_20 = v1->mUnk_20 + 1;
             v1->mUnk_1c = 0;
             func_020199d0();
-            func_0202bb04(0);
-            func_0202b1a0((&v1->mUnk_30));
+            SetSubPicturesHidden(0);
+            FreePictureAndClearPointer((&v1->mUnk_30));
             break;
         case 3:
             v1->mUnk_24 = v1->mUnk_1c;
-            func_0202adb8(&v1->mUnk_24, 0, 0xf);
+            ClampS32(&v1->mUnk_24, 0, 0xf);
             v1->mUnk_28 = 0xf - v1->mUnk_1c;
-            func_0202adb8(&v1->mUnk_28, 1, 0xf);
+            ClampS32(&v1->mUnk_28, 1, 0xf);
             G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 0xe, v1->mUnk_24, v1->mUnk_28);
             v1->mUnk_1c = v1->mUnk_1c + 2;
             if (v1->mUnk_24 != 0xf) {
@@ -314,9 +314,9 @@ void func_020222d8(void) {
             if (v1->mUnk_2c != 0) {
                 func_02038384(1);
             }
-            func_0202bab0(4, 0);
-            func_0202bab0(1, 0);
-            func_0202ba58(0x8000, 0);
+            SetPictureAnimsPaused(4, 0);
+            SetPictureAnimsPaused(1, 0);
+            SetPicturesHiddenByFlags(0x8000, 0);
             SetMasterVolume(0x7f);
             v1->mUnk_00 = func_020225ac;
             SetTasksPaused(0);

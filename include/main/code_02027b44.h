@@ -5,7 +5,7 @@
 #include "main/code_0201c690.h"
 
 struct Unk0201e4c8;
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Unk02027e18Z;
 
 struct Unk02027e18Z {

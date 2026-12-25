@@ -108,19 +108,20 @@ void func_0206ed6c(void) {
         v3 = v1->mUnk_48 != 1;
         PlaySoundEffect(0x44);
     }
-    v4 = func_0202b024(1, &data_02113a8c, 0, v3, 0);
+    v4 = CreatePicture(1, &data_02113a8c, 0, v3, 0);
     v5 = data_02113a20;
-    v4->mUnk_06 = v5->mUnk_06 / 2 + 0x68 - v5->mUnk_14 * (v1->mUnk_48 - 1);
-    v4->mUnk_08 = data_02113a20->mUnk_1e + 0x54;
-    v4->mUnk_0a = 0x3e - v1->mUnk_48;
+    v4->mX = v5->mUnk_06 / 2 + 0x68 - v5->mUnk_14 * (v1->mUnk_48 - 1);
+    v4->mY = data_02113a20->mUnk_1e + 0x54;
+    v4->mPriority = 0x3e - v1->mUnk_48;
     v6 = data_02113a20;
-    func_0202b464(v1->mUnk_1c, v6->mUnk_02, v6->mUnk_04, (u16) (v6->mUnk_06 - v6->mUnk_14 * v1->mUnk_48), v6->mUnk_08);
+    SetImagePictureRect(v1->mUnk_1c, v6->mUnk_02, v6->mUnk_04, (u16) (v6->mUnk_06 - v6->mUnk_14 * v1->mUnk_48),
+                        v6->mUnk_08);
     v7 = data_02113a20;
     v8 = v7->mUnk_0e;
     if (v8 == 0) {
         return;
     }
-    func_0202b464(v1->mUnk_20, v7->mUnk_0a, v7->mUnk_0c, (u16) (v8 - v7->mUnk_14 * v1->mUnk_48), v7->mUnk_10);
+    SetImagePictureRect(v1->mUnk_20, v7->mUnk_0a, v7->mUnk_0c, (u16) (v8 - v7->mUnk_14 * v1->mUnk_48), v7->mUnk_10);
 }
 
 void func_0206ed08(s32 a0, s32 a1, s32 a2) {
@@ -249,14 +250,14 @@ struct Unk021139dc *func_0206eab8(void) {
     return &data_021139dc;
 }
 
-void func_0206ea34(s32 a0, struct Unk020d34c4 *a1) {
-    struct Unk020226d0 b0 = {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}};
+void func_0206ea34(s32 a0, struct PictureFiles *a1) {
+    struct PictureFileNames b0 = {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}};
 
     if ((a0 & 1) != 0) {
-        b0.mUnk_00.mUnk_00 = 1;
+        b0.mSource.mTarget = 1;
         LoadPictureFiles(&b0, a1);
     } else if ((a0 & 2) != 0) {
-        b0.mUnk_00.mUnk_00 = 2;
+        b0.mSource.mTarget = 2;
         LoadPictureFiles(&b0, a1);
     }
     LoadFontPalette(a0);

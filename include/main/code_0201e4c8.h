@@ -6,7 +6,7 @@
 struct Unk0201e4c8;
 struct Unk0201efb8Y;
 struct Unk0201f118Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0201e4c8 {
@@ -62,7 +62,7 @@ extern struct Unk020aa3ec data_020aa3ec[][4];
 extern s32 data_020d3ae8;
 extern s32 data_020d3aec;
 extern s32 data_020d3af0;
-extern struct Unk020d34c4 data_020d3af4[];
+extern struct PictureFiles data_020d3af4[];
 extern u8 data_020d3e34[];
 
 void func_0201e4c8(struct Unk0201e4c8 *a0);

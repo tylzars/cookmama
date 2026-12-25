@@ -212,14 +212,14 @@ void func_02072f10(void) {
     data_02113ddc = 0;
     func_02072e2c();
     func_02072cb0();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
     AddTask(func_02072ac8, 0x10);
     v1->mUnk_00 = func_02072ed4;
     v1->mUnk_14 = func_02072eb4;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_02072ed4(void) {
@@ -237,21 +237,21 @@ void func_02072ed4(void) {
 
 void func_02072eb4(void) {
     func_02034174();
-    func_0202dd48();
-    func_0202b0f0();
+    DeleteAllTexts();
+    FreeAllPictures();
     func_02072c7c();
 }
 
 s32 func_02072e2c(void) {
     s32 v1;
-    struct Unk02019338 b4 = {
+    struct BackgroundFileNames b4 = {
         {3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b01a.NSCR"},
         0,
         0,
         1};
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     func_02038554();
     LoadBackground(&b4, 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
@@ -262,20 +262,20 @@ s32 func_02072e2c(void) {
 }
 
 void func_02072cb0(void) {
-    struct Unk020226d0 v1[4] = {
+    struct PictureFileNames v1[4] = {
         {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
         {{0, 0, "data/yama/sp/MG006_sp10.NCBR", "data/yama/sp/MG006_sp10.NCER", "data/yama/sp/MG006_sp10.NANR",
           "data/yama/sp/MG006_sp10.NCLR"}},
         {{2, "data/yama/obj/MG006_up10.NCGR", 0, "data/yama/obj/MG006_up10.NCER", 0, "data/yama/obj/MG006_up10.NCLR"}},
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", 0, "data/com/obj/MG_b_ksp00.NCLR"}}};
 
-    OS_SPrintf((char *) &v1[1].mUnk_00.mUnk_08[0x15], (char *) data_020c2aa8, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[1].mUnk_00.mUnk_0c[0x15], (char *) data_020c2ab4, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[1].mUnk_00.mUnk_10[0x15], (char *) data_020c2ac0, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[1].mUnk_00.mUnk_14[0x15], (char *) data_020c2acc, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[2].mUnk_00.mUnk_04[0x16], (char *) data_020c2ad8, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[2].mUnk_00.mUnk_0c[0x16], (char *) data_020c2ae4, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[2].mUnk_00.mUnk_14[0x16], (char *) data_020c2af0, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[1].mSource.mNcbrName[0x15], (char *) data_020c2aa8, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[1].mSource.mCellsName[0x15], (char *) data_020c2ab4, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[1].mSource.mCellAnimsName[0x15], (char *) data_020c2ac0, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[1].mSource.mPaletteName[0x15], (char *) data_020c2acc, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[2].mSource.mCharsName[0x16], (char *) data_020c2ad8, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[2].mSource.mCellsName[0x16], (char *) data_020c2ae4, data_02113de8->mUnk_00);
+    OS_SPrintf((char *) &v1[2].mSource.mPaletteName[0x16], (char *) data_020c2af0, data_02113de8->mUnk_00);
     LoadPictureFiles(&v1[0], &data_02113dec);
     LoadPictureFiles(&v1[1], data_02113e54);
     LoadPictureFiles(&v1[2], data_02113ebc);

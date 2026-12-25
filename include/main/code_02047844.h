@@ -4,10 +4,10 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk02048194Z;
 struct Unk020481f0Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02048194Z {
@@ -27,11 +27,11 @@ struct Unk020481f0Z {
     /* 70 */ s16 mUnk_70;
 };
 
-extern struct Unk020d34c4 data_0210f398;
-extern struct Unk020d34c4 data_0210f468;
-extern struct Unk020d34c4 data_0210f4d0;
-extern struct Unk020d34c4 data_0210f538;
-extern struct Unk020d34c4 data_0210f5a0;
+extern struct PictureFiles data_0210f398;
+extern struct PictureFiles data_0210f468;
+extern struct PictureFiles data_0210f4d0;
+extern struct PictureFiles data_0210f538;
+extern struct PictureFiles data_0210f5a0;
 extern struct Unk0210bc6c *data_0210f608[0x40];
 
 void func_02047844(void);

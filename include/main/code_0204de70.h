@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 
 struct Unk0204de70S;
-struct Unk020d34c4;
+struct PictureFiles;
 
 struct Unk0204de70S {
     /* 00 */ void (*mUnk_00)();
@@ -29,6 +29,6 @@ struct Unk0204de70S {
     /* 48 */ s32 mUnk_48;
 };
 
-extern struct Unk020d34c4 data_021103e0;
+extern struct PictureFiles data_021103e0;
 
 void func_0204de70(void);

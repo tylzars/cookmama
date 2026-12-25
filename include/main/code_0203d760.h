@@ -4,13 +4,13 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk0203d760Y;
 struct Unk0203ddb4W;
 struct Unk0203e074Z;
 struct Unk020b77b0;
 struct Unk0203e42cV;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0203d760Y {
@@ -51,10 +51,10 @@ struct Unk0203e42cV {
 extern u8 data_020b74f0[];
 extern struct Unk020b77b0 data_020b77b0[];
 extern s16 data_0210d514;
-extern struct Unk020d34c4 data_0210d720;
-extern struct Unk020d34c4 data_0210d788;
+extern struct PictureFiles data_0210d720;
+extern struct PictureFiles data_0210d788;
 extern s32 data_0210db50;
-extern struct Unk020d34c4 data_0210dba8[5];
+extern struct PictureFiles data_0210dba8[5];
 extern struct Unk0203e42cV data_0210db54[2];
 
 void func_0203d760(void);

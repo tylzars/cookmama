@@ -6,7 +6,7 @@
 struct Unk0203ac90Z;
 struct Unk0203ad5cX;
 struct Unk0203af38Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk0203ac90Z {
@@ -24,8 +24,8 @@ struct Unk0203af38Z {
     /* 3c */ s16 mUnk_3c;
 };
 
-extern struct Unk020d34c4 data_0210d024;
-extern struct Unk020d34c4 data_0210d08c;
+extern struct PictureFiles data_0210d024;
+extern struct PictureFiles data_0210d08c;
 extern struct Unk0210bc6c *data_0210d114[0x2b];
 
 void func_0203ac18(void);

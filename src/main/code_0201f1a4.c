@@ -224,7 +224,7 @@ char *data_020acf38[72][5] = {
     {"(c)2006 Majesco Entertainment. $All rights reserved.", 0, 0, 0, 0},
 };
 
-struct Unk0202d4f8 data_020ad4d8[72] = {
+struct TextParams data_020ad4d8[72] = {
     {4, 128, 24, 0, -1, 8, {0}, 1, 1, "r\202\340\202\266\202\311\203^\203b\203`\202\265\202\304\202\277\202\345\201I"},
     {3, 0, 0, 0, -1, 8, {0}, 0, 0, "\202P\202Q\202R\202S\202T\202U\202V\202W"},
     {4, 44, 96, 0, -1, 8, {0}, 0, 0, "\203p\203\211\203\201\201[\203^\202m\202n\201F"},
@@ -751,15 +751,15 @@ struct Unk0202d4f8 data_020ad4d8[72] = {
 };
 
 s32 func_0201f4ec(s32 a0, void *a1) {
-    return func_0202d4f8(func_0201f48c(a0), a1);
+    return CreateTextFromParams(func_0201f48c(a0), a1);
 }
 
-struct Unk0202d4f8 *func_0201f4a0(s32 a0) {
-    data_020ad4d8[a0].mUnk_18 = data_020acf38[a0][GetLanguage()];
+struct TextParams *func_0201f4a0(s32 a0) {
+    data_020ad4d8[a0].mString = data_020acf38[a0][GetLanguage()];
     return &data_020ad4d8[a0];
 }
 
-struct Unk0202d4f8 *func_0201f48c(s32 a0) {
+struct TextParams *func_0201f48c(s32 a0) {
     return &data_020ad4d8[a0];
 }
 
@@ -772,14 +772,14 @@ void func_0201f3dc(void) {
     func_0201f2b4();
     func_0201f20c();
     func_0201f1a4();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(0);
     AddTask(func_0201f118, 0x10);
     v1->mUnk_00 = func_0201f3a8;
     v1->mUnk_14 = func_0201f368;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
     PlayMusic(1);
 }
 
@@ -797,11 +797,11 @@ void func_0201f3a8(void) {
 
 void func_0201f368(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
-    func_0202dd48();
-    func_0202b0f0();
-    func_0202c59c();
+    DeleteAllTexts();
+    FreeAllPictures();
+    FreeAllShapes();
     v1 = data_020d3af4;
     v2 = 0;
     do {
@@ -814,8 +814,8 @@ void func_0201f368(void) {
 s32 func_0201f2b4(void) {
     s32 v1;
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 0x20, 0xa, 7);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
@@ -827,7 +827,7 @@ s32 func_0201f2b4(void) {
 }
 
 s32 func_0201f20c(void) {
-    struct Unk02019338 b4[3] = {
+    struct BackgroundFileNames b4[3] = {
         {{3, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
           "data/is/menu/bg/info_D03_bg00.NSCR"},
          0,

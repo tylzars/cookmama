@@ -6,7 +6,7 @@
 
 struct Unk0201e150X;
 struct Unk0202274c;
-struct Unk02080cd0B;
+struct BackgroundSource;
 struct Unk020812e8B;
 struct Unk0210bc6c;
 

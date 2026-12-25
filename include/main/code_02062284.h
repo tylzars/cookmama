@@ -7,7 +7,7 @@
 struct Unk02062284Y;
 struct Unk02062a74Z;
 struct Unk0210bc6c;
-struct Unk020d34c4;
+struct PictureFiles;
 
 struct Unk02062284Y {
     /* 00 */ s32 pad_00[4];
@@ -33,8 +33,8 @@ struct Unk02062a74Z {
 };
 
 extern s32 data_0211277c;
-extern struct Unk020d34c4 data_021127ec;
-extern struct Unk020d34c4 data_02112854;
+extern struct PictureFiles data_021127ec;
+extern struct PictureFiles data_02112854;
 
 void func_02062284(void);
 void func_02062348(s32 a0);

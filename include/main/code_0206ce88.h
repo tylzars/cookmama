@@ -36,10 +36,10 @@ extern char data_020bee5c[];
 extern char data_020bee70[];
 extern char data_020bee84[];
 extern struct Unk0206ce88X *data_02113798;
-extern struct Unk020d34c4 data_0211379c;
+extern struct PictureFiles data_0211379c;
 extern struct Unk02113804 *data_02113804[0x10];
 extern struct Unk02113844B *data_02113844[0xa];
-extern struct Unk020d34c4 data_0211386c[];
+extern struct PictureFiles data_0211386c[];
 
 void func_0206ce88(void);
 void func_0206d0bc(void);

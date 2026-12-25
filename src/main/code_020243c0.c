@@ -80,14 +80,14 @@ void func_020243c0(void) {
     switch (v4) {
         case 0:
             v23 = v3->mUnk_28 - 1;
-            v3->mUnk_50 = func_0202b024(1, &data_020d471c[v23 / 0x10 + 1], v23 % 0x10, -1, 1);
+            v3->mUnk_50 = CreatePicture(1, &data_020d471c[v23 / 0x10 + 1], v23 % 0x10, -1, 1);
             func_02024340(v3);
             if (func_020197fc()->mUnk_16 != 3) {
-                v3->mUnk_54 = func_0202b024(1, data_020d498c, -1, func_020227c4(0, v3->mUnk_28), 1);
-                func_0202beb4(v3->mUnk_54);
+                v3->mUnk_54 = CreatePicture(1, data_020d498c, -1, func_020227c4(0, v3->mUnk_28), 1);
+                RandomizePictureAnimTime(v3->mUnk_54);
                 v24 = v3->mUnk_50;
-                func_0202b014(v3->mUnk_54, v24->mUnk_06, (s16) (v24->mUnk_08 - 0x10), 0x2e);
-                func_0202beb4(v3->mUnk_54);
+                PlacePicture(v3->mUnk_54, v24->mX, (s16) (v24->mY - 0x10), 0x2e);
+                RandomizePictureAnimTime(v3->mUnk_54);
             }
             v3->mUnk_20 = v3->mUnk_20 + 1;
             break;
@@ -97,22 +97,22 @@ void func_020243c0(void) {
                 v1 = 1;
             }
             if (v25 == 2) {
-                func_0202b004(v3->mUnk_50, 0x14, 0x14, 0x14);
+                SetPictureColor(v3->mUnk_50, 0x14, 0x14, 0x14);
             } else if (v25 == 0) {
-                func_0202b004(v3->mUnk_50, 0x1f, 0x1f, 0x1f);
+                SetPictureColor(v3->mUnk_50, 0x1f, 0x1f, 0x1f);
             }
-            if (func_0202ac30(v3->mUnk_50, data_020d4588 | (v1 | data_020d4580)) != 0) {
-                func_0202b004(v3->mUnk_50, 0x1f, 0x1f, 0x1f);
+            if (IsPicturePressed(v3->mUnk_50, data_020d4588 | (v1 | data_020d4580)) != 0) {
+                SetPictureColor(v3->mUnk_50, 0x1f, 0x1f, 0x1f);
                 data_020d4590 = 2;
                 data_020d45a4 = v3->mUnk_28;
                 v3->mUnk_20 = 0x4d;
             }
             v26 = v3->mUnk_50;
             v27 = v3->mUnk_30;
-            v28 = v26->mUnk_0c;
-            v29 = v26->mUnk_0e;
-            v30 = v26->mUnk_06;
-            v31 = v26->mUnk_08;
+            v28 = v26->mScaleX;
+            v29 = v26->mScaleY;
+            v30 = v26->mX;
+            v31 = v26->mY;
             if (v27 != -1) {
                 if (v3->mUnk_2c != 0) {
                     v32 = v28 - 0x80;
@@ -122,24 +122,24 @@ void func_020243c0(void) {
                     v33 = v29 + 0x80;
                 }
                 if (v27 == 0) {
-                    v26->mUnk_0c = v32;
-                    v3->mUnk_50->mUnk_0e = v33;
+                    v26->mScaleX = v32;
+                    v3->mUnk_50->mScaleY = v33;
                 } else if (v27 == 1) {
-                    v26->mUnk_0c = v32;
+                    v26->mScaleX = v32;
                 } else if (v27 == 2) {
-                    v26->mUnk_0e = v33;
+                    v26->mScaleY = v33;
                 }
                 v34 = v3->mUnk_2c;
                 if (v34 != 0) {
                     v35 = v3->mUnk_50;
-                    if (v35->mUnk_0c < 0xe00 || v35->mUnk_0e < 0xe00) {
+                    if (v35->mScaleX < 0xe00 || v35->mScaleY < 0xe00) {
                         v36 = v34 == 0;
                         v3->mUnk_2c = v36;
                         v3->mUnk_34 = v3->mUnk_34 + 1;
                     }
                 } else {
                     v37 = v3->mUnk_50;
-                    if (v37->mUnk_0c > 0x1200 || v37->mUnk_0e > 0x1200) {
+                    if (v37->mScaleX > 0x1200 || v37->mScaleY > 0x1200) {
                         v38 = v34 == 0;
                         v3->mUnk_2c = v38;
                         v3->mUnk_34 = v3->mUnk_34 + 1;
@@ -147,7 +147,7 @@ void func_020243c0(void) {
                 }
                 if (v3->mUnk_34 >= 2) {
                     v39 = v3->mUnk_50;
-                    if (v39->mUnk_0c == 0x1000 && v39->mUnk_0e == 0x1000) {
+                    if (v39->mScaleX == 0x1000 && v39->mScaleY == 0x1000) {
                         func_020241f0(v3);
                     }
                 }
@@ -168,21 +168,21 @@ void func_020243c0(void) {
                 v31++;
             }
             if (v3->mUnk_40 == 0) {
-                v3->mUnk_50->mUnk_06 = v30;
+                v3->mUnk_50->mX = v30;
             } else {
-                v3->mUnk_50->mUnk_08 = v31;
+                v3->mUnk_50->mY = v31;
             }
             v43 = v3->mUnk_3c;
             if (v43 != 0) {
                 v44 = v3->mUnk_50;
-                if (v44->mUnk_06 < v3->mUnk_4c - 1 || v44->mUnk_08 < v3->mUnk_4e - 1) {
+                if (v44->mX < v3->mUnk_4c - 1 || v44->mY < v3->mUnk_4e - 1) {
                     v45 = v43 == 0;
                     v3->mUnk_3c = v45;
                     v3->mUnk_44 = v3->mUnk_44 + 1;
                 }
             } else {
                 v46 = v3->mUnk_50;
-                if (v46->mUnk_06 > v3->mUnk_4c + 1 || v46->mUnk_08 > v3->mUnk_4e + 1) {
+                if (v46->mX > v3->mUnk_4c + 1 || v46->mY > v3->mUnk_4e + 1) {
                     v47 = v43 == 0;
                     v3->mUnk_3c = v47;
                     v3->mUnk_44 = v3->mUnk_44 + 1;
@@ -192,10 +192,10 @@ void func_020243c0(void) {
                 return;
             }
             v48 = v3->mUnk_50;
-            if (v48->mUnk_06 != v3->mUnk_4c) {
+            if (v48->mX != v3->mUnk_4c) {
                 return;
             }
-            if (v48->mUnk_08 != v3->mUnk_4e) {
+            if (v48->mY != v3->mUnk_4e) {
                 return;
             }
             func_020241f0(v3);
@@ -203,35 +203,35 @@ void func_020243c0(void) {
         case 0x4d:
             PlaySoundEffect(1);
             v3->mUnk_30 = 0;
-            v3->mUnk_50->mUnk_06 = v3->mUnk_4c;
-            v3->mUnk_50->mUnk_08 = v3->mUnk_4e;
-            v3->mUnk_50->mUnk_08 = v3->mUnk_4e - 8;
+            v3->mUnk_50->mX = v3->mUnk_4c;
+            v3->mUnk_50->mY = v3->mUnk_4e;
+            v3->mUnk_50->mY = v3->mUnk_4e - 8;
             v49 = (struct Unk020243c0W *) AddTask(func_020228b4, 0x21);
             v49->mUnk_24 = data_020d45a4;
-            v49->mUnk_28 = v3->mUnk_50->mUnk_06;
-            v49->mUnk_2a = v3->mUnk_50->mUnk_08;
+            v49->mUnk_28 = v3->mUnk_50->mX;
+            v49->mUnk_2a = v3->mUnk_50->mY;
             v3->mUnk_20 = v3->mUnk_20 + 1;
             break;
         case 0x4e:
             v5 = v3->mUnk_30;
             if (v5 == 0) {
                 v9 = v3->mUnk_50;
-                v9->mUnk_0c = v9->mUnk_0c + 0x200;
+                v9->mScaleX = v9->mScaleX + 0x200;
                 v10 = v3->mUnk_50;
-                v10->mUnk_0e = v10->mUnk_0c;
-                func_0202ad80(&v3->mUnk_50->mUnk_0c, 0, 0x1c00);
-                func_0202ad80(&v3->mUnk_50->mUnk_0e, 0, 0x1c00);
+                v10->mScaleY = v10->mScaleX;
+                ClampU16(&v3->mUnk_50->mScaleX, 0, 0x1c00);
+                ClampU16(&v3->mUnk_50->mScaleY, 0, 0x1c00);
                 v11 = v3->mUnk_50;
-                if (v11->mUnk_0c == 0x1c00 && v11->mUnk_0e == 0x1c00) {
+                if (v11->mScaleX == 0x1c00 && v11->mScaleY == 0x1c00) {
                     v3->mUnk_30 = v3->mUnk_30 + 1;
                 }
             } else if (v5 == 1) {
                 v6 = v3->mUnk_50;
-                v6->mUnk_0c = v6->mUnk_0c - 0x100;
+                v6->mScaleX = v6->mScaleX - 0x100;
                 v7 = v3->mUnk_50;
-                v7->mUnk_0e = v7->mUnk_0c;
+                v7->mScaleY = v7->mScaleX;
                 v8 = v3->mUnk_50;
-                if (v8->mUnk_0c == 0x1000 && v8->mUnk_0e == 0x1000) {
+                if (v8->mScaleX == 0x1000 && v8->mScaleY == 0x1000) {
                     v3->mUnk_30 = 2;
                 }
             }
@@ -245,7 +245,7 @@ void func_020243c0(void) {
             if (v12 == 2 && data_020d45a4 == v3->mUnk_28) {
                 return;
             }
-            if (func_0202ac30(v3->mUnk_50, data_020d4580) != 0) {
+            if (IsPicturePressed(v3->mUnk_50, data_020d4580) != 0) {
                 PlaySoundEffect(3);
             }
             if (data_020d45a4 == v3->mUnk_28) {
@@ -263,7 +263,7 @@ void func_020243c0(void) {
             v14 = v3->mUnk_1c;
             v3->mUnk_1c = v14 + 1;
             if (v14 == 0 && (v15 = data_020d4590) != 0 && v15 == 2) {
-                func_0202b004(v3->mUnk_50, 0x14, 0x14, 0x14);
+                SetPictureColor(v3->mUnk_50, 0x14, 0x14, 0x14);
             }
             if (data_020d4590 >= 3 && v2->mUnk_00 != 0) {
                 return;
@@ -271,34 +271,34 @@ void func_020243c0(void) {
             v16 = v3->mUnk_30;
             if (v16 == 0) {
                 v17 = v3->mUnk_50;
-                v17->mUnk_0c = v17->mUnk_0c - 0x200;
+                v17->mScaleX = v17->mScaleX - 0x200;
                 v18 = v3->mUnk_50;
-                v18->mUnk_0e = v18->mUnk_0c;
-                func_0202ad80(&v3->mUnk_50->mUnk_0c, 0x400, 0x1000);
-                func_0202ad80(&v3->mUnk_50->mUnk_0e, 0x400, 0x1000);
+                v18->mScaleY = v18->mScaleX;
+                ClampU16(&v3->mUnk_50->mScaleX, 0x400, 0x1000);
+                ClampU16(&v3->mUnk_50->mScaleY, 0x400, 0x1000);
                 v19 = v3->mUnk_50;
-                if (v19->mUnk_0c != 0x400) {
+                if (v19->mScaleX != 0x400) {
                     return;
                 }
-                if (v19->mUnk_0e != 0x400) {
+                if (v19->mScaleY != 0x400) {
                     return;
                 }
-                v19->mUnk_08 = v3->mUnk_4e;
+                v19->mY = v3->mUnk_4e;
                 v3->mUnk_30 = v3->mUnk_30 + 1;
                 return;
             }
             if (v16 == 1) {
                 v20 = v3->mUnk_50;
-                v20->mUnk_0c = v20->mUnk_0c + 0x100;
+                v20->mScaleX = v20->mScaleX + 0x100;
                 v21 = v3->mUnk_50;
-                v21->mUnk_0e = v21->mUnk_0c;
-                func_0202ad80(&v3->mUnk_50->mUnk_0c, 0x400, 0x1000);
-                func_0202ad80(&v3->mUnk_50->mUnk_0e, 0x400, 0x1000);
+                v21->mScaleY = v21->mScaleX;
+                ClampU16(&v3->mUnk_50->mScaleX, 0x400, 0x1000);
+                ClampU16(&v3->mUnk_50->mScaleY, 0x400, 0x1000);
                 v22 = v3->mUnk_50;
-                if (v22->mUnk_0c != 0x1000) {
+                if (v22->mScaleX != 0x1000) {
                     return;
                 }
-                if (v22->mUnk_0e == 0x1000) {
+                if (v22->mScaleY == 0x1000) {
                     v3->mUnk_30 = 2;
                 }
                 return;
@@ -307,8 +307,8 @@ void func_020243c0(void) {
             v3->mUnk_20 = 1;
             break;
         case 0x63:
-            func_0202b1a0((&v3->mUnk_50));
-            func_0202b1a0((&v3->mUnk_54));
+            FreePictureAndClearPointer((&v3->mUnk_50));
+            FreePictureAndClearPointer((&v3->mUnk_54));
             v3->mUnk_10 = 1;
             break;
     }

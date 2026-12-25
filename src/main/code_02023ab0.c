@@ -17,27 +17,27 @@ u8 data_020d4ac4[104];
 u8 data_020d4bfc[104];
 
 void func_02023e1c(void) {
-    struct Unk0202d4f8 *v1;
+    struct TextParams *v1;
 
     func_020197fc();
-    func_0202dd68(3);
+    DeleteTextsOfKind(3);
     v1 = func_0201f4a0(0x23);
-    func_020537ac(v1->mUnk_18, data_020aed70);
-    func_020537b8(v1->mUnk_18, func_02019684(data_020d457c, data_020d45a4));
+    func_020537ac(v1->mString, data_020aed70);
+    func_020537b8(v1->mString, func_02019684(data_020d457c, data_020d45a4));
     func_0201f4ec(0x23, data_020d4ac4);
 }
 
 void func_02023dac(void) {
-    struct Unk0202d4f8 *v1;
+    struct TextParams *v1;
 
     func_020197fc();
-    func_0202dd68(3);
+    DeleteTextsOfKind(3);
     func_0201f4a0(0x35);
     func_0201f4ec(0x35, data_020d4ac4);
     func_0201f4a0(0x37);
     func_0201f4ec(0x37, data_020d4ac4);
     v1 = func_0201f4a0(0x36);
-    func_020537ac(v1->mUnk_18, func_02019758(func_02018f0c())->mUnk_04);
+    func_020537ac(v1->mString, func_02019758(func_02018f0c())->mUnk_04);
     func_0201f4ec(0x36, data_020d4ac4);
 }
 
@@ -46,14 +46,14 @@ void func_02023ab0(void) {
     s32 v2;
     s32 v3;
     struct Unk020a7358 *v4;
-    struct Unk0202d4f8 *v5;
+    struct TextParams *v5;
     struct Unk020a7358 *v6;
-    struct Unk0202d4f8 *v7;
-    struct Unk0202d4f8 *v8;
-    struct Unk0202d4f8 *v9;
+    struct TextParams *v7;
+    struct TextParams *v8;
+    struct TextParams *v9;
 
     v1 = func_020197fc();
-    func_0202dd68(4);
+    DeleteTextsOfKind(4);
     if (func_02018f0c() != 0) {
         if (func_020194b8() == 0x4c) {
             PlaySoundEffect(0x14);
@@ -72,9 +72,9 @@ void func_02023ab0(void) {
             if (v3 != 0) {
                 v4 = func_02019758(v3);
                 v5 = func_0201f4a0(0x1d);
-                v5->mUnk_18 = v4->mUnk_08;
+                v5->mString = v4->mUnk_08;
                 func_0201f4ec(0x1d, data_020d4bfc);
-                if (func_02053788(v5->mUnk_18, data_020aed60)) {
+                if (func_02053788(v5->mString, data_020aed60)) {
                     func_0201f4a0(0x1f);
                     func_0201f4ec(0x1f, data_020d4bfc);
                     return;
@@ -100,9 +100,9 @@ void func_02023ab0(void) {
     if (v1->mUnk_16 == 3) {
         if (data_020d457c != 0) {
             v7 = func_0201f4a0(0x20);
-            v7->mUnk_18 = v6->mUnk_08;
+            v7->mString = v6->mUnk_08;
             func_0201f4ec(0x20, data_020d4bfc);
-            if (func_02053788(v7->mUnk_18, data_020aed64)) {
+            if (func_02053788(v7->mString, data_020aed64)) {
                 func_0201f4a0(0x22);
                 func_0201f4ec(0x22, data_020d4bfc);
                 return;
@@ -112,9 +112,9 @@ void func_02023ab0(void) {
             return;
         }
         v8 = func_0201f4a0(0x1a);
-        v8->mUnk_18 = v6->mUnk_08;
+        v8->mString = v6->mUnk_08;
         func_0201f4ec(0x1a, data_020d4bfc);
-        if (func_02053788(v8->mUnk_18, data_020aed68)) {
+        if (func_02053788(v8->mString, data_020aed68)) {
             func_0201f4a0(0x1c);
             func_0201f4ec(0x1c, data_020d4bfc);
             return;
@@ -124,9 +124,9 @@ void func_02023ab0(void) {
         return;
     }
     v9 = func_0201f4a0(0x1a);
-    v9->mUnk_18 = v6->mUnk_08;
+    v9->mString = v6->mUnk_08;
     func_0201f4ec(0x1a, data_020d4bfc);
-    if (func_02053788(v9->mUnk_18, data_020aed6c)) {
+    if (func_02053788(v9->mString, data_020aed6c)) {
         func_0201f4a0(0x1c);
         func_0201f4ec(0x1c, data_020d4bfc);
         return;

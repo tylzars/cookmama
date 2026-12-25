@@ -6,7 +6,7 @@
 #include "main/code_02031cc4.h"
 
 struct Unk020434f0Z;
-struct Unk020d34c4;
+struct PictureFiles;
 
 struct Unk020434f0Z {
     /* 00 */ void (*mUnk_00)();
@@ -22,9 +22,9 @@ struct Unk020434f0Z {
 };
 
 extern u8 data_020b84d8[];
-extern struct Unk020d34c4 data_0210e69c;
-extern struct Unk020d34c4 data_0210e704;
-extern struct Unk020d34c4 data_0210e76c;
+extern struct PictureFiles data_0210e69c;
+extern struct PictureFiles data_0210e704;
+extern struct PictureFiles data_0210e76c;
 
 void func_02042e20(void);
 void func_02043188(void);

@@ -26,7 +26,7 @@ struct Unk020b0604;
 struct Unk020b0618;
 struct Unk020b21c4;
 struct Unk020d3328;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210b8ac;
 struct Unk0210bc6c;
 
@@ -147,7 +147,7 @@ struct Unk02081cc8B {
 };
 
 struct Unk02081d30 {
-    /* 00 */ struct Unk020226d0 mUnk_00[5];
+    /* 00 */ struct PictureFileNames mUnk_00[5];
 };
 
 struct Unk020b0604 {
@@ -217,11 +217,11 @@ struct Unk0210b8ac {
 extern struct Unk020b0604 data_020b0604[5];
 extern struct Unk020b0618 data_020b0618[3];
 extern struct Unk020d3328 *data_0210b548;
-extern struct Unk020d34c4 data_0210b66c[5];
+extern struct PictureFiles data_0210b66c[5];
 extern s16 data_0210b874;
 extern struct Unk020b21c4 *data_0210b87c;
 extern struct Unk0210bc6c *data_0210b8ac[0x53];
-extern struct Unk020d34c4 data_0210ba60;
+extern struct PictureFiles data_0210ba60;
 
 void func_02031cc4(void);
 void func_02031f18(void);

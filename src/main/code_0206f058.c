@@ -21,11 +21,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020d34c4 data_02113a8c;
+struct PictureFiles data_02113a8c;
 
 u8 data_020bf374[32] = "data/com/bg/MG_bg01_b00b.NCLR";
-struct Unk020d34c4 data_02113a24;
-struct Unk020d34c4 data_02113af4[1];
+struct PictureFiles data_02113a24;
+struct PictureFiles data_02113af4[1];
 
 void func_0206fc90(void) {
     struct Unk0202f834Z *v1;
@@ -41,22 +41,22 @@ void func_0206fc90(void) {
 }
 
 void func_0206fc74(void) {
-    func_0202dd48();
-    func_0202b0f0();
+    DeleteAllTexts();
+    FreeAllPictures();
     func_0206facc();
 }
 
 s32 func_0206fbb0(void) {
     s32 v1;
-    struct Unk02019338 b4[2] = {
+    struct BackgroundFileNames b4[2] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
          1},
         {{2, "data/com/bg/MG_bg01_b00b.NCGR", 0, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 3}};
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     func_02038554();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
@@ -69,15 +69,15 @@ s32 func_0206fbb0(void) {
 }
 
 void func_0206fb00(void) {
-    struct Unk020226d0 b0[2] = {{{0, 0, "data/yama/sp/MG000_sp00.NCBR", "data/yama/sp/MG000_sp00.NCER",
-                                  "data/yama/sp/MG000_sp00.NANR", "data/yama/sp/MG000_sp00.NCLR"}},
-                                {{0, 0, "data/yama/sp/MG000_sp10.NCBR", "data/yama/sp/MG000_sp10.NCER",
-                                  "data/yama/sp/MG000_sp10.NANR", "data/yama/sp/MG000_sp10.NCLR", 0, 97280}}};
+    struct PictureFileNames b0[2] = {{{0, 0, "data/yama/sp/MG000_sp00.NCBR", "data/yama/sp/MG000_sp00.NCER",
+                                       "data/yama/sp/MG000_sp00.NANR", "data/yama/sp/MG000_sp00.NCLR"}},
+                                     {{0, 0, "data/yama/sp/MG000_sp10.NCBR", "data/yama/sp/MG000_sp10.NCER",
+                                       "data/yama/sp/MG000_sp10.NANR", "data/yama/sp/MG000_sp10.NCLR", 0, 97280}}};
 
-    b0[1].mUnk_00.mUnk_08[0x16] = data_02113a1c + 0x30;
-    b0[1].mUnk_00.mUnk_0c[0x16] = data_02113a1c + 0x30;
-    b0[1].mUnk_00.mUnk_10[0x16] = data_02113a1c + 0x30;
-    b0[1].mUnk_00.mUnk_14[0x16] = data_02113a1c + 0x30;
+    b0[1].mSource.mNcbrName[0x16] = data_02113a1c + 0x30;
+    b0[1].mSource.mCellsName[0x16] = data_02113a1c + 0x30;
+    b0[1].mSource.mCellAnimsName[0x16] = data_02113a1c + 0x30;
+    b0[1].mSource.mPaletteName[0x16] = data_02113a1c + 0x30;
     LoadPictureFiles(&b0[0], &data_02113a24);
     LoadPictureFiles(&b0[1], &data_02113a8c);
     func_020383bc(0);
@@ -86,7 +86,7 @@ void func_0206fb00(void) {
 
 void func_0206facc(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
     v1 = &data_02113a24;
     v2 = 0;
@@ -119,42 +119,42 @@ void func_0206f7c4(void) {
     struct Unk020bf1b4 *v6;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = func_0202b024(2, &data_02113a8c, 0, -1, 0);
-    v1->mUnk_1c->mUnk_06 = 0x68 - data_02113a20->mUnk_06 / 2;
-    v1->mUnk_1c->mUnk_08 = 0x54 - data_02113a20->mUnk_08 / 2;
-    v1->mUnk_1c->mUnk_0a = 0x14;
+    v1->mUnk_1c = CreatePicture(2, &data_02113a8c, 0, -1, 0);
+    v1->mUnk_1c->mX = 0x68 - data_02113a20->mUnk_06 / 2;
+    v1->mUnk_1c->mY = 0x54 - data_02113a20->mUnk_08 / 2;
+    v1->mUnk_1c->mPriority = 0x14;
     v2 = data_02113a20;
-    func_0202b464(v1->mUnk_1c, v2->mUnk_02, v2->mUnk_04, v2->mUnk_06, v2->mUnk_08);
-    v1->mUnk_1c->mUnk_24->mUnk_18 = data_02113a20->mUnk_12;
+    SetImagePictureRect(v1->mUnk_1c, v2->mUnk_02, v2->mUnk_04, v2->mUnk_06, v2->mUnk_08);
+    v1->mUnk_1c->mQuad->mPaletteNumber = data_02113a20->mUnk_12;
     if (data_02113a20->mUnk_0e != 0) {
-        v1->mUnk_20 = func_0202b024(2, &data_02113a8c, 0, -1, 0);
-        v1->mUnk_20->mUnk_06 = v1->mUnk_1c->mUnk_06;
+        v1->mUnk_20 = CreatePicture(2, &data_02113a8c, 0, -1, 0);
+        v1->mUnk_20->mX = v1->mUnk_1c->mX;
         v3 = data_02113a1c;
         if (v3 == 1 || v3 == 8) {
-            v1->mUnk_20->mUnk_08 = 0x56;
+            v1->mUnk_20->mY = 0x56;
         } else {
-            v1->mUnk_20->mUnk_08 = data_02113a20->mUnk_08 / 2 + 0x54;
+            v1->mUnk_20->mY = data_02113a20->mUnk_08 / 2 + 0x54;
         }
-        v1->mUnk_20->mUnk_0a = 0x19;
+        v1->mUnk_20->mPriority = 0x19;
         v4 = data_02113a20;
-        func_0202b464(v1->mUnk_20, v4->mUnk_0a, v4->mUnk_0c, v4->mUnk_0e, v4->mUnk_10);
-        v1->mUnk_20->mUnk_24->mUnk_18 = data_02113a20->mUnk_12;
+        SetImagePictureRect(v1->mUnk_20, v4->mUnk_0a, v4->mUnk_0c, v4->mUnk_0e, v4->mUnk_10);
+        v1->mUnk_20->mQuad->mPaletteNumber = data_02113a20->mUnk_12;
     }
-    v1->mUnk_24 = func_0202b024(1, &data_02113a24, 0, -1, 0);
+    v1->mUnk_24 = CreatePicture(1, &data_02113a24, 0, -1, 0);
     v5 = data_02113a20;
-    v1->mUnk_24->mUnk_06 = v5->mUnk_06 / 2 + 0x4c - v5->mUnk_14;
-    v1->mUnk_24->mUnk_08 = 0x4c;
-    v1->mUnk_24->mUnk_0a = 0xb;
-    v1->mUnk_28 = func_0202b024(1, &data_02113a24, 1, -1, 0);
-    v1->mUnk_28->mUnk_06 = v1->mUnk_24->mUnk_06 + 4;
-    v1->mUnk_28->mUnk_08 = v1->mUnk_24->mUnk_08 + 4;
-    v1->mUnk_28->mUnk_0a = 0xc;
-    v1->mUnk_28->mUnk_1a = 8;
-    v1->mUnk_2c = func_0202b024(1, &data_02113a24, 2, -1, 0);
+    v1->mUnk_24->mX = v5->mUnk_06 / 2 + 0x4c - v5->mUnk_14;
+    v1->mUnk_24->mY = 0x4c;
+    v1->mUnk_24->mPriority = 0xb;
+    v1->mUnk_28 = CreatePicture(1, &data_02113a24, 1, -1, 0);
+    v1->mUnk_28->mX = v1->mUnk_24->mX + 4;
+    v1->mUnk_28->mY = v1->mUnk_24->mY + 4;
+    v1->mUnk_28->mPriority = 0xc;
+    v1->mUnk_28->mAlpha = 8;
+    v1->mUnk_2c = CreatePicture(1, &data_02113a24, 2, -1, 0);
     v6 = data_02113a20;
-    v1->mUnk_2c->mUnk_06 = v6->mUnk_06 / 2 + 0x68 - v6->mUnk_14;
-    v1->mUnk_2c->mUnk_08 = 0x80;
-    v1->mUnk_2c->mUnk_0a = 0xb;
+    v1->mUnk_2c->mX = v6->mUnk_06 / 2 + 0x68 - v6->mUnk_14;
+    v1->mUnk_2c->mY = 0x80;
+    v1->mUnk_2c->mPriority = 0xb;
 }
 
 void func_0206f56c(void) {
@@ -175,16 +175,16 @@ void func_0206f56c(void) {
     if (v2 < 0x1e) {
         v1->mUnk_4c = v2 + 1;
         v3 = data_02113a20;
-        v1->mUnk_24->mUnk_06 = v3->mUnk_06 / 2 + 0x4c - v3->mUnk_14;
+        v1->mUnk_24->mX = v3->mUnk_06 / 2 + 0x4c - v3->mUnk_14;
         v4 = v1->mUnk_24;
         v5 = 0x1e - v1->mUnk_4c;
-        v4->mUnk_06 = v4->mUnk_06 - (v5 << 7) / 0x1e;
+        v4->mX = v4->mX - (v5 << 7) / 0x1e;
         v6 = (0x1e - v1->mUnk_4c) * 0x94;
-        v1->mUnk_24->mUnk_08 = v6 / 0x1e + 0x4c;
-        v1->mUnk_28->mUnk_06 = v1->mUnk_24->mUnk_06 + 4;
-        v1->mUnk_28->mUnk_08 = v1->mUnk_24->mUnk_08 + 4;
+        v1->mUnk_24->mY = v6 / 0x1e + 0x4c;
+        v1->mUnk_28->mX = v1->mUnk_24->mX + 4;
+        v1->mUnk_28->mY = v1->mUnk_24->mY + 4;
         v7 = v1->mUnk_4c * 0x1f;
-        v1->mUnk_2c->mUnk_1a = v7 / 0x1e;
+        v1->mUnk_2c->mAlpha = v7 / 0x1e;
         return;
     }
     func_020197fc()->mUnk_1c = 0;
@@ -207,7 +207,7 @@ void func_0206f56c(void) {
         v9 = data_02113a20->mUnk_18 * (u16) (((v8->mUnk_00 >> 0x10) * 3) >> 0x10);
         v1->mUnk_34 = v1->mUnk_34 + v9 / 2;
     }
-    func_0206de68(v1->mUnk_2c->mUnk_06, 0x80, 0, 0);
+    func_0206de68(v1->mUnk_2c->mX, 0x80, 0, 0);
     v1->mUnk_00 = func_0206f058;
 }
 
@@ -244,8 +244,7 @@ void func_0206f058(void) {
     v3 = 0;
     v4 = 0;
     if (v2->mUnk_04 == 1) {
-        if (v2->mUnk_00 >= v1->mUnk_2c->mUnk_06 - 0x20 && v2->mUnk_00 <= v1->mUnk_2c->mUnk_06 + 0x20 &&
-            (v7 = v1->mUnk_40) <= 1) {
+        if (v2->mUnk_00 >= v1->mUnk_2c->mX - 0x20 && v2->mUnk_00 <= v1->mUnk_2c->mX + 0x20 && (v7 = v1->mUnk_40) <= 1) {
             if (v7 == 0) {
                 func_0206dc78(2);
                 v1->mUnk_44 = v2->mUnk_02;
@@ -303,10 +302,10 @@ void func_0206f058(void) {
                     } else {
                         v1->mUnk_40 = 2;
                         v18 = data_02113a20;
-                        v1->mUnk_24->mUnk_06 = v18->mUnk_06 / 2 + 0x4c - v18->mUnk_14 * (v1->mUnk_48 + 1);
-                        v1->mUnk_28->mUnk_06 = v1->mUnk_24->mUnk_06 + 4;
+                        v1->mUnk_24->mX = v18->mUnk_06 / 2 + 0x4c - v18->mUnk_14 * (v1->mUnk_48 + 1);
+                        v1->mUnk_28->mX = v1->mUnk_24->mX + 4;
                         v19 = data_02113a20;
-                        v1->mUnk_2c->mUnk_06 = v19->mUnk_06 / 2 + 0x68 - v19->mUnk_14 * (v1->mUnk_48 + 1);
+                        v1->mUnk_2c->mX = v19->mUnk_06 / 2 + 0x68 - v19->mUnk_14 * (v1->mUnk_48 + 1);
                     }
                 }
             }
@@ -329,7 +328,7 @@ void func_0206f058(void) {
     } else {
         v22 = v1->mUnk_40;
         if (v22 == 2) {
-            func_0206de68(v1->mUnk_2c->mUnk_06, 0x80, v3, v3);
+            func_0206de68(v1->mUnk_2c->mX, 0x80, v3, v3);
         } else if (v22 == 1) {
             func_0206dc78(-1);
         }
@@ -343,27 +342,27 @@ void func_0206f058(void) {
             v1->mUnk_38 = v24 - 1;
         }
     }
-    v1->mUnk_2c->mUnk_08 = v1->mUnk_3c + 0x80;
+    v1->mUnk_2c->mY = v1->mUnk_3c + 0x80;
     v25 = v1->mUnk_38;
-    v1->mUnk_24->mUnk_08 = v25 / 2 + 0x4c;
-    v1->mUnk_28->mUnk_08 = v1->mUnk_24->mUnk_08 + 4;
-    v1->mUnk_1c->mUnk_08 = 0x54 - data_02113a20->mUnk_08 / 2 + v1->mUnk_38;
+    v1->mUnk_24->mY = v25 / 2 + 0x4c;
+    v1->mUnk_28->mY = v1->mUnk_24->mY + 4;
+    v1->mUnk_1c->mY = 0x54 - data_02113a20->mUnk_08 / 2 + v1->mUnk_38;
     v26 = data_02113a20;
     if (v26->mUnk_0e != 0) {
         v27 = data_02113a1c;
         if (v27 == 1 || v27 == 8) {
-            v1->mUnk_20->mUnk_08 = v1->mUnk_38 + 0x56;
+            v1->mUnk_20->mY = v1->mUnk_38 + 0x56;
         } else {
-            v1->mUnk_20->mUnk_08 = v26->mUnk_08 / 2 + 0x54 + v1->mUnk_38;
+            v1->mUnk_20->mY = v26->mUnk_08 / 2 + 0x54 + v1->mUnk_38;
         }
     }
     v28 = data_02113a20;
     if (v28->mUnk_0e != 0) {
-        v1->mUnk_20->mUnk_16 = v28->mUnk_10 - v1->mUnk_38;
+        v1->mUnk_20->mHeight = v28->mUnk_10 - v1->mUnk_38;
         v29 = v1->mUnk_38;
         if (v29 >= 0) {
             v30 = (0x1f - v29) & 0xff;
-            func_0202b004(v1->mUnk_20, v30, v30, v30);
+            SetPictureColor(v1->mUnk_20, v30, v30, v30);
         }
     }
     if (v3 != 1 && func_02038374() != 2) {

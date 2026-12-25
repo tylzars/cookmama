@@ -120,7 +120,7 @@ void func_02027d70(void) {
     AddTask(func_0202750c, 0x10);
     v1->mUnk_00 = func_02027d30;
     v1->mUnk_14 = func_02027cf0;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
     data_020d4c6c = func_020263d4();
 }
 
@@ -138,11 +138,11 @@ void func_02027d30(void) {
 
 void func_02027cf0(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
-    func_0202dd48();
-    func_0202b0f0();
-    func_0202c59c();
+    DeleteAllTexts();
+    FreeAllPictures();
+    FreeAllShapes();
     v1 = &data_020d4c78;
     v2 = 0;
     do {
@@ -155,8 +155,8 @@ void func_02027cf0(void) {
 s32 func_02027c80(void) {
     s32 v1;
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 7, 0xa);
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
@@ -166,7 +166,7 @@ s32 func_02027c80(void) {
 }
 
 void func_02027bac(s32 a0) {
-    struct Unk02019338 b4[8] = {
+    struct BackgroundFileNames b4[8] = {
         {{3, "data/is/title/bg/sig_office.NCGR", "data/is/title/bg/sig_office.NCLR",
           "data/is/title/bg/sig_office.NSCR"},
          0,
@@ -212,9 +212,9 @@ void func_02027bac(s32 a0) {
 
 void func_02027b44(void) {
     s32 v5;
-    struct Unk020d34c4 *v3;
-    struct Unk020226d0 *v4;
-    struct Unk020226d0 b0[6] = {
+    struct PictureFiles *v3;
+    struct PictureFileNames *v4;
+    struct PictureFileNames b0[6] = {
         {{0, 0, "data/is/title/obj/top_D01_oj00*.NCBR", "data/is/title/obj/top_D01_oj000.NCER",
           "data/is/title/obj/top_D01_oj000.NANR", "data/is/title/obj/top_D01_oj000.NCLR"}},
         {{1, "data/is/title/obj/top_D01_oj01.NCGR", 0, "data/is/title/obj/top_D01_oj01.NCER",

@@ -4,7 +4,7 @@
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk0202e6ac;
 struct Unk0202e848;
 struct Unk0202e848B;
@@ -29,7 +29,7 @@ struct Unk0207bd88S;
 struct Unk0207bd88T;
 struct Unk0207bd88V;
 struct Unk0207bd88W;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk021008c8B;
 struct Unk02116cd4;
 
@@ -263,11 +263,11 @@ void *LoadPaletteFile(char *path, void *paletteData, s32 fromEnd);
 NNSFndList *LoadObjCharsFile(char *path, void *charData, s32 fromEnd);
 void *LoadBgCharsFile(char *path, s32 *charData, s32 fromEnd);
 NNSG2dBinaryFileHeader *LoadScreenMapFile(char *path, void *screenData, s32 fromEnd);
-void LoadPictureFiles(struct Unk020226d0 *a0, struct Unk020d34c4 *a1);
+void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1);
 void LoadFontPalette(s32 screens);
 void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *path);
 void LoadBackground(void *names, void *keepOut);
-struct Unk0206eaec *ReleasePictureFiles(struct Unk020d34c4 *files);
+struct Unk0206eaec *ReleasePictureFiles(struct PictureFiles *files);
 void FreeMemory(void *block);
 void *AllocMemory(s32 size, s32 fill, s32 alignment);
 void *FreeMemoryAndClearPointer(s32 *blockPtr);

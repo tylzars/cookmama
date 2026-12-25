@@ -6,7 +6,7 @@
 
 struct Unk02020d60;
 struct Unk02021280X;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0211399c;
 
@@ -68,7 +68,7 @@ extern s32 data_020d4360;
 extern s32 data_020d4364;
 extern s32 data_020d4368;
 extern void (*data_020d436c)();
-extern struct Unk020d34c4 data_020d4370;
+extern struct PictureFiles data_020d4370;
 extern u8 data_020d43d8[];
 extern u8 data_020d4440[];
 

@@ -92,7 +92,7 @@ s32 func_020193bc(s32 a0) {
     return 0;
 }
 
-s32 func_02019338(struct Unk02019338 *a0) {
+s32 func_02019338(struct BackgroundFileNames *a0) {
     struct Unk020a7358 *v1;
     char *v2;
     char *v3;
@@ -102,11 +102,11 @@ s32 func_02019338(struct Unk02019338 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = a0->mUnk_00.mUnk_04;
+    v2 = a0->mSource.mCharsName;
     func_020537dc(v2 + (func_020537a0(v2) - 9), v1->mUnk_00, 3);
-    v3 = a0->mUnk_00.mUnk_08;
+    v3 = a0->mSource.mPaletteName;
     func_020537dc(v3 + (func_020537a0(v3) - 9), v1->mUnk_00, 3);
-    v4 = a0->mUnk_00.mUnk_0c;
+    v4 = a0->mSource.mScreenMapName;
     func_020537dc(v4 + (func_020537a0(v4) - 9), v1->mUnk_00, 3);
     return 1;
 }
@@ -286,8 +286,8 @@ void func_02018efc(s32 a0) {
 }
 
 s32 func_02018ea0(void) {
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     ((vu16 *) HW_BG_PLTT)[0] = 0xffff;
@@ -296,7 +296,7 @@ s32 func_02018ea0(void) {
 }
 
 void func_02018e44(void) {
-    struct Unk02019338 b0[2] = {
+    struct BackgroundFileNames b0[2] = {
         {{3, "data/is/err/bg/errormes_D_bg00*.NCGR", "data/is/err/bg/errormes_D_bg00.NCLR",
           "data/is/err/bg/errormes_D_bg00.NSCR"},
          0,
@@ -328,11 +328,11 @@ void func_02018dc0(void) {
     data_020d3310 = 0;
     func_02018ea0();
     func_02018e28();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddCommonTasks(0);
     v1->mUnk_00 = func_02018d50;
     v1->mUnk_14 = func_02018e24;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_02018d5c(void) {
@@ -342,11 +342,11 @@ void func_02018d5c(void) {
     data_020d3310 = 1;
     func_02018ea0();
     func_02018e28();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddCommonTasks(0);
     v1->mUnk_00 = func_02018d50;
     v1->mUnk_14 = func_02018e24;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_02018d50(void) {

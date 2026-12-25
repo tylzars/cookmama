@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Unk0206a518Y;
 struct Unk0210bc6c;
 
@@ -28,7 +28,7 @@ struct Unk0206a518Y {
 };
 
 extern void (*data_021132a8)();
-extern struct Unk020d34c4 data_02113314;
+extern struct PictureFiles data_02113314;
 
 void func_02069df8(void);
 void func_0206a15c(void);

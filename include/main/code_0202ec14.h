@@ -19,7 +19,7 @@ struct Unk02074e88B;
 struct Unk02075e58;
 struct SoundEffectEntry;
 struct Unk020afd50B;
-struct Unk020e8fdcB;
+struct TextEntry;
 struct Unk02100c04;
 
 #define SAVE_DATA_SIZE 0x108
@@ -145,7 +145,7 @@ void *GetCurrentTask(void);
 void RequestRemoveAllTasks(void);
 void RemoveRequestedTasks(void);
 void RunTasks(void);
-struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct Unk020e8fdcB *arg);
+struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct TextEntry *arg);
 struct Task *AddTask(void (*callback)(), u32 priority);
 struct Task **InitTaskList(void);
 s32 GetLanguage(void);

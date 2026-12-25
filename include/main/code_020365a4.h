@@ -5,12 +5,12 @@
 #include "main/code_0201c690.h"
 #include "main/code_020352f4.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk020366e0Z;
 struct Unk02036b74X;
 struct Unk020b4cf4;
 struct Unk020b5354;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210c0b0;
 
@@ -51,8 +51,8 @@ struct Unk0210c0b0 {
 extern struct Unk020b4cf4 data_020b4cf4[];
 extern struct Unk020b5354 data_020b5354[];
 extern u8 data_020b58f4[];
-extern struct Unk020d34c4 data_0210bfdc;
-extern struct Unk020d34c4 data_0210c044;
+extern struct PictureFiles data_0210bfdc;
+extern struct PictureFiles data_0210c044;
 extern struct Unk0210c0b0 data_0210c0b0;
 extern struct Unk0210bc6c *data_0210c0bc[0x12];
 extern s16 data_0210c104[0x50];

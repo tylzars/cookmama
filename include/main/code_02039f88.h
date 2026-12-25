@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk02039f88Z;
 struct Unk0203a200V;
 struct Unk0203a200W;
@@ -16,7 +16,7 @@ struct Unk020b6438;
 struct Unk020b6eac;
 struct Unk020b6ef0;
 struct Unk020d3328;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210ceb4;
 struct Unk0210cf34;
@@ -97,13 +97,13 @@ extern u8 data_020b6d2c[];
 extern struct Unk020b6eac data_020b6eac[];
 extern struct Unk0203aa48Y data_020b6ecc[];
 extern struct Unk020b6ef0 data_020b6ef0[8];
-extern struct Unk020d34c4 data_0210cd10;
-extern struct Unk020d34c4 data_0210cd78;
-extern struct Unk020d34c4 data_0210cde0;
+extern struct PictureFiles data_0210cd10;
+extern struct PictureFiles data_0210cd78;
+extern struct PictureFiles data_0210cde0;
 extern struct Unk020d3328 *data_0210ceb0;
 extern struct Unk0210ceb4 data_0210ceb4[0x10];
 extern struct Unk0210cf34 data_0210cf34;
-extern struct Unk020d34c4 data_0210cfbc;
+extern struct PictureFiles data_0210cfbc;
 
 void func_02039f88(void);
 void func_0203a038(void);

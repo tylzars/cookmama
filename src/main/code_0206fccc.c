@@ -62,11 +62,11 @@ void func_020706b4(void) {
         return;
     }
     v4 = v2 * 0x1f;
-    v1->mUnk_1c->mUnk_1a = v4 / 0x1e;
+    v1->mUnk_1c->mAlpha = v4 / 0x1e;
     v5 = v1->mUnk_34;
-    v1->mUnk_1c->mUnk_0e = 0x2000 - (v5 << 0xc) / 0x1e;
+    v1->mUnk_1c->mScaleY = 0x2000 - (v5 << 0xc) / 0x1e;
     v6 = v1->mUnk_1c;
-    v6->mUnk_0c = v6->mUnk_0e;
+    v6->mScaleX = v6->mScaleY;
     v1->mUnk_34 = v1->mUnk_34 + 1;
     if (v1->mUnk_34 <= 0x1e) {
         return;
@@ -82,12 +82,12 @@ void func_020706b4(void) {
     }
     v8 = data_02113b5c->mUnk_02;
     if (v8 == 0xa || (v8 == 0x13 && v1->mUnk_2c == 0)) {
-        func_0202c03c(v1->mUnk_1c, v1->mUnk_30 * 5 + 8);
+        SetPictureCell(v1->mUnk_1c, v1->mUnk_30 * 5 + 8);
     }
     v1->mUnk_34 = 0;
-    v1->mUnk_1c->mUnk_04 = 2;
-    v1->mUnk_1c->mUnk_0a = v1->mUnk_28 + 0x14;
-    v1->mUnk_20->mUnk_1a = 0x10;
+    v1->mUnk_1c->mFlags = 2;
+    v1->mUnk_1c->mPriority = v1->mUnk_28 + 0x14;
+    v1->mUnk_20->mAlpha = 0x10;
     v1->mUnk_00 = func_020701fc;
 }
 
@@ -145,13 +145,13 @@ void func_020701fc(void) {
     v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
     v7 = v1->mUnk_1c;
     v8 = v1->mUnk_24->mUnk_6c * ((u16) (((v6->mUnk_00 >> 0x10) * 3) >> 0x10) + 1);
-    v7->mUnk_08 = v7->mUnk_08 + v8 / 3;
+    v7->mY = v7->mY + v8 / 3;
     if (v2->mUnk_04 == 1 && v1->mUnk_24->mUnk_5e > 3) {
-        v11 = v1->mUnk_1c->mUnk_06 - v2->mUnk_00;
-        v10 = v1->mUnk_1c->mUnk_08 - v2->mUnk_02;
+        v11 = v1->mUnk_1c->mX - v2->mUnk_00;
+        v10 = v1->mUnk_1c->mY - v2->mUnk_02;
         if (v11 * v11 + v10 * v10 <= 0x400) {
-            func_0202bfe4(v1->mUnk_1c,
-                          v1->mUnk_30 * 6 + v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]]);
+            SetPictureAnim(v1->mUnk_1c,
+                           v1->mUnk_30 * 6 + v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]]);
             v12 = FX_Atan2Idx(v10, v11);
             v13 = func_0206eab8();
             v13->mUnk_00 = v13->mUnk_04 * v13->mUnk_00 + v13->mUnk_08;
@@ -162,12 +162,12 @@ void func_020701fc(void) {
             v9 = (u16) (((v15->mUnk_00 >> 0x10) * 0x400) >> 0x10);
             v17 = (u16) (v12 + v9 * v14) >> 4 << 1;
             v18 = v16->mUnk_00[v17 + 1] << 5;
-            v1->mUnk_1c->mUnk_06 = v2->mUnk_00 + v18 / 0x1000;
+            v1->mUnk_1c->mX = v2->mUnk_00 + v18 / 0x1000;
             v19 = v16->mUnk_00[v17] << 5;
-            v1->mUnk_1c->mUnk_08 = v2->mUnk_02 + v19 / 0x1000;
+            v1->mUnk_1c->mY = v2->mUnk_02 + v19 / 0x1000;
             v20 = v1->mUnk_1c;
-            v20->mUnk_10 = v20->mUnk_10 + (v1->mUnk_38 << 9);
-            v21 = v1->mUnk_1c->mUnk_10;
+            v20->mAngle = v20->mAngle + (v1->mUnk_38 << 9);
+            v21 = v1->mUnk_1c->mAngle;
             if (v21 % 0x2000 == 0) {
                 v22 = func_0206eab8();
                 v22->mUnk_00 = v22->mUnk_04 * v22->mUnk_00 + v22->mUnk_08;
@@ -186,19 +186,19 @@ void func_020701fc(void) {
         }
     }
     v25 = v1->mUnk_1c;
-    v26 = v25->mUnk_06 - 0x80;
-    v27 = v25->mUnk_08 - v1->mUnk_24->mUnk_1c->mUnk_08;
+    v26 = v25->mX - 0x80;
+    v27 = v25->mY - v1->mUnk_24->mUnk_1c->mY;
     if (v26 * v26 + v27 * v27 > 0x900) {
         v28 = FX_Atan2Idx(v27, v26) >> 4 << 1;
         v29 = data_0207c53c;
         v30 = v29->mUnk_00[v28 + 1] * 0x30;
-        v1->mUnk_1c->mUnk_06 = v30 / 0x1000 + 0x80;
+        v1->mUnk_1c->mX = v30 / 0x1000 + 0x80;
         v31 = v29->mUnk_00[v28] * 0x30;
-        v1->mUnk_1c->mUnk_08 = v1->mUnk_24->mUnk_1c->mUnk_08 + v31 / 0x1000;
+        v1->mUnk_1c->mY = v1->mUnk_24->mUnk_1c->mY + v31 / 0x1000;
     }
-    v1->mUnk_20->mUnk_06 = v1->mUnk_1c->mUnk_06;
-    v1->mUnk_20->mUnk_08 = v1->mUnk_1c->mUnk_08;
-    v1->mUnk_20->mUnk_10 = v1->mUnk_1c->mUnk_10;
+    v1->mUnk_20->mX = v1->mUnk_1c->mX;
+    v1->mUnk_20->mY = v1->mUnk_1c->mY;
+    v1->mUnk_20->mAngle = v1->mUnk_1c->mAngle;
     if (v1->mUnk_24->mUnk_54[v1->mUnk_2c] != 1) {
         return;
     }
@@ -212,8 +212,8 @@ void func_020701fc(void) {
     if (v34 % v35 != 0) {
         return;
     }
-    func_0202bda4(v1->mUnk_1c);
-    func_0202c03c(v1->mUnk_1c, v1->mUnk_30 * 5 + 8 + v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]]);
+    FreePictureAnim(v1->mUnk_1c);
+    SetPictureCell(v1->mUnk_1c, v1->mUnk_30 * 5 + 8 + v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]]);
 }
 
 void func_020701b0(void) {
@@ -280,18 +280,18 @@ void func_0206fff8(void) {
     }
     v10 = (struct Unk0206ff90Y *) AddTask(func_0206ff90, 0x11);
     v10->mUnk_24 = v4;
-    v10->mUnk_20 = v1->mUnk_1c->mUnk_06;
-    v10->mUnk_22 = v1->mUnk_1c->mUnk_08;
+    v10->mUnk_20 = v1->mUnk_1c->mX;
+    v10->mUnk_22 = v1->mUnk_1c->mY;
 }
 
 void func_0206ff90(void) {
     struct Unk0206ff90Y *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = func_0202b024(1, &data_02113b6c, 0, v1->mUnk_24, 0);
-    v1->mUnk_1c->mUnk_06 = v1->mUnk_20;
-    v1->mUnk_1c->mUnk_08 = v1->mUnk_22;
-    v1->mUnk_1c->mUnk_0a = 0xe;
+    v1->mUnk_1c = CreatePicture(1, &data_02113b6c, 0, v1->mUnk_24, 0);
+    v1->mUnk_1c->mX = v1->mUnk_20;
+    v1->mUnk_1c->mY = v1->mUnk_22;
+    v1->mUnk_1c->mPriority = 0xe;
     v1->mUnk_00 = func_0206ff18;
 }
 
@@ -305,12 +305,12 @@ void func_0206ff18(void) {
     if (v2 < 0x1c) {
         v1->mUnk_28 = v2 + 1;
         v3 = v1->mUnk_28 * 0x1f;
-        v1->mUnk_1c->mUnk_1a = 0x1f - v3 / 0x1c;
+        v1->mUnk_1c->mAlpha = 0x1f - v3 / 0x1c;
     }
-    if (func_0202bdf4(v1->mUnk_1c) != 1) {
+    if (IsPictureAnimFinished(v1->mUnk_1c) != 1) {
         return;
     }
-    func_0202b1a0((&v1->mUnk_1c));
+    FreePictureAndClearPointer((&v1->mUnk_1c));
     v1->mUnk_10 = 1;
 }
 
@@ -383,12 +383,12 @@ void func_0206fccc(void) {
     }
     func_0206fbb0();
     func_0206fb00();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
     AddTask(func_0206fa5c, 0x10);
     v1->mUpdateCallback = func_0206fc90;
     v1->mExitCallback = func_0206fc74;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }

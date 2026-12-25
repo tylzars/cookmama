@@ -4,9 +4,9 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020226d0;
+struct PictureFileNames;
 struct Unk020693dcZ;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk020693dcZ {
@@ -37,10 +37,10 @@ struct Unk020693dcZ {
 extern void (*data_020be66c[])();
 extern u8 data_020be864[];
 extern void (*data_02113100)();
-extern struct Unk020d34c4 data_02113108;
-extern struct Unk020d34c4 data_021131d8;
-extern struct Unk020d34c4 data_02113240[];
-extern struct Unk020d34c4 data_021132ac;
+extern struct PictureFiles data_02113108;
+extern struct PictureFiles data_021131d8;
+extern struct PictureFiles data_02113240[];
+extern struct PictureFiles data_021132ac;
 
 void func_020692b4(void);
 void func_020693dc(void);

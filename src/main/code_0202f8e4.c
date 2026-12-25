@@ -38,7 +38,7 @@ u8 gInfoU01Oj02NclrName[36] = "data/is/menu/obj/info_U01_oj02.NCLR";
 u8 gInfoU02Oj00NclrName[36] = "data/is/menu/obj/info_U02_oj00.NCLR";
 s32 gInfoPagesAdvance;
 void (*gInfoPagesNextScene)();
-struct Unk020d34c4 gInfoPagesPictures;
+struct PictureFiles gInfoPagesPictures;
 u8 data_0210af28[208];
 u8 data_0210aff8[104];
 u8 data_0210b060[104];
@@ -102,25 +102,25 @@ void UpdateLinkLevelIcon(void) {
             if (gDownloadState == 0) {
                 return;
             }
-            v1->mUnk_30 = func_0202b024(4, func_02027e0c(), 0, -1, 0);
-            func_0202b014(v1->mUnk_30, 0xf6, 0xb6, 0);
+            v1->mUnk_30 = CreatePicture(4, func_02027e0c(), 0, -1, 0);
+            PlacePicture(v1->mUnk_30, 0xf6, 0xb6, 0);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 1:
             if ((u16) func_020166bc() != 0) {
-                func_0202bc4c(v1->mUnk_30, 0x1f);
+                SetPictureAlpha(v1->mUnk_30, 0x1f);
                 if (func_02016684() < 4u) {
-                    func_0202c03c(v1->mUnk_30, func_02016684());
+                    SetPictureCell(v1->mUnk_30, func_02016684());
                 }
             } else {
-                func_0202bc4c(v1->mUnk_30, 0);
+                SetPictureAlpha(v1->mUnk_30, 0);
             }
             if (gDownloadState == 3) {
                 v1->mUnk_20 = v1->mUnk_20 + 1;
             }
             break;
         case 2:
-            func_0202b1a0((&v1->mUnk_30));
+            FreePictureAndClearPointer((&v1->mUnk_30));
             v1->mUnk_10 = 1;
             break;
     }
@@ -139,7 +139,7 @@ void InitInfoPages(void) {
     InitInfoPagesDisplay();
     LoadInfoPagesBackgrounds();
     LoadInfoPagesSprites();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(0);
@@ -147,7 +147,7 @@ void InitInfoPages(void) {
     AddTask(ScrollInfoPagesBg, 0x10);
     v1->mUnk_00 = UpdateInfoPages;
     v1->mUnk_14 = ExitInfoPages;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void UpdateInfoPages(void) {
@@ -164,11 +164,11 @@ void UpdateInfoPages(void) {
 
 void ExitInfoPages(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
-    func_0202dd48();
-    func_0202b0f0();
-    func_0202c59c();
+    DeleteAllTexts();
+    FreeAllPictures();
+    FreeAllShapes();
     v1 = &gInfoPagesPictures;
     v2 = 0;
     do {
@@ -181,8 +181,8 @@ void ExitInfoPages(void) {
 s32 InitInfoPagesDisplay(void) {
     s32 v1;
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x28, 0xc, 7);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1900;
@@ -192,7 +192,7 @@ s32 InitInfoPagesDisplay(void) {
 }
 
 s32 LoadInfoPagesBackgrounds(void) {
-    struct Unk02019338 b0[2] = {
+    struct BackgroundFileNames b0[2] = {
         {{3, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
           "data/is/menu/bg/info_D03_bg00.NSCR"},
          0,
@@ -209,7 +209,7 @@ s32 LoadInfoPagesBackgrounds(void) {
 
 void LoadInfoPagesSprites(void) {
     s32 v5;
-    struct Unk020226d0 b4[7] = {
+    struct PictureFileNames b4[7] = {
         {{0, 0, "data/is/menu/obj/info_D00_oj00*.NCBR", "data/is/menu/obj/info_D00_oj000.NCER",
           "data/is/menu/obj/info_D00_oj000.NANR", "data/is/menu/obj/info_D00_oj000.NCLR"}},
         {{0, 0, "data/is/title/obj/cld_D00_oj00*.NCBR", "data/is/title/obj/cld_D00_oj000.NCER", 0,
@@ -259,24 +259,24 @@ void UpdateInfoPagesSequence(void) {
             v2->mState = -1;
             break;
         case -1:
-            if (func_0202cab4() != 0) {
+            if (IsFadingIn() != 0) {
                 return;
             }
-            func_0202bea8(v2->mUnk_48, 0x1000);
-            func_0202bea8(v2->mUnk_50, 0x1000);
+            SetPictureAnimSpeed(v2->mUnk_48, 0x1000);
+            SetPictureAnimSpeed(v2->mUnk_50, 0x1000);
             v2->mStateFrames = 0;
             v2->mState = 1;
             break;
         case 1:
             v2->mStateFrames = v2->mStateFrames + 1;
             if (v2->mStateFrames >= 0x3c) {
-                func_0202bea8(v2->mUnk_2c, 0x1000);
-                func_0202bea8(v2->mUnk_30, 0x1000);
+                SetPictureAnimSpeed(v2->mUnk_2c, 0x1000);
+                SetPictureAnimSpeed(v2->mUnk_30, 0x1000);
                 PlaySoundEffect(5);
                 v2->mState = v2->mState + 1;
             }
         case 2:
-            if (func_0202bdf4(v2->mUnk_2c) == 1) {
+            if (IsPictureAnimFinished(v2->mUnk_2c) == 1) {
                 v2->mStateFrames = 0;
                 v2->mState = 0xa;
             }
@@ -294,15 +294,15 @@ void UpdateInfoPagesSequence(void) {
             if (gInfoPagesAdvance != 1) {
                 return;
             }
-            func_0202be24(3, v2->mUnk_2c);
-            func_0202be24(3, v2->mUnk_30);
-            func_0202bea8(v2->mUnk_2c, 0x1000);
-            func_0202bea8(v2->mUnk_30, 0x1000);
+            RestartPictureAnim(3, v2->mUnk_2c);
+            RestartPictureAnim(3, v2->mUnk_30);
+            SetPictureAnimSpeed(v2->mUnk_2c, 0x1000);
+            SetPictureAnimSpeed(v2->mUnk_30, 0x1000);
             v2->mStateFrames = 0;
             v2->mState = 0x4d;
             break;
         case 0x4d:
-            if (func_0202bdcc(v2->mUnk_2c) != 6) {
+            if (GetPictureAnimFrame(v2->mUnk_2c) != 6) {
                 return;
             }
             PlaySoundEffect(6);
@@ -313,7 +313,7 @@ void UpdateInfoPagesSequence(void) {
             StopMusicEx(0x3c);
             break;
         case 0x4e:
-            if (func_0202bdf4(v2->mUnk_2c) != 1) {
+            if (IsPictureAnimFinished(v2->mUnk_2c) != 1) {
                 return;
             }
             v2->mStateFrames = v2->mStateFrames + 1;
@@ -324,41 +324,41 @@ void UpdateInfoPagesSequence(void) {
             if (v2->mUnk_24 < 0x15) {
                 PlaySoundEffect(5);
                 v2->mUnk_24 = v2->mUnk_24 + 1;
-                v2->mUnk_34->mUnk_18 = v2->mUnk_24;
-                func_0202be24(1, v2->mUnk_2c);
-                func_0202be24(1, v2->mUnk_30);
+                v2->mUnk_34->mImageIndex = v2->mUnk_24;
+                RestartPictureAnim(1, v2->mUnk_2c);
+                RestartPictureAnim(1, v2->mUnk_30);
                 gInfoPagesAdvance = 0;
                 v2->mState = 2;
                 return;
             }
             if (v5 > 0x3c) {
                 v2->mState = 0x63;
-                gInfoPagesNextScene = func_0202abf8;
+                gInfoPagesNextScene = InitInfoMenuMode1;
             }
             break;
     }
 }
 
 void CreateInfoPagesSprites(struct Unk0202fb94Z *a0) {
-    a0->mUnk_28 = func_0202b024(1, &gInfoPagesPictures, 4, -1, 0);
-    func_0202b014(a0->mUnk_28, 0x80, 0x60, 0x1d);
-    a0->mUnk_2c = func_0202b024(1, &gInfoPagesPictures, -1, 0, 0);
-    func_0202b014(a0->mUnk_2c, 0x80, 0x60, 0x1e);
-    func_0202bea8(a0->mUnk_2c, 0);
-    a0->mUnk_30 = func_0202b024(1, &gInfoPagesPictures, -1, 1, 0);
-    func_0202b014(a0->mUnk_30, 0x80, 0x60, 0x1e);
-    func_0202bea8(a0->mUnk_30, 0);
+    a0->mUnk_28 = CreatePicture(1, &gInfoPagesPictures, 4, -1, 0);
+    PlacePicture(a0->mUnk_28, 0x80, 0x60, 0x1d);
+    a0->mUnk_2c = CreatePicture(1, &gInfoPagesPictures, -1, 0, 0);
+    PlacePicture(a0->mUnk_2c, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(a0->mUnk_2c, 0);
+    a0->mUnk_30 = CreatePicture(1, &gInfoPagesPictures, -1, 1, 0);
+    PlacePicture(a0->mUnk_30, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(a0->mUnk_30, 0);
     a0->mUnk_24 = 0;
-    a0->mUnk_34 = func_0202b024(1, data_0210af28, a0->mUnk_24, -1, 0);
-    func_0202b014(a0->mUnk_34, 0x80, 0x60, 0x28);
-    a0->mUnk_48 = func_0202b024(4, data_0210aff8, -1, 5, 0);
-    func_0202b014(a0->mUnk_48, 0x80, 0x60, 2);
-    a0->mUnk_4c = func_0202b024(4, data_0210b060, -1, 1, 0);
-    func_0202b014(a0->mUnk_4c, 0x40, 0x60, 0);
-    a0->mUnk_50 = func_0202b024(4, data_0210aff8, -1, 0, 0);
-    func_0202b014(a0->mUnk_50, 0x80, 0x60, 3);
-    func_0202bea8(a0->mUnk_48, 0);
-    func_0202bea8(a0->mUnk_50, 0);
+    a0->mUnk_34 = CreatePicture(1, data_0210af28, a0->mUnk_24, -1, 0);
+    PlacePicture(a0->mUnk_34, 0x80, 0x60, 0x28);
+    a0->mUnk_48 = CreatePicture(4, data_0210aff8, -1, 5, 0);
+    PlacePicture(a0->mUnk_48, 0x80, 0x60, 2);
+    a0->mUnk_4c = CreatePicture(4, data_0210b060, -1, 1, 0);
+    PlacePicture(a0->mUnk_4c, 0x40, 0x60, 0);
+    a0->mUnk_50 = CreatePicture(4, data_0210aff8, -1, 0, 0);
+    PlacePicture(a0->mUnk_50, 0x80, 0x60, 3);
+    SetPictureAnimSpeed(a0->mUnk_48, 0);
+    SetPictureAnimSpeed(a0->mUnk_50, 0);
 }
 
 void AddColumnSpriteTasks(void) {
@@ -406,13 +406,13 @@ void UpdateColumnSprite(void) {
             if (v1->mUnk_2c >= 0) {
                 return;
             }
-            v1->mUnk_34[v1->mUnk_24] = func_0202b024(4, data_0210b0c8, -1, 0xb, 0);
-            func_0202b014(v1->mUnk_34[v1->mUnk_24], (s16) GetColumnSpriteX(v1), 0x60, 1);
-            func_0202beb4(v1->mUnk_34[v1->mUnk_24]);
+            v1->mUnk_34[v1->mUnk_24] = CreatePicture(4, data_0210b0c8, -1, 0xb, 0);
+            PlacePicture(v1->mUnk_34[v1->mUnk_24], (s16) GetColumnSpriteX(v1), 0x60, 1);
+            RandomizePictureAnimTime(v1->mUnk_34[v1->mUnk_24]);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 2:
-            if (func_0202bdf4(v1->mUnk_34[v1->mUnk_24]) != 1) {
+            if (IsPictureAnimFinished(v1->mUnk_34[v1->mUnk_24]) != 1) {
                 return;
             }
             v7 = func_0206eab8();
@@ -425,7 +425,7 @@ void UpdateColumnSprite(void) {
             if (v1->mUnk_2c >= 0) {
                 return;
             }
-            func_0202bfe4(v1->mUnk_34[v1->mUnk_24], 0xb);
+            SetPictureAnim(v1->mUnk_34[v1->mUnk_24], 0xb);
             v1->mUnk_20 = v1->mUnk_20 - 1;
             break;
     }

@@ -6,7 +6,7 @@
 struct Unk0210bc6c;
 struct Unk020722b8W;
 struct Unk02072ac8Z;
-struct Unk020d34c4;
+struct PictureFiles;
 
 struct Unk020722b8W {
     /* 00 */ void (*mUnk_00)();
@@ -37,8 +37,8 @@ struct Unk02072ac8Z {
 };
 
 extern void (*data_02113de0)();
-extern struct Unk020d34c4 data_02113dec;
-extern struct Unk020d34c4 data_02113f8c[];
+extern struct PictureFiles data_02113dec;
+extern struct PictureFiles data_02113f8c[];
 
 void func_02072074(void);
 void func_0207225c(void);

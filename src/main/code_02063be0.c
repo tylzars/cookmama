@@ -22,7 +22,7 @@
 #include "main/code_0206e6a4.h"
 
 void (*data_0211298c)();
-struct Unk020d34c4 data_021129fc;
+struct PictureFiles data_021129fc;
 
 void (*data_020bd638[8])() = {func_02064454, func_020643b8, func_02063f5c, func_02063c4c,
                               func_020639b0, func_020637b4, func_0206365c, func_02063650};
@@ -34,28 +34,28 @@ void func_020646ec(void) {
     s32 v4;
 
     v1 = GetCurrentTask();
-    v1->mUnk_54 = func_0202b024(1, &data_02112994, 0, -1, 0);
-    v1->mUnk_54->mUnk_06 = 0x80;
-    v1->mUnk_54->mUnk_08 = 0x80;
-    v1->mUnk_54->mUnk_0a = 0x16;
-    v1->mUnk_54->mUnk_1a = 0;
-    v1->mUnk_58 = func_0202b024(1, &data_02112994, 1, -1, 0);
-    v1->mUnk_58->mUnk_06 = 0x80;
-    v1->mUnk_58->mUnk_08 = 0x80;
-    v1->mUnk_58->mUnk_0a = 0x14;
-    v1->mUnk_58->mUnk_1a = 0;
-    v1->mUnk_5c = func_0202b024(1, &data_02112994, 9, -1, 0);
-    v1->mUnk_5c->mUnk_06 = 0x40;
-    v1->mUnk_5c->mUnk_08 = 0x30;
-    v1->mUnk_5c->mUnk_0a = 0x1e;
-    v2 = func_0202b024(1, &data_021129fc, 0, -1, 0);
-    v2->mUnk_06 = 0x40;
-    v2->mUnk_08 = 0x30;
-    v2->mUnk_0a = 0x28;
-    v3 = func_0202b024(1, &data_021129fc, 4, -1, 0);
-    v3->mUnk_06 = 0xc0;
-    v3->mUnk_08 = 0x30;
-    v3->mUnk_0a = 0x28;
+    v1->mUnk_54 = CreatePicture(1, &data_02112994, 0, -1, 0);
+    v1->mUnk_54->mX = 0x80;
+    v1->mUnk_54->mY = 0x80;
+    v1->mUnk_54->mPriority = 0x16;
+    v1->mUnk_54->mAlpha = 0;
+    v1->mUnk_58 = CreatePicture(1, &data_02112994, 1, -1, 0);
+    v1->mUnk_58->mX = 0x80;
+    v1->mUnk_58->mY = 0x80;
+    v1->mUnk_58->mPriority = 0x14;
+    v1->mUnk_58->mAlpha = 0;
+    v1->mUnk_5c = CreatePicture(1, &data_02112994, 9, -1, 0);
+    v1->mUnk_5c->mX = 0x40;
+    v1->mUnk_5c->mY = 0x30;
+    v1->mUnk_5c->mPriority = 0x1e;
+    v2 = CreatePicture(1, &data_021129fc, 0, -1, 0);
+    v2->mX = 0x40;
+    v2->mY = 0x30;
+    v2->mPriority = 0x28;
+    v3 = CreatePicture(1, &data_021129fc, 4, -1, 0);
+    v3->mX = 0xc0;
+    v3->mY = 0x30;
+    v3->mPriority = 0x28;
     for (v4 = 0; v4 < 5; v4++) {
         v1->mUnk_1c[v4] = (struct Unk02064668Y *) AddTask(func_02064668, 0x10);
         v1->mUnk_1c[v4]->mUnk_20 = v4;
@@ -66,10 +66,10 @@ void func_02064668(void) {
     struct Unk02064668Y *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = func_0202b024(1, &data_02112994, 4, -1, 0);
-    v1->mUnk_1c->mUnk_06 = (v1->mUnk_20 << 2) + 0xb8;
-    v1->mUnk_1c->mUnk_08 = 0x30;
-    v1->mUnk_1c->mUnk_0a = v1->mUnk_20 + 0x1e;
+    v1->mUnk_1c = CreatePicture(1, &data_02112994, 4, -1, 0);
+    v1->mUnk_1c->mX = (v1->mUnk_20 << 2) + 0xb8;
+    v1->mUnk_1c->mY = 0x30;
+    v1->mUnk_1c->mPriority = v1->mUnk_20 + 0x1e;
     v1->mUnk_14 = func_0206462c;
     v1->mUnk_00 = func_0206463c;
 }
@@ -79,13 +79,13 @@ void func_0206463c(void) {
 
     v1 = GetCurrentTask();
     if (v1->mUnk_24 == 1) {
-        v1->mUnk_1c->mUnk_1a = 0;
+        v1->mUnk_1c->mAlpha = 0;
         v1->mUnk_24 = 0;
     }
 }
 
 void func_0206462c(struct Unk02064668Y *a0) {
-    func_0202b1a0(&a0->mUnk_1c);
+    FreePictureAndClearPointer(&a0->mUnk_1c);
 }
 
 void func_020645fc(void) {
@@ -155,7 +155,7 @@ void func_02064454(void) {
         func_0206dd6c(0xc0, 0x30);
         v1->mUnk_70 = 1;
     }
-    if (func_0202ac30(v1->mUnk_1c[0]->mUnk_1c, 0) == 0) {
+    if (IsPicturePressed(v1->mUnk_1c[0]->mUnk_1c, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
@@ -163,7 +163,7 @@ void func_02064454(void) {
     if (func_020197fc()->mUnk_16 != 4) {
         v1->mUnk_1c[v1->mUnk_60]->mUnk_24 = 1;
     }
-    v1->mUnk_54->mUnk_1a = 0x1f;
+    v1->mUnk_54->mAlpha = 0x1f;
     v1->mUnk_64 = 1;
 }
 
@@ -175,13 +175,13 @@ void func_020643b8(void) {
         func_0206dd6c(0x40, 0x30);
         v1->mUnk_70 = 1;
     }
-    if (func_0202ac30(v1->mUnk_5c, 0) == 0) {
+    if (IsPicturePressed(v1->mUnk_5c, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
     v1->mUnk_70 = 0;
     func_0206dc78(4);
-    v1->mUnk_58->mUnk_1a = 0x1f;
+    v1->mUnk_58->mAlpha = 0x1f;
     v1->mUnk_30 = (struct Unk0205ba0cY *) AddTask(func_02064344, 0x10);
     if (data_02112990 != 2) {
         v1->mUnk_64 = 2;
@@ -194,10 +194,10 @@ void func_02064344(void) {
     struct Unk0205ba0cY *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = func_0202b024(1, &data_02112994, 8, -1, 0);
-    v1->mUnk_1c->mUnk_06 = 0x80;
-    v1->mUnk_1c->mUnk_08 = 0x80;
-    v1->mUnk_1c->mUnk_1a = 0;
+    v1->mUnk_1c = CreatePicture(1, &data_02112994, 8, -1, 0);
+    v1->mUnk_1c->mX = 0x80;
+    v1->mUnk_1c->mY = 0x80;
+    v1->mUnk_1c->mAlpha = 0;
     v1->mUnk_14 = func_0206424c;
     v1->mUnk_00 = func_0206425c;
 }
@@ -212,7 +212,7 @@ void func_0206425c(void) {
     v2 = v1->mUnk_20;
     if (v2 > 0) {
         if (v2 == 1) {
-            v1->mUnk_1c->mUnk_1a = 0;
+            v1->mUnk_1c->mAlpha = 0;
             v1->mUnk_20 = v1->mUnk_20 + 1;
             return;
         }
@@ -224,9 +224,9 @@ void func_0206425c(void) {
         if (v2 != 4) {
             return;
         }
-        func_0202c03c(v1->mUnk_1c, 6);
-        v1->mUnk_1c->mUnk_06 = 0x80;
-        v1->mUnk_1c->mUnk_08 = 0x80;
+        SetPictureCell(v1->mUnk_1c, 6);
+        v1->mUnk_1c->mX = 0x80;
+        v1->mUnk_1c->mY = 0x80;
         v1->mUnk_24 = 0;
         v1->mUnk_20 = 0;
         return;
@@ -237,11 +237,11 @@ void func_0206425c(void) {
     }
     v3 = v1->mUnk_24 << 0xf;
     v4 = data_0207c53c[v3 / 0x20 >> 4].mUnk_00[0] * 0x1f;
-    v1->mUnk_1c->mUnk_1a = v4 / 0x1000;
+    v1->mUnk_1c->mAlpha = v4 / 0x1000;
 }
 
 void func_0206424c(struct Unk0205ba0cY *a0) {
-    func_0202b1a0(&a0->mUnk_1c);
+    FreePictureAndClearPointer(&a0->mUnk_1c);
 }
 
 void func_02063f5c(void) {
@@ -515,9 +515,9 @@ void func_02063be0(void) {
     struct Unk02063be0Y *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = func_0202b024(1, &data_02112994, 7, -1, 0);
-    v1->mUnk_1c->mUnk_06 = v1->mUnk_28;
-    v1->mUnk_1c->mUnk_08 = v1->mUnk_2c;
-    v1->mUnk_1c->mUnk_0a = 0xb;
+    v1->mUnk_1c = CreatePicture(1, &data_02112994, 7, -1, 0);
+    v1->mUnk_1c->mX = v1->mUnk_28;
+    v1->mUnk_1c->mY = v1->mUnk_2c;
+    v1->mUnk_1c->mPriority = 0xb;
     v1->mUnk_00 = func_02063b84;
 }

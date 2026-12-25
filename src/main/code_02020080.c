@@ -16,7 +16,7 @@ s32 data_020d4144;
 s32 data_020d4148;
 s32 data_020d414c;
 s32 data_020d4150;
-struct Unk020d34c4 data_020d4158[1];
+struct PictureFiles data_020d4158[1];
 
 u8 data_020d4228[104];
 
@@ -45,16 +45,16 @@ void func_02020080(void) {
     v2 = GetCurrentTask();
     switch (v2->mUnk_20) {
         case 0:
-            v2->mUnk_44[0] = func_0202b024(1, &data_020d4158, 3, -1, 0x82);
-            func_0202b014(v2->mUnk_44[0], 0x88, 0x38, 0x14);
-            v2->mUnk_44[1] = func_0202b024(1, data_020d4228, -1, 0, 0);
-            func_0202b014(v2->mUnk_44[1], 0x80, 0x60, 0x1e);
-            v2->mUnk_44[2] = func_0202b024(1, data_020d4228, -1, v2->mUnk_44[1]->mUnk_18 + 6, 0);
-            func_0202b014(v2->mUnk_44[2], 0x80, 0x60, 0x16);
+            v2->mUnk_44[0] = CreatePicture(1, &data_020d4158, 3, -1, 0x82);
+            PlacePicture(v2->mUnk_44[0], 0x88, 0x38, 0x14);
+            v2->mUnk_44[1] = CreatePicture(1, data_020d4228, -1, 0, 0);
+            PlacePicture(v2->mUnk_44[1], 0x80, 0x60, 0x1e);
+            v2->mUnk_44[2] = CreatePicture(1, data_020d4228, -1, v2->mUnk_44[1]->mImageIndex + 6, 0);
+            PlacePicture(v2->mUnk_44[2], 0x80, 0x60, 0x16);
             for (v3 = 0; v3 < 7; v3++) {
-                v2->mUnk_44[v3 + 3] = func_0202b024(1, data_020d4228, -1, v3 + 12, 0);
-                func_0202b014(v2->mUnk_44[v3 + 3], 0x80, 0x60, 0x16);
-                v2->mUnk_44[v3 + 3]->mUnk_1a = 0;
+                v2->mUnk_44[v3 + 3] = CreatePicture(1, data_020d4228, -1, v3 + 12, 0);
+                PlacePicture(v2->mUnk_44[v3 + 3], 0x80, 0x60, 0x16);
+                v2->mUnk_44[v3 + 3]->mAlpha = 0;
             }
             v2->mUnk_20++;
             break;
@@ -64,7 +64,7 @@ void func_02020080(void) {
             }
             break;
         case 3:
-            if (func_0202ac30(v2->mUnk_44[0], 0) != 0) {
+            if (IsPicturePressed(v2->mUnk_44[0], 0) != 0) {
                 v2->mUnk_2c = v1->mUnk_00;
                 v2->mUnk_30 = v1->mUnk_02;
                 v2->mUnk_3c = 0;
@@ -80,11 +80,11 @@ void func_02020080(void) {
                     v4 = -0x42d4;
                 }
                 if (v4 > 0 && v4 <= 0x4000) {
-                    v2->mUnk_44[0]->mUnk_10 = 0;
+                    v2->mUnk_44[0]->mAngle = 0;
                 } else {
-                    v2->mUnk_44[0]->mUnk_10 = v4;
+                    v2->mUnk_44[0]->mAngle = v4;
                 }
-                v5 = v2->mUnk_44[0]->mUnk_10;
+                v5 = v2->mUnk_44[0]->mAngle;
                 v6 = 0xffff - v5;
                 v7 = 0;
                 if (v6 < 0x3fff) {
@@ -119,21 +119,22 @@ void func_02020080(void) {
                         v8 = 5;
                     }
                 }
-                if (v2->mUnk_44[1]->mUnk_18 != v8) {
+                if (v2->mUnk_44[1]->mImageIndex != v8) {
                     if (v2->mUnk_40 > 6 || v8 == 0) {
                         v2->mUnk_40 = 0;
-                        if ((u32) (v8 - 1) > 1 || (v2->mUnk_44[1]->mUnk_18 != 2 && v2->mUnk_44[1]->mUnk_18 != 3)) {
+                        if ((u32) (v8 - 1) > 1 ||
+                            (v2->mUnk_44[1]->mImageIndex != 2 && v2->mUnk_44[1]->mImageIndex != 3)) {
                             v2->mUnk_3c = 0;
                         }
                         if (v8 != 0) {
                             if (v8 >= 4) {
-                                if (v2->mUnk_44[1]->mUnk_18 < 4) {
+                                if (v2->mUnk_44[1]->mImageIndex < 4) {
                                     StopSound(0x3a);
                                     PlaySoundEffect(0x39);
                                 }
-                            } else if (v2->mUnk_44[1]->mUnk_18 == 0) {
+                            } else if (v2->mUnk_44[1]->mImageIndex == 0) {
                                 PlaySoundEffect(0x3a);
-                            } else if (v2->mUnk_44[1]->mUnk_18 >= 4) {
+                            } else if (v2->mUnk_44[1]->mImageIndex >= 4) {
                                 StopSound(0x39);
                                 PlaySoundEffect(0x3a);
                             }
@@ -141,10 +142,10 @@ void func_02020080(void) {
                             StopSound(0x3a);
                             StopSound(0x39);
                         }
-                        func_0202bfe4(v2->mUnk_44[1], v8);
-                        func_0202bfe4(v2->mUnk_44[2], v2->mUnk_44[1]->mUnk_18 + 6);
+                        SetPictureAnim(v2->mUnk_44[1], v8);
+                        SetPictureAnim(v2->mUnk_44[2], v2->mUnk_44[1]->mImageIndex + 6);
                     } else {
-                        v8 = v2->mUnk_44[1]->mUnk_18;
+                        v8 = v2->mUnk_44[1]->mImageIndex;
                     }
                 }
                 if (v8 != 0) {
@@ -154,8 +155,8 @@ void func_02020080(void) {
                 v9 = v8 * v8;
                 data_020d4144 -= v9 * 2;
                 if (data_020d4144 <= 0) {
-                    func_0202bfe4(v2->mUnk_44[1], 0);
-                    func_0202bfe4(v2->mUnk_44[2], v2->mUnk_44[1]->mUnk_18 + 6);
+                    SetPictureAnim(v2->mUnk_44[1], 0);
+                    SetPictureAnim(v2->mUnk_44[2], v2->mUnk_44[1]->mImageIndex + 6);
                 }
                 switch (v8) {
                     case 0:
@@ -173,8 +174,8 @@ void func_02020080(void) {
                         data_020d4148 += v9;
                         break;
                 }
-                if (0xffff - v2->mUnk_44[0]->mUnk_10 > 0x1555) {
-                    switch (v2->mUnk_44[1]->mUnk_18) {
+                if (0xffff - v2->mUnk_44[0]->mAngle > 0x1555) {
+                    switch (v2->mUnk_44[1]->mImageIndex) {
                         case 0:
                         case 1:
                             break;
@@ -184,8 +185,8 @@ void func_02020080(void) {
                                 v2->mUnk_3c = 0;
                                 v2->mUnk_38++;
                                 data_020d4150++;
-                                func_0202bfe4(v2->mUnk_44[v2->mUnk_34 + 3], v2->mUnk_34 + 12);
-                                v2->mUnk_44[v2->mUnk_34 + 3]->mUnk_1a = 0x1f;
+                                SetPictureAnim(v2->mUnk_44[v2->mUnk_34 + 3], v2->mUnk_34 + 12);
+                                v2->mUnk_44[v2->mUnk_34 + 3]->mAlpha = 0x1f;
                                 v2->mUnk_34++;
                                 PlaySoundEffect(0x24);
                             }
@@ -194,8 +195,8 @@ void func_02020080(void) {
                             if (v2->mUnk_3c > 20 && v2->mUnk_38 < 5) {
                                 v2->mUnk_3c = 0;
                                 v2->mUnk_38++;
-                                func_0202bfe4(v2->mUnk_44[8], 0x11);
-                                v2->mUnk_44[8]->mUnk_1a = 0x1f;
+                                SetPictureAnim(v2->mUnk_44[8], 0x11);
+                                v2->mUnk_44[8]->mAlpha = 0x1f;
                                 PlaySoundEffect(0x25);
                             }
                             break;
@@ -203,8 +204,8 @@ void func_02020080(void) {
                             if (v2->mUnk_3c > 20 && v2->mUnk_38 < 5) {
                                 v2->mUnk_3c = 0;
                                 v2->mUnk_38++;
-                                func_0202bfe4(v2->mUnk_44[9], 0x12);
-                                v2->mUnk_44[9]->mUnk_1a = 0x1f;
+                                SetPictureAnim(v2->mUnk_44[9], 0x12);
+                                v2->mUnk_44[9]->mAlpha = 0x1f;
                                 PlaySoundEffect(0x25);
                             }
                             break;
@@ -214,9 +215,9 @@ void func_02020080(void) {
                 StopSound(0x3a);
                 StopSound(0x39);
                 v2->mUnk_20 = 3;
-                v2->mUnk_44[0]->mUnk_10 = 0;
-                func_0202bfe4(v2->mUnk_44[1], 0);
-                func_0202bfe4(v2->mUnk_44[2], v2->mUnk_44[1]->mUnk_18 + 6);
+                v2->mUnk_44[0]->mAngle = 0;
+                SetPictureAnim(v2->mUnk_44[1], 0);
+                SetPictureAnim(v2->mUnk_44[2], v2->mUnk_44[1]->mImageIndex + 6);
             }
             if (data_020d4144 == 0 || func_02038374() == 2) {
                 v2->mUnk_20 = 99;

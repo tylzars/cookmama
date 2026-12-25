@@ -5,7 +5,7 @@
 
 struct Unk02041d78Z;
 struct Unk02041fbcY;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02041d78Z {
@@ -37,8 +37,8 @@ struct Unk02041fbcY {
     /* 1c */ s16 mUnk_1c;
 };
 
-extern struct Unk020d34c4 data_0210e418;
-extern struct Unk020d34c4 data_0210e480;
+extern struct PictureFiles data_0210e418;
+extern struct PictureFiles data_0210e480;
 
 void func_020418e0(void);
 void func_02041d78(void);

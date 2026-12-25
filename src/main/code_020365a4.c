@@ -103,8 +103,8 @@ struct Unk020b5354 data_020b5354[12] = {
       {2, {0xc8, 0}, 0x2000}, {7, {0xc8, 0}, 0x1000}, {0, {0, 0}, 0},         {0, {0, 0}, 0},
       {0, {0, 0}, 0},         {0, {0, 0}, 0},         {0, {0, 0}, 0},         {0, {0, 0}, 0}}}};
 u8 data_020b58f4[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-struct Unk020d34c4 data_0210bfdc;
-struct Unk020d34c4 data_0210c044;
+struct PictureFiles data_0210bfdc;
+struct PictureFiles data_0210c044;
 
 void func_02036eb8(void) {
     struct Unk0203058cZ *v1;
@@ -116,15 +116,15 @@ void func_02036eb8(void) {
     func_0206e764();
     if ((v1->mUnk_24 & 2) != 0) {
         v2 = data_0210c0b0.mUnk_00;
-        v3 = v2->mUnk_0c;
+        v3 = v2->mScaleX;
         if (v3 != 0) {
             if (v3 >= 0x14) {
-                v2->mUnk_0c = v3 - 0x14;
+                v2->mScaleX = v3 - 0x14;
             } else {
-                v2->mUnk_0c = 0;
+                v2->mScaleX = 0;
             }
             v4 = data_0210c0b0.mUnk_00;
-            v4->mUnk_0e = v4->mUnk_0c;
+            v4->mScaleY = v4->mScaleX;
         }
     }
     if (func_02019808() != 3) {
@@ -155,27 +155,27 @@ void func_02036b74(void) {
         return;
     }
     for (v5 = 0; v5 < v1->mUnk_34; v5++) {
-        if (data_0210c344[v5]->mUnk_06 - 2 < v2 + 2 && v2 - 2 <= data_0210c344[v5]->mUnk_06 + 2 &&
-            data_0210c344[v5]->mUnk_08 - 2 < v3 + 2 && v3 - 2 <= data_0210c344[v5]->mUnk_08 + 2) {
+        if (data_0210c344[v5]->mX - 2 < v2 + 2 && v2 - 2 <= data_0210c344[v5]->mX + 2 &&
+            data_0210c344[v5]->mY - 2 < v3 + 2 && v3 - 2 <= data_0210c344[v5]->mY + 2) {
             v4 = 0;
         }
     }
     if (v4 == 1) {
-        data_0210c344[v1->mUnk_34] = func_0202b024(2, &data_0210c1a4[1], 3, -1, 8);
-        data_0210c344[v1->mUnk_34]->mUnk_06 = v2;
-        data_0210c344[v1->mUnk_34]->mUnk_08 = v3;
-        data_0210c344[v1->mUnk_34]->mUnk_0a = 9;
-        data_0210c344[v1->mUnk_34]->mUnk_1a = 0x10;
-        func_0202b464(data_0210c344[v1->mUnk_34], 0, 0, 0x18, 0x18);
-        data_0210c344[v1->mUnk_34]->mUnk_24->mUnk_18 = 0;
+        data_0210c344[v1->mUnk_34] = CreatePicture(2, &data_0210c1a4[1], 3, -1, 8);
+        data_0210c344[v1->mUnk_34]->mX = v2;
+        data_0210c344[v1->mUnk_34]->mY = v3;
+        data_0210c344[v1->mUnk_34]->mPriority = 9;
+        data_0210c344[v1->mUnk_34]->mAlpha = 0x10;
+        SetImagePictureRect(data_0210c344[v1->mUnk_34], 0, 0, 0x18, 0x18);
+        data_0210c344[v1->mUnk_34]->mQuad->mPaletteNumber = 0;
         v1->mUnk_34 = v1->mUnk_34 + 1;
     }
     v1->mUnk_30 = v1->mUnk_30 + 1;
     if (v1->mUnk_30 % 0x14 == 0) {
-        data_0210c0bc[v1->mUnk_38] = func_0202b024(1, &data_0210c1a4[1], -1, 1, 0);
-        data_0210c0bc[v1->mUnk_38]->mUnk_06 = v1->mUnk_2c;
-        data_0210c0bc[v1->mUnk_38]->mUnk_08 = v1->mUnk_2e;
-        data_0210c0bc[v1->mUnk_38]->mUnk_0a = 4;
+        data_0210c0bc[v1->mUnk_38] = CreatePicture(1, &data_0210c1a4[1], -1, 1, 0);
+        data_0210c0bc[v1->mUnk_38]->mX = v1->mUnk_2c;
+        data_0210c0bc[v1->mUnk_38]->mY = v1->mUnk_2e;
+        data_0210c0bc[v1->mUnk_38]->mPriority = 4;
         v1->mUnk_38 = v1->mUnk_38 + 1;
     }
     for (v5 = 0; v5 < 0x10; v5++) {
@@ -225,7 +225,7 @@ void func_020369dc(void) {
     func_020368f4();
     func_020367f0();
     func_0206df2c();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
@@ -233,14 +233,14 @@ void func_020369dc(void) {
     AddTask(func_020366e0, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_0203699c;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_0203699c(void) {
     s32 v1;
 
-    func_0202dd48();
-    func_0202b0f0();
+    DeleteAllTexts();
+    FreeAllPictures();
     for (v1 = 0; v1 < 0x48; v1++) {
         ((s32 *) &data_0210bcb4)[v1] = 0;
     }
@@ -250,7 +250,7 @@ void func_0203699c(void) {
 
 s32 func_020368f4(void) {
     s32 v1;
-    struct Unk02019338 b4[2] = {
+    struct BackgroundFileNames b4[2] = {
         {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
          0,
          0,
@@ -258,8 +258,8 @@ s32 func_020368f4(void) {
         {{2, "data/com/bg/MG_bg02_b00b.NCGR", 0, "data/com/bg/MG_bg02_b00b.NSCR"}, 0, 1, 5},
     };
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     func_02038554();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
@@ -271,7 +271,7 @@ s32 func_020368f4(void) {
 }
 
 void func_020367f0(void) {
-    struct Unk020226d0 b0[7] = {
+    struct PictureFileNames b0[7] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG001_sp10.NCBR", "data/tonaki/obj/MG001_sp10.NCER", "data/tonaki/obj/MG001_sp10.NANR",
@@ -302,7 +302,7 @@ void func_020367f0(void) {
 
 void func_020367bc(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
     v1 = &data_0210bdd4;
     v2 = 0;
@@ -367,16 +367,16 @@ void func_020365a4(void) {
 
     v1 = func_020383b0();
     func_02019b4c(&data_0210c044);
-    v2 = func_0202b024(4, &data_0210bf74, 0, -1, 0);
+    v2 = CreatePicture(4, &data_0210bf74, 0, -1, 0);
     data_0210bcb4.mUnk_b8 = v2;
-    func_0202b014(v2, 0x80, 0x60, 2);
-    v3 = func_0202b024(4, &data_0210bf74, 1, -1, 0);
+    PlacePicture(v2, 0x80, 0x60, 2);
+    v3 = CreatePicture(4, &data_0210bf74, 1, -1, 0);
     data_0210bcb4.mUnk_bc = v3;
-    func_0202b014(v3, 0x80, 0x60, 0);
-    v4 = func_0202b024(4, &data_0210bf74, -1, 0, 0);
+    PlacePicture(v3, 0x80, 0x60, 0);
+    v4 = CreatePicture(4, &data_0210bf74, -1, 0, 0);
     data_0210bcb4.mUnk_14 = v4;
-    func_0202b014(v4, 0x28, 0x91, 0);
-    v5 = func_0202b024(4, v1, 0x11, -1, 0);
+    PlacePicture(v4, 0x28, 0x91, 0);
+    v5 = CreatePicture(4, v1, 0x11, -1, 0);
     data_0210bcb4.mUnk_10 = v5;
-    func_0202b014(v5, 0x14, 0xa8, 0);
+    PlacePicture(v5, 0x14, 0xa8, 0);
 }

@@ -71,24 +71,23 @@ void func_0204a7e4(void) {
             }
             v1->mUnk_30 = v1->mUnk_30 - 1;
         }
-        if (v1->mUnk_30 == 0 && func_0202ac30(data_0210fad8.mUnk_00[0], 0) != 0) {
+        if (v1->mUnk_30 == 0 && IsPicturePressed(data_0210fad8.mUnk_00[0], 0) != 0) {
             StopSound(0x29);
             PlaySoundEffect(0x29);
             v1->mUnk_30 = 0x28;
         }
         if ((v1->mUnk_24 & 0x800) != 0) {
-            v10 = func_0202acbc(data_0210fad8.mUnk_00[0], 0) != 0 ? 6 : 2;
+            v10 = IsPictureDown(data_0210fad8.mUnk_00[0], 0) != 0 ? 6 : 2;
             for (v13 = 0; v13 < v10; v13++) {
                 v14 = v13 + 0x2e;
-                if (func_0202bdf4(data_0210fad8.mUnk_00[v14]) != 0) {
+                if (IsPictureAnimFinished(data_0210fad8.mUnk_00[v14]) != 0) {
                     v11 = func_0206eab8();
                     v11->mUnk_00 = v11->mUnk_04 * v11->mUnk_00 + v11->mUnk_08;
                     if ((u16) ((u32) ((v11->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
-                        func_0202bfe4(data_0210fad8.mUnk_00[v14], 6);
+                        SetPictureAnim(data_0210fad8.mUnk_00[v14], 6);
                         v12 = func_0206eab8();
                         v12->mUnk_00 = v12->mUnk_04 * v12->mUnk_00 + v12->mUnk_08;
-                        data_0210fad8.mUnk_00[v14]->mUnk_06 =
-                            (u16) ((u32) ((v12->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+                        data_0210fad8.mUnk_00[v14]->mX = (u16) ((u32) ((v12->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
                     }
                 }
             }
@@ -111,13 +110,13 @@ void func_0204a7e4(void) {
                 PlaySoundEffect(0x28);
             }
         }
-        if ((v1->mUnk_24 & 0x100) == 0 && data_0210fad8.mUnk_00[0]->mUnk_0c == 0x1000) {
+        if ((v1->mUnk_24 & 0x100) == 0 && data_0210fad8.mUnk_00[0]->mScaleX == 0x1000) {
             func_0204a5b4();
         }
         if ((v1->mUnk_24 & 0x2000) != 0) {
             func_0204a3c8();
         }
-        if ((v1->mUnk_24 & 0x100) == 0 && func_0202ac30(data_0210fad8.mUnk_00[0], 0) != 0) {
+        if ((v1->mUnk_24 & 0x100) == 0 && IsPicturePressed(data_0210fad8.mUnk_00[0], 0) != 0) {
             v1->mUnk_28 |= 2;
         }
         if ((v1->mUnk_24 & 0x80) != 0 && func_0206d7c8() == 0) {
@@ -125,20 +124,20 @@ void func_0204a7e4(void) {
         }
         v17 = v1->mUnk_24;
         if ((v17 & 0x800) != 0 && (v17 & 0x100) == 0) {
-            if (data_0210fad8.mUnk_00[0]->mUnk_0c < 0x1000) {
-                data_0210fad8.mUnk_00[0]->mUnk_0c += 0xc8;
+            if (data_0210fad8.mUnk_00[0]->mScaleX < 0x1000) {
+                data_0210fad8.mUnk_00[0]->mScaleX += 0xc8;
             }
-            if (data_0210fad8.mUnk_00[0]->mUnk_0c > 0x1000) {
-                data_0210fad8.mUnk_00[0]->mUnk_0c = 0x1000;
+            if (data_0210fad8.mUnk_00[0]->mScaleX > 0x1000) {
+                data_0210fad8.mUnk_00[0]->mScaleX = 0x1000;
             }
             v18 = v1->mUnk_2e;
             if (v18 < 0xc8) {
                 v1->mUnk_2e = v18 + 1;
                 if (v1->mUnk_2e == 0x64) {
-                    func_0202c03c(data_0210fad8.mUnk_00[0], 2);
+                    SetPictureCell(data_0210fad8.mUnk_00[0], 2);
                 }
                 if (v1->mUnk_2e == 0xc8) {
-                    func_0202c03c(data_0210fad8.mUnk_00[0], 3);
+                    SetPictureCell(data_0210fad8.mUnk_00[0], 3);
                 }
             }
         }
@@ -146,12 +145,12 @@ void func_0204a7e4(void) {
         v19 = v1->mUnk_36;
         if (v19 < v1->mUnk_38 && v1->mUnk_2c >= data_0210faa4->mUnk_00[(s16) v19].mUnk_02) {
             data_0210fad8.mUnk_00[v1->mUnk_36 + 4] =
-                func_0202b024(4, &data_0210fd88, data_020b94c4[data_0210faa4->mUnk_00[(s16) v19].mUnk_00], -1, 0);
-            func_0202b014(data_0210fad8.mUnk_00[v1->mUnk_36 + 4], 0xfa, 0xb4, 1);
-            data_0210fad8.mUnk_00[v1->mUnk_36 + 0x18] = func_0202b024(4, &data_0210fd88, 9, -1, 1);
-            func_0202b014(data_0210fad8.mUnk_00[v1->mUnk_36 + 0x18], 0xfa, 0xb4, 1);
+                CreatePicture(4, &data_0210fd88, data_020b94c4[data_0210faa4->mUnk_00[(s16) v19].mUnk_00], -1, 0);
+            PlacePicture(data_0210fad8.mUnk_00[v1->mUnk_36 + 4], 0xfa, 0xb4, 1);
+            data_0210fad8.mUnk_00[v1->mUnk_36 + 0x18] = CreatePicture(4, &data_0210fd88, 9, -1, 1);
+            PlacePicture(data_0210fad8.mUnk_00[v1->mUnk_36 + 0x18], 0xfa, 0xb4, 1);
             v20 = v1->mUnk_36;
-            data_0210fad8.mUnk_00[v20 + 0x18]->mUnk_0c = data_0210faa4->mUnk_00[(s16) v20].mUnk_04;
+            data_0210fad8.mUnk_00[v20 + 0x18]->mScaleX = data_0210faa4->mUnk_00[(s16) v20].mUnk_04;
             if (data_0210faa4->mUnk_00[v1->mUnk_36].mUnk_00 == 3) {
                 func_0206d8ac(0, &data_0210fd20, 0xdc, 0x14, 0);
             }
@@ -166,27 +165,27 @@ void func_0204a7e4(void) {
             for (v4 = v1->mUnk_3a; v4 < v1->mUnk_36; v4++) {
                 v21 = v4 + 4;
                 v23 = v4 + 0x18;
-                v24 = data_0210fad8.mUnk_00[v23]->mUnk_0c;
-                data_0210fad8.mUnk_00[v21]->mUnk_06--;
+                v24 = data_0210fad8.mUnk_00[v23]->mScaleX;
+                data_0210fad8.mUnk_00[v21]->mX--;
                 v22 = v24 << 8;
                 v27 = v22 >> 0x10;
-                data_0210fad8.mUnk_00[v23]->mUnk_06--;
-                if (data_0210fad8.mUnk_00[v23]->mUnk_06 - (v22 >> 0x10) - 2 == 0x28) {
-                    func_0202c03c(data_0210fad8.mUnk_00[v23], 0xa);
+                data_0210fad8.mUnk_00[v23]->mX--;
+                if (data_0210fad8.mUnk_00[v23]->mX - (v22 >> 0x10) - 2 == 0x28) {
+                    SetPictureCell(data_0210fad8.mUnk_00[v23], 0xa);
                     if ((u16) (s16) (data_0210faa4->mUnk_00[v4].mUnk_00 - 3) <= 1) {
                         func_0206d76c(0);
                         v1->mUnk_24 |= 0x80;
                     }
                     if (data_0210faa4->mUnk_00[v4].mUnk_00 == 6) {
-                        func_0202b014(data_0210fad8.mUnk_f4, 0x94, 0x8f, 1);
+                        PlacePicture(data_0210fad8.mUnk_f4, 0x94, 0x8f, 1);
                     }
                     if (data_0210faa4->mUnk_00[v4].mUnk_00 == 7) {
                         func_0206dd6c(0x80, 0x47);
                     }
                 }
                 if (data_0210fab0[v4] == 0) {
-                    if (data_0210fad8.mUnk_00[v23]->mUnk_06 - v27 - 2 <= 0x28 &&
-                        v27 + data_0210fad8.mUnk_00[v23]->mUnk_06 >= 0x28) {
+                    if (data_0210fad8.mUnk_00[v23]->mX - v27 - 2 <= 0x28 &&
+                        v27 + data_0210fad8.mUnk_00[v23]->mX >= 0x28) {
                         switch (data_0210faa4->mUnk_00[v4].mUnk_00) {
                             case 7:
                                 if ((v1->mUnk_28 & 2) != 0) {
@@ -196,18 +195,18 @@ void func_0204a7e4(void) {
                                 break;
                             case 6:
                                 if ((v1->mUnk_24 & 0x100) != 0) {
-                                    func_0202bfe4(data_0210fad8.mUnk_00[0], 2);
+                                    SetPictureAnim(data_0210fad8.mUnk_00[0], 2);
                                     v6 = 1;
                                     v1->mUnk_24 ^= 0x20;
-                                    data_0210fad8.mUnk_f4->mUnk_06 = -0x32;
+                                    data_0210fad8.mUnk_f4->mX = -0x32;
                                 }
                                 break;
                             case 3:
                                 if ((v1->mUnk_28 & 1) != 0) {
-                                    func_0202c03c(data_0210fad8.mUnk_100, 3);
-                                    v15 = func_0202b024(1, &data_0210fd20, -1, 1, 0);
+                                    SetPictureCell(data_0210fad8.mUnk_100, 3);
+                                    v15 = CreatePicture(1, &data_0210fd20, -1, 1, 0);
                                     data_0210fad8.mUnk_108 = v15;
-                                    func_0202b014(v15, 0x94, 0, 0xb);
+                                    PlacePicture(v15, 0x94, 0, 0xb);
                                     v26 = (struct Unk02049f80Z *) AddTask(func_02049f80, 0x15);
                                     v26->mUnk_24 = &v1->mUnk_24;
                                     v26->mUnk_28 = 0;
@@ -219,10 +218,10 @@ void func_0204a7e4(void) {
                                 break;
                             case 4:
                                 if ((v1->mUnk_28 & 1) != 0) {
-                                    func_0202c03c(data_0210fad8.mUnk_100, 0xd);
-                                    v25 = func_0202b024(1, &data_0210fd20, -1, 1, 0);
+                                    SetPictureCell(data_0210fad8.mUnk_100, 0xd);
+                                    v25 = CreatePicture(1, &data_0210fd20, -1, 1, 0);
                                     data_0210fad8.mUnk_108 = v25;
-                                    func_0202b014(v25, 0x94, 0, 0xb);
+                                    PlacePicture(v25, 0x94, 0, 0xb);
                                     v26 = (struct Unk02049f80Z *) AddTask(func_02049f80, 0x15);
                                     v26->mUnk_24 = &v1->mUnk_24;
                                     v26->mUnk_28 = 0;
@@ -237,9 +236,9 @@ void func_0204a7e4(void) {
                                 break;
                             case 5:
                                 if ((v1->mUnk_24 & 0x2000) == 0) {
-                                    func_0202b014(data_0210fad8.mUnk_104, data_0210fad8.mUnk_00[0]->mUnk_06,
-                                                  (s16) (data_0210fad8.mUnk_00[0]->mUnk_08 - 0x1e),
-                                                  (s16) (data_0210fad8.mUnk_00[0]->mUnk_0a - 1));
+                                    PlacePicture(data_0210fad8.mUnk_104, data_0210fad8.mUnk_00[0]->mX,
+                                                 (s16) (data_0210fad8.mUnk_00[0]->mY - 0x1e),
+                                                 (s16) (data_0210fad8.mUnk_00[0]->mPriority - 1));
                                     v1->mUnk_24 |= 0x2000;
                                 }
                                 if ((v1->mUnk_24 & 0x8000) != 0) {
@@ -267,7 +266,7 @@ void func_0204a7e4(void) {
                         }
                         if (v6 == 1) {
                             data_0210fab0[v4] = 1;
-                            func_0202bfe4(data_0210fad8.mUnk_08, 1);
+                            SetPictureAnim(data_0210fad8.mUnk_08, 1);
                             PlaySoundEffect(8);
                         }
                         if ((u16) data_0210faa4->mUnk_00[v4].mUnk_00 <= 2) {
@@ -275,8 +274,8 @@ void func_0204a7e4(void) {
                         }
                     }
                 }
-                if (v27 + data_0210fad8.mUnk_00[v23]->mUnk_06 == 0x28) {
-                    func_0202c03c(data_0210fad8.mUnk_00[v23], 9);
+                if (v27 + data_0210fad8.mUnk_00[v23]->mX == 0x28) {
+                    SetPictureCell(data_0210fad8.mUnk_00[v23], 9);
                     if (data_0210faa4->mUnk_00[v4].mUnk_00 == 7) {
                         func_0206dc78(2);
                     }
@@ -284,11 +283,11 @@ void func_0204a7e4(void) {
                         v1->mUnk_24 &= 0xff7f;
                     }
                 }
-                if (data_0210fab0[v4] == 0 && v27 + data_0210fad8.mUnk_00[v23]->mUnk_06 < 0x28) {
+                if (data_0210fab0[v4] == 0 && v27 + data_0210fad8.mUnk_00[v23]->mX < 0x28) {
                     v8 = 1;
                     data_0210fab0[v4] = 2;
                     v1->mUnk_24 |= 2;
-                    func_0202bfe4(data_0210fad8.mUnk_08, 2);
+                    SetPictureAnim(data_0210fad8.mUnk_08, 2);
                     PlaySoundEffect(0xa);
                     if ((u16) (s16) (data_0210faa4->mUnk_00[v4].mUnk_00 - 3) <= 3) {
                         func_0203773c(2);
@@ -296,9 +295,9 @@ void func_0204a7e4(void) {
                         return;
                     }
                 }
-                if (v27 + data_0210fad8.mUnk_00[v23]->mUnk_06 <= -0x50) {
-                    func_0202b1a0((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v21]);
-                    func_0202b1a0((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v23]);
+                if (v27 + data_0210fad8.mUnk_00[v23]->mX <= -0x50) {
+                    FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v21]);
+                    FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v23]);
                     v1->mUnk_3a = v1->mUnk_3a + 1;
                     if (v1->mUnk_3a >= v1->mUnk_38) {
                         func_0203773c((v1->mUnk_24 & 2) != 0 ? 1 : 0);
@@ -314,13 +313,13 @@ void func_0204a7e4(void) {
         }
         if (v7 == 0 && v1->mUnk_34 != v1->mUnk_32) {
             v1->mUnk_24 |= 2;
-            if (data_0210fad8.mUnk_10c->mUnk_06 == -0x32 && v8 == 0) {
+            if (data_0210fad8.mUnk_10c->mX == -0x32 && v8 == 0) {
                 StopSound(0xa);
                 PlaySoundEffect(0xa);
             }
-            data_0210fad8.mUnk_10c->mUnk_06 = 0xb4;
+            data_0210fad8.mUnk_10c->mX = 0xb4;
         } else {
-            data_0210fad8.mUnk_10c->mUnk_06 = -0x32;
+            data_0210fad8.mUnk_10c->mX = -0x32;
         }
         v1->mUnk_28 = 0;
     }

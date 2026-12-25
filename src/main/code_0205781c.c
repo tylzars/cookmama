@@ -20,7 +20,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020d34c4 data_021118ac;
+struct PictureFiles data_021118ac;
 
 s32 func_02057fd8(void) {
     struct Unk02057b18X *v1;
@@ -84,8 +84,8 @@ s32 func_02057fd8(void) {
     } else if (v2 == 2) {
         if (v1->mUnk_80 == 0) {
             PlaySoundEffect(0x1d);
-            func_0202bfe4(v1->mUnk_20, 0);
-            func_0202bea8(v1->mUnk_20, 0x2000);
+            SetPictureAnim(v1->mUnk_20, 0);
+            SetPictureAnimSpeed(v1->mUnk_20, 0x2000);
         }
         v1->mUnk_80 = v1->mUnk_80 + 1;
         v5 = v1->mUnk_80 << 0x10;
@@ -93,8 +93,8 @@ s32 func_02057fd8(void) {
         v8 = -data_0207c53c->mUnk_00[(v6 >> 4 << 1) + 1];
         v9 = v8 << 3;
         v10 = v8 << 4;
-        v1->mUnk_20->mUnk_06 = v9 / 0x1000 + 0x88;
-        v1->mUnk_20->mUnk_08 = v10 / 0x1000 + 0x60;
+        v1->mUnk_20->mX = v9 / 0x1000 + 0x88;
+        v1->mUnk_20->mY = v10 / 0x1000 + 0x60;
         for (v4 = 0; v4 < 8; v4++) {
             v11 = v4 * 0x10000 / 8;
             if (func_020197fc()->mUnk_14 == 2) {
@@ -198,8 +198,8 @@ s32 func_02057b18(void) {
     } else if (v2 == 2) {
         if (v1->mUnk_80 == 0) {
             PlaySoundEffect(0x1d);
-            func_0202bfe4(v1->mUnk_20, 0);
-            func_0202bea8(v1->mUnk_20, 0x2000);
+            SetPictureAnim(v1->mUnk_20, 0);
+            SetPictureAnimSpeed(v1->mUnk_20, 0x2000);
         }
         v1->mUnk_80 = v1->mUnk_80 + 1;
         v5 = v1->mUnk_80 << 0x10;
@@ -207,8 +207,8 @@ s32 func_02057b18(void) {
         v8 = data_0207c53c->mUnk_00[(v6 >> 4 << 1) + 1];
         v9 = v8 << 3;
         v10 = -v8 << 4;
-        v1->mUnk_20->mUnk_06 = v9 / 0x1000 + 0x78;
-        v1->mUnk_20->mUnk_08 = v10 / 0x1000 + 0x60;
+        v1->mUnk_20->mX = v9 / 0x1000 + 0x78;
+        v1->mUnk_20->mY = v10 / 0x1000 + 0x60;
         for (v4 = 0; v4 < 8; v4++) {
             v11 = v4 * 0x10000 / 8;
             if (func_020197fc()->mUnk_14 == 2) {
@@ -269,14 +269,14 @@ void func_02057a30(void) {
     data_0211183c = 0;
     func_020578d4();
     func_02057874();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
     AddTask(func_0205781c, 0x10);
     v1->mUnk_00 = func_020579f4;
     v1->mUnk_14 = func_0205799c;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
     data_02111840 = AllocMemory(0x2d0, 0, -0x10);
 }
 
@@ -298,11 +298,11 @@ void func_0205799c(void) {
 
     v1 = func_020197fc();
     FreeMemoryAndClearPointer((s32 *) (&data_02111840));
-    func_0202dd48();
+    DeleteAllTexts();
     if (v1->mUnk_16 == 1 && v1->mUnk_14 != 3) {
-        func_0202b220(0x2000);
+        FreePicturesWithoutFlags(0x2000);
     } else {
-        func_0202b0f0();
+        FreeAllPictures();
         func_02056f88();
         v1->mUnk_17c = 0;
     }
@@ -311,7 +311,7 @@ void func_0205799c(void) {
 
 s32 func_020578d4(void) {
     s32 v4;
-    struct Unk02019338 b0[3] = {
+    struct BackgroundFileNames b0[3] = {
         {{3, "data/is/food/bg/menu_040a.NCGR", "data/is/food/bg/menu_040a.NCLR", "data/is/food/bg/menu_040a.NSCR"},
          0,
          0,
@@ -326,8 +326,8 @@ s32 func_020578d4(void) {
          1},
     };
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     if (func_020197fc()->mUnk_14 == 3) {
         LoadBackground(&b0[2], 0);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
@@ -345,14 +345,14 @@ s32 func_020578d4(void) {
 }
 
 void func_02057874(void) {
-    struct Unk020226d0 b0 = {{0,
-                              0,
-                              "data/yama/sp/MG011_sp00*.NCBR",
-                              "data/yama/sp/MG011_sp00.NCER",
-                              "data/yama/sp/MG011_sp00.NANR",
-                              "data/yama/sp/MG011_sp00.NCLR",
-                              {0},
-                              97280}};
+    struct PictureFileNames b0 = {{0,
+                                   0,
+                                   "data/yama/sp/MG011_sp00*.NCBR",
+                                   "data/yama/sp/MG011_sp00.NCER",
+                                   "data/yama/sp/MG011_sp00.NANR",
+                                   "data/yama/sp/MG011_sp00.NCLR",
+                                   {0},
+                                   97280}};
 
     LoadPictureFiles(&b0, &data_02111844);
     func_020383bc(0);

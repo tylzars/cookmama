@@ -24,7 +24,7 @@ struct Unk020a5780;
 struct Unk020a7358;
 struct Unk020d3320;
 struct Unk020d3328;
-struct Unk020d34c4;
+struct PictureFiles;
 
 struct Unk02019544 {
     /* 0 */ s32 mUnk_00;
@@ -115,22 +115,22 @@ struct Unk020d3320 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020d34c4 {
-    /* 00 */ NNSFndList *mUnk_00;
-    /* 04 */ NNSFndList *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ NNSG2dBinaryFileHeader *mUnk_0c;
-    /* 10 */ NNSG2dBinaryFileHeader *mUnk_10;
-    /* 14 */ struct Unk0207a9cc *mUnk_14;
-    /* 18 */ struct Unk020780bc *mUnk_18;
-    /* 1c */ struct Unk020781c0 *mUnk_1c;
-    /* 20 */ NNSG2dCellDataBank *mUnk_20;
-    /* 24 */ AnimBank *mUnk_24;
-    /* 28 */ struct Unk020781c0B mUnk_28;
-    /* 4c */ struct Unk020780bcB mUnk_4c;
+struct PictureFiles {
+    /* 00 */ NNSFndList *mPaletteFile;
+    /* 04 */ NNSFndList *mCharsFile;
+    /* 08 */ s32 mScreenMapFile;
+    /* 0c */ NNSG2dBinaryFileHeader *mCellsFile;
+    /* 10 */ NNSG2dBinaryFileHeader *mCellAnimsFile;
+    /* 14 */ struct Unk0207a9cc *mScreenMap;
+    /* 18 */ struct Unk020780bc *mPalette;
+    /* 1c */ struct Unk020781c0 *mChars;
+    /* 20 */ NNSG2dCellDataBank *mCells;
+    /* 24 */ AnimBank *mCellAnims;
+    /* 28 */ struct Unk020781c0B mCharsVram;
+    /* 4c */ struct Unk020780bcB mPaletteVram;
     /* 58 */ u8 pad_58[0x8];
-    /* 60 */ struct Unk0206eaec *mUnk_60;
-    /* 64 */ struct Unk0206eaec *mUnk_64;
+    /* 60 */ struct Unk0206eaec *mCharsBlock;
+    /* 64 */ struct Unk0206eaec *mPaletteBlock;
 };
 
 extern s32 data_0208f338[];

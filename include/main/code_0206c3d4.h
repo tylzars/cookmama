@@ -5,12 +5,12 @@
 #include "main/code_0201c690.h"
 
 struct Unk0210bc6c;
-struct Unk02025f2cZ;
+struct PictureSource;
 struct Task;
 struct Unk0206c3d4Y;
 struct Unk0206c3d4Z;
 struct Unk0206c8d4Z;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0211372cB;
 
 struct Unk0206c3d4Y {
@@ -48,12 +48,12 @@ struct Unk0211372cB {
 };
 
 extern u8 data_020bed98[];
-extern struct Unk020d34c4 data_02113524;
-extern struct Unk020d34c4 data_0211358c;
-extern struct Unk020d34c4 data_0211365c;
-extern struct Unk020d34c4 data_021136c4;
+extern struct PictureFiles data_02113524;
+extern struct PictureFiles data_0211358c;
+extern struct PictureFiles data_0211365c;
+extern struct PictureFiles data_021136c4;
 extern struct Unk0211372cB *data_0211372c;
-extern struct Unk020d34c4 data_02113730;
+extern struct PictureFiles data_02113730;
 
 void func_0206c3d4(void);
 void func_0206c454(void);

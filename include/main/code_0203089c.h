@@ -13,8 +13,8 @@ extern s16 data_020b022c[];
 extern s16 data_020b023c[];
 extern struct Unk020b056c data_020b056c[20];
 extern s16 data_0210b1a4[];
-extern struct Unk020d34c4 data_0210b340;
-extern struct Unk020d34c4 data_0210b3a8;
-extern struct Unk020d34c4 data_0210b410;
+extern struct PictureFiles data_0210b340;
+extern struct PictureFiles data_0210b3a8;
+extern struct PictureFiles data_0210b410;
 
 void func_0203089c(void);

@@ -13,7 +13,7 @@ struct Unk0205267cZ;
 struct Unk0205267c_108;
 struct Unk02052b00Z;
 struct Unk02052b00_108;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02052614Z {
@@ -100,8 +100,8 @@ extern s16 data_02110da4;
 extern s16 data_02110da8;
 extern s16 data_02110dac;
 extern struct Unk02052b00_108 data_02110db0;
-extern struct Unk020d34c4 data_02110de8;
-extern struct Unk020d34c4 data_02110e50;
+extern struct PictureFiles data_02110de8;
+extern struct PictureFiles data_02110e50;
 
 s32 func_02052428(void);
 void func_020524b0(void);

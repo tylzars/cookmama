@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 
 struct Unk02048438Y;
-struct Unk020d34c4;
+struct PictureFiles;
 struct Unk0210bc6c;
 
 struct Unk02048438Y {
@@ -20,8 +20,8 @@ struct Unk02048438Y {
     /* 54 */ s16 mUnk_54[14];
 };
 
-extern struct Unk020d34c4 data_0210f708;
-extern struct Unk020d34c4 data_0210f770;
+extern struct PictureFiles data_0210f708;
+extern struct PictureFiles data_0210f770;
 
 void func_02048438(void);
 void func_02048730(void);

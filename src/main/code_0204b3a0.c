@@ -15,17 +15,17 @@
 #include "main/code_02049618.h"
 #include "main/code_0204a7e4.h"
 
-struct Unk020d34c4 data_0210fbe8;
-struct Unk020d34c4 data_0210fc50;
-struct Unk020d34c4 data_0210fcb8;
-struct Unk020d34c4 data_0210fdf0;
-struct Unk020d34c4 data_0210fe58;
+struct PictureFiles data_0210fbe8;
+struct PictureFiles data_0210fc50;
+struct PictureFiles data_0210fcb8;
+struct PictureFiles data_0210fdf0;
+struct PictureFiles data_0210fe58;
 
-struct Unk020d34c4 data_0210fd20;
-struct Unk020d34c4 data_0210fd88;
+struct PictureFiles data_0210fd20;
+struct PictureFiles data_0210fd88;
 
 void func_0204b978(void) {
-    struct Unk020226d0 b0[7] = {
+    struct PictureFileNames b0[7] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG021_sp10.NCBR", "data/tonaki/obj/MG021_sp10.NCER", "data/tonaki/obj/MG021_sp10.NANR",
@@ -55,7 +55,7 @@ void func_0204b978(void) {
 
 void func_0204b944(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
     v1 = &data_0210fbe8;
     v2 = 0;
@@ -107,18 +107,18 @@ void func_0204b79c(void) {
 
     v1 = func_020383b0();
     func_02019b4c(&data_0210fe58);
-    v2 = func_0202b024(4, &data_0210fd88, 0, -1, 0);
+    v2 = CreatePicture(4, &data_0210fd88, 0, -1, 0);
     data_0210fad8.mUnk_b0 = v2;
-    func_0202b014(v2, 0x80, 0x60, 2);
-    v3 = func_0202b024(4, &data_0210fd88, 1, -1, 0);
+    PlacePicture(v2, 0x80, 0x60, 2);
+    v3 = CreatePicture(4, &data_0210fd88, 1, -1, 0);
     data_0210fad8.mUnk_b4 = v3;
-    func_0202b014(v3, 0x80, 0x60, 0);
-    v4 = func_0202b024(4, &data_0210fd88, -1, 0, 0);
+    PlacePicture(v3, 0x80, 0x60, 0);
+    v4 = CreatePicture(4, &data_0210fd88, -1, 0, 0);
     data_0210fad8.mUnk_0c = v4;
-    func_0202b014(v4, 0x28, 0x91, 0);
-    v5 = func_0202b024(4, v1, 0x11, -1, 0);
+    PlacePicture(v4, 0x28, 0x91, 0);
+    v5 = CreatePicture(4, v1, 0x11, -1, 0);
     data_0210fad8.mUnk_08 = v5;
-    func_0202b014(v5, 0x14, 0xa8, 0);
+    PlacePicture(v5, 0x14, 0xa8, 0);
 }
 
 void func_0204b3a0(void) {
@@ -144,65 +144,65 @@ void func_0204b3a0(void) {
     struct Unk0210bc6c *v20;
     struct Unk0210bc6c *v21;
 
-    v1 = func_0202b024(1, &data_0210fc50, 1, -1, 1);
+    v1 = CreatePicture(1, &data_0210fc50, 1, -1, 1);
     data_0210fad8.mUnk_00[0] = v1;
-    func_0202b014(v1, 0x80, -0x32, 0xd);
-    data_0210fad8.mUnk_00[0]->mUnk_0c = 0x800;
-    v2 = func_0202b024(1, &data_0210fbe8, 2, -1, 0);
+    PlacePicture(v1, 0x80, -0x32, 0xd);
+    data_0210fad8.mUnk_00[0]->mScaleX = 0x800;
+    v2 = CreatePicture(1, &data_0210fbe8, 2, -1, 0);
     data_0210fad8.mUnk_d0 = v2;
-    func_0202b014(v2, 0x81, 0x47, 0x14);
-    v3 = func_0202b024(1, &data_0210fbe8, 5, -1, 0);
+    PlacePicture(v2, 0x81, 0x47, 0x14);
+    v3 = CreatePicture(1, &data_0210fbe8, 5, -1, 0);
     data_0210fad8.mUnk_04 = v3;
-    func_0202b014(v3, 0x80, 0x47, 0x13);
-    v4 = func_0202b024(1, &data_0210fd20, -1, 2, 2);
+    PlacePicture(v3, 0x80, 0x47, 0x13);
+    v4 = CreatePicture(1, &data_0210fd20, -1, 2, 2);
     v5 = 0;
     data_0210fad8.mUnk_104 = v4;
-    v4->mUnk_06 = -0x32;
+    v4->mX = -0x32;
     v6 = 0xb;
     do {
         v7 = v5 + 0x2e;
-        data_0210fad8.mUnk_00[v7] = func_0202b024(1, &data_0210fbe8, -1, 6, 0);
-        func_0202b014(data_0210fad8.mUnk_00[v7], -0x32, 0x47, 0xb);
+        data_0210fad8.mUnk_00[v7] = CreatePicture(1, &data_0210fbe8, -1, 6, 0);
+        PlacePicture(data_0210fad8.mUnk_00[v7], -0x32, 0x47, 0xb);
         v5++;
     } while (v5 < 6);
-    v8 = func_0202b024(1, &data_0210fd20, 3, -1, 0);
+    v8 = CreatePicture(1, &data_0210fd20, 3, -1, 0);
     v9 = data_0210fad8.mUnk_00[0];
     data_0210fad8.mUnk_100 = v8;
-    func_0202b014(v8, 0x80, -0x32, (s16) (v9->mUnk_0a - 1));
-    v10 = func_0202b024(1, &data_0210fbe8, 1, -1, 0);
+    PlacePicture(v8, 0x80, -0x32, (s16) (v9->mPriority - 1));
+    v10 = CreatePicture(1, &data_0210fbe8, 1, -1, 0);
     data_0210fad8.mUnk_f8 = v10;
-    func_0202b014(v10, 0xb4, 0xb3, 0xd);
-    v11 = func_0202b024(1, &data_0210fbe8, 0, -1, 0);
+    PlacePicture(v10, 0xb4, 0xb3, 0xd);
+    v11 = CreatePicture(1, &data_0210fbe8, 0, -1, 0);
     data_0210fad8.mUnk_fc = v11;
-    func_0202b014(v11, 0x98, 0xb4, 0xc);
-    v12 = func_0202b024(1, &data_0210fbe8, 9, -1, 0);
+    PlacePicture(v11, 0x98, 0xb4, 0xc);
+    v12 = CreatePicture(1, &data_0210fbe8, 9, -1, 0);
     data_0210fad8.mUnk_10c = v12;
-    func_0202b014(v12, -0x32, 0x9f, 9);
-    v13 = func_0202b024(1, &data_0210fbe8, -1, 8, 0x10);
+    PlacePicture(v12, -0x32, 0x9f, 9);
+    v13 = CreatePicture(1, &data_0210fbe8, -1, 8, 0x10);
     data_0210fad8.mUnk_d4 = v13;
-    func_0202b014(v13, 0x74, 0x77, 2);
-    v14 = func_0202b024(1, &data_0210fbe8, -1, 8, 0);
+    PlacePicture(v13, 0x74, 0x77, 2);
+    v14 = CreatePicture(1, &data_0210fbe8, -1, 8, 0);
     data_0210fad8.mUnk_d8 = v14;
-    func_0202b014(v14, 0x8e, 0x77, 2);
-    v15 = func_0202b024(1, &data_0210fbe8, -1, 0xb, 0x10);
+    PlacePicture(v14, 0x8e, 0x77, 2);
+    v15 = CreatePicture(1, &data_0210fbe8, -1, 0xb, 0x10);
     data_0210fad8.mUnk_dc = v15;
-    func_0202b014(v15, 0x60, 0x63, 0x16);
-    v16 = func_0202b024(1, &data_0210fbe8, -1, 0xb, 0);
+    PlacePicture(v15, 0x60, 0x63, 0x16);
+    v16 = CreatePicture(1, &data_0210fbe8, -1, 0xb, 0);
     data_0210fad8.mUnk_e0 = v16;
-    func_0202b014(v16, 0xa2, 0x63, 0x16);
-    v17 = func_0202b024(1, &data_0210fbe8, -1, 8, 0x10);
+    PlacePicture(v16, 0xa2, 0x63, 0x16);
+    v17 = CreatePicture(1, &data_0210fbe8, -1, 8, 0x10);
     data_0210fad8.mUnk_e4 = v17;
-    func_0202b014(v17, 0x74, 0x54, 0x16);
-    v18 = func_0202b024(1, &data_0210fbe8, -1, 0xb, 0);
+    PlacePicture(v17, 0x74, 0x54, 0x16);
+    v18 = CreatePicture(1, &data_0210fbe8, -1, 0xb, 0);
     data_0210fad8.mUnk_e8 = v18;
-    func_0202b014(v18, 0x8e, 0x54, 0x16);
-    v19 = func_0202b024(1, &data_0210fbe8, -1, 0xd, 0x10);
+    PlacePicture(v18, 0x8e, 0x54, 0x16);
+    v19 = CreatePicture(1, &data_0210fbe8, -1, 0xd, 0x10);
     data_0210fad8.mUnk_ec = v19;
-    func_0202b014(v19, 0x74, 0x6c, 0x16);
-    v20 = func_0202b024(1, &data_0210fbe8, -1, 0xd, 0);
+    PlacePicture(v19, 0x74, 0x6c, 0x16);
+    v20 = CreatePicture(1, &data_0210fbe8, -1, 0xd, 0);
     data_0210fad8.mUnk_f0 = v20;
-    func_0202b014(v20, 0x8e, 0x6c, 0x16);
-    v21 = func_0202b024(1, &data_0210fcb8, 0, 0, 0);
+    PlacePicture(v20, 0x8e, 0x6c, 0x16);
+    v21 = CreatePicture(1, &data_0210fcb8, 0, 0, 0);
     data_0210fad8.mUnk_f4 = v21;
-    v21->mUnk_06 = -0x32;
+    v21->mX = -0x32;
 }

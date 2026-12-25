@@ -37,9 +37,9 @@ struct Unk020537e8V data_020bb704[13] = {
     {15, 6, 1, {200, 50}},  {16, 6, 0, {200}},     {17, 10, 1, {200, 50}}, {18, 10, 0, {200}}, {12, 5, 1, {200, 50}},
     {20, 8, 1, {200, 50}},  {21, 8, 1, {200, 50}}, {22, 4, 1, {200, 50}},
 };
-struct Unk020d34c4 data_02110eb8;
-struct Unk020d34c4 data_02110f20;
-struct Unk020d34c4 data_02110f88;
+struct PictureFiles data_02110eb8;
+struct PictureFiles data_02110f20;
+struct PictureFiles data_02110f88;
 
 void func_020537e8(void) {
     struct Unk020537e8Y *v1;
@@ -65,10 +65,10 @@ void func_020537e8(void) {
     func_0206e764();
     if ((v1->mUnk_3c & 0x100) != 0) {
         v2 = data_02110ffc.mUnk_a8;
-        v2->mUnk_0c = v2->mUnk_0c + 0x50;
+        v2->mScaleX = v2->mScaleX + 0x50;
         v3 = data_02110ffc.mUnk_a8;
-        v3->mUnk_0e = v3->mUnk_0e + 0x28;
-        if (data_02110ffc.mUnk_a8->mUnk_0c >= 0x1fa0) {
+        v3->mScaleY = v3->mScaleY + 0x28;
+        if (data_02110ffc.mUnk_a8->mScaleX >= 0x1fa0) {
             v1->mUnk_3c = v1->mUnk_3c & 0xfeff;
         }
     }
@@ -85,33 +85,33 @@ void func_020537e8(void) {
                 if ((v10 & 0x80) != 0) {
                     if ((v10 & 0x40) == 0) {
                         v18 = v6->mUnk_00;
-                        v18->mUnk_08 = v18->mUnk_08 + 1;
-                        if (v6->mUnk_00->mUnk_08 >= 0x50) {
+                        v18->mY = v18->mY + 1;
+                        if (v6->mUnk_00->mY >= 0x50) {
                             v6->mUnk_08 = v6->mUnk_08 | 0x40;
                         }
                     }
                 } else if ((v10 & 0x20) == 0) {
                     v11 = v6->mUnk_00;
-                    v11->mUnk_08 = v11->mUnk_08 + 5;
+                    v11->mY = v11->mY + 5;
                     v12 = v6->mUnk_00;
-                    if (v12->mUnk_08 >= 0x8c) {
+                    if (v12->mY >= 0x8c) {
                         v13 = v6->mUnk_0c;
-                        func_0202bfe4(v12, (v13 << 2) + 6 + v6->mUnk_04 / data_020bb704[data_02110ff0].mUnk_08[v13]);
-                        v6->mUnk_00->mUnk_0a = 1;
+                        SetPictureAnim(v12, (v13 << 2) + 6 + v6->mUnk_04 / data_020bb704[data_02110ff0].mUnk_08[v13]);
+                        v6->mUnk_00->mPriority = 1;
                         v14 = v4 + 0x19;
-                        data_02110ffc.mUnk_00[v14] = func_0202b024(1, &data_02111214, -1, v5, v7);
+                        data_02110ffc.mUnk_00[v14] = CreatePicture(1, &data_02111214, -1, v5, v7);
                         v15 = v6->mUnk_00;
-                        func_0202b014(data_02110ffc.mUnk_00[v14], v15->mUnk_06, v15->mUnk_08, (s16) (v15->mUnk_0a + 1));
+                        PlacePicture(data_02110ffc.mUnk_00[v14], v15->mX, v15->mY, (s16) (v15->mPriority + 1));
                         v16 = v4 + 0xf;
-                        data_02110ffc.mUnk_00[v16] = func_0202b024(1, &data_02111214, -1, v9, v8);
+                        data_02110ffc.mUnk_00[v16] = CreatePicture(1, &data_02111214, -1, v9, v8);
                         v17 = v6->mUnk_00;
-                        func_0202b014(data_02110ffc.mUnk_00[v16], v17->mUnk_06, v17->mUnk_08, (s16) (v17->mUnk_0a - 1));
+                        PlacePicture(data_02110ffc.mUnk_00[v16], v17->mX, v17->mY, (s16) (v17->mPriority - 1));
                         v6->mUnk_08 = v6->mUnk_08 | 0x20;
                     }
-                } else if ((v10 & 0x40) == 0 && func_0202bdf4(v6->mUnk_00) != 0) {
-                    func_0202b1a0(&v6->mUnk_00);
-                    func_0202b1a0(&data_02110ffc.mUnk_00[v4 + 0x19]);
-                    func_0202b1a0(&data_02110ffc.mUnk_00[v4 + 0xf]);
+                } else if ((v10 & 0x40) == 0 && IsPictureAnimFinished(v6->mUnk_00) != 0) {
+                    FreePictureAndClearPointer(&v6->mUnk_00);
+                    FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v4 + 0x19]);
+                    FreePictureAndClearPointer(&data_02110ffc.mUnk_00[v4 + 0xf]);
                     v6->mUnk_08 = v6->mUnk_08 | 0x40;
                 }
             }
@@ -173,7 +173,7 @@ void func_020536b0(void) {
     data_02110da4 = v2;
     func_02053608();
     func_02053524();
-    AddTask(func_0202caf0, 0xff01);
+    AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
@@ -181,14 +181,14 @@ void func_020536b0(void) {
     AddTask(func_02053408, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_02053674;
-    func_0202c1a0(1);
+    SetDisplaysOn(1);
 }
 
 void func_02053674(void) {
     s32 v1;
 
-    func_0202dd48();
-    func_0202b0f0();
+    DeleteAllTexts();
+    FreeAllPictures();
     for (v1 = 0; v1 < 0xe; v1++) {
         ((s32 *) &data_02110db0)[v1] = 0;
     }
@@ -197,14 +197,14 @@ void func_02053674(void) {
 
 s32 func_02053608(void) {
     s32 v1;
-    struct Unk02019338 b0 = {
+    struct BackgroundFileNames b0 = {
         {3, "data/tonaki/bg/MG_bg13_c00a.NCGR", "data/tonaki/bg/MG_bg13_c00a.NCLR", "data/tonaki/bg/MG_bg13_c00a.NSCR"},
         0,
         0,
         1};
 
-    func_0202c490();
-    func_0202c3c4();
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
     LoadBackground(&b0, 0);
     func_02038554();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
@@ -214,7 +214,7 @@ s32 func_02053608(void) {
 }
 
 void func_02053524(void) {
-    struct Unk020226d0 b0[5] = {
+    struct PictureFileNames b0[5] = {
         {{0, 0, "data/tonaki/obj/MG013_sp00.NCBR", "data/tonaki/obj/MG013_sp00.NCER", "data/tonaki/obj/MG013_sp00.NANR",
           "data/tonaki/obj/MG013_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG013_sp10.NCBR", "data/tonaki/obj/MG013_sp10.NCER", "data/tonaki/obj/MG013_sp10.NANR",
@@ -237,7 +237,7 @@ void func_02053524(void) {
 
 void func_020534f0(void) {
     s32 v2;
-    struct Unk020d34c4 *v1;
+    struct PictureFiles *v1;
 
     v1 = &data_02110de8;
     v2 = 0;
@@ -310,52 +310,52 @@ void func_02053080(void) {
     void *v15;
 
     v1 = GetCurrentTask();
-    v2 = func_0202b024(1, &data_02110eb8, data_020bb258[data_02110da8].mUnk_04, -1, 0);
+    v2 = CreatePicture(1, &data_02110eb8, data_020bb258[data_02110da8].mUnk_04, -1, 0);
     data_02110db0.mUnk_00 = (struct Unk0202ae20 *) v2;
-    func_0202b014(v2, 0x50, 0x7c, 0x14);
+    PlacePicture(v2, 0x50, 0x7c, 0x14);
     if (data_02110da8 == 0) {
-        v3 = func_0202b024(1, &data_02110de8, 0, -1, 0);
+        v3 = CreatePicture(1, &data_02110de8, 0, -1, 0);
         (*(struct Unk02053080X *) &data_02110db0).mUnk_30 = v3;
-        func_0202b014(v3, 0xe2, 0x5c, 0x14);
+        PlacePicture(v3, 0xe2, 0x5c, 0x14);
     }
-    v4 = func_0202b024(1, &data_02110de8, 6, -1, 0);
+    v4 = CreatePicture(1, &data_02110de8, 6, -1, 0);
     (*(struct Unk02053080X *) &data_02110db0).mUnk_08 = v4;
-    func_0202b014(v4, 0x50, 0x7c, 0xd);
-    v5 = func_0202b024(1, &data_02110de8, 9, -1, 0);
+    PlacePicture(v4, 0x50, 0x7c, 0xd);
+    v5 = CreatePicture(1, &data_02110de8, 9, -1, 0);
     (*(struct Unk02053080X *) &data_02110db0).mUnk_34 = v5;
-    func_0202b014(v5, 0x50, 0x7c, 0x11);
-    v6 = func_0202b024(1, &data_02110de8, 7, -1, 0);
+    PlacePicture(v5, 0x50, 0x7c, 0x11);
+    v6 = CreatePicture(1, &data_02110de8, 7, -1, 0);
     (*(struct Unk02053080X *) &data_02110db0).mUnk_1c = v6;
-    func_0202b014(v6, 0x50, (s16) (0x9d - (v1->mUnk_26 << 1)), 0xa);
-    v7 = func_0202b024(1, &data_02110de8, 8, -1, 0);
+    PlacePicture(v6, 0x50, (s16) (0x9d - (v1->mUnk_26 << 1)), 0xa);
+    v7 = CreatePicture(1, &data_02110de8, 8, -1, 0);
     data_02110db0.mUnk_0c = v7;
-    func_0202b014(v7, 0x50, 0x9d, 0xe);
-    v8 = func_0202b024(1, &data_02110de8, 0xd, -1, 0x80);
+    PlacePicture(v7, 0x50, 0x9d, 0xe);
+    v8 = CreatePicture(1, &data_02110de8, 0xd, -1, 0x80);
     v9 = data_02110da8;
     data_02110db0.mUnk_20 = v8;
     if (v9 == 0) {
-        func_0202b014(v8, 0xe2, 0x5c, 0x12);
+        PlacePicture(v8, 0xe2, 0x5c, 0x12);
     } else {
-        func_0202b014(v8, 0xec, 0x4c, 0x12);
+        PlacePicture(v8, 0xec, 0x4c, 0x12);
     }
-    v10 = func_0202b024(1, &data_02110de8, -1, 0, 0);
+    v10 = CreatePicture(1, &data_02110de8, -1, 0, 0);
     v11 = data_02110dac;
     v12 = data_02110da4;
     data_02110db0.mUnk_24 = v10;
-    func_0202b014(v10, v11, v12, 0xc);
-    v13 = func_0202b024(1, &data_02110e50, 0, -1, 0);
+    PlacePicture(v10, v11, v12, 0xc);
+    v13 = CreatePicture(1, &data_02110e50, 0, -1, 0);
     data_02110db0.mUnk_14 = v13;
-    func_0202b014(v13, 0xe2, 0x89, 0xb);
+    PlacePicture(v13, 0xe2, 0x89, 0xb);
     if (data_02110da8 != 0) {
-        data_02110db0.mUnk_10 = func_0202b024(1, &data_02110e50, 7, -1, 0);
+        data_02110db0.mUnk_10 = CreatePicture(1, &data_02110e50, 7, -1, 0);
     } else {
-        data_02110db0.mUnk_10 = func_0202b024(1, &data_02110e50, -1, 9, 0);
+        data_02110db0.mUnk_10 = CreatePicture(1, &data_02110e50, -1, 9, 0);
     }
-    func_0202b014(data_02110db0.mUnk_10, -0x14, 0, 0xf);
-    v14 = func_0202b024(1, &data_02110e50, -1, 3, 0);
+    PlacePicture(data_02110db0.mUnk_10, -0x14, 0, 0xf);
+    v14 = CreatePicture(1, &data_02110e50, -1, 3, 0);
     data_02110db0.mUnk_18 = v14;
-    func_0202b014(v14, -0x14, 0x68, 0xb);
-    v15 = func_0202b024(1, &data_02110e50, -1, 4, 0);
+    PlacePicture(v14, -0x14, 0x68, 0xb);
+    v15 = CreatePicture(1, &data_02110e50, -1, 4, 0);
     data_02110db0.mUnk_2c = v15;
-    func_0202b014(v15, -0x32, 0x68, 0xb);
+    PlacePicture(v15, -0x32, 0x68, 0xb);
 }
