@@ -615,7 +615,8 @@ void AdvanceCaption(void) {
     }
     printer = gCaptionTask;
     if (printer->mShownFrames == 5) {
-        gCaptionText = CreateText(PICTURE_KIND_MAIN, 0x80, printer->mY, 0, printer->mFontFiles, printer->mText, -1, 0x10, 1);
+        gCaptionText =
+            CreateText(PICTURE_KIND_MAIN, 0x80, printer->mY, 0, printer->mFontFiles, printer->mText, -1, 0x10, 1);
     }
     if (gCaptionTask->mShownFrames < 0x64) {
         return;

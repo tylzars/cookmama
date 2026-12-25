@@ -252,8 +252,9 @@ void AdvanceTitleSidePicture(void) {
             fileIndex = (u32) ((fileRandom->mValue >> 0x10) * 5) >> 0x10;
             imageRandom = GetRandomState();
             imageRandom->mValue = imageRandom->mMultiplier * imageRandom->mValue + imageRandom->mIncrement;
-            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTitleFiles[fileIndex + 2],
-                                           (u16) ((u32) ((imageRandom->mValue >> 0x10) * 0xf) >> 0x10), -1, PICTURE_SCALED);
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gTitleFiles[fileIndex + 2],
+                              (u16) ((u32) ((imageRandom->mValue >> 0x10) * 0xf) >> 0x10), -1, PICTURE_SCALED);
             PlaceTitlePicture(work, work->mSide);
             work->mPicture->mScaleY = 0;
             flat = work->mPicture;

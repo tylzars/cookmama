@@ -12,9 +12,9 @@ struct SingleStep;
 struct VramBlock;
 struct Unk020780bc;
 struct Unk0207a9cc;
-struct Unk020780bcB;
-struct Unk020781c0;
-struct Unk020781c0B;
+struct PaletteProxy;
+struct CharsData;
+struct ImageProxy;
 struct Unk0209ff90;
 struct RecipeTexts;
 struct RecipeText;
@@ -48,30 +48,30 @@ struct Unk020780bc {
     /* c */ void *mUnk_0c;
 };
 
-struct Unk020780bcB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08[1];
+struct PaletteProxy {
+    /* 0 */ s32 mFormat;
+    /* 4 */ s32 mExtendedPltt;
+    /* 8 */ s32 mAddresses[1];
 };
 
-struct Unk020781c0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
+struct CharsData {
+    /* 00 */ u16 mHeight;
+    /* 02 */ u16 mWidth;
+    /* 04 */ s32 mTexFormat;
+    /* 08 */ s32 mMapping;
+    /* 0c */ u32 mCharFormatBits;
+    /* 10 */ s32 mSize;
+    /* 14 */ void *mData;
 };
 
-struct Unk020781c0B {
-    /* 00 */ s32 mUnk_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+struct ImageProxy {
+    /* 00 */ s32 mAddresses[3];
+    /* 0c */ s32 mSizeS;
+    /* 10 */ s32 mSizeT;
+    /* 14 */ s32 mTexFormat;
+    /* 18 */ s32 mExtendedPltt;
+    /* 1c */ s32 mColor0Transparent;
+    /* 20 */ s32 mMapping;
 };
 
 struct Unk0209ff90 {
@@ -124,11 +124,11 @@ struct PictureFiles {
     /* 10 */ NNSG2dBinaryFileHeader *mCellAnimsFile;
     /* 14 */ struct Unk0207a9cc *mScreenMap;
     /* 18 */ struct Unk020780bc *mPalette;
-    /* 1c */ struct Unk020781c0 *mChars;
+    /* 1c */ struct CharsData *mChars;
     /* 20 */ NNSG2dCellDataBank *mCells;
     /* 24 */ AnimBank *mCellAnims;
-    /* 28 */ struct Unk020781c0B mCharsVram;
-    /* 4c */ struct Unk020780bcB mPaletteVram;
+    /* 28 */ struct ImageProxy mCharsVram;
+    /* 4c */ struct PaletteProxy mPaletteVram;
     /* 58 */ u8 pad_58[0x8];
     /* 60 */ struct VramBlock *mCharsBlock;
     /* 64 */ struct VramBlock *mPaletteBlock;

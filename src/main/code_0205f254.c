@@ -163,13 +163,13 @@ void CharcoalGrillFoodInit(void) {
         work->mFoodPicture->mY = 0x30;
         work->mFoodPicture->mPriority = 0xa;
     } else {
-        work->mBackPicture =
-            CreatePicture(PICTURE_KIND_3D_CELL, &gCharcoalGrillSp10Files, gCharcoalGrillBackCells[work->mSlotIndex], -1, 0);
+        work->mBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCharcoalGrillSp10Files,
+                                           gCharcoalGrillBackCells[work->mSlotIndex], -1, 0);
         work->mBackPicture->mX = (work->mSlotIndex + 1) * 0x33;
         work->mBackPicture->mY = 0x30;
         work->mBackPicture->mPriority = 0xb;
-        work->mFoodPicture =
-            CreatePicture(PICTURE_KIND_3D_CELL, &gCharcoalGrillSp10Files, gCharcoalGrillFoodKinds[work->mSlotIndex] * 6 + 4, -1, 0);
+        work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gCharcoalGrillSp10Files,
+                                           gCharcoalGrillFoodKinds[work->mSlotIndex] * 6 + 4, -1, 0);
         work->mFoodPicture->mX = (work->mSlotIndex + 1) * 0x33;
         work->mFoodPicture->mY = 0x30;
         work->mFoodPicture->mPriority = 0xa;
@@ -418,7 +418,8 @@ void AdvanceCharcoalGrillFire(void) {
     if (anim == work->mAnimPicture->mImageIndex) {
         return;
     }
-    if ((gCharcoalGrillVariant != 1 || (work->mSpotIndex & 1) != 1) && GetClockState() != CLOCK_STOPPED && IsIntroPlaying() == 0) {
+    if ((gCharcoalGrillVariant != 1 || (work->mSpotIndex & 1) != 1) && GetClockState() != CLOCK_STOPPED &&
+        IsIntroPlaying() == 0) {
         grill = work->mWork;
         if (grill->mHighestFireIndex == slot) {
             StopSound(0x6a);

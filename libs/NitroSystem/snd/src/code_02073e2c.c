@@ -93,8 +93,8 @@ void NNSi_SndCaptureEndSleep(void) {
         return;
     }
     v1->mCurBuffer = 0;
-    func_020069d8(0, v1->mBufferL, v1->mBufLen);
-    func_020069d8(0, v1->mBufferR, v1->mBufLen);
+    MIi_CpuClear32(0, v1->mBufferL, v1->mBufLen);
+    MIi_CpuClear32(0, v1->mBufferR, v1->mBufLen);
     DC_FlushRange(v1->mBufferL, v1->mBufLen);
     DC_FlushRange(v1->mBufferR, v1->mBufLen);
     SND_StartTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);

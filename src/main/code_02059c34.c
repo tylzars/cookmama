@@ -369,7 +369,8 @@ void RiceTimerCreatePictures(void) {
         work->mPictures[i]->mPriority = 0x32;
     }
     for (i = 0; i < 0xa; i++) {
-        work->mPictures[i + 2] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerSp00Files, (i + 1) % 0xa * 2 + 0xb, -1, 0);
+        work->mPictures[i + 2] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRiceTimerSp00Files, (i + 1) % 0xa * 2 + 0xb, -1, 0);
         work->mPictures[i + 2]->mX = i % 3 * 0x20 + 0xa0;
         work->mPictures[i + 2]->mY = i / 3 * 0x20 + 0x30;
         work->mPictures[i + 2]->mPriority = 0x32;

@@ -60,7 +60,8 @@ void AdvanceStepArrow(void) {
     switch (state) {
         case 0:
             gStepArrowBusy = FALSE;
-            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, -1, work->mArrowIndex + 0xa, PICTURE_SCALED);
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles, -1, work->mArrowIndex + 0xa, PICTURE_SCALED);
             if (work->mArrowIndex == 0) {
                 PlacePicture(work->mPicture, 0xe, 0x7e, 9);
             } else {
@@ -237,8 +238,9 @@ void AdvanceStepCard(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStepCardFiles,
-                                           GetStepInfo(cooking->mSteps[work->mStepIndex].mStepId)->mGameKind, -1, PICTURE_SCALED);
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gStepCardFiles,
+                              GetStepInfo(cooking->mSteps[work->mStepIndex].mStepId)->mGameKind, -1, PICTURE_SCALED);
             PlaceStepCard(work);
             work->mState = work->mState + 1;
             break;

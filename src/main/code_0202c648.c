@@ -396,7 +396,7 @@ void DrawAllShapes(void) {
         shape++;
     } while (index < 4);
     *(volatile s32 *) 0x4000448 = 1;
-    func_0207713c();
+    SetupOrthoProjection();
 }
 
 static inline void SendVertex16(s16 x, s16 y, s16 z) {

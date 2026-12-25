@@ -3,31 +3,40 @@
 #include "types.h"
 #include "main/code_0202dfd8.h"
 #include "cell_data_unpack.h"
+// Value of gAffineStartLevel when no stack level has a scale or rotation.
+#define AFFINE_LEVEL_NONE 0xfffe
+// Affine index of a cache entry not yet sent to the OAM manager.
+#define AFFINE_INDEX_UNCACHED 0xffff
+// States of a stack level: no transform, own transform not cached, inherited one not cached, cached.
+#define STACK_AFFINE_NONE 0
+#define STACK_AFFINE_PENDING 1
+#define STACK_AFFINE_INHERITED 2
+#define STACK_AFFINE_CACHED 3
 
-struct Unk0202e848;
-struct Unk0202e848B;
+struct CellRenderer;
+struct RendererSurface;
 struct Unk0207754c;
-struct Unk020780bcB;
-struct Unk020781c0B;
-struct Unk02079c14;
-struct Unk02079c14B;
-struct Unk0207b900;
-struct Unk0207ba00;
+struct PaletteProxy;
+struct ImageProxy;
+struct RendererOamView;
+struct RendererOam;
+struct RendererFlipView;
+struct RendererProxyView;
 struct Unk0207bd88T;
 struct Unk0207bd88X;
 struct Unk0207bd88Y;
-struct Unk021165d4;
+struct StackAffineState;
 struct Unk02116cd4;
-struct Unk021170d4;
+struct AffineEntryTable;
 
-struct Unk021165d4 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct StackAffineState {
+    /* 0 */ u16 mCacheIndex;
+    /* 2 */ u16 mGroupId;
+    /* 4 */ u16 mState;
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk02079c14B {
+struct RendererOam {
     /* 0 */ s32 mUnk_00;
     /* 4 */ union {
         u32 w;
@@ -38,12 +47,12 @@ struct Unk02079c14B {
             u32 mUnk_0c : 4;
             u32 mUnk_10 : 16;
         } b;
-    } mUnk_04;
+    } mAttr2;
 };
 
-struct Unk02079c14 {
+struct RendererOamView {
     /* 00 */ u8 pad_00[0x38];
-    /* 38 */ struct Unk02079c14B mUnk_38;
+    /* 38 */ struct RendererOam mOam;
 };
 
 struct Unk0207bd88X {
@@ -58,42 +67,43 @@ struct Unk0207bd88Y {
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk021170d4 {
-    /* 000 */ u16 mUnk_00;
+struct AffineEntryTable {
+    /* 000 */ u16 mIndex;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ struct Unk02116cd4 *mUnk_04[256];
-    /* 404 */ s32 mUnk_404;
+    /* 004 */ struct Unk02116cd4 *mEntries[256];
+    /* 404 */ s32 mEnabled;
 };
 
-extern u16 data_020c2b10;
-extern u16 data_02116544;
-extern s32 data_02116548;
-extern s32 data_02116550;
-extern s32 data_02116554[];
-extern struct Unk021165d4 data_021165d4[];
-extern struct Unk0207bd88T data_021166d4[];
-extern struct Unk0207bd88T data_021169d4[];
-extern s32 data_020c2b14;
-extern struct Unk0207bd88T data_020c2b18[];
-extern u16 data_02116540;
-extern struct Unk0202e848 *data_0211654c;
-extern struct Unk02116cd4 data_02116cd4[];
-extern struct Unk021170d4 data_021170d4;
+extern u16 gAffineStartLevel;
+extern u16 gNextAffineGroupId;
+extern s32 gTranslateOnly;
+extern s32 gMtxStackTop;
+extern s32 gDepthStack[];
+extern struct StackAffineState gStackAffineStates[];
+extern struct Unk0207bd88T gMtxStack[];
+extern struct Unk0207bd88T gAffineMtxStack[];
+extern s32 gCellTransferHandle;
+extern struct Unk0207bd88T gTranslationMtx[];
+extern u16 gAffineCacheCount;
+extern struct CellRenderer *gCurrentRenderer;
+extern struct Unk02116cd4 gAffineCache[];
+extern struct AffineEntryTable gAffineEntryTable;
 
-void func_02078b2c(struct Unk0207ba00 *a0, struct Unk020781c0B *a1, struct Unk020780bcB *a2);
-u16 *func_02078b38(struct Unk0202e848 *a0);
-void func_02078b40(struct Unk0207b900 *a0, s32 a1, s32 a2);
-void func_02078b4c(s32 a0, s32 a1);
-void func_02078c70();
-void func_02078dc8(s32 a0, s32 a1, s32 a2);
-void func_02078ed0();
-void func_02078f20(void);
-void func_02079170(struct Unk0207754c *a0);
-void func_020791ec(NNSG2dCellDataWithBR *a0);
-void func_02079268(void);
-void func_020792e8(struct Unk0202e848 *a0);
-void func_020793b4(struct Unk0202e848B *a0);
-void func_02079414(struct Unk0202e848 *a0, struct Unk0202e848B *a1);
-void func_02079424(struct Unk0202e848 *a0);
-void func_020794fc(struct Unk0207754c *a0);
-void func_02079674(void *a0);
+void SetRendererProxiesWrapper(struct RendererProxyView *renderer, struct ImageProxy *image,
+                               struct PaletteProxy *palette);
+u16 *GetRendererPaletteTable(struct CellRenderer *renderer);
+void SetRendererFlipWrapper(struct RendererFlipView *renderer, s32 flipH, s32 flipV);
+void RotateMtxStack(s32 sin, s32 cos);
+void ScaleMtxStack();
+void TranslateMtxStack(s32 x, s32 y, s32 z);
+void PopMtxStack();
+void PushMtxStack(void);
+void DrawCellAnimWithDepth(struct Unk0207754c *cellAnim);
+void DrawCellWithDepth(NNSG2dCellDataWithBR *cell);
+void StopRendererDraw(void);
+void StartRendererDraw(struct CellRenderer *renderer);
+void InitRendererSurface(struct RendererSurface *surface);
+void AddRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface);
+void InitRenderer(struct CellRenderer *renderer);
+void DrawCellAnimFrame(struct Unk0207754c *cellAnim);
+void DrawCellOnSurfaces(void *cell);

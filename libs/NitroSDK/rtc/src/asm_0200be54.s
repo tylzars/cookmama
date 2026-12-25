@@ -3,9 +3,9 @@
     .arm
 
 // Waits while the first word of rtcWork is 1.
-    .global func_0200be54
-    .type func_0200be54, @function
-func_0200be54:
+    .global RtcWaitBusy
+    .type RtcWaitBusy, @function
+RtcWaitBusy:
     // ip = the word's address
     ldr ip, func_0200be54_word
 func_0200be54_loop:
@@ -18,4 +18,4 @@ func_0200be54_loop:
 func_0200be54_word:
     // the word watched
     .word rtcWork
-    .size func_0200be54, . - func_0200be54
+    .size RtcWaitBusy, . - RtcWaitBusy

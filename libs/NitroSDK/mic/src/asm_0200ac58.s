@@ -3,9 +3,9 @@
     .arm
 
 // Waits while the first word of micWork is 1.
-    .global func_0200ac58
-    .type func_0200ac58, @function
-func_0200ac58:
+    .global MicWaitBusy
+    .type MicWaitBusy, @function
+MicWaitBusy:
     // ip = the word's address
     ldr ip, func_0200ac58_word
 func_0200ac58_loop:
@@ -18,4 +18,4 @@ func_0200ac58_loop:
 func_0200ac58_word:
     // the word watched
     .word micWork
-    .size func_0200ac58, . - func_0200ac58
+    .size MicWaitBusy, . - MicWaitBusy

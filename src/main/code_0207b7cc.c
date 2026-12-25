@@ -90,8 +90,8 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
         pos.mY += GetOamSizeY_inline(shapeSize) << 0xb;
     }
     MulVecMtx22_inline(matrix, &pos, &pos);
-    if (gCurrentCellRenderer->mUnk_04 != 0) {
-        effectBits = gCurrentCellRenderer->mUnk_04 == 2 ? 0x300 : 0x100;
+    if (gCurrentCellRenderer->mAffineMode != 0) {
+        effectBits = gCurrentCellRenderer->mAffineMode == 2 ? 0x300 : 0x100;
         if (effectBits != 0x100) {
             oam->mUnk_00 = (oam->mUnk_00 & 0xc1fffcff) | (u32) effectBits;
         } else {
@@ -106,11 +106,11 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
     oam->mUnk_00 = (oam->mUnk_00 & 0xfe00ff00) | (pos.mY >> 0xc) & 0xff | (0x1ff & (pos.mX >> 0xc)) << 0x10;
 }
 
-void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
-    struct Unk0202e848 *renderer;
+void DrawCellOam(struct RendererSurface *surface, struct Unk0207bd88X *cell) {
+    struct CellRenderer *renderer;
     struct Unk0207bd88T *affine;
     s32 originX;
-    struct Unk0202e848 *current;
+    struct CellRenderer *current;
     s32 originY;
     s32 flip;
     s32 charName;
@@ -122,7 +122,7 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
     void (*before)();
     s32 attr2;
     s32 transform;
-    struct Unk0202e848 *owner;
+    struct CellRenderer *owner;
     struct Unk02116cd4 *cache;
     s32 flipIndex;
     s32 cached;
@@ -137,7 +137,7 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
     struct Unk0207bd88_111 flipped;
 
     renderer = gCurrentCellRenderer;
-    affine = renderer->mUnk_2c;
+    affine = renderer->mMtx;
     if (!affine) {
         affine = (struct Unk0207bd88T *) &gIdentityAffine;
     }
@@ -146,37 +146,37 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
     origin.mX = originX;
     originY = affine->mUnk_14;
     origin.mY = originY;
-    origin.mX = originX - surface->mUnk_00.mUnk_00;
-    origin.mY = originY - surface->mUnk_00.mUnk_04;
-    flip = current->mUnk_24;
-    charName = current->mUnk_10;
-    useAffine = flip == 0 && current->mUnk_28;
-    oam = &renderer->mUnk_38;
+    origin.mX = originX - surface->mOrigin.mUnk_00;
+    origin.mY = originY - surface->mOrigin.mUnk_04;
+    flip = current->mFlipFlags;
+    charName = current->mCharNameBase;
+    useAffine = flip == 0 && current->mAffineEntry;
+    oam = &renderer->mOam;
     for (index = 0; index < cell->mUnk_00; index++) {
-        gCurrentCellRenderer->mUnk_30 = 1;
+        gCurrentCellRenderer->mVisible = 1;
         attrs = cell->mUnk_04;
         attr = &attrs[index];
         *(u16 *) &oam->mUnk_00 = attrs[index].mUnk_00;
         *(u16 *) ((u8 *) oam + 2) = attr->mUnk_02;
         *(u16 *) &oam->mUnk_04 = attr->mUnk_04;
-        before = surface->mUnk_20;
+        before = surface->mBeforeOamCallback;
         if (before != NULL) {
             before(gCurrentCellRenderer, cell, index);
         }
-        if (gCurrentCellRenderer->mUnk_30 != 0) {
+        if (gCurrentCellRenderer->mVisible != 0) {
             attr2 = oam->mUnk_04;
             transform = useAffine;
             oam->mUnk_04 = (attr2 & ~0x3ff) | (charName + ((u32) (attr2 << 0x16) >> 0x16)) & 0x3ff;
             if (transform != 0) {
                 owner = gCurrentCellRenderer;
-                cached = surface->mUnk_14;
-                cache = owner->mUnk_28;
+                cached = surface->mTarget;
+                cache = owner->mAffineEntry;
                 flipIndex = ((struct OamAttr01Bits *) oam)->mFlipV << 1 | ((struct OamAttr01Bits *) oam)->mFlipH;
                 cached = cache->mUnk_10[flipIndex].mUnk_00[cached - 1];
                 affineIndex = cached;
-                if (cached == 0xffff) {
+                if (cached == AFFINE_INDEX_UNCACHED) {
                     if (flipIndex == 0) {
-                        affineIndex = owner->mUnk_20(cache);
+                        affineIndex = owner->mAddAffineCallback(cache);
                     } else {
                         flipped.mUnk_00 = cache->mUnk_00;
                         if ((flipIndex & 1) != 0) {
@@ -187,9 +187,9 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
                             flipped.mUnk_00.mUnk_08 = -flipped.mUnk_00.mUnk_08;
                             flipped.mUnk_00.mUnk_0c = -flipped.mUnk_00.mUnk_0c;
                         }
-                        affineIndex = owner->mUnk_20(&flipped);
+                        affineIndex = owner->mAddAffineCallback(&flipped);
                     }
-                    cache->mUnk_10[flipIndex].mUnk_00[surface->mUnk_14 - 1] = affineIndex;
+                    cache->mUnk_10[flipIndex].mUnk_00[surface->mTarget - 1] = affineIndex;
                 }
                 matrix.mXx = affine->mUnk_00;
                 matrix.mXy = affine->mUnk_04;
@@ -197,8 +197,8 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
                 matrix.mYy = affine->mUnk_0c;
                 TransformOamByMtx(&matrix, oam, &origin);
             } else {
-                affineIndex = 0xfffe;
-                if (gCurrentCellRenderer->mUnk_24 != 0) {
+                affineIndex = OAM_NO_AFFINE_INDEX;
+                if (gCurrentCellRenderer->mFlipFlags != 0) {
                     shapeSize = oam->mUnk_00 & 0xc000c000;
                     flipH = (u32) (oam->mUnk_00 << 3) >> 0x1f;
                     flipH = IsRendererFlipH(gCurrentCellRenderer) ^ flipH;
@@ -226,10 +226,10 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
                 ((struct OamAttr01Bits *) oam)->mX += origin.mX >> 0xc;
                 *(u8 *) &oam->mUnk_00 = *(u8 *) &oam->mUnk_00 + (origin.mY >> 0xc);
             }
-            if (gCurrentCellRenderer->mUnk_1c(oam, affineIndex, 0) != 1) {
+            if (gCurrentCellRenderer->mAddOamCallback(oam, affineIndex, 0) != 1) {
                 return;
             }
-            after = surface->mUnk_24;
+            after = surface->mAfterOamCallback;
             if (after != NULL) {
                 after(gCurrentCellRenderer, cell, index);
             }
@@ -267,8 +267,8 @@ void DrawFlippedOamQuad(s32 *oam) {
     u32 attrV;
     u16 posY;
 
-    G3_LoadMtx43(&gCurrentCellRenderer->mUnk_40);
-    if (gCurrentCellRenderer->mUnk_24 != 0) {
+    G3_LoadMtx43(&gCurrentCellRenderer->mMtxXx);
+    if (gCurrentCellRenderer->mFlipFlags != 0) {
         shapeSize = *oam & 0xc000c000;
         if (IsRendererFlipH(gCurrentCellRenderer) != 0) {
             posX = -(GetOamX_inline(oam) + GetOamSizeX_inline(shapeSize));
@@ -289,113 +289,113 @@ void DrawFlippedOamQuad(s32 *oam) {
         *oam = *oam | (flipH << 0x1c);
         *oam = *oam & ~0x20000000;
         *oam = *oam | (flipV << 0x1d);
-        DrawOamQuad(drawX, (s16) posY, -1, oam, (struct TexImageInfo *) &gCurrentCellRenderer->mUnk_08->mUnk_00[3],
-                    gCurrentCellRenderer->mUnk_14, gCurrentCellRenderer->mUnk_18);
+        DrawOamQuad(drawX, (s16) posY, -1, oam, (struct TexImageInfo *) &gCurrentCellRenderer->mImageProxy->mWords[3],
+                    gCurrentCellRenderer->mCharsAddress, gCurrentCellRenderer->mPaletteAddress);
     } else {
         DrawOamQuad(GetOamX_inline(oam), GetOamY_inline(oam), -1, oam,
-                    (struct TexImageInfo *) &gCurrentCellRenderer->mUnk_08->mUnk_00[3], gCurrentCellRenderer->mUnk_14,
-                    gCurrentCellRenderer->mUnk_18);
+                    (struct TexImageInfo *) &gCurrentCellRenderer->mImageProxy->mWords[3],
+                    gCurrentCellRenderer->mCharsAddress, gCurrentCellRenderer->mPaletteAddress);
     }
 }
 
-void DrawCellQuads(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
+void DrawCellQuads(struct RendererSurface *surface, struct Unk0207bd88X *cell) {
     u16 index;
     struct Unk0207bd88S *oam;
     struct Unk0207bd88Y *source;
 
-    oam = &gCurrentCellRenderer->mUnk_38;
+    oam = &gCurrentCellRenderer->mOam;
     for (index = 0; index < cell->mUnk_00; index++) {
-        gCurrentCellRenderer->mUnk_30 = 1;
+        gCurrentCellRenderer->mVisible = 1;
         source = &cell->mUnk_04[index];
         *(u16 *) &oam->mUnk_00 = source->mUnk_00;
         *(u16 *) ((u8 *) oam + 2) = source->mUnk_02;
         *(u16 *) &oam->mUnk_04 = source->mUnk_04;
-        if (surface->mUnk_20 != NULL) {
-            surface->mUnk_20(gCurrentCellRenderer, cell, index);
+        if (surface->mBeforeOamCallback != NULL) {
+            surface->mBeforeOamCallback(gCurrentCellRenderer, cell, index);
         }
-        if (gCurrentCellRenderer->mUnk_30 != 0) {
+        if (gCurrentCellRenderer->mVisible != 0) {
             DrawFlippedOamQuad(&oam->mUnk_00);
         }
-        if (surface->mUnk_24 != NULL) {
-            surface->mUnk_24(gCurrentCellRenderer, cell, index);
+        if (surface->mAfterOamCallback != NULL) {
+            surface->mAfterOamCallback(gCurrentCellRenderer, cell, index);
         }
     }
 }
 
-void InitCellRenderer(struct Unk0202e848 *renderer) {
+void InitCellRenderer(struct CellRenderer *renderer) {
     MIi_CpuClear16(0, renderer, 0x70);
-    renderer->mUnk_00 = NULL;
-    renderer->mUnk_04 = 2;
-    renderer->mUnk_08 = NULL;
-    renderer->mUnk_0c = NULL;
-    renderer->mUnk_24 = 0;
-    renderer->mUnk_30 = 1;
-    renderer->mUnk_28 = NULL;
+    renderer->mSurface = NULL;
+    renderer->mAffineMode = 2;
+    renderer->mImageProxy = NULL;
+    renderer->mPaletteProxy = NULL;
+    renderer->mFlipFlags = 0;
+    renderer->mVisible = 1;
+    renderer->mAffineEntry = NULL;
 }
 
-void SetRendererProxies(struct Unk0207ba00 *renderer, struct Unk020781c0B *image, struct Unk020780bcB *pltt) {
-    renderer->mUnk_08 = image;
-    renderer->mUnk_0c = pltt;
+void SetRendererProxies(struct RendererProxyView *renderer, struct ImageProxy *image, struct PaletteProxy *pltt) {
+    renderer->mImageProxy = image;
+    renderer->mPaletteProxy = pltt;
 }
 
-void SetRendererOamCallbacks(struct Unk0202e848 *renderer, s32 (*registerOam)(), s32 (*registerAffine)()) {
-    renderer->mUnk_1c = registerOam;
-    renderer->mUnk_20 = registerAffine;
+void SetRendererOamCallbacks(struct CellRenderer *renderer, s32 (*registerOam)(), s32 (*registerAffine)()) {
+    renderer->mAddOamCallback = registerOam;
+    renderer->mAddAffineCallback = registerAffine;
 }
 
 void SetRendererMtx(struct Unk0207bd88T *affine) {
-    struct Unk0202e848 *renderer;
+    struct CellRenderer *renderer;
 
     renderer = gCurrentCellRenderer;
-    renderer->mUnk_2c = affine;
-    renderer->mUnk_40 = affine->mUnk_00;
-    renderer->mUnk_44 = affine->mUnk_04;
-    renderer->mUnk_48 = 0;
-    renderer->mUnk_4c = affine->mUnk_08;
-    renderer->mUnk_50 = affine->mUnk_0c;
-    renderer->mUnk_54 = 0;
-    renderer->mUnk_58 = 0;
-    renderer->mUnk_5c = 0;
-    renderer->mUnk_60 = 0x1000;
-    renderer->mUnk_64 = affine->mUnk_10;
-    renderer->mUnk_68 = affine->mUnk_14;
-    renderer->mUnk_6c = renderer->mUnk_34;
+    renderer->mMtx = affine;
+    renderer->mMtxXx = affine->mUnk_00;
+    renderer->mMtxXy = affine->mUnk_04;
+    renderer->mMtxXz = 0;
+    renderer->mMtxYx = affine->mUnk_08;
+    renderer->mMtxYy = affine->mUnk_0c;
+    renderer->mMtxYz = 0;
+    renderer->mMtxZx = 0;
+    renderer->mMtxZy = 0;
+    renderer->mMtxZz = 0x1000;
+    renderer->mMtxTransX = affine->mUnk_10;
+    renderer->mMtxTransY = affine->mUnk_14;
+    renderer->mMtxTransZ = renderer->mDepth;
 }
 
 void SetRendererAffine(struct Unk0207bd88T *affine, struct Unk02116cd4 *cache) {
-    struct Unk0202e848 *renderer;
+    struct CellRenderer *renderer;
 
     renderer = gCurrentCellRenderer;
-    renderer->mUnk_2c = affine;
-    renderer->mUnk_28 = cache;
+    renderer->mMtx = affine;
+    renderer->mAffineEntry = cache;
 }
 
-void SetRendererDepth(struct Unk0202e848 *renderer, s32 depth) {
-    renderer->mUnk_34 = depth;
+void SetRendererDepth(struct CellRenderer *renderer, s32 depth) {
+    renderer->mDepth = depth;
 }
 
-void SetRendererSurface(struct Unk0202e848 *renderer, struct Unk0202e848B *surface) {
-    renderer->mUnk_00 = surface;
+void SetRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface) {
+    renderer->mSurface = surface;
 }
 
-BOOL IsRendererFlipH(struct Unk0202e848 *renderer) {
-    return (renderer->mUnk_24 & 1) != 0;
+BOOL IsRendererFlipH(struct CellRenderer *renderer) {
+    return (renderer->mFlipFlags & 1) != 0;
 }
 
-BOOL IsRendererFlipV(struct Unk0202e848 *renderer) {
-    return (renderer->mUnk_24 & 2) != 0;
+BOOL IsRendererFlipV(struct CellRenderer *renderer) {
+    return (renderer->mFlipFlags & 2) != 0;
 }
 
-void SetRendererFlip(struct Unk0207b900 *renderer, s32 flipH, s32 flipV) {
+void SetRendererFlip(struct RendererFlipView *renderer, s32 flipH, s32 flipV) {
     if (flipH != 0) {
-        renderer->mUnk_24 = renderer->mUnk_24 | 1;
+        renderer->mFlipFlags = renderer->mFlipFlags | 1;
     } else {
-        renderer->mUnk_24 = renderer->mUnk_24 & ~1;
+        renderer->mFlipFlags = renderer->mFlipFlags & ~1;
     }
     if (flipV != 0) {
-        renderer->mUnk_24 = renderer->mUnk_24 | 2;
+        renderer->mFlipFlags = renderer->mFlipFlags | 2;
     } else {
-        renderer->mUnk_24 = renderer->mUnk_24 & ~2;
+        renderer->mFlipFlags = renderer->mFlipFlags & ~2;
     }
 }
 
@@ -405,36 +405,36 @@ static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-void BeginCellRender(struct Unk0202e848 *renderer) {
+void BeginCellRender(struct CellRenderer *renderer) {
     s32 type;
-    struct Unk0202e848B *surface;
+    struct RendererSurface *surface;
     s32 v3;
-    struct Unk02078888 *image;
+    struct ImageProxyView *image;
     s32 charAddr;
     void *pltt;
     s32 plttAddr;
-    struct Unk02078888 *proxy;
+    struct ImageProxyView *proxy;
     s32 charName;
 
     gCurrentCellRenderer = renderer;
-    type = renderer->mUnk_00->mUnk_14;
+    type = renderer->mSurface->mTarget;
     if (type == 0) {
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_PUSH = 0;
-        surface = renderer->mUnk_00;
-        TranslateMtx_inline(-surface->mUnk_00.mUnk_00, -surface->mUnk_00.mUnk_04, 0);
+        surface = renderer->mSurface;
+        TranslateMtx_inline(-surface->mOrigin.mUnk_00, -surface->mOrigin.mUnk_04, 0);
         reg_G3_MTX_MODE = 1;
-        image = gCurrentCellRenderer->mUnk_08;
-        charAddr = func_02078888(image, 0) == 0 ? 0 : func_020788a0(image, 0);
-        renderer->mUnk_14 = charAddr;
-        pltt = gCurrentCellRenderer->mUnk_0c;
-        plttAddr = func_02078834(pltt, 0) == 0 ? 0 : func_02078850(pltt, 0);
-        renderer->mUnk_18 = plttAddr;
+        image = gCurrentCellRenderer->mImageProxy;
+        charAddr = HasImageProxyAddress(image, 0) == 0 ? 0 : GetImageProxyAddress(image, 0);
+        renderer->mCharsAddress = charAddr;
+        pltt = gCurrentCellRenderer->mPaletteProxy;
+        plttAddr = HasPaletteProxyAddress(pltt, 0) == 0 ? 0 : GetPaletteProxyAddress(pltt, 0);
+        renderer->mPaletteAddress = plttAddr;
         return;
     }
-    proxy = renderer->mUnk_08;
-    charName = func_02078888(proxy, type) == 0
+    proxy = renderer->mImageProxy;
+    charName = HasImageProxyAddress(proxy, type) == 0
                    ? 0
-                   : (u32) func_020788a0(proxy, type) >> ((proxy->mUnk_20 & 0x700000) >> 0x14) + 5;
-    gCurrentCellRenderer->mUnk_10 = charName;
+                   : (u32) GetImageProxyAddress(proxy, type) >> ((proxy->mMapping & 0x700000) >> 0x14) + 5;
+    gCurrentCellRenderer->mCharNameBase = charName;
 }

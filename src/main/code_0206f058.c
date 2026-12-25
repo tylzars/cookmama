@@ -282,7 +282,8 @@ void CutPlay(void) {
                             work->mCutSoundDirection = CUT_SOUND_DOWN;
                         }
                     } else if (work->mPrevTouchY > touch->mY && work->mGripOffsetY > -0x10 &&
-                               (moved = work->mPrevTouchY - touch->mY) >= 4 && work->mCutSoundDirection != CUT_SOUND_UP) {
+                               (moved = work->mPrevTouchY - touch->mY) >= 4 &&
+                               work->mCutSoundDirection != CUT_SOUND_UP) {
                         PlaySoundEffect(0x43);
                         work->mCutSoundDirection = CUT_SOUND_UP;
                     }

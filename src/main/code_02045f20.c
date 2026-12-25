@@ -293,12 +293,14 @@ void ArrangePlateCreatePictures(void) {
     gArrangePlatePictures.mSinglePiecePicture = singlePiece;
     PlacePicture(singlePiece, -0x64, 0xb0, 0x30);
     for (i = 0; i < 0x14; i++) {
-        gArrangePlatePictures.mFoodPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0xe, -1, 0x2000);
+        gArrangePlatePictures.mFoodPictures[i] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0xe, -1, 0x2000);
         PlacePicture(gArrangePlatePictures.mFoodPictures[i], -0x64, 0xb0, 0x30);
     }
     if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
         for (i = 0; i < 5; i++) {
-            gArrangePlatePictures.mFoodPictures[i + 0x15] = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0x14, -1, 0x2000);
+            gArrangePlatePictures.mFoodPictures[i + 0x15] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateSp10Files, 0x14, -1, 0x2000);
             PlacePicture(gArrangePlatePictures.mFoodPictures[i + 0x15], -0x64, 0xb0, 0x30);
         }
     }

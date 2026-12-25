@@ -595,7 +595,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     data_020c6130 = dmaNo;
     p_mbi_param = v6;
     mbc = v7;
-    func_020069d8(0, v6, 0x1e00);
+    MIi_CpuClear32(0, v6, 0x1e00);
     MIi_CpuClear16(0, v7, 0x1340);
     v10 = v6->mUname;
     for (i = 0; i < user->mNameLength; i++) {

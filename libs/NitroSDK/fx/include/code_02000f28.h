@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02000f28();
+s32 NopFx();

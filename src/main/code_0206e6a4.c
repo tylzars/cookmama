@@ -343,7 +343,7 @@ void UpdateTouch(void) {
         gTouch.mX = gTouch.mY;
         return;
     }
-    func_0200a46c(&sample);
+    GetLatestTouchSample(&sample);
     if (sample.mTouch == 0) {
         gTouch.mValidity = 0;
         gTouch.mTouch = gTouch.mValidity;

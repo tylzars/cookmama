@@ -56,7 +56,8 @@ void RemoveTendonCreateCutPicture(void) {
     oldY = picture->mY;
     FreePictureAndClearPointer(&gRemoveTendonTendons[work->mTendonIndex].mPicture);
     anim = gRemoveTendonTendons[work->mTendonIndex].mIsSideways == FALSE ? 5 : 1;
-    gRemoveTendonTendons[work->mTendonIndex].mPicture = CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonMainSp00Files, anim, -1, 0);
+    gRemoveTendonTendons[work->mTendonIndex].mPicture =
+        CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonMainSp00Files, anim, -1, 0);
     PlacePicture(gRemoveTendonTendons[work->mTendonIndex].mPicture, oldX, oldY, 1);
     work->mRemoveRequested = TRUE;
 }

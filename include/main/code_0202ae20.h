@@ -7,8 +7,8 @@ struct Rect;
 struct ImageQuad;
 struct FlipFlags;
 struct Unk0207754c;
-struct Unk0207b900;
-struct Unk0207ba00;
+struct RendererFlipView;
+struct RendererProxyView;
 struct Picture;
 
 struct ImageQuad {
@@ -39,15 +39,15 @@ struct FlipFlags {
     /* 8 */ s32 pad_08[1];
 };
 
-struct Unk0207b900 {
+struct RendererFlipView {
     /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlipFlags;
 };
 
-struct Unk0207ba00 {
+struct RendererProxyView {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk020781c0B *mUnk_08;
-    /* c */ struct Unk020780bcB *mUnk_0c;
+    /* 8 */ struct ImageProxy *mImageProxy;
+    /* c */ struct PaletteProxy *mPaletteProxy;
 };
 
 extern struct ImageQuad **gFreeImageQuadTop;

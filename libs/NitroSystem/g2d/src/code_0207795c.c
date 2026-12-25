@@ -8,290 +8,291 @@
 #include "code_020781c0.h"
 #include "main/code_020194b8.h"
 #include "main/code_0202dfd8.h"
+#include "main/code_0201c690.h"
 
-void (*data_020c2afc[5])(void *, s32, s32) = {
-    func_02078088,
-    func_02078098,
+void (*gOamCopyFuncs[5])(void *, s32, s32) = {
+    CopyToMainOam,
+    CopyToSubOam,
 };
 
-u16 data_0211557c;
-struct Unk02115580 data_02115580[3];
+u16 gNextOamOwnerId;
+struct OamBuffers gOamBuffers[3];
 
-void func_020780bc(struct Unk020780bc *a0, s32 a1, s32 a2, struct Unk020780bcB *a3) {
-    void *v1;
-    s32 v2;
+void UploadPaletteProxy(struct Unk020780bc *palette, s32 address, s32 target, struct PaletteProxy *proxy) {
+    void *data;
+    s32 size;
 
-    v1 = a0->mUnk_0c;
-    v2 = a0->mUnk_08;
-    DC_FlushRange(v1, v2);
-    switch (a2) {
-        case 1:
-            if (a0->mUnk_04 != 0) {
+    data = palette->mUnk_0c;
+    size = palette->mUnk_08;
+    DC_FlushRange(data, size);
+    switch (target) {
+        case PICTURE_TARGET_MAIN:
+            if (palette->mUnk_04 != 0) {
                 GX_BeginLoadOBJExtPltt();
-                GX_LoadOBJExtPltt(v1, a1, v2);
+                GX_LoadOBJExtPltt(data, address, size);
                 GX_EndLoadOBJExtPltt();
             } else {
-                GX_LoadOBJPltt(v1, a1, v2);
+                GX_LoadOBJPltt(data, address, size);
             }
             break;
-        case 2:
-            if (a0->mUnk_04 != 0) {
+        case PICTURE_TARGET_SUB:
+            if (palette->mUnk_04 != 0) {
                 GXS_BeginLoadOBJExtPltt();
-                GXS_LoadOBJExtPltt(v1, a1, v2);
+                GXS_LoadOBJExtPltt(data, address, size);
                 GXS_EndLoadOBJExtPltt();
             } else {
-                GXS_LoadOBJPltt(v1, a1, v2);
+                GXS_LoadOBJPltt(data, address, size);
             }
             break;
-        case 0:
+        case PICTURE_TARGET_3D:
             GX_BeginLoadTexPltt();
-            GX_LoadTexPltt(v1, a1, v2);
+            GX_LoadTexPltt(data, address, size);
             GX_EndLoadTexPltt();
             break;
     }
-    a3->mUnk_00 = a0->mUnk_00;
-    a3->mUnk_04 = a0->mUnk_04;
-    func_0207885c(a3, a2, a1);
+    proxy->mFormat = palette->mUnk_00;
+    proxy->mExtendedPltt = palette->mUnk_04;
+    SetPaletteProxyAddress(proxy, target, address);
 }
 
-s32 func_020780b0(u16 *a0, s32 a1) {
-    return a0[a1];
+s32 LookupPaletteNumber(u16 *table, s32 index) {
+    return table[index];
 }
 
-void func_02078098(void *a0, s32 a1, s32 a2) {
-    MIi_CpuCopy16(a0, (void *) (a1 + 0x7000400), a2);
+void CopyToSubOam(void *source, s32 offset, s32 size) {
+    MIi_CpuCopy16(source, (void *) (offset + 0x7000400), size);
 }
 
-void func_02078088(void *a0, s32 a1, s32 a2) {
-    MIi_CpuCopy16(a0, (void *) (a1 + 0x7000000), a2);
+void CopyToMainOam(void *source, s32 offset, s32 size) {
+    MIi_CpuCopy16(source, (void *) (offset + 0x7000000), size);
 }
 
-void func_02077fbc(void) {
-    MIi_CpuClear16(0xc0, data_02115580[0].mUnk_100, 0x400);
-    MIi_CpuClear16(0xc0, data_02115580[1].mUnk_100, 0x400);
-    MIi_CpuClear16(0xc0, data_02115580[2].mUnk_100, 0x400);
-    MIi_CpuClear16(0xffff, data_02115580[0].mUnk_00, 0x100);
-    MIi_CpuClear16(0xffff, data_02115580[1].mUnk_00, 0x100);
-    MIi_CpuClear16(0xffff, data_02115580[2].mUnk_00, 0x100);
-    MIi_CpuClear16(0xffff, data_02115580[0].mUnk_500, 0x40);
-    MIi_CpuClear16(0xffff, data_02115580[1].mUnk_500, 0x40);
-    MIi_CpuClear16(0xffff, data_02115580[2].mUnk_500, 0x40);
+void InitOamBuffers(void) {
+    MIi_CpuClear16(OAM_CLEARED_FILL, gOamBuffers[0].mOam, 0x400);
+    MIi_CpuClear16(OAM_CLEARED_FILL, gOamBuffers[1].mOam, 0x400);
+    MIi_CpuClear16(OAM_CLEARED_FILL, gOamBuffers[2].mOam, 0x400);
+    MIi_CpuClear16(OAM_OWNER_FREE, gOamBuffers[0].mOamOwnerIds, 0x100);
+    MIi_CpuClear16(OAM_OWNER_FREE, gOamBuffers[1].mOamOwnerIds, 0x100);
+    MIi_CpuClear16(OAM_OWNER_FREE, gOamBuffers[2].mOamOwnerIds, 0x100);
+    MIi_CpuClear16(OAM_OWNER_FREE, gOamBuffers[0].mAffineOwnerIds, 0x40);
+    MIi_CpuClear16(OAM_OWNER_FREE, gOamBuffers[1].mAffineOwnerIds, 0x40);
+    MIi_CpuClear16(OAM_OWNER_FREE, gOamBuffers[2].mAffineOwnerIds, 0x40);
 }
 
-static inline BOOL func_0207795c_isFree(const u16 *a0, u16 a1, u16 a2, u16 a3) {
-    const u16 *v1;
-    const u16 *v2;
+static inline BOOL IsIdRangeFree(const u16 *ids, u16 first, u16 last, u16 freeId) {
+    const u16 *entry;
+    const u16 *end;
 
-    v1 = &a0[a1];
-    v2 = &a0[a2];
-    for (; v1 <= v2; v1++) {
-        if (*v1 != a3) {
+    entry = &ids[first];
+    end = &ids[last];
+    for (; entry <= end; entry++) {
+        if (*entry != freeId) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-static inline BOOL func_0207795c_isValid(const struct Unk02077e54B *a0) {
-    BOOL v1;
+static inline BOOL IsSlotRangeValid(const struct OamSlotRange *range) {
+    BOOL valid;
 
-    v1 = FALSE;
-    if (a0->mUnk_04 <= a0->mUnk_02 + 1 && a0->mUnk_00 <= a0->mUnk_02) {
-        v1 = TRUE;
+    valid = FALSE;
+    if (range->mNext <= range->mLast + 1 && range->mFirst <= range->mLast) {
+        valid = TRUE;
     }
-    return v1;
+    return valid;
 }
 
-static inline u16 func_0207795c_getLeft(const struct Unk02077e54B *a0) {
-    return func_0207795c_isValid(a0) ? (u16) (-a0->mUnk_04 + a0->mUnk_02 + 1) : (u16) 0;
+static inline u16 GetSlotsRemaining(const struct OamSlotRange *range) {
+    return IsSlotRangeValid(range) ? (u16) (-range->mNext + range->mLast + 1) : (u16) 0;
 }
 
-static inline BOOL func_0207795c_hasLeft(u16 a0, u32 a1) {
-    u32 v1;
+static inline BOOL HasEnoughSlots(u16 remaining, u32 needed) {
+    u32 enough;
 
-    v1 = a0 >= a1;
-    return v1;
+    enough = remaining >= needed;
+    return enough;
 }
 
-static inline struct Unk02115580 *func_0207795c_getTable(enum Unk02077e54C a0) {
-    return &data_02115580[a0];
+static inline struct OamBuffers *GetOamBuffers(enum Unk02077e54C screen) {
+    return &gOamBuffers[screen];
 }
 
-static inline u16 *func_0207795c_getAffine(s32 a0) {
-    return data_02115580[a0].mUnk_500;
+static inline u16 *GetAffineOwnerIds(s32 screen) {
+    return gOamBuffers[screen].mAffineOwnerIds;
 }
 
-static inline u16 *func_0207795c_getOam(s32 a0) {
-    return data_02115580[a0].mUnk_00;
+static inline u16 *GetOamOwnerIds(s32 screen) {
+    return gOamBuffers[screen].mOamOwnerIds;
 }
 
-s32 func_02077e54(struct Unk02077e54 *a0, u16 a1, u16 a2, s32 a3) {
-    u16 v2;
-    u16 v3;
-    u16 *v5;
+BOOL ReserveOamRange(struct OamManager *manager, u16 first, u16 count, s32 screen) {
+    u16 bound;
+    u16 affineLast;
+    u16 *affineIds;
 
-    v2 = a1 + (a2 - 1);
-    if (func_0207795c_isFree(func_0207795c_getOam(a3), a1, v2, 0xffff)) {
-        a0->mUnk_10 = data_0211557c++;
-        a0->mUnk_04.mUnk_00 = a1;
-        a0->mUnk_04.mUnk_02 = v2;
-        a0->mUnk_04.mUnk_04 = a1;
-        MIi_CpuClear16(a0->mUnk_10, &func_0207795c_getOam(a3)[a1], (v2 - a1) * 2);
+    bound = first + (count - 1);
+    if (IsIdRangeFree(GetOamOwnerIds(screen), first, bound, OAM_OWNER_FREE)) {
+        manager->mOwnerId = gNextOamOwnerId++;
+        manager->mOamRange.mFirst = first;
+        manager->mOamRange.mLast = bound;
+        manager->mOamRange.mNext = first;
+        MIi_CpuClear16(manager->mOwnerId, &GetOamOwnerIds(screen)[first], (bound - first) * 2);
     } else {
-        return 0;
+        return FALSE;
     }
-    v2 = a1 >> 2;
-    v3 = a2 >> 2;
-    v3 = (u16) (a1 >> 2) + (v3 - 1);
-    v5 = func_0207795c_getAffine(a3);
-    if (func_0207795c_isFree(v5, v2, v3, 0xffff)) {
-        a0->mUnk_0a.mUnk_00 = v2;
-        a0->mUnk_0a.mUnk_02 = v3;
-        a0->mUnk_0a.mUnk_04 = v2;
-        MIi_CpuClear16(a0->mUnk_10, &v5[v2], (v3 - v2) * 2);
+    bound = first >> 2;
+    affineLast = count >> 2;
+    affineLast = (u16) (first >> 2) + (affineLast - 1);
+    affineIds = GetAffineOwnerIds(screen);
+    if (IsIdRangeFree(affineIds, bound, affineLast, OAM_OWNER_FREE)) {
+        manager->mAffineRange.mFirst = bound;
+        manager->mAffineRange.mLast = affineLast;
+        manager->mAffineRange.mNext = bound;
+        MIi_CpuClear16(manager->mOwnerId, &affineIds[bound], (affineLast - bound) * 2);
     } else {
-        return 0;
+        return FALSE;
     }
-    a0->mUnk_14 = 1;
-    a0->mUnk_00 = a3;
-    return 1;
+    manager->mUseDma = TRUE;
+    manager->mScreen = screen;
+    return TRUE;
 }
 
-s32 func_02077d70(struct Unk02077e54 *a0, struct Unk02077978B *a1, s32 a2) {
-    struct Unk02077978B *v1;
+BOOL AddOamEntry(struct OamManager *manager, struct OamEntry *source, s32 affineIndex) {
+    struct OamEntry *entry;
 
-    if (func_0207795c_hasLeft(func_0207795c_getLeft(&a0->mUnk_04), 1)) {
-        v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_04];
-        v1->mUnk_00 = a1->mUnk_00;
-        v1->mUnk_02 = a1->mUnk_02;
-        v1->mUnk_04 = a1->mUnk_04;
-        if (a2 != 0xfffe) {
-            if ((((struct Unk02077d70 *) v1)->mUnk_00_8 & 1) != 0) {
-                ((struct Unk02077d70 *) v1)->mUnk_00_25 = a2;
+    if (HasEnoughSlots(GetSlotsRemaining(&manager->mOamRange), 1)) {
+        entry = &GetOamBuffers(manager->mScreen)->mOam[manager->mOamRange.mNext];
+        entry->mAttr0 = source->mAttr0;
+        entry->mAttr1 = source->mAttr1;
+        entry->mAttr2 = source->mAttr2;
+        if (affineIndex != OAM_NO_AFFINE_INDEX) {
+            if ((((struct OamAffineBits *) entry)->mAffineMode & 1) != 0) {
+                ((struct OamAffineBits *) entry)->mAffineIndex = affineIndex;
             }
         }
-        a0->mUnk_04.mUnk_04++;
-        return 1;
+        manager->mOamRange.mNext++;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02077c9c(struct Unk02077e54 *a0, struct Unk02077c9cY *a1) {
-    struct Unk02077c9cX *v1;
-    u16 v2;
+s32 AddOamAffine(struct OamManager *manager, struct Unk02077c9cY *mtx) {
+    struct OamAffineSlot *affine;
+    u16 index;
 
-    if (func_0207795c_hasLeft(func_0207795c_getLeft(&a0->mUnk_0a), 1)) {
-        v2 = a0->mUnk_0a.mUnk_04;
-        v1 = &((struct Unk02077c9cW *) func_0207795c_getTable(a0->mUnk_00))->mUnk_100[v2];
-        v1->mUnk_06 = a1->mUnk_00 >> 4;
-        v1->mUnk_0e = a1->mUnk_04 >> 4;
-        v1->mUnk_16 = a1->mUnk_08 >> 4;
-        v1->mUnk_1e = a1->mUnk_0c >> 4;
-        a0->mUnk_0a.mUnk_04++;
-        return v2;
+    if (HasEnoughSlots(GetSlotsRemaining(&manager->mAffineRange), 1)) {
+        index = manager->mAffineRange.mNext;
+        affine = &((struct OamAffineView *) GetOamBuffers(manager->mScreen))->mAffines[index];
+        affine->mPA = mtx->mUnk_00 >> 4;
+        affine->mPB = mtx->mUnk_04 >> 4;
+        affine->mPC = mtx->mUnk_08 >> 4;
+        affine->mPD = mtx->mUnk_0c >> 4;
+        manager->mAffineRange.mNext++;
+        return index;
     }
-    return 0xfffe;
+    return OAM_NO_AFFINE_INDEX;
 }
 
-static inline void func_0207795c_loadOam(struct Unk02077e54 *a0) {
-    enum Unk02077e54C v1;
-    struct Unk02077978B *v2;
-    u16 v4;
-    u16 v3;
+static inline void UploadOamRange(struct OamManager *manager) {
+    enum Unk02077e54C screen;
+    struct OamEntry *entries;
+    u16 offset;
+    u16 size;
 
-    v1 = a0->mUnk_00;
-    v2 = &func_0207795c_getTable(v1)->mUnk_100[a0->mUnk_04.mUnk_00];
-    v3 = (a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1) * 8;
-    v4 = a0->mUnk_04.mUnk_00 * 8;
-    DC_FlushRange(v2, v3);
-    switch (v1) {
+    screen = manager->mScreen;
+    entries = &GetOamBuffers(screen)->mOam[manager->mOamRange.mFirst];
+    size = (manager->mOamRange.mLast - manager->mOamRange.mFirst + 1) * 8;
+    offset = manager->mOamRange.mFirst * 8;
+    DC_FlushRange(entries, size);
+    switch (screen) {
         case 0:
-            GX_LoadOAM(v2, v4, v3);
+            GX_LoadOAM(entries, offset, size);
             break;
         case 1:
-            GXS_LoadOAM(v2, v4, v3);
+            GXS_LoadOAM(entries, offset, size);
             break;
     }
 }
 
-static inline void func_0207795c_copyOam(struct Unk02077e54 *a0) {
-    struct Unk02077978B *v1;
-    u16 v2;
-    u16 v3;
-    u16 v5;
-    void (*v4)(void *, s32, s32);
+static inline void CopyOamRange(struct OamManager *manager) {
+    struct OamEntry *entry;
+    u16 count;
+    u16 offset;
+    u16 i;
+    void (*copy)(void *, s32, s32);
 
-    v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
-    v2 = a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1;
-    v3 = a0->mUnk_04.mUnk_00 * 8;
-    v4 = data_020c2afc[a0->mUnk_00];
-    for (v5 = 0; v5 < v2; v5++) {
-        v4(v1, v3, 6);
-        v3 += 8;
-        v1++;
+    entry = &GetOamBuffers(manager->mScreen)->mOam[manager->mOamRange.mFirst];
+    count = manager->mOamRange.mLast - manager->mOamRange.mFirst + 1;
+    offset = manager->mOamRange.mFirst * 8;
+    copy = gOamCopyFuncs[manager->mScreen];
+    for (i = 0; i < count; i++) {
+        copy(entry, offset, 6);
+        offset += 8;
+        entry++;
     }
 }
 
-static inline void func_0207795c_copyAffine(struct Unk02077e54 *a0) {
-    struct Unk02077c9cX *v1;
-    u16 v2;
-    u16 v3;
-    u16 v5;
-    void (*v4)(void *, s32, s32);
+static inline void CopyOamAffineRange(struct OamManager *manager) {
+    struct OamAffineSlot *affine;
+    u16 count;
+    u16 offset;
+    u16 i;
+    void (*copy)(void *, s32, s32);
 
-    v1 = &((struct Unk02077c9cW *) func_0207795c_getTable(a0->mUnk_00))->mUnk_100[a0->mUnk_0a.mUnk_00];
-    v2 = a0->mUnk_0a.mUnk_02 - a0->mUnk_0a.mUnk_00 + 1;
-    v3 = a0->mUnk_0a.mUnk_00 * 0x20;
-    v4 = data_020c2afc[a0->mUnk_00];
-    for (v5 = 0; v5 < v2; v5++) {
-        v4(&v1->mUnk_06, v3 + 6, 2);
-        v4(&v1->mUnk_0e, v3 + 0xe, 2);
-        v4(&v1->mUnk_16, v3 + 0x16, 2);
-        v4(&v1->mUnk_1e, v3 + 0x1e, 2);
-        v3 += 0x20;
-        v1++;
+    affine = &((struct OamAffineView *) GetOamBuffers(manager->mScreen))->mAffines[manager->mAffineRange.mFirst];
+    count = manager->mAffineRange.mLast - manager->mAffineRange.mFirst + 1;
+    offset = manager->mAffineRange.mFirst * 0x20;
+    copy = gOamCopyFuncs[manager->mScreen];
+    for (i = 0; i < count; i++) {
+        copy(&affine->mPA, offset + 6, 2);
+        copy(&affine->mPB, offset + 0xe, 2);
+        copy(&affine->mPC, offset + 0x16, 2);
+        copy(&affine->mPD, offset + 0x1e, 2);
+        offset += 0x20;
+        affine++;
     }
 }
 
-void func_02077a88(struct Unk02077e54 *a0) {
-    if (a0->mUnk_14 != 0) {
-        func_0207795c_loadOam(a0);
+void UploadOamManager(struct OamManager *manager) {
+    if (manager->mUseDma != 0) {
+        UploadOamRange(manager);
     } else {
-        func_0207795c_copyOam(a0);
-        if (func_0207795c_isValid(&a0->mUnk_0a)) {
-            func_0207795c_copyAffine(a0);
+        CopyOamRange(manager);
+        if (IsSlotRangeValid(&manager->mAffineRange)) {
+            CopyOamAffineRange(manager);
         }
     }
 }
 
-static inline u32 func_0207795c_getSize(const struct Unk02077e54B *a0) {
-    return func_0207795c_isValid(a0) ? (u16) (a0->mUnk_02 - a0->mUnk_00 + 1) * 8 : 0;
+static inline u32 GetOamRangeByteSize(const struct OamSlotRange *range) {
+    return IsSlotRangeValid(range) ? (u16) (range->mLast - range->mFirst + 1) * 8 : 0;
 }
 
-void func_02077978(struct Unk02077e54 *a0) {
-    struct Unk02077978B *v1;
-    s32 v2;
-    u16 v3;
-    u16 v4;
+void ResetOamManager(struct OamManager *manager) {
+    struct OamEntry *entry;
+    s32 size;
+    u16 count;
+    u16 i;
 
-    if (a0->mUnk_14 != 0) {
-        v2 = func_0207795c_getSize(&a0->mUnk_04);
-        v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
-        DC_InvalidateRange(v1, v2);
-        MI_DmaFill32(GXi_DmaId, v1, 0xc0, v2);
+    if (manager->mUseDma != 0) {
+        size = GetOamRangeByteSize(&manager->mOamRange);
+        entry = &GetOamBuffers(manager->mScreen)->mOam[manager->mOamRange.mFirst];
+        DC_InvalidateRange(entry, size);
+        MI_DmaFill32(GXi_DmaId, entry, OAM_CLEARED_FILL, size);
     } else {
-        v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
-        v3 = a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1;
-        for (v4 = 0; v4 < v3; v4++) {
-            v1->mUnk_00 = 0xc0;
-            v1++;
+        entry = &GetOamBuffers(manager->mScreen)->mOam[manager->mOamRange.mFirst];
+        count = manager->mOamRange.mLast - manager->mOamRange.mFirst + 1;
+        for (i = 0; i < count; i++) {
+            entry->mAttr0 = OAM_CLEARED_FILL;
+            entry++;
         }
     }
-    a0->mUnk_04.mUnk_04 = a0->mUnk_04.mUnk_00;
-    a0->mUnk_0a.mUnk_04 = a0->mUnk_0a.mUnk_00;
+    manager->mOamRange.mNext = manager->mOamRange.mFirst;
+    manager->mAffineRange.mNext = manager->mAffineRange.mFirst;
 }
 
-void func_0207795c(struct Unk02077e54 *a0) {
-    func_02077a88(a0);
-    func_02077978(a0);
+void UploadAndResetOamManager(struct OamManager *manager) {
+    UploadOamManager(manager);
+    ResetOamManager(manager);
 }

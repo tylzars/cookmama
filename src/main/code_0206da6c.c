@@ -214,7 +214,8 @@ void StageMessageCreatePictures(void) {
     work->mCell0Picture->mScaleX = 0;
     work->mCell0Picture->mScaleY = 0;
     work->mRemainingPicture =
-        CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles, scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, PICTURE_SCALED);
+        CreatePicture(PICTURE_KIND_3D_CELL, &gStageMessageFiles,
+                      scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, PICTURE_SCALED);
     work->mRemainingPicture->mX = 0x80;
     work->mRemainingPicture->mY = 0x60;
     work->mRemainingPicture->mScaleX = 0;
@@ -412,7 +413,8 @@ void UpdateYaji(void) {
 
     work = GetCurrentTask();
     if (work->mUnk_24 != YAJI_STATE_BLINKING) {
-        if (work->mUnk_24 == YAJI_STATE_HIDE2 || work->mUnk_24 == YAJI_STATE_HIDE4 || work->mUnk_24 == YAJI_STATE_HIDE6) {
+        if (work->mUnk_24 == YAJI_STATE_HIDE2 || work->mUnk_24 == YAJI_STATE_HIDE4 ||
+            work->mUnk_24 == YAJI_STATE_HIDE6) {
             work->mUnk_20->mAlpha = 0;
             work->mUnk_24 = YAJI_STATE_HIDDEN;
         } else if (work->mUnk_24 == YAJI_STATE_START_BLINK) {

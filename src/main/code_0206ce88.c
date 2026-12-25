@@ -351,7 +351,8 @@ void IncrementPieceCounter(void) {
         gPieceCounterWork->mCount++;
         return;
     }
-    gPieceCounterWork->mPictures[gPieceCounterWork->mCount] = CreatePicture(PICTURE_KIND_SUB, &gPieceCounterFiles, 0, -1, 0);
+    gPieceCounterWork->mPictures[gPieceCounterWork->mCount] =
+        CreatePicture(PICTURE_KIND_SUB, &gPieceCounterFiles, 0, -1, 0);
     if (gPieceCounterWork->mMax <= 5) {
         x = 0x80 / (gPieceCounterWork->mMax + 1) * (gPieceCounterWork->mCount + 1) + 8;
         y = 0x8c;

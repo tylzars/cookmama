@@ -155,8 +155,8 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
             deletePicture->mFlags = deletePicture->mFlags | PICTURE_FREE;
         } else {
             files = picture->mFiles;
-            func_02078b2c((struct Unk0207ba00 *) surface, &files->mCharsVram, &files->mPaletteVram);
-            func_02078f20();
+            SetRendererProxiesWrapper((struct RendererProxyView *) surface, &files->mCharsVram, &files->mPaletteVram);
+            PushMtxStack();
             switch (kind) {
                 case PICTURE_KIND_3D_CELL:
                     flags = picture->mFlags;
@@ -167,22 +167,22 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
                             flip.mY = 1;
                         }
                     }
-                    func_02078b40((struct Unk0207b900 *) surface, flip.mX, flip.mY);
+                    SetRendererFlipWrapper((struct RendererFlipView *) surface, flip.mX, flip.mY);
                     polygonId = picture->mPriority;
                     *(volatile u32 *) 0x4000480 = picture->mColor;
                     *(volatile u32 *) 0x40004a4 = (picture->mAlpha << 0x10) | ((polygonId << 0x18) | 0x80);
                     picture3d = picture;
-                    func_02078dc8(picture3d->mX << 0xc, picture3d->mY << 0xc, 0x3f - picture3d->mPriority << 0xc);
+                    TranslateMtxStack(picture3d->mX << 0xc, picture3d->mY << 0xc, 0x3f - picture3d->mPriority << 0xc);
                     ApplyPictureTransform(picture);
                     break;
                 case PICTURE_KIND_MAIN:
                     mainPicture = picture;
-                    func_02078dc8(mainPicture->mX << 0xc, mainPicture->mY << 0xc, 0);
+                    TranslateMtxStack(mainPicture->mX << 0xc, mainPicture->mY << 0xc, 0);
                     ApplyPictureTransform(picture);
                     break;
                 case PICTURE_KIND_SUB:
                     subPicture = picture;
-                    func_02078dc8(subPicture->mX << 0xc, subPicture->mY + 0xc0 << 0xc, 0);
+                    TranslateMtxStack(subPicture->mX << 0xc, subPicture->mY + 0xc0 << 0xc, 0);
                     ApplyPictureTransform(picture);
                     break;
             }
@@ -190,7 +190,7 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
             cellAnim = animPicture->mCellAnim;
             if (cellAnim != NULL) {
                 if ((animPicture->mFlags & PICTURE_HIDDEN) == 0) {
-                    func_02079170(cellAnim);
+                    DrawCellAnimWithDepth(cellAnim);
                 }
                 pausePicture = picture;
                 animFlags = pausePicture->mFlags;
@@ -209,10 +209,10 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
                 ApplyPicturePriority(animPicture);
                 cellPicture = picture;
                 if ((cellPicture->mFlags & PICTURE_HIDDEN) == 0) {
-                    func_020791ec(NNS_G2dGetCellDataByIdx(cellPicture->mFiles->mCells, cellPicture->mImageIndex));
+                    DrawCellWithDepth(NNS_G2dGetCellDataByIdx(cellPicture->mFiles->mCells, cellPicture->mImageIndex));
                 }
             }
-            func_02078ed0();
+            PopMtxStack();
         }
     }
     if ((picture->mFlags & PICTURE_FREE) == 0) {
@@ -224,12 +224,12 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
 void ApplyPictureTransform(struct Picture *picture) {
 
     if ((picture->mFlags & PICTURE_ROTATED) != 0) {
-        func_02078b4c(FX_SinIdx(picture->mAngle), FX_CosIdx(picture->mAngle));
+        RotateMtxStack(FX_SinIdx(picture->mAngle), FX_CosIdx(picture->mAngle));
     }
     if ((picture->mFlags & PICTURE_SCALED) == 0) {
         return;
     }
-    func_02078c70(picture->mScaleX, picture->mScaleY, 0x1000);
+    ScaleMtxStack(picture->mScaleX, picture->mScaleY, 0x1000);
 }
 
 BOOL IsPictureDrawable(struct Picture *picture) {
@@ -249,11 +249,11 @@ void DrawImagePicture(struct Picture *picture) {
     s32 drawMask;
     struct ImageQuad *quad;
 
-    drawMask = 0xf;
+    drawMask = (QUAD_DRAW_ALPHA | QUAD_DRAW_TEXTURE | QUAD_DRAW_COLOR | QUAD_DRAW_SOURCE_RECT);
     if ((picture->mFlags & PICTURE_ROTATED) != 0) {
-        drawMask |= 0x40;
+        drawMask |= QUAD_DRAW_ROTATE_XY;
     }
-    func_0207712c(drawMask);
+    SetQuadDrawMask(drawMask);
     picture->mQuad->mColor = picture->mColor;
     picture->mQuad->mX = picture->mX;
     picture->mQuad->mY = picture->mY;
@@ -264,7 +264,7 @@ void DrawImagePicture(struct Picture *picture) {
     picture->mQuad->mAlpha = picture->mAlpha;
     quad = picture->mQuad;
     *(volatile s32 *) 0x4000444 = 0;
-    func_02077104(quad);
+    DrawImageQuad(quad);
     *(volatile s32 *) 0x4000448 = 1;
 }
 
@@ -274,9 +274,9 @@ void InitImagePicture(struct Picture *picture) {
     picture->mQuad->mColor = 0x7fff;
     picture->mQuad->mFlipX = 0;
     picture->mQuad->mFlipY = 0;
-    picture->mQuad->mImage = &picture->mFiles->mCharsVram.mUnk_0c;
-    picture->mQuad->mImageAddress = picture->mFiles->mCharsVram.mUnk_00[0];
-    picture->mQuad->mPaletteAddress = picture->mFiles->mPaletteVram.mUnk_08[0];
+    picture->mQuad->mImage = &picture->mFiles->mCharsVram.mSizeS;
+    picture->mQuad->mImageAddress = picture->mFiles->mCharsVram.mAddresses[0];
+    picture->mQuad->mPaletteAddress = picture->mFiles->mPaletteVram.mAddresses[0];
     picture->mQuad->mPaletteNumber = 0;
     picture->mQuad->mAlpha = 0x1f;
 }

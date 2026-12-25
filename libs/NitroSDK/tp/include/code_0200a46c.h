@@ -37,5 +37,5 @@ struct Unk020c4bb4 {
 
 extern struct Unk020c4bb4 gTouchPanelState;
 
-void func_0200a46c(void *a0);
-void func_0200a48c(struct Unk0200a600 *a0);
+void GetLatestTouchSample(void *sample);
+void GetLatestRawTouchSample(struct Unk0200a600 *sample);

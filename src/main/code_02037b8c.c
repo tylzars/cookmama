@@ -339,7 +339,8 @@ void UpdateBubble(void) {
     grown->mScaleY = 0x1000;
     fullSprite = gCookUPictures.mBubbleSprite;
     fullSprite->mScaleX = fullSprite->mScaleY;
-    gBubbleTextIndex = CreateText(PICTURE_KIND_SUB, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) gBubbleWork->mText, 0, 0xe, 0);
+    gBubbleTextIndex =
+        CreateText(PICTURE_KIND_SUB, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) gBubbleWork->mText, 0, 0xe, 0);
     gBubbleWork->mFlags |= BUBBLE_HAS_TEXT;
 }
 

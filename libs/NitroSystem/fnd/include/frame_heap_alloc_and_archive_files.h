@@ -3,10 +3,10 @@
 #include "types.h"
 #include "code_02076874.h"
 
-void func_020069d8(u32 data, void *destp, u32 size);
+void MIi_CpuClear32(u32 data, void *destp, u32 size);
 
 static inline void AllocFromTail__inline(s32 a, void *b, u32 c) {
-    func_020069d8(a, b, c);
+    MIi_CpuClear32(a, b, c);
 }
 
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment);

@@ -8,57 +8,58 @@
 #include "main/code_0202dfd8.h"
 #include "sprite_animation_control.h"
 #include "registers.h"
+#include "main/code_0201c690.h"
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
-    struct Unk020788f8 *v1;
-    v1 = (struct Unk020788f8 *) pCtrl;
-    MIi_CpuClear16(0, &v1->mUnk_04, 0x18);
-    v1->mUnk_04 = 0x1000;
-    v1->mUnk_08 = 0x1000;
+    struct Unk020788f8 *srt;
+    srt = (struct Unk020788f8 *) pCtrl;
+    MIi_CpuClear16(0, &srt->mUnk_04, 0x18);
+    srt->mUnk_04 = 0x1000;
+    srt->mUnk_08 = 0x1000;
 }
 
-void func_020788b0(struct Unk020781c0B *a0) {
-    s32 v1;
+void InitImageProxy(struct ImageProxy *proxy) {
+    s32 i;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_00[v1] = -1;
+    for (i = 0; i < 3; i++) {
+        proxy->mAddresses[i] = -1;
     }
 }
 
-void func_020788a8(struct Unk020781c0B *a0, s32 a1, s32 a2) {
-    a0->mUnk_00[a1] = a2;
+void SetImageProxyAddress(struct ImageProxy *proxy, s32 target, s32 address) {
+    proxy->mAddresses[target] = address;
 }
 
-s32 func_020788a0(struct Unk02078888 *a0, s32 a1) {
-    return a0->mUnk_00[a1];
+s32 GetImageProxyAddress(struct ImageProxyView *proxy, s32 target) {
+    return proxy->mWords[target];
 }
 
-s32 func_02078888(struct Unk02078888 *a0, s32 a1) {
-    return a0->mUnk_00[a1] != -1;
+BOOL HasImageProxyAddress(struct ImageProxyView *proxy, s32 target) {
+    return proxy->mWords[target] != -1;
 }
 
-void func_02078868(struct Unk020780bcB *a0) {
-    s32 v1;
+void InitPaletteProxy(struct PaletteProxy *proxy) {
+    s32 i;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_08[v1] = -1;
+    for (i = 0; i < 3; i++) {
+        proxy->mAddresses[i] = -1;
     }
 }
 
-void func_0207885c(struct Unk020780bcB *a0, s32 a1, s32 a2) {
-    a0->mUnk_08[a1] = a2;
+void SetPaletteProxyAddress(struct PaletteProxy *proxy, s32 target, s32 address) {
+    proxy->mAddresses[target] = address;
 }
 
-s32 func_02078850(struct Unk02078850 *a0, s32 a1) {
-    return a0->mUnk_08[a1];
+s32 GetPaletteProxyAddress(struct Unk02078850 *proxy, s32 target) {
+    return proxy->mUnk_08[target];
 }
 
-s32 func_02078834(struct Unk02078834 *a0, s32 a1) {
-    return a0->mUnk_08[a1] != -1;
+BOOL HasPaletteProxyAddress(struct Unk02078834 *proxy, s32 target) {
+    return proxy->mUnk_08[target] != -1;
 }
 
-static inline s32 func_020781c0_inline(s32 a0) {
-    switch (a0) {
+static inline s32 GetTexSizeCode(s32 tileCount) {
+    switch (tileCount) {
         case 1:
             return 0;
         case 2:
@@ -76,115 +77,115 @@ static inline s32 func_020781c0_inline(s32 a0) {
     }
 }
 
-void func_020785f0(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *a3) {
-    s32 v1;
+void UploadImageProxyAtBlock(struct CharsData *chars, s32 address, s32 target, struct ImageProxy *proxy) {
+    s32 mapping;
 
-    v1 = a0->mUnk_08;
-    switch (a2) {
-        case 0:
+    mapping = chars->mMapping;
+    switch (target) {
+        case PICTURE_TARGET_3D:
             break;
-        case 1:
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v1;
+        case PICTURE_TARGET_MAIN:
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | mapping;
             break;
-        case 2:
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | v1;
+        case PICTURE_TARGET_SUB:
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | mapping;
             break;
     }
-    DC_FlushRange(a0->mUnk_14, a0->mUnk_10);
-    switch (a2) {
-        case 0:
+    DC_FlushRange(chars->mData, chars->mSize);
+    switch (target) {
+        case PICTURE_TARGET_3D:
             GX_BeginLoadTex();
-            GX_LoadTex(a0->mUnk_14, a1, a0->mUnk_10);
+            GX_LoadTex(chars->mData, address, chars->mSize);
             GX_EndLoadTex();
             break;
-        case 1:
-            GX_LoadOBJ(a0->mUnk_14, a1, a0->mUnk_10);
+        case PICTURE_TARGET_MAIN:
+            GX_LoadOBJ(chars->mData, address, chars->mSize);
             break;
-        case 2:
-            GXS_LoadOBJ(a0->mUnk_14, a1, a0->mUnk_10);
+        case PICTURE_TARGET_SUB:
+            GXS_LoadOBJ(chars->mData, address, chars->mSize);
             break;
     }
-    if (a0->mUnk_08 == 0) {
-        a3->mUnk_0c = func_020781c0_inline(a0->mUnk_02);
-        a3->mUnk_10 = func_020781c0_inline(a0->mUnk_00);
+    if (chars->mMapping == 0) {
+        proxy->mSizeS = GetTexSizeCode(chars->mWidth);
+        proxy->mSizeT = GetTexSizeCode(chars->mHeight);
     } else {
-        a3->mUnk_0c = a0->mUnk_02;
-        a3->mUnk_10 = a0->mUnk_00;
+        proxy->mSizeS = chars->mWidth;
+        proxy->mSizeT = chars->mHeight;
     }
-    a3->mUnk_14 = a0->mUnk_04;
-    a3->mUnk_18 = 0;
-    a3->mUnk_1c = 1;
-    a3->mUnk_20 = a0->mUnk_08;
-    func_020788a8(a3, a2, a1);
+    proxy->mTexFormat = chars->mTexFormat;
+    proxy->mExtendedPltt = 0;
+    proxy->mColor0Transparent = 1;
+    proxy->mMapping = chars->mMapping;
+    SetImageProxyAddress(proxy, target, address);
 }
 
-void func_020783ac(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *a3) {
-    s32 v1;
+void UploadImageProxyAtFixedAddress(struct CharsData *chars, s32 address, s32 target, struct ImageProxy *proxy) {
+    s32 mapping;
 
-    v1 = a0->mUnk_08;
-    switch (a2) {
-        case 0:
+    mapping = chars->mMapping;
+    switch (target) {
+        case PICTURE_TARGET_3D:
             break;
-        case 1:
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v1;
+        case PICTURE_TARGET_MAIN:
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | mapping;
             break;
-        case 2:
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | v1;
+        case PICTURE_TARGET_SUB:
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | mapping;
             break;
     }
-    DC_FlushRange(a0->mUnk_14, a0->mUnk_10);
-    switch (a2) {
-        case 0:
+    DC_FlushRange(chars->mData, chars->mSize);
+    switch (target) {
+        case PICTURE_TARGET_3D:
             GX_BeginLoadTex();
-            GX_LoadTex(a0->mUnk_14, a1, a0->mUnk_10);
+            GX_LoadTex(chars->mData, address, chars->mSize);
             GX_EndLoadTex();
             break;
-        case 1:
-            GX_LoadOBJ(a0->mUnk_14, a1, a0->mUnk_10);
+        case PICTURE_TARGET_MAIN:
+            GX_LoadOBJ(chars->mData, address, chars->mSize);
             break;
-        case 2:
-            GXS_LoadOBJ(a0->mUnk_14, a1, a0->mUnk_10);
+        case PICTURE_TARGET_SUB:
+            GXS_LoadOBJ(chars->mData, address, chars->mSize);
             break;
     }
-    if (a0->mUnk_08 == 0) {
-        a3->mUnk_0c = func_020781c0_inline(a0->mUnk_02);
-        a3->mUnk_10 = func_020781c0_inline(a0->mUnk_00);
+    if (chars->mMapping == 0) {
+        proxy->mSizeS = GetTexSizeCode(chars->mWidth);
+        proxy->mSizeT = GetTexSizeCode(chars->mHeight);
     } else {
-        a3->mUnk_0c = a0->mUnk_02;
-        a3->mUnk_10 = a0->mUnk_00;
+        proxy->mSizeS = chars->mWidth;
+        proxy->mSizeT = chars->mHeight;
     }
-    a3->mUnk_14 = a0->mUnk_04;
-    a3->mUnk_18 = 0;
-    a3->mUnk_1c = 1;
-    a3->mUnk_20 = a0->mUnk_08;
-    func_020788a8(a3, a2, a1);
+    proxy->mTexFormat = chars->mTexFormat;
+    proxy->mExtendedPltt = 0;
+    proxy->mColor0Transparent = 1;
+    proxy->mMapping = chars->mMapping;
+    SetImageProxyAddress(proxy, target, address);
 }
 
-void func_020781c0(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *a3) {
-    s32 v1;
+void SetupImageProxy(struct CharsData *chars, s32 address, s32 target, struct ImageProxy *proxy) {
+    s32 mapping;
 
-    DC_FlushRange(a0->mUnk_14, a0->mUnk_10);
-    v1 = a0->mUnk_08;
-    switch (a2) {
-        case 0:
+    DC_FlushRange(chars->mData, chars->mSize);
+    mapping = chars->mMapping;
+    switch (target) {
+        case PICTURE_TARGET_3D:
             break;
-        case 1:
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v1;
+        case PICTURE_TARGET_MAIN:
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | mapping;
             break;
-        case 2:
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | v1;
+        case PICTURE_TARGET_SUB:
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | mapping;
             break;
     }
-    if (a0->mUnk_08 == 0) {
-        a3->mUnk_0c = func_020781c0_inline(a0->mUnk_02);
-        a3->mUnk_10 = func_020781c0_inline(a0->mUnk_00);
+    if (chars->mMapping == 0) {
+        proxy->mSizeS = GetTexSizeCode(chars->mWidth);
+        proxy->mSizeT = GetTexSizeCode(chars->mHeight);
     } else {
-        a3->mUnk_0c = a0->mUnk_02;
-        a3->mUnk_10 = a0->mUnk_00;
+        proxy->mSizeS = chars->mWidth;
+        proxy->mSizeT = chars->mHeight;
     }
-    a3->mUnk_14 = a0->mUnk_04;
-    a3->mUnk_18 = 0;
-    a3->mUnk_1c = 1;
-    a3->mUnk_20 = a0->mUnk_08;
-    func_020788a8(a3, a2, a1);
+    proxy->mTexFormat = chars->mTexFormat;
+    proxy->mExtendedPltt = 0;
+    proxy->mColor0Transparent = 1;
+    proxy->mMapping = chars->mMapping;
+    SetImageProxyAddress(proxy, target, address);
 }

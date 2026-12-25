@@ -13,477 +13,480 @@
 #include "code_02000d1c.h"
 #include "fixed_arctangent.h"
 
-s32 data_02116554[32];
+s32 gDepthStack[32];
 
-struct Unk0207bd88T data_020c2b18[1] = {{0x1000, 0, 0, 0x1000, 0, 0}};
-s32 data_020c2b14 = -1;
-u16 data_020c2b10 = 0xfffe;
-s32 data_02116550;
-s32 data_02116548;
-u16 data_02116544;
-struct Unk021165d4 data_021165d4[32];
+struct Unk0207bd88T gTranslationMtx[1] = {{0x1000, 0, 0, 0x1000, 0, 0}};
+s32 gCellTransferHandle = -1;
+u16 gAffineStartLevel = AFFINE_LEVEL_NONE;
+s32 gMtxStackTop;
+// Stays 0 in this build.
+s32 gTranslateOnly;
+u16 gNextAffineGroupId;
+struct StackAffineState gStackAffineStates[32];
 
-struct Unk021170d4 data_021170d4;
+// Never enabled in this build.
+struct AffineEntryTable gAffineEntryTable;
 
-static inline BOOL func_02079674_inline(s32 a0) {
-    return (BOOL) (a0 != -1);
+static inline BOOL IsTransferHandleValid(s32 handle) {
+    return (BOOL) (handle != -1);
 }
 
-static inline BOOL func_02079674_inline2(void) {
-    return (BOOL) (data_02116548 == 0 && data_020c2b10 != 0xfffe);
+static inline BOOL IsAffineActive(void) {
+    return (BOOL) (gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE);
 }
 
-static inline struct Unk0207bd88T *func_02079674_inline3(void) {
-    if (data_02116548 != 0) {
-        data_020c2b18[0].mUnk_10 = data_021166d4[data_02116550].mUnk_10;
-        data_020c2b18[0].mUnk_14 = data_021166d4[data_02116550].mUnk_14;
-        return data_020c2b18;
+static inline struct Unk0207bd88T *GetDrawMtx(void) {
+    if (gTranslateOnly != 0) {
+        gTranslationMtx[0].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
+        gTranslationMtx[0].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+        return gTranslationMtx;
     }
-    return &data_021166d4[data_02116550];
+    return &gMtxStack[gMtxStackTop];
 }
 
-static inline struct Unk02116cd4 *func_02079674_inline4(void) {
-    func_0207a000();
-    return &data_02116cd4[data_021165d4[(u16) data_02116550].mUnk_00];
+static inline struct Unk02116cd4 *CacheAndGetAffineEntry(void) {
+    CacheStackAffine();
+    return &gAffineCache[gStackAffineStates[(u16) gMtxStackTop].mCacheIndex];
 }
 
-static inline struct Unk02116cd4 *func_02079674_inline5(void) {
-    struct Unk02116cd4 *v1;
+static inline struct Unk02116cd4 *GetDrawAffineEntry(void) {
+    struct Unk02116cd4 *entry;
 
-    v1 = NULL;
-    if (func_02079674_inline2()) {
-        if (data_021170d4.mUnk_404 != 0) {
-            v1 = data_021170d4.mUnk_04[data_021170d4.mUnk_00];
-            if (v1 == NULL) {
-                v1 = func_02079674_inline4();
-                data_021170d4.mUnk_04[data_021170d4.mUnk_00] = v1;
+    entry = NULL;
+    if (IsAffineActive()) {
+        if (gAffineEntryTable.mEnabled != 0) {
+            entry = gAffineEntryTable.mEntries[gAffineEntryTable.mIndex];
+            if (entry == NULL) {
+                entry = CacheAndGetAffineEntry();
+                gAffineEntryTable.mEntries[gAffineEntryTable.mIndex] = entry;
             }
         } else {
-            v1 = func_02079674_inline4();
+            entry = CacheAndGetAffineEntry();
         }
     }
-    return v1;
+    return entry;
 }
 
-static inline void func_02079674_inline6(void *a0) {
-    if (func_02079674_inline(data_020c2b14)) {
-        DrawCellWithTransfer(a0, data_020c2b14);
+static inline void DrawCellMaybeTransfer(void *cell) {
+    if (IsTransferHandleValid(gCellTransferHandle)) {
+        DrawCellWithTransfer(cell, gCellTransferHandle);
     } else {
-        DrawCell(a0);
+        DrawCell(cell);
     }
 }
 
-static inline void func_02079674_inline7(void *a0) {
-    struct Unk02116cd4 *v1;
+static inline void DrawCellAffine(void *cell) {
+    struct Unk02116cd4 *entry;
 
-    v1 = func_02079674_inline5();
-    SetRendererAffine(func_02079674_inline3(), v1);
-    func_02079674_inline6(a0);
+    entry = GetDrawAffineEntry();
+    SetRendererAffine(GetDrawMtx(), entry);
+    DrawCellMaybeTransfer(cell);
 }
 
-static inline void func_02079674_inline8(struct Unk0202e848 *a0, void *a1) {
-    SetRendererDepth(a0, data_02116554[data_02116550]);
-    SetRendererMtx(func_02079674_inline3());
-    func_02079674_inline6(a1);
+static inline void DrawCellMtx(struct CellRenderer *renderer, void *cell) {
+    SetRendererDepth(renderer, gDepthStack[gMtxStackTop]);
+    SetRendererMtx(GetDrawMtx());
+    DrawCellMaybeTransfer(cell);
 }
 
-void func_02079674(void *a0) {
-    struct Unk0202e848 *v1;
-    struct Unk0202e848B *v2;
-    struct Unk0202e848 *v3;
+void DrawCellOnSurfaces(void *cell) {
+    struct CellRenderer *renderer;
+    struct RendererSurface *surface;
+    struct CellRenderer *current;
 
-    v1 = data_0211654c;
-    v2 = v1->mUnk_70;
-    if ((v1->mUnk_7c & 2) != 0) {
-        if (v2->mUnk_14 != 0) {
-            func_02079674_inline7(a0);
+    renderer = gCurrentRenderer;
+    surface = renderer->mSurfaces;
+    if ((renderer->mModeBits & 2) != 0) {
+        if (surface->mTarget != 0) {
+            DrawCellAffine(cell);
         } else {
-            func_02079674_inline8(v1, a0);
+            DrawCellMtx(renderer, cell);
         }
         return;
     }
-    for (; v2 != NULL; v2 = v2->mUnk_30) {
-        if (v2->mUnk_10 != 0) {
-            if (v2->mUnk_14 != 0) {
-                v3 = data_0211654c;
-                v3->mUnk_74 = v2;
-                SetRendererSurface(v3, v2);
-                SetRendererOamCallbacks(v3, v2->mUnk_28, v2->mUnk_2c);
-                BeginCellRender(v3);
-                func_02079674_inline7(a0);
-                data_0211654c->mUnk_74 = NULL;
+    for (; surface != NULL; surface = surface->mNext) {
+        if (surface->mEnabled != 0) {
+            if (surface->mTarget != 0) {
+                current = gCurrentRenderer;
+                current->mCurrentSurface = surface;
+                SetRendererSurface(current, surface);
+                SetRendererOamCallbacks(current, surface->mAddOamCallback, surface->mAddAffineCallback);
+                BeginCellRender(current);
+                DrawCellAffine(cell);
+                gCurrentRenderer->mCurrentSurface = NULL;
                 EndCellRender();
             } else {
-                v3 = data_0211654c;
-                v3->mUnk_74 = v2;
-                SetRendererSurface(v3, v2);
-                BeginCellRender(v3);
-                func_02079674_inline8(v1, a0);
-                data_0211654c->mUnk_74 = NULL;
+                current = gCurrentRenderer;
+                current->mCurrentSurface = surface;
+                SetRendererSurface(current, surface);
+                BeginCellRender(current);
+                DrawCellMtx(renderer, cell);
+                gCurrentRenderer->mCurrentSurface = NULL;
                 EndCellRender();
             }
         }
     }
 }
 
-static inline void func_020794fc_inline(void *a0, s32 a1) {
-    if (func_02079674_inline(a1)) {
-        data_020c2b14 = a1;
-        func_02079674(a0);
-        data_020c2b14 = -1;
+static inline void DrawCellWithHandle(void *cell, s32 handle) {
+    if (IsTransferHandleValid(handle)) {
+        gCellTransferHandle = handle;
+        DrawCellOnSurfaces(cell);
+        gCellTransferHandle = -1;
     } else {
-        func_02079674(a0);
+        DrawCellOnSurfaces(cell);
     }
 }
 
-void func_020794fc(struct Unk0207754c *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
+void DrawCellAnimFrame(struct Unk0207754c *cellAnim) {
+    void *cell;
+    s32 moveY;
+    s32 moveX;
 
-    v1 = a0->mUnk_2c;
-    if (a0->mUnk_38.mUnk_12 == 0) {
-        func_020794fc_inline(v1, a0->mUnk_34);
+    cell = cellAnim->mUnk_2c;
+    if (cellAnim->mUnk_38.mUnk_12 == 0) {
+        DrawCellWithHandle(cell, cellAnim->mUnk_34);
         return;
     }
-    func_02078f20();
-    if ((a0->mUnk_38.mUnk_12 & 8) != 0) {
-        v2 = a0->mUnk_38.mUnk_0e;
-        v3 = a0->mUnk_38.mUnk_0c;
-        if (IsRendererFlipH(data_0211654c) != 0) {
-            v3 = -v3;
+    PushMtxStack();
+    if ((cellAnim->mUnk_38.mUnk_12 & 8) != 0) {
+        moveY = cellAnim->mUnk_38.mUnk_0e;
+        moveX = cellAnim->mUnk_38.mUnk_0c;
+        if (IsRendererFlipH(gCurrentRenderer) != 0) {
+            moveX = -moveX;
         }
-        if (IsRendererFlipV(data_0211654c) != 0) {
-            v2 = -v2;
+        if (IsRendererFlipV(gCurrentRenderer) != 0) {
+            moveY = -moveY;
         }
-        func_02078dc8(v3 << 0xc, v2 << 0xc, 0);
+        TranslateMtxStack(moveX << 0xc, moveY << 0xc, 0);
     }
-    if ((a0->mUnk_38.mUnk_12 & 4) != 0) {
-        func_02078b4c(FX_SinIdx(a0->mUnk_38.mUnk_10), FX_CosIdx(a0->mUnk_38.mUnk_10));
+    if ((cellAnim->mUnk_38.mUnk_12 & 4) != 0) {
+        RotateMtxStack(FX_SinIdx(cellAnim->mUnk_38.mUnk_10), FX_CosIdx(cellAnim->mUnk_38.mUnk_10));
     }
-    if ((a0->mUnk_38.mUnk_12 & 2) != 0) {
-        func_02078c70(a0->mUnk_38.mUnk_04, a0->mUnk_38.mUnk_08, 0x1000);
+    if ((cellAnim->mUnk_38.mUnk_12 & 2) != 0) {
+        ScaleMtxStack(cellAnim->mUnk_38.mUnk_04, cellAnim->mUnk_38.mUnk_08, 0x1000);
     }
-    func_020794fc_inline(v1, a0->mUnk_34);
-    func_02078ed0(1);
+    DrawCellWithHandle(cell, cellAnim->mUnk_34);
+    PopMtxStack(1);
 }
 
-void func_02079424(struct Unk0202e848 *a0) {
-    s32 v1;
-    struct Unk02116cd4 *v2;
+void InitRenderer(struct CellRenderer *renderer) {
+    s32 i;
+    struct Unk02116cd4 *entry;
 
-    InitCellRenderer(a0);
-    v1 = 0;
-    a0->mUnk_70 = (struct Unk0202e848B *) v1;
-    a0->mUnk_74 = (struct Unk0202e848B *) v1;
-    a0->mUnk_78 = (u16 *) v1;
-    a0->mUnk_7c = v1;
-    a0->mUnk_80 = v1;
-    a0->mUnk_84 = v1;
-    a0->mUnk_88 = v1;
-    a0->mUnk_8a = v1;
-    a0->mUnk_8c = v1;
-    a0->mUnk_90 = v1;
-    a0->mUnk_94 = v1;
-    v2 = data_02116cd4;
-    data_02116550 = v1;
-    data_020c2b10 = 0xfffe;
+    InitCellRenderer(renderer);
+    i = 0;
+    renderer->mSurfaces = (struct RendererSurface *) i;
+    renderer->mCurrentSurface = (struct RendererSurface *) i;
+    renderer->mPaletteTable = (u16 *) i;
+    renderer->mModeBits = i;
+    renderer->mQuadDepthStep = i;
+    renderer->mOverwriteBits = i;
+    renderer->mOverwritePriority = i;
+    renderer->mOverwritePalette = i;
+    renderer->mOverwriteObjMode = i;
+    renderer->mOverwriteMosaic = i;
+    renderer->mPaletteOffset = i;
+    entry = gAffineCache;
+    gMtxStackTop = i;
+    gAffineStartLevel = AFFINE_LEVEL_NONE;
     do {
-        MIi_CpuClearFast(-1, v2->mUnk_10, 0x10);
-        v1++;
-        v2++;
-    } while (v1 < 0x20);
-    data_02116540 = 0;
-    data_02116544 = 0;
-    MIi_CpuClearFast(0, data_021165d4, 0x100);
-    data_02116548 = 0;
+        MIi_CpuClearFast(-1, entry->mUnk_10, 0x10);
+        i++;
+        entry++;
+    } while (i < 0x20);
+    gAffineCacheCount = 0;
+    gNextAffineGroupId = 0;
+    MIi_CpuClearFast(0, gStackAffineStates, 0x100);
+    gTranslateOnly = 0;
 }
 
-void func_02079414(struct Unk0202e848 *a0, struct Unk0202e848B *a1) {
-    a1->mUnk_30 = a0->mUnk_70;
-    a0->mUnk_70 = a1;
+void AddRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface) {
+    surface->mNext = renderer->mSurfaces;
+    renderer->mSurfaces = surface;
 }
 
-void func_020793b4(struct Unk0202e848B *a0) {
-    MIi_CpuClear16(0, a0, 0x48);
-    a0->mUnk_10 = 1;
-    a0->mUnk_14 = 3;
-    a0->mUnk_18 = func_02079ec4;
-    a0->mUnk_1c = func_02079e24;
-    a0->mUnk_20 = func_02079c14;
-    a0->mUnk_24 = func_02079b5c;
+void InitRendererSurface(struct RendererSurface *surface) {
+    MIi_CpuClear16(0, surface, 0x48);
+    surface->mEnabled = TRUE;
+    surface->mTarget = 3;
+    surface->mBeforeCellCallback = RunBeforeCellCallbacks;
+    surface->mAfterCellCallback = RunAfterCellCallback;
+    surface->mBeforeOamCallback = OverwriteOamAndRunCallback;
+    surface->mAfterOamCallback = RunAfterOamCallback;
 }
 
-void func_020792e8(struct Unk0202e848 *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk02116cd4 *v3;
+void StartRendererDraw(struct CellRenderer *renderer) {
+    s32 i;
+    s32 count;
+    struct Unk02116cd4 *entry;
 
-    v1 = 0;
-    v2 = data_02116540;
-    data_0211654c = a0;
-    data_02116550 = v1;
-    data_020c2b10 = 0xfffe;
-    if (v2 > 0) {
-        v3 = data_02116cd4;
+    i = 0;
+    count = gAffineCacheCount;
+    gCurrentRenderer = renderer;
+    gMtxStackTop = i;
+    gAffineStartLevel = AFFINE_LEVEL_NONE;
+    if (count > 0) {
+        entry = gAffineCache;
         do {
-            MIi_CpuClearFast(-1, v3->mUnk_10, 0x10);
-            v1++;
-            v3++;
-        } while (v1 < data_02116540);
+            MIi_CpuClearFast(-1, entry->mUnk_10, 0x10);
+            i++;
+            entry++;
+        } while (i < gAffineCacheCount);
     }
-    data_02116540 = 0;
-    data_02116544 = 0;
-    MIi_CpuClearFast(0, data_021165d4, 0x100);
+    gAffineCacheCount = 0;
+    gNextAffineGroupId = 0;
+    MIi_CpuClearFast(0, gStackAffineStates, 0x100);
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_IDENTITY = 0;
-    func_0207a178();
+    ResetMtxStackTop();
 }
 
-void func_02079268(void) {
-    struct Unk0202e848 *v1;
-    s32 v2;
+void StopRendererDraw(void) {
+    struct CellRenderer *renderer;
+    s32 flags;
 
     reg_G3_MTX_POP = 1;
-    v1 = data_0211654c;
-    v2 = v1->mUnk_7c;
-    if (v2 != 0) {
-        if ((v2 & 1) != 0) {
-            data_02116548 = 0;
+    renderer = gCurrentRenderer;
+    flags = renderer->mModeBits;
+    if (flags != 0) {
+        if ((flags & 1) != 0) {
+            gTranslateOnly = 0;
         }
-        if ((v2 & 2) != 0) {
-            v1->mUnk_74 = 0;
+        if ((flags & 2) != 0) {
+            renderer->mCurrentSurface = NULL;
             EndCellRender();
         }
-        data_0211654c->mUnk_7c = 0;
+        gCurrentRenderer->mModeBits = 0;
     }
-    data_0211654c = 0;
+    gCurrentRenderer = NULL;
 }
 
-void func_020791ec(NNSG2dCellDataWithBR *a0) {
-    s32 v1;
+void DrawCellWithDepth(NNSG2dCellDataWithBR *cell) {
+    s32 step;
 
-    if (data_0211654c->mUnk_80 != 0) {
-        v1 = GetQuadDepthStep();
-        SetQuadDepthEnabled(1);
-        SetQuadDepthStep(data_0211654c->mUnk_80);
-        func_02079674(a0);
-        SetQuadDepthEnabled(0);
-        SetQuadDepthStep(v1);
+    if (gCurrentRenderer->mQuadDepthStep != 0) {
+        step = GetQuadDepthStep();
+        SetQuadDepthEnabled(TRUE);
+        SetQuadDepthStep(gCurrentRenderer->mQuadDepthStep);
+        DrawCellOnSurfaces(cell);
+        SetQuadDepthEnabled(FALSE);
+        SetQuadDepthStep(step);
         ResetQuadDepth();
         return;
     }
-    func_02079674(a0);
+    DrawCellOnSurfaces(cell);
 }
 
-void func_02079170(struct Unk0207754c *a0) {
-    s32 v1;
+void DrawCellAnimWithDepth(struct Unk0207754c *cellAnim) {
+    s32 step;
 
-    if (data_0211654c->mUnk_80 != 0) {
-        v1 = GetQuadDepthStep();
-        SetQuadDepthEnabled(1);
-        SetQuadDepthStep(data_0211654c->mUnk_80);
-        func_020794fc(a0);
-        SetQuadDepthEnabled(0);
-        SetQuadDepthStep(v1);
+    if (gCurrentRenderer->mQuadDepthStep != 0) {
+        step = GetQuadDepthStep();
+        SetQuadDepthEnabled(TRUE);
+        SetQuadDepthStep(gCurrentRenderer->mQuadDepthStep);
+        DrawCellAnimFrame(cellAnim);
+        SetQuadDepthEnabled(FALSE);
+        SetQuadDepthStep(step);
         ResetQuadDepth();
         return;
     }
-    func_020794fc(a0);
+    DrawCellAnimFrame(cellAnim);
 }
 
-static inline BOOL func_02078f20_inline(s32 a0) {
-    return (BOOL) (a0 < 0x20);
+static inline BOOL IsStackLevelValid(s32 level) {
+    return (BOOL) (level < 0x20);
 }
 
-static inline void func_02078f20_inline2(s32 a0) {
-    if (func_02078f20_inline(a0)) {
-        if (data_02116548 != 0) {
-            data_021166d4[a0].mUnk_10 = data_021166d4[data_02116550].mUnk_10;
-            data_021166d4[a0].mUnk_14 = data_021166d4[data_02116550].mUnk_14;
-            data_02116554[a0] = data_02116554[data_02116550];
+static inline void CopyTopToStackLevel(s32 level) {
+    if (IsStackLevelValid(level)) {
+        if (gTranslateOnly != 0) {
+            gMtxStack[level].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
+            gMtxStack[level].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+            gDepthStack[level] = gDepthStack[gMtxStackTop];
         } else {
-            data_021166d4[a0] = data_021166d4[data_02116550];
-            data_021169d4[a0] = data_021169d4[data_02116550];
-            data_02116554[a0] = data_02116554[data_02116550];
+            gMtxStack[level] = gMtxStack[gMtxStackTop];
+            gAffineMtxStack[level] = gAffineMtxStack[gMtxStackTop];
+            gDepthStack[level] = gDepthStack[gMtxStackTop];
         }
-        data_02116550 = a0;
+        gMtxStackTop = level;
     }
 }
 
-static inline s32 func_02078f20_inline3(void) {
-    return *(const s32 *) &data_02116550;
+static inline s32 ReadStackTop(void) {
+    return *(const s32 *) &gMtxStackTop;
 }
 
-void func_02078f20(void) {
-    s32 v1;
-    s32 v2;
-    u16 v3;
-    u16 v4;
+void PushMtxStack(void) {
+    s32 next;
+    s32 translateNext;
+    u16 previous;
+    u16 top;
 
-    if ((data_0211654c->mUnk_7c & 1) == 0) {
-        v3 = func_02078f20_inline3();
-        v1 = func_02078f20_inline3() + 1;
-        func_02078f20_inline2(v1);
-        v4 = data_02116550;
-        data_021165d4[v4] = data_021165d4[v3];
-        if (data_021165d4[v3].mUnk_04 == 1) {
-            data_021165d4[v4].mUnk_04 = 2;
+    if ((gCurrentRenderer->mModeBits & 1) == 0) {
+        previous = ReadStackTop();
+        next = ReadStackTop() + 1;
+        CopyTopToStackLevel(next);
+        top = gMtxStackTop;
+        gStackAffineStates[top] = gStackAffineStates[previous];
+        if (gStackAffineStates[previous].mState == STACK_AFFINE_PENDING) {
+            gStackAffineStates[top].mState = STACK_AFFINE_INHERITED;
         } else {
-            data_021165d4[v4].mUnk_04 = data_021165d4[v3].mUnk_04;
+            gStackAffineStates[top].mState = gStackAffineStates[previous].mState;
         }
     } else {
-        v2 = func_02078f20_inline3() + 1;
-        func_02078f20_inline2(v2);
+        translateNext = ReadStackTop() + 1;
+        CopyTopToStackLevel(translateNext);
     }
 }
 
-struct Unk02116cd4 data_02116cd4[32];
+struct Unk02116cd4 gAffineCache[32];
 
-struct Unk0207bd88T data_021169d4[32];
-struct Unk0202e848 *data_0211654c;
-u16 data_02116540;
-struct Unk0207bd88T data_021166d4[32];
+struct Unk0207bd88T gAffineMtxStack[32];
+struct CellRenderer *gCurrentRenderer;
+u16 gAffineCacheCount;
+struct Unk0207bd88T gMtxStack[32];
 
-void func_02078ed0(void) {
-    long v1;
+void PopMtxStack(void) {
+    long empty;
 
-    v1 = data_02116550 <= 0;
-    if (v1 != 0) {
+    empty = gMtxStackTop <= 0;
+    if (empty != 0) {
         return;
     }
-    data_02116550--;
-    if (data_020c2b10 > data_02116550) {
-        data_020c2b10 = 0xfffe;
+    gMtxStackTop--;
+    if (gAffineStartLevel > gMtxStackTop) {
+        gAffineStartLevel = AFFINE_LEVEL_NONE;
     }
 }
 
-void func_02078dc8(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    struct Unk0207bd88T *v2;
-    struct Unk0207bd88T *v3;
-    s32 v4;
-    enum { INDEX_0 } v5;
-    struct Unk0207bd88T b0;
+void TranslateMtxStack(s32 x, s32 y, s32 z) {
+    s32 level;
+    struct Unk0207bd88T *mtx;
+    struct Unk0207bd88T *affineMtx;
+    s32 depthLevel;
+    enum { INDEX_0 } top;
+    struct Unk0207bd88T translation;
 
-    if (data_02116548 != 0) {
-        v1 = data_02116550;
-        data_021166d4[v1].mUnk_10 = data_021166d4[v1].mUnk_10 + a0;
-        data_021166d4[v1].mUnk_14 = data_021166d4[v1].mUnk_14 + a1;
-        data_02116554[v1] = data_02116554[v1] + a2;
+    if (gTranslateOnly != 0) {
+        level = gMtxStackTop;
+        gMtxStack[level].mUnk_10 = gMtxStack[level].mUnk_10 + x;
+        gMtxStack[level].mUnk_14 = gMtxStack[level].mUnk_14 + y;
+        gDepthStack[level] = gDepthStack[level] + z;
         return;
     }
-    b0.mUnk_00 = 0x1000;
-    b0.mUnk_04 = 0;
-    b0.mUnk_08 = 0;
-    b0.mUnk_0c = 0x1000;
-    b0.mUnk_10 = a0;
-    b0.mUnk_14 = a1;
-    v5 = data_02116550;
-    v2 = &data_021166d4[v5];
-    func_0207a240(&b0, v2, v2);
-    v3 = &data_021169d4[data_02116550];
-    func_0207a240(&b0, v3, v3);
-    v4 = data_02116550;
-    data_02116554[v4] = data_02116554[v4] + a2;
+    translation.mUnk_00 = 0x1000;
+    translation.mUnk_04 = 0;
+    translation.mUnk_08 = 0;
+    translation.mUnk_0c = 0x1000;
+    translation.mUnk_10 = x;
+    translation.mUnk_14 = y;
+    top = gMtxStackTop;
+    mtx = &gMtxStack[top];
+    ConcatAffineMtx(&translation, mtx, mtx);
+    affineMtx = &gAffineMtxStack[gMtxStackTop];
+    ConcatAffineMtx(&translation, affineMtx, affineMtx);
+    depthLevel = gMtxStackTop;
+    gDepthStack[depthLevel] = gDepthStack[depthLevel] + z;
 }
 
-void func_02078c70(s32 a0, s32 a1) {
-    struct Unk0207bd88T *v1;
-    struct Unk0207bd88T *v2;
-    s32 v3;
-    struct Unk021165d4 *v4;
-    s32 v5;
-    s32 v6;
-    enum { INDEX_0 } v7;
-    struct Unk0207bd88T b0;
+void ScaleMtxStack(s32 scaleX, s32 scaleY) {
+    struct Unk0207bd88T *mtx;
+    struct Unk0207bd88T *affineMtx;
+    s32 active;
+    struct StackAffineState *state;
+    s32 current;
+    s32 group;
+    enum { INDEX_0 } top;
+    struct Unk0207bd88T scale;
 
-    b0.mUnk_00 = a0;
-    b0.mUnk_04 = 0;
-    b0.mUnk_08 = 0;
-    b0.mUnk_0c = a1;
-    b0.mUnk_10 = 0;
-    b0.mUnk_14 = 0;
-    v7 = data_02116550;
-    v1 = &data_021166d4[v7];
-    func_0207a240(&b0, v1, v1);
-    b0.mUnk_00 = FX_Inv(a0);
-    b0.mUnk_04 = 0;
-    b0.mUnk_08 = 0;
-    b0.mUnk_0c = FX_Inv(a1);
-    b0.mUnk_10 = 0;
-    b0.mUnk_14 = 0;
-    v2 = &data_021169d4[data_02116550];
-    func_0207a240(&b0, v2, v2);
-    v3 = data_02116548 == 0 && data_020c2b10 != 0xfffe;
-    if (v3 == 0) {
-        data_020c2b10 = data_02116550;
+    scale.mUnk_00 = scaleX;
+    scale.mUnk_04 = 0;
+    scale.mUnk_08 = 0;
+    scale.mUnk_0c = scaleY;
+    scale.mUnk_10 = 0;
+    scale.mUnk_14 = 0;
+    top = gMtxStackTop;
+    mtx = &gMtxStack[top];
+    ConcatAffineMtx(&scale, mtx, mtx);
+    scale.mUnk_00 = FX_Inv(scaleX);
+    scale.mUnk_04 = 0;
+    scale.mUnk_08 = 0;
+    scale.mUnk_0c = FX_Inv(scaleY);
+    scale.mUnk_10 = 0;
+    scale.mUnk_14 = 0;
+    affineMtx = &gAffineMtxStack[gMtxStackTop];
+    ConcatAffineMtx(&scale, affineMtx, affineMtx);
+    active = gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE;
+    if (active == 0) {
+        gAffineStartLevel = gMtxStackTop;
     }
-    v4 = &data_021165d4[(u16) data_02116550];
-    v5 = v4->mUnk_04;
-    switch (v5) {
-        case 1:
+    state = &gStackAffineStates[(u16) gMtxStackTop];
+    current = state->mState;
+    switch (current) {
+        case STACK_AFFINE_PENDING:
             break;
-        case 0:
-        case 2:
-        case 3:
-            v6 = data_02116544;
-            data_02116544 = v6 + 1;
-            v4->mUnk_02 = v6;
-            v4->mUnk_04 = 1;
-            break;
-    }
-}
-
-void func_02078b4c(s32 a0, s32 a1) {
-    struct Unk0207bd88T *v1;
-    struct Unk0207bd88T *v2;
-    s32 v3;
-    struct Unk021165d4 *v4;
-    s32 v5;
-    s32 v6;
-    enum { INDEX_0 } v7;
-    struct Unk0207bd88T b0;
-
-    b0.mUnk_00 = a1;
-    b0.mUnk_04 = a0;
-    b0.mUnk_08 = -a0;
-    b0.mUnk_0c = a1;
-    b0.mUnk_10 = 0;
-    b0.mUnk_14 = 0;
-    v7 = data_02116550;
-    v1 = &data_021166d4[v7];
-    func_0207a240(&b0, v1, v1);
-    v2 = &data_021169d4[data_02116550];
-    func_0207a240(&b0, v2, v2);
-    v3 = data_02116548 == 0 && data_020c2b10 != 0xfffe;
-    if (v3 == 0) {
-        data_020c2b10 = data_02116550;
-    }
-    v4 = &data_021165d4[(u16) data_02116550];
-    v5 = v4->mUnk_04;
-    switch (v5) {
-        case 1:
-            break;
-        case 0:
-        case 2:
-        case 3:
-            v6 = data_02116544;
-            data_02116544 = v6 + 1;
-            v4->mUnk_02 = v6;
-            v4->mUnk_04 = 1;
+        case STACK_AFFINE_NONE:
+        case STACK_AFFINE_INHERITED:
+        case STACK_AFFINE_CACHED:
+            group = gNextAffineGroupId;
+            gNextAffineGroupId = group + 1;
+            state->mGroupId = group;
+            state->mState = STACK_AFFINE_PENDING;
             break;
     }
 }
 
-void func_02078b40(struct Unk0207b900 *a0, s32 a1, s32 a2) {
-    SetRendererFlip(a0, a1, a2);
+void RotateMtxStack(s32 sin, s32 cos) {
+    struct Unk0207bd88T *mtx;
+    struct Unk0207bd88T *affineMtx;
+    s32 active;
+    struct StackAffineState *state;
+    s32 current;
+    s32 group;
+    enum { INDEX_0 } top;
+    struct Unk0207bd88T rotation;
+
+    rotation.mUnk_00 = cos;
+    rotation.mUnk_04 = sin;
+    rotation.mUnk_08 = -sin;
+    rotation.mUnk_0c = cos;
+    rotation.mUnk_10 = 0;
+    rotation.mUnk_14 = 0;
+    top = gMtxStackTop;
+    mtx = &gMtxStack[top];
+    ConcatAffineMtx(&rotation, mtx, mtx);
+    affineMtx = &gAffineMtxStack[gMtxStackTop];
+    ConcatAffineMtx(&rotation, affineMtx, affineMtx);
+    active = gTranslateOnly == 0 && gAffineStartLevel != AFFINE_LEVEL_NONE;
+    if (active == 0) {
+        gAffineStartLevel = gMtxStackTop;
+    }
+    state = &gStackAffineStates[(u16) gMtxStackTop];
+    current = state->mState;
+    switch (current) {
+        case STACK_AFFINE_PENDING:
+            break;
+        case STACK_AFFINE_NONE:
+        case STACK_AFFINE_INHERITED:
+        case STACK_AFFINE_CACHED:
+            group = gNextAffineGroupId;
+            gNextAffineGroupId = group + 1;
+            state->mGroupId = group;
+            state->mState = STACK_AFFINE_PENDING;
+            break;
+    }
 }
 
-u16 *func_02078b38(struct Unk0202e848 *a0) {
-    return a0->mUnk_78;
+void SetRendererFlipWrapper(struct RendererFlipView *renderer, s32 flipH, s32 flipV) {
+    SetRendererFlip(renderer, flipH, flipV);
 }
 
-void func_02078b2c(struct Unk0207ba00 *a0, struct Unk020781c0B *a1, struct Unk020780bcB *a2) {
-    SetRendererProxies(a0, a1, a2);
+u16 *GetRendererPaletteTable(struct CellRenderer *renderer) {
+    return renderer->mPaletteTable;
+}
+
+void SetRendererProxiesWrapper(struct RendererProxyView *renderer, struct ImageProxy *image,
+                               struct PaletteProxy *palette) {
+    SetRendererProxies(renderer, image, palette);
 }

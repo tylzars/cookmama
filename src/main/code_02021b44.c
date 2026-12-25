@@ -10,7 +10,6 @@
 #include "main/code_02027e0c.h"
 #include "main/code_0202dfd8.h"
 
-
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;
     struct CookingState *cooking;
@@ -88,7 +87,8 @@ void AdvanceStepResult(void) {
                         CreateTextFromTable(0x16, GetFontFiles(PICTURE_TARGET_SUB));
                     } else {
                         SetupTextParams(cooking->mSteps[cooking->mStepIndex].mResult + 0x13);
-                        CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0x13, GetFontFiles(PICTURE_TARGET_SUB));
+                        CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0x13,
+                                            GetFontFiles(PICTURE_TARGET_SUB));
                     }
                 } else {
                     SetupTextParams(0x12);
@@ -96,7 +96,8 @@ void AdvanceStepResult(void) {
                 }
             } else {
                 SetupTextParams(cooking->mSteps[cooking->mStepIndex].mResult + 0xf);
-                CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0xf, GetFontFiles(PICTURE_TARGET_SUB));
+                CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0xf,
+                                    GetFontFiles(PICTURE_TARGET_SUB));
             }
             PlaySoundEffect(0x14 - cooking->mSteps[cooking->mStepIndex].mResult);
             break;
@@ -114,7 +115,8 @@ void AdvanceStepResult(void) {
             if (cooking->mCookMode == 4) {
                 if (cooking->mStage.mOutcome == 0) {
                     work->mResultPicture =
-                        CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, PICTURE_SCALED);
+                        CreatePicture(PICTURE_KIND_SUB, gStepResultFiles,
+                                      cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, PICTURE_SCALED);
                 } else {
                     switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                         case 0:
@@ -133,8 +135,8 @@ void AdvanceStepResult(void) {
                     work->mResultPicture = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, cell, -1, PICTURE_SCALED);
                 }
             } else {
-                work->mResultPicture =
-                    CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult, -1, PICTURE_SCALED);
+                work->mResultPicture = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles,
+                                                     cooking->mSteps[cooking->mStepIndex].mResult, -1, PICTURE_SCALED);
             }
             PlacePicture(work->mResultPicture, 0x80, 0x60, 1);
             work->mResultPicture->mScaleY = 0;

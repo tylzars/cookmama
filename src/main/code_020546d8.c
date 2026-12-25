@@ -318,10 +318,12 @@ void DeepFryCreatePictures(void) {
     secondPriority = 0x21;
     do {
         firstIndex = spot + 0x2c;
-        gDeepFryPictures.mPictures[firstIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryKsp01Files, firstImage, -1, 0);
+        gDeepFryPictures.mPictures[firstIndex] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryKsp01Files, firstImage, -1, 0);
         PlacePicture(gDeepFryPictures.mPictures[firstIndex], 0x32, (s16) spotY, firstPriority);
         secondIndex = spot + 0x28;
-        gDeepFryPictures.mPictures[secondIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryKsp01Files, secondImage, -1, secondFlags);
+        gDeepFryPictures.mPictures[secondIndex] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryKsp01Files, secondImage, -1, secondFlags);
         PlacePicture(gDeepFryPictures.mPictures[secondIndex], 0x32, (s16) (s32) spotY, secondPriority);
         spotY += 0x32;
         spot++;
@@ -343,7 +345,8 @@ void DeepFryCreatePictures(void) {
         piece = gDeepFryPieces;
         bubblePriority = 0xb;
         do {
-            piece->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, (s16) piece->mKind * 9 + 1, -1, 0);
+            piece->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFrySp10Files, (s16) piece->mKind * 9 + 1, -1, 0);
             randomForX = GetRandomState();
             randomForX->mValue = randomForX->mMultiplier * randomForX->mValue + randomForX->mIncrement;
             randomX = (u32) ((randomForX->mValue >> 0x10) * 0x14) >> 0x10;

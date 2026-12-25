@@ -7,13 +7,13 @@ void string_put_string(dst_string *str, const char *src, int len);
 void WaitByLoop(s32 a);
 s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-void func_020069d8(u32 data, void *destp, u32 size);
+void MIi_CpuClear32(u32 data, void *destp, u32 size);
 extern u32 gLockInitialized;
 
 int OS_SPrintf(char *dst, const char *fmt, ...) {
-    char *c = (char *) (((u32) &fmt) & ~3) + 4;
+    char *args = (char *) (((u32) &fmt) & ~3) + 4;
 
-    return OS_VSPrintf(dst, fmt, c);
+    return OS_VSPrintf(dst, fmt, args);
 }
 
 int OS_VSPrintf(char *dst, const char *fmt, char *args) {
@@ -362,37 +362,37 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
 }
 
 void OS_InitLock(void) {
-    OSLockWord *p;
+    OSLockWord *lockWord;
 
     if (gLockInitialized != 0) {
         return;
     }
     gLockInitialized = 1;
     ((OSSystemWork *) 0x027ffc00)->mLockInit.mLockFlag = 0;
-    OS_LockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
-    p = &((OSSystemWork *) 0x027ffc00)->mLockInit;
-    if (p->mExtension != 0) {
+    OS_LockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, NULL);
+    lockWord = &((OSSystemWork *) 0x027ffc00)->mLockInit;
+    if (lockWord->mExtension != 0) {
         do {
             WaitByLoop(0x400);
-        } while (p->mExtension != 0);
+        } while (lockWord->mExtension != 0);
     }
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[0] = -1;
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[1] = -0x10000;
-    func_020069d8(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
+    MIi_CpuClear32(0, (u32 *) (&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
-    OS_UnlockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
-    OS_LockByWord(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_UnlockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, NULL);
+    OS_LockByWord(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, NULL);
 }
 
-s32 OSi_DoLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
-    s32 r = OSi_DoTryLockByWord(a, b, c, d);
+s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
+    s32 previousFlag = OSi_DoTryLockByWord(lockID, lockp, ctrlFuncp, disableFiq);
 
-    if (r > 0) {
+    if (previousFlag > 0) {
         do {
             WaitByLoop(0x400);
-            r = OSi_DoTryLockByWord(a, b, c, d);
-        } while (r > 0);
+            previousFlag = OSi_DoTryLockByWord(lockID, lockp, ctrlFuncp, disableFiq);
+        } while (previousFlag > 0);
     }
-    return r;
+    return previousFlag;
 }

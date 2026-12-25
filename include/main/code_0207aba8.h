@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0202e848;
+struct CellRenderer;
 struct CellTransferStateView;
 struct ScreenData;
 struct Unk0207aba8B;
@@ -55,7 +55,7 @@ extern const struct BgSizeEntry gTextBgSizes[4];
 extern const struct BgModeTable gTextBgModeTables[4];
 extern u16 *const gBgControlRegs[];
 extern s32 gAffineBgAreaOver;
-extern struct Unk0202e848 *gCurrentCellRenderer;
+extern struct CellRenderer *gCurrentCellRenderer;
 
 void CopyTextScreenRect(u16 *dest, struct Unk0207aba8B *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                         s32 width, s32 height);

@@ -13,7 +13,7 @@
 #include "main/code_0207c4a0.h"
 #include "registers.h"
 
-struct Unk0202e848 *gCurrentCellRenderer;
+struct CellRenderer *gCurrentCellRenderer;
 
 s32 gAffineBgAreaOver;
 
@@ -58,40 +58,40 @@ const struct BgModeTable gTextBgModeTables[4] = {
 };
 
 void EndCellRender(void) {
-    struct Unk0202e848 *renderer;
+    struct CellRenderer *renderer;
 
     renderer = gCurrentCellRenderer;
-    if (renderer->mUnk_00->mUnk_14 == 0) {
+    if (renderer->mSurface->mTarget == 0) {
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_POP = 1;
         reg_G3_MTX_MODE = 1;
     } else {
-        renderer->mUnk_10 = 0;
-        gCurrentCellRenderer->mUnk_2c = NULL;
-        gCurrentCellRenderer->mUnk_28 = NULL;
+        renderer->mCharNameBase = 0;
+        gCurrentCellRenderer->mMtx = NULL;
+        gCurrentCellRenderer->mAffineEntry = NULL;
     }
     gCurrentCellRenderer = NULL;
 }
 
 void DrawCell(struct Unk0207bd88X *cell) {
-    struct Unk0202e848 *renderer;
-    struct Unk0202e848B *surface;
+    struct CellRenderer *renderer;
+    struct RendererSurface *surface;
     void (*before)();
     s32 type;
     void (*after)();
 
     renderer = gCurrentCellRenderer;
-    surface = renderer->mUnk_00;
-    if (surface->mUnk_10 == 0) {
+    surface = renderer->mSurface;
+    if (surface->mEnabled == 0) {
         return;
     }
-    renderer->mUnk_30 = 1;
-    before = surface->mUnk_18;
+    renderer->mVisible = 1;
+    before = surface->mBeforeCellCallback;
     if (before != NULL) {
         before(gCurrentCellRenderer, cell);
     }
-    if (gCurrentCellRenderer->mUnk_30 != 0) {
-        type = surface->mUnk_14;
+    if (gCurrentCellRenderer->mVisible != 0) {
+        type = surface->mTarget;
         switch (type) {
             case 0:
                 DrawCellQuads(surface, cell);
@@ -104,7 +104,7 @@ void DrawCell(struct Unk0207bd88X *cell) {
                 break;
         }
     }
-    after = surface->mUnk_1c;
+    after = surface->mAfterCellCallback;
     if (after == NULL) {
         return;
     }
@@ -112,8 +112,8 @@ void DrawCell(struct Unk0207bd88X *cell) {
 }
 
 void DrawCellWithTransfer(struct Unk0207bd88X *cell, s32 transfer) {
-    struct Unk0202e848 *renderer;
-    struct Unk0202e848B *surface;
+    struct CellRenderer *renderer;
+    struct RendererSurface *surface;
     void (*before)();
     s32 type;
     struct CellTransferStateView *state;
@@ -121,22 +121,22 @@ void DrawCellWithTransfer(struct Unk0207bd88X *cell, s32 transfer) {
     void (*after)();
 
     renderer = gCurrentCellRenderer;
-    surface = renderer->mUnk_00;
-    if (surface->mUnk_10 == 0) {
+    surface = renderer->mSurface;
+    if (surface->mEnabled == 0) {
         return;
     }
-    renderer->mUnk_30 = 1;
-    before = surface->mUnk_18;
+    renderer->mVisible = 1;
+    before = surface->mBeforeCellCallback;
     if (before != NULL) {
         before(gCurrentCellRenderer, cell, &gCurrentCellRenderer);
     }
-    if (gCurrentCellRenderer->mUnk_30 != 0) {
+    if (gCurrentCellRenderer->mVisible != 0) {
         if (transfer != -1) {
-            type = surface->mUnk_14;
+            type = surface->mTarget;
             state = (struct CellTransferStateView *) NNSi_G2dGetCellTransferState(transfer);
             state->mSurfaceBits = (state->mSurfaceBits & ~(1 << type)) | (1 << type);
         }
-        drawType = surface->mUnk_14;
+        drawType = surface->mTarget;
         switch (drawType) {
             case 0:
                 DrawCellQuads(surface, cell);
@@ -149,7 +149,7 @@ void DrawCellWithTransfer(struct Unk0207bd88X *cell, s32 transfer) {
                 break;
         }
     }
-    after = surface->mUnk_1c;
+    after = surface->mAfterCellCallback;
     if (after == NULL) {
         return;
     }

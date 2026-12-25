@@ -307,7 +307,8 @@ void RiceBallCreatePictures(void) {
     gRiceBallPictures.mUnk_08 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 0, -1, 0);
     PlacePicture(gRiceBallPictures.mUnk_08, -0x32, 0x78, 9);
     for (i = 0; i < 3; i++) {
-        ((struct Picture **) &gRiceBallPictures)[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 6, -1, 0);
+        ((struct Picture **) &gRiceBallPictures)[i + 3] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 6, -1, 0);
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         randomX = ((random->mValue >> 0x10) * 0x28) >> 0x10;
@@ -315,7 +316,8 @@ void RiceBallCreatePictures(void) {
         randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
         PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 3], randomX + 0x6e,
                      (u16) (((randomY->mValue >> 0x10) * 0x28) >> 0x10) + 0x1e, 0xb);
-        ((struct Picture **) &gRiceBallPictures)[i + 6] = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 7, -1, 0);
+        ((struct Picture **) &gRiceBallPictures)[i + 6] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallSp10Files, 7, -1, 0);
         PlacePicture(((struct Picture **) &gRiceBallPictures)[i + 6],
                      ((struct Picture **) &gRiceBallPictures)[i + 3]->mX,
                      ((struct Picture **) &gRiceBallPictures)[i + 3]->mY, 0xc);

@@ -418,7 +418,7 @@ s32 InitOs(void) {
     s32 v1;
 
     OS_Init();
-    func_02000f28();
+    NopFx();
     GX_Init();
     OS_InitTick();
     CARD_Init();
@@ -517,7 +517,7 @@ void StopMusicEx(s32 fadeFrames) {
 }
 
 void GetSoundHeapFreeSize(void) {
-    func_020747d8(gSoundHeap);
+    GetSoundHeapAllocatableSize(gSoundHeap);
 }
 
 void PlaySoundEffect(s32 effectNo) {

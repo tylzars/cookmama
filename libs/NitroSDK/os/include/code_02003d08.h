@@ -18,7 +18,7 @@ typedef struct dst_string {
     /* 08 */ char *mBase; // start of the output (dst)
 } dst_string;
 
-s32 OSi_DoLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d);
+s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq);
 void OS_InitLock(void);
 int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args);
 int OS_VSPrintf(char *dst, const char *fmt, char *args);

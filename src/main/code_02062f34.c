@@ -363,7 +363,8 @@ void PeelPotatoCreatePictures(void) {
     work->mPictures[2]->mPriority = 0x28;
     work->mPictures[2]->mAlpha = 0;
     for (i = 0; i < 4; i++) {
-        work->mPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp10Files, i * 7 + 6, -1, PICTURE_CELL_BOUNDS);
+        work->mPictures[i + 3] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gPeelPotatoSp10Files, i * 7 + 6, -1, PICTURE_CELL_BOUNDS);
         work->mPictures[i + 3]->mX = 0x44;
         work->mPictures[i + 3]->mY = 0x58;
         work->mPictures[i + 3]->mPriority = 0x23;

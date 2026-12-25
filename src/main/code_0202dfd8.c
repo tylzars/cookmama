@@ -37,11 +37,11 @@ const struct Unk0202e848V gSubSurfaceOrigin = {{0, 0xc0000}};
 char gFontName[12] = "font_base00";
 char gFontBase00NclrName[32] = "data/font/obj/font_base00.NCLR";
 struct Unk021008c8B *gMainHeap;
-struct Unk02077e54 gOamManagerMain;
-struct Unk02077e54 gOamManagerSub;
-struct Unk0202e848B gSurface3d;
-struct Unk0202e848B gSurfaceSub;
-struct Unk0202e848B gSurfaceMain;
+struct OamManager gOamManagerMain;
+struct OamManager gOamManagerSub;
+struct RendererSurface gSurface3d;
+struct RendererSurface gSurfaceSub;
+struct RendererSurface gSurfaceMain;
 
 void StopSound(s32 effectNo) {
     if (effectNo < 0) {
@@ -75,33 +75,33 @@ void PauseMusic(s32 pause) {
 }
 
 void BeginRender3d(void) {
-    func_020792e8((struct Unk0202e848 *) gRenderer3d);
+    StartRendererDraw((struct CellRenderer *) gRenderer3d);
 }
 
 void EndRender3d(void) {
-    func_02079268();
+    StopRendererDraw();
 }
 
 void BeginRenderMain(void) {
-    func_020792e8((struct Unk0202e848 *) gRendererMain);
+    StartRendererDraw((struct CellRenderer *) gRendererMain);
 }
 
 void BeginRenderSub(void) {
-    func_020792e8((struct Unk0202e848 *) gRendererSub);
+    StartRendererDraw((struct CellRenderer *) gRendererSub);
 }
 
 void EndRenderMain(void) {
-    func_02079268();
-    func_0207795c(&gOamManagerMain);
+    StopRendererDraw();
+    UploadAndResetOamManager(&gOamManagerMain);
 }
 
 void EndRenderSub(void) {
-    func_02079268();
-    func_0207795c(&gOamManagerSub);
+    StopRendererDraw();
+    UploadAndResetOamManager(&gOamManagerSub);
 }
 
 void InitOamManager(void *manager, s32 screen) {
-    func_02077e54(manager, 0, 0x80, screen);
+    ReserveOamRange(manager, 0, 0x80, screen);
 }
 
 static inline u8 IsCellRadiusVisible_inline(struct Unk0202ea34 *a0) {
@@ -155,73 +155,73 @@ BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struc
     return FALSE;
 }
 
-void InitRenderer3d(struct Unk0202e848 *renderer, struct Unk0202e848B *surface) {
-    func_020793b4(surface);
-    surface->mUnk_00.mUnk_00 = 0;
-    surface->mUnk_00.mUnk_04 = 0;
-    surface->mUnk_08 = 0x100000;
-    surface->mUnk_0c = 0xc0000;
-    surface->mUnk_28 = NULL;
-    surface->mUnk_2c = NULL;
-    surface->mUnk_34 = IsCellRadiusVisible;
-    surface->mUnk_14 = 0;
-    func_02079424(renderer);
-    func_02079414(renderer, surface);
+void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surface) {
+    InitRendererSurface(surface);
+    surface->mOrigin.mUnk_00 = 0;
+    surface->mOrigin.mUnk_04 = 0;
+    surface->mWidth = 0x100000;
+    surface->mHeight = 0xc0000;
+    surface->mAddOamCallback = NULL;
+    surface->mAddAffineCallback = NULL;
+    surface->mVisibilityCallback = IsCellRadiusVisible;
+    surface->mTarget = 0;
+    InitRenderer(renderer);
+    AddRendererSurface(renderer, surface);
 }
 
-void InitRenderers2d(void *mainRenderer, struct Unk0202e848B *mainSurface, struct Unk0202e848B *subSurface) {
+void InitRenderers2d(void *mainRenderer, struct RendererSurface *mainSurface, struct RendererSurface *subSurface) {
     s32 *originWords;
     struct Unk0202e848Y origin;
 
-    func_020793b4(mainSurface);
-    func_020793b4(subSurface);
+    InitRendererSurface(mainSurface);
+    InitRendererSurface(subSurface);
     originWords = (s32 *) &origin;
     originWords[0] = 0;
     originWords[1] = 0;
-    mainSurface->mUnk_00 = origin;
-    mainSurface->mUnk_08 = 0x100000;
-    mainSurface->mUnk_0c = 0xc0000;
-    mainSurface->mUnk_28 = AddOamMain;
-    mainSurface->mUnk_2c = AddAffineMain;
-    mainSurface->mUnk_34 = IsCellRectVisible;
-    mainSurface->mUnk_14 = 1;
-    subSurface->mUnk_00 = gSubSurfaceOrigin.mUnk_00;
-    subSurface->mUnk_08 = 0x100000;
-    subSurface->mUnk_0c = 0xc0000;
-    subSurface->mUnk_28 = AddOamSub;
-    subSurface->mUnk_2c = AddAffineSub;
-    subSurface->mUnk_34 = IsCellRectVisible;
-    subSurface->mUnk_34 = NULL;
-    subSurface->mUnk_14 = 2;
-    func_02079424(mainRenderer);
-    func_02079414(mainRenderer, mainSurface);
-    func_02079424((struct Unk0202e848 *) gRendererSub);
-    func_02079414((struct Unk0202e848 *) gRendererSub, subSurface);
+    mainSurface->mOrigin = origin;
+    mainSurface->mWidth = 0x100000;
+    mainSurface->mHeight = 0xc0000;
+    mainSurface->mAddOamCallback = AddOamMain;
+    mainSurface->mAddAffineCallback = AddAffineMain;
+    mainSurface->mVisibilityCallback = IsCellRectVisible;
+    mainSurface->mTarget = 1;
+    subSurface->mOrigin = gSubSurfaceOrigin.mUnk_00;
+    subSurface->mWidth = 0x100000;
+    subSurface->mHeight = 0xc0000;
+    subSurface->mAddOamCallback = AddOamSub;
+    subSurface->mAddAffineCallback = AddAffineSub;
+    subSurface->mVisibilityCallback = IsCellRectVisible;
+    subSurface->mVisibilityCallback = NULL;
+    subSurface->mTarget = 2;
+    InitRenderer(mainRenderer);
+    AddRendererSurface(mainRenderer, mainSurface);
+    InitRenderer((struct CellRenderer *) gRendererSub);
+    AddRendererSurface((struct CellRenderer *) gRendererSub, subSurface);
 }
 
-s32 AddOamMain(struct Unk02077978B *oam, s32 affineIndex) {
-    return func_02077d70(&gOamManagerMain, oam, affineIndex);
+BOOL AddOamMain(struct OamEntry *oam, s32 affineIndex) {
+    return AddOamEntry(&gOamManagerMain, oam, affineIndex);
 }
 
-s32 AddOamSub(struct Unk02077978B *oam, s32 affineIndex) {
-    return func_02077d70(&gOamManagerSub, oam, affineIndex);
+BOOL AddOamSub(struct OamEntry *oam, s32 affineIndex) {
+    return AddOamEntry(&gOamManagerSub, oam, affineIndex);
 }
 
 s32 AddAffineMain(struct Unk02077c9cY *mtx) {
-    return func_02077c9c(&gOamManagerMain, mtx);
+    return AddOamAffine(&gOamManagerMain, mtx);
 }
 
 s32 AddAffineSub(struct Unk02077c9cY *mtx) {
-    return func_02077c9c(&gOamManagerSub, mtx);
+    return AddOamAffine(&gOamManagerSub, mtx);
 }
 
 void InitRenderers(void) {
-    func_02077fbc();
+    InitOamBuffers();
     InitOamManager(&gOamManagerMain, 0);
     InitOamManager(&gOamManagerSub, 1);
-    InitRenderer3d((struct Unk0202e848 *) gRenderer3d, &gSurface3d);
+    InitRenderer3d((struct CellRenderer *) gRenderer3d, &gSurface3d);
     InitRenderers2d(gRendererMain, &gSurfaceMain, &gSurfaceSub);
-    func_0207713c();
+    SetupOrthoProjection();
 }
 
 BOOL InitMainHeap(void) {
@@ -380,19 +380,19 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
     s32 v3;
     struct Unk020780bc *v4;
     char *v5;
-    struct Unk020781c0 *v6;
-    struct Unk020781c0 *v7;
+    struct CharsData *v6;
+    struct CharsData *v7;
     s32 v8;
     char *v9;
-    struct Unk020781c0 *v10;
-    struct Unk020781c0 *v11;
+    struct CharsData *v10;
+    struct CharsData *v11;
     char *v12;
     char *v13;
 
     a1->mPaletteBlock = NULL;
     a1->mCharsBlock = NULL;
-    func_020788b0(&a1->mCharsVram);
-    func_02078868(&a1->mPaletteVram);
+    InitImageProxy(&a1->mCharsVram);
+    InitPaletteProxy(&a1->mPaletteVram);
     v1 = a0->mSource.mPaletteName;
     if (v1 != NULL) {
         a1->mPaletteFile = LoadPaletteFile(v1, &a1->mPalette, 1);
@@ -401,12 +401,12 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
         v3 = a0->mSource.mTarget;
         if (v3 == PICTURE_TARGET_3D) {
             a1->mPaletteBlock = AllocVramBlock(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
-            func_020780bc(a1->mPalette, a1->mPaletteBlock->mOffset, a0->mSource.mTarget, &a1->mPaletteVram);
+            UploadPaletteProxy(a1->mPalette, a1->mPaletteBlock->mOffset, a0->mSource.mTarget, &a1->mPaletteVram);
         } else if (v3 == PICTURE_TARGET_SUB) {
             v4 = a1->mPalette;
             GXS_LoadOBJPltt(v4->mUnk_0c, 0, v4->mUnk_08 - 0x60);
         } else {
-            func_020780bc(a1->mPalette, a0->mSource.mPaletteAddress, v3, &a1->mPaletteVram);
+            UploadPaletteProxy(a1->mPalette, a0->mSource.mPaletteAddress, v3, &a1->mPaletteVram);
         }
         FreeFileAndClearPointer((s32 *) a1);
     }
@@ -414,10 +414,10 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
     if (v5 != NULL) {
         a1->mCharsFile = LoadObjCharsFile(v5, &a1->mChars, 1);
         v6 = a1->mChars;
-        DC_FlushRange(v6->mUnk_14, v6->mUnk_10);
+        DC_FlushRange(v6->mData, v6->mSize);
         v7 = a1->mChars;
-        if (v7->mUnk_08 == 0) {
-            func_020783ac(v7, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
+        if (v7->mMapping == 0) {
+            UploadImageProxyAtFixedAddress(v7, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
         } else {
             v8 = NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile);
             if (a0->mSource.mTarget == PICTURE_TARGET_MAIN) {
@@ -425,7 +425,7 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
             } else {
                 a1->mCharsBlock = AllocVramBlock(3, (v8 + 0x3ff) & ~0x3ff);
             }
-            func_020785f0(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
+            UploadImageProxyAtBlock(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
         }
         FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
         if (StrstrWrapper(a0->mSource.mCharsName, gFontName)) {
@@ -436,16 +436,16 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
     if (v9 != NULL) {
         a1->mCharsFile = LoadObjCharsFile(v9, &a1->mChars, 1);
         v10 = a1->mChars;
-        DC_FlushRange(v10->mUnk_14, v10->mUnk_10);
+        DC_FlushRange(v10->mData, v10->mSize);
         v11 = a1->mChars;
-        if (((v11->mUnk_0c >> 8) & 1) != 0) {
-            func_020781c0(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
+        if (((v11->mCharFormatBits >> 8) & 1) != 0) {
+            SetupImageProxy(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
         } else {
-            if (v11->mUnk_08 == 0) {
-                func_020783ac(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
+            if (v11->mMapping == 0) {
+                UploadImageProxyAtFixedAddress(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
             } else {
                 a1->mCharsBlock = AllocVramBlock(0, (NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile) + 0x3ff) & ~0x3ff);
-                func_020785f0(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
+                UploadImageProxyAtBlock(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
             }
             FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
         }
@@ -479,7 +479,7 @@ void *LoadBgCharsFile(char *path, s32 *charData, s32 fromEnd) {
     if (file == NULL) {
         return NULL;
     }
-    func_02076f18(file, charData);
+    UnpackBgCharsFile(file, charData);
     return file;
 }
 
@@ -490,7 +490,7 @@ NNSFndList *LoadObjCharsFile(char *path, void *charData, s32 fromEnd) {
     if (file == NULL) {
         return NULL;
     }
-    func_02076f78(file, charData);
+    UnpackObjCharsFile(file, charData);
     return (NNSFndList *) file;
 }
 

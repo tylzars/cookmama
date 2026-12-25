@@ -126,7 +126,8 @@ void PeelEggPlay(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if (GetClockState() == CLOCK_TIME_UP || (gPeelEggCooking->mCookMode != 4 && work->mDoneCount >= work->mRoundCount)) {
+    if (GetClockState() == CLOCK_TIME_UP ||
+        (gPeelEggCooking->mCookMode != 4 && work->mDoneCount >= work->mRoundCount)) {
         PeelEggSetResult();
         return;
     }

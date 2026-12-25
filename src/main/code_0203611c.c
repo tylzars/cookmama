@@ -35,7 +35,8 @@ void PanFryCreatePictures(void) {
     PlacePicture(gPanFryPictures.mUnk_08, 0x80, 0x47, 0x13);
     for (i = 0; i < 6; i++) {
         slot = i + 0x30;
-        ((struct Picture **) &gPanFryPictures)[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryKsp00Files, -1, 6, 0);
+        ((struct Picture **) &gPanFryPictures)[slot] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryKsp00Files, -1, 6, 0);
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         PlacePicture(((struct Picture **) &gPanFryPictures)[slot],

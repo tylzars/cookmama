@@ -231,7 +231,8 @@ void FryDumplingCreatePictures(void) {
         PlacePicture(gFryDumplingPictures[i + 0x1d], (s16) (0xa3 - (i - 0xb) * 0x23), 0x70,
                      (s16) (gFryDumplingPictures[i + 0x2b]->mPriority - 2));
     }
-    gFryDumplingPictures[0x39] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 8, -1, PICTURE_CELL_BOUNDS);
+    gFryDumplingPictures[0x39] =
+        CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 8, -1, PICTURE_CELL_BOUNDS);
     PlacePicture(gFryDumplingPictures[0x39], 0xbc, 0x51, 2);
     for (i = 0; i < 0xe; i++) {
         gFryDumplingPictures[i + 0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gFryDumplingSp10Files, 2, -1, 0);

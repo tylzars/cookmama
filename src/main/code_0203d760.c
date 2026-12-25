@@ -278,7 +278,8 @@ void PlaceOnStickCreatePictures(void) {
 
     work = GetCurrentTask();
     for (i = 0; i < work->mStickCount; i++) {
-        gPlaceOnStickPictures.mPictures[i + 0x3c] = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 0, -1, 0);
+        gPlaceOnStickPictures.mPictures[i + 0x3c] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp00Files, 0, -1, 0);
         PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x3c],
                      (s16) ((i == 0   ? 0
                              : i == 1 ? -0x3c
@@ -288,8 +289,8 @@ void PlaceOnStickCreatePictures(void) {
     }
     for (stick = 0; stick < work->mStickCount; stick++) {
         for (i = 0; i < 4; i++) {
-            gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4] =
-                CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickSp10Files, work->mWantedKinds[stick][i] << 1, -1, 0x8008);
+            gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4] = CreatePicture(
+                PICTURE_KIND_3D_CELL, &gPlaceOnStickSp10Files, work->mWantedKinds[stick][i] << 1, -1, 0x8008);
             PlacePicture(gPlaceOnStickPictures.mPictures[i + 0x30 + stick * 4],
                          gPlaceOnStickPictures.mPictures[stick + 0x3c]->mX, (s16) (0x78 - i * 0x14), 1);
         }

@@ -5,25 +5,25 @@
 #include "cell_data_unpack.h"
 #include "code_02076fc8.h"
 
-typedef struct Unk02076bd8 {
-    /* 00 */ u16 mUnk_00;
+typedef struct ExtendedAnimGroup {
+    /* 00 */ u16 mCount;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u32 *mUnk_04;
-    /* 08 */ u32 *mUnk_08;
-} Unk02076bd8;
+    /* 08 */ u32 *mEntries;
+} ExtendedAnimGroup;
 
-typedef struct Unk02076bd8B {
-    /* 00 */ u16 mUnk_00;
+typedef struct ExtendedAnimTable {
+    /* 00 */ u16 mCount;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ Unk02076bd8 *mUnk_04;
-} Unk02076bd8B;
+    /* 04 */ ExtendedAnimGroup *mGroups;
+} ExtendedAnimTable;
 
-struct Unk02076bd8C {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ Unk02076bd8B mUnk_08;
+struct ExtendedAnimBlock {
+    /* 00 */ u8 mHeader[8];
+    /* 08 */ ExtendedAnimTable mTable;
 };
 
 void NNS_G2dUnpackNAN(AnimBank *bank);
-void func_02076d50(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
-s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
+void UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *file, AnimBank **bank);
+BOOL UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank);
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank);

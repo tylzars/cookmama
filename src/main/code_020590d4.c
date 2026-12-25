@@ -332,7 +332,8 @@ void TearLeafPieceInit(void) {
 
     piece = GetCurrentTask();
     index = piece->mPieceIndex;
-    piece->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafSp10Files, index % 2 + (index / 4 << 1) + 1, -1, 0x83);
+    piece->mPicture =
+        CreatePicture(PICTURE_KIND_3D_CELL, &gTearLeafSp10Files, index % 2 + (index / 4 << 1) + 1, -1, 0x83);
     piece->mPicture->mX = piece->mX;
     piece->mPicture->mY = piece->mY;
     piece->mPicture->mPriority = 0x16 - piece->mPieceIndex;

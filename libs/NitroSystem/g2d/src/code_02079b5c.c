@@ -4,199 +4,201 @@
 #include "code_02078b2c.h"
 #include "main/code_0202dfd8.h"
 
-static inline struct Unk0207bd88T *func_02079b5c_inline(void) {
-    if (data_02116548 != 0) {
-        data_020c2b18[0].mUnk_10 = data_021166d4[data_02116550].mUnk_10;
-        data_020c2b18[0].mUnk_14 = data_021166d4[data_02116550].mUnk_14;
-        return data_020c2b18;
+static inline struct Unk0207bd88T *GetCallbackMtx(void) {
+    if (gTranslateOnly != 0) {
+        gTranslationMtx[0].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
+        gTranslationMtx[0].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+        return gTranslationMtx;
     }
-    return &data_021166d4[data_02116550];
+    return &gMtxStack[gMtxStackTop];
 }
 
-static inline s32 func_02079c14_inline(const struct Unk0202e848 *a0, enum Unk0202e848_84 a1) {
-    return a0->mUnk_84 & a1;
+static inline s32 GetOverwriteBits(const struct CellRenderer *renderer, enum Unk0202e848_84 bit) {
+    return renderer->mOverwriteBits & bit;
 }
 
-static inline s32 func_02079c14_inline2(const struct Unk02079c14B *a0) {
-    return (a0->mUnk_04.h & 0xf000) >> 0xc;
+static inline s32 GetOamPaletteNumber(const struct RendererOam *oam) {
+    return (oam->mAttr2.h & 0xf000) >> 0xc;
 }
 
-static inline void func_02079c14_inline3(struct Unk02079c14B *a0, enum Unk0202e848_8c a1, s32 a2) {
-    a0->mUnk_00 = (a0->mUnk_00 & ~0xc00) | (a1 << 0xa);
-    a0->mUnk_04.h = (a0->mUnk_04.h & ~0xf000) | (a2 << 0xc);
+static inline void SetOamModeAndPalette(struct RendererOam *oam, enum Unk0202e848_8c mode, s32 palette) {
+    oam->mUnk_00 = (oam->mUnk_00 & ~0xc00) | (mode << 0xa);
+    oam->mAttr2.h = (oam->mAttr2.h & ~0xf000) | (palette << 0xc);
 }
 
-void func_0207a240(const struct Unk0207bd88T *a0, const struct Unk0207bd88T *a1, struct Unk0207bd88T *a2) {
-    struct Unk0207bd88T b0;
-    struct Unk0207bd88T *v1;
+void ConcatAffineMtx(const struct Unk0207bd88T *left, const struct Unk0207bd88T *right, struct Unk0207bd88T *out) {
+    struct Unk0207bd88T temp;
+    struct Unk0207bd88T *dest;
 
-    v1 = a2;
-    if (a2 == a1) {
-        v1 = &b0;
+    dest = out;
+    if (out == right) {
+        dest = &temp;
     }
-    v1->mUnk_00 = ((s64) a0->mUnk_00 * a1->mUnk_00 + (s64) a0->mUnk_04 * a1->mUnk_08) >> 12;
-    v1->mUnk_04 = ((s64) a0->mUnk_00 * a1->mUnk_04 + (s64) a0->mUnk_04 * a1->mUnk_0c) >> 12;
-    v1->mUnk_08 = ((s64) a0->mUnk_08 * a1->mUnk_00 + (s64) a0->mUnk_0c * a1->mUnk_08) >> 12;
-    v1->mUnk_0c = ((s64) a0->mUnk_08 * a1->mUnk_04 + (s64) a0->mUnk_0c * a1->mUnk_0c) >> 12;
-    v1->mUnk_10 = (s32) (((s64) a0->mUnk_10 * a1->mUnk_00 + (s64) a0->mUnk_14 * a1->mUnk_08) >> 12) + a1->mUnk_10;
-    v1->mUnk_14 = (s32) (((s64) a0->mUnk_10 * a1->mUnk_04 + (s64) a0->mUnk_14 * a1->mUnk_0c) >> 12) + a1->mUnk_14;
-    if (v1 == &b0) {
-        *a2 = b0;
+    dest->mUnk_00 = ((s64) left->mUnk_00 * right->mUnk_00 + (s64) left->mUnk_04 * right->mUnk_08) >> 12;
+    dest->mUnk_04 = ((s64) left->mUnk_00 * right->mUnk_04 + (s64) left->mUnk_04 * right->mUnk_0c) >> 12;
+    dest->mUnk_08 = ((s64) left->mUnk_08 * right->mUnk_00 + (s64) left->mUnk_0c * right->mUnk_08) >> 12;
+    dest->mUnk_0c = ((s64) left->mUnk_08 * right->mUnk_04 + (s64) left->mUnk_0c * right->mUnk_0c) >> 12;
+    dest->mUnk_10 =
+        (s32) (((s64) left->mUnk_10 * right->mUnk_00 + (s64) left->mUnk_14 * right->mUnk_08) >> 12) + right->mUnk_10;
+    dest->mUnk_14 =
+        (s32) (((s64) left->mUnk_10 * right->mUnk_04 + (s64) left->mUnk_14 * right->mUnk_0c) >> 12) + right->mUnk_14;
+    if (dest == &temp) {
+        *out = temp;
     }
 }
 
-void func_0207a178(void) {
-    struct Unk0207bd88T *v1;
+void ResetMtxStackTop(void) {
+    struct Unk0207bd88T *mtx;
 
-    if (data_02116548 != 0) {
-        data_021166d4[data_02116550].mUnk_10 = 0;
-        data_021166d4[data_02116550].mUnk_14 = 0;
+    if (gTranslateOnly != 0) {
+        gMtxStack[gMtxStackTop].mUnk_10 = 0;
+        gMtxStack[gMtxStackTop].mUnk_14 = 0;
     } else {
-        v1 = &data_021166d4[data_02116550];
-        v1->mUnk_00 = 0x1000;
-        v1->mUnk_04 = 0;
-        v1->mUnk_08 = 0;
-        v1->mUnk_0c = 0x1000;
-        v1->mUnk_10 = 0;
-        v1->mUnk_14 = 0;
-        data_021169d4[data_02116550] = *v1;
+        mtx = &gMtxStack[gMtxStackTop];
+        mtx->mUnk_00 = 0x1000;
+        mtx->mUnk_04 = 0;
+        mtx->mUnk_08 = 0;
+        mtx->mUnk_0c = 0x1000;
+        mtx->mUnk_10 = 0;
+        mtx->mUnk_14 = 0;
+        gAffineMtxStack[gMtxStackTop] = *mtx;
     }
-    data_02116554[data_02116550] = 0;
+    gDepthStack[gMtxStackTop] = 0;
 }
 
-void func_0207a000(void) {
-    s32 v1;
-    struct Unk021165d4 *v2;
-    s32 v3;
-    u16 v5;
-    u16 v4;
-    struct Unk02116cd4 *v7;
-    struct Unk0207bd88T *v8;
-    s32 v10;
+void CacheStackAffine(void) {
+    s32 needed;
+    struct StackAffineState *state;
+    s32 current;
+    u16 group;
+    u16 index;
+    struct Unk02116cd4 *entry;
+    struct Unk0207bd88T *mtx;
+    s32 level;
 
-    v1 = 1;
-    v2 = &data_021165d4[(u16) data_02116550];
-    v3 = v2->mUnk_04;
-    if (v3 != 1 && v3 != 2) {
-        v1 = 0;
+    needed = 1;
+    state = &gStackAffineStates[(u16) gMtxStackTop];
+    current = state->mState;
+    if (current != STACK_AFFINE_PENDING && current != STACK_AFFINE_INHERITED) {
+        needed = 0;
     }
-    if (v1 == 0) {
+    if (needed == 0) {
         return;
     }
-    v4 = data_02116540;
-    if (v4 < 0x1f) {
-        data_02116540 = v4 + 1;
+    index = gAffineCacheCount;
+    if (index < 0x1f) {
+        gAffineCacheCount = index + 1;
     }
-    v5 = v2->mUnk_02;
-    v2->mUnk_00 = v4;
-    MIi_CpuClearFast(-1, data_02116cd4[v4].mUnk_10, 0x10);
-    v7 = &data_02116cd4[data_021165d4[(u16) data_02116550].mUnk_00];
-    if (data_02116548 != 0) {
-        data_020c2b18[0].mUnk_10 = data_021166d4[data_02116550].mUnk_10;
-        data_020c2b18[0].mUnk_14 = data_021166d4[data_02116550].mUnk_14;
-        v8 = data_020c2b18;
+    group = state->mGroupId;
+    state->mCacheIndex = index;
+    MIi_CpuClearFast(-1, gAffineCache[index].mUnk_10, 0x10);
+    entry = &gAffineCache[gStackAffineStates[(u16) gMtxStackTop].mCacheIndex];
+    if (gTranslateOnly != 0) {
+        gTranslationMtx[0].mUnk_10 = gMtxStack[gMtxStackTop].mUnk_10;
+        gTranslationMtx[0].mUnk_14 = gMtxStack[gMtxStackTop].mUnk_14;
+        mtx = gTranslationMtx;
     } else {
-        v8 = &data_021169d4[data_02116550];
+        mtx = &gAffineMtxStack[gMtxStackTop];
     }
-    v7->mUnk_00.mUnk_00 = (s32) v8->mUnk_00;
-    v7->mUnk_00.mUnk_04 = v8->mUnk_04;
-    v7->mUnk_00.mUnk_08 = v8->mUnk_08;
-    v7->mUnk_00.mUnk_0c = v8->mUnk_0c;
-    for (v10 = (u16) data_02116550; v10 >= 0; v10--) {
-        if (v5 != data_021165d4[v10].mUnk_02) {
+    entry->mUnk_00.mUnk_00 = (s32) mtx->mUnk_00;
+    entry->mUnk_00.mUnk_04 = mtx->mUnk_04;
+    entry->mUnk_00.mUnk_08 = mtx->mUnk_08;
+    entry->mUnk_00.mUnk_0c = mtx->mUnk_0c;
+    for (level = (u16) gMtxStackTop; level >= 0; level--) {
+        if (group != gStackAffineStates[level].mGroupId) {
             break;
         }
-        data_021165d4[v10].mUnk_04 = 3;
-        data_021165d4[v10].mUnk_00 = v4;
+        gStackAffineStates[level].mState = STACK_AFFINE_CACHED;
+        gStackAffineStates[level].mCacheIndex = index;
     }
 }
 
-void func_02079ec4(struct Unk0202e848 *a0, s32 a1) {
-    struct Unk0202e848B *v1;
-    struct Unk0207bd88T *v2;
+void RunBeforeCellCallbacks(struct CellRenderer *renderer, s32 cell) {
+    struct RendererSurface *surface;
+    struct Unk0207bd88T *mtx;
 
-    v1 = data_0211654c->mUnk_74;
-    if (v1->mUnk_34 != 0) {
-        v2 = func_02079b5c_inline();
-        if (v1->mUnk_34(a1, v2, v1) == 0) {
-            a0->mUnk_30 = 0;
+    surface = gCurrentRenderer->mCurrentSurface;
+    if (surface->mVisibilityCallback != NULL) {
+        mtx = GetCallbackMtx();
+        if (surface->mVisibilityCallback(cell, mtx, surface) == 0) {
+            renderer->mVisible = FALSE;
             return;
         }
-        a0->mUnk_30 = 1;
+        renderer->mVisible = TRUE;
     }
-    if (v1->mUnk_38 == 0) {
+    if (surface->mUserBeforeCellCallback == NULL) {
         return;
     }
-    v2 = func_02079b5c_inline();
-    v1->mUnk_38(data_0211654c, v1, a1, v2);
+    mtx = GetCallbackMtx();
+    surface->mUserBeforeCellCallback(gCurrentRenderer, surface, cell, mtx);
 }
 
-void func_02079e24(s32 a0, s32 a1) {
-    struct Unk0202e848 *v1;
-    struct Unk0202e848B *v2;
-    struct Unk0207bd88T *v3;
+void RunAfterCellCallback(s32 unused, s32 cell) {
+    struct CellRenderer *renderer;
+    struct RendererSurface *surface;
+    struct Unk0207bd88T *mtx;
 
-    v1 = data_0211654c;
-    v2 = v1->mUnk_74;
-    if (v2->mUnk_3c == 0) {
+    renderer = gCurrentRenderer;
+    surface = renderer->mCurrentSurface;
+    if (surface->mUserAfterCellCallback == NULL) {
         return;
     }
-    v3 = func_02079b5c_inline();
-    v2->mUnk_3c(v1, v2, a1, v3);
+    mtx = GetCallbackMtx();
+    surface->mUserAfterCellCallback(renderer, surface, cell, mtx);
 }
 
-void func_02079c14(struct Unk02079c14 *a0, s32 a1, s32 a2) {
-    struct Unk02079c14B *v1;
-    u16 *v2;
-    struct Unk0202e848 *v3;
-    struct Unk0202e848B *v4;
-    struct Unk0207bd88T *v5;
+void OverwriteOamAndRunCallback(struct RendererOamView *view, s32 cell, s32 index) {
+    struct RendererOam *oam;
+    u16 *table;
+    struct CellRenderer *renderer;
+    struct RendererSurface *surface;
+    struct Unk0207bd88T *mtx;
 
-    v1 = &a0->mUnk_38;
-    v2 = func_02078b38(data_0211654c);
-    if (v2 != 0) {
-        v1->mUnk_04.b.mUnk_0c = func_020780b0(v2, (u16) func_02079c14_inline2(v1));
+    oam = &view->mOam;
+    table = GetRendererPaletteTable(gCurrentRenderer);
+    if (table != NULL) {
+        oam->mAttr2.b.mUnk_0c = LookupPaletteNumber(table, (u16) GetOamPaletteNumber(oam));
     }
-    if (data_0211654c->mUnk_84 != UNK0202E848_84_0) {
-        if (func_02079c14_inline(data_0211654c, UNK0202E848_84_1)) {
-            v1->mUnk_04.b.mUnk_0a = data_0211654c->mUnk_88;
+    if (gCurrentRenderer->mOverwriteBits != UNK0202E848_84_0) {
+        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_1)) {
+            oam->mAttr2.b.mUnk_0a = gCurrentRenderer->mOverwritePriority;
         }
-        if (func_02079c14_inline(data_0211654c, UNK0202E848_84_2)) {
-            v1->mUnk_04.b.mUnk_0c = data_0211654c->mUnk_8a;
+        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_2)) {
+            oam->mAttr2.b.mUnk_0c = gCurrentRenderer->mOverwritePalette;
         }
-        if (func_02079c14_inline(data_0211654c, UNK0202E848_84_10)) {
-            v1->mUnk_04.b.mUnk_0c = (v1->mUnk_04.b.mUnk_0c + data_0211654c->mUnk_94) & 0xf;
+        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_10)) {
+            oam->mAttr2.b.mUnk_0c = (oam->mAttr2.b.mUnk_0c + gCurrentRenderer->mPaletteOffset) & 0xf;
         }
-        if (func_02079c14_inline(data_0211654c, UNK0202E848_84_4)) {
-            if (data_0211654c->mUnk_90 != 0) {
-                v1->mUnk_00 |= 0x1000;
+        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_4)) {
+            if (gCurrentRenderer->mOverwriteMosaic != 0) {
+                oam->mUnk_00 |= 0x1000;
             } else {
-                v1->mUnk_00 &= ~0x1000;
+                oam->mUnk_00 &= ~0x1000;
             }
         }
-        if (func_02079c14_inline(data_0211654c, UNK0202E848_84_8)) {
-            func_02079c14_inline3(v1, data_0211654c->mUnk_8c, func_02079c14_inline2(v1));
+        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_8)) {
+            SetOamModeAndPalette(oam, gCurrentRenderer->mOverwriteObjMode, GetOamPaletteNumber(oam));
         }
     }
-    v3 = data_0211654c;
-    v4 = v3->mUnk_74;
-    if (v4->mUnk_40 == 0) {
+    renderer = gCurrentRenderer;
+    surface = renderer->mCurrentSurface;
+    if (surface->mUserBeforeOamCallback == NULL) {
         return;
     }
-    v5 = func_02079b5c_inline();
-    v4->mUnk_40(v3, v4, a1, a2, v5);
+    mtx = GetCallbackMtx();
+    surface->mUserBeforeOamCallback(renderer, surface, cell, index, mtx);
 }
 
-void func_02079b5c(s32 a0, s32 a1, s32 a2) {
-    struct Unk0202e848 *v1;
-    struct Unk0202e848B *v2;
-    struct Unk0207bd88T *v3;
+void RunAfterOamCallback(s32 unused, s32 cell, s32 index) {
+    struct CellRenderer *renderer;
+    struct RendererSurface *surface;
+    struct Unk0207bd88T *mtx;
 
-    v1 = data_0211654c;
-    v2 = v1->mUnk_74;
-    if (v2->mUnk_44 == 0) {
+    renderer = gCurrentRenderer;
+    surface = renderer->mCurrentSurface;
+    if (surface->mUserAfterOamCallback == NULL) {
         return;
     }
-    v3 = func_02079b5c_inline();
-    v2->mUnk_44(v1, v2, a1, a2, v3);
+    mtx = GetCallbackMtx();
+    surface->mUserAfterOamCallback(renderer, surface, cell, index, mtx);
 }

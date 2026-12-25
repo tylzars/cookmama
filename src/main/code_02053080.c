@@ -318,7 +318,8 @@ void MeasureRiceCreatePictures(void) {
     void *cupTop;
 
     work = GetCurrentTask();
-    container = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceKsp00Files, gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
+    container = CreatePicture(PICTURE_KIND_3D_CELL, &gMeasureRiceKsp00Files,
+                              gMeasureRiceSp00Numbers[gMeasureRiceVariant].mUnk_04, -1, 0);
     gMeasureRicePictures.mContainerPicture = (struct Picture *) container;
     PlacePicture(container, 0x50, 0x7c, 0x14);
     if (gMeasureRiceVariant == 0) {

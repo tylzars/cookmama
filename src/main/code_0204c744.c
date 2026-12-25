@@ -263,11 +263,13 @@ void RollCoatingLiftPiece(void) {
     doneCount = work->mDoneCount;
     *doneCount = *doneCount + 1;
     if (*work->mDoneCount < gRollCoatingVariants[gRollCoatingVariant].mGoal || gRollCoatingCooking->mCookMode == 4) {
-        gRollCoatingPictures[work->mPieceIndex + 8] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0, -1, 0);
+        gRollCoatingPictures[work->mPieceIndex + 8] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0, -1, 0);
         newIndex = work->mPieceIndex;
         PlacePicture(gRollCoatingPictures[newIndex + 8], 0x80, (s16) (baseY + newIndex * 0x28),
                      (s16) (0x14 - (newIndex << 1)));
-        gRollCoatingPictures[work->mPieceIndex] = CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0x10, -1, 0);
+        gRollCoatingPictures[work->mPieceIndex] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingSp10Files, 0x10, -1, 0);
         newCoatIndex = work->mPieceIndex;
         PlacePicture(gRollCoatingPictures[newCoatIndex], 0x80, (s16) (baseY + newCoatIndex * 0x28),
                      (s16) (0x13 - (newCoatIndex << 1)));

@@ -2,22 +2,22 @@
 #include "code_0200f4ac.h"
 #include "code_0200f5bc.h"
 
-void func_020069d8(u32 data, void *destp, u32 size);
+void MIi_CpuClear32(u32 data, void *destp, u32 size);
 
 s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, u16 mpFreq,
                  u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
                  s32 ignoreFatalError) {
-    Unk0200f518 parameterBlock;
-    func_020069d8(0, &parameterBlock, 28);
-    parameterBlock.mUnk_00 = 0x1e03;
+    MpParameterBlock parameterBlock;
+    MIi_CpuClear32(0, &parameterBlock, 28);
+    parameterBlock.mFlags = 0x1e03;
     parameterBlock.mUnk_04 = mpFreq;
-    parameterBlock.mUnk_16 = defaultRetryCount;
-    parameterBlock.mUnk_18 = minPollBmpMode;
+    parameterBlock.mDefaultRetryCount = defaultRetryCount;
+    parameterBlock.mMinPollBmpMode = minPollBmpMode;
     parameterBlock.mUnk_06 = mpFreq;
-    parameterBlock.mUnk_19 = singlePacketMode;
-    parameterBlock.mUnk_1a = ignoreFatalError;
+    parameterBlock.mSinglePacketMode = singlePacketMode;
+    parameterBlock.mIgnoreFatalError = ignoreFatalError;
     if (fixFreqMode != 0) {
-        parameterBlock.mUnk_00 |= 4;
+        parameterBlock.mFlags |= 4;
         parameterBlock.mUnk_08 = mpFreq;
     }
     return StartMpFromParameterBlock(callback, recvBuf, recvBufSize, sendBuf, (u32) sendBufSize, &parameterBlock);

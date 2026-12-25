@@ -166,7 +166,8 @@ void TossPanPlay(void) {
                 yPos =
                     gTossPanPictures.mPanPicture->mY - 0x18 + (u16) ((u32) ((random4->mValue >> 0x10) * 0x30) >> 0x10);
             } while (TossPanIsInPan(xPos, yPos) == 0);
-            gTossPanPictures.mPictures[work->mPieceCount] = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanSp00Files, -1, 2, 0);
+            gTossPanPictures.mPictures[work->mPieceCount] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanSp00Files, -1, 2, 0);
             PlacePicture(gTossPanPictures.mPictures[work->mPieceCount], xPos, yPos, 2);
             piece = work->mPieceCount;
             gTossPanPieceOffsetY[piece] = gTossPanPictures.mPanPicture->mY - gTossPanPictures.mPictures[piece]->mY;

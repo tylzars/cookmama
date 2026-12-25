@@ -223,12 +223,13 @@ void SliceUpCreatePieces(void) {
     for (i = 0; i < gSliceUpItem->mPieceCounts[work->mPatternIndex]; i++) {
         if (gSliceUpVariant != 0xe) {
             slot = i + 0xc;
-            gSliceUpSprites[slot] =
-                CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex] + 1, -1, 0);
+            gSliceUpSprites[slot] = CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files,
+                                                  gSliceUpItem->mCells[work->mPatternIndex] + 1, -1, 0);
             PlacePicture(gSliceUpSprites[slot], 0x80 - spacing + i * spacing * 2, 0x5a, 1);
             SetPictureWindowMode(gSliceUpSprites[slot]);
         }
-        gSliceUpSprites[i] = CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex], -1, 0);
+        gSliceUpSprites[i] =
+            CreatePicture(PICTURE_KIND_MAIN, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex], -1, 0);
         PlacePicture(gSliceUpSprites[i], 0x80 - spacing + i * spacing * 2, 0x5a, 2);
     }
     if (gSliceUpVariant != 0xe) {

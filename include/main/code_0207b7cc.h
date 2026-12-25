@@ -3,12 +3,12 @@
 #include "types.h"
 #include "main/code_0202dfd8.h"
 
-struct Unk0202e848;
-struct Unk0202e848B;
-struct Unk0207b900;
-struct Unk0207ba00;
-struct Unk020780bcB;
-struct Unk020781c0B;
+struct CellRenderer;
+struct RendererSurface;
+struct RendererFlipView;
+struct RendererProxyView;
+struct PaletteProxy;
+struct ImageProxy;
 struct Unk0207bd88S;
 struct Unk0207bd88T;
 struct Unk0207bd88W;
@@ -49,18 +49,18 @@ struct OamAttr01Bits {
 
 extern const struct Unk0207bd88T gIdentityAffine;
 
-void BeginCellRender(struct Unk0202e848 *renderer);
-void SetRendererFlip(struct Unk0207b900 *renderer, s32 flipH, s32 flipV);
-BOOL IsRendererFlipV(struct Unk0202e848 *renderer);
-BOOL IsRendererFlipH(struct Unk0202e848 *renderer);
-void SetRendererSurface(struct Unk0202e848 *renderer, struct Unk0202e848B *surface);
-void SetRendererDepth(struct Unk0202e848 *renderer, s32 depth);
+void BeginCellRender(struct CellRenderer *renderer);
+void SetRendererFlip(struct RendererFlipView *renderer, s32 flipH, s32 flipV);
+BOOL IsRendererFlipV(struct CellRenderer *renderer);
+BOOL IsRendererFlipH(struct CellRenderer *renderer);
+void SetRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface);
+void SetRendererDepth(struct CellRenderer *renderer, s32 depth);
 void SetRendererAffine(struct Unk0207bd88T *affine, struct Unk02116cd4 *cache);
 void SetRendererMtx(struct Unk0207bd88T *affine);
-void SetRendererOamCallbacks(struct Unk0202e848 *renderer, s32 (*registerOam)(), s32 (*registerAffine)());
-void SetRendererProxies(struct Unk0207ba00 *renderer, struct Unk020781c0B *image, struct Unk020780bcB *pltt);
-void InitCellRenderer(struct Unk0202e848 *renderer);
-void DrawCellQuads(struct Unk0202e848B *surface, struct Unk0207bd88X *cell);
+void SetRendererOamCallbacks(struct CellRenderer *renderer, s32 (*registerOam)(), s32 (*registerAffine)());
+void SetRendererProxies(struct RendererProxyView *renderer, struct ImageProxy *image, struct PaletteProxy *pltt);
+void InitCellRenderer(struct CellRenderer *renderer);
+void DrawCellQuads(struct RendererSurface *surface, struct Unk0207bd88X *cell);
 void DrawFlippedOamQuad(s32 *oam);
-void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell);
+void DrawCellOam(struct RendererSurface *surface, struct Unk0207bd88X *cell);
 void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct Vec2Fx *origin);

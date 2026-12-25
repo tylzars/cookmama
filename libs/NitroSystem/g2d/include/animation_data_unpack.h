@@ -19,7 +19,7 @@ typedef struct NNSG2dAnimSequenceData {
 } NNSG2dAnimSequenceData;
 
 typedef struct NNSG2dAnimDataSRT NNSG2dAnimDataSRT;
-typedef struct Unk02076bd8C Unk02076bd8C;
+typedef struct ExtendedAnimBlock ExtendedAnimBlock;
 
 typedef struct AnimBank {
     /* 00 */ u16 mNumSequences;
@@ -28,7 +28,7 @@ typedef struct AnimBank {
     /* 08 */ NNSG2dAnimFrameData *mPFrameArrayHead;
     /* 0c */ NNSG2dAnimDataSRT *mPAnimContents;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ Unk02076bd8C *mUnk_14;
+    /* 14 */ ExtendedAnimBlock *mUnk_14;
 } AnimBank;
 
 struct NNSG2dAnimDataSRT {

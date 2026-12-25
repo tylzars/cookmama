@@ -219,8 +219,8 @@ void PanFryPlay(void) {
     }
     next = work->mSpawnedCount;
     if (next < work->mNoteCount && work->mNoteFrames >= gPanFryNoteDelays[gPanFryStage->mStageIndex]) {
-        ((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 6] =
-            CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, gPanFryNoteCells[gPanFryNoteList->mNotes[(s16) next].mKind], -1, 0);
+        ((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 6] = CreatePicture(
+            PICTURE_KIND_SUB, &gPanFryUp00Files, gPanFryNoteCells[gPanFryNoteList->mNotes[(s16) next].mKind], -1, 0);
         PlacePicture(((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 6], 0xfa, 0xb4, 1);
         ((struct Picture **) &gPanFryPictures)[work->mSpawnedCount + 0x1a] =
             CreatePicture(PICTURE_KIND_SUB, &gPanFryUp00Files, 9, -1, PICTURE_SCALED);
@@ -289,7 +289,8 @@ void PanFryPlay(void) {
                             break;
                         case 5:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                gPanFryPictures.mFoodDropPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, 4, -1, 0);
+                                gPanFryPictures.mFoodDropPicture =
+                                    CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, 4, -1, 0);
                                 PlacePicture(gPanFryPictures.mFoodDropPicture, 0x81, 0,
                                              (s16) (gPanFryPictures.mFoodPicture->mPriority - 1));
                                 work->mFlags |= PANFRY_FLAG_HAS_FOOD_DROP;
@@ -333,7 +334,8 @@ void PanFryPlay(void) {
                             break;
                         case 8:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-                                gPanFryPictures.mAddedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, -1, 0, 0);
+                                gPanFryPictures.mAddedPicture =
+                                    CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryIc01Files, -1, 0, 0);
                                 PlacePicture(gPanFryPictures.mAddedPicture, 0x81, 0x3d,
                                              (s16) (gPanFryPictures.mFoodPicture->mPriority - 1));
                                 ShowCaption(

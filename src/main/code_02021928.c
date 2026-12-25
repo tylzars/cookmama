@@ -10,8 +10,6 @@
 // 1: info_U01_oj01
 struct PictureFiles gStepResultFiles[2];
 
-
-
 void StepResultExit(struct StepResultWork *work) {
     s32 i;
     struct Picture **slot;
@@ -74,7 +72,8 @@ void CreateStepResultPictures(struct StepResultWork *work) {
     work->mUnk_3c = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 1, 0);
     PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_3c, 0x2000);
-    work->mUnk_40 = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
+    work->mUnk_40 =
+        CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
     PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
     if (cooking->mCookMode != 4) {
         return;

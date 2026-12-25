@@ -204,10 +204,12 @@ void CutShapePlay(void) {
             gCutShapePictures.mCutterPicture->mX = -0x32;
         } else {
             PlaySoundEffect(0x79);
-            gCutShapePictures.mPictures[work->mCutCount + 2] = CreatePicture(PICTURE_KIND_3D_CELL, &gCutShapeSp10Files, 0, -1, 0);
+            gCutShapePictures.mPictures[work->mCutCount + 2] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gCutShapeSp10Files, 0, -1, 0);
             cutter = gCutShapePictures.mCutterPicture;
             PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 2], cutter->mX, cutter->mY, 9);
-            gCutShapePictures.mPictures[work->mCutCount + 0x66] = CreatePicture(PICTURE_KIND_3D_CELL, &gCutShapeSp10Files, 1, -1, 0);
+            gCutShapePictures.mPictures[work->mCutCount + 0x66] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gCutShapeSp10Files, 1, -1, 0);
             cutterAgain = gCutShapePictures.mCutterPicture;
             PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 0x66], cutterAgain->mX, cutterAgain->mY, 0xa);
             if (CutShapeFits(0xe) != 0) {

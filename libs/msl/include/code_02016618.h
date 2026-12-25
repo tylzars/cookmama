@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-s32 func_02016618(s32 a0);
-s32 func_0201661c(void);
+s32 NopMsl(s32 value);
+s32 NopAlwaysZeroUncalled(void);

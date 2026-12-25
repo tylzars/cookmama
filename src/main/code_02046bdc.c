@@ -474,7 +474,8 @@ void PourHotWaterCreatePictures(void) {
     y = 0x78;
     do {
         slot = i + 3;
-        gPourHotWaterPictures.mPictures[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp10Files, i, -1, PICTURE_SUB_OBJ_MODE);
+        gPourHotWaterPictures.mPictures[slot] =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterSp10Files, i, -1, PICTURE_SUB_OBJ_MODE);
         PlacePicture(gPourHotWaterPictures.mPictures[slot], 0x70, y, 8);
         i++;
         gPourHotWaterPictures.mPictures[slot]->mAlpha = 0;

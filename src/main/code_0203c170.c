@@ -353,7 +353,8 @@ void SeparateYolkPour(void) {
             }
             gSeparateYolkSprites[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, 3, flags);
             PlacePicture(gSeparateYolkSprites[2], xPos, 0x5d, 0xd);
-            gSeparateYolkSprites[3] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, work->mSide, flags);
+            gSeparateYolkSprites[3] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, work->mSide, flags);
             PlacePicture(gSeparateYolkSprites[3], xPos, 0x60, 0xe);
             PlaySoundEffect(0x32);
         } else if (distance <= 0x20) {
@@ -363,10 +364,12 @@ void SeparateYolkPour(void) {
             } else {
                 midX = gSeparateYolkSprites[side]->mX - gap / 2;
             }
-            gSeparateYolkSprites[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, 2, (u16) (flags | PICTURE_SCALED));
+            gSeparateYolkSprites[2] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, 2, (u16) (flags | PICTURE_SCALED));
             PlacePicture(gSeparateYolkSprites[2], midX, 0x5d, 0xd);
             gSeparateYolkSprites[2]->mScaleX = (gap << 0xc) / 0x20;
-            gSeparateYolkSprites[3] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, work->mSide, flags);
+            gSeparateYolkSprites[3] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, work->mSide, flags);
             PlacePicture(gSeparateYolkSprites[3], midX, 0x60, 0xe);
             work->mAmount += gSeparateYolkSprites[1]->mX - gSeparateYolkSprites[0]->mX;
             if (work->mAmount >= work->mGoal) {
@@ -382,7 +385,8 @@ void SeparateYolkPour(void) {
             }
             gSeparateYolkSprites[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, 6, flags);
             PlacePicture(gSeparateYolkSprites[2], xPos, 0x5d, 0xc);
-            gSeparateYolkSprites[3] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, work->mSide + 4, flags);
+            gSeparateYolkSprites[3] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateYolkSp00Files, -1, work->mSide + 4, flags);
             PlacePicture(gSeparateYolkSprites[3], xPos, 0x60, 0xd);
             work->mFlags = work->mFlags | SEPARATE_YOLK_DROPPED;
             PlaySoundEffect(0x19);

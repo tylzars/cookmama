@@ -1,9 +1,9 @@
 #include "code_02016618.h"
 
-s32 func_0201661c(void) {
+s32 NopAlwaysZeroUncalled(void) {
     return 0;
 }
 
-s32 func_02016618(s32 a0) {
-    return a0;
+s32 NopMsl(s32 value) {
+    return value;
 }

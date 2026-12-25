@@ -68,7 +68,8 @@ void AdvanceSeparateStockControl(void) {
             PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
             work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1, 0, 0);
             PlacePicture(work->mPictures[1], 0x80, 0x60, 0x1e);
-            work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
+            work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockSp10Files, -1,
+                                               work->mPictures[1]->mImageIndex + 6, 0);
             PlacePicture(work->mPictures[2], 0x80, 0x60, 0x16);
             work->mState++;
             break;

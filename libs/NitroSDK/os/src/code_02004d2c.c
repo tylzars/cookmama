@@ -79,7 +79,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(), void *arg, void *stack, u
     ThreadInitContext(thread, func, (u8 *) stack - 4);
     thread->mR0 = (u32) arg;
     thread->mLr = OS_ExitThread;
-    func_020069d8(0, v3 + 4, stackSize - 8);
+    MIi_CpuClear32(0, v3 + 4, stackSize - 8);
     thread->mMutex = 0;
     thread->mMutexQueue.mHead = 0;
     thread->mMutexQueue.mTail = 0;
@@ -87,7 +87,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(), void *arg, void *stack, u
     thread->mQueue = 0;
     thread->mLinkNext = 0;
     thread->mLinkPrev = thread->mLinkNext;
-    func_020069d8(0, thread->mSpecific, sizeof(thread->mSpecific));
+    MIi_CpuClear32(0, thread->mSpecific, sizeof(thread->mSpecific));
     thread->mAlarmForSleep = 0;
     OS_RestoreInterrupts(v1);
 }

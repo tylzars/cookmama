@@ -76,7 +76,8 @@ void AdvanceIntro(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, GetMess02Files(), work->mImageIndex, -1, PICTURE_SCALED);
+            work->mPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, GetMess02Files(), work->mImageIndex, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 0);
             work->mPicture->mScaleY = 0;
             flat = work->mPicture;
@@ -352,7 +353,8 @@ void AdvanceResult(void) {
             }
             work->mStateFrames = 0;
             for (pictureIndex = 0; pictureIndex < 6; pictureIndex++) {
-                work->mPictures[pictureIndex + 5] = CreatePicture(PICTURE_KIND_3D_CELL, &gResultInfoD02Files, -1, pictureIndex, 0);
+                work->mPictures[pictureIndex + 5] =
+                    CreatePicture(PICTURE_KIND_3D_CELL, &gResultInfoD02Files, -1, pictureIndex, 0);
                 PlacePicture(work->mPictures[pictureIndex + 5], 0x80, 0x60, 0);
             }
             work->mState = work->mState - 1;

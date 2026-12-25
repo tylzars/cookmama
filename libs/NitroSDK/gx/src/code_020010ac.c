@@ -31,9 +31,9 @@ s32 GX_Init(void) {
         reg_GX_MASTER_BRIGHT = 0;
         MI_DmaFill32(GXi_DmaId, (void *) 0x4001000, 0, 0x70);
     } else {
-        func_020069d8(0, (void *) 0x4000008, 0x60);
+        MIi_CpuClear32(0, (void *) 0x4000008, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
-        func_020069d8(0, (void *) 0x4001000, 0x70);
+        MIi_CpuClear32(0, (void *) 0x4001000, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;

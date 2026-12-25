@@ -308,8 +308,8 @@ void RemoveTendonCreatePictures(void) {
         } while (work->mIsOffsetUsed[offsetIndex] == TRUE);
         work->mIsOffsetUsed[offsetIndex] = TRUE;
         gRemoveTendonTendons[i].mIsSideways = RemoveTendonRandom(2);
-        gRemoveTendonTendons[i].mPicture =
-            CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveTendonSp00Files, 0, gRemoveTendonTendons[i].mIsSideways + 4, PICTURE_SUB_OBJ_MODE);
+        gRemoveTendonTendons[i].mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRemoveTendonSp00Files, 0,
+                                                         gRemoveTendonTendons[i].mIsSideways + 4, PICTURE_SUB_OBJ_MODE);
         gRemoveTendonTendons[i].mPicture->mX =
             gRemoveTendonPictures.mPictures[0]->mX + gRemoveTendonOffsets[offsetIndex].mX;
         gRemoveTendonTendons[i].mPicture->mX += (s16) RemoveTendonRandom(8);

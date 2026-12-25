@@ -2,9 +2,9 @@
     .arm
 
 // Fills r2 bytes at r1 with the word r0, a word at a time.
-    .global func_020069d8
-    .type func_020069d8, @function
-func_020069d8:
+    .global MIi_CpuClear32
+    .type MIi_CpuClear32, @function
+MIi_CpuClear32:
     // ip = end address
     add ip, r1, r2
 func_020069d8_loop:
@@ -14,4 +14,4 @@ func_020069d8_loop:
     blt func_020069d8_loop
     // the end is reached: return
     bx lr
-    .size func_020069d8, . - func_020069d8
+    .size MIi_CpuClear32, . - MIi_CpuClear32

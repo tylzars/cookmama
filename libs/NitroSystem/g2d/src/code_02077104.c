@@ -4,126 +4,128 @@
 #include "registers.h"
 #include "fixed_arctangent.h"
 
-u16 data_02115574;
+u16 gQuadPolygonId;
 
-static inline void SendTranslation(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_TRANS = a0;
-    reg_G3_MTX_TRANS = a1;
-    reg_G3_MTX_TRANS = a2;
+static inline void SendTranslation(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
 }
 
-static inline void SendScale(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_SCALE = a0;
-    reg_G3_MTX_SCALE = a1;
-    reg_G3_MTX_SCALE = a2;
+static inline void SendScale(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_SCALE = x;
+    reg_G3_MTX_SCALE = y;
+    reg_G3_MTX_SCALE = z;
 }
 
-static inline void SendTextureParam(enum Unk020771b8D_08 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5) {
-    reg_G3_TEXIMAGE_PARAM = (a5 >> 3) | (a0 << 0x1a) | (a1 << 0x1e) | (a2 << 0x14) | (a3 << 0x17) | (a4 << 0x1d);
+static inline void SendTextureParam(enum QuadTexFormat format, s32 topBits, s32 sizeS, s32 sizeT, s32 color0Transparent,
+                                    u32 address) {
+    reg_G3_TEXIMAGE_PARAM = (address >> 3) | (format << 0x1a) | (topBits << 0x1e) | (sizeS << 0x14) | (sizeT << 0x17) |
+                            (color0Transparent << 0x1d);
 }
 
-static inline void SendPaletteBase(u32 a0, enum Unk020771b8D_08 a1) {
-    reg_G3_TEXPLTT_BASE = a0 >> (4 - (a1 == UNK020771B8D_08_2));
+static inline void SendPaletteBase(u32 address, enum QuadTexFormat format) {
+    reg_G3_TEXPLTT_BASE = address >> (4 - (format == UNK020771B8D_08_2));
 }
 
-static inline void SendTexCoord(u16 a0, u16 a1) {
-    reg_G3_TEXCOORD = a0 | (a1 << 0x10);
+static inline void SendTexCoord(u16 coordS, u16 coordT) {
+    reg_G3_TEXCOORD = coordS | (coordT << 0x10);
 }
 
-static inline void SendVertex(u32 a0) {
-    reg_G3_VTX_10 = a0;
+static inline void SendVertex(u32 packed) {
+    reg_G3_VTX_10 = packed;
 }
 
-static inline void DrawQuad(s16 a0, s16 a1, s16 a2, s16 a3) {
+static inline void DrawQuad(s16 left, s16 top, s16 right, s16 bottom) {
     reg_G3_BEGIN_VTXS = 1;
-    SendTexCoord(a0, a3);
+    SendTexCoord(left, bottom);
     SendVertex(0x83e0);
-    SendTexCoord(a2, a3);
+    SendTexCoord(right, bottom);
     SendVertex(0x8020);
-    SendTexCoord(a2, a1);
+    SendTexCoord(right, top);
     SendVertex(0xf8020);
-    SendTexCoord(a0, a1);
+    SendTexCoord(left, top);
     SendVertex(0xf83e0);
     reg_G3_END_VTXS = 0;
 }
 
-void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk020771b8C *a2) {
-    s32 v1 = 0;
-    s32 v2 = a0->mUnk_04 << 0xc;
-    s32 v3 = 0;
-    s32 v4 = a0->mUnk_06 << 0xc;
+void DrawImageQuadEx(struct Unk020771b8 *placement, struct Unk020771b8B *texture, struct ImageQuadSource *source) {
+    s32 left = 0;
+    s32 right = placement->mUnk_04 << 0xc;
+    s32 top = 0;
+    s32 bottom = placement->mUnk_06 << 0xc;
 
-    if (func_02077118(8) != 0) {
-        v1 = a2->mUnk_1c;
-        v2 = a2->mUnk_24;
-        v3 = a2->mUnk_20;
-        v4 = a2->mUnk_28;
+    if (GetQuadDrawMaskBits(QUAD_DRAW_SOURCE_RECT) != 0) {
+        left = source->mSourceLeft;
+        right = source->mSourceRight;
+        top = source->mSourceTop;
+        bottom = source->mSourceBottom;
     }
-    if (func_02077118(0x10) != 0) {
-        if (a2->mUnk_2c != 0) {
-            s32 v5 = v1;
-            v1 = v2;
-            v2 = v5;
+    if (GetQuadDrawMaskBits(QUAD_DRAW_FLIP) != 0) {
+        if (source->mFlipX != 0) {
+            s32 swapX = left;
+            left = right;
+            right = swapX;
         }
-        if (a2->mUnk_30 != 0) {
-            s32 v6 = v3;
-            v3 = v4;
-            v4 = v6;
+        if (source->mFlipY != 0) {
+            s32 swapY = top;
+            top = bottom;
+            bottom = swapY;
         }
     }
-    SendTranslation(a0->mUnk_00 + (a0->mUnk_04 >> 1) << 0xc, a0->mUnk_02 + (a0->mUnk_06 >> 1) << 0xc,
-                    a0->mUnk_0a << 0xc);
-    if (func_02077118(0x20) != 0) {
-        SendTranslation(a2->mUnk_34 << 0xc, a2->mUnk_36 << 0xc, 0);
+    SendTranslation(placement->mUnk_00 + (placement->mUnk_04 >> 1) << 0xc,
+                    placement->mUnk_02 + (placement->mUnk_06 >> 1) << 0xc, placement->mUnk_0a << 0xc);
+    if (GetQuadDrawMaskBits(QUAD_DRAW_PIVOT) != 0) {
+        SendTranslation(source->mPivotX << 0xc, source->mPivotY << 0xc, 0);
     }
-    if (func_02077118(0x40) != 0) {
-        MultRotationX(FX_SinIdx(a2->mUnk_38), FX_CosIdx(a2->mUnk_38));
-        MultRotationY(FX_SinIdx(a2->mUnk_3a), FX_CosIdx(a2->mUnk_3a));
+    if (GetQuadDrawMaskBits(QUAD_DRAW_ROTATE_XY) != 0) {
+        MultRotationX(FX_SinIdx(source->mAngleX), FX_CosIdx(source->mAngleX));
+        MultRotationY(FX_SinIdx(source->mAngleY), FX_CosIdx(source->mAngleY));
     }
-    G3_RotZ(FX_SinIdx(a0->mUnk_08), FX_CosIdx(a0->mUnk_08));
-    if (func_02077118(0x20) != 0) {
-        SendTranslation(-a2->mUnk_34 << 0xc, -a2->mUnk_36 << 0xc, 0);
+    G3_RotZ(FX_SinIdx(placement->mUnk_08), FX_CosIdx(placement->mUnk_08));
+    if (GetQuadDrawMaskBits(QUAD_DRAW_PIVOT) != 0) {
+        SendTranslation(-source->mPivotX << 0xc, -source->mPivotY << 0xc, 0);
     }
-    SendScale(a0->mUnk_04 << 0xc, a0->mUnk_06 << 0xc, 0x1000);
-    if (func_02077118(2) != 0) {
-        struct Unk020771b8D *v7 = a1->mUnk_0c;
+    SendScale(placement->mUnk_04 << 0xc, placement->mUnk_06 << 0xc, 0x1000);
+    if (GetQuadDrawMaskBits(QUAD_DRAW_TEXTURE) != 0) {
+        struct Unk020771b8D *image = texture->mUnk_0c;
 
-        if (v7 != 0) {
-            SendTextureParam(v7->mUnk_08, 1, v7->mUnk_00, v7->mUnk_04, v7->mUnk_10, a1->mUnk_10);
-            if ((u32) (v7->mUnk_08 - 2) <= 2) {
-                SendPaletteBase(a1->mUnk_14 + (a1->mUnk_18 << 5), v7->mUnk_08);
+        if (image != NULL) {
+            SendTextureParam(image->mUnk_08, 1, image->mUnk_00, image->mUnk_04, image->mUnk_10, texture->mUnk_10);
+            if ((u32) (image->mUnk_08 - 2) <= 2) {
+                SendPaletteBase(texture->mUnk_14 + (texture->mUnk_18 << 5), image->mUnk_08);
             }
         }
     }
-    if (func_02077118(1) != 0) {
-        if (a0->mUnk_0b == 0) {
+    if (GetQuadDrawMaskBits(QUAD_DRAW_ALPHA) != 0) {
+        if (placement->mUnk_0b == 0) {
             return;
         }
-        reg_G3_POLYGON_ATTR = (data_02115574 << 0x18) | 0xc0 | (a0->mUnk_0b << 0x10);
+        reg_G3_POLYGON_ATTR = (gQuadPolygonId << 0x18) | 0xc0 | (placement->mUnk_0b << 0x10);
     }
-    if (func_02077118(4) != 0) {
-        reg_G3_COLOR = a1->mUnk_1a;
+    if (GetQuadDrawMaskBits(QUAD_DRAW_COLOR) != 0) {
+        reg_G3_COLOR = texture->mUnk_1a;
     }
-    DrawQuad(v1 >> 8, v3 >> 8, v2 >> 8, v4 >> 8);
+    DrawQuad(left >> 8, top >> 8, right >> 8, bottom >> 8);
 }
 
-s32 data_02115578;
+s32 gQuadDrawMask;
 
-void func_0207713c(void) {
+void SetupOrthoProjection(void) {
     reg_G3_VIEWPORT = 0xbfff0000;
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_MODE = 1;
 }
 
-void func_0207712c(s32 a0) {
-    data_02115578 = a0;
+void SetQuadDrawMask(s32 mask) {
+    gQuadDrawMask = mask;
 }
 
-s32 func_02077118(s32 a0) {
-    return data_02115578 & a0;
+s32 GetQuadDrawMaskBits(s32 bits) {
+    return gQuadDrawMask & bits;
 }
 
-void func_02077104(void *a0) {
-    func_020771b8(a0, a0, a0);
+void DrawImageQuad(void *quad) {
+    DrawImageQuadEx(quad, quad, quad);
 }

@@ -162,7 +162,8 @@ void MeltButterAddTrailSprite(void) {
         }
     }
     if (isFree == 1) {
-        gMeltButterTrailSprites[work->mTrailCount] = CreatePicture(PICTURE_KIND_3D_IMAGE, &gMeltButterFiles[1], 3, -1, PICTURE_SUB_OBJ_MODE);
+        gMeltButterTrailSprites[work->mTrailCount] =
+            CreatePicture(PICTURE_KIND_3D_IMAGE, &gMeltButterFiles[1], 3, -1, PICTURE_SUB_OBJ_MODE);
         gMeltButterTrailSprites[work->mTrailCount]->mX = x;
         gMeltButterTrailSprites[work->mTrailCount]->mY = y;
         gMeltButterTrailSprites[work->mTrailCount]->mPriority = 9;

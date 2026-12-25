@@ -187,7 +187,8 @@ void StuffCreatePictures(void) {
     struct Picture *pieceBackPicture;
 
     work = GetCurrentTask();
-    work->mBasePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp00Files, gStuffVariant == STUFF_VARIANT_GARNISH, -1, 0);
+    work->mBasePicture =
+        CreatePicture(PICTURE_KIND_3D_CELL, &gStuffSp00Files, gStuffVariant == STUFF_VARIANT_GARNISH, -1, 0);
     work->mBasePicture->mX = 0x40;
     work->mBasePicture->mY = 0x68;
     work->mBasePicture->mPriority = 0x32;
@@ -244,7 +245,8 @@ void StuffPlay(void) {
     work = GetCurrentTask();
     ended = FALSE;
     gStuffPlayFuncs[work->mState]();
-    if (work->mState == STUFF_STATE_CIRCLE && (GetClockState() == CLOCK_TIME_UP || work->mStuffedCount == 5 || work->mTakenCount == 0x3c)) {
+    if (work->mState == STUFF_STATE_CIRCLE &&
+        (GetClockState() == CLOCK_TIME_UP || work->mStuffedCount == 5 || work->mTakenCount == 0x3c)) {
         ended = TRUE;
     }
     if ((u32) (work->mState - STUFF_STATE_PUSH_DOWN) <= 2 && GetClockState() == CLOCK_TIME_UP && work->mStep != 2) {

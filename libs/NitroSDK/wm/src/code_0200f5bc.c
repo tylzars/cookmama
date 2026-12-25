@@ -4,58 +4,59 @@
 #include "wireless_link_control.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void func_020069d8(u32 data, void *destp, u32 size);
+void MIi_CpuClear32(u32 data, void *destp, u32 size);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
-s32 StartMpFromParameterBlock(WirelessMessageCallback a0, void *a1, s32 a2, u32 a3, u16 a4, Unk0200f518 *a5) {
-    WMArm9Buf *w;
-    WMStatus *s;
-    Unk0200f5bc c;
-    s32 r;
+s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, u32 sendBuf,
+                              u16 sendBufSize, MpParameterBlock *parameterBlock) {
+    WMArm9Buf *work;
+    WMStatus *status;
+    MpStartRequest request;
+    s32 result;
 
-    w = WMi_GetSystemWork();
-    s = w->mStatusArea;
-    r = WMi_CheckStateEx(2, 7, 8);
-    if (r != 0) {
-        return r;
+    work = WMi_GetSystemWork();
+    status = work->mStatusArea;
+    result = WMi_CheckStateEx(2, 7, 8);
+    if (result != 0) {
+        return result;
     }
-    DC_InvalidateRange(&s->mOwnMemberIndex, 2);
-    DC_InvalidateRange(&s->mUnk_c6, 2);
-    if (s->mOwnMemberIndex != 0) {
-        if (s->mUnk_c6 != 1) {
+    DC_InvalidateRange(&status->mOwnMemberIndex, 2);
+    DC_InvalidateRange(&status->mUnk_c6, 2);
+    if (status->mOwnMemberIndex != 0) {
+        if (status->mUnk_c6 != 1) {
             return 3;
         }
     }
-    DC_InvalidateRange(&s->mMpFlag, 4);
-    if (s->mMpFlag == 1) {
+    DC_InvalidateRange(&status->mMpFlag, 4);
+    if (status->mMpFlag == 1) {
         return 3;
     }
-    if ((a2 & 0x3f) != 0) {
+    if ((recvBufSize & 0x3f) != 0) {
         return 6;
     }
-    if ((a4 & 0x1f) != 0) {
+    if ((sendBufSize & 0x1f) != 0) {
         return 6;
     }
-    DC_InvalidateRange(&s->mUnk_9c, 2);
-    if (s->mUnk_9c == 0) {
-        if (a2 < WM_GetMPReceiveBufferSize()) {
+    DC_InvalidateRange(&status->mUnk_9c, 2);
+    if (status->mUnk_9c == 0) {
+        if (recvBufSize < WM_GetMPReceiveBufferSize()) {
             return 6;
         }
-        if (a4 < WM_GetMPSendBufferSize()) {
+        if (sendBufSize < WM_GetMPSendBufferSize()) {
             return 6;
         }
     }
-    WMi_SetCallbackTable(14, a0);
-    func_020069d8(0, &c, 0x30);
-    c.mUnk_00 = 14;
-    c.mUnk_04 = a1;
-    c.mUnk_08 = (u32) a2 >> 1;
-    c.mUnk_0c = a3;
-    c.mUnk_10 = a4;
-    MIi_CpuCopy32(a5, &c.mUnk_14, 28);
-    r = WMi_SendCommandDirect(&c, 0x30);
-    if (r == 0) {
-        r = 2;
+    WMi_SetCallbackTable(14, callback);
+    MIi_CpuClear32(0, &request, 0x30);
+    request.mRequestId = 14;
+    request.mRecvBuf = recvBuf;
+    request.mRecvBufHalfSize = (u32) recvBufSize >> 1;
+    request.mSendBuf = sendBuf;
+    request.mSendBufSize = sendBufSize;
+    MIi_CpuCopy32(parameterBlock, &request.mParameterBlock, 28);
+    result = WMi_SendCommandDirect(&request, 0x30);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

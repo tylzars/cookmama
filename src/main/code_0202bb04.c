@@ -143,7 +143,7 @@ void ResetBgRegisters(void) {
 void InitScreens(void) {
     InitDisplayAndVramPools();
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
-    func_0207713c();
+    SetupOrthoProjection();
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     SetBrightness(-0x10);
     SetBrightness(0x10);

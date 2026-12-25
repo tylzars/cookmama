@@ -39,14 +39,16 @@ void WashRiceCreatePictures(void) {
         PlacePicture(gWashRicePictures.mLayerPictures[i], 0x80, 0x60, i * 2 + 0x14);
         gWashRicePictures.mLayerPictures[i]->mAlpha = 0x1f;
         if (gWashRiceVariants[gWashRiceVariant].mHasSecondLayers == TRUE) {
-            gWashRicePictures.mLayerPictures[i + 3] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, i + 3, -1, 0xa);
+            gWashRicePictures.mLayerPictures[i + 3] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, i + 3, -1, 0xa);
             PlacePicture(gWashRicePictures.mLayerPictures[i + 3], 0x80, 0x60, i * 2 + 0x13);
             gWashRicePictures.mLayerPictures[i + 3]->mAlpha = 0x1f;
         }
     }
     if (work->mMode == 0) {
         for (i = 0; i <= 0xa; i++) {
-            gWashRicePictures.mLayerPictures[i + 7] = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, -1, 0, 0);
+            gWashRicePictures.mLayerPictures[i + 7] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, -1, 0, 0);
             gWashRicePictures.mLayerPictures[i + 7]->mPriority = 0x17;
             SetPictureAnim(gWashRicePictures.mLayerPictures[i + 7], WashRiceCreateRandom(2));
             if (i < work->mSpotCount) {
@@ -71,8 +73,9 @@ void WashRiceCreatePictures(void) {
         PlacePicture(gWashRicePictures.mVariantPicture, 0x80, 0x60, gWashRicePictures.mLastLayerPicture->mPriority + 1);
     }
     for (i = 0; i < 0xa; i++) {
-        gWashRiceSwirlPieces.mPieces[i].mPicture = CreatePicture(
-            PICTURE_KIND_3D_CELL, &gWashRiceSp11Files, work->mMode != 0 ? 0xb : (s16) (WashRiceCreateRandom(2) + 0xb), -1, 0);
+        gWashRiceSwirlPieces.mPieces[i].mPicture =
+            CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceSp11Files,
+                          work->mMode != 0 ? 0xb : (s16) (WashRiceCreateRandom(2) + 0xb), -1, 0);
         gWashRiceSwirlPieces.mPieces[i].mRadius = WashRiceCreateRandom(work->mRadiusMax);
         gWashRiceSwirlPieces.mPieces[i].mAngle = WashRiceCreateRandom(0xffff);
         gWashRiceSwirlPieces.mPieces[i].mPicture->mX =

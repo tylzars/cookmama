@@ -29,7 +29,7 @@ NNSG2dBinaryFileHeader *LoadNcerFile(char *path, void *cells, s32 fromEnd) {
     if (data == NULL) {
         return NULL;
     }
-    func_02076e84(data, cells);
+    UnpackCellBankFile(data, cells);
     return data;
 }
 
@@ -40,7 +40,7 @@ NNSG2dBinaryFileHeader *LoadNanrFile(char *path, void *cellAnims, s32 fromEnd) {
     if (data == NULL) {
         return NULL;
     }
-    func_02076d50(data, cellAnims);
+    UnpackAnimBankFileWrapper(data, cellAnims);
     return data;
 }
 

@@ -1,66 +1,70 @@
 #pragma once
 
 #include "types.h"
+// Owner id of a free OAM or affine slot.
+#define OAM_OWNER_FREE 0xffff
+// Fill value of a cleared OAM entry.
+#define OAM_CLEARED_FILL 0xc0
 
-struct Unk02077978B;
-struct Unk02077c9cW;
-struct Unk02077c9cX;
+struct OamEntry;
+struct OamAffineView;
+struct OamAffineSlot;
 struct Unk02077c9cY;
-struct Unk02077d70;
-struct Unk02077e54;
+struct OamAffineBits;
+struct OamManager;
 struct Unk020780bc;
-struct Unk020780bcB;
-struct Unk02115580;
+struct PaletteProxy;
+struct OamBuffers;
 
-struct Unk02077978B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct OamEntry {
+    /* 0 */ u16 mAttr0;
+    /* 2 */ u16 mAttr1;
+    /* 4 */ u16 mAttr2;
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk02077d70 {
-    /* 0 */ u32 mUnk_00_0 : 8;
-    /* 1 */ u32 mUnk_00_8 : 2;
+struct OamAffineBits {
+    /* 0 */ u32 mY : 8;
+    /* 1 */ u32 mAffineMode : 2;
     /* 1 */ u32 mUnk_00_10 : 15;
-    /* 3 */ u32 mUnk_00_25 : 5;
+    /* 3 */ u32 mAffineIndex : 5;
     /* 3 */ u32 mUnk_00_30 : 2;
 };
 
-struct Unk02077c9cX {
+struct OamAffineSlot {
     /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mPA;
     /* 08 */ u8 pad_08[0x6];
-    /* 0e */ u16 mUnk_0e;
+    /* 0e */ u16 mPB;
     /* 10 */ u8 pad_10[0x6];
-    /* 16 */ u16 mUnk_16;
+    /* 16 */ u16 mPC;
     /* 18 */ u8 pad_18[0x6];
-    /* 1e */ u16 mUnk_1e;
+    /* 1e */ u16 mPD;
 };
 
-struct Unk02077c9cW {
+struct OamAffineView {
     /* 000 */ s32 pad_00[64];
-    /* 100 */ struct Unk02077c9cX mUnk_100[34];
+    /* 100 */ struct OamAffineSlot mAffines[34];
 };
 
-struct Unk02115580 {
-    /* 000 */ u16 mUnk_00[128];
-    /* 100 */ struct Unk02077978B mUnk_100[128];
-    /* 500 */ u16 mUnk_500[32];
+struct OamBuffers {
+    /* 000 */ u16 mOamOwnerIds[128];
+    /* 100 */ struct OamEntry mOam[128];
+    /* 500 */ u16 mAffineOwnerIds[32];
 };
 
-extern void (*data_020c2afc[5])(void *, s32, s32);
-extern u16 data_0211557c;
-extern struct Unk02115580 data_02115580[3];
+extern void (*gOamCopyFuncs[5])(void *, s32, s32);
+extern u16 gNextOamOwnerId;
+extern struct OamBuffers gOamBuffers[3];
 
-void func_0207795c(struct Unk02077e54 *a0);
-void func_02077978(struct Unk02077e54 *a0);
-void func_02077a88(struct Unk02077e54 *a0);
-s32 func_02077c9c(struct Unk02077e54 *a0, struct Unk02077c9cY *a1);
-s32 func_02077d70(struct Unk02077e54 *a0, struct Unk02077978B *a1, s32 a2);
-s32 func_02077e54(struct Unk02077e54 *a0, u16 a1, u16 a2, s32 a3);
-void func_02077fbc(void);
-void func_02078088(void *a0, s32 a1, s32 a2);
-void func_02078098(void *a0, s32 a1, s32 a2);
-s32 func_020780b0(u16 *a0, s32 a1);
-void func_020780bc(struct Unk020780bc *a0, s32 a1, s32 a2, struct Unk020780bcB *a3);
+void UploadAndResetOamManager(struct OamManager *manager);
+void ResetOamManager(struct OamManager *manager);
+void UploadOamManager(struct OamManager *manager);
+s32 AddOamAffine(struct OamManager *manager, struct Unk02077c9cY *mtx);
+BOOL AddOamEntry(struct OamManager *manager, struct OamEntry *source, s32 affineIndex);
+BOOL ReserveOamRange(struct OamManager *manager, u16 first, u16 count, s32 screen);
+void InitOamBuffers(void);
+void CopyToMainOam(void *source, s32 offset, s32 size);
+void CopyToSubOam(void *source, s32 offset, s32 size);
+s32 LookupPaletteNumber(u16 *table, s32 index);
+void UploadPaletteProxy(struct Unk020780bc *palette, s32 address, s32 target, struct PaletteProxy *proxy);

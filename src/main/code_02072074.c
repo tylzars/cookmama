@@ -194,9 +194,9 @@ void AddIngredientsItemInit(void) {
         work->mOverlayPicture->mY = work->mPicture->mY;
         work->mOverlayPicture->mPriority = 0xc;
     } else {
-        work->mPicture =
-            CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files,
-                          gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1, PICTURE_ROTATED);
+        work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gAddIngredientsSp10Files,
+                                       gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex, -1,
+                                       PICTURE_ROTATED);
         itemIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
         itemX = -FX_SinCosTable_[itemIndex + 1] * 0x60;
         work->mPicture->mX = itemX / 0x1000 + 0x80;

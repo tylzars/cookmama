@@ -413,7 +413,8 @@ void SautePieceInit(void) {
     frameRandom->mValue = frameRandom->mMultiplier * frameRandom->mValue + frameRandom->mIncrement;
     work->mPicture->mAngle = (u16) (((frameRandom->mValue >> 0x10) * 8) >> 0x10) * 0x2000;
     work->mPicture->mAlpha = 0;
-    work->mShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0, work->mIngredient * 6 + 5, PICTURE_ROTATED);
+    work->mShadowPicture =
+        CreatePicture(PICTURE_KIND_3D_CELL, &gSauteSp10Files, 0, work->mIngredient * 6 + 5, PICTURE_ROTATED);
     work->mShadowPicture->mX = work->mPicture->mX;
     work->mShadowPicture->mY = work->mPicture->mY;
     work->mShadowPicture->mPriority = 0x3e;

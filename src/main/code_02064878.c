@@ -116,11 +116,13 @@ void AdvancePeelShrimpWiggleOff(void) {
                 if (gPeelShrimpVariant == 1) {
                     SetPictureCell(work->mPictures[1], 3);
                     SetPictureCell(work->mPictures[0], 2);
-                    centerPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, 0, 0, PICTURE_FREE_AT_END);
+                    centerPicture =
+                        CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, 0, 0, PICTURE_FREE_AT_END);
                     centerPicture->mX = 0x80;
                     centerPicture->mY = 0x60;
                 } else {
-                    offsetPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, 0, 0, PICTURE_FREE_AT_END);
+                    offsetPicture =
+                        CreatePicture(PICTURE_KIND_3D_CELL, &gPeelShrimpSp10Files, 0, 0, PICTURE_FREE_AT_END);
                     offsetPicture->mX = 0x78;
                     offsetPicture->mY = 0x60;
                 }

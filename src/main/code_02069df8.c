@@ -389,7 +389,8 @@ void PoundRiceUpdateMallet(void) {
                 if (paceLevel < 0xa) {
                     work->mPaceLevel = paceLevel + 1;
                 }
-            } else if (handState == POUND_RICE_HAND_IN_RICE || (handState == POUND_RICE_HAND_REACH && work->mHandFrames >= 0xf)) {
+            } else if (handState == POUND_RICE_HAND_IN_RICE ||
+                       (handState == POUND_RICE_HAND_REACH && work->mHandFrames >= 0xf)) {
                 work->mHandFrames = 0;
                 FreePictureAnim(work->mHandPicture);
                 SetPictureCell(work->mHandPicture, 5);

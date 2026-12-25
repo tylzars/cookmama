@@ -1,10 +1,18 @@
 #pragma once
 
 #include "types.h"
+// Bits of gQuadDrawMask: which parts of the quad records are sent.
+#define QUAD_DRAW_ALPHA 1
+#define QUAD_DRAW_TEXTURE 2
+#define QUAD_DRAW_COLOR 4
+#define QUAD_DRAW_SOURCE_RECT 8
+#define QUAD_DRAW_FLIP 0x10
+#define QUAD_DRAW_PIVOT 0x20
+#define QUAD_DRAW_ROTATE_XY 0x40
 
 struct Unk020771b8;
 struct Unk020771b8B;
-struct Unk020771b8C;
+struct ImageQuadSource;
 struct Unk020771b8D;
 
 struct Unk020771b8 {
@@ -26,21 +34,21 @@ struct Unk020771b8B {
     /* 1a */ u16 mUnk_1a;
 };
 
-struct Unk020771b8C {
+struct ImageQuadSource {
     /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
+    /* 1c */ s32 mSourceLeft;
+    /* 20 */ s32 mSourceTop;
+    /* 24 */ s32 mSourceRight;
+    /* 28 */ s32 mSourceBottom;
+    /* 2c */ s32 mFlipX;
+    /* 30 */ s32 mFlipY;
+    /* 34 */ s16 mPivotX;
+    /* 36 */ s16 mPivotY;
+    /* 38 */ u16 mAngleX;
+    /* 3a */ u16 mAngleY;
 };
 
-enum Unk020771b8D_08 {
+enum QuadTexFormat {
     UNK020771B8D_08_0,
     UNK020771B8D_08_1,
     UNK020771B8D_08_2,
@@ -51,16 +59,16 @@ enum Unk020771b8D_08 {
 struct Unk020771b8D {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ enum Unk020771b8D_08 mUnk_08;
+    /* 08 */ enum QuadTexFormat mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mUnk_10;
 };
 
-extern s32 data_02115578;
-extern u16 data_02115574;
+extern s32 gQuadDrawMask;
+extern u16 gQuadPolygonId;
 
-void func_02077104(void *a0);
-s32 func_02077118(s32 a0);
-void func_0207712c(s32 a0);
-void func_0207713c(void);
-void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk020771b8C *a2);
+void DrawImageQuad(void *quad);
+s32 GetQuadDrawMaskBits(s32 bits);
+void SetQuadDrawMask(s32 mask);
+void SetupOrthoProjection(void);
+void DrawImageQuadEx(struct Unk020771b8 *placement, struct Unk020771b8B *texture, struct ImageQuadSource *source);

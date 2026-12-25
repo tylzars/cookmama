@@ -111,8 +111,8 @@ void AdvanceStewDropPieces(void) {
     }
     for (i = *work->mShownSetCount * 3; i < (*work->mShownSetCount + 1) * 3; i++) {
         slot = i + 0x3f;
-        (*(struct Unk02032598V *) gStewPictures).mPictures[slot] =
-            CreatePicture(PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, (i / 3 + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
+        (*(struct Unk02032598V *) gStewPictures).mPictures[slot] = CreatePicture(
+            PICTURE_KIND_3D_CELL, &gStewSp10Files, -1, (i / 3 + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
         (*(struct Unk02032598V *) gStewPictures).mPictures[slot]->mPriority = 5;
         StewScatterPiece(slot);
     }
@@ -375,7 +375,8 @@ void TenderizePlay(void) {
                 SetYajiState(YAJI_STATE_HIDE2);
                 work->mFlags = work->mFlags | 2;
             }
-            gTenderizePictures.mPictures[work->mDropIndex + 0x32] = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], -1, 0, 0);
+            gTenderizePictures.mPictures[work->mDropIndex + 0x32] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], -1, 0, 0);
             if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
                 PlacePicture(gTenderizePictures.mPictures[work->mDropIndex + 0x32], touch->mX, (s16) (touch->mY + 0x34),
                              (s16) (work->mDropIndex + 1));

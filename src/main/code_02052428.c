@@ -308,7 +308,9 @@ void MeasureRiceSetResult(void) {
     work = GetCurrentTask();
     poured = work->mPouredAmount;
     goal = work->mGoalAmount;
-    result = (goal == poured && (work->mFlags & MEASURE_RICE_MISSED) == 0) ? 0 : (goal - 2 <= poured && poured <= goal + 5) ? 1 : 2;
+    result = (goal == poured && (work->mFlags & MEASURE_RICE_MISSED) == 0) ? 0
+             : (goal - 2 <= poured && poured <= goal + 5)                  ? 1
+                                                                           : 2;
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = MeasureRiceWaitEnd;

@@ -21,7 +21,7 @@ typedef struct NNSG2dVramTransferData {
     /* 04 */ NNSG2dCellVramTransferData *mPCellTransferDataArray;
 } NNSG2dVramTransferData;
 
-struct Unk02076ed4;
+struct ExtendedCellBlock;
 
 typedef struct NNSG2dCellDataBank {
     /* 00 */ u16 mNumCells;
@@ -30,7 +30,7 @@ typedef struct NNSG2dCellDataBank {
     /* 08 */ u32 mMappingMode;
     /* 0c */ NNSG2dVramTransferData *mPVramTransferData;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ struct Unk02076ed4 *mUnk_14;
+    /* 14 */ struct ExtendedCellBlock *mUnk_14;
 } NNSG2dCellDataBank;
 
 typedef struct NNSG2dCellOAMAttrData {

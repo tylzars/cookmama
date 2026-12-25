@@ -3,49 +3,49 @@
 
 struct Unk020c4bb4 gTouchPanelState;
 
-void func_0200a48c(struct Unk0200a600 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0200a600 *v4;
+void GetLatestRawTouchSample(struct Unk0200a600 *sample) {
+    s32 i;
+    s32 latest;
+    s32 pos;
+    struct Unk0200a600 *entry;
 
-    a0->mUnk_06 = 3;
-    v2 = gTouchPanelState.mUnk_0c;
+    sample->mUnk_06 = 3;
+    latest = gTouchPanelState.mUnk_0c;
     if (gTouchPanelState.mUnk_0e == 1 || gTouchPanelState.mUnk_14 == 1) {
-        *a0 = gTouchPanelState.mUnk_10[v2];
+        *sample = gTouchPanelState.mUnk_10[latest];
         return;
     }
-    for (v1 = 0; v1 < gTouchPanelState.mUnk_0e && v1 < gTouchPanelState.mUnk_14 - 1; v1++) {
-        v3 = v2 - v1;
-        if (v3 < 0) {
-            v3 += gTouchPanelState.mUnk_14;
+    for (i = 0; i < gTouchPanelState.mUnk_0e && i < gTouchPanelState.mUnk_14 - 1; i++) {
+        pos = latest - i;
+        if (pos < 0) {
+            pos += gTouchPanelState.mUnk_14;
         }
-        v4 = &gTouchPanelState.mUnk_10[v3];
-        if (v4->mUnk_04 == 0) {
-            *a0 = *v4;
+        entry = &gTouchPanelState.mUnk_10[pos];
+        if (entry->mUnk_04 == 0) {
+            *sample = *entry;
             return;
         }
-        if ((a0->mUnk_06 & 1) != 0 && (v4->mUnk_06 & 1) == 0) {
-            a0->mUnk_00 = v4->mUnk_00;
-            if (v1 != 0) {
-                a0->mUnk_06 &= ~1;
+        if ((sample->mUnk_06 & 1) != 0 && (entry->mUnk_06 & 1) == 0) {
+            sample->mUnk_00 = entry->mUnk_00;
+            if (i != 0) {
+                sample->mUnk_06 &= ~1;
             }
         }
-        if ((a0->mUnk_06 & 2) != 0 && (v4->mUnk_06 & 2) == 0) {
-            a0->mUnk_02 = v4->mUnk_02;
-            if (v1 != 0) {
-                a0->mUnk_06 &= ~2;
+        if ((sample->mUnk_06 & 2) != 0 && (entry->mUnk_06 & 2) == 0) {
+            sample->mUnk_02 = entry->mUnk_02;
+            if (i != 0) {
+                sample->mUnk_06 &= ~2;
             }
         }
-        if (a0->mUnk_06 == 0) {
-            a0->mUnk_04 = 1;
+        if (sample->mUnk_06 == 0) {
+            sample->mUnk_04 = 1;
             return;
         }
     }
-    a0->mUnk_04 = 1;
+    sample->mUnk_04 = 1;
 }
 
-void func_0200a46c(void *a0) {
-    func_0200a48c(a0);
-    TP_GetCalibratedPoint(a0, a0);
+void GetLatestTouchSample(void *sample) {
+    GetLatestRawTouchSample(sample);
+    TP_GetCalibratedPoint(sample, sample);
 }
