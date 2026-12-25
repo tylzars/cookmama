@@ -24,7 +24,7 @@ The section below is recorded from a build (`python3 tools/configure.py`):
 | Linked code (complete units) | 14.36% (73,260 bytes) |
 | Overall accuracy (fuzzy) | 99.94% |
 | Matched functions | 2,542 / 2,550 |
-| Matched data | 0.04% (268 / 634,912 bytes) |
+| Matched data | 0.05% (296 / 634,912 bytes) |
 | Linked data (complete units) | 0.00% (0 bytes) |
 
 _Last updated 2026-12-25. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
