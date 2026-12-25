@@ -1,5 +1,6 @@
 # Data symbols the original link kept although nothing references them.
 NopAlwaysBitThirtyUncalled
+_dfltu
 CompareFloatsThreeWay
 CompareFloatsThreeWayMerged
 _fneq
