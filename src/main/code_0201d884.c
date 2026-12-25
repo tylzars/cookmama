@@ -270,7 +270,7 @@ void ResultLoadBg(void) {
         func_02019338(&backgrounds[0]);
         LoadBackground(&backgrounds[0], NULL);
     } else {
-        func_0202274c((struct Unk0202274c *) &backgrounds[1], func_020197fc()->mUnk_04);
+        SetBgFileNumberOfRecipe((struct Unk0202274c *) &backgrounds[1], func_020197fc()->mUnk_04);
         LoadBackground(&backgrounds[1], NULL);
     }
     *(vu16 *) HW_BG_PLTT = 0x7fdc;
@@ -309,7 +309,7 @@ void ResultLoadFood(void) {
           "data/is/food/obj/menu_120c.NCLR"}},
     };
 
-    if (func_020226d0(&fileNames[0], func_020197fc()->mUnk_00) != 0) {
+    if (SetPictureFileNumberOfRecipe(&fileNames[0], func_020197fc()->mUnk_00) != 0) {
         LoadPictureFiles(&fileNames[0], &gResultFoodFiles);
         return;
     }
@@ -422,14 +422,14 @@ void AdvanceResult(void) {
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames >= 0x474) {
                 PlaySoundEffect(2);
-                work->mNextSceneFunc = func_02026298;
+                work->mNextSceneFunc = RecipeSelectInit;
                 work->mState = 0x63;
             }
             if (touch->mUnk_04 != 1) {
                 return;
             }
             PlaySoundEffect(2);
-            work->mNextSceneFunc = func_02026298;
+            work->mNextSceneFunc = RecipeSelectInit;
             work->mState = 0x63;
             break;
         case 0x63:

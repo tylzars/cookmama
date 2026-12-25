@@ -9,79 +9,79 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_02053080.h"
 
-struct PictureFiles data_020d44a8;
+struct PictureFiles gStepResultFiles;
 
-u8 data_020ae538[36] = "data/is/menu/obj/info_U01_oj01.NCLR";
+u8 gStepResultPalettePath[36] = "data/is/menu/obj/info_U01_oj01.NCLR";
 
-void func_02021ae8(struct Unk02021928Z *a0) {
-    s32 v1;
-    struct Unk0210bc6c **v2;
-    struct PictureFiles *v3;
-    s32 v4;
+void StepResultExit(struct StepResultWork *work) {
+    s32 i;
+    struct Unk0210bc6c **slot;
+    struct PictureFiles *files;
+    s32 j;
 
     DeleteAllTexts();
-    v1 = 0;
-    v2 = &a0->mUnk_38;
+    i = 0;
+    slot = &work->mOj01Picture;
     do {
-        FreePictureAndClearPointer(v2);
-        v1++;
-        v2++;
-    } while (v1 < 0xa);
-    v3 = &data_020d44a8;
-    v4 = 0;
+        FreePictureAndClearPointer(slot);
+        i++;
+        slot++;
+    } while (i < 0xa);
+    files = &gStepResultFiles;
+    j = 0;
     do {
-        ReleasePictureFiles(v3);
-        v4++;
-        v3++;
-    } while (v4 < 2);
+        ReleasePictureFiles(files);
+        j++;
+        files++;
+    } while (j < 2);
 }
 
-void func_020219f4(void) {
-    struct Unk020d3328 *v1 = func_020197fc();
-    s32 v2;
-    char *v3;
-    s32 v4;
-    s32 v5;
-    struct PictureFileNames b0[2] = {
+void StepResultLoad(void) {
+    struct Unk020d3328 *cooking = func_020197fc();
+    s32 result;
+    char *name;
+    s32 digitIndex;
+    s32 i;
+    struct PictureFileNames fileNames[2] = {
         {{2, "data/is/menu/obj/info_U01_oj00*.NCGR", 0, "data/is/menu/obj/info_U01_oj00*.NCER",
           "data/is/menu/obj/info_U01_oj00*.NANR", "data/is/menu/obj/info_U01_oj00*.NCLR"}},
         {{2, "data/is/menu/obj/info_U01_oj01.NCGR", 0, "data/is/menu/obj/info_U01_oj01.NCER",
           "data/is/menu/obj/info_U01_oj01.NANR"}},
     };
 
-    v2 = v1->mUnk_3c[v1->mUnk_38].mUnk_04;
-    if (v1->mUnk_16 == 4 && v1->mUnk_30.mUnk_04 == 0) {
-        v2 = 1;
+    result = cooking->mUnk_3c[cooking->mUnk_38].mUnk_04;
+    if (cooking->mUnk_16 == 4 && cooking->mUnk_30.mUnk_04 == 0) {
+        result = 1;
     }
-    v3 = (char *) b0[1].mSource.mCharsName;
-    v4 = func_020537a0(v3) - 6;
-    v3[v4] = v2 + 0x31;
-    v3 = (char *) b0[1].mSource.mCellsName;
-    v4 = func_020537a0(v3) - 6;
-    v3[v4] = v2 + 0x31;
-    v3 = (char *) b0[1].mSource.mCellAnimsName;
-    v4 = func_020537a0(v3) - 6;
-    v3[v4] = v2 + 0x31;
-    for (v5 = 0; v5 < 2; v5++) {
-        LoadPictureFiles(&b0[v5], &(&data_020d44a8)[v5]);
+    name = (char *) fileNames[1].mSource.mCharsName;
+    digitIndex = func_020537a0(name) - 6;
+    name[digitIndex] = result + 0x31;
+    name = (char *) fileNames[1].mSource.mCellsName;
+    digitIndex = func_020537a0(name) - 6;
+    name[digitIndex] = result + 0x31;
+    name = (char *) fileNames[1].mSource.mCellAnimsName;
+    digitIndex = func_020537a0(name) - 6;
+    name[digitIndex] = result + 0x31;
+    for (i = 0; i < 2; i++) {
+        LoadPictureFiles(&fileNames[i], &(&gStepResultFiles)[i]);
     }
-    LoadPaletteRange(1, 2, 6, 3, data_020ae538);
+    LoadPaletteRange(1, 2, 6, 3, gStepResultPalettePath);
 }
 
-void func_02021928(struct Unk02021928Z *a0) {
-    struct Unk020d3328 *v1;
+void CreateStepResultPictures(struct StepResultWork *work) {
+    struct Unk020d3328 *cooking;
 
-    v1 = func_020197fc();
-    a0->mUnk_3c = CreatePicture(4, &data_020d44a8, -1, 1, 0);
-    PlacePicture(a0->mUnk_3c, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(a0->mUnk_3c, 0x2000);
-    a0->mUnk_40 = CreatePicture(4, &data_020d44a8, -1, v1->mUnk_3c[v1->mUnk_38].mUnk_04 + 3, 0);
-    PlacePicture(a0->mUnk_40, 0x80, 0x60, 0);
-    if (v1->mUnk_16 != 4) {
+    cooking = func_020197fc();
+    work->mUnk_3c = CreatePicture(4, &gStepResultFiles, -1, 1, 0);
+    PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mUnk_3c, 0x2000);
+    work->mUnk_40 = CreatePicture(4, &gStepResultFiles, -1, cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 + 3, 0);
+    PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
+    if (cooking->mUnk_16 != 4) {
         return;
     }
-    if (v1->mUnk_30.mUnk_04 != 0) {
+    if (cooking->mUnk_30.mUnk_04 != 0) {
         return;
     }
-    SetPictureAlpha(a0->mUnk_40, 0);
+    SetPictureAlpha(work->mUnk_40, 0);
 }

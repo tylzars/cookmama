@@ -19,7 +19,7 @@ void main(void) {
             func_02018f1c();
         }
         CopySaveData(&gSaveData, gSavedSaveData);
-        AddTask(func_02027d70, 0xff02);
+        AddTask(OpeningInit, 0xff02);
     }
     while (TRUE) {
         if ((*HW_BUTTON_XY_BUF & 0x8000) >> 0xf == 1) {

@@ -5,12 +5,16 @@
 
 struct PictureFiles;
 
-extern void (*data_020d4ee8)();
-extern s32 data_020d4ef8;
-extern s32 data_020d4efc;
-extern s32 data_020d4f04;
-extern s32 data_020d4f0c;
-extern s32 data_020d4f10;
-extern struct PictureFiles data_020d4fb8;
+extern void (*gInfoMenuNextScene)();
+extern s32 gInfoMenuPick;
+extern s32 gInfoMenuState;
+extern s32 gInfoMenuSelectedRecipe;
+extern s32 gInfoMenuCloseRequested;
+extern s32 gInfoMenuFirstMixRecipe;
+extern struct PictureFiles gInfoMenuFiles;
 
-void func_02027fac(void);
+#define INFO_MENU_PICK_NONE 0
+#define INFO_MENU_PICK_SEND_DEMO 1
+#define INFO_MENU_PICK_INITIALIZE 2
+#define INFO_MENU_PICK_SINGLE_STEP 3
+void AdvanceInfoMenuButton(void);

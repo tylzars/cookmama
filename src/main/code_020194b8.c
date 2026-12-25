@@ -4069,7 +4069,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x83J\x83\x89\x82\xf0\x82\xde\x82\xab\x82\xdc\x82\xb5\x82\xe5\x82\xa4"},
     {0xe0,
      0x22,
-     func_02020c84,
+     PourPotInit,
      0,
      {0},
      "b\x83p\x83X\x83^\x82\xf0\x82\xa4\x82\xc2\x82\xbb\x82\xa4\x81I",
@@ -4079,7 +4079,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x82\xcc\x82\xb1\x82\xe8\x82\xc9\x82\xbf\x82\xe3\x82\xa4\x82\xa2"},
     {0xe1,
      0x22,
-     func_02020c84,
+     PourPotInit,
      1,
      {0},
      "b\x82\xbb\x82\xce\x82\xf0\x82\xa4\x82\xc2\x82\xbb\x82\xa4\x81I",
@@ -4089,7 +4089,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x82\xcc\x82\xb1\x82\xe8\x82\xc9\x82\xbf\x82\xe3\x82\xa4\x82\xa2"},
     {0xe2,
      0x22,
-     func_02020c84,
+     PourPotInit,
      2,
      {0},
      "b\x82\xa4\x82\xc7\x82\xf1\x82\xf0\x82\xa4\x82\xc2\x82\xbb\x82\xa4\x81I",
@@ -4099,7 +4099,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x82\xcc\x82\xb1\x82\xe8\x82\xc9\x82\xbf\x82\xe3\x82\xa4\x82\xa2"},
     {0xe3,
      0x22,
-     func_02020c84,
+     PourPotInit,
      3,
      {0},
      "b\x82\xa0\x82\xd4\x82\xe7\x82\xa0\x82\xb0\x82\xf0\x82\xa4\x82\xc2\x82\xbb\x82\xa4\x81I",
@@ -4230,7 +4230,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x83J\x83\x89\x82\xf0\x82\xde\x82\xab\x82\xdc\x82\xb5\x82\xe5\x82\xa4"},
     {0xf0,
      0x29,
-     func_02021890,
+     SeparateSproutsInit,
      0,
      {0},
      "b\x83\x82\x83\x84\x83V\x82\xf0\x82\xbf\x82\xac\x82\xeb\x82\xa4\x81I",
@@ -5678,15 +5678,15 @@ void func_02019818(s32 a0) {
                     v1->mUnk_36 = 1;
                 }
             }
-            AddTask(func_02021b44, 0x40);
+            AddTask(AdvanceStepResult, 0x40);
             return;
         }
         v1->mUnk_3c[v1->mUnk_38].mUnk_04 = a0;
-        AddTask(func_02021b44, 0x40);
+        AddTask(AdvanceStepResult, 0x40);
         return;
     }
     v1->mUnk_3c[v1->mUnk_38].mUnk_04 = a0;
-    AddTask(func_02021b44, 0x40);
+    AddTask(AdvanceStepResult, 0x40);
 }
 
 s32 func_02019808(void) {

@@ -102,7 +102,7 @@ void UpdateLinkLevelIcon(void) {
             if (gDownloadState == 0) {
                 return;
             }
-            v1->mUnk_30 = CreatePicture(4, func_02027e0c(), 0, -1, 0);
+            v1->mUnk_30 = CreatePicture(4, GetLevelIconFiles(), 0, -1, 0);
             PlacePicture(v1->mUnk_30, 0xf6, 0xb6, 0);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;

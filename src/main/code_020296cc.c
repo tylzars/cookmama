@@ -18,377 +18,381 @@
 #include "main/code_0202f8e4.h"
 #include "main/code_0206e6a4.h"
 
-void func_0202a244(void) {
-    s32 v1;
+void AddInfoMenuPageArrows(void) {
+    s32 i;
 
-    if (data_020d4ef8 != 0) {
+    if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
         return;
     }
-    if (data_020d4eec <= 1) {
+    if (gSingleStepPageCount <= 1) {
         return;
     }
-    for (v1 = 0; v1 < 2; v1++) {
-        AddTask(func_02029f20, 0x20)->mUnk_24 = v1;
+    for (i = 0; i < 2; i++) {
+        AddTask(AdvanceInfoMenuPageArrow, 0x20)->mUnk_24 = i;
     }
 }
 
-void func_02029f20(void) {
-    struct IntroWork *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    s32 v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+void AdvanceInfoMenuPageArrow(void) {
+    struct IntroWork *work;
+    s32 state;
+    struct Unk0210bc6c *flatPicture;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
+    s32 outFrames;
+    struct Unk0210bc6c *swellX;
+    struct Unk0210bc6c *swellY;
+    struct Unk0210bc6c *shrinkX;
+    struct Unk0210bc6c *shrinkY;
+    struct Unk0210bc6c *gone;
+    s32 prevPage;
+    s32 nextPage;
+    s32 lastPage;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mState;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            data_020d4f00 = 0;
-            v1->mPicture = CreatePicture(1, &data_020d4fb8, -1, v1->mImageIndex + 0xa, 1);
-            if (v1->mImageIndex == 0) {
-                PlacePicture(v1->mPicture, 0xe, 0x7e, 9);
+            gSingleStepPageTurning = FALSE;
+            work->mPicture = CreatePicture(1, &gInfoMenuFiles, -1, work->mImageIndex + 0xa, 1);
+            if (work->mImageIndex == 0) {
+                PlacePicture(work->mPicture, 0xe, 0x7e, 9);
             } else {
-                PlacePicture(v1->mPicture, 0xf2, 0x7e, 9);
+                PlacePicture(work->mPicture, 0xf2, 0x7e, 9);
             }
-            v1->mPicture->mScaleY = 0;
-            v3 = v1->mPicture;
-            v3->mScaleX = v3->mScaleY;
-            v1->mState = v1->mState + 1;
+            work->mPicture->mScaleY = 0;
+            flatPicture = work->mPicture;
+            flatPicture->mScaleX = flatPicture->mScaleY;
+            work->mState = work->mState + 1;
             break;
         case 1:
-            v1->mStateFrames = v1->mStateFrames + 1;
-            v4 = v1->mStateFrames;
-            if (v4 <= 9) {
-                v5 = v1->mPicture;
-                v5->mScaleX = v5->mScaleX + 0x200;
-                v6 = v1->mPicture;
-                v6->mScaleY = v6->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames;
+            if (frames <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
                 return;
             }
-            if (v4 <= 0xb) {
-                v7 = v1->mPicture;
-                v7->mScaleX = v7->mScaleX - 0x100;
-                v8 = v1->mPicture;
-                v8->mScaleY = v8->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v1->mPicture->mScaleY = 0x1000;
-            v9 = v1->mPicture;
-            v9->mScaleX = v9->mScaleY;
-            v1->mStateFrames = 0;
-            v1->mState = 3;
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 3;
             break;
         case 2:
-            v1->mStateFrames = v1->mStateFrames + 1;
-            v10 = v1->mStateFrames;
-            if (v10 <= 2) {
-                v11 = v1->mPicture;
-                v11->mScaleX = v11->mScaleX + 0x100;
-                v12 = v1->mPicture;
-                v12->mScaleY = v12->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            outFrames = work->mStateFrames;
+            if (outFrames <= 2) {
+                swellX = work->mPicture;
+                swellX->mScaleX = swellX->mScaleX + 0x100;
+                swellY = work->mPicture;
+                swellY->mScaleY = swellY->mScaleX;
                 return;
             }
-            if (v10 <= 9) {
-                v13 = v1->mPicture;
-                v13->mScaleX = v13->mScaleX - 0x200;
-                v14 = v1->mPicture;
-                v14->mScaleY = v14->mScaleX;
+            if (outFrames <= 9) {
+                shrinkX = work->mPicture;
+                shrinkX->mScaleX = shrinkX->mScaleX - 0x200;
+                shrinkY = work->mPicture;
+                shrinkY->mScaleY = shrinkY->mScaleX;
                 return;
             }
-            v1->mPicture->mScaleY = 0;
-            v15 = v1->mPicture;
-            v15->mScaleX = v15->mScaleY;
-            if (data_020d4f0c == 0) {
-                data_020d4f0c = 1;
+            work->mPicture->mScaleY = 0;
+            gone = work->mPicture;
+            gone->mScaleX = gone->mScaleY;
+            if (gInfoMenuCloseRequested == FALSE) {
+                gInfoMenuCloseRequested = TRUE;
             }
-            v1->mStateFrames = 0;
-            v1->mState = 0x63;
+            work->mStateFrames = 0;
+            work->mState = 0x63;
             break;
         case 3:
-            if (IsPicturePressed(v1->mPicture, data_020d4f00) == 0 && data_020d4f0c != 1 && data_020d4ef8 == 0) {
+            if (IsPicturePressed(work->mPicture, gSingleStepPageTurning) == 0 && gInfoMenuCloseRequested != TRUE &&
+                gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 return;
             }
-            if (IsPicturePressed(v1->mPicture, 0) != 0) {
-                if (v1->mImageIndex == 0) {
-                    v16 = data_020d4f08 - 1;
-                    data_020d4f08 = v16;
-                    if (v16 < 0) {
-                        data_020d4f08 = data_020d4eec - 1;
+            if (IsPicturePressed(work->mPicture, 0) != 0) {
+                if (work->mImageIndex == 0) {
+                    prevPage = gSingleStepPage - 1;
+                    gSingleStepPage = prevPage;
+                    if (prevPage < 0) {
+                        gSingleStepPage = gSingleStepPageCount - 1;
                     }
                 } else {
-                    v17 = data_020d4f08 + 1;
-                    v18 = data_020d4eec - 1;
-                    data_020d4f08 = v17;
-                    if (v17 > v18) {
-                        data_020d4f08 = 0;
+                    nextPage = gSingleStepPage + 1;
+                    lastPage = gSingleStepPageCount - 1;
+                    gSingleStepPage = nextPage;
+                    if (nextPage > lastPage) {
+                        gSingleStepPage = 0;
                     }
                 }
                 PlaySoundEffect(7);
             }
-            data_020d4f00 = 1;
-            v1->mState = 2;
+            gSingleStepPageTurning = TRUE;
+            work->mState = 2;
             break;
         case 0x63:
-            data_020d4f00 = 0;
-            FreePictureAndClearPointer((&v1->mPicture));
-            v1->mRemoveRequested = 1;
+            gSingleStepPageTurning = FALSE;
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
             break;
     }
 }
 
-void func_02029d08(void) {
-    struct Unk020d3328 *v1;
-    struct Unk02029d08Y *v2;
-    s32 v3;
-    struct TextParams *v4;
+void AdvanceSingleStepDetail(void) {
+    struct Unk020d3328 *cooking;
+    struct SingleStepDetailWork *work;
+    s32 state;
+    struct TextParams *params;
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    v3 = v2->mUnk_20;
-    switch (v3) {
+    cooking = func_020197fc();
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            v2->mUnk_58 = CreatePicture(1, &data_020d4fb8, 0x11, -1, 0);
-            PlacePicture(v2->mUnk_58, 0x80, 0x6c, 0x28);
-            v2->mUnk_5c = CreatePicture(1, data_020d5020, 0x1e, -1, 1);
-            PlacePicture(v2->mUnk_5c, 0x80, 0x26, 0x28);
-            v2->mUnk_60 = CreatePicture(1, data_020d5020, func_02027ee8(v1->mUnk_10) + 2, -1, 1);
-            PlacePicture(v2->mUnk_60, 0x80, 0x26, 0x26);
-            v2->mUnk_20 = -1;
+            work->mFramePicture = CreatePicture(1, &gInfoMenuFiles, 0x11, -1, 0);
+            PlacePicture(work->mFramePicture, 0x80, 0x6c, 0x28);
+            work->mRowPicture = CreatePicture(1, gInfoMenuEntryFiles, 0x1e, -1, 1);
+            PlacePicture(work->mRowPicture, 0x80, 0x26, 0x28);
+            work->mSingleStepPicture =
+                CreatePicture(1, gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mUnk_10) + 2, -1, 1);
+            PlacePicture(work->mSingleStepPicture, 0x80, 0x26, 0x26);
+            work->mState = -1;
             break;
         case -1:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c <= 7) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 7) {
                 return;
             }
-            v4 = SetupTextParams(0x33);
-            v4->mString = ((struct Unk02029d08W *) func_0201955c(func_02027ee8(v1->mUnk_10)))->mUnk_0c;
-            CreateTextFromTable(0x33, data_020d5088);
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = 1;
+            params = SetupTextParams(0x33);
+            params->mString =
+                ((struct Unk02029d08W *) func_0201955c(GetInfoMenuSingleStepIndex(cooking->mUnk_10)))->mUnk_0c;
+            CreateTextFromTable(0x33, gInfoMenuFontFiles);
+            work->mStateFrames = 0;
+            work->mState = 1;
             break;
         case 1:
-            if (data_020d4efc == 3 && data_020d4ef8 == 0 && (v2->mUnk_1c = v2->mUnk_1c + 1) > 0x11) {
+            if (gInfoMenuState == 3 && gInfoMenuPick == INFO_MENU_PICK_NONE &&
+                (work->mStateFrames = work->mStateFrames + 1) > 0x11) {
                 DeleteTextsOfKind(3);
             }
-            if (data_020d4efc != 5) {
+            if (gInfoMenuState != 5) {
                 return;
             }
-            if (data_020d4ef8 == 0) {
-                v2->mUnk_20 = 0x63;
+            if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
+                work->mState = 0x63;
             }
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v2->mUnk_58));
-            FreePictureAndClearPointer((&v2->mUnk_5c));
-            FreePictureAndClearPointer((&v2->mUnk_60));
-            v2->mUnk_10 = 1;
+            FreePictureAndClearPointer((&work->mFramePicture));
+            FreePictureAndClearPointer((&work->mRowPicture));
+            FreePictureAndClearPointer((&work->mSingleStepPicture));
+            work->mRemoveRequested = TRUE;
             break;
     }
 }
 
-void func_02029b50(void) {
-    struct Unk0210bc6c **v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    struct Unk02029b50Z *v1;
+void AdvanceInitializeConfirm(void) {
+    struct Unk0210bc6c **slot;
+    s32 freeIndex;
+    s32 pictureIndex;
+    s32 priority;
+    s32 i;
+    s32 state;
+    struct InitializeConfirmWork *work;
 
     func_0206e764();
     func_020197fc();
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
-            if (data_020d4ef8 == 0) {
+            if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 SetupTextParams(0x25);
-                CreateTextFromTable(0x25, data_020d5088);
+                CreateTextFromTable(0x25, gInfoMenuFontFiles);
             } else {
                 SetupTextParams(0x26);
-                CreateTextFromTable(0x26, data_020d5088);
+                CreateTextFromTable(0x26, gInfoMenuFontFiles);
             }
-            if (data_020d4ef8 == 1) {
-                v3 = 0;
-                v4 = 0x28;
+            if (gInfoMenuPick == INFO_MENU_PICK_SEND_DEMO) {
+                i = 0;
+                priority = 0x28;
                 do {
-                    v5 = v3 + 1;
-                    v1->mUnk_58[v5] = CreatePicture(1, data_020d5020, -1, v5, 0);
-                    PlacePicture(v1->mUnk_58[v5], 0x80, 0x58, v4);
-                    v3++;
-                } while (v3 < 5);
+                    pictureIndex = i + 1;
+                    work->mPictures[pictureIndex] = CreatePicture(1, gInfoMenuEntryFiles, -1, pictureIndex, 0);
+                    PlacePicture(work->mPictures[pictureIndex], 0x80, 0x58, priority);
+                    i++;
+                } while (i < 5);
             }
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 1:
-            if (data_020d4efc != 5) {
+            if (gInfoMenuState != 5) {
                 return;
             }
-            if (data_020d4ef8 == 0) {
-                v1->mUnk_20 = 0x63;
+            if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
+                work->mState = 0x63;
             }
             break;
         case 0x63:
             DeleteTextsOfKind(3);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            v6 = 0;
-            *(volatile s32 *) 0x4000018 = v6;
-            v7 = v1->mUnk_58;
+            freeIndex = 0;
+            *(volatile s32 *) 0x4000018 = freeIndex;
+            slot = work->mPictures;
             do {
-                FreePictureAndClearPointer(v7);
-                v6++;
-                v7++;
-            } while (v6 < 6);
-            v1->mUnk_10 = 1;
+                FreePictureAndClearPointer(slot);
+                freeIndex++;
+                slot++;
+            } while (freeIndex < 6);
+            work->mRemoveRequested = TRUE;
             break;
     }
 }
 
-void func_02029790(void) {
-    s32 v3;
-    struct Unk02029790Z *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void AdvanceSendDemo(void) {
+    s32 i;
+    struct SendDemoWork *work;
+    s32 state;
+    s32 firstFlags;
+    s32 secondFlags;
+    s32 pictureIndex;
+    s32 j;
+    s32 firstIndex;
+    s32 secondIndex;
+    s32 waited;
 
     func_0206e764();
     func_020197fc();
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
             AddTask(UpdateLinkLevelIcon, 0x10);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             SetupTextParams(0x25);
-            CreateTextFromTable(0x25, data_020d5088);
-            v3 = 0;
-            v4 = 0;
-            v5 = 0x10;
+            CreateTextFromTable(0x25, gInfoMenuFontFiles);
+            i = 0;
+            firstFlags = 0;
+            secondFlags = 0x10;
             do {
-                v6 = v3 + 1;
-                v1->mUnk_28[v6] = CreatePicture(1, data_020d5020, -1, v6, v4);
-                PlacePicture(v1->mUnk_28[v6], 0x80, 0x58, 0x28);
-                v1->mUnk_28[v3 + 4] = CreatePicture(1, data_020d5020, -1, v3 + 1, v5);
-                PlacePicture(v1->mUnk_28[v3 + 4], 0x80, 0x58, 0x28);
-                v3++;
-            } while (v3 < 3);
+                pictureIndex = i + 1;
+                work->mPictures[pictureIndex] = CreatePicture(1, gInfoMenuEntryFiles, -1, pictureIndex, firstFlags);
+                PlacePicture(work->mPictures[pictureIndex], 0x80, 0x58, 0x28);
+                work->mPictures[i + 4] = CreatePicture(1, gInfoMenuEntryFiles, -1, i + 1, secondFlags);
+                PlacePicture(work->mPictures[i + 4], 0x80, 0x58, 0x28);
+                i++;
+            } while (i < 3);
             ReleaseSound();
             SetupSoundSmallHeap();
             ResetDownloadState();
             UpdateDownloadHost();
-            v1->mUnk_20 = v1->mUnk_20 + 1;
-            v1->mUnk_1c = 0;
+            work->mState = work->mState + 1;
+            work->mStateFrames = 0;
             break;
         case 1:
-            if (data_020d4efc == 5 && data_020d4ef8 == 0) {
+            if (gInfoMenuState == 5 && gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 StopDownloadHost();
-                v1->mUnk_20 = 0x63;
+                work->mState = 0x63;
             } else if (GetDownloadState() == 3) {
-                v1->mUnk_20 = 0xc7;
+                work->mState = 0xc7;
             }
-            if (GetPictureAnimFrame(v1->mUnk_30) == 2 && v1->mUnk_1c > 0xa) {
-                v1->mUnk_1c = 0;
-                if (data_020d4f0c == 0) {
+            if (GetPictureAnimFrame(work->mUnk_30) == 2 && work->mStateFrames > 0xa) {
+                work->mStateFrames = 0;
+                if (gInfoMenuCloseRequested == FALSE) {
                     PlaySoundEffect(0x73);
                 }
             }
-            if (v1->mUnk_20 == 1) {
+            if (work->mState == 1) {
                 UpdateDownloadHost();
             }
-            v1->mUnk_1c = v1->mUnk_1c + 1;
+            work->mStateFrames = work->mStateFrames + 1;
             break;
         case 0x63:
             DeleteTextsOfKind(3);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
-            for (v3 = 0; v3 < 0x10; v3++) {
-                FreePictureAndClearPointer(&v1->mUnk_28[v3]);
+            for (i = 0; i < 0x10; i++) {
+                FreePictureAndClearPointer(&work->mPictures[i]);
             }
-            v1->mUnk_10 = 1;
+            work->mRemoveRequested = TRUE;
             ReleaseSound();
             InitSound();
             PlayMusic(1);
             break;
         case 0xc7:
             DeleteAllTexts();
-            for (v9 = 0; v9 < 3; v9++) {
-                v10 = v9 + 1;
-                FreePictureAnim(v1->mUnk_28[v10]);
-                SetPictureAnim(v1->mUnk_28[v10], v10);
-                SetPictureAnimSpeed(v1->mUnk_28[v10], 0);
-                v11 = v9 + 4;
-                FreePictureAnim(v1->mUnk_28[v11]);
-                SetPictureAnim(v1->mUnk_28[v11], v9 + 1);
-                SetPictureAnimSpeed(v1->mUnk_28[v11], 0);
+            for (j = 0; j < 3; j++) {
+                firstIndex = j + 1;
+                FreePictureAnim(work->mPictures[firstIndex]);
+                SetPictureAnim(work->mPictures[firstIndex], firstIndex);
+                SetPictureAnimSpeed(work->mPictures[firstIndex], 0);
+                secondIndex = j + 4;
+                FreePictureAnim(work->mPictures[secondIndex]);
+                SetPictureAnim(work->mPictures[secondIndex], j + 1);
+                SetPictureAnimSpeed(work->mPictures[secondIndex], 0);
             }
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 0xc8:
-            v12 = v1->mUnk_1c;
-            v1->mUnk_1c = v12 + 1;
-            if (v12 == 0) {
+            waited = work->mStateFrames;
+            work->mStateFrames = waited + 1;
+            if (waited == 0) {
                 SetupTextParams(0x2a);
-                CreateTextFromTable(0x2a, data_020d5088);
+                CreateTextFromTable(0x2a, gInfoMenuFontFiles);
                 SetupTextParams(0x2b);
-                CreateTextFromTable(0x2b, data_020d5228);
+                CreateTextFromTable(0x2b, gInfoMenuPromptFontFiles);
             }
-            if (data_020d4efc != 5) {
+            if (gInfoMenuState != 5) {
                 return;
             }
-            if (data_020d4ef8 == 0) {
-                v1->mUnk_20 = 0x63;
+            if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
+                work->mState = 0x63;
             }
             break;
     }
 }
 
-void func_020296cc(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AddInfoMenuEntries(s32 page) {
+    s32 count;
+    s32 total;
+    s32 remainder;
+    s32 i;
 
     func_020197fc();
-    v1 = 4;
-    if (data_020d4ef4 == 0 && data_020d4eec == 0) {
-        AddTask(func_02029600, 0x20);
+    count = 4;
+    if (gInfoMenuMode == 0 && gSingleStepPageCount == 0) {
+        AddTask(AdvanceNoSingleStepsMessage, 0x20);
         return;
     }
-    if (a0 == data_020d4eec - 1) {
-        v2 = data_020d4ef0;
-        v3 = v2 % 4;
-        if (v3 != 0) {
-            v1 = v3;
+    if (page == gSingleStepPageCount - 1) {
+        total = gSingleStepTableCount;
+        remainder = total % 4;
+        if (remainder != 0) {
+            count = remainder;
         }
     }
-    v4 = 0;
-    if (v1 <= 0) {
+    i = 0;
+    if (count <= 0) {
         return;
     }
     do {
-        AddTask(func_0202907c, 0x20)->mUnk_24 = v4;
-        v4++;
-    } while (v4 < v1);
+        AddTask(AdvanceInfoMenuEntry, 0x20)->mUnk_24 = i;
+        i++;
+    } while (i < count);
 }

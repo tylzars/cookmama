@@ -2,25 +2,25 @@
 
 #include "types.h"
 
-struct Unk020232a0X;
+struct MenuButtonWork;
 struct Unk0210bc6c;
 
-struct Unk020232a0X {
+struct MenuButtonWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mKind;
+    /* 28 */ s32 mDelayFrameCount;
     /* 2c */ s32 pad_2c[5];
-    /* 40 */ void (*mUnk_40)();
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
+    /* 40 */ void (*mNextSceneFunc)();
+    /* 44 */ struct Unk0210bc6c *mPicture;
 };
 
-extern void (*data_020d4578)();
-extern s32 data_020d457c;
-extern s32 data_020d4580;
-extern s32 data_020d4588;
-extern s32 data_020d4594;
-extern s32 data_020d4598;
+extern void (*gRecipeSelectNextScene)();
+extern s32 gFirstMixRecipe;
+extern s32 gNewRecipeShowing;
+extern s32 gRecipePageTurning;
+extern s32 gRecipeCloseRequested;
+extern s32 gConfirmingMix;
 
-void func_020232a0(void);
+void AdvanceRecipeButton(void);

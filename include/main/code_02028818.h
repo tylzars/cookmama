@@ -21,6 +21,6 @@ struct Unk02028818Y {
     /* ae */ struct Unk02028818X mUnk_ae;
 };
 
-extern u8 data_020d5228[];
+extern u8 gInfoMenuPromptFontFiles[];
 
-void func_02028818(void);
+void PrintInfoMenuPrompt(void);

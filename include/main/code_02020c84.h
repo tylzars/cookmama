@@ -4,45 +4,45 @@
 #include "main/code_0201c690.h"
 #include "main/code_020194b8.h"
 
-struct Unk02020d60;
-struct Unk02021280X;
+struct SeparateSproutsItemWork;
+struct SeparateSproutsHintWork;
 struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0211399c;
 
-struct Unk02020d60 {
+struct SeparateSproutsItemWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ struct Unk0210bc6c *mUnk_44;
-    /* 48 */ struct Unk0210bc6c *mUnk_48;
-    /* 4c */ struct Unk0210bc6c *mUnk_4c;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mIndex;
+    /* 28 */ s32 mCount;
+    /* 2c */ s32 mPivotX;
+    /* 30 */ s32 mPivotY;
+    /* 34 */ s32 mPrevTouchX;
+    /* 38 */ s32 mPrevTouchY;
+    /* 3c */ s32 mProgressFrames;
+    /* 40 */ s32 mHardPullCount;
+    /* 44 */ struct Unk0210bc6c *mRootPicture;
+    /* 48 */ struct Unk0210bc6c *mSproutPicture;
+    /* 4c */ struct Unk0210bc6c *mOutcomePicture;
 };
 
-struct Unk02021280X {
+struct SeparateSproutsHintWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mFadeAlpha;
+    /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[2];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 2c */ s32 mSwingingForward;
+    /* 30 */ s32 mSwing;
+    /* 34 */ s32 mFading;
     /* 38 */ s32 pad_38[1];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
+    /* 3c */ s32 mBlinkRising;
+    /* 40 */ s32 mBlinkAlpha;
     /* 44 */ s32 pad_44[1];
-    /* 48 */ s32 mUnk_48;
+    /* 48 */ s32 mSwingAngle;
     /* 4c */ s32 pad_4c[2];
-    /* 54 */ struct Unk0210bc6c *mUnk_54;
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
+    /* 54 */ struct Unk0210bc6c *mSwingPicture;
+    /* 58 */ struct Unk0210bc6c *mBlinkPicture;
 };
 
 struct Unk0211399c {
@@ -60,28 +60,28 @@ struct Unk0211399c {
     /* 16 */ u16 mUnk_16;
 };
 
-extern s32 data_020ae218[];
-extern u8 data_020ae408[];
+extern s32 gSeparateSproutsCounts[];
+extern u8 gSeparateSproutsPalettePath[];
 extern s32 gPourPotRemaining;
 extern s32 gPourPotScore;
-extern s32 data_020d4360;
-extern s32 data_020d4364;
-extern s32 data_020d4368;
-extern void (*data_020d436c)();
-extern struct PictureFiles data_020d4370;
-extern u8 data_020d43d8[];
-extern u8 data_020d4440[];
+extern s32 gSeparateSproutsDoneCount;
+extern s32 gSeparateSproutsRemaining;
+extern s32 gSeparateSproutsCount;
+extern void (*gSeparateSproutsNextScene)();
+extern struct PictureFiles gSeparateSproutsFiles;
+extern u8 gSeparateSproutsSp10Files[];
+extern u8 gSeparateSproutsFontFiles[];
 
-void func_02020c84(void);
-s32 func_02020d60(struct Unk02020d60 *a0);
-void func_02020db0(void);
-void func_02021280(void);
-void func_020214a4(void);
-void func_0202153c();
-void func_02021540(void);
-void func_020216cc(void);
-void func_02021744(void);
-s32 func_020217c0(void);
-void func_0202181c(void);
-void func_0202185c(void);
-void func_02021890(void);
+void PourPotInit(void);
+s32 GetSeparateSproutsItemX(struct SeparateSproutsItemWork *work);
+void AdvanceSeparateSproutsItem(void);
+void AdvanceSeparateSproutsHint(void);
+void AddSeparateSproutsTasks(void);
+void NopSeparateSprouts();
+void AdvanceSeparateSprouts(void);
+void SeparateSproutsLoad(void);
+void SeparateSproutsLoadBg(void);
+s32 SeparateSproutsInitDisplay(void);
+void SeparateSproutsExit(void);
+void SeparateSproutsUpdate(void);
+void SeparateSproutsInit(void);

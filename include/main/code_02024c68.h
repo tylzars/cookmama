@@ -3,37 +3,37 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk02024c68X;
-struct Unk02024f6cY;
+struct FillerIconWork;
+struct MixPictureWork;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk02024c68X {
+struct FillerIconWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mSlot;
     /* 28 */ s32 pad_28[10];
-    /* 50 */ struct Unk0210bc6c *mUnk_50[4];
+    /* 50 */ struct Unk0210bc6c *mPictures[4];
 };
 
-struct Unk02024f6cY {
+struct MixPictureWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
+    /* 28 */ struct Unk0210bc6c *mRecipePicture;
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
 };
 
-extern struct PictureFiles data_020d464c[2];
-extern u8 data_020d49f4[];
-extern u8 data_020d4a5c[];
+extern struct PictureFiles gRecipeFoodFiles[2];
+extern u8 gRecipeSteamFiles[];
+extern u8 gFillerIconFiles[];
 
-void func_02024c68(void);
-void func_02024e64(s32 a0);
-void func_02024f6c(void);
+void AdvanceFillerIcons(void);
+void AddRecipeIcons(s32 page);
+void AdvanceMixPicture(void);

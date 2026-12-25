@@ -2,14 +2,14 @@
 
 #include "types.h"
 
-struct Unk0202750cZ;
+struct OpeningWork;
 
-struct Unk0202750cZ {
+struct OpeningWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
 };
 
-extern void (*data_020d4c74)();
+extern void (*gOpeningNextScene)();
 
-void func_0202750c(void);
+void AdvanceOpening(void);

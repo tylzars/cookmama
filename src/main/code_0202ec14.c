@@ -356,7 +356,7 @@ void AddCommonTasks(s32 withPauseTasks) {
     if (func_020197fc()->mUnk_1a != 1) {
         return;
     }
-    AddTask(func_020225ac, 0x40);
+    AddTask(AdvancePauseWait, 0x40);
     AddTask(AdvanceIntroWait, 0x40);
 }
 

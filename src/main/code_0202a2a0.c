@@ -123,12 +123,12 @@ BOOL IsPicturePressed(void *picture, s32 blocked) {
 }
 
 void InitInfoMenuMode0(void) {
-    data_020d4ef4 = 0;
+    gInfoMenuMode = 0;
     InitInfoMenu();
 }
 
 void InitInfoMenuMode1(void) {
-    data_020d4ef4 = 1;
+    gInfoMenuMode = 1;
     InitInfoMenu();
 }
 
@@ -139,12 +139,12 @@ void InitInfoMenu(void) {
     GetSaveData();
     task = GetCurrentTask();
     func_020197fc();
-    data_020d4ee8 = NULL;
-    data_020d4ef8 = 0;
-    data_020d4f04 = 0;
-    data_020d4f0c = 0;
-    data_020d4efc = 0;
-    func_02027e18();
+    gInfoMenuNextScene = NULL;
+    gInfoMenuPick = INFO_MENU_PICK_NONE;
+    gInfoMenuSelectedRecipe = 0;
+    gInfoMenuCloseRequested = 0;
+    gInfoMenuState = 0;
+    BuildSingleStepTable();
     InitInfoMenuDisplay();
     LoadInfoMenuBackgrounds();
     LoadInfoMenuPictures();
@@ -165,7 +165,7 @@ void CheckInfoMenuExit(void) {
     void (*nextFunc)();
 
     task = GetCurrentTask();
-    nextFunc = data_020d4ee8;
+    nextFunc = gInfoMenuNextScene;
     if (nextFunc != NULL) {
         task->mUnk_1c = nextFunc;
         task->mUnk_00 = FadeOutToNextScene;
@@ -179,7 +179,7 @@ void ExitInfoMenu(void) {
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    files = &data_020d4fb8;
+    files = &gInfoMenuFiles;
     index = 0;
     do {
         ReleasePictureFiles(files);
@@ -218,7 +218,7 @@ void LoadInfoMenuBackgrounds(void) {
         {{4, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG02.NSCR"}, 0, 2, 3},
     };
 
-    if (data_020d4ef4 == 1) {
+    if (gInfoMenuMode == 1) {
         LoadBackground(&backgrounds[0], NULL);
     } else {
         LoadBackground(&backgrounds[1], NULL);
@@ -251,13 +251,13 @@ void LoadInfoMenuPictures(void) {
           "data/is/menu/obj/info_D04_oj000.NANR", "data/is/menu/obj/info_D04_oj000.NCLR"}},
     };
 
-    if (data_020d4ef4 == 0) {
+    if (gInfoMenuMode == 0) {
         func_020537dc(&pictureNames[1], &modeNames[0], 0x28);
     } else {
         func_020537dc(&pictureNames[1], &modeNames[1], 0x28);
     }
     for (index = 0; index < 7; index++) {
-        LoadPictureFiles(&pictureNames[index], &(&data_020d4fb8)[index]);
+        LoadPictureFiles(&pictureNames[index], &(&gInfoMenuFiles)[index]);
     }
     LoadPaletteRange(1, 2, 5, 3, gInfoUEyeNclrName);
     LoadFontPalette(3);
@@ -287,12 +287,12 @@ void AdvanceInfoMenu(void) {
     switch (task->mState) {
         case 0:
             cooking->mUnk_1a = 0;
-            data_020d4efc = 1;
+            gInfoMenuState = 1;
             CreateInfoMenuPictures(task);
-            AddTask(func_02028a64, 0x10);
-            AddTask(func_02027fac, 0x10)->mUnk_24 = 3;
-            AddTask(func_02027fac, 0x10)->mUnk_24 = 2;
-            AddTask(func_02027fac, 0x10)->mUnk_24 = 0;
+            AddTask(AdvanceInfoMenuPrompt, 0x10);
+            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = 3;
+            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = 2;
+            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = 0;
             task->mState = task->mState + 1;
             break;
         case 1:
@@ -309,24 +309,24 @@ void AdvanceInfoMenu(void) {
         case 2:
             task->mStateFrames = task->mStateFrames + 1;
             if (task->mStateFrames == 1) {
-                func_020296cc(data_020d4f08);
+                AddInfoMenuEntries(gSingleStepPage);
             }
             if (IsPictureAnimFinished(task->mUnk_28) != 1) {
                 return;
             }
             PlaySoundEffect(0x15);
-            mode = data_020d4ef4;
-            data_020d4efc = 0;
-            if (mode == 0 && data_020d4ef8 == 0) {
-                func_0202a244();
+            mode = gInfoMenuMode;
+            gInfoMenuState = 0;
+            if (mode == 0 && gInfoMenuPick == INFO_MENU_PICK_NONE) {
+                AddInfoMenuPageArrows();
             }
             task->mState = 0xa;
             break;
         case 0xa:
-            if (data_020d4f0c != 1) {
+            if (gInfoMenuCloseRequested != 1) {
                 return;
             }
-            data_020d4efc = 3;
+            gInfoMenuState = 3;
             RestartPictureAnim(3, task->mUnk_28);
             RestartPictureAnim(3, task->mUnk_2c);
             SetPictureAnimSpeed(task->mUnk_28, 0x2000);
@@ -340,7 +340,7 @@ void AdvanceInfoMenu(void) {
                 PlaySoundEffect(6);
                 task->mStateFrames = 1;
             }
-            if (data_020d4efc == 6) {
+            if (gInfoMenuState == 6) {
                 return;
             }
             if (IsPictureAnimFinished(task->mUnk_28) != 1) {
@@ -348,33 +348,33 @@ void AdvanceInfoMenu(void) {
             }
             task->mStateFrames = task->mStateFrames + 1;
             if (task->mStateFrames > 8) {
-                switch (data_020d4ef8) {
-                    case 0:
-                    case 2:
-                    case 3:
+                switch (gInfoMenuPick) {
+                    case INFO_MENU_PICK_NONE:
+                    case INFO_MENU_PICK_INITIALIZE:
+                    case INFO_MENU_PICK_SINGLE_STEP:
                         PlaySoundEffect(5);
                         RestartPictureAnim(1, task->mUnk_28);
                         RestartPictureAnim(1, task->mUnk_2c);
-                        data_020d4f0c = 0;
-                        if (data_020d4ef8 == 3) {
-                            AddTask(func_02029d08, 0x10);
-                        } else if (data_020d4ef8 == 2) {
-                            AddTask(func_02029b50, 0x10);
+                        gInfoMenuCloseRequested = 0;
+                        if (gInfoMenuPick == INFO_MENU_PICK_SINGLE_STEP) {
+                            AddTask(AdvanceSingleStepDetail, 0x10);
+                        } else if (gInfoMenuPick == INFO_MENU_PICK_INITIALIZE) {
+                            AddTask(AdvanceInitializeConfirm, 0x10);
                         } else {
-                            func_020296cc(data_020d4f08);
+                            AddInfoMenuEntries(gSingleStepPage);
                         }
-                        data_020d4efc = 5;
+                        gInfoMenuState = 5;
                         task->mState = 2;
                         break;
-                    case 1:
-                        AddTask(func_02029790, 0x10);
+                    case INFO_MENU_PICK_SEND_DEMO:
+                        AddTask(AdvanceSendDemo, 0x10);
                         StopMusic();
                         task->mState = 0x58;
                         break;
                 }
                 break;
             }
-            data_020d4efc = 4;
+            gInfoMenuState = 4;
             break;
         case 0x58:
             if (GetDownloadState() == 1) {
@@ -383,31 +383,31 @@ void AdvanceInfoMenu(void) {
             PlaySoundEffect(5);
             RestartPictureAnim(1, task->mUnk_28);
             RestartPictureAnim(1, task->mUnk_2c);
-            data_020d4f0c = 0;
-            data_020d4efc = 5;
+            gInfoMenuCloseRequested = 0;
+            gInfoMenuState = 5;
             task->mState = 2;
             break;
     }
 }
 
 void CreateInfoMenuPictures(struct InfoMenuWork *task) {
-    task->mUnk_24 = CreatePicture(1, &data_020d4fb8, 4, -1, 0);
+    task->mUnk_24 = CreatePicture(1, &gInfoMenuFiles, 4, -1, 0);
     PlacePicture(task->mUnk_24, 0x80, 0x60, 0x1d);
-    task->mUnk_28 = CreatePicture(1, &data_020d4fb8, -1, 0, 0);
+    task->mUnk_28 = CreatePicture(1, &gInfoMenuFiles, -1, 0, 0);
     PlacePicture(task->mUnk_28, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mUnk_28, 0);
-    task->mUnk_2c = CreatePicture(1, &data_020d4fb8, -1, 1, 0);
+    task->mUnk_2c = CreatePicture(1, &gInfoMenuFiles, -1, 1, 0);
     PlacePicture(task->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mUnk_2c, 0);
-    if (data_020d4ef4 == 0) {
-        task->mUnk_44 = CreatePicture(4, data_020d50f0, -1, 3, 0);
+    if (gInfoMenuMode == 0) {
+        task->mUnk_44 = CreatePicture(4, gInfoMenuBubbleFiles, -1, 3, 0);
     } else {
-        task->mUnk_44 = CreatePicture(4, data_020d50f0, -1, 4, 0);
+        task->mUnk_44 = CreatePicture(4, gInfoMenuBubbleFiles, -1, 4, 0);
     }
     PlacePicture(task->mUnk_44, 0x80, 0x60, 2);
     task->mEyePicture = CreatePicture(4, gInfoMenuEyePictures, -1, 0, 0x800);
     PlacePicture(task->mEyePicture, 0x80, 0x60, 0);
-    task->mUnk_4c = CreatePicture(4, data_020d50f0, -1, 0, 0);
+    task->mUnk_4c = CreatePicture(4, gInfoMenuBubbleFiles, -1, 0, 0);
     PlacePicture(task->mUnk_4c, 0x80, 0x60, 3);
     SetPictureAnimSpeed(task->mUnk_44, 0);
     SetPictureAnimSpeed(task->mUnk_4c, 0);

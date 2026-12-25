@@ -3,7 +3,7 @@
 ## Result
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
-| Game code (`src/`) | 1.2/sp4 | `-O4,p -inline on,noauto` | 1,158 of 1,554 functions against 1,152 with 1.2/sp3; the one function that sp3 alone matched has a plainer spelling that both match. In straight-line code past about 60 instructions the ROM sets a call's arguments in the order only sp4 gives (`func_02025820`, `func_0204b3a0`). 1.2/b56 to sp2p3, 2.0 and the DSi builds match at most 1 of 8 small functions with a frame |
+| Game code (`src/`) | 1.2/sp4 | `-O4,p -inline on,noauto` | 1,158 of 1,554 functions against 1,152 with 1.2/sp3; the one function that sp3 alone matched has a plainer spelling that both match. In straight-line code past about 60 instructions the ROM sets a call's arguments in the order only sp4 gives (`CreateRecipeSelectPictures`, `func_0204b3a0`). 1.2/b56 to sp2p3, 2.0 and the DSi builds match at most 1 of 8 small functions with a frame |
 | NitroSDK | 1.2/base | `-O4,p -inline on,noauto` | 196 of 196 functions that tell builds apart (1.2/b56 188, 1.2/sp3 40) |
 | NitroSystem | 1.2/base | `-O4,p -inline on,noauto` | 181 of 181 (1.2/b56 162, 1.2/sp3 13) |
 | C runtime (`libs/msl/`) | 1.2/sp4 | `-O4,p -inline on,noauto` | `memset` returns with `pop {r4, pc}`, which 1.2/base does not give; the others match with both. The microphone code (`code_0200ac70.c`) is library code: 1.2/base 3 of 3, sp4 1 of 3 |

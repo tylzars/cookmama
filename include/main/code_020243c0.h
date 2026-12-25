@@ -2,15 +2,15 @@
 
 #include "types.h"
 
-struct Unk020243c0W;
+struct RecipeMarkerWorkView;
 
-struct Unk020243c0W {
+struct RecipeMarkerWorkView {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
+    /* 24 */ s32 mRecipeId;
+    /* 28 */ u16 mX;
+    /* 2a */ u16 mY;
 };
 
-extern u8 data_020d498c[];
+extern u8 gRecipeRankFiles[];
 
-void func_020243c0(void);
+void AdvanceRecipeIcon(void);

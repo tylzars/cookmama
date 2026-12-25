@@ -18,204 +18,204 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
-struct PictureFiles data_020d464c[2];
+struct PictureFiles gRecipeFoodFiles[2];
 
-s32 data_020d4594;
-s32 data_020d459c;
-s32 data_020d45a0;
-s16 data_020d45a8[82];
+s32 gRecipeCloseRequested;
+s32 gRecipePageCount;
+s32 gRecipeCount;
+s16 gRecipeTable[82];
 
-u8 data_020d49f4[104];
-u8 data_020d4a5c[104];
+u8 gRecipeSteamFiles[104];
+u8 gFillerIconFiles[104];
 
-void func_02024f6c(void) {
-    struct Unk02024f6cY *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
+void AdvanceMixPicture(void) {
+    struct MixPictureWork *work;
+    s32 state;
+    s32 frames;
+    struct Unk0210bc6c *swellX;
+    struct Unk0210bc6c *swellY;
+    struct Unk0210bc6c *shrinkX;
+    struct Unk0210bc6c *shrinkY;
+    struct Unk0210bc6c *gone;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            func_02025f2c();
-            if (func_02019758(data_020d45a4)->mUnk_14 != 5) {
-                StartSteam(data_020d49f4);
+            LoadRecipeFoodFiles();
+            if (func_02019758(gSelectedRecipe)->mUnk_14 != 5) {
+                StartSteam(gRecipeSteamFiles);
             }
-            v1->mUnk_28 = CreatePicture(1, data_020d464c, 0, -1, 0);
-            PlacePicture(v1->mUnk_28, 0x80, 0x60, 0x32);
-            v1->mUnk_2c = CreatePicture(1, data_020d464c, 1, -1, 0);
-            PlacePicture(v1->mUnk_2c, 0x80, 0x60, 0x33);
-            v1->mUnk_30 = CreatePicture(1, data_020d464c, 2, -1, 0);
-            PlacePicture(v1->mUnk_30, 0x80, 0x60, 0x34);
-            SetPictureAlpha(v1->mUnk_30, 0xf);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
-            v1->mUnk_20 = 3;
+            work->mRecipePicture = CreatePicture(1, gRecipeFoodFiles, 0, -1, 0);
+            PlacePicture(work->mRecipePicture, 0x80, 0x60, 0x32);
+            work->mUnk_2c = CreatePicture(1, gRecipeFoodFiles, 1, -1, 0);
+            PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x33);
+            work->mUnk_30 = CreatePicture(1, gRecipeFoodFiles, 2, -1, 0);
+            PlacePicture(work->mUnk_30, 0x80, 0x60, 0x34);
+            SetPictureAlpha(work->mUnk_30, 0xf);
+            work->mState = work->mState + 1;
+            work->mState = 3;
             break;
         case 1:
-            v1->mUnk_1c = v1->mUnk_1c + 2;
-            SetPictureAlpha(v1->mUnk_28, v1->mUnk_1c);
-            if (v1->mUnk_1c < 0x1f) {
+            work->mStateFrames = work->mStateFrames + 2;
+            SetPictureAlpha(work->mRecipePicture, work->mStateFrames);
+            if (work->mStateFrames < 0x1f) {
                 return;
             }
-            SetPictureAlpha(v1->mUnk_28, 0x1f);
-            SetPictureAlpha(v1->mUnk_2c, 0x1f);
-            v1->mUnk_20 = 3;
+            SetPictureAlpha(work->mRecipePicture, 0x1f);
+            SetPictureAlpha(work->mUnk_2c, 0x1f);
+            work->mState = 3;
             break;
         case 2:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v3 = v1->mUnk_1c;
-            if (v3 <= 2) {
-                v4 = v1->mUnk_28;
-                v4->mScaleX = v4->mScaleX + 0x100;
-                v5 = v1->mUnk_28;
-                v5->mScaleY = v5->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames;
+            if (frames <= 2) {
+                swellX = work->mRecipePicture;
+                swellX->mScaleX = swellX->mScaleX + 0x100;
+                swellY = work->mRecipePicture;
+                swellY->mScaleY = swellY->mScaleX;
                 return;
             }
-            if (v3 <= 9) {
-                v6 = v1->mUnk_28;
-                v6->mScaleX = v6->mScaleX - 0x200;
-                v7 = v1->mUnk_28;
-                v7->mScaleY = v7->mScaleX;
-                if (v1->mUnk_1c != 4) {
+            if (frames <= 9) {
+                shrinkX = work->mRecipePicture;
+                shrinkX->mScaleX = shrinkX->mScaleX - 0x200;
+                shrinkY = work->mRecipePicture;
+                shrinkY->mScaleY = shrinkY->mScaleX;
+                if (work->mStateFrames != 4) {
                     return;
                 }
                 DeleteTextsOfKind(3);
                 return;
             }
-            v1->mUnk_28->mScaleY = 0;
-            v8 = v1->mUnk_28;
-            v8->mScaleX = v8->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 0x63;
+            work->mRecipePicture->mScaleY = 0;
+            gone = work->mRecipePicture;
+            gone->mScaleX = gone->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 0x63;
             break;
         case 3:
-            if (data_020d4594 == 1) {
-                v1->mUnk_20 = 0x63;
+            if (gRecipeCloseRequested == TRUE) {
+                work->mState = 0x63;
             }
             break;
         case 0x63:
-            if (data_020d4590 != 5) {
+            if (gRecipeSelectState != 5) {
                 return;
             }
-            FreePictureAndClearPointer((&v1->mUnk_28));
-            FreePictureAndClearPointer((&v1->mUnk_2c));
-            FreePictureAndClearPointer((&v1->mUnk_30));
+            FreePictureAndClearPointer((&work->mRecipePicture));
+            FreePictureAndClearPointer((&work->mUnk_2c));
+            FreePictureAndClearPointer((&work->mUnk_30));
             StopSteamGrowPuffs();
-            func_02025f18();
-            v1->mUnk_10 = 1;
+            ReleaseRecipeFoodFiles();
+            work->mRemoveRequested = TRUE;
             break;
     }
 }
 
-void func_02024e64(s32 a0) {
-    s32 v6;
-    s32 v4;
-    s32 v5;
-    s32 v2;
-    s32 v3;
-    s32 v7;
-    struct Task *v8;
-    struct Unk020d3328 *v1;
+void AddRecipeIcons(s32 page) {
+    s32 slot;
+    s32 remainder;
+    s32 cookMode;
+    s32 count;
+    s32 total;
+    s32 recipeIndex;
+    struct Task *iconTask;
+    struct Unk020d3328 *cooking;
 
-    v1 = func_020197fc();
-    v2 = 0xa;
-    if (a0 == data_020d459c - 1) {
-        v3 = data_020d45a0;
-        v4 = v3 % 0xa;
-        v5 = v1->mUnk_16;
-        if (v4 != 0) {
-            v2 = v4;
+    cooking = func_020197fc();
+    count = 0xa;
+    if (page == gRecipePageCount - 1) {
+        total = gRecipeCount;
+        remainder = total % 0xa;
+        cookMode = cooking->mUnk_16;
+        if (remainder != 0) {
+            count = remainder;
         }
-        if ((v5 == 1 || (v5 == 3 && data_020d457c == 0)) && func_020194b8() == 0x4c) {
-            AddTask(func_02024c68, 0x21);
+        if ((cookMode == 1 || (cookMode == 3 && gFirstMixRecipe == 0)) && func_020194b8() == 0x4c) {
+            AddTask(AdvanceFillerIcons, 0x21);
         }
     }
-    v6 = 0;
-    if (v2 <= 0) {
+    slot = 0;
+    if (count <= 0) {
         return;
     }
-    v7 = a0 * 0xa;
+    recipeIndex = page * 0xa;
     do {
-        v8 = AddTask(func_020243c0, 0x21);
-        v8->mUnk_24 = v6;
-        v6++;
-        v8->mUnk_28 = data_020d45a8[v7];
-        v7++;
-    } while (v6 < v2);
+        iconTask = AddTask(AdvanceRecipeIcon, 0x21);
+        iconTask->mUnk_24 = slot;
+        slot++;
+        iconTask->mUnk_28 = gRecipeTable[recipeIndex];
+        recipeIndex++;
+    } while (slot < count);
 }
 
-void func_02024c68(void) {
-    struct Unk020d3328 *v1;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    struct Unk02024c68X *v2;
-    struct Unk021139dc *v6;
-    u16 v7;
-    s32 v8;
-    struct Unk0210bc6c *v9;
-    s32 v10;
+void AdvanceFillerIcons(void) {
+    struct Unk020d3328 *cooking;
+    s32 placed;
+    s32 usedMask;
+    s32 state;
+    struct FillerIconWork *work;
+    struct Unk021139dc *random;
+    u16 pick;
+    s32 bit;
+    struct Unk0210bc6c *first;
+    s32 i;
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    if (data_020d4590 == 4) {
-        v2->mUnk_20 = 0x63;
+    cooking = func_020197fc();
+    work = GetCurrentTask();
+    if (gRecipeSelectState == 4) {
+        work->mState = 0x63;
     }
-    v3 = v2->mUnk_20;
-    switch (v3) {
+    state = work->mState;
+    switch (state) {
         case 0:
-            v4 = 0;
-            v5 = 0;
+            usedMask = 0;
+            placed = 0;
             while (TRUE) {
-                v6 = func_0206eab8();
-                v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-                v7 = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 4) >> 0x10);
-                v8 = 1 << v7;
-                if ((v4 & v8) != 0) {
+                random = func_0206eab8();
+                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+                pick = (u16) ((u32) ((random->mUnk_00 >> 0x10) * 4) >> 0x10);
+                bit = 1 << pick;
+                if ((usedMask & bit) != 0) {
                     continue;
                 }
-                v4 |= v8;
-                v2->mUnk_50[v5] = CreatePicture(1, data_020d4a5c, -1, v7, 0);
-                RandomizePictureAnimTime(v2->mUnk_50[v5]);
-                v2->mUnk_24 = v5 + 6;
-                if (v5 == 0) {
-                    func_02024340((struct Unk020241f0 *) v2);
+                usedMask |= bit;
+                work->mPictures[placed] = CreatePicture(1, gFillerIconFiles, -1, pick, 0);
+                RandomizePictureAnimTime(work->mPictures[placed]);
+                work->mSlot = placed + 6;
+                if (placed == 0) {
+                    PlaceRecipeIcon((struct RecipeIconWork *) work);
                 } else {
-                    v2->mUnk_50[v5]->mX = v2->mUnk_50[0]->mX + v5 * 0x28;
-                    v2->mUnk_50[v5]->mY = v2->mUnk_50[0]->mY;
-                    v2->mUnk_50[v5]->mPriority = v2->mUnk_50[0]->mPriority;
+                    work->mPictures[placed]->mX = work->mPictures[0]->mX + placed * 0x28;
+                    work->mPictures[placed]->mY = work->mPictures[0]->mY;
+                    work->mPictures[placed]->mPriority = work->mPictures[0]->mPriority;
                 }
-                v5++;
-                if (v5 < 4) {
+                placed++;
+                if (placed < 4) {
                     continue;
                 }
                 break;
             }
-            if (v1->mUnk_16 == 3) {
-                v2->mUnk_50[0]->mScaleY = 0;
-                v9 = v2->mUnk_50[0];
-                v9->mScaleX = v9->mScaleY;
+            if (cooking->mUnk_16 == 3) {
+                work->mPictures[0]->mScaleY = 0;
+                first = work->mPictures[0];
+                first->mScaleX = first->mScaleY;
             }
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 1:
-            for (v10 = 0; v10 < 4; v10++) {
-                if (IsPicturePressed(v2->mUnk_50[v10], 0) != 0 && v2->mUnk_50[v10]->mScaleX != 0) {
+            for (i = 0; i < 4; i++) {
+                if (IsPicturePressed(work->mPictures[i], 0) != 0 && work->mPictures[i]->mScaleX != 0) {
                     PlaySoundEffect(0x73);
                 }
             }
             break;
         case 0x63:
-            FreePictureAndClearPointer(&v2->mUnk_50[0]);
-            FreePictureAndClearPointer(&v2->mUnk_50[1]);
-            FreePictureAndClearPointer(&v2->mUnk_50[2]);
-            FreePictureAndClearPointer(&v2->mUnk_50[3]);
-            v2->mUnk_10 = 1;
+            FreePictureAndClearPointer(&work->mPictures[0]);
+            FreePictureAndClearPointer(&work->mPictures[1]);
+            FreePictureAndClearPointer(&work->mPictures[2]);
+            FreePictureAndClearPointer(&work->mPictures[3]);
+            work->mRemoveRequested = TRUE;
             break;
     }
 }

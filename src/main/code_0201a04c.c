@@ -129,7 +129,7 @@ void func_0201a7bc(void) {
             PlaySoundEffect(3);
             FreePictureAnim(v1->mUnk_30);
             SetPictureCell(v1->mUnk_30, 6);
-            v1->mUnk_2c = func_02026298;
+            v1->mUnk_2c = RecipeSelectInit;
             data_020d34b0 = 1;
             v1->mUnk_20 = 2;
             break;

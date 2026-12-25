@@ -24,11 +24,14 @@ struct PictureFiles gTitleFiles[8];
 s32 data_020d3ae8;
 s32 gTitleButtonSet;
 struct TitleButton gTitleButtons[2][4] = {
-    {{1, {0}, 1, func_02026298},
-     {1, {0}, 3, func_02026298},
+    {{1, {0}, 1, RecipeSelectInit},
+     {1, {0}, 3, RecipeSelectInit},
      {1, {0}, 4, InitInfoMenuMode0},
      {1, {0}, 1, InitInfoMenuMode1}},
-    {{1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}},
+    {{1, {0}, 1, RecipeSelectInit},
+     {1, {0}, 1, RecipeSelectInit},
+     {1, {0}, 1, RecipeSelectInit},
+     {1, {0}, 1, RecipeSelectInit}},
 };
 u8 gTitleTopU01Files[208];
 

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-extern u8 data_020d4510[];
+extern u8 gStepResultOj01Files[];
 
-void func_02021b44(void);
+void AdvanceStepResult(void);

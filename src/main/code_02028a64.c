@@ -19,382 +19,384 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
-s32 data_020d4f00;
-u8 data_020d5020[104];
-u8 data_020d5088[104];
-u8 data_020d50f0[104];
+s32 gSingleStepPageTurning;
+u8 gInfoMenuEntryFiles[104];
+u8 gInfoMenuFontFiles[104];
+u8 gInfoMenuBubbleFiles[104];
 
-void (*data_020af3d8[4])() = {func_02027d70, 0, 0, InitInfoPages};
+void (*gInfoMenuSceneFuncs[4])() = {OpeningInit, 0, 0, InitInfoPages};
 
-void func_02029600(void) {
-    struct Unk02029600Z *v1;
-    s32 v2;
+void AdvanceNoSingleStepsMessage(void) {
+    struct NoSingleStepsWork *work;
+    s32 state;
 
     func_020197fc();
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             SetupTextParams(0x2d);
-            CreateTextFromTable(0x2d, data_020d5088);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            CreateTextFromTable(0x2d, gInfoMenuFontFiles);
+            work->mState = work->mState + 1;
             break;
         case 1:
-            if (data_020d4efc == 4) {
-                v1->mUnk_20 = 0x63;
+            if (gInfoMenuState == 4) {
+                work->mState = 0x63;
             }
             break;
         case 0x63:
             DeleteTextsOfKind(3);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
-            v1->mUnk_10 = 1;
+            work->mRemoveRequested = TRUE;
             break;
     }
 }
 
-void func_0202907c(void) {
-    struct Unk020d3328 *v1;
-    struct Unk0202907cY *v2;
-    struct TitlePictureWork *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0202907cV *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    void (*v10)();
-    s32 v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    s32 v14;
+void AdvanceInfoMenuEntry(void) {
+    struct Unk020d3328 *cooking;
+    struct Unk0202907cY *records;
+    struct TitlePictureWork *work;
+    s32 state;
+    s32 stepIndex;
+    struct Unk0202907cV *singleStep;
+    s32 record;
+    s32 goal;
+    s32 percent;
+    void (*sceneFunc)();
+    s32 row;
+    struct Unk0210bc6c *anchor;
+    struct Unk0210bc6c *anchorCopy;
+    s32 waited;
 
     func_0206e764();
-    v1 = func_020197fc();
-    v2 = &((struct Unk0202907cU *) GetSaveData())->mUnk_ae;
-    v3 = GetCurrentTask();
-    v4 = v3->mState;
-    switch (v4) {
+    cooking = func_020197fc();
+    records = &((struct Unk0202907cU *) GetSaveData())->mUnk_ae;
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            if (data_020d4ef4 == 0) {
-                v3->mPicture = CreatePicture(1, data_020d5020, 0x1e, -1, 0);
-                v5 = func_02027f38(v3);
-                v3->mUnk_5c = CreatePicture(1, data_020d5020, v5 + 2, -1, 0);
-                if (v2[v5].mUnk_01 == 0) {
-                    v3->mUnk_60 = CreatePicture(1, data_020d5020, -1, 0, 0);
-                    RandomizePictureAnimTime(v3->mUnk_60);
+            if (gInfoMenuMode == 0) {
+                work->mPicture = CreatePicture(1, gInfoMenuEntryFiles, 0x1e, -1, 0);
+                stepIndex = GetEntrySingleStepIndex(work);
+                work->mUnk_5c = CreatePicture(1, gInfoMenuEntryFiles, stepIndex + 2, -1, 0);
+                if (records[stepIndex].mUnk_01 == 0) {
+                    work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, -1, 0, 0);
+                    RandomizePictureAnimTime(work->mUnk_60);
                 } else {
-                    v6 = func_0201955c(v5);
-                    v7 = v2[v5].mUnk_02;
-                    v8 = v6->mUnk_08;
-                    if ((v7 >= v8 && v6->mUnk_00 == 0) || (v7 >= v8 && v6->mUnk_00 == 1)) {
-                        v3->mUnk_60 = CreatePicture(1, data_020d5020, 0x22, -1, 1);
-                    } else if (v7 == 0) {
-                        v3->mUnk_60 = CreatePicture(1, data_020d5020, 0, -1, 1);
-                        SetPictureAlpha(v3->mUnk_60, 0);
+                    singleStep = func_0201955c(stepIndex);
+                    record = records[stepIndex].mUnk_02;
+                    goal = singleStep->mUnk_08;
+                    if ((record >= goal && singleStep->mUnk_00 == 0) || (record >= goal && singleStep->mUnk_00 == 1)) {
+                        work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x22, -1, 1);
+                    } else if (record == 0) {
+                        work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0, -1, 1);
+                        SetPictureAlpha(work->mUnk_60, 0);
                     } else {
-                        v9 = v7 * 0x64 / v8;
-                        if (v9 <= 0x21) {
-                            v3->mUnk_60 = CreatePicture(1, data_020d5020, 0x1f, -1, 1);
-                        } else if (v9 <= 0x42) {
-                            v3->mUnk_60 = CreatePicture(1, data_020d5020, 0x20, -1, 1);
+                        percent = record * 0x64 / goal;
+                        if (percent <= 0x21) {
+                            work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x1f, -1, 1);
+                        } else if (percent <= 0x42) {
+                            work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x20, -1, 1);
                         } else {
-                            v3->mUnk_60 = CreatePicture(1, data_020d5020, 0x21, -1, 1);
+                            work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x21, -1, 1);
                         }
                     }
                 }
             } else {
-                v3->mPicture = CreatePicture(1, data_020d5020, 7, -1, 0);
-                v3->mUnk_5c = CreatePicture(1, data_020d5020, v3->mRow + 1, -1, 0);
-                v3->mUnk_60 = CreatePicture(1, data_020d5020, 0x1f, -1, 0);
-                SetPictureAlpha(v3->mUnk_60, 0);
+                work->mPicture = CreatePicture(1, gInfoMenuEntryFiles, 7, -1, 0);
+                work->mUnk_5c = CreatePicture(1, gInfoMenuEntryFiles, work->mRow + 1, -1, 0);
+                work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x1f, -1, 0);
+                SetPictureAlpha(work->mUnk_60, 0);
             }
-            RandomizePictureAnimTime(v3->mPicture);
-            func_02028fe4(v3, 0);
-            v3->mState = v3->mState + 1;
+            RandomizePictureAnimTime(work->mPicture);
+            PlaceInfoMenuEntry(work, 0);
+            work->mState = work->mState + 1;
             break;
         case 1:
-            if (IsPicturePressed(v3->mPicture, data_020d4f00 | (data_020d4f0c | data_020d4efc)) != 0) {
-                FreePictureAnim(v3->mPicture);
-                SetPictureCell(v3->mPicture, 0);
-                if (data_020d4ef4 == 0) {
-                    if (data_020d4f14[v3->mRow + (data_020d4f08 << 2)] == 0) {
+            if (IsPicturePressed(work->mPicture, gSingleStepPageTurning | (gInfoMenuCloseRequested | gInfoMenuState)) !=
+                0) {
+                FreePictureAnim(work->mPicture);
+                SetPictureCell(work->mPicture, 0);
+                if (gInfoMenuMode == 0) {
+                    if (gSingleStepTable[work->mRow + (gSingleStepPage << 2)] == 0) {
                         PlaySoundEffect(4);
-                        v3->mState = 0x58;
+                        work->mState = 0x58;
                     } else {
                         PlaySoundEffect(2);
-                        func_020537c4(v1, 0, 0x180);
-                        v1->mUnk_16 = 4;
-                        v1->mUnk_10 = data_020d4f14[v3->mRow + (data_020d4f08 << 2)];
-                        data_020d4ef8 = 3;
-                        data_020d4f0c = 1;
-                        v3->mState = 0xc7;
-                        v3->mState = 0x62;
+                        func_020537c4(cooking, 0, 0x180);
+                        cooking->mUnk_16 = 4;
+                        cooking->mUnk_10 = gSingleStepTable[work->mRow + (gSingleStepPage << 2)];
+                        gInfoMenuPick = INFO_MENU_PICK_SINGLE_STEP;
+                        gInfoMenuCloseRequested = TRUE;
+                        work->mState = 0xc7;
+                        work->mState = 0x62;
                     }
                 } else {
                     PlaySoundEffect(2);
-                    v10 = data_020af3d8[v3->mRow];
-                    if (v10 != 0) {
-                        v3->mUnk_80 = v10;
-                        data_020d4f0c = 1;
-                        v3->mState = 0xc7;
+                    sceneFunc = gInfoMenuSceneFuncs[work->mRow];
+                    if (sceneFunc != NULL) {
+                        work->mUnk_80 = sceneFunc;
+                        gInfoMenuCloseRequested = TRUE;
+                        work->mState = 0xc7;
                     } else {
-                        data_020d4f0c = 1;
-                        v11 = v3->mRow;
-                        if (v11 == 2) {
-                            data_020d4ef8 = 1;
-                        } else if (v11 == 1) {
-                            data_020d4ef8 = 2;
+                        gInfoMenuCloseRequested = TRUE;
+                        row = work->mRow;
+                        if (row == 2) {
+                            gInfoMenuPick = INFO_MENU_PICK_SEND_DEMO;
+                        } else if (row == 1) {
+                            gInfoMenuPick = INFO_MENU_PICK_INITIALIZE;
                         }
-                        v3->mState = 0x62;
+                        work->mState = 0x62;
                     }
                 }
             }
-            UpdateTitleWobble(v3);
-            v12 = v3->mPicture;
-            PlacePicture(v3->mUnk_5c, v12->mX, v12->mY, 0x26);
-            v13 = v3->mPicture;
-            PlacePicture(v3->mUnk_60, v13->mX, v13->mY, 0x24);
-            if (data_020d4efc == 4) {
-                v3->mState = 0x63;
+            UpdateTitleWobble(work);
+            anchor = work->mPicture;
+            PlacePicture(work->mUnk_5c, anchor->mX, anchor->mY, 0x26);
+            anchorCopy = work->mPicture;
+            PlacePicture(work->mUnk_60, anchorCopy->mX, anchorCopy->mY, 0x24);
+            if (gInfoMenuState == 4) {
+                work->mState = 0x63;
             }
             break;
         case 0x58:
-            v14 = v3->mStateFrames;
-            v3->mStateFrames = v14 + 1;
-            if (v14 <= 8) {
+            waited = work->mStateFrames;
+            work->mStateFrames = waited + 1;
+            if (waited <= 8) {
                 return;
             }
-            SetPictureAnim(v3->mPicture, 0);
-            v3->mStateFrames = 0;
+            SetPictureAnim(work->mPicture, 0);
+            work->mStateFrames = 0;
             break;
         case 0x62:
-            if (data_020d4efc == 4) {
-                v3->mState = 0x63;
+            if (gInfoMenuState == 4) {
+                work->mState = 0x63;
             }
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v3->mPicture));
-            FreePictureAndClearPointer((&v3->mUnk_5c));
-            FreePictureAndClearPointer((&v3->mUnk_60));
-            v3->mRemoveRequested = 1;
+            FreePictureAndClearPointer((&work->mPicture));
+            FreePictureAndClearPointer((&work->mUnk_5c));
+            FreePictureAndClearPointer((&work->mUnk_60));
+            work->mRemoveRequested = TRUE;
             break;
         case 0xc7:
-            if (v3->mUnk_80 == 0) {
+            if (work->mUnk_80 == NULL) {
                 return;
             }
-            data_020d4efc = 6;
-            v3->mStateFrames = v3->mStateFrames + 1;
-            if (v3->mStateFrames > 0x1e) {
-                data_020d4ee8 = v3->mUnk_80;
-                v3->mUnk_80 = 0;
+            gInfoMenuState = 6;
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames > 0x1e) {
+                gInfoMenuNextScene = work->mUnk_80;
+                work->mUnk_80 = NULL;
             }
             break;
     }
 }
 
-void func_02028fe4(struct TitlePictureWork *a0, s32 a1) {
-    s16 v1;
+void PlaceInfoMenuEntry(struct TitlePictureWork *work, s32 centered) {
+    s16 y;
 
     func_020197fc();
-    if (a1 == 0) {
-        v1 = a0->mRow * 0x24 + 0x28;
-        PlacePicture(a0->mPicture, 0x80, v1, 0x28);
-        PlacePicture(a0->mUnk_5c, 0x80, v1, 0x26);
+    if (centered == 0) {
+        y = work->mRow * 0x24 + 0x28;
+        PlacePicture(work->mPicture, 0x80, y, 0x28);
+        PlacePicture(work->mUnk_5c, 0x80, y, 0x26);
     } else {
-        PlacePicture(a0->mPicture, 0x80, 0x68, 0x28);
+        PlacePicture(work->mPicture, 0x80, 0x68, 0x28);
     }
-    a0->mHomeX = a0->mPicture->mX;
-    a0->mHomeY = a0->mPicture->mY;
-    func_02028dd0(a0, a1);
+    work->mHomeX = work->mPicture->mX;
+    work->mHomeY = work->mPicture->mY;
+    SetupInfoMenuWobble(work, centered);
 }
 
-void func_02028dd0(struct TitlePictureWork *a0, s32 a1) {
-    struct Unk021139dc *v1;
-    struct Unk021139dc *v2;
-    struct Unk021139dc *v3;
-    struct Unk021139dc *v4;
-    struct Unk021139dc *v5;
-    struct Unk021139dc *v6;
-    struct Unk021139dc *v7;
+void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered) {
+    struct Unk021139dc *scaleRandom;
+    struct Unk021139dc *shrinkRandom;
+    struct Unk021139dc *axisRandom;
+    struct Unk021139dc *backRandom;
+    struct Unk021139dc *pickRandom;
+    struct Unk021139dc *swayRandom;
+    struct Unk021139dc *centerRandom;
 
-    v1 = func_0206eab8();
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
-    a0->mScaleAxis = (u16) ((u32) ((v1->mUnk_00 >> 0x10) * 3) >> 0x10);
-    a0->mScaleAxis = 0;
-    v2 = func_0206eab8();
-    v2->mUnk_00 = v2->mUnk_04 * v2->mUnk_00 + v2->mUnk_08;
-    a0->mShrinking = (u16) ((u32) ((v2->mUnk_00 >> 0x10) * 2) >> 0x10);
-    v3 = func_0206eab8();
-    v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-    a0->mSwayAxis = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 2) >> 0x10);
-    v4 = func_0206eab8();
-    v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-    a0->mSwayBackward = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 2) >> 0x10);
-    v5 = func_0206eab8();
-    v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-    if ((u16) ((u32) ((v5->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
-        a0->mSwayAxis = -1;
+    scaleRandom = func_0206eab8();
+    scaleRandom->mUnk_00 = scaleRandom->mUnk_04 * scaleRandom->mUnk_00 + scaleRandom->mUnk_08;
+    work->mScaleAxis = (u16) ((u32) ((scaleRandom->mUnk_00 >> 0x10) * 3) >> 0x10);
+    work->mScaleAxis = 0;
+    shrinkRandom = func_0206eab8();
+    shrinkRandom->mUnk_00 = shrinkRandom->mUnk_04 * shrinkRandom->mUnk_00 + shrinkRandom->mUnk_08;
+    work->mShrinking = (u16) ((u32) ((shrinkRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+    axisRandom = func_0206eab8();
+    axisRandom->mUnk_00 = axisRandom->mUnk_04 * axisRandom->mUnk_00 + axisRandom->mUnk_08;
+    work->mSwayAxis = (u16) ((u32) ((axisRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+    backRandom = func_0206eab8();
+    backRandom->mUnk_00 = backRandom->mUnk_04 * backRandom->mUnk_00 + backRandom->mUnk_08;
+    work->mSwayBackward = (u16) ((u32) ((backRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+    pickRandom = func_0206eab8();
+    pickRandom->mUnk_00 = pickRandom->mUnk_04 * pickRandom->mUnk_00 + pickRandom->mUnk_08;
+    if ((u16) ((u32) ((pickRandom->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
+        work->mSwayAxis = -1;
     } else {
-        a0->mScaleAxis = -1;
+        work->mScaleAxis = -1;
     }
-    a0->mSwayExtent = 2;
-    if (a1 == 0) {
-        if (a0->mSide == 0) {
-            a0->mSwayExtent = 1;
-            if (a0->mScaleAxis != -1) {
-                a0->mScaleAxis = -1;
-                v6 = func_0206eab8();
-                v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-                a0->mSwayAxis = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 2) >> 0x10);
+    work->mSwayExtent = 2;
+    if (centered == 0) {
+        if (work->mSide == 0) {
+            work->mSwayExtent = 1;
+            if (work->mScaleAxis != -1) {
+                work->mScaleAxis = -1;
+                swayRandom = func_0206eab8();
+                swayRandom->mUnk_00 = swayRandom->mUnk_04 * swayRandom->mUnk_00 + swayRandom->mUnk_08;
+                work->mSwayAxis = (u16) ((u32) ((swayRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
             }
         }
     } else {
-        a0->mSwayAxis = -1;
-        v7 = func_0206eab8();
-        v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-        a0->mScaleAxis = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 3) >> 0x10);
+        work->mSwayAxis = -1;
+        centerRandom = func_0206eab8();
+        centerRandom->mUnk_00 = centerRandom->mUnk_04 * centerRandom->mUnk_00 + centerRandom->mUnk_08;
+        work->mScaleAxis = (u16) ((u32) ((centerRandom->mUnk_00 >> 0x10) * 3) >> 0x10);
     }
-    a0->mUnk_38 = 0;
-    a0->mScaleTurnCount = a0->mUnk_38;
-    a0->mSwayFrames = 0;
-    a0->mSwayTurnCount = a0->mSwayFrames;
-    a0->mPicture->mScaleX = 0x1000;
-    a0->mPicture->mScaleY = 0x1000;
+    work->mUnk_38 = 0;
+    work->mScaleTurnCount = work->mUnk_38;
+    work->mSwayFrames = 0;
+    work->mSwayTurnCount = work->mSwayFrames;
+    work->mPicture->mScaleX = 0x1000;
+    work->mPicture->mScaleY = 0x1000;
 }
 
-void func_02028a64(void) {
-    struct Unk02023e84Y *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    s32 v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    s32 v16;
+void AdvanceInfoMenuPrompt(void) {
+    struct PromptWork *work;
+    s32 state;
+    struct Unk0210bc6c *flatPicture;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
+    s32 outFrames;
+    struct Unk0210bc6c *swellX;
+    struct Unk0210bc6c *swellY;
+    struct Unk0210bc6c *shrinkX;
+    struct Unk0210bc6c *shrinkY;
+    struct Unk0210bc6c *gone;
+    s32 menuState;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            v1->mUnk_50 = CreatePicture(4, data_020d50f0, 1, -1, 1);
-            PlacePicture(v1->mUnk_50, 0x80, 0x60, 2);
-            v1->mUnk_50->mScaleY = 0;
-            v3 = v1->mUnk_50;
-            v3->mScaleX = v3->mScaleY;
-            v1->mUnk_20 = -1;
+            work->mPicture = CreatePicture(4, gInfoMenuBubbleFiles, 1, -1, 1);
+            PlacePicture(work->mPicture, 0x80, 0x60, 2);
+            work->mPicture->mScaleY = 0;
+            flatPicture = work->mPicture;
+            flatPicture->mScaleX = flatPicture->mScaleY;
+            work->mState = -1;
             break;
         case -1:
-            if (data_020d4efc != 0) {
+            if (gInfoMenuState != 0) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 1;
-            v1->mUnk_2c = data_020d4efc;
-            v1->mUnk_24 = data_020d4f04;
-            v1->mUnk_28 = data_020d4f10;
+            work->mStateFrames = 0;
+            work->mState = 1;
+            work->mPrevScreenState = gInfoMenuState;
+            work->mPrevSelected = gInfoMenuSelectedRecipe;
+            work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
             break;
         case 1:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v4 = v1->mUnk_1c;
-            if (v4 <= 9) {
-                v5 = v1->mUnk_50;
-                v5->mScaleX = v5->mScaleX + 0x200;
-                v6 = v1->mUnk_50;
-                v6->mScaleY = v6->mScaleX;
-                if (v1->mUnk_1c != 6) {
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames;
+            if (frames <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
+                if (work->mStateFrames != 6) {
                     return;
                 }
-                func_02028818();
+                PrintInfoMenuPrompt();
                 return;
             }
-            if (v4 <= 0xb) {
-                v7 = v1->mUnk_50;
-                v7->mScaleX = v7->mScaleX - 0x100;
-                v8 = v1->mUnk_50;
-                v8->mScaleY = v8->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v1->mUnk_50->mScaleY = 0x1000;
-            v9 = v1->mUnk_50;
-            v9->mScaleX = v9->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 3;
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 3;
             break;
         case 2:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v10 = v1->mUnk_1c;
-            if (v10 <= 2) {
-                v11 = v1->mUnk_50;
-                v11->mScaleX = v11->mScaleX + 0x100;
-                v12 = v1->mUnk_50;
-                v12->mScaleY = v12->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            outFrames = work->mStateFrames;
+            if (outFrames <= 2) {
+                swellX = work->mPicture;
+                swellX->mScaleX = swellX->mScaleX + 0x100;
+                swellY = work->mPicture;
+                swellY->mScaleY = swellY->mScaleX;
                 return;
             }
-            if (v10 <= 9) {
-                v13 = v1->mUnk_50;
-                v13->mScaleX = v13->mScaleX - 0x200;
-                v14 = v1->mUnk_50;
-                v14->mScaleY = v14->mScaleX;
-                if (v1->mUnk_1c != 4) {
+            if (outFrames <= 9) {
+                shrinkX = work->mPicture;
+                shrinkX->mScaleX = shrinkX->mScaleX - 0x200;
+                shrinkY = work->mPicture;
+                shrinkY->mScaleY = shrinkY->mScaleX;
+                if (work->mStateFrames != 4) {
                     return;
                 }
                 DeleteTextsOfKind(4);
                 return;
             }
-            v1->mUnk_50->mScaleY = 0;
-            v15 = v1->mUnk_50;
-            v15->mScaleX = v15->mScaleY;
-            v1->mUnk_1c = 0;
-            if (v1->mUnk_2c == 3) {
-                v1->mUnk_20 = -1;
+            work->mPicture->mScaleY = 0;
+            gone = work->mPicture;
+            gone->mScaleX = gone->mScaleY;
+            work->mStateFrames = 0;
+            if (work->mPrevScreenState == 3) {
+                work->mState = -1;
             } else {
-                v1->mUnk_20 = 1;
+                work->mState = 1;
             }
             break;
         case 3:
-            v16 = data_020d4efc;
-            if (v1->mUnk_2c == v16 && v1->mUnk_24 == data_020d4f04 && v1->mUnk_28 == data_020d4f10) {
+            menuState = gInfoMenuState;
+            if (work->mPrevScreenState == menuState && work->mPrevSelected == gInfoMenuSelectedRecipe &&
+                work->mPrevFirstMix == gInfoMenuFirstMixRecipe) {
                 return;
             }
-            if (v16 == 0) {
-                v1->mUnk_2c = v16;
-                v1->mUnk_24 = 0;
-                v1->mUnk_28 = data_020d4f10;
-                v1->mUnk_20 = 2;
+            if (menuState == 0) {
+                work->mPrevScreenState = menuState;
+                work->mPrevSelected = 0;
+                work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
+                work->mState = 2;
                 return;
             }
-            if (v16 == 2) {
-                if (v1->mUnk_24 == data_020d4f04) {
+            if (menuState == 2) {
+                if (work->mPrevSelected == gInfoMenuSelectedRecipe) {
                     return;
                 }
-                v1->mUnk_2c = v16;
-                v1->mUnk_24 = data_020d4f04;
-                v1->mUnk_28 = data_020d4f10;
-                v1->mUnk_20 = 2;
+                work->mPrevScreenState = menuState;
+                work->mPrevSelected = gInfoMenuSelectedRecipe;
+                work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
+                work->mState = 2;
                 return;
             }
-            if (v16 != 3) {
+            if (menuState != 3) {
                 return;
             }
-            v1->mUnk_2c = v16;
-            v1->mUnk_24 = 0;
-            v1->mUnk_28 = data_020d4f10;
-            v1->mUnk_20 = 2;
+            work->mPrevScreenState = menuState;
+            work->mPrevSelected = 0;
+            work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
+            work->mState = 2;
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v1->mUnk_50));
-            v1->mUnk_10 = 1;
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
             break;
     }
 }

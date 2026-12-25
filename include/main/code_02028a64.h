@@ -6,7 +6,7 @@ struct TitlePictureWork;
 struct Unk0202907cU;
 struct Unk0202907cV;
 struct Unk0202907cY;
-struct Unk02029600Z;
+struct NoSingleStepsWork;
 
 struct Unk0202907cY {
     /* 0 */ u8 pad_00[0x1];
@@ -25,21 +25,21 @@ struct Unk0202907cV {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk02029600Z {
+struct NoSingleStepsWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mState;
 };
 
-extern void (*data_020af3d8[])();
-extern s32 data_020d4f00;
-extern u8 data_020d5020[];
-extern u8 data_020d5088[];
-extern u8 data_020d50f0[];
+extern void (*gInfoMenuSceneFuncs[])();
+extern s32 gSingleStepPageTurning;
+extern u8 gInfoMenuEntryFiles[];
+extern u8 gInfoMenuFontFiles[];
+extern u8 gInfoMenuBubbleFiles[];
 
-void func_02028a64(void);
-void func_02028dd0(struct TitlePictureWork *a0, s32 a1);
-void func_02028fe4(struct TitlePictureWork *a0, s32 a1);
-void func_0202907c(void);
-void func_02029600(void);
+void AdvanceInfoMenuPrompt(void);
+void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered);
+void PlaceInfoMenuEntry(struct TitlePictureWork *work, s32 centered);
+void AdvanceInfoMenuEntry(void);
+void AdvanceNoSingleStepsMessage(void);

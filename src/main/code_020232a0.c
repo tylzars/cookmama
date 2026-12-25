@@ -11,291 +11,291 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 
-void (*data_020d4578)();
-s32 data_020d457c;
-s32 data_020d4580;
+void (*gRecipeSelectNextScene)();
+s32 gFirstMixRecipe;
+s32 gNewRecipeShowing;
 
-void func_020232a0(void) {
-    struct Unk020d3328 *v1;
-    struct Unk020232a0X *v2;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    struct Unk0210bc6c *v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    struct Unk0210bc6c *v21;
-    struct Unk0210bc6c *v22;
-    struct Unk0210bc6c *v23;
-    struct Unk0210bc6c *v24;
-    struct Unk0210bc6c *v25;
-    s32 v26;
-    struct Unk0210bc6c *v27;
-    struct Unk0210bc6c *v28;
-    s32 v29;
+void AdvanceRecipeButton(void) {
+    struct Unk020d3328 *cooking;
+    struct MenuButtonWork *work;
+    s32 kind;
+    struct Unk0210bc6c *flatPicture;
+    s32 show;
+    s32 selectState;
+    s32 confirmKind;
+    s32 pickedKind;
+    s32 delay;
+    s32 frames;
+    s32 elapsed;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
+    s32 outDelay;
+    s32 outFrames;
+    s32 outElapsed;
+    struct Unk0210bc6c *swellX;
+    struct Unk0210bc6c *swellY;
+    struct Unk0210bc6c *shrinkX;
+    struct Unk0210bc6c *shrinkY;
+    struct Unk0210bc6c *gone;
+    s32 goneKind;
+    struct Unk0210bc6c *backButton;
+    struct Unk0210bc6c *rightButton;
+    s32 pressedKind;
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    switch (v2->mUnk_20) {
+    cooking = func_020197fc();
+    work = GetCurrentTask();
+    switch (work->mState) {
         case 0:
-            v4 = v2->mUnk_24;
-            switch (v4) {
+            kind = work->mKind;
+            switch (kind) {
                 case 2:
-                    v2->mUnk_44 = CreatePicture(1, data_020d471c, -1, 9, 1);
-                    PlacePicture(v2->mUnk_44, 0xd0, 0xb4, 0x1f);
-                    v2->mUnk_28 = 0xa;
+                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 9, 1);
+                    PlacePicture(work->mPicture, 0xd0, 0xb4, 0x1f);
+                    work->mDelayFrameCount = 0xa;
                     break;
                 case 1:
-                    v2->mUnk_44 = CreatePicture(1, data_020d471c, -1, 8, 1);
-                    PlacePicture(v2->mUnk_44, 0x80, 0xb4, 0x1f);
-                    v2->mUnk_28 = 0;
+                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 8, 1);
+                    PlacePicture(work->mPicture, 0x80, 0xb4, 0x1f);
+                    work->mDelayFrameCount = 0;
                     break;
                 case 3:
-                    v2->mUnk_44 = CreatePicture(1, data_020d471c, -1, 4, 1);
-                    PlacePicture(v2->mUnk_44, 0x30, 0xb4, 0x1f);
-                    v2->mUnk_28 = 5;
+                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 4, 1);
+                    PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
+                    work->mDelayFrameCount = 5;
                     break;
                 case 0:
-                    v2->mUnk_44 = CreatePicture(1, data_020d471c, -1, 7, 1);
-                    PlacePicture(v2->mUnk_44, 0x30, 0xb4, 0x1f);
-                    v2->mUnk_28 = 5;
+                    work->mPicture = CreatePicture(1, gRecipeSelectFiles, -1, 7, 1);
+                    PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
+                    work->mDelayFrameCount = 5;
                     break;
             }
-            RandomizePictureAnimTime(v2->mUnk_44);
-            v2->mUnk_44->mScaleY = 0;
-            v5 = v2->mUnk_44;
-            v5->mScaleX = v5->mScaleY;
-            v2->mUnk_20 = -1;
+            RandomizePictureAnimTime(work->mPicture);
+            work->mPicture->mScaleY = 0;
+            flatPicture = work->mPicture;
+            flatPicture->mScaleX = flatPicture->mScaleY;
+            work->mState = -1;
             break;
         case -1:
-            v6 = 0;
-            v7 = data_020d4590;
-            switch (v7) {
+            show = 0;
+            selectState = gRecipeSelectState;
+            switch (selectState) {
                 case 0:
-                    if (data_020d4598 == 0) {
-                        if (v2->mUnk_24 == 3) {
-                            v6 = 1;
+                    if (gConfirmingMix == FALSE) {
+                        if (work->mKind == 3) {
+                            show = 1;
                         }
                     } else {
-                        v8 = v2->mUnk_24;
-                        if (v8 == 0 || v8 == 2) {
-                            v6 = 1;
+                        confirmKind = work->mKind;
+                        if (confirmKind == 0 || confirmKind == 2) {
+                            show = 1;
                         }
                     }
                     break;
                 case 2:
-                    v9 = v2->mUnk_24;
-                    if (v9 == 0 || v9 == 2) {
-                        v6 = 1;
-                    } else if (v9 == 1 && v1->mUnk_16 != 3) {
-                        v6 = 1;
+                    pickedKind = work->mKind;
+                    if (pickedKind == 0 || pickedKind == 2) {
+                        show = 1;
+                    } else if (pickedKind == 1 && cooking->mUnk_16 != 3) {
+                        show = 1;
                     }
                     break;
             }
-            if (v6 == 0) {
+            if (show == 0) {
                 return;
             }
-            if (v2->mUnk_24 == 0) {
+            if (work->mKind == 0) {
                 PlaySoundEffect(0x15);
             }
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = 1;
+            work->mStateFrames = 0;
+            work->mState = 1;
             break;
         case 1:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v10 = v2->mUnk_28;
-            v11 = v2->mUnk_1c;
-            if (v11 < v10) {
+            work->mStateFrames = work->mStateFrames + 1;
+            delay = work->mDelayFrameCount;
+            frames = work->mStateFrames;
+            if (frames < delay) {
                 return;
             }
-            v12 = v11 - v10;
-            if (v12 <= 9) {
-                v13 = v2->mUnk_44;
-                v13->mScaleX = v13->mScaleX + 0x200;
-                v14 = v2->mUnk_44;
-                v14->mScaleY = v14->mScaleX;
+            elapsed = frames - delay;
+            if (elapsed <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
                 return;
             }
-            if (v12 <= 0xb) {
-                v15 = v2->mUnk_44;
-                v15->mScaleX = v15->mScaleX - 0x100;
-                v16 = v2->mUnk_44;
-                v16->mScaleY = v16->mScaleX;
+            if (elapsed <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v2->mUnk_44->mScaleY = 0x1000;
-            v17 = v2->mUnk_44;
-            v17->mScaleX = v17->mScaleY;
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = 3;
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 3;
             break;
         case 2:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v18 = v2->mUnk_28;
-            v19 = v2->mUnk_1c;
-            if (v19 < v18) {
+            work->mStateFrames = work->mStateFrames + 1;
+            outDelay = work->mDelayFrameCount;
+            outFrames = work->mStateFrames;
+            if (outFrames < outDelay) {
                 return;
             }
-            v20 = v19 - v18;
-            if (v20 <= 2) {
-                v21 = v2->mUnk_44;
-                v21->mScaleX = v21->mScaleX + 0x100;
-                v22 = v2->mUnk_44;
-                v22->mScaleY = v22->mScaleX;
+            outElapsed = outFrames - outDelay;
+            if (outElapsed <= 2) {
+                swellX = work->mPicture;
+                swellX->mScaleX = swellX->mScaleX + 0x100;
+                swellY = work->mPicture;
+                swellY->mScaleY = swellY->mScaleX;
                 return;
             }
-            if (v20 <= 9) {
-                if (v20 == 4 && v2->mUnk_24 == 0 && data_020d4590 == 0) {
+            if (outElapsed <= 9) {
+                if (outElapsed == 4 && work->mKind == 0 && gRecipeSelectState == 0) {
                     PlaySoundEffect(0x16);
                 }
-                v23 = v2->mUnk_44;
-                v23->mScaleX = v23->mScaleX - 0x200;
-                v24 = v2->mUnk_44;
-                v24->mScaleY = v24->mScaleX;
+                shrinkX = work->mPicture;
+                shrinkX->mScaleX = shrinkX->mScaleX - 0x200;
+                shrinkY = work->mPicture;
+                shrinkY->mScaleY = shrinkY->mScaleX;
                 return;
             }
-            v2->mUnk_44->mScaleY = 0;
-            v25 = v2->mUnk_44;
-            v25->mScaleX = v25->mScaleY;
-            v2->mUnk_1c = 0;
-            v26 = v2->mUnk_24;
-            if (v26 == 0) {
-                SetPictureAnim(v2->mUnk_44, 7);
-            } else if (v26 == 2) {
-                v28 = v2->mUnk_44;
-                if (v28->mCellAnim == 0) {
-                    SetPictureAnim(v28, 9);
+            work->mPicture->mScaleY = 0;
+            gone = work->mPicture;
+            gone->mScaleX = gone->mScaleY;
+            work->mStateFrames = 0;
+            goneKind = work->mKind;
+            if (goneKind == 0) {
+                SetPictureAnim(work->mPicture, 7);
+            } else if (goneKind == 2) {
+                rightButton = work->mPicture;
+                if (rightButton->mCellAnim == 0) {
+                    SetPictureAnim(rightButton, 9);
                 }
-            } else if (v26 == 3) {
-                v27 = v2->mUnk_44;
-                if (v27->mCellAnim == 0) {
-                    SetPictureAnim(v27, 4);
+            } else if (goneKind == 3) {
+                backButton = work->mPicture;
+                if (backButton->mCellAnim == 0) {
+                    SetPictureAnim(backButton, 4);
                 }
             }
-            v2->mUnk_20 = -1;
-            if (v2->mUnk_40 != 0) {
-                v2->mUnk_20 = 0x63;
+            work->mState = -1;
+            if (work->mNextSceneFunc != NULL) {
+                work->mState = 0x63;
             }
             break;
         case 3:
-            v29 = v2->mUnk_24;
-            switch (v29) {
+            pressedKind = work->mKind;
+            switch (pressedKind) {
                 case 0:
                 case 1:
                 case 2:
-                    if (data_020d4598 == 0) {
-                        if (data_020d4590 != 2) {
-                            v2->mUnk_20 = 2;
+                    if (gConfirmingMix == FALSE) {
+                        if (gRecipeSelectState != 2) {
+                            work->mState = 2;
                             return;
                         }
-                    } else if (data_020d4594 != 0) {
-                        v2->mUnk_20 = 2;
+                    } else if (gRecipeCloseRequested != FALSE) {
+                        work->mState = 2;
                         return;
                     }
-                    v2->mUnk_44->mHeight = 0x10;
-                    if (IsPicturePressed(v2->mUnk_44, data_020d4588 | data_020d4580) == 0) {
+                    work->mPicture->mHeight = 0x10;
+                    if (IsPicturePressed(work->mPicture, gRecipePageTurning | gNewRecipeShowing) == 0) {
                         return;
                     }
-                    FreePictureAnim(v2->mUnk_44);
-                    SetPictureCell(v2->mUnk_44, v2->mUnk_24 + 9);
-                    if (v2->mUnk_24 == 0) {
-                        data_020d4590 = 0;
+                    FreePictureAnim(work->mPicture);
+                    SetPictureCell(work->mPicture, work->mKind + 9);
+                    if (work->mKind == 0) {
+                        gRecipeSelectState = 0;
                         PlaySoundEffect(3);
-                        if (data_020d4598 == 0) {
+                        if (gConfirmingMix == FALSE) {
                             return;
                         }
-                        data_020d45a4 = 0;
-                        data_020d4594 = 1;
-                        data_020d4598 = 0;
+                        gSelectedRecipe = 0;
+                        gRecipeCloseRequested = TRUE;
+                        gConfirmingMix = FALSE;
                         return;
                     }
-                    if (v1->mUnk_16 != 3) {
-                        func_020537c4(v1, 0, 0x180);
-                        v1->mUnk_16 = 1;
-                        v1->mUnk_00 = data_020d45a4;
-                        v1->mUnk_16 = 1;
-                        if (v2->mUnk_24 == 1) {
-                            v1->mUnk_16 = 2;
+                    if (cooking->mUnk_16 != 3) {
+                        func_020537c4(cooking, 0, 0x180);
+                        cooking->mUnk_16 = 1;
+                        cooking->mUnk_00 = gSelectedRecipe;
+                        cooking->mUnk_16 = 1;
+                        if (work->mKind == 1) {
+                            cooking->mUnk_16 = 2;
                         }
-                        v2->mUnk_40 = func_02019c34;
-                        data_020d4594 = 1;
-                        v2->mUnk_20 = 2;
-                    } else if (data_020d457c != 0) {
-                        if (data_020d4598 != 0) {
-                            func_020537c4(v1, 0, 0x180);
-                            v1->mUnk_16 = 3;
-                            v1->mUnk_00 = data_020d45a4;
-                            v1->mUnk_04 = data_020d457c;
-                            v2->mUnk_40 = func_02019c34;
-                            data_020d4594 = 1;
-                            v2->mUnk_20 = 2;
+                        work->mNextSceneFunc = func_02019c34;
+                        gRecipeCloseRequested = TRUE;
+                        work->mState = 2;
+                    } else if (gFirstMixRecipe != 0) {
+                        if (gConfirmingMix != FALSE) {
+                            func_020537c4(cooking, 0, 0x180);
+                            cooking->mUnk_16 = 3;
+                            cooking->mUnk_00 = gSelectedRecipe;
+                            cooking->mUnk_04 = gFirstMixRecipe;
+                            work->mNextSceneFunc = func_02019c34;
+                            gRecipeCloseRequested = TRUE;
+                            work->mState = 2;
                         } else {
-                            data_020d4598 = 1;
-                            data_020d4594 = 1;
-                            v2->mUnk_20 = 2;
+                            gConfirmingMix = TRUE;
+                            gRecipeCloseRequested = TRUE;
+                            work->mState = 2;
                         }
                     } else {
-                        data_020d457c = data_020d45a4;
-                        data_020d4594 = 1;
+                        gFirstMixRecipe = gSelectedRecipe;
+                        gRecipeCloseRequested = TRUE;
                     }
                     PlaySoundEffect(2);
                     break;
                 case 3:
-                    if (data_020d4590 != 0) {
-                        v2->mUnk_20 = 2;
+                    if (gRecipeSelectState != 0) {
+                        work->mState = 2;
                         return;
                     }
-                    v2->mUnk_44->mHeight = 0x10;
-                    if (IsPicturePressed(v2->mUnk_44, data_020d4580) == 0) {
+                    work->mPicture->mHeight = 0x10;
+                    if (IsPicturePressed(work->mPicture, gNewRecipeShowing) == 0) {
                         return;
                     }
-                    FreePictureAnim(v2->mUnk_44);
-                    SetPictureCell(v2->mUnk_44, 6);
-                    if (func_020197fc()->mUnk_16 == 3 && data_020d457c != 0) {
-                        if (data_020d457c == 0) {
+                    FreePictureAnim(work->mPicture);
+                    SetPictureCell(work->mPicture, 6);
+                    if (func_020197fc()->mUnk_16 == 3 && gFirstMixRecipe != 0) {
+                        if (gFirstMixRecipe == 0) {
                             return;
                         }
-                        data_020d457c = 0;
-                        data_020d45a4 = 0;
-                        data_020d4594 = 1;
+                        gFirstMixRecipe = 0;
+                        gSelectedRecipe = 0;
+                        gRecipeCloseRequested = TRUE;
                         PlaySoundEffect(3);
-                        v2->mUnk_20 = 2;
+                        work->mState = 2;
                         return;
                     }
-                    data_020d457c = 0;
-                    data_020d45a4 = 0;
-                    data_020d4594 = 0;
-                    data_020d459c = 0;
-                    data_020d45a0 = 0;
-                    data_020d458c = 0;
-                    data_020d4590 = 0;
-                    v2->mUnk_40 = TitleMenuInit;
+                    gFirstMixRecipe = 0;
+                    gSelectedRecipe = 0;
+                    gRecipeCloseRequested = FALSE;
+                    gRecipePageCount = 0;
+                    gRecipeCount = 0;
+                    gRecipePage = 0;
+                    gRecipeSelectState = 0;
+                    work->mNextSceneFunc = TitleMenuInit;
                     PlaySoundEffect(3);
-                    data_020d4594 = 1;
-                    v2->mUnk_20 = 2;
+                    gRecipeCloseRequested = TRUE;
+                    work->mState = 2;
                     return;
             }
             break;
         case 0x63:
-            if (v2->mUnk_40 == 0) {
+            if (work->mNextSceneFunc == NULL) {
                 return;
             }
-            data_020d4590 = 6;
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c > 0xa) {
-                data_020d4578 = v2->mUnk_40;
-                v2->mUnk_40 = 0;
+            gRecipeSelectState = 6;
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames > 0xa) {
+                gRecipeSelectNextScene = work->mNextSceneFunc;
+                work->mNextSceneFunc = NULL;
             }
             break;
     }

@@ -13,223 +13,223 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
-void (*data_020d4c74)();
+void (*gOpeningNextScene)();
 
-void func_0202750c(void) {
-    struct Unk0202750cZ *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+void AdvanceOpening(void) {
+    struct OpeningWork *work;
+    s32 state;
+    s32 caseNumber;
+    s32 fadeFrames;
+    s32 fadeOutFrames;
+    s32 fadeInFrames;
+    s32 logoFrames;
+    s32 halfScroll;
+    s32 subScroll;
+    s32 revealFrames;
+    s32 scroll;
+    s32 nextHalf;
+    s32 nextSub;
+    s32 outcome;
 
     func_0206e764();
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_020197fc();
-    v2 = v1->mUnk_20;
-    v3 = v2 + 3;
-    switch (v3) {
+    state = work->mState;
+    caseNumber = state + 3;
+    switch (caseNumber) {
         case 3:
-            data_020d4c70 = 1;
-            func_02027bac(2);
-            func_02027bac(1);
+            gOpeningState = 1;
+            OpeningLoadBg(2);
+            OpeningLoadBg(1);
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
             *(volatile s32 *) 0x400101c = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 4:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v4 = v1->mUnk_1c;
-            if (v4 % 3 != 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            fadeFrames = work->mStateFrames;
+            if (fadeFrames % 3 != 0) {
                 return;
             }
             if (AdvanceScreenFadeIn(3) == 0) {
-                v1->mUnk_1c = 0;
-                v1->mUnk_20 = -3;
+                work->mStateFrames = 0;
+                work->mState = -3;
             }
             break;
         case 0:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            if (v1->mUnk_1c > 0x3c) {
-                v1->mUnk_1c = 0;
-                v1->mUnk_20 = -2;
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames > 0x3c) {
+                work->mStateFrames = 0;
+                work->mState = -2;
             }
             break;
         case 1:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v5 = v1->mUnk_1c;
-            if (v5 % 4 != 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            fadeOutFrames = work->mStateFrames;
+            if (fadeOutFrames % 4 != 0) {
                 return;
             }
             if (AdvanceFadeOut() != 0x10) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            func_02027bac(0);
+            work->mStateFrames = 0;
+            OpeningLoadBg(0);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
             *(volatile s32 *) 0x400001c = 0;
-            v1->mUnk_20 = -1;
+            work->mState = -1;
             break;
         case 2:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v6 = v1->mUnk_1c;
-            if (v6 % 4 != 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            fadeInFrames = work->mStateFrames;
+            if (fadeInFrames % 4 != 0) {
                 return;
             }
             if (AdvanceScreenFadeIn(1) == 0) {
-                v1->mUnk_1c = 0;
-                v1->mUnk_20 = 4;
+                work->mStateFrames = 0;
+                work->mState = 4;
             }
             break;
         case 5:
-            v1->mUnk_20 = v2 + 1;
+            work->mState = state + 1;
             break;
         case 6:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v7 = v1->mUnk_1c;
-            if (v7 % 3 != 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            logoFrames = work->mStateFrames;
+            if (logoFrames % 3 != 0) {
                 return;
             }
             if (AdvanceScreenFadeIn(1) != 0) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 7:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            if (v1->mUnk_1c <= 0x3c) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 0x3c) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 8:
             if (AdvanceFadeOut() != 0x10) {
                 return;
             }
-            data_020d4c64 = 0x24;
-            func_02027bac(3);
-            if (data_020d4c6c != 0) {
-                func_02027bac(5);
+            gOpeningScrollY = 0x24;
+            OpeningLoadBg(3);
+            if (gCompletionFlags != 0) {
+                OpeningLoadBg(5);
             } else {
-                func_02027bac(4);
+                OpeningLoadBg(4);
             }
-            func_02027bac(6);
-            func_02027bac(7);
+            OpeningLoadBg(6);
+            OpeningLoadBg(7);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1b00;
-            *(volatile s32 *) 0x4000014 = 0x1ff0000 & (data_020d4c64 << 0x10);
-            v8 = data_020d4c64;
-            *(volatile s32 *) 0x400001c = 0x1ff0000 & (v8 / 2 << 0x10);
+            *(volatile s32 *) 0x4000014 = 0x1ff0000 & (gOpeningScrollY << 0x10);
+            halfScroll = gOpeningScrollY;
+            *(volatile s32 *) 0x400001c = 0x1ff0000 & (halfScroll / 2 << 0x10);
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1800;
-            v9 = data_020d4c64;
-            *(volatile s32 *) 0x400101c = 0x1ff0000 & (v9 / 2 << 0x10);
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 6;
-            AddTask(func_02026d38, 0x10);
-            AddTask(func_0202692c, 0x10);
+            subScroll = gOpeningScrollY;
+            *(volatile s32 *) 0x400101c = 0x1ff0000 & (subScroll / 2 << 0x10);
+            work->mStateFrames = 0;
+            work->mState = 6;
+            AddTask(AdvanceOpeningPictures, 0x10);
+            AddTask(AdvanceCompletionPictures, 0x10);
             PlayMusic(0);
             break;
         case 9:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v10 = v1->mUnk_1c;
-            if (v10 % 3 != 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            revealFrames = work->mStateFrames;
+            if (revealFrames % 3 != 0) {
                 return;
             }
             if (AdvanceScreenFadeIn(3) != 0) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            data_020d4c70 = 2;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            gOpeningState = 2;
+            work->mState = work->mState + 1;
             break;
         case 0xa:
-            if (data_020d4c70 != 3) {
+            if (gOpeningState != 3) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            data_020d4c70 = 4;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            gOpeningState = 4;
+            work->mState = work->mState + 1;
             break;
         case 0xb:
-            v11 = data_020d4c64 - 1;
-            data_020d4c64 = v11;
-            *(volatile s32 *) 0x4000014 = 0x1ff0000 & (v11 << 0x10);
-            v12 = data_020d4c64;
-            *(volatile s32 *) 0x400001c = 0x1ff0000 & (v12 / 2 << 0x10);
-            v13 = data_020d4c64;
-            *(volatile s32 *) 0x400101c = 0x1ff0000 & (v13 / 2 << 0x10);
-            if (data_020d4c64 > 0) {
+            scroll = gOpeningScrollY - 1;
+            gOpeningScrollY = scroll;
+            *(volatile s32 *) 0x4000014 = 0x1ff0000 & (scroll << 0x10);
+            nextHalf = gOpeningScrollY;
+            *(volatile s32 *) 0x400001c = 0x1ff0000 & (nextHalf / 2 << 0x10);
+            nextSub = gOpeningScrollY;
+            *(volatile s32 *) 0x400101c = 0x1ff0000 & (nextSub / 2 << 0x10);
+            if (gOpeningScrollY > 0) {
                 return;
             }
-            v1->mUnk_1c = 0;
-            data_020d4c70 = 5;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            gOpeningState = 5;
+            work->mState = work->mState + 1;
             break;
         case 0xc:
-            if (data_020d4c70 != 7) {
+            if (gOpeningState != 7) {
                 return;
             }
             PlaySoundEffect(9);
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
             *(volatile s32 *) 0x4001018 = 0x40000;
-            data_020d4c70 = 8;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 0xa;
+            gOpeningState = 8;
+            work->mStateFrames = 0;
+            work->mState = 0xa;
             break;
         case 0xd:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            if (v1->mUnk_1c <= 0x3c) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 0x3c) {
                 return;
             }
-            AddTask(func_020265b8, 0xff01);
-            AddTask(func_02026428, 0xff01);
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 0xb;
+            AddTask(AdvanceOpeningButton, 0xff01);
+            AddTask(AdvanceOpeningFade, 0xff01);
+            work->mStateFrames = 0;
+            work->mState = 0xb;
             break;
         case 0xe:
-            v14 = data_020d4c68;
-            if (v14 == 0) {
+            outcome = gOpeningOutcome;
+            if (outcome == 0) {
                 return;
             }
-            if (v14 == 1) {
-                data_020d4c68 = 0;
-                data_020d4c74 = TitleMenuInit;
-                v1->mUnk_20 = 0x63;
+            if (outcome == 1) {
+                gOpeningOutcome = 0;
+                gOpeningNextScene = TitleMenuInit;
+                work->mState = 0x63;
                 return;
             }
-            data_020d4c68 = 0;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            gOpeningOutcome = 0;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             StopMusicEx(0x78);
             break;
         case 0xf:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            if (v1->mUnk_1c <= 0x3c) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 0x3c) {
                 return;
             }
             if (AdvanceFadeOut() != 0x10) {
                 return;
             }
             FreeAllPictures();
-            data_020d4c70 = 9;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            gOpeningState = 9;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 0x10:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            if (v1->mUnk_1c > 0xb4) {
-                data_020d4c70 = 9;
-                v1->mUnk_20 = 0;
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames > 0xb4) {
+                gOpeningState = 9;
+                work->mState = 0;
             }
             break;
     }

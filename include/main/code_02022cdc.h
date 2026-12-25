@@ -2,24 +2,30 @@
 
 #include "types.h"
 
-struct Unk02022cdcX;
+struct NewRecipeWork;
 struct Unk0210bc6c;
 
-struct Unk02022cdcX {
+struct NewRecipeWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
+    /* 28 */ struct Unk0210bc6c *mFramePicture;
+    /* 2c */ struct Unk0210bc6c *mRecipePicture;
 };
 
-extern s32 data_020d458c;
-extern s32 data_020d459c;
-extern s32 data_020d45a0;
-extern s16 data_020d45a8[];
+extern s32 gRecipePage;
+extern s32 gRecipePageCount;
+extern s32 gRecipeCount;
+extern s16 gRecipeTable[];
 
-void func_02022cdc(void);
-void func_0202304c(s32 a0);
+// every unlocked recipe
+#define RECIPE_TABLE_ALL 0
+// recipes of mix group 1, listed when a mix starts
+#define RECIPE_TABLE_MIX_BASE 1
+// recipes of mix group 2, mixed with the first one
+#define RECIPE_TABLE_MIX_WITH 2
+void AdvanceNewRecipePopup(void);
+void BuildRecipeTable(s32 filter);

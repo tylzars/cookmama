@@ -169,7 +169,7 @@ void AdvanceResultRank(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            rank = func_020227c4(1, func_020197fc()->mUnk_00);
+            rank = GetScoreRank(1, func_020197fc()->mUnk_00);
             if (rank > 2) {
                 PlaySoundEffect(0x12);
                 work->mState = 0x63;
@@ -201,7 +201,7 @@ void AdvanceResultRank(void) {
                 if (work->mStateFrames != 6) {
                     return;
                 }
-                PlaySoundEffect(0x14 - func_020227c4(1, func_020197fc()->mUnk_00));
+                PlaySoundEffect(0x14 - GetScoreRank(1, func_020197fc()->mUnk_00));
                 return;
             }
             if (frames <= 0xb) {
