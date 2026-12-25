@@ -31,7 +31,7 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
     if (p->mUnk_16 == 0) {
         DC_InvalidateRange(p->mUnk_04, 0x800);
     }
-    if (v2 != (WirelessMessage *) p->mUnk_10) {
+    if (v2 != p->mUnk_10) {
         DC_InvalidateRange(v2, 0x100);
     }
     d = v2->mCommand;
@@ -46,8 +46,8 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
             }
         } else if (d == 0x82) {
             if (p->mUnk_cc[v2->mPort] != 0) {
-                ((struct Unk0200dc68Z *) v2)->mUnk_1c = (s32) p->mUnk_10c[v2->mPort];
-                ((struct Unk0200dc68Z *) v2)->mUnk_22 = p->mUnk_14c;
+                v2->mArg = p->mUnk_10c[v2->mPort];
+                v2->mUnk_22 = p->mUnk_14c;
                 DC_InvalidateRange(v2->mRecvBuf, p->mUnk_04->mUnk_72);
                 p->mUnk_cc[v2->mPort](v2);
             }
@@ -134,7 +134,7 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;
                     if (p->mUnk_cc[d] != 0) {
-                        n->mUnk_1c = (s32) p->mUnk_10c[d];
+                        n->mUnk_1c = p->mUnk_10c[d];
                         p->mUnk_cc[d](&data_020c55b8);
                     }
                 }
@@ -143,7 +143,7 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
     }
     DC_InvalidateRange(p->mUnk_10, 0x100);
     WmClearFifoRecvFlag();
-    if (v2 == (WirelessMessage *) p->mUnk_10) {
+    if (v2 == p->mUnk_10) {
         return;
     }
     v2->mCommand |= 0x8000;

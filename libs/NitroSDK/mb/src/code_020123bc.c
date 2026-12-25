@@ -18,7 +18,7 @@ u32 MBi_ReadIconInfo(const u8 *a0, void *a1, s32 a2) {
     if (((char *) a0) == 0) {
         return 0;
     }
-    func_02009c90((struct Unk02009c90 *) (&b0));
+    func_02009c90((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), ((char *) a0)) == 0) {
         return 0;
     }

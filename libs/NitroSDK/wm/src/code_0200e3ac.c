@@ -55,7 +55,7 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
     v2 = wm9buf;
     v2->mUnk_0c = &v2->mUnk_04->mUnk_800;
     v3 = wm9buf;
-    v3->mUnk_10 = (struct Unk0200dc68 *) (&v3->mUnk_0c->mUnk_100);
+    v3->mUnk_10 = (WirelessMessage *) (&v3->mUnk_0c->mUnk_100);
     WmClearFifoRecvFlag();
     v4 = 0;
     wm9buf->mUnk_14 = a1;

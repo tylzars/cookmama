@@ -57,7 +57,7 @@ FSFile *func_020094d8(FSArchive *v1) {
     if (v1->mFlag & 0x10) {
         v1->mFlag &= ~0x10;
         if (v1->mProcFlag & 0x400) {
-            func_02009c90((struct Unk02009c90 *) &v2);
+            func_02009c90(&v2);
             v2.mArc = v1;
             v1->mProc(&v2, ARCHIVE_COMMAND_INDEX_STOP_RUN);
         }

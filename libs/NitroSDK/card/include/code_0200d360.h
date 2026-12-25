@@ -2,13 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200d69cZ;
 struct Unk0200d794Z;
-
-struct Unk0200d69cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-};
 
 s32 IC_InvalidateRange(s32 a0, s32 a1);
 s32 OS_GetDTCMAddress(void);

@@ -6,26 +6,26 @@
 #include "code_020091a8.h"
 
 void func_02008d9c(struct Unk02008d9c *a0, void *a1, s32 a2) {
-    struct Unk020082e8Y *v1;
+    FSArchive *v1;
     s32 v2;
     s32 v3;
-    struct Unk020082e8Z *v4;
+    OSThreadQueue *v4;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_1c = v1->mUnk_1c | 0x200;
-    v2 = v1->mUnk_50(v1, a1, a0->mUnk_04, a2);
+    v1->mFlag = v1->mFlag | 0x200;
+    v2 = v1->mTable(v1, a1, a0->mUnk_04, a2);
     switch (v2) {
         case 0:
         case 1:
-            v1->mUnk_1c = v1->mUnk_1c & ~0x200;
+            v1->mFlag = v1->mFlag & ~0x200;
             break;
         case 6:
             v3 = OS_DisableInterrupts();
-            if ((v1->mUnk_1c & 0x200) != 0) {
-                v4 = &v1->mUnk_0c;
+            if ((v1->mFlag & 0x200) != 0) {
+                v4 = &v1->mSyncQ;
                 do {
-                    OS_SleepThread((OSThreadQueue *) v4);
-                } while ((v1->mUnk_1c & 0x200) != 0);
+                    OS_SleepThread(v4);
+                } while ((v1->mFlag & 0x200) != 0);
             }
             OS_RestoreInterrupts(v3);
             break;
@@ -33,74 +33,74 @@ void func_02008d9c(struct Unk02008d9c *a0, void *a1, s32 a2) {
     a0->mUnk_04 = a0->mUnk_04 + a2;
 }
 
-void func_02008d68(struct Unk02008d68 *a0, s32 a1) {
-    a0->mUnk_0c = a0->mUnk_0c | 4;
-    a0->mUnk_30 = a0->mUnk_08;
-    a0->mUnk_38 = 0;
-    a0->mUnk_36 = 0;
-    a0->mUnk_34 = a1;
-    func_020082e8((FSFile *) ((struct Unk02009c90 *) a0), 2);
+void func_02008d68(FSFile *a0, s32 a1) {
+    a0->mStat = a0->mStat | 4;
+    a0->mArg.h.mArc = a0->mArc;
+    a0->mArg.h.mPos = 0;
+    a0->mArg.h.mIndex = 0;
+    a0->mArg.h.mOwnId = a1;
+    func_020082e8(a0, 2);
 }
 
-void func_02008d30(struct Unk020084d0 *a0) {
+void func_02008d30(FSFile *a0) {
     s32 v1;
     s32 v2;
-    struct Unk02008cf8B *v3;
-    s32 v4;
+    FSArchive *v3;
+    void *v4;
 
-    v1 = a0->mUnk_2c;
-    v2 = a0->mUnk_38;
-    v3 = a0->mUnk_08;
-    v4 = a0->mUnk_30;
-    a0->mUnk_2c = v1 + v2;
-    v3->mUnk_48(v3, v4, v1, v2);
+    v1 = a0->mPosition;
+    v2 = a0->mArg.p.mUnk_08;
+    v3 = a0->mArc;
+    v4 = a0->mArg.p.mUnk_00;
+    a0->mPosition = v1 + v2;
+    v3->mRead(v3, v4, v1, v2);
 }
 
-void func_02008cf8(struct Unk020084d0 *a0) {
+void func_02008cf8(FSFile *a0) {
     s32 v1;
     s32 v2;
-    struct Unk02008cf8B *v3;
-    s32 v4;
+    FSArchive *v3;
+    void *v4;
 
-    v1 = a0->mUnk_2c;
-    v2 = a0->mUnk_38;
-    v3 = a0->mUnk_08;
-    v4 = a0->mUnk_30;
-    a0->mUnk_2c = v1 + v2;
-    v3->mUnk_4c(v3, v4, v1, v2);
+    v1 = a0->mPosition;
+    v2 = a0->mArg.p.mUnk_08;
+    v3 = a0->mArc;
+    v4 = a0->mArg.p.mUnk_00;
+    a0->mPosition = v1 + v2;
+    v3->mWrite(v3, v4, v1, v2);
 }
 
-s32 func_02008c60(struct Unk02008c60 *a0) {
-    struct Unk020082e8Y *v1;
-    struct Unk02008c60C *v2;
+s32 func_02008c60(FSFile *a0) {
+    FSArchive *v1;
+    FileCommandData *v2;
     struct Unk02008c60Z b0;
     struct Unk02008d9c b8;
 
-    v1 = a0->mUnk_08;
-    v2 = &a0->mUnk_30;
+    v1 = a0->mArc;
+    v2 = &a0->mArg;
     b8.mUnk_00 = v1;
-    b8.mUnk_04 = v1->mUnk_34 + (v2->mUnk_00.mUnk_04 << 3);
+    b8.mUnk_04 = v1->mFnt + (v2->h.mOwnId << 3);
     func_02008d9c(&b8, &b0, 8);
-    a0->mUnk_20 = v2->mUnk_00;
-    if (v2->mUnk_00.mUnk_06 == 0 && v2->mUnk_00.mUnk_08 == 0) {
-        a0->mUnk_20.mUnk_06 = b0.mUnk_04;
-        a0->mUnk_20.mUnk_08 = v1->mUnk_34 + b0.mUnk_00;
+    a0->mProp = *v2;
+    if (v2->h.mIndex == 0 && v2->h.mPos == 0) {
+        a0->mProp.h.mIndex = b0.mUnk_04;
+        a0->mProp.h.mPos = v1->mFnt + b0.mUnk_00;
     }
-    a0->mUnk_2c = b0.mUnk_06 & 0xfff;
+    a0->mParentId = b0.mUnk_06 & 0xfff;
     return 0;
 }
 
-s32 func_02008b50(struct Unk02009c90 *a0) {
-    struct Unk02008b50Z *v1;
+s32 func_02008b50(FSFile *a0) {
+    struct FSDirEntry *v1;
     s32 v2;
     s32 v3;
     u8 b0;
     u16 b2;
     struct Unk02008d9c b4;
 
-    v1 = (struct Unk02008b50Z *) a0->mUnk_30;
-    b4.mUnk_00 = a0->mUnk_08;
-    b4.mUnk_04 = a0->mUnk_28;
+    v1 = a0->mArg.e.mEntry;
+    b4.mUnk_00 = a0->mArc;
+    b4.mUnk_04 = a0->mProp.h.mPos;
     func_02008d9c(&b4, &b0, 1);
     v2 = b0;
     v1->mUnk_10 = v2 & 0x7f;
@@ -109,7 +109,7 @@ s32 func_02008b50(struct Unk02009c90 *a0) {
     if (v3 == 0) {
         return 1;
     }
-    if (a0->mUnk_34 != 0) {
+    if (a0->mArg.e.mSkipString != 0) {
         b4.mUnk_04 = b4.mUnk_04 + v3;
     } else {
         func_02008d9c(&b4, v1->mUnk_14, v3);
@@ -117,16 +117,16 @@ s32 func_02008b50(struct Unk02009c90 *a0) {
     }
     if (v1->mUnk_0c != 0) {
         func_02008d9c(&b4, &b2, 2);
-        v1->mUnk_00 = a0->mUnk_08;
-        *(u16 *) &v1->mUnk_04 = b2 & 0xfff;
-        *(u16 *) ((u8 *) v1 + 6) = 0;
-        v1->mUnk_08 = 0;
+        v1->mUnk_00.h.mArc = a0->mArc;
+        v1->mUnk_00.h.mOwnId = b2 & 0xfff;
+        v1->mUnk_00.h.mIndex = 0;
+        v1->mUnk_00.h.mPos = 0;
     } else {
-        v1->mUnk_00 = a0->mUnk_08;
-        v1->mUnk_04 = a0->mUnk_26;
-        a0->mUnk_26 = a0->mUnk_26 + 1;
+        v1->mUnk_00.d.mId.mArc = a0->mArc;
+        v1->mUnk_00.d.mId.mFileId = a0->mProp.h.mIndex;
+        a0->mProp.h.mIndex = a0->mProp.h.mIndex + 1;
     }
-    a0->mUnk_28 = b4.mUnk_04;
+    a0->mProp.h.mPos = b4.mUnk_04;
     return 0;
 }
 
@@ -166,7 +166,7 @@ s32 func_02008934(FSFile *v1) {
             }
             if (v5 == 2 & v3[1] == '.') {
                 if (v1->mProp.h.mOwnId != 0) {
-                    func_02008d68((struct Unk02008d68 *) v1, v1->mParentId);
+                    func_02008d68(v1, v1->mParentId);
                 }
                 v3 = v3 + 2;
                 goto next;

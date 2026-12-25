@@ -8,14 +8,14 @@
 #include "code_020098f8.h"
 #include "file_open_read_and_seek.h"
 
-void func_02009c90(struct Unk02009c90 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_1c = 0;
-    a0->mUnk_18 = a0->mUnk_1c;
-    a0->mUnk_08 = 0;
-    a0->mUnk_10 = 0xe;
-    a0->mUnk_0c = 0;
+void func_02009c90(FSFile *a0) {
+    a0->mLink.mPrev = 0;
+    a0->mLink.mNext = a0->mLink.mPrev;
+    a0->mQueue.mTail = 0;
+    a0->mQueue.mHead = a0->mQueue.mTail;
+    a0->mArc = 0;
+    a0->mCommand = 0xe;
+    a0->mStat = 0;
 }
 
 u32 func_02009b30(FSFile *v1, const u8 *v2, FileCommandData *v3, FileCommandData *v4) {
@@ -103,19 +103,19 @@ s32 func_02009aa8(FSFile *v1, void *v2, s32 v3, u32 v4) {
 u32 func_02009a64(FSFileID *a0, const char *a1) {
     FSFile b0;
 
-    func_02009c90((struct Unk02009c90 *) &b0);
+    func_02009c90(&b0);
     return func_02009b30(&b0, (const u8 *) a1, (FileCommandData *) a0, 0) != 0;
 }
 
-s32 func_02009a0c(struct Unk020098f8 *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_08 = a1;
-    a0->mUnk_38 = a4;
-    a0->mUnk_30 = a2;
-    a0->mUnk_34 = a3;
-    if (func_02009230((FSFile *) ((struct Unk02009828 *) a0), 7) == 0) {
+s32 func_02009a0c(FSFile *a0, FSArchive *a1, s32 a2, s32 a3, s32 a4) {
+    a0->mArc = a1;
+    a0->mArg.w.mUnk_08 = a4;
+    a0->mArg.w.mUnk_00 = a2;
+    a0->mArg.w.mUnk_04 = a3;
+    if (func_02009230(a0, 7) == 0) {
         return 0;
     }
-    a0->mUnk_0c = a0->mUnk_0c | 0x10;
-    a0->mUnk_0c = a0->mUnk_0c & ~0x20;
+    a0->mStat = a0->mStat | 0x10;
+    a0->mStat = a0->mStat & ~0x20;
     return 1;
 }

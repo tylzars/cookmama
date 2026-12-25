@@ -15,7 +15,7 @@ void func_0207468c(struct Unk02100c04 *a0, u8 *a1, struct NNSSndHeap *a2, s32 a3
     if (func_02009a64((FSFileID *) (&a0->mUnk_7c), (const char *) a1) == 0) {
         return;
     }
-    func_02009c90((struct Unk02009c90 *) (&a0->mUnk_34));
+    func_02009c90((FSFile *) (&a0->mUnk_34));
     if (func_02009990(&a0->mUnk_34, a0->mUnk_7c) == 0) {
         return;
     }

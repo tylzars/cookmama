@@ -183,7 +183,7 @@ struct WirelessMessage {
     /* 1a */ u16 mSeqNo;
     /* 1c */ void *mArg;
     /* 20 */ u16 mOwnIndex;
-    /* 22 */ u8 mUnk_22[2];
+    /* 22 */ u16 mUnk_22;
     union {
         /* 24 */ u8 mSsid[0x12];
         struct {

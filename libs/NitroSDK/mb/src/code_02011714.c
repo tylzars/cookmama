@@ -79,8 +79,8 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
                 v9 = 0x1000000;
             }
             v7 = 1;
-            func_02009c90((struct Unk02009c90 *) &b32);
-            func_02009a0c((struct Unk020098f8 *) &b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
+            func_02009c90((FSFile *) &b32);
+            func_02009a0c((FSFile *) &b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
             a0 = (struct Unk020098f8 *) &b32;
             v8 = b32.mPosition - b32.mProp.w.mUnk_04;
             MI_CpuCopy8(v14, v1, 0x160);

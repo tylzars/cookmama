@@ -83,9 +83,9 @@ s32 func_02008f44(FSArchive *a0, s32 a1, u32 a2) {
     v1 = (u32) ((s32) (a0->mFatSize + a0->mFntSize + 0x20) + 0x1f) & ~0x1f;
     if (v1 <= a2) {
         v2 = (a1 + 0x1f) & ~0x1f;
-        func_02009c90((struct Unk02009c90 *) &b4);
+        func_02009c90(&b4);
         v3 = a0->mFat;
-        if (func_02009a0c((struct Unk020098f8 *) &b4, a0, v3, v3 + a0->mFatSize, -1) != 0) {
+        if (func_02009a0c(&b4, a0, v3, v3 + a0->mFatSize, -1) != 0) {
             if (func_02009818(&b4, (void *) v2, a0->mFatSize) < 0) {
                 MI_CpuFill8((void *) v2, 0, a0->mFatSize);
             }
@@ -94,7 +94,7 @@ s32 func_02008f44(FSArchive *a0, s32 a1, u32 a2) {
         a0->mFat = v2;
         v4 = a0->mFnt;
         v5 = (void *) (v2 + a0->mFatSize);
-        if (func_02009a0c((struct Unk020098f8 *) &b4, a0, v4, v4 + a0->mFntSize, -1) != 0) {
+        if (func_02009a0c(&b4, a0, v4, v4 + a0->mFntSize, -1) != 0) {
             if (func_02009818(&b4, v5, a0->mFntSize) < 0) {
                 MI_CpuFill8(v5, 0, a0->mFntSize);
             }

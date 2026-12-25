@@ -19,15 +19,15 @@
 #include "thread_scheduler_2.h"
 
 void func_0200d250(void) {
-    s32 (**v1)();
+    struct Unk0200d794Z *v1;
     struct Unk0200d250Z *v2;
     s32 (*v3)();
     s32 v4;
     s32 v5;
 
-    v1 = (s32(**)())(&data_020c5340);
-    if (func_0200d794((struct Unk0200d794Z *) v1) != 0) {
-        (*v1)(v1);
+    v1 = &data_020c5340;
+    if (func_0200d794(v1) != 0) {
+        v1->mUnk_00(v1);
     }
     v2 = (struct Unk0200d250Z *) (&gAccessState);
     func_0200da90(CARDi_ReadRomIDCore());
@@ -63,7 +63,7 @@ void CARD_Init(void) {
     v1->mCallbackArg = 0;
     data_020c5320 = 0;
     func_0200c810();
-    data_020c5340 = func_0200d08c();
+    data_020c5340.mUnk_00 = (void (*)(struct Unk0200d794Z *)) func_0200d08c();
     CARD_InitPulledOutCallback();
 }
 

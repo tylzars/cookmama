@@ -20,7 +20,7 @@ void func_0200d69c(void) {
     MIi_CardDmaCopy32(d->mDma, (void *) 0x4100010, d->mDst, 0x200);
     v1 = d->mSrc;
     CARDi_SetRomOp((v1 >> 8) | 0xb7000000, v1 << 0x18);
-    *(volatile s32 *) 0x40001a4 = (*(struct Unk0200d69cZ *) &data_020c5340).mUnk_04;
+    *(volatile s32 *) 0x40001a4 = data_020c5340.mUnk_04;
 }
 
 static inline void card_end_request(void) {
@@ -108,7 +108,7 @@ s32 func_0200d460(struct Unk0200d794Z *a0) {
         }
         DC_InvalidateRange((void *) v1, v2);
         DC_WaitWriteBufferEmpty();
-        OS_SetIrqFunction(0x80000, (void (*)())((s32) func_0200d5bc));
+        OS_SetIrqFunction(0x80000, (void (*)(u32)) func_0200d5bc);
         OS_ResetRequestIrqMask(0x80000);
         OS_EnableIrqMask(0x80000);
         OS_RestoreInterrupts(v8);

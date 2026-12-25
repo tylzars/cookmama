@@ -66,7 +66,7 @@ s32 func_020185f4(u8 *a0) {
         func_0201678c(4);
         return 0;
     }
-    func_02009c90((struct Unk02009c90 *) &b0);
+    func_02009c90(&b0);
     if (FS_OpenFile(&b0, *(char **) a0) == 0) {
         func_0201678c(4);
         return 0;

@@ -17,7 +17,7 @@ struct Unk0200dc68Z {
     /* 12 */ u16 mUnk_12;
     /* 14 */ u8 mUnk_14[6];
     /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ void *mUnk_1c;
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
     /* 24 */ u8 mUnk_24[0x18];

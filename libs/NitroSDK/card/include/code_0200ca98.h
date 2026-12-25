@@ -6,7 +6,7 @@
 struct Unk0200d794Z;
 
 struct Unk0200d794Z {
-    /* 00 */ s32 pad_00[1];
+    /* 00 */ void (*mUnk_00)(struct Unk0200d794Z *a0);
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 pad_0c[5];
@@ -52,7 +52,7 @@ struct Unk0200d250Z {
     /* 114 */ s32 mUnk_114;
 };
 
-extern s32 data_020c5340;
+extern struct Unk0200d794Z data_020c5340;
 void DC_InvalidateRange(void *, u32);
 void DC_WaitWriteBufferEmpty(void);
 

@@ -9,7 +9,7 @@
 s32 func_02012a50(void) {
     s32 v1;
 
-    v1 = WM_Reset((WirelessMessageCallback) p_mbi_param->mUnk_508);
+    v1 = WM_Reset(p_mbi_param->mUnk_508);
     MBi_CheckWmErrcode(1, v1);
     if (v1 == 2) {
         v1 = 0;

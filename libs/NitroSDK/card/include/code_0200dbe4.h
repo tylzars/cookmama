@@ -8,6 +8,7 @@ struct Unk0200e3acW;
 struct Unk0200e3acY;
 struct Unk0200e3acZ;
 struct Unk020c556cB;
+struct WirelessMessage;
 
 struct Unk0200e3acZ {
     /* 0 */ s32 pad_00[1];
@@ -36,13 +37,13 @@ struct Unk020c556cB {
     /* 004 */ struct Unk0200dc68D *mUnk_04;
     /* 008 */ s32 pad_08[1];
     /* 00c */ struct Unk0200e3acY *mUnk_0c;
-    /* 010 */ struct Unk0200dc68 *mUnk_10;
+    /* 010 */ struct WirelessMessage *mUnk_10;
     /* 014 */ u16 mUnk_14;
     /* 016 */ u16 mUnk_16;
     /* 018 */ s32 (*mUnk_18[44])();
     /* 0c8 */ s32 (*mUnk_c8)();
     /* 0cc */ s32 (*mUnk_cc[16])();
-    /* 10c */ s32 (*mUnk_10c[16])();
+    /* 10c */ void *mUnk_10c[16];
     /* 14c */ s32 mUnk_14c;
     /* 150 */ u16 mUnk_150;
     /* 152 */ u8 pad_152[0xae];

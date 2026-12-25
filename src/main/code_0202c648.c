@@ -152,7 +152,7 @@ NNSG2dBinaryFileHeader *func_0202cdc0(u8 *a0, s32 a1) {
         func_02006440();
     }
     func_020537c4(&data_020e835c[v2], 0, 0x50);
-    func_02009c90((struct Unk02009c90 *) &data_020e835c[v2].mUnk_08);
+    func_02009c90((FSFile *) &data_020e835c[v2].mUnk_08);
     if (FS_OpenFile((FSFile *) &data_020e835c[v2].mUnk_08, (char *) b0) != 0) {
         v4 = data_020e835c[v2].mUnk_08.mUnk_28 - data_020e835c[v2].mUnk_08.mUnk_24;
         if (a1 == 0) {
