@@ -14,7 +14,7 @@ struct OSMutex data_02114f80;
 u8 data_02114f98[12];
 struct Unk02114fa4 data_02114fa4[4];
 
-void func_02075cd0(void) {
+void NNSi_SndArcStrmMain(void) {
     s32 v1;
     s32 v2;
     u32 v3;
@@ -25,7 +25,7 @@ void func_02075cd0(void) {
             continue;
         }
         if (v4->mUnk_114 == 0) {
-            func_02075bf0(v4);
+            ForceStopStream(v4);
             continue;
         }
         if (v4->mUnk_110 << 0x1d >> 0x1f != 0 && v4->mUnk_118 != 0) {
@@ -45,25 +45,25 @@ void func_02075cd0(void) {
             v4->mUnk_158 = v2;
         }
         if (v4->mUnk_110 << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished((NNSSndFader *) (&v4->mUnk_e8)) != 0) {
-            func_02075bf0(v4);
+            ForceStopStream(v4);
         }
     }
 }
 
-void func_02075c94(struct Unk02114fa4 *a0) {
+void FreePlayer(struct Unk02114fa4 *player) {
     s32 *v1;
 
-    v1 = a0->mUnk_14c;
+    v1 = player->mUnk_14c;
     if (v1) {
         *v1 = 0;
-        a0->mUnk_14c = 0;
+        player->mUnk_14c = 0;
     }
-    a0->mUnk_110 = a0->mUnk_110 & ~1;
-    a0->mUnk_110 = a0->mUnk_110 & ~4;
-    a0->mUnk_110 = a0->mUnk_110 & ~2;
+    player->mUnk_110 = player->mUnk_110 & ~1;
+    player->mUnk_110 = player->mUnk_110 & ~4;
+    player->mUnk_110 = player->mUnk_110 & ~2;
 }
 
-void func_02075bf0(struct Unk02114fa4 *a0) {
+void ForceStopStream(struct Unk02114fa4 *player) {
     struct Unk02114aa8 *v1;
     struct Unk02114aa8 *v2;
 
@@ -72,13 +72,13 @@ void func_02075bf0(struct Unk02114fa4 *a0) {
     if (v1 != 0) {
         OS_LockMutex(&v1->mUnk_4c8);
     }
-    if (a0->mUnk_110 << 0x1e >> 0x1f != 0) {
-        NNS_SndStrmStop((NNSSndStrm *) a0);
+    if (player->mUnk_110 << 0x1e >> 0x1f != 0) {
+        NNS_SndStrmStop((NNSSndStrm *) player);
     }
-    if (a0->mUnk_110 << 0x1f >> 0x1f != 0) {
-        a0->mUnk_16c(a0);
+    if (player->mUnk_110 << 0x1f >> 0x1f != 0) {
+        player->mUnk_16c(player);
     }
-    func_02075b84(a0);
+    ReleaseStreamPlayer(player);
     OS_UnlockMutex(&data_02114f80);
     v2 = data_02114aa8;
     if (v2 == 0) {
@@ -87,32 +87,32 @@ void func_02075bf0(struct Unk02114fa4 *a0) {
     OS_UnlockMutex(&v2->mUnk_4c8);
 }
 
-void func_02075b84(struct Unk02114fa4 *a0) {
+void ReleaseStreamPlayer(struct Unk02114fa4 *player) {
     struct Unk02114aa8 *v1;
 
-    if (a0->mUnk_110 << 0x1f >> 0x1f == 0) {
+    if (player->mUnk_110 << 0x1f >> 0x1f == 0) {
         return;
     }
-    func_02075b3c(a0);
-    a0->mUnk_164(a0);
-    RemoveCommandByPlayer((NNSFndList *) data_02114f98, (NNSSndStrmPlayer *) a0);
+    FreeChannel(player);
+    player->mUnk_164(player);
+    RemoveCommandByPlayer((NNSFndList *) data_02114f98, (NNSSndStrmPlayer *) player);
     v1 = data_02114aa8;
     if (v1 != 0) {
-        RemoveCommandByPlayer(&v1->mUnk_4e0, (NNSSndStrmPlayer *) a0);
+        RemoveCommandByPlayer(&v1->mUnk_4e0, (NNSSndStrmPlayer *) player);
     }
-    func_02075c94(a0);
+    FreePlayer(player);
 }
 
-void func_02075b3c(struct Unk02114fa4 *a0) {
+void FreeChannel(struct Unk02114fa4 *player) {
     s32 v1;
 
-    v1 = a0->mUnk_120;
+    v1 = player->mUnk_120;
     if (v1 == 0) {
         return;
     }
-    a0->mUnk_120 = v1 - 1;
-    if (a0->mUnk_120 != 0) {
+    player->mUnk_120 = v1 - 1;
+    if (player->mUnk_120 != 0) {
         return;
     }
-    NNS_SndStrmFreeChannel((NNSSndStrm *) a0);
+    NNS_SndStrmFreeChannel((NNSSndStrm *) player);
 }

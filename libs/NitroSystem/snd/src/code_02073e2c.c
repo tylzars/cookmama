@@ -12,7 +12,7 @@
 OSMessageQueue data_021149f4;
 CaptureParam sCapParam;
 
-void func_0207400c(void) {
+void NNSi_SndCaptureMain(void) {
     CaptureParam *v1;
     NNSSndFader *v3;
     s32 v2;
@@ -27,7 +27,7 @@ void func_0207400c(void) {
     v3 = &v1->mFader;
     NNSi_SndFaderUpdate(v3);
     if (v1->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(v3) != 0) {
-        func_02073f10();
+        NNSi_SndCaptureStop();
         return;
     }
     v2 = NNSi_SndFaderGet(v3) >> 8;
@@ -38,7 +38,7 @@ void func_0207400c(void) {
     v1->mVolume = v2;
 }
 
-void func_02073f10(void) {
+void NNSi_SndCaptureStop(void) {
     CaptureParam *v1;
     s32 v2;
     u32 v3;
@@ -71,7 +71,7 @@ void func_02073f10(void) {
     v1->mActiveFlag = 0;
 }
 
-void func_02073eb0(void) {
+void NNSi_SndCaptureBeginSleep(void) {
     CaptureParam *v1;
     u32 v2;
 
@@ -85,7 +85,7 @@ void func_02073eb0(void) {
     SND_WaitForCommandProc(v2);
 }
 
-void func_02073e2c(void) {
+void NNSi_SndCaptureEndSleep(void) {
     CaptureParam *v1;
 
     v1 = &sCapParam;

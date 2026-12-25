@@ -13,6 +13,6 @@ u32 func_020747d8(NNSSndHeap *a0) {
     return (v1 - 0x20) & ~0x1f;
 }
 
-void func_020747c8(NNSFndList *a0) {
-    NNS_FndInitList(a0, 0);
+void InitHeapSection(NNSFndList *list) {
+    NNS_FndInitList(list, 0);
 }

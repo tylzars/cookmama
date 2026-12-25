@@ -5,4 +5,4 @@
 
 struct Unk02100c04;
 
-s32 func_02074470(struct Unk02100c04 *a0, NNSSndHeap *a1, s32 a2);
+s32 NNS_SndArcSetup(struct Unk02100c04 *arc, NNSSndHeap *heap, s32 symbolLoadFlag);

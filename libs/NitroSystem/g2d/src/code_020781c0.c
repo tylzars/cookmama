@@ -10,9 +10,9 @@
 #include "sprite_animation_control.h"
 #include "registers.h"
 
-void func_020788cc(NNSG2dSRTControl *a0) {
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
     struct Unk020788f8 *v1;
-    v1 = (struct Unk020788f8 *) a0;
+    v1 = (struct Unk020788f8 *) pCtrl;
     MIi_CpuClear16(0, &v1->mUnk_04, 0x18);
     v1->mUnk_04 = 0x1000;
     v1->mUnk_08 = 0x1000;

@@ -4,7 +4,7 @@
 void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps);
 extern NNSSndSeqPlayer sSeqPlayer[16];
 
-void func_02073af0(s32 a0, s32 a1, s32 a2) {
+void StopSeqPlayersBySeqNoAndArc(s32 a0, s32 a1, s32 a2) {
     s32 v2;
     struct NNSSndSeqPlayer *v1;
 

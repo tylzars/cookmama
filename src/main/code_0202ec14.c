@@ -446,16 +446,16 @@ void func_0202ef24(void) {
     v2 = NNS_SndHeapCreate(v1, 0xc0000);
     v3 = data_020afab8;
     data_02100ba8 = v2;
-    func_0207468c(&data_02100c04, v3, v2, 0);
+    NNS_SndArcInit(&data_02100c04, v3, v2, 0);
     NNS_SndArcPlayerSetup(data_02100ba8);
-    if (func_02074254(0xa)) {
+    if (NNS_SndArcGetPlayerInfo(0xa)) {
         NNS_SndPlayerSetPlayableSeqCount(0xa, 0x10);
-        func_02074254(0xa);
+        NNS_SndArcGetPlayerInfo(0xa);
     }
     NNS_SndArcLoadGroup(9, data_02100ba8);
     NNS_SndHeapSaveState(data_02100ba8);
-    func_02073a90(&data_02100bac);
-    func_02073a90(&data_02100ba4);
+    NNS_SndHandleInit(&data_02100bac);
+    NNS_SndHandleInit(&data_02100ba4);
 }
 
 void func_0202ee70(void) {
@@ -469,12 +469,12 @@ void func_0202ee70(void) {
     v2 = NNS_SndHeapCreate(v1, 0x20000);
     v3 = data_020afab8;
     data_02100ba8 = v2;
-    func_0207468c(&data_02100c04, v3, v2, 0);
+    NNS_SndArcInit(&data_02100c04, v3, v2, 0);
     NNS_SndArcPlayerSetup(data_02100ba8);
     NNS_SndArcLoadGroup(9, data_02100ba8);
     NNS_SndHeapSaveState(data_02100ba8);
-    func_02073a90(&data_02100bac);
-    func_02073a90(&data_02100ba4);
+    NNS_SndHandleInit(&data_02100bac);
+    NNS_SndHandleInit(&data_02100ba4);
 }
 
 void func_0202ee28(void) {
@@ -492,25 +492,25 @@ void func_0202edb0(u32 a0) {
         return;
     }
     NNS_SndHeapLoadState(data_02100ba8, 1);
-    func_020756c4(a0, data_02100ba8);
+    NNS_SndArcLoadSeq(a0, data_02100ba8);
     NNS_SndArcPlayerStartSeq(&data_02100bac, a0);
-    func_02073a10(&data_02100bac, 0x7f);
+    NNS_SndPlayerSetChannelPriority(&data_02100bac, 0x7f);
     func_0202ed98(0x100);
     data_020afab4 = a0;
 }
 
 void func_0202ed98(s32 a0) {
-    func_020739e0(&data_02100bac, a0);
+    NNS_SndPlayerSetTempoRatio(&data_02100bac, a0);
 }
 
 u16 *func_0202ed64(void) {
-    func_02073b60(&data_02100bac, 0x1e);
+    NNS_SndPlayerStopSeq(&data_02100bac, 0x1e);
     data_020afab4 = 0x3e7;
     return &data_020afab4;
 }
 
 void func_0202ed30(s32 a0) {
-    func_02073b60(&data_02100bac, a0);
+    NNS_SndPlayerStopSeq(&data_02100bac, a0);
     data_020afab4 = 0x3e7;
 }
 
@@ -555,5 +555,5 @@ void func_0202ec14(s32 a0) {
         NNS_SndArcLoadGroup(data_020afad8[a0].mUnk_00, data_02100ba8);
         NNS_SndArcPlayerStartSeqArc(&data_02100ba4, *v5, data_020afad8[a0].mUnk_03);
     }
-    func_02073a10(&data_02100ba4, data_020afad8[a0].mUnk_04);
+    NNS_SndPlayerSetChannelPriority(&data_02100ba4, data_020afad8[a0].mUnk_04);
 }

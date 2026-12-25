@@ -4,21 +4,21 @@
 #include "code_020789d0.h"
 #include "sprite_animation_control.h"
 
-void func_020789b4(NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1) {
-    NNS_G2dBindAnimCtrl(a0, a1);
-    ApplyCurrentAnimResult_(a0);
+void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, NNSG2dAnimSequenceData *pAnimSeq) {
+    NNS_G2dBindAnimCtrl(pCellAnim, pAnimSeq);
+    ApplyCurrentAnimResult_(pCellAnim);
 }
 
-void func_0207898c(NNSG2dCellAnimation *a0, s32 a1) {
-    if (NNS_G2dTickAnimCtrl(a0, a1) == 0) {
+void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *pCellAnim, s32 frames) {
+    if (NNS_G2dTickAnimCtrl(pCellAnim, frames) == 0) {
         return;
     }
-    ApplyCurrentAnimResult_(a0);
+    ApplyCurrentAnimResult_(pCellAnim);
 }
 
-void func_02078964(void *a0, s32 a1) {
-    if (NNS_G2dSetAnimCtrlCurrentFrame(a0, a1) == 0) {
+void NNS_G2dSetCellAnimationCurrentFrame(void *pCellAnim, s32 frameIndex) {
+    if (NNS_G2dSetAnimCtrlCurrentFrame(pCellAnim, frameIndex) == 0) {
         return;
     }
-    ApplyCurrentAnimResult_(a0);
+    ApplyCurrentAnimResult_(pCellAnim);
 }

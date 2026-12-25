@@ -16,7 +16,7 @@ s32 func_02076e84(NNSG2dBinaryFileHeader *a0, NNSG2dCellDataBank **a1) {
         *a1 = 0;
         return 0;
     }
-    func_02076dac((NNSG2dCellDataBank *) (v1 + 1));
+    NNS_G2dUnpackNCE((NNSG2dCellDataBank *) (v1 + 1));
     *a1 = (NNSG2dCellDataBank *) (v1 + 1);
     return 1;
 }

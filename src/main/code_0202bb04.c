@@ -224,8 +224,9 @@ void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1) {
 void func_0202bf38(struct Unk0210bc6c *a0, s32 a1) {
     s16 *v1;
 
-    func_020789b4((NNSG2dCellAnimation *) (a0->mUnk_28), NNS_G2dGetAnimSequenceByIdx(a0->mUnk_20->mUnk_24, (u16) a1));
-    func_02078964(a0->mUnk_28, 0);
+    NNS_G2dSetCellAnimationSequence((NNSG2dCellAnimation *) (a0->mUnk_28),
+                                    NNS_G2dGetAnimSequenceByIdx(a0->mUnk_20->mUnk_24, (u16) a1));
+    NNS_G2dSetCellAnimationCurrentFrame(a0->mUnk_28, 0);
     a0->mUnk_28->mUnk_08 = 1;
     a0->mUnk_18 = a1 & 0xff;
     v1 = &a0->mUnk_28->mUnk_2c->mMaxX;
@@ -274,7 +275,7 @@ void func_0202be24(s32 a0, struct Unk0210bc6c *a1) {
         }
         a1->mUnk_28->mUnk_14 = a0;
     }
-    func_0207755c((NNSG2dCellAnimation *) a1->mUnk_28);
+    NNS_G2dResetAnimCtrlState((NNSG2dCellAnimation *) a1->mUnk_28);
     a1->mUnk_28->mUnk_08 = 1;
 }
 

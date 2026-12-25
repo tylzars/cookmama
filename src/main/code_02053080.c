@@ -133,15 +133,15 @@ s32 func_020537d0(u16 *a0, u8 *a1, s32 a2) {
 }
 
 void *func_020537c4(void *a0, s32 a1, s32 a2) {
-    return func_02015344(a0, a1, a2);
+    return memset(a0, a1, a2);
 }
 
 char *func_020537b8(char *a0, char *a1) {
-    return func_02015498(a0, a1);
+    return strcat(a0, a1);
 }
 
 void func_020537ac(char *a0, char *a1) {
-    func_0201552c(a0, a1);
+    strcpy(a0, a1);
 }
 
 s32 func_020537a0(char *a0) {
@@ -149,11 +149,11 @@ s32 func_020537a0(char *a0) {
 }
 
 void func_02053794(char *a0, char *a1, s32 a2) {
-    func_020154c8(a0, a1, a2);
+    strncpy(a0, a1, a2);
 }
 
 char *func_02053788(char *a0, char *a1) {
-    return func_02015424(a0, a1);
+    return strstr(a0, a1);
 }
 
 void func_020536b0(void) {

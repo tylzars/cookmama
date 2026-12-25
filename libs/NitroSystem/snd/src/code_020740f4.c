@@ -9,11 +9,11 @@
 
 struct Unk02100c04 *sCurrent;
 
-NNSSndArc *func_02074448(void) {
+NNSSndArc *NNS_SndArcGetCurrent(void) {
     return (NNSSndArc *) sCurrent;
 }
 
-NNSSndArcSeqInfo *func_020743e4(s32 a0) {
+NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {
     struct Unk02100c04 *v1;
     struct Unk020741f0B *v2;
     s32 v3;
@@ -33,13 +33,13 @@ NNSSndArcSeqInfo *func_020743e4(s32 a0) {
     if (!v4) {
         return 0;
     }
-    if (a0 < 0) {
+    if (seqNo < 0) {
         return 0;
     }
-    if ((u32) a0 >= v4->mUnk_00) {
+    if ((u32) seqNo >= v4->mCount) {
         return 0;
     }
-    v5 = v4->mUnk_04[a0];
+    v5 = v4->mOffset[seqNo];
     v6 = v1->mUnk_8c;
     if (v5 == 0) {
         v7 = 0;
@@ -49,7 +49,7 @@ NNSSndArcSeqInfo *func_020743e4(s32 a0) {
     return v7;
 }
 
-NNSSndArcSeqArcInfo *func_02074380(s32 a0) {
+NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
     struct Unk02100c04 *v1;
     struct Unk020741f0B *v2;
     s32 v3;
@@ -69,13 +69,13 @@ NNSSndArcSeqArcInfo *func_02074380(s32 a0) {
     if (!v4) {
         return 0;
     }
-    if (a0 < 0) {
+    if (seqArcNo < 0) {
         return 0;
     }
-    if ((u32) a0 >= v4->mUnk_00) {
+    if ((u32) seqArcNo >= v4->mUnk_00) {
         return 0;
     }
-    v5 = v4->mUnk_04[a0];
+    v5 = v4->mUnk_04[seqArcNo];
     v6 = v1->mUnk_8c;
     if (v5 == 0) {
         v7 = 0;
@@ -85,7 +85,7 @@ NNSSndArcSeqArcInfo *func_02074380(s32 a0) {
     return v7;
 }
 
-NNSSndArcBankInfo *func_0207431c(s32 a0) {
+NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo) {
     struct Unk02100c04 *v1;
     struct Unk020741f0B *v2;
     s32 v3;
@@ -105,13 +105,13 @@ NNSSndArcBankInfo *func_0207431c(s32 a0) {
     if (!v4) {
         return 0;
     }
-    if (a0 < 0) {
+    if (bankNo < 0) {
         return 0;
     }
-    if ((u32) a0 >= v4->mUnk_00) {
+    if ((u32) bankNo >= v4->mUnk_00) {
         return 0;
     }
-    v5 = v4->mUnk_04[a0];
+    v5 = v4->mUnk_04[bankNo];
     v6 = v1->mUnk_8c;
     if (v5 == 0) {
         v7 = 0;
@@ -121,7 +121,7 @@ NNSSndArcBankInfo *func_0207431c(s32 a0) {
     return v7;
 }
 
-NNSSndArcWaveArcInfo *func_020742b8(s32 a0) {
+NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
     struct Unk02100c04 *v1;
     struct Unk020741f0B *v2;
     s32 v3;
@@ -141,13 +141,13 @@ NNSSndArcWaveArcInfo *func_020742b8(s32 a0) {
     if (!v4) {
         return 0;
     }
-    if (a0 < 0) {
+    if (waveArcNo < 0) {
         return 0;
     }
-    if ((u32) a0 >= v4->mUnk_00) {
+    if ((u32) waveArcNo >= v4->mUnk_00) {
         return 0;
     }
-    v5 = v4->mUnk_04[a0];
+    v5 = v4->mUnk_04[waveArcNo];
     v6 = v1->mUnk_8c;
     if (v5 == 0) {
         v7 = 0;
@@ -157,7 +157,7 @@ NNSSndArcWaveArcInfo *func_020742b8(s32 a0) {
     return v7;
 }
 
-NNSSndArcPlayerInfo *func_02074254(s32 a0) {
+NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     struct Unk02100c04 *v1;
     struct Unk020741f0B *v2;
     s32 v3;
@@ -177,13 +177,13 @@ NNSSndArcPlayerInfo *func_02074254(s32 a0) {
     if (!v4) {
         return 0;
     }
-    if (a0 < 0) {
+    if (playerNo < 0) {
         return 0;
     }
-    if ((u32) a0 >= v4->mUnk_00) {
+    if ((u32) playerNo >= v4->mUnk_00) {
         return 0;
     }
-    v5 = v4->mUnk_04[a0];
+    v5 = v4->mUnk_04[playerNo];
     v6 = v1->mUnk_8c;
     if (v5 == 0) {
         v7 = 0;
@@ -193,7 +193,7 @@ NNSSndArcPlayerInfo *func_02074254(s32 a0) {
     return v7;
 }
 
-NNSSndArcGroupInfo *func_020741f0(s32 a0) {
+NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
     struct Unk02100c04 *v1;
     struct Unk020741f0B *v2;
     s32 v3;
@@ -213,13 +213,13 @@ NNSSndArcGroupInfo *func_020741f0(s32 a0) {
     if (!v4) {
         return 0;
     }
-    if (a0 < 0) {
+    if (groupNo < 0) {
         return 0;
     }
-    if ((u32) a0 >= v4->mUnk_00) {
+    if ((u32) groupNo >= v4->mUnk_00) {
         return 0;
     }
-    v5 = v4->mUnk_04[a0];
+    v5 = v4->mUnk_04[groupNo];
     v6 = v1->mUnk_8c;
     if (v5 == 0) {
         v7 = 0;
@@ -229,48 +229,48 @@ NNSSndArcGroupInfo *func_020741f0(s32 a0) {
     return v7;
 }
 
-u32 func_020741c8(u32 a0) {
+u32 NNS_SndArcGetFileSize(u32 fileId) {
     struct Unk02074144Y *v1;
 
     v1 = sCurrent->mUnk_84;
-    return a0 >= v1->mUnk_08 ? 0 : v1->mUnk_0c[a0].mUnk_04;
+    return fileId >= v1->mUnk_08 ? 0 : v1->mUnk_0c[fileId].mUnk_04;
 }
 
-s32 func_02074144(u32 a0, void *a1, u32 a2, u32 a3) {
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
     u32 v1;
     struct Unk02100c04 *v2;
     struct Unk02074144Y *v3;
     struct Unk02074144Z *v4;
     u32 v5;
 
-    v1 = a2;
+    v1 = size;
     v2 = sCurrent;
     v3 = v2->mUnk_84;
-    if (a0 >= v3->mUnk_08) {
+    if (fileId >= v3->mUnk_08) {
         return -1;
     }
-    v4 = &v3->mUnk_0c[a0];
-    v5 = v4->mUnk_04 - a3;
+    v4 = &v3->mUnk_0c[fileId];
+    v5 = v4->mUnk_04 - offset;
     if (v1 > v5) {
         v1 = v5;
     }
-    if (func_020097ac(&v2->mUnk_34, v4->mUnk_00 + a3, 0) == 0) {
+    if (func_020097ac(&v2->mUnk_34, v4->mUnk_00 + offset, 0) == 0) {
         return -1;
     }
-    return func_02009818(&v2->mUnk_34, a1, v1);
+    return func_02009818(&v2->mUnk_34, buffer, v1);
 }
 
-void *func_0207411c(u32 a0) {
+void *NNS_SndArcGetFileAddress(u32 fileId) {
     struct Unk02074144Y *v1;
 
     v1 = sCurrent->mUnk_84;
-    return a0 >= v1->mUnk_08 ? 0 : v1->mUnk_0c[a0].mUnk_08;
+    return fileId >= v1->mUnk_08 ? 0 : v1->mUnk_0c[fileId].mUnk_08;
 }
 
-void func_02074100(u32 a0, void *a1) {
-    sCurrent->mUnk_84->mUnk_0c[a0].mUnk_08 = a1;
+void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
+    sCurrent->mUnk_84->mUnk_0c[fileId].mUnk_08 = address;
 }
 
-void func_020740f4(s32 a0, s32 a1, struct Unk020740f4 *a2) {
-    a2->mUnk_8c = 0;
+void InfoDisposeCallback(s32 mem, s32 size, struct Unk020740f4 *data1) {
+    data1->mUnk_8c = 0;
 }

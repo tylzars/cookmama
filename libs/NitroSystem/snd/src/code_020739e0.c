@@ -3,22 +3,22 @@
 #include "code_020730bc.h"
 #include "main/code_0202ec14.h"
 
-void func_02073a10(NNSSndSeqPlayer **a0, int a1) {
+void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, int priority) {
     NNSSndSeqPlayer *v1;
 
-    v1 = *a0;
+    v1 = *handle;
     if (!v1) {
         return;
     }
-    SND_SetPlayerChannelPriority(v1->mPlayerNo, a1);
+    SND_SetPlayerChannelPriority(v1->mPlayerNo, priority);
 }
 
-void func_020739e0(NNSSndSeqPlayer **a0, s32 a1) {
+void NNS_SndPlayerSetTempoRatio(NNSSndSeqPlayer **handle, s32 ratio) {
     NNSSndSeqPlayer *v1;
 
-    v1 = *a0;
+    v1 = *handle;
     if (!v1) {
         return;
     }
-    SND_SetPlayerTempoRatio(v1->mPlayerNo, a1);
+    SND_SetPlayerTempoRatio(v1->mPlayerNo, ratio);
 }

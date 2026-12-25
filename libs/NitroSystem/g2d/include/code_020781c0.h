@@ -31,4 +31,4 @@ s32 func_02078888(struct Unk02078888 *a0, s32 a1);
 s32 func_020788a0(struct Unk02078888 *a0, s32 a1);
 void func_020788a8(struct Unk020781c0B *a0, s32 a1, s32 a2);
 void func_020788b0(struct Unk020781c0B *a0);
-void func_020788cc(NNSG2dSRTControl *a0);
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl);

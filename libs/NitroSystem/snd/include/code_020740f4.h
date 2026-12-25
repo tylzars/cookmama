@@ -61,21 +61,21 @@ struct Unk02074380Z {
 };
 
 struct Unk020743e4Z {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ s32 mUnk_04[1];
+    /* 0 */ u32 mCount;
+    /* 4 */ s32 mOffset[1];
 };
 
 extern struct Unk02100c04 *sCurrent;
 
-void func_020740f4(s32 a0, s32 a1, struct Unk020740f4 *a2);
-void func_02074100(u32 a0, void *a1);
-void *func_0207411c(u32 a0);
-s32 func_02074144(u32 a0, void *a1, u32 a2, u32 a3);
-u32 func_020741c8(u32 a0);
-NNSSndArcGroupInfo *func_020741f0(s32 a0);
-NNSSndArcPlayerInfo *func_02074254(s32 a0);
-NNSSndArcWaveArcInfo *func_020742b8(s32 a0);
-NNSSndArcBankInfo *func_0207431c(s32 a0);
-NNSSndArcSeqArcInfo *func_02074380(s32 a0);
-NNSSndArcSeqInfo *func_020743e4(s32 a0);
-NNSSndArc *func_02074448(void);
+void InfoDisposeCallback(s32 mem, s32 size, struct Unk020740f4 *data1);
+void NNS_SndArcSetFileAddress(u32 fileId, void *address);
+void *NNS_SndArcGetFileAddress(u32 fileId);
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
+u32 NNS_SndArcGetFileSize(u32 fileId);
+NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo);
+NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
+NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
+NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
+NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
+NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
+NNSSndArc *NNS_SndArcGetCurrent(void);

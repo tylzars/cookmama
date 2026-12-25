@@ -6,7 +6,7 @@ void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, s32 x, s32 y);
 void NNSi_G2dSrtcSetTrans(NNSG2dSRTControl *pCtrl, s16 x, s16 y);
 void NNSi_G2dSrtcInitControl(NNSG2dSRTControl *pCtrl, u32 type);
 void NNS_G2dSetCellTransferStateRequested(u32 handle, u32 srcOffset, u32 szByte);
-void func_020789b4(NNSG2dCellAnimation *pCellAnim, NNSG2dAnimSequenceData *pAnimSeq);
+void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, NNSG2dAnimSequenceData *pAnimSeq);
 void NNS_G2dInitAnimCtrl(NNSG2dCellAnimation *pAnimCtrl);
 
 void ApplyCurrentAnimResult_(NNSG2dCellAnimation *pCellAnim) {
@@ -55,5 +55,5 @@ void NNS_G2dInitCellAnimation(NNSG2dCellAnimation *pCellAnim, NNSG2dAnimSequence
     pCellAnim->mCellTransferStateHandle = -1;
     NNSi_G2dSrtcInitControl(&pCellAnim->mSrtCtrl, 1);
     NNS_G2dInitAnimCtrl(pCellAnim);
-    func_020789b4(pCellAnim, pAnimSeq);
+    NNS_G2dSetCellAnimationSequence(pCellAnim, pAnimSeq);
 }

@@ -186,7 +186,7 @@ u8 data_020c2ae4[12] = "%02d.NCER";
 u8 data_020c2af0[12] = "%02d.NCLR";
 
 void func_02073068(void) {
-    func_02073e2c();
+    NNSi_SndCaptureEndSleep();
 }
 
 void func_02072f10(void) {

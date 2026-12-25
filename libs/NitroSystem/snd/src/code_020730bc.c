@@ -31,8 +31,8 @@ extern u32 sNnsSndInitialized;
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 BOOL SND_FlushCommand(u32 flags);
 void NNSi_SndPlayerMain(void);
-void func_0207400c(void);
-void func_02075cd0(void);
+void NNSi_SndCaptureMain(void);
+void NNSi_SndArcStrmMain(void);
 
 // Inserts seq into the sequence player list of player, ordered by priority.
 void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq) {
@@ -188,7 +188,7 @@ void NNS_SndMain(void) {
     while (SND_RecvCommandReply(0) != 0) {
     }
     NNSi_SndPlayerMain();
-    func_0207400c();
-    func_02075cd0();
+    NNSi_SndCaptureMain();
+    NNSi_SndArcStrmMain();
     SND_FlushCommand(0);
 }

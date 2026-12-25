@@ -9,7 +9,7 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc);
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address);
 void SND_InvalidateWaveData(const void *start, const void *end);
 void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index);
-s32 func_02074144(u32 fileId, void *buffer, u32 size, u32 offset);
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 u32 SND_GetWaveDataCount(SNDWaveArc *waveArc);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
@@ -17,7 +17,7 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
 void SND_GetFirstInstDataPos(SNDInstPos *pos);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
-void func_020769f0(NNSiFndHeapHead *a0);
+void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *a0);
 void NNS_SndHeapClear(NNSSndHeap *a0);
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
@@ -57,7 +57,7 @@ BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *hea
     if (buffer == 0) {
         return FALSE;
     }
-    if (func_02074144(fileId, buffer, len, startOffset) != len) {
+    if (NNS_SndArcReadFile(fileId, buffer, len, startOffset) != len) {
         return FALSE;
     }
     DC_StoreRange(buffer, len);
@@ -107,11 +107,11 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     if (InitHeap(heap, handle) != 0) {
         return heap;
     }
-    func_020769f0(handle);
+    NNS_FndDestroyFrmHeap(handle);
     return 0;
 }
 
 void NNS_SndHeapDestroy(NNSSndHeap *heap) {
     NNS_SndHeapClear(heap);
-    func_020769f0(heap->mHandle);
+    NNS_FndDestroyFrmHeap(heap->mHandle);
 }

@@ -2,6 +2,6 @@
 #include "code_020730bc.h"
 #include "main/code_0202ec14.h"
 
-void func_020736a8(NNSSndSeqPlayer *a0) {
-    ShutdownPlayer(a0);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq) {
+    ShutdownPlayer(seq);
 }

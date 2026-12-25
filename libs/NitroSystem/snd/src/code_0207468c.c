@@ -8,19 +8,19 @@
 #include "code_02074470.h"
 #include "main/code_0202ec14.h"
 
-void func_0207468c(struct Unk02100c04 *a0, u8 *a1, struct NNSSndHeap *a2, s32 a3) {
-    a0->mUnk_8c = 0;
-    a0->mUnk_84 = 0;
-    a0->mUnk_88 = 0;
-    if (func_02009a64(&a0->mUnk_7c, (const char *) a1) == 0) {
+void NNS_SndArcInit(struct Unk02100c04 *arc, u8 *filePath, struct NNSSndHeap *heap, s32 symbolLoadFlag) {
+    arc->mUnk_8c = 0;
+    arc->mUnk_84 = 0;
+    arc->mUnk_88 = 0;
+    if (func_02009a64(&arc->mUnk_7c, (const char *) filePath) == 0) {
         return;
     }
-    func_02009c90(&a0->mUnk_34);
-    if (func_02009990(&a0->mUnk_34, a0->mUnk_7c) == 0) {
+    func_02009c90(&arc->mUnk_34);
+    if (func_02009990(&arc->mUnk_34, arc->mUnk_7c) == 0) {
         return;
     }
-    a0->mUnk_30 = 1;
-    if (func_02074470(a0, a2, a3) != 0) {
-        sCurrent = a0;
+    arc->mUnk_30 = 1;
+    if (NNS_SndArcSetup(arc, heap, symbolLoadFlag) != 0) {
+        sCurrent = arc;
     }
 }

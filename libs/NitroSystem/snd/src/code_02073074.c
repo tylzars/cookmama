@@ -11,7 +11,7 @@ void SND_WaitForCommandProc(u32 tag);
 void BeginSleep(void *arg) {
     u32 tag;
 
-    func_02073eb0();
+    NNSi_SndCaptureBeginSleep();
     SND_StopTimer(0, 0, 0, 0);
     tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);

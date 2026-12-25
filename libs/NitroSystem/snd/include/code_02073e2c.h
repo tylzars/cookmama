@@ -7,7 +7,7 @@
 extern OSMessageQueue data_021149f4;
 extern CaptureParam sCapParam;
 
-void func_02073e2c(void);
-void func_02073eb0(void);
-void func_02073f10(void);
-void func_0207400c(void);
+void NNSi_SndCaptureEndSleep(void);
+void NNSi_SndCaptureBeginSleep(void);
+void NNSi_SndCaptureStop(void);
+void NNSi_SndCaptureMain(void);

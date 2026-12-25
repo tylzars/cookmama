@@ -23,7 +23,7 @@ struct Unk02076bd8C {
     /* 08 */ Unk02076bd8B mUnk_08;
 };
 
-void func_02076bd8(AnimBank *a0);
+void NNS_G2dUnpackNAN(AnimBank *bank);
 void func_02076d50(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
 s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
-void func_02076dac(NNSG2dCellDataBank *a0);
+void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank);

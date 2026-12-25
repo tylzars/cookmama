@@ -3,4 +3,4 @@
 #include "types.h"
 #include "code_020730bc.h"
 
-void func_020736a8(NNSSndSeqPlayer *a0);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);

@@ -1,7 +1,7 @@
 #include "code_020775bc.h"
 #include "code_020152f8.h"
 
-void func_0207755c(NNSG2dCellAnimation *pAnimCtrl);
+void NNS_G2dResetAnimCtrlState(NNSG2dCellAnimation *pAnimCtrl);
 
 void SequenceEdgeHandle_(NNSG2dCellAnimation *pAnimCtrl) {
     u32 playMode;
@@ -28,7 +28,7 @@ void SequenceEdgeHandle_(NNSG2dCellAnimation *pAnimCtrl) {
                 if (playMode != CELL_ANIM_PLAY_REPEAT && playMode != CELL_ANIM_PLAY_BOUNCE_REPEAT) {
                     pAnimCtrl->mActive = 0;
                 } else {
-                    func_0207755c(pAnimCtrl);
+                    NNS_G2dResetAnimCtrlState(pAnimCtrl);
                 }
             }
             break;
@@ -43,7 +43,7 @@ void SequenceEdgeHandle_(NNSG2dCellAnimation *pAnimCtrl) {
             if (playMode != CELL_ANIM_PLAY_REPEAT && playMode != CELL_ANIM_PLAY_BOUNCE_REPEAT) {
                 pAnimCtrl->mActive = 0;
             } else {
-                func_0207755c(pAnimCtrl);
+                NNS_G2dResetAnimCtrlState(pAnimCtrl);
             }
             break;
     }

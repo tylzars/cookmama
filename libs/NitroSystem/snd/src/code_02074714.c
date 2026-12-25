@@ -1,7 +1,7 @@
 #include "code_02074714.h"
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
-void func_020747c8(NNSFndList *a0);
+void InitHeapSection(NNSFndList *a0);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
 s32 SND_GetCurrentCommandTag(void);
@@ -21,7 +21,7 @@ BOOL NewSection(NNSSndHeap *heap) {
     if (newSection == 0) {
         return FALSE;
     }
-    func_020747c8(&newSection->mBlockList);
+    InitHeapSection(&newSection->mBlockList);
     NNS_FndAppendListObject(&heap->mSectionList, newSection);
     return TRUE;
 }

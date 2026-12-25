@@ -3,4 +3,4 @@
 #include "types.h"
 #include "code_02074714.h"
 
-void func_020769f0(NNSiFndHeapHead *a0);
+void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *heap);

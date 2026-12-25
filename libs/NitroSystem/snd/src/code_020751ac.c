@@ -1,25 +1,25 @@
 #include "code_020751ac.h"
 
-NNSSndArcGroupInfo *func_020741f0(s32 groupNo);
-void *func_0207411c(u32 fileId);
-NNSSndArcSeqInfo *func_020743e4(s32 seqNo);
-NNSSndSeqData *func_02075130(u32 a0, NNSSndHeap *a1, BOOL a2);
-NNSSndArcSeqArcInfo *func_02074380(s32 seqArcNo);
-NNSSndSeqArc *func_020750b4(u32 a0, NNSSndHeap *a1, BOOL a2);
+NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo);
+void *NNS_SndArcGetFileAddress(u32 fileId);
+NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
+NNSSndSeqData *LoadSeq(u32 a0, NNSSndHeap *a1, BOOL a2);
+NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
+NNSSndSeqArc *LoadSeqArc(u32 a0, NNSSndHeap *a1, BOOL a2);
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc);
-NNSSndArcBankInfo *func_0207431c(s32 bankNo);
+NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
 BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
-NNSSndArcWaveArcInfo *func_020742b8(s32 waveArcNo);
-SNDBankData *func_02075038(u32 a0, NNSSndHeap *a1, BOOL a2);
+NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
+SNDBankData *LoadBank(u32 a0, NNSSndHeap *a1, BOOL a2);
 SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-SNDWaveArc *func_02074fbc(u32 a0, NNSSndHeap *a1, BOOL a2);
-u32 func_020741c8(u32 fileId);
+SNDWaveArc *LoadWaveArc(u32 a0, NNSSndHeap *a1, BOOL a2);
+u32 NNS_SndArcGetFileSize(u32 fileId);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-s32 func_02074144(u32 fileId, void *buffer, u32 size, u32 offset);
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 
-s32 func_020756c4(s32 a0, void *a1) {
-    return NNSi_SndArcLoadSeq(a0, 0xff, a1, 1, 0) == 0;
+s32 NNS_SndArcLoadSeq(s32 seqNo, void *heap) {
+    return NNSi_SndArcLoadSeq(seqNo, 0xff, heap, 1, 0) == 0;
 }
 
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
@@ -28,7 +28,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     NNSSndArcGroupItem *item;
     NNSSndArcLoadResult result;
 
-    info = func_020741f0(groupNo);
+    info = NNS_SndArcGetGroupInfo(groupNo);
     if (info == 0) {
         return NNS_SND_ARC_LOAD_ERROR_INVALID_GROUP_NO;
     }
@@ -70,7 +70,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap
     NNSSndSeqData *loadedSeq;
     NNSSndArcLoadResult result;
 
-    seqEntry = func_020743e4(seqNo);
+    seqEntry = NNS_SndArcGetSeqInfo(seqNo);
     if (seqEntry == 0) {
         return NNS_SND_ARC_LOAD_ERROR_INVALID_SEQ_NO;
     }
@@ -79,12 +79,12 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap
         return result;
     }
     if (loadFlag & 1) {
-        loadedSeq = func_02075130(seqEntry->mFileId, heap, bSetAddr);
+        loadedSeq = LoadSeq(seqEntry->mFileId, heap, bSetAddr);
         if (loadedSeq == 0) {
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_SEQ;
         }
     } else {
-        loadedSeq = func_0207411c(seqEntry->mFileId);
+        loadedSeq = NNS_SndArcGetFileAddress(seqEntry->mFileId);
     }
     if (pData != 0) {
         *pData = loadedSeq;
@@ -97,17 +97,17 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeqArc(s32 seqArcNo, u32 loadFlag, NNSSndHeap
     NNSSndArcSeqArcInfo *arcEntry;
     NNSSndSeqArc *loadedArc;
 
-    arcEntry = func_02074380(seqArcNo);
+    arcEntry = NNS_SndArcGetSeqArcInfo(seqArcNo);
     if (arcEntry == 0) {
         return NNS_SND_ARC_LOAD_ERROR_INVALID_SEQARC_NO;
     }
     if (loadFlag & 8) {
-        loadedArc = func_020750b4(arcEntry->mFileId, heap, bSetAddr);
+        loadedArc = LoadSeqArc(arcEntry->mFileId, heap, bSetAddr);
         if (loadedArc == 0) {
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_SEQARC;
         }
     } else {
-        loadedArc = func_0207411c(arcEntry->mFileId);
+        loadedArc = NNS_SndArcGetFileAddress(arcEntry->mFileId);
     }
     if (pData != 0) {
         *pData = loadedArc;
@@ -126,22 +126,22 @@ NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *he
     u32 loadWave;
     NNSSndArcLoadResult result;
 
-    bankEntry = func_0207431c(bankNo);
+    bankEntry = NNS_SndArcGetBankInfo(bankNo);
     if (bankEntry == 0) {
         return NNS_SND_ARC_LOAD_ERROR_INVALID_BANK_NO;
     }
     if (loadFlag & 2) {
-        bank = func_02075038(bankEntry->mFileId, heap, bSetAddr);
+        bank = LoadBank(bankEntry->mFileId, heap, bSetAddr);
         if (bank == 0) {
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_BANK;
         }
     } else {
-        bank = func_0207411c(bankEntry->mFileId);
+        bank = NNS_SndArcGetFileAddress(bankEntry->mFileId);
     }
     loadWave = loadFlag & 4;
     for (waveArcIndex = 0; waveArcIndex < 4; waveArcIndex++) {
         if (bankEntry->mWaveArcNo[waveArcIndex] != 0xffff) {
-            waveEntry = func_020742b8(bankEntry->mWaveArcNo[waveArcIndex]);
+            waveEntry = NNS_SndArcGetWaveArcInfo(bankEntry->mWaveArcNo[waveArcIndex]);
             if (waveEntry == 0) {
                 return NNS_SND_ARC_LOAD_ERROR_INVALID_WAVEARC_NO;
             }
@@ -171,7 +171,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHe
     NNSSndArcWaveArcInfo *waveEntry;
     SNDWaveArc *loadedWaveArc;
 
-    waveEntry = func_020742b8(waveArcNo);
+    waveEntry = NNS_SndArcGetWaveArcInfo(waveArcNo);
     if (waveEntry == 0) {
         return NNS_SND_ARC_LOAD_ERROR_INVALID_WAVEARC_NO;
     }
@@ -179,13 +179,13 @@ NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHe
         if (waveEntry->mFlags & 1) {
             loadedWaveArc = LoadWaveArcTable(waveEntry->mFileId, heap, bSetAddr);
         } else {
-            loadedWaveArc = func_02074fbc(waveEntry->mFileId, heap, bSetAddr);
+            loadedWaveArc = LoadWaveArc(waveEntry->mFileId, heap, bSetAddr);
         }
         if (loadedWaveArc == 0) {
             return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_WAVE;
         }
     } else {
-        loadedWaveArc = func_0207411c(waveEntry->mFileId);
+        loadedWaveArc = NNS_SndArcGetFileAddress(waveEntry->mFileId);
     }
     if (pData != 0) {
         *pData = loadedWaveArc;
@@ -197,7 +197,7 @@ void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, void *
     u32 size;
     u8 *buffer;
 
-    size = func_020741c8(fileId);
+    size = NNS_SndArcGetFileSize(fileId);
     if (size == 0) {
         return 0;
     }
@@ -208,7 +208,7 @@ void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, void *
     if (buffer == 0) {
         return 0;
     }
-    if (func_02074144(fileId, buffer, size, 0) != size) {
+    if (NNS_SndArcReadFile(fileId, buffer, size, 0) != size) {
         return 0;
     }
     DC_StoreRange(buffer, size);

@@ -3,4 +3,4 @@
 #include "types.h"
 #include "sprite_animation_control.h"
 
-void func_0207755c(NNSG2dCellAnimation *a0);
+void NNS_G2dResetAnimCtrlState(NNSG2dCellAnimation *pAnimCtrl);

@@ -5,4 +5,4 @@
 struct NNSSndHeap;
 struct Unk02100c04;
 
-void func_0207468c(struct Unk02100c04 *a0, u8 *a1, struct NNSSndHeap *a2, s32 a3);
+void NNS_SndArcInit(struct Unk02100c04 *arc, u8 *filePath, struct NNSSndHeap *heap, s32 symbolLoadFlag);

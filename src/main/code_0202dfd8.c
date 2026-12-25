@@ -48,7 +48,7 @@ void func_0202ebc4(s32 a0) {
         NNS_SndPlayerStopSeqAll(0xf);
         return;
     }
-    func_02073af0(data_020afad8[a0].mUnk_01, data_020afad8[a0].mUnk_03, 0xf);
+    StopSeqPlayersBySeqNoAndArc(data_020afad8[a0].mUnk_01, data_020afad8[a0].mUnk_03, 0xf);
 }
 
 struct Unk0202e6ac *func_0202eb84(void) {
@@ -63,7 +63,7 @@ struct Unk0202e6ac *func_0202eb84(void) {
 }
 
 void func_0202eb78(s32 a0) {
-    func_020730b0(a0);
+    NNS_SndSetMasterVolume(a0);
 }
 
 void func_0202eb60(s32 a0) {
@@ -71,7 +71,7 @@ void func_0202eb60(s32 a0) {
 }
 
 void func_0202eb48(s32 a0) {
-    func_02073a9c(&data_02100bac, a0);
+    NNS_SndPlayerPause(&data_02100bac, a0);
 }
 
 void func_0202eb34(void) {

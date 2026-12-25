@@ -49,8 +49,8 @@ extern u8 data_02114f98[];
 extern struct Unk02114fa4 data_02114fa4[4];
 extern s16 gVolumeDecibelTable[];
 
-void func_02075b3c(struct Unk02114fa4 *a0);
-void func_02075b84(struct Unk02114fa4 *a0);
-void func_02075bf0(struct Unk02114fa4 *a0);
-void func_02075c94(struct Unk02114fa4 *a0);
-void func_02075cd0(void);
+void FreeChannel(struct Unk02114fa4 *player);
+void ReleaseStreamPlayer(struct Unk02114fa4 *player);
+void ForceStopStream(struct Unk02114fa4 *player);
+void FreePlayer(struct Unk02114fa4 *player);
+void NNSi_SndArcStrmMain(void);

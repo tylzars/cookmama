@@ -1,6 +1,6 @@
 #include "cell_animation.h"
 
-void func_020788cc(NNSG2dSRTControl *pCtrl);
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl);
 
 void NNSi_G2dSrtcSetTrans(NNSG2dSRTControl *pCtrl, s16 x, s16 y) {
     if (pCtrl->mType == 1) {
@@ -27,5 +27,5 @@ void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, s32 x, s32 y) {
 
 void NNSi_G2dSrtcInitControl(NNSG2dSRTControl *pCtrl, u32 type) {
     pCtrl->mType = type;
-    func_020788cc(pCtrl);
+    NNSi_G2dSrtcSetInitialValue(pCtrl);
 }

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u8 *func_02015344(u8 *a0, s32 a1, s32 a2);
+u8 *memset(u8 *dest, s32 value, s32 total);

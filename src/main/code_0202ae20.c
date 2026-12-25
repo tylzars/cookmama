@@ -202,7 +202,7 @@ void func_0202b694(s32 a0, u8 *a1, struct Unk0210bc6c *a2) {
                     if (a0 == 4 && (v14 & 8) != 0) {
                         func_0202bb50(v13, 1);
                     }
-                    func_0207898c((NNSG2dCellAnimation *) a2->mUnk_28, 0x1000);
+                    NNS_G2dTickCellAnimation((NNSG2dCellAnimation *) a2->mUnk_28, 0x1000);
                 }
                 func_0202bbc0(a2);
             } else {

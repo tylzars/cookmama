@@ -26,7 +26,7 @@ void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps) {
     seq->mStatus = SEQ_PLAYER_FADING_OUT;
 }
 
-void func_020735a4(struct NNSSndSeqPlayer *a0, s32 a1) {
+void NNSi_SndPlayerPause(struct NNSSndSeqPlayer *a0, s32 a1) {
     if (!a0) {
         return;
     }

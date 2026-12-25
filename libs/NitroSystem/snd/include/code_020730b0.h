@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020730b0(s32 a0);
+void NNS_SndSetMasterVolume(s32 volume);
