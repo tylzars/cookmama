@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0200e04c.h"
 
 typedef struct ScanParam {
     /* 00 */ u8 *mScanBuf;
@@ -23,4 +24,4 @@ typedef struct Unk0200ee24 {
     /* 0a */ u8 mUnk_0a[6];
 } Unk0200ee24;
 
-s32 WM_StartScan(void (*a)(void *), ScanParam *b);
+s32 WM_StartScan(WirelessMessageCallback a, ScanParam *b);

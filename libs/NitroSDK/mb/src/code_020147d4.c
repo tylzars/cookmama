@@ -10,17 +10,15 @@
 void MBi_InitTaskThread(Unk02011324D *a0, u32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk020c6160 *va0;
-    va0 = (struct Unk020c6160 *) a0;
 
     v1 = OS_DisableInterrupts();
     if (!mbi_task_work) {
-        mbi_task_work = va0;
-        MBi_InitTaskInfo(&va0->mUnk_c4);
-        va0->mUnk_c0 = 0;
+        mbi_task_work = (struct Unk020c6160 *) a0;
+        MBi_InitTaskInfo(&a0->mUnk_c4);
+        a0->mUnk_c0 = 0;
         v2 = (a1 - 0xe4) & ~3;
-        func_02004d2c(va0, func_0201485c, va0, (s32) ((u8 *) va0 + 0xe4 + v2), v2, 0);
-        OS_WakeupThreadDirect((OSThread *) va0);
+        func_02004d2c(&a0->mUnk_00, func_0201485c, a0, &a0->mUnk_e4[v2], v2, 0);
+        OS_WakeupThreadDirect(&a0->mUnk_00);
     }
     OS_RestoreInterrupts(v1);
 }

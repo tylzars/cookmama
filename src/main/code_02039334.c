@@ -25,7 +25,7 @@ void func_02039ef0(void) {
     v1 = &b4;
     v2 = func_0202f368();
     v1->mUnk_00 = data_02082324.mUnk_00;
-    func_020379c8((struct Unk020379c8 *) v1, 0x18, data_0210cc2e[v2->mUnk_3a] + 0xc);
+    func_020379c8(v1, 0x18, data_0210cc2e[v2->mUnk_3a] + 0xc);
     func_0202e0b8(&b4, &data_0210ce48);
     func_0202e404(1, 1, 0, 5, b4.mUnk_00.mUnk_14);
     func_0202e38c(3);

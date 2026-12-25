@@ -38,4 +38,4 @@ extern struct Unk020d34c4 data_020d44a8;
 
 void func_02021928(struct Unk02021928Z *a0);
 void func_020219f4(void);
-void func_02021ae8(s32 a0);
+void func_02021ae8(struct Unk02021928Z *a0);

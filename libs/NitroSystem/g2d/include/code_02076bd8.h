@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "animation_data_unpack.h"
+#include "cell_data_unpack.h"
 #include "code_02076fc8.h"
 
 typedef struct Unk02076bd8 {
@@ -23,6 +24,6 @@ struct Unk02076bd8C {
 };
 
 void func_02076bd8(AnimBank *a0);
-void func_02076d50(NNSG2dBinaryFileHeader *a0, s32 *a1);
-s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, s32 *a1);
-void func_02076dac(s32 a0);
+void func_02076d50(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
+s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
+void func_02076dac(NNSG2dCellDataBank *a0);

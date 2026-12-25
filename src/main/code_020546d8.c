@@ -156,7 +156,7 @@ void func_02054e34(void) {
     struct Unk02083ae8 b0;
 
     b0 = data_02083ae8;
-    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x18, data_020bb704[data_02110ff0].mUnk_00);
+    func_020379c8(&b0.mUnk_00[1], 0x18, data_020bb704[data_02110ff0].mUnk_00);
     func_0202e0b8(&b0.mUnk_00[0], &data_021111ac);
     func_0202e0b8(&b0.mUnk_00[1], &data_02111214);
     func_0202e0b8(&b0.mUnk_00[2], &data_0211127c);

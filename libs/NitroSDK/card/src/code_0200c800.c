@@ -94,7 +94,7 @@ void func_0200c810(void) {
     v1->mBusyQ.mTail = 0;
     v1->mBusyQ.mHead = v1->mBusyQ.mTail;
     v1->mPriority = 4;
-    func_02004d2c(&v1->mThread, func_0200d980, 0, (s32) (&data_020c5320), 0x400, v1->mPriority);
+    func_02004d2c(&v1->mThread, func_0200d980, 0, &data_020c5320, 0x400, v1->mPriority);
     OS_WakeupThreadDirect(&v1->mThread);
     PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) func_0200d9dc);
     v3 = *(vu16 *) 0x27ffc40;

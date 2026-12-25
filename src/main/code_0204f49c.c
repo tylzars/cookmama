@@ -309,11 +309,11 @@ void func_0204f49c(void) {
 
     func_0202f368();
     b0 = data_020835e4;
-    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[0], 0x18, data_021102c8 + 0xa);
+    func_020379c8(&b0.mUnk_00[0], 0x18, data_021102c8 + 0xa);
     if (data_021102c8 == 0xb) {
-        func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x15, 0);
+        func_020379c8(&b0.mUnk_00[1], 0x15, 0);
     } else {
-        func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x15, 1);
+        func_020379c8(&b0.mUnk_00[1], 0x15, 1);
     }
     func_0202e0b8(&b0.mUnk_00[0], &data_021103e0);
     func_0202e0b8(&b0.mUnk_00[1], &data_02110448);

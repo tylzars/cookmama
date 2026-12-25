@@ -143,7 +143,7 @@ void func_02051374(void) {
     if (v3 >= 2) {
         v3 = 1;
     }
-    func_020379c8((struct Unk020379c8 *) &b4.mUnk_00[2], 0x18, v3 + 0xa);
+    func_020379c8(&b4.mUnk_00[2], 0x18, v3 + 0xa);
     func_0202e0b8(&b4.mUnk_00[0], &data_02110964);
     func_0202e0b8(&b4.mUnk_00[2], &data_02110a34);
     func_0202e0b8(&b4.mUnk_00[1], &data_021109cc);

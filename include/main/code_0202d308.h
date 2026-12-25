@@ -96,5 +96,5 @@ void func_0202ddc4(s32 a0, s32 a1);
 void func_0202de6c(s32 a0, s32 a1, s32 a2);
 s32 func_0202df00(s32 a0);
 struct Unk020d34c4 *func_0202df58(s32 a0);
-NNSG2dBinaryFileHeader *func_0202df68(u8 *a0, u8 *a1, s32 a2);
+NNSG2dBinaryFileHeader *func_0202df68(u8 *a0, void *a1, s32 a2);
 NNSG2dBinaryFileHeader *func_0202dfa0(u8 *a0, void *a1, s32 a2);

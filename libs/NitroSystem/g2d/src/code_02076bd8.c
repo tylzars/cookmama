@@ -5,36 +5,32 @@
 #include "code_02076fc8.h"
 #include "screen_data_unpack.h"
 
-void func_02076dac(s32 a0) {
-    s32 v1;
+void func_02076dac(NNSG2dCellDataBank *a0) {
+    u32 v1;
     u16 v2;
     NNSG2dCellDataWithBR *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    NNSG2dVramTransferData *v4;
 
-    *(s32 *) ((u8 *) a0 + 4) += a0;
-    v1 = (s32) GetPtrOamArrayHead_((NNSG2dCellDataBank *) a0);
-    for (v2 = 0; v2 < (u32) * (u16 *) ((u8 *) a0); v2++) {
-        v3 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0, v2);
-        *(s32 *) ((u8 *) v3 + 4) += v1;
+    a0->mPCellDataArrayHead += (u32) a0;
+    v1 = (u32) GetPtrOamArrayHead_(a0);
+    for (v2 = 0; v2 < a0->mNumCells; v2++) {
+        v3 = NNS_G2dGetCellDataByIdx(a0, v2);
+        v3->mPOamAttrArray = (NNSG2dCellOAMAttrData *) ((u8 *) v3->mPOamAttrArray + v1);
     }
-    v4 = *(s32 *) ((u8 *) a0 + 0xc);
-    if (v4 != 0) {
-        *(s32 *) ((u8 *) a0 + 0xc) = v4 + a0;
-        v5 = *(s32 *) ((u8 *) a0 + 0xc);
-        *(s32 *) ((u8 *) v5 + 4) += v5;
-        *(s32 *) ((u8 *) a0 + 0xc) = v5;
+    if (a0->mPVramTransferData != 0) {
+        a0->mPVramTransferData = (NNSG2dVramTransferData *) ((u8 *) a0->mPVramTransferData + (u32) a0);
+        v4 = a0->mPVramTransferData;
+        v4->mPCellTransferDataArray = (NNSG2dCellVramTransferData *) ((u8 *) v4->mPCellTransferDataArray + (u32) v4);
+        a0->mPVramTransferData = v4;
     }
-    v6 = *(s32 *) ((u8 *) a0 + 0x14);
-    if (v6 == 0) {
+    if (a0->mUnk_14 == 0) {
         return;
     }
-    *(s32 *) ((u8 *) a0 + 0x14) = v6 + a0;
-    func_02076ed4(*(s32 *) ((u8 *) a0 + 0x14));
+    a0->mUnk_14 = (struct Unk02076ed4 *) ((u8 *) a0->mUnk_14 + (u32) a0);
+    func_02076ed4(a0->mUnk_14);
 }
 
-s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, s32 *a1) {
+s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, AnimBank **a1) {
     NNSG2dBinaryBlockHeader *v1;
 
     v1 = FindPartByTag(a0, 0x41424e4b);
@@ -43,11 +39,11 @@ s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, s32 *a1) {
         return 0;
     }
     func_02076bd8((AnimBank *) (v1 + 1));
-    *a1 = (s32) (v1 + 1);
+    *a1 = (AnimBank *) (v1 + 1);
     return 1;
 }
 
-void func_02076d50(NNSG2dBinaryFileHeader *a0, s32 *a1) {
+void func_02076d50(NNSG2dBinaryFileHeader *a0, AnimBank **a1) {
     func_02076d5c(a0, a1);
 }
 

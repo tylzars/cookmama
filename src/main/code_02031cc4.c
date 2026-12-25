@@ -236,11 +236,11 @@ void func_02032174(void) {
     b0 = data_02081d30;
     func_020379c8(&b0.mUnk_00[0], 0x18, data_020b061a[data_0210b54c].mUnk_00);
     func_020379c8(&b0.mUnk_00[1], 0x18, data_020b0618[data_0210b54c].mUnk_00);
-    func_0202e0b8((struct Unk020226d0 *) &b0.mUnk_00[0], &data_0210b66c);
-    func_0202e0b8((struct Unk020226d0 *) &b0.mUnk_00[1], (struct Unk020d34c4 *) data_0210b6d4);
-    func_0202e0b8((struct Unk020226d0 *) &b0.mUnk_00[2], &data_0210b73c);
-    func_0202e0b8((struct Unk020226d0 *) &b0.mUnk_00[3], &data_0210b7a4);
-    func_0202e0b8((struct Unk020226d0 *) &b0.mUnk_00[4], (struct Unk020d34c4 *) data_0210b80c);
+    func_0202e0b8(&b0.mUnk_00[0], &data_0210b66c);
+    func_0202e0b8(&b0.mUnk_00[1], (struct Unk020d34c4 *) data_0210b6d4);
+    func_0202e0b8(&b0.mUnk_00[2], &data_0210b73c);
+    func_0202e0b8(&b0.mUnk_00[3], &data_0210b7a4);
+    func_0202e0b8(&b0.mUnk_00[4], (struct Unk020d34c4 *) data_0210b80c);
     func_020383bc(0);
     func_0202e38c(3);
 }

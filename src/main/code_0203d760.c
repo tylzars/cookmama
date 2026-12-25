@@ -152,9 +152,9 @@ void func_0203dc18(void) {
 
     b0 = data_02082668;
     if (data_0210d514 == 0) {
-        func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x18, 0xb);
+        func_020379c8(&b0.mUnk_00[1], 0x18, 0xb);
     } else {
-        func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x18, 0xa);
+        func_020379c8(&b0.mUnk_00[1], 0x18, 0xa);
     }
     func_0202e0b8(&b0.mUnk_00[0], &data_0210d650);
     func_0202e0b8(&b0.mUnk_00[1], &data_0210d6b8);

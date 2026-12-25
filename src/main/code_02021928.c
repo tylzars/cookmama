@@ -9,19 +9,19 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_02053080.h"
 
-void func_02021ae8(s32 a0) {
+void func_02021ae8(struct Unk02021928Z *a0) {
     s32 v1;
-    s32 v2;
+    struct Unk0210bc6c **v2;
     struct Unk020d34c4 *v3;
     s32 v4;
 
     func_0202dd48();
     v1 = 0;
-    v2 = a0 + 0x38;
+    v2 = &a0->mUnk_38;
     do {
         func_0202b1a0((struct Unk0206dd7c **) v2);
         v1++;
-        v2 += 4;
+        v2++;
     } while (v1 < 0xa);
     v3 = &data_020d44a8;
     v4 = 0;

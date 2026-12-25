@@ -213,8 +213,7 @@ s32 func_0202c03c(struct Unk0210bc6c *a0, s32 a1) {
     s32 v6;
 
     a0->mUnk_18 = a1 & 0xff;
-    v1 = &((struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18))
-              ->mUnk_08;
+    v1 = &((struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18))->mUnk_08;
     v2 = v1->mUnk_04;
     v3 = v1->mUnk_00;
     if (v2 < 0) {
@@ -377,7 +376,7 @@ void func_0202bd2c(struct Unk0210bc6c *a0) {
     if (a0->mUnk_28 != 0) {
         return;
     }
-    v1 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v1 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v2 = v1->mUnk_04;
     v3 = 0;
     v4 = v1->mUnk_00;
@@ -410,7 +409,7 @@ void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
     if (a1 == 0 && a2 == 0) {
         v1 = 0;
     }
-    v2 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v2 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v3 = v2->mUnk_04;
     v4 = 0;
     v5 = v2->mUnk_00;
@@ -454,9 +453,7 @@ NNSG2dCellDataWithBR *func_0202bbc0(struct Unk0210bc6c *a0) {
     }
     func_0202ad9c(&a0->mUnk_0a, 0, 3);
     v2 = a0->mUnk_28;
-    v3 = v2 != 0
-             ? v2->mUnk_2c
-             : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v3 = v2 != 0 ? v2->mUnk_2c : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v4 = v3->mUnk_04;
     v5 = 0;
     v6 = v3->mUnk_00;
@@ -484,9 +481,7 @@ void func_0202bb50(struct Unk0210bc6c *a0, s32 a1) {
         return;
     }
     v1 = a0->mUnk_28;
-    v2 = v1 != 0
-             ? v1->mUnk_2c
-             : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v2 = v1 != 0 ? v1->mUnk_2c : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v3 = v2->mUnk_04;
     v4 = 0;
     v5 = v2->mUnk_00;

@@ -19,8 +19,8 @@ void func_0204b978(void) {
     struct Unk0204b978X b0;
 
     b0 = data_020832c8;
-    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x18, data_0210faa0 + 0xa);
-    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[3], 0x18, data_0210faa0);
+    func_020379c8(&b0.mUnk_00[1], 0x18, data_0210faa0 + 0xa);
+    func_020379c8(&b0.mUnk_00[3], 0x18, data_0210faa0);
     func_0202e0b8(&b0.mUnk_00[0], &data_0210fbe8);
     func_0202e0b8(&b0.mUnk_00[1], (struct Unk020d34c4 *) data_0210fc50);
     func_0202e0b8(&b0.mUnk_00[2], (struct Unk020d34c4 *) data_0210fcb8);

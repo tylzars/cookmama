@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "thread_scheduler_2.h"
 
 struct Unk02005040;
 struct Unk02005070;
@@ -74,4 +75,4 @@ struct Unk0200563c {
     /* 9c */ struct Unk020054b8 mUnk_9c;
 };
 
-void func_02004850(struct Unk0200563c *a0, s32 (*a1)());
+void func_02004850(OSThread *a0, void (*a1)(void *));

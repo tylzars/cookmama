@@ -193,7 +193,7 @@ void func_0202b694(s32 a0, u8 *a1, struct Unk0210bc6c *a2) {
                 func_0202bbc0(v11);
                 v15 = a2;
                 if ((v15->mUnk_04 & 0x200) == 0) {
-                    func_020791ec(NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v15->mUnk_20->mUnk_20, v15->mUnk_18));
+                    func_020791ec(NNS_G2dGetCellDataByIdx(v15->mUnk_20->mUnk_20, v15->mUnk_18));
                 }
             }
             func_02078ed0();
@@ -520,8 +520,7 @@ void func_0202ae20(struct Unk0202ae20 *a0, struct Unk0202add4 *a1) {
     v1 = a0->mUnk_14;
     v2 = a0->mUnk_16;
     if ((a0->mUnk_04 & 0x80) != 0) {
-        v3 = &((struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18))
-                  ->mUnk_08;
+        v3 = &((struct Unk02076e58 *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18))->mUnk_08;
         a1->mUnk_00 = a0->mUnk_06 + v3->mUnk_04;
         a1->mUnk_02 = a0->mUnk_08 + v3->mUnk_06;
         a1->mUnk_04 = a1->mUnk_00 + a0->mUnk_14;

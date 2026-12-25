@@ -54,7 +54,7 @@ void func_0204395c(void) {
     struct Unk0204395cT b0;
 
     b0 = data_02082c28;
-    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[0], 0x18, data_0210e688 + 0xa);
+    func_020379c8(&b0.mUnk_00[0], 0x18, data_0210e688 + 0xa);
     func_0202e0b8(&b0.mUnk_00[0], &data_0210e69c);
     func_0202e0b8(&b0.mUnk_00[1], &data_0210e704);
     func_0202e0b8(&b0.mUnk_00[2], &data_0210e76c);

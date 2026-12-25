@@ -57,7 +57,7 @@ u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 by
     return f;
 }
 
-u32 changeScanChannel(WMscanParam *scanParams) {
+u32 changeScanChannel(ScanParam *scanParams) {
     u16 b;
     u16 e;
     u16 d;

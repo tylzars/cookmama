@@ -24,14 +24,14 @@ NNSG2dBinaryFileHeader *func_0202dfa0(u8 *a0, void *a1, s32 a2) {
     return v1;
 }
 
-NNSG2dBinaryFileHeader *func_0202df68(u8 *a0, u8 *a1, s32 a2) {
+NNSG2dBinaryFileHeader *func_0202df68(u8 *a0, void *a1, s32 a2) {
     NNSG2dBinaryFileHeader *v1;
 
     v1 = func_0202cefc(a0, a2);
     if (v1 == 0) {
         return 0;
     }
-    func_02076d50(v1, (s32 *) a1);
+    func_02076d50(v1, a1);
     return v1;
 }
 

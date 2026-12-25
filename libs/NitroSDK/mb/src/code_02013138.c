@@ -54,7 +54,7 @@ void func_02013138(WirelessMessage *a0) {
             gScanParams.mUnk_0d = 0xff;
             b->mUnk_5e4 = 1;
             b->mUnk_5e8 = 1;
-            MBi_CheckWmErrcode(0xa, WM_StartScan((void (*)(void *)) func_02013138, &gScanParams));
+            MBi_CheckWmErrcode(0xa, WM_StartScan(func_02013138, &gScanParams));
             return;
         case 0xa:
             if (a0->mResultCode != 0) {
@@ -97,11 +97,11 @@ void func_02013138(WirelessMessage *a0) {
                         return;
                     }
                     if (b->mUnk_5e8 != 0) {
-                        if (changeScanChannel((WMscanParam *) &gScanParams) == 0) {
+                        if (changeScanChannel(&gScanParams) == 0) {
                             func_020129bc();
                         }
                     }
-                    MBi_CheckWmErrcode(0xa, WM_StartScan((void (*)(void *)) func_02013138, &gScanParams));
+                    MBi_CheckWmErrcode(0xa, WM_StartScan(func_02013138, &gScanParams));
                     return;
                 case 4:
                     b->mUnk_51c(5, a0);
@@ -109,11 +109,11 @@ void func_02013138(WirelessMessage *a0) {
                         return;
                     }
                     if (b->mUnk_5e8 != 0) {
-                        if (changeScanChannel((WMscanParam *) &gScanParams) == 0) {
+                        if (changeScanChannel(&gScanParams) == 0) {
                             func_020129bc();
                         }
                     }
-                    MBi_CheckWmErrcode(0xa, WM_StartScan((void (*)(void *)) func_02013138, &gScanParams));
+                    MBi_CheckWmErrcode(0xa, WM_StartScan(func_02013138, &gScanParams));
                     return;
                 default:
                     b->mUnk_51c(0x100, a0);
@@ -141,7 +141,7 @@ void func_02013138(WirelessMessage *a0) {
                     b->mUnk_5e2 = a0->mOwnAid;
                     b->mUnk_51c(6, a0);
                     b->mUnk_52a = 1;
-                    if (func_0200eacc(1, (s32(*)()) func_020139d4, 0) != 0) {
+                    if (func_0200eacc(1, func_020139d4, 0) != 0) {
                         return;
                     }
                     MBi_CheckWmErrcode(0xe, WM_StartMPEx(func_02013138, b->mUnk_504, b->mUnk_51a, (u32) b->mUnk_40,

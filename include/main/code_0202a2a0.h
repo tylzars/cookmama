@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "cell_data_unpack.h"
 #include "main/code_0201d884.h"
 #include "main/code_0201c690.h"
 
@@ -58,7 +59,7 @@ struct Unk0202ae20 {
 
 struct Unk0202ae20B {
     /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unk02076ee4 *mUnk_20;
+    /* 20 */ NNSG2dCellDataBank *mUnk_20;
 };
 
 extern struct Unk020817a0 data_020817a0;

@@ -1,6 +1,7 @@
 #include "code_02011714.h"
 #include "code_020082e8.h"
 #include "code_020084c8.h"
+#include "code_02004ae4.h"
 #include "code_02008ea4.h"
 #include "code_020091a8.h"
 #include "code_020097ac.h"
@@ -9,33 +10,34 @@
 #include "code_0200c800.h"
 #include "code_02011324.h"
 #include "code_02014400.h"
+#include "console_type_detection.h"
 #include "main/code_02000a58.h"
 
 s32 func_02011b80(struct Unk020098f8 *a0) {
-    struct Unk02011b80Z *v1;
+    RomHeaderStart *v1;
     s32 v2;
     s32 v3;
-    struct Unk02011b80Z b0;
+    RomHeaderStart b0;
 
     v1 = 0;
     v2 = 0;
     if (a0) {
         v3 = a0->mUnk_2c - a0->mUnk_24;
-        if (func_02009818(a0, &b0, 0x60) >= sizeof(b0)) {
+        if (func_02009818(a0, &b0, sizeof(b0)) >= sizeof(b0)) {
             v1 = &b0;
         }
         func_020097ac(a0, v3, 0);
     } else {
-        v1 = (struct Unk02011b80Z *) 0x27ffe00;
+        v1 = &SYSTEM_WORK_PTR->mRomHeader.mHead;
     }
-    if (v1 && (u32) (v2 = v1->mUnk_2c + 0x268 + v1->mUnk_3c) < 0x10000) {
+    if (v1 && (u32) (v2 = v1->mMainSize + 0x268 + v1->mSubSize) < 0x10000) {
         v2 = 0x10000;
     }
     return v2;
 }
 
 s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
-    struct Unk02011714Z *v1 = a1;
+    CARDRomHeader *v1 = a1;
     s32 v2 = 0;
     u32 v4;
     u8 *v3;
@@ -48,13 +50,13 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
     s32 v11;
     const s8 *v12;
     struct Unk02011714Y *v13;
-    struct Unk02011714Z *v14;
+    CARDRomHeader *v14;
     u8 *v15;
     MBiSegmentHeaderInfo b16;
-    u8 b32[72];
+    FSFile b32;
 
     if (a2 >= 0x164) {
-        v3 = (u8 *) a1;
+        v3 = a1;
         v4 = a2;
         v7 = 0;
         v5 = 0;
@@ -66,23 +68,23 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
             if (func_02009818(a0, v1, 0x160) < 0x160) {
                 v4 = 0;
             }
-            v9 = v1->mUnk_80;
+            v9 = v1->mRomSize;
             if (v9 == 0) {
                 v9 = 0x1000000;
             }
         } else {
-            v14 = (struct Unk02011714Z *) 0x27ffe00;
-            v9 = v14->mUnk_80;
+            v14 = &SYSTEM_WORK_PTR->mRomHeader;
+            v9 = v14->mRomSize;
             if (v9 == 0) {
                 v9 = 0x1000000;
             }
             v7 = 1;
-            func_02009c90((struct Unk02009c90 *) b32);
-            func_02009a0c((struct Unk020098f8 *) b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
-            a0 = (struct Unk020098f8 *) b32;
-            v8 = ((struct Unk020098f8 *) b32)->mUnk_2c - ((struct Unk020098f8 *) b32)->mUnk_24;
+            func_02009c90((struct Unk02009c90 *) &b32);
+            func_02009a0c((struct Unk020098f8 *) &b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
+            a0 = (struct Unk020098f8 *) &b32;
+            v8 = b32.mPosition - b32.mProp.w.mUnk_04;
             MI_CpuCopy8(v14, v1, 0x160);
-            v1->mUnk_60 |= 0x406000;
+            v1->mRomCtrl |= 0x406000;
         }
         if (v4 < 0x88) {
             v4 = 0;
@@ -101,8 +103,8 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
             v12 = a0->mUnk_08;
             for (v10 = 0; v10 < 3 && v12[v10] != 0; v10++) {
             }
-            MI_CpuCopy8(v12, &v5->mUnk_04[0xc], v10);
-            *(s32 *) &v5->mUnk_04[0x10] = v10;
+            MI_CpuCopy8(v12, v5->mUnk_10, v10);
+            v5->mUnk_14 = v10;
         } else {
             v4 = 0;
         }
@@ -111,20 +113,20 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
         } else {
             v6 = (struct Unk02011714X *) v3;
             v6->mUnk_00 = 0;
-            v6->mUnk_04 = v1->mUnk_20 + (v8 + a0->mUnk_24);
-            v6->mUnk_08 = v1->mUnk_30 + (v8 + a0->mUnk_24);
+            v6->mUnk_04 = v1->mHead.mMainRomOffset + (v8 + a0->mUnk_24);
+            v6->mUnk_08 = v1->mHead.mSubRomOffset + (v8 + a0->mUnk_24);
             v3 += 0x10;
             v4 -= 0x10;
         }
-        if (v4 >= (u32) (v1->mUnk_2c + v1->mUnk_3c)) {
+        if (v4 >= (u32) (v1->mHead.mMainSize + v1->mHead.mSubSize)) {
             v10 = a0->mUnk_24;
             func_020097ac(a0, v6->mUnk_04 - v10, 0);
-            func_02009818(a0, v3, v1->mUnk_2c);
-            MBi_AttachCacheBuffer(v5, v6->mUnk_04, v1->mUnk_2c, v3, 3);
-            v3 += v1->mUnk_2c;
+            func_02009818(a0, v3, v1->mHead.mMainSize);
+            MBi_AttachCacheBuffer(v5, v6->mUnk_04, v1->mHead.mMainSize, v3, 3);
+            v3 += v1->mHead.mMainSize;
             func_020097ac(a0, v6->mUnk_08 - v10, 0);
-            func_02009818(a0, v3, v1->mUnk_3c);
-            MBi_AttachCacheBuffer(v5, v6->mUnk_08, v1->mUnk_3c, v3, 3);
+            func_02009818(a0, v3, v1->mHead.mSubSize);
+            MBi_AttachCacheBuffer(v5, v6->mUnk_08, v1->mHead.mSubSize, v3, 3);
             v2 = 1;
         } else if (v4 >= 0xcc00) {
             v10 = a0->mUnk_24;
@@ -142,19 +144,19 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
         }
         func_020097ac(a0, v8, 0);
         if (v7 != 0) {
-            FS_CloseFile((FSFile *) b32);
+            FS_CloseFile(&b32);
             if (v2 != 0) {
                 v13 = data_02084eac;
-                b16.mRomSrc = v1->mUnk_20;
-                b16.mMemSrc = (u8 *) (v1->mUnk_28 - v1->mUnk_20);
-                b16.mMemDst = (u8 *) ((s32) v5->mList[1].mUnk_08 - v1->mUnk_20);
+                b16.mRomSrc = v1->mHead.mMainRomOffset;
+                b16.mMemSrc = (u8 *) (v1->mHead.mMainRamAddress - v1->mHead.mMainRomOffset);
+                b16.mMemDst = (u8 *) ((s32) v5->mList[1].mUnk_08 - v1->mHead.mMainRomOffset);
                 b16.mLen = a2;
                 MBi_ReadSegmentHeader(&b16, 0x4000, 0x8000, 1);
                 for (; v13->mUnk_04 != 0; v13++) {
                     MBi_ReadSegmentHeader(&b16, v13->mUnk_00, v13->mUnk_00 + *(s32 *) &v13->mUnk_04, 0);
                 }
                 v15 = v5->mList[1].mUnk_08;
-                v15 += (s32) AutoloadCallback - v1->mUnk_28;
+                v15 += (s32) AutoloadCallback - v1->mHead.mMainRamAddress;
                 *(u32 *) v15 = 0xe12fff1e;
             }
         }

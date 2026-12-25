@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "animation_data_unpack.h"
+#include "cell_data_unpack.h"
 #include "main/code_020194b8.h"
 
 struct Unk0201a04cY;
@@ -219,7 +220,7 @@ struct Unk0210bc6c {
 
 struct Unk021127ec {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ struct Unk02076ee4 *mUnk_20;
+    /* 20 */ NNSG2dCellDataBank *mUnk_20;
     /* 24 */ struct Unk02076bc0 *mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 pad_2c[2];

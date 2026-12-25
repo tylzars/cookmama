@@ -22,7 +22,7 @@ s32 WM_SetIndCallback(void (*a0)(void *)) {
     return 0;
 }
 
-s32 func_0200eacc(s32 a0, s32 (*a1)(), s32 a2) {
+s32 func_0200eacc(s32 a0, void (*a1)(), s32 a2) {
     s32 v1;
     s32 v2;
     struct Unk0200e16c *v3;

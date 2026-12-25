@@ -4,7 +4,7 @@
 
 s32 WMi_SendCommandDirect(void *data, u32 length);
 
-s32 WM_StartScan(void (*a)(void *), ScanParam *b) {
+s32 WM_StartScan(WirelessMessageCallback a, ScanParam *b) {
     Unk0200ee24 m;
     s32 r;
 
@@ -21,7 +21,7 @@ s32 WM_StartScan(void (*a)(void *), ScanParam *b) {
     if (b->mChannel < 1 || b->mChannel > 14) {
         return 6;
     }
-    WMi_SetCallbackTable(10, (WirelessMessageCallback) a);
+    WMi_SetCallbackTable(10, a);
     m.mUnk_00 = 10;
     m.mUnk_02 = b->mChannel;
     m.mUnk_04 = b->mScanBuf;

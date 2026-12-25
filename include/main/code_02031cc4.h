@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk02031cc4Y;
 struct Unk02031cc4Z;
@@ -168,7 +169,7 @@ struct Unk02081c90 {
 };
 
 struct Unk02081d30 {
-    /* 00 */ struct Unk020379c8 mUnk_00[5];
+    /* 00 */ struct Unk020226d0 mUnk_00[5];
 };
 
 struct Unk020b0604 {

@@ -21,12 +21,16 @@ typedef struct NNSG2dVramTransferData {
     /* 04 */ NNSG2dCellVramTransferData *mPCellTransferDataArray;
 } NNSG2dVramTransferData;
 
+struct Unk02076ed4;
+
 typedef struct NNSG2dCellDataBank {
     /* 00 */ u16 mNumCells;
     /* 02 */ u16 mCellBankAttr;
     /* 04 */ u32 mPCellDataArrayHead;
     /* 08 */ u32 mMappingMode;
     /* 0c */ NNSG2dVramTransferData *mPVramTransferData;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ struct Unk02076ed4 *mUnk_14;
 } NNSG2dCellDataBank;
 
 typedef struct NNSG2dCellOAMAttrData {

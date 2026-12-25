@@ -107,7 +107,7 @@ void func_0203ff3c(void) {
     if (v1 >= 2) {
         v1 = 1;
     }
-    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[2], 0x18, v1 + 0xa);
+    func_020379c8(&b0.mUnk_00[2], 0x18, v1 + 0xa);
     func_0202e0b8(&b0.mUnk_00[0], &data_0210de50);
     func_0202e0b8(&b0.mUnk_00[1], (struct Unk020d34c4 *) data_0210deb8);
     func_0202e0b8(&b0.mUnk_00[2], (struct Unk020d34c4 *) data_0210df20);
