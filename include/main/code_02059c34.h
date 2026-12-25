@@ -5,24 +5,24 @@
 #include "main/code_0201c690.h"
 
 struct PictureSource;
-struct Unk02059c34X;
+struct RiceTimerWork;
 struct Unk0205a134B;
 struct Unk0205a134C;
-struct Unk0205a794Y;
-struct Unk020bc3f8;
+struct ChopPieceWork;
+struct ChopParams;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk02059c34X {
-    /* 00 */ void (*mUnk_00)();
+struct RiceTimerWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c[12];
-    /* 4c */ struct Unk0210bc6c *mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 1c */ struct Unk0210bc6c *mPictures[12];
+    /* 4c */ struct Unk0210bc6c *mConfirmPicture;
+    /* 50 */ s32 mMinutes;
+    /* 54 */ s32 mStateFrames;
+    /* 58 */ s32 mPressedIndex;
+    /* 5c */ s32 mGoalMinutes;
+    /* 60 */ s32 mIsConfirmed;
 };
 
 struct Unk0205a134B {
@@ -35,60 +35,60 @@ struct Unk0205a134C {
     /* 17 */ s8 mUnk_17;
 };
 
-struct Unk0205a794Y {
-    /* 00 */ void (*mUnk_00)();
+struct ChopPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
+    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 20 */ struct Unk0210bc6c *mSecondPicture;
+    /* 24 */ s16 mX;
+    /* 26 */ s16 mY;
+    /* 28 */ u16 mSrcRight;
+    /* 2a */ u16 mSrcY;
     /* 2c */ u8 pad_2c[0x2];
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 2e */ u16 mHeight;
+    /* 30 */ s32 mCutNumber;
+    /* 34 */ s32 mCutGapFrames;
+    /* 38 */ s32 mStateFrames;
 };
 
-struct Unk020bc3f8 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
+struct ChopParams {
+    /* 00 */ s16 mClockFrameCount;
+    /* 02 */ u8 mFileNumber;
     /* 03 */ u8 pad_03[0x1];
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 04 */ s16 mSrcX;
+    /* 06 */ s16 mSrcY;
+    /* 08 */ u16 mWidth;
+    /* 0a */ u16 mHeight;
+    /* 0c */ u16 mSliceWidth;
+    /* 0e */ u16 mUseSlices;
+    /* 10 */ u16 mCutCount;
+    /* 12 */ u16 mSoundEffect;
 };
 
-extern s32 data_020bc168[];
-extern char data_02111bf8[];
-extern struct PictureFiles data_02111c18;
-extern struct PictureFiles data_02111c80;
-extern s32 data_02111cec;
-extern struct Unk020bc3f8 *data_02111cf0;
-extern struct PictureFiles data_02111d5c;
+extern s32 gRiceTimerGoalMinutes[];
+extern char gRiceTimerText[];
+extern struct PictureFiles gRiceTimerSp00Files;
+extern struct PictureFiles gRiceTimerFontFiles;
+extern s32 gChopKind;
+extern struct ChopParams *gChopParams;
+extern struct PictureFiles gChopSp10Files;
 
-void func_02059c34(void);
-void func_02059e0c(void);
-void func_02059e98(void);
-void func_0205a034(void);
-void func_0205a098(void);
-void func_0205a0cc(void);
-s32 func_0205a134(void);
-void func_0205a1d8(void);
-void func_0205a1f4(void);
-void func_0205a230(void);
-void func_0205a2c4(void);
-void func_0205a37c(void);
-void func_0205a448(void);
-void func_0205a54c(void);
-void func_0205a618(void);
-void func_0205a6b4(void);
-void func_0205a6c0(void);
-void func_0205a720(void);
-void func_0205a794(void);
+void RiceTimerPlay(void);
+void RiceTimerWaitStart(void);
+void RiceTimerCreatePictures(void);
+void RiceTimerStart(void);
+void RiceTimerRelease(void);
+void RiceTimerLoad(void);
+s32 RiceTimerLoadScreen(void);
+void RiceTimerExit(void);
+void RiceTimerUpdate(void);
+void RiceTimerInit(void);
+void ChopSliceScaleKind18(void);
+void ChopSliceScaleKind7(void);
+void ChopSliceScaleKind5(void);
+void ChopSliceScaleKind15(void);
+void ChopSliceScaleKind2(void);
+void NopChopPiece(void);
+void ChopSliceSetRestAnim(void);
+void AdvanceChopSlice(void);
+void ChopSliceInit(void);

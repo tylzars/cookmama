@@ -23,512 +23,512 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-u8 data_020bc7f0[32] = "data/com/bg/MG_bg01_a00b.NCLR";
-struct PictureFiles data_02111f00;
+u8 gCutSquidBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+struct PictureFiles gCutSquidFontFiles;
 
-void func_0205d760(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceStuffCabbageRollUp(void) {
+    struct Unk0205da78Y *work;
+    s32 dragState;
+    struct TouchState *touch;
+    u32 startX;
+    u32 startY;
+    u32 y;
+    u32 x;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mUnk_48;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v3->mX;
-        if (v4 < 0x70) {
+        startX = touch->mX;
+        if (startX < 0x70) {
             return;
         }
-        if (v4 > 0xa0) {
+        if (startX > 0xa0) {
             return;
         }
-        v5 = v3->mY;
-        if (v5 < 0xb0) {
+        startY = touch->mY;
+        if (startY < 0xb0) {
             return;
         }
-        if (v5 > 0xc0) {
+        if (startY > 0xc0) {
             return;
         }
-        v1->mUnk_30->mUnk_20 = 1;
-        v1->mUnk_48 = 1;
-        v1->mUnk_4c = v3->mY;
+        work->mUnk_30->mState = 1;
+        work->mUnk_48 = 1;
+        work->mUnk_4c = touch->mY;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+    if (dragState == 1) {
+        if (touch->mTouch != 1) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v6 = v3->mY;
-        if (v6 > v1->mUnk_4c) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+        y = touch->mY;
+        if (y > work->mUnk_4c) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v7 = v3->mX;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 <= 0x88) {
-                SetPictureAnim(v1->mUnk_34, 3);
+        x = touch->mX;
+        if (x >= 0x70 && x <= 0xa0) {
+            if (y <= 0x88) {
+                SetPictureAnim(work->mUnk_34, 3);
                 PlaySoundEffect(0x21);
-                v1->mUnk_48 = 2;
+                work->mUnk_48 = 2;
             }
-            v1->mUnk_4c = v3->mY;
+            work->mUnk_4c = touch->mY;
             return;
         }
-        v1->mUnk_48 = 0;
-        v1->mUnk_30->mUnk_20 = 3;
+        work->mUnk_48 = 0;
+        work->mUnk_30->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
         return;
     }
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_30->mUnk_20 = 7;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mUnk_4e = 0;
+    work->mUnk_48 = 0;
+    work->mUnk_30->mState = 7;
+    work->mUnk_44 = work->mUnk_44 + 1;
 }
 
-void func_0205d5d4(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceStuffCabbageRollLeft(void) {
+    struct Unk0205da78Y *work;
+    s32 dragState;
+    struct TouchState *touch;
+    u32 startX;
+    u32 startY;
+    u32 x;
+    u32 y;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mUnk_48;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v3->mX;
-        if (v4 < 0x90) {
+        startX = touch->mX;
+        if (startX < 0x90) {
             return;
         }
-        if (v4 > 0xa0) {
+        if (startX > 0xa0) {
             return;
         }
-        v5 = v3->mY;
-        if (v5 < 0x70) {
+        startY = touch->mY;
+        if (startY < 0x70) {
             return;
         }
-        if (v5 > 0xa0) {
+        if (startY > 0xa0) {
             return;
         }
-        v1->mUnk_30->mUnk_20 = 1;
-        v1->mUnk_48 = 1;
-        v1->mUnk_4a = v3->mX;
+        work->mUnk_30->mState = 1;
+        work->mUnk_48 = 1;
+        work->mUnk_4a = touch->mX;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+    if (dragState == 1) {
+        if (touch->mTouch != 1) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v6 = v3->mX;
-        if (v6 > v1->mUnk_4a) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+        x = touch->mX;
+        if (x > work->mUnk_4a) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v7 = v3->mY;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 <= 0x68) {
-                SetPictureAnim(v1->mUnk_34, 4);
+        y = touch->mY;
+        if (y >= 0x70 && y <= 0xa0) {
+            if (x <= 0x68) {
+                SetPictureAnim(work->mUnk_34, 4);
                 PlaySoundEffect(0x21);
-                v1->mUnk_48 = 2;
+                work->mUnk_48 = 2;
             }
-            v1->mUnk_4a = v3->mX;
+            work->mUnk_4a = touch->mX;
             return;
         }
-        v1->mUnk_48 = 0;
-        v1->mUnk_30->mUnk_20 = 3;
+        work->mUnk_48 = 0;
+        work->mUnk_30->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
         return;
     }
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_30->mUnk_20 = 8;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mUnk_4e = 0;
+    work->mUnk_48 = 0;
+    work->mUnk_30->mState = 8;
+    work->mUnk_44 = work->mUnk_44 + 1;
 }
 
-void func_0205d448(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceStuffCabbageRollRight(void) {
+    struct Unk0205da78Y *work;
+    s32 dragState;
+    struct TouchState *touch;
+    u32 startX;
+    u32 startY;
+    u32 x;
+    u32 y;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mUnk_48;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v3->mX;
-        if (v4 > 0x60) {
+        startX = touch->mX;
+        if (startX > 0x60) {
             return;
         }
-        if (v4 < 0x50) {
+        if (startX < 0x50) {
             return;
         }
-        v5 = v3->mY;
-        if (v5 < 0x70) {
+        startY = touch->mY;
+        if (startY < 0x70) {
             return;
         }
-        if (v5 > 0xa0) {
+        if (startY > 0xa0) {
             return;
         }
-        v1->mUnk_30->mUnk_20 = 1;
-        v1->mUnk_48 = 1;
-        v1->mUnk_4a = v3->mX;
+        work->mUnk_30->mState = 1;
+        work->mUnk_48 = 1;
+        work->mUnk_4a = touch->mX;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+    if (dragState == 1) {
+        if (touch->mTouch != 1) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v6 = v3->mX;
-        if (v6 < v1->mUnk_4a) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+        x = touch->mX;
+        if (x < work->mUnk_4a) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v7 = v3->mY;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 >= 0x88) {
-                SetPictureAnim(v1->mUnk_34, 5);
+        y = touch->mY;
+        if (y >= 0x70 && y <= 0xa0) {
+            if (x >= 0x88) {
+                SetPictureAnim(work->mUnk_34, 5);
                 PlaySoundEffect(0x21);
-                v1->mUnk_48 = 2;
+                work->mUnk_48 = 2;
             }
-            v1->mUnk_4a = v3->mX;
+            work->mUnk_4a = touch->mX;
             return;
         }
-        v1->mUnk_48 = 0;
-        v1->mUnk_30->mUnk_20 = 3;
+        work->mUnk_48 = 0;
+        work->mUnk_30->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
         return;
     }
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_30->mUnk_20 = 9;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mUnk_4e = 0;
+    work->mUnk_48 = 0;
+    work->mUnk_30->mState = 9;
+    work->mUnk_44 = work->mUnk_44 + 1;
 }
 
-void func_0205d2a4(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceStuffCabbageRollDown(void) {
+    struct Unk0205da78Y *work;
+    s32 dragState;
+    struct TouchState *touch;
+    u32 startX;
+    u32 startY;
+    u32 y;
+    u32 x;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mUnk_48;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v3->mX;
-        if (v4 < 0x66) {
+        startX = touch->mX;
+        if (startX < 0x66) {
             return;
         }
-        if (v4 > 0x96) {
+        if (startX > 0x96) {
             return;
         }
-        v5 = v3->mY;
-        if (v5 > 0x78) {
+        startY = touch->mY;
+        if (startY > 0x78) {
             return;
         }
-        if (v5 < 0x68) {
+        if (startY < 0x68) {
             return;
         }
-        v1->mUnk_30->mUnk_20 = 1;
-        v1->mUnk_48 = 1;
-        v1->mUnk_4c = v3->mY;
+        work->mUnk_30->mState = 1;
+        work->mUnk_48 = 1;
+        work->mUnk_4c = touch->mY;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+    if (dragState == 1) {
+        if (touch->mTouch != 1) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v6 = v3->mY;
-        if (v6 < v1->mUnk_4c) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+        y = touch->mY;
+        if (y < work->mUnk_4c) {
+            work->mUnk_48 = 0;
+            work->mUnk_30->mState = 3;
             return;
         }
-        v7 = v3->mX;
-        if (v7 >= 0x66 && v7 <= 0x96) {
-            if (v6 >= 0xa0) {
-                SetPictureAnim(v1->mUnk_34, 7);
-                v1->mUnk_48 = 2;
+        x = touch->mX;
+        if (x >= 0x66 && x <= 0x96) {
+            if (y >= 0xa0) {
+                SetPictureAnim(work->mUnk_34, 7);
+                work->mUnk_48 = 2;
             }
-            v1->mUnk_4c = v3->mY;
+            work->mUnk_4c = touch->mY;
             return;
         }
-        v1->mUnk_48 = 0;
-        v1->mUnk_30->mUnk_20 = 3;
+        work->mUnk_48 = 0;
+        work->mUnk_30->mState = 3;
         return;
     }
-    v1->mUnk_4e = v1->mUnk_4e + 1;
-    if (v1->mUnk_4e == 0x18) {
+    work->mUnk_4e = work->mUnk_4e + 1;
+    if (work->mUnk_4e == 0x18) {
         PlaySoundEffect(0x42);
     }
-    if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
         return;
     }
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_30->mUnk_10 = 1;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mUnk_4e = 0;
+    work->mUnk_48 = 0;
+    work->mUnk_30->mRemoveRequested = TRUE;
+    work->mUnk_44 = work->mUnk_44 + 1;
 }
 
-void func_0205d184(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
+void AdvanceStuffCabbageSlideOut(void) {
+    struct Unk0205da78Y *work;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_4e = v1->mUnk_4e + 1;
-    if (v1->mUnk_48 == 0) {
-        if (v1->mUnk_4e == 0x1e) {
-            v1->mUnk_4e = 0;
-            v1->mUnk_48 = 1;
+    work = GetCurrentTask();
+    work->mUnk_4e = work->mUnk_4e + 1;
+    if (work->mUnk_48 == 0) {
+        if (work->mUnk_4e == 0x1e) {
+            work->mUnk_4e = 0;
+            work->mUnk_48 = 1;
         }
         return;
     }
-    v2 = v1->mUnk_4e * 0xa8;
-    v1->mUnk_34->mX = 0x88 - v2 / 0x1e;
-    if (v1->mUnk_4e != 0x1e) {
+    scaled = work->mUnk_4e * 0xa8;
+    work->mUnk_34->mX = 0x88 - scaled / 0x1e;
+    if (work->mUnk_4e != 0x1e) {
         return;
     }
     func_0206ce88();
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    FreePictureAnim(v1->mUnk_34);
-    SetPictureCell(v1->mUnk_34, 0);
-    v1->mUnk_34->mAlpha = 0;
-    v1->mUnk_34->mX = 0x88;
-    FreePictureAnim(v1->mUnk_38);
-    SetPictureCell(v1->mUnk_38, 4);
-    v1->mUnk_38->mAlpha = 0;
-    v1->mUnk_40 = v1->mUnk_40 + 1;
-    if (v1->mUnk_40 < 5 || GetCooking()->mCookMode == 4) {
-        v1->mUnk_44 = 0;
+    work->mUnk_4e = 0;
+    work->mUnk_48 = 0;
+    FreePictureAnim(work->mUnk_34);
+    SetPictureCell(work->mUnk_34, 0);
+    work->mUnk_34->mAlpha = 0;
+    work->mUnk_34->mX = 0x88;
+    FreePictureAnim(work->mUnk_38);
+    SetPictureCell(work->mUnk_38, 4);
+    work->mUnk_38->mAlpha = 0;
+    work->mUnk_40 = work->mUnk_40 + 1;
+    if (work->mUnk_40 < 5 || GetCooking()->mCookMode == 4) {
+        work->mUnk_44 = 0;
         return;
     }
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mUnk_44 = work->mUnk_44 + 1;
 }
 
-void func_0205d178(void) {
+void NopStuffCabbageState(void) {
     GetCurrentTask();
 }
 
-void func_0205d0fc(void) {
-    struct Unk0205ba0cY *v1;
+void StuffCabbageGuideInit(void) {
+    struct GuideWork *guide;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02111fd4, 2, -1, 0);
-    v1->mUnk_1c->mX = 0xa0;
-    v1->mUnk_1c->mY = 0x88;
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_20 = 0;
-    v1->mUnk_14 = func_0205cf14;
-    v1->mUnk_00 = func_0205cf24;
+    guide = GetCurrentTask();
+    guide->mPicture = CreatePicture(1, &data_02111fd4, 2, -1, 0);
+    guide->mPicture->mX = 0xa0;
+    guide->mPicture->mY = 0x88;
+    guide->mPicture->mAlpha = 0;
+    guide->mState = 0;
+    guide->mExitCallback = StuffCabbageGuideExit;
+    guide->mUpdateCallback = AdvanceStuffCabbageGuide;
 }
 
-void func_0205cf24(void) {
-    struct Unk0205ba0cY *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvanceStuffCabbageGuide(void) {
+    struct GuideWork *guide;
+    s32 state;
+    s32 angle;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    if (v2 != 0) {
-        if (v2 == 1) {
-            v1->mUnk_1c->mAlpha = 0;
-            v1->mUnk_20 = 2;
+    guide = GetCurrentTask();
+    state = guide->mState;
+    if (state != 0) {
+        if (state == 1) {
+            guide->mPicture->mAlpha = 0;
+            guide->mState = 2;
             return;
         }
-        if (v2 == 3) {
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 3) {
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
             return;
         }
-        if (v2 == 5) {
-            SetPictureCell(v1->mUnk_1c, 0);
-            v1->mUnk_1c->mX = 0x88;
-            v1->mUnk_1c->mY = 0x70;
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 5) {
+            SetPictureCell(guide->mPicture, 0);
+            guide->mPicture->mX = 0x88;
+            guide->mPicture->mY = 0x70;
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
             return;
         }
-        if (v2 == 6) {
-            SetPictureCell(v1->mUnk_1c, 1);
-            v1->mUnk_1c->mX = 0x88;
-            v1->mUnk_1c->mY = 0xa0;
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 6) {
+            SetPictureCell(guide->mPicture, 1);
+            guide->mPicture->mX = 0x88;
+            guide->mPicture->mY = 0xa0;
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
             return;
         }
-        if (v2 == 7) {
-            SetPictureCell(v1->mUnk_1c, 2);
-            v1->mUnk_1c->mX = 0x80;
-            v1->mUnk_1c->mY = 0x88;
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 7) {
+            SetPictureCell(guide->mPicture, 2);
+            guide->mPicture->mX = 0x80;
+            guide->mPicture->mY = 0x88;
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
             return;
         }
-        if (v2 == 8) {
-            SetPictureCell(v1->mUnk_1c, 3);
-            v1->mUnk_1c->mX = 0x70;
-            v1->mUnk_1c->mY = 0x88;
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 8) {
+            SetPictureCell(guide->mPicture, 3);
+            guide->mPicture->mX = 0x70;
+            guide->mPicture->mY = 0x88;
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
             return;
         }
-        if (v2 != 9) {
+        if (state != 9) {
             return;
         }
-        SetPictureCell(v1->mUnk_1c, 0);
-        v1->mUnk_1c->mX = 0x7e;
-        v1->mUnk_1c->mY = 0x88;
-        v1->mUnk_24 = 0;
-        v1->mUnk_20 = 0;
+        SetPictureCell(guide->mPicture, 0);
+        guide->mPicture->mX = 0x7e;
+        guide->mPicture->mY = 0x88;
+        guide->mBlinkFrames = 0;
+        guide->mState = 0;
         return;
     }
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    if (v1->mUnk_24 >= 0x20) {
-        v1->mUnk_24 = 0;
+    guide->mBlinkFrames = guide->mBlinkFrames + 1;
+    if (guide->mBlinkFrames >= 0x20) {
+        guide->mBlinkFrames = 0;
     }
-    v3 = v1->mUnk_24 << 0xf;
-    v4 = data_0207c53c[v3 / 32 >> 4].mUnk_00[0] * 0x1f;
-    v1->mUnk_1c->mAlpha = v4 / 0x1000;
+    angle = guide->mBlinkFrames << 0xf;
+    scaled = data_0207c53c[angle / 32 >> 4].mUnk_00[0] * 0x1f;
+    guide->mPicture->mAlpha = scaled / 0x1000;
 }
 
-void func_0205cf14(struct Unk0205ba0cY *a0) {
-    FreePictureAndClearPointer(&a0->mUnk_1c);
+void StuffCabbageGuideExit(struct GuideWork *guide) {
+    FreePictureAndClearPointer(&guide->mPicture);
 }
 
-void func_0205ce80(void) {
-    struct Unk0202f834Z *v1;
+void CutSquidInit(void) {
+    struct Unk0202f834Z *task;
 
-    v1 = GetCurrentTask();
-    data_02111e2c = 0;
-    func_0205cd64();
-    func_0205ccfc();
+    task = GetCurrentTask();
+    gCutSquidNextScene = NULL;
+    CutSquidLoadScreen();
+    CutSquidLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0205cc84, 0x10);
-    v1->mUpdateCallback = func_0205ce44;
-    v1->mExitCallback = func_0205ce28;
+    AddTask(CutSquidStart, 0x10);
+    task->mUpdateCallback = CutSquidUpdate;
+    task->mExitCallback = CutSquidExit;
     SetDisplaysOn(1);
 }
 
-void func_0205ce44(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void CutSquidUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111e2c;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02111e2c = 0;
+    task = GetCurrentTask();
+    nextScene = gCutSquidNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gCutSquidNextScene = NULL;
     }
 }
 
-void func_0205ce28(void) {
+void CutSquidExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0205ccc8();
+    CutSquidRelease();
 }
 
-s32 func_0205cd64(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 CutSquidLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
          1},
-        {{2, "data/com/bg/MG_bg01_a00b.NCGR", 0, "data/com/bg/MG_bg01_a00b.NSCR"}, 0, 2, 4},
+        {{2, "data/com/bg/MG_bg01_a00b.NCGR", NULL, "data/com/bg/MG_bg01_a00b.NSCR"}, 0, 2, 4},
     };
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 2, data_020bc7f0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 2, gCutSquidBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0205ccfc(void) {
-    struct PictureFileNames b0[2] = {
+void CutSquidLoad(void) {
+    struct PictureFileNames names[2] = {
         {{0, 0, "data/yama/sp/MG024_sp10.NCBR", "data/yama/sp/MG024_sp10.NCER", "data/yama/sp/MG024_sp10.NANR",
           "data/yama/sp/MG024_sp10.NCLR"}},
         {{0, 0, "data/yama/sp/MG024_sp00.NCBR", "data/yama/sp/MG024_sp00.NCER", "data/yama/sp/MG024_sp00.NANR",
           "data/yama/sp/MG024_sp00.NCLR"}},
     };
 
-    LoadPictureFiles(&b0[0], &data_02111e30);
-    LoadPictureFiles(&b0[1], &data_02111e98);
+    LoadPictureFiles(&names[0], &gCutSquidSp10Files);
+    LoadPictureFiles(&names[1], &gCutSquidSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_02111f00);
+    LoadFontFiles(2, &gCutSquidFontFiles);
 }
 
-void func_0205ccc8(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void CutSquidRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02111e30;
-    v2 = 0;
+    files = &gCutSquidSp10Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_0205cc84(void) {
-    void (**v1)();
+void CutSquidStart(void) {
+    void (**update)();
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_02111f00);
+    update = GetCurrentTask();
+    PrintStepTitle(&gCutSquidFontFiles);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x258);
-    func_0205cba8();
-    *v1 = func_0205cb64;
+    CutSquidCreatePictures();
+    *update = CutSquidWaitStart;
 }

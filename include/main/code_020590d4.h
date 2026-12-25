@@ -4,32 +4,32 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk020590d4X;
-struct Unk020590d4Y;
+struct TearLeafSinView;
+struct TearLeafSlideView;
 struct Unk020590d4Z;
-struct Unk02059208Y;
-struct Unk02059408Y;
-struct Unk020594ccZ;
-struct Unk020595a8Y;
+struct TearLeafPieceWork;
+struct TearLeafPieceInitView;
+struct TearLeafEndView;
+struct TearLeafWork;
 struct Unk020595a8Z;
-struct Unk020597acX;
-struct Unk020597acY;
-struct Unk02059b8cZ;
+struct TearLeafPicturesView;
+struct TearLeafPlaceView;
+struct RiceTimerEndView;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk020590d4X {
-    /* 0 */ s16 mUnk_00;
+struct TearLeafSinView {
+    /* 0 */ s16 mSin;
     /* 2 */ u8 pad_02[0x2];
 };
 
-struct Unk020590d4Y {
+struct TearLeafSlideView {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk020590d4Z *mUnk_1c;
+    /* 1c */ struct Unk020590d4Z *mPicture;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s16 mUnk_24;
+    /* 24 */ s16 mPieceIndex;
     /* 26 */ u8 pad_26[0x6];
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ s32 mStateFrames;
 };
 
 struct Unk020590d4Z {
@@ -39,44 +39,44 @@ struct Unk020590d4Z {
     /* 1a */ u16 mUnk_1a;
 };
 
-struct Unk02059208Y {
-    /* 00 */ void (*mUnk_00)();
+struct TearLeafPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mPicture;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s16 mUnk_24;
+    /* 24 */ s16 mPieceIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mPullDistance;
     /* 2c */ s32 pad_2c[1];
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ s32 mIsRipped;
 };
 
-struct Unk02059408Y {
-    /* 00 */ void (*mUnk_00)();
+struct TearLeafPieceInitView {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s16 mUnk_24;
+    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 20 */ s16 mX;
+    /* 22 */ s16 mY;
+    /* 24 */ s16 mPieceIndex;
 };
 
-struct Unk020594ccZ {
+struct TearLeafEndView {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[16];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 54 */ s32 mGoodCount;
+    /* 58 */ s32 mStateFrames;
 };
 
-struct Unk020595a8Y {
-    /* 00 */ void (*mUnk_00)();
+struct TearLeafWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[7];
-    /* 20 */ struct Unk020595a8Z *mUnk_20[12];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
+    /* 20 */ struct Unk020595a8Z *mPieces[12];
+    /* 50 */ s32 mTornCount;
+    /* 54 */ s32 mGoodCount;
     /* 58 */ s32 pad_58[1];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 5c */ s32 mRippedCount;
+    /* 60 */ s32 mPrevTouchX;
 };
 
 struct Unk020595a8Z {
@@ -88,51 +88,51 @@ struct Unk020595a8Z {
     /* 28 */ s32 mUnk_28;
 };
 
-struct Unk020597acX {
+struct TearLeafPicturesView {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk020597acY *mUnk_20[1];
+    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 20 */ struct TearLeafPlaceView *mPieces[1];
 };
 
-struct Unk020597acY {
+struct TearLeafPlaceView {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
+    /* 20 */ u16 mX;
+    /* 22 */ u16 mY;
+    /* 24 */ u16 mPieceIndex;
 };
 
-struct Unk02059b8cZ {
+struct RiceTimerEndView {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[14];
-    /* 4c */ struct Unk0210bc6c *mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
+    /* 4c */ struct Unk0210bc6c *mConfirmPicture;
+    /* 50 */ s32 mMinutes;
+    /* 54 */ s32 mStateFrames;
     /* 58 */ s32 pad_58[1];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 5c */ s32 mGoalMinutes;
+    /* 60 */ s32 mIsConfirmed;
 };
 
-extern u8 data_020bc0d0[];
-extern void (*data_02111ab8)();
-extern struct PictureFiles data_02111abc;
-extern struct PictureFiles data_02111b24;
-extern struct PictureFiles data_02111b8c;
-extern void (*data_02111bf4)();
+extern u8 gTearLeafBgPaletteName[];
+extern void (*gTearLeafNextScene)();
+extern struct PictureFiles gTearLeafSp00Files;
+extern struct PictureFiles gTearLeafSp10Files;
+extern struct PictureFiles gTearLeafFontFiles;
+extern void (*gRiceTimerNextScene)();
 
-void func_020590d4(void);
-void func_020591b0(void);
-void func_02059208(void);
-void func_02059408(void);
-void func_020594cc(void);
-void func_020595a8(void);
-void func_02059768(void);
-void func_020597ac(void);
-void func_02059850(void);
-void func_020598e4(void);
-void func_02059918(void);
-s32 func_020599c8(void);
-void func_02059a8c(void);
-void func_02059aa8(void);
-void func_02059ae4(void);
-void func_02059b8c(void);
+void AdvanceTearLeafPieceSlideOff(void);
+void AdvanceTearLeafPieceWait(void);
+void AdvanceTearLeafPiecePull(void);
+void TearLeafPieceInit(void);
+void TearLeafWaitEnd(void);
+void TearLeafPlay(void);
+void TearLeafWaitStart(void);
+void TearLeafCreatePictures(void);
+void TearLeafStart(void);
+void TearLeafRelease(void);
+void TearLeafLoad(void);
+s32 TearLeafLoadScreen(void);
+void TearLeafExit(void);
+void TearLeafUpdate(void);
+void TearLeafInit(void);
+void RiceTimerWaitEnd(void);

@@ -24,416 +24,420 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-void (*data_02111bf4)();
+void (*gRiceTimerNextScene)();
 
-u8 data_020bc0d0[32] = "data/com/bg/MG_bg01_b00b.NCLR";
-void (*data_02111ab8)();
-struct PictureFiles data_02111abc;
-struct PictureFiles data_02111b24;
-struct PictureFiles data_02111b8c;
+u8 gTearLeafBgPaletteName[32] = "data/com/bg/MG_bg01_b00b.NCLR";
+void (*gTearLeafNextScene)();
+struct PictureFiles gTearLeafSp00Files;
+struct PictureFiles gTearLeafSp10Files;
+struct PictureFiles gTearLeafFontFiles;
 
-void func_02059b8c(void) {
-    struct Unk02059b8cZ *v1;
-    s32 v2;
-    s32 v3;
+// How far a leaf must be pulled to come off.
+#define TEAR_LEAF_PULL_DISTANCE 0x20
+// A pull this far rips the leaf.
+#define TEAR_LEAF_RIP_DISTANCE 0x28
+void RiceTimerWaitEnd(void) {
+    struct RiceTimerEndView *work;
+    s32 goal;
+    s32 minutes;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_54 == 0) {
-        v2 = v1->mUnk_5c;
-        v3 = v1->mUnk_50;
-        if (v3 == v2 && v1->mUnk_60 == 1) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        goal = work->mGoalMinutes;
+        minutes = work->mMinutes;
+        if (minutes == goal && work->mIsConfirmed == TRUE) {
             RecordStepResult(0);
-        } else if (v3 == v2) {
+        } else if (minutes == goal) {
             RecordStepResult(1);
         } else {
             RecordStepResult(2);
         }
     }
-    v1->mUnk_54 = v1->mUnk_54 + 1;
-    if (v1->mUnk_54 == 8) {
-        SetPictureCell(v1->mUnk_4c, 0x1f);
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames == 8) {
+        SetPictureCell(work->mConfirmPicture, 0x1f);
     }
     if (GetStepStatus() == 3) {
-        data_02111bf4 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gRiceTimerNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_02059ae4(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
+void TearLeafInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02111ab8 = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 3;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gTearLeafNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 3;
     }
-    func_020599c8();
-    func_02059918();
+    TearLeafLoadScreen();
+    TearLeafLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02059850, 0x10);
-    v1->mUnk_00 = func_02059aa8;
-    v1->mUnk_14 = func_02059a8c;
+    AddTask(TearLeafStart, 0x10);
+    task->mUnk_00 = TearLeafUpdate;
+    task->mUnk_14 = TearLeafExit;
     SetDisplaysOn(1);
 }
 
-void func_02059aa8(void) {
-    struct Unk02008cf8B *v1;
-    void (*v2)();
+void TearLeafUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111ab8;
-    if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = FadeOutToNextScene;
-        data_02111ab8 = 0;
+    task = GetCurrentTask();
+    nextScene = gTearLeafNextScene;
+    if (nextScene != NULL) {
+        task->mUnk_1c = nextScene;
+        task->mUnk_00 = FadeOutToNextScene;
+        gTearLeafNextScene = NULL;
     }
 }
 
-void func_02059a8c(void) {
+void TearLeafExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_020598e4();
+    TearLeafRelease();
 }
 
-s32 func_020599c8(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 TearLeafLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
          1},
-        {{2, "data/com/bg/MG_bg01_b00b.NCGR", 0, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 3},
+        {{2, "data/com/bg/MG_bg01_b00b.NCGR", NULL, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 3},
     };
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 5, (void *) ((s32) data_020bc0d0));
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 5, gTearLeafBgPaletteName);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02059918(void) {
-    struct PictureFileNames b0[2] = {
+void TearLeafLoad(void) {
+    struct PictureFileNames names[2] = {
         {{0, 0, "data/yama/sp/MG015_sp00.NCBR", "data/yama/sp/MG015_sp00.NCER", "data/yama/sp/MG015_sp00.NANR",
           "data/yama/sp/MG015_sp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG015_sp10.NCBR", "data/yama/sp/MG015_sp10.NCER", "data/yama/sp/MG015_sp10.NANR",
           "data/yama/sp/MG015_sp10.NCLR"}},
     };
-    struct CookingState *v1;
-    s32 v2;
-    s8 v3;
+    struct CookingState *cooking;
+    s32 variant;
+    s8 digit;
 
-    v1 = GetCooking();
-    v2 = v1->mUnk_14;
-    if (v1->mCookMode == 4) {
-        v2 = 0;
-    } else if (v2 >= 2) {
-        v2 = 0;
+    cooking = GetCooking();
+    variant = cooking->mUnk_14;
+    if (cooking->mCookMode == 4) {
+        variant = 0;
+    } else if (variant >= 2) {
+        variant = 0;
     }
-    v3 = v2 + 0x30;
-    ((s8 *) b0[1].mSource.mNcbrName)[0x16] = v3;
-    ((s8 *) b0[1].mSource.mCellsName)[0x16] = v3;
-    ((s8 *) b0[1].mSource.mPaletteName)[0x16] = v3;
-    LoadPictureFiles(&b0[0], &data_02111abc);
-    LoadPictureFiles(&b0[1], &data_02111b24);
+    digit = variant + 0x30;
+    ((s8 *) names[1].mSource.mNcbrName)[0x16] = digit;
+    ((s8 *) names[1].mSource.mCellsName)[0x16] = digit;
+    ((s8 *) names[1].mSource.mPaletteName)[0x16] = digit;
+    LoadPictureFiles(&names[0], &gTearLeafSp00Files);
+    LoadPictureFiles(&names[1], &gTearLeafSp10Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &data_02111b8c);
+    LoadFontFiles(2, &gTearLeafFontFiles);
 }
 
-void func_020598e4(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void TearLeafRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02111abc;
-    v2 = 0;
+    files = &gTearLeafSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_02059850(void) {
-    void (**v1)();
-    struct CookingState *v2;
+void TearLeafStart(void) {
+    void (**update)();
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    PrintStepTitle(&data_02111b8c);
+    update = GetCurrentTask();
+    cooking = GetCooking();
+    PrintStepTitle(&gTearLeafFontFiles);
     AddTask(InitClock, 0x15);
-    if (v2->mCookMode == 4) {
-        SetClockFrameCount((s16) ((0xf - v2->mStage.mStageIndex * 5) * 0x3c));
+    if (cooking->mCookMode == 4) {
+        SetClockFrameCount((s16) ((0xf - cooking->mStage.mStageIndex * 5) * 0x3c));
     } else {
         SetClockFrameCount(0x384);
     }
     func_0206d550(0xf, 0xc);
-    func_020597ac();
-    *v1 = func_02059768;
+    TearLeafCreatePictures();
+    *update = TearLeafWaitStart;
 }
 
-void func_020597ac(void) {
-    struct Unk020597acX *v1;
-    s32 v2;
+void TearLeafCreatePictures(void) {
+    struct TearLeafPicturesView *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02111b24, 0, -1, 0);
-    v1->mUnk_1c->mX = 0x80;
-    v1->mUnk_1c->mY = 0x78;
-    v1->mUnk_1c->mPriority = 0x20;
-    for (v2 = 0; v2 < 0xc; v2++) {
-        v1->mUnk_20[v2] = (struct Unk020597acY *) AddTask(func_02059408, 0x10);
-        v1->mUnk_20[v2]->mUnk_20 = 0x80;
-        v1->mUnk_20[v2]->mUnk_22 = 0x78;
-        v1->mUnk_20[v2]->mUnk_24 = v2;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gTearLeafSp10Files, 0, -1, 0);
+    work->mPicture->mX = 0x80;
+    work->mPicture->mY = 0x78;
+    work->mPicture->mPriority = 0x20;
+    for (i = 0; i < 0xc; i++) {
+        work->mPieces[i] = (struct TearLeafPlaceView *) AddTask(TearLeafPieceInit, 0x10);
+        work->mPieces[i]->mX = 0x80;
+        work->mPieces[i]->mY = 0x78;
+        work->mPieces[i]->mPieceIndex = i;
     }
 }
 
-void func_02059768(void) {
-    void (**v1)();
+void TearLeafWaitStart(void) {
+    void (**update)();
 
-    v1 = GetCurrentTask();
+    update = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
     ShowYaji(0xa0, 0x58, 3, -1);
-    *v1 = func_020595a8;
+    *update = TearLeafPlay;
 }
 
-void func_020595a8(void) {
-    struct Unk020595a8Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    s32 v4;
-    struct Unk020595a8Z *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void TearLeafPlay(void) {
+    struct TearLeafWork *work;
+    s32 prevX;
+    struct TouchState *touch;
+    s32 top;
+    struct Unk020595a8Z *piece;
+    s32 touchX;
+    s32 currentX;
+    s32 distance;
+    s32 torn;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v4 = 0xb - v1->mUnk_50;
-    v2 = v1->mUnk_60;
-    if (v2 == 0) {
-        if (IsPicturePressed(v1->mUnk_20[v4]->mUnk_1c, 0) != 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    top = 0xb - work->mTornCount;
+    prevX = work->mPrevTouchX;
+    if (prevX == 0) {
+        if (IsPicturePressed(work->mPieces[top]->mUnk_1c, 0) != 0) {
             SetYajiState(2);
-            v1->mUnk_60 = v3->mX;
+            work->mPrevTouchX = touch->mX;
         }
-    } else if (v3->mTouch == 1) {
-        v5 = v1->mUnk_20[v4];
-        if ((v5->mUnk_24 & 1) != 0) {
-            v6 = v3->mX;
-            if (v2 < v6) {
-                v5->mUnk_28 = v5->mUnk_28 + (v6 - v2);
+    } else if (touch->mTouch == 1) {
+        piece = work->mPieces[top];
+        if ((piece->mUnk_24 & 1) != 0) {
+            touchX = touch->mX;
+            if (prevX < touchX) {
+                piece->mUnk_28 = piece->mUnk_28 + (touchX - prevX);
             }
         } else {
-            v7 = v3->mX;
-            if (v2 > v7) {
-                v5->mUnk_28 = v5->mUnk_28 + (v2 - v7);
+            currentX = touch->mX;
+            if (prevX > currentX) {
+                piece->mUnk_28 = piece->mUnk_28 + (prevX - currentX);
             }
         }
-        v8 = v1->mUnk_20[v4]->mUnk_28;
-        if (v8 >= 0x20) {
-            if (v8 < 0x28) {
+        distance = work->mPieces[top]->mUnk_28;
+        if (distance >= TEAR_LEAF_PULL_DISTANCE) {
+            if (distance < TEAR_LEAF_RIP_DISTANCE) {
                 PlaySoundEffect(0x5b);
-                v1->mUnk_54 = v1->mUnk_54 + 1;
+                work->mGoodCount = work->mGoodCount + 1;
                 func_0206ce88();
             } else {
                 PlaySoundEffect(0x5c);
                 if (GetCooking()->mCookMode == 4) {
-                    v1->mUnk_5c = v1->mUnk_5c + 1;
+                    work->mRippedCount = work->mRippedCount + 1;
                 }
             }
-            v1->mUnk_50 = v1->mUnk_50 + 1;
-            v9 = v1->mUnk_50;
-            if (v9 < 0xc) {
-                if ((v9 & 1) != 0) {
+            work->mTornCount = work->mTornCount + 1;
+            torn = work->mTornCount;
+            if (torn < 0xc) {
+                if ((torn & 1) != 0) {
                     ShowYaji(0x60, 0x58, -2, -1);
                 } else {
                     ShowYaji(0xa0, 0x58, -3, -1);
                 }
             }
-            v1->mUnk_60 = 0;
+            work->mPrevTouchX = 0;
         } else {
-            v1->mUnk_60 = v3->mX;
+            work->mPrevTouchX = touch->mX;
         }
     } else {
         SetYajiState(-1);
-        v1->mUnk_60 = 0;
+        work->mPrevTouchX = 0;
     }
-    if (GetClockState() != 2 && v1->mUnk_50 != 0xc && v1->mUnk_5c == 0) {
+    if (GetClockState() != 2 && work->mTornCount != 0xc && work->mRippedCount == 0) {
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_020594cc;
+    work->mUpdateCallback = TearLeafWaitEnd;
 }
 
-void func_020594cc(void) {
-    struct Unk020594ccZ *v1;
-    struct CookingState *v2;
-    s32 v3;
+void TearLeafWaitEnd(void) {
+    struct TearLeafEndView *work;
+    struct CookingState *cooking;
+    s32 good;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_58 == 0x3c) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v2->mStage.mStageIndex;
-            if (v1->mUnk_54 == 0xc) {
-                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
-                    v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0x3c) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = cooking->mStage.mStageIndex;
+            if (work->mGoodCount == 0xc) {
+                if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
+                    cooking->mStage.mOutcome = 2;
                 }
                 RecordStepResult(0);
             } else {
-                v2->mStage.mOutcome = 1;
+                cooking->mStage.mOutcome = 1;
                 RecordStepResult(2);
             }
         } else {
-            v3 = v1->mUnk_54;
-            if (v3 == 0xc) {
+            good = work->mGoodCount;
+            if (good == 0xc) {
                 RecordStepResult(0);
-            } else if (v3 >= 9) {
+            } else if (good >= 9) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_58 = v1->mUnk_58 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02111ab8 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gTearLeafNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_02059408(void) {
-    struct Unk02059408Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
+void TearLeafPieceInit(void) {
+    struct TearLeafPieceInitView *piece;
+    s32 index;
+    s32 pieceIndex;
+    struct Unk0210bc6c *picture;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    v1->mUnk_1c = CreatePicture(1, &data_02111b24, v2 % 2 + (v2 / 4 << 1) + 1, -1, 0x83);
-    v1->mUnk_1c->mX = v1->mUnk_20;
-    v1->mUnk_1c->mY = v1->mUnk_22;
-    v1->mUnk_1c->mPriority = 0x16 - v1->mUnk_24;
-    v3 = v1->mUnk_24;
-    if (v3 % 4 < 2) {
-        v1->mUnk_1c->mScaleY = 0xeaa;
-        v4 = v1->mUnk_1c;
-        v4->mScaleX = v4->mScaleY;
+    piece = GetCurrentTask();
+    index = piece->mPieceIndex;
+    piece->mPicture = CreatePicture(1, &gTearLeafSp10Files, index % 2 + (index / 4 << 1) + 1, -1, 0x83);
+    piece->mPicture->mX = piece->mX;
+    piece->mPicture->mY = piece->mY;
+    piece->mPicture->mPriority = 0x16 - piece->mPieceIndex;
+    pieceIndex = piece->mPieceIndex;
+    if (pieceIndex % 4 < 2) {
+        piece->mPicture->mScaleY = 0xeaa;
+        picture = piece->mPicture;
+        picture->mScaleX = picture->mScaleY;
     }
-    v1->mUnk_00 = func_02059208;
+    piece->mUpdateCallback = AdvanceTearLeafPiecePull;
 }
 
-void func_02059208(void) {
-    struct Unk02059208Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
+void AdvanceTearLeafPiecePull(void) {
+    struct TearLeafPieceWork *piece;
+    s32 distanceOrAnim;
+    s32 pulled;
+    struct Unk0210bc6c *rippedMark;
+    s32 index;
+    struct Unk0210bc6c *leaf;
+    struct Unk0210bc6c *goodMark;
+    s32 goodIndex;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_28;
-    if (v2 == 0) {
+    piece = GetCurrentTask();
+    distanceOrAnim = piece->mPullDistance;
+    if (distanceOrAnim == 0) {
         return;
     }
-    if (v2 > 0x20) {
-        v2 = 0x20;
+    if (distanceOrAnim > TEAR_LEAF_PULL_DISTANCE) {
+        distanceOrAnim = TEAR_LEAF_PULL_DISTANCE;
     }
-    if ((v1->mUnk_24 & 1) != 0) {
-        v1->mUnk_1c->mAngle = v2 * 0x1fff / 0x20;
+    if ((piece->mPieceIndex & 1) != 0) {
+        piece->mPicture->mAngle = distanceOrAnim * 0x1fff / TEAR_LEAF_PULL_DISTANCE;
     } else {
-        v1->mUnk_1c->mAngle = 0xffff - v2 * 0x1fff / 0x20;
+        piece->mPicture->mAngle = 0xffff - distanceOrAnim * 0x1fff / TEAR_LEAF_PULL_DISTANCE;
     }
-    v3 = v1->mUnk_28;
-    if (v3 < 0x20) {
+    pulled = piece->mPullDistance;
+    if (pulled < TEAR_LEAF_PULL_DISTANCE) {
         return;
     }
-    if (v3 >= 0x28) {
-        v2 = (v1->mUnk_24 & 1) != 0 ? 3 : 2;
-        v4 = CreatePicture(1, &data_02111abc, 0, v2, 0x40);
-        v5 = v1->mUnk_24;
-        if ((v5 & 1) != 0) {
-            v4->mX = v1->mUnk_1c->mX + 0x40 - ((0xb - v5) / 2 << 3);
+    if (pulled >= TEAR_LEAF_RIP_DISTANCE) {
+        distanceOrAnim = (piece->mPieceIndex & 1) != 0 ? 3 : 2;
+        rippedMark = CreatePicture(1, &gTearLeafSp00Files, 0, distanceOrAnim, 0x40);
+        index = piece->mPieceIndex;
+        if ((index & 1) != 0) {
+            rippedMark->mX = piece->mPicture->mX + 0x40 - ((0xb - index) / 2 << 3);
         } else {
-            v4->mX = v1->mUnk_1c->mX - 0x40 + ((0xb - v5) / 2 << 3);
+            rippedMark->mX = piece->mPicture->mX - 0x40 + ((0xb - index) / 2 << 3);
         }
-        v4->mY = v1->mUnk_1c->mY - 0x18 - (v1->mUnk_24 / 2 << 3);
-        v6 = v1->mUnk_1c;
-        SetPictureAnim(v6, v6->mImageIndex - 1);
-        v1->mUnk_30 = 1;
+        rippedMark->mY = piece->mPicture->mY - 0x18 - (piece->mPieceIndex / 2 << 3);
+        leaf = piece->mPicture;
+        SetPictureAnim(leaf, leaf->mImageIndex - 1);
+        piece->mIsRipped = TRUE;
     } else {
-        v2 = (v1->mUnk_24 & 1) == 0;
-        v7 = CreatePicture(1, &data_02111abc, 0, v2, 0x40);
-        v8 = v1->mUnk_24;
-        if ((v8 & 1) != 0) {
-            v7->mX = v1->mUnk_1c->mX + 0x10 - ((0xb - v8) / 2 << 3);
+        distanceOrAnim = (piece->mPieceIndex & 1) == 0;
+        goodMark = CreatePicture(1, &gTearLeafSp00Files, 0, distanceOrAnim, 0x40);
+        goodIndex = piece->mPieceIndex;
+        if ((goodIndex & 1) != 0) {
+            goodMark->mX = piece->mPicture->mX + 0x10 - ((0xb - goodIndex) / 2 << 3);
         } else {
-            v7->mX = v1->mUnk_1c->mX - 0x10 + ((0xb - v8) / 2 << 3);
+            goodMark->mX = piece->mPicture->mX - 0x10 + ((0xb - goodIndex) / 2 << 3);
         }
-        v7->mY = v1->mUnk_1c->mY - 0x18 - (v1->mUnk_24 / 2 << 3);
+        goodMark->mY = piece->mPicture->mY - 0x18 - (piece->mPieceIndex / 2 << 3);
     }
-    v1->mUnk_00 = func_020591b0;
-    v1->mUnk_28 = 0;
+    piece->mUpdateCallback = AdvanceTearLeafPieceWait;
+    piece->mPullDistance = 0;
 }
 
-void func_020591b0(void) {
-    struct RemoveTendonResultWork *v1;
+void AdvanceTearLeafPieceWait(void) {
+    struct RemoveTendonResultWork *piece;
 
-    v1 = GetCurrentTask();
-    v1->mTendonCount = v1->mTendonCount + 1;
-    if (v1->mTendonCount != 8) {
+    piece = GetCurrentTask();
+    piece->mTendonCount = piece->mTendonCount + 1;
+    if (piece->mTendonCount != 8) {
         return;
     }
-    v1->mTendonCount = 0;
-    if (v1->mCutCount == 1) {
-        v1->mUpdateCallback = func_02059084;
+    piece->mTendonCount = 0;
+    if (piece->mCutCount == TRUE) {
+        piece->mUpdateCallback = AdvanceTearLeafPieceFadeOut;
     } else {
-        v1->mUpdateCallback = func_020590d4;
+        piece->mUpdateCallback = AdvanceTearLeafPieceSlideOff;
     }
 }
 
-void func_020590d4(void) {
-    struct Unk020590d4Y *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void AdvanceTearLeafPieceSlideOff(void) {
+    struct TearLeafSlideView *piece;
+    s32 frames;
+    s32 angle;
+    s32 offsetX;
+    s32 leftAngle;
+    s32 leftOffsetX;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c;
-    if (v2 == 0x20) {
+    piece = GetCurrentTask();
+    frames = piece->mStateFrames;
+    if (frames == 0x20) {
         return;
     }
-    v1->mUnk_2c = v2 + 1;
-    if ((v1->mUnk_24 & 1) != 0) {
-        v3 = v1->mUnk_2c << 0xe;
-        v4 = ((struct Unk020590d4X *) data_0207c53c)[v3 / 32 >> 4].mUnk_00 << 6;
-        v1->mUnk_1c->mUnk_06 = v4 / 0x1000 + 0x80;
+    piece->mStateFrames = frames + 1;
+    if ((piece->mPieceIndex & 1) != 0) {
+        angle = piece->mStateFrames << 0xe;
+        offsetX = ((struct TearLeafSinView *) data_0207c53c)[angle / 32 >> 4].mSin << 6;
+        piece->mPicture->mUnk_06 = offsetX / 0x1000 + 0x80;
     } else {
-        v5 = v1->mUnk_2c << 0xe;
-        v6 = ((struct Unk020590d4X *) data_0207c53c)[v5 / 32 >> 4].mUnk_00 << 6;
-        v1->mUnk_1c->mUnk_06 = 0x80 - v6 / 0x1000;
+        leftAngle = piece->mStateFrames << 0xe;
+        leftOffsetX = ((struct TearLeafSinView *) data_0207c53c)[leftAngle / 32 >> 4].mSin << 6;
+        piece->mPicture->mUnk_06 = 0x80 - leftOffsetX / 0x1000;
     }
-    v7 = v1->mUnk_2c * 0x1f;
-    v1->mUnk_1c->mUnk_1a = 0x1f - v7 / 0x20;
+    scaled = piece->mStateFrames * 0x1f;
+    piece->mPicture->mUnk_1a = 0x1f - scaled / 0x20;
 }

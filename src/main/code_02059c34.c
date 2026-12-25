@@ -23,280 +23,280 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-s32 data_02111cec;
-struct Unk020bc3f8 *data_02111cf0;
+s32 gChopKind;
+struct ChopParams *gChopParams;
 
-s32 data_020bc168[7] = {0x1e, 0x23, 0x28, 0x2d, 0xf, 0xc, 0xa};
-char data_02111bf8[32];
-struct PictureFiles data_02111c18;
-struct PictureFiles data_02111c80;
+s32 gRiceTimerGoalMinutes[7] = {0x1e, 0x23, 0x28, 0x2d, 0xf, 0xc, 0xa};
+char gRiceTimerText[32];
+struct PictureFiles gRiceTimerSp00Files;
+struct PictureFiles gRiceTimerFontFiles;
 
-void func_0205a794(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void ChopSliceInit(void) {
+    struct ChopPieceWork *piece;
+    s32 anim;
+    s32 gapFrames;
+    s32 kind;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_30 == 1 && data_02111cec == 0x11) {
-        v2 = 4;
+    piece = GetCurrentTask();
+    if (piece->mCutNumber == 1 && gChopKind == 0x11) {
+        anim = 4;
     } else {
-        v3 = v1->mUnk_34;
-        v2 = v3 < 8 ? 1 : v3 < 0x10 ? 2 : 3;
+        gapFrames = piece->mCutGapFrames;
+        anim = gapFrames < 8 ? 1 : gapFrames < 0x10 ? 2 : 3;
     }
-    v1->mUnk_1c = CreatePicture(1, &data_02111d5c, v2, -1, 1);
-    v1->mUnk_1c->mX = v1->mUnk_24;
-    v1->mUnk_1c->mY = v1->mUnk_26;
-    v1->mUnk_1c->mPriority = 0x3c - v1->mUnk_30;
-    v4 = data_02111cec;
-    switch (v4) {
+    piece->mPicture = CreatePicture(1, &gChopSp10Files, anim, -1, 1);
+    piece->mPicture->mX = piece->mX;
+    piece->mPicture->mY = piece->mY;
+    piece->mPicture->mPriority = 0x3c - piece->mCutNumber;
+    kind = gChopKind;
+    switch (kind) {
         case 2:
-            func_0205a618();
+            ChopSliceScaleKind2();
             break;
         case 0xf:
-            func_0205a54c();
+            ChopSliceScaleKind15();
             break;
         case 5:
-            func_0205a448();
+            ChopSliceScaleKind5();
             break;
         case 7:
-            func_0205a37c();
+            ChopSliceScaleKind7();
             break;
         case 0x12:
-            func_0205a2c4();
+            ChopSliceScaleKind18();
             break;
     }
-    v1->mUnk_00 = func_0205a720;
+    piece->mUpdateCallback = AdvanceChopSlice;
 }
 
-void func_0205a720(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
+void AdvanceChopSlice(void) {
+    struct ChopPieceWork *piece;
+    s32 kind;
+    struct Unk0210bc6c *picture;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_38 = v1->mUnk_38 + 1;
-    if (v1->mUnk_38 > 4) {
-        func_0205a6c0();
-        v1->mUnk_00 = func_0205a6b4;
-        v1->mUnk_38 = 0;
+    piece = GetCurrentTask();
+    piece->mStateFrames = piece->mStateFrames + 1;
+    if (piece->mStateFrames > 4) {
+        ChopSliceSetRestAnim();
+        piece->mUpdateCallback = NopChopPiece;
+        piece->mStateFrames = 0;
         return;
     }
-    v2 = data_02111cec;
-    if (v2 == 1) {
+    kind = gChopKind;
+    if (kind == 1) {
         return;
     }
-    if (v2 == 0xc) {
+    if (kind == 0xc) {
         return;
     }
-    if (v2 != 0x11) {
-        v3 = v1->mUnk_1c;
-        v3->mX = v3->mX + 4;
+    if (kind != 0x11) {
+        picture = piece->mPicture;
+        picture->mX = picture->mX + 4;
     }
 }
 
-void func_0205a6c0(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
+void ChopSliceSetRestAnim(void) {
+    struct ChopPieceWork *piece;
+    s32 anim;
+    s32 gapFrames;
 
-    v1 = GetCurrentTask();
-    v2 = 0;
-    if (v1->mUnk_30 == 1) {
-        if (data_02111cec == 0x11) {
+    piece = GetCurrentTask();
+    anim = 0;
+    if (piece->mCutNumber == 1) {
+        if (gChopKind == 0x11) {
             return;
         }
-        v2 = 3;
+        anim = 3;
     }
-    v3 = v1->mUnk_34;
-    if (v3 >= 8) {
-        v2 = v3 < 0x10 ? v2 + 1 : v2 + 2;
+    gapFrames = piece->mCutGapFrames;
+    if (gapFrames >= 8) {
+        anim = gapFrames < 0x10 ? anim + 1 : anim + 2;
     }
-    SetPictureAnim(v1->mUnk_1c, v2);
+    SetPictureAnim(piece->mPicture, anim);
 }
 
-void func_0205a6b4(void) {
+void NopChopPiece(void) {
     GetCurrentTask();
 }
 
-void func_0205a618(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
+void ChopSliceScaleKind2(void) {
+    struct ChopPieceWork *piece;
+    s32 distance;
+    s32 scaled;
+    struct Unk0210bc6c *picture;
+    struct Unk0210bc6c *fullPicture;
 
-    v1 = GetCurrentTask();
-    v2 = data_02111cf0->mUnk_0c * v1->mUnk_30;
-    if (v2 <= 0x70) {
-        v3 = v2 * 0x924;
-        v1->mUnk_1c->mScaleY = v3 / 0x70 + 0x6db;
-        v4 = v1->mUnk_1c;
-        v4->mScaleX = v4->mScaleY;
+    piece = GetCurrentTask();
+    distance = gChopParams->mSliceWidth * piece->mCutNumber;
+    if (distance <= 0x70) {
+        scaled = distance * 0x924;
+        piece->mPicture->mScaleY = scaled / 0x70 + 0x6db;
+        picture = piece->mPicture;
+        picture->mScaleX = picture->mScaleY;
         return;
     }
-    v1->mUnk_1c->mScaleY = 0x1000;
-    v5 = v1->mUnk_1c;
-    v5->mScaleX = v5->mScaleY;
+    piece->mPicture->mScaleY = 0x1000;
+    fullPicture = piece->mPicture;
+    fullPicture->mScaleX = fullPicture->mScaleY;
 }
 
-void func_0205a54c(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
+void ChopSliceScaleKind15(void) {
+    struct ChopPieceWork *piece;
+    s32 distance;
+    s32 scaled;
+    struct Unk0210bc6c *picture;
+    s32 shrink;
+    struct Unk0210bc6c *shrinkPicture;
+    struct Unk0210bc6c *fullPicture;
 
-    v1 = GetCurrentTask();
-    v2 = data_02111cf0->mUnk_0c * v1->mUnk_30;
-    if (v2 <= 0x18) {
-        v3 = v2 << 0xb;
-        v1->mUnk_1c->mScaleY = v3 / 0x18 + 0x800;
-        v4 = v1->mUnk_1c;
-        v4->mScaleX = v4->mScaleY;
+    piece = GetCurrentTask();
+    distance = gChopParams->mSliceWidth * piece->mCutNumber;
+    if (distance <= 0x18) {
+        scaled = distance << 0xb;
+        piece->mPicture->mScaleY = scaled / 0x18 + 0x800;
+        picture = piece->mPicture;
+        picture->mScaleX = picture->mScaleY;
         return;
     }
-    if (v2 >= 0x28) {
-        v5 = v2 - 0x28 << 0xb;
-        v1->mUnk_1c->mScaleY = 0x1000 - v5 / 0x18;
-        v6 = v1->mUnk_1c;
-        v6->mScaleX = v6->mScaleY;
+    if (distance >= 0x28) {
+        shrink = distance - 0x28 << 0xb;
+        piece->mPicture->mScaleY = 0x1000 - shrink / 0x18;
+        shrinkPicture = piece->mPicture;
+        shrinkPicture->mScaleX = shrinkPicture->mScaleY;
         return;
     }
-    v1->mUnk_1c->mScaleY = 0x1000;
-    v7 = v1->mUnk_1c;
-    v7->mScaleX = v7->mScaleY;
+    piece->mPicture->mScaleY = 0x1000;
+    fullPicture = piece->mPicture;
+    fullPicture->mScaleX = fullPicture->mScaleY;
 }
 
-void func_0205a448(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct RandomState *v7;
-    s32 v8;
-    struct Unk0210bc6c *v9;
+void ChopSliceScaleKind5(void) {
+    struct ChopPieceWork *piece;
+    s32 distance;
+    s32 scaled;
+    struct Unk0210bc6c *picture;
+    s32 shrink;
+    struct Unk0210bc6c *shrinkPicture;
+    struct RandomState *random;
+    s32 jitter;
+    struct Unk0210bc6c *jitterPicture;
 
-    v1 = GetCurrentTask();
-    v2 = data_02111cf0->mUnk_0c * v1->mUnk_30;
-    if (v2 <= 8) {
-        v3 = v2 * 0x333;
-        v1->mUnk_1c->mScaleY = v3 / 8 + 0xccc;
-        v4 = v1->mUnk_1c;
-        v4->mScaleX = v4->mScaleY;
+    piece = GetCurrentTask();
+    distance = gChopParams->mSliceWidth * piece->mCutNumber;
+    if (distance <= 8) {
+        scaled = distance * 0x333;
+        piece->mPicture->mScaleY = scaled / 8 + 0xccc;
+        picture = piece->mPicture;
+        picture->mScaleX = picture->mScaleY;
         return;
     }
-    if (v2 >= 0x28) {
-        v5 = (v2 - 0x28) * 0x333;
-        v1->mUnk_1c->mScaleY = 0x1000 - v5 / 8;
-        v6 = v1->mUnk_1c;
-        v6->mScaleX = v6->mScaleY;
+    if (distance >= 0x28) {
+        shrink = (distance - 0x28) * 0x333;
+        piece->mPicture->mScaleY = 0x1000 - shrink / 8;
+        shrinkPicture = piece->mPicture;
+        shrinkPicture->mScaleX = shrinkPicture->mScaleY;
         return;
     }
-    v7 = GetRandomState();
-    v7->mValue = v7->mMultiplier * v7->mValue + v7->mIncrement;
-    v8 = (u16) ((u32) ((v7->mValue >> 0x10) * 2) >> 0x10) << 0xc;
-    v1->mUnk_1c->mScaleY = 0x1000 - v8 / 0x14;
-    v9 = v1->mUnk_1c;
-    v9->mScaleX = v9->mScaleY;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    jitter = (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10) << 0xc;
+    piece->mPicture->mScaleY = 0x1000 - jitter / 0x14;
+    jitterPicture = piece->mPicture;
+    jitterPicture->mScaleX = jitterPicture->mScaleY;
 }
 
-void func_0205a37c(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
+void ChopSliceScaleKind7(void) {
+    struct ChopPieceWork *piece;
+    s32 distance;
+    s32 scaled;
+    struct Unk0210bc6c *picture;
+    s32 shrink;
+    struct Unk0210bc6c *shrinkPicture;
+    struct Unk0210bc6c *fullPicture;
 
-    v1 = GetCurrentTask();
-    v2 = data_02111cf0->mUnk_0c * v1->mUnk_30;
-    if (v2 <= 0x20) {
-        v3 = v2 * 0x4cc;
-        v1->mUnk_1c->mScaleY = v3 / 0x20 + 0xb33;
-        v4 = v1->mUnk_1c;
-        v4->mScaleX = v4->mScaleY;
+    piece = GetCurrentTask();
+    distance = gChopParams->mSliceWidth * piece->mCutNumber;
+    if (distance <= 0x20) {
+        scaled = distance * 0x4cc;
+        piece->mPicture->mScaleY = scaled / 0x20 + 0xb33;
+        picture = piece->mPicture;
+        picture->mScaleX = picture->mScaleY;
         return;
     }
-    if (v2 >= 0x30) {
-        v5 = (v2 - 0x30) * 0x333;
-        v1->mUnk_1c->mScaleY = 0x1000 - v5 / 0x10;
-        v6 = v1->mUnk_1c;
-        v6->mScaleX = v6->mScaleY;
+    if (distance >= 0x30) {
+        shrink = (distance - 0x30) * 0x333;
+        piece->mPicture->mScaleY = 0x1000 - shrink / 0x10;
+        shrinkPicture = piece->mPicture;
+        shrinkPicture->mScaleX = shrinkPicture->mScaleY;
         return;
     }
-    v1->mUnk_1c->mScaleY = 0x1000;
-    v7 = v1->mUnk_1c;
-    v7->mScaleX = v7->mScaleY;
+    piece->mPicture->mScaleY = 0x1000;
+    fullPicture = piece->mPicture;
+    fullPicture->mScaleX = fullPicture->mScaleY;
 }
 
-void func_0205a2c4(void) {
-    struct Unk0205a794Y *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void ChopSliceScaleKind18(void) {
+    struct ChopPieceWork *piece;
+    s32 distance;
+    s32 scaled;
+    s32 shrink;
 
-    v1 = GetCurrentTask();
-    v2 = data_02111cf0->mUnk_0c * v1->mUnk_30;
-    if (v2 <= 0x20) {
-        v3 = v2 * 0x555;
-        v1->mUnk_1c->mScaleX = v3 / 0x18 + 0xaaa;
+    piece = GetCurrentTask();
+    distance = gChopParams->mSliceWidth * piece->mCutNumber;
+    if (distance <= 0x20) {
+        scaled = distance * 0x555;
+        piece->mPicture->mScaleX = scaled / 0x18 + 0xaaa;
         return;
     }
-    if (v2 < 0x38) {
-        v1->mUnk_1c->mScaleX = 0x1000;
+    if (distance < 0x38) {
+        piece->mPicture->mScaleX = 0x1000;
         return;
     }
-    v4 = (v2 - 0x40) * 0xaaa;
-    v1->mUnk_1c->mScaleX = 0x1000 - v4 / 0x18;
+    shrink = (distance - 0x40) * 0xaaa;
+    piece->mPicture->mScaleX = 0x1000 - shrink / 0x18;
 }
 
-void func_0205a230(void) {
-    struct Unk0202f834Z *v1;
+void RiceTimerInit(void) {
+    struct Unk0202f834Z *task;
 
-    v1 = GetCurrentTask();
-    data_02111bf4 = 0;
-    func_0205a134();
-    func_0205a0cc();
+    task = GetCurrentTask();
+    gRiceTimerNextScene = NULL;
+    RiceTimerLoadScreen();
+    RiceTimerLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0205a034, 0x10);
-    v1->mUpdateCallback = func_0205a1f4;
-    v1->mExitCallback = func_0205a1d8;
+    AddTask(RiceTimerStart, 0x10);
+    task->mUpdateCallback = RiceTimerUpdate;
+    task->mExitCallback = RiceTimerExit;
     SetDisplaysOn(1);
 }
 
-void func_0205a1f4(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void RiceTimerUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111bf4;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02111bf4 = 0;
+    task = GetCurrentTask();
+    nextScene = gRiceTimerNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gRiceTimerNextScene = NULL;
     }
 }
 
-void func_0205a1d8(void) {
+void RiceTimerExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0205a098();
+    RiceTimerRelease();
 }
 
-s32 func_0205a134(void) {
-    s32 v2;
-    s8 v3;
-    s32 v4;
-    struct BackgroundFileNames b0 = {
+s32 RiceTimerLoadScreen(void) {
+    s32 variant;
+    s8 digit;
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/yama/bg/MG_bg17_c00.NCGR", "data/yama/bg/MG_bg17_c00.NCLR", "data/yama/bg/MG_bg17_c00.NSCR"},
         0,
         0,
@@ -304,134 +304,134 @@ s32 func_0205a134(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    v2 = GetCooking()->mUnk_14 >= 4;
-    v3 = v2 + 0x30;
-    b0.mSource.mCharsName[0x17] = v3;
-    b0.mSource.mPaletteName[0x17] = v3;
-    b0.mSource.mScreenMapName[0x17] = v3;
-    LoadBackground(&b0, 0);
+    variant = GetCooking()->mUnk_14 >= 4;
+    digit = variant + 0x30;
+    background.mSource.mCharsName[0x17] = digit;
+    background.mSource.mPaletteName[0x17] = digit;
+    background.mSource.mScreenMapName[0x17] = digit;
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-    v4 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v4;
-    return v4;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0205a0cc(void) {
-    struct PictureFileNames b0 = {
-        {0, 0, "data/yama/sp/MG017_sp00*.NCBR", "data/yama/sp/MG017_sp00.NCER", 0, "data/yama/sp/MG017_sp00.NCLR"}};
+void RiceTimerLoad(void) {
+    struct PictureFileNames names = {
+        {0, 0, "data/yama/sp/MG017_sp00*.NCBR", "data/yama/sp/MG017_sp00.NCER", NULL, "data/yama/sp/MG017_sp00.NCLR"}};
 
-    LoadPictureFiles(&b0, &data_02111c18);
+    LoadPictureFiles(&names, &gRiceTimerSp00Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_02111c80);
-    InitBubble(&data_02111c80);
+    LoadFontFiles(2, &gRiceTimerFontFiles);
+    InitBubble(&gRiceTimerFontFiles);
 }
 
-void func_0205a098(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void RiceTimerRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02111c18;
-    v2 = 0;
+    files = &gRiceTimerSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 2);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 2);
 }
 
-void func_0205a034(void) {
-    struct Unk02059c34X *v1;
-    s32 v2;
+void RiceTimerStart(void) {
+    struct RiceTimerWork *work;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_02111c80);
+    work = GetCurrentTask();
+    PrintStepTitle(&gRiceTimerFontFiles);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x12c);
-    v2 = GetCooking()->mUnk_14;
-    if (v2 > 6) {
-        v2 = 0;
+    variant = GetCooking()->mUnk_14;
+    if (variant > 6) {
+        variant = 0;
     }
-    v1->mUnk_5c = data_020bc168[v2];
-    func_02059e98();
-    v1->mUnk_00 = func_02059e0c;
+    work->mGoalMinutes = gRiceTimerGoalMinutes[variant];
+    RiceTimerCreatePictures();
+    work->mUpdateCallback = RiceTimerWaitStart;
 }
 
-void func_02059e98(void) {
-    struct Unk02059c34X *v1;
-    s32 v2;
+void RiceTimerCreatePictures(void) {
+    struct RiceTimerWork *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    for (v2 = 0; v2 <= 1; v2++) {
-        v1->mUnk_1c[v2] = CreatePicture(1, &data_02111c18, 0, -1, 0);
-        v1->mUnk_1c[v2]->mX = v2 == 0 ? 0x36 : 0x66;
-        v1->mUnk_1c[v2]->mY = 0x50;
-        v1->mUnk_1c[v2]->mPriority = 0x32;
+    work = GetCurrentTask();
+    for (i = 0; i <= 1; i++) {
+        work->mPictures[i] = CreatePicture(1, &gRiceTimerSp00Files, 0, -1, 0);
+        work->mPictures[i]->mX = i == 0 ? 0x36 : 0x66;
+        work->mPictures[i]->mY = 0x50;
+        work->mPictures[i]->mPriority = 0x32;
     }
-    for (v2 = 0; v2 < 0xa; v2++) {
-        v1->mUnk_1c[v2 + 2] = CreatePicture(1, &data_02111c18, (v2 + 1) % 0xa * 2 + 0xb, -1, 0);
-        v1->mUnk_1c[v2 + 2]->mX = v2 % 3 * 0x20 + 0xa0;
-        v1->mUnk_1c[v2 + 2]->mY = v2 / 3 * 0x20 + 0x30;
-        v1->mUnk_1c[v2 + 2]->mPriority = 0x32;
+    for (i = 0; i < 0xa; i++) {
+        work->mPictures[i + 2] = CreatePicture(1, &gRiceTimerSp00Files, (i + 1) % 0xa * 2 + 0xb, -1, 0);
+        work->mPictures[i + 2]->mX = i % 3 * 0x20 + 0xa0;
+        work->mPictures[i + 2]->mY = i / 3 * 0x20 + 0x30;
+        work->mPictures[i + 2]->mPriority = 0x32;
     }
-    v1->mUnk_4c = CreatePicture(1, &data_02111c18, 0x1f, -1, 0);
-    v1->mUnk_4c->mX = 0xd0;
-    v1->mUnk_4c->mY = 0x90;
-    v1->mUnk_4c->mPriority = 0x32;
+    work->mConfirmPicture = CreatePicture(1, &gRiceTimerSp00Files, 0x1f, -1, 0);
+    work->mConfirmPicture->mX = 0xd0;
+    work->mConfirmPicture->mY = 0x90;
+    work->mConfirmPicture->mPriority = 0x32;
 }
 
-void func_02059e0c(void) {
-    struct Unk02059c34X *v1 = GetCurrentTask();
-    s32 v2;
-    char *b0[5] = {"It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes",
-                   "It takes$ %s minutes"};
+void RiceTimerWaitStart(void) {
+    struct RiceTimerWork *work = GetCurrentTask();
+    s32 language;
+    char *formats[5] = {"It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes",
+                        "It takes$ %s minutes"};
 
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    v2 = GetLanguage();
-    OS_SPrintf(data_02111bf8, b0[v2], FormatPaddedNumber(v1->mUnk_5c, 0));
-    ShowBubble(data_02111bf8);
-    v1->mUnk_00 = func_02059c34;
+    language = GetLanguage();
+    OS_SPrintf(gRiceTimerText, formats[language], FormatPaddedNumber(work->mGoalMinutes, 0));
+    ShowBubble(gRiceTimerText);
+    work->mUpdateCallback = RiceTimerPlay;
 }
 
-void func_02059c34(void) {
-    struct Unk02059c34X *v1;
-    s32 v3;
-    s32 v7;
+void RiceTimerPlay(void) {
+    struct RiceTimerWork *work;
+    s32 i;
+    s32 slot;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_54 == 0) {
-        for (v3 = 0; v3 < 0xa; v3++) {
-            v7 = v3 + 2;
-            if (IsPicturePressed(v1->mUnk_1c[v7], 0) != 0) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        for (i = 0; i < 0xa; i++) {
+            slot = i + 2;
+            if (IsPicturePressed(work->mPictures[slot], 0) != 0) {
                 PlaySoundEffect(0x60);
-                SetPictureCell(v1->mUnk_1c[v7], v1->mUnk_1c[v7]->mImageIndex + 1);
-                v1->mUnk_50 = v1->mUnk_50 % 0xa * 0xa;
-                v1->mUnk_50 += (v3 + 1) % 0xa;
-                SetPictureCell(v1->mUnk_1c[0], v1->mUnk_50 / 0xa);
-                SetPictureCell(v1->mUnk_1c[1], v1->mUnk_50 % 0xa);
-                v1->mUnk_54++;
-                v1->mUnk_58 = v7;
+                SetPictureCell(work->mPictures[slot], work->mPictures[slot]->mImageIndex + 1);
+                work->mMinutes = work->mMinutes % 0xa * 0xa;
+                work->mMinutes += (i + 1) % 0xa;
+                SetPictureCell(work->mPictures[0], work->mMinutes / 0xa);
+                SetPictureCell(work->mPictures[1], work->mMinutes % 0xa);
+                work->mStateFrames++;
+                work->mPressedIndex = slot;
             }
         }
-        if (v1->mUnk_54 == 0 && IsPicturePressed(v1->mUnk_4c, 0) != 0) {
+        if (work->mStateFrames == 0 && IsPicturePressed(work->mConfirmPicture, 0) != 0) {
             PlaySoundEffect(0x60);
-            SetPictureCell(v1->mUnk_4c, v1->mUnk_4c->mImageIndex + 1);
-            v1->mUnk_60 = 1;
+            SetPictureCell(work->mConfirmPicture, work->mConfirmPicture->mImageIndex + 1);
+            work->mIsConfirmed = TRUE;
         }
     } else {
-        v1->mUnk_54++;
-        if (v1->mUnk_54 == 8) {
-            v1->mUnk_54 = 0;
-            SetPictureCell(v1->mUnk_1c[v1->mUnk_58], v1->mUnk_1c[v1->mUnk_58]->mImageIndex - 1);
+        work->mStateFrames++;
+        if (work->mStateFrames == 8) {
+            work->mStateFrames = 0;
+            SetPictureCell(work->mPictures[work->mPressedIndex], work->mPictures[work->mPressedIndex]->mImageIndex - 1);
         }
     }
-    if (GetClockState() != 2 && v1->mUnk_60 != 1) {
+    if (GetClockState() != 2 && work->mIsConfirmed != TRUE) {
         return;
     }
-    v1->mUnk_54 = 0;
+    work->mStateFrames = 0;
     SetClockState(0);
-    v1->mUnk_00 = func_02059b8c;
+    work->mUpdateCallback = RiceTimerWaitEnd;
 }

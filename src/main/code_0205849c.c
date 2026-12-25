@@ -23,67 +23,67 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-s32 (*data_020bbd60[4])() = {func_0205849c, func_02057fd8, func_02057b18, func_02057ae0};
-void (*data_02111914)();
-struct PictureFiles data_02111918;
-struct PictureFiles data_02111980;
-struct PictureFiles data_021119e8;
-struct PictureFiles data_02111a50;
+s32 (*gKneadStrokes[4])() = {AdvanceKneadStrokeUnder, func_02057fd8, func_02057b18, func_02057ae0};
+void (*gKneadNextScene)();
+struct PictureFiles gKneadKsp01Files;
+struct PictureFiles gKneadSp00Files;
+struct PictureFiles gKneadSp10Files;
+struct PictureFiles gKneadFontFiles;
 
-void func_02059084(void) {
-    struct Unk02059084Y *v1;
-    s32 v2;
-    s32 v3;
+void AdvanceTearLeafPieceFadeOut(void) {
+    struct TearLeafFadeView *piece;
+    s32 frames;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c;
-    if (v2 == 0x20) {
+    piece = GetCurrentTask();
+    frames = piece->mStateFrames;
+    if (frames == 0x20) {
         return;
     }
-    v1->mUnk_2c = v2 + 1;
-    v3 = v1->mUnk_2c * 0x1f;
-    v1->mUnk_1c->mAlpha = 0x1f - v3 / 0x20;
+    piece->mStateFrames = frames + 1;
+    scaled = piece->mStateFrames * 0x1f;
+    piece->mPicture->mAlpha = 0x1f - scaled / 0x20;
 }
 
-void func_02058ff0(void) {
-    struct Unk0202f834Z *v1;
+void KneadInit(void) {
+    struct Unk0202f834Z *task;
 
-    v1 = GetCurrentTask();
-    data_02111914 = 0;
-    func_02058f10();
-    func_02058e5c();
+    task = GetCurrentTask();
+    gKneadNextScene = NULL;
+    KneadLoadScreen();
+    KneadLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02058d94, 0x10);
-    v1->mUpdateCallback = func_02058fb4;
-    v1->mExitCallback = func_02058f98;
+    AddTask(KneadStart, 0x10);
+    task->mUpdateCallback = KneadUpdate;
+    task->mExitCallback = KneadExit;
     SetDisplaysOn(1);
 }
 
-void func_02058fb4(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void KneadUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111914;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02111914 = 0;
+    task = GetCurrentTask();
+    nextScene = gKneadNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gKneadNextScene = NULL;
     }
 }
 
-void func_02058f98(void) {
+void KneadExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_02058e28();
+    KneadRelease();
 }
 
-s32 func_02058f10(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 KneadLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
         0,
         0,
@@ -92,295 +92,296 @@ s32 func_02058f10(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02058e5c(void) {
-    struct PictureFileNames b0[3] = {
+void KneadLoad(void) {
+    struct PictureFileNames names[3] = {
         {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", "data/com/obj/MG_a_ksp01.NANR",
           "data/com/obj/MG_a_ksp01.NCLR"}},
         {{0, 0, "data/yama/sp/MG012_sp00.NCBR", "data/yama/sp/MG012_sp00.NCER", "data/yama/sp/MG012_sp00.NANR",
           "data/yama/sp/MG012_sp00.NCLR"}},
-        {{0, 0, "data/yama/sp/MG012_sp10.NCBR", "data/yama/sp/MG012_sp10.NCER", 0, "data/yama/sp/MG012_sp10.NCLR"}},
+        {{0, 0, "data/yama/sp/MG012_sp10.NCBR", "data/yama/sp/MG012_sp10.NCER", NULL, "data/yama/sp/MG012_sp10.NCLR"}},
     };
-    s32 v3;
-    s8 v5;
+    s32 variant;
+    s8 digit;
 
-    v3 = GetCooking()->mUnk_14;
-    if (v3 >= 8) {
-        v3 = 0;
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 8) {
+        variant = 0;
     }
-    v5 = v3 + 0x30;
-    ((s8 *) b0[2].mSource.mNcbrName)[0x16] = v5;
-    ((s8 *) b0[2].mSource.mCellsName)[0x16] = v5;
-    ((s8 *) b0[2].mSource.mPaletteName)[0x16] = v5;
-    LoadPictureFiles(&b0[0], &data_02111918);
-    LoadPictureFiles(&b0[1], &data_02111980);
-    LoadPictureFiles(&b0[2], &data_021119e8);
+    digit = variant + 0x30;
+    ((s8 *) names[2].mSource.mNcbrName)[0x16] = digit;
+    ((s8 *) names[2].mSource.mCellsName)[0x16] = digit;
+    ((s8 *) names[2].mSource.mPaletteName)[0x16] = digit;
+    LoadPictureFiles(&names[0], &gKneadKsp01Files);
+    LoadPictureFiles(&names[1], &gKneadSp00Files);
+    LoadPictureFiles(&names[2], &gKneadSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_02111a50);
+    LoadFontFiles(2, &gKneadFontFiles);
 }
 
-void func_02058e28(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void KneadRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02111918;
-    v2 = 0;
+    files = &gKneadKsp01Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_02058d94(void) {
-    struct Unk0205849cX *v1;
-    struct RandomState *v2;
+void KneadStart(void) {
+    struct KneadWork *work;
+    struct RandomState *random;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_02111a50);
-    func_0206ce78(&v1->mUnk_68, 0xa);
+    work = GetCurrentTask();
+    PrintStepTitle(&gKneadFontFiles);
+    func_0206ce78(&work->mStrokeCount, 0xa);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x384);
-    CreateFirstYaji(&data_02111980);
-    v2 = GetRandomState();
-    v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
-    v1->mUnk_84 = (u16) ((u32) ((v2->mValue >> 0x10) * 3) >> 0x10);
-    func_02058ac0();
-    v1->mUnk_00 = func_02058a78;
+    CreateFirstYaji(&gKneadSp00Files);
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    work->mStrokeIndex = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10);
+    KneadCreatePictures();
+    work->mUpdateCallback = KneadWaitStart;
 }
 
-void func_02058ac0(void) {
-    struct Unk0205849cX *v1;
+void KneadCreatePictures(void) {
+    struct KneadWork *work;
     s32 i;
-    s32 v6;
-    s32 v7;
-    struct RandomState *v8;
-    s32 v9;
-    struct RandomState *v10;
-    s32 v11;
-    s32 v3;
-    s32 v4;
+    s32 scaledX;
+    s32 scaledY;
+    struct RandomState *randomX;
+    s32 spreadX;
+    struct RandomState *randomY;
+    s32 spreadY;
+    s32 image;
+    s32 pairPriority;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c[0] = CreatePicture(1, &data_02111918, 0, -1, 0);
-    v1->mUnk_1c[0]->mX = 0x80;
-    v1->mUnk_1c[0]->mY = 0x60;
-    v1->mUnk_1c[0]->mPriority = 0x19;
-    v1->mUnk_1c[1] = CreatePicture(1, &data_02111980, 1, -1, 0);
-    v1->mUnk_1c[1]->mX = 0x80;
-    v1->mUnk_1c[1]->mY = 0x50;
-    v1->mUnk_1c[1]->mPriority = 0xc;
-    v1->mUnk_1c[2] = CreatePicture(1, &data_02111980, 0, -1, 0);
+    work = GetCurrentTask();
+    work->mPictures[0] = CreatePicture(1, &gKneadKsp01Files, 0, -1, 0);
+    work->mPictures[0]->mX = 0x80;
+    work->mPictures[0]->mY = 0x60;
+    work->mPictures[0]->mPriority = 0x19;
+    work->mPictures[1] = CreatePicture(1, &gKneadSp00Files, 1, -1, 0);
+    work->mPictures[1]->mX = 0x80;
+    work->mPictures[1]->mY = 0x50;
+    work->mPictures[1]->mPriority = 0xc;
+    work->mPictures[2] = CreatePicture(1, &gKneadSp00Files, 0, -1, 0);
     i = 0;
-    v1->mUnk_1c[2]->mX = 0x80;
-    v1->mUnk_1c[2]->mY = 0x60;
-    v1->mUnk_1c[2]->mPriority = 0xc;
-    v3 = 0;
-    v4 = 0x14;
+    work->mPictures[2]->mX = 0x80;
+    work->mPictures[2]->mY = 0x60;
+    work->mPictures[2]->mPriority = 0xc;
+    image = 0;
+    pairPriority = 0x14;
     do {
-        v1->mUnk_1c[i + 3] = CreatePicture(1, &data_021119e8, v3, -1, 1);
-        v6 = data_0207c53c->mUnk_00[((i * 0x10000 / 8) >> 4 << 1) + 1] * 0x18;
-        v1->mUnk_1c[i + 3]->mX = v6 / 0x1000 + 0x80;
-        v7 = -data_0207c53c->mUnk_00[(i * 0x10000 / 8) >> 4 << 1] * 0x18;
-        v1->mUnk_1c[i + 3]->mY = v7 / 0x1000 + 0x60;
-        v1->mUnk_1c[i + 3]->mPriority = 0xd;
-        v8 = GetRandomState();
-        v8->mValue = v8->mMultiplier * v8->mValue + v8->mIncrement;
-        v9 = (u16) ((u32) ((v8->mValue >> 0x10) * 3) >> 0x10) * 0x418;
-        v1->mUnk_1c[i + 3]->mScaleX = 0x1000 - v9 / 2;
-        v10 = GetRandomState();
-        v10->mValue = v10->mMultiplier * v10->mValue + v10->mIncrement;
-        v11 = (u16) ((u32) ((v10->mValue >> 0x10) * 3) >> 0x10) * 0x418;
-        v1->mUnk_1c[i + 3]->mScaleY = 0x1000 - v11 / 2;
-        v1->mUnk_1c[i + 0xb] = CreatePicture(1, &data_021119e8, 1, -1, 1);
-        v1->mUnk_1c[i + 0xb]->mX = v1->mUnk_1c[i + 3]->mX;
-        v1->mUnk_1c[i + 0xb]->mY = v1->mUnk_1c[i + 3]->mY;
-        v1->mUnk_1c[i + 0xb]->mPriority = v4;
-        v1->mUnk_1c[i + 0xb]->mScaleX = v1->mUnk_1c[i + 3]->mScaleX;
-        v1->mUnk_1c[i + 0xb]->mScaleY = v1->mUnk_1c[i + 3]->mScaleY;
+        work->mPictures[i + 3] = CreatePicture(1, &gKneadSp10Files, image, -1, 1);
+        scaledX = data_0207c53c->mUnk_00[((i * 0x10000 / 8) >> 4 << 1) + 1] * 0x18;
+        work->mPictures[i + 3]->mX = scaledX / 0x1000 + 0x80;
+        scaledY = -data_0207c53c->mUnk_00[(i * 0x10000 / 8) >> 4 << 1] * 0x18;
+        work->mPictures[i + 3]->mY = scaledY / 0x1000 + 0x60;
+        work->mPictures[i + 3]->mPriority = 0xd;
+        randomX = GetRandomState();
+        randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+        spreadX = (u16) ((u32) ((randomX->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+        work->mPictures[i + 3]->mScaleX = 0x1000 - spreadX / 2;
+        randomY = GetRandomState();
+        randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
+        spreadY = (u16) ((u32) ((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+        work->mPictures[i + 3]->mScaleY = 0x1000 - spreadY / 2;
+        work->mPictures[i + 0xb] = CreatePicture(1, &gKneadSp10Files, 1, -1, 1);
+        work->mPictures[i + 0xb]->mX = work->mPictures[i + 3]->mX;
+        work->mPictures[i + 0xb]->mY = work->mPictures[i + 3]->mY;
+        work->mPictures[i + 0xb]->mPriority = pairPriority;
+        work->mPictures[i + 0xb]->mScaleX = work->mPictures[i + 3]->mScaleX;
+        work->mPictures[i + 0xb]->mScaleY = work->mPictures[i + 3]->mScaleY;
         i++;
     } while (i < 8);
 }
 
-void func_02058a78(void) {
-    struct Unk0205849cX *v1;
+void KneadWaitStart(void) {
+    struct KneadWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    ShowYaji(0x80, 0x60, v1->mUnk_84 + 4, -1);
-    v1->mUnk_00 = func_0205899c;
+    ShowYaji(0x80, 0x60, work->mStrokeIndex + 4, -1);
+    work->mUpdateCallback = KneadPlay;
 }
 
-void func_0205899c(void) {
-    struct Unk0205849cX *v1;
-    struct RandomState *v2;
+void KneadPlay(void) {
+    struct KneadWork *work;
+    struct RandomState *random;
 
-    v1 = GetCurrentTask();
-    if (data_020bbd60[v1->mUnk_84]() == 1) {
-        v1->mUnk_68 = v1->mUnk_68 + 1;
-        if (v1->mUnk_68 >= 0xa) {
-            v1->mUnk_6c = 2;
-            v1->mUnk_84 = 3;
+    work = GetCurrentTask();
+    if (gKneadStrokes[work->mStrokeIndex]() == TRUE) {
+        work->mStrokeCount = work->mStrokeCount + 1;
+        if (work->mStrokeCount >= 0xa) {
+            work->mDragState = 2;
+            work->mStrokeIndex = 3;
         } else {
-            v2 = GetRandomState();
-            v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
-            v1->mUnk_84 = (u16) ((u32) ((v2->mValue >> 0x10) * 3) >> 0x10);
-            ShowYaji(0x80, 0x60, v1->mUnk_84 + 4, -1);
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            work->mStrokeIndex = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10);
+            ShowYaji(0x80, 0x60, work->mStrokeIndex + 4, -1);
         }
     }
-    if (v1->mUnk_6c == 2) {
+    if (work->mDragState == 2) {
         return;
     }
-    if (GetClockState() != 2 && v1->mUnk_68 != 0xa) {
+    if (GetClockState() != 2 && work->mStrokeCount != 0xa) {
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_0205891c;
+    work->mUpdateCallback = KneadWaitEnd;
 }
 
-void func_0205891c(void) {
-    struct Unk0205849cX *v1;
-    s32 v2;
+void KneadWaitEnd(void) {
+    struct KneadWork *work;
+    s32 count;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_80 == 0) {
-        v2 = v1->mUnk_68;
-        if (v2 == 0xa) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        count = work->mStrokeCount;
+        if (count == 0xa) {
             RecordStepResult(0);
-        } else if (v2 >= 8) {
+        } else if (count >= 8) {
             RecordStepResult(1);
         } else {
             RecordStepResult(2);
         }
     }
-    v1->mUnk_80 = v1->mUnk_80 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02111914 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gKneadNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-s32 func_0205849c(void) {
-    struct Unk0205849cX *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s32 v5;
-    u16 v6;
-    s32 v8;
-    s32 v9;
-    u16 v10;
-    s32 v11;
-    s32 v12;
-    s32 v4;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    struct Unk0210bc6c *v16;
-    s32 v17;
-    struct Unk0210bc6c *v18;
-    s32 v19;
-    s32 v20;
-    struct RandomState *v21;
-    s32 v22;
-    struct RandomState *v23;
-    s32 v24;
-    u16 v25;
-    u32 v26;
+BOOL AdvanceKneadStrokeUnder(void) {
+    struct KneadWork *work;
+    struct TouchState *touch;
+    s32 dragState;
+    s32 shifted;
+    u16 turn;
+    s32 scaledX;
+    s32 scaledY;
+    u16 pieceAngle;
+    s32 slot;
+    s32 pieceX;
+    s32 piece;
+    s32 pieceY;
+    s32 ringX;
+    s32 ringY;
+    struct Unk0210bc6c *xPicture;
+    s32 wobbleX;
+    struct Unk0210bc6c *yPicture;
+    s32 pairSlot;
+    s32 wobbleY;
+    struct RandomState *randomX;
+    s32 spreadX;
+    struct RandomState *randomY;
+    s32 spreadY;
+    u16 angle;
+    u32 startAngle;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = v1->mUnk_6c;
-    if (v3 == 0) {
-        if (v2->mTouch == 1 &&
-            (u32) (v26 = (u16) (0x10000 - (FX_Atan2Idx(v2->mY - 0x60, v2->mX - 0x80) + 0x4000))) >= 0x1000 &&
-            v26 <= 0x3000) {
-            v1->mUnk_6c = 1;
-            v1->mUnk_6e = v26;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == 0) {
+        if (touch->mTouch == 1 &&
+            (u32) (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >=
+                0x1000 &&
+            startAngle <= 0x3000) {
+            work->mDragState = 1;
+            work->mPrevAngle = startAngle;
             SetYajiState(2);
         }
-    } else if (v3 == 1) {
-        if (v2->mTouch != 1) {
+    } else if (dragState == 1) {
+        if (touch->mTouch != 1) {
             SetYajiState(1);
-            v1->mUnk_6c = 0;
+            work->mDragState = 0;
         } else {
-            v25 = 0x10000 - (FX_Atan2Idx(v2->mY - 0x60, v2->mX - 0x80) + 0x4000);
-            if (v25 < v1->mUnk_6e - 0x400) {
+            angle = 0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000);
+            if (angle < work->mPrevAngle - 0x400) {
                 SetYajiState(1);
-                v1->mUnk_6c = 0;
+                work->mDragState = 0;
             } else {
-                if (v25 >= 0xd000 && v25 <= 0xf000) {
-                    v1->mUnk_6c = 2;
+                if (angle >= 0xd000 && angle <= 0xf000) {
+                    work->mDragState = 2;
                 }
-                v1->mUnk_6e = v25;
+                work->mPrevAngle = angle;
             }
         }
-    } else if (v3 == 2) {
-        if (v1->mUnk_80 == 0) {
+    } else if (dragState == 2) {
+        if (work->mStateFrames == 0) {
             PlaySoundEffect(0x1d);
-            SetPictureAnim(v1->mUnk_1c[1], 0);
-            SetPictureAnimSpeed(v1->mUnk_1c[1], 0x2000);
+            SetPictureAnim(work->mPictures[1], 0);
+            SetPictureAnimSpeed(work->mPictures[1], 0x2000);
         }
-        v4 = 0;
-        v1->mUnk_80 = v1->mUnk_80 + 1;
-        v5 = v1->mUnk_80 << 0x10;
-        v6 = v5 / 0x16;
-        v8 = -data_0207c53c->mUnk_00[v6 >> 4 << 1] << 4;
-        v1->mUnk_1c[1]->mX = v8 / 0x1000 + 0x80;
-        v9 = -data_0207c53c->mUnk_00[(v6 >> 4 << 1) + 1] << 4;
-        v1->mUnk_1c[1]->mY = v9 / 0x1000 + 0x60;
+        piece = 0;
+        work->mStateFrames = work->mStateFrames + 1;
+        shifted = work->mStateFrames << 0x10;
+        turn = shifted / 0x16;
+        scaledX = -data_0207c53c->mUnk_00[turn >> 4 << 1] << 4;
+        work->mPictures[1]->mX = scaledX / 0x1000 + 0x80;
+        scaledY = -data_0207c53c->mUnk_00[(turn >> 4 << 1) + 1] << 4;
+        work->mPictures[1]->mY = scaledY / 0x1000 + 0x60;
         do {
-            v10 = v4 * 0x10000 / 8;
+            pieceAngle = piece * 0x10000 / 8;
             if (GetCooking()->mUnk_14 == 2) {
-                v11 = v4 + 3;
-                v12 = data_0207c53c->mUnk_00[(v10 >> 4 << 1) + 1] << 4;
-                v1->mUnk_1c[v11]->mX = v12 / 0x1000 + 0x80;
-                v13 = -data_0207c53c->mUnk_00[v10 >> 4 << 1] << 4;
-                v1->mUnk_1c[v11]->mY = v13 / 0x1000 + 0x60;
+                slot = piece + 3;
+                pieceX = data_0207c53c->mUnk_00[(pieceAngle >> 4 << 1) + 1] << 4;
+                work->mPictures[slot]->mX = pieceX / 0x1000 + 0x80;
+                pieceY = -data_0207c53c->mUnk_00[pieceAngle >> 4 << 1] << 4;
+                work->mPictures[slot]->mY = pieceY / 0x1000 + 0x60;
             } else {
-                v11 = v4 + 3;
-                v14 = (0x10 - v1->mUnk_68) * data_0207c53c->mUnk_00[(v10 >> 4 << 1) + 1];
-                v1->mUnk_1c[v11]->mX = v14 / 0x1000 + 0x80;
-                v15 = (0x10 - v1->mUnk_68) * -data_0207c53c->mUnk_00[v10 >> 4 << 1];
-                v1->mUnk_1c[v11]->mY = v15 / 0x1000 + 0x60;
+                slot = piece + 3;
+                ringX = (0x10 - work->mStrokeCount) * data_0207c53c->mUnk_00[(pieceAngle >> 4 << 1) + 1];
+                work->mPictures[slot]->mX = ringX / 0x1000 + 0x80;
+                ringY = (0x10 - work->mStrokeCount) * -data_0207c53c->mUnk_00[pieceAngle >> 4 << 1];
+                work->mPictures[slot]->mY = ringY / 0x1000 + 0x60;
             }
-            v16 = v1->mUnk_1c[v11];
-            v17 = data_0207c53c->mUnk_00[((u16) (v6 + v10) >> 4 << 1) + 1] << 3;
-            v16->mX += (s16) (v17 / 0x1000);
-            v18 = v1->mUnk_1c[v11];
-            v19 = v4 + 0xb;
-            v20 = -data_0207c53c->mUnk_00[(u16) (v6 + v10) >> 4 << 1] << 3;
-            v18->mY += (s16) (v20 / 0x1000);
-            v1->mUnk_1c[v19]->mX = v1->mUnk_1c[v11]->mX;
-            v1->mUnk_1c[v19]->mY = v1->mUnk_1c[v11]->mY;
-            if (v1->mUnk_80 == 0xb) {
-                v21 = GetRandomState();
-                v21->mValue = v21->mMultiplier * v21->mValue + v21->mIncrement;
-                v22 = (u16) ((u32) ((v21->mValue >> 0x10) * 3) >> 0x10) * 0x418;
-                v1->mUnk_1c[v11]->mScaleX = 0x1000 - v22 / 2;
-                v23 = GetRandomState();
-                v23->mValue = v23->mMultiplier * v23->mValue + v23->mIncrement;
-                v24 = (u16) ((u32) ((v23->mValue >> 0x10) * 3) >> 0x10) * 0x418;
-                v1->mUnk_1c[v11]->mScaleY = 0x1000 - v24 / 2;
-                v1->mUnk_1c[v19]->mScaleX = v1->mUnk_1c[v11]->mScaleX;
-                v1->mUnk_1c[v19]->mScaleY = v1->mUnk_1c[v11]->mScaleY;
+            xPicture = work->mPictures[slot];
+            wobbleX = data_0207c53c->mUnk_00[((u16) (turn + pieceAngle) >> 4 << 1) + 1] << 3;
+            xPicture->mX += (s16) (wobbleX / 0x1000);
+            yPicture = work->mPictures[slot];
+            pairSlot = piece + 0xb;
+            wobbleY = -data_0207c53c->mUnk_00[(u16) (turn + pieceAngle) >> 4 << 1] << 3;
+            yPicture->mY += (s16) (wobbleY / 0x1000);
+            work->mPictures[pairSlot]->mX = work->mPictures[slot]->mX;
+            work->mPictures[pairSlot]->mY = work->mPictures[slot]->mY;
+            if (work->mStateFrames == 0xb) {
+                randomX = GetRandomState();
+                randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                spreadX = (u16) ((u32) ((randomX->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                work->mPictures[slot]->mScaleX = 0x1000 - spreadX / 2;
+                randomY = GetRandomState();
+                randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
+                spreadY = (u16) ((u32) ((randomY->mValue >> 0x10) * 3) >> 0x10) * 0x418;
+                work->mPictures[slot]->mScaleY = 0x1000 - spreadY / 2;
+                work->mPictures[pairSlot]->mScaleX = work->mPictures[slot]->mScaleX;
+                work->mPictures[pairSlot]->mScaleY = work->mPictures[slot]->mScaleY;
             }
-            v4++;
-        } while (v4 < 8);
-        if (v1->mUnk_80 == 0x16) {
-            v1->mUnk_6c = 0;
-            v1->mUnk_80 = v1->mUnk_6c;
-            return 1;
+            piece++;
+        } while (piece < 8);
+        if (work->mStateFrames == 0x16) {
+            work->mDragState = 0;
+            work->mStateFrames = work->mDragState;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

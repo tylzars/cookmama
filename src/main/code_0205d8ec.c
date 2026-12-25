@@ -28,8 +28,16 @@
 
 struct PictureFiles data_02111fd4;
 
-void (*data_020bc9d0[10])() = {func_0205dd04, func_0205dc10, func_0205da78, func_0205d8ec, func_0205d760,
-                               func_0205d5d4, func_0205d448, func_0205d2a4, func_0205d184, func_0205d178};
+void (*data_020bc9d0[10])() = {func_0205dd04,
+                               func_0205dc10,
+                               func_0205da78,
+                               func_0205d8ec,
+                               AdvanceStuffCabbageRollUp,
+                               AdvanceStuffCabbageRollLeft,
+                               AdvanceStuffCabbageRollRight,
+                               AdvanceStuffCabbageRollDown,
+                               AdvanceStuffCabbageSlideOut,
+                               NopStuffCabbageState};
 void (*data_02111f68)();
 struct PictureFiles data_02111f6c;
 struct PictureFiles data_0211203c;
@@ -397,7 +405,7 @@ void func_0205dc10(void) {
     v1->mUnk_4e = 0;
     v1->mUnk_3c->mAlpha = 0;
     v1->mUnk_38->mAlpha = 0x1f;
-    v1->mUnk_30 = (struct Unk0205ba0cY *) AddTask(func_0205d0fc, 0x10);
+    v1->mUnk_30 = (struct GuideWork *) AddTask(StuffCabbageGuideInit, 0x10);
     v1->mUnk_44 = v1->mUnk_44 + 1;
 }
 
@@ -431,7 +439,7 @@ void func_0205da78(void) {
         if (v5 > 0xa0) {
             return;
         }
-        v1->mUnk_30->mUnk_20 = 1;
+        v1->mUnk_30->mState = 1;
         v1->mUnk_48 = 1;
         v1->mUnk_4a = v3->mX;
         return;
@@ -439,13 +447,13 @@ void func_0205da78(void) {
     if (v2 == 1) {
         if (v3->mTouch != 1) {
             v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+            v1->mUnk_30->mState = 3;
             return;
         }
         v6 = v3->mX;
         if (v6 > v1->mUnk_4a) {
             v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+            v1->mUnk_30->mState = 3;
             return;
         }
         v7 = v3->mY;
@@ -460,7 +468,7 @@ void func_0205da78(void) {
             return;
         }
         v1->mUnk_48 = 0;
-        v1->mUnk_30->mUnk_20 = 3;
+        v1->mUnk_30->mState = 3;
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
@@ -468,7 +476,7 @@ void func_0205da78(void) {
     }
     v1->mUnk_4e = 0;
     v1->mUnk_48 = 0;
-    v1->mUnk_30->mUnk_20 = 5;
+    v1->mUnk_30->mState = 5;
     v1->mUnk_44 = v1->mUnk_44 + 1;
 }
 
@@ -502,7 +510,7 @@ void func_0205d8ec(void) {
         if (v5 < 0x50) {
             return;
         }
-        v1->mUnk_30->mUnk_20 = 1;
+        v1->mUnk_30->mState = 1;
         v1->mUnk_48 = 1;
         v1->mUnk_4c = v3->mY;
         return;
@@ -510,13 +518,13 @@ void func_0205d8ec(void) {
     if (v2 == 1) {
         if (v3->mTouch != 1) {
             v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+            v1->mUnk_30->mState = 3;
             return;
         }
         v6 = v3->mY;
         if (v6 < v1->mUnk_4c) {
             v1->mUnk_48 = 0;
-            v1->mUnk_30->mUnk_20 = 3;
+            v1->mUnk_30->mState = 3;
             return;
         }
         v7 = v3->mX;
@@ -530,7 +538,7 @@ void func_0205d8ec(void) {
             return;
         }
         v1->mUnk_48 = 0;
-        v1->mUnk_30->mUnk_20 = 3;
+        v1->mUnk_30->mState = 3;
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
@@ -538,6 +546,6 @@ void func_0205d8ec(void) {
     }
     v1->mUnk_4e = 0;
     v1->mUnk_48 = 0;
-    v1->mUnk_30->mUnk_20 = 6;
+    v1->mUnk_30->mState = 6;
     v1->mUnk_44 = v1->mUnk_44 + 1;
 }

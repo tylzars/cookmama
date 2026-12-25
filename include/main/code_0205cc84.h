@@ -3,25 +3,25 @@
 #include "types.h"
 #include "main/code_0201c690.h"
 
-struct Unk0205ba0cY;
+struct GuideWork;
 
-extern u8 data_020bc7f0[];
-extern struct PictureFiles data_02111f00;
+extern u8 gCutSquidBgPaletteName[];
+extern struct PictureFiles gCutSquidFontFiles;
 extern struct PictureFiles data_02111fd4;
 
-void func_0205cc84(void);
-void func_0205ccc8(void);
-void func_0205ccfc(void);
-s32 func_0205cd64(void);
-void func_0205ce28(void);
-void func_0205ce44(void);
-void func_0205ce80(void);
-void func_0205cf14(struct Unk0205ba0cY *a0);
-void func_0205cf24(void);
-void func_0205d0fc(void);
-void func_0205d178(void);
-void func_0205d184(void);
-void func_0205d2a4(void);
-void func_0205d448(void);
-void func_0205d5d4(void);
-void func_0205d760(void);
+void CutSquidStart(void);
+void CutSquidRelease(void);
+void CutSquidLoad(void);
+s32 CutSquidLoadScreen(void);
+void CutSquidExit(void);
+void CutSquidUpdate(void);
+void CutSquidInit(void);
+void StuffCabbageGuideExit(struct GuideWork *guide);
+void AdvanceStuffCabbageGuide(void);
+void StuffCabbageGuideInit(void);
+void NopStuffCabbageState(void);
+void AdvanceStuffCabbageSlideOut(void);
+void AdvanceStuffCabbageRollDown(void);
+void AdvanceStuffCabbageRollRight(void);
+void AdvanceStuffCabbageRollLeft(void);
+void AdvanceStuffCabbageRollUp(void);

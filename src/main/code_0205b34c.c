@@ -26,16 +26,16 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02111d5c;
-struct PictureFiles data_02111e98;
+struct PictureFiles gChopSp10Files;
+struct PictureFiles gCutSquidSp00Files;
 
-s32 data_020bc244[5] = {7, 0, 4, 0xa, 1};
-struct Unk020bc3f8 data_020bc3f8[5] = {{0xb4, 0x19, {0}, 0, 0, 0x50, 0x50, 8, 1, 8, 0x66},
-                                       {0xb4, 0xa, {0}, 0, 0, 0x50, 0x50, 4, 0, 0x10, 0x66},
-                                       {0xf0, 0xc, {0}, 0, 0, 0x70, 0x20, 4, 0, 0x18, 0x62},
-                                       {0x12c, 0xd, {0}, 0, 0, 0x98, 0x30, 4, 0, 0x20, 0x63},
-                                       {0x168, 0x17, {0}, 0, 0, 0xcc, 0x30, 4, 1, 0x28, 0x63}};
-struct Unk020bc3f8 data_020bc45c[19] = {
+s32 gChopRoundKinds[5] = {7, 0, 4, 0xa, 1};
+struct ChopParams gChopRoundParams[5] = {{0xb4, 0x19, {0}, 0, 0, 0x50, 0x50, 8, 1, 8, 0x66},
+                                         {0xb4, 0xa, {0}, 0, 0, 0x50, 0x50, 4, 0, 0x10, 0x66},
+                                         {0xf0, 0xc, {0}, 0, 0, 0x70, 0x20, 4, 0, 0x18, 0x62},
+                                         {0x12c, 0xd, {0}, 0, 0, 0x98, 0x30, 4, 0, 0x20, 0x63},
+                                         {0x168, 0x17, {0}, 0, 0, 0xcc, 0x30, 4, 1, 0x28, 0x63}};
+struct ChopParams gChopKindParams[19] = {
     {0x12c, 0xa, {0}, 0, 0, 0x50, 0x50, 4, 0, 0x10, 0x66},  {0x258, 0x17, {0}, 0, 0, 0xcc, 0x30, 4, 1, 0x28, 0x63},
     {0x12c, 0x14, {0}, 0, 0, 0xa0, 0x38, 8, 1, 0x12, 0x61}, {0x12c, 0xb, {0}, 0, 0, 0x64, 0x48, 4, 0, 0x14, 0x64},
     {0x168, 0xc, {0}, 0, 0, 0x70, 0x20, 4, 0, 0x18, 0x62},  {0x12c, 0x18, {0}, 0, 0, 0x30, 0x50, 4, 1, 0xa, 0x65},
@@ -46,297 +46,297 @@ struct Unk020bc3f8 data_020bc45c[19] = {
     {0x12c, 0x15, {0}, 0, 0, 0x98, 0x38, 8, 1, 0x11, 0x61}, {0x12c, 0x16, {0}, 0, 0, 0x40, 0x30, 4, 1, 0xe, 0x62},
     {0x258, 0xa, {0}, 0, 0, 0x50, 0x50, 4, 0, 0x10, 0},     {0x12c, 0x1c, {0}, 0, 0, 0xc0, 0x20, 8, 1, 0x12, 0x61},
     {0x12c, 0x1d, {0}, 0, 0, 0x58, 0x50, 4, 1, 0x15, 0x61}};
-char data_020bc5d8[12] = "%02d.NCBR";
-char data_020bc5e4[12] = "%02d.NCER";
-char data_020bc5f0[12] = "%02d.NANR";
-char data_020bc5fc[12] = "%02d.NCLR";
-u8 data_020bc608[32] = "data/com/bg/MG_bg01_b00b.NCLR";
-struct PictureFiles data_02111cf4;
-struct PictureFiles data_02111dc4;
+char gChopSpNcbrFormat[12] = "%02d.NCBR";
+char gChopSpNcerFormat[12] = "%02d.NCER";
+char gChopSpNanrFormat[12] = "%02d.NANR";
+char gChopSpNclrFormat[12] = "%02d.NCLR";
+u8 gChopBgPaletteName[32] = "data/com/bg/MG_bg01_b00b.NCLR";
+struct PictureFiles gChopSp00Files;
+struct PictureFiles gChopFontFiles;
 
-void func_0205bc78(void) {
-    struct Unk0205bfd4W *v1;
-    s32 v2;
-    struct TouchState *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    u32 v9;
-    s32 v10;
-    s32 v11;
-    struct Unk0210bc6c *v12;
-    u32 v13;
-    s32 v14;
-    s32 v15;
-    struct Unk0210bc6c *v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+void AdvanceCutSquidStrokeVertical(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Unk0210bc6c *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    u32 angle;
+    u32 dragAngle;
+    s32 dragY;
+    s32 dragX;
+    struct Unk0210bc6c *cutPicture;
+    u32 backAngle;
+    s32 backY;
+    s32 backX;
+    struct Unk0210bc6c *backPicture;
+    s32 index;
+    s32 scaled;
+    s32 next;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_54;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v1->mUnk_48->mUnk_1c;
-        v6 = v3->mX - v4->mX;
-        v5 = v3->mY - v4->mY;
-        v7 = v6 * v6 + v5 * v5;
-        if (v7 < 0x240) {
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x240) {
             return;
         }
-        if (v7 > 0x1000) {
+        if (distanceSquared > 0x1000) {
             return;
         }
-        v8 = FX_Atan2Idx(v5, v6);
-        if (v8 >= 0xb000 && v8 <= 0xd000) {
-            v1->mUnk_54 = 1;
-        } else if (v8 >= 0x3000 && v8 <= 0x5000) {
-            v1->mUnk_54 = 3;
+        angle = FX_Atan2Idx(offsetY, offsetX);
+        if (angle >= 0xb000 && angle <= 0xd000) {
+            work->mDragState = 1;
+        } else if (angle >= 0x3000 && angle <= 0x5000) {
+            work->mDragState = 3;
         }
-        if (v1->mUnk_54 == 0) {
+        if (work->mDragState == 0) {
             return;
         }
-        v1->mUnk_5a = v3->mX;
-        v1->mUnk_56 = v1->mUnk_5a;
-        v1->mUnk_5c = v3->mY;
-        v1->mUnk_58 = v1->mUnk_5c;
-        v1->mUnk_48->mUnk_20 = 1;
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            v9 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 - 2), v3->mX - v1->mUnk_56);
-            if (v9 >= 0x3000 && v9 <= 0x5000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v11 = v3->mX - v1->mUnk_5a;
-                v10 = v3->mY - v1->mUnk_5c;
-                if (v11 * v11 + v10 * v10 < 0x900) {
+    if (dragState == 1) {
+        if (touch->mTouch == 1) {
+            dragAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - work->mPrevTouchX);
+            if (dragAngle >= 0x3000 && dragAngle <= 0x5000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x900) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                v12 = v1->mUnk_1c[v1->mUnk_4c];
-                SetPictureCell(v12, v12->mImageIndex + 7);
-                func_0205bc1c(6);
+                work->mDragState = 2;
+                cutPicture = work->mPictures[work->mStrokeIndex];
+                SetPictureCell(cutPicture, cutPicture->mImageIndex + 7);
+                CutSquidShowStrokeMark(6);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = v1->mUnk_4c + 3;
+            work->mDragState = 0;
+            work->mGuideTask->mState = work->mStrokeIndex + 3;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = v1->mUnk_4c + 3;
+        work->mDragState = 0;
+        work->mGuideTask->mState = work->mStrokeIndex + 3;
         return;
     }
-    if (v2 == 3) {
-        if (v3->mTouch == 1) {
-            v13 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 + 2), v3->mX - v1->mUnk_56);
-            if (v13 >= 0xb000 && v13 <= 0xd000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v15 = v3->mX - v1->mUnk_5a;
-                v14 = v3->mY - v1->mUnk_5c;
-                if (v15 * v15 + v14 * v14 < 0x900) {
+    if (dragState == 3) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - work->mPrevTouchX);
+            if (backAngle >= 0xb000 && backAngle <= 0xd000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x900) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                v16 = v1->mUnk_1c[v1->mUnk_4c];
-                SetPictureCell(v16, v16->mImageIndex + 7);
-                func_0205bc1c(6);
+                work->mDragState = 2;
+                backPicture = work->mPictures[work->mStrokeIndex];
+                SetPictureCell(backPicture, backPicture->mImageIndex + 7);
+                CutSquidShowStrokeMark(6);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = v1->mUnk_4c + 3;
+            work->mDragState = 0;
+            work->mGuideTask->mState = work->mStrokeIndex + 3;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = v1->mUnk_4c + 3;
+        work->mDragState = 0;
+        work->mGuideTask->mState = work->mStrokeIndex + 3;
         return;
     }
-    v1->mUnk_64 = v1->mUnk_64 + 1;
-    v17 = v1->mUnk_4c;
-    v18 = v1->mUnk_64 * (0x20 - (v17 - 4 << 1));
-    v1->mUnk_1c[v17]->mX = v18 / 0x10 + 0x68;
-    if (v1->mUnk_64 != 0x10) {
+    work->mStateFrames = work->mStateFrames + 1;
+    index = work->mStrokeIndex;
+    scaled = work->mStateFrames * (0x20 - (index - 4 << 1));
+    work->mPictures[index]->mX = scaled / 0x10 + 0x68;
+    if (work->mStateFrames != 0x10) {
         return;
     }
-    v1->mUnk_54 = 0;
-    v1->mUnk_64 = 0;
-    v1->mUnk_4c = v1->mUnk_4c + 1;
-    v19 = v1->mUnk_4c;
-    if (v19 < 0xa) {
-        v1->mUnk_48->mUnk_20 = v19 + 3;
+    work->mDragState = 0;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    next = work->mStrokeIndex;
+    if (next < 0xa) {
+        work->mGuideTask->mState = next + 3;
     }
 }
 
-void func_0205bc1c(s32 a0) {
-    struct Unk0205bfd4W *v1;
-    struct Unk0210bc6c *v2;
+void CutSquidShowStrokeMark(s32 anim) {
+    struct CutSquidWork *work;
+    struct Unk0210bc6c *picture;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_02111e98, 0, a0, 0x40);
-    v2->mX = v1->mUnk_48->mUnk_1c->mX;
-    v2->mY = v1->mUnk_48->mUnk_1c->mY;
+    work = GetCurrentTask();
+    picture = CreatePicture(1, &gCutSquidSp00Files, 0, anim, 0x40);
+    picture->mX = work->mGuideTask->mPicture->mX;
+    picture->mY = work->mGuideTask->mPicture->mY;
 }
 
-void func_0205bba8(void) {
-    struct Unk0205ba0cY *v1;
+void CutSquidGuideInit(void) {
+    struct GuideWork *guide;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02111e98, 0, -1, 0);
-    v1->mUnk_1c->mX = 0xd0;
-    v1->mUnk_1c->mY = 0x60;
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_14 = func_0205b9fc;
-    v1->mUnk_00 = func_0205ba0c;
+    guide = GetCurrentTask();
+    guide->mPicture = CreatePicture(1, &gCutSquidSp00Files, 0, -1, 0);
+    guide->mPicture->mX = 0xd0;
+    guide->mPicture->mY = 0x60;
+    guide->mPicture->mAlpha = 0;
+    guide->mExitCallback = CutSquidGuideExit;
+    guide->mUpdateCallback = AdvanceCutSquidGuide;
 }
 
-void func_0205ba0c(void) {
-    struct Unk0205ba0cY *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvanceCutSquidGuide(void) {
+    struct GuideWork *guide;
+    s32 state;
+    s32 angle;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    if (v2 > 0) {
-        if (v2 == 1) {
-            v1->mUnk_1c->mAlpha = 0;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+    guide = GetCurrentTask();
+    state = guide->mState;
+    if (state > 0) {
+        if (state == 1) {
+            guide->mPicture->mAlpha = 0;
+            guide->mState = guide->mState + 1;
             return;
         }
-        if (v2 == 3) {
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 3) {
+            guide->mBlinkFrames = 0;
+            guide->mState = 0;
             return;
         }
-        if (v2 < 4) {
+        if (state < 4) {
             return;
         }
-        switch (v2) {
+        switch (state) {
             case 4:
-                SetPictureAnim(v1->mUnk_1c, 4);
-                v1->mUnk_1c->mX = 0x30;
-                v1->mUnk_1c->mY = 0x58;
+                SetPictureAnim(guide->mPicture, 4);
+                guide->mPicture->mX = 0x30;
+                guide->mPicture->mY = 0x58;
                 break;
             case 5:
-                SetPictureAnim(v1->mUnk_1c, 3);
-                v1->mUnk_1c->mX = 0x30;
-                v1->mUnk_1c->mY = 0x68;
+                SetPictureAnim(guide->mPicture, 3);
+                guide->mPicture->mX = 0x30;
+                guide->mPicture->mY = 0x68;
                 break;
             case 6:
-                SetPictureAnim(v1->mUnk_1c, 1);
-                v1->mUnk_1c->mX = 0x58;
-                v1->mUnk_1c->mY = 0x60;
+                SetPictureAnim(guide->mPicture, 1);
+                guide->mPicture->mX = 0x58;
+                guide->mPicture->mY = 0x60;
                 break;
             default:
-                SetPictureAnim(v1->mUnk_1c, 2);
-                v1->mUnk_1c->mX = 0x78 - (v1->mUnk_20 - 7 << 4);
-                v1->mUnk_1c->mY = 0x60;
+                SetPictureAnim(guide->mPicture, 2);
+                guide->mPicture->mX = 0x78 - (guide->mState - 7 << 4);
+                guide->mPicture->mY = 0x60;
                 break;
         }
-        v1->mUnk_1c->mAlpha = 0x1f;
-        v1->mUnk_24 = 0;
-        v1->mUnk_20 = 2;
+        guide->mPicture->mAlpha = 0x1f;
+        guide->mBlinkFrames = 0;
+        guide->mState = 2;
         return;
     }
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    if (v1->mUnk_24 >= 0x20) {
-        v1->mUnk_24 = 0;
+    guide->mBlinkFrames = guide->mBlinkFrames + 1;
+    if (guide->mBlinkFrames >= 0x20) {
+        guide->mBlinkFrames = 0;
     }
-    v3 = v1->mUnk_24 << 0xf;
-    v4 = data_0207c53c[v3 / 32 >> 4].mUnk_00[0] * 0x1f;
-    v1->mUnk_1c->mAlpha = v4 / 0x1000;
+    angle = guide->mBlinkFrames << 0xf;
+    scaled = data_0207c53c[angle / 32 >> 4].mUnk_00[0] * 0x1f;
+    guide->mPicture->mAlpha = scaled / 0x1000;
 }
 
-void func_0205b9fc(struct Unk0205ba0cY *a0) {
-    FreePictureAndClearPointer(&a0->mUnk_1c);
+void CutSquidGuideExit(struct GuideWork *guide) {
+    FreePictureAndClearPointer(&guide->mPicture);
 }
 
-void func_0205b8d4(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
-    s32 v3;
+void ChopInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02111ce8 = 0;
-    v2->mUnk_1c = 1;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 5;
-        data_02111cec = data_020bc244[v2->mStage.mStageIndex];
-        data_02111cf0 = &data_020bc3f8[v2->mStage.mStageIndex];
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gChopNextScene = NULL;
+    cooking->mUnk_1c = 1;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 5;
+        gChopKind = gChopRoundKinds[cooking->mStage.mStageIndex];
+        gChopParams = &gChopRoundParams[cooking->mStage.mStageIndex];
     } else {
-        v3 = v2->mUnk_14;
-        data_02111cec = v3;
-        if (v3 >= 0x13) {
-            data_02111cec = 0;
+        variant = cooking->mUnk_14;
+        gChopKind = variant;
+        if (variant >= 0x13) {
+            gChopKind = 0;
         }
-        data_02111cf0 = &data_020bc45c[data_02111cec];
+        gChopParams = &gChopKindParams[gChopKind];
     }
-    func_0205b7b8();
-    func_0205b6cc();
+    ChopLoadScreen();
+    ChopLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0205b630, 0x10);
-    v1->mUpdateCallback = func_0205b898;
-    v1->mExitCallback = func_0205b87c;
+    AddTask(ChopStart, 0x10);
+    task->mUpdateCallback = ChopUpdate;
+    task->mExitCallback = ChopExit;
     SetDisplaysOn(1);
 }
 
-void func_0205b898(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void ChopUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111ce8;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02111ce8 = 0;
+    task = GetCurrentTask();
+    nextScene = gChopNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gChopNextScene = NULL;
     }
 }
 
-void func_0205b87c(void) {
+void ChopExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0205b698();
+    ChopRelease();
 }
 
-s32 func_0205b7b8(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 ChopLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
          1},
-        {{2, "data/com/bg/MG_bg01_b00b.NCGR", 0, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 3},
+        {{2, "data/com/bg/MG_bg01_b00b.NCGR", NULL, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 3},
     };
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 5, data_020bc608);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 5, gChopBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0205b6cc(void) {
-    struct PictureFileNames b0[2] = {
+void ChopLoad(void) {
+    struct PictureFileNames names[2] = {
         {{0, 0, "data/yama/sp/MG019_sp00.NCBR", "data/yama/sp/MG019_sp00.NCER", "data/yama/sp/MG019_sp00.NANR",
           "data/yama/sp/MG019_sp00.NCLR"}},
         {{0,
@@ -349,88 +349,88 @@ void func_0205b6cc(void) {
           97280}},
     };
 
-    OS_SPrintf((char *) (b0[1].mSource.mNcbrName + 0x15), data_020bc5d8, data_02111cf0->mUnk_02);
-    OS_SPrintf((char *) (b0[1].mSource.mCellsName + 0x15), data_020bc5e4, data_02111cf0->mUnk_02);
-    OS_SPrintf((char *) (b0[1].mSource.mCellAnimsName + 0x15), data_020bc5f0, data_02111cf0->mUnk_02);
-    OS_SPrintf((char *) (b0[1].mSource.mPaletteName + 0x15), data_020bc5fc, data_02111cf0->mUnk_02);
-    LoadPictureFiles(&b0[0], &data_02111cf4);
-    LoadPictureFiles(&b0[1], &data_02111d5c);
+    OS_SPrintf((char *) (names[1].mSource.mNcbrName + 0x15), gChopSpNcbrFormat, gChopParams->mFileNumber);
+    OS_SPrintf((char *) (names[1].mSource.mCellsName + 0x15), gChopSpNcerFormat, gChopParams->mFileNumber);
+    OS_SPrintf((char *) (names[1].mSource.mCellAnimsName + 0x15), gChopSpNanrFormat, gChopParams->mFileNumber);
+    OS_SPrintf((char *) (names[1].mSource.mPaletteName + 0x15), gChopSpNclrFormat, gChopParams->mFileNumber);
+    LoadPictureFiles(&names[0], &gChopSp00Files);
+    LoadPictureFiles(&names[1], &gChopSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_02111dc4);
+    LoadFontFiles(2, &gChopFontFiles);
 }
 
-void func_0205b698(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void ChopRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02111cf4;
-    v2 = 0;
+    files = &gChopSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_0205b630(void) {
-    struct Unk0205b010V *v1;
+void ChopStart(void) {
+    struct ChopWork *work;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_02111dc4);
-    func_0206ce20(&v1->mUnk_30, data_02111cf0->mUnk_10, 1);
+    work = GetCurrentTask();
+    PrintStepTitle(&gChopFontFiles);
+    func_0206ce20(&work->mCutCount, gChopParams->mCutCount, 1);
     AddTask(InitClock, 0x15);
-    SetClockFrameCount(data_02111cf0->mUnk_00);
-    func_0205b34c();
-    v1->mUnk_00 = func_0205b1c4;
+    SetClockFrameCount(gChopParams->mClockFrameCount);
+    ChopCreatePictures();
+    work->mUpdateCallback = ChopWaitStart;
 }
 
-void func_0205b34c(void) {
-    struct Unk0205b010V *v1;
-    struct Unk020bc3f8 *v2;
-    struct Unk020bc3f8 *v3;
-    struct Unk020bc3f8 *v4;
-    struct Unk020bc3f8 *v5;
-    struct Unk020bc3f8 *v6;
+void ChopCreatePictures(void) {
+    struct ChopWork *work;
+    struct ChopParams *params;
+    struct ChopParams *kind17Params;
+    struct ChopParams *otherParams;
+    struct ChopParams *kind17KnifeParams;
+    struct ChopParams *knifeParams;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(2, &data_02111d5c, 0, -1, 0);
-    v1->mUnk_1c->mX = 0x68 - (data_02111cf0->mUnk_08 / 2);
-    v1->mUnk_1c->mY = 0x58 - (data_02111cf0->mUnk_0a / 2);
-    v1->mUnk_1c->mPriority = 0x3f;
-    v2 = data_02111cf0;
-    SetImagePictureRect(v1->mUnk_1c, v2->mUnk_04, v2->mUnk_06, v2->mUnk_08, v2->mUnk_0a);
-    v1->mUnk_1c->mQuad->mPaletteNumber = 0;
-    v1->mUnk_20 = CreatePicture(1, &data_02111cf4, 0, -1, 0);
-    if (data_02111cec == 0x11) {
-        v3 = data_02111cf0;
-        v1->mUnk_20->mX = (v3->mUnk_08 / 2) + 0x24 - v3->mUnk_0c;
+    work = GetCurrentTask();
+    work->mFoodPicture = CreatePicture(2, &gChopSp10Files, 0, -1, 0);
+    work->mFoodPicture->mX = 0x68 - (gChopParams->mWidth / 2);
+    work->mFoodPicture->mY = 0x58 - (gChopParams->mHeight / 2);
+    work->mFoodPicture->mPriority = 0x3f;
+    params = gChopParams;
+    SetImagePictureRect(work->mFoodPicture, params->mSrcX, params->mSrcY, params->mWidth, params->mHeight);
+    work->mFoodPicture->mQuad->mPaletteNumber = 0;
+    work->mSlidingPicture = CreatePicture(1, &gChopSp00Files, 0, -1, 0);
+    if (gChopKind == 0x11) {
+        kind17Params = gChopParams;
+        work->mSlidingPicture->mX = (kind17Params->mWidth / 2) + 0x24 - kind17Params->mSliceWidth;
     } else {
-        v4 = data_02111cf0;
-        v1->mUnk_20->mX = (v4->mUnk_08 / 2) + 0x44 - v4->mUnk_0c;
+        otherParams = gChopParams;
+        work->mSlidingPicture->mX = (otherParams->mWidth / 2) + 0x44 - otherParams->mSliceWidth;
     }
-    v1->mUnk_20->mY = 0x48;
-    v1->mUnk_20->mPriority = 0xa;
-    v1->mUnk_24 = CreatePicture(1, &data_02111cf4, 1, -1, 0);
-    v1->mUnk_24->mX = v1->mUnk_20->mX + 4;
-    v1->mUnk_24->mY = v1->mUnk_20->mY + 4;
-    v1->mUnk_24->mAlpha = 8;
-    v1->mUnk_24->mPriority = 0xc;
-    if (data_02111cec == 0x11) {
-        v1->mUnk_28 = CreatePicture(1, &data_02111cf4, 0xd, -1, 0x80);
-        v5 = data_02111cf0;
-        v1->mUnk_28->mX = (v5->mUnk_08 / 2) + 0x54 - v5->mUnk_0c;
-        v1->mUnk_28->mY = 0x67 - (data_02111cf0->mUnk_0a / 2);
-        v1->mUnk_28->mPriority = 0xb;
-        v1->mUnk_2c = CreatePicture(1, &data_02111cf4, 0xc, -1, 0);
-        v1->mUnk_2c->mX = v1->mUnk_28->mX + data_02111cf0->mUnk_0c;
-        v1->mUnk_2c->mY = v1->mUnk_28->mY;
-        v1->mUnk_2c->mPriority = 0x3d;
-        v1->mUnk_2c->mAlpha = 0;
+    work->mSlidingPicture->mY = 0x48;
+    work->mSlidingPicture->mPriority = 0xa;
+    work->mSlidingShadowPicture = CreatePicture(1, &gChopSp00Files, 1, -1, 0);
+    work->mSlidingShadowPicture->mX = work->mSlidingPicture->mX + 4;
+    work->mSlidingShadowPicture->mY = work->mSlidingPicture->mY + 4;
+    work->mSlidingShadowPicture->mAlpha = 8;
+    work->mSlidingShadowPicture->mPriority = 0xc;
+    if (gChopKind == 0x11) {
+        work->mKnifePicture = CreatePicture(1, &gChopSp00Files, 0xd, -1, 0x80);
+        kind17KnifeParams = gChopParams;
+        work->mKnifePicture->mX = (kind17KnifeParams->mWidth / 2) + 0x54 - kind17KnifeParams->mSliceWidth;
+        work->mKnifePicture->mY = 0x67 - (gChopParams->mHeight / 2);
+        work->mKnifePicture->mPriority = 0xb;
+        work->mSecondPicture = CreatePicture(1, &gChopSp00Files, 0xc, -1, 0);
+        work->mSecondPicture->mX = work->mKnifePicture->mX + gChopParams->mSliceWidth;
+        work->mSecondPicture->mY = work->mKnifePicture->mY;
+        work->mSecondPicture->mPriority = 0x3d;
+        work->mSecondPicture->mAlpha = 0;
         return;
     }
-    v1->mUnk_28 = CreatePicture(1, &data_02111cf4, 0x10, -1, 0x80);
-    v6 = data_02111cf0;
-    v1->mUnk_28->mX = (v6->mUnk_08 / 2) + 0x68 - v6->mUnk_0c;
-    v1->mUnk_28->mY = 0x78;
-    v1->mUnk_28->mPriority = 0xb;
+    work->mKnifePicture = CreatePicture(1, &gChopSp00Files, 0x10, -1, 0x80);
+    knifeParams = gChopParams;
+    work->mKnifePicture->mX = (knifeParams->mWidth / 2) + 0x68 - knifeParams->mSliceWidth;
+    work->mKnifePicture->mY = 0x78;
+    work->mKnifePicture->mPriority = 0xb;
 }

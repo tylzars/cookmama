@@ -13,454 +13,457 @@
 #include "main/code_0205b34c.h"
 #include "main/code_0206e6a4.h"
 
-void (*data_02111e2c)();
-struct PictureFiles data_02111e30;
+void (*gCutSquidNextScene)();
+struct PictureFiles gCutSquidSp10Files;
 
-void (*data_020bc7c8[10])() = {func_0205c938, func_0205c61c, func_0205c310, func_0205bfd4, func_0205bc78,
-                               func_0205bc78, func_0205bc78, func_0205bc78, func_0205bc78, func_0205bc78};
+void (*gCutSquidStrokes[10])() = {AdvanceCutSquidPullRight,      AdvanceCutSquidStrokeRising,
+                                  AdvanceCutSquidStrokeFalling,  AdvanceCutSquidStrokeAcross,
+                                  AdvanceCutSquidStrokeVertical, AdvanceCutSquidStrokeVertical,
+                                  AdvanceCutSquidStrokeVertical, AdvanceCutSquidStrokeVertical,
+                                  AdvanceCutSquidStrokeVertical, AdvanceCutSquidStrokeVertical};
 
-void func_0205cba8(void) {
-    struct Unk0205bfd4W *v2 = GetCurrentTask();
-    s16 v3;
-    s32 b16[11] = {10, 4, 6, 7, 16, 17, 18, 19, 20, 21, 22};
+void CutSquidCreatePictures(void) {
+    struct CutSquidWork *work = GetCurrentTask();
+    s16 i;
+    s32 images[11] = {10, 4, 6, 7, 16, 17, 18, 19, 20, 21, 22};
 
-    for (v3 = 0; v3 < 0xb; v3++) {
-        v2->mUnk_1c[v3] = CreatePicture(1, &data_02111e30, b16[v3], -1, 0x80);
-        v2->mUnk_1c[v3]->mX = 0x68;
-        v2->mUnk_1c[v3]->mY = 0x60;
-        v2->mUnk_1c[v3]->mPriority = v3 == 1 ? 0x1e : 0x14;
-        if (v3 >= 4) {
-            v2->mUnk_1c[v3]->mAlpha = 0;
+    for (i = 0; i < 0xb; i++) {
+        work->mPictures[i] = CreatePicture(1, &gCutSquidSp10Files, images[i], -1, 0x80);
+        work->mPictures[i]->mX = 0x68;
+        work->mPictures[i]->mY = 0x60;
+        work->mPictures[i]->mPriority = i == 1 ? 0x1e : 0x14;
+        if (i >= 4) {
+            work->mPictures[i]->mAlpha = 0;
         }
     }
 }
 
-void func_0205cb64(void) {
-    struct Unk0205bfd4W *v1;
+void CutSquidWaitStart(void) {
+    struct CutSquidWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    v1->mUnk_48 = (struct Unk0205ba0cY *) AddTask(func_0205bba8, 0x15);
-    v1->mUnk_00 = func_0205cb08;
+    work->mGuideTask = (struct GuideWork *) AddTask(CutSquidGuideInit, 0x15);
+    work->mUpdateCallback = CutSquidPlay;
 }
 
-void func_0205cb08(void) {
-    struct Unk0205bfd4W *v1;
+void CutSquidPlay(void) {
+    struct CutSquidWork *work;
 
-    v1 = GetCurrentTask();
-    data_020bc7c8[v1->mUnk_4c]();
-    if ((v1->mUnk_54 == 2 || GetClockState() != 2) && v1->mUnk_4c != 0xa) {
+    work = GetCurrentTask();
+    gCutSquidStrokes[work->mStrokeIndex]();
+    if ((work->mDragState == 2 || GetClockState() != 2) && work->mStrokeIndex != 0xa) {
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_0205ca88;
+    work->mUpdateCallback = CutSquidWaitEnd;
 }
 
-void func_0205ca88(void) {
-    struct Unk0205bfd4W *v1;
-    s32 v2;
+void CutSquidWaitEnd(void) {
+    struct CutSquidWork *work;
+    s32 count;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_64 == 0) {
-        v2 = v1->mUnk_4c;
-        if (v2 == 0xa) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        count = work->mStrokeIndex;
+        if (count == 0xa) {
             RecordStepResult(0);
-        } else if (v2 >= 8) {
+        } else if (count >= 8) {
             RecordStepResult(1);
         } else {
             RecordStepResult(2);
         }
     }
-    v1->mUnk_64 = v1->mUnk_64 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02111e2c = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gCutSquidNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_0205c938(void) {
-    struct Unk0205bfd4W *v1;
-    s32 v2;
-    struct TouchState *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
+void AdvanceCutSquidPullRight(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Unk0210bc6c *picture;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_54;
-    if (v2 == 0) {
-        if (IsPicturePressed(v1->mUnk_1c[1], 0) == 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == 0) {
+        if (IsPicturePressed(work->mPictures[1], 0) == 0) {
             return;
         }
-        v1->mUnk_54 = 1;
-        v1->mUnk_56 = v3->mX;
-        v1->mUnk_1c[1]->mX = 0x6c;
-        v1->mUnk_48->mUnk_20 = 1;
+        work->mDragState = 1;
+        work->mPrevTouchX = touch->mX;
+        work->mPictures[1]->mX = 0x6c;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            if (v3->mX - v1->mUnk_56 <= 0x18) {
+    if (dragState == 1) {
+        if (touch->mTouch == 1) {
+            if (touch->mX - work->mPrevTouchX <= 0x18) {
                 return;
             }
             PlaySoundEffect(0x68);
-            v1->mUnk_54 = 2;
+            work->mDragState = 2;
             return;
         }
-        v1->mUnk_1c[1]->mX = 0x68;
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 3;
+        work->mPictures[1]->mX = 0x68;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 3;
         return;
     }
-    v1->mUnk_64 = v1->mUnk_64 + 1;
-    v4 = v1->mUnk_1c[1];
-    v4->mX = v4->mX + 2;
-    v5 = v1->mUnk_64 * 0x1f;
-    v1->mUnk_1c[1]->mAlpha = 0x1f - v5 / 0x20;
-    if (v1->mUnk_64 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    picture = work->mPictures[1];
+    picture->mX = picture->mX + 2;
+    scaled = work->mStateFrames * 0x1f;
+    work->mPictures[1]->mAlpha = 0x1f - scaled / 0x20;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_54 = 0;
-    v1->mUnk_64 = 0;
-    v1->mUnk_4c = v1->mUnk_4c + 1;
-    v1->mUnk_48->mUnk_20 = 4;
+    work->mDragState = 0;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 4;
 }
 
-void func_0205c61c(void) {
-    struct Unk0205bfd4W *v1;
-    s32 v2;
-    struct TouchState *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    u32 v12;
-    s32 v13;
-    s32 v14;
-    struct Unk0210bc6c *v15;
-    s32 v16;
+void AdvanceCutSquidStrokeRising(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Unk0210bc6c *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    s32 angle;
+    s32 dragAngle;
+    s32 dragY;
+    s32 dragX;
+    u32 backAngle;
+    s32 backY;
+    s32 backX;
+    struct Unk0210bc6c *picture;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_54;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v1->mUnk_48->mUnk_1c;
-        v6 = v3->mX - v4->mX;
-        v5 = v3->mY - v4->mY;
-        v7 = v6 * v6 + v5 * v5;
-        if (v7 < 0x240) {
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x240) {
             return;
         }
-        if (v7 > 0x900) {
+        if (distanceSquared > 0x900) {
             return;
         }
-        v8 = FX_Atan2Idx(v5, v6);
-        if ((u32) v8 >= 0x6000 && (u32) v8 <= 0x8000) {
-            v1->mUnk_54 = 1;
-        } else if ((u32) v8 >= 0xe000 && v8 <= 0x10000) {
-            v1->mUnk_54 = 3;
+        angle = FX_Atan2Idx(offsetY, offsetX);
+        if ((u32) angle >= 0x6000 && (u32) angle <= 0x8000) {
+            work->mDragState = 1;
+        } else if ((u32) angle >= 0xe000 && angle <= 0x10000) {
+            work->mDragState = 3;
         }
-        if (v1->mUnk_54 == 0) {
+        if (work->mDragState == 0) {
             return;
         }
-        v1->mUnk_5a = v3->mX;
-        v1->mUnk_56 = v1->mUnk_5a;
-        v1->mUnk_5c = v3->mY;
-        v1->mUnk_58 = v1->mUnk_5c;
-        v1->mUnk_48->mUnk_20 = 1;
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            v9 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 + 2), v3->mX - (v1->mUnk_56 - 2));
-            if ((u32) v9 >= 0xe000 && v9 <= 0x10000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v11 = v3->mX - v1->mUnk_5a;
-                v10 = v3->mY - v1->mUnk_5c;
-                if (v11 * v11 + v10 * v10 < 0x640) {
+    if (dragState == 1) {
+        if (touch->mTouch == 1) {
+            dragAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - (work->mPrevTouchX - 2));
+            if ((u32) dragAngle >= 0xe000 && dragAngle <= 0x10000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x640) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                func_0205bc1c(8);
+                work->mDragState = 2;
+                CutSquidShowStrokeMark(8);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = 4;
+            work->mDragState = 0;
+            work->mGuideTask->mState = 4;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 4;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 4;
         return;
     }
-    if (v2 == 3) {
-        if (v3->mTouch == 1) {
-            v12 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 - 2), v3->mX - (v1->mUnk_56 + 2));
-            if (v12 >= 0x6000 && v12 <= 0x8000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v14 = v3->mX - v1->mUnk_5a;
-                v13 = v3->mY - v1->mUnk_5c;
-                if (v14 * v14 + v13 * v13 < 0x640) {
+    if (dragState == 3) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX + 2));
+            if (backAngle >= 0x6000 && backAngle <= 0x8000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x640) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                func_0205bc1c(8);
+                work->mDragState = 2;
+                CutSquidShowStrokeMark(8);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = 4;
+            work->mDragState = 0;
+            work->mGuideTask->mState = 4;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 4;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 4;
         return;
     }
-    v1->mUnk_64 = v1->mUnk_64 + 1;
-    v15 = v1->mUnk_1c[2];
-    v15->mY = v15->mY - 2;
-    v16 = v1->mUnk_64 * 0x1f;
-    v1->mUnk_1c[2]->mAlpha = 0x1f - v16 / 0x20;
-    if (v1->mUnk_64 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    picture = work->mPictures[2];
+    picture->mY = picture->mY - 2;
+    scaled = work->mStateFrames * 0x1f;
+    work->mPictures[2]->mAlpha = 0x1f - scaled / 0x20;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_54 = 0;
-    v1->mUnk_64 = 0;
-    v1->mUnk_4c = v1->mUnk_4c + 1;
-    v1->mUnk_48->mUnk_20 = 5;
+    work->mDragState = 0;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 5;
 }
 
-void func_0205c310(void) {
-    struct Unk0205bfd4W *v1;
-    s32 v2;
-    struct TouchState *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    s32 v9;
-    s32 v10;
-    u32 v11;
-    s32 v12;
-    s32 v13;
-    struct Unk0210bc6c *v14;
-    s32 v15;
+void AdvanceCutSquidStrokeFalling(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Unk0210bc6c *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    u32 angle;
+    s32 dragY;
+    s32 dragX;
+    u32 backAngle;
+    s32 backY;
+    s32 backX;
+    struct Unk0210bc6c *picture;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_54;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v1->mUnk_48->mUnk_1c;
-        v6 = v3->mX - v4->mX;
-        v5 = v3->mY - v4->mY;
-        v7 = v6 * v6 + v5 * v5;
-        if (v7 < 0x240) {
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x240) {
             return;
         }
-        if (v7 > 0x900) {
+        if (distanceSquared > 0x900) {
             return;
         }
-        v8 = FX_Atan2Idx(v5, v6);
-        if (v8 >= 0x8000 && v8 <= 0xa000) {
-            v1->mUnk_54 = 1;
-        } else if (v8 <= 0x2000) {
-            v1->mUnk_54 = 3;
+        angle = FX_Atan2Idx(offsetY, offsetX);
+        if (angle >= 0x8000 && angle <= 0xa000) {
+            work->mDragState = 1;
+        } else if (angle <= 0x2000) {
+            work->mDragState = 3;
         }
-        if (v1->mUnk_54 == 0) {
+        if (work->mDragState == 0) {
             return;
         }
-        v1->mUnk_5a = v3->mX;
-        v1->mUnk_56 = v1->mUnk_5a;
-        v1->mUnk_5c = v3->mY;
-        v1->mUnk_58 = v1->mUnk_5c;
-        v1->mUnk_48->mUnk_20 = 1;
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            if (FX_Atan2Idx(v3->mY - (v1->mUnk_58 - 2), v3->mX - (v1->mUnk_56 - 2)) <= 0x2000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v10 = v3->mX - v1->mUnk_5a;
-                v9 = v3->mY - v1->mUnk_5c;
-                if (v10 * v10 + v9 * v9 < 0x640) {
+    if (dragState == 1) {
+        if (touch->mTouch == 1) {
+            if (FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX - 2)) <= 0x2000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x640) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                func_0205bc1c(7);
+                work->mDragState = 2;
+                CutSquidShowStrokeMark(7);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = 5;
+            work->mDragState = 0;
+            work->mGuideTask->mState = 5;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 5;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 5;
         return;
     }
-    if (v2 == 3) {
-        if (v3->mTouch == 1) {
-            v11 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 + 2), v3->mX - (v1->mUnk_56 + 2));
-            if (v11 >= 0x8000 && v11 <= 0xa000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v13 = v3->mX - v1->mUnk_5a;
-                v12 = v3->mY - v1->mUnk_5c;
-                if (v13 * v13 + v12 * v12 < 0x640) {
+    if (dragState == 3) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY + 2), touch->mX - (work->mPrevTouchX + 2));
+            if (backAngle >= 0x8000 && backAngle <= 0xa000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x640) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                func_0205bc1c(7);
+                work->mDragState = 2;
+                CutSquidShowStrokeMark(7);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = 5;
+            work->mDragState = 0;
+            work->mGuideTask->mState = 5;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 5;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 5;
         return;
     }
-    v1->mUnk_64 = v1->mUnk_64 + 1;
-    v14 = v1->mUnk_1c[3];
-    v14->mY = v14->mY + 2;
-    v15 = v1->mUnk_64 * 0x1f;
-    v1->mUnk_1c[3]->mAlpha = 0x1f - v15 / 0x20;
-    if (v1->mUnk_64 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    picture = work->mPictures[3];
+    picture->mY = picture->mY + 2;
+    scaled = work->mStateFrames * 0x1f;
+    work->mPictures[3]->mAlpha = 0x1f - scaled / 0x20;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    v1->mUnk_54 = 0;
-    v1->mUnk_64 = 0;
-    v1->mUnk_4c = v1->mUnk_4c + 1;
-    v1->mUnk_48->mUnk_20 = 6;
+    work->mDragState = 0;
+    work->mStateFrames = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 6;
 }
 
-void func_0205bfd4(void) {
-    struct Unk0205bfd4W *v1;
-    s32 v2;
-    struct TouchState *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u16 v8;
-    u16 v9;
-    s32 v10;
-    s32 v11;
-    u16 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+void AdvanceCutSquidStrokeAcross(void) {
+    struct CutSquidWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    struct Unk0210bc6c *guidePicture;
+    s32 offsetY;
+    s32 offsetX;
+    s32 distanceSquared;
+    u16 angle;
+    u16 dragAngle;
+    s32 dragY;
+    s32 dragX;
+    u16 backAngle;
+    s32 backY;
+    s32 backX;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_54;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v1->mUnk_48->mUnk_1c;
-        v6 = v3->mX - v4->mX;
-        v5 = v3->mY - v4->mY;
-        v7 = v6 * v6 + v5 * v5;
-        if (v7 < 0x400) {
+        guidePicture = work->mGuideTask->mPicture;
+        offsetX = touch->mX - guidePicture->mX;
+        offsetY = touch->mY - guidePicture->mY;
+        distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared < 0x400) {
             return;
         }
-        if (v7 > 0x1000) {
+        if (distanceSquared > 0x1000) {
             return;
         }
-        v8 = FX_Atan2Idx(v5, v6) + 0x4000;
-        if (v8 >= 0x3000 && v8 <= 0x5000) {
-            v1->mUnk_54 = 1;
-        } else if (v8 >= 0xb000 && v8 <= 0xd000) {
-            v1->mUnk_54 = 3;
+        angle = FX_Atan2Idx(offsetY, offsetX) + 0x4000;
+        if (angle >= 0x3000 && angle <= 0x5000) {
+            work->mDragState = 1;
+        } else if (angle >= 0xb000 && angle <= 0xd000) {
+            work->mDragState = 3;
         }
-        if (v1->mUnk_54 == 0) {
+        if (work->mDragState == 0) {
             return;
         }
-        v1->mUnk_5a = v3->mX;
-        v1->mUnk_56 = v1->mUnk_5a;
-        v1->mUnk_5c = v3->mY;
-        v1->mUnk_58 = v1->mUnk_5c;
-        v1->mUnk_48->mUnk_20 = 1;
+        work->mStartTouchX = touch->mX;
+        work->mPrevTouchX = work->mStartTouchX;
+        work->mStartTouchY = touch->mY;
+        work->mPrevTouchY = work->mStartTouchY;
+        work->mGuideTask->mState = 1;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch == 1) {
-            v9 = FX_Atan2Idx(v3->mY - v1->mUnk_58, v3->mX - (v1->mUnk_56 + 2)) + 0x4000;
-            if (v9 >= 0xb000 && v9 <= 0xd000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v11 = v3->mX - v1->mUnk_5a;
-                v10 = v3->mY - v1->mUnk_5c;
-                if (v11 * v11 + v10 * v10 < 0x1000) {
+    if (dragState == 1) {
+        if (touch->mTouch == 1) {
+            dragAngle = FX_Atan2Idx(touch->mY - work->mPrevTouchY, touch->mX - (work->mPrevTouchX + 2)) + 0x4000;
+            if (dragAngle >= 0xb000 && dragAngle <= 0xd000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                dragX = touch->mX - work->mStartTouchX;
+                dragY = touch->mY - work->mStartTouchY;
+                if (dragX * dragX + dragY * dragY < 0x1000) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                SetPictureAnim(v1->mUnk_1c[0], 0);
-                func_0205bc1c(5);
+                work->mDragState = 2;
+                SetPictureAnim(work->mPictures[0], 0);
+                CutSquidShowStrokeMark(5);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = 6;
+            work->mDragState = 0;
+            work->mGuideTask->mState = 6;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 6;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 6;
         return;
     }
-    if (v2 == 3) {
-        if (v3->mTouch == 1) {
-            v12 = FX_Atan2Idx(v3->mY - v1->mUnk_58, v3->mX - (v1->mUnk_56 - 2)) + 0x4000;
-            if (v12 >= 0x3000 && v12 <= 0x5000) {
-                v1->mUnk_56 = v3->mX;
-                v1->mUnk_58 = v3->mY;
-                v14 = v3->mX - v1->mUnk_5a;
-                v13 = v3->mY - v1->mUnk_5c;
-                if (v14 * v14 + v13 * v13 < 0x1000) {
+    if (dragState == 3) {
+        if (touch->mTouch == 1) {
+            backAngle = FX_Atan2Idx(touch->mY - work->mPrevTouchY, touch->mX - (work->mPrevTouchX - 2)) + 0x4000;
+            if (backAngle >= 0x3000 && backAngle <= 0x5000) {
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
+                backX = touch->mX - work->mStartTouchX;
+                backY = touch->mY - work->mStartTouchY;
+                if (backX * backX + backY * backY < 0x1000) {
                     return;
                 }
                 PlaySoundEffect(0x55);
-                v1->mUnk_54 = 2;
-                SetPictureAnim(v1->mUnk_1c[0], 0);
-                func_0205bc1c(5);
+                work->mDragState = 2;
+                SetPictureAnim(work->mPictures[0], 0);
+                CutSquidShowStrokeMark(5);
                 return;
             }
-            v1->mUnk_54 = 0;
-            v1->mUnk_48->mUnk_20 = 6;
+            work->mDragState = 0;
+            work->mGuideTask->mState = 6;
             return;
         }
-        v1->mUnk_54 = 0;
-        v1->mUnk_48->mUnk_20 = 6;
+        work->mDragState = 0;
+        work->mGuideTask->mState = 6;
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_1c[0]) == 0) {
+    if (IsPictureAnimFinished(work->mPictures[0]) == 0) {
         return;
     }
-    v1->mUnk_1c[0]->mAlpha = 0;
-    for (v15 = 4; v15 <= 0xa; v15++) {
-        v1->mUnk_1c[v15]->mAlpha = 0x1f;
+    work->mPictures[0]->mAlpha = 0;
+    for (i = 4; i <= 0xa; i++) {
+        work->mPictures[i]->mAlpha = 0x1f;
     }
-    v1->mUnk_54 = 0;
-    v1->mUnk_4c = v1->mUnk_4c + 1;
-    v1->mUnk_48->mUnk_20 = 7;
+    work->mDragState = 0;
+    work->mStrokeIndex = work->mStrokeIndex + 1;
+    work->mGuideTask->mState = 7;
 }

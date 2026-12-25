@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0205ba0cY;
+struct GuideWork;
 struct Unk0210bc6c;
 struct Task;
 struct Unk02063be0Y;
@@ -26,7 +26,7 @@ struct Unk02064454X {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
     /* 1c */ struct Unk02064668Y *mUnk_1c[5];
-    /* 30 */ struct Unk0205ba0cY *mUnk_30;
+    /* 30 */ struct GuideWork *mUnk_30;
     /* 34 */ s32 pad_34[8];
     /* 54 */ struct Unk0210bc6c *mUnk_54;
     /* 58 */ struct Unk0210bc6c *mUnk_58;
@@ -57,7 +57,7 @@ extern struct PictureFiles data_021129fc;
 void func_02063be0(void);
 void func_02063c4c(void);
 void func_02063f5c(void);
-void func_0206424c(struct Unk0205ba0cY *a0);
+void func_0206424c(struct GuideWork *a0);
 void func_0206425c(void);
 void func_02064344(void);
 void func_020643b8(void);

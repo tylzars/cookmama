@@ -2,29 +2,29 @@
 
 #include "types.h"
 
-struct Unk0205b010V;
+struct ChopWork;
 struct Unk0210bc6c;
 
-struct Unk0205b010V {
-    /* 00 */ void (*mUnk_00)();
+struct ChopWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 1c */ struct Unk0210bc6c *mFoodPicture;
+    /* 20 */ struct Unk0210bc6c *mSlidingPicture;
+    /* 24 */ struct Unk0210bc6c *mSlidingShadowPicture;
+    /* 28 */ struct Unk0210bc6c *mKnifePicture;
+    /* 2c */ struct Unk0210bc6c *mSecondPicture;
+    /* 30 */ s32 mCutCount;
+    /* 34 */ s32 mStateFrames;
+    /* 38 */ s32 mCutGapFrames;
+    /* 3c */ s32 mQuickCutCount;
 };
 
-extern void (*data_02111ce8)();
+extern void (*gChopNextScene)();
 
-void func_0205a8b0(void);
-void func_0205adb8(void);
-void func_0205aed8(void);
-void func_0205b010(void);
-void func_0205b1c4(void);
+void ChopScrapsInit(void);
+void ChopCutFood(void);
+void ChopWaitEnd(void);
+void ChopPlay(void);
+void ChopWaitStart(void);

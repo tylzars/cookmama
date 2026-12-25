@@ -170,7 +170,7 @@ void func_0206c030(void) {
     v1->mUnk_56 = 0;
     v1->mUnk_4c = 0;
     v1->mUnk_48 = v1->mUnk_4c;
-    v1->mUnk_1c->mUnk_20 = 4;
+    v1->mUnk_1c->mState = 4;
     v1->mUnk_44 = v1->mUnk_44 + 1;
 }
 
@@ -204,7 +204,7 @@ void func_0206be8c(void) {
         if (v5 > 0x60) {
             return;
         }
-        v1->mUnk_1c->mUnk_20 = 1;
+        v1->mUnk_1c->mState = 1;
         v1->mUnk_50 = 1;
         v1->mUnk_52 = v3->mX;
         return;
@@ -212,13 +212,13 @@ void func_0206be8c(void) {
     if (v2 == 1) {
         if (v3->mTouch != 1) {
             v1->mUnk_50 = 0;
-            v1->mUnk_1c->mUnk_20 = 3;
+            v1->mUnk_1c->mState = 3;
             return;
         }
         v6 = v3->mX;
         if (v6 < v1->mUnk_52) {
             v1->mUnk_50 = 0;
-            v1->mUnk_1c->mUnk_20 = 3;
+            v1->mUnk_1c->mState = 3;
             return;
         }
         v7 = v3->mY;
@@ -234,7 +234,7 @@ void func_0206be8c(void) {
             return;
         }
         v1->mUnk_50 = 0;
-        v1->mUnk_1c->mUnk_20 = 3;
+        v1->mUnk_1c->mState = 3;
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_20[0]) == 0) {
@@ -242,7 +242,7 @@ void func_0206be8c(void) {
     }
     v1->mUnk_56 = 0;
     v1->mUnk_50 = 0;
-    v1->mUnk_1c->mUnk_20 = 5;
+    v1->mUnk_1c->mState = 5;
     v1->mUnk_44 = v1->mUnk_44 + 1;
 }
 
@@ -276,7 +276,7 @@ void func_0206bcf4(void) {
         if (v5 > 0x60) {
             return;
         }
-        v1->mUnk_1c->mUnk_20 = 1;
+        v1->mUnk_1c->mState = 1;
         v1->mUnk_50 = 1;
         v1->mUnk_52 = v3->mX;
         return;
@@ -284,13 +284,13 @@ void func_0206bcf4(void) {
     if (v2 == 1) {
         if (v3->mTouch != 1) {
             v1->mUnk_50 = 0;
-            v1->mUnk_1c->mUnk_20 = 3;
+            v1->mUnk_1c->mState = 3;
             return;
         }
         v6 = v3->mX;
         if (v6 > v1->mUnk_52) {
             v1->mUnk_50 = 0;
-            v1->mUnk_1c->mUnk_20 = 3;
+            v1->mUnk_1c->mState = 3;
             return;
         }
         v7 = v3->mY;
@@ -306,7 +306,7 @@ void func_0206bcf4(void) {
             return;
         }
         v1->mUnk_50 = 0;
-        v1->mUnk_1c->mUnk_20 = 3;
+        v1->mUnk_1c->mState = 3;
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_20[1]) == 0) {
@@ -350,66 +350,66 @@ void func_0206bc10(void) {
 }
 
 void func_0206bb90(void) {
-    struct Unk0205ba0cY *v1;
+    struct GuideWork *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_021135f4, 1, -1, 0);
-    v1->mUnk_1c->mX = 0x60;
-    v1->mUnk_1c->mY = 0x48;
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_20 = 2;
-    v1->mUnk_14 = func_0206ba5c;
-    v1->mUnk_00 = func_0206ba6c;
+    v1->mPicture = CreatePicture(1, &data_021135f4, 1, -1, 0);
+    v1->mPicture->mX = 0x60;
+    v1->mPicture->mY = 0x48;
+    v1->mPicture->mAlpha = 0;
+    v1->mState = 2;
+    v1->mExitCallback = func_0206ba5c;
+    v1->mUpdateCallback = func_0206ba6c;
 }
 
 void func_0206ba6c(void) {
-    struct Unk0205ba0cY *v1;
+    struct GuideWork *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
     v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
+    v2 = v1->mState;
     if (v2 != 0) {
         if (v2 == 1) {
-            v1->mUnk_1c->mAlpha = 0;
-            v1->mUnk_20 = 2;
+            v1->mPicture->mAlpha = 0;
+            v1->mState = 2;
             return;
         }
         if (v2 == 3) {
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+            v1->mBlinkFrames = 0;
+            v1->mState = 0;
             return;
         }
         if (v2 == 4) {
-            SetPictureCell(v1->mUnk_1c, 1);
-            v1->mUnk_1c->mX = 0x60;
-            v1->mUnk_1c->mY = 0x48;
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+            SetPictureCell(v1->mPicture, 1);
+            v1->mPicture->mX = 0x60;
+            v1->mPicture->mY = 0x48;
+            v1->mBlinkFrames = 0;
+            v1->mState = 0;
             return;
         }
         if (v2 != 5) {
             return;
         }
-        SetPictureCell(v1->mUnk_1c, 2);
-        v1->mUnk_1c->mX = 0xa0;
-        v1->mUnk_1c->mY = 0x48;
-        v1->mUnk_24 = 0;
-        v1->mUnk_20 = 0;
+        SetPictureCell(v1->mPicture, 2);
+        v1->mPicture->mX = 0xa0;
+        v1->mPicture->mY = 0x48;
+        v1->mBlinkFrames = 0;
+        v1->mState = 0;
         return;
     }
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    if (v1->mUnk_24 >= 0x20) {
-        v1->mUnk_24 = 0;
+    v1->mBlinkFrames = v1->mBlinkFrames + 1;
+    if (v1->mBlinkFrames >= 0x20) {
+        v1->mBlinkFrames = 0;
     }
-    v3 = v1->mUnk_24 << 0xf;
+    v3 = v1->mBlinkFrames << 0xf;
     v4 = data_0207c53c[v3 / 32 >> 4].mUnk_00[0] * 0x1f;
-    v1->mUnk_1c->mAlpha = v4 / 0x1000;
+    v1->mPicture->mAlpha = v4 / 0x1000;
 }
 
-void func_0206ba5c(struct Unk0205ba0cY *a0) {
-    FreePictureAndClearPointer(&a0->mUnk_1c);
+void func_0206ba5c(struct GuideWork *a0) {
+    FreePictureAndClearPointer(&a0->mPicture);
 }
 
 void func_0206b9b4(void) {

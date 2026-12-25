@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk0205ba0cY;
+struct GuideWork;
 struct Unk0206c030V;
 struct PictureFiles;
 struct Unk0210bc6c;
@@ -14,7 +14,7 @@ struct Unk0206c030V {
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0205ba0cY *mUnk_1c;
+    /* 1c */ struct GuideWork *mUnk_1c;
     /* 20 */ struct Unk0210bc6c *mUnk_20[6];
     /* 38 */ struct Unk0210bc6c *mUnk_38;
     /* 3c */ struct Unk0210bc6c *mUnk_3c;
@@ -40,7 +40,7 @@ s32 func_0206b8d4(void);
 void func_0206b95c(void);
 void func_0206b978(void);
 void func_0206b9b4(void);
-void func_0206ba5c(struct Unk0205ba0cY *a0);
+void func_0206ba5c(struct GuideWork *a0);
 void func_0206ba6c(void);
 void func_0206bb90(void);
 void func_0206bc10(void);
