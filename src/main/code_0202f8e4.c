@@ -70,7 +70,6 @@ s32 func_0203047c(void) {
     return data_0210b198;
 }
 
-// non-matching: order: 1 word differs (first +0xb4)
 void func_02030368(void) {
     struct Unk02030368Z *v1;
     s32 v2;
@@ -89,7 +88,7 @@ void func_02030368(void) {
         case 1:
             if ((u16) func_020166bc() != 0) {
                 func_0202bc4c(v1->mUnk_30, 0x1f);
-                if (func_02016684() < 4) {
+                if (func_02016684() < 4u) {
                     func_0202c03c(v1->mUnk_30, func_02016684());
                 }
             } else {
@@ -171,45 +170,26 @@ s32 func_020301b4(void) {
     return v1;
 }
 
-// non-matching: regs, order: 12 words differ (first +0x8)
 s32 func_0203014c(void) {
-    void *v1;
-    u8 b0[28];
-    u8 b28[28];
+    struct Unk020819c8 b0;
 
-    v1 = (void *) ((s32) b0);
-    *(struct Unk0203014cZ *) ((u8 *) v1) = *(struct Unk0203014cZ *) ((u8 *) data_020819c8);
-    func_0202e4c4(v1, 0);
-    func_0202e4c4((void *) ((s32) b28), 0);
+    b0 = data_020819c8;
+    func_0202e4c4(&b0.mUnk_00[0], 0);
+    func_0202e4c4(&b0.mUnk_00[1], 0);
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     return 0x5000000;
 }
 
-// non-matching: size: 8 bytes larger (0xb8 vs 0xb0); 24 words differ (first +0x8)
 void func_0203009c(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
     s32 v5;
-    u8 b4[284];
+    struct Unk02081a00 b4;
 
-    v1 = (s32) b4;
-    for (v2 = 0x11; v2 != 0; v2--) {
-        *(struct Unk0203009cZ *) ((u8 *) v1) = *(struct Unk0203009cZ *) ((u8 *) data_02081a00);
+    b4 = data_02081a00;
+    for (v5 = 0; v5 < 7; v5++) {
+        func_0202e0b8(&b4.mUnk_00[v5], &(&data_0210aec0)[v5]);
     }
-    *(struct Unk0203009cY *) ((u8 *) v1) = *(struct Unk0203009cY *) ((u8 *) data_02081a00);
-    v3 = (s32) &data_0210aec0;
-    v4 = (s32) b4;
-    v5 = 0;
-    do {
-        func_0202e0b8((struct Unk020226d0 *) v4, (struct Unk020d34c4 *) v3);
-        v5++;
-        v3 += 0x68;
-        v4 += 0x28;
-    } while (v5 < 7);
-    func_0202e404(1, 2, 6, 3, (void *) ((s32) data_020b0130));
-    func_0202e404(1, 2, 4, 1, (void *) ((s32) data_020b0154));
+    func_0202e404(1, 2, 6, 3, data_020b0130);
+    func_0202e404(1, 2, 4, 1, data_020b0154);
     func_0202e38c(3);
 }
 

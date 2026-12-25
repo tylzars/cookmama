@@ -3,11 +3,11 @@
 #include "types.h"
 #include "code_02008ea4.h"
 #include "code_02009990.h"
+#include "main/code_02000b44.h"
 
 struct Unk020098f8;
 struct Unk0202f208Z;
 struct Unk0202f35c;
-struct Unk0202f430Z;
 struct Unk0202f770Z;
 struct Unk0202f7c4Z;
 struct Unk0202f7f8Z;
@@ -34,14 +34,6 @@ struct Unk021140a4;
 struct Unk0202f208Z {
     /* 0000 */ s32 pad_00[4094];
     /* 3ff8 */ s32 mUnk_3ff8;
-};
-
-struct Unk0202f430Z {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u8 pad_0c[0xe];
-    /* 1a */ u16 mUnk_1a;
 };
 
 struct Unk0202f770Z {
@@ -208,11 +200,11 @@ extern u8 data_02100ba4[];
 extern struct Unk02100ba8B *data_02100ba8;
 extern struct Unk02100c04 data_02100c04;
 extern u16 data_02100c94;
-extern struct Unk0202f430Z *data_02100c98;
-extern u8 data_02100c9c[];
+extern struct Unk0202f35c *data_02100c98;
+extern struct Unk0202f35c *data_02100c9c[];
 extern struct Unk020afd50B data_02101098;
-extern u8 data_0210109c[];
-extern u8 data_02101138[];
+extern struct Unk0202f35c data_0210109c[];
+extern struct Unk0202f35c data_02101138;
 extern u8 data_0210ac9c;
 
 void func_0202ec14(s32 a0);
@@ -234,7 +226,7 @@ void func_0202f208(void);
 void func_0202f224(s32 a0);
 void func_0202f318(s32 a0);
 void func_0202f358(void);
-void *func_0202f35c(void);
+struct Unk0202f35c *func_0202f35c(void);
 void *func_0202f368(void);
 void func_0202f378(void);
 void func_0202f3a8(void);

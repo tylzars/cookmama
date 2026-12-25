@@ -135,32 +135,32 @@ s32 func_0202f6d0(void) {
     return (data_0210ac9c - 1) & 0xff;
 }
 
-// non-matching: size, frame: 20 bytes larger (0xac vs 0x98); 32 words differ (first +0x0)
+// non-matching: regs, order: 10 words differ (first +0x4)
 s32 func_0202f638(void) {
-    s32 v1;
+    struct Unk0202f35c *v1;
     u32 v2;
-    s32 v3;
+    struct Unk020afd50B *v3;
 
-    v1 = (s32) data_0210109c;
+    v1 = data_0210109c;
     v2 = 0;
     do {
-        *(s32 *) ((u8 *) data_02100c9c + (v2 << 2)) = v1;
+        data_02100c9c[v2] = v1;
         v2++;
-        v1 += 0x9c;
+        v1++;
     } while (v2 < 0x100);
-    v3 = *(s32 *) ((u8 *) &data_020afd50) + 8;
-    *(s32 *) ((u8 *) data_02100c9c) = 0;
-    *(s32 *) ((u8 *) data_0210109c) = (s32) func_0202f358;
-    *(u16 *) ((u8 *) data_0210109c + 0x18) = 0;
-    *(s32 *) ((u8 *) data_0210109c + 4) = 0;
-    *(s32 *) ((u8 *) data_0210109c + 8) = (s32) data_02101138;
-    *(s32 *) ((u8 *) data_02100c9c + 4) = 0;
-    *(s32 *) ((u8 *) &data_020afd50) = v3;
-    *(s32 *) ((u8 *) data_0210109c + 0x9c) = (s32) func_0202f358;
-    *(u16 *) ((u8 *) data_0210109c + 0xb4) = 0xffff;
-    *(s32 *) ((u8 *) data_0210109c + 0xa0) = (s32) data_0210109c;
-    *(s32 *) ((u8 *) data_0210109c + 0xa4) = 0;
-    *(s32 *) ((u8 *) &data_02100c98) = (s32) data_0210109c;
+    v3 = data_020afd50 + 1;
+    data_02100c9c[0] = 0;
+    data_0210109c[0].mUnk_00 = (s32(*)()) func_0202f358;
+    data_0210109c[0].mUnk_18 = 0;
+    data_0210109c[0].mUnk_04 = 0;
+    data_0210109c[0].mUnk_08 = &data_02101138;
+    data_02100c9c[1] = 0;
+    data_020afd50 = v3;
+    data_0210109c[1].mUnk_00 = (s32(*)()) func_0202f358;
+    data_0210109c[1].mUnk_18 = 0xffff;
+    data_0210109c[1].mUnk_04 = data_0210109c;
+    data_0210109c[1].mUnk_08 = 0;
+    data_02100c98 = data_0210109c;
     return (s32) &data_02100c98;
 }
 
@@ -169,28 +169,22 @@ struct Unk0202f35c *func_0202f564(s32 (*a0)(), u32 a1) {
     struct Unk0202f35c *v1;
 
     v1 = func_0202f35c();
-    if (*(struct Unk020afd50B **) ((u8 *) &data_020afd50) == &data_02101098) {
+    if (data_020afd50 == &data_02101098) {
         func_02006440();
     }
-    *(s32 *) ((u8 *) *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50))) = (s32) a0;
-    *(u16 *) ((u8 *) *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) + 0x18) = a1;
-    *(s32 *) ((u8 *) *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) + 0xc) = 0;
-    while ((u32) * (u16 *) ((u8 *) v1 + 0x18) <= a1) {
-        v1 = *(struct Unk0202f35c **) ((u8 *) v1 + 8);
+    data_020afd50->mUnk_00->mUnk_00 = a0;
+    data_020afd50->mUnk_00->mUnk_18 = a1;
+    data_020afd50->mUnk_00->mUnk_0c = 0;
+    while (v1->mUnk_18 <= a1) {
+        v1 = v1->mUnk_08;
     }
-    *(struct Unk0202f35c **) ((u8 *) *(
-                                  struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) +
-                              8) = v1;
-    *(struct Unk0202f35c **) ((u8 *) *(
-                                  struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) +
-                              4) = *(struct Unk0202f35c **) ((u8 *) v1 + 4);
-    *(struct Unk0202f35c **) ((u8 *) *(struct Unk0202f35c **) ((u8 *) v1 + 4) + 8) =
-        *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50));
-    *(struct Unk0202f35c **) ((u8 *) v1 + 4) =
-        *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50));
-    *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) = 0;
-    (*(struct Unk020afd50B **) ((u8 *) &data_020afd50))++;
-    return *(struct Unk0202f35c **) ((u8 *) v1 + 4);
+    data_020afd50->mUnk_00->mUnk_08 = v1;
+    data_020afd50->mUnk_00->mUnk_04 = v1->mUnk_04;
+    v1->mUnk_04->mUnk_08 = data_020afd50->mUnk_00;
+    v1->mUnk_04 = data_020afd50->mUnk_00;
+    data_020afd50->mUnk_00 = 0;
+    data_020afd50++;
+    return v1->mUnk_04;
 }
 
 // non-matching: size: 4 bytes larger (0xe0 vs 0xdc); 17 words differ (first +0x64)
@@ -198,33 +192,26 @@ struct Unk0202f35c *func_0202f488(void (*a0)(), u32 a1, struct Unk020e8fdcB *a2)
     struct Unk0202f35c *v1;
 
     v1 = func_0202f35c();
-    if (*(struct Unk020afd50B **) ((u8 *) &data_020afd50) == &data_02101098) {
+    if (data_020afd50 == &data_02101098) {
         func_02006440();
     }
-    *(s32 *) ((u8 *) *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50))) = (s32) a0;
-    *(u16 *) ((u8 *) *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) + 0x18) = a1;
-    *(s32 *) ((u8 *) *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) + 0xc) =
-        (s32) a2;
-    while ((u32) * (u16 *) ((u8 *) v1 + 0x18) <= a1) {
-        v1 = *(struct Unk0202f35c **) ((u8 *) v1 + 8);
+    data_020afd50->mUnk_00->mUnk_00 = (s32(*)()) a0;
+    data_020afd50->mUnk_00->mUnk_18 = a1;
+    data_020afd50->mUnk_00->mUnk_0c = (s32) a2;
+    while (v1->mUnk_18 <= a1) {
+        v1 = v1->mUnk_08;
     }
-    *(struct Unk0202f35c **) ((u8 *) *(
-                                  struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) +
-                              8) = v1;
-    *(struct Unk0202f35c **) ((u8 *) *(
-                                  struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) +
-                              4) = *(struct Unk0202f35c **) ((u8 *) v1 + 4);
-    *(struct Unk0202f35c **) ((u8 *) *(struct Unk0202f35c **) ((u8 *) v1 + 4) + 8) =
-        *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50));
-    *(struct Unk0202f35c **) ((u8 *) v1 + 4) =
-        *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50));
-    *(struct Unk0202f35c **) ((u8 *) *(struct Unk020afd50B **) ((u8 *) &data_020afd50)) = 0;
-    (*(struct Unk020afd50B **) ((u8 *) &data_020afd50))++;
-    return *(struct Unk0202f35c **) ((u8 *) v1 + 4);
+    data_020afd50->mUnk_00->mUnk_08 = v1;
+    data_020afd50->mUnk_00->mUnk_04 = v1->mUnk_04;
+    v1->mUnk_04->mUnk_08 = data_020afd50->mUnk_00;
+    v1->mUnk_04 = data_020afd50->mUnk_00;
+    data_020afd50->mUnk_00 = 0;
+    data_020afd50++;
+    return v1->mUnk_04;
 }
 
 void func_0202f430(void) {
-    struct Unk0202f430Z *v1;
+    struct Unk0202f35c *v1;
 
     v1 = func_0202f35c();
     while (TRUE) {
@@ -272,7 +259,7 @@ void func_0202f3a8(void) {
 void func_0202f378(void) {
     struct Unk0202f35c *v1;
 
-    for (v1 = ((struct Unk0202f35c *) func_0202f35c())->mUnk_08; v1->mUnk_08; v1 = v1->mUnk_08) {
+    for (v1 = func_0202f35c()->mUnk_08; v1->mUnk_08; v1 = v1->mUnk_08) {
         v1->mUnk_10 = 1;
     }
 }
@@ -281,7 +268,7 @@ void *func_0202f368(void) {
     return data_02100c98;
 }
 
-void *func_0202f35c(void) {
+struct Unk0202f35c *func_0202f35c(void) {
     return data_0210109c;
 }
 
@@ -408,7 +395,7 @@ void func_0202ef24(void) {
     data_02100ba8 = v2;
     func_0207468c(&data_02100c04, v3, v2, 0);
     NNS_SndArcPlayerSetup((NNSSndHeap *) data_02100ba8);
-    if (((struct Unk02074254 *) func_02074254(0xa))) {
+    if (func_02074254(0xa)) {
         NNS_SndPlayerSetPlayableSeqCount(0xa, 0x10);
         func_02074254(0xa);
     }
@@ -454,7 +441,7 @@ void func_0202edb0(u32 a0) {
     NNS_SndHeapLoadState((NNSSndHeap *) data_02100ba8, 1);
     func_020756c4(a0, data_02100ba8);
     NNS_SndArcPlayerStartSeq((NNSSndSeqPlayer **) data_02100bac, a0);
-    func_02073a10((NNSSndSeqPlayer **) ((struct Unk021140a4 **) data_02100bac), 0x7f);
+    func_02073a10((NNSSndSeqPlayer **) data_02100bac, 0x7f);
     func_0202ed98(0x100);
     data_020afab4 = a0;
 }
@@ -515,5 +502,5 @@ void func_0202ec14(s32 a0) {
         NNS_SndArcLoadGroup(data_020afad8[a0].mUnk_00, (NNSSndHeap *) data_02100ba8);
         NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) data_02100ba4, v5->mUnk_00, data_020afadb[a0].mUnk_00);
     }
-    func_02073a10((NNSSndSeqPlayer **) ((struct Unk021140a4 **) data_02100ba4), data_020afadc[a0].mUnk_00);
+    func_02073a10((NNSSndSeqPlayer **) data_02100ba4, data_020afadc[a0].mUnk_00);
 }
