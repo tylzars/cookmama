@@ -4,16 +4,9 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct TitleTaskView;
 struct PictureFileNames;
 struct TextParams;
 struct TitlePictureFileNames;
-
-struct TitleTaskView {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mNextSceneFunc;
-};
 
 struct TitlePictureFileNames {
     /* 0 */ struct PictureFileNames mFileNames[10];

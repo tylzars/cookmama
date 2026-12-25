@@ -22,7 +22,7 @@
 
 s32 gRecipePage;
 
-u8 gRecipeSelectCookObjFiles[104];
+struct PictureFiles gRecipeSelectCookObjFiles;
 
 void AdvanceRecipeSelect(void) {
     struct RecipeSelectWork *work;
@@ -160,14 +160,14 @@ void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
     work->mUnk_34 = CreatePicture(1, gRecipeSelectFiles, 0xe, -1, 0);
     PlacePicture(work->mUnk_34, 0x80, 0x60, 0x3c);
     if (GetCooking()->mCookMode == 3) {
-        work->mUnk_44 = CreatePicture(4, gRecipeBubbleFiles, -1, 2, 0);
+        work->mUnk_44 = CreatePicture(4, &gRecipeBubbleFiles, -1, 2, 0);
     } else {
-        work->mUnk_44 = CreatePicture(4, gRecipeBubbleFiles, -1, 1, 0);
+        work->mUnk_44 = CreatePicture(4, &gRecipeBubbleFiles, -1, 1, 0);
     }
     PlacePicture(work->mUnk_44, 0x80, 0x60, 2);
-    work->mUnk_48 = CreatePicture(4, gRecipeSelectCookObjFiles, -1, 3, 0x800);
+    work->mUnk_48 = CreatePicture(4, &gRecipeSelectCookObjFiles, -1, 3, 0x800);
     PlacePicture(work->mUnk_48, 0x80, 0x60, 0);
-    work->mUnk_4c = CreatePicture(4, gRecipeBubbleFiles, -1, 0, 0);
+    work->mUnk_4c = CreatePicture(4, &gRecipeBubbleFiles, -1, 0, 0);
     PlacePicture(work->mUnk_4c, 0x80, 0x60, 3);
     SetPictureAnimSpeed(work->mUnk_44, 0);
     SetPictureAnimSpeed(work->mUnk_4c, 0);

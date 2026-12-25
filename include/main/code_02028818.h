@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct Unk02028818W;
 struct Unk02028818X;
@@ -21,6 +22,6 @@ struct Unk02028818Y {
     /* ae */ struct Unk02028818X mUnk_ae;
 };
 
-extern u8 gInfoMenuPromptFontFiles[];
+extern struct PictureFiles gInfoMenuPromptFontFiles;
 
 void PrintInfoMenuPrompt(void);

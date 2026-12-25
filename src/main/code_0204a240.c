@@ -13,6 +13,7 @@
 #include "main/code_02036f34.h"
 #include "main/code_02049618.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_020335b0.h"
 
 struct PanFryEggPictures gPanFryEggPictures;
 
@@ -116,7 +117,7 @@ void PanFryEggCheckToss(void) {
 }
 
 void PanFryEggCheckTwoDrags(void) {
-    struct Unk0203285cZ *work;
+    struct StewWork *work;
     struct TouchState *touch;
     s32 flags;
     struct TouchPoint *pressed;

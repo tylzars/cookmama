@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct Picture;
 
@@ -19,6 +20,6 @@ struct PourPotControlWork {
     /* 44 */ struct Picture *mPictures[10];
 };
 
-extern u8 gPourPotSp10Files[];
+extern struct PictureFiles gPourPotSp10Files;
 
 void AdvancePourPotControl(void);

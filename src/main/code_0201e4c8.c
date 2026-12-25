@@ -18,7 +18,7 @@
 #define TITLE_SIDE_LEFT 1
 #define TITLE_SIDE_RIGHT 2
 
-s32 gTitleMenuNextScene;
+void (*gTitleMenuNextScene)();
 struct PictureFiles gTitleFiles[8];
 
 s32 data_020d3ae8;
@@ -33,7 +33,7 @@ struct TitleButton gTitleButtons[2][4] = {
      {1, {0}, 1, RecipeSelectInit},
      {1, {0}, 1, RecipeSelectInit}},
 };
-u8 gTitleTopU01Files[208];
+struct PictureFiles gTitleTopU01Files[2];
 
 void AdvanceTitleMenu(void) {
     struct TitleMenuWork *work;
@@ -212,7 +212,7 @@ void AdvanceTitleButton(void) {
                 PlaySoundEffect(2);
                 if (gTitleButtons[gTitleButtonSet][work->mRow].mEnabled == TRUE) {
                     work->mState = 0x63;
-                    gTitleMenuNextScene = (s32) gTitleButtons[gTitleButtonSet][work->mRow].mNextSceneFunc;
+                    gTitleMenuNextScene = gTitleButtons[gTitleButtonSet][work->mRow].mNextSceneFunc;
                     MemsetWrapper(cooking, 0, 0x180);
                     cooking->mCookMode = gTitleButtons[gTitleButtonSet][work->mRow].mCookMode;
                 }

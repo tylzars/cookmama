@@ -5,16 +5,16 @@
 #include "main/code_0202c648.h"
 
 struct TextParams;
-struct TextBounceTask;
-struct TextClearTask;
-struct TextRevealTask;
+struct TextBounceWork;
+struct TextClearWork;
+struct TextRevealWork;
 struct PictureFiles;
 struct TextTable;
 struct TextEntry;
 struct TextChar;
 struct Picture;
 
-struct TextBounceTask {
+struct TextBounceWork {
     /* 00 */ s32 pad_00[3];
     /* 0c */ struct TextEntry *mText;
     /* 10 */ s32 mFinished;
@@ -22,12 +22,12 @@ struct TextBounceTask {
     /* 1c */ s16 mBounceFrames;
 };
 
-struct TextClearTask {
+struct TextClearWork {
     /* 0 */ s32 pad_00[3];
     /* c */ struct TextEntry *mText;
 };
 
-struct TextRevealTask {
+struct TextRevealWork {
     /* 00 */ s32 pad_00[3];
     /* 0c */ struct TextEntry *mText;
     /* 10 */ s32 mFinished;
@@ -73,7 +73,7 @@ s32 CreateText(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 *text
 s32 CreateTextFromParams(struct TextParams *params, void *font);
 void AdvanceTextBounce(void);
 void SetupCharBounce(struct TextEntry *text, s32 index);
-void ClearTextChars(struct TextClearTask *task);
+void ClearTextChars(struct TextClearWork *task);
 void StartTextBounce(s32 pictureKind, s32 textIndex);
 char *BuildNumberString(s32 number);
 void InsertNumber(char *text, s32 number);

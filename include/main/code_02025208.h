@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct MixBannerWork;
 struct Unk020257d8Z;
@@ -37,7 +38,7 @@ struct RecipeSelectWork {
     /* 4c */ struct Picture *mUnk_4c;
 };
 
-extern u8 gRecipeSelectCookObjFiles[];
+extern struct PictureFiles gRecipeSelectCookObjFiles;
 
 void AdvanceMixBanner(void);
 void AdvanceRecipePageArrow(void);

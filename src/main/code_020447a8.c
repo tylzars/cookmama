@@ -181,7 +181,7 @@ void CutShapeCreatePictures(void) {
 }
 
 void CutShapePlay(void) {
-    struct Unk02044df4Z *work;
+    struct CutShapeWork *work;
     struct TouchState *touch;
     struct Picture *cutter;
     struct Picture *cutterAgain;
@@ -227,7 +227,7 @@ void CutShapePlay(void) {
 }
 
 void CutShapeSetResult(void) {
-    struct Unk02044db0Z *work;
+    struct CutShapeWork *work;
     s32 cleanCount;
     s32 result;
 
@@ -253,7 +253,7 @@ void CutShapeWaitEnd(void) {
 
 // TRUE when a square of this radius at the cutter is on the dough and no earlier cut is within twice the radius.
 BOOL CutShapeFits(s32 radius) {
-    struct Unk02044ca0Z *work;
+    struct CutShapeWork *work;
     s32 i;
 
     work = GetCurrentTask();
@@ -367,7 +367,7 @@ void AddToppingsLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    SetPictureFileNumber(&pictureNames[0], 0x18, gAddToppingsLayouts[gAddToppingsVariant].mUnk_02);
+    SetPictureFileNumber(&pictureNames[0], 0x18, gAddToppingsLayouts[gAddToppingsVariant].mSpNumber);
     LoadPictureFiles(&pictureNames[0], &gAddToppingsSp10Files);
     LoadPictureFiles(&pictureNames[1], &gAddToppingsSp13Files);
     LoadPictureFiles(&pictureNames[2], &gAddToppingsMainFontFiles);
@@ -377,7 +377,7 @@ void AddToppingsLoad(void) {
 }
 
 void AddToppingsStart(void) {
-    struct Unk020448a8Z *work;
+    struct AddToppingsWork *work;
     s32 i;
 
     work = GetCurrentTask();

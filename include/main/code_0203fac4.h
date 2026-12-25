@@ -5,19 +5,8 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk0203feccZ;
 struct PictureFiles;
 struct Picture;
-
-struct Unk0203feccZ {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-    /* 28 */ u16 mStateFrames;
-    /* 2a */ u16 mShakeCount;
-    /* 2c */ u16 mNoShakeCount;
-    /* 2e */ u16 mPieceCount;
-};
 
 extern u8 gTossPanBgPaletteName[];
 extern struct PictureFiles gTossPanKsp00Files;

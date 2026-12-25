@@ -6,12 +6,12 @@
 #include "main/code_0202bb04.h"
 
 struct Shape;
-struct FadeInTask;
+struct FadeInWork;
 struct Unk0202e6ac;
 struct FileSlot;
 struct Unk020e8fe6B;
 
-struct FadeInTask {
+struct FadeInWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mFinished;
     /* 14 */ void (*mExitFunc)();

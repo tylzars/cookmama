@@ -29,7 +29,7 @@ s16 gSingleStepTable[82];
 u8 gTopU01PalettePath[36] = "data/is/title/bg/top_U01_bg000.NCLR";
 u8 gTopD01PalettePath[36] = "data/is/title/bg/top_D01_bg00.NCLR";
 u8 gTopD01Bg02PalettePath[36] = "data/is/title/bg/top_D01_bg02.NCLR";
-u8 gLevelIconFiles[104];
+struct PictureFiles gLevelIconFiles;
 
 s32 GetEntrySingleStepIndex(struct TitlePictureWork *work) {
     struct SingleStep *singleSteps;
@@ -64,9 +64,9 @@ s32 GetInfoMenuSingleStepIndex(s32 stepId) {
 s32 BuildSingleStepTable(void) {
     s32 i;
     s32 unlockedCount;
-    struct Unk02027e18Z *singleSteps;
+    struct SingleStep *singleSteps;
     s32 menuMode;
-    struct Unk02027e18Z *singleStep;
+    struct SingleStep *singleStep;
     s32 count;
     s32 pages;
     s32 remainder;
@@ -85,7 +85,7 @@ s32 BuildSingleStepTable(void) {
     if (unlockedCount > 0) {
         do {
             singleStep = &singleSteps[GetSingleStepIndexByOrder(i + 1)];
-            ((u16 *) gSingleStepTable)[gSingleStepTableCount] = singleStep->mUnk_04;
+            ((u16 *) gSingleStepTable)[gSingleStepTableCount] = singleStep->mStepId;
             gSingleStepTableCount++;
             i++;
         } while (i < unlockedCount);
@@ -102,7 +102,7 @@ s32 BuildSingleStepTable(void) {
 }
 
 void *GetLevelIconFiles(void) {
-    return gLevelIconFiles;
+    return &gLevelIconFiles;
 }
 
 void OpeningInit(void) {

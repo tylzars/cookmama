@@ -14,12 +14,8 @@ struct Unk0207ae64B;
 struct Unk0207af10B;
 struct Unk0207b398;
 struct PaletteSlotTable;
-struct Unk0207bd88_112;
-struct Unk0207bd88_113;
-struct Unk02084cf4;
 struct OamSizeRow;
 struct OamTexSizeRow;
-struct Unk02084d7c;
 
 struct PackedOam {
     /* 0 */ s32 mAttr01;
@@ -69,18 +65,6 @@ struct Unk0207af10B {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk0207bd88_112 {
-    /* 0 */ u16 mUnk_00[4];
-};
-
-struct Unk0207bd88_113 {
-    /* 0 */ u16 mUnk_00[4];
-};
-
-struct Unk02084cf4 {
-    /* 0 */ u16 mUnk_00[4];
-};
-
 struct OamSizeRow {
     /* 0 */ u16 mSizes[4];
 };
@@ -89,16 +73,12 @@ struct OamTexSizeRow {
     /* 0 */ s32 mSizes[4];
 };
 
-struct Unk02084d7c {
-    /* 0 */ s32 mUnk_00[4];
-};
-
-extern const struct Unk0207bd88_112 gOamHeights[];
-extern const struct Unk0207bd88_113 gOamWidths[];
+extern const struct OamSizeRow gOamHeights[];
+extern const struct OamSizeRow gOamWidths[];
 extern const s32 gTexFormatByColorMode[];
 extern const s32 gPowersOfTwo[];
 extern const struct OamTexSizeRow gOamTexSizeS[];
-extern const struct Unk02084d7c gOamTexSizeT[];
+extern const struct OamTexSizeRow gOamTexSizeT[];
 extern s32 gQuadDepthStep;
 extern s32 gQuadDepthEnabled;
 extern void (*gOamTexCoordCallback)();

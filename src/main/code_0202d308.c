@@ -126,7 +126,7 @@ void DeleteText(s32 pictureKind, s32 textIndex) {
 }
 
 void AdvanceTextReveal(void) {
-    struct TextRevealTask *task;
+    struct TextRevealWork *task;
     struct TextEntry *text;
     s32 delay;
     s32 frames;
@@ -228,7 +228,7 @@ void StartTextBounce(s32 pictureKind, s32 textIndex) {
         ClearTextChars;
 }
 
-void ClearTextChars(struct TextClearTask *task) {
+void ClearTextChars(struct TextClearWork *task) {
     MemsetWrapper(task->mText->mChars, 0, 0x960);
 }
 
@@ -292,7 +292,7 @@ void SetupCharBounce(struct TextEntry *text, s32 index) {
 
 void AdvanceTextBounce(void) {
     s32 index;
-    struct TextBounceTask *task;
+    struct TextBounceWork *task;
     struct TextEntry *text;
     s32 swapY;
 

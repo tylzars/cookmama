@@ -12,9 +12,9 @@ extern s32 gPourPotRunning;
 extern s32 gPourMidPieceCount;
 extern void (*gPourPotNextScene)();
 extern struct PictureFiles gPourPotFiles[];
-extern u8 gPourPotSp00Files[];
-extern u8 gPourPotYaji00Files[];
-extern u8 gPourPotFontFiles[];
+extern struct PictureFiles gPourPotSp00Files;
+extern struct PictureFiles gPourPotYaji00Files;
+extern struct PictureFiles gPourPotFontFiles;
 
 void StartPourPotControl(void);
 void CreatePourPotPictures(struct PourWork *work);

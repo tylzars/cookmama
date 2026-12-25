@@ -25,8 +25,8 @@ s32 gRecipePageCount;
 s32 gRecipeCount;
 s16 gRecipeTable[82];
 
-u8 gRecipeSteamFiles[104];
-u8 gFillerIconFiles[104];
+struct PictureFiles gRecipeSteamFiles;
+struct PictureFiles gFillerIconFiles;
 
 void AdvanceMixPicture(void) {
     struct MixPictureWork *work;
@@ -44,7 +44,7 @@ void AdvanceMixPicture(void) {
         case 0:
             LoadRecipeFoodFiles();
             if (GetRecipe(gSelectedRecipe)->mUnk_14 != 5) {
-                StartSteam(gRecipeSteamFiles);
+                StartSteam(&gRecipeSteamFiles);
             }
             work->mRecipePicture = CreatePicture(1, gRecipeFoodFiles, 0, -1, 0);
             PlacePicture(work->mRecipePicture, 0x80, 0x60, 0x32);
@@ -180,7 +180,7 @@ void AdvanceFillerIcons(void) {
                     continue;
                 }
                 usedMask |= bit;
-                work->mPictures[placed] = CreatePicture(1, gFillerIconFiles, -1, pick, 0);
+                work->mPictures[placed] = CreatePicture(1, &gFillerIconFiles, -1, pick, 0);
                 RandomizePictureAnimTime(work->mPictures[placed]);
                 work->mSlot = placed + 6;
                 if (placed == 0) {

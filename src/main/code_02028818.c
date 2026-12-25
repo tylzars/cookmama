@@ -9,7 +9,7 @@
 #include "main/code_0202f8e4.h"
 #include "main/code_02053080.h"
 
-u8 gInfoMenuPromptFontFiles[104];
+struct PictureFiles gInfoMenuPromptFontFiles;
 
 void PrintInfoMenuPrompt(void) {
     struct CookingState *cooking = GetCooking();
@@ -23,11 +23,11 @@ void PrintInfoMenuPrompt(void) {
     if (gInfoMenuMode == 0) {
         if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
             SetupTextParams(0x2f);
-            CreateTextFromTable(0x2f, gInfoMenuPromptFontFiles);
+            CreateTextFromTable(0x2f, &gInfoMenuPromptFontFiles);
             stepIndex = GetInfoMenuSingleStepIndex(cooking->mStepId);
             singleStep = GetSingleStep(stepIndex);
             SetupTextParams(singleStep->mRecordKind + 0x30);
-            CreateTextFromTable(singleStep->mRecordKind + 0x30, gInfoMenuPromptFontFiles);
+            CreateTextFromTable(singleStep->mRecordKind + 0x30, &gInfoMenuPromptFontFiles);
             params = SetupTextParams(0x32);
             StrncpyWrapper(params->mString + 1, digits[10], 1);
             if (singleStep->mRecordKind != 0) {
@@ -39,29 +39,29 @@ void PrintInfoMenuPrompt(void) {
                 StrncpyWrapper(params->mString + 1, digits[records->mUnk_02[stepIndex].mUnk_00 / 10], 1);
             }
             StrncpyWrapper(params->mString + 2, digits[records->mUnk_02[stepIndex].mUnk_00 % 10], 1);
-            CreateTextFromTable(0x32, gInfoMenuPromptFontFiles);
+            CreateTextFromTable(0x32, &gInfoMenuPromptFontFiles);
         } else {
             SetupTextParams(0x2c);
-            CreateTextFromTable(0x2c, gInfoMenuPromptFontFiles);
+            CreateTextFromTable(0x2c, &gInfoMenuPromptFontFiles);
         }
     } else {
         switch (gInfoMenuPick) {
             case INFO_MENU_PICK_NONE:
                 SetupTextParams(0x27);
-                CreateTextFromTable(0x27, gInfoMenuPromptFontFiles);
+                CreateTextFromTable(0x27, &gInfoMenuPromptFontFiles);
                 break;
             case INFO_MENU_PICK_SEND_DEMO:
                 if (GetDownloadState() != 3) {
                     SetupTextParams(0x28);
-                    CreateTextFromTable(0x28, gInfoMenuPromptFontFiles);
+                    CreateTextFromTable(0x28, &gInfoMenuPromptFontFiles);
                 } else {
                     SetupTextParams(0x2b);
-                    CreateTextFromTable(0x2b, gInfoMenuPromptFontFiles);
+                    CreateTextFromTable(0x2b, &gInfoMenuPromptFontFiles);
                 }
                 break;
             case INFO_MENU_PICK_INITIALIZE:
                 SetupTextParams(0x29);
-                CreateTextFromTable(0x29, gInfoMenuPromptFontFiles);
+                CreateTextFromTable(0x29, &gInfoMenuPromptFontFiles);
                 break;
         }
     }

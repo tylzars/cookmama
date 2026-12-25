@@ -12,17 +12,6 @@
 #define TOSS_PAN_RAISED 0x1000
 #define TOSS_PAN_DRAGGING 0x2000
 
-struct Unk0203f090Z;
-
-struct Unk0203f090Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-    /* 28 */ s16 mStateFrames;
-    /* 2a */ u8 pad_2a[0x6];
-    /* 30 */ s16 mSlideXPerFrame;
-};
-
 void TossPanWaitEnd(void);
 void TossPanDropFood(void);
 void TossPanServe(void);

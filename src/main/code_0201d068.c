@@ -15,10 +15,10 @@
 
 struct PictureFiles gResultFoodFiles;
 struct PictureFiles gResultFiles;
-u8 gResultInfoU02Files[104];
+struct PictureFiles gResultInfoU02Files;
 
-u8 gResultInfoU01Files[104];
-u8 gResultFontFiles[104];
+struct PictureFiles gResultInfoU01Files;
+struct PictureFiles gResultFontFiles;
 
 void CreateResultPictures(struct ResultWork *work) {
     work->mUnk_30 = CreatePicture(1, &gResultFiles, -1, 0, 0);
@@ -50,10 +50,10 @@ s32 PrintResultRecipeName(void) {
     if (cooking->mCookMode == 3) {
         params = SetupTextParams(0x18);
         StrcpyWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
-        return CreateTextFromTable(0x18, gResultFontFiles);
+        return CreateTextFromTable(0x18, &gResultFontFiles);
     }
     SetupTextParams(0x17)->mString = cooking->mRecipe->mName + 1;
-    return CreateTextFromTable(0x17, gResultFontFiles);
+    return CreateTextFromTable(0x17, &gResultFontFiles);
 }
 
 void StartResultEffects(s32 score) {
@@ -106,7 +106,7 @@ void AdvanceResultEffect(void) {
             if (work->mTimer >= 0) {
                 return;
             }
-            work->mPictures[work->mIndex] = CreatePicture(4, gResultInfoU02Files, -1, 0xb, 0);
+            work->mPictures[work->mIndex] = CreatePicture(4, &gResultInfoU02Files, -1, 0xb, 0);
             PlacePicture(work->mPictures[work->mIndex], (s16) ComputeResultEffectX(work), 0x60, 0xa);
             RandomizePictureAnimTime(work->mPictures[work->mIndex]);
             work->mState = work->mState + 1;
@@ -175,17 +175,17 @@ void AdvanceResultRank(void) {
                 work->mState = 0x63;
                 return;
             }
-            work->mUnk_50 = CreatePicture(4, gResultInfoU01Files, -1, rank + 3, 1);
+            work->mUnk_50 = CreatePicture(4, &gResultInfoU01Files, -1, rank + 3, 1);
             PlacePicture(work->mUnk_50, 0x118, 0, 2);
             work->mUnk_50->mScaleY = 0;
             flat = work->mUnk_50;
             flat->mScaleX = flat->mScaleY;
-            work->mUnk_54 = CreatePicture(4, gResultInfoU01Files, 0x46, -1, 8);
+            work->mUnk_54 = CreatePicture(4, &gResultInfoU01Files, 0x46, -1, 8);
             PlacePicture(work->mUnk_54, 0x11b, 3, 3);
             work->mUnk_54->mAlpha = 0;
             SetPictureObjMode(work->mUnk_54, 1);
             if (rank == 0) {
-                work->mUnk_58 = CreatePicture(4, gResultInfoU02Files, -1, 0xa, 1);
+                work->mUnk_58 = CreatePicture(4, &gResultInfoU02Files, -1, 0xa, 1);
                 PlacePicture(work->mUnk_58, 0xe0, 0x48, 1);
             }
             work->mState++;

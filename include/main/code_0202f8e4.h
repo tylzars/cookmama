@@ -41,10 +41,10 @@ extern u8 gInfoU02Oj00NclrName[];
 extern s32 gInfoPagesAdvance;
 extern void (*gInfoPagesNextScene)();
 extern struct PictureFiles gInfoPagesPictures;
-extern u8 data_0210af28[];
-extern u8 data_0210aff8[];
-extern u8 data_0210b060[];
-extern u8 data_0210b0c8[];
+extern struct PictureFiles data_0210af28[2];
+extern struct PictureFiles data_0210aff8;
+extern struct PictureFiles data_0210b060;
+extern struct PictureFiles data_0210b0c8[2];
 extern s16 gDownloadState;
 extern s32 data_0210b19c;
 

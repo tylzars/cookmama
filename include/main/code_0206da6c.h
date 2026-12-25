@@ -12,11 +12,6 @@ struct Unk0206da6cY;
 struct Unk0206dbb0Z;
 struct Unk0206de84Z;
 struct StageMessageWork;
-struct Unk0206df94X;
-struct Unk0206df94Y;
-struct Unk0206df94Z;
-struct Unk0206e0b4Y;
-struct Unk0206e0b4Z;
 struct PictureFiles;
 struct Picture;
 struct KeyState;
@@ -55,44 +50,10 @@ struct StageMessageWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0206df94Z *mCell0Picture;
-    /* 20 */ struct Unk0206df94Y *mRemainingPicture;
-    /* 24 */ struct Unk0206df94X *mCell1Picture;
+    /* 1c */ struct Picture *mCell0Picture;
+    /* 20 */ struct Picture *mRemainingPicture;
+    /* 24 */ struct Picture *mCell1Picture;
     /* 28 */ s32 mStateFrames;
-};
-
-struct Unk0206df94X {
-    /* 0 */ s32 pad_00[3];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
-};
-
-struct Unk0206df94Y {
-    /* 0 */ s32 pad_00[3];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
-};
-
-struct Unk0206df94Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
-};
-
-struct Unk0206e0b4Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0206e0b4Z *mUnk_1c;
-    /* 20 */ struct Unk0206e0b4Z *mUnk_20;
-    /* 24 */ struct Unk0206e0b4Z *mUnk_24;
-};
-
-struct Unk0206e0b4Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u8 pad_0a[0x2];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
 };
 
 struct KeyState {

@@ -16,7 +16,8 @@ struct ArrangePlateWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mFlags;
-    /* 28 */ s32 pad_28[2];
+    /* 28 */ s32 mToggleTimer;
+    /* 2c */ s32 mButtonTimer;
     /* 30 */ s16 mFoodCount;
     /* 32 */ s16 mStandingCount;
     /* 34 */ s16 mPickedFood;

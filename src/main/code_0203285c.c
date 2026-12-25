@@ -8,9 +8,10 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02031cc4.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_020335b0.h"
 
 void StewCheckStir(void) {
-    struct Unk0203285cZ *work;
+    struct StewWork *work;
     struct TouchState *touch;
     s32 flags;
     s32 held;

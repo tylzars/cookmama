@@ -28,9 +28,9 @@ s32 gSeparateStockScore;
 s32 gSeparateStockPictureShown[10];
 struct PictureFiles gSeparateStockFiles[1];
 
-u8 gSeparateStockSp00Files[104];
-u8 gSeparateStockYaji00Files[104];
-u8 gSeparateStockFontFiles[104];
+struct PictureFiles gSeparateStockSp00Files;
+struct PictureFiles gSeparateStockYaji00Files;
+struct PictureFiles gSeparateStockFontFiles;
 
 void SeparateStockInit(void) {
     struct Unk02008cf8B *task;
@@ -140,7 +140,7 @@ void AdvanceSeparateStock(void) {
         case 0:
             MemsetWrapper(gSeparateStockPictureShown, 0, 0x28);
             CreateSeparateStockPictures(work);
-            PrintStepTitle(gSeparateStockFontFiles);
+            PrintStepTitle(&gSeparateStockFontFiles);
             StartSeparateStockControl();
             AddTask(InitClock, 0x15);
             SetClockFrameCount(0x474);
@@ -182,9 +182,9 @@ void AdvanceSeparateStock(void) {
 void CreateSeparateStockPictures(struct PourWork *work) {
     work->mKsp00Picture = CreatePicture(1, gSeparateStockFiles, 2, -1, 0);
     PlacePicture(work->mKsp00Picture, 0x80, 0x60, 0x1e);
-    work->mSp00Picture = CreatePicture(1, gSeparateStockSp00Files, 0, -1, 0);
+    work->mSp00Picture = CreatePicture(1, &gSeparateStockSp00Files, 0, -1, 0);
     PlacePicture(work->mSp00Picture, 0x80, 0x60, 0x14);
-    work->mYaji00Picture = CreatePicture(1, gSeparateStockYaji00Files, -1, 2, 0);
+    work->mYaji00Picture = CreatePicture(1, &gSeparateStockYaji00Files, -1, 2, 0);
     PlacePicture(work->mYaji00Picture, 0xe0, 0x54, 0xa);
 }
 

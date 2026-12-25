@@ -5,8 +5,6 @@
 #include "main/code_02031cc4.h"
 
 struct CoatTurnWork;
-struct Unk0203e42cU;
-struct Unk0203e42cY;
 struct Unk0203e42cZ;
 struct CoatWork;
 struct Unk02081d30B;
@@ -28,28 +26,6 @@ struct CoatTurnWork {
     /* 2c */ s16 *mTurningCountPtr;
 };
 
-struct Unk0203e42cU {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mStateFrames;
-    /* 20 */ s32 *mDoneCountPtr;
-    /* 24 */ u16 mIngredientIndex;
-    /* 26 */ u16 mDoneLimit;
-    /* 28 */ s32 pad_28[1];
-    /* 2c */ s16 *mTurningCountPtr;
-};
-
-struct Unk0203e42cY {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mFlags;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mDoneCount;
-    /* 28 */ s16 mHeldIndex;
-    /* 2a */ s16 mDragStartX;
-    /* 2c */ s16 mDoneLimit;
-    /* 2e */ s16 mTurningCount;
-};
-
 struct Unk0203e42cZ {
     /* 0 */ u8 pad_00[0x6];
     /* 6 */ s16 mUnk_06;
@@ -59,11 +35,12 @@ struct CoatWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
     /* 1c */ s32 mFlags;
-    /* 20 */ s32 pad_20[1];
+    /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mDoneCount;
-    /* 28 */ s32 pad_28[1];
+    /* 28 */ s16 mHeldIndex;
+    /* 2a */ s16 mDragStartX;
     /* 2c */ s16 mDoneLimit;
-    /* 2e */ u16 mTurningCount;
+    /* 2e */ s16 mTurningCount;
 };
 
 struct CoatPictures {

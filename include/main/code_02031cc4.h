@@ -4,17 +4,12 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02031cc4Y;
 struct TenderizeWork;
 struct Unk02032068Z;
 struct Unk02032464Z;
-struct Unk02032598;
 struct Unk02032598V;
-struct Unk02032598W;
-struct Unk02032598Y;
 struct Unk02032598Z;
 struct Unk0203270cW;
-struct Unk0203270cY;
 struct Unk0203270cZ;
 struct Unk020327f8Z;
 struct Unk0204072c;
@@ -39,11 +34,6 @@ struct Picture;
 #define STEW_FLAG_SOUP_CHANGED 0x800
 #define STEW_FLAG_ADD_TAPPED 0x1000
 #define STEW_FLAG_ADD_DUE 0x2000
-struct Unk02031cc4Y {
-    /* 0 */ s16 mX;
-    /* 2 */ u16 mY;
-};
-
 struct TenderizeWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
@@ -71,24 +61,9 @@ struct Unk02032464Z {
     /* 32 */ s16 mHeatLevel;
 };
 
-struct Unk02032598 {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s16 mY;
-};
-
 struct Unk02032598V {
-    /* 000 */ struct Unk02032598W *mPictures[81];
-    /* 144 */ struct Unk02032598Y *mAddedPicture;
-};
-
-struct Unk02032598W {
-    /* 0 */ u8 pad_00[0xa];
-    /* a */ u16 mPriority;
-};
-
-struct Unk02032598Y {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s16 mY;
+    /* 000 */ struct Picture *mPictures[81];
+    /* 144 */ struct Picture *mAddedPicture;
 };
 
 struct Unk02032598Z {
@@ -102,12 +77,7 @@ struct Unk0203270cW {
     /* 000 */ struct Picture *mPictures[78];
     /* 138 */ struct Picture *mSurfacePicture;
     /* 13c */ s32 pad_13c[2];
-    /* 144 */ struct Unk0203270cY *mAddedPicture;
-};
-
-struct Unk0203270cY {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s16 mY;
+    /* 144 */ struct Picture *mAddedPicture;
 };
 
 struct Unk0203270cZ {
@@ -219,7 +189,7 @@ struct Unk0210b8ac {
     /* 138 */ struct Picture *mUnk_138;
     /* 13c */ s32 mUnk_13c;
     /* 140 */ s32 mUnk_140;
-    /* 144 */ struct Unk02032598 *mAddedPicture;
+    /* 144 */ struct Picture *mAddedPicture;
     /* 148 */ struct Picture *mUnk_148;
 };
 

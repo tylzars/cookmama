@@ -18,11 +18,11 @@ void PrintRecipeName(void) {
         params = SetupTextParams(7);
         StrcpyWrapper(params->mString, gPercentText);
         StrcatWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
-        CreateTextFromTable(7, gStepSelectSubFontFiles);
+        CreateTextFromTable(7, &gStepSelectSubFontFiles);
         return;
     }
     SetupTextParams(4)->mString = cooking->mRecipe->mName;
-    CreateTextFromTable(4, gStepSelectSubFontFiles);
+    CreateTextFromTable(4, &gStepSelectSubFontFiles);
 }
 
 void PrintStepInfo(void) {

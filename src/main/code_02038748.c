@@ -23,22 +23,23 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_0202a2a0.h"
 
-struct Unk0210cc2c gSliceUpChoices;
+struct SliceUpChoiceSet gSliceUpChoices;
 
 struct Picture *gSliceSprites[9];
 struct PictureFiles gSliceSp10Files;
 struct SliceUpItem *gSliceUpItem;
 struct SliceUpPattern *gSliceUpPattern;
 s32 gSliceUpVariant;
-struct Unk02038748W gSliceUpBox;
+struct Rect gSliceUpBox;
 struct Picture *gSliceUpSprites[0x1b];
 struct PictureFiles gSliceUpSp12Files;
 
 u8 gSliceBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
 struct SliceLayout gSliceLayouts[3] = {{160, 126, 10, 7}, {145, 126, 8, 5}, {158, 116, 9, 7}};
 s32 gSliceVariant;
-struct Unk02038748W gSliceBox;
+struct Rect gSliceBox;
 struct PictureFiles gSliceSp00Files;
 struct PictureFiles gSliceMainFontFiles;
 struct PictureFiles gSliceFontFiles;

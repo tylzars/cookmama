@@ -25,6 +25,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_0203e208.h"
 
 struct CookingState *gPlaceOnStickCooking;
 s16 gPlaceOnStickTraySpotTaken[18];
@@ -39,7 +40,7 @@ struct PictureFiles gPlaceOnStickMainFontFiles;
 struct PictureFiles gPlaceOnStickFontFiles;
 
 void CoatNextIngredient(void) {
-    struct Unk0203e074Z *work;
+    struct CoatTurnWork *work;
     s32 ingredient;
 
     work = GetCurrentTask();
@@ -83,7 +84,7 @@ void CoatWaitEnd(void) {
 
 void PlaceOnStickInit(void) {
     struct Unk02008cf8B *task;
-    struct Unk0203ddb4W *work;
+    struct PlaceOnStickWork *work;
     s16 i;
 
     task = GetCurrentTask();
@@ -123,7 +124,7 @@ void PlaceOnStickInit(void) {
     SetClockState(1);
     func_0206d550(0x1d, 3);
     RequestNextScene(NULL);
-    work = (struct Unk0203ddb4W *) AddTask(PlaceOnStickStart, 0x10);
+    work = (struct PlaceOnStickWork *) AddTask(PlaceOnStickStart, 0x10);
     work->mCorrectCount = 0;
     work->mRoundCount = 0;
     task->mUnk_00 = UpdateSceneRequest;
@@ -300,7 +301,7 @@ void PlaceOnStickCreatePictures(void) {
 }
 
 void PlaceOnStickWaitTouch(void) {
-    struct Unk0203d760Y *work;
+    struct PlaceOnStickWork *work;
     struct TouchPoint *press;
     s32 i;
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct StepSelectWork;
 struct Picture;
@@ -21,7 +22,7 @@ struct StepSelectWork {
     /* 48 */ struct Picture *mUnk_48;
 };
 
-extern u8 gRecipeInfoU00Files[];
-extern u8 gRecipeCookObjFiles[];
+extern struct PictureFiles gRecipeInfoU00Files;
+extern struct PictureFiles gRecipeCookObjFiles;
 
 void CreateStepSelectPictures(struct StepSelectWork *work);

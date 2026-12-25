@@ -25,10 +25,10 @@ struct SteamArea gSteamAreas[6] = {
 };
 s32 gSteamGrowPuffsEnabled;
 
-void *StartSteam(u8 *files) {
+void *StartSteam(struct PictureFiles *files) {
     s32 kind;
     s32 puffIndex;
-    struct SteamPuffWorkView *puffWork;
+    struct SteamPuffWork *puffWork;
     s32 puffCount;
     struct CookingState *cooking;
     struct Recipe *recipe;
@@ -49,9 +49,9 @@ void *StartSteam(u8 *files) {
     if (puffCount > 0) {
         do {
             if (GetCooking()->mCookMode == 3) {
-                puffWork = (struct SteamPuffWorkView *) AddTask(AdvanceSteamGrowPuff, 0x10);
+                puffWork = (struct SteamPuffWork *) AddTask(AdvanceSteamGrowPuff, 0x10);
             } else {
-                puffWork = (struct SteamPuffWorkView *) AddTask(AdvanceSteamPuff, 0x10);
+                puffWork = (struct SteamPuffWork *) AddTask(AdvanceSteamPuff, 0x10);
                 puffWork->mAreaIndex = cooking->mRecipe->mUnk_14;
             }
             puffIndex++;
@@ -59,7 +59,7 @@ void *StartSteam(u8 *files) {
         } while (puffIndex < puffCount);
         return puffWork;
     }
-    return (struct SteamPuffWorkView *) &gSteamGrowPuffsEnabled;
+    return &gSteamGrowPuffsEnabled;
 }
 
 void AdvanceSteamPuff(void) {
@@ -220,9 +220,9 @@ void AdvanceSteamGrowPuff(void) {
     }
 }
 
-struct SteamPuffWorkView *StopSteamGrowPuffs(void) {
+struct SteamPuffWork *StopSteamGrowPuffs(void) {
     gSteamGrowPuffsEnabled = FALSE;
-    return (struct SteamPuffWorkView *) &gSteamGrowPuffsEnabled;
+    return (struct SteamPuffWork *) &gSteamGrowPuffsEnabled;
 }
 
 void StepSelectInit(void) {

@@ -31,8 +31,8 @@ s32 gSeparateSproutsRemaining;
 s32 gSeparateSproutsCount;
 void (*gSeparateSproutsNextScene)();
 struct PictureFiles gSeparateSproutsFiles;
-u8 gSeparateSproutsSp10Files[104];
-u8 gSeparateSproutsFontFiles[104];
+struct PictureFiles gSeparateSproutsSp10Files;
+struct PictureFiles gSeparateSproutsFontFiles;
 
 void SeparateSproutsInit(void) {
     struct Unk02008cf8B *task;
@@ -139,7 +139,7 @@ void AdvanceSeparateSprouts(void) {
     switch (state) {
         case 0:
             NopSeparateSprouts(work);
-            PrintStepTitle(gSeparateSproutsFontFiles);
+            PrintStepTitle(&gSeparateSproutsFontFiles);
             AddSeparateSproutsTasks();
             AddTask(InitClock, 0x15);
             SetClockFrameCount(0x438);
@@ -217,9 +217,9 @@ void AdvanceSeparateSproutsHint(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mSwingPicture = CreatePicture(1, gSeparateSproutsSp10Files, 0xc, -1, 2);
+            work->mSwingPicture = CreatePicture(1, &gSeparateSproutsSp10Files, 0xc, -1, 2);
             PlacePicture(work->mSwingPicture, 0x80, 0x68, 9);
-            work->mBlinkPicture = CreatePicture(1, gSeparateSproutsSp10Files, 0xd, -1, 0);
+            work->mBlinkPicture = CreatePicture(1, &gSeparateSproutsSp10Files, 0xd, -1, 0);
             PlacePicture(work->mBlinkPicture, 0x80, 0x68, 9);
             work->mState = work->mState + 1;
             break;
@@ -304,10 +304,10 @@ void AdvanceSeparateSproutsItem(void) {
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
             roll = (u32) ((random->mValue >> 0x10) * 0x64) >> 0x10;
             cell = roll % 2 != 0 ? 3 : 8;
-            work->mSproutPicture = CreatePicture(1, gSeparateSproutsSp10Files, (u16) cell, -1, 0);
+            work->mSproutPicture = CreatePicture(1, &gSeparateSproutsSp10Files, (u16) cell, -1, 0);
             PlacePicture(work->mSproutPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
             work->mRootPicture =
-                CreatePicture(1, gSeparateSproutsSp10Files, work->mSproutPicture->mImageIndex + 1, -1, 0x82);
+                CreatePicture(1, &gSeparateSproutsSp10Files, work->mSproutPicture->mImageIndex + 1, -1, 0x82);
             PlacePicture(work->mRootPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
             work->mState = work->mState + 1;
             break;

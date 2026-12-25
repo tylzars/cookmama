@@ -3,16 +3,9 @@
 #include "types.h"
 
 struct Picture;
-struct Unk02034c84Z;
 struct Unk02035084W;
 struct PanFryWork;
 struct StageProgress;
-
-struct Unk02034c84Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-};
 
 struct Unk02035084W {
     /* 00 */ s32 pad_00[4];

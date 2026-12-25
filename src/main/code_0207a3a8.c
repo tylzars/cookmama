@@ -4,15 +4,13 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207aba8.h"
 
-const struct Unk0207bd88_112 gOamHeights[3] = {
-    {{8, 0x10, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}, {{0x10, 0x20, 0x20, 0x40}}};
-const struct Unk0207bd88_113 gOamWidths[3] = {
-    {{8, 0x10, 0x20, 0x40}}, {{0x10, 0x20, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}};
+const struct OamSizeRow gOamHeights[3] = {{{8, 0x10, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}, {{0x10, 0x20, 0x20, 0x40}}};
+const struct OamSizeRow gOamWidths[3] = {{{8, 0x10, 0x20, 0x40}}, {{0x10, 0x20, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}};
 
 const s32 gTexFormatByColorMode[2] = {3, 4};
 const s32 gPowersOfTwo[8] = {1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80};
 const struct OamTexSizeRow gOamTexSizeS[3] = {{{0, 1, 2, 3}}, {{1, 2, 2, 3}}, {{0, 0, 1, 2}}};
-const struct Unk02084d7c gOamTexSizeT[3] = {{{0, 1, 2, 3}}, {{0, 0, 1, 2}}, {{1, 2, 2, 3}}};
+const struct OamTexSizeRow gOamTexSizeT[3] = {{{0, 1, 2, 3}}, {{0, 0, 1, 2}}, {{1, 2, 2, 3}}};
 s32 gQuadDepthStep = -0x1000;
 s32 gQuadDepthEnabled;
 void (*gOamTexCoordCallback)();
@@ -119,7 +117,7 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
     shape = (shapeSize & 0xc000) >> 0xe;
     character = (u16) ((u32) (oam->mAttr2 << 0x16) >> 0x16);
     rect->mWidth = ((struct OamSizeRow *) gOamWidths)[shape].mSizes[size];
-    rect->mHeight = ((struct Unk02084cf4 *) gOamHeights)[shape].mUnk_00[size];
+    rect->mHeight = ((struct OamSizeRow *) gOamHeights)[shape].mSizes[size];
     mapping = image->mMapping;
     if (mapping == 0) {
         *(volatile s32 *) 0x40004a8 = (charAddr >> 3) | (image->mTexFormat << 0x1a) | 0x40000000 |
@@ -135,7 +133,7 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
         *(volatile s32 *) 0x40004a8 = (image->mTexFormat << 0x1a) |
                                       (u32) (charAddr + (character << ((mapping & 0x700000) >> 0x14) + 5)) >> 3 |
                                       0x40000000 | (gOamTexSizeS[shapeRow].mSizes[sizeColumn] << 0x14) |
-                                      (gOamTexSizeT[shapeRow].mUnk_00[sizeColumn] << 0x17) | (image->mUnk_10 << 0x1d);
+                                      (gOamTexSizeT[shapeRow].mSizes[sizeColumn] << 0x17) | (image->mUnk_10 << 0x1d);
         rect->mLeft = 0;
         rect->mTop = 0;
     }
@@ -210,8 +208,8 @@ void DrawOamQuad(s32 x, s32 y, s32 z, void *oam, struct TexImageInfo *image, s32
         s32 attr = *(s32 *) oam & 0xc000c000;
         s32 size = (u32) (attr & 0xc0000000) >> 0x1e;
         s32 shape = (attr & 0xc000) >> 0xe;
-        s32 halfWidth = gOamWidths[shape].mUnk_00[size] >> 1;
-        s32 halfHeight = gOamHeights[shape].mUnk_00[size] >> 1;
+        s32 halfWidth = gOamWidths[shape].mSizes[size] >> 1;
+        s32 halfHeight = gOamHeights[shape].mSizes[size] >> 1;
         s32 depth = gQuadDepthEnabled != 0 ? gQuadDepth + (z << 0xc) : z << 0xc;
 
         *(volatile s32 *) 0x4000470 = (x + halfWidth) << 0xc;

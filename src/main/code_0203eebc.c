@@ -12,9 +12,10 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0203e208.h"
 #include "main/code_0206e6a4.h"
+#include "main/code_0203f31c.h"
 
 void TossPanServe(void) {
-    struct Unk0203f090Z *work;
+    struct TossPanWork *work;
     s32 slideX;
 
     work = GetCurrentTask();

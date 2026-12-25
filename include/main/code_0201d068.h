@@ -42,9 +42,9 @@ struct ResultWork {
 
 extern struct PictureFiles gResultFoodFiles;
 extern struct PictureFiles gResultFiles;
-extern u8 gResultInfoU02Files[];
-extern u8 gResultInfoU01Files[];
-extern u8 gResultFontFiles[];
+extern struct PictureFiles gResultInfoU02Files;
+extern struct PictureFiles gResultInfoU01Files;
+extern struct PictureFiles gResultFontFiles;
 
 void AdvanceResultRank(void);
 s32 ComputeResultEffectX(struct ResultEffectWork *work);

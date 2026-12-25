@@ -127,18 +127,18 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
     if (useCurrent == 0) {
         cookMode = cooking->mCookMode;
         if ((u16) (s16) (cookMode - 1) <= 1) {
-            best = save->mUnk_0c[recipeId].mUnk_01;
+            best = save->mUnk_0c[recipeId].mBestScore;
             if (best == 0x64) {
                 rank = 0;
             } else if (best >= 0x50) {
                 rank = 1;
             } else if (best >= 0x3c) {
                 rank = 2;
-            } else if (best < 0 && save->mUnk_0c[recipeId].mUnk_00 > 0xf) {
+            } else if (best < 0 && save->mUnk_0c[recipeId].mUnlockOrder > 0xf) {
                 rank = 4;
             }
         } else if (cookMode == 3) {
-            mixBest = save->mUnk_0c[recipeId].mUnk_01;
+            mixBest = save->mUnk_0c[recipeId].mBestScore;
             if (mixBest == 0x64) {
                 rank = 0;
             } else if (mixBest >= 0x50) {
@@ -160,19 +160,19 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
     return rank;
 }
 
-void SetBgFileNumberOfRecipe(struct Unk0202274c *fileNames, s32 recipeId) {
-    s32 chars;
+void SetBgFileNumberOfRecipe(struct BackgroundFileNames *fileNames, s32 recipeId) {
+    char *chars;
     struct Recipe *recipe;
-    s32 palette;
-    s32 screenMap;
+    char *palette;
+    char *screenMap;
 
     recipe = GetRecipe(recipeId);
-    chars = fileNames->mUnk_00.mUnk_04;
-    MemcpyWrapper((void *) (chars + (StrlenWrapper((char *) chars) - 9)), recipe->mNumber, 3);
-    palette = fileNames->mUnk_00.mUnk_08;
-    MemcpyWrapper((void *) (palette + (StrlenWrapper((char *) palette) - 9)), recipe->mNumber, 3);
-    screenMap = fileNames->mUnk_00.mUnk_0c;
-    MemcpyWrapper((void *) (screenMap + (StrlenWrapper((char *) screenMap) - 9)), recipe->mNumber, 3);
+    chars = fileNames->mSource.mCharsName;
+    MemcpyWrapper(chars + (StrlenWrapper(chars) - 9), recipe->mNumber, 3);
+    palette = fileNames->mSource.mPaletteName;
+    MemcpyWrapper(palette + (StrlenWrapper(palette) - 9), recipe->mNumber, 3);
+    screenMap = fileNames->mSource.mScreenMapName;
+    MemcpyWrapper(screenMap + (StrlenWrapper(screenMap) - 9), recipe->mNumber, 3);
 }
 
 BOOL SetPictureFileNumberOfRecipe(struct PictureFileNames *fileNames, s32 recipeId) {

@@ -22,9 +22,9 @@
 
 void (*gPourPotNextScene)();
 
-u8 gPourPotSp00Files[104];
-u8 gPourPotYaji00Files[104];
-u8 gPourPotFontFiles[104];
+struct PictureFiles gPourPotSp00Files;
+struct PictureFiles gPourPotYaji00Files;
+struct PictureFiles gPourPotFontFiles;
 
 void PourPotUpdate(void) {
     struct Unk02008cf8B *task;
@@ -130,7 +130,7 @@ void AdvancePourPot(void) {
     switch (state) {
         case 0:
             CreatePourPotPictures(work);
-            PrintStepTitle(gPourPotFontFiles);
+            PrintStepTitle(&gPourPotFontFiles);
             StartPourPotControl();
             AddTask(InitClock, 0x15);
             SetClockFrameCount(0x384);
@@ -172,9 +172,9 @@ void AdvancePourPot(void) {
 void CreatePourPotPictures(struct PourWork *work) {
     work->mKsp00Picture = CreatePicture(1, gPourPotFiles, 2, -1, 0);
     PlacePicture(work->mKsp00Picture, 0x80, 0x60, 0x1e);
-    work->mSp00Picture = CreatePicture(1, gPourPotSp00Files, 0, -1, 0);
+    work->mSp00Picture = CreatePicture(1, &gPourPotSp00Files, 0, -1, 0);
     PlacePicture(work->mSp00Picture, 0x80, 0x60, 0x14);
-    work->mYaji00Picture = CreatePicture(1, gPourPotYaji00Files, -1, 2, 0);
+    work->mYaji00Picture = CreatePicture(1, &gPourPotYaji00Files, -1, 2, 0);
     PlacePicture(work->mYaji00Picture, 0xe0, 0x54, 0xa);
 }
 

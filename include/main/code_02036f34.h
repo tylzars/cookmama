@@ -7,7 +7,6 @@
 
 struct PictureFileNames;
 struct MeltButterWork;
-struct Unk020812e8B;
 struct MeltButterFileNumbers;
 struct PictureFiles;
 struct Picture;

@@ -328,7 +328,7 @@ void SliceOnionWaitEnd(void) {
 }
 
 void SliceOnionSetResult(void) {
-    struct Unk02034c84Z *work;
+    struct PanFryWork *work;
     s32 result;
 
     work = GetCurrentTask();

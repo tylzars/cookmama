@@ -12,7 +12,7 @@ struct TossPanWork {
     /* 2a */ s16 mShakeCount;
     /* 2c */ s16 mNoShakeCount;
     /* 2e */ s16 mPieceCount;
-    /* 30 */ u16 mSlideXPerFrame;
+    /* 30 */ s16 mSlideXPerFrame;
 };
 
 extern s16 gTossPanPieceOffsetY[];

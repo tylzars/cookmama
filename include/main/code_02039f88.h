@@ -28,8 +28,8 @@ struct Unk02039f88Z {
 };
 
 struct SliceUpChoiceSet {
-    /* 0 */ s16 mCount;
-    /* 2 */ s16 mItemIndices[3];
+    /* 00 */ s16 mCount;
+    /* 02 */ s16 mItemIndices[3];
 };
 
 struct SliceUpPosition {

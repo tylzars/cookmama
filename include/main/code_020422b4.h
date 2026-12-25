@@ -5,11 +5,6 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct CoatFoodsPictures;
-struct Unk020422b4Y;
-struct Unk020422b4Z;
-struct Unk0204270cZ;
-struct Unk020429d8Y;
 struct Unk02042b48Z;
 struct RollDoughLayout;
 struct PictureFiles;
@@ -22,67 +17,6 @@ struct RollDoughPictures;
 #define COAT_FOODS_STATE_SHOW_CIRCLE 4
 #define COAT_FOODS_STATE_CIRCLE 5
 #define COAT_FOODS_STATE_PICK_CIRCLED 6
-
-struct CoatFoodsPictures {
-    /* 00 */ struct Unk020422b4Y *mPictures[10];
-    /* 28 */ void *mCirclePicture;
-    /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Picture *mGuidePicture;
-};
-
-struct Unk020422b4Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ u16 mUnk_10;
-};
-
-struct Unk020422b4Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mFlags;
-    /* 20 */ s32 mStateFrames;
-    /* 24 */ s32 mDoneCount;
-    /* 28 */ u16 mRollCount;
-    /* 2a */ s16 mPieceIndex;
-    /* 2c */ s16 mState;
-    /* 2e */ u16 mRollDirection;
-    /* 30 */ s16 mPieceDone[4];
-    /* 38 */ u16 mTargetX;
-    /* 3a */ u16 mTargetY;
-    /* 3c */ u16 mXPerFrame;
-    /* 3e */ u16 mYPerFrame;
-    /* 40 */ u16 mAnglePerFrame;
-};
-
-struct Unk0204270cZ {
-    /* 00 */ struct Picture *mPictures[1];
-    /* 04 */ struct Picture *mUnk_04;
-    /* 08 */ struct Picture *mUnk_08;
-    /* 0c */ struct Picture *mUnk_0c;
-    /* 10 */ struct Picture *mUnk_10;
-    /* 14 */ struct Picture *mUnk_14;
-    /* 18 */ s32 pad_18[4];
-    /* 28 */ struct Picture *mCirclePicture;
-    /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Picture *mGuidePicture;
-};
-
-struct Unk020429d8Y {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mFlags;
-    /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mDoneCount;
-    /* 28 */ s32 pad_28[1];
-    /* 2c */ u16 mState;
-    /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ s16 mUnk_30[4];
-    /* 38 */ u8 pad_38[0x14];
-    /* 4c */ u16 mSpinFrames;
-};
 
 struct Unk02042b48Z {
     /* 0 */ s32 pad_00[7];

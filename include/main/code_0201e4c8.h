@@ -60,10 +60,10 @@ struct TitleMenuWork {
 
 extern struct TitleButton gTitleButtons[][4];
 extern s32 data_020d3ae8;
-extern s32 gTitleMenuNextScene;
+extern void (*gTitleMenuNextScene)();
 extern s32 gTitleButtonSet;
 extern struct PictureFiles gTitleFiles[];
-extern u8 gTitleTopU01Files[];
+extern struct PictureFiles gTitleTopU01Files[2];
 
 void UpdateTitleWobble(struct TitlePictureWork *work);
 void SetupTitleWobble(struct TitlePictureWork *work);

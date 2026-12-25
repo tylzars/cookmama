@@ -18,7 +18,7 @@ s32 gRecipeSelectState;
 s32 gConfirmingMix;
 s32 gSelectedRecipe;
 
-u8 gRecipeRankFiles[104];
+struct PictureFiles gRecipeRankFiles;
 
 void AdvanceRecipeIcon(void) {
     struct RecipeIconWork *work;
@@ -83,7 +83,7 @@ void AdvanceRecipeIcon(void) {
             work->mPicture = CreatePicture(1, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, 1);
             PlaceRecipeIcon(work);
             if (GetCooking()->mCookMode != 3) {
-                work->mRankPicture = CreatePicture(1, gRecipeRankFiles, -1, GetScoreRank(0, work->mRecipeId), 1);
+                work->mRankPicture = CreatePicture(1, &gRecipeRankFiles, -1, GetScoreRank(0, work->mRecipeId), 1);
                 RandomizePictureAnimTime(work->mRankPicture);
                 picture = work->mPicture;
                 PlacePicture(work->mRankPicture, picture->mX, (s16) (picture->mY - 0x10), 0x2e);

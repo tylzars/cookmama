@@ -18,7 +18,7 @@ struct PictureFiles gStepSelectFiles;
 
 s32 gStepArrowBusy;
 s32 gStepArrowMovedBits;
-u8 gStepCardFiles[104];
+struct PictureFiles gStepCardFiles;
 
 void CreateStepArrows(void) {
     s32 arrowIndex;
@@ -237,7 +237,7 @@ void AdvanceStepCard(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPicture = CreatePicture(1, gStepCardFiles,
+            work->mPicture = CreatePicture(1, &gStepCardFiles,
                                            GetStepInfo(cooking->mSteps[work->mStepIndex].mStepId)->mGameKind, -1, 1);
             PlaceStepCard(work);
             work->mState = work->mState + 1;

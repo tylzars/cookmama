@@ -11,8 +11,8 @@
 #include "main/code_0202ec14.h"
 #include "registers.h"
 
-u8 gOpeningAnimFiles[208];
-u8 gOpeningTopU01Files[208];
+struct PictureFiles gOpeningAnimFiles[2];
+struct PictureFiles gOpeningTopU01Files[2];
 
 void AdvanceOpeningPictures(void) {
     s32 i;

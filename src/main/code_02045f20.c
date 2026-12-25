@@ -105,7 +105,7 @@ void PourHotWaterPlay(void) {
 }
 
 void PourHotWaterSetResult(void) {
-    struct Unk0204684cZ *work;
+    struct PourHotWaterWork *work;
     s32 level;
     s32 result;
     s32 goal;
@@ -310,7 +310,7 @@ void ArrangePlateCreatePictures(void) {
 }
 
 void ArrangePlatePlay(void) {
-    struct Unk02045f20Z *work;
+    struct ArrangePlateWork *work;
     s32 result;
     s32 toggleTimer;
     s32 buttonTimer;

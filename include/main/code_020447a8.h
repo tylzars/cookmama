@@ -5,11 +5,7 @@
 #include "main/code_0201c690.h"
 #include "main/code_02031cc4.h"
 
-struct Unk020448a8Z;
-struct Unk02044ca0Z;
-struct Unk02044db0Z;
 struct CutShapePictures;
-struct Unk02044df4Z;
 struct CutShapeWork;
 struct AddToppingsPalettePath;
 struct PictureFiles;
@@ -17,37 +13,9 @@ struct Picture;
 #define CUT_SHAPE_FLAG_CUT_STARTED 1
 #define CUT_SHAPE_FLAG_BUBBLE_HIDDEN 2
 
-struct Unk020448a8Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-    /* 28 */ s32 mToggleTimer;
-    /* 2c */ s32 mButtonTimer;
-    /* 30 */ u16 mPlacedCount;
-};
-
-struct Unk02044ca0Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s16 mCutCount;
-};
-
-struct Unk02044db0Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ u8 pad_04[0x2a];
-    /* 2e */ s16 mCleanCount;
-};
-
 struct CutShapePictures {
     /* 000 */ struct Picture *mPictures[202];
     /* 328 */ struct Picture *mCutterPicture;
-};
-
-struct Unk02044df4Z {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mFlags;
-    /* 28 */ s32 pad_28[1];
-    /* 2c */ s16 mCutCount;
-    /* 2e */ s16 mCleanCount;
 };
 
 struct CutShapeWork {
@@ -55,8 +23,8 @@ struct CutShapeWork {
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mFlags;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mCutCount;
-    /* 2e */ u16 mCleanCount;
+    /* 2c */ s16 mCutCount;
+    /* 2e */ s16 mCleanCount;
 };
 
 struct AddToppingsPalettePath {

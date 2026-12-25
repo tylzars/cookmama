@@ -1,13 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 #include "main/code_020187d8.h"
 #include "main/code_0201c690.h"
 
 struct IntroWork;
-struct Unk0202274c;
 struct BackgroundSource;
-struct Unk020812e8B;
 struct Picture;
 
 struct IntroWork {
@@ -20,15 +19,10 @@ struct IntroWork {
     /* 28 */ struct Picture *mPicture;
 };
 
-struct Unk0202274c {
-    /* 00 */ struct Unk020812e8B mUnk_00;
-    /* 1c */ s32 pad_1c[1];
-};
-
 extern u8 gInfoU01Oj000NclrName[];
 extern void (*gResultNextScene)();
-extern u8 gResultInfoD02Files[];
-extern u8 gResultSteamFiles[];
+extern struct PictureFiles gResultInfoD02Files;
+extern struct PictureFiles gResultSteamFiles[2];
 extern s32 gIntroPlaying;
 
 void AdvanceResult(void);

@@ -4,11 +4,10 @@
 
 struct StepSelectScrollWork;
 struct SteamArea;
+struct PictureFiles;
 struct SteamPuffWork;
-struct SteamPuffWorkView;
 struct PictureFileNames;
 struct PictureSource;
-struct Unk020812e8B;
 struct Recipe;
 struct Picture;
 
@@ -32,16 +31,8 @@ struct SteamPuffWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 mAreaIndex;
     /* 28 */ s32 mWaitFrameCount;
-    /* 2c */ void *mFiles;
+    /* 2c */ struct PictureFiles *mFiles;
     /* 30 */ struct Picture *mPicture;
-};
-
-struct SteamPuffWorkView {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mAreaIndex;
-    /* 28 */ s32 pad_28[1];
-    /* 2c */ u8 *mFiles;
 };
 
 struct PictureSource {
@@ -61,13 +52,6 @@ struct PictureFileNames {
     /* 0 */ struct PictureSource mSource;
 };
 
-struct Unk020812e8B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
-};
 extern u8 gCookUOj00NclrName[];
 extern u8 gInfoU03Oj000NclrName[];
 extern struct SteamArea gSteamAreas[];
@@ -80,7 +64,7 @@ s32 StepSelectInitDisplay(void);
 void StepSelectExit(void);
 void StepSelectUpdate(void);
 void StepSelectInit(void);
-struct SteamPuffWorkView *StopSteamGrowPuffs(void);
+struct SteamPuffWork *StopSteamGrowPuffs(void);
 void AdvanceSteamGrowPuff(void);
 void AdvanceSteamPuff(void);
-void *StartSteam(u8 *files);
+void *StartSteam(struct PictureFiles *files);

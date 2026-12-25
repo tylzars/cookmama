@@ -18,6 +18,7 @@
 #include "main/code_020552c0.h"
 #include "main/code_0206c3d4.h"
 #include "touch_panel_calibration_and_sampling.h"
+#include "main/code_0206f058.h"
 
 struct NumberChars gNumberChars = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
 void (*gCutNextScene)();
@@ -34,7 +35,7 @@ s32 gVramPoolBlockCounts[4];
 struct VramPoolTable gVramPools;
 
 void CutWaitEnd(void) {
-    struct Unk0206ef28Z *work;
+    struct CutWork *work;
     struct CookingState *scene;
     s32 cuts;
     s32 limit;
@@ -45,10 +46,10 @@ void CutWaitEnd(void) {
     if (func_0206cb6c() == 0) {
         return;
     }
-    if (work->mUnk_4c == 0xa) {
+    if (work->mStateFrames == 0xa) {
         if (scene->mCookMode == 4) {
             scene->mStage.mPoints = scene->mStage.mStageIndex;
-            if (work->mUnk_48 == gCutParams->mCutLimit) {
+            if (work->mCutCount == gCutParams->mCutLimit) {
                 if (scene->mStage.mStageIndex == scene->mStage.mStageCount - 1) {
                     scene->mStage.mOutcome = 2;
                 }
@@ -58,7 +59,7 @@ void CutWaitEnd(void) {
                 RecordStepResult(2);
             }
         } else {
-            cuts = work->mUnk_48;
+            cuts = work->mCutCount;
             limit = gCutParams->mCutLimit;
             if (cuts == limit) {
                 RecordStepResult(0);
@@ -72,7 +73,7 @@ void CutWaitEnd(void) {
             }
         }
     }
-    work->mUnk_4c = work->mUnk_4c + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
         gCutNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
@@ -80,7 +81,7 @@ void CutWaitEnd(void) {
 }
 
 void CutSlice(void) {
-    struct Unk0206ed6cZ *work;
+    struct CutWork *work;
     s32 kind;
     s32 anim;
     struct Picture *piece;
@@ -90,39 +91,39 @@ void CutSlice(void) {
     s32 width;
 
     work = GetCurrentTask();
-    work->mUnk_48 = work->mUnk_48 + 1;
+    work->mCutCount = work->mCutCount + 1;
     kind = gCutKind;
     if (kind == 3) {
-        anim = work->mUnk_48 - 1;
+        anim = work->mCutCount - 1;
         PlaySoundEffect(0x45);
     } else if (kind == 4 || kind == 1) {
-        anim = work->mUnk_48 - 1;
+        anim = work->mCutCount - 1;
         PlaySoundEffect(0x44);
     } else if (kind == 5) {
-        anim = work->mUnk_48 <= 5 ? work->mUnk_48 - 1 : 0xa - work->mUnk_48;
+        anim = work->mCutCount <= 5 ? work->mCutCount - 1 : 0xa - work->mCutCount;
         PlaySoundEffect(0x44);
     } else if (kind == 7 || kind == 8) {
-        anim = work->mUnk_48 <= 3 ? work->mUnk_48 - 1 : 3;
+        anim = work->mCutCount <= 3 ? work->mCutCount - 1 : 3;
         PlaySoundEffect(0x44);
     } else {
-        anim = work->mUnk_48 != 1;
+        anim = work->mCutCount != 1;
         PlaySoundEffect(0x44);
     }
     piece = CreatePicture(1, &gCutSp10Files, 0, anim, 0);
     params = gCutParams;
-    piece->mX = params->mWidth / 2 + 0x68 - params->mSliceWidth * (work->mUnk_48 - 1);
+    piece->mX = params->mWidth / 2 + 0x68 - params->mSliceWidth * (work->mCutCount - 1);
     piece->mY = gCutParams->mPieceOffsetY + 0x54;
-    piece->mPriority = 0x3e - work->mUnk_48;
+    piece->mPriority = 0x3e - work->mCutCount;
     first = gCutParams;
-    SetImagePictureRect(work->mUnk_1c, first->mX, first->mY, (u16) (first->mWidth - first->mSliceWidth * work->mUnk_48),
-                        first->mHeight);
+    SetImagePictureRect(work->mFoodPicture, first->mX, first->mY,
+                        (u16) (first->mWidth - first->mSliceWidth * work->mCutCount), first->mHeight);
     second = gCutParams;
     width = second->mSecondWidth;
     if (width == 0) {
         return;
     }
-    SetImagePictureRect(work->mUnk_20, second->mSecondX, second->mSecondY,
-                        (u16) (width - second->mSliceWidth * work->mUnk_48), second->mSecondHeight);
+    SetImagePictureRect(work->mSecondFoodPicture, second->mSecondX, second->mSecondY,
+                        (u16) (width - second->mSliceWidth * work->mCutCount), second->mSecondHeight);
 }
 
 void InitVramPool(s32 pool, s32 count, s32 size) {

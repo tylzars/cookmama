@@ -16,7 +16,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-u8 gStepResultOj01Files[104];
+struct PictureFiles gStepResultOj01Files;
 
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;
@@ -149,7 +149,7 @@ void AdvanceStepResult(void) {
             layers = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((layers & ~4) << 8);
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
-            work->mOj01Picture = CreatePicture(4, gStepResultOj01Files, -1, 0, 0);
+            work->mOj01Picture = CreatePicture(4, &gStepResultOj01Files, -1, 0, 0);
             PlacePicture(work->mOj01Picture, 0x80, 0x60, 0);
             break;
         case 3:

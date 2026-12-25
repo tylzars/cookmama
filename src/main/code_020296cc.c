@@ -163,10 +163,10 @@ void AdvanceSingleStepDetail(void) {
         case 0:
             work->mFramePicture = CreatePicture(1, &gInfoMenuFiles, 0x11, -1, 0);
             PlacePicture(work->mFramePicture, 0x80, 0x6c, 0x28);
-            work->mRowPicture = CreatePicture(1, gInfoMenuEntryFiles, 0x1e, -1, 1);
+            work->mRowPicture = CreatePicture(1, &gInfoMenuEntryFiles, 0x1e, -1, 1);
             PlacePicture(work->mRowPicture, 0x80, 0x26, 0x28);
             work->mSingleStepPicture =
-                CreatePicture(1, gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mStepId) + 2, -1, 1);
+                CreatePicture(1, &gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mStepId) + 2, -1, 1);
             PlacePicture(work->mSingleStepPicture, 0x80, 0x26, 0x26);
             work->mState = -1;
             break;
@@ -177,8 +177,8 @@ void AdvanceSingleStepDetail(void) {
             }
             params = SetupTextParams(0x33);
             params->mString =
-                ((struct Unk02029d08W *) GetSingleStep(GetInfoMenuSingleStepIndex(cooking->mStepId)))->mUnk_0c;
-            CreateTextFromTable(0x33, gInfoMenuFontFiles);
+                ((struct SingleStep *) GetSingleStep(GetInfoMenuSingleStepIndex(cooking->mStepId)))->mText;
+            CreateTextFromTable(0x33, &gInfoMenuFontFiles);
             work->mStateFrames = 0;
             work->mState = 1;
             break;
@@ -222,17 +222,17 @@ void AdvanceInitializeConfirm(void) {
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 SetupTextParams(0x25);
-                CreateTextFromTable(0x25, gInfoMenuFontFiles);
+                CreateTextFromTable(0x25, &gInfoMenuFontFiles);
             } else {
                 SetupTextParams(0x26);
-                CreateTextFromTable(0x26, gInfoMenuFontFiles);
+                CreateTextFromTable(0x26, &gInfoMenuFontFiles);
             }
             if (gInfoMenuPick == INFO_MENU_PICK_SEND_DEMO) {
                 i = 0;
                 priority = 0x28;
                 do {
                     pictureIndex = i + 1;
-                    work->mPictures[pictureIndex] = CreatePicture(1, gInfoMenuEntryFiles, -1, pictureIndex, 0);
+                    work->mPictures[pictureIndex] = CreatePicture(1, &gInfoMenuEntryFiles, -1, pictureIndex, 0);
                     PlacePicture(work->mPictures[pictureIndex], 0x80, 0x58, priority);
                     i++;
                 } while (i < 5);
@@ -285,15 +285,15 @@ void AdvanceSendDemo(void) {
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             SetupTextParams(0x25);
-            CreateTextFromTable(0x25, gInfoMenuFontFiles);
+            CreateTextFromTable(0x25, &gInfoMenuFontFiles);
             i = 0;
             firstFlags = 0;
             secondFlags = 0x10;
             do {
                 pictureIndex = i + 1;
-                work->mPictures[pictureIndex] = CreatePicture(1, gInfoMenuEntryFiles, -1, pictureIndex, firstFlags);
+                work->mPictures[pictureIndex] = CreatePicture(1, &gInfoMenuEntryFiles, -1, pictureIndex, firstFlags);
                 PlacePicture(work->mPictures[pictureIndex], 0x80, 0x58, 0x28);
-                work->mPictures[i + 4] = CreatePicture(1, gInfoMenuEntryFiles, -1, i + 1, secondFlags);
+                work->mPictures[i + 4] = CreatePicture(1, &gInfoMenuEntryFiles, -1, i + 1, secondFlags);
                 PlacePicture(work->mPictures[i + 4], 0x80, 0x58, 0x28);
                 i++;
             } while (i < 3);
@@ -354,9 +354,9 @@ void AdvanceSendDemo(void) {
             work->mStateFrames = waited + 1;
             if (waited == 0) {
                 SetupTextParams(0x2a);
-                CreateTextFromTable(0x2a, gInfoMenuFontFiles);
+                CreateTextFromTable(0x2a, &gInfoMenuFontFiles);
                 SetupTextParams(0x2b);
-                CreateTextFromTable(0x2b, gInfoMenuPromptFontFiles);
+                CreateTextFromTable(0x2b, &gInfoMenuPromptFontFiles);
             }
             if (gInfoMenuState != 5) {
                 return;

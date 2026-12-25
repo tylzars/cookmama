@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 #include "cell_data_unpack.h"
 #include "main/code_0201d884.h"
 #include "main/code_0201c690.h"
@@ -25,10 +26,10 @@ struct InfoMenuWork {
 };
 
 struct Rect {
-    /* 0 */ s16 mLeft;
-    /* 2 */ s16 mTop;
-    /* 4 */ s16 mRight;
-    /* 6 */ s16 mBottom;
+    /* 00 */ s16 mLeft;
+    /* 02 */ s16 mTop;
+    /* 04 */ s16 mRight;
+    /* 06 */ s16 mBottom;
 };
 
 struct Unk0202ae20 {
@@ -51,7 +52,7 @@ struct Unk0202ae20B {
 
 extern u8 gInfoUEyeNclrName[];
 extern char gInfoD04Bg00NclrName[];
-extern u8 gInfoMenuEyePictures[];
+extern struct PictureFiles gInfoMenuEyePictures;
 
 void CreateInfoMenuPictures(struct InfoMenuWork *task);
 void AdvanceInfoMenu(void);

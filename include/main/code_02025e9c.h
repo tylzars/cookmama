@@ -8,7 +8,6 @@
 struct PictureSource;
 struct OpeningFadeWork;
 struct OpeningButtonWork;
-struct Unk020812e8B;
 struct PictureFiles;
 struct Picture;
 

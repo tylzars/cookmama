@@ -25,6 +25,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_0203cd94.h"
 
 struct PlaceOnStickPiece gPlaceOnStickPieces[36];
 
@@ -35,7 +36,7 @@ struct PictureFiles gSeparateYolkMainFontFiles;
 struct PictureFiles gSeparateYolkFontFiles;
 
 void PlaceOnStickShowAnswer(void) {
-    struct Unk0203cb6cZ *work;
+    struct PlaceOnStickWork *work;
     struct TouchPoint *press;
     s32 i;
 
@@ -79,7 +80,7 @@ void PlaceOnStickShowAnswer(void) {
 }
 
 void PlaceOnStickSetResult(void) {
-    struct Unk0203cae8Z *work;
+    struct PlaceOnStickWork *work;
     s32 correct;
     s32 result;
     struct CookingState *cooking;
@@ -213,7 +214,7 @@ void SeparateYolkRelease(void) {
 }
 
 void SeparateYolkStart(void) {
-    struct Unk0203c7a8Z *work;
+    struct SeparateYolkWork *work;
     struct CookingState *cooking;
 
     work = GetCurrentTask();
@@ -266,7 +267,7 @@ void SeparateYolkCreatePictures(void) {
 }
 
 void SeparateYolkPlay(void) {
-    struct Unk0203c170Z *work;
+    struct SeparateYolkWork *work;
     struct TouchState *touch;
     struct TouchPoint *press;
     s32 side;
@@ -322,7 +323,7 @@ void SeparateYolkPlay(void) {
 void SeparateYolkPour(void) {
     s32 side;
     u16 flags;
-    struct Unk0203c170Z *work;
+    struct SeparateYolkWork *work;
     s32 distance;
     s16 gap;
     s16 xPos;

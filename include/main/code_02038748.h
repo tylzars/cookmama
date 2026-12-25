@@ -5,26 +5,16 @@
 #include "main/code_0201c690.h"
 #include "main/code_02031cc4.h"
 
-struct Unk02038748W;
 struct SliceWork;
 struct Unk02038e60Z;
 struct SliceUpWork;
 struct Unk02039284Z;
 struct SliceUpGuideOffset;
-struct Unk020812e8B;
 struct SliceLayout;
 struct SliceUpItem;
 struct SliceUpPattern;
 struct PictureFiles;
 struct Picture;
-struct Unk0210cc2c;
-
-struct Unk02038748W {
-    /* 0 */ s16 mLeft;
-    /* 2 */ s16 mTop;
-    /* 4 */ s16 mRight;
-    /* 6 */ s16 mBottom;
-};
 
 struct SliceWork {
     /* 00 */ void (*mUpdateCallback)();
@@ -91,23 +81,18 @@ struct SliceUpPattern {
     /* 30 */ u8 pad_30[0x24];
 };
 
-struct Unk0210cc2c {
-    /* 0 */ s16 mCount;
-    /* 2 */ s16 mItemIndices[3];
-};
-
 extern struct SliceLayout gSliceLayouts[];
 extern u8 gSliceBgPaletteName[];
 extern s32 gSliceVariant;
-extern struct Unk02038748W gSliceBox;
+extern struct Rect gSliceBox;
 extern struct PictureFiles gSliceSp00Files;
 extern struct PictureFiles gSliceMainFontFiles;
 extern struct PictureFiles gSliceFontFiles;
 extern struct SliceUpItem *gSliceUpItem;
 extern struct SliceUpPattern *gSliceUpPattern;
 extern s32 gSliceUpVariant;
-extern struct Unk0210cc2c gSliceUpChoices;
-extern struct Unk02038748W gSliceUpBox;
+extern struct SliceUpChoiceSet gSliceUpChoices;
+extern struct Rect gSliceUpBox;
 extern struct Picture *gSliceUpSprites[0x1b];
 extern struct PictureFiles gSliceUpSp12Files;
 

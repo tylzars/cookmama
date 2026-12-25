@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+struct Picture;
 
 struct Unk020123bcZ;
 

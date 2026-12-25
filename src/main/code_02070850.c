@@ -186,7 +186,7 @@ void SauteWaitStart(void) {
 }
 
 void SautePlay(void) {
-    struct Unk02070d0cX *work;
+    struct SauteWork *work;
     struct TouchState *touch;
     s32 finished;
     s32 button;
@@ -217,12 +217,12 @@ void SautePlay(void) {
     button = func_0206d7c8();
     if (button >= 0) {
         if (button < gSauteIngredientCount) {
-            work->mUnk_54[button] = 1;
-            work->mUnk_58 = button + 1;
-            work->mUnk_5c = 1;
-            work->mUnk_5a = work->mUnk_5a + 1;
+            work->mIngredientStates[button] = 1;
+            work->mLastAddedHandle = button + 1;
+            work->mAddStep = 1;
+            work->mAddedCount = work->mAddedCount + 1;
             seasonings = gSauteSeasoningCount;
-            if (seasonings != 0 && work->mUnk_5a == gSauteIngredientCount) {
+            if (seasonings != 0 && work->mAddedCount == gSauteIngredientCount) {
                 seasoning = 0;
                 if (seasonings > 0) {
                     do {
@@ -232,7 +232,7 @@ void SautePlay(void) {
                 }
             }
         } else {
-            work->mUnk_5a = work->mUnk_5a + 1;
+            work->mAddedCount = work->mAddedCount + 1;
             anim = gSauteRecipe->mIngredients[button] == 0x1f ? 0x1f : 0x1e;
             picture = CreatePicture(1, &gSauteSp10Files, 0, anim, 0x40);
             picture->mX = 0x80;
@@ -260,14 +260,14 @@ void SautePlay(void) {
             moveX = work->mPrevTouchX - touch->mX;
             moveY = work->mPrevTouchY - touch->mY;
             moved = (moveX * moveX + moveY * moveY) * 0x64;
-            work->mUnk_5e = moved / 0x40;
+            work->mTouchSpeedSquared = moved / 0x40;
         }
         work->mPrevTouchX = touch->mX;
         work->mPrevTouchY = touch->mY;
     } else {
         work->mTouching = FALSE;
     }
-    if (gSauteRecipe->mPanKind == 0 && ((added = work->mUnk_5a) > 1 || (added == 1 && work->mUnk_5c == 0))) {
+    if (gSauteRecipe->mPanKind == 0 && ((added = work->mAddedCount) > 1 || (added == 1 && work->mAddStep == 0))) {
         if (work->mBobAngle == 0) {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
@@ -275,27 +275,27 @@ void SautePlay(void) {
             work->mBobAnglePerFrame = speed;
         }
         work->mBobAngle = work->mBobAngle + work->mBobAnglePerFrame;
-        work->mUnk_6c = work->mPanPicture->mY;
+        work->mPanMoveY = work->mPanPicture->mY;
         shake = ((struct Unk02070d0cS *) data_0207c53c)[work->mBobAngle >> 4].mUnk_00 << 3;
         work->mPanPicture->mY = shake / 0x1000 + 0x58;
-        work->mUnk_6c = work->mPanPicture->mY - work->mUnk_6c;
+        work->mPanMoveY = work->mPanPicture->mY - work->mPanMoveY;
     }
     for (index = 0; index < gSauteIngredientCount; index++) {
-        state = work->mUnk_54[index];
+        state = work->mIngredientStates[index];
         if (state != 0) {
             if (state == 1) {
-                work->mUnk_44[index] = work->mUnk_44[index] + 1;
-                frames = work->mUnk_44[index];
+                work->mCookFrames[index] = work->mCookFrames[index] + 1;
+                frames = work->mCookFrames[index];
                 levelFrames = gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[index]];
                 if (frames > levelFrames << 2) {
                     if (frames >= (levelFrames << 2) + 0x14) {
-                        work->mUnk_44[index] = levelFrames << 2;
+                        work->mCookFrames[index] = levelFrames << 2;
                     }
                 } else if (frames % levelFrames == 0 && (cookLevel = frames / levelFrames) >= 2) {
                     SauteShowCookMark(index, cookLevel - 2);
                 }
             } else {
-                work->mUnk_54[index] = 1;
+                work->mIngredientStates[index] = 1;
             }
         }
     }
@@ -308,20 +308,20 @@ void SautePlay(void) {
         return;
     }
     SetClockState(0);
-    work->mUnk_00 = SauteWaitEnd;
+    work->mUpdateCallback = SauteWaitEnd;
 }
 
 void SauteWaitEnd(void) {
-    struct Unk02070c50Z *work;
+    struct SauteWork *work;
     s32 done;
 
     work = GetCurrentTask();
     if (work->mStateFrames == 0) {
-        if (work->mUnk_5a == gSauteIngredientCount + gSauteSeasoningCount) {
-            done = work->mUnk_40;
+        if (work->mAddedCount == gSauteIngredientCount + gSauteSeasoningCount) {
+            done = work->mDoneCount;
             if (done == 0x1e) {
                 RecordStepResult(0);
-            } else if (done + work->mUnk_42 == 0x1e) {
+            } else if (done + work->mOverdoneCount == 0x1e) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
@@ -362,7 +362,7 @@ void SauteShowCookMark(s32 index, s32 cookLevel) {
 }
 
 void SautePieceInit(void) {
-    struct Unk02070850Y *work;
+    struct SautePieceWork *work;
     s32 ingredient;
     struct RandomState *pickRandom;
     s32 variant;
@@ -381,20 +381,20 @@ void SautePieceInit(void) {
     if (gSauteIngredientCount + gSauteSeasoningCount == 1) {
         pickRandom = GetRandomState();
         pickRandom->mValue = pickRandom->mMultiplier * pickRandom->mValue + pickRandom->mIncrement;
-        ingredient =
-            gSauteRecipe->mIngredients[work->mUnk_2c] + (u16) ((u32) ((pickRandom->mValue >> 0x10) * 3) >> 0x10);
+        ingredient = gSauteRecipe->mIngredients[work->mIngredientIndex] +
+                     (u16) ((u32) ((pickRandom->mValue >> 0x10) * 3) >> 0x10);
     } else {
-        ingredient = gSauteRecipe->mIngredients[work->mUnk_2c];
+        ingredient = gSauteRecipe->mIngredients[work->mIngredientIndex];
     }
-    work->mUnk_30 = ingredient;
+    work->mIngredient = ingredient;
     variant = gSauteRecipe->mVariant;
-    if (variant == 0xa || (variant == 0x13 && work->mUnk_2c == 0)) {
-        work->mUnk_1c = CreatePicture(1, &gSauteSp10Files, 0x21, -1, 3);
+    if (variant == 0xa || (variant == 0x13 && work->mIngredientIndex == 0)) {
+        work->mPicture = CreatePicture(1, &gSauteSp10Files, 0x21, -1, 3);
         bigRandom = GetRandomState();
         bigRandom->mValue = bigRandom->mMultiplier * bigRandom->mValue + bigRandom->mIncrement;
         radius = (u16) ((u32) ((bigRandom->mValue >> 0x10) * 0x10) >> 0x10);
     } else {
-        work->mUnk_1c = CreatePicture(1, &gSauteSp10Files, work->mUnk_30 * 5 + 8, -1, 3);
+        work->mPicture = CreatePicture(1, &gSauteSp10Files, work->mIngredient * 5 + 8, -1, 3);
         radiusRandom = GetRandomState();
         radiusRandom->mValue = radiusRandom->mMultiplier * radiusRandom->mValue + radiusRandom->mIncrement;
         radius = (u32) ((radiusRandom->mValue >> 0x10) * 0x30) >> 0x10;
@@ -403,23 +403,23 @@ void SautePieceInit(void) {
     angleRandom->mValue = angleRandom->mMultiplier * angleRandom->mValue + angleRandom->mIncrement;
     angle = (u16) ((u32) ((angleRandom->mValue >> 0x10) * 0xffff) >> 0x10) >> 4 << 1;
     cosX = radius * ((s16 *) data_0207c53c)[angle + 1];
-    work->mUnk_1c->mUnk_06 = cosX / 0x1000 + 0x80;
+    work->mPicture->mX = cosX / 0x1000 + 0x80;
     sinY = radius * ((s16 *) data_0207c53c)[angle];
-    work->mUnk_1c->mUnk_08 = sinY / 0x1000 + 0x58;
-    work->mUnk_1c->mUnk_0a = 0xf;
+    work->mPicture->mY = sinY / 0x1000 + 0x58;
+    work->mPicture->mPriority = 0xf;
     frameRandom = GetRandomState();
     frameRandom->mValue = frameRandom->mMultiplier * frameRandom->mValue + frameRandom->mIncrement;
-    work->mUnk_1c->mUnk_10 = (u16) ((u32) ((frameRandom->mValue >> 0x10) * 8) >> 0x10) * 0x2000;
-    work->mUnk_1c->mUnk_1a = 0;
-    work->mUnk_20 = CreatePicture(1, &gSauteSp10Files, 0, work->mUnk_30 * 6 + 5, 2);
-    work->mUnk_20->mUnk_06 = work->mUnk_1c->mUnk_06;
-    work->mUnk_20->mUnk_08 = work->mUnk_1c->mUnk_08;
-    work->mUnk_20->mUnk_0a = 0x3e;
-    work->mUnk_20->mUnk_10 = work->mUnk_1c->mUnk_10;
-    work->mUnk_20->mUnk_1a = 0;
+    work->mPicture->mAngle = (u16) ((u32) ((frameRandom->mValue >> 0x10) * 8) >> 0x10) * 0x2000;
+    work->mPicture->mAlpha = 0;
+    work->mShadowPicture = CreatePicture(1, &gSauteSp10Files, 0, work->mIngredient * 6 + 5, 2);
+    work->mShadowPicture->mX = work->mPicture->mX;
+    work->mShadowPicture->mY = work->mPicture->mY;
+    work->mShadowPicture->mPriority = 0x3e;
+    work->mShadowPicture->mAngle = work->mPicture->mAngle;
+    work->mShadowPicture->mAlpha = 0;
     spinRandom = GetRandomState();
     spinRandom->mValue = spinRandom->mMultiplier * spinRandom->mValue + spinRandom->mIncrement;
     spin = (u16) ((u32) ((spinRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
-    work->mUnk_38 = spin;
-    work->mUnk_00 = SautePieceAppear;
+    work->mSpinDirection = spin;
+    work->mUpdateCallback = SautePieceAppear;
 }

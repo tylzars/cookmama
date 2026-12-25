@@ -25,6 +25,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+#include "main/code_02042e20.h"
 
 struct Picture *gCoatFoodsPictures[0x1c];
 struct PictureFiles gCoatFoodsSp00Files;
@@ -44,7 +45,7 @@ struct PictureFiles gCoatFoodsFontFiles;
 
 // Rates how close the rolled dough came to its frame.
 void RollDoughSetResult(void) {
-    struct Unk020429d8Y *work;
+    struct RollDoughWork *work;
     s16 frameHalfHeight;
     u16 halfWidth;
     u16 halfHeight;
@@ -64,7 +65,7 @@ void RollDoughSetResult(void) {
     excessHeight = halfHeight >= frameHalfHeight ? (u16) (halfHeight - frameHalfHeight) : 0;
     levelCount = (u16) gRollDoughLayouts[gRollDoughVariant].mWidthLevelCount +
                  (u16) gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
-    level = work->mUnk_30[0] + work->mUnk_30[1];
+    level = work->mWidthLevel + work->mHeightLevel;
     if (level >= levelCount && excessWidth + excessHeight == 0) {
         result = 0;
     } else if (level >= levelCount / 2) {
@@ -185,7 +186,7 @@ void CoatFoodsRelease(void) {
 }
 
 void CoatFoodsStart(void) {
-    struct Unk020429d8Y *work;
+    struct CoatFoodsWork *work;
     s32 i;
 
     work = GetCurrentTask();
@@ -194,7 +195,7 @@ void CoatFoodsStart(void) {
     work->mSpinFrames = 0;
     work->mState = COAT_FOODS_STATE_PICK;
     for (i = 0; i < 4; i++) {
-        work->mUnk_30[i] = FALSE;
+        work->mPieceDone[i] = FALSE;
     }
     CoatFoodsPrintTitle();
     CoatFoodsCreatePictures();
@@ -234,48 +235,46 @@ void CoatFoodsCreatePictures(void) {
     struct Picture *guidePicture;
 
     picture1 = CreatePicture(1, &gCoatFoodsSp00Files, 0, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mPictures[0] = picture1;
+    gCoatFoodsPictures[0] = picture1;
     PlacePicture(picture1, 0x46, 0x37, 0x13);
     i = 0;
     x = 0x28;
     do {
         slot = i + 6;
-        (*(struct Unk0204270cZ *) gCoatFoodsPictures).mPictures[slot] =
-            CreatePicture(1, &gCoatFoodsSp10Files, 1, -1, 0x82);
-        PlacePicture((*(struct Unk0204270cZ *) gCoatFoodsPictures).mPictures[slot], (s16) x, 0x96, (s16) (0xe - i));
+        gCoatFoodsPictures[slot] = CreatePicture(1, &gCoatFoodsSp10Files, 1, -1, 0x82);
+        PlacePicture(gCoatFoodsPictures[slot], (s16) x, 0x96, (s16) (0xe - i));
         i++;
         x += 0x14;
     } while (i < 4);
     picture2 = CreatePicture(1, &gCoatFoodsAKsp02Files, 1, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mUnk_08 = picture2;
+    gCoatFoodsPictures[2] = picture2;
     PlacePicture(picture2, 0x3c, 0x96, 0x14);
     picture3 = CreatePicture(1, &gCoatFoodsAKsp02Files, 0, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mUnk_0c = picture3;
+    gCoatFoodsPictures[3] = picture3;
     PlacePicture(picture3, 0x46, 0x37, 0x14);
     picture4 = CreatePicture(1, &gCoatFoodsAKsp02Files, 1, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mUnk_10 = picture4;
+    gCoatFoodsPictures[4] = picture4;
     PlacePicture(picture4, 0xbe, 0x2a, 0x14);
     picture5 = CreatePicture(1, &gCoatFoodsAKsp01Files, 1, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mUnk_04 = picture5;
+    gCoatFoodsPictures[1] = picture5;
     PlacePicture(picture5, 0xbe, 0x87, 0x14);
     circlePicture = CreatePicture(1, &gCoatFoodsSp00Files, 1, -1, 2);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mCirclePicture = circlePicture;
+    gCoatFoodsPictures[0xa] = circlePicture;
     PlacePicture(circlePicture, 0xbe, 0x87, 0x13);
     picture6 = CreatePicture(1, &gCoatFoodsSp00Files, 4, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mUnk_14 = picture6;
+    gCoatFoodsPictures[5] = picture6;
     PlacePicture(picture6, 0x3c, 0x96, 0x13);
     guidePicture = CreatePicture(1, &gCoatFoodsSp00Files, 6, -1, 0);
-    (*(struct Unk0204270cZ *) gCoatFoodsPictures).mGuidePicture = guidePicture;
+    gCoatFoodsPictures[0x12] = guidePicture;
     PlacePicture(guidePicture, 0x3c, 0x5f, 0xb);
     for (i = 0; i < 3; i++) {
-        (*(struct Unk0204270cZ *) gCoatFoodsPictures).mPictures[i + 0xf] =
-            CreatePicture(1, &gCoatFoodsSp00Files, -1, 0, 0);
-        PlacePicture((*(struct Unk0204270cZ *) gCoatFoodsPictures).mPictures[i + 0xf], -0x32, 0x5f, 0xb);
+        gCoatFoodsPictures[i + 0xf] = CreatePicture(1, &gCoatFoodsSp00Files, -1, 0, 0);
+        PlacePicture(gCoatFoodsPictures[i + 0xf], -0x32, 0x5f, 0xb);
     }
 }
 
 void CoatFoodsPlay(void) {
-    struct Unk020422b4Z *work;
+    struct CoatFoodsWork *work;
     s32 doneCount;
     s32 result;
     s32 state;
@@ -313,14 +312,13 @@ void CoatFoodsPlay(void) {
             do {
                 if (work->mPieceDone[piece] == 0) {
                     slot = piece + 6;
-                    if (IsPicturePressed((*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[slot], blocked) !=
-                        0) {
+                    if (IsPicturePressed(gCoatFoodsPictures[slot], blocked) != 0) {
                         work->mPieceIndex = piece;
                         work->mRollCount = 0;
                         work->mStateFrames = 0;
-                        moveX = 0x3c - (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[slot]->mUnk_06;
+                        moveX = 0x3c - gCoatFoodsPictures[slot]->mX;
                         work->mXPerFrame = moveX / 0xf;
-                        moveY = 0x37 - (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[slot]->mUnk_08;
+                        moveY = 0x37 - gCoatFoodsPictures[slot]->mY;
                         work->mYPerFrame = moveY / 0xf;
                         work->mTargetX = 0x3c;
                         work->mTargetY = 0x37;
@@ -330,7 +328,7 @@ void CoatFoodsPlay(void) {
                         work->mRollCount = 0;
                         PlaySoundEffect(0xb);
                         work->mState = COAT_FOODS_STATE_SHOW_SWIPE;
-                        (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mGuidePicture->mX = hiddenX;
+                        gCoatFoodsPictures[0x12]->mX = hiddenX;
                         work->mUpdateCallback = CoatFoodsMovePiece;
                     }
                 }
@@ -344,15 +342,12 @@ void CoatFoodsPlay(void) {
             CoatFoodsPlaySwipe();
             break;
         case COAT_FOODS_STATE_PICK_SWIPED:
-            if (IsPicturePressed((*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6],
-                                 FALSE) != FALSE) {
+            if (IsPicturePressed(gCoatFoodsPictures[work->mPieceIndex + 6], FALSE) != FALSE) {
                 work->mStateFrames = 0;
                 work->mRollCount = 0;
-                toCircleX =
-                    0xbe - (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6]->mUnk_06;
+                toCircleX = 0xbe - gCoatFoodsPictures[work->mPieceIndex + 6]->mX;
                 work->mXPerFrame = toCircleX / 0xf;
-                toCircleY =
-                    0x87 - (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6]->mUnk_08;
+                toCircleY = 0x87 - gCoatFoodsPictures[work->mPieceIndex + 6]->mY;
                 work->mYPerFrame = toCircleY / 0xf;
                 work->mTargetX = 0xbe;
                 work->mTargetY = 0x87;
@@ -360,7 +355,7 @@ void CoatFoodsPlay(void) {
                 work->mUpdateCallback = CoatFoodsMovePiece;
                 PlaySoundEffect(0xb);
                 work->mState = COAT_FOODS_STATE_SHOW_CIRCLE;
-                (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mGuidePicture->mX = -0x32;
+                gCoatFoodsPictures[0x12]->mX = -0x32;
             }
             break;
         case COAT_FOODS_STATE_SHOW_CIRCLE:
@@ -370,23 +365,20 @@ void CoatFoodsPlay(void) {
             CoatFoodsPlayCircle();
             break;
         case COAT_FOODS_STATE_PICK_CIRCLED:
-            if (IsPicturePressed((*(struct CoatFoodsPictures *) gCoatFoodsPictures).mCirclePicture, FALSE) != FALSE) {
+            if (IsPicturePressed(gCoatFoodsPictures[0xa], FALSE) != FALSE) {
                 work->mStateFrames = 0;
-                toDoneX = work->mDoneCount * 0x14 + 0xaa -
-                          (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6]->mUnk_06;
+                toDoneX = work->mDoneCount * 0x14 + 0xaa - gCoatFoodsPictures[work->mPieceIndex + 6]->mX;
                 work->mXPerFrame = toDoneX / 0xf;
-                toDoneY =
-                    0x2a - (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6]->mUnk_08;
+                toDoneY = 0x2a - gCoatFoodsPictures[work->mPieceIndex + 6]->mY;
                 work->mYPerFrame = toDoneY / 0xf;
-                angle = (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6]->mUnk_10;
+                angle = gCoatFoodsPictures[work->mPieceIndex + 6]->mAngle;
                 if ((u32) angle < 0x7fff) {
                     work->mAnglePerFrame = -(angle / 0xf);
                 } else {
                     restAngle = 0xffff - angle;
                     work->mAnglePerFrame = restAngle / 0xf;
                 }
-                (*(struct CoatFoodsPictures *) gCoatFoodsPictures).mPictures[work->mPieceIndex + 6]->mUnk_0a =
-                    9 - work->mDoneCount;
+                gCoatFoodsPictures[work->mPieceIndex + 6]->mPriority = 9 - work->mDoneCount;
                 work->mTargetX = work->mDoneCount * 0x14 + 0xaa;
                 work->mTargetY = 0x2a;
                 work->mState = COAT_FOODS_STATE_PICK;
@@ -394,8 +386,8 @@ void CoatFoodsPlay(void) {
                 work->mDoneCount = work->mDoneCount + 1;
                 work->mPieceDone[work->mPieceIndex] = TRUE;
                 if (work->mDoneCount < 4) {
-                    SetPictureCell((*(struct CoatFoodsPictures *) gCoatFoodsPictures).mGuidePicture, 6);
-                    PlacePicture((*(struct CoatFoodsPictures *) gCoatFoodsPictures).mGuidePicture, 0x3c, 0x5f, 1);
+                    SetPictureCell(gCoatFoodsPictures[0x12], 6);
+                    PlacePicture(gCoatFoodsPictures[0x12], 0x3c, 0x5f, 1);
                 }
                 PlaySoundEffect(0xb);
                 work->mUpdateCallback = CoatFoodsMovePiece;

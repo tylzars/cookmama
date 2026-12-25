@@ -9,7 +9,7 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
-u8 gRecipeBubbleFiles[104];
+struct PictureFiles gRecipeBubbleFiles;
 
 void PlaceRecipeIcon(struct RecipeIconWork *work) {
     s32 slot;
@@ -84,7 +84,7 @@ void AdvanceRecipePrompt(void) {
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            work->mPicture = CreatePicture(4, gRecipeBubbleFiles, 1, -1, 1);
+            work->mPicture = CreatePicture(4, &gRecipeBubbleFiles, 1, -1, 1);
             PlacePicture(work->mPicture, 0x80, 0x60, 2);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;

@@ -5,8 +5,8 @@
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
 
-u8 gRecipeInfoU00Files[104];
-u8 gRecipeCookObjFiles[104];
+struct PictureFiles gRecipeInfoU00Files;
+struct PictureFiles gRecipeCookObjFiles;
 
 void CreateStepSelectPictures(struct StepSelectWork *work) {
     GetCooking();
@@ -24,15 +24,15 @@ void CreateStepSelectPictures(struct StepSelectWork *work) {
     work->mUnk_38->mScaleY = 0x1200;
     work->mUnk_3c = CreatePicture(1, &gStepSelectFiles, 4, -1, 0);
     PlacePicture(work->mUnk_3c, 0x80, 0x60, 0x1d);
-    work->mUnk_3c = CreatePicture(4, gRecipeInfoU00Files, -1, 5, 0);
+    work->mUnk_3c = CreatePicture(4, &gRecipeInfoU00Files, -1, 5, 0);
     PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_3c, 0x3000);
-    work->mUnk_40 = CreatePicture(4, gRecipeCookObjFiles, -1, 3, 0x800);
+    work->mUnk_40 = CreatePicture(4, &gRecipeCookObjFiles, -1, 3, 0x800);
     PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
-    work->mUnk_44 = CreatePicture(4, gRecipeInfoU00Files, -1, 1, 0);
+    work->mUnk_44 = CreatePicture(4, &gRecipeInfoU00Files, -1, 1, 0);
     PlacePicture(work->mUnk_44, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_44, 0x3000);
-    work->mUnk_48 = CreatePicture(4, gRecipeInfoU00Files, -1, 2, 0);
+    work->mUnk_48 = CreatePicture(4, &gRecipeInfoU00Files, -1, 2, 0);
     PlacePicture(work->mUnk_48, 0x80, 0x60, 1);
     SetPictureAnimSpeed(work->mUnk_48, 0);
     work->mUnk_48->mAlpha = 0;

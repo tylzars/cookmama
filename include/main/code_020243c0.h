@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct RecipeMarkerWorkView;
 
@@ -11,6 +12,6 @@ struct RecipeMarkerWorkView {
     /* 2a */ u16 mY;
 };
 
-extern u8 gRecipeRankFiles[];
+extern struct PictureFiles gRecipeRankFiles;
 
 void AdvanceRecipeIcon(void);

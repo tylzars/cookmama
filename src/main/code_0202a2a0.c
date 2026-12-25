@@ -27,7 +27,7 @@
 
 u8 gInfoUEyeNclrName[36] = "data/is/menu/obj/info_U_eye.NCLR";
 char gInfoD04Bg00NclrName[36] = "data/is/menu/bg/info_D04_bg00.NCLR";
-u8 gInfoMenuEyePictures[104];
+struct PictureFiles gInfoMenuEyePictures;
 
 BOOL DoRectsOverlap(struct Rect *first, struct Rect *second) {
     if (first->mLeft <= second->mRight && first->mRight >= second->mLeft && first->mTop <= second->mBottom &&
@@ -400,14 +400,14 @@ void CreateInfoMenuPictures(struct InfoMenuWork *task) {
     PlacePicture(task->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mUnk_2c, 0);
     if (gInfoMenuMode == 0) {
-        task->mUnk_44 = CreatePicture(4, gInfoMenuBubbleFiles, -1, 3, 0);
+        task->mUnk_44 = CreatePicture(4, &gInfoMenuBubbleFiles, -1, 3, 0);
     } else {
-        task->mUnk_44 = CreatePicture(4, gInfoMenuBubbleFiles, -1, 4, 0);
+        task->mUnk_44 = CreatePicture(4, &gInfoMenuBubbleFiles, -1, 4, 0);
     }
     PlacePicture(task->mUnk_44, 0x80, 0x60, 2);
-    task->mEyePicture = CreatePicture(4, gInfoMenuEyePictures, -1, 0, 0x800);
+    task->mEyePicture = CreatePicture(4, &gInfoMenuEyePictures, -1, 0, 0x800);
     PlacePicture(task->mEyePicture, 0x80, 0x60, 0);
-    task->mUnk_4c = CreatePicture(4, gInfoMenuBubbleFiles, -1, 0, 0);
+    task->mUnk_4c = CreatePicture(4, &gInfoMenuBubbleFiles, -1, 0, 0);
     PlacePicture(task->mUnk_4c, 0x80, 0x60, 3);
     SetPictureAnimSpeed(task->mUnk_44, 0);
     SetPictureAnimSpeed(task->mUnk_4c, 0);

@@ -47,9 +47,14 @@ struct SautePieceWork {
 };
 
 struct SauteWork {
-    /* 00 */ s32 pad_00[7];
+    /* 00 */ void (*mUpdateCallback)();
+    /* 04 */ s32 pad_04[3];
+    /* 10 */ s32 mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
     /* 1c */ struct Picture *mPanPicture;
-    /* 20 */ s32 pad_20[8];
+    /* 20 */ struct Picture *mFinishPicture;
+    /* 24 */ s32 pad_24[6];
+    /* 3c */ s32 mStateFrames;
     /* 40 */ s16 mDoneCount;
     /* 42 */ s16 mOverdoneCount;
     /* 44 */ s32 mCookFrames[4];
@@ -58,7 +63,12 @@ struct SauteWork {
     /* 5a */ s16 mAddedCount;
     /* 5c */ s16 mAddStep;
     /* 5e */ u16 mTouchSpeedSquared;
-    /* 60 */ s32 pad_60[3];
+    /* 60 */ u16 mTouching;
+    /* 62 */ u16 mPrevTouchX;
+    /* 64 */ u16 mPrevTouchY;
+    /* 66 */ u16 mBobAngle;
+    /* 68 */ u16 mBobAnglePerFrame;
+    /* 6a */ u8 pad_6a[0x2];
     /* 6c */ s32 mPanMoveY;
 };
 

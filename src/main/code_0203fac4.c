@@ -153,7 +153,7 @@ void TossPanRelease(void) {
 }
 
 void TossPanStart(void) {
-    struct Unk0203feccZ *work;
+    struct TossPanWork *work;
 
     work = GetCurrentTask();
     work->mFlags = 0;

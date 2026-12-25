@@ -43,9 +43,10 @@ struct SeparateYolkWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mFlags;
-    /* 28 */ s32 pad_28[1];
+    /* 28 */ s32 mStateFrames;
     /* 2c */ s32 mGoal;
     /* 30 */ s32 mAmount;
+    /* 34 */ s16 mSide;
 };
 
 struct Unk0203bf5cZ {

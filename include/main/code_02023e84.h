@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct PromptWork;
 struct RecipeIconWork;
@@ -43,7 +44,7 @@ struct RecipeIconWork {
     /* 5c */ u8 mUnk_5c[0x4];
 };
 
-extern u8 gRecipeBubbleFiles[];
+extern struct PictureFiles gRecipeBubbleFiles;
 
 void AdvanceRecipePrompt(void);
 void SetupRecipeIconWobble(struct RecipeIconWork *work);

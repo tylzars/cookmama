@@ -359,7 +359,7 @@ void LoadMixRecipeBg(void) {
         0,
         1};
 
-    SetBgFileNumberOfRecipe((struct Unk0202274c *) &background, gFirstMixRecipe);
+    SetBgFileNumberOfRecipe(&background, gFirstMixRecipe);
     LoadBackground(&background, 0);
 }
 

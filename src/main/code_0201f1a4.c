@@ -767,7 +767,7 @@ void TitleMenuInit(void) {
     struct Unk02008cf8B *task;
 
     task = GetCurrentTask();
-    gTitleMenuNextScene = 0;
+    gTitleMenuNextScene = NULL;
     MemsetWrapper(GetCooking(), 0, 0x180);
     TitleMenuInitDisplay();
     TitleMenuLoadBg();
@@ -784,12 +784,12 @@ void TitleMenuInit(void) {
 }
 
 void TitleMenuUpdate(void) {
-    struct TitleTaskView *task;
-    s32 nextScene;
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
     task = GetCurrentTask();
     nextScene = gTitleMenuNextScene;
-    if (nextScene != 0) {
+    if (nextScene != NULL) {
         task->mNextSceneFunc = nextScene;
         task->mUpdateCallback = FadeOutToNextScene;
     }

@@ -20,9 +20,9 @@
 #include "main/code_0206e6a4.h"
 
 s32 gSingleStepPageTurning;
-u8 gInfoMenuEntryFiles[104];
-u8 gInfoMenuFontFiles[104];
-u8 gInfoMenuBubbleFiles[104];
+struct PictureFiles gInfoMenuEntryFiles;
+struct PictureFiles gInfoMenuFontFiles;
+struct PictureFiles gInfoMenuBubbleFiles;
 
 void (*gInfoMenuSceneFuncs[4])() = {OpeningInit, 0, 0, InitInfoPages};
 
@@ -38,7 +38,7 @@ void AdvanceNoSingleStepsMessage(void) {
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             SetupTextParams(0x2d);
-            CreateTextFromTable(0x2d, gInfoMenuFontFiles);
+            CreateTextFromTable(0x2d, &gInfoMenuFontFiles);
             work->mState = work->mState + 1;
             break;
         case 1:
@@ -61,7 +61,7 @@ void AdvanceInfoMenuEntry(void) {
     struct TitlePictureWork *work;
     s32 state;
     s32 stepIndex;
-    struct Unk0202907cV *singleStep;
+    struct SingleStep *singleStep;
     s32 record;
     s32 goal;
     s32 percent;
@@ -79,36 +79,37 @@ void AdvanceInfoMenuEntry(void) {
     switch (state) {
         case 0:
             if (gInfoMenuMode == 0) {
-                work->mPicture = CreatePicture(1, gInfoMenuEntryFiles, 0x1e, -1, 0);
+                work->mPicture = CreatePicture(1, &gInfoMenuEntryFiles, 0x1e, -1, 0);
                 stepIndex = GetEntrySingleStepIndex(work);
-                work->mUnk_5c = CreatePicture(1, gInfoMenuEntryFiles, stepIndex + 2, -1, 0);
+                work->mUnk_5c = CreatePicture(1, &gInfoMenuEntryFiles, stepIndex + 2, -1, 0);
                 if (records[stepIndex].mUnk_01 == 0) {
-                    work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, -1, 0, 0);
+                    work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, -1, 0, 0);
                     RandomizePictureAnimTime(work->mUnk_60);
                 } else {
                     singleStep = GetSingleStep(stepIndex);
                     record = records[stepIndex].mUnk_02;
-                    goal = singleStep->mUnk_08;
-                    if ((record >= goal && singleStep->mUnk_00 == 0) || (record >= goal && singleStep->mUnk_00 == 1)) {
-                        work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x22, -1, 1);
+                    goal = singleStep->mPointGoal;
+                    if ((record >= goal && singleStep->mRecordKind == 0) ||
+                        (record >= goal && singleStep->mRecordKind == 1)) {
+                        work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x22, -1, 1);
                     } else if (record == 0) {
-                        work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0, -1, 1);
+                        work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0, -1, 1);
                         SetPictureAlpha(work->mUnk_60, 0);
                     } else {
                         percent = record * 0x64 / goal;
                         if (percent <= 0x21) {
-                            work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x1f, -1, 1);
+                            work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x1f, -1, 1);
                         } else if (percent <= 0x42) {
-                            work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x20, -1, 1);
+                            work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x20, -1, 1);
                         } else {
-                            work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x21, -1, 1);
+                            work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x21, -1, 1);
                         }
                     }
                 }
             } else {
-                work->mPicture = CreatePicture(1, gInfoMenuEntryFiles, 7, -1, 0);
-                work->mUnk_5c = CreatePicture(1, gInfoMenuEntryFiles, work->mRow + 1, -1, 0);
-                work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, 0x1f, -1, 0);
+                work->mPicture = CreatePicture(1, &gInfoMenuEntryFiles, 7, -1, 0);
+                work->mUnk_5c = CreatePicture(1, &gInfoMenuEntryFiles, work->mRow + 1, -1, 0);
+                work->mUnk_60 = CreatePicture(1, &gInfoMenuEntryFiles, 0x1f, -1, 0);
                 SetPictureAlpha(work->mUnk_60, 0);
             }
             RandomizePictureAnimTime(work->mPicture);
@@ -288,7 +289,7 @@ void AdvanceInfoMenuPrompt(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(4, gInfoMenuBubbleFiles, 1, -1, 1);
+            work->mPicture = CreatePicture(4, &gInfoMenuBubbleFiles, 1, -1, 1);
             PlacePicture(work->mPicture, 0x80, 0x60, 2);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;

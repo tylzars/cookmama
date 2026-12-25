@@ -23,9 +23,9 @@ extern s32 gSeparateStockRemaining;
 extern s32 gSeparateStockScore;
 extern s32 gSeparateStockPictureShown[];
 extern struct PictureFiles gSeparateStockFiles[];
-extern u8 gSeparateStockSp00Files[];
-extern u8 gSeparateStockYaji00Files[];
-extern u8 gSeparateStockFontFiles[];
+extern struct PictureFiles gSeparateStockSp00Files;
+extern struct PictureFiles gSeparateStockYaji00Files;
+extern struct PictureFiles gSeparateStockFontFiles;
 
 void StartSeparateStockControl(void);
 void CreateSeparateStockPictures(struct PourWork *work);

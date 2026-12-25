@@ -54,7 +54,7 @@ void AdvanceStewStir(void) {
 
 void AdvanceStewDropSoup(void) {
     struct Unk0203270cZ *work;
-    struct Unk0203270cY *added;
+    struct Picture *added;
     s32 recipeIndex;
     s32 i;
     struct RandomState *random;
@@ -84,7 +84,7 @@ void AdvanceStewDropSoup(void) {
 
 void AdvanceStewDrop(void) {
     struct Unk02031a8cZ *work;
-    struct Unk02032598 *added;
+    struct Picture *added;
 
     work = GetCurrentTask();
     added = (*(struct Unk0210b8ac *) gStewPictures).mAddedPicture;
@@ -98,7 +98,7 @@ void AdvanceStewDrop(void) {
 
 void AdvanceStewDropPieces(void) {
     struct Unk02032598Z *work;
-    struct Unk02032598Y *added;
+    struct Picture *added;
     s32 i;
     s32 slot;
 
@@ -350,7 +350,7 @@ void TenderizeCreatePictures(void) {
 
 void TenderizePlay(void) {
     struct TenderizeWork *work;
-    struct Unk02031cc4Y *touch;
+    struct TouchState *touch;
     s32 i;
     struct Task *task;
     struct CookingState *cooking;
@@ -358,7 +358,7 @@ void TenderizePlay(void) {
     s32 lastStage;
 
     work = GetCurrentTask();
-    touch = (struct Unk02031cc4Y *) GetTouch();
+    touch = GetTouch();
     if (GetClockState() == 2) {
         if (work->mDropCount > 0) {
             return;

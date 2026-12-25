@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct Unk02008cf8B;
 struct StepCardWork;
@@ -41,7 +42,7 @@ struct StepArrowWork {
 extern s32 gStepArrowBusy;
 extern s32 gRebuildStepCards;
 extern s32 gStepArrowMovedBits;
-extern u8 gStepCardFiles[];
+extern struct PictureFiles gStepCardFiles;
 
 void PlaceStepCard(struct StepCardWork *work);
 void AdvanceStepCard(void);

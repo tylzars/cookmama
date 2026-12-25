@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct TitlePictureWork;
 struct Unk0202907cU;
-struct Unk0202907cV;
 struct Unk0202907cY;
 struct NoSingleStepsWork;
 
@@ -19,12 +19,6 @@ struct Unk0202907cU {
     /* ae */ struct Unk0202907cY mUnk_ae;
 };
 
-struct Unk0202907cV {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ s32 mUnk_08;
-};
-
 struct NoSingleStepsWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mRemoveRequested;
@@ -34,9 +28,9 @@ struct NoSingleStepsWork {
 
 extern void (*gInfoMenuSceneFuncs[])();
 extern s32 gSingleStepPageTurning;
-extern u8 gInfoMenuEntryFiles[];
-extern u8 gInfoMenuFontFiles[];
-extern u8 gInfoMenuBubbleFiles[];
+extern struct PictureFiles gInfoMenuEntryFiles;
+extern struct PictureFiles gInfoMenuFontFiles;
+extern struct PictureFiles gInfoMenuBubbleFiles;
 
 void AdvanceInfoMenuPrompt(void);
 void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered);

@@ -31,8 +31,8 @@ struct MixPictureWork {
 };
 
 extern struct PictureFiles gRecipeFoodFiles[2];
-extern u8 gRecipeSteamFiles[];
-extern u8 gFillerIconFiles[];
+extern struct PictureFiles gRecipeSteamFiles;
+extern struct PictureFiles gFillerIconFiles;
 
 void AdvanceFillerIcons(void);
 void AddRecipeIcons(s32 page);

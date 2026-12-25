@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020194b8.h"
 
 struct CompletionPicturesWork;
 struct Picture;
@@ -24,6 +25,6 @@ struct CompletionPicturesWork {
 
 extern s32 gOpeningScrollY;
 extern s32 gCompletionFlags;
-extern u8 gCompletionFiles[];
+extern struct PictureFiles gCompletionFiles;
 
 void AdvanceCompletionPictures(void);

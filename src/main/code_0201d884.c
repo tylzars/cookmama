@@ -24,8 +24,8 @@
 
 u8 gInfoU01Oj000NclrName[40] = "data/is/menu/obj/info_U01_oj000.NCLR";
 void (*gResultNextScene)();
-u8 gResultInfoD02Files[104];
-u8 gResultSteamFiles[208];
+struct PictureFiles gResultInfoD02Files;
+struct PictureFiles gResultSteamFiles[2];
 s32 gIntroPlaying;
 
 void AdvanceIntroWait(void) {
@@ -270,7 +270,7 @@ void ResultLoadBg(void) {
         SetRecipeBgFileNumber(&backgrounds[0]);
         LoadBackground(&backgrounds[0], NULL);
     } else {
-        SetBgFileNumberOfRecipe((struct Unk0202274c *) &backgrounds[1], GetCooking()->mMixRecipeId);
+        SetBgFileNumberOfRecipe(&backgrounds[1], GetCooking()->mMixRecipeId);
         LoadBackground(&backgrounds[1], NULL);
     }
     *(vu16 *) HW_BG_PLTT = 0x7fdc;
@@ -352,7 +352,7 @@ void AdvanceResult(void) {
             }
             work->mStateFrames = 0;
             for (pictureIndex = 0; pictureIndex < 6; pictureIndex++) {
-                work->mPictures[pictureIndex + 5] = CreatePicture(1, gResultInfoD02Files, -1, pictureIndex, 0);
+                work->mPictures[pictureIndex + 5] = CreatePicture(1, &gResultInfoD02Files, -1, pictureIndex, 0);
                 PlacePicture(work->mPictures[pictureIndex + 5], 0x80, 0x60, 0);
             }
             work->mState = work->mState - 1;
@@ -382,7 +382,7 @@ void AdvanceResult(void) {
             }
             StartResultEffects(work->mScore);
             if (work->mScore > 0x63) {
-                work->mUnk_54 = CreatePicture(4, gResultInfoU02Files, -1, 1, 0);
+                work->mUnk_54 = CreatePicture(4, &gResultInfoU02Files, -1, 1, 0);
                 PlacePicture(work->mUnk_54, 0x80, 0x78, 0x1e);
             }
             work->mStateFrames = 0;
@@ -398,7 +398,7 @@ void AdvanceResult(void) {
                 if (score < 0x64) {
                     tens = score / 0xa;
                 }
-                work->mUnk_58 = CreatePicture(4, gResultInfoU02Files, -1, tens, 0);
+                work->mUnk_58 = CreatePicture(4, &gResultInfoU02Files, -1, tens, 0);
                 PlacePicture(work->mUnk_58, 0x9c, 0x78, 0x1e);
             }
             work->mState = work->mState + 1;
@@ -407,7 +407,7 @@ void AdvanceResult(void) {
             if (IsPictureAnimFinished(work->mUnk_58) != 1) {
                 return;
             }
-            work->mOnesDigitPicture = CreatePicture(4, gResultInfoU02Files, -1, work->mScore % 0xa, 0);
+            work->mOnesDigitPicture = CreatePicture(4, &gResultInfoU02Files, -1, work->mScore % 0xa, 0);
             PlacePicture(work->mOnesDigitPicture, 0xb8, 0x78, 0x1e);
             work->mState = work->mState + 1;
             break;

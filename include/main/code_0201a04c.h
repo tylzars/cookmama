@@ -129,8 +129,8 @@ extern s32 gStepCheerRequest;
 extern s32 gStepSelectState;
 extern void (*gStepSelectNextScene)();
 extern struct PictureFiles gStepSelectFiles;
-extern u8 gCheerBubbleFiles[];
-extern u8 gStepSelectSubFontFiles[];
+extern struct PictureFiles gCheerBubbleFiles;
+extern struct PictureFiles gStepSelectSubFontFiles;
 
 void AdvanceStepPickEffect(void);
 void PrintStepCheer(struct CheerBubbleWork *work);

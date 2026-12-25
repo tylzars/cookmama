@@ -3,15 +3,11 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
+#include "main/code_020418e0.h"
 
 struct PictureFileNames;
 struct CookAmountPictures;
 struct CookAmountWork;
-struct Unk02041654Y;
-struct Unk020416dcW;
-struct Unk020416dcX;
-struct Unk020416dcY;
-struct Unk020416dcZ;
 struct PictureFiles;
 struct Picture;
 
@@ -37,40 +33,6 @@ struct CookAmountWork {
     /* 28 */ u8 pad_28[0x2];
     /* 2a */ s16 mAmounts[7];
     /* 38 */ s16 mAmountCount;
-};
-
-struct Unk02041654Y {
-    /* 0 */ s32 pad_00[3];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
-};
-
-struct Unk020416dcW {
-    /* 00 */ struct Unk020416dcZ *mUnk_00[10];
-    /* 28 */ struct Unk020416dcY *mUnk_28;
-};
-
-struct Unk020416dcX {
-    /* 00 */ u8 pad_00[0x2a];
-    /* 2a */ s16 mPieceIndex;
-    /* 2c */ u8 pad_2c[0x1a];
-    /* 46 */ s16 mAngleIncreasing;
-    /* 48 */ s16 mSpinSpeed;
-    /* 4a */ u8 pad_4a[0x2];
-    /* 4c */ s16 mSpinFrames;
-};
-
-struct Unk020416dcY {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ u16 mUnk_10;
-};
-
-struct Unk020416dcZ {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
-    /* 10 */ u16 mUnk_10;
 };
 
 extern u8 gCookAmountBgPaletteName[];

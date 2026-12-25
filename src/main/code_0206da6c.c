@@ -204,27 +204,27 @@ void StageMessageStart(void) {
 }
 
 void StageMessageCreatePictures(void) {
-    struct Unk0206e0b4Y *work;
+    struct StageMessageWork *work;
     struct CookingState *scene;
 
     work = GetCurrentTask();
     scene = GetCooking();
-    work->mUnk_1c = CreatePicture(1, &gStageMessageFiles, 0, -1, 1);
-    work->mUnk_1c->mUnk_06 = 0x80;
-    work->mUnk_1c->mUnk_08 = 0x60;
-    work->mUnk_1c->mUnk_0c = 0;
-    work->mUnk_1c->mUnk_0e = 0;
-    work->mUnk_20 =
+    work->mCell0Picture = CreatePicture(1, &gStageMessageFiles, 0, -1, 1);
+    work->mCell0Picture->mX = 0x80;
+    work->mCell0Picture->mY = 0x60;
+    work->mCell0Picture->mScaleX = 0;
+    work->mCell0Picture->mScaleY = 0;
+    work->mRemainingPicture =
         CreatePicture(1, &gStageMessageFiles, scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, 1);
-    work->mUnk_20->mUnk_06 = 0x80;
-    work->mUnk_20->mUnk_08 = 0x60;
-    work->mUnk_20->mUnk_0c = 0;
-    work->mUnk_20->mUnk_0e = 0;
-    work->mUnk_24 = CreatePicture(1, &gStageMessageFiles, 1, -1, 1);
-    work->mUnk_24->mUnk_06 = 0x80;
-    work->mUnk_24->mUnk_08 = 0x60;
-    work->mUnk_24->mUnk_0c = 0;
-    work->mUnk_24->mUnk_0e = 0;
+    work->mRemainingPicture->mX = 0x80;
+    work->mRemainingPicture->mY = 0x60;
+    work->mRemainingPicture->mScaleX = 0;
+    work->mRemainingPicture->mScaleY = 0;
+    work->mCell1Picture = CreatePicture(1, &gStageMessageFiles, 1, -1, 1);
+    work->mCell1Picture->mX = 0x80;
+    work->mCell1Picture->mY = 0x60;
+    work->mCell1Picture->mScaleX = 0;
+    work->mCell1Picture->mScaleY = 0;
 }
 
 void StageMessageWaitFadeIn(void) {
@@ -242,9 +242,9 @@ void StageMessagePopIn(void) {
     s32 frame;
     s32 shrink;
     s32 grow;
-    struct Unk0206df94X *cell1;
-    struct Unk0206df94Y *remaining;
-    struct Unk0206df94Z *cell0;
+    struct Picture *cell1;
+    struct Picture *remaining;
+    struct Picture *cell0;
 
     work = GetCurrentTask();
     scale = 0x1000;
@@ -257,15 +257,15 @@ void StageMessagePopIn(void) {
         shrink = frame - 9 << 0xb;
         scale = 0x1800 - shrink / 3;
     }
-    work->mCell1Picture->mUnk_0e = scale;
+    work->mCell1Picture->mScaleY = scale;
     cell1 = work->mCell1Picture;
-    cell1->mUnk_0c = cell1->mUnk_0e;
-    work->mRemainingPicture->mUnk_0e = work->mCell1Picture->mUnk_0c;
+    cell1->mScaleX = cell1->mScaleY;
+    work->mRemainingPicture->mScaleY = work->mCell1Picture->mScaleX;
     remaining = work->mRemainingPicture;
-    remaining->mUnk_0c = remaining->mUnk_0e;
-    work->mCell0Picture->mUnk_0e = work->mRemainingPicture->mUnk_0c;
+    remaining->mScaleX = remaining->mScaleY;
+    work->mCell0Picture->mScaleY = work->mRemainingPicture->mScaleX;
     cell0 = work->mCell0Picture;
-    cell0->mUnk_0c = cell0->mUnk_0e;
+    cell0->mScaleX = cell0->mScaleY;
     if (work->mStateFrames != 0x3c) {
         return;
     }

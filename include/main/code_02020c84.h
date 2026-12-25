@@ -69,8 +69,8 @@ extern s32 gSeparateSproutsRemaining;
 extern s32 gSeparateSproutsCount;
 extern void (*gSeparateSproutsNextScene)();
 extern struct PictureFiles gSeparateSproutsFiles;
-extern u8 gSeparateSproutsSp10Files[];
-extern u8 gSeparateSproutsFontFiles[];
+extern struct PictureFiles gSeparateSproutsSp10Files;
+extern struct PictureFiles gSeparateSproutsFontFiles;
 
 void PourPotInit(void);
 s32 GetSeparateSproutsItemX(struct SeparateSproutsItemWork *work);

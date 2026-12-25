@@ -10,59 +10,15 @@
 
 struct PictureFileNames;
 struct Unk0202ae20;
-struct Unk0203c170Z;
-struct Unk0203c7a8Z;
 struct Unk0203c90cZ;
-struct Unk0203cae8Z;
-struct Unk0203cb6cZ;
 struct CookingState;
 struct PictureFiles;
 struct Picture;
 struct PlaceOnStickPictures;
 struct PlaceOnStickPiece;
 
-struct Unk0203c170Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-    /* 28 */ s32 mStateFrames;
-    /* 2c */ s32 mGoal;
-    /* 30 */ s32 mAmount;
-    /* 34 */ s16 mSide;
-};
-
-struct Unk0203c7a8Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mFlags;
-    /* 28 */ s32 mStateFrames;
-    /* 2c */ s32 mGoal;
-    /* 30 */ s32 mAmount;
-};
-
 struct Unk0203c90cZ {
     /* 0 */ s32 pad_00[7];
-};
-
-struct Unk0203cae8Z {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[11];
-    /* 30 */ s16 mCorrectLimit;
-    /* 32 */ u8 pad_32[0x38];
-    /* 6a */ s16 mCorrectCount;
-};
-
-struct Unk0203cb6cZ {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[8];
-    /* 24 */ s16 mFlags;
-    /* 26 */ s16 mStateFrames;
-    /* 28 */ u8 pad_28[0x2];
-    /* 2a */ s16 mStickCount;
-    /* 2c */ s32 pad_2c[1];
-    /* 30 */ s16 mCorrectLimit;
-    /* 32 */ u8 pad_32[0x38];
-    /* 6a */ s16 mCorrectCount;
 };
 
 struct PlaceOnStickPictures {

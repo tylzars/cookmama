@@ -273,7 +273,7 @@ void SetSubBrightness(s32 level) {
 }
 
 void AdvanceFadeIn(void) {
-    struct FadeInTask *task;
+    struct FadeInWork *task;
     s32 subLevel;
 
     task = GetCurrentTask();

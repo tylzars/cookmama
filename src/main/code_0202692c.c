@@ -8,7 +8,7 @@
 s32 gOpeningScrollY;
 s32 gCompletionFlags;
 
-u8 gCompletionFiles[104];
+struct PictureFiles gCompletionFiles;
 
 void AdvanceCompletionPictures(void) {
     struct CompletionPicturesWork *work;
@@ -30,27 +30,27 @@ void AdvanceCompletionPictures(void) {
         case 0:
             flags = gCompletionFlags;
             if (flags == 1 || flags == 3) {
-                work->mPictures[0] = CreatePicture(3, gCompletionFiles, -1, 0, 0x800);
+                work->mPictures[0] = CreatePicture(3, &gCompletionFiles, -1, 0, 0x800);
                 PlacePicture(work->mPictures[0], 0x80, 0x60, 2);
-                work->mUnk_30 = CreatePicture(3, gCompletionFiles, -1, 1, 0);
+                work->mUnk_30 = CreatePicture(3, &gCompletionFiles, -1, 1, 0);
                 PlacePicture(work->mUnk_30, 0x80, 0x60, 1);
-                work->mUnk_34 = CreatePicture(3, gCompletionFiles, -1, 2, 0);
+                work->mUnk_34 = CreatePicture(3, &gCompletionFiles, -1, 2, 0);
                 PlacePicture(work->mUnk_34, 0x80, 0x60, 1);
-                work->mUnk_38 = CreatePicture(3, gCompletionFiles, 2, -1, 8);
+                work->mUnk_38 = CreatePicture(3, &gCompletionFiles, 2, -1, 8);
                 PlacePicture(work->mUnk_38, 0x80, 0x60, 3);
                 SetPictureAlpha(work->mUnk_38, 5);
                 SetPictureObjMode(work->mUnk_38, 1);
             }
             if ((u32) (gCompletionFlags - 2) <= 1) {
-                work->mUnk_3c = CreatePicture(3, gCompletionFiles, -1, 3, 0x800);
+                work->mUnk_3c = CreatePicture(3, &gCompletionFiles, -1, 3, 0x800);
                 PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
-                work->mUnk_40 = CreatePicture(3, gCompletionFiles, -1, 4, 0);
+                work->mUnk_40 = CreatePicture(3, &gCompletionFiles, -1, 4, 0);
                 PlacePicture(work->mUnk_40, 0x80, 0x60, 1);
-                work->mUnk_44 = CreatePicture(3, gCompletionFiles, -1, 5, 0);
+                work->mUnk_44 = CreatePicture(3, &gCompletionFiles, -1, 5, 0);
                 PlacePicture(work->mUnk_44, 0x80, 0x60, 1);
-                work->mUnk_48 = CreatePicture(3, gCompletionFiles, -1, 6, 0);
+                work->mUnk_48 = CreatePicture(3, &gCompletionFiles, -1, 6, 0);
                 PlacePicture(work->mUnk_48, 0x80, 0x60, 1);
-                work->mUnk_4c = CreatePicture(3, gCompletionFiles, 3, -1, 8);
+                work->mUnk_4c = CreatePicture(3, &gCompletionFiles, 3, -1, 8);
                 PlacePicture(work->mUnk_4c, 0x80, 0x60, 3);
                 SetPictureAlpha(work->mUnk_4c, 5);
                 SetPictureObjMode(work->mUnk_4c, 1);

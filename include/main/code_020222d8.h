@@ -1,15 +1,14 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
 
 struct PauseWork;
 struct PauseWaitWork;
 struct RecipeChangeView;
 struct PictureFileNames;
-struct Unk0202274c;
 struct Unk020227c4X;
-struct Unk020227c4Y;
 struct RecipeMarkerWork;
 struct PictureFiles;
 struct Picture;
@@ -40,14 +39,9 @@ struct RecipeChangeView {
     /* 9 */ u8 pad_09[0xf];
 };
 
-struct Unk020227c4Y {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
-};
-
 struct Unk020227c4X {
     /* 0 */ s32 pad_00[3];
-    /* c */ struct Unk020227c4Y mUnk_0c[1];
+    /* c */ struct RecipeRecord mUnk_0c[1];
 };
 
 struct RecipeMarkerWork {
@@ -73,6 +67,6 @@ void AdvancePause(void);
 void AdvancePauseWait(void);
 s32 GetRecipeChangeStatus(s32 recipeId);
 BOOL SetPictureFileNumberOfRecipe(struct PictureFileNames *fileNames, s32 recipeId);
-void SetBgFileNumberOfRecipe(struct Unk0202274c *fileNames, s32 recipeId);
+void SetBgFileNumberOfRecipe(struct BackgroundFileNames *fileNames, s32 recipeId);
 s32 GetScoreRank(s32 useCurrent, s32 recipeId);
 void AdvanceRecipeMarker(void);

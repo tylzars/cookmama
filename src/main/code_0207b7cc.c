@@ -12,11 +12,11 @@
 const struct Unk0207bd88T gIdentityAffine = {0x1000, 0, 0, 0x1000, 0, 0};
 
 static inline u16 GetOamSizeX_inline(s32 attr01) {
-    return gOamWidths[(attr01 & 0xc000) >> 0xe].mUnk_00[(u32) (attr01 & 0xc0000000) >> 0x1e];
+    return gOamWidths[(attr01 & 0xc000) >> 0xe].mSizes[(u32) (attr01 & 0xc0000000) >> 0x1e];
 }
 
 static inline u16 GetOamSizeY_inline(s32 attr01) {
-    return gOamHeights[(attr01 & 0xc000) >> 0xe].mUnk_00[(u32) (attr01 & 0xc0000000) >> 0x1e];
+    return gOamHeights[(attr01 & 0xc000) >> 0xe].mSizes[(u32) (attr01 & 0xc0000000) >> 0x1e];
 }
 
 static inline void MulVecMtx22_inline(const struct MtxFx22 *matrix, const struct Vec2Fx *source, struct Vec2Fx *dest) {
@@ -212,7 +212,7 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
                         attr01 = oam->mUnk_00;
                         oam->mUnk_00 =
                             (attr01 & 0xfe00ffff) |
-                            (-(gOamWidths[(shapeSize & 0xc000) >> 0xe].mUnk_00[(shapeSize & 0xc0000000) >> 0x1e] +
+                            (-(gOamWidths[(shapeSize & 0xc000) >> 0xe].mSizes[(shapeSize & 0xc0000000) >> 0x1e] +
                                ((u32) (attr01 << 7) >> 0x17)) &
                              0x1ff)
                                 << 0x10;
@@ -220,7 +220,7 @@ void DrawCellOam(struct Unk0202e848B *surface, struct Unk0207bd88X *cell) {
                     if (IsRendererFlipV(gCurrentCellRenderer) != 0) {
                         *(u8 *) &oam->mUnk_00 =
                             -(*(u8 *) &oam->mUnk_00 +
-                              gOamHeights[(shapeSize & 0xc000) >> 0xe].mUnk_00[(shapeSize & 0xc0000000) >> 0x1e]);
+                              gOamHeights[(shapeSize & 0xc000) >> 0xe].mSizes[(shapeSize & 0xc0000000) >> 0x1e]);
                     }
                 }
                 ((struct OamAttr01Bits *) oam)->mX += origin.mX >> 0xc;

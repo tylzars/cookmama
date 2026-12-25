@@ -4,7 +4,6 @@
 
 struct SendDemoWork;
 struct InitializeConfirmWork;
-struct Unk02029d08W;
 struct SingleStepDetailWork;
 struct Picture;
 
@@ -26,11 +25,6 @@ struct InitializeConfirmWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[13];
     /* 58 */ struct Picture *mPictures[1];
-};
-
-struct Unk02029d08W {
-    /* 0 */ s32 pad_00[3];
-    /* c */ char *mUnk_0c;
 };
 
 struct SingleStepDetailWork {

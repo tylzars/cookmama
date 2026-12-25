@@ -11,8 +11,6 @@
 struct PictureSource;
 struct NumberChars;
 struct VramBlock;
-struct Unk0206ed6cZ;
-struct Unk0206ef28Z;
 struct CutParams;
 struct PictureFiles;
 struct Picture;
@@ -24,22 +22,6 @@ struct VramPoolTable;
 struct NumberChars {
     /* 00 */ char *mDigits[10];
     /* 28 */ char *mSpace;
-};
-
-struct Unk0206ed6cZ {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ s32 pad_24[9];
-    /* 48 */ s32 mUnk_48;
-};
-
-struct Unk0206ef28Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
-    /* 14 */ s32 pad_14[13];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
 };
 
 struct CutParams {

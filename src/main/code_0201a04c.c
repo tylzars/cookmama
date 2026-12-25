@@ -14,9 +14,9 @@
 s32 gRecipeChangePick;
 s32 gStepCheerRequest;
 s32 gStepSelectState;
-u8 gStepSelectSubFontFiles[104];
+struct PictureFiles gStepSelectSubFontFiles;
 
-u8 gCheerBubbleFiles[104];
+struct PictureFiles gCheerBubbleFiles;
 
 void AdvanceBackButton(void) {
     struct BackButtonWork *work;
@@ -168,7 +168,7 @@ void AdvanceCheerBubble(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mPicture = CreatePicture(4, gCheerBubbleFiles, 9, -1, 1);
+            work->mPicture = CreatePicture(4, &gCheerBubbleFiles, 9, -1, 1);
             PlacePicture(work->mPicture, 0x80, 0x60, 1);
             work->mPicture->mScaleY = 0;
             newPicture = work->mPicture;
@@ -300,7 +300,7 @@ void PrintStepCheer(struct CheerBubbleWork *work) {
         }
     }
     SetupTextParams(textId);
-    work->mTextSlot = CreateTextFromTable(textId, gStepSelectSubFontFiles);
+    work->mTextSlot = CreateTextFromTable(textId, &gStepSelectSubFontFiles);
 }
 
 void AdvanceStepPickEffect(void) {

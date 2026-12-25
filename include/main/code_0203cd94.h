@@ -10,7 +10,7 @@ struct PlaceOnStickWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ u8 pad_04[0x20];
     /* 24 */ s16 mFlags;
-    /* 26 */ u16 mStateFrames;
+    /* 26 */ s16 mStateFrames;
     /* 28 */ s16 mHeldPieceIndex;
     /* 2a */ s16 mStickCount;
     /* 2c */ s16 mStackedCount;

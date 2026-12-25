@@ -5,34 +5,10 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk0203d760Y;
-struct Unk0203ddb4W;
-struct Unk0203e074Z;
 struct CoatVariant;
 struct CoatIngredient;
 struct PictureFiles;
 struct Picture;
-
-struct Unk0203d760Y {
-    /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ u8 pad_04[0x26];
-    /* 2a */ s16 mStickCount;
-};
-
-struct Unk0203ddb4W {
-    /* 00 */ s32 pad_00[26];
-    /* 68 */ u16 mRoundCount;
-    /* 6a */ u16 mCorrectCount;
-};
-
-struct Unk0203e074Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mRemoveRequested;
-    /* 14 */ s32 pad_14[4];
-    /* 24 */ s16 mIngredientIndex;
-    /* 26 */ s16 mDoneLimit;
-    /* 28 */ s32 mDoneCount;
-};
 
 struct CoatVariant {
     /* 0 */ s16 mIngredientCount;

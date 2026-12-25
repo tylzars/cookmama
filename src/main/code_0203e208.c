@@ -251,7 +251,7 @@ void CoatCreatePictures(void) {
 }
 
 void CoatPlay(void) {
-    struct Unk0203e42cY *work;
+    struct CoatWork *work;
     struct TouchState *touch;
     s32 result;
     s16 i;
@@ -259,7 +259,7 @@ void CoatPlay(void) {
     struct Picture *picture;
     s32 base;
     s16 anim;
-    struct Unk0203e42cU *turn;
+    struct CoatTurnWork *turn;
 
     work = GetCurrentTask();
     touch = GetTouch();
@@ -326,7 +326,7 @@ void CoatPlay(void) {
     gCoatIngredients[work->mHeldIndex].mTurning = 1;
     PlaySoundEffect(0x34);
     work->mTurningCount++;
-    turn = (struct Unk0203e42cU *) AddTask(CoatTurnIngredient, 0x15);
+    turn = (struct CoatTurnWork *) AddTask(CoatTurnIngredient, 0x15);
     turn->mIngredientIndex = work->mHeldIndex;
     turn->mStateFrames = 0;
     turn->mDoneCountPtr = &work->mDoneCount;
@@ -334,7 +334,7 @@ void CoatPlay(void) {
     turn->mTurningCountPtr = &work->mTurningCount;
 }
 
-static inline u16 Unk0203e208Rand(struct RandomState *ctx, u32 max) {
+static inline u16 CoatRandom(struct RandomState *ctx, u32 max) {
     ctx->mValue = ctx->mMultiplier * ctx->mValue + ctx->mIncrement;
     return (u16) (((ctx->mValue >> 0x10) * max) >> 0x10);
 }
@@ -361,10 +361,10 @@ void CoatTurnIngredient(void) {
         for (i = ingredient * 6 / 2; i < (ingredient + 1) * 6 / 2; i++) {
             slot = i + 8;
             SetPictureAnim(gCoatPictures.mPictures[slot], 0);
-            xOffset = Unk0203e208Rand(GetRandomState(), 0x20);
+            xOffset = CoatRandom(GetRandomState(), 0x20);
             PlacePicture(
                 gCoatPictures.mPictures[slot], (s16) (gCoatIngredients[ingredient].mPicture->mX - 0x10 + xOffset),
-                (s16) (gCoatIngredients[ingredient].mPicture->mY - 0x10 + Unk0203e208Rand(GetRandomState(), 0x20)), 2);
+                (s16) (gCoatIngredients[ingredient].mPicture->mY - 0x10 + CoatRandom(GetRandomState(), 0x20)), 2);
         }
         gCoatIngredients[ingredient].mTurning = 0;
         work->mRemoveRequested = TRUE;

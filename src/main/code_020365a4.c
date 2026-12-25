@@ -314,7 +314,7 @@ void PanFryRelease(void) {
 }
 
 void PanFryStart(void) {
-    struct Unk020366e0Z *work;
+    struct PanFryWork *work;
     s32 i;
 
     work = GetCurrentTask();

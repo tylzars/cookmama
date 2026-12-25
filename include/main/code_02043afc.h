@@ -23,7 +23,7 @@ struct AddToppingsWork {
 
 struct AddToppingsLayout {
     /* 0 */ s16 mBgNumber;
-    /* 2 */ s16 mUnk_02;
+    /* 2 */ s16 mSpNumber;
     /* 4 */ s16 mKindCount;
     /* 6 */ s16 mCenterX;
     /* 8 */ s16 mCenterY;

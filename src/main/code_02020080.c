@@ -18,7 +18,7 @@ s32 gPourPotRunning;
 s32 gPourMidPieceCount;
 struct PictureFiles gPourPotFiles[1];
 
-u8 gPourPotSp10Files[104];
+struct PictureFiles gPourPotSp10Files;
 
 static inline s32 ComputePourPotTangent(s32 angle) {
     s16 sine;
@@ -47,12 +47,12 @@ void AdvancePourPotControl(void) {
         case 0:
             work->mPictures[0] = CreatePicture(1, &gPourPotFiles, 3, -1, 0x82);
             PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
-            work->mPictures[1] = CreatePicture(1, gPourPotSp10Files, -1, 0, 0);
+            work->mPictures[1] = CreatePicture(1, &gPourPotSp10Files, -1, 0, 0);
             PlacePicture(work->mPictures[1], 0x80, 0x60, 0x1e);
-            work->mPictures[2] = CreatePicture(1, gPourPotSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
+            work->mPictures[2] = CreatePicture(1, &gPourPotSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
             PlacePicture(work->mPictures[2], 0x80, 0x60, 0x16);
             for (pieceIndex = 0; pieceIndex < 7; pieceIndex++) {
-                work->mPictures[pieceIndex + 3] = CreatePicture(1, gPourPotSp10Files, -1, pieceIndex + 12, 0);
+                work->mPictures[pieceIndex + 3] = CreatePicture(1, &gPourPotSp10Files, -1, pieceIndex + 12, 0);
                 PlacePicture(work->mPictures[pieceIndex + 3], 0x80, 0x60, 0x16);
                 work->mPictures[pieceIndex + 3]->mAlpha = 0;
             }

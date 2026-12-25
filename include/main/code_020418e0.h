@@ -13,12 +13,12 @@ struct CoatFoodsWork {
     /* 04 */ s32 pad_04[6];
     /* 1c */ s32 mFlags;
     /* 20 */ s32 mStateFrames;
-    /* 24 */ s32 pad_24[1];
+    /* 24 */ s32 mDoneCount;
     /* 28 */ s16 mRollCount;
     /* 2a */ s16 mPieceIndex;
     /* 2c */ s16 mState;
     /* 2e */ s16 mRollDirection;
-    /* 30 */ u8 pad_30[0x8];
+    /* 30 */ s16 mPieceDone[4];
     /* 38 */ s16 mTargetX;
     /* 3a */ s16 mTargetY;
     /* 3c */ s16 mXPerFrame;
@@ -26,9 +26,11 @@ struct CoatFoodsWork {
     /* 40 */ s16 mAnglePerFrame;
     /* 42 */ s16 mPrevSector;
     /* 44 */ s16 mHalfTurnSector;
-    /* 46 */ u8 pad_46[0x2];
+    /* 46 */ s16 mAngleIncreasing;
     /* 48 */ s16 mSpinSpeed;
-    /* 4a */ u8 pad_4a[0x6];
+    /* 4a */ u8 pad_4a[0x2];
+    /* 4c */ s16 mSpinFrames;
+    /* 4e */ u8 pad_4e[0x2];
     /* 50 */ s32 mWrapped;
 };
 
