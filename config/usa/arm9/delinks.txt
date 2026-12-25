@@ -325,6 +325,46 @@ libs/NitroSDK/rtc/src/card_enable_and_lock.c:
     .text       start:0x0200c61c end:0x0200c6f4
 
 // provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0200c714.c:
+    complete
+    .text       start:0x0200c714 end:0x0200c734
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_locks_init_and_backup_identify.c:
+    complete
+    .text       start:0x0200c734 end:0x0200c754
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0200c754.c:
+    complete
+    .text       start:0x0200c754 end:0x0200c768
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0200c7d4.c:
+    complete
+    .text       start:0x0200c7d4 end:0x0200c800
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_backup_identify_and_requests.c:
+    complete
+    .text       start:0x0200d2fc end:0x0200d360
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0200d6f4.c:
+    complete
+    .text       start:0x0200d6f4 end:0x0200d794
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_removal_handling.c:
+    complete
+    .text       start:0x0200da2c end:0x0200da90
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0200db00.c:
+    complete
+    .text       start:0x0200db00 end:0x0200dbe4
+
+// provisional: file name and boundaries
 libs/NitroSDK/wm/src/wireless_library_init_and_messaging.c:
     complete
     .text       start:0x0200dc4c end:0x0200dc68
