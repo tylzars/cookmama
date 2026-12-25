@@ -22,221 +22,221 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-u8 data_020a9e14[40] = "data/is/menu/obj/info_U01_oj000.NCLR";
-void (*data_020d379c)();
-u8 data_020d3874[104];
-u8 data_020d38dc[208];
-s32 data_020d3ae4;
+u8 gInfoU01Oj000NclrName[40] = "data/is/menu/obj/info_U01_oj000.NCLR";
+void (*gResultNextScene)();
+u8 gResultInfoD02Files[104];
+u8 gResultSteamFiles[208];
+s32 gIntroPlaying;
 
-void func_0201e490(void) {
-    struct Unk020d3328 *v1;
-    void (**v2)();
+void AdvanceIntroWait(void) {
+    struct Unk020d3328 *cooking;
+    void (**task)();
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    if (v1->mUnk_1c != 0) {
+    cooking = func_020197fc();
+    task = GetCurrentTask();
+    if (cooking->mUnk_1c != 0) {
         return;
     }
-    func_0201e130(1);
-    *v2 = func_0201e150;
+    SetIntroPlaying(TRUE);
+    *task = AdvanceIntro;
 }
 
-void func_0201e150(void) {
-    struct Unk020d3328 *v1;
-    struct Unk0201e150X *v2;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    s32 v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    s32 v17;
-    struct Unk021139dc *v18;
+void AdvanceIntro(void) {
+    struct Unk020d3328 *cooking;
+    struct IntroWork *work;
+    struct Unk0210bc6c *flat;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
+    s32 hideFrames;
+    struct Unk0210bc6c *swellX;
+    struct Unk0210bc6c *swellY;
+    struct Unk0210bc6c *shrinkX;
+    struct Unk0210bc6c *shrinkY;
+    struct Unk0210bc6c *gone;
+    s32 image;
+    struct Unk021139dc *random;
 
     func_0206e764();
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    switch (v2->mUnk_20) {
+    cooking = func_020197fc();
+    work = GetCurrentTask();
+    switch (work->mState) {
         case 0:
             StopMusic();
             SetPictureAnimsPaused(4, 1);
             SetPictureAnimsPaused(1, 1);
             SetTasksPaused(1);
-            v2->mUnk_20 = v2->mUnk_20 + 1;
-            v2->mUnk_24 = 0;
+            work->mState = work->mState + 1;
+            work->mImageIndex = 0;
             break;
         case 1:
             if (IsFadingIn() != 0) {
                 return;
             }
-            v2->mUnk_28 = CreatePicture(1, func_020383a4(), v2->mUnk_24, -1, 1);
-            PlacePicture(v2->mUnk_28, 0x80, 0x60, 0);
-            v2->mUnk_28->mScaleY = 0;
-            v4 = v2->mUnk_28;
-            v4->mScaleX = v4->mScaleY;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mPicture = CreatePicture(1, func_020383a4(), work->mImageIndex, -1, 1);
+            PlacePicture(work->mPicture, 0x80, 0x60, 0);
+            work->mPicture->mScaleY = 0;
+            flat = work->mPicture;
+            flat->mScaleX = flat->mScaleY;
+            work->mState = work->mState + 1;
             break;
         case 2:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v5 = v2->mUnk_1c;
-            if (v5 <= 9) {
-                v6 = v2->mUnk_28;
-                v6->mScaleX = v6->mScaleX + 0x200;
-                v7 = v2->mUnk_28;
-                v7->mScaleY = v7->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames;
+            if (frames <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
                 return;
             }
-            if (v5 <= 0xb) {
-                v8 = v2->mUnk_28;
-                v8->mScaleX = v8->mScaleX - 0x100;
-                v9 = v2->mUnk_28;
-                v9->mScaleY = v9->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v2->mUnk_28->mScaleY = 0x1000;
-            v10 = v2->mUnk_28;
-            v10->mScaleX = v10->mScaleY;
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             PlaySoundEffect(0xd);
             break;
         case 3:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c < 9) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames < 9) {
                 return;
             }
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 4:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v11 = v2->mUnk_1c;
-            if (v11 <= 4) {
-                v12 = v2->mUnk_28;
-                v12->mScaleX = v12->mScaleX + 0x100;
-                v13 = v2->mUnk_28;
-                v13->mScaleY = v13->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            hideFrames = work->mStateFrames;
+            if (hideFrames <= 4) {
+                swellX = work->mPicture;
+                swellX->mScaleX = swellX->mScaleX + 0x100;
+                swellY = work->mPicture;
+                swellY->mScaleY = swellY->mScaleX;
                 return;
             }
-            if (v11 <= 0xb) {
-                v14 = v2->mUnk_28;
-                v14->mScaleX = v14->mScaleX - 0x200;
-                v15 = v2->mUnk_28;
-                v15->mScaleY = v15->mScaleX;
+            if (hideFrames <= 0xb) {
+                shrinkX = work->mPicture;
+                shrinkX->mScaleX = shrinkX->mScaleX - 0x200;
+                shrinkY = work->mPicture;
+                shrinkY->mScaleY = shrinkY->mScaleX;
                 return;
             }
-            v2->mUnk_28->mScaleY = 0;
-            v16 = v2->mUnk_28;
-            v16->mScaleX = v16->mScaleY;
-            v2->mUnk_1c = 0;
-            v2->mUnk_24 = v2->mUnk_24 + 1;
-            v17 = v2->mUnk_24;
-            if (v17 > 2) {
-                v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mPicture->mScaleY = 0;
+            gone = work->mPicture;
+            gone->mScaleX = gone->mScaleY;
+            work->mStateFrames = 0;
+            work->mImageIndex = work->mImageIndex + 1;
+            image = work->mImageIndex;
+            if (image > 2) {
+                work->mState = work->mState + 1;
             } else {
-                v2->mUnk_28->mImageIndex = v17;
-                v2->mUnk_20 = 2;
+                work->mPicture->mImageIndex = image;
+                work->mState = 2;
             }
             break;
         case 5:
-            FreePictureAndClearPointer((&v2->mUnk_28));
+            FreePictureAndClearPointer((&work->mPicture));
             SetPictureAnimsPaused(4, 0);
             SetPictureAnimsPaused(1, 0);
             SetTasksPaused(0);
-            if (v1->mUnk_16 == 4) {
+            if (cooking->mUnk_16 == 4) {
                 PlayMusic(2);
             } else {
-                v18 = func_0206eab8();
-                v18->mUnk_00 = v18->mUnk_04 * v18->mUnk_00 + v18->mUnk_08;
-                PlayMusic((u16) ((u16) ((u32) ((v18->mUnk_00 >> 0x10) * 4) >> 0x10) + 3));
+                random = func_0206eab8();
+                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+                PlayMusic((u16) ((u16) ((u32) ((random->mUnk_00 >> 0x10) * 4) >> 0x10) + 3));
             }
-            v2->mUnk_10 = 1;
-            v2->mUnk_20 = 0x63;
-            func_0201e130(0);
+            work->mRemoveRequested = TRUE;
+            work->mState = 0x63;
+            SetIntroPlaying(FALSE);
             break;
         case 0x63:
             break;
     }
 }
 
-s32 func_0201e140(void) {
-    return data_020d3ae4;
+BOOL IsIntroPlaying(void) {
+    return gIntroPlaying;
 }
 
-void func_0201e130(s32 a0) {
-    data_020d3ae4 = a0;
+void SetIntroPlaying(s32 playing) {
+    gIntroPlaying = playing;
 }
 
-void func_0201e07c(void) {
-    struct Unk02008cf8B *v1;
+void ResultInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_020d379c = 0;
-    func_0201df2c();
-    func_0201de94();
-    func_0201de04();
+    task = GetCurrentTask();
+    gResultNextScene = NULL;
+    ResultInitDisplay();
+    ResultLoadBg();
+    ResultLoad();
     if (func_020197fc()->mUnk_16 == 3) {
-        func_0201dd98();
+        ResultLoadFood();
     }
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(0);
-    AddTask(func_0201d884, 0x10);
-    v1->mUnk_00 = func_0201e03c;
-    v1->mUnk_14 = func_0201dfd0;
+    AddTask(AdvanceResult, 0x10);
+    task->mUnk_00 = ResultUpdate;
+    task->mUnk_14 = ResultExit;
     SetDisplaysOn(1);
     PlayMusic(7);
 }
 
-void func_0201e03c(void) {
-    struct Unk02008cf8B *v1;
+void ResultUpdate(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    if (data_020d379c == 0) {
+    task = GetCurrentTask();
+    if (gResultNextScene == NULL) {
         return;
     }
     StopMusic();
-    v1->mUnk_1c = data_020d379c;
-    v1->mUnk_00 = FadeOutToNextScene;
+    task->mUnk_1c = gResultNextScene;
+    task->mUnk_00 = FadeOutToNextScene;
 }
 
-void func_0201dfd0(void) {
-    s32 v4;
-    struct PictureFiles *v3;
-    void (*v2)();
-    struct Unk020d3328 *v1;
+void ResultExit(void) {
+    s32 fileIndex;
+    struct PictureFiles *files;
+    void (*exitCallback)();
+    struct Unk020d3328 *cooking;
 
-    v1 = func_020197fc();
-    v2 = v1->mUnk_17c;
-    if (v2 != 0) {
-        v2();
-        v1->mUnk_17c = 0;
+    cooking = func_020197fc();
+    exitCallback = cooking->mUnk_17c;
+    if (exitCallback != NULL) {
+        exitCallback();
+        cooking->mUnk_17c = NULL;
     }
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    v3 = &data_020d380c;
-    v4 = 0;
+    files = &gResultFiles;
+    fileIndex = 0;
     do {
-        ReleasePictureFiles(v3);
-        v4++;
-        v3++;
-    } while (v4 < 7);
-    ReleasePictureFiles(&data_020d37a4);
+        ReleasePictureFiles(files);
+        fileIndex++;
+        files++;
+    } while (fileIndex < 7);
+    ReleasePictureFiles(&gResultFoodFiles);
 }
 
-s32 func_0201df2c(void) {
-    s32 v1;
+s32 ResultInitDisplay(void) {
+    s32 power;
 
-    if (func_020197fc()->mUnk_17c == 0) {
+    if (func_020197fc()->mUnk_17c == NULL) {
         ResetDisplayAndVramPools();
         InitDisplayAndVramPools();
     }
@@ -244,13 +244,13 @@ s32 func_0201df2c(void) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 7, 0xc);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0201de94(void) {
-    struct BackgroundFileNames b0[3] = {
+void ResultLoadBg(void) {
+    struct BackgroundFileNames backgrounds[3] = {
         {{3, "data/is/food/bg/menu_000a.NCGR", "data/is/food/bg/menu_000a.NCLR", "data/is/food/bg/menu_000a.NSCR"},
          0,
          0,
@@ -267,19 +267,19 @@ void func_0201de94(void) {
     };
 
     if (func_020197fc()->mUnk_16 == 1) {
-        func_02019338(&b0[0]);
-        LoadBackground(&b0[0], 0);
+        func_02019338(&backgrounds[0]);
+        LoadBackground(&backgrounds[0], NULL);
     } else {
-        func_0202274c((struct Unk0202274c *) &b0[1], func_020197fc()->mUnk_04);
-        LoadBackground(&b0[1], 0);
+        func_0202274c((struct Unk0202274c *) &backgrounds[1], func_020197fc()->mUnk_04);
+        LoadBackground(&backgrounds[1], NULL);
     }
     *(vu16 *) HW_BG_PLTT = 0x7fdc;
-    LoadBackground(&b0[2], 0);
+    LoadBackground(&backgrounds[2], NULL);
 }
 
-void func_0201de04(void) {
-    s32 v5;
-    struct PictureFileNames b4[7] = {
+void ResultLoad(void) {
+    s32 fileIndex;
+    struct PictureFileNames fileNames[7] = {
         {{0, 0, "data/is/menu/obj/info_D00_oj00*.NCBR", "data/is/menu/obj/info_D00_oj000.NCER",
           "data/is/menu/obj/info_D00_oj000.NANR", "data/is/menu/obj/info_D00_oj000.NCLR"}},
         {{0, 0, "data/is/menu/obj/info_D02_oj00*.NCBR", "data/is/menu/obj/info_D02_oj000.NCER",
@@ -294,162 +294,162 @@ void func_0201de04(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    for (v5 = 0; v5 < 7; v5++) {
-        LoadPictureFiles(&b4[v5], &(&data_020d380c)[v5]);
+    for (fileIndex = 0; fileIndex < 7; fileIndex++) {
+        LoadPictureFiles(&fileNames[fileIndex], &(&gResultFiles)[fileIndex]);
     }
-    LoadPaletteRange(1, 2, 0, 3, data_020a9e14);
+    LoadPaletteRange(1, 2, 0, 3, gInfoU01Oj000NclrName);
     LoadFontPalette(3);
 }
 
-void func_0201dd98(void) {
-    struct PictureFileNames b0[2] = {
+void ResultLoadFood(void) {
+    struct PictureFileNames fileNames[2] = {
         {{0, 0, "data/is/food/obj/menu_120c.NCBR", "data/is/food/obj/menu_120c.NCER", 0,
           "data/is/food/obj/menu_120c.NCLR"}},
         {{0, 0, "data/is/food/obj/menu_120c.NCBR", "data/is/food/obj/menu_120c.NCER", 0,
           "data/is/food/obj/menu_120c.NCLR"}},
     };
 
-    if (func_020226d0(&b0[0], func_020197fc()->mUnk_00) != 0) {
-        LoadPictureFiles(&b0[0], &data_020d37a4);
+    if (func_020226d0(&fileNames[0], func_020197fc()->mUnk_00) != 0) {
+        LoadPictureFiles(&fileNames[0], &gResultFoodFiles);
         return;
     }
-    LoadPictureFiles(&b0[1], &data_020d37a4);
+    LoadPictureFiles(&fileNames[1], &gResultFoodFiles);
 }
 
-void func_0201d884(void) {
-    struct Unk021139ac *v1;
-    struct Unk020d3328 *v3;
-    s32 v9;
-    struct Unk0201d700Z *v2;
-    s32 v14;
-    s32 v18;
-    s32 v19;
+void AdvanceResult(void) {
+    struct Unk021139ac *touch;
+    struct Unk020d3328 *cooking;
+    s32 pictureIndex;
+    struct ResultWork *work;
+    s32 restartIndex;
+    s32 score;
+    s32 tens;
 
-    v1 = func_0206e764();
-    v2 = GetCurrentTask();
-    v3 = func_020197fc();
-    switch (v2->mUnk_20) {
+    touch = func_0206e764();
+    work = GetCurrentTask();
+    cooking = func_020197fc();
+    switch (work->mState) {
         case 0:
-            if (v3->mUnk_17c != 0 &&
-                (func_020195ac(v3->mUnk_10)->mUnk_04 == 0x38 || func_020195ac(v3->mUnk_10)->mUnk_04 == 0x43)) {
+            if (cooking->mUnk_17c != NULL && (func_020195ac(cooking->mUnk_10)->mUnk_04 == 0x38 ||
+                                              func_020195ac(cooking->mUnk_10)->mUnk_04 == 0x43)) {
                 ShiftPictures(0x2000, 0, 0x10);
             }
-            func_0201d700(v2);
-            if (v3->mUnk_24->mUnk_14 != 5) {
-                func_0201cfa4(data_020d38dc);
+            CreateResultPictures(work);
+            if (cooking->mUnk_24->mUnk_14 != 5) {
+                StartSteam(gResultSteamFiles);
             }
-            func_0201d674();
-            v2->mUnk_24 = func_02019290();
-            v2->mUnk_20 = v2->mUnk_20 - 1;
+            PrintResultRecipeName();
+            work->mScore = func_02019290();
+            work->mState = work->mState - 1;
             break;
         case -1:
             if (IsFadingIn() != 0) {
                 return;
             }
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c <= 0x1e) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 0x1e) {
                 return;
             }
-            v2->mUnk_1c = 0;
-            for (v9 = 0; v9 < 6; v9++) {
-                v2->mUnk_2c[v9 + 5] = CreatePicture(1, data_020d3874, -1, v9, 0);
-                PlacePicture(v2->mUnk_2c[v9 + 5], 0x80, 0x60, 0);
+            work->mStateFrames = 0;
+            for (pictureIndex = 0; pictureIndex < 6; pictureIndex++) {
+                work->mPictures[pictureIndex + 5] = CreatePicture(1, gResultInfoD02Files, -1, pictureIndex, 0);
+                PlacePicture(work->mPictures[pictureIndex + 5], 0x80, 0x60, 0);
             }
-            v2->mUnk_20 = v2->mUnk_20 - 1;
+            work->mState = work->mState - 1;
             break;
         case -2:
-            if (IsPictureAnimFinished(v2->mUnk_50) != 1) {
+            if (IsPictureAnimFinished(work->mUnk_50) != 1) {
                 return;
             }
-            SetPictureAnimSpeed(v2->mUnk_30, 0x2000);
-            SetPictureAnimSpeed(v2->mUnk_34, 0x2000);
+            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(work->mUnk_34, 0x2000);
             PlaySoundEffect(5);
-            v2->mUnk_20 = 1;
+            work->mState = 1;
             break;
         case 1:
-            if (IsPictureAnimFinished(v2->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(work->mUnk_30) != 1) {
                 return;
             }
-            if (v2->mUnk_1c == 0) {
+            if (work->mStateFrames == 0) {
                 PlaySoundEffect(8);
-                for (v14 = 0; v14 < 6; v14++) {
-                    RestartPictureAnim(3, v2->mUnk_2c[v14 + 5]);
+                for (restartIndex = 0; restartIndex < 6; restartIndex++) {
+                    RestartPictureAnim(3, work->mPictures[restartIndex + 5]);
                 }
             }
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c <= 0xc) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 0xc) {
                 return;
             }
-            func_0201d61c(v2->mUnk_24);
-            if (v2->mUnk_24 > 0x63) {
-                v2->mUnk_54 = CreatePicture(4, data_020d39ac, -1, 1, 0);
-                PlacePicture(v2->mUnk_54, 0x80, 0x78, 0x1e);
+            StartResultEffects(work->mScore);
+            if (work->mScore > 0x63) {
+                work->mUnk_54 = CreatePicture(4, gResultInfoU02Files, -1, 1, 0);
+                PlacePicture(work->mUnk_54, 0x80, 0x78, 0x1e);
             }
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 2:
-            if (IsPictureAnimFinished(v2->mUnk_54) != 1) {
+            if (IsPictureAnimFinished(work->mUnk_54) != 1) {
                 return;
             }
-            v18 = v2->mUnk_24;
-            if (v18 > 9) {
-                v19 = 0;
-                if (v18 < 0x64) {
-                    v19 = v18 / 0xa;
+            score = work->mScore;
+            if (score > 9) {
+                tens = 0;
+                if (score < 0x64) {
+                    tens = score / 0xa;
                 }
-                v2->mUnk_58 = CreatePicture(4, data_020d39ac, -1, v19, 0);
-                PlacePicture(v2->mUnk_58, 0x9c, 0x78, 0x1e);
+                work->mUnk_58 = CreatePicture(4, gResultInfoU02Files, -1, tens, 0);
+                PlacePicture(work->mUnk_58, 0x9c, 0x78, 0x1e);
             }
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 3:
-            if (IsPictureAnimFinished(v2->mUnk_58) != 1) {
+            if (IsPictureAnimFinished(work->mUnk_58) != 1) {
                 return;
             }
-            v2->mUnk_5c = CreatePicture(4, data_020d39ac, -1, v2->mUnk_24 % 0xa, 0);
-            PlacePicture(v2->mUnk_5c, 0xb8, 0x78, 0x1e);
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mOnesDigitPicture = CreatePicture(4, gResultInfoU02Files, -1, work->mScore % 0xa, 0);
+            PlacePicture(work->mOnesDigitPicture, 0xb8, 0x78, 0x1e);
+            work->mState = work->mState + 1;
             break;
         case 4:
-            if (IsPictureAnimFinished(v2->mUnk_5c) != 1) {
+            if (IsPictureAnimFinished(work->mOnesDigitPicture) != 1) {
                 return;
             }
-            AddTask(func_0201d068, 0x10);
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            AddTask(AdvanceResultRank, 0x10);
+            work->mState = work->mState + 1;
             break;
         case 5:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c >= 0x474) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames >= 0x474) {
                 PlaySoundEffect(2);
-                v2->mUnk_28 = func_02026298;
-                v2->mUnk_20 = 0x63;
+                work->mNextSceneFunc = func_02026298;
+                work->mState = 0x63;
             }
-            if (v1->mUnk_04 != 1) {
+            if (touch->mUnk_04 != 1) {
                 return;
             }
             PlaySoundEffect(2);
-            v2->mUnk_28 = func_02026298;
-            v2->mUnk_20 = 0x63;
+            work->mNextSceneFunc = func_02026298;
+            work->mState = 0x63;
             break;
         case 0x63:
-            RestartPictureAnim(3, v2->mUnk_30);
-            RestartPictureAnim(3, v2->mUnk_34);
-            SetPictureAnimSpeed(v2->mUnk_30, 0x2000);
-            SetPictureAnimSpeed(v2->mUnk_34, 0x2000);
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            RestartPictureAnim(3, work->mUnk_30);
+            RestartPictureAnim(3, work->mUnk_34);
+            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(work->mUnk_34, 0x2000);
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 0x64:
-            if (GetPictureAnimFrame(v2->mUnk_30) == 6 && v2->mUnk_1c == 0) {
+            if (GetPictureAnimFrame(work->mUnk_30) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
-                v2->mUnk_1c = 1;
+                work->mStateFrames = 1;
             }
-            if (IsPictureAnimFinished(v2->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(work->mUnk_30) != 1) {
                 return;
             }
-            data_020d379c = v2->mUnk_28;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            gResultNextScene = work->mNextSceneFunc;
+            work->mState = work->mState + 1;
             break;
     }
 }

@@ -232,7 +232,7 @@ void func_020225ac(void) {
     if (v2->mUnk_1a != 1) {
         return;
     }
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     v1->mUnk_2c = func_02038374();

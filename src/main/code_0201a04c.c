@@ -299,8 +299,8 @@ void func_0201a3b0(struct Unk0201a3b0 *a0) {
             }
         }
     }
-    func_0201f4a0(v4);
-    a0->mUnk_24 = func_0201f4ec(v4, data_020d3734);
+    SetupTextParams(v4);
+    a0->mUnk_24 = CreateTextFromTable(v4, data_020d3734);
 }
 
 void func_0201a04c(void) {

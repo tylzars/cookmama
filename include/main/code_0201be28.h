@@ -2,14 +2,14 @@
 
 #include "types.h"
 
-struct Unk0201be28Y;
+struct StepSelectWork;
 struct Unk0210bc6c;
 
-struct Unk0201be28Y {
+struct StepSelectWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ void (*mUnk_24)();
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ void (*mNextSceneFunc)();
     /* 28 */ s32 pad_28[1];
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
@@ -21,7 +21,7 @@ struct Unk0201be28Y {
     /* 48 */ struct Unk0210bc6c *mUnk_48;
 };
 
-extern u8 data_020d35fc[];
-extern u8 data_020d3664[];
+extern u8 gRecipeInfoU00Files[];
+extern u8 gRecipeCookObjFiles[];
 
-void func_0201be28(struct Unk0201be28Y *a0);
+void CreateStepSelectPictures(struct StepSelectWork *work);

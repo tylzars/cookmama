@@ -125,7 +125,7 @@ void func_020216cc(void) {
 }
 
 void func_02021540(void) {
-    struct Unk0201f118Z *v1;
+    struct TitleMenuWork *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -135,7 +135,7 @@ void func_02021540(void) {
     func_0206e764();
     v1 = GetCurrentTask();
     func_020197fc();
-    v2 = v1->mUnk_20;
+    v2 = v1->mState;
     switch (v2) {
         case 0:
             func_0202153c(v1);
@@ -143,21 +143,21 @@ void func_02021540(void) {
             func_020214a4();
             AddTask(func_02038288, 0x15);
             func_02038394(0x438);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mState = v1->mState + 1;
             break;
         case 1:
-            if (func_0201e140() != 0) {
+            if (IsIntroPlaying() != 0) {
                 return;
             }
             func_02038384(1);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mState = v1->mState + 1;
             break;
         case 2:
             if (data_020d4364 != 0 && func_02038374() != 2) {
                 return;
             }
             func_02038384(0);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mState = v1->mState + 1;
             break;
         case 3:
             func_02038384(0);
@@ -173,12 +173,12 @@ void func_02021540(void) {
                 v5 = 1;
             }
             func_02019818(v5);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mState = v1->mState + 1;
             break;
         case 4:
             if (func_02019808() == 3) {
                 data_020d436c = func_02019c34;
-                v1->mUnk_20 = 0x63;
+                v1->mState = 0x63;
             }
             break;
     }
@@ -311,7 +311,7 @@ void func_02020db0(void) {
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 1:
-            if (func_0201e140() == 0) {
+            if (IsIntroPlaying() == 0) {
                 v2->mUnk_20 = 3;
             }
             break;
@@ -445,20 +445,20 @@ void func_02020c84(void) {
     struct Unk02008cf8B *v1;
 
     v1 = GetCurrentTask();
-    data_020d414c = 1;
-    data_020d4154 = 0;
-    data_020d4144 = 0x2710;
-    data_020d4148 = 0;
-    data_020d4150 = 0;
-    func_02020bb4();
-    func_02020b74();
-    func_02020a80();
+    gPourPotRunning = TRUE;
+    gPourPotNextScene = 0;
+    gPourPotRemaining = 0x2710;
+    gPourPotScore = 0;
+    gPourMidPieceCount = 0;
+    PourPotInitDisplay();
+    PourPotLoadBg();
+    PourPotLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
-    AddTask(func_02020960, 0x10);
-    v1->mUnk_00 = func_02020c50;
-    v1->mUnk_14 = func_02020c10;
+    AddTask(AdvancePourPot, 0x10);
+    v1->mUnk_00 = PourPotUpdate;
+    v1->mUnk_14 = PourPotExit;
     SetDisplaysOn(1);
 }

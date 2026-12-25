@@ -415,7 +415,7 @@ void func_0205f254(void) {
     if (v2 == v1->mUnk_24->mImageIndex) {
         return;
     }
-    if ((data_0211224c != 1 || (v1->mUnk_28 & 1) != 1) && func_02038374() != 0 && func_0201e140() == 0) {
+    if ((data_0211224c != 1 || (v1->mUnk_28 & 1) != 1) && func_02038374() != 0 && IsIntroPlaying() == 0) {
         v7 = v1->mUnk_1c;
         if (v7->mUnk_44 == v4) {
             StopSound(0x6a);

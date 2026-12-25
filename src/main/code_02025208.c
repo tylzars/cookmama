@@ -201,7 +201,7 @@ void func_0202577c(void) {
 }
 
 void func_0202544c(void) {
-    struct Unk0201e150X *v1;
+    struct IntroWork *v1;
     s32 v2;
     struct Unk0210bc6c *v3;
     s32 v4;
@@ -221,78 +221,78 @@ void func_0202544c(void) {
     s32 v18;
 
     v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
+    v2 = v1->mState;
     switch (v2) {
         case 0:
-            v1->mUnk_28 = CreatePicture(1, data_020d471c, -1, v1->mUnk_24 + 0xa, 1);
-            if (v1->mUnk_24 == 0) {
-                PlacePicture(v1->mUnk_28, 0xe, 0x7e, 9);
+            v1->mPicture = CreatePicture(1, data_020d471c, -1, v1->mImageIndex + 0xa, 1);
+            if (v1->mImageIndex == 0) {
+                PlacePicture(v1->mPicture, 0xe, 0x7e, 9);
             } else {
-                PlacePicture(v1->mUnk_28, 0xf2, 0x7e, 9);
+                PlacePicture(v1->mPicture, 0xf2, 0x7e, 9);
             }
-            v1->mUnk_28->mScaleY = 0;
-            v3 = v1->mUnk_28;
+            v1->mPicture->mScaleY = 0;
+            v3 = v1->mPicture;
             v3->mScaleX = v3->mScaleY;
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mState = v1->mState + 1;
             break;
         case 1:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v4 = v1->mUnk_1c;
+            v1->mStateFrames = v1->mStateFrames + 1;
+            v4 = v1->mStateFrames;
             if (v4 <= 9) {
-                v5 = v1->mUnk_28;
+                v5 = v1->mPicture;
                 v5->mScaleX = v5->mScaleX + 0x200;
-                v6 = v1->mUnk_28;
+                v6 = v1->mPicture;
                 v6->mScaleY = v6->mScaleX;
                 return;
             }
             if (v4 <= 0xb) {
-                v7 = v1->mUnk_28;
+                v7 = v1->mPicture;
                 v7->mScaleX = v7->mScaleX - 0x100;
-                v8 = v1->mUnk_28;
+                v8 = v1->mPicture;
                 v8->mScaleY = v8->mScaleX;
                 return;
             }
-            v1->mUnk_28->mScaleY = 0x1000;
-            v9 = v1->mUnk_28;
+            v1->mPicture->mScaleY = 0x1000;
+            v9 = v1->mPicture;
             v9->mScaleX = v9->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 3;
+            v1->mStateFrames = 0;
+            v1->mState = 3;
             break;
         case 2:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v10 = v1->mUnk_1c;
+            v1->mStateFrames = v1->mStateFrames + 1;
+            v10 = v1->mStateFrames;
             if (v10 <= 2) {
-                v11 = v1->mUnk_28;
+                v11 = v1->mPicture;
                 v11->mScaleX = v11->mScaleX + 0x100;
-                v12 = v1->mUnk_28;
+                v12 = v1->mPicture;
                 v12->mScaleY = v12->mScaleX;
                 return;
             }
             if (v10 <= 9) {
-                v13 = v1->mUnk_28;
+                v13 = v1->mPicture;
                 v13->mScaleX = v13->mScaleX - 0x200;
-                v14 = v1->mUnk_28;
+                v14 = v1->mPicture;
                 v14->mScaleY = v14->mScaleX;
                 return;
             }
-            v1->mUnk_28->mScaleY = 0;
-            v15 = v1->mUnk_28;
+            v1->mPicture->mScaleY = 0;
+            v15 = v1->mPicture;
             v15->mScaleX = v15->mScaleY;
             if (data_020d4594 == 0) {
                 data_020d4594 = 1;
             }
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 0x63;
+            v1->mStateFrames = 0;
+            v1->mState = 0x63;
             data_020d4588 = 0;
             break;
         case 3:
-            v16 = v1->mUnk_28;
+            v16 = v1->mPicture;
             if (IsPicturePressed(v16, (v16->mScaleX == 0) | data_020d4580) == 0 && data_020d4594 != 1 &&
                 data_020d4598 == 0) {
                 return;
             }
-            if (IsPicturePressed(v1->mUnk_28, data_020d4580) != 0) {
-                if (v1->mUnk_24 == 0) {
+            if (IsPicturePressed(v1->mPicture, data_020d4580) != 0) {
+                if (v1->mImageIndex == 0) {
                     v17 = data_020d458c - 1;
                     data_020d458c = v17;
                     if (v17 < 0) {
@@ -308,11 +308,11 @@ void func_0202544c(void) {
                 PlaySoundEffect(7);
                 data_020d4588 = 1;
             }
-            v1->mUnk_20 = 2;
+            v1->mState = 2;
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v1->mUnk_28));
-            v1->mUnk_10 = 1;
+            FreePictureAndClearPointer((&v1->mPicture));
+            v1->mRemoveRequested = 1;
             break;
     }
 }

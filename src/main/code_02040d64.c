@@ -278,7 +278,7 @@ void func_020410b4(void) {
 
     func_020537c4(data_0210e074, 0x20, 0x20);
     func_020537ac(data_0210e074, b0[GetLanguage()]);
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     PlaySoundEffect(0x26);

@@ -3,73 +3,73 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0201e4c8;
-struct Unk0201efb8Y;
-struct Unk0201f118Z;
+struct TitlePictureWork;
+struct TitleTopWork;
+struct TitleMenuWork;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk0201e4c8 {
+struct TitlePictureWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mRow;
+    /* 28 */ s32 mSide;
+    /* 2c */ s32 mShrinking;
+    /* 30 */ s32 mScaleAxis;
+    /* 34 */ s32 mScaleTurnCount;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ struct Unk0210bc6c *mUnk_58;
+    /* 3c */ s32 mSwayBackward;
+    /* 40 */ s32 mSwayAxis;
+    /* 44 */ s32 mSwayTurnCount;
+    /* 48 */ s32 mSwayFrames;
+    /* 4c */ s32 mSwayExtent;
+    /* 50 */ s32 mHomeX;
+    /* 54 */ s32 mHomeY;
+    /* 58 */ struct Unk0210bc6c *mPicture;
     /* 5c */ struct Unk0210bc6c *mUnk_5c;
     /* 60 */ struct Unk0210bc6c *mUnk_60;
     /* 64 */ s32 pad_64[1];
-    /* 68 */ s32 mUnk_68;
+    /* 68 */ s32 mDelayFrameCount;
     /* 6c */ s32 pad_6c[5];
     /* 80 */ void (*mUnk_80)();
 };
 
-struct Unk020aa3ec {
-    /* 0 */ s8 mUnk_00;
+struct TitleButton {
+    /* 0 */ s8 mEnabled;
     /* 1 */ u8 pad_01[0x1];
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ void (*mUnk_04)(void);
+    /* 2 */ s16 mCookMode;
+    /* 4 */ void (*mNextSceneFunc)(void);
 };
 
-struct Unk0201efb8Y {
+struct TitleTopWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ struct Unk0210bc6c *mTopD00Picture;
     /* 28 */ s32 pad_28[4];
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
+    /* 38 */ struct Unk0210bc6c *mTopU01Picture;
 };
 
-struct Unk0201f118Z {
+struct TitleMenuWork {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mState;
 };
 
-extern struct Unk020aa3ec data_020aa3ec[][4];
+extern struct TitleButton gTitleButtons[][4];
 extern s32 data_020d3ae8;
-extern s32 data_020d3aec;
-extern s32 data_020d3af0;
-extern struct PictureFiles data_020d3af4[];
-extern u8 data_020d3e34[];
+extern s32 gTitleMenuNextScene;
+extern s32 gTitleButtonSet;
+extern struct PictureFiles gTitleFiles[];
+extern u8 gTitleTopU01Files[];
 
-void func_0201e4c8(struct Unk0201e4c8 *a0);
-void func_0201e78c(struct Unk0201e4c8 *a0);
-void func_0201e948(struct Unk0201e4c8 *a0, s32 a1);
-void func_0201e9e8(void);
-void func_0201ec00(void);
-void func_0201ee7c(s32 a0);
-void func_0201efb8(void);
-void func_0201f118(void);
+void UpdateTitleWobble(struct TitlePictureWork *work);
+void SetupTitleWobble(struct TitlePictureWork *work);
+void PlaceTitlePicture(struct TitlePictureWork *work, s32 side);
+void AdvanceTitleSidePicture(void);
+void AdvanceTitleButton(void);
+void StartTitleButtons(s32 buttonSet);
+void AdvanceTitleTopPictures(void);
+void AdvanceTitleMenu(void);

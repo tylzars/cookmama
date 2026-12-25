@@ -146,7 +146,7 @@ void func_020682a8(void) {
     s32 v3;
 
     v1 = GetCurrentTask();
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);

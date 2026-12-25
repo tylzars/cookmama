@@ -13,41 +13,45 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
+// Which picture of a title menu row a task moves.
+#define TITLE_SIDE_BUTTON 0
+#define TITLE_SIDE_LEFT 1
+#define TITLE_SIDE_RIGHT 2
 
-s32 data_020d3aec;
-struct PictureFiles data_020d3af4[8];
+s32 gTitleMenuNextScene;
+struct PictureFiles gTitleFiles[8];
 
 s32 data_020d3ae8;
-s32 data_020d3af0;
-struct Unk020aa3ec data_020aa3ec[2][4] = {
+s32 gTitleButtonSet;
+struct TitleButton gTitleButtons[2][4] = {
     {{1, {0}, 1, func_02026298},
      {1, {0}, 3, func_02026298},
      {1, {0}, 4, InitInfoMenuMode0},
      {1, {0}, 1, InitInfoMenuMode1}},
     {{1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}, {1, {0}, 1, func_02026298}},
 };
-u8 data_020d3e34[208];
+u8 gTitleTopU01Files[208];
 
-void func_0201f118(void) {
-    struct Unk0201f118Z *v1;
-    struct Unk020d3328 *v2;
-    s32 v3;
+void AdvanceTitleMenu(void) {
+    struct TitleMenuWork *work;
+    struct Unk020d3328 *cooking;
+    s32 state;
 
     func_0206e764();
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    v3 = v1->mUnk_20;
-    switch (v3) {
+    work = GetCurrentTask();
+    cooking = func_020197fc();
+    state = work->mState;
+    switch (state) {
         case 0:
-            v2->mUnk_1a = 0;
+            cooking->mUnk_1a = 0;
             data_020d3ae8 = 1;
-            AddTask(func_0201efb8, 0x10);
-            func_0201ee7c(data_020d3af0);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            AddTask(AdvanceTitleTopPictures, 0x10);
+            StartTitleButtons(gTitleButtonSet);
+            work->mState = work->mState + 1;
             break;
         case 1:
             if (IsFadingIn() == 0) {
-                v1->mUnk_20 = 0xa;
+                work->mState = 0xa;
             }
             break;
         case 0xa:
@@ -55,407 +59,409 @@ void func_0201f118(void) {
     }
 }
 
-void func_0201efb8(void) {
-    struct Unk0201efb8Y *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
+void AdvanceTitleTopPictures(void) {
+    struct TitleTopWork *work;
+    s32 state;
+    struct Unk0210bc6c *flat;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            v1->mUnk_24 = CreatePicture(1, data_020d3af4, -1, 0, 1);
-            PlacePicture(v1->mUnk_24, 0x80, 0x14, 0x3c);
-            v1->mUnk_24->mScaleY = 0;
-            v3 = v1->mUnk_24;
-            v3->mScaleX = v3->mScaleY;
-            v1->mUnk_38 = CreatePicture(4, data_020d3e34, -1, 0, 8);
-            PlacePicture(v1->mUnk_38, 0x80, 0x6c, 3);
-            RandomizePictureAnimTime(v1->mUnk_38);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mTopD00Picture = CreatePicture(1, gTitleFiles, -1, 0, 1);
+            PlacePicture(work->mTopD00Picture, 0x80, 0x14, 0x3c);
+            work->mTopD00Picture->mScaleY = 0;
+            flat = work->mTopD00Picture;
+            flat->mScaleX = flat->mScaleY;
+            work->mTopU01Picture = CreatePicture(4, gTitleTopU01Files, -1, 0, 8);
+            PlacePicture(work->mTopU01Picture, 0x80, 0x6c, 3);
+            RandomizePictureAnimTime(work->mTopU01Picture);
+            work->mState = work->mState + 1;
             break;
         case 1:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v4 = v1->mUnk_1c;
-            if (v4 <= 9) {
-                v5 = v1->mUnk_24;
-                v5->mScaleX = v5->mScaleX + 0x200;
-                v6 = v1->mUnk_24;
-                v6->mScaleY = v6->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames;
+            if (frames <= 9) {
+                growX = work->mTopD00Picture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mTopD00Picture;
+                growY->mScaleY = growY->mScaleX;
                 return;
             }
-            if (v4 <= 0xb) {
-                v7 = v1->mUnk_24;
-                v7->mScaleX = v7->mScaleX - 0x100;
-                v8 = v1->mUnk_24;
-                v8->mScaleY = v8->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mTopD00Picture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mTopD00Picture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v1->mUnk_24->mScaleY = 0x1000;
-            v9 = v1->mUnk_24;
-            v9->mScaleX = v9->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 3;
+            work->mTopD00Picture->mScaleY = 0x1000;
+            full = work->mTopD00Picture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 3;
             break;
     }
 }
 
-void func_0201ee7c(s32 a0) {
-    s32 v1;
-    struct Task *v2;
-    struct Unk021139dc *v3;
-    struct Task *v4;
-    struct Unk021139dc *v5;
-    struct Task *v6;
-    struct Unk021139dc *v7;
+void StartTitleButtons(s32 buttonSet) {
+    s32 row;
+    struct Task *buttonWork;
+    struct Unk021139dc *buttonRandom;
+    struct Task *leftWork;
+    struct Unk021139dc *leftRandom;
+    struct Task *rightWork;
+    struct Unk021139dc *rightRandom;
 
     func_020197fc();
     PlaySoundEffect(8);
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = AddTask(func_0201ec00, 0x20);
-        v2->mUnk_24 = v1;
-        v2->mUnk_28 = 0;
-        v3 = func_0206eab8();
-        v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-        v2->mUnk_68 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 6) >> 0x10);
-        v4 = AddTask(func_0201e9e8, 0x20);
-        v4->mUnk_24 = v1;
-        v4->mUnk_28 = 1;
-        v5 = func_0206eab8();
-        v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-        v4->mUnk_68 = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 6) >> 0x10);
-        v6 = AddTask(func_0201e9e8, 0x20);
-        v6->mUnk_24 = v1;
-        v6->mUnk_28 = 2;
-        v7 = func_0206eab8();
-        v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-        v6->mUnk_68 = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 6) >> 0x10);
+    for (row = 0; row < 4; row++) {
+        buttonWork = AddTask(AdvanceTitleButton, 0x20);
+        buttonWork->mUnk_24 = row;
+        buttonWork->mUnk_28 = TITLE_SIDE_BUTTON;
+        buttonRandom = func_0206eab8();
+        buttonRandom->mUnk_00 = buttonRandom->mUnk_04 * buttonRandom->mUnk_00 + buttonRandom->mUnk_08;
+        buttonWork->mUnk_68 = (u16) ((u32) ((buttonRandom->mUnk_00 >> 0x10) * 6) >> 0x10);
+        leftWork = AddTask(AdvanceTitleSidePicture, 0x20);
+        leftWork->mUnk_24 = row;
+        leftWork->mUnk_28 = TITLE_SIDE_LEFT;
+        leftRandom = func_0206eab8();
+        leftRandom->mUnk_00 = leftRandom->mUnk_04 * leftRandom->mUnk_00 + leftRandom->mUnk_08;
+        leftWork->mUnk_68 = (u16) ((u32) ((leftRandom->mUnk_00 >> 0x10) * 6) >> 0x10);
+        rightWork = AddTask(AdvanceTitleSidePicture, 0x20);
+        rightWork->mUnk_24 = row;
+        rightWork->mUnk_28 = TITLE_SIDE_RIGHT;
+        rightRandom = func_0206eab8();
+        rightRandom->mUnk_00 = rightRandom->mUnk_04 * rightRandom->mUnk_00 + rightRandom->mUnk_08;
+        rightWork->mUnk_68 = (u16) ((u32) ((rightRandom->mUnk_00 >> 0x10) * 6) >> 0x10);
     }
 }
 
-void func_0201ec00(void) {
-    struct Unk020d3328 *v1;
-    struct Unk0201e4c8 *v2;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
+void AdvanceTitleButton(void) {
+    struct Unk020d3328 *cooking;
+    struct TitlePictureWork *work;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
 
     func_0206e764();
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    switch (v2->mUnk_20) {
+    cooking = func_020197fc();
+    work = GetCurrentTask();
+    switch (work->mState) {
         case 0:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c < 0xa) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames < 0xa) {
                 return;
             }
-            v2->mUnk_58 = CreatePicture(1, data_020d3af4, v2->mUnk_24 + 4, -1, 1);
-            func_0201e948(v2, 0);
-            v2->mUnk_58->mScaleX = 0;
-            v2->mUnk_58->mScaleY = 0;
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = -1;
+            work->mPicture = CreatePicture(1, gTitleFiles, work->mRow + 4, -1, 1);
+            PlaceTitlePicture(work, TITLE_SIDE_BUTTON);
+            work->mPicture->mScaleX = 0;
+            work->mPicture->mScaleY = 0;
+            work->mStateFrames = 0;
+            work->mState = -1;
             break;
         case -1:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v4 = v2->mUnk_1c - v2->mUnk_68;
-            if (v4 < 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames - work->mDelayFrameCount;
+            if (frames < 0) {
                 return;
             }
-            if (v4 <= 9) {
-                v5 = v2->mUnk_58;
-                v5->mScaleX = v5->mScaleX + 0x200;
-                v6 = v2->mUnk_58;
-                v6->mScaleY = v6->mScaleX;
-                if (v2->mUnk_24 != 0) {
+            if (frames <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
+                if (work->mRow != 0) {
                     return;
                 }
-                if (v2->mUnk_1c - v2->mUnk_68 != 6) {
+                if (work->mStateFrames - work->mDelayFrameCount != 6) {
                     return;
                 }
                 PlaySoundEffect(0x15);
                 return;
             }
-            if (v4 <= 0xb) {
-                v7 = v2->mUnk_58;
-                v7->mScaleX = v7->mScaleX - 0x100;
-                v8 = v2->mUnk_58;
-                v8->mScaleY = v8->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v2->mUnk_58->mScaleY = 0x1000;
-            v9 = v2->mUnk_58;
-            v9->mScaleX = v9->mScaleY;
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = 1;
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 1;
             break;
         case 1:
-            if (IsPicturePressed(v2->mUnk_58, v1->mUnk_16) != 0) {
-                FreePictureAnim(v2->mUnk_58);
-                SetPictureCell(v2->mUnk_58, v2->mUnk_24 + 8);
+            if (IsPicturePressed(work->mPicture, cooking->mUnk_16) != 0) {
+                FreePictureAnim(work->mPicture);
+                SetPictureCell(work->mPicture, work->mRow + 8);
                 PlaySoundEffect(2);
-                if (data_020aa3ec[data_020d3af0][v2->mUnk_24].mUnk_00 == 1) {
-                    v2->mUnk_20 = 0x63;
-                    data_020d3aec = (s32) data_020aa3ec[data_020d3af0][v2->mUnk_24].mUnk_04;
-                    func_020537c4(v1, 0, 0x180);
-                    v1->mUnk_16 = data_020aa3ec[data_020d3af0][v2->mUnk_24].mUnk_02;
+                if (gTitleButtons[gTitleButtonSet][work->mRow].mEnabled == TRUE) {
+                    work->mState = 0x63;
+                    gTitleMenuNextScene = (s32) gTitleButtons[gTitleButtonSet][work->mRow].mNextSceneFunc;
+                    func_020537c4(cooking, 0, 0x180);
+                    cooking->mUnk_16 = gTitleButtons[gTitleButtonSet][work->mRow].mCookMode;
                 }
             }
-            func_0201e4c8(v2);
+            UpdateTitleWobble(work);
             break;
         case 0x63:
             break;
     }
 }
 
-void func_0201e9e8(void) {
-    struct Unk0201e4c8 *v1;
-    struct Unk021139dc *v3;
-    u16 v4;
-    struct Unk021139dc *v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
+void AdvanceTitleSidePicture(void) {
+    struct TitlePictureWork *work;
+    struct Unk021139dc *fileRandom;
+    u16 fileIndex;
+    struct Unk021139dc *imageRandom;
+    struct Unk0210bc6c *flat;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
 
     func_0206e764();
     func_020197fc();
-    v1 = GetCurrentTask();
-    switch (v1->mUnk_20) {
+    work = GetCurrentTask();
+    switch (work->mState) {
         case 0:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            if (v1->mUnk_1c < 0x14) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames < 0x14) {
                 return;
             }
-            v3 = func_0206eab8();
-            v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-            v4 = (u32) ((v3->mUnk_00 >> 0x10) * 5) >> 0x10;
-            v5 = func_0206eab8();
-            v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-            v1->mUnk_58 =
-                CreatePicture(1, &data_020d3af4[v4 + 2], (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 0xf) >> 0x10), -1, 1);
-            func_0201e948(v1, v1->mUnk_28);
-            v1->mUnk_58->mScaleY = 0;
-            v6 = v1->mUnk_58;
-            v6->mScaleX = v6->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = -1;
+            fileRandom = func_0206eab8();
+            fileRandom->mUnk_00 = fileRandom->mUnk_04 * fileRandom->mUnk_00 + fileRandom->mUnk_08;
+            fileIndex = (u32) ((fileRandom->mUnk_00 >> 0x10) * 5) >> 0x10;
+            imageRandom = func_0206eab8();
+            imageRandom->mUnk_00 = imageRandom->mUnk_04 * imageRandom->mUnk_00 + imageRandom->mUnk_08;
+            work->mPicture = CreatePicture(1, &gTitleFiles[fileIndex + 2],
+                                           (u16) ((u32) ((imageRandom->mUnk_00 >> 0x10) * 0xf) >> 0x10), -1, 1);
+            PlaceTitlePicture(work, work->mSide);
+            work->mPicture->mScaleY = 0;
+            flat = work->mPicture;
+            flat->mScaleX = flat->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = -1;
             break;
         case -1:
-            v1->mUnk_1c = v1->mUnk_1c + 1;
-            v7 = v1->mUnk_1c - v1->mUnk_68;
-            if (v7 < 0) {
+            work->mStateFrames = work->mStateFrames + 1;
+            frames = work->mStateFrames - work->mDelayFrameCount;
+            if (frames < 0) {
                 return;
             }
-            if (v7 <= 9) {
-                v8 = v1->mUnk_58;
-                v8->mScaleX = v8->mScaleX + 0x200;
-                v9 = v1->mUnk_58;
-                v9->mScaleY = v9->mScaleX;
+            if (frames <= 9) {
+                growX = work->mPicture;
+                growX->mScaleX = growX->mScaleX + 0x200;
+                growY = work->mPicture;
+                growY->mScaleY = growY->mScaleX;
                 return;
             }
-            if (v7 <= 0xb) {
-                v10 = v1->mUnk_58;
-                v10->mScaleX = v10->mScaleX - 0x100;
-                v11 = v1->mUnk_58;
-                v11->mScaleY = v11->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mPicture;
+                settleX->mScaleX = settleX->mScaleX - 0x100;
+                settleY = work->mPicture;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v1->mUnk_58->mScaleY = 0x1000;
-            v12 = v1->mUnk_58;
-            v12->mScaleX = v12->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 1;
+            work->mPicture->mScaleY = 0x1000;
+            full = work->mPicture;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 1;
             break;
         case 1:
-            func_0201e4c8(v1);
+            UpdateTitleWobble(work);
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v1->mUnk_58));
-            v1->mUnk_10 = 1;
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
             break;
     }
 }
 
-void func_0201e948(struct Unk0201e4c8 *a0, s32 a1) {
+void PlaceTitlePicture(struct TitlePictureWork *work, s32 side) {
     func_020197fc();
-    if (a1 == 0) {
-        PlacePicture(a0->mUnk_58, 0x80, a0->mUnk_24 * 0x26 + 0x38, 0x28);
+    if (side == TITLE_SIDE_BUTTON) {
+        PlacePicture(work->mPicture, 0x80, work->mRow * 0x26 + 0x38, 0x28);
     } else {
-        PlacePicture(a0->mUnk_58, a1 == 1 ? (s16) 0x18 : (s16) 0xe8, a0->mUnk_24 * 0x26 + 0x38, 0x27);
+        PlacePicture(work->mPicture, side == TITLE_SIDE_LEFT ? (s16) 0x18 : (s16) 0xe8, work->mRow * 0x26 + 0x38, 0x27);
     }
-    a0->mUnk_50 = a0->mUnk_58->mX;
-    a0->mUnk_54 = a0->mUnk_58->mY;
-    func_0201e78c(a0);
+    work->mHomeX = work->mPicture->mX;
+    work->mHomeY = work->mPicture->mY;
+    SetupTitleWobble(work);
 }
 
-void func_0201e78c(struct Unk0201e4c8 *a0) {
-    struct Unk021139dc *v1;
-    struct Unk021139dc *v2;
-    struct Unk021139dc *v3;
-    struct Unk021139dc *v4;
-    struct Unk021139dc *v5;
-    struct Unk021139dc *v6;
+void SetupTitleWobble(struct TitlePictureWork *work) {
+    struct Unk021139dc *scaleRandom;
+    struct Unk021139dc *shrinkRandom;
+    struct Unk021139dc *axisRandom;
+    struct Unk021139dc *backRandom;
+    struct Unk021139dc *pickRandom;
+    struct Unk021139dc *moveRandom;
 
-    v1 = func_0206eab8();
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
-    a0->mUnk_30 = (u16) ((u32) ((v1->mUnk_00 >> 0x10) * 3) >> 0x10);
-    a0->mUnk_30 = 0;
-    v2 = func_0206eab8();
-    v2->mUnk_00 = v2->mUnk_04 * v2->mUnk_00 + v2->mUnk_08;
-    a0->mUnk_2c = (u16) ((u32) ((v2->mUnk_00 >> 0x10) * 2) >> 0x10);
-    v3 = func_0206eab8();
-    v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-    a0->mUnk_40 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 2) >> 0x10);
-    v4 = func_0206eab8();
-    v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-    a0->mUnk_3c = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 2) >> 0x10);
-    v5 = func_0206eab8();
-    v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-    if ((u16) ((u32) ((v5->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
-        a0->mUnk_40 = -1;
+    scaleRandom = func_0206eab8();
+    scaleRandom->mUnk_00 = scaleRandom->mUnk_04 * scaleRandom->mUnk_00 + scaleRandom->mUnk_08;
+    work->mScaleAxis = (u16) ((u32) ((scaleRandom->mUnk_00 >> 0x10) * 3) >> 0x10);
+    work->mScaleAxis = 0;
+    shrinkRandom = func_0206eab8();
+    shrinkRandom->mUnk_00 = shrinkRandom->mUnk_04 * shrinkRandom->mUnk_00 + shrinkRandom->mUnk_08;
+    work->mShrinking = (u16) ((u32) ((shrinkRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+    axisRandom = func_0206eab8();
+    axisRandom->mUnk_00 = axisRandom->mUnk_04 * axisRandom->mUnk_00 + axisRandom->mUnk_08;
+    work->mSwayAxis = (u16) ((u32) ((axisRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+    backRandom = func_0206eab8();
+    backRandom->mUnk_00 = backRandom->mUnk_04 * backRandom->mUnk_00 + backRandom->mUnk_08;
+    work->mSwayBackward = (u16) ((u32) ((backRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+    pickRandom = func_0206eab8();
+    pickRandom->mUnk_00 = pickRandom->mUnk_04 * pickRandom->mUnk_00 + pickRandom->mUnk_08;
+    if ((u16) ((u32) ((pickRandom->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
+        work->mSwayAxis = -1;
     } else {
-        a0->mUnk_30 = -1;
+        work->mScaleAxis = -1;
     }
-    a0->mUnk_4c = 2;
-    if (a0->mUnk_28 == 0) {
-        a0->mUnk_4c = 1;
-        if (a0->mUnk_30 != -1) {
-            a0->mUnk_30 = -1;
-            v6 = func_0206eab8();
-            v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-            a0->mUnk_40 = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 2) >> 0x10);
+    work->mSwayExtent = 2;
+    if (work->mSide == TITLE_SIDE_BUTTON) {
+        work->mSwayExtent = 1;
+        if (work->mScaleAxis != -1) {
+            work->mScaleAxis = -1;
+            moveRandom = func_0206eab8();
+            moveRandom->mUnk_00 = moveRandom->mUnk_04 * moveRandom->mUnk_00 + moveRandom->mUnk_08;
+            work->mSwayAxis = (u16) ((u32) ((moveRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
         }
     }
-    a0->mUnk_38 = 0;
-    a0->mUnk_34 = a0->mUnk_38;
-    a0->mUnk_48 = 0;
-    a0->mUnk_44 = a0->mUnk_48;
-    a0->mUnk_58->mScaleX = 0x1000;
-    a0->mUnk_58->mScaleY = 0x1000;
+    work->mUnk_38 = 0;
+    work->mScaleTurnCount = work->mUnk_38;
+    work->mSwayFrames = 0;
+    work->mSwayTurnCount = work->mSwayFrames;
+    work->mPicture->mScaleX = 0x1000;
+    work->mPicture->mScaleY = 0x1000;
 }
 
-void func_0201e4c8(struct Unk0201e4c8 *a0) {
-    struct Unk0210bc6c *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s16 v5;
-    s16 v6;
-    u16 v7;
-    u16 v8;
-    s32 v9;
-    struct Unk0210bc6c *v10;
-    s32 v11;
-    struct Unk0210bc6c *v12;
-    s32 v13;
-    struct Unk0210bc6c *v14;
-    s32 v15;
-    s32 v18;
-    s32 v21;
-    s32 v24;
-    struct Unk0210bc6c *v25;
+void UpdateTitleWobble(struct TitlePictureWork *work) {
+    struct Unk0210bc6c *picture;
+    s32 scaleAxis;
+    s32 scaleX;
+    s32 scaleY;
+    s16 posX;
+    s16 posY;
+    u16 nextScaleX;
+    u16 nextScaleY;
+    s32 shrinking;
+    struct Unk0210bc6c *smallPicture;
+    s32 nowGrowing;
+    struct Unk0210bc6c *bigPicture;
+    s32 nowShrinking;
+    struct Unk0210bc6c *fullPicture;
+    s32 frames;
+    s32 backward;
+    s32 nowForward;
+    s32 nowBackward;
+    struct Unk0210bc6c *homePicture;
 
-    v1 = a0->mUnk_58;
-    v2 = a0->mUnk_30;
-    v3 = v1->mScaleX;
-    v4 = v1->mScaleY;
-    v5 = v1->mX;
-    v6 = v1->mY;
-    if (v2 != -1) {
-        if (a0->mUnk_2c != 0) {
-            v7 = v3 - 0xc0;
-            v8 = v4 - 0xc0;
+    picture = work->mPicture;
+    scaleAxis = work->mScaleAxis;
+    scaleX = picture->mScaleX;
+    scaleY = picture->mScaleY;
+    posX = picture->mX;
+    posY = picture->mY;
+    if (scaleAxis != -1) {
+        if (work->mShrinking != FALSE) {
+            nextScaleX = scaleX - 0xc0;
+            nextScaleY = scaleY - 0xc0;
         } else {
-            v7 = v3 + 0xc0;
-            v8 = v4 + 0xc0;
+            nextScaleX = scaleX + 0xc0;
+            nextScaleY = scaleY + 0xc0;
         }
-        if (v2 == 0) {
-            v1->mScaleX = v7;
-            a0->mUnk_58->mScaleY = v8;
-        } else if (v2 == 1) {
-            v1->mScaleX = v7;
-        } else if (v2 == 2) {
-            v1->mScaleY = v8;
+        if (scaleAxis == 0) {
+            picture->mScaleX = nextScaleX;
+            work->mPicture->mScaleY = nextScaleY;
+        } else if (scaleAxis == 1) {
+            picture->mScaleX = nextScaleX;
+        } else if (scaleAxis == 2) {
+            picture->mScaleY = nextScaleY;
         }
-        v9 = a0->mUnk_2c;
-        if (v9 != 0) {
-            v10 = a0->mUnk_58;
-            if (v10->mScaleX < 0xd00 || v10->mScaleY < 0xd00) {
-                v11 = v9 == 0;
-                a0->mUnk_2c = v11;
-                a0->mUnk_34 = a0->mUnk_34 + 1;
+        shrinking = work->mShrinking;
+        if (shrinking != FALSE) {
+            smallPicture = work->mPicture;
+            if (smallPicture->mScaleX < 0xd00 || smallPicture->mScaleY < 0xd00) {
+                nowGrowing = shrinking == FALSE;
+                work->mShrinking = nowGrowing;
+                work->mScaleTurnCount = work->mScaleTurnCount + 1;
             }
         } else {
-            v12 = a0->mUnk_58;
-            if (v12->mScaleX > 0x1300 || v12->mScaleY > 0x1300) {
-                v13 = v9 == 0;
-                a0->mUnk_2c = v13;
-                a0->mUnk_34 = a0->mUnk_34 + 1;
+            bigPicture = work->mPicture;
+            if (bigPicture->mScaleX > 0x1300 || bigPicture->mScaleY > 0x1300) {
+                nowShrinking = shrinking == FALSE;
+                work->mShrinking = nowShrinking;
+                work->mScaleTurnCount = work->mScaleTurnCount + 1;
             }
         }
-        if (a0->mUnk_34 >= 2) {
-            v14 = a0->mUnk_58;
-            if (v14->mScaleX == 0x1000 && v14->mScaleY == 0x1000) {
-                func_0201e78c(a0);
+        if (work->mScaleTurnCount >= 2) {
+            fullPicture = work->mPicture;
+            if (fullPicture->mScaleX == 0x1000 && fullPicture->mScaleY == 0x1000) {
+                SetupTitleWobble(work);
             }
         }
     }
-    if (a0->mUnk_40 == -1) {
+    if (work->mSwayAxis == -1) {
         return;
     }
-    a0->mUnk_48 = a0->mUnk_48 + 1;
-    v15 = a0->mUnk_48;
-    if (v15 % 3 != 0) {
+    work->mSwayFrames = work->mSwayFrames + 1;
+    frames = work->mSwayFrames;
+    if (frames % 3 != 0) {
         return;
     }
-    if (a0->mUnk_3c != 0) {
-        v5--;
-        v6--;
+    if (work->mSwayBackward != FALSE) {
+        posX--;
+        posY--;
     } else {
-        v5++;
-        v6++;
+        posX++;
+        posY++;
     }
-    if (a0->mUnk_40 == 0) {
-        a0->mUnk_58->mX = v5;
+    if (work->mSwayAxis == 0) {
+        work->mPicture->mX = posX;
     } else {
-        a0->mUnk_58->mY = v6;
+        work->mPicture->mY = posY;
     }
-    v18 = a0->mUnk_3c;
-    if (v18 != 0) {
-        if (a0->mUnk_58->mX < a0->mUnk_50 - a0->mUnk_4c || a0->mUnk_58->mY < a0->mUnk_54 - a0->mUnk_4c) {
-            v21 = v18 == 0;
-            a0->mUnk_3c = v21;
-            a0->mUnk_44 = a0->mUnk_44 + 1;
+    backward = work->mSwayBackward;
+    if (backward != FALSE) {
+        if (work->mPicture->mX < work->mHomeX - work->mSwayExtent ||
+            work->mPicture->mY < work->mHomeY - work->mSwayExtent) {
+            nowForward = backward == FALSE;
+            work->mSwayBackward = nowForward;
+            work->mSwayTurnCount = work->mSwayTurnCount + 1;
         }
     } else {
-        if (a0->mUnk_58->mX > a0->mUnk_50 + a0->mUnk_4c || a0->mUnk_58->mY > a0->mUnk_54 + a0->mUnk_4c) {
-            v24 = v18 == 0;
-            a0->mUnk_3c = v24;
-            a0->mUnk_44 = a0->mUnk_44 + 1;
+        if (work->mPicture->mX > work->mHomeX + work->mSwayExtent ||
+            work->mPicture->mY > work->mHomeY + work->mSwayExtent) {
+            nowBackward = backward == FALSE;
+            work->mSwayBackward = nowBackward;
+            work->mSwayTurnCount = work->mSwayTurnCount + 1;
         }
     }
-    if (a0->mUnk_44 < 2) {
+    if (work->mSwayTurnCount < 2) {
         return;
     }
-    v25 = a0->mUnk_58;
-    if (v25->mX != a0->mUnk_50) {
+    homePicture = work->mPicture;
+    if (homePicture->mX != work->mHomeX) {
         return;
     }
-    if (v25->mY != a0->mUnk_54) {
+    if (homePicture->mY != work->mHomeY) {
         return;
     }
-    func_0201e78c(a0);
+    SetupTitleWobble(work);
 }

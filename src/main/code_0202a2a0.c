@@ -264,15 +264,15 @@ void LoadInfoMenuPictures(void) {
 }
 
 void AdvanceInfoMenuScroll(void) {
-    struct Unk0201c740Z *task;
+    struct StepSelectScrollWork *task;
     s32 subScroll;
     s32 mainScroll;
 
     task = GetCurrentTask();
-    task->mUnk_1c = task->mUnk_1c + 1;
-    subScroll = -task->mUnk_1c;
+    task->mScrollFrames = task->mScrollFrames + 1;
+    subScroll = -task->mScrollFrames;
     *(volatile s32 *) 0x400101c = 0x1ff & (subScroll / 4);
-    mainScroll = task->mUnk_1c;
+    mainScroll = task->mScrollFrames;
     *(volatile s32 *) 0x400001c = 0x1ff & (mainScroll / 4);
 }
 

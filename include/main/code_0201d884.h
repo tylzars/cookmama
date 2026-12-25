@@ -4,20 +4,20 @@
 #include "main/code_020187d8.h"
 #include "main/code_0201c690.h"
 
-struct Unk0201e150X;
+struct IntroWork;
 struct Unk0202274c;
 struct BackgroundSource;
 struct Unk020812e8B;
 struct Unk0210bc6c;
 
-struct Unk0201e150X {
+struct IntroWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mImageIndex;
+    /* 28 */ struct Unk0210bc6c *mPicture;
 };
 
 struct Unk0202274c {
@@ -25,21 +25,21 @@ struct Unk0202274c {
     /* 1c */ s32 pad_1c[1];
 };
 
-extern u8 data_020a9e14[];
-extern void (*data_020d379c)();
-extern u8 data_020d3874[];
-extern u8 data_020d38dc[];
-extern s32 data_020d3ae4;
+extern u8 gInfoU01Oj000NclrName[];
+extern void (*gResultNextScene)();
+extern u8 gResultInfoD02Files[];
+extern u8 gResultSteamFiles[];
+extern s32 gIntroPlaying;
 
-void func_0201d884(void);
-void func_0201dd98(void);
-void func_0201de04(void);
-void func_0201de94(void);
-s32 func_0201df2c(void);
-void func_0201dfd0(void);
-void func_0201e03c(void);
-void func_0201e07c(void);
-void func_0201e130(s32 a0);
-s32 func_0201e140(void);
-void func_0201e150(void);
-void func_0201e490(void);
+void AdvanceResult(void);
+void ResultLoadFood(void);
+void ResultLoad(void);
+void ResultLoadBg(void);
+s32 ResultInitDisplay(void);
+void ResultExit(void);
+void ResultUpdate(void);
+void ResultInit(void);
+void SetIntroPlaying(s32 playing);
+BOOL IsIntroPlaying(void);
+void AdvanceIntro(void);
+void AdvanceIntroWait(void);

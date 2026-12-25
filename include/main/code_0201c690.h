@@ -2,46 +2,46 @@
 
 #include "types.h"
 
-struct Unk0201c740Z;
-struct Unk0201ccd8W;
-struct Unk0201ccd8Y;
-struct Unk0201cfa4Z;
+struct StepSelectScrollWork;
+struct SteamArea;
+struct SteamPuffWork;
+struct SteamPuffWorkView;
 struct PictureFileNames;
 struct PictureSource;
 struct Unk020812e8B;
 struct Unk020a7358;
 struct Unk0210bc6c;
 
-struct Unk0201c740Z {
+struct StepSelectScrollWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mScrollFrames;
 };
 
-struct Unk0201ccd8W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct SteamArea {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mWidth;
+    /* 8 */ s32 mY;
+    /* c */ s32 mPuffPairCount;
 };
 
-struct Unk0201ccd8Y {
+struct SteamPuffWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mAreaIndex;
+    /* 28 */ s32 mWaitFrameCount;
+    /* 2c */ void *mFiles;
+    /* 30 */ struct Unk0210bc6c *mPicture;
 };
 
-struct Unk0201cfa4Z {
+struct SteamPuffWorkView {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mAreaIndex;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ u8 *mUnk_2c;
+    /* 2c */ u8 *mFiles;
 };
 
 struct PictureSource {
@@ -68,19 +68,19 @@ struct Unk020812e8B {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0xc];
 };
-extern u8 data_020a9838[];
-extern u8 data_020a9858[];
-extern struct Unk0201ccd8W data_020a9db4[];
-extern s32 data_020d37a0;
+extern u8 gCookUOj00NclrName[];
+extern u8 gInfoU03Oj000NclrName[];
+extern struct SteamArea gSteamAreas[];
+extern s32 gSteamGrowPuffsEnabled;
 
-void func_0201c690(void);
-void func_0201c740(void);
-void func_0201c7a4(void);
-s32 func_0201c800(void);
-void func_0201c874(void);
-void func_0201c8b4(void);
-void func_0201c8e8(void);
-struct Unk0201cfa4Z *func_0201c9a8(void);
-void func_0201c9bc(void);
-void func_0201ccd8(void);
-void *func_0201cfa4(u8 *a0);
+void StepSelectLoad(void);
+void ScrollStepSelectBg(void);
+void StepSelectLoadBg(void);
+s32 StepSelectInitDisplay(void);
+void StepSelectExit(void);
+void StepSelectUpdate(void);
+void StepSelectInit(void);
+struct SteamPuffWorkView *StopSteamGrowPuffs(void);
+void AdvanceSteamGrowPuff(void);
+void AdvanceSteamPuff(void);
+void *StartSteam(u8 *files);

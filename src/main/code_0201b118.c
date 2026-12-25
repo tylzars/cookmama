@@ -15,14 +15,14 @@ void func_0201b174(void) {
 
     v1 = func_020197fc();
     if (v1->mUnk_16 == 3) {
-        v2 = func_0201f4a0(7);
+        v2 = SetupTextParams(7);
         func_020537ac(v2->mString, data_020a9834);
         func_020537b8(v2->mString, func_02019684(v1->mUnk_04, v1->mUnk_08));
-        func_0201f4ec(7, data_020d3734);
+        CreateTextFromTable(7, data_020d3734);
         return;
     }
-    func_0201f4a0(4)->mString = v1->mUnk_24->mUnk_04;
-    func_0201f4ec(4, data_020d3734);
+    SetupTextParams(4)->mString = v1->mUnk_24->mUnk_04;
+    CreateTextFromTable(4, data_020d3734);
 }
 
 void func_0201b118(void) {
@@ -30,8 +30,8 @@ void func_0201b118(void) {
 
     v1 = func_020197fc();
     DeleteTextsOfKind(3);
-    func_0201f4a0(5)->mString = v1->mUnk_28->mUnk_10;
-    func_0201f4ec(5, &data_020d3594);
-    func_0201f4a0(6)->mString = v1->mUnk_28->mUnk_14;
-    func_0201f4ec(6, &data_020d3594);
+    SetupTextParams(5)->mString = v1->mUnk_28->mUnk_10;
+    CreateTextFromTable(5, &data_020d3594);
+    SetupTextParams(6)->mString = v1->mUnk_28->mUnk_14;
+    CreateTextFromTable(6, &data_020d3594);
 }

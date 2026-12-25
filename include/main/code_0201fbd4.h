@@ -4,35 +4,35 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk0201fbf8Z;
+struct PourWork;
 struct PictureFileNames;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk0201fbf8Z {
+struct PourWork {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unk0210bc6c *mUnk_24;
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
+    /* 20 */ s32 mState;
+    /* 24 */ struct Unk0210bc6c *mKsp00Picture;
+    /* 28 */ struct Unk0210bc6c *mSp00Picture;
+    /* 2c */ struct Unk0210bc6c *mYaji00Picture;
 };
 
-extern s32 data_020d3f04;
-extern void (*data_020d3f08)();
-extern s32 data_020d3f0c;
-extern s32 data_020d3f10;
-extern s32 data_020d3f14[];
-extern struct PictureFiles data_020d3f3c[];
-extern u8 data_020d3fa4[];
-extern u8 data_020d4074[];
-extern u8 data_020d40dc[];
+extern s32 gSeparateStockRunning;
+extern void (*gSeparateStockNextScene)();
+extern s32 gSeparateStockRemaining;
+extern s32 gSeparateStockScore;
+extern s32 gSeparateStockPictureShown[];
+extern struct PictureFiles gSeparateStockFiles[];
+extern u8 gSeparateStockSp00Files[];
+extern u8 gSeparateStockYaji00Files[];
+extern u8 gSeparateStockFontFiles[];
 
-void func_0201fbd4(void);
-void func_0201fbf8(struct Unk0201fbf8Z *a0);
-void func_0201fcb0(void);
-void func_0201fe1c(void);
-void func_0201fea8(void);
-s32 func_0201fee8(void);
-void func_0201ff44(void);
-void func_0201ff84(void);
-void func_0201ffb8(void);
+void StartSeparateStockControl(void);
+void CreateSeparateStockPictures(struct PourWork *work);
+void AdvanceSeparateStock(void);
+void SeparateStockLoad(void);
+void SeparateStockLoadBg(void);
+s32 SeparateStockInitDisplay(void);
+void SeparateStockExit(void);
+void SeparateStockUpdate(void);
+void SeparateStockInit(void);

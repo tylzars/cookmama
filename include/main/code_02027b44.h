@@ -4,7 +4,7 @@
 #include "main/code_0201d884.h"
 #include "main/code_0201c690.h"
 
-struct Unk0201e4c8;
+struct TitlePictureWork;
 struct PictureSource;
 struct Unk02027e18Z;
 
@@ -33,4 +33,4 @@ void func_02027d70(void);
 void *func_02027e0c(void);
 s32 func_02027e18(void);
 s32 func_02027ee8(s32 a0);
-s32 func_02027f38(struct Unk0201e4c8 *a0);
+s32 func_02027f38(struct TitlePictureWork *a0);

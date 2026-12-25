@@ -357,7 +357,7 @@ void AddCommonTasks(s32 withPauseTasks) {
         return;
     }
     AddTask(func_020225ac, 0x40);
-    AddTask(func_0201e490, 0x40);
+    AddTask(AdvanceIntroWait, 0x40);
 }
 
 void VBlankIntr(void) {

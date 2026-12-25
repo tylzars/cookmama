@@ -303,7 +303,7 @@ void func_02038b5c(void) {
     struct Unk02038748Z *v1;
 
     v1 = GetCurrentTask();
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);

@@ -91,19 +91,19 @@ void func_02021b44(void) {
             if (v2->mUnk_16 == 4) {
                 if (v2->mUnk_30.mUnk_04 != 0) {
                     if (v2->mUnk_36 != 0) {
-                        func_0201f4a0(0x16);
-                        func_0201f4ec(0x16, GetFontFiles(2));
+                        SetupTextParams(0x16);
+                        CreateTextFromTable(0x16, GetFontFiles(2));
                     } else {
-                        func_0201f4a0(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0x13);
-                        func_0201f4ec(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0x13, GetFontFiles(2));
+                        SetupTextParams(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0x13);
+                        CreateTextFromTable(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0x13, GetFontFiles(2));
                     }
                 } else {
-                    func_0201f4a0(0x12);
-                    func_0201f4ec(0x12, GetFontFiles(2));
+                    SetupTextParams(0x12);
+                    CreateTextFromTable(0x12, GetFontFiles(2));
                 }
             } else {
-                func_0201f4a0(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0xf);
-                func_0201f4ec(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0xf, GetFontFiles(2));
+                SetupTextParams(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0xf);
+                CreateTextFromTable(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0xf, GetFontFiles(2));
             }
             PlaySoundEffect(0x14 - v2->mUnk_3c[v2->mUnk_38].mUnk_04);
             break;

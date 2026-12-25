@@ -13,118 +13,118 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
-s32 data_020d3f04;
+s32 gSeparateStockRunning;
 
-u8 data_020d400c[104];
+u8 gSeparateStockSp10Files[104];
 
-static inline s32 func_0201f504_inline(u16 a0) {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s16 v4;
+static inline s32 ComputeSeparateStockTarget(u16 angle) {
+    s32 tilt;
+    s32 result;
+    s16 sine;
+    s16 cosine;
 
-    v1 = 0xffff - a0;
-    v2 = 0;
-    if (v1 < 0x3fff) {
-        if (a0 != 0 && v1 > 0x666) {
-            if (v1 > 0x1fff) {
-                v1 = 0x3fff - v1;
-                v3 = data_0207c53c->mUnk_00[(v1 >> 4) * 2] * 1000 / 0x1000;
-                v4 = data_0207c53c->mUnk_00[(v1 >> 4) * 2 + 1] * 1000 / 0x1000;
-                v2 = 10000 - v3 * 100 / v4 * 1000 / 2 / 10;
+    tilt = 0xffff - angle;
+    result = 0;
+    if (tilt < 0x3fff) {
+        if (angle != 0 && tilt > 0x666) {
+            if (tilt > 0x1fff) {
+                tilt = 0x3fff - tilt;
+                sine = data_0207c53c->mUnk_00[(tilt >> 4) * 2] * 1000 / 0x1000;
+                cosine = data_0207c53c->mUnk_00[(tilt >> 4) * 2 + 1] * 1000 / 0x1000;
+                result = 10000 - sine * 100 / cosine * 1000 / 2 / 10;
             } else {
-                v3 = data_0207c53c->mUnk_00[(v1 >> 4) * 2] * 1000 / 0x1000;
-                v4 = data_0207c53c->mUnk_00[(v1 >> 4) * 2 + 1] * 1000 / 0x1000;
-                v2 = v3 * 100 / v4 * 1000 / 2 / 10;
-                if (data_020d3f0c > 0x26d0) {
-                    v2 = 0xf9;
-                } else if (data_020d3f0c > 0x2690) {
-                    v2 = 0x1c1;
+                sine = data_0207c53c->mUnk_00[(tilt >> 4) * 2] * 1000 / 0x1000;
+                cosine = data_0207c53c->mUnk_00[(tilt >> 4) * 2 + 1] * 1000 / 0x1000;
+                result = sine * 100 / cosine * 1000 / 2 / 10;
+                if (gSeparateStockRemaining > 0x26d0) {
+                    result = 0xf9;
+                } else if (gSeparateStockRemaining > 0x2690) {
+                    result = 0x1c1;
                 }
             }
         }
-    } else if (a0 != 0) {
-        v2 = 10000;
+    } else if (angle != 0) {
+        result = 10000;
     }
-    return v2;
+    return result;
 }
 
-void func_0201f504(void) {
-    long v6;
-    s32 v5;
-    struct Unk020d3328 *v2;
-    struct Unk0201f504Z *v3;
-    s32 v4;
-    struct Unk0211399c *v1;
+void AdvanceSeparateStockControl(void) {
+    long stage;
+    s32 level;
+    struct Unk020d3328 *cooking;
+    struct SeparateStockControlWork *work;
+    s32 value;
+    struct Unk0211399c *touch;
 
-    v1 = func_0206e770();
-    v2 = func_020197fc();
-    v3 = GetCurrentTask();
-    switch (v3->mUnk_20) {
+    touch = func_0206e770();
+    cooking = func_020197fc();
+    work = GetCurrentTask();
+    switch (work->mState) {
         case 0:
-            v3->mUnk_38[0] = CreatePicture(1, &data_020d3f3c, 3, -1, 0x82);
-            PlacePicture(v3->mUnk_38[0], 0x88, 0x38, 0x14);
-            v3->mUnk_38[1] = CreatePicture(1, data_020d400c, -1, 0, 0);
-            PlacePicture(v3->mUnk_38[1], 0x80, 0x60, 0x1e);
-            v3->mUnk_38[2] = CreatePicture(1, data_020d400c, -1, v3->mUnk_38[1]->mImageIndex + 6, 0);
-            PlacePicture(v3->mUnk_38[2], 0x80, 0x60, 0x16);
-            v3->mUnk_20++;
+            work->mPictures[0] = CreatePicture(1, &gSeparateStockFiles, 3, -1, 0x82);
+            PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
+            work->mPictures[1] = CreatePicture(1, gSeparateStockSp10Files, -1, 0, 0);
+            PlacePicture(work->mPictures[1], 0x80, 0x60, 0x1e);
+            work->mPictures[2] = CreatePicture(1, gSeparateStockSp10Files, -1, work->mPictures[1]->mImageIndex + 6, 0);
+            PlacePicture(work->mPictures[2], 0x80, 0x60, 0x16);
+            work->mState++;
             break;
         case 1:
-            if (func_0201e140() == 0) {
-                v3->mUnk_20 = 3;
+            if (IsIntroPlaying() == FALSE) {
+                work->mState = 3;
             }
             break;
         case 3:
-            if (IsPicturePressed(v3->mUnk_38[0], 0) != 0) {
-                v3->mUnk_2c = v1->mUnk_00;
-                v3->mUnk_30 = v1->mUnk_02;
-                v3->mUnk_34 = 0;
-                v3->mUnk_20++;
+            if (IsPicturePressed(work->mPictures[0], 0) != 0) {
+                work->mTouchStartX = touch->mUnk_00;
+                work->mTouchStartY = touch->mUnk_02;
+                work->mLevelFrames = 0;
+                work->mState++;
                 return;
             }
             if (func_02038374() == 2) {
-                v3->mUnk_20 = 0x63;
+                work->mState = 0x63;
             }
             break;
         case 4:
-            if (v1->mUnk_04 == 1 && v1->mUnk_02 < 0x93) {
-                v4 = (v1->mUnk_02 - v3->mUnk_30) * 0xb6;
-                if (v4 < -0x42d4) {
-                    v4 = -0x42d4;
+            if (touch->mUnk_04 == 1 && touch->mUnk_02 < 0x93) {
+                value = (touch->mUnk_02 - work->mTouchStartY) * 0xb6;
+                if (value < -0x42d4) {
+                    value = -0x42d4;
                 }
-                if (v4 > 0 && v4 <= 0x4000) {
-                    v3->mUnk_38[0]->mAngle = 0;
+                if (value > 0 && value <= 0x4000) {
+                    work->mPictures[0]->mAngle = 0;
                 } else {
-                    v3->mUnk_38[0]->mAngle = v4;
+                    work->mPictures[0]->mAngle = value;
                 }
-                v4 = 10000 - func_0201f504_inline(v3->mUnk_38[0]->mAngle);
-                v5 = 0;
-                if (data_020d3f0c > v4) {
-                    v4 = data_020d3f0c - v4;
-                    if (v4 < 250) {
-                        v5 = 1;
-                    } else if (v4 < 500) {
-                        v5 = 2;
-                    } else if (v4 < 1000) {
-                        v5 = 3;
-                    } else if (v4 < 2000) {
-                        v5 = 4;
+                value = 10000 - ComputeSeparateStockTarget(work->mPictures[0]->mAngle);
+                level = 0;
+                if (gSeparateStockRemaining > value) {
+                    value = gSeparateStockRemaining - value;
+                    if (value < 250) {
+                        level = 1;
+                    } else if (value < 500) {
+                        level = 2;
+                    } else if (value < 1000) {
+                        level = 3;
+                    } else if (value < 2000) {
+                        level = 4;
                     } else {
-                        v5 = 5;
+                        level = 5;
                     }
                 }
-                if (v3->mUnk_38[1]->mImageIndex != v5 || data_020d3f0c <= 0) {
-                    if (v3->mUnk_34 > 6 || v5 == 0) {
-                        if (v5 != 0) {
-                            if (v5 >= 4) {
-                                if (v3->mUnk_38[1]->mImageIndex < 4) {
+                if (work->mPictures[1]->mImageIndex != level || gSeparateStockRemaining <= 0) {
+                    if (work->mLevelFrames > 6 || level == 0) {
+                        if (level != 0) {
+                            if (level >= 4) {
+                                if (work->mPictures[1]->mImageIndex < 4) {
                                     StopSound(0x3a);
                                     PlaySoundEffect(0x39);
                                 }
-                            } else if (v3->mUnk_38[1]->mImageIndex == 0) {
+                            } else if (work->mPictures[1]->mImageIndex == 0) {
                                 PlaySoundEffect(0x3a);
-                            } else if (v3->mUnk_38[1]->mImageIndex >= 4) {
+                            } else if (work->mPictures[1]->mImageIndex >= 4) {
                                 StopSound(0x39);
                                 PlaySoundEffect(0x3a);
                             }
@@ -132,63 +132,65 @@ void func_0201f504(void) {
                             StopSound(0x3a);
                             StopSound(0x39);
                         }
-                        v3->mUnk_34 = 0;
-                        SetPictureAnim(v3->mUnk_38[1], v5);
-                        SetPictureAnim(v3->mUnk_38[2], v3->mUnk_38[1]->mImageIndex + 6);
+                        work->mLevelFrames = 0;
+                        SetPictureAnim(work->mPictures[1], level);
+                        SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
                     } else {
-                        v5 = v3->mUnk_38[1]->mImageIndex;
+                        level = work->mPictures[1]->mImageIndex;
                     }
                 }
-                v3->mUnk_34++;
-                data_020d3f0c -= v5 * v5 * 2;
-                if (data_020d3f0c <= 0) {
-                    SetPictureAnim(v3->mUnk_38[1], 0);
-                    SetPictureAnim(v3->mUnk_38[2], v3->mUnk_38[1]->mImageIndex + 6);
+                work->mLevelFrames++;
+                gSeparateStockRemaining -= level * level * 2;
+                if (gSeparateStockRemaining <= 0) {
+                    SetPictureAnim(work->mPictures[1], 0);
+                    SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
                 }
-                switch (v5) {
+                switch (level) {
                     case 0:
                         break;
                     case 1:
-                        data_020d3f10 += v5 * v5 * 2;
+                        gSeparateStockScore += level * level * 2;
                         break;
                     case 2:
-                        data_020d3f10 += v5 * v5 * 2;
+                        gSeparateStockScore += level * level * 2;
                         break;
                     case 3:
-                        data_020d3f10 += v5 * v5 * 2;
+                        gSeparateStockScore += level * level * 2;
                         break;
                     case 4:
-                        data_020d3f10 += v5 * v5;
+                        gSeparateStockScore += level * level;
                         break;
                 }
-                if (0xffff - v3->mUnk_38[0]->mAngle > 0x1555) {
-                    v6 = (10000 - data_020d3f0c) / 1500;
-                    if (v6 != 0 && v6 < 6 && data_020d3f14[v6] == 0) {
-                        if (v2->mUnk_14 == 0) {
-                            v3->mUnk_38[(s32) (v6 + 3)] = CreatePicture(1, data_020d400c, -1, v6 + 0xb, 0);
+                if (0xffff - work->mPictures[0]->mAngle > 0x1555) {
+                    stage = (10000 - gSeparateStockRemaining) / 1500;
+                    if (stage != 0 && stage < 6 && gSeparateStockPictureShown[stage] == FALSE) {
+                        if (cooking->mUnk_14 == 0) {
+                            work->mPictures[(s32) (stage + 3)] =
+                                CreatePicture(1, gSeparateStockSp10Files, -1, stage + 0xb, 0);
                         } else {
-                            v3->mUnk_38[(s32) (v6 + 3)] = CreatePicture(1, data_020d400c, -1, v6 + 0x10, 0);
+                            work->mPictures[(s32) (stage + 3)] =
+                                CreatePicture(1, gSeparateStockSp10Files, -1, stage + 0x10, 0);
                         }
-                        PlacePicture(v3->mUnk_38[(s32) (v6 + 3)], 0x80, 0x60, 0x19);
-                        data_020d3f14[v6] = 1;
+                        PlacePicture(work->mPictures[(s32) (stage + 3)], 0x80, 0x60, 0x19);
+                        gSeparateStockPictureShown[stage] = TRUE;
                         PlaySoundEffect(0x3b);
                     }
                 }
             } else {
                 StopSound(0x3a);
                 StopSound(0x39);
-                v3->mUnk_20 = 3;
-                v3->mUnk_38[0]->mAngle = 0;
-                SetPictureAnim(v3->mUnk_38[1], 0);
-                SetPictureAnim(v3->mUnk_38[2], v3->mUnk_38[1]->mImageIndex + 6);
+                work->mState = 3;
+                work->mPictures[0]->mAngle = 0;
+                SetPictureAnim(work->mPictures[1], 0);
+                SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
-            if (data_020d3f0c <= 0 || func_02038374() == 2) {
-                v3->mUnk_20 = 0x63;
+            if (gSeparateStockRemaining <= 0 || func_02038374() == 2) {
+                work->mState = 0x63;
             }
             break;
         case 0x63:
-            data_020d3f04 = 0;
-            v3->mUnk_10 = 1;
+            gSeparateStockRunning = FALSE;
+            work->mRemoveRequested = TRUE;
             break;
     }
 }

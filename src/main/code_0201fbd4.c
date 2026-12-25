@@ -22,91 +22,91 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-void (*data_020d3f08)();
-s32 data_020d3f0c;
-s32 data_020d3f10;
-s32 data_020d3f14[10];
-struct PictureFiles data_020d3f3c[1];
+void (*gSeparateStockNextScene)();
+s32 gSeparateStockRemaining;
+s32 gSeparateStockScore;
+s32 gSeparateStockPictureShown[10];
+struct PictureFiles gSeparateStockFiles[1];
 
-u8 data_020d3fa4[104];
-u8 data_020d4074[104];
-u8 data_020d40dc[104];
+u8 gSeparateStockSp00Files[104];
+u8 gSeparateStockYaji00Files[104];
+u8 gSeparateStockFontFiles[104];
 
-void func_0201ffb8(void) {
-    struct Unk02008cf8B *v1;
+void SeparateStockInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_020d3f04 = 1;
-    data_020d3f08 = 0;
-    data_020d3f0c = 0x2710;
-    data_020d3f10 = 0;
-    func_0201fee8();
-    func_0201fea8();
-    func_0201fe1c();
+    task = GetCurrentTask();
+    gSeparateStockRunning = TRUE;
+    gSeparateStockNextScene = NULL;
+    gSeparateStockRemaining = 0x2710;
+    gSeparateStockScore = 0;
+    SeparateStockInitDisplay();
+    SeparateStockLoadBg();
+    SeparateStockLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
-    AddTask(func_0201fcb0, 0x10);
-    v1->mUnk_00 = func_0201ff84;
-    v1->mUnk_14 = func_0201ff44;
+    AddTask(AdvanceSeparateStock, 0x10);
+    task->mUnk_00 = SeparateStockUpdate;
+    task->mUnk_14 = SeparateStockExit;
     SetDisplaysOn(1);
 }
 
-void func_0201ff84(void) {
-    struct Unk02008cf8B *v1;
-    void (*v2)();
+void SeparateStockUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_020d3f08;
-    if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = FadeOutToNextScene;
+    task = GetCurrentTask();
+    nextScene = gSeparateStockNextScene;
+    if (nextScene != NULL) {
+        task->mUnk_1c = nextScene;
+        task->mUnk_00 = FadeOutToNextScene;
     }
 }
 
-void func_0201ff44(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void SeparateStockExit(void) {
+    s32 fileIndex;
+    struct PictureFiles *files;
 
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    v1 = data_020d3f3c;
-    v2 = 0;
+    files = gSeparateStockFiles;
+    fileIndex = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        fileIndex++;
+        files++;
+    } while (fileIndex < 5);
 }
 
-s32 func_0201fee8(void) {
-    s32 v1;
+s32 SeparateStockInitDisplay(void) {
+    s32 power;
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0201fea8(void) {
-    struct BackgroundFileNames b0 = {
+void SeparateStockLoadBg(void) {
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg00_c00a.NCGR", "data/com/bg/MG_bg00_c00a.NCLR", "data/com/bg/MG_bg00_c00a.NSCR"},
         0,
         0,
         1};
 
-    LoadBackground(&b0, 0);
+    LoadBackground(&background, NULL);
     func_02038554();
 }
 
-void func_0201fe1c(void) {
-    s32 v1;
-    struct PictureFileNames b0[5] = {
+void SeparateStockLoad(void) {
+    s32 fileIndex;
+    struct PictureFileNames fileNames[5] = {
         {{0, 0, "data/com/obj/MG_c_ksp00.NCBR", "data/com/obj/MG_c_ksp00.NCER", "data/com/obj/MG_c_ksp00.NANR",
           "data/com/obj/MG_c_ksp00.NCLR"}},
         {{0, 0, "data/is/game/obj/MG028_sp00.NCBR", "data/is/game/obj/MG028_sp00.NCER",
@@ -119,76 +119,76 @@ void func_0201fe1c(void) {
     };
 
     func_020383bc(0);
-    func_0206ce78(&data_020d3f10, 0x2710);
-    for (v1 = 0; v1 < 5; v1++) {
-        LoadPictureFiles(&b0[v1], &data_020d3f3c[v1]);
+    func_0206ce78(&gSeparateStockScore, 0x2710);
+    for (fileIndex = 0; fileIndex < 5; fileIndex++) {
+        LoadPictureFiles(&fileNames[fileIndex], &gSeparateStockFiles[fileIndex]);
     }
     LoadFontPalette(3);
 }
 
-void func_0201fcb0(void) {
-    struct Unk0201fbf8Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvanceSeparateStock(void) {
+    struct PourWork *work;
+    s32 state;
+    s32 grade;
+    s32 score;
 
     func_0206e764();
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_020197fc();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    state = work->mState;
+    switch (state) {
         case 0:
-            func_020537c4(data_020d3f14, 0, 0x28);
-            func_0201fbf8(v1);
-            func_02019b4c(data_020d40dc);
-            func_0201fbd4();
+            func_020537c4(gSeparateStockPictureShown, 0, 0x28);
+            CreateSeparateStockPictures(work);
+            func_02019b4c(gSeparateStockFontFiles);
+            StartSeparateStockControl();
             AddTask(func_02038288, 0x15);
             func_02038394(0x474);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 1:
-            if (func_0201e140() != 0) {
+            if (IsIntroPlaying() != FALSE) {
                 return;
             }
             func_02038384(1);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 2:
-            if (data_020d3f04 == 0) {
-                v1->mUnk_20 = v2 + 1;
+            if (gSeparateStockRunning == FALSE) {
+                work->mState = state + 1;
             }
             break;
         case 3:
             func_02038384(0);
-            v3 = 0;
-            v4 = data_020d3f10;
-            if (v4 < 7500.0) {
-                v3 = 2;
-            } else if (v4 < 9500.0) {
-                v3 = 1;
+            grade = 0;
+            score = gSeparateStockScore;
+            if (score < 7500.0) {
+                grade = 2;
+            } else if (score < 9500.0) {
+                grade = 1;
             }
-            func_02019818(v3);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            func_02019818(grade);
+            work->mState = work->mState + 1;
             break;
         case 4:
             if (func_02019808() == 3) {
-                data_020d3f08 = func_02019c34;
-                v1->mUnk_20 = 0x63;
+                gSeparateStockNextScene = func_02019c34;
+                work->mState = 0x63;
             }
             break;
     }
 }
 
-void func_0201fbf8(struct Unk0201fbf8Z *a0) {
-    a0->mUnk_24 = CreatePicture(1, data_020d3f3c, 2, -1, 0);
-    PlacePicture(a0->mUnk_24, 0x80, 0x60, 0x1e);
-    a0->mUnk_28 = CreatePicture(1, data_020d3fa4, 0, -1, 0);
-    PlacePicture(a0->mUnk_28, 0x80, 0x60, 0x14);
-    a0->mUnk_2c = CreatePicture(1, data_020d4074, -1, 2, 0);
-    PlacePicture(a0->mUnk_2c, 0xe0, 0x54, 0xa);
+void CreateSeparateStockPictures(struct PourWork *work) {
+    work->mKsp00Picture = CreatePicture(1, gSeparateStockFiles, 2, -1, 0);
+    PlacePicture(work->mKsp00Picture, 0x80, 0x60, 0x1e);
+    work->mSp00Picture = CreatePicture(1, gSeparateStockSp00Files, 0, -1, 0);
+    PlacePicture(work->mSp00Picture, 0x80, 0x60, 0x14);
+    work->mYaji00Picture = CreatePicture(1, gSeparateStockYaji00Files, -1, 2, 0);
+    PlacePicture(work->mYaji00Picture, 0xe0, 0x54, 0xa);
 }
 
-void func_0201fbd4(void) {
+void StartSeparateStockControl(void) {
     func_020197fc();
-    AddTask(func_0201f504, 0x10);
+    AddTask(AdvanceSeparateStockControl, 0x10);
 }

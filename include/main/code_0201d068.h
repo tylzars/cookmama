@@ -3,30 +3,30 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0201d3b0;
-struct Unk0201d700Z;
+struct ResultEffectWork;
+struct ResultWork;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk0201d3b0 {
+struct ResultEffectWork {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mIndex;
+    /* 28 */ s32 mCount;
+    /* 2c */ s32 mTimer;
     /* 30 */ s32 pad_30[1];
-    /* 34 */ struct Unk0210bc6c *mUnk_34[1];
+    /* 34 */ struct Unk0210bc6c *mPictures[1];
 };
 
-struct Unk0201d700Z {
+struct ResultWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ void (*mUnk_28)();
-    /* 2c */ struct Unk0210bc6c *mUnk_2c[1];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mScore;
+    /* 28 */ void (*mNextSceneFunc)();
+    /* 2c */ struct Unk0210bc6c *mPictures[1];
     /* 30 */ struct Unk0210bc6c *mUnk_30;
     /* 34 */ struct Unk0210bc6c *mUnk_34;
     /* 38 */ struct Unk0210bc6c *mUnk_38;
@@ -37,18 +37,18 @@ struct Unk0201d700Z {
     /* 50 */ struct Unk0210bc6c *mUnk_50;
     /* 54 */ struct Unk0210bc6c *mUnk_54;
     /* 58 */ struct Unk0210bc6c *mUnk_58;
-    /* 5c */ struct Unk0210bc6c *mUnk_5c;
+    /* 5c */ struct Unk0210bc6c *mOnesDigitPicture;
 };
 
-extern struct PictureFiles data_020d37a4;
-extern struct PictureFiles data_020d380c;
-extern u8 data_020d39ac[];
-extern u8 data_020d3a14[];
-extern u8 data_020d3a7c[];
+extern struct PictureFiles gResultFoodFiles;
+extern struct PictureFiles gResultFiles;
+extern u8 gResultInfoU02Files[];
+extern u8 gResultInfoU01Files[];
+extern u8 gResultFontFiles[];
 
-void func_0201d068(void);
-s32 func_0201d3b0(struct Unk0201d3b0 *a0);
-void func_0201d400(void);
-void func_0201d61c(s32 a0);
-s32 func_0201d674(void);
-void func_0201d700(struct Unk0201d700Z *a0);
+void AdvanceResultRank(void);
+s32 ComputeResultEffectX(struct ResultEffectWork *work);
+void AdvanceResultEffect(void);
+void StartResultEffects(s32 score);
+s32 PrintResultRecipeName(void);
+void CreateResultPictures(struct ResultWork *work);

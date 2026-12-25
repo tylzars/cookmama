@@ -375,7 +375,7 @@ void func_020630f8(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);

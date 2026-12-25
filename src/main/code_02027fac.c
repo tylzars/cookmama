@@ -243,7 +243,7 @@ void func_02027fac(void) {
                         PlaySoundEffect(3);
                         v35 = data_020d4ef8;
                         if (v35 == 2) {
-                            v2->mUnk_40 = func_0201f3dc;
+                            v2->mUnk_40 = TitleMenuInit;
                             func_02018f1c();
                         } else if (v35 == 3) {
                             v2->mUnk_40 = func_02019c34;
@@ -317,7 +317,7 @@ void func_02027fac(void) {
                         default:
                             return;
                         case 0:
-                            v2->mUnk_40 = func_0201f3dc;
+                            v2->mUnk_40 = TitleMenuInit;
                             PlaySoundEffect(3);
                             data_020d4f0c = 1;
                             v2->mUnk_20 = 2;

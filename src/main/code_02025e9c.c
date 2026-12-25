@@ -417,17 +417,17 @@ void func_02025f18(void) {
 }
 
 void func_02025e9c(void) {
-    struct Unk0201c740Z *v1;
+    struct StepSelectScrollWork *v1;
     s32 v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = v1->mUnk_1c + 1;
-    v2 = -v1->mUnk_1c;
+    v1->mScrollFrames = v1->mScrollFrames + 1;
+    v2 = -v1->mScrollFrames;
     *(volatile s32 *) 0x400101c = 0x1ff & (v2 / 4);
     if (data_020d4584 != 0) {
         return;
     }
-    v3 = v1->mUnk_1c;
+    v3 = v1->mScrollFrames;
     *(volatile s32 *) 0x400001c = 0x1ff & (v3 / 4);
 }

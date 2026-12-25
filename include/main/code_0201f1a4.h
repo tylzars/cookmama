@@ -4,32 +4,32 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk0201f3a8Z;
+struct TitleTaskView;
 struct PictureFileNames;
 struct TextParams;
-struct Unk02080e90;
+struct TitlePictureFileNames;
 
-struct Unk0201f3a8Z {
-    /* 00 */ void (*mUnk_00)();
+struct TitleTaskView {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mNextSceneFunc;
 };
 
-struct Unk02080e90 {
-    /* 0 */ struct PictureFileNames mUnk_00[10];
+struct TitlePictureFileNames {
+    /* 0 */ struct PictureFileNames mFileNames[10];
 };
 
-extern const struct Unk02080e90 data_02080e90;
-extern u8 data_020aa42c[];
-extern char *data_020acf38[][5];
-extern struct TextParams data_020ad4d8[];
+extern const struct TitlePictureFileNames gTitlePictureFileNames;
+extern u8 gInfoD03Bg00NclrName[];
+extern char *gTextStrings[][5];
+extern struct TextParams gTextParams[];
 
-void func_0201f1a4(void);
-s32 func_0201f20c(void);
-s32 func_0201f2b4(void);
-void func_0201f368(void);
-void func_0201f3a8(void);
-void func_0201f3dc(void);
-struct TextParams *func_0201f48c(s32 a0);
-struct TextParams *func_0201f4a0(s32 a0);
-s32 func_0201f4ec(s32 a0, void *a1);
+void TitleMenuLoad(void);
+s32 TitleMenuLoadBg(void);
+s32 TitleMenuInitDisplay(void);
+void TitleMenuExit(void);
+void TitleMenuUpdate(void);
+void TitleMenuInit(void);
+struct TextParams *GetTextParams(s32 index);
+struct TextParams *SetupTextParams(s32 index);
+s32 CreateTextFromTable(s32 index, void *files);

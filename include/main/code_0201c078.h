@@ -11,4 +11,4 @@ struct Unk021139ac {
     /* 6 */ u8 pad_06[0x2];
 };
 
-void func_0201c078(void);
+void AdvanceStepSelect(void);

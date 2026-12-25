@@ -62,8 +62,8 @@ struct Unk0211399c {
 
 extern s32 data_020ae218[];
 extern u8 data_020ae408[];
-extern s32 data_020d4144;
-extern s32 data_020d4148;
+extern s32 gPourPotRemaining;
+extern s32 gPourPotScore;
 extern s32 data_020d4360;
 extern s32 data_020d4364;
 extern s32 data_020d4368;

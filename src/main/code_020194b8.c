@@ -3967,7 +3967,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "b\x83`\x82\xf0\x82\xa8\x82\xb5\x82\xc4$\x82\xde\x82\xb5\x82\xdc\x82\xb5\x82\xe5\x82\xa4"},
     {0xd6,
      0x1c,
-     func_0201ffb8,
+     SeparateStockInit,
      0,
      {0},
      "b\x83_\x83V\x82\xf0\x82\xb1\x82\xb5\x82\xc4\x82\xdd\x82\xe6\x82\xa4\x81I",
@@ -3977,7 +3977,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x82\xb1\x82\xda\x82\xea\x82\xe9\x82\xcc\x82\xc5\x82\xbf\x82\xe3\x82\xa4\x82\xa2"},
     {0xd7,
      0x1c,
-     func_0201ffb8,
+     SeparateStockInit,
      1,
      {0},
      "b\x83_\x83V\x82\xf0\x82\xb1\x82\xb5\x82\xc4\x82\xdd\x82\xe6\x82\xa4\x81I",
@@ -5428,7 +5428,7 @@ void func_02019c34(void) {
 
     v1 = GetCurrentTask();
     v2 = func_020197fc();
-    data_020d3318 = func_0201c8e8;
+    data_020d3318 = StepSelectInit;
     if (v2->mUnk_18 == 0) {
         if (v2->mUnk_16 == 1 || v2->mUnk_16 == 2 || v2->mUnk_16 == 3) {
             if (v2->mUnk_16 == 3) {
@@ -5499,13 +5499,13 @@ void func_02019c34(void) {
                         func_02019bc8();
                     } else {
                         func_020192e8(func_02019290());
-                        data_020d3318 = func_0201e07c;
+                        data_020d3318 = ResultInit;
                     }
                 } else {
                     func_020191f0();
                     func_02019118();
                     func_020192e8(func_02019290());
-                    data_020d3318 = func_0201e07c;
+                    data_020d3318 = ResultInit;
                 }
             } else {
                 func_02019bc8();
@@ -5521,7 +5521,7 @@ void func_02019c34(void) {
         }
     }
     *v1 = data_020d3318;
-    func_0201e130(1);
+    SetIntroPlaying(1);
 }
 
 s32 func_02019bc8(void) {
@@ -5557,9 +5557,9 @@ s32 func_02019b4c(void *a0) {
         return -1;
     }
     data_020d331c = 0;
-    v2 = func_0201f4a0(0xb);
+    v2 = SetupTextParams(0xb);
     v2->mString = v1->mUnk_28->mUnk_10;
-    v3 = func_0201f4ec(0xb, a0);
+    v3 = CreateTextFromTable(0xb, a0);
     ResetTextModeAndAddFlags(v2->mPictureKind, v3, 0x800);
     return v3;
 }
@@ -5584,33 +5584,33 @@ void func_02019a14(void) {
     if (v1->mUnk_16 == 4) {
         data_020d3320.mUnk_04 = 0;
         data_020d3320.mUnk_00 = 0;
-        v3 = func_0201f4a0(0xd);
-        v4 = func_0201f4ec(0xd, v2);
+        v3 = SetupTextParams(0xd);
+        v4 = CreateTextFromTable(0xd, v2);
         data_020d3320.mUnk_00 = v4;
         ResetTextModeAndAddFlags(v3->mPictureKind, v4, 0x800);
-        v5 = func_0201f4a0(0xe);
+        v5 = SetupTextParams(0xe);
         v5->mString = func_02019544(v1->mUnk_10)->mUnk_0c;
-        v6 = func_0201f4ec(0xe, v2);
+        v6 = CreateTextFromTable(0xe, v2);
         data_020d3320.mUnk_04 = v6;
         ResetTextModeAndAddFlags(v5->mPictureKind, v6, 0x800);
         return;
     }
     data_020d3320.mUnk_04 = 0;
     data_020d3320.mUnk_00 = 0;
-    v7 = func_0201f4a0(0xd);
-    v8 = func_0201f4ec(0xd, v2);
+    v7 = SetupTextParams(0xd);
+    v8 = CreateTextFromTable(0xd, v2);
     data_020d3320.mUnk_00 = v8;
     ResetTextModeAndAddFlags(v7->mPictureKind, v8, 0x800);
-    v9 = func_0201f4a0(0xe);
+    v9 = SetupTextParams(0xe);
     v9->mString = v1->mUnk_28->mUnk_14;
-    v10 = func_0201f4ec(0xe, v2);
+    v10 = CreateTextFromTable(0xe, v2);
     data_020d3320.mUnk_04 = v10;
     ResetTextModeAndAddFlags(v9->mPictureKind, v10, 0x800);
 }
 
 void func_020199d0(void) {
-    DeleteText(func_0201f4a0(0xd)->mPictureKind, data_020d3320.mUnk_00);
-    DeleteText(func_0201f4a0(0xe)->mPictureKind, data_020d3320.mUnk_04);
+    DeleteText(SetupTextParams(0xd)->mPictureKind, data_020d3320.mUnk_00);
+    DeleteText(SetupTextParams(0xe)->mPictureKind, data_020d3320.mUnk_04);
 }
 
 void func_02019818(s32 a0) {

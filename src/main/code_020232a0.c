@@ -280,7 +280,7 @@ void func_020232a0(void) {
                     data_020d45a0 = 0;
                     data_020d458c = 0;
                     data_020d4590 = 0;
-                    v2->mUnk_40 = func_0201f3dc;
+                    v2->mUnk_40 = TitleMenuInit;
                     PlaySoundEffect(3);
                     data_020d4594 = 1;
                     v2->mUnk_20 = 2;

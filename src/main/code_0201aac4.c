@@ -80,16 +80,16 @@ void func_0201aac4(void) {
                                     .mUnk_00 != 0) {
                                 v26 = 1;
                             }
-                            v27 = func_0201f4a0(v26 + 8);
+                            v27 = SetupTextParams(v26 + 8);
                             v28 = v27;
                             v27->mX = 0x80;
                             v27->mY = v5 * 0x1e + 0x4e;
                             func_020537ac(v28->mString + 1, v1->mUnk_2c->mUnk_08[v5].mUnk_04[GetLanguage()]);
-                            v2->mUnk_3c[v5] = func_0201f4ec(v26 + 8, &data_020d3594);
+                            v2->mUnk_3c[v5] = CreateTextFromTable(v26 + 8, &data_020d3594);
                         } else {
                             PlaySoundEffect(0x15);
-                            func_0201f4a0(8);
-                            v2->mUnk_3c[v5] = func_0201f4ec(8, &data_020d3594);
+                            SetupTextParams(8);
+                            v2->mUnk_3c[v5] = CreateTextFromTable(8, &data_020d3594);
                         }
                     }
                     v29 = v2->mUnk_1c - v2->mUnk_28[v5];
@@ -150,9 +150,9 @@ void func_0201aac4(void) {
                 if (v44 >= v43) {
                     if (v44 - v43 == 4) {
                         if (v5 != v4) {
-                            DeleteText(func_0201f4a0(9)->mPictureKind, v2->mUnk_3c[v5]);
+                            DeleteText(SetupTextParams(9)->mPictureKind, v2->mUnk_3c[v5]);
                         } else {
-                            DeleteText(func_0201f4a0(8)->mPictureKind, v2->mUnk_3c[v5]);
+                            DeleteText(SetupTextParams(8)->mPictureKind, v2->mUnk_3c[v5]);
                             data_020d34a8 = v2->mUnk_24;
                             PlaySoundEffect(0x16);
                         }

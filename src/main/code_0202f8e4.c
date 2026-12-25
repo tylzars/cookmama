@@ -233,12 +233,12 @@ void LoadInfoPagesSprites(void) {
 }
 
 void ScrollInfoPagesBg(void) {
-    struct Unk0201c740Z *v1;
+    struct StepSelectScrollWork *v1;
     s32 v2;
 
     v1 = GetCurrentTask();
-    v1->mUnk_1c = v1->mUnk_1c + 1;
-    v2 = -v1->mUnk_1c;
+    v1->mScrollFrames = v1->mScrollFrames + 1;
+    v2 = -v1->mScrollFrames;
     *(volatile s32 *) 0x400101c = 0x1ff & (v2 / 4);
 }
 
@@ -375,7 +375,7 @@ void AddColumnSpriteTasks(void) {
 }
 
 void UpdateColumnSprite(void) {
-    struct Unk0201d3b0 *v1;
+    struct ResultEffectWork *v1;
     s32 v2;
     u16 v3;
     struct Unk021139dc *v4;
@@ -384,10 +384,10 @@ void UpdateColumnSprite(void) {
     struct Unk021139dc *v7;
 
     v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
+    v2 = v1->mState;
     switch (v2) {
         case 0:
-            v3 = v1->mUnk_28 * 0x1e;
+            v3 = v1->mCount * 0x1e;
             v4 = func_0206eab8();
             v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
             if (v3 == 0) {
@@ -395,52 +395,52 @@ void UpdateColumnSprite(void) {
             } else {
                 v5 = (u32) ((v4->mUnk_00 >> 0x10) * v3) >> 0x10;
             }
-            v1->mUnk_2c = v5;
+            v1->mTimer = v5;
             v6 = func_0206eab8();
             v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-            v1->mUnk_2c = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 0xf0) >> 0x10);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mTimer = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 0xf0) >> 0x10);
+            v1->mState = v1->mState + 1;
             break;
         case 1:
-            v1->mUnk_2c = v1->mUnk_2c - 1;
-            if (v1->mUnk_2c >= 0) {
+            v1->mTimer = v1->mTimer - 1;
+            if (v1->mTimer >= 0) {
                 return;
             }
-            v1->mUnk_34[v1->mUnk_24] = CreatePicture(4, data_0210b0c8, -1, 0xb, 0);
-            PlacePicture(v1->mUnk_34[v1->mUnk_24], (s16) GetColumnSpriteX(v1), 0x60, 1);
-            RandomizePictureAnimTime(v1->mUnk_34[v1->mUnk_24]);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mPictures[v1->mIndex] = CreatePicture(4, data_0210b0c8, -1, 0xb, 0);
+            PlacePicture(v1->mPictures[v1->mIndex], (s16) GetColumnSpriteX(v1), 0x60, 1);
+            RandomizePictureAnimTime(v1->mPictures[v1->mIndex]);
+            v1->mState = v1->mState + 1;
             break;
         case 2:
-            if (IsPictureAnimFinished(v1->mUnk_34[v1->mUnk_24]) != 1) {
+            if (IsPictureAnimFinished(v1->mPictures[v1->mIndex]) != 1) {
                 return;
             }
             v7 = func_0206eab8();
             v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-            v1->mUnk_2c = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0xf0) >> 0x10);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            v1->mTimer = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0xf0) >> 0x10);
+            v1->mState = v1->mState + 1;
             break;
         case 3:
-            v1->mUnk_2c = v1->mUnk_2c - 1;
-            if (v1->mUnk_2c >= 0) {
+            v1->mTimer = v1->mTimer - 1;
+            if (v1->mTimer >= 0) {
                 return;
             }
-            SetPictureAnim(v1->mUnk_34[v1->mUnk_24], 0xb);
-            v1->mUnk_20 = v1->mUnk_20 - 1;
+            SetPictureAnim(v1->mPictures[v1->mIndex], 0xb);
+            v1->mState = v1->mState - 1;
             break;
     }
 }
 
-s32 GetColumnSpriteX(struct Unk0201d3b0 *a0) {
+s32 GetColumnSpriteX(struct ResultEffectWork *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_28;
+    v1 = a0->mCount;
     v2 = 0x100 / v1;
     v3 = 0x80 - v1 / 2 * v2;
     if (v1 % 2 == 0) {
         v3 += v2 / 2;
     }
-    return v3 + a0->mUnk_24 * v2;
+    return v3 + a0->mIndex * v2;
 }

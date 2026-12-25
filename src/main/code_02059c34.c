@@ -386,7 +386,7 @@ void func_02059e0c(void) {
     char *b0[5] = {"It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes", "It takes$ %s minutes",
                    "It takes$ %s minutes"};
 
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);

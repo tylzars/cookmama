@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0201e4c8;
+struct TitlePictureWork;
 struct Unk0202907cU;
 struct Unk0202907cV;
 struct Unk0202907cY;
@@ -39,7 +39,7 @@ extern u8 data_020d5088[];
 extern u8 data_020d50f0[];
 
 void func_02028a64(void);
-void func_02028dd0(struct Unk0201e4c8 *a0, s32 a1);
-void func_02028fe4(struct Unk0201e4c8 *a0, s32 a1);
+void func_02028dd0(struct TitlePictureWork *a0, s32 a1);
+void func_02028fe4(struct TitlePictureWork *a0, s32 a1);
 void func_0202907c(void);
 void func_02029600(void);

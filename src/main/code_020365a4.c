@@ -349,7 +349,7 @@ void func_02036698(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     if (data_0210bc74->mUnk_00 == 1) {

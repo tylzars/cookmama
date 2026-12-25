@@ -44,7 +44,7 @@ void func_02024f6c(void) {
         case 0:
             func_02025f2c();
             if (func_02019758(data_020d45a4)->mUnk_14 != 5) {
-                func_0201cfa4(data_020d49f4);
+                StartSteam(data_020d49f4);
             }
             v1->mUnk_28 = CreatePicture(1, data_020d464c, 0, -1, 0);
             PlacePicture(v1->mUnk_28, 0x80, 0x60, 0x32);
@@ -105,7 +105,7 @@ void func_02024f6c(void) {
             FreePictureAndClearPointer((&v1->mUnk_28));
             FreePictureAndClearPointer((&v1->mUnk_2c));
             FreePictureAndClearPointer((&v1->mUnk_30));
-            func_0201c9a8();
+            StopSteamGrowPuffs();
             func_02025f18();
             v1->mUnk_10 = 1;
             break;

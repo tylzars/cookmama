@@ -188,7 +188,7 @@ void func_0206f56c(void) {
         return;
     }
     func_020197fc()->mUnk_1c = 0;
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     v1->mUnk_4c = 0;

@@ -13,252 +13,252 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
-struct PictureFiles data_020d37a4;
-struct PictureFiles data_020d380c;
-u8 data_020d39ac[104];
+struct PictureFiles gResultFoodFiles;
+struct PictureFiles gResultFiles;
+u8 gResultInfoU02Files[104];
 
-u8 data_020d3a14[104];
-u8 data_020d3a7c[104];
+u8 gResultInfoU01Files[104];
+u8 gResultFontFiles[104];
 
-void func_0201d700(struct Unk0201d700Z *a0) {
-    a0->mUnk_30 = CreatePicture(1, &data_020d380c, -1, 0, 0);
-    PlacePicture(a0->mUnk_30, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(a0->mUnk_30, 0);
-    a0->mUnk_34 = CreatePicture(1, &data_020d380c, -1, 1, 0);
-    PlacePicture(a0->mUnk_34, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(a0->mUnk_34, 0);
-    a0->mUnk_38 = CreatePicture(1, &data_020d380c, 4, -1, 0);
-    PlacePicture(a0->mUnk_38, 0x80, 0x60, 1);
+void CreateResultPictures(struct ResultWork *work) {
+    work->mUnk_30 = CreatePicture(1, &gResultFiles, -1, 0, 0);
+    PlacePicture(work->mUnk_30, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mUnk_30, 0);
+    work->mUnk_34 = CreatePicture(1, &gResultFiles, -1, 1, 0);
+    PlacePicture(work->mUnk_34, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mUnk_34, 0);
+    work->mUnk_38 = CreatePicture(1, &gResultFiles, 4, -1, 0);
+    PlacePicture(work->mUnk_38, 0x80, 0x60, 1);
     if (func_020197fc()->mUnk_16 != 3) {
         return;
     }
-    a0->mUnk_3c = CreatePicture(1, &data_020d37a4, 0, -1, 0);
-    PlacePicture(a0->mUnk_3c, 0x80, 0x60, 0x32);
-    a0->mUnk_40 = CreatePicture(1, &data_020d37a4, 1, -1, 0);
-    PlacePicture(a0->mUnk_40, 0x80, 0x60, 0x33);
-    a0->mUnk_44 = CreatePicture(1, &data_020d37a4, 2, -1, 0);
-    PlacePicture(a0->mUnk_44, 0x80, 0x60, 0x34);
-    SetPictureAlpha(a0->mUnk_44, 0xf);
+    work->mUnk_3c = CreatePicture(1, &gResultFoodFiles, 0, -1, 0);
+    PlacePicture(work->mUnk_3c, 0x80, 0x60, 0x32);
+    work->mUnk_40 = CreatePicture(1, &gResultFoodFiles, 1, -1, 0);
+    PlacePicture(work->mUnk_40, 0x80, 0x60, 0x33);
+    work->mUnk_44 = CreatePicture(1, &gResultFoodFiles, 2, -1, 0);
+    PlacePicture(work->mUnk_44, 0x80, 0x60, 0x34);
+    SetPictureAlpha(work->mUnk_44, 0xf);
 }
 
-s32 func_0201d674(void) {
-    struct Unk020d3328 *v1;
-    struct TextParams *v2;
+s32 PrintResultRecipeName(void) {
+    struct Unk020d3328 *cooking;
+    struct TextParams *params;
 
-    v1 = func_020197fc();
+    cooking = func_020197fc();
     DeleteTextsOfKind(4);
-    if (v1->mUnk_16 == 3) {
-        v2 = func_0201f4a0(0x18);
-        func_020537ac(v2->mString, func_02019684(v1->mUnk_04, v1->mUnk_08));
-        return func_0201f4ec(0x18, data_020d3a7c);
+    if (cooking->mUnk_16 == 3) {
+        params = SetupTextParams(0x18);
+        func_020537ac(params->mString, func_02019684(cooking->mUnk_04, cooking->mUnk_08));
+        return CreateTextFromTable(0x18, gResultFontFiles);
     }
-    func_0201f4a0(0x17)->mString = v1->mUnk_24->mUnk_04 + 1;
-    return func_0201f4ec(0x17, data_020d3a7c);
+    SetupTextParams(0x17)->mString = cooking->mUnk_24->mUnk_04 + 1;
+    return CreateTextFromTable(0x17, gResultFontFiles);
 }
 
-void func_0201d61c(s32 a0) {
-    struct Task *v3;
-    s32 v2;
-    s32 v1;
+void StartResultEffects(s32 score) {
+    struct Task *effectWork;
+    s32 effectIndex;
+    s32 effectCount;
 
-    v1 = a0 / 8;
-    v2 = 0;
-    if (v1 <= 0) {
+    effectCount = score / 8;
+    effectIndex = 0;
+    if (effectCount <= 0) {
         return;
     }
     do {
-        v3 = AddTask(func_0201d400, 0x10);
-        v3->mUnk_24 = v2;
-        v2++;
-        v3->mUnk_28 = v1;
-    } while (v2 < v1);
+        effectWork = AddTask(AdvanceResultEffect, 0x10);
+        effectWork->mUnk_24 = effectIndex;
+        effectIndex++;
+        effectWork->mUnk_28 = effectCount;
+    } while (effectIndex < effectCount);
 }
 
-void func_0201d400(void) {
-    struct Unk0201d3b0 *v1;
-    s32 v2;
-    u16 v3;
-    struct Unk021139dc *v4;
-    u16 v5;
-    struct Unk021139dc *v6;
-    struct Unk021139dc *v7;
+void AdvanceResultEffect(void) {
+    struct ResultEffectWork *work;
+    s32 state;
+    u16 waitRange;
+    struct Unk021139dc *waitRandom;
+    u16 wait;
+    struct Unk021139dc *delayRandom;
+    struct Unk021139dc *replayRandom;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            v3 = v1->mUnk_28 * 0x1e;
-            v4 = func_0206eab8();
-            v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-            if (v3 == 0) {
-                v5 = v4->mUnk_00 >> 0x10;
+            waitRange = work->mCount * 0x1e;
+            waitRandom = func_0206eab8();
+            waitRandom->mUnk_00 = waitRandom->mUnk_04 * waitRandom->mUnk_00 + waitRandom->mUnk_08;
+            if (waitRange == 0) {
+                wait = waitRandom->mUnk_00 >> 0x10;
             } else {
-                v5 = (u32) ((v4->mUnk_00 >> 0x10) * v3) >> 0x10;
+                wait = (u32) ((waitRandom->mUnk_00 >> 0x10) * waitRange) >> 0x10;
             }
-            v1->mUnk_2c = v5;
-            v6 = func_0206eab8();
-            v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-            v1->mUnk_2c = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 0x78) >> 0x10);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mTimer = wait;
+            delayRandom = func_0206eab8();
+            delayRandom->mUnk_00 = delayRandom->mUnk_04 * delayRandom->mUnk_00 + delayRandom->mUnk_08;
+            work->mTimer = (u16) ((u32) ((delayRandom->mUnk_00 >> 0x10) * 0x78) >> 0x10);
+            work->mState = work->mState + 1;
             break;
         case 1:
-            v1->mUnk_2c = v1->mUnk_2c - 1;
-            if (v1->mUnk_2c >= 0) {
+            work->mTimer = work->mTimer - 1;
+            if (work->mTimer >= 0) {
                 return;
             }
-            v1->mUnk_34[v1->mUnk_24] = CreatePicture(4, data_020d39ac, -1, 0xb, 0);
-            PlacePicture(v1->mUnk_34[v1->mUnk_24], (s16) func_0201d3b0(v1), 0x60, 0xa);
-            RandomizePictureAnimTime(v1->mUnk_34[v1->mUnk_24]);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            work->mPictures[work->mIndex] = CreatePicture(4, gResultInfoU02Files, -1, 0xb, 0);
+            PlacePicture(work->mPictures[work->mIndex], (s16) ComputeResultEffectX(work), 0x60, 0xa);
+            RandomizePictureAnimTime(work->mPictures[work->mIndex]);
+            work->mState = work->mState + 1;
             break;
         case 2:
-            if (IsPictureAnimFinished(v1->mUnk_34[v1->mUnk_24]) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[work->mIndex]) != 1) {
                 return;
             }
-            v7 = func_0206eab8();
-            v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-            v1->mUnk_2c = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0x78) >> 0x10);
-            v1->mUnk_20 = v1->mUnk_20 + 1;
+            replayRandom = func_0206eab8();
+            replayRandom->mUnk_00 = replayRandom->mUnk_04 * replayRandom->mUnk_00 + replayRandom->mUnk_08;
+            work->mTimer = (u16) ((u32) ((replayRandom->mUnk_00 >> 0x10) * 0x78) >> 0x10);
+            work->mState = work->mState + 1;
             break;
         case 3:
-            v1->mUnk_2c = v1->mUnk_2c - 1;
-            if (v1->mUnk_2c >= 0) {
+            work->mTimer = work->mTimer - 1;
+            if (work->mTimer >= 0) {
                 return;
             }
-            SetPictureAnim(v1->mUnk_34[v1->mUnk_24], 0xb);
-            v1->mUnk_20 = v1->mUnk_20 - 1;
+            SetPictureAnim(work->mPictures[work->mIndex], 0xb);
+            work->mState = work->mState - 1;
             break;
     }
 }
 
-s32 func_0201d3b0(struct Unk0201d3b0 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 ComputeResultEffectX(struct ResultEffectWork *work) {
+    s32 count;
+    s32 spacing;
+    s32 left;
 
-    v1 = a0->mUnk_28;
-    v2 = 0x100 / v1;
-    v3 = 0x80 - v1 / 2 * v2;
-    if (v1 % 2 == 0) {
-        v3 += v2 / 2;
+    count = work->mCount;
+    spacing = 0x100 / count;
+    left = 0x80 - count / 2 * spacing;
+    if (count % 2 == 0) {
+        left += spacing / 2;
     }
-    return v3 + a0->mUnk_24 * v2;
+    return left + work->mIndex * spacing;
 }
 
-void func_0201d068(void) {
-    struct Unk0201d700Z *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    s32 v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    struct Unk0210bc6c *v17;
-    struct Unk0210bc6c *v18;
+void AdvanceResultRank(void) {
+    struct ResultWork *work;
+    s32 state;
+    s32 rank;
+    struct Unk0210bc6c *flat;
+    s32 frames;
+    struct Unk0210bc6c *growX;
+    struct Unk0210bc6c *growY;
+    struct Unk0210bc6c *settleX;
+    struct Unk0210bc6c *settleY;
+    struct Unk0210bc6c *full;
+    s32 hideFrames;
+    struct Unk0210bc6c *swellX;
+    struct Unk0210bc6c *swellY;
+    struct Unk0210bc6c *shrinkX;
+    struct Unk0210bc6c *shrinkY;
+    struct Unk0210bc6c *gone;
+    struct Unk0210bc6c *imagePicture;
+    struct Unk0210bc6c *animPicture;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    switch (v2) {
+    work = GetCurrentTask();
+    state = work->mState;
+    switch (state) {
         case 0:
-            v3 = func_020227c4(1, func_020197fc()->mUnk_00);
-            if (v3 > 2) {
+            rank = func_020227c4(1, func_020197fc()->mUnk_00);
+            if (rank > 2) {
                 PlaySoundEffect(0x12);
-                v1->mUnk_20 = 0x63;
+                work->mState = 0x63;
                 return;
             }
-            v1->mUnk_50 = CreatePicture(4, data_020d3a14, -1, v3 + 3, 1);
-            PlacePicture(v1->mUnk_50, 0x118, 0, 2);
-            v1->mUnk_50->mScaleY = 0;
-            v4 = v1->mUnk_50;
-            v4->mScaleX = v4->mScaleY;
-            v1->mUnk_54 = CreatePicture(4, data_020d3a14, 0x46, -1, 8);
-            PlacePicture(v1->mUnk_54, 0x11b, 3, 3);
-            v1->mUnk_54->mAlpha = 0;
-            SetPictureObjMode(v1->mUnk_54, 1);
-            if (v3 == 0) {
-                v1->mUnk_58 = CreatePicture(4, data_020d39ac, -1, 0xa, 1);
-                PlacePicture(v1->mUnk_58, 0xe0, 0x48, 1);
+            work->mUnk_50 = CreatePicture(4, gResultInfoU01Files, -1, rank + 3, 1);
+            PlacePicture(work->mUnk_50, 0x118, 0, 2);
+            work->mUnk_50->mScaleY = 0;
+            flat = work->mUnk_50;
+            flat->mScaleX = flat->mScaleY;
+            work->mUnk_54 = CreatePicture(4, gResultInfoU01Files, 0x46, -1, 8);
+            PlacePicture(work->mUnk_54, 0x11b, 3, 3);
+            work->mUnk_54->mAlpha = 0;
+            SetPictureObjMode(work->mUnk_54, 1);
+            if (rank == 0) {
+                work->mUnk_58 = CreatePicture(4, gResultInfoU02Files, -1, 0xa, 1);
+                PlacePicture(work->mUnk_58, 0xe0, 0x48, 1);
             }
-            v1->mUnk_20++;
+            work->mState++;
             break;
         case 1:
-            v1->mUnk_1c++;
-            v5 = v1->mUnk_1c;
-            if (v5 <= 9) {
-                v6 = v1->mUnk_50;
-                v6->mScaleX += 0x200;
-                v7 = v1->mUnk_50;
-                v7->mScaleY = v7->mScaleX;
-                if (v1->mUnk_1c != 6) {
+            work->mStateFrames++;
+            frames = work->mStateFrames;
+            if (frames <= 9) {
+                growX = work->mUnk_50;
+                growX->mScaleX += 0x200;
+                growY = work->mUnk_50;
+                growY->mScaleY = growY->mScaleX;
+                if (work->mStateFrames != 6) {
                     return;
                 }
                 PlaySoundEffect(0x14 - func_020227c4(1, func_020197fc()->mUnk_00));
                 return;
             }
-            if (v5 <= 0xb) {
-                v8 = v1->mUnk_50;
-                v8->mScaleX -= 0x100;
-                v9 = v1->mUnk_50;
-                v9->mScaleY = v9->mScaleX;
+            if (frames <= 0xb) {
+                settleX = work->mUnk_50;
+                settleX->mScaleX -= 0x100;
+                settleY = work->mUnk_50;
+                settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            v1->mUnk_50->mScaleY = 0x1000;
-            v10 = v1->mUnk_50;
-            v10->mScaleX = v10->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 3;
+            work->mUnk_50->mScaleY = 0x1000;
+            full = work->mUnk_50;
+            full->mScaleX = full->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 3;
             break;
         case 2:
-            v1->mUnk_1c++;
-            v11 = v1->mUnk_1c;
-            if (v11 <= 2) {
-                v12 = v1->mUnk_50;
-                v12->mScaleX += 0x100;
-                v13 = v1->mUnk_50;
-                v13->mScaleY = v13->mScaleX;
+            work->mStateFrames++;
+            hideFrames = work->mStateFrames;
+            if (hideFrames <= 2) {
+                swellX = work->mUnk_50;
+                swellX->mScaleX += 0x100;
+                swellY = work->mUnk_50;
+                swellY->mScaleY = swellY->mScaleX;
                 return;
             }
-            if (v11 <= 9) {
-                v14 = v1->mUnk_50;
-                v14->mScaleX -= 0x200;
-                v15 = v1->mUnk_50;
-                v15->mScaleY = v15->mScaleX;
+            if (hideFrames <= 9) {
+                shrinkX = work->mUnk_50;
+                shrinkX->mScaleX -= 0x200;
+                shrinkY = work->mUnk_50;
+                shrinkY->mScaleY = shrinkY->mScaleX;
                 return;
             }
-            v1->mUnk_50->mScaleY = 0;
-            v16 = v1->mUnk_50;
-            v16->mScaleX = v16->mScaleY;
-            v1->mUnk_1c = 0;
-            v1->mUnk_20 = 0x63;
+            work->mUnk_50->mScaleY = 0;
+            gone = work->mUnk_50;
+            gone->mScaleX = gone->mScaleY;
+            work->mStateFrames = 0;
+            work->mState = 0x63;
             break;
         case 3:
-            if (IsPictureAnimFinished(v1->mUnk_50) != 1) {
+            if (IsPictureAnimFinished(work->mUnk_50) != 1) {
                 return;
             }
-            FreePictureAnim(v1->mUnk_50);
-            v17 = v1->mUnk_50;
-            v17->mImageIndex += 3;
-            v18 = v1->mUnk_50;
-            SetPictureAnim(v18, v18->mImageIndex);
-            v1->mUnk_54->mAlpha = 0xb;
-            v1->mUnk_20++;
+            FreePictureAnim(work->mUnk_50);
+            imagePicture = work->mUnk_50;
+            imagePicture->mImageIndex += 3;
+            animPicture = work->mUnk_50;
+            SetPictureAnim(animPicture, animPicture->mImageIndex);
+            work->mUnk_54->mAlpha = 0xb;
+            work->mState++;
             break;
         case 4:
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v1->mUnk_50));
-            FreePictureAndClearPointer((&v1->mUnk_54));
-            FreePictureAndClearPointer((&v1->mUnk_58));
-            v1->mUnk_10 = 1;
+            FreePictureAndClearPointer((&work->mUnk_50));
+            FreePictureAndClearPointer((&work->mUnk_54));
+            FreePictureAndClearPointer((&work->mUnk_58));
+            work->mRemoveRequested = TRUE;
             break;
     }
 }

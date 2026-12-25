@@ -203,7 +203,7 @@ void func_0202750c(void) {
             }
             if (v14 == 1) {
                 data_020d4c68 = 0;
-                data_020d4c74 = func_0201f3dc;
+                data_020d4c74 = TitleMenuInit;
                 v1->mUnk_20 = 0x63;
                 return;
             }

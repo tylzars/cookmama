@@ -17,7 +17,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-const struct Unk02080e90 data_02080e90 = {{
+const struct TitlePictureFileNames gTitlePictureFileNames = {{
     {{0,
       0,
       "data/is/title/obj/top_D00_oj00*.NCBR",
@@ -102,9 +102,9 @@ const struct Unk02080e90 data_02080e90 = {{
     {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 0, 0, {0}}},
 }};
 
-u8 data_020aa42c[36] = "data/is/menu/bg/info_D03_bg00.NCLR";
+u8 gInfoD03Bg00NclrName[36] = "data/is/menu/bg/info_D03_bg00.NCLR";
 
-char *data_020acf38[72][5] = {
+char *gTextStrings[72][5] = {
     {"blank", "blank", "blank", "blank", "blank"},
     {"blank", "blank", "blank", "blank", "blank"},
     {"blank", "blank", "blank", "blank", "blank"},
@@ -224,7 +224,7 @@ char *data_020acf38[72][5] = {
     {"(c)2006 Majesco Entertainment. $All rights reserved.", 0, 0, 0, 0},
 };
 
-struct TextParams data_020ad4d8[72] = {
+struct TextParams gTextParams[72] = {
     {4, 128, 24, 0, -1, 8, {0}, 1, 1, "r\202\340\202\266\202\311\203^\203b\203`\202\265\202\304\202\277\202\345\201I"},
     {3, 0, 0, 0, -1, 8, {0}, 0, 0, "\202P\202Q\202R\202S\202T\202U\202V\202W"},
     {4, 44, 96, 0, -1, 8, {0}, 0, 0, "\203p\203\211\203\201\201[\203^\202m\202n\201F"},
@@ -750,69 +750,69 @@ struct TextParams data_020ad4d8[72] = {
     {3, 128, 104, 0, -1, 8, {0}, 1, 0, "b\203J\203c\202\337\202\265"},
 };
 
-s32 func_0201f4ec(s32 a0, void *a1) {
-    return CreateTextFromParams(func_0201f48c(a0), a1);
+s32 CreateTextFromTable(s32 index, void *files) {
+    return CreateTextFromParams(GetTextParams(index), files);
 }
 
-struct TextParams *func_0201f4a0(s32 a0) {
-    data_020ad4d8[a0].mString = data_020acf38[a0][GetLanguage()];
-    return &data_020ad4d8[a0];
+struct TextParams *SetupTextParams(s32 index) {
+    gTextParams[index].mString = gTextStrings[index][GetLanguage()];
+    return &gTextParams[index];
 }
 
-struct TextParams *func_0201f48c(s32 a0) {
-    return &data_020ad4d8[a0];
+struct TextParams *GetTextParams(s32 index) {
+    return &gTextParams[index];
 }
 
-void func_0201f3dc(void) {
-    struct Unk02008cf8B *v1;
+void TitleMenuInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_020d3aec = 0;
+    task = GetCurrentTask();
+    gTitleMenuNextScene = 0;
     func_020537c4(func_020197fc(), 0, 0x180);
-    func_0201f2b4();
-    func_0201f20c();
-    func_0201f1a4();
+    TitleMenuInitDisplay();
+    TitleMenuLoadBg();
+    TitleMenuLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(0);
-    AddTask(func_0201f118, 0x10);
-    v1->mUnk_00 = func_0201f3a8;
-    v1->mUnk_14 = func_0201f368;
+    AddTask(AdvanceTitleMenu, 0x10);
+    task->mUnk_00 = TitleMenuUpdate;
+    task->mUnk_14 = TitleMenuExit;
     SetDisplaysOn(1);
     PlayMusic(1);
 }
 
-void func_0201f3a8(void) {
-    struct Unk0201f3a8Z *v1;
-    s32 v2;
+void TitleMenuUpdate(void) {
+    struct TitleTaskView *task;
+    s32 nextScene;
 
-    v1 = GetCurrentTask();
-    v2 = data_020d3aec;
-    if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = FadeOutToNextScene;
+    task = GetCurrentTask();
+    nextScene = gTitleMenuNextScene;
+    if (nextScene != 0) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
     }
 }
 
-void func_0201f368(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void TitleMenuExit(void) {
+    s32 fileIndex;
+    struct PictureFiles *files;
 
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    v1 = data_020d3af4;
-    v2 = 0;
+    files = gTitleFiles;
+    fileIndex = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 0xa);
+        ReleasePictureFiles(files);
+        fileIndex++;
+        files++;
+    } while (fileIndex < 0xa);
 }
 
-s32 func_0201f2b4(void) {
-    s32 v1;
+s32 TitleMenuInitDisplay(void) {
+    s32 power;
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
@@ -821,13 +821,13 @@ s32 func_0201f2b4(void) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xa, 7);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xd, 4);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-s32 func_0201f20c(void) {
-    struct BackgroundFileNames b4[3] = {
+s32 TitleMenuLoadBg(void) {
+    struct BackgroundFileNames backgrounds[3] = {
         {{3, "data/is/menu/bg/info_D03_bg00.NCGR", "data/is/menu/bg/info_D03_bg00.NCLR",
           "data/is/menu/bg/info_D03_bg00.NSCR"},
          0,
@@ -845,23 +845,23 @@ s32 func_0201f20c(void) {
          3},
     };
 
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadBackground(&b4[2], 0);
-    LoadPaletteRange(0, 2, 0, 1, data_020aa42c);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadBackground(&backgrounds[2], NULL);
+    LoadPaletteRange(0, 2, 0, 1, gInfoD03Bg00NclrName);
     *(volatile s32 *) 0x4001014 = 0x40000;
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
     return 0x5000400;
 }
 
-void func_0201f1a4(void) {
-    s32 v1;
-    struct Unk02080e90 b0;
+void TitleMenuLoad(void) {
+    s32 fileIndex;
+    struct TitlePictureFileNames fileNames;
 
-    b0 = data_02080e90;
-    for (v1 = 0; v1 < 0xa; v1++) {
-        LoadPictureFiles(&b0.mUnk_00[v1], &data_020d3af4[v1]);
+    fileNames = gTitlePictureFileNames;
+    for (fileIndex = 0; fileIndex < 0xa; fileIndex++) {
+        LoadPictureFiles(&fileNames.mFileNames[fileIndex], &gTitleFiles[fileIndex]);
     }
     LoadFontPalette(3);
 }

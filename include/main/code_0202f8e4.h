@@ -5,7 +5,7 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk0201d3b0;
+struct ResultEffectWork;
 struct Unk0202fb94Z;
 struct Unk02030368Z;
 struct PictureFiles;
@@ -48,7 +48,7 @@ extern u8 data_0210b0c8[];
 extern s16 gDownloadState;
 extern s32 data_0210b19c;
 
-s32 GetColumnSpriteX(struct Unk0201d3b0 *a0);
+s32 GetColumnSpriteX(struct ResultEffectWork *a0);
 void UpdateColumnSprite(void);
 void AddColumnSpriteTasks();
 void CreateInfoPagesSprites(struct Unk0202fb94Z *a0);

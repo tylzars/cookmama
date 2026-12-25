@@ -22,13 +22,13 @@ void func_02028818(void) {
     DeleteTextsOfKind(4);
     if (data_020d4ef4 == 0) {
         if (data_020d4ef8 != 0) {
-            func_0201f4a0(0x2f);
-            func_0201f4ec(0x2f, data_020d5228);
+            SetupTextParams(0x2f);
+            CreateTextFromTable(0x2f, data_020d5228);
             v3 = func_02027ee8(v1->mUnk_10);
             v4 = func_0201955c(v3);
-            func_0201f4a0(v4->mUnk_00 + 0x30);
-            func_0201f4ec(v4->mUnk_00 + 0x30, data_020d5228);
-            v5 = func_0201f4a0(0x32);
+            SetupTextParams(v4->mUnk_00 + 0x30);
+            CreateTextFromTable(v4->mUnk_00 + 0x30, data_020d5228);
+            v5 = SetupTextParams(0x32);
             func_02053794(v5->mString + 1, b0[10], 1);
             if (v4->mUnk_00 != 0) {
                 v5->mX = 0x2c;
@@ -39,29 +39,29 @@ void func_02028818(void) {
                 func_02053794(v5->mString + 1, b0[v2->mUnk_02[v3].mUnk_00 / 10], 1);
             }
             func_02053794(v5->mString + 2, b0[v2->mUnk_02[v3].mUnk_00 % 10], 1);
-            func_0201f4ec(0x32, data_020d5228);
+            CreateTextFromTable(0x32, data_020d5228);
         } else {
-            func_0201f4a0(0x2c);
-            func_0201f4ec(0x2c, data_020d5228);
+            SetupTextParams(0x2c);
+            CreateTextFromTable(0x2c, data_020d5228);
         }
     } else {
         switch (data_020d4ef8) {
             case 0:
-                func_0201f4a0(0x27);
-                func_0201f4ec(0x27, data_020d5228);
+                SetupTextParams(0x27);
+                CreateTextFromTable(0x27, data_020d5228);
                 break;
             case 1:
                 if (GetDownloadState() != 3) {
-                    func_0201f4a0(0x28);
-                    func_0201f4ec(0x28, data_020d5228);
+                    SetupTextParams(0x28);
+                    CreateTextFromTable(0x28, data_020d5228);
                 } else {
-                    func_0201f4a0(0x2b);
-                    func_0201f4ec(0x2b, data_020d5228);
+                    SetupTextParams(0x2b);
+                    CreateTextFromTable(0x2b, data_020d5228);
                 }
                 break;
             case 2:
-                func_0201f4a0(0x29);
-                func_0201f4ec(0x29, data_020d5228);
+                SetupTextParams(0x29);
+                CreateTextFromTable(0x29, data_020d5228);
                 break;
         }
     }

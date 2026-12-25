@@ -31,13 +31,13 @@ u8 data_020af364[36] = "data/is/title/bg/top_D01_bg00.NCLR";
 u8 data_020af388[36] = "data/is/title/bg/top_D01_bg02.NCLR";
 u8 data_020d51c0[104];
 
-s32 func_02027f38(struct Unk0201e4c8 *a0) {
+s32 func_02027f38(struct TitlePictureWork *a0) {
     struct Unk02019544 *v1;
     s32 v2;
 
     v1 = func_0201955c(0);
     for (v2 = 0; v1[v2].mUnk_00 != -1; v2++) {
-        if (v1[v2].mUnk_04 == data_020d4f14[a0->mUnk_24 + (data_020d4f08 << 2)]) {
+        if (v1[v2].mUnk_04 == data_020d4f14[a0->mRow + (data_020d4f08 << 2)]) {
             return v2;
         }
     }

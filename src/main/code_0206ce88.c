@@ -133,7 +133,7 @@ void func_0206d734(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    if (func_0201e140() != 0) {
+    if (IsIntroPlaying() != 0) {
         return;
     }
     v2 = v1->mUnk_24;
