@@ -513,7 +513,7 @@ void StewInit(void) {
     cooking = GetCooking();
     gStewStage = &cooking->mStage;
     if (cooking->mCookMode != 4) {
-        variant = cooking->mUnk_14;
+        variant = cooking->mStepVariant;
         if (variant >= 0x24) {
             variant = 0x23;
         }

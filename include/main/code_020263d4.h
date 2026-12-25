@@ -44,15 +44,7 @@ struct CompletionPicturesWork {
     /* 14 */ s32 pad_14[3];
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[2];
-    /* 2c */ struct Picture *mPictures[1];
-    /* 30 */ struct Picture *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
-    /* 38 */ struct Picture *mUnk_38;
-    /* 3c */ struct Picture *mUnk_3c;
-    /* 40 */ struct Picture *mUnk_40;
-    /* 44 */ struct Picture *mUnk_44;
-    /* 48 */ struct Picture *mUnk_48;
-    /* 4c */ struct Picture *mUnk_4c;
+    /* 2c */ struct Picture *mPictures[0x14];
 };
 
 extern s32 gOpeningOutcome;

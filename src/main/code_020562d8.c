@@ -116,7 +116,7 @@ void MakeShapeLoad(void) {
     s32 variant;
     s8 digit;
 
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 2) {
         variant = 0;
     }

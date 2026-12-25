@@ -197,7 +197,7 @@ void SliceUpInit(void) {
 
     task = GetCurrentTask();
     clockFrames = 0;
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 0x11) {
         variant = 0x10;
     }

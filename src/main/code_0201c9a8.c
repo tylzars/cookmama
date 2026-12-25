@@ -51,7 +51,7 @@ void ResultInit(void) {
     AddTask(AdvanceResult, 0x10);
     task->mUpdateCallback = ResultUpdate;
     task->mExitCallback = ResultExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
     PlayMusic(7);
 }
 
@@ -199,7 +199,7 @@ void AdvanceResult(void) {
                 ShiftPictures(0x2000, 0, 0x10);
             }
             CreateResultPictures(work);
-            if (cooking->mRecipe->mUnk_14 != 5) {
+            if (cooking->mRecipe->mSteamAreaIndex != STEAM_AREA_NONE) {
                 StartSteam(&gResultFiles[2]);
             }
             PrintResultRecipeName();
@@ -223,16 +223,16 @@ void AdvanceResult(void) {
             work->mState = work->mState - 1;
             break;
         case -2:
-            if (IsPictureAnimFinished(work->mUnk_50) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[9]) != TRUE) {
                 return;
             }
-            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_34, 0x2000);
+            SetPictureAnimSpeed(work->mPictures[1], 0x2000);
+            SetPictureAnimSpeed(work->mPictures[2], 0x2000);
             PlaySoundEffect(5);
             work->mState = 1;
             break;
         case 1:
-            if (IsPictureAnimFinished(work->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[1]) != TRUE) {
                 return;
             }
             if (work->mStateFrames == 0) {
@@ -247,14 +247,14 @@ void AdvanceResult(void) {
             }
             StartResultEffects(work->mScore);
             if (work->mScore > 0x63) {
-                work->mUnk_54 = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, 1, 0);
-                PlacePicture(work->mUnk_54, 0x80, 0x78, 0x1e);
+                work->mPictures[10] = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, 1, 0);
+                PlacePicture(work->mPictures[10], 0x80, 0x78, 0x1e);
             }
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
         case 2:
-            if (IsPictureAnimFinished(work->mUnk_54) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[10]) != TRUE) {
                 return;
             }
             score = work->mScore;
@@ -263,13 +263,13 @@ void AdvanceResult(void) {
                 if (score < 0x64) {
                     tens = score / 0xa;
                 }
-                work->mUnk_58 = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, tens, 0);
-                PlacePicture(work->mUnk_58, 0x9c, 0x78, 0x1e);
+                work->mPictures[11] = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, tens, 0);
+                PlacePicture(work->mPictures[11], 0x9c, 0x78, 0x1e);
             }
             work->mState = work->mState + 1;
             break;
         case 3:
-            if (IsPictureAnimFinished(work->mUnk_58) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[11]) != TRUE) {
                 return;
             }
             work->mOnesDigitPicture = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, work->mScore % 0xa, 0);
@@ -277,7 +277,7 @@ void AdvanceResult(void) {
             work->mState = work->mState + 1;
             break;
         case 4:
-            if (IsPictureAnimFinished(work->mOnesDigitPicture) != 1) {
+            if (IsPictureAnimFinished(work->mOnesDigitPicture) != TRUE) {
                 return;
             }
             AddTask(AdvanceResultRank, 0x10);
@@ -298,19 +298,19 @@ void AdvanceResult(void) {
             work->mState = 0x63;
             break;
         case 0x63:
-            RestartPictureAnim(3, work->mUnk_30);
-            RestartPictureAnim(3, work->mUnk_34);
-            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_34, 0x2000);
+            RestartPictureAnim(3, work->mPictures[1]);
+            RestartPictureAnim(3, work->mPictures[2]);
+            SetPictureAnimSpeed(work->mPictures[1], 0x2000);
+            SetPictureAnimSpeed(work->mPictures[2], 0x2000);
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
         case 0x64:
-            if (GetPictureAnimFrame(work->mUnk_30) == 6 && work->mStateFrames == 0) {
+            if (GetPictureAnimFrame(work->mPictures[1]) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 work->mStateFrames = 1;
             }
-            if (IsPictureAnimFinished(work->mUnk_30) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[1]) != TRUE) {
                 return;
             }
             gResultNextScene = work->mNextSceneFunc;
@@ -330,24 +330,24 @@ struct PictureFiles gResultFiles[7];
 struct PictureFiles gResultFoodFiles;
 
 void CreateResultPictures(struct ResultWork *work) {
-    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, -1, 0, 0);
-    PlacePicture(work->mUnk_30, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(work->mUnk_30, 0);
-    work->mUnk_34 = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, -1, 1, 0);
-    PlacePicture(work->mUnk_34, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(work->mUnk_34, 0);
-    work->mUnk_38 = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, 4, -1, 0);
-    PlacePicture(work->mUnk_38, 0x80, 0x60, 1);
+    work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, -1, 0, 0);
+    PlacePicture(work->mPictures[1], 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mPictures[1], 0);
+    work->mPictures[2] = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, -1, 1, 0);
+    PlacePicture(work->mPictures[2], 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mPictures[2], 0);
+    work->mPictures[3] = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, 4, -1, 0);
+    PlacePicture(work->mPictures[3], 0x80, 0x60, 1);
     if (GetCooking()->mCookMode != 3) {
         return;
     }
-    work->mUnk_3c = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 0, -1, 0);
-    PlacePicture(work->mUnk_3c, 0x80, 0x60, 0x32);
-    work->mUnk_40 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 1, -1, 0);
-    PlacePicture(work->mUnk_40, 0x80, 0x60, 0x33);
-    work->mUnk_44 = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 2, -1, 0);
-    PlacePicture(work->mUnk_44, 0x80, 0x60, 0x34);
-    SetPictureAlpha(work->mUnk_44, 0xf);
+    work->mPictures[4] = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 0, -1, 0);
+    PlacePicture(work->mPictures[4], 0x80, 0x60, 0x32);
+    work->mPictures[5] = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 1, -1, 0);
+    PlacePicture(work->mPictures[5], 0x80, 0x60, 0x33);
+    work->mPictures[6] = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 2, -1, 0);
+    PlacePicture(work->mPictures[6], 0x80, 0x60, 0x34);
+    SetPictureAlpha(work->mPictures[6], 0xf);
 }
 
 s32 PrintResultRecipeName(void) {
@@ -421,7 +421,7 @@ void AdvanceResultEffect(void) {
             work->mState = work->mState + 1;
             break;
         case 2:
-            if (IsPictureAnimFinished(work->mPictures[work->mIndex]) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[work->mIndex]) != TRUE) {
                 return;
             }
             replayRandom = GetRandomState();
@@ -484,18 +484,18 @@ void AdvanceResultRank(void) {
                 work->mState = 0x63;
                 return;
             }
-            work->mUnk_50 = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[5], -1, rank + 3, PICTURE_SCALED);
-            PlacePicture(work->mUnk_50, 0x118, 0, 2);
-            work->mUnk_50->mScaleY = 0;
-            flat = work->mUnk_50;
+            work->mPictures[9] = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[5], -1, rank + 3, PICTURE_SCALED);
+            PlacePicture(work->mPictures[9], 0x118, 0, 2);
+            work->mPictures[9]->mScaleY = 0;
+            flat = work->mPictures[9];
             flat->mScaleX = flat->mScaleY;
-            work->mUnk_54 = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[5], 0x46, -1, PICTURE_SUB_OBJ_MODE);
-            PlacePicture(work->mUnk_54, 0x11b, 3, 3);
-            work->mUnk_54->mAlpha = 0;
-            SetPictureObjMode(work->mUnk_54, 1);
+            work->mPictures[10] = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[5], 0x46, -1, PICTURE_SUB_OBJ_MODE);
+            PlacePicture(work->mPictures[10], 0x11b, 3, 3);
+            work->mPictures[10]->mAlpha = 0;
+            SetPictureObjMode(work->mPictures[10], 1);
             if (rank == 0) {
-                work->mUnk_58 = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, 0xa, PICTURE_SCALED);
-                PlacePicture(work->mUnk_58, 0xe0, 0x48, 1);
+                work->mPictures[11] = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[4], -1, 0xa, PICTURE_SCALED);
+                PlacePicture(work->mPictures[11], 0xe0, 0x48, 1);
             }
             work->mState++;
             break;
@@ -503,9 +503,9 @@ void AdvanceResultRank(void) {
             work->mStateFrames++;
             frames = work->mStateFrames;
             if (frames <= 9) {
-                growX = work->mUnk_50;
+                growX = work->mPictures[9];
                 growX->mScaleX += 0x200;
-                growY = work->mUnk_50;
+                growY = work->mPictures[9];
                 growY->mScaleY = growY->mScaleX;
                 if (work->mStateFrames != 6) {
                     return;
@@ -514,14 +514,14 @@ void AdvanceResultRank(void) {
                 return;
             }
             if (frames <= 0xb) {
-                settleX = work->mUnk_50;
+                settleX = work->mPictures[9];
                 settleX->mScaleX -= 0x100;
-                settleY = work->mUnk_50;
+                settleY = work->mPictures[9];
                 settleY->mScaleY = settleY->mScaleX;
                 return;
             }
-            work->mUnk_50->mScaleY = 0x1000;
-            full = work->mUnk_50;
+            work->mPictures[9]->mScaleY = 0x1000;
+            full = work->mPictures[9];
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
             work->mState = 3;
@@ -530,43 +530,43 @@ void AdvanceResultRank(void) {
             work->mStateFrames++;
             hideFrames = work->mStateFrames;
             if (hideFrames <= 2) {
-                swellX = work->mUnk_50;
+                swellX = work->mPictures[9];
                 swellX->mScaleX += 0x100;
-                swellY = work->mUnk_50;
+                swellY = work->mPictures[9];
                 swellY->mScaleY = swellY->mScaleX;
                 return;
             }
             if (hideFrames <= 9) {
-                shrinkX = work->mUnk_50;
+                shrinkX = work->mPictures[9];
                 shrinkX->mScaleX -= 0x200;
-                shrinkY = work->mUnk_50;
+                shrinkY = work->mPictures[9];
                 shrinkY->mScaleY = shrinkY->mScaleX;
                 return;
             }
-            work->mUnk_50->mScaleY = 0;
-            gone = work->mUnk_50;
+            work->mPictures[9]->mScaleY = 0;
+            gone = work->mPictures[9];
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
             work->mState = 0x63;
             break;
         case 3:
-            if (IsPictureAnimFinished(work->mUnk_50) != 1) {
+            if (IsPictureAnimFinished(work->mPictures[9]) != TRUE) {
                 return;
             }
-            FreePictureAnim(work->mUnk_50);
-            imagePicture = work->mUnk_50;
+            FreePictureAnim(work->mPictures[9]);
+            imagePicture = work->mPictures[9];
             imagePicture->mImageIndex += 3;
-            animPicture = work->mUnk_50;
+            animPicture = work->mPictures[9];
             SetPictureAnim(animPicture, animPicture->mImageIndex);
-            work->mUnk_54->mAlpha = 0xb;
+            work->mPictures[10]->mAlpha = 0xb;
             work->mState++;
             break;
         case 4:
             break;
         case 0x63:
-            FreePictureAndClearPointer((&work->mUnk_50));
-            FreePictureAndClearPointer((&work->mUnk_54));
-            FreePictureAndClearPointer((&work->mUnk_58));
+            FreePictureAndClearPointer((&work->mPictures[9]));
+            FreePictureAndClearPointer((&work->mPictures[10]));
+            FreePictureAndClearPointer((&work->mPictures[11]));
             work->mRemoveRequested = TRUE;
             break;
     }
@@ -585,8 +585,8 @@ void *StartSteam(struct PictureFiles *files) {
     cooking = GetCooking();
     if (GetCooking()->mCookMode == 1) {
         recipe = cooking->mRecipe;
-        kind = recipe->mUnk_14;
-        if (kind == 5) {
+        kind = recipe->mSteamAreaIndex;
+        if (kind == STEAM_AREA_NONE) {
             return recipe;
         }
         puffCount = gSteamAreas[kind].mPuffPairCount << 1;
@@ -601,7 +601,7 @@ void *StartSteam(struct PictureFiles *files) {
                 puffWork = (struct SteamPuffWork *) AddTask(AdvanceSteamGrowPuff, 0x10);
             } else {
                 puffWork = (struct SteamPuffWork *) AddTask(AdvanceSteamPuff, 0x10);
-                puffWork->mAreaIndex = cooking->mRecipe->mUnk_14;
+                puffWork->mAreaIndex = cooking->mRecipe->mSteamAreaIndex;
             }
             puffIndex++;
             puffWork->mFiles = files;
@@ -662,7 +662,7 @@ void AdvanceSteamPuff(void) {
             break;
         case 1:
             work->mPicture->mAlpha = GetPictureAnimFrame(work->mPicture);
-            if (IsPictureAnimFinished(work->mPicture) != 1) {
+            if (IsPictureAnimFinished(work->mPicture) != TRUE) {
                 return;
             }
             endRandom = GetRandomState();

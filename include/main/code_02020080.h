@@ -50,7 +50,7 @@ struct TouchState {
     /* 0c */ u16 mPrevTouch;
     /* 0e */ u16 mPrevValidity;
     /* 10 */ u16 mPressedX;
-    /* 12 */ u16 mUnk_12;
+    /* 12 */ u16 mPressedY;
     /* 14 */ u16 mPressed;
     /* 16 */ u16 mUnk_16;
 };

@@ -56,7 +56,7 @@ void CharcoalGrillInit(void) {
         cooking->mStage.mStageCount = 0x28;
         gCharcoalGrillVariant = 0;
     } else {
-        variant = cooking->mUnk_14;
+        variant = cooking->mStepVariant;
         gCharcoalGrillVariant = variant;
         if (variant >= 2) {
             gCharcoalGrillVariant = 0;

@@ -126,7 +126,7 @@ void TearLeafLoad(void) {
     s8 digit;
 
     cooking = GetCooking();
-    variant = cooking->mUnk_14;
+    variant = cooking->mStepVariant;
     if (cooking->mCookMode == 4) {
         variant = 0;
     } else if (variant >= 2) {

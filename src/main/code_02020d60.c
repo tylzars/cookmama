@@ -51,7 +51,7 @@ void SeparateSproutsInit(void) {
     AddTask(AdvanceSeparateSprouts, 0x10);
     task->mUpdateCallback = SeparateSproutsUpdate;
     task->mExitCallback = SeparateSproutsExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
 }
 
 void SeparateSproutsUpdate(void) {
@@ -103,8 +103,8 @@ void SeparateSproutsLoadBg(void) {
         {{2, "data/tonaki/bg/MG_bg54_a00b.NCGR", 0, "data/tonaki/bg/MG_bg54_a00b.NSCR"}, 0, 1, 4},
     };
 
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/tonaki/bg/MG_bg54_a00b.NCLR");
     LoadCookUBackgrounds();
 }
@@ -196,7 +196,7 @@ void AddSeparateSproutsTasks(void) {
 
     cooking = GetCooking();
     gSeparateSproutsDoneCount = 0;
-    count = gSeparateSproutsCounts[cooking->mUnk_14];
+    count = gSeparateSproutsCounts[cooking->mStepVariant];
     gSeparateSproutsRemaining = count;
     gSeparateSproutsCount = count;
     for (i = 0; i < gSeparateSproutsRemaining; i++) {

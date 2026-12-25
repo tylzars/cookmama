@@ -43,7 +43,7 @@ void WashRiceInit(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     work->mMode = 1;
-    variant = cooking->mUnk_14;
+    variant = cooking->mStepVariant;
     if (variant >= 0xd) {
         variant = 0xc;
     }
@@ -268,9 +268,9 @@ void WashRiceCreatePictures(void) {
             }
         }
     } else if (work->mMode == 1) {
-        if (cooking->mUnk_14 == 0) {
+        if (cooking->mStepVariant == 0) {
             gWashRicePictures.mVariantPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[0], 4, -1, 0);
-        } else if (cooking->mUnk_14 == 0xb) {
+        } else if (cooking->mStepVariant == 0xb) {
             gWashRicePictures.mVariantPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[1], 2, -1, 0);
         } else {
             gWashRicePictures.mVariantPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWashRiceFiles[1], 0, -1, 0);

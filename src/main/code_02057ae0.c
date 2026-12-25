@@ -115,7 +115,7 @@ void KneadLoad(void) {
     s32 variant;
     s8 digit;
 
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 8) {
         variant = 0;
     }
@@ -344,7 +344,7 @@ BOOL AdvanceKneadStrokeUnder(void) {
         work->mPictures[1]->mY = scaledY / 0x1000 + 0x60;
         do {
             pieceAngle = piece * 0x10000 / 8;
-            if (GetCooking()->mUnk_14 == 2) {
+            if (GetCooking()->mStepVariant == 2) {
                 slot = piece + 3;
                 pieceX = FX_CosIdx(pieceAngle) << 4;
                 work->mPictures[slot]->mX = pieceX / 0x1000 + 0x80;
@@ -465,7 +465,7 @@ BOOL AdvanceKneadStrokeDownRight(void) {
         work->mPictures[1]->mY = swayY / 0x1000 + 0x60;
         for (i = 0; i < 8; i++) {
             ringAngle = i * 0x10000 / 8;
-            if (GetCooking()->mUnk_14 == 2) {
+            if (GetCooking()->mStepVariant == 2) {
                 ringX = FX_CosIdx(ringAngle) << 4;
                 work->mPictures[i + 3]->mX = ringX / 0x1000 + 0x80;
                 ringY = -FX_SinIdx(ringAngle) << 4;
@@ -580,7 +580,7 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
         work->mPictures[1]->mY = swayY / 0x1000 + 0x60;
         for (i = 0; i < 8; i++) {
             ringAngle = i * 0x10000 / 8;
-            if (GetCooking()->mUnk_14 == 2) {
+            if (GetCooking()->mStepVariant == 2) {
                 ringX = FX_CosIdx(ringAngle) << 4;
                 work->mPictures[i + 3]->mX = ringX / 0x1000 + 0x80;
                 ringY = -FX_SinIdx(ringAngle) << 4;

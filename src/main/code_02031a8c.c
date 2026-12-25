@@ -52,7 +52,7 @@ void TenderizeInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gTenderizeCooking = cooking;
-    variant = cooking->mUnk_14;
+    variant = cooking->mStepVariant;
     if (variant >= 3) {
         variant = 2;
     }

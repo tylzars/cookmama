@@ -62,7 +62,7 @@ void StuffInit(void) {
 
     work = GetCurrentTask();
     gStuffNextScene = NULL;
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     gStuffVariant = variant;
     if (variant >= 3) {
         gStuffVariant = STUFF_VARIANT_PLAIN;

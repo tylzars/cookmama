@@ -16,7 +16,7 @@ void UnlockSingleSteps(void);
 BOOL IsStepKeptInMix(s32 position, s32 stepId);
 void ResetSaveData(void);
 s32 GetNewRecipeId(void);
-void SetNewRecipeId(s32 a0);
+void SetNewRecipeId(s32 recipeId);
 
 #include "animation_data_unpack.h"
 #include "cell_data_unpack.h"
@@ -32,7 +32,7 @@ struct PaletteProxy;
 struct SingleStep;
 struct VramBlock;
 struct ScreenData;
-struct Unk0209ff90;
+struct LanguageStrings;
 struct RecipeTexts;
 struct RecipeText;
 struct Unk020a2940;
@@ -58,13 +58,13 @@ struct VramBlock {
     /* 10 */ s32 mUsed;
 };
 
-struct Unk0209ff90 {
-    /* 0 */ char *mUnk_00[5];
+struct LanguageStrings {
+    /* 0 */ char *mLanguages[5];
 };
 
 struct RecipeText {
     /* 0 */ char *mName;
-    /* 4 */ char *mUnk_04;
+    /* 4 */ char *mNameQuestion;
     /* 8 */ char *mUnk_08;
 };
 
@@ -84,13 +84,13 @@ struct Unk020a4060 {
 struct Recipe {
     /* 00 */ char *mNumber;
     /* 04 */ char *mName;
-    /* 08 */ char *mUnk_08;
+    /* 08 */ char *mNameQuestion;
     /* 0c */ char *mUnk_0c;
     /* 10 */ s8 mUnlockRecipeId;
     /* 11 */ s8 mMixGroup;
     /* 12 */ s8 mUnk_12;
     /* 13 */ s8 mUnk_13;
-    /* 14 */ s8 mUnk_14;
+    /* 14 */ s8 mSteamAreaIndex;
     /* 15 */ u8 pad_15[0x3];
     /* 18 */ s32 mStepIds[20];
 };
@@ -143,8 +143,8 @@ extern s32 gMixRecipeIds[];
 extern s32 gStarterRecipeIds[];
 extern s32 gMixBaseRecipeIds[];
 extern struct SingleStep gSingleSteps[29];
-extern struct Unk0209ff90 gSingleStepTexts[28];
-extern struct Unk0209ff90 gSingleStepTitles[28];
+extern struct LanguageStrings gSingleStepTexts[28];
+extern struct LanguageStrings gSingleStepTitles[28];
 extern struct RecipeChange gRecipeChanges[23];
 extern char *gMixNames[1][100][7];
 extern struct RecipeTexts gRecipeTexts[82];

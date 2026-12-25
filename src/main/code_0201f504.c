@@ -64,7 +64,7 @@ void SeparateStockInit(void) {
     AddTask(AdvanceSeparateStock, 0x10);
     task->mUpdateCallback = SeparateStockUpdate;
     task->mExitCallback = SeparateStockExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
 }
 
 void SeparateStockUpdate(void) {
@@ -355,7 +355,7 @@ void AdvanceSeparateStockControl(void) {
                 if (0xffff - work->mPictures[0]->mAngle > 0x1555) {
                     stage = (10000 - gSeparateStockRemaining) / 1500;
                     if (stage != 0 && stage < 6 && gSeparateStockPictureShown[stage] == FALSE) {
-                        if (cooking->mUnk_14 == 0) {
+                        if (cooking->mStepVariant == 0) {
                             work->mPictures[(s32) (stage + 3)] =
                                 CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockFiles[2], -1, stage + 0xb, 0);
                         } else {

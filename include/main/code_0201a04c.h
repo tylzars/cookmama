@@ -176,14 +176,14 @@ struct StepSelectWork {
     /* 20 */ s32 mState;
     /* 24 */ void (*mNextSceneFunc)();
     /* 28 */ s32 pad_28[1];
-    /* 2c */ struct Picture *mUnk_2c;
+    /* 2c */ struct Picture *mOpenClosePicture;
     /* 30 */ struct Picture *mUnk_30;
     /* 34 */ struct Picture *mUnk_34;
     /* 38 */ struct Picture *mUnk_38;
-    /* 3c */ struct Picture *mUnk_3c;
+    /* 3c */ struct Picture *mRecipeChangePicture;
     /* 40 */ struct Picture *mUnk_40;
-    /* 44 */ struct Picture *mUnk_44;
-    /* 48 */ struct Picture *mUnk_48;
+    /* 44 */ struct Picture *mIntroPicture;
+    /* 48 */ struct Picture *mAfterIntroPicture;
 };
 
 void CreateStepSelectPictures(struct StepSelectWork *work);
@@ -253,6 +253,8 @@ struct PictureFileNames {
     /* 0 */ struct PictureSource mSource;
 };
 
+// Recipe steam area index of a dish without steam.
+#define STEAM_AREA_NONE 5
 extern struct SteamArea gSteamAreas[];
 extern s32 gSteamGrowPuffsEnabled;
 

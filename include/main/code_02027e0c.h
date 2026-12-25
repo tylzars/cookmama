@@ -60,8 +60,7 @@ struct SendDemoWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ struct Picture *mPictures[2];
-    /* 30 */ struct Picture *mUnk_30;
+    /* 28 */ struct Picture *mPictures[0x10];
 };
 
 struct InitializeConfirmWork {
@@ -97,10 +96,10 @@ struct InfoMenuWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ struct Picture *mUnk_28;
+    /* 28 */ struct Picture *mOpenClosePicture;
     /* 2c */ struct Picture *mUnk_2c;
     /* 30 */ s32 pad_30[5];
-    /* 44 */ struct Picture *mUnk_44;
+    /* 44 */ struct Picture *mModePicture;
     /* 48 */ struct Picture *mEyePicture;
     /* 4c */ struct Picture *mUnk_4c;
 };

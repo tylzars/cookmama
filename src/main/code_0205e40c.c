@@ -63,7 +63,7 @@ void PeelInit(void) {
         cooking->mStage.mStageCount = 3;
         gPeelVariant = &gPeelVariants[0];
     } else {
-        if (cooking->mUnk_14 != 0) {
+        if (cooking->mStepVariant != 0) {
             variant = 1;
         }
         gPeelVariant = &gPeelVariants[variant];
@@ -136,7 +136,7 @@ void PeelLoad(void) {
     };
     s8 fileDigit;
 
-    fileDigit = (GetCooking()->mUnk_14 == 0 ? 0 : 2) + 0x30;
+    fileDigit = (GetCooking()->mStepVariant == 0 ? 0 : 2) + 0x30;
     (names[1].mSource.mNcbrName)[0x16] = fileDigit;
     ((s8 *) names[1].mSource.mCellsName)[0x16] = fileDigit;
     ((s8 *) names[1].mSource.mCellAnimsName)[0x16] = fileDigit;
@@ -169,7 +169,7 @@ void PeelStart(void) {
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0xe10);
     CreateFirstYaji(&gPeelFiles[0]);
-    foodCount = GetCooking()->mUnk_14 == 0 ? 3 : 5;
+    foodCount = GetCooking()->mStepVariant == 0 ? 3 : 5;
     work->mFoodCount = foodCount;
     ShowPieceCounter(0x1a, work->mFoodCount);
     PeelCreatePictures();

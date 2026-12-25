@@ -39,11 +39,11 @@ void (*gPourPotNextScene)();
 struct PictureFiles gPourPotFiles[5];
 
 void PourPotInit(void) {
-    struct Unk0202f834Z *v1;
+    struct Unk0202f834Z *task;
 
-    v1 = GetCurrentTask();
+    task = GetCurrentTask();
     gPourPotRunning = TRUE;
-    gPourPotNextScene = 0;
+    gPourPotNextScene = NULL;
     gPourPotRemaining = 0x2710;
     gPourPotScore = 0;
     gPourMidPieceCount = 0;
@@ -55,9 +55,9 @@ void PourPotInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvancePourPot, 0x10);
-    v1->mUpdateCallback = PourPotUpdate;
-    v1->mExitCallback = PourPotExit;
-    SetDisplaysOn(1);
+    task->mUpdateCallback = PourPotUpdate;
+    task->mExitCallback = PourPotExit;
+    SetDisplaysOn(TRUE);
 }
 
 void PourPotUpdate(void) {
@@ -129,7 +129,7 @@ void PourPotLoad(void) {
     };
 
     CreateCookUPictures(0);
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant < 0 || variant > 3) {
         variant = 0;
     }

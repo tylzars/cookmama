@@ -74,17 +74,17 @@ void CreateStepResultPictures(struct StepResultWork *work) {
     struct CookingState *cooking;
 
     cooking = GetCooking();
-    work->mUnk_3c = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 1, 0);
-    PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(work->mUnk_3c, 0x2000);
-    work->mUnk_40 =
+    work->mLeadInPicture = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 1, 0);
+    PlacePicture(work->mLeadInPicture, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mLeadInPicture, 0x2000);
+    work->mResultAnimPicture =
         CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
-    PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
+    PlacePicture(work->mResultAnimPicture, 0x80, 0x60, 0);
     if (cooking->mCookMode != 4) {
         return;
     }
     if (cooking->mStage.mOutcome != 0) {
         return;
     }
-    SetPictureAlpha(work->mUnk_40, 0);
+    SetPictureAlpha(work->mResultAnimPicture, 0);
 }

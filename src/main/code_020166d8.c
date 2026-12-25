@@ -104,7 +104,7 @@ void FinishWireless(void) {
     if (!gWireless) {
         return;
     }
-    WM_SetPortCallback(0xc, 0, 0);
+    WM_SetPortCallback(0xc, NULL, NULL);
     state = gWireless->mState;
     switch (state) {
         case 1:
@@ -205,7 +205,7 @@ BOOL TryStartChannelMeasure(void) {
 
     OS_GetMacAddress(&macAddress);
     seed = *HW_VBLANK_COUNT_BUF;
-    seed = macAddress.mUnk_00 + seed + macAddress.mUnk_02 + macAddress.mUnk_04;
+    seed = macAddress.mHalfwords[0] + seed + macAddress.mHalfwords[1] + macAddress.mHalfwords[2];
     gChannelRandomSeed = seed;
     gChannelRandomSeed = gChannelRandomSeed * 0x10dcd + 0x3039;
     gDecidedChannel = 0;
@@ -239,7 +239,7 @@ void IndicationCallback(struct Unk02017b00 *message) {
     gWireless->mState = 4;
 }
 
-void MeasureChannelCallback(struct Unk0201790c *message) {
+void MeasureChannelCallback(struct MeasureChannelMessage *message) {
     s32 result;
     s32 channel;
     u32 lowest;
@@ -247,14 +247,14 @@ void MeasureChannelCallback(struct Unk0201790c *message) {
     struct OwnerInfoStart ownerStart;
     struct OwnerNickName nickName;
 
-    if (message->mUnk_02 != 0) {
+    if (message->mResultCode != 0) {
         gWireless->mState = 4;
         WM_Reset((WirelessMessageCallback) WirelessResetCallback);
         return;
     }
-    ratio = message->mUnk_0a;
+    ratio = message->mBusyRatio;
     lowest = gLowestBusyRatio;
-    channel = message->mUnk_08;
+    channel = message->mChannel;
     if (lowest > ratio) {
         gLowestBusyRatio = ratio;
         gLowestBusyChannelMask = 1 << channel - 1;
@@ -397,17 +397,17 @@ void StoreAidData(u32 aid, s32 data, s32 size) {
     RestoreSavedInterrupts();
 }
 
-void PortReceiveCallback(struct Unk020175e4 *message) {
+void PortReceiveCallback(struct PortReceiveMessage *message) {
     s32 aid;
     s32 data;
     s32 state;
 
-    aid = message->mUnk_12;
-    data = message->mUnk_0c;
-    if (message->mUnk_02 != 0) {
+    aid = message->mAid;
+    data = message->mData;
+    if (message->mResultCode != 0) {
         return;
     }
-    state = message->mUnk_04;
+    state = message->mState;
     switch (state) {
         case 0x15:
             break;
@@ -420,11 +420,11 @@ void PortReceiveCallback(struct Unk020175e4 *message) {
             data = 0;
             break;
     }
-    StoreAidData(aid, data, message->mUnk_10);
+    StoreAidData(aid, data, message->mLength);
 }
 
-void StartParentCallback(struct Unk02017434 *message) {
-    if (message->mUnk_02 != 0) {
+void StartParentCallback(struct StartParentMessage *message) {
+    if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
         if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
@@ -432,13 +432,13 @@ void StartParentCallback(struct Unk02017434 *message) {
         }
         return;
     }
-    switch (message->mUnk_08) {
+    switch (message->mReplyState) {
         case 0:
             gWireless->mUnk_08 = 0;
             if (gWireless->mMode != 0xd && gWireless->mMode != 0xf) {
                 return;
             }
-            if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, 0) != 0) {
+            if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, NULL) != 0) {
                 gWireless->mMode = 1;
                 if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
                     gWireless->mState = 4;
@@ -531,7 +531,7 @@ s32 FindOrAddScannedParent(void) {
 
     for (i = 0; i < 4; i++) {
         entry = &gScannedParents[i];
-        if (CompareBytes(&entry->mBssid, gScanBssDesc.mBssid, 6) == 0) {
+        if (CompareBytes(entry->mBssid, gScanBssDesc.mBssid, 6) == 0) {
             gScannedParentUsed[i] = TRUE;
             CopyBytes(entry, gScanBssDesc.mUserGameInfo, 0x20);
             return i;
@@ -539,9 +539,9 @@ s32 FindOrAddScannedParent(void) {
     }
     for (j = 0; j < 4; j++) {
         freeEntry = &gScannedParents[j];
-        if (freeEntry->mBssid == 0 && freeEntry->mUnk_21 == 0 && freeEntry->mUnk_22 == 0 && freeEntry->mUnk_23 == 0 &&
-            freeEntry->mUnk_24 == 0 && freeEntry->mUnk_25 == 0) {
-            CopyBytes(&freeEntry->mBssid, gScanBssDesc.mBssid, 6);
+        if (freeEntry->mBssid[0] == 0 && freeEntry->mBssid[1] == 0 && freeEntry->mBssid[2] == 0 &&
+            freeEntry->mBssid[3] == 0 && freeEntry->mBssid[4] == 0 && freeEntry->mBssid[5] == 0) {
+            CopyBytes(freeEntry->mBssid, gScanBssDesc.mBssid, 6);
             CopyBytes(freeEntry, gScanBssDesc.mUserGameInfo, 0x20);
             gScannedParentUsed[j] = TRUE;
             return j;
@@ -552,10 +552,10 @@ s32 FindOrAddScannedParent(void) {
 
 u16 gScannedParentUsed[4];
 
-void StartScanCallback(struct Unk02016fa8 *message) {
+void StartScanCallback(struct StartScanMessage *message) {
     s32 slot;
 
-    if (message->mUnk_02 != 0) {
+    if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
         if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
@@ -566,7 +566,7 @@ void StartScanCallback(struct Unk02016fa8 *message) {
     if (gWireless->mMode != 0xe) {
         return;
     }
-    switch (message->mUnk_08) {
+    switch (message->mReplyState) {
         case 5:
             DC_InvalidateRange(&gScanBssDesc, 0xc0);
             if (IsOwnGameParent() != FALSE) {
@@ -725,11 +725,11 @@ void ClearScannedParents(void) {
     } while (index < 4);
 }
 
-void StartConnectCallback(struct Unk02016978 *message) {
+void StartConnectCallback(struct StartConnectMessage *message) {
     struct WirelessWork *work;
     s32 state;
 
-    if (message->mUnk_02 != 0) {
+    if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
         if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
@@ -741,9 +741,9 @@ void StartConnectCallback(struct Unk02016978 *message) {
     if (work->mMode != 0xe && work->mMode != 0x10) {
         return;
     }
-    switch (message->mUnk_08) {
+    switch (message->mReplyState) {
         case 7:
-            work->mUnk_08 = message->mUnk_0a;
+            work->mUnk_08 = message->mOwnAid;
             state = gWireless->mState;
             if (state == 0xe) {
                 return;
@@ -751,7 +751,7 @@ void StartConnectCallback(struct Unk02016978 *message) {
             if (state == 0x10) {
                 return;
             }
-            if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, 0) != 0) {
+            if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, NULL) != 0) {
                 gWireless->mMode = 1;
                 gWireless->mState = 5;
                 if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
@@ -871,13 +871,13 @@ s32 StartMultiBootParent(u8 *registry) {
 }
 
 void StopWireless(void) {
-    struct WirelessWork *v1;
+    struct WirelessWork *work;
 
-    v1 = gWireless;
-    if (!v1) {
+    work = gWireless;
+    if (!work) {
         return;
     }
-    v1->mState = 5;
+    work->mState = 5;
     gWireless->mMode = 1;
     if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
         gWireless->mState = 4;

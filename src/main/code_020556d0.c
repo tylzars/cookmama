@@ -42,7 +42,7 @@ void GrateInit(void) {
         cooking->mStage.mStageCount = 3;
         gGrateVariant = 1;
     } else {
-        gGrateVariant = cooking->mUnk_14;
+        gGrateVariant = cooking->mStepVariant;
     }
     GrateLoadScreen();
     GrateLoad();

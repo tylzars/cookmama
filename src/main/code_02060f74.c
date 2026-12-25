@@ -420,7 +420,7 @@ void WeighMeatPieceInit(void) {
     state = GetRandomState();
     state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
     kind = ((state->mValue >> 0x10) * 6) >> 0x10;
-    firstCell = GetCooking()->mUnk_14 == 0 ? 0 : 0xc;
+    firstCell = GetCooking()->mStepVariant == 0 ? 0 : 0xc;
     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWeighMeatFiles[1], firstCell + kind, -1, 0);
     work->mShadowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gWeighMeatFiles[1], firstCell + 6 + kind, -1, 0);
     ringIndex = work->mPieceIndex;

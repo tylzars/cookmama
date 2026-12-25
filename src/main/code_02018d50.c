@@ -67,7 +67,7 @@ void SetupSaveReadErrorScreen(void) {
     AddCommonTasks(0);
     task->mUpdateCallback = NopErrorScreenUpdate;
     task->mExitCallback = NopErrorScreenExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
 }
 
 void SetupSaveWriteErrorScreen(void) {
@@ -81,7 +81,7 @@ void SetupSaveWriteErrorScreen(void) {
     AddCommonTasks(0);
     task->mUpdateCallback = NopErrorScreenUpdate;
     task->mExitCallback = NopErrorScreenExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
 }
 
 void NopErrorScreenUpdate(void) {

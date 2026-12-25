@@ -58,7 +58,7 @@ void FoldDumplingInit(void) {
         cooking->mStage.mStageCount = 0xa;
         gFoldDumplingVariant = 0;
     } else {
-        variant = cooking->mUnk_14;
+        variant = cooking->mStepVariant;
         gFoldDumplingVariant = variant;
         if (variant >= 4) {
             gFoldDumplingVariant = 0;

@@ -69,13 +69,13 @@ void ChopInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gChopNextScene = NULL;
-    cooking->mUnk_1c = 1;
+    cooking->mHoldIntro = 1;
     if (cooking->mCookMode == 4) {
         cooking->mStage.mStageCount = 5;
         gChopKind = gChopRoundKinds[cooking->mStage.mStageIndex];
         gChopParams = &gChopRoundParams[cooking->mStage.mStageIndex];
     } else {
-        variant = cooking->mUnk_14;
+        variant = cooking->mStepVariant;
         gChopKind = variant;
         if (variant >= 0x13) {
             gChopKind = 0;
@@ -270,7 +270,7 @@ void ChopWaitStart(void) {
         work->mKnifePicture->mAlpha = scaledAlpha / 0x1e;
         return;
     }
-    GetCooking()->mUnk_1c = 0;
+    GetCooking()->mHoldIntro = 0;
     if (IsIntroPlaying() != 0) {
         return;
     }

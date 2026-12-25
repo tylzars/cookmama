@@ -34,17 +34,7 @@ struct ResultWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 mScore;
     /* 28 */ void (*mNextSceneFunc)();
-    /* 2c */ struct Picture *mPictures[1];
-    /* 30 */ struct Picture *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
-    /* 38 */ struct Picture *mUnk_38;
-    /* 3c */ struct Picture *mUnk_3c;
-    /* 40 */ struct Picture *mUnk_40;
-    /* 44 */ struct Picture *mUnk_44;
-    /* 48 */ s32 pad_48[2];
-    /* 50 */ struct Picture *mUnk_50;
-    /* 54 */ struct Picture *mUnk_54;
-    /* 58 */ struct Picture *mUnk_58;
+    /* 2c */ struct Picture *mPictures[12];
     /* 5c */ struct Picture *mOnesDigitPicture;
 };
 

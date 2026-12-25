@@ -74,7 +74,7 @@ void DrawSauceExit(void) {
     cooking = GetCooking();
     FreeMemoryAndClearPointer((s32 *) (&gDrawSauceDots));
     DeleteAllTexts();
-    if (cooking->mCookMode == 1 && cooking->mUnk_14 != 3) {
+    if (cooking->mCookMode == 1 && cooking->mStepVariant != 3) {
         FreePicturesWithoutFlags(DRAW_SAUCE_DOT_FLAG);
     } else {
         FreeAllPictures();
@@ -103,7 +103,7 @@ s32 DrawSauceLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    if (GetCooking()->mUnk_14 == 3) {
+    if (GetCooking()->mStepVariant == 3) {
         LoadBackground(&backgrounds[2], NULL);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     } else {
@@ -163,7 +163,7 @@ void DrawSauceCreatePictures(void) {
     s32 anim;
 
     work = GetCurrentTask();
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     switch (variant) {
         case 0:
             anim = 2;
@@ -200,7 +200,7 @@ static inline void RefreshSaucePictureCell(struct DrawSauceWork *work) {
     s32 base;
 
     if (work->mDotCount % 30 == 0) {
-        switch (GetCooking()->mUnk_14) {
+        switch (GetCooking()->mStepVariant) {
             case 0:
                 base = 2;
                 break;
@@ -343,7 +343,7 @@ BOOL DrawSauceIsSpotBlocked(s32 spotX, s32 spotY) {
             }
         }
     }
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant == 3) {
         radiusX = 0x4c;
         radiusY = 0x24;
@@ -386,7 +386,7 @@ void DrawSauceAddDot(s32 x, s32 y) {
     struct Picture *firstPicture;
     struct Picture *secondPicture;
 
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     switch (variant) {
         case 0:
             paletteNumber = 2;

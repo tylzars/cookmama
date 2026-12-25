@@ -91,7 +91,7 @@ void RecipeSelectInit(void) {
     AddTask(AdvanceRecipeSelectScroll, 0x10);
     task->mUpdateCallback = RecipeSelectUpdate;
     task->mExitCallback = RecipeSelectExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
     PlayMusic(1);
 }
 
@@ -152,20 +152,20 @@ void RecipeSelectLoadBg(s32 layout) {
     switch (layout) {
         case 0:
             if (GetCooking()->mCookMode == 3) {
-                LoadBackground(&backgrounds[0], 0);
+                LoadBackground(&backgrounds[0], NULL);
             } else {
-                LoadBackground(&backgrounds[1], 0);
+                LoadBackground(&backgrounds[1], NULL);
             }
-            LoadBackground(&backgrounds[2], 0);
-            LoadBackground(&backgrounds[3], 0);
+            LoadBackground(&backgrounds[2], NULL);
+            LoadBackground(&backgrounds[3], NULL);
             gMixBackgroundShown = FALSE;
             break;
         case 1:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             if (GetCooking()->mCookMode == 3) {
-                LoadBackground(&backgrounds[0], 0);
+                LoadBackground(&backgrounds[0], NULL);
             } else {
-                LoadBackground(&backgrounds[1], 0);
+                LoadBackground(&backgrounds[1], NULL);
             }
             *(volatile s32 *) 0x4000018 = 0;
             gMixBackgroundShown = FALSE;
@@ -187,7 +187,7 @@ void LoadMixRecipeBg(void) {
         1};
 
     SetBgFileNumberOfRecipe(&background, gFirstMixRecipe);
-    LoadBackground(&background, 0);
+    LoadBackground(&background, NULL);
 }
 
 void RecipeSelectLoad(void) {
@@ -284,20 +284,20 @@ void AdvanceRecipeSelect(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            SetPictureAnimSpeed(work->mUnk_44, 0x1000);
+            SetPictureAnimSpeed(work->mModePicture, 0x1000);
             SetPictureAnimSpeed(work->mUnk_4c, 0x1000);
             if (GetNewRecipeId() != 0) {
                 gNewRecipeShowing = TRUE;
                 work->mState = 0x58;
                 return;
             }
-            SetPictureAnimSpeed(work->mUnk_28, 0x2000);
+            SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
             PlaySoundEffect(5);
             work->mState = work->mState + 1;
             break;
         case 2:
-            if (IsPictureAnimFinished(work->mUnk_28) != 1) {
+            if (IsPictureAnimFinished(work->mOpenClosePicture) != TRUE) {
                 return;
             }
             PlaySoundEffect(0x15);
@@ -310,29 +310,29 @@ void AdvanceRecipeSelect(void) {
                 return;
             }
             gRecipeSelectState = 3;
-            RestartPictureAnim(3, work->mUnk_28);
+            RestartPictureAnim(3, work->mOpenClosePicture);
             RestartPictureAnim(3, work->mUnk_2c);
-            SetPictureAnimSpeed(work->mUnk_28, 0x2000);
+            SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
             work->mStateFrames = 0;
             work->mState = 0x4d;
             PlaySoundEffect(0x16);
             break;
         case 0x4d:
-            if (GetPictureAnimFrame(work->mUnk_28) == 6 && work->mStateFrames == 0) {
+            if (GetPictureAnimFrame(work->mOpenClosePicture) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 work->mStateFrames = 1;
             }
             if (gRecipeSelectState == 6) {
                 return;
             }
-            if (IsPictureAnimFinished(work->mUnk_28) != 1) {
+            if (IsPictureAnimFinished(work->mOpenClosePicture) != TRUE) {
                 return;
             }
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 8) {
                 PlaySoundEffect(5);
-                RestartPictureAnim(1, work->mUnk_28);
+                RestartPictureAnim(1, work->mOpenClosePicture);
                 RestartPictureAnim(1, work->mUnk_2c);
                 confirming = gConfirmingMix;
                 gRecipeCloseRequested = FALSE;
@@ -384,27 +384,27 @@ void AdvanceRecipeSelect(void) {
 void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
     work->mUnk_24 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 4, -1, 0);
     PlacePicture(work->mUnk_24, 0x80, 0x60, 0x1d);
-    work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 0, 0);
-    PlacePicture(work->mUnk_28, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(work->mUnk_28, 0);
+    work->mOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 0, 0);
+    PlacePicture(work->mOpenClosePicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mOpenClosePicture, 0);
     work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 1, 0);
     PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mUnk_2c, 0);
-    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xd, -1, 0);
-    PlacePicture(work->mUnk_30, 0x80, 0x60, 0x28);
-    work->mUnk_34 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xe, -1, 0);
-    PlacePicture(work->mUnk_34, 0x80, 0x60, 0x3c);
+    work->mListFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xd, -1, 0);
+    PlacePicture(work->mListFrontPicture, 0x80, 0x60, 0x28);
+    work->mListBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xe, -1, 0);
+    PlacePicture(work->mListBackPicture, 0x80, 0x60, 0x3c);
     if (GetCooking()->mCookMode == 3) {
-        work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 2, 0);
+        work->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 2, 0);
     } else {
-        work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 1, 0);
+        work->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 1, 0);
     }
-    PlacePicture(work->mUnk_44, 0x80, 0x60, 2);
+    PlacePicture(work->mModePicture, 0x80, 0x60, 2);
     work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[11], -1, 3, PICTURE_KEEP_LOOK);
     PlacePicture(work->mUnk_48, 0x80, 0x60, 0);
     work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 0, 0);
     PlacePicture(work->mUnk_4c, 0x80, 0x60, 3);
-    SetPictureAnimSpeed(work->mUnk_44, 0);
+    SetPictureAnimSpeed(work->mModePicture, 0);
     SetPictureAnimSpeed(work->mUnk_4c, 0);
 }
 
@@ -663,16 +663,16 @@ void AdvanceMixPicture(void) {
     switch (state) {
         case 0:
             LoadRecipeFoodFiles();
-            if (GetRecipe(gSelectedRecipe)->mUnk_14 != 5) {
+            if (GetRecipe(gSelectedRecipe)->mSteamAreaIndex != STEAM_AREA_NONE) {
                 StartSteam(&gRecipeSelectFiles[7]);
             }
             work->mRecipePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 0, -1, 0);
             PlacePicture(work->mRecipePicture, 0x80, 0x60, 0x32);
             work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 1, -1, 0);
             PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x33);
-            work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 2, -1, 0);
-            PlacePicture(work->mUnk_30, 0x80, 0x60, 0x34);
-            SetPictureAlpha(work->mUnk_30, 0xf);
+            work->mTranslucentPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 2, -1, 0);
+            PlacePicture(work->mTranslucentPicture, 0x80, 0x60, 0x34);
+            SetPictureAlpha(work->mTranslucentPicture, 0xf);
             work->mState = work->mState + 1;
             work->mState = 3;
             break;
@@ -724,7 +724,7 @@ void AdvanceMixPicture(void) {
             }
             FreePictureAndClearPointer(&work->mRecipePicture);
             FreePictureAndClearPointer(&work->mUnk_2c);
-            FreePictureAndClearPointer(&work->mUnk_30);
+            FreePictureAndClearPointer(&work->mTranslucentPicture);
             StopSteamGrowPuffs();
             ReleaseRecipeFoodFiles();
             work->mRemoveRequested = TRUE;
@@ -1378,7 +1378,7 @@ void PrintRecipePrompt(void) {
             if (firstMix != 0) {
                 firstRecipe = GetRecipe(firstMix);
                 partnerParams = SetupTextParams(0x1d);
-                partnerParams->mString = firstRecipe->mUnk_08;
+                partnerParams->mString = firstRecipe->mNameQuestion;
                 CreateTextFromTable(0x1d, &gRecipeSelectFiles[12]);
                 if (StrstrWrapper(partnerParams->mString, "$")) {
                     SetupTextParams(0x1f);
@@ -1406,7 +1406,7 @@ void PrintRecipePrompt(void) {
     if (cooking->mCookMode == 3) {
         if (gFirstMixRecipe != 0) {
             pairParams = SetupTextParams(0x20);
-            pairParams->mString = recipe->mUnk_08;
+            pairParams->mString = recipe->mNameQuestion;
             CreateTextFromTable(0x20, &gRecipeSelectFiles[12]);
             if (StrstrWrapper(pairParams->mString, "$")) {
                 SetupTextParams(0x22);
@@ -1418,7 +1418,7 @@ void PrintRecipePrompt(void) {
             return;
         }
         mixParams = SetupTextParams(0x1a);
-        mixParams->mString = recipe->mUnk_08;
+        mixParams->mString = recipe->mNameQuestion;
         CreateTextFromTable(0x1a, &gRecipeSelectFiles[12]);
         if (StrstrWrapper(mixParams->mString, "$")) {
             SetupTextParams(0x1c);
@@ -1430,7 +1430,7 @@ void PrintRecipePrompt(void) {
         return;
     }
     singleParams = SetupTextParams(0x1a);
-    singleParams->mString = recipe->mUnk_08;
+    singleParams->mString = recipe->mNameQuestion;
     CreateTextFromTable(0x1a, &gRecipeSelectFiles[12]);
     if (StrstrWrapper(singleParams->mString, "$")) {
         SetupTextParams(0x1c);
@@ -1600,12 +1600,12 @@ void AdvanceRecipeButton(void) {
                 SetPictureAnim(work->mPicture, 7);
             } else if (goneKind == 2) {
                 rightButton = work->mPicture;
-                if (rightButton->mCellAnim == 0) {
+                if (rightButton->mCellAnim == NULL) {
                     SetPictureAnim(rightButton, 9);
                 }
             } else if (goneKind == 3) {
                 backButton = work->mPicture;
-                if (backButton->mCellAnim == 0) {
+                if (backButton->mCellAnim == NULL) {
                     SetPictureAnim(backButton, 4);
                 }
             }
@@ -1904,7 +1904,7 @@ void AdvanceRecipeMarker(void) {
                 work->mTrailPicture->mAngle = work->mPicture->mAngle + 0xffffe002;
                 work->mTailPicture->mAngle = work->mTrailPicture->mAngle + 0xffffe002;
             }
-            if (IsPictureAnimFinished(work->mPicture) != 1) {
+            if (IsPictureAnimFinished(work->mPicture) != TRUE) {
                 return;
             }
             FreePictureAnim(work->mPicture);
@@ -2082,7 +2082,7 @@ void AdvancePauseWait(void) {
     }
     work->mSavedClockState = GetClockState();
     SetClockState(CLOCK_STOPPED);
-    SetTasksPaused(1);
+    SetTasksPaused(TRUE);
     work->mState = 0;
     work->mUpdateCallback = AdvancePause;
 }
@@ -2101,8 +2101,8 @@ void AdvancePause(void) {
             }
             work->mStateFrames = 0;
             work->mState = -1;
-            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
-            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, TRUE);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, TRUE);
             SetPicturesHiddenByFlags(0x8000, 1);
             break;
         case -1:
@@ -2118,7 +2118,7 @@ void AdvancePause(void) {
             if (work->mSecondWeight != 0xf) {
                 return;
             }
-            SetSubPicturesHidden(1);
+            SetSubPicturesHidden(TRUE);
             work->mStateFrames = 0;
             work->mState = 1;
             ShowPauseTexts();
@@ -2136,7 +2136,7 @@ void AdvancePause(void) {
             work->mState = work->mState + 1;
             work->mStateFrames = 0;
             HidePauseTexts();
-            SetSubPicturesHidden(0);
+            SetSubPicturesHidden(FALSE);
             FreePictureAndClearPointer(&work->mPausePicture);
             break;
         case 3:
@@ -2159,12 +2159,12 @@ void AdvancePause(void) {
             if (work->mSavedClockState != 0) {
                 SetClockState(CLOCK_RUNNING);
             }
-            SetPictureAnimsPaused(PICTURE_KIND_SUB, 0);
-            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 0);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, FALSE);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, FALSE);
             SetPicturesHiddenByFlags(0x8000, 0);
             SetMasterVolume(0x7f);
             work->mUpdateCallback = AdvancePauseWait;
-            SetTasksPaused(0);
+            SetTasksPaused(FALSE);
             break;
         case 0x63:
             break;

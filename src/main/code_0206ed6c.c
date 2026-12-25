@@ -69,13 +69,13 @@ void CutInit(void) {
     task = GetCurrentTask();
     scene = GetCooking();
     gCutNextScene = NULL;
-    scene->mUnk_1c = 1;
+    scene->mHoldIntro = 1;
     if (scene->mCookMode == 4) {
         scene->mStage.mStageCount = 5;
         gCutKind = gCutStageKinds[scene->mStage.mStageIndex];
         gCutParams = &gCutStageParams[scene->mStage.mStageIndex];
     } else {
-        kind = scene->mUnk_14;
+        kind = scene->mStepVariant;
         if (kind < 9) {
             gCutKind = kind;
         } else {
@@ -269,7 +269,7 @@ void CutWaitStart(void) {
         work->mGripPicture->mAlpha = alpha / 0x1e;
         return;
     }
-    GetCooking()->mUnk_1c = 0;
+    GetCooking()->mHoldIntro = 0;
     if (IsIntroPlaying() != 0) {
         return;
     }

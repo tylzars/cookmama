@@ -31,7 +31,7 @@ void AddToppingsInit(void) {
     s32 variant;
 
     task = GetCurrentTask();
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 3) {
         variant = 2;
     }

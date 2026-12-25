@@ -215,7 +215,7 @@ void PanFryInit(void) {
     cooking = GetCooking();
     gPanFryStage = &cooking->mStage;
     if (cooking->mCookMode != 4) {
-        variant = cooking->mUnk_14;
+        variant = cooking->mStepVariant;
         if (variant >= 0xc) {
             variant = 0xb;
         }

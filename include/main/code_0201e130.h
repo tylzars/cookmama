@@ -38,12 +38,12 @@ struct TitlePictureWork {
     /* 50 */ s32 mHomeX;
     /* 54 */ s32 mHomeY;
     /* 58 */ struct Picture *mPicture;
-    /* 5c */ struct Picture *mUnk_5c;
-    /* 60 */ struct Picture *mUnk_60;
+    /* 5c */ struct Picture *mLabelPicture;
+    /* 60 */ struct Picture *mRecordPicture;
     /* 64 */ s32 pad_64[1];
     /* 68 */ s32 mDelayFrameCount;
     /* 6c */ s32 pad_6c[5];
-    /* 80 */ void (*mUnk_80)();
+    /* 80 */ void (*mNextSceneFunc)();
 };
 
 struct TitleButton {

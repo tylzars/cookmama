@@ -162,7 +162,7 @@ void InitInfoMenu(void) {
     gInfoMenuNextScene = NULL;
     gInfoMenuPick = INFO_MENU_PICK_NONE;
     gInfoMenuSelectedRecipe = 0;
-    gInfoMenuCloseRequested = 0;
+    gInfoMenuCloseRequested = FALSE;
     gInfoMenuState = 0;
     BuildSingleStepTable();
     InitInfoMenuDisplay();
@@ -176,7 +176,7 @@ void InitInfoMenu(void) {
     AddTask(AdvanceInfoMenuScroll, 0x10);
     task->mUpdateCallback = CheckInfoMenuExit;
     task->mExitCallback = ExitInfoMenu;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
     PlayMusic(1);
 }
 
@@ -319,9 +319,9 @@ void AdvanceInfoMenu(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            SetPictureAnimSpeed(task->mUnk_44, 0x1000);
+            SetPictureAnimSpeed(task->mModePicture, 0x1000);
             SetPictureAnimSpeed(task->mUnk_4c, 0x1000);
-            SetPictureAnimSpeed(task->mUnk_28, 0x2000);
+            SetPictureAnimSpeed(task->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(task->mUnk_2c, 0x2000);
             PlaySoundEffect(5);
             task->mState = task->mState + 1;
@@ -331,7 +331,7 @@ void AdvanceInfoMenu(void) {
             if (task->mStateFrames == 1) {
                 AddInfoMenuEntries(gSingleStepPage);
             }
-            if (IsPictureAnimFinished(task->mUnk_28) != 1) {
+            if (IsPictureAnimFinished(task->mOpenClosePicture) != TRUE) {
                 return;
             }
             PlaySoundEffect(0x15);
@@ -343,27 +343,27 @@ void AdvanceInfoMenu(void) {
             task->mState = 0xa;
             break;
         case 0xa:
-            if (gInfoMenuCloseRequested != 1) {
+            if (gInfoMenuCloseRequested != TRUE) {
                 return;
             }
             gInfoMenuState = 3;
-            RestartPictureAnim(3, task->mUnk_28);
+            RestartPictureAnim(3, task->mOpenClosePicture);
             RestartPictureAnim(3, task->mUnk_2c);
-            SetPictureAnimSpeed(task->mUnk_28, 0x2000);
+            SetPictureAnimSpeed(task->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(task->mUnk_2c, 0x2000);
             task->mStateFrames = 0;
             task->mState = 0x4d;
             PlaySoundEffect(0x16);
             break;
         case 0x4d:
-            if (GetPictureAnimFrame(task->mUnk_28) == 6 && task->mStateFrames == 0) {
+            if (GetPictureAnimFrame(task->mOpenClosePicture) == 6 && task->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 task->mStateFrames = 1;
             }
             if (gInfoMenuState == 6) {
                 return;
             }
-            if (IsPictureAnimFinished(task->mUnk_28) != 1) {
+            if (IsPictureAnimFinished(task->mOpenClosePicture) != TRUE) {
                 return;
             }
             task->mStateFrames = task->mStateFrames + 1;
@@ -373,9 +373,9 @@ void AdvanceInfoMenu(void) {
                     case INFO_MENU_PICK_INITIALIZE:
                     case INFO_MENU_PICK_SINGLE_STEP:
                         PlaySoundEffect(5);
-                        RestartPictureAnim(1, task->mUnk_28);
+                        RestartPictureAnim(1, task->mOpenClosePicture);
                         RestartPictureAnim(1, task->mUnk_2c);
-                        gInfoMenuCloseRequested = 0;
+                        gInfoMenuCloseRequested = FALSE;
                         if (gInfoMenuPick == INFO_MENU_PICK_SINGLE_STEP) {
                             AddTask(AdvanceSingleStepDetail, 0x10);
                         } else if (gInfoMenuPick == INFO_MENU_PICK_INITIALIZE) {
@@ -401,9 +401,9 @@ void AdvanceInfoMenu(void) {
                 return;
             }
             PlaySoundEffect(5);
-            RestartPictureAnim(1, task->mUnk_28);
+            RestartPictureAnim(1, task->mOpenClosePicture);
             RestartPictureAnim(1, task->mUnk_2c);
-            gInfoMenuCloseRequested = 0;
+            gInfoMenuCloseRequested = FALSE;
             gInfoMenuState = 5;
             task->mState = 2;
             break;
@@ -413,23 +413,23 @@ void AdvanceInfoMenu(void) {
 void CreateInfoMenuPictures(struct InfoMenuWork *task) {
     task->mUnk_24 = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, 4, -1, 0);
     PlacePicture(task->mUnk_24, 0x80, 0x60, 0x1d);
-    task->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 0, 0);
-    PlacePicture(task->mUnk_28, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(task->mUnk_28, 0);
+    task->mOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 0, 0);
+    PlacePicture(task->mOpenClosePicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(task->mOpenClosePicture, 0);
     task->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 1, 0);
     PlacePicture(task->mUnk_2c, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mUnk_2c, 0);
     if (gInfoMenuMode == 0) {
-        task->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 3, 0);
+        task->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 3, 0);
     } else {
-        task->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 4, 0);
+        task->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 4, 0);
     }
-    PlacePicture(task->mUnk_44, 0x80, 0x60, 2);
+    PlacePicture(task->mModePicture, 0x80, 0x60, 2);
     task->mEyePicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[4], -1, 0, PICTURE_KEEP_LOOK);
     PlacePicture(task->mEyePicture, 0x80, 0x60, 0);
     task->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 0, 0);
     PlacePicture(task->mUnk_4c, 0x80, 0x60, 3);
-    SetPictureAnimSpeed(task->mUnk_44, 0);
+    SetPictureAnimSpeed(task->mModePicture, 0);
     SetPictureAnimSpeed(task->mUnk_4c, 0);
 }
 
@@ -730,7 +730,7 @@ void AdvanceSendDemo(void) {
             } else if (GetDownloadState() == 3) {
                 work->mState = 0xc7;
             }
-            if (GetPictureAnimFrame(work->mUnk_30) == 2 && work->mStateFrames > 0xa) {
+            if (GetPictureAnimFrame(work->mPictures[2]) == 2 && work->mStateFrames > 0xa) {
                 work->mStateFrames = 0;
                 if (gInfoMenuCloseRequested == FALSE) {
                     PlaySoundEffect(0x73);
@@ -871,40 +871,41 @@ void AdvanceInfoMenuEntry(void) {
             if (gInfoMenuMode == 0) {
                 work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x1e, -1, 0);
                 stepIndex = GetEntrySingleStepIndex(work);
-                work->mUnk_5c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], stepIndex + 2, -1, 0);
+                work->mLabelPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], stepIndex + 2, -1, 0);
                 if (records[stepIndex].mPlayed == 0) {
-                    work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], -1, 0, 0);
-                    RandomizePictureAnimTime(work->mUnk_60);
+                    work->mRecordPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], -1, 0, 0);
+                    RandomizePictureAnimTime(work->mRecordPicture);
                 } else {
                     singleStep = GetSingleStep(stepIndex);
                     record = records[stepIndex].mRecord;
                     goal = singleStep->mPointGoal;
                     if ((record >= goal && singleStep->mRecordKind == 0) ||
                         (record >= goal && singleStep->mRecordKind == 1)) {
-                        work->mUnk_60 =
+                        work->mRecordPicture =
                             CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x22, -1, PICTURE_SCALED);
                     } else if (record == 0) {
-                        work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0, -1, PICTURE_SCALED);
-                        SetPictureAlpha(work->mUnk_60, 0);
+                        work->mRecordPicture =
+                            CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0, -1, PICTURE_SCALED);
+                        SetPictureAlpha(work->mRecordPicture, 0);
                     } else {
                         percent = record * 0x64 / goal;
                         if (percent <= 0x21) {
-                            work->mUnk_60 =
+                            work->mRecordPicture =
                                 CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x1f, -1, PICTURE_SCALED);
                         } else if (percent <= 0x42) {
-                            work->mUnk_60 =
+                            work->mRecordPicture =
                                 CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x20, -1, PICTURE_SCALED);
                         } else {
-                            work->mUnk_60 =
+                            work->mRecordPicture =
                                 CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x21, -1, PICTURE_SCALED);
                         }
                     }
                 }
             } else {
                 work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 7, -1, 0);
-                work->mUnk_5c = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], work->mRow + 1, -1, 0);
-                work->mUnk_60 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x1f, -1, 0);
-                SetPictureAlpha(work->mUnk_60, 0);
+                work->mLabelPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], work->mRow + 1, -1, 0);
+                work->mRecordPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x1f, -1, 0);
+                SetPictureAlpha(work->mRecordPicture, 0);
             }
             RandomizePictureAnimTime(work->mPicture);
             PlaceInfoMenuEntry(work, 0);
@@ -933,7 +934,7 @@ void AdvanceInfoMenuEntry(void) {
                     PlaySoundEffect(2);
                     sceneFunc = gInfoMenuSceneFuncs[work->mRow];
                     if (sceneFunc != NULL) {
-                        work->mUnk_80 = sceneFunc;
+                        work->mNextSceneFunc = sceneFunc;
                         gInfoMenuCloseRequested = TRUE;
                         work->mState = 0xc7;
                     } else {
@@ -950,9 +951,9 @@ void AdvanceInfoMenuEntry(void) {
             }
             UpdateTitleWobble(work);
             anchor = work->mPicture;
-            PlacePicture(work->mUnk_5c, anchor->mX, anchor->mY, 0x26);
+            PlacePicture(work->mLabelPicture, anchor->mX, anchor->mY, 0x26);
             anchorCopy = work->mPicture;
-            PlacePicture(work->mUnk_60, anchorCopy->mX, anchorCopy->mY, 0x24);
+            PlacePicture(work->mRecordPicture, anchorCopy->mX, anchorCopy->mY, 0x24);
             if (gInfoMenuState == 4) {
                 work->mState = 0x63;
             }
@@ -973,19 +974,19 @@ void AdvanceInfoMenuEntry(void) {
             break;
         case 0x63:
             FreePictureAndClearPointer(&work->mPicture);
-            FreePictureAndClearPointer(&work->mUnk_5c);
-            FreePictureAndClearPointer(&work->mUnk_60);
+            FreePictureAndClearPointer(&work->mLabelPicture);
+            FreePictureAndClearPointer(&work->mRecordPicture);
             work->mRemoveRequested = TRUE;
             break;
         case 0xc7:
-            if (work->mUnk_80 == NULL) {
+            if (work->mNextSceneFunc == NULL) {
                 return;
             }
             gInfoMenuState = 6;
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0x1e) {
-                gInfoMenuNextScene = work->mUnk_80;
-                work->mUnk_80 = NULL;
+                gInfoMenuNextScene = work->mNextSceneFunc;
+                work->mNextSceneFunc = NULL;
             }
             break;
     }
@@ -998,7 +999,7 @@ void PlaceInfoMenuEntry(struct TitlePictureWork *work, s32 centered) {
     if (centered == 0) {
         y = work->mRow * 0x24 + 0x28;
         PlacePicture(work->mPicture, 0x80, y, 0x28);
-        PlacePicture(work->mUnk_5c, 0x80, y, 0x26);
+        PlacePicture(work->mLabelPicture, 0x80, y, 0x26);
     } else {
         PlacePicture(work->mPicture, 0x80, 0x68, 0x28);
     }
@@ -1421,12 +1422,12 @@ void AdvanceInfoMenuButton(void) {
                 SetPictureAnim(work->mPicture, 7);
             } else if (goneKind == 2) {
                 rightButton = work->mPicture;
-                if (rightButton->mCellAnim == 0) {
+                if (rightButton->mCellAnim == NULL) {
                     SetPictureAnim(rightButton, 9);
                 }
             } else if (goneKind == 3) {
                 backButton = work->mPicture;
-                if (backButton->mCellAnim == 0) {
+                if (backButton->mCellAnim == NULL) {
                     SetPictureAnim(backButton, 4);
                 }
             }

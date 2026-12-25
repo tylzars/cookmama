@@ -71,9 +71,9 @@ void LoadPieceCounter(s32 stepNumber) {
 
     cooking = GetCooking();
     if (stepNumber != 0) {
-        OS_SPrintf(names[0].mSource.mCharsName + 0x11, "%02d_ic%02d.NCGR", stepNumber, cooking->mUnk_14);
-        OS_SPrintf(names[0].mSource.mCellsName + 0x11, "%02d_ic%02d.NCER", stepNumber, cooking->mUnk_14);
-        OS_SPrintf(gPieceCounterPaletteName + 0x11, "%02d_ic%02d.NCLR", stepNumber, cooking->mUnk_14);
+        OS_SPrintf(names[0].mSource.mCharsName + 0x11, "%02d_ic%02d.NCGR", stepNumber, cooking->mStepVariant);
+        OS_SPrintf(names[0].mSource.mCellsName + 0x11, "%02d_ic%02d.NCER", stepNumber, cooking->mStepVariant);
+        OS_SPrintf(gPieceCounterPaletteName + 0x11, "%02d_ic%02d.NCLR", stepNumber, cooking->mStepVariant);
         LoadPictureFiles(&names[0], &gPieceCounterFiles);
         LoadPaletteRange(1, 2, 8, 1, gPieceCounterPaletteName);
         return;

@@ -246,7 +246,7 @@ struct SingleStep gSingleSteps[29] = {
      "\x82\xde\x82\xb8\x82\xa9\x82\xb5\x82\xad\x82\xc8\x82\xe9\x82\xe6\x81I"},
     {-1, 0, 0, 0},
 };
-struct Unk0209ff90 gSingleStepTexts[28] = {
+struct LanguageStrings gSingleStepTexts[28] = {
     {{"Move the knife and cut!\n\tAs you advance it becomes\n\tmore difficult!",
       "Move the knife and cut!  As you advance it becomes more difficult!", "blank", "blank", "blank"}},
     {{"Cook according to the \n\tdirections!\n\tAs you advance it becomes\n\tmore difficult!",
@@ -320,7 +320,7 @@ struct Unk0209ff90 gSingleStepTexts[28] = {
       "Add to the bowl what you \n\tsee on upper screen! \n\tAs you advance it becomes \n\tmore difficult!", "blank",
       "blank", "blank"}},
 };
-struct Unk0209ff90 gSingleStepTitles[28] = {
+struct LanguageStrings gSingleStepTitles[28] = {
     {{"%Cut!", "%blank", "%blank", "%blank", "%blank"}},
     {{"%Fry!", "%blank", "%blank", "%blank", "%blank"}},
     {{"%Stew!", "%blank", "%blank", "%blank", "%blank"}},
@@ -5549,7 +5549,7 @@ void AdvanceCooking(void) {
         }
     }
     *nextScene = gCookingNextScene;
-    SetIntroPlaying(1);
+    SetIntroPlaying(TRUE);
 }
 
 s32 RefreshCurrentStep(void) {
@@ -5561,7 +5561,7 @@ s32 RefreshCurrentStep(void) {
     cooking = GetCooking();
     cooking->mStepId = cooking->mSteps[cooking->mStepIndex].mStepId;
     cooking->mStepInfo = GetStepInfo(cooking->mStepId);
-    cooking->mUnk_14 = cooking->mStepInfo->mUnk_0c;
+    cooking->mStepVariant = cooking->mStepInfo->mVariant;
     mode = cooking->mCookMode;
     if (mode != 1) {
         return mode;
@@ -5727,7 +5727,7 @@ struct CookingState *GetCooking(void) {
 
 struct Recipe *GetRecipe(s32 recipeId) {
     gRecipes[recipeId].mName = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mName;
-    gRecipes[recipeId].mUnk_08 = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mUnk_04;
+    gRecipes[recipeId].mNameQuestion = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mNameQuestion;
     gRecipes[recipeId].mUnk_0c = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mUnk_08;
     return &gRecipes[recipeId];
 }
@@ -5766,7 +5766,7 @@ struct StepInfo *GetStepInfo(s32 stepId) {
     cooking = GetCooking();
     if (cooking->mCookMode == 4) {
         singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
-        gStepInfos[stepId].mTitle = gSingleStepTitles[singleIndex].mUnk_00[GetLanguage()];
+        gStepInfos[stepId].mTitle = gSingleStepTitles[singleIndex].mLanguages[GetLanguage()];
     } else {
         gStepInfos[stepId].mTitle = gStepTitles[stepId].mUnk_00[GetLanguage()];
     }
@@ -5779,7 +5779,7 @@ void *GetRecipeChange(s32 index) {
 }
 
 struct SingleStep *GetSingleStep(s32 index) {
-    gSingleSteps[index].mText = gSingleStepTexts[index].mUnk_00[GetLanguage()];
+    gSingleSteps[index].mText = gSingleStepTexts[index].mLanguages[GetLanguage()];
     return &gSingleSteps[index];
 }
 
@@ -6082,6 +6082,6 @@ s32 GetNewRecipeId(void) {
     return gNewRecipeId;
 }
 
-void SetNewRecipeId(s32 a0) {
-    gNewRecipeId = a0;
+void SetNewRecipeId(s32 recipeId) {
+    gNewRecipeId = recipeId;
 }

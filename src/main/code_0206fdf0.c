@@ -126,7 +126,7 @@ void SauteInit(void) {
     gSauteRecipeIndex = 1;
     gSauteNextScene = NULL;
     for (; row < 0x18; row++) {
-        if (scene->mUnk_14 == gSauteRecipes[row].mVariant) {
+        if (scene->mStepVariant == gSauteRecipes[row].mVariant) {
             gSauteRecipeIndex = row;
         }
     }

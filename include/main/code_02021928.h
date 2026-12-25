@@ -22,8 +22,8 @@ struct StepResultWork {
     /* 30 */ s32 mScaleTurnCount;
     /* 34 */ s32 mMusicVolume;
     /* 38 */ struct Picture *mOj01Picture;
-    /* 3c */ struct Picture *mUnk_3c;
-    /* 40 */ struct Picture *mUnk_40;
+    /* 3c */ struct Picture *mLeadInPicture;
+    /* 40 */ struct Picture *mResultAnimPicture;
     /* 44 */ struct Picture *mUnk_44;
     /* 48 */ struct Picture *mResultPicture;
 };

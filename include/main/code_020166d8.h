@@ -4,13 +4,13 @@
 #include "code_0200ee24.h"
 
 struct Unk02016898;
-struct Unk02016978;
+struct StartConnectMessage;
 struct Unk02016c40;
 struct Unk02016ca4;
 struct Unk02016cf8;
 struct Unk02016ee0;
 struct Unk02016f28;
-struct Unk02016fa8;
+struct StartScanMessage;
 struct ScannedParent;
 struct ScanBssDesc;
 struct RandomState;
@@ -20,12 +20,12 @@ struct Unk02016898 {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk02016978 {
+struct StartConnectMessage {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mResultCode;
     /* 4 */ u8 pad_04[0x4];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* 8 */ u16 mReplyState;
+    /* a */ u16 mOwnAid;
 };
 
 struct Unk02016c40 {
@@ -53,21 +53,16 @@ struct Unk02016f28 {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk02016fa8 {
+struct StartScanMessage {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mResultCode;
     /* 4 */ u8 pad_04[0x4];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mReplyState;
 };
 
 struct ScannedParent {
     /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u8 mBssid;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
-    /* 24 */ u8 mUnk_24;
-    /* 25 */ u8 mUnk_25;
+    /* 20 */ u8 mBssid[6];
     /* 26 */ u8 pad_26[0x2];
 };
 
@@ -101,7 +96,7 @@ s32 SetWirelessState(s32 state);
 s32 StartWireless(s32 mode, s32 state);
 s32 GetNextTgid(void);
 void EndScanCallback(struct Unk02016898 *message);
-void StartConnectCallback(struct Unk02016978 *message);
+void StartConnectCallback(struct StartConnectMessage *message);
 void ClearScannedParents(void);
 void WirelessResetCallback(struct Unk02016c40 *message, s32 unused);
 void PowerOffCallback(struct Unk02016ca4 *message, s32 unused);
@@ -109,15 +104,15 @@ void PowerOnCallback(struct Unk02016cf8 *message);
 void InitScanParam(void);
 void DisableCallback(struct Unk02016ee0 *message, s32 unused);
 void EnableCallback(struct Unk02016f28 *message, s32 unused);
-void StartScanCallback(struct Unk02016fa8 *message);
+void StartScanCallback(struct StartScanMessage *message);
 
 #include "code_0200efa4.h"
 
 struct Unk02017360;
-struct Unk02017434;
-struct Unk020175e4;
+struct StartParentMessage;
+struct PortReceiveMessage;
 struct Unk020177bc;
-struct Unk0201790c;
+struct MeasureChannelMessage;
 struct OwnerNickName;
 struct OwnerInfoStart;
 struct Unk02017b00;
@@ -129,21 +124,21 @@ struct Unk02017360 {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk02017434 {
+struct StartParentMessage {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mResultCode;
     /* 4 */ u8 pad_04[0x4];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mReplyState;
 };
 
-struct Unk020175e4 {
+struct PortReceiveMessage {
     /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 02 */ u16 mResultCode;
+    /* 04 */ u16 mState;
     /* 06 */ u8 pad_06[0x6];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 0c */ s32 mData;
+    /* 10 */ u16 mLength;
+    /* 12 */ u16 mAid;
 };
 
 struct Unk020177bc {
@@ -152,12 +147,12 @@ struct Unk020177bc {
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk0201790c {
+struct MeasureChannelMessage {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mResultCode;
     /* 4 */ u8 pad_04[0x4];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* 8 */ u16 mChannel;
+    /* a */ u16 mBusyRatio;
 };
 
 struct OwnerNickName {
@@ -178,9 +173,7 @@ struct Unk02017b00 {
 };
 
 struct MacAddress {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 0 */ u16 mHalfwords[3];
     /* 6 */ u8 pad_06[0x2];
 };
 
@@ -200,11 +193,11 @@ s32 FindOrAddScannedParent(void);
 void AdvanceScanChannel(void);
 BOOL IsOwnGameParent(void);
 void SetParentParameterCallback(struct Unk02017360 *message);
-void StartParentCallback(struct Unk02017434 *message);
-void PortReceiveCallback(struct Unk020175e4 *message);
+void StartParentCallback(struct StartParentMessage *message);
+void PortReceiveCallback(struct PortReceiveMessage *message);
 void StoreAidData(u32 aid, s32 data, s32 size);
 void StartMpCallback(struct Unk020177bc *message);
-void MeasureChannelCallback(struct Unk0201790c *message);
+void MeasureChannelCallback(struct MeasureChannelMessage *message);
 void IndicationCallback(struct Unk02017b00 *message);
 BOOL TryStartChannelMeasure(void);
 void InitParentParameter(s32 ggid);

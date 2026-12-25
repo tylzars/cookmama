@@ -64,7 +64,7 @@ void CookAmountInit(void) {
     cooking = GetCooking();
     gCookAmountStage = &cooking->mStage;
     if (cooking->mCookMode != 4) {
-        variant = cooking->mUnk_14;
+        variant = cooking->mStepVariant;
         if (variant >= 2) {
             variant = 1;
         }

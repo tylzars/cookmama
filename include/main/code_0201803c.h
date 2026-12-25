@@ -12,14 +12,9 @@ struct MultiBootChildEvent;
 struct MultiBootParentHeader;
 
 struct MultiBootChildEvent {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 mErrorCode;
     /* 2 */ u8 pad_02[0x8];
-    /* a */ u8 mUnk_0a;
-    /* b */ u8 mUnk_0b;
-    /* c */ u8 mUnk_0c;
-    /* d */ u8 mUnk_0d;
-    /* e */ u8 mUnk_0e;
-    /* f */ u8 mUnk_0f;
+    /* a */ u8 mMacAddress[6];
 };
 
 struct MultiBootParentHeader {
@@ -73,11 +68,11 @@ struct StageProgress;
 
 struct MultiBootHeaderCopy {
     /* 0 */ s32 pad_00[1];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
+    /* 4 */ u16 mRequestedMask;
+    /* 6 */ u16 mDownloadPendingMask;
+    /* 8 */ u16 mDownloadStartedMask;
+    /* a */ u16 mSendCompleteMask;
+    /* c */ u16 mBootedMask;
     /* e */ u8 pad_0e[0x2];
 };
 
@@ -150,7 +145,7 @@ struct StepInfo {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mGameKind;
     /* 08 */ void (*mSceneFunc)();
-    /* 0c */ s16 mUnk_0c;
+    /* 0c */ s16 mVariant;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ char *mTitle;
     /* 14 */ char *mInstructions;
@@ -178,11 +173,11 @@ struct CookingState {
     /* 00c */ u8 mMixScore;
     /* 00d */ u8 pad_0d[0x3];
     /* 010 */ s32 mStepId;
-    /* 014 */ s16 mUnk_14;
+    /* 014 */ s16 mStepVariant;
     /* 016 */ s16 mCookMode;
     /* 018 */ s16 mStarted;
     /* 01a */ s16 mStepStatus;
-    /* 01c */ s16 mUnk_1c;
+    /* 01c */ s16 mHoldIntro;
     /* 01e */ u16 mRecipeChangeIndex;
     /* 020 */ s16 mRecipeStepIndex;
     /* 022 */ s16 mRecipeStepCount;

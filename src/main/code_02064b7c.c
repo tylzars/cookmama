@@ -59,7 +59,7 @@ void PeelShrimpInit(void) {
         cooking->mStage.mStageCount = 0xa;
         gPeelShrimpVariant = 0;
     } else {
-        gPeelShrimpVariant = cooking->mUnk_14;
+        gPeelShrimpVariant = cooking->mStepVariant;
     }
     PeelShrimpLoadScreen();
     PeelShrimpLoad();

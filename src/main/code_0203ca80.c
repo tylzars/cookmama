@@ -58,7 +58,7 @@ void PlaceOnStickInit(void) {
     task = GetCurrentTask();
     gPlaceOnStickCooking = GetCooking();
     if (gPlaceOnStickCooking->mCookMode != 4) {
-        gPlaceOnStickVariant = gPlaceOnStickCooking->mUnk_14 >= 2 ? 1 : gPlaceOnStickCooking->mUnk_14;
+        gPlaceOnStickVariant = gPlaceOnStickCooking->mStepVariant >= 2 ? 1 : gPlaceOnStickCooking->mStepVariant;
     } else {
         gPlaceOnStickVariant = 0;
     }

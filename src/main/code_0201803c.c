@@ -63,19 +63,19 @@ s32 GetMultiBootChildState(s32 aid) {
     }
     MI_CpuCopy8(&gMultiBootHeader, &header, 0xe);
     RestoreSavedInterrupts();
-    if ((header.mUnk_04 & aidBit) != 0) {
+    if ((header.mRequestedMask & aidBit) != 0) {
         return 2;
     }
-    if ((header.mUnk_06 & aidBit) != 0) {
+    if ((header.mDownloadPendingMask & aidBit) != 0) {
         return 3;
     }
-    if ((header.mUnk_08 & aidBit) != 0) {
+    if ((header.mDownloadStartedMask & aidBit) != 0) {
         return 4;
     }
-    if ((header.mUnk_0a & aidBit) != 0) {
+    if ((header.mSendCompleteMask & aidBit) != 0) {
         return 5;
     }
-    return (header.mUnk_0c & aidBit) != 0 ? 6 : 1;
+    return (header.mBootedMask & aidBit) != 0 ? 6 : 1;
 }
 
 void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent *event) {
@@ -89,12 +89,12 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
                 return;
             }
             gMultiBootHeader.mMask = gMultiBootHeader.mMask | (1 << aid);
-            gMultiBootChildren[aid - 1].mMacAddress[0] = event->mUnk_0a;
-            gMultiBootChildren[aid - 1].mMacAddress[1] = event->mUnk_0b;
-            gMultiBootChildren[aid - 1].mMacAddress[2] = event->mUnk_0c;
-            gMultiBootChildren[aid - 1].mMacAddress[3] = event->mUnk_0d;
-            gMultiBootChildren[aid - 1].mMacAddress[4] = event->mUnk_0e;
-            gMultiBootChildren[aid - 1].mMacAddress[5] = event->mUnk_0f;
+            gMultiBootChildren[aid - 1].mMacAddress[0] = event->mMacAddress[0];
+            gMultiBootChildren[aid - 1].mMacAddress[1] = event->mMacAddress[1];
+            gMultiBootChildren[aid - 1].mMacAddress[2] = event->mMacAddress[2];
+            gMultiBootChildren[aid - 1].mMacAddress[3] = event->mMacAddress[3];
+            gMultiBootChildren[aid - 1].mMacAddress[4] = event->mMacAddress[4];
+            gMultiBootChildren[aid - 1].mMacAddress[5] = event->mMacAddress[5];
             gMultiBootChildren[aid - 1].mAid = aid;
             return;
         case 3:
@@ -166,7 +166,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             SetWirelessState(0);
             return;
         case 0xd:
-            switch (event->mUnk_00) {
+            switch (event->mErrorCode) {
                 case 8:
                     if (GetWirelessState() == 0xa) {
                         SetWirelessState(9);

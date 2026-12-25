@@ -237,7 +237,7 @@ char *gAddIngredientsBowlNames[16][5] = {
 void AddIngredientsInit(void) {
     struct Unk0202f834Z *task = GetCurrentTask();
     struct CookingState *scene = GetCooking();
-    s32 recipe = scene->mUnk_14;
+    s32 recipe = scene->mStepVariant;
     s32 stageRecipes[5] = {37, 29, 10, 28, 26};
 
     gAddIngredientsNextScene = NULL;

@@ -49,7 +49,7 @@ void ArrangePlateInit(void) {
     for (i = 0; i < 0x1d; i++) {
         gArrangePlatePictures.mFoodPictures[i] = NULL;
     }
-    variant = cooking->mUnk_14;
+    variant = cooking->mStepVariant;
     if (variant >= 9) {
         variant = 8;
     }

@@ -88,7 +88,7 @@ s32 RiceTimerLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    variant = GetCooking()->mUnk_14 >= 4;
+    variant = GetCooking()->mStepVariant >= 4;
     digit = variant + 0x30;
     background.mSource.mCharsName[0x17] = digit;
     background.mSource.mPaletteName[0x17] = digit;
@@ -135,7 +135,7 @@ void RiceTimerStart(void) {
     PrintStepTitle(&gRiceTimerFiles[1]);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x12c);
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant > 6) {
         variant = 0;
     }

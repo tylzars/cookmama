@@ -47,7 +47,7 @@ void SteamInit(void) {
     s32 variant;
 
     work = GetCurrentTask();
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 2) {
         variant = 1;
     }

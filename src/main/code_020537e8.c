@@ -44,7 +44,7 @@ void DeepFryInit(void) {
     s32 variant;
 
     task = GetCurrentTask();
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 0xd) {
         variant = 0xc;
     }

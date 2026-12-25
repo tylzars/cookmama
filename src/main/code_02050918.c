@@ -51,7 +51,7 @@ void RemoveTendonInit(void) {
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    cooking->mUnk_1c = 1;
+    cooking->mHoldIntro = 1;
     AddCommonTasks(1);
     RequestNextScene(NULL);
     AddTask(RemoveTendonStart, 0x10);
@@ -106,7 +106,7 @@ void RemoveTendonLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 2) {
         variant = 1;
     }
@@ -195,7 +195,7 @@ void RemoveTendonWaitExample(void) {
     } else {
         SetClockFrameCount(gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mClockFrameCount);
     }
-    GetCooking()->mUnk_1c = 0;
+    GetCooking()->mHoldIntro = 0;
     work->mUpdateCallback = RemoveTendonWaitStart;
 }
 

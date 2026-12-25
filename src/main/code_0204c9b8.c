@@ -46,7 +46,7 @@ void RollCoatingInit(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     gRollCoatingCooking = cooking;
-    variant = cooking->mUnk_14;
+    variant = cooking->mStepVariant;
     if (variant >= 6) {
         variant = 5;
     }

@@ -47,7 +47,7 @@ void TitleMenuInit(void) {
     AddTask(AdvanceTitleMenu, 0x10);
     task->mUpdateCallback = TitleMenuUpdate;
     task->mExitCallback = TitleMenuExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
     PlayMusic(1);
 }
 
@@ -626,7 +626,7 @@ void AdvanceIntroWait(void) {
 
     cooking = GetCooking();
     task = GetCurrentTask();
-    if (cooking->mUnk_1c != 0) {
+    if (cooking->mHoldIntro != 0) {
         return;
     }
     SetIntroPlaying(TRUE);
@@ -658,9 +658,9 @@ void AdvanceIntro(void) {
     switch (work->mState) {
         case 0:
             StopMusic();
-            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
-            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 1);
-            SetTasksPaused(1);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, TRUE);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, TRUE);
+            SetTasksPaused(TRUE);
             work->mState = work->mState + 1;
             work->mImageIndex = 0;
             break;
@@ -740,9 +740,9 @@ void AdvanceIntro(void) {
             break;
         case 5:
             FreePictureAndClearPointer((&work->mPicture));
-            SetPictureAnimsPaused(PICTURE_KIND_SUB, 0);
-            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, 0);
-            SetTasksPaused(0);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, FALSE);
+            SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, FALSE);
+            SetTasksPaused(FALSE);
             if (cooking->mCookMode == 4) {
                 PlayMusic(2);
             } else {

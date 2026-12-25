@@ -62,10 +62,10 @@ void AdvanceStepResult(void) {
             }
             PlayMusic(8);
             SetMusicVolume(work->mMusicVolume);
-            PauseMusic(1);
+            PauseMusic(TRUE);
             work->mStateFrames = 0;
             work->mState = -1;
-            SetPictureAnimsPaused(PICTURE_KIND_SUB, 1);
+            SetPictureAnimsPaused(PICTURE_KIND_SUB, TRUE);
             break;
         case -1:
             work->mFirstWeight = 0xf - work->mStateFrames;
@@ -80,7 +80,7 @@ void AdvanceStepResult(void) {
             if (work->mSecondWeight != 0xf) {
                 return;
             }
-            SetSubPicturesHidden(1);
+            SetSubPicturesHidden(TRUE);
             FreeCookUPictures();
             work->mStateFrames = 0;
             work->mState = 1;
@@ -111,7 +111,7 @@ void AdvanceStepResult(void) {
             PlaySoundEffect(0x14 - cooking->mSteps[cooking->mStepIndex].mResult);
             break;
         case 2:
-            if (GetPictureAnimFrame(work->mUnk_3c) < 0xa) {
+            if (GetPictureAnimFrame(work->mLeadInPicture) < 0xa) {
                 if (cooking->mCookMode != 4) {
                     return;
                 }
@@ -171,9 +171,9 @@ void AdvanceStepResult(void) {
                 fullPicture->mScaleX = fullPicture->mScaleY;
                 work->mStateFrames = 0;
                 work->mState = 0x63;
-                cellPicture = work->mUnk_40;
+                cellPicture = work->mResultAnimPicture;
                 SetPictureAnim(cellPicture, cellPicture->mImageIndex + 3);
-                PauseMusic(0);
+                PauseMusic(FALSE);
             }
             if (IsPictureAnimFinished(work->mOj01Picture) == 0) {
                 return;

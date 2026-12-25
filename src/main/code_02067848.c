@@ -158,7 +158,7 @@ void SauteTossInit(void) {
 
     task = GetCurrentTask();
     gSauteTossNextScene = NULL;
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     gSauteTossRecipeIndex = variant;
     if (variant >= 0xc) {
         gSauteTossRecipeIndex = 0;

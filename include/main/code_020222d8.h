@@ -183,7 +183,7 @@ struct MixPictureWork {
     /* 24 */ s32 pad_24[1];
     /* 28 */ struct Picture *mRecipePicture;
     /* 2c */ struct Picture *mUnk_2c;
-    /* 30 */ struct Picture *mUnk_30;
+    /* 30 */ struct Picture *mTranslucentPicture;
 };
 
 extern struct PictureFiles gRecipeFoodFiles[2];
@@ -207,12 +207,12 @@ struct RecipeSelectWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ struct Picture *mUnk_28;
+    /* 28 */ struct Picture *mOpenClosePicture;
     /* 2c */ struct Picture *mUnk_2c;
-    /* 30 */ struct Picture *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
+    /* 30 */ struct Picture *mListFrontPicture;
+    /* 34 */ struct Picture *mListBackPicture;
     /* 38 */ s32 pad_38[3];
-    /* 44 */ struct Picture *mUnk_44;
+    /* 44 */ struct Picture *mModePicture;
     /* 48 */ struct Picture *mUnk_48;
     /* 4c */ struct Picture *mUnk_4c;
 };

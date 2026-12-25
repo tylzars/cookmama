@@ -50,7 +50,7 @@ void CoatInit(void) {
     s32 variant;
 
     task = GetCurrentTask();
-    variant = GetCooking()->mUnk_14;
+    variant = GetCooking()->mStepVariant;
     if (variant >= 9) {
         variant = 8;
     }

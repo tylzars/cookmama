@@ -47,7 +47,7 @@ void StepSelectInit(void) {
     AddTask(ScrollStepSelectBg, 0x10);
     task->mUpdateCallback = StepSelectUpdate;
     task->mExitCallback = StepSelectExit;
-    SetDisplaysOn(1);
+    SetDisplaysOn(TRUE);
     PlayMusic(1);
 }
 
@@ -170,17 +170,17 @@ void AdvanceStepSelect(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            if (GetPictureAnimFrame(work->mUnk_44) < 9) {
+            if (GetPictureAnimFrame(work->mIntroPicture) < 9) {
                 return;
             }
-            SetPictureAnimSpeed(work->mUnk_48, 0x3000);
-            work->mUnk_48->mAlpha = 0x1f;
+            SetPictureAnimSpeed(work->mAfterIntroPicture, 0x3000);
+            work->mAfterIntroPicture->mAlpha = 0x1f;
             PrintRecipeName();
             work->mState++;
             break;
         case 2:
             if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] < 0x129) {
-                SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+                SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
                 SetPictureAnimSpeed(work->mUnk_30, 0x2000);
                 PlaySoundEffect(5);
             }
@@ -199,7 +199,7 @@ void AdvanceStepSelect(void) {
             work->mState = 4;
             break;
         case 4:
-            if (GetPictureAnimFrame(work->mUnk_2c) < 3) {
+            if (GetPictureAnimFrame(work->mOpenClosePicture) < 3) {
                 return;
             }
             PrintStepInfo();
@@ -251,7 +251,7 @@ void AdvanceStepSelect(void) {
                 return;
             }
             PlaySoundEffect(5);
-            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
             work->mState = 4;
             break;
@@ -263,9 +263,9 @@ void AdvanceStepSelect(void) {
             if (gStepSelectState != STEP_SELECT_PICKED) {
                 return;
             }
-            RestartPictureAnim(3, work->mUnk_2c);
+            RestartPictureAnim(3, work->mOpenClosePicture);
             RestartPictureAnim(3, work->mUnk_30);
-            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
             PlaySoundEffect(0x16);
             gStepCheerRequest = 0;
@@ -275,36 +275,36 @@ void AdvanceStepSelect(void) {
         case 0x58:
             CreateStepCards(cooking->mStepIndex);
             gRebuildStepCards = FALSE;
-            RestartPictureAnim(3, work->mUnk_3c);
-            SetPictureAnimSpeed(work->mUnk_3c, 0x4000);
+            RestartPictureAnim(3, work->mRecipeChangePicture);
+            SetPictureAnimSpeed(work->mRecipeChangePicture, 0x4000);
             DeleteTextsOfKind(PICTURE_KIND_SUB);
             work->mState--;
             break;
         case 0x57:
-            if (IsPictureAnimFinished(work->mUnk_3c) != 1) {
+            if (IsPictureAnimFinished(work->mRecipeChangePicture) != TRUE) {
                 return;
             }
-            picture = work->mUnk_3c;
+            picture = work->mRecipeChangePicture;
             SetPictureAnim(picture, picture->mImageIndex);
-            SetPictureAnimSpeed(work->mUnk_3c, 0x4000);
+            SetPictureAnimSpeed(work->mRecipeChangePicture, 0x4000);
             work->mState--;
             break;
         case 0x56:
-            if (IsPictureAnimFinished(work->mUnk_3c) != 1) {
+            if (IsPictureAnimFinished(work->mRecipeChangePicture) != TRUE) {
                 return;
             }
             PrintRecipeName();
             PlaySoundEffect(5);
-            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
             work->mState = 3;
             break;
         case 0x63:
-            if (GetPictureAnimFrame(work->mUnk_2c) == 6 && work->mStateFrames == 0) {
+            if (GetPictureAnimFrame(work->mOpenClosePicture) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 work->mStateFrames = 1;
             }
-            if (IsPictureAnimFinished(work->mUnk_2c) == 1) {
+            if (IsPictureAnimFinished(work->mOpenClosePicture) == TRUE) {
                 gStepSelectState = STEP_SELECT_LEAVING;
                 if (work->mNextSceneFunc != NULL) {
                     work->mStateFrames++;
@@ -314,7 +314,7 @@ void AdvanceStepSelect(void) {
                     }
                 }
             }
-            if (GetPictureAnimFrame(work->mUnk_2c) != 5) {
+            if (GetPictureAnimFrame(work->mOpenClosePicture) != 5) {
                 return;
             }
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
@@ -324,9 +324,9 @@ void AdvanceStepSelect(void) {
 
 void CreateStepSelectPictures(struct StepSelectWork *work) {
     GetCooking();
-    work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 0, 0);
-    PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(work->mUnk_2c, 0);
+    work->mOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 0, 0);
+    PlacePicture(work->mOpenClosePicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mOpenClosePicture, 0);
     work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 1, 0);
     PlacePicture(work->mUnk_30, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mUnk_30, 0);
@@ -336,20 +336,20 @@ void CreateStepSelectPictures(struct StepSelectWork *work) {
     PlacePicture(work->mUnk_38, 0x80, 0x64, 0x3c);
     work->mUnk_38->mScaleX = 0x1080;
     work->mUnk_38->mScaleY = 0x1200;
-    work->mUnk_3c = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 4, -1, 0);
-    PlacePicture(work->mUnk_3c, 0x80, 0x60, 0x1d);
-    work->mUnk_3c = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 5, 0);
-    PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(work->mUnk_3c, 0x3000);
+    work->mRecipeChangePicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 4, -1, 0);
+    PlacePicture(work->mRecipeChangePicture, 0x80, 0x60, 0x1d);
+    work->mRecipeChangePicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 5, 0);
+    PlacePicture(work->mRecipeChangePicture, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mRecipeChangePicture, 0x3000);
     work->mUnk_40 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[4], -1, 3, PICTURE_KEEP_LOOK);
     PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
-    work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 1, 0);
-    PlacePicture(work->mUnk_44, 0x80, 0x60, 2);
-    SetPictureAnimSpeed(work->mUnk_44, 0x3000);
-    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 2, 0);
-    PlacePicture(work->mUnk_48, 0x80, 0x60, 1);
-    SetPictureAnimSpeed(work->mUnk_48, 0);
-    work->mUnk_48->mAlpha = 0;
+    work->mIntroPicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 1, 0);
+    PlacePicture(work->mIntroPicture, 0x80, 0x60, 2);
+    SetPictureAnimSpeed(work->mIntroPicture, 0x3000);
+    work->mAfterIntroPicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 2, 0);
+    PlacePicture(work->mAfterIntroPicture, 0x80, 0x60, 1);
+    SetPictureAnimSpeed(work->mAfterIntroPicture, 0);
+    work->mAfterIntroPicture->mAlpha = 0;
 }
 
 s32 gStepArrowMovedBits;
@@ -858,7 +858,7 @@ void AdvanceRecipeChangeMenu(void) {
                 optionPicture->mScaleX = optionPicture->mScaleY;
             }
             work->mStateFrames = 0;
-            SetTextsVisible(PICTURE_KIND_MAIN, 0);
+            SetTextsVisible(PICTURE_KIND_MAIN, FALSE);
             work->mState = work->mState + 1;
             break;
         case 1:
@@ -980,7 +980,7 @@ void AdvanceRecipeChangeMenu(void) {
             for (i = 0; i < 5; i++) {
                 FreePictureAndClearPointer(&work->mPictures[i]);
             }
-            SetTextsVisible(PICTURE_KIND_MAIN, 1);
+            SetTextsVisible(PICTURE_KIND_MAIN, TRUE);
             work->mState = work->mState + 1;
             work->mRemoveRequested = TRUE;
             break;
