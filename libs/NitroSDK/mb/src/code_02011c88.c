@@ -12,7 +12,7 @@ GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     u32 count;
-    Unk02011f2c *dest;
+    MBUserInfo *dest;
     s32 offset;
     u32 changed;
     u32 bit;
@@ -56,7 +56,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
         offset += 22;
     }
     if (count < 4) {
-        gGameInfoBlock.mMember[count].mUnk_00b = 0;
+        gGameInfoBlock.mMember[count].mChildNo = 0;
     }
     gGameInfoBlock.mChecksum = 0;
     gGameInfoBlock.mChecksum = MBi_calc_cksum(&gGameInfoBlock.mChecksum, 0x68);

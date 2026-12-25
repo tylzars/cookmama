@@ -34,18 +34,18 @@ static inline void MulVecMtx22_inline(const struct MtxFx22 *matrix, const struct
     }
 }
 
-static inline s32 GetOamEffect_inline(const struct Unk0207bd88S *oam) {
+static inline s32 GetOamEffect_inline(const struct PackedOam *oam) {
     s32 effect;
 
-    effect = oam->mUnk_00 & 0x300;
+    effect = oam->mAttr01 & 0x300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->mUnk_00 & 0x30000000);
+    return effect | (oam->mAttr01 & 0x30000000);
 }
 
-static inline s32 GetOamShapeAndSize_inline(const struct Unk0207bd88S *oam) {
-    return oam->mUnk_00 & 0xc000c000;
+static inline s32 GetOamShapeAndSize_inline(const struct PackedOam *oam) {
+    return oam->mAttr01 & 0xc000c000;
 }
 
 static inline void AdjustOamOrigin_inline(const struct MtxFx22 *matrix, s32 shapeSize, s32 effect, struct Vec2Fx *pos) {
@@ -66,7 +66,7 @@ static inline void AdjustOamOrigin_inline(const struct MtxFx22 *matrix, s32 shap
     }
 }
 
-void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct Vec2Fx *origin) {
+void TransformOamByMtx(struct MtxFx22 *matrix, struct PackedOam *oam, struct Vec2Fx *origin) {
     s16 oamX;
     s16 oamY;
     s32 shapeSize;
@@ -74,12 +74,12 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
     s32 effect;
     struct Vec2Fx pos;
 
-    oamX = (u32) (oam->mUnk_00 & 0x1ff0000) >> 0x10;
+    oamX = (u32) (oam->mAttr01 & 0x1ff0000) >> 0x10;
     if (oamX > 0xff) {
         oamX |= 0xff00;
     }
     pos.mX = oamX << 0xc;
-    oamY = oam->mUnk_00 & 0xff;
+    oamY = oam->mAttr01 & 0xff;
     if (oamY > 0x7f) {
         oamY |= 0xff00;
     }
@@ -93,9 +93,9 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
     if (gCurrentCellRenderer->mAffineMode != 0) {
         effectBits = gCurrentCellRenderer->mAffineMode == 2 ? 0x300 : 0x100;
         if (effectBits != 0x100) {
-            oam->mUnk_00 = (oam->mUnk_00 & 0xc1fffcff) | (u32) effectBits;
+            oam->mAttr01 = (oam->mAttr01 & 0xc1fffcff) | (u32) effectBits;
         } else {
-            oam->mUnk_00 = (oam->mUnk_00 & 0xc1fffcff) | effectBits;
+            oam->mAttr01 = (oam->mAttr01 & 0xc1fffcff) | effectBits;
         }
     }
     effect = GetOamEffect_inline(oam);
@@ -103,7 +103,7 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
     AdjustOamOrigin_inline(matrix, shapeSize, effect, &pos);
     pos.mX += origin->mX;
     pos.mY += origin->mY;
-    oam->mUnk_00 = (oam->mUnk_00 & 0xfe00ff00) | (pos.mY >> 0xc) & 0xff | (0x1ff & (pos.mX >> 0xc)) << 0x10;
+    oam->mAttr01 = (oam->mAttr01 & 0xfe00ff00) | (pos.mY >> 0xc) & 0xff | (0x1ff & (pos.mX >> 0xc)) << 0x10;
 }
 
 void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
@@ -116,7 +116,7 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     s32 charName;
     s32 useAffine;
     u16 index;
-    struct Unk0207bd88S *oam;
+    struct PackedOam *oam;
     NNSG2dCellOAMAttrData *attrs;
     NNSG2dCellOAMAttrData *attr;
     void (*before)();
@@ -146,8 +146,8 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     origin.mX = originX;
     originY = affine->mTransY;
     origin.mY = originY;
-    origin.mX = originX - surface->mOrigin.mUnk_00;
-    origin.mY = originY - surface->mOrigin.mUnk_04;
+    origin.mX = originX - surface->mOrigin.mX;
+    origin.mY = originY - surface->mOrigin.mY;
     flip = current->mFlipFlags;
     charName = current->mCharNameBase;
     useAffine = flip == 0 && current->mAffineEntry;
@@ -156,17 +156,17 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
         gCurrentCellRenderer->mVisible = TRUE;
         attrs = cell->mPOamAttrArray;
         attr = &attrs[index];
-        *(u16 *) &oam->mUnk_00 = attrs[index].mAttr0;
+        *(u16 *) &oam->mAttr01 = attrs[index].mAttr0;
         *(u16 *) ((u8 *) oam + 2) = attr->mAttr1;
-        *(u16 *) &oam->mUnk_04 = attr->mAttr2;
+        *(u16 *) &oam->mAttr2 = attr->mAttr2;
         before = surface->mBeforeOamCallback;
         if (before != NULL) {
             before(gCurrentCellRenderer, cell, index);
         }
         if (gCurrentCellRenderer->mVisible != 0) {
-            attr2 = oam->mUnk_04;
+            attr2 = oam->mAttr2;
             transform = useAffine;
-            oam->mUnk_04 = (attr2 & ~0x3ff) | (charName + ((u32) (attr2 << 0x16) >> 0x16)) & 0x3ff;
+            oam->mAttr2 = (attr2 & ~0x3ff) | (charName + ((u32) (attr2 << 0x16) >> 0x16)) & 0x3ff;
             if (transform != 0) {
                 owner = gCurrentCellRenderer;
                 cached = surface->mTarget;
@@ -180,12 +180,12 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
                     } else {
                         flipped.mMtx = cache->mMtx;
                         if ((flipIndex & 1) != 0) {
-                            flipped.mMtx.mUnk_00 = -flipped.mMtx.mUnk_00;
-                            flipped.mMtx.mUnk_04 = -flipped.mMtx.mUnk_04;
+                            flipped.mMtx.mXx = -flipped.mMtx.mXx;
+                            flipped.mMtx.mXy = -flipped.mMtx.mXy;
                         }
                         if ((flipIndex & 2) != 0) {
-                            flipped.mMtx.mUnk_08 = -flipped.mMtx.mUnk_08;
-                            flipped.mMtx.mUnk_0c = -flipped.mMtx.mUnk_0c;
+                            flipped.mMtx.mYx = -flipped.mMtx.mYx;
+                            flipped.mMtx.mYy = -flipped.mMtx.mYy;
                         }
                         affineIndex = owner->mAddAffineCallback(&flipped);
                     }
@@ -199,18 +199,18 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
             } else {
                 affineIndex = OAM_NO_AFFINE_INDEX;
                 if (gCurrentCellRenderer->mFlipFlags != 0) {
-                    shapeSize = oam->mUnk_00 & 0xc000c000;
-                    flipH = (u32) (oam->mUnk_00 << 3) >> 0x1f;
+                    shapeSize = oam->mAttr01 & 0xc000c000;
+                    flipH = (u32) (oam->mAttr01 << 3) >> 0x1f;
                     flipH = IsRendererFlipH(gCurrentCellRenderer) ^ flipH;
-                    flipV = (u32) (oam->mUnk_00 << 2) >> 0x1f;
+                    flipV = (u32) (oam->mAttr01 << 2) >> 0x1f;
                     flipV = IsRendererFlipV(gCurrentCellRenderer) ^ flipV;
-                    oam->mUnk_00 = oam->mUnk_00 & ~0x10000000;
-                    oam->mUnk_00 = oam->mUnk_00 | (flipH << 0x1c);
-                    oam->mUnk_00 = oam->mUnk_00 & ~0x20000000;
-                    oam->mUnk_00 = oam->mUnk_00 | (flipV << 0x1d);
+                    oam->mAttr01 = oam->mAttr01 & ~0x10000000;
+                    oam->mAttr01 = oam->mAttr01 | (flipH << 0x1c);
+                    oam->mAttr01 = oam->mAttr01 & ~0x20000000;
+                    oam->mAttr01 = oam->mAttr01 | (flipV << 0x1d);
                     if (IsRendererFlipH(gCurrentCellRenderer) != 0) {
-                        attr01 = oam->mUnk_00;
-                        oam->mUnk_00 =
+                        attr01 = oam->mAttr01;
+                        oam->mAttr01 =
                             (attr01 & 0xfe00ffff) |
                             (-(gOamWidths[(shapeSize & 0xc000) >> 0xe].mSizes[(shapeSize & 0xc0000000) >> 0x1e] +
                                ((u32) (attr01 << 7) >> 0x17)) &
@@ -218,13 +218,13 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
                                 << 0x10;
                     }
                     if (IsRendererFlipV(gCurrentCellRenderer) != 0) {
-                        *(u8 *) &oam->mUnk_00 =
-                            -(*(u8 *) &oam->mUnk_00 +
+                        *(u8 *) &oam->mAttr01 =
+                            -(*(u8 *) &oam->mAttr01 +
                               gOamHeights[(shapeSize & 0xc000) >> 0xe].mSizes[(shapeSize & 0xc0000000) >> 0x1e]);
                     }
                 }
                 ((struct OamAttr01Bits *) oam)->mX += origin.mX >> 0xc;
-                *(u8 *) &oam->mUnk_00 = *(u8 *) &oam->mUnk_00 + (origin.mY >> 0xc);
+                *(u8 *) &oam->mAttr01 = *(u8 *) &oam->mAttr01 + (origin.mY >> 0xc);
             }
             if (gCurrentCellRenderer->mAddOamCallback(oam, affineIndex, 0) != 1) {
                 return;
@@ -300,21 +300,21 @@ void DrawFlippedOamQuad(s32 *oam) {
 
 void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     u16 index;
-    struct Unk0207bd88S *oam;
+    struct PackedOam *oam;
     NNSG2dCellOAMAttrData *source;
 
     oam = &gCurrentCellRenderer->mOam;
     for (index = 0; index < cell->mNumOAMAttrs; index++) {
         gCurrentCellRenderer->mVisible = TRUE;
         source = &cell->mPOamAttrArray[index];
-        *(u16 *) &oam->mUnk_00 = source->mAttr0;
+        *(u16 *) &oam->mAttr01 = source->mAttr0;
         *(u16 *) ((u8 *) oam + 2) = source->mAttr1;
-        *(u16 *) &oam->mUnk_04 = source->mAttr2;
+        *(u16 *) &oam->mAttr2 = source->mAttr2;
         if (surface->mBeforeOamCallback != NULL) {
             surface->mBeforeOamCallback(gCurrentCellRenderer, cell, index);
         }
         if (gCurrentCellRenderer->mVisible != 0) {
-            DrawFlippedOamQuad(&oam->mUnk_00);
+            DrawFlippedOamQuad(&oam->mAttr01);
         }
         if (surface->mAfterOamCallback != NULL) {
             surface->mAfterOamCallback(gCurrentCellRenderer, cell, index);
@@ -422,7 +422,7 @@ void BeginCellRender(struct CellRenderer *renderer) {
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_PUSH = 0;
         surface = renderer->mSurface;
-        TranslateMtx_inline(-surface->mOrigin.mUnk_00, -surface->mOrigin.mUnk_04, 0);
+        TranslateMtx_inline(-surface->mOrigin.mX, -surface->mOrigin.mY, 0);
         reg_G3_MTX_MODE = 1;
         image = gCurrentCellRenderer->mImageProxy;
         charAddr = HasImageProxyAddress(image, 0) == 0 ? 0 : GetImageProxyAddress(image, 0);

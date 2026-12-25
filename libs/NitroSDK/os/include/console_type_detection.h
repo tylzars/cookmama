@@ -252,13 +252,10 @@ typedef void (*SwitchThreadCallback)(OSThread *current, OSThread *next);
 struct ThreadSystem {
     /* 00 */ u16 mIsNeedRescheduling;
     /* 02 */ u16 mIrqDepth;
-    union {
-        /* 04 */ u16 mUnk_04;
-        /* 04 */ OSThread *mUnk_04B;
-    };
-    /* 08 */ OSThread *mCurrent;
-    /* 0c */ OSThread *mList;
-    /* 10 */ SwitchThreadCallback mSwitchCallback;
+    /* 04 */ OSThread *mCurrent;
+    /* 08 */ OSThread *mList;
+    /* 0c */ SwitchThreadCallback mSwitchCallback;
+    /* 10 */ u8 pad_10[4];
     /* 14 */ OSThread *mThreadTable[16];
 };
 

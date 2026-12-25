@@ -108,11 +108,11 @@ void InitOamManager(void *manager, s32 screen) {
     ReserveOamRange(manager, 0, 0x80, screen);
 }
 
-static inline u8 IsCellRadiusVisible_inline(struct Unk0202ea34 *cell) {
-    return (u8) (cell->mUnk_02 & 0x3f) << 2;
+static inline u8 IsCellRadiusVisible_inline(NNSG2dCellDataWithBR *cell) {
+    return (u8) (cell->mCellAttr & 0x3f) << 2;
 }
 
-BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
+BOOL IsCellRadiusVisible(NNSG2dCellDataWithBR *cell, struct AffineTransform *mtx, struct RendererSurface *surface) {
     s32 radius;
     s32 deltaY;
     s32 deltaX;
@@ -122,8 +122,8 @@ BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, str
     s32 bottom;
 
     radius = IsCellRadiusVisible_inline(cell) << 0xc;
-    deltaX = mtx->mUnk_10 - surface->mOrigin.mUnk_00;
-    deltaY = mtx->mUnk_14 - surface->mOrigin.mUnk_04;
+    deltaX = mtx->mTransX - surface->mOrigin.mX;
+    deltaY = mtx->mTransY - surface->mOrigin.mY;
     bottom = deltaY + radius;
     top = deltaY - radius;
     left = deltaX - radius;
@@ -134,7 +134,7 @@ BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, str
     return FALSE;
 }
 
-BOOL IsCellRectVisible(struct CellRectView *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface) {
+BOOL IsCellRectVisible(struct CellRectView *cell, struct AffineTransform *mtx, struct RendererSurface *surface) {
     struct CellRect *rect;
     s32 deltaX;
     s32 deltaY;
@@ -144,8 +144,8 @@ BOOL IsCellRectVisible(struct CellRectView *cell, struct Unk0202e9acB *mtx, stru
     s32 minY;
 
     rect = &cell->mRect;
-    deltaX = mtx->mUnk_10 - surface->mOrigin.mUnk_00;
-    deltaY = mtx->mUnk_14 - surface->mOrigin.mUnk_04;
+    deltaX = mtx->mTransX - surface->mOrigin.mX;
+    deltaY = mtx->mTransY - surface->mOrigin.mY;
     minX = deltaX + (rect->mMinX << 0xc);
     maxX = deltaX + (rect->mMaxX << 0xc);
     minY = deltaY + (rect->mMinY << 0xc);
@@ -161,8 +161,8 @@ BOOL IsCellRectVisible(struct CellRectView *cell, struct Unk0202e9acB *mtx, stru
 
 void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surface) {
     InitRendererSurface(surface);
-    surface->mOrigin.mUnk_00 = 0;
-    surface->mOrigin.mUnk_04 = 0;
+    surface->mOrigin.mX = 0;
+    surface->mOrigin.mY = 0;
     surface->mWidth = 0x100000;
     surface->mHeight = 0xc0000;
     surface->mAddOamCallback = NULL;
@@ -176,7 +176,7 @@ void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surfa
 void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *mainSurface,
                      struct RendererSurface *subSurface) {
     s32 *originWords;
-    struct Unk0202e848Y origin;
+    struct Vec2Fx origin;
 
     InitRendererSurface(mainSurface);
     InitRendererSurface(subSurface);
@@ -325,9 +325,8 @@ void LoadBackground(void *names, void *keepOut) {
             return;
         }
     }
-    SetupBg(record->mSource.mTarget, files.mScreenMap, (struct Unk0207ae64 *) files.mChars,
-            (struct PaletteDataView *) files.mPalette, NULL, NULL, (s32) record->mSource.mPaletteName,
-            record->mSource.pad_18[0]);
+    SetupBg(record->mSource.mTarget, files.mScreenMap, files.mChars, (struct PaletteDataView *) files.mPalette, NULL,
+            NULL, (s32) record->mSource.mPaletteName, record->mSource.pad_18[0]);
     if (record->mSource.mCellAnimsName == NULL || keepOut == NULL) {
         ReleasePictureFiles(&files);
         return;

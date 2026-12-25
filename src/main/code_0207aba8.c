@@ -7,6 +7,7 @@
 #include "code_020066a0.h"
 #include "code_0200c800.h"
 #include "code_02078b2c.h"
+#include "main/code_02018efc.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0207a3a8.h"
 #include "main/code_0207b7cc.h"
@@ -332,7 +333,7 @@ void SetAffineExtBgControl(s32 bgIndex, s32 sizeCode, s32 areaOver, s32 screenBa
     *reg = (*reg & 0x43) | (u16) ((sizeCode << 0xe) | (screenBase << 8) | (charBase << 2) | (areaOver << 0xd));
 }
 
-void SetupTextBg(s32 bgIndex, struct Unk0207ae64 *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase) {
+void SetupTextBg(s32 bgIndex, void *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase) {
     SetTextBgControl(bgIndex, FindBgSize(gTextBgSizes, width, height)->mSizeCode, (s32) colorMode, screenBase,
                      charBase);
 }
@@ -389,18 +390,18 @@ static inline void LoadChar(s32 bgIndex, void *source, s32 size, s32 offset) {
     MI_DmaCopy16(GXi_DmaId, source, CharBase(bgIndex) + offset, size);
 }
 
-void UploadBgChars(s32 bgIndex, struct Unk0207ae64 *chars, struct CharPosition *position) {
+void UploadBgChars(s32 bgIndex, struct CharsData *chars, struct CharPosition *position) {
     s32 offset;
 
     offset = 0;
     if (position) {
         s32 tiles = position->mUnk_02 * position->mUnk_04;
-        s32 tileBytes = chars->mUnk_04 == 4 ? 0x40 : 0x20;
+        s32 tileBytes = chars->mTexFormat == 4 ? 0x40 : 0x20;
 
         offset = tiles * tileBytes;
     }
-    DC_FlushRange(chars->mUnk_14, chars->mUnk_10);
-    LoadChar(bgIndex, chars->mUnk_14, chars->mUnk_10, offset);
+    DC_FlushRange(chars->mData, chars->mSize);
+    LoadChar(bgIndex, chars->mData, chars->mSize, offset);
 }
 
 static inline u8 *ScreenBase(s32 bgIndex) {
@@ -438,8 +439,7 @@ void UploadBgScreen(s32 bgIndex, struct ScreenData *screen) {
     CopyScreenRect(dest, screen, 0, 0, 0, 0, bgWidth, width, height);
 }
 
-void SetupBgControl(s32 bgIndex, s32 format, struct Unk0207ae64 *colorMode, s32 width, s32 height, s32 screenBase,
-                    s32 charBase) {
+void SetupBgControl(s32 bgIndex, s32 format, void *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase) {
     switch (format) {
         case 0:
             SetupTextBg(bgIndex, colorMode, width, height, screenBase, charBase);

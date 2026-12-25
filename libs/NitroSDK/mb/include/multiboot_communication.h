@@ -23,8 +23,6 @@
 #define MULTIBOOT_USER_NAME_LENGTH 10
 #define MULTIBOOT_PARENT_RECEIVE_DATA_SIZE 8
 
-struct Unk020139d4;
-
 // One scan result of the multiboot parent list; mMessage holds the received message.
 typedef struct ScanEntry {
     /* 000 */ u8 mBssDesc[0xc0];
@@ -97,13 +95,6 @@ enum {
     MULTIBOOT_MODE_CHILD = 2,
 };
 
-typedef struct MBUserInfo {
-    /* 00 */ u8 mUnk_00 : 4;
-    /* 00 */ u8 mChildNo : 4;
-    /* 01 */ u8 mNameLength;
-    /* 02 */ u16 mName[10];
-} MBUserInfo;
-
 typedef struct MBiCacheInfo {
     /* 00 */ u32 mSrc;
     /* 04 */ u32 mLen;
@@ -137,12 +128,6 @@ typedef struct SegmentBuffer {
     /* 1e8 */ MBiCacheList mCacheList;
     /* 258 */ u32 mCardMapping[1];
 } SegmentBuffer;
-
-typedef struct Unk02012770B {
-    /* 00 */ u8 mUnk_0_0 : 4;
-    /* 00 */ u8 mUnk_0_4 : 4;
-    /* 01 */ u8 mUnk_01[21];
-} Unk02012770B;
 
 typedef struct MbSegmentInfo {
     /* 00 */ u32 mRecvAddr;
@@ -199,7 +184,7 @@ typedef struct MB_CommPWork {
     /* 131c */ u32 mStartMpBusy;
     /* 1320 */ u32 mIsStartedEx;
     /* 1324 */ u8 mPadding[28];
-    /* 1340 */ Unk02012770B mChildUser[15];
+    /* 1340 */ MBUserInfo mChildUser[15];
     /* 148a */ u16 mChildversion[15];
     /* 14a8 */ u32 mChildggid[15];
     /* 14e4 */ void (*mParentCallback)(s32 a, s32 b, s32 c);
@@ -218,12 +203,6 @@ typedef struct MB_CommPWork {
     /* 74e0 */ u8 mTaskWork[2048];
     /* 7ce0 */ DataRangeLoadJob mCurTask;
 } MB_CommPWork;
-
-struct Unk020139d4 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
 
 extern MB_CommPWork *mbc;
 extern ScanParam gScanParams;
@@ -258,7 +237,7 @@ u32 MBi_IsCommSizeValid(u32 sendDataSize, u32 receiveDataSize, u32 maxChildren);
 s32 MB_Init(u32 buffer, struct MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 u32 MBi_GetBeaconPeriodDispersion(void);
 void MBi_ChildCallback(WirelessMessage *result);
-void MBi_ChildPortCallback(struct Unk020139d4 *portMessage);
+void MBi_ChildPortCallback(WirelessMessage *portMessage);
 void MBi_ParentCallback(WirelessMessage *result);
 void MBi_OnInitializeDone(void);
 u32 MBi_IsSendEnabled(void);

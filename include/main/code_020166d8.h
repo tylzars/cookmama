@@ -2,23 +2,13 @@
 
 #include "types.h"
 #include "code_0200ee24.h"
+#include "wireless_library_init_and_messaging.h"
 
-struct Unk02016898;
 struct StartConnectMessage;
-struct Unk02016c40;
-struct Unk02016ca4;
-struct Unk02016cf8;
-struct Unk02016ee0;
-struct Unk02016f28;
 struct StartScanMessage;
 struct ScannedParent;
 struct ScanBssDesc;
 struct RandomState;
-
-struct Unk02016898 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
 
 struct StartConnectMessage {
     /* 0 */ u8 pad_00[0x2];
@@ -26,31 +16,6 @@ struct StartConnectMessage {
     /* 4 */ u8 pad_04[0x4];
     /* 8 */ u16 mReplyState;
     /* a */ u16 mOwnAid;
-};
-
-struct Unk02016c40 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk02016ca4 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk02016cf8 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk02016ee0 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk02016f28 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
 };
 
 struct StartScanMessage {
@@ -95,34 +60,26 @@ s32 StartMultiBootParent(u8 *registry);
 s32 SetWirelessState(s32 state);
 s32 StartWireless(s32 mode, s32 state);
 s32 GetNextTgid(void);
-void EndScanCallback(struct Unk02016898 *message);
+void EndScanCallback(WirelessMessage *message);
 void StartConnectCallback(struct StartConnectMessage *message);
 void ClearScannedParents(void);
-void WirelessResetCallback(struct Unk02016c40 *message, s32 unused);
-void PowerOffCallback(struct Unk02016ca4 *message, s32 unused);
-void PowerOnCallback(struct Unk02016cf8 *message);
+void WirelessResetCallback(WirelessMessage *message, s32 unused);
+void PowerOffCallback(WirelessMessage *message, s32 unused);
+void PowerOnCallback(WirelessMessage *message);
 void InitScanParam(void);
-void DisableCallback(struct Unk02016ee0 *message, s32 unused);
-void EnableCallback(struct Unk02016f28 *message, s32 unused);
+void DisableCallback(WirelessMessage *message, s32 unused);
+void EnableCallback(WirelessMessage *message, s32 unused);
 void StartScanCallback(struct StartScanMessage *message);
 
 #include "code_0200efa4.h"
 
-struct Unk02017360;
 struct StartParentMessage;
 struct PortReceiveMessage;
-struct Unk020177bc;
 struct MeasureChannelMessage;
 struct OwnerNickName;
 struct OwnerInfoStart;
-struct Unk02017b00;
 struct MacAddress;
 struct AidDataBuffer;
-
-struct Unk02017360 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
 
 struct StartParentMessage {
     /* 0 */ u8 pad_00[0x2];
@@ -139,12 +96,6 @@ struct PortReceiveMessage {
     /* 0c */ s32 mData;
     /* 10 */ u16 mLength;
     /* 12 */ u16 mAid;
-};
-
-struct Unk020177bc {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
 };
 
 struct MeasureChannelMessage {
@@ -167,11 +118,6 @@ struct OwnerInfoStart {
     /* 2 */ u8 pad_02[0x2];
 };
 
-struct Unk02017b00 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
 struct MacAddress {
     /* 0 */ u16 mHalfwords[3];
     /* 6 */ u8 pad_06[0x2];
@@ -192,13 +138,13 @@ extern struct AidDataBuffer gAidDataBuffers[];
 s32 FindOrAddScannedParent(void);
 void AdvanceScanChannel(void);
 BOOL IsOwnGameParent(void);
-void SetParentParameterCallback(struct Unk02017360 *message);
+void SetParentParameterCallback(WirelessMessage *message);
 void StartParentCallback(struct StartParentMessage *message);
 void PortReceiveCallback(struct PortReceiveMessage *message);
 void StoreAidData(u32 aid, s32 data, s32 size);
-void StartMpCallback(struct Unk020177bc *message);
+void StartMpCallback(WirelessMessage *message);
 void MeasureChannelCallback(struct MeasureChannelMessage *message);
-void IndicationCallback(struct Unk02017b00 *message);
+void IndicationCallback(WirelessMessage *message);
 BOOL TryStartChannelMeasure(void);
 void InitParentParameter(s32 ggid);
 s32 PickRandomChannel(u16 mask);

@@ -101,10 +101,10 @@ void CacheStackAffine(void) {
     } else {
         mtx = &gAffineMtxStack[gMtxStackTop];
     }
-    entry->mMtx.mUnk_00 = (s32) mtx->mXx;
-    entry->mMtx.mUnk_04 = mtx->mXy;
-    entry->mMtx.mUnk_08 = mtx->mYx;
-    entry->mMtx.mUnk_0c = mtx->mYy;
+    entry->mMtx.mXx = (s32) mtx->mXx;
+    entry->mMtx.mXy = mtx->mXy;
+    entry->mMtx.mYx = mtx->mYx;
+    entry->mMtx.mYy = mtx->mYy;
     for (level = (u16) gMtxStackTop; level >= 0; level--) {
         if (group != gStackAffineStates[level].mGroupId) {
             break;

@@ -264,7 +264,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
             if (work->mPortCallbacks[message->mPort] != NULL) {
                 message->mArg = work->mPortCallbackArgs[message->mPort];
                 message->mConnectedAids = work->mConnectedAidBitmap;
-                DC_InvalidateRange(message->mRecvBuf, work->mStatusArea->mUnk_72);
+                DC_InvalidateRange(message->mRecvBuf, work->mStatusArea->mMpRecvBufSize);
                 work->mPortCallbacks[message->mPort](message);
             }
         } else if (commandOrPort == 0x81) {
@@ -277,7 +277,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
         if (commandOrPort == 14) {
             if ((u16) (message->mState + 0xfff5) <= 1) {
                 if (message->mResultCode == 0) {
-                    DC_InvalidateRange(message->mRecvBuf, work->mStatusArea->mUnk_72);
+                    DC_InvalidateRange(message->mRecvBuf, work->mStatusArea->mMpRecvBufSize);
                 }
             }
         }

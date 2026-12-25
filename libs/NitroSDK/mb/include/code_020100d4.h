@@ -2,12 +2,7 @@
 
 #include "types.h"
 #include "multiboot_communication.h"
-
-typedef struct Unk0200ff24B {
-    /* 00 */ u8 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-} Unk0200ff24B;
+#include "multiboot_request_data_pieces.h"
 
 typedef struct ChildMessageBuffer {
     /* 00 */ u8 mKind;

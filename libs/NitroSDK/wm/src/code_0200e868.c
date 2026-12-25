@@ -28,9 +28,9 @@ s32 WM_GetMPReceiveBufferSize(void) {
     } else {
         isHost = 0;
     }
-    DC_InvalidateRange(&memberStatus->mMpRecvBufSize, 2);
+    DC_InvalidateRange(&memberStatus->mMpMaxRecvSize, 2);
     sizeStatus = work->mStatusArea;
-    maxRecvSize = sizeStatus->mMpRecvBufSize;
+    maxRecvSize = sizeStatus->mMpMaxRecvSize;
     if (isHost != 1) {
         return ((maxRecvSize + 0x51) & ~0x1f) << 1;
     }
@@ -41,9 +41,9 @@ s32 WM_GetMPReceiveBufferSize(void) {
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     WMArm9Buf *work;
     s32 recordIndex;
-    struct Unk0200e868B *records[16];
-    struct Unk0200e868 *headerView;
-    headerView = (struct Unk0200e868 *) header;
+    WMMpRecvData *records[16];
+    WMMpRecvHeader *headerView;
+    headerView = header;
 
     work = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
@@ -56,17 +56,17 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     if ((work->mStatusArea->mConnectedChildren & (1 << aid)) == 0) {
         return NULL;
     }
-    if (headerView->mUnk_04 == 0) {
+    if (headerView->mCount == 0) {
         return NULL;
     }
-    records[0] = &headerView->mUnk_0a;
+    records[0] = &headerView->mData;
     recordIndex = 0;
     do {
-        if (aid == records[recordIndex]->mUnk_04) {
-            return (WMMpRecvData *) records[recordIndex];
+        if (aid == records[recordIndex]->mAid) {
+            return records[recordIndex];
         }
         recordIndex++;
-        records[recordIndex] = (struct Unk0200e868B *) ((u32) records[recordIndex - 1] + headerView->mUnk_06);
-    } while (recordIndex < header->mCount);
+        records[recordIndex] = (WMMpRecvData *) ((u32) records[recordIndex - 1] + headerView->mLength);
+    } while (recordIndex < headerView->mCount);
     return NULL;
 }

@@ -1077,7 +1077,7 @@ struct RecipeTexts gRecipeTexts[82] = {
       {0, 0, 0},
       {0, 0, 0}}},
 };
-struct Unk020a2940 gStepTitles[296] = {
+struct LanguageStrings gStepTitles[296] = {
     {{"NONE", "%0", "%0", "%0", "%0"}},
     {{"%Cut!", "%0", "%0", "%0", "%0"}},
     {{"%Cut!", "%0", "%0", "%0", "%0"}},
@@ -1375,7 +1375,7 @@ struct Unk020a2940 gStepTitles[296] = {
     {{"%Make a sandwich!", "%0", "%0", "%0", "%0"}},
     {{"%Roll the sushi!", "%0", "%0", "%0", "%0"}},
 };
-struct Unk020a4060 gStepInstructions[296] = {
+struct LanguageStrings gStepInstructions[296] = {
     {{"NONE", "%0", "%0", "%0", "%0"}},
     {{"Slice the konnyaku by $cutting up and down with $your knife.",
       "Slice the konnyaku by cutting up and down with your knife.", "0", "0", "0"}},
@@ -5768,9 +5768,9 @@ struct StepInfo *GetStepInfo(s32 stepId) {
         singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
         gStepInfos[stepId].mTitle = gSingleStepTitles[singleIndex].mLanguages[GetLanguage()];
     } else {
-        gStepInfos[stepId].mTitle = gStepTitles[stepId].mUnk_00[GetLanguage()];
+        gStepInfos[stepId].mTitle = gStepTitles[stepId].mLanguages[GetLanguage()];
     }
-    gStepInfos[stepId].mInstructions = gStepInstructions[stepId].mUnk_00[GetLanguage()];
+    gStepInfos[stepId].mInstructions = gStepInstructions[stepId].mLanguages[GetLanguage()];
     return &gStepInfos[stepId];
 }
 
@@ -6007,7 +6007,7 @@ void UnlockSingleSteps(void) {
     }
 }
 
-// FALSE for a step a mixed dish skips. Without a step id, only the last step (position a0) is checked.
+// FALSE for a step a mixed dish skips. With no step id, checks the step at position only if it is the recipe's last.
 BOOL IsStepKeptInMix(s32 position, s32 stepId) {
     BOOL kept;
     struct CookingState *cooking;

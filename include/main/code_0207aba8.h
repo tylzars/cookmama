@@ -6,7 +6,7 @@
 struct CellRenderer;
 struct CellTransferStateView;
 struct ScreenData;
-struct Unk0207ae64;
+struct CharsData;
 struct CharPosition;
 struct PaletteDataView;
 struct PaletteSlotTable;
@@ -57,16 +57,15 @@ extern struct CellRenderer *gCurrentCellRenderer;
 
 void CopyTextScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                         s32 width, s32 height);
-void SetupBgControl(s32 bgIndex, s32 format, struct Unk0207ae64 *colorMode, s32 width, s32 height, s32 screenBase,
-                    s32 charBase);
+void SetupBgControl(s32 bgIndex, s32 format, void *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase);
 void UploadBgScreen(s32 bgIndex, struct ScreenData *screen);
-void UploadBgChars(s32 bgIndex, struct Unk0207ae64 *chars, struct CharPosition *position);
+void UploadBgChars(s32 bgIndex, struct CharsData *chars, struct CharPosition *position);
 void UploadBgPalette(s32 bgIndex, struct PaletteDataView *pltt, struct ScreenData *screen,
                      struct PaletteSlotTable *slots);
 void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct PaletteDataView *pltt, struct PaletteSlotTable *slots);
 void SetupAffineExtBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 charBase);
 void SetupAffineBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 charBase);
-void SetupTextBg(s32 bgIndex, struct Unk0207ae64 *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase);
+void SetupTextBg(s32 bgIndex, void *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase);
 void SetAffineExtBgControl(s32 bgIndex, s32 sizeCode, s32 areaOver, s32 screenBase, s32 charBase);
 void SetAffineBgControl(s32 bgIndex, s32 sizeCode, s32 areaOver, s32 screenBase, s32 charBase);
 void SetTextBgControl(s32 bgIndex, s32 sizeCode, s32 colorMode, s32 screenBase, s32 charBase);

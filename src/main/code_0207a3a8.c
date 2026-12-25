@@ -55,7 +55,7 @@ void CopyScreenRect16(s32 dest, struct ScreenData *screen, s32 srcX, s32 srcY, s
     }
 }
 
-void UploadBgData(s32 bgIndex, void *screen, struct Unk0207ae64 *chars, struct PaletteDataView *pltt,
+void UploadBgData(s32 bgIndex, void *screen, struct CharsData *chars, struct PaletteDataView *pltt,
                   struct CharPosition *position, struct PaletteSlotTable *slots) {
     if (pltt != NULL && screen != NULL) {
         UploadBgPalette(bgIndex, pltt, screen, slots);
@@ -69,12 +69,12 @@ void UploadBgData(s32 bgIndex, void *screen, struct Unk0207ae64 *chars, struct P
     UploadBgScreen(bgIndex, screen);
 }
 
-void SetupBg(s32 bgIndex, struct ScreenData *screen, struct Unk0207ae64 *chars, struct PaletteDataView *pltt,
+void SetupBg(s32 bgIndex, struct ScreenData *screen, struct CharsData *chars, struct PaletteDataView *pltt,
              struct CharPosition *position, struct PaletteSlotTable *slots, s32 screenBase, s32 charBase) {
-    struct Unk0207ae64 *charData;
+    struct CharsData *charData;
 
     charData = chars;
-    SetupBgControl(bgIndex, screen->mFormat, screen->mColorMode == 0 ? NULL : (struct Unk0207ae64 *) 1, screen->mWidth,
+    SetupBgControl(bgIndex, screen->mFormat, screen->mColorMode == 0 ? NULL : (void *) 1, screen->mWidth,
                    screen->mHeight, screenBase, charBase);
     UploadBgData(bgIndex, screen, charData, pltt, position, slots);
 }

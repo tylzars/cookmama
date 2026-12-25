@@ -11,7 +11,7 @@ void MI_CpuFill8(void *dstp, u32 data, u32 size);
 
 s32 MBi_CommParentSendDLFileInfo(void) {
     u8 requestCounts[16];
-    Unk0200ff24B message;
+    MBCommParentBlockHeader message;
     u16 aid;
     u8 searchCount;
     u8 fid;
@@ -48,9 +48,9 @@ s32 MBi_CommParentSendDLFileInfo(void) {
             }
         }
     }
-    message.mUnk_00 = 3;
-    message.mUnk_02 = candidateFile;
-    sendBlock = MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &message, (u8 *) mbc);
+    message.mType = 3;
+    message.mFid = candidateFile;
+    sendBlock = MBi_MakeParentSendBuffer(&message, (u8 *) mbc);
     if (sendBlock != NULL) {
         MI_CpuCopy8(&mbc->mFileInfo[candidateFile], sendBlock, 228);
     }

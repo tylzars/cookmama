@@ -321,11 +321,11 @@ void MBi_ParentCallback(WirelessMessage *result) {
     }
 }
 
-void MBi_ChildPortCallback(struct Unk020139d4 *portMessage) {
-    if (portMessage->mUnk_02 != 0) {
+void MBi_ChildPortCallback(WirelessMessage *portMessage) {
+    if (portMessage->mResultCode != 0) {
         return;
     }
-    switch (portMessage->mUnk_04) {
+    switch (portMessage->mState) {
         case 7:
             break;
         case 9:

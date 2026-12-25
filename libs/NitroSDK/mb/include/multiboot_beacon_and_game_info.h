@@ -2,11 +2,12 @@
 
 #include "types.h"
 
-typedef struct Unk02011f2c {
+typedef struct MBUserInfo {
     /* 00 */ u8 mUnk_00 : 4;
-    /* 00 */ u8 mUnk_00b : 4;
-    /* 01 */ u8 mUnk_01[21];
-} Unk02011f2c;
+    /* 00 */ u8 mChildNo : 4;
+    /* 01 */ u8 mNameLength;
+    /* 02 */ u16 mName[10];
+} MBUserInfo;
 
 typedef struct GameInfoBlock {
     /* 00 */ u32 mGgid;
@@ -23,7 +24,7 @@ typedef struct GameInfoBlock {
         u8 mB;
     } mSizeOrPlayerFlag;
     /* 0e */ u16 mDataOrChangeFlag;
-    /* 10 */ Unk02011f2c mMember[4];
+    /* 10 */ MBUserInfo mMember[4];
     /* 68 */ u8 mUserVolatData[8];
 } GameInfoBlock;
 

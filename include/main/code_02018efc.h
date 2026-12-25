@@ -35,8 +35,6 @@ struct ScreenData;
 struct LanguageStrings;
 struct RecipeTexts;
 struct RecipeText;
-struct Unk020a2940;
-struct Unk020a4060;
 struct StepInfo;
 struct Recipe;
 struct PauseTextSlots;
@@ -70,14 +68,6 @@ struct RecipeText {
 
 struct RecipeTexts {
     /* 0 */ struct RecipeText mLanguages[5];
-};
-
-struct Unk020a2940 {
-    /* 0 */ char *mUnk_00[5];
-};
-
-struct Unk020a4060 {
-    /* 0 */ char *mUnk_00[5];
 };
 
 // A recipe. mStepIds ends with 0; an id above 0x129 is a recipe change entry (id - 0x129).
@@ -148,8 +138,8 @@ extern struct LanguageStrings gSingleStepTitles[28];
 extern struct RecipeChange gRecipeChanges[23];
 extern char *gMixNames[1][100][7];
 extern struct RecipeTexts gRecipeTexts[82];
-extern struct Unk020a2940 gStepTitles[296];
-extern struct Unk020a4060 gStepInstructions[296];
+extern struct LanguageStrings gStepTitles[296];
+extern struct LanguageStrings gStepInstructions[296];
 extern struct StepInfo gStepInfos[297];
 extern struct Recipe gRecipes[81];
 extern void (*gCookingNextScene)();

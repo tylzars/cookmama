@@ -251,7 +251,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                 mbc->mChildggid[child - 1] = message.mGgid;
                 mbc->mChildversion[child - 1] = message.mVersion;
                 MI_CpuCopy8(message.mUserInfo, &mbc->mChildUser[child - 1], 22);
-                mbc->mChildUser[child - 1].mUnk_0_4 = child;
+                mbc->mChildUser[child - 1].mChildNo = child;
                 MBi_CommChangeParentState(child, 10, (s32) message.mUserInfo);
             }
             if (childValue != 10) {
@@ -376,8 +376,8 @@ void MBi_CommParentRecvData(void *header) {
 }
 
 s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask) {
-    Unk0200ff24B message;
-    message.mUnk_00 = messageKind;
-    MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &message, (u8 *) mbc);
+    MBCommParentBlockHeader message;
+    message.mType = messageKind;
+    MBi_MakeParentSendBuffer(&message, (u8 *) mbc);
     return MBi_BlockHeaderEnd(6, childMask, mbc);
 }

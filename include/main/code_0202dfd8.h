@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
+#include "cell_data_unpack.h"
+#include "main/code_0207a3a8.h"
 // Affine index of an entry or matrix that has no affine slot.
 #define OAM_NO_AFFINE_INDEX 0xfffe
 
@@ -11,30 +13,19 @@ struct MemoryBlock;
 struct CellRenderer;
 struct RendererSurface;
 struct SubSurfaceOrigin;
-struct Unk0202e848Y;
 struct CellRectView;
-struct Unk0202e9acB;
 struct CellRect;
-struct Unk0202ea34;
 struct VramBlock;
 struct OamEntry;
 struct OamManager;
 struct ImageProxyView;
 struct ScreenData;
-struct Unk0207ae64;
 struct CharPosition;
-struct Unk0207bd88S;
 struct AffineTransform;
 struct AffineIndexPair;
-struct Unk0207bd88W;
 struct PictureFiles;
 struct MainHeapView;
 struct AffineCacheEntry;
-
-struct Unk0207bd88S {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 enum RendererOverwrite {
     UNK0202E848_84_0 = 0,
@@ -62,7 +53,7 @@ struct CellRenderer {
     /* 2c */ struct AffineTransform *mMtx;
     /* 30 */ s32 mVisible;
     /* 34 */ s32 mDepth;
-    /* 38 */ struct Unk0207bd88S mOam;
+    /* 38 */ struct PackedOam mOam;
     /* 40 */ s32 mMtxXx;
     /* 44 */ s32 mMtxXy;
     /* 48 */ s32 mMtxXz;
@@ -88,13 +79,20 @@ struct CellRenderer {
     /* 94 */ u16 mPaletteOffset;
 };
 
-struct Unk0202e848Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct Vec2Fx {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+};
+
+struct MtxFx22 {
+    /* 0 */ s32 mXx;
+    /* 4 */ s32 mXy;
+    /* 8 */ s32 mYx;
+    /* c */ s32 mYy;
 };
 
 struct RendererSurface {
-    /* 00 */ struct Unk0202e848Y mOrigin;
+    /* 00 */ struct Vec2Fx mOrigin;
     /* 08 */ s32 mWidth;
     /* 0c */ s32 mHeight;
     /* 10 */ s32 mEnabled;
@@ -114,7 +112,7 @@ struct RendererSurface {
 };
 
 struct SubSurfaceOrigin {
-    /* 0 */ struct Unk0202e848Y mOrigin;
+    /* 0 */ struct Vec2Fx mOrigin;
 };
 
 struct CellRect {
@@ -127,17 +125,6 @@ struct CellRect {
 struct CellRectView {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ struct CellRect mRect;
-};
-
-struct Unk0202e9acB {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk0202ea34 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
 };
 
 enum OamScreen { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
@@ -163,14 +150,6 @@ struct ImageProxyView {
     /* 20 */ s32 mMapping;
 };
 
-struct Unk0207ae64 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 struct CharPosition {
     /* 0 */ u8 pad_00[0x2];
     /* 2 */ u16 mUnk_02;
@@ -190,13 +169,6 @@ struct AffineIndexPair {
     /* 0 */ u16 mTargetIndices[2];
 };
 
-struct Unk0207bd88W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct MainHeapView {
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 mUnk_24;
@@ -205,7 +177,7 @@ struct MainHeapView {
 };
 
 struct AffineCacheEntry {
-    /* 00 */ struct Unk0207bd88W mMtx;
+    /* 00 */ struct MtxFx22 mMtx;
     /* 10 */ struct AffineIndexPair mAffineIndices[1];
     /* 14 */ s32 pad_14[3];
 };
@@ -245,8 +217,8 @@ BOOL AddOamMain(struct OamEntry *oam, s32 affineIndex);
 void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *mainSurface,
                      struct RendererSurface *subSurface);
 void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surface);
-BOOL IsCellRectVisible(struct CellRectView *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
-BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202e9acB *mtx, struct RendererSurface *surface);
+BOOL IsCellRectVisible(struct CellRectView *cell, struct AffineTransform *mtx, struct RendererSurface *surface);
+BOOL IsCellRadiusVisible(NNSG2dCellDataWithBR *cell, struct AffineTransform *mtx, struct RendererSurface *surface);
 void InitOamManager(void *manager, s32 screen);
 void EndRenderSub(void);
 void EndRenderMain(void);

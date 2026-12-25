@@ -10,29 +10,16 @@ struct RendererFlipView;
 struct RendererProxyView;
 struct PaletteProxy;
 struct ImageProxy;
-struct Unk0207bd88S;
+struct PackedOam;
 struct AffineTransform;
-struct Unk0207bd88W;
 struct Vec2Fx;
 struct MtxFx22;
 struct FlippedAffine;
 struct OamAttr01Bits;
 struct AffineCacheEntry;
 
-struct Vec2Fx {
-    /* 0 */ s32 mX;
-    /* 4 */ s32 mY;
-};
-
-struct MtxFx22 {
-    /* 0 */ s32 mXx;
-    /* 4 */ s32 mXy;
-    /* 8 */ s32 mYx;
-    /* c */ s32 mYy;
-};
-
 struct FlippedAffine {
-    /* 00 */ struct Unk0207bd88W mMtx;
+    /* 00 */ struct MtxFx22 mMtx;
     /* 10 */ s32 pad_10[1];
 };
 
@@ -63,4 +50,4 @@ void InitCellRenderer(struct CellRenderer *renderer);
 void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell);
 void DrawFlippedOamQuad(s32 *oam);
 void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell);
-void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct Vec2Fx *origin);
+void TransformOamByMtx(struct MtxFx22 *matrix, struct PackedOam *oam, struct Vec2Fx *origin);

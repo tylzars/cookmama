@@ -15,7 +15,7 @@ void MBi_calc_sendblock(u32 a);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 
 s32 MBi_CommParentSendBlock(void) {
-    Unk0200ff24B message;
+    MBCommParentBlockHeader message;
     MultibootBlockInfo blockInfo;
     void *sendBlock;
     u32 readOffset;
@@ -46,10 +46,10 @@ s32 MBi_CommParentSendBlock(void) {
                           mbc->mFileInfo[mbc->mCurFileid].mCurrentb, &mbc->mFileInfo[mbc->mCurFileid]) == 0) {
         return 21;
     }
-    message.mUnk_00 = 4;
-    message.mUnk_02 = mbc->mCurFileid;
-    message.mUnk_04 = mbc->mFileInfo[mbc->mCurFileid].mCurrentb;
-    sendBlock = MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &message, (u8 *) mbc);
+    message.mType = 4;
+    message.mFid = mbc->mCurFileid;
+    message.mSeqno = mbc->mFileInfo[mbc->mCurFileid].mCurrentb;
+    sendBlock = MBi_MakeParentSendBuffer(&message, (u8 *) mbc);
     readOffset = (blockInfo.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(DownloadFileEntry)))
                                           ->mFileInfo[0]
                                           .mBlockInfoTable.mRangeOffsets[blockInfo.mSegmentNo]) +
