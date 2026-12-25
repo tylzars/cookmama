@@ -4,6 +4,13 @@
 #include "lock_word_and_bus_ownership.h"
 #include "thread_scheduler_2.h"
 
+#define BOOT_TYPE_MULTIBOOT 2
+#define SYSTEM_BUTTON_XY_CLOSED 0x8000
+#define gBootInfo (&SYSTEM_WORK->mWmBootBuf)
+#define BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD 2
+#define OS_IRQ_MODE 0x12
+#define IRQ_STACK_BOTTOM (HW_DTCM + 0x3f80 - (u32) SDK_IRQ_STACKSIZE)
+
 typedef struct ThreadSystem ThreadSystem;
 
 #define HW_CHECK_DEBUGGER_SW ((u16 *) 0x027ffc10)

@@ -4,6 +4,16 @@
 #include "multiboot_request_data_pieces.h"
 #include "code_0200e04c.h"
 
+#define MULTIBOOT_GAME_INFO_BLOCK_SIZE 0x62
+#define MULTIBOOT_FIXED_BLOCK_COUNT_WITH_ICON 9
+#define MULTIBOOT_FIXED_BLOCK_COUNT_NO_ICON 4
+#define MULTIBOOT_GAME_INFO_LIFETIME 0x1771
+#define MULTIBOOT_LOCKED_SCAN_COUNT_UNIT 0x16
+#define MULTIBOOT_LOCK_TIME_COUNT 0x321
+#define MULTIBOOT_LOCK_NOT_FOUND_LIMIT 4
+#define MULTIBOOT_SEQUENCE_REPEAT_LIMIT 3
+#define MULTIBOOT_USER_NAME_LENGTH 10
+
 typedef struct MBUserInfo {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mNameLength;

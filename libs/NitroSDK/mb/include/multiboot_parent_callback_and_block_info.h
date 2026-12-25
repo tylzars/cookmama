@@ -3,6 +3,9 @@
 #include "types.h"
 #include "code_02012770.h"
 
+#define MULTIBOOT_HEADER_AREA_ADDRESS 0x027ffe00
+#define MULTIBOOT_HEADER_AREA_SIZE 0x160
+
 typedef struct Unk0200fbc4B {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;

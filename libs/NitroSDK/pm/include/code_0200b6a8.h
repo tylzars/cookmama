@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_0200b284.h"
 
+#define HEAP_CALL_NO_OVERLAY -1
+
 void PMi_SendPxiData(u32 data);
 u32 PM_GetBackLight(u32 *top, u32 *bottom);
 u32 PM_SetAmpGain(u32 gain);

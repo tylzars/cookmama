@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define FONT_FILE_MAGIC 0x4e465452
+
 typedef struct NNSG2dPaletteData {
     /* 00 */ u32 mFmt;
     /* 04 */ s32 mExtendedPlt;

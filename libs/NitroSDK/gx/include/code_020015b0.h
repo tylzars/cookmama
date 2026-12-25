@@ -2,6 +2,18 @@
 
 #include "registers.h"
 
+#define G3X_MTXMODE_PROJECTION 0
+#define G3X_MTXMODE_POSITION_VECTOR 2
+#define G3_CMD_LOAD_MTX44 0x16
+#define G3_CMD_LOAD_MTX43 0x17
+#define G3_CMD_MULT_MTX33 0x1a
+#define GX_DISPSTAT_VBLANK_IRQ 0x0008
+#define GX_DISPCNT_MODE_MASK 0x30000
+#define GX_DISPCNT_MODE_SHIFT 16
+#define GX_DISPCNT_MODE_OFF 0
+#define GX_DISPCNT_MODE_GRAPHICS 1
+#define INT_TO_Q12(x) ((x) << 12)
+
 enum {
     VRAM_BANK_BIT_NONE = 0,
     VRAM_BANK_BIT_A = 0x1,

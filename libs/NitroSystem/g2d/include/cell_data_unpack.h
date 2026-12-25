@@ -2,6 +2,14 @@
 
 #include "types.h"
 
+#define CELL_ANIM_PLAY_ONCE 1
+#define TEXT_CANVAS_FLAG_TOP 0x40
+#define TEXT_CANVAS_FLAG_MIDDLE 0x80
+#define TEXT_CANVAS_FLAG_BOTTOM 0x100
+#define TEXT_CANVAS_FLAG_LEFT 0x200
+#define TEXT_CANVAS_FLAG_CENTER 0x400
+#define TEXT_CANVAS_FLAG_RIGHT 0x800
+
 // Two words.
 typedef struct NNSG2dCellVramTransferData {
     /* 00 */ u32 mSrcDataOffset;

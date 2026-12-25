@@ -6,6 +6,11 @@
 #include "code_02073b70.h"
 #include "code_020751ac.h"
 
+#define HEAP_FLAG_ALLOC_HOOK 0x400
+#define HEAP_FLAG_FREE_HOOK 0x800
+#define HEAP_FLAG_LOCK_ANY_PROC_MODE 0x2000
+#define HEAP_FLAG_HALT_ON_ZERO_RESULT 0x4000
+
 typedef struct DecoderState {
     /* 00 */ s16 mSample;
     /* 02 */ u8 mStepIndex;

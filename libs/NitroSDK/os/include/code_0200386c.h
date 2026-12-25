@@ -3,6 +3,8 @@
 #include "registers.h"
 #include "code_02003798.h"
 
+#define DTCM_STACKS_END OFFSET_PTR(u8, &OSi_IrqThreadQueue, 0x3f80)
+
 extern void (*data_027e0008[22])(void);
 
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);

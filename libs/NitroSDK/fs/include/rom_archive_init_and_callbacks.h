@@ -4,6 +4,8 @@
 #include "code_020091a8.h"
 #include "console_type_detection.h"
 
+#define FS_MODE_NO_TABLES 2
+
 #define ARCHIVE_RESULT_UNSUPPORTED 4
 
 typedef struct OverlayTableImage {

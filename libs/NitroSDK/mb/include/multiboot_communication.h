@@ -4,6 +4,12 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "code_0200e04c.h"
 
+#define MULTIBOOT_PARENT_SEND_DATA_SIZE 0x100
+#define MULTIBOOT_MAX_CHILDREN 0xf
+#define MULTIBOOT_BEACON_PERIOD_BASE 0xc8
+#define MULTIBOOT_SCAN_DEFAULT_MAX_CHANNEL_TIME 0xc8
+#define MULTIBOOT_BEACON_GAME_INFO_LENGTH 0x10
+
 // One scan result of the multiboot parent list; mMessage holds the received message.
 typedef struct ScanEntry {
     /* 000 */ u8 mUnk_000[0xc0];

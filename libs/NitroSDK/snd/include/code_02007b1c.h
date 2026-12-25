@@ -3,6 +3,9 @@
 #include "types.h"
 #include "sound_fader.h"
 
+#define KEY_SPLIT_ENTRY_COUNT 8
+#define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
+
 // Values of SNDInstData.mType. The five simple types share the InstSimple layout; the code does not tell them apart.
 enum {
     INSTRUMENT_KIND_SIMPLE_FIRST = 1,

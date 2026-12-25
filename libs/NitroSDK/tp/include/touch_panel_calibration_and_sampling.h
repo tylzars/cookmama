@@ -2,6 +2,11 @@
 
 #include "registers.h"
 
+#define TP_PXI_TAG 6
+#define TP_SHARED ((vu16 *) 0x027fffaa)
+#define TP_USER_DATA 0x027ffc80
+#define TP_FIFO_FLAG_REPLY 0x1000000
+
 typedef struct TPData {
     /* 00 */ s16 mX;
     /* 02 */ s16 mY;
