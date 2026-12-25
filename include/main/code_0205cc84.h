@@ -7,7 +7,7 @@ struct GuideWork;
 
 extern u8 gCutSquidBgPaletteName[];
 extern struct PictureFiles gCutSquidFontFiles;
-extern struct PictureFiles data_02111fd4;
+extern struct PictureFiles gStuffCabbageSp00Files;
 
 void CutSquidStart(void);
 void CutSquidRelease(void);

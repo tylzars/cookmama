@@ -185,23 +185,23 @@ void SpringRollWaitEnd(void) {
 }
 
 void SpringRollWrapInit(void) {
-    struct Unk0205df24Y *work;
+    struct StuffCabbageLeafWork *work;
 
     work = GetCurrentTask();
-    work->mUnk_1c = CreatePicture(1, &gSpringRollSp00Files, 0, -1, 0);
-    work->mUnk_1c->mX = (work->mUnk_20 << 1) + 0xc0;
-    work->mUnk_1c->mY = 0x30;
-    work->mUnk_1c->mPriority = work->mUnk_20 + 0x1e;
-    work->mUnk_00 = AdvanceSpringRollWrap;
+    work->mPicture = CreatePicture(1, &gSpringRollSp00Files, 0, -1, 0);
+    work->mPicture->mX = (work->mIndex << 1) + 0xc0;
+    work->mPicture->mY = 0x30;
+    work->mPicture->mPriority = work->mIndex + 0x1e;
+    work->mUpdateCallback = AdvanceSpringRollWrap;
 }
 
 void AdvanceSpringRollWrap(void) {
-    struct Unk0205df24Y *work;
+    struct StuffCabbageLeafWork *work;
 
     work = GetCurrentTask();
-    if (work->mUnk_24 == TRUE) {
-        work->mUnk_1c->mAlpha = 0;
-        work->mUnk_24 = FALSE;
+    if (work->mHideRequested == TRUE) {
+        work->mPicture->mAlpha = 0;
+        work->mHideRequested = FALSE;
     }
 }
 

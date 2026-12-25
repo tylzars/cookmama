@@ -17,7 +17,7 @@ struct Unk0206365cW;
 struct Unk0206365cX;
 struct Unk020637b4X;
 struct Unk020637b4Y;
-struct Unk020638bcY;
+struct FoldDumplingArcWork;
 struct Unk020639b0W;
 struct Unk020639b0X;
 struct Unk020639b0Z;
@@ -27,23 +27,23 @@ struct Picture;
 
 struct Unk02062f34Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[19];
-    /* 60 */ s32 mUnk_60;
+    /* 60 */ s32 mPeeledCount;
     /* 64 */ s32 pad_64[2];
-    /* 6c */ s32 mUnk_6c;
+    /* 6c */ s32 mStateFrames;
 };
 
 struct Unk02063010X {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk02063010Z *mUnk_1c[2];
-    /* 24 */ struct Unk02063010Y *mUnk_24;
+    /* 1c */ struct Unk02063010Z *mPictures[2];
+    /* 24 */ struct Unk02063010Y *mPotatoPicture;
     /* 28 */ s32 pad_28[14];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 60 */ s32 mPeeledCount;
+    /* 64 */ s32 mBurnedCount;
+    /* 68 */ s32 mState;
+    /* 6c */ s32 mStateFrames;
 };
 
 struct Unk02063010Y {
@@ -58,72 +58,72 @@ struct Unk02063010Z {
 
 struct Unk0206313cX {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Picture *mUnk_1c[11];
+    /* 1c */ struct Picture *mPictures[11];
 };
 
 struct Unk0206335cY {
-    /* 0 */ void (*mUnk_00)();
+    /* 0 */ void (*mUpdateCallback)();
 };
 
 struct Unk0206365cT {
     /* 00 */ s32 pad_00[13];
-    /* 34 */ struct Unk0206365cW *mUnk_34[8];
-    /* 54 */ struct Picture *mUnk_54;
+    /* 34 */ struct Unk0206365cW *mArcTasks[8];
+    /* 54 */ struct Picture *mWrapPicture;
     /* 58 */ s32 pad_58[2];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u16 mUnk_68;
+    /* 60 */ s32 mDoneCount;
+    /* 64 */ s32 mState;
+    /* 68 */ u16 mStep;
     /* 6a */ u8 pad_6a[0x6];
-    /* 70 */ u16 mUnk_70;
+    /* 70 */ u16 mStateFrames;
 };
 
 struct Unk0206365cW {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0206365cX *mUnk_1c;
+    /* 1c */ struct Unk0206365cX *mPicture;
 };
 
 struct Unk0206365cX {
     /* 00 */ u8 pad_00[0x6];
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mX;
     /* 08 */ u8 pad_08[0x12];
-    /* 1a */ u16 mUnk_1a;
+    /* 1a */ u16 mAlpha;
 };
 
 struct Unk020637b4X {
     /* 00 */ s32 pad_00[13];
-    /* 34 */ struct Unk020637b4Y *mUnk_34[12];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u16 mUnk_68;
+    /* 34 */ struct Unk020637b4Y *mArcTasks[12];
+    /* 64 */ s32 mState;
+    /* 68 */ u16 mArcIndex;
 };
 
 struct Unk020637b4Y {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s32 mIndex;
 };
 
-struct Unk020638bcY {
-    /* 00 */ void (*mUnk_00)();
+struct FoldDumplingArcWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s32 mIndex;
 };
 
 struct Unk020639b0W {
     /* 00 */ s32 pad_00[12];
-    /* 30 */ struct Unk020639b0Z *mUnk_30;
-    /* 34 */ struct Task *mUnk_34[8];
-    /* 54 */ struct Picture *mUnk_54;
-    /* 58 */ struct Unk020639b0X *mUnk_58;
+    /* 30 */ struct Unk020639b0Z *mGuideTask;
+    /* 34 */ struct Task *mArcTasks[8];
+    /* 54 */ struct Picture *mWrapPicture;
+    /* 58 */ struct Unk020639b0X *mFillingPicture;
     /* 5c */ s32 pad_5c[2];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u16 mUnk_68;
+    /* 64 */ s32 mState;
+    /* 68 */ u16 mStep;
     /* 6a */ u8 pad_6a[0x4];
-    /* 6e */ u16 mUnk_6e;
+    /* 6e */ u16 mPrevTouchY;
 };
 
 struct Unk020639b0X {
@@ -133,44 +133,44 @@ struct Unk020639b0X {
 
 struct Unk020639b0Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mState;
 };
 
 struct Unk02063b84Y {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
+    /* 1c */ struct Picture *mPicture;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mStateFrames;
 };
 
-extern void (*data_020bd2c8[])(void);
-extern void (*data_02112780)();
-extern struct PictureFiles data_02112784;
-extern struct PictureFiles data_021128bc;
-extern struct PictureFiles data_02112924;
-extern s32 data_02112990;
-extern struct PictureFiles data_02112994;
+extern void (*gPeelPotatoStateFuncs[])(void);
+extern void (*gPeelPotatoNextScene)();
+extern struct PictureFiles gPeelPotatoKsp03Files;
+extern struct PictureFiles gPeelPotatoSp10Files;
+extern struct PictureFiles gPeelPotatoFontFiles;
+extern s32 gFoldDumplingVariant;
+extern struct PictureFiles gFoldDumplingSp01Files;
 
-void func_02062f34(void);
-void func_02063010(void);
-void func_020630f8(void);
-void func_0206313c(void);
-void func_0206335c(void);
-void func_02063408(void);
-void func_0206343c(void);
-s32 func_020634c8(void);
-void func_02063550(void);
-void func_0206356c(void);
-void func_020635a8(void);
-void func_02063650(void);
-void func_0206365c(void);
-void func_020637b4(void);
-void func_020638a0(struct Unk020638bcY *a0);
-void func_020638b0(void);
-void func_020638bc(void);
-void func_020639b0(void);
-void func_02063b84(void);
+void PeelPotatoWaitEnd(void);
+void PeelPotatoPlay(void);
+void PeelPotatoWaitStart(void);
+void PeelPotatoCreatePictures(void);
+void PeelPotatoStart(void);
+void PeelPotatoRelease(void);
+void PeelPotatoLoad(void);
+s32 PeelPotatoLoadScreen(void);
+void PeelPotatoExit(void);
+void PeelPotatoUpdate(void);
+void PeelPotatoInit(void);
+void NopFoldDumplingState(void);
+void AdvanceFoldDumplingSlideOut(void);
+void AdvanceFoldDumplingPressArc(void);
+void FoldDumplingArcExit(struct FoldDumplingArcWork *work);
+void NopFoldDumplingArc(void);
+void FoldDumplingArcInit(void);
+void AdvanceFoldDumplingDragUp(void);
+void AdvanceFoldDumplingTrail(void);

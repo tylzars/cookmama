@@ -4,26 +4,26 @@
 #include "main/code_0201c690.h"
 #include "main/code_020194b8.h"
 
-struct Unk0205febcZ;
+struct CharcoalGrillWork;
 struct Unk0205fffcX;
 struct Unk020600b4X;
 struct Unk020600b4Z;
-struct Unk02060390Z;
-struct Unk02060778X;
+struct RemoveFoamWork;
+struct RemoveFoamPieceWork;
 struct PictureFiles;
 struct Picture;
 
-struct Unk0205febcZ {
-    /* 00 */ void (*mUnk_00)();
+struct CharcoalGrillWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c[4];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 1c */ s32 mFireLevels[4];
+    /* 2c */ s32 mFanHandle;
+    /* 30 */ s32 mGrilledCount;
     /* 34 */ s32 pad_34[1];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
+    /* 38 */ s32 mPlacedCount;
+    /* 3c */ s32 mFinishedCount;
+    /* 40 */ s32 mFoodCount;
+    /* 44 */ s32 mHighestFireIndex;
 };
 
 struct Unk0205fffcX {
@@ -38,55 +38,55 @@ struct Unk020600b4X {
     /* 0 */ struct Unk020600b4Z mUnk_00;
 };
 
-struct Unk02060390Z {
-    /* 00 */ void (*mUnk_00)();
+struct RemoveFoamWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 1c */ struct Picture *mFrontPicture;
+    /* 20 */ struct Picture *mSpinPicture;
+    /* 24 */ u16 mTrailX;
+    /* 26 */ u16 mTrailY;
+    /* 28 */ s32 mStroking;
+    /* 2c */ s32 mFoamCount;
+    /* 30 */ s32 mRemovedCount;
+    /* 34 */ s32 mSpawnFrames;
+    /* 38 */ s32 mReleasedFrames;
+    /* 3c */ s32 mTrailCount;
 };
 
-struct Unk02060778X {
-    /* 00 */ void (*mUnk_00)();
+struct RemoveFoamPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Unk02060390Z *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct RemoveFoamWork *mWork;
+    /* 24 */ s32 mAngle;
+    /* 28 */ s32 mPrevAngle;
+    /* 2c */ BOOL mHasPrevAngle;
+    /* 30 */ s32 mStateFrames;
 };
 
 extern struct Unk020600b4X data_0208419c;
 extern struct Unk0205fffcX data_020841b8;
-extern s32 data_020bce10[];
-extern struct PictureFiles data_0211238c;
-extern void (*data_021123f4)();
-extern struct PictureFiles data_021123f8;
+extern s32 gRemoveFoamSpawnFrameCounts[];
+extern struct PictureFiles gCharcoalGrillFontFiles;
+extern void (*gRemoveFoamNextScene)();
+extern struct PictureFiles gRemoveFoamSp00Files;
 
-void func_0205febc(void);
-void func_0205ffc8(void);
-void func_0205fffc(void);
-s32 func_020600b4(void);
-void func_0206013c(void);
-void func_02060158(void);
-void func_02060194(void);
-void func_02060260(void);
-void func_020602a8(void);
-void func_02060390(void);
-void func_020606c8(void);
-void func_0206070c(void);
-void func_02060778(void);
-void func_020608a4(void);
-void func_020609a8(void);
+void CharcoalGrillStart(void);
+void CharcoalGrillRelease(void);
+void CharcoalGrillLoad(void);
+s32 CharcoalGrillLoadScreen(void);
+void CharcoalGrillExit(void);
+void CharcoalGrillUpdate(void);
+void CharcoalGrillInit(void);
+void RemoveFoamAddTrailPicture(void);
+void RemoveFoamWaitEnd(void);
+void RemoveFoamPlay(void);
+void RemoveFoamWaitStart(void);
+void AdvanceRemoveFoamFade(void);
+void AdvanceRemoveFoamCircle(void);
+void AdvanceRemoveFoamDrift(void);
+void RemoveFoamPieceInit(void);

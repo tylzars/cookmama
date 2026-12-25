@@ -26,72 +26,67 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02111fd4;
+struct PictureFiles gStuffCabbageSp00Files;
 
-void (*data_020bc9d0[10])() = {func_0205dd04,
-                               func_0205dc10,
-                               func_0205da78,
-                               func_0205d8ec,
-                               AdvanceStuffCabbageRollUp,
-                               AdvanceStuffCabbageRollLeft,
-                               AdvanceStuffCabbageRollRight,
-                               AdvanceStuffCabbageRollDown,
-                               AdvanceStuffCabbageSlideOut,
-                               NopStuffCabbageState};
-void (*data_02111f68)();
-struct PictureFiles data_02111f6c;
-struct PictureFiles data_0211203c;
-struct PictureFiles data_021120a4;
+void (*gStuffCabbageStateFuncs[10])() = {AdvanceStuffCabbagePlaceLeaf, AdvanceStuffCabbageAddStuffing,
+                                         AdvanceStuffCabbageDragLeft,  AdvanceStuffCabbageDragDown,
+                                         AdvanceStuffCabbageRollUp,    AdvanceStuffCabbageRollLeft,
+                                         AdvanceStuffCabbageRollRight, AdvanceStuffCabbageRollDown,
+                                         AdvanceStuffCabbageSlideOut,  NopStuffCabbageState};
+void (*gStuffCabbageNextScene)();
+struct PictureFiles gStuffCabbageSp10Files;
+struct PictureFiles gStuffCabbageKsp02Files;
+struct PictureFiles gStuffCabbageFontFiles;
 
-void func_0205e4d8(void) {
-    struct Unk0205e4d8Y *v1;
-    s32 v2;
-    const struct Unk0207c53c *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void AdvancePeelSlideIn(void) {
+    struct Unk0205e4d8Y *work;
+    s32 frames;
+    const struct Unk0207c53c *sinTable;
+    s32 scaledX;
+    s32 yFrames;
+    s32 scaledY;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_5c == 0) {
-        SetPictureCell(v1->mUnk_1c, 0);
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        SetPictureCell(work->mFoodPicture, 0);
     }
-    v1->mUnk_5c = v1->mUnk_5c + 1;
-    v2 = v1->mUnk_5c;
-    if (v2 > 0x1e) {
-        v1->mUnk_5c = 0;
-        v1->mUnk_00 = func_0205e6f4;
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames > 0x1e) {
+        work->mStateFrames = 0;
+        work->mUpdateCallback = PeelPlay;
         return;
     }
-    v3 = data_0207c53c;
-    v4 = v3->mUnk_00[((v2 << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
-    v1->mUnk_1c->mX = v4 / 0x1000 + 0x80;
-    v5 = v1->mUnk_5c;
-    v6 = -v3[(v5 << 0xf) / 0x1e >> 4].mUnk_00[0] << 6;
-    v1->mUnk_1c->mY = v6 / 0x1000 + 0x60;
+    sinTable = data_0207c53c;
+    scaledX = sinTable->mUnk_00[((frames << 0xe) / 0x1e >> 4 << 1) + 1] << 8;
+    work->mFoodPicture->mX = scaledX / 0x1000 + 0x80;
+    yFrames = work->mStateFrames;
+    scaledY = -sinTable[(yFrames << 0xf) / 0x1e >> 4].mUnk_00[0] << 6;
+    work->mFoodPicture->mY = scaledY / 0x1000 + 0x60;
 }
 
-void func_0205e40c(void) {
-    struct Unk0205e4d8Y *v1;
-    struct CookingState *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void PeelWaitEnd(void) {
+    struct Unk0205e4d8Y *work;
+    struct CookingState *cooking;
+    s32 target;
+    s32 peeled;
+    s32 scaled;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_5c == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v1->mUnk_58;
-            v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = work->mPeeledCount;
+            cooking->mStage.mOutcome = 2;
             RecordStepResult(0);
         } else {
-            v3 = v1->mUnk_60;
-            v4 = v1->mUnk_58;
-            if (v4 == v3) {
+            target = work->mFoodCount;
+            peeled = work->mPeeledCount;
+            if (peeled == target) {
                 RecordStepResult(0);
             } else {
-                v5 = v3 << 3;
-                if (v4 >= v5 / 0xa) {
+                scaled = target << 3;
+                if (peeled >= scaled / 0xa) {
                     RecordStepResult(1);
                 } else {
                     RecordStepResult(2);
@@ -99,57 +94,57 @@ void func_0205e40c(void) {
             }
         }
     }
-    v1->mUnk_5c = v1->mUnk_5c + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02112110 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gPeelNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_0205e364(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
+void StuffCabbageInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02111f68 = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 8;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gStuffCabbageNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 8;
     }
-    func_0205e284();
-    func_0205e204();
+    StuffCabbageLoadScreen();
+    StuffCabbageLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0205e160, 0x10);
-    v1->mUpdateCallback = func_0205e328;
-    v1->mExitCallback = func_0205e30c;
+    AddTask(StuffCabbageStart, 0x10);
+    task->mUpdateCallback = StuffCabbageUpdate;
+    task->mExitCallback = StuffCabbageExit;
     SetDisplaysOn(1);
 }
 
-void func_0205e328(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void StuffCabbageUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02111f68;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02111f68 = 0;
+    task = GetCurrentTask();
+    nextScene = gStuffCabbageNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gStuffCabbageNextScene = NULL;
     }
 }
 
-void func_0205e30c(void) {
+void StuffCabbageExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0205e1d0();
+    StuffCabbageRelease();
 }
 
-s32 func_0205e284(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 StuffCabbageLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
         0,
         0,
@@ -157,17 +152,17 @@ s32 func_0205e284(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0205e204(void) {
-    struct PictureFileNames b0[3] = {
+void StuffCabbageLoad(void) {
+    struct PictureFileNames names[3] = {
         {{0,
           0,
           "data/yama/sp/MG025_sp10.NCBR",
@@ -178,34 +173,34 @@ void func_0205e204(void) {
           97280}},
         {{0, 0, "data/yama/sp/MG025_sp00.NCBR", "data/yama/sp/MG025_sp00.NCER", "data/yama/sp/MG025_sp00.NANR",
           "data/yama/sp/MG025_sp00.NCLR"}},
-        {{0, 0, "data/com/obj/MG_a_ksp02.NCBR", "data/com/obj/MG_a_ksp02.NCER", 0, "data/com/obj/MG_a_ksp02.NCLR"}},
+        {{0, 0, "data/com/obj/MG_a_ksp02.NCBR", "data/com/obj/MG_a_ksp02.NCER", NULL, "data/com/obj/MG_a_ksp02.NCLR"}},
     };
 
-    LoadPictureFiles(&b0[0], &data_02111f6c);
-    LoadPictureFiles(&b0[1], &data_02111fd4);
-    LoadPictureFiles(&b0[2], &data_0211203c);
+    LoadPictureFiles(&names[0], &gStuffCabbageSp10Files);
+    LoadPictureFiles(&names[1], &gStuffCabbageSp00Files);
+    LoadPictureFiles(&names[2], &gStuffCabbageKsp02Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_021120a4);
+    LoadFontFiles(2, &gStuffCabbageFontFiles);
 }
 
-void func_0205e1d0(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void StuffCabbageRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02111f6c;
-    v2 = 0;
+    files = &gStuffCabbageSp10Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_0205e160(void) {
-    void (**v1)();
+void StuffCabbageStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_021120a4);
+    updateCallback = GetCurrentTask();
+    PrintStepTitle(&gStuffCabbageFontFiles);
     AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
         SetClockFrameCount(0xe10);
@@ -213,339 +208,339 @@ void func_0205e160(void) {
         SetClockFrameCount(0x834);
     }
     ShowPieceCounter(0x19, 5);
-    func_0205dfc4();
-    *v1 = func_0205def4;
+    StuffCabbageCreatePictures();
+    *updateCallback = StuffCabbageWaitStart;
 }
 
-void func_0205dfc4(void) {
-    struct Unk0205da78Y *v1;
-    struct Picture *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Picture *v6;
-    s32 v7;
+void StuffCabbageCreatePictures(void) {
+    struct StuffCabbageWork *work;
+    struct Picture *picture;
+    s32 i;
+    s32 pictureX;
+    s32 noAnim;
+    struct Picture *basePicture;
+    s32 leafIndex;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_02111f6c, 1, -1, 0);
-    v3 = 0;
-    v4 = 0x40;
-    v2->mX = v4;
-    v2->mY = 0x30;
-    v2->mPriority = 0x14;
-    v5 = -1;
+    work = GetCurrentTask();
+    picture = CreatePicture(1, &gStuffCabbageSp10Files, 1, -1, 0);
+    i = 0;
+    pictureX = 0x40;
+    picture->mX = pictureX;
+    picture->mY = 0x30;
+    picture->mPriority = 0x14;
+    noAnim = -1;
     do {
-        v6 = CreatePicture(1, &data_0211203c, 2, v5, 0);
-        v6->mX = v4;
-        v6->mY = 0x30;
-        v3++;
-        v6->mPriority = 0x1e;
-        v4 += 0x80;
-    } while (v3 < 2);
-    v1->mUnk_34 = CreatePicture(1, &data_02111f6c, 0, -1, 0);
-    v1->mUnk_34->mX = 0x88;
-    v1->mUnk_34->mY = 0x88;
-    v1->mUnk_34->mPriority = 0xc;
-    v1->mUnk_34->mAlpha = 0;
-    v1->mUnk_38 = CreatePicture(1, &data_02111f6c, 4, -1, 0);
-    v1->mUnk_38->mX = 0x88;
-    v1->mUnk_38->mY = 0x88;
-    v1->mUnk_38->mPriority = 0xa;
-    v1->mUnk_38->mAlpha = 0;
-    v1->mUnk_3c = CreatePicture(1, &data_02111fd4, 0, 0, 0);
-    v1->mUnk_3c->mPriority = 2;
-    v7 = 0;
-    v1->mUnk_3c->mAlpha = v7;
+        basePicture = CreatePicture(1, &gStuffCabbageKsp02Files, 2, noAnim, 0);
+        basePicture->mX = pictureX;
+        basePicture->mY = 0x30;
+        i++;
+        basePicture->mPriority = 0x1e;
+        pictureX += 0x80;
+    } while (i < 2);
+    work->mLeafPicture = CreatePicture(1, &gStuffCabbageSp10Files, 0, -1, 0);
+    work->mLeafPicture->mX = 0x88;
+    work->mLeafPicture->mY = 0x88;
+    work->mLeafPicture->mPriority = 0xc;
+    work->mLeafPicture->mAlpha = 0;
+    work->mStuffingPicture = CreatePicture(1, &gStuffCabbageSp10Files, 4, -1, 0);
+    work->mStuffingPicture->mX = 0x88;
+    work->mStuffingPicture->mY = 0x88;
+    work->mStuffingPicture->mPriority = 0xa;
+    work->mStuffingPicture->mAlpha = 0;
+    work->mHintPicture = CreatePicture(1, &gStuffCabbageSp00Files, 0, 0, 0);
+    work->mHintPicture->mPriority = 2;
+    leafIndex = 0;
+    work->mHintPicture->mAlpha = leafIndex;
     do {
-        v1->mUnk_1c[v7] = (struct Unk0205df24Y *) AddTask(func_0205df50, 0x10);
-        v1->mUnk_1c[v7]->mUnk_20 = v7;
-        v7++;
-    } while (v7 < 5);
+        work->mLeafTasks[leafIndex] = (struct StuffCabbageLeafWork *) AddTask(StuffCabbageLeafInit, 0x10);
+        work->mLeafTasks[leafIndex]->mIndex = leafIndex;
+        leafIndex++;
+    } while (leafIndex < 5);
 }
 
-void func_0205df50(void) {
-    struct Unk0205df24Y *v1;
+void StuffCabbageLeafInit(void) {
+    struct StuffCabbageLeafWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02111f6c, 0, -1, 0);
-    v1->mUnk_1c->mX = (v1->mUnk_20 << 1) + 0xc0;
-    v1->mUnk_1c->mY = 0x30;
-    v1->mUnk_1c->mPriority = v1->mUnk_20 + 0x14;
-    v1->mUnk_00 = func_0205df24;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gStuffCabbageSp10Files, 0, -1, 0);
+    work->mPicture->mX = (work->mIndex << 1) + 0xc0;
+    work->mPicture->mY = 0x30;
+    work->mPicture->mPriority = work->mIndex + 0x14;
+    work->mUpdateCallback = AdvanceStuffCabbageLeaf;
 }
 
-void func_0205df24(void) {
-    struct Unk0205df24Y *v1;
+void AdvanceStuffCabbageLeaf(void) {
+    struct StuffCabbageLeafWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_24 == 1) {
-        v1->mUnk_1c->mAlpha = 0;
-        v1->mUnk_24 = 0;
+    work = GetCurrentTask();
+    if (work->mHideRequested == TRUE) {
+        work->mPicture->mAlpha = 0;
+        work->mHideRequested = FALSE;
     }
 }
 
-void func_0205def4(void) {
-    void (**v1)();
+void StuffCabbageWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_0205de58;
+    *updateCallback = StuffCabbagePlay;
 }
 
-void func_0205de58(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
+void StuffCabbagePlay(void) {
+    struct StuffCabbageWork *work;
+    BOOL isOver;
 
-    v1 = GetCurrentTask();
-    v2 = 0;
-    data_020bc9d0[v1->mUnk_44]();
-    if (v1->mUnk_44 == 8) {
+    work = GetCurrentTask();
+    isOver = FALSE;
+    gStuffCabbageStateFuncs[work->mState]();
+    if (work->mState == 8) {
         return;
     }
-    if (v1->mUnk_48 == 2) {
+    if (work->mDragState == STUFF_CABBAGE_DRAG_DONE) {
         return;
     }
     if (GetClockState() == 2) {
-        v2 = 1;
+        isOver = TRUE;
     }
-    if (GetCooking()->mCookMode != 4 && v1->mUnk_40 == 5) {
-        v2 = 1;
+    if (GetCooking()->mCookMode != 4 && work->mRollCount == 5) {
+        isOver = TRUE;
     }
-    if (v2 != 1) {
+    if (isOver != TRUE) {
         return;
     }
-    v1->mUnk_4e = 0;
+    work->mStateFrames = 0;
     SetClockState(0);
-    v1->mUnk_00 = func_0205ddac;
+    work->mUpdateCallback = StuffCabbageWaitEnd;
 }
 
-void func_0205ddac(void) {
-    struct Unk0205da78Y *v1;
-    struct CookingState *v2;
-    s32 v3;
+void StuffCabbageWaitEnd(void) {
+    struct StuffCabbageWork *work;
+    struct CookingState *cooking;
+    s32 rolls;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_4e == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v1->mUnk_40;
-            v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = work->mRollCount;
+            cooking->mStage.mOutcome = 2;
             RecordStepResult(0);
         } else {
-            v3 = v1->mUnk_40;
-            if (v3 == 5) {
+            rolls = work->mRollCount;
+            if (rolls == 5) {
                 RecordStepResult(0);
-            } else if (v3 >= 4) {
+            } else if (rolls >= 4) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_4e = v1->mUnk_4e + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_02111f68 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gStuffCabbageNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_0205dd04(void) {
-    struct Unk0205da78Y *v1;
+void AdvanceStuffCabbagePlaceLeaf(void) {
+    struct StuffCabbageWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_4e == 0) {
-        v1->mUnk_3c->mX = 0xc0;
-        v1->mUnk_3c->mY = 0x30;
-        v1->mUnk_3c->mAlpha = 0x1f;
-        v1->mUnk_4e = 1;
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        work->mHintPicture->mX = 0xc0;
+        work->mHintPicture->mY = 0x30;
+        work->mHintPicture->mAlpha = 0x1f;
+        work->mStateFrames = 1;
     }
-    if (IsPicturePressed(v1->mUnk_1c[0]->mUnk_1c, 0) == 0) {
+    if (IsPicturePressed(work->mLeafTasks[0]->mPicture, 0) == 0) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_4e = 0;
+    work->mStateFrames = 0;
     if (GetCooking()->mCookMode != 4) {
-        v1->mUnk_1c[v1->mUnk_40]->mUnk_24 = 1;
+        work->mLeafTasks[work->mRollCount]->mHideRequested = TRUE;
     }
-    v1->mUnk_34->mAlpha = 0x1f;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mLeafPicture->mAlpha = 0x1f;
+    work->mState = work->mState + 1;
 }
 
-void func_0205dc10(void) {
-    struct Unk0205da78Y *v1;
-    struct TouchPoint *v2;
-    struct Rect b0;
-    struct Rect b8;
+void AdvanceStuffCabbageAddStuffing(void) {
+    struct StuffCabbageWork *work;
+    struct TouchPoint *touch;
+    struct Rect touchRect;
+    struct Rect stuffingRect;
 
-    v1 = GetCurrentTask();
-    v2 = GetPressedTouch();
-    if (v1->mUnk_4e == 0) {
-        v1->mUnk_3c->mX = 0x40;
-        v1->mUnk_3c->mY = 0x30;
-        v1->mUnk_4e = 1;
+    work = GetCurrentTask();
+    touch = GetPressedTouch();
+    if (work->mStateFrames == 0) {
+        work->mHintPicture->mX = 0x40;
+        work->mHintPicture->mY = 0x30;
+        work->mStateFrames = 1;
     }
-    if (v2->mPressed != 1) {
+    if (touch->mPressed != 1) {
         return;
     }
-    b0.mRight = v2->mX;
-    b0.mLeft = b0.mRight;
-    b0.mBottom = v2->mY;
-    b0.mTop = b0.mBottom;
-    b8.mLeft = 0x18;
-    b8.mRight = 0x68;
-    b8.mTop = 8;
-    b8.mBottom = 0x58;
-    if (DoRectsOverlap(&b0, &b8) != 1) {
+    touchRect.mRight = touch->mX;
+    touchRect.mLeft = touchRect.mRight;
+    touchRect.mBottom = touch->mY;
+    touchRect.mTop = touchRect.mBottom;
+    stuffingRect.mLeft = 0x18;
+    stuffingRect.mRight = 0x68;
+    stuffingRect.mTop = 8;
+    stuffingRect.mBottom = 0x58;
+    if (DoRectsOverlap(&touchRect, &stuffingRect) != TRUE) {
         return;
     }
     PlaySoundEffect(0xb);
-    v1->mUnk_4e = 0;
-    v1->mUnk_3c->mAlpha = 0;
-    v1->mUnk_38->mAlpha = 0x1f;
-    v1->mUnk_30 = (struct GuideWork *) AddTask(StuffCabbageGuideInit, 0x10);
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mHintPicture->mAlpha = 0;
+    work->mStuffingPicture->mAlpha = 0x1f;
+    work->mGuideTask = (struct GuideWork *) AddTask(StuffCabbageGuideInit, 0x10);
+    work->mState = work->mState + 1;
 }
 
-void func_0205da78(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceStuffCabbageDragLeft(void) {
+    struct StuffCabbageWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    u32 startX;
+    u32 startY;
+    u32 touchX;
+    u32 touchY;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == STUFF_CABBAGE_DRAG_IDLE) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v3->mX;
-        if (v4 < 0xb0) {
+        startX = touch->mX;
+        if (startX < 0xb0) {
             return;
         }
-        if (v4 > 0xc0) {
+        if (startX > 0xc0) {
             return;
         }
-        v5 = v3->mY;
-        if (v5 < 0x70) {
+        startY = touch->mY;
+        if (startY < 0x70) {
             return;
         }
-        if (v5 > 0xa0) {
+        if (startY > 0xa0) {
             return;
         }
-        v1->mUnk_30->mState = 1;
-        v1->mUnk_48 = 1;
-        v1->mUnk_4a = v3->mX;
+        work->mGuideTask->mState = 1;
+        work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
+        work->mPrevTouchX = touch->mX;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mState = 3;
+    if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
+        if (touch->mTouch != 1) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
-        v6 = v3->mX;
-        if (v6 > v1->mUnk_4a) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mState = 3;
+        touchX = touch->mX;
+        if (touchX > work->mPrevTouchX) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
-        v7 = v3->mY;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 <= 0x88) {
-                SetPictureAnim(v1->mUnk_34, 0);
-                SetPictureAnim(v1->mUnk_38, 1);
+        touchY = touch->mY;
+        if (touchY >= 0x70 && touchY <= 0xa0) {
+            if (touchX <= 0x88) {
+                SetPictureAnim(work->mLeafPicture, 0);
+                SetPictureAnim(work->mStuffingPicture, 1);
                 PlaySoundEffect(0x21);
-                v1->mUnk_48 = 2;
+                work->mDragState = STUFF_CABBAGE_DRAG_DONE;
             }
-            v1->mUnk_4a = v3->mX;
+            work->mPrevTouchX = touch->mX;
             return;
         }
-        v1->mUnk_48 = 0;
-        v1->mUnk_30->mState = 3;
+        work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
         return;
     }
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_30->mState = 5;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+    work->mGuideTask->mState = 5;
+    work->mState = work->mState + 1;
 }
 
-void func_0205d8ec(void) {
-    struct Unk0205da78Y *v1;
-    s32 v2;
-    struct TouchState *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
+void AdvanceStuffCabbageDragDown(void) {
+    struct StuffCabbageWork *work;
+    s32 dragState;
+    struct TouchState *touch;
+    u32 startX;
+    u32 startY;
+    u32 touchY;
+    u32 touchX;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        if (v3->mTouch != 1) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dragState = work->mDragState;
+    if (dragState == STUFF_CABBAGE_DRAG_IDLE) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v4 = v3->mX;
-        if (v4 < 0x70) {
+        startX = touch->mX;
+        if (startX < 0x70) {
             return;
         }
-        if (v4 > 0xa0) {
+        if (startX > 0xa0) {
             return;
         }
-        v5 = v3->mY;
-        if (v5 > 0x60) {
+        startY = touch->mY;
+        if (startY > 0x60) {
             return;
         }
-        if (v5 < 0x50) {
+        if (startY < 0x50) {
             return;
         }
-        v1->mUnk_30->mState = 1;
-        v1->mUnk_48 = 1;
-        v1->mUnk_4c = v3->mY;
+        work->mGuideTask->mState = 1;
+        work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
+        work->mPrevTouchY = touch->mY;
         return;
     }
-    if (v2 == 1) {
-        if (v3->mTouch != 1) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mState = 3;
+    if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
+        if (touch->mTouch != 1) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
-        v6 = v3->mY;
-        if (v6 < v1->mUnk_4c) {
-            v1->mUnk_48 = 0;
-            v1->mUnk_30->mState = 3;
+        touchY = touch->mY;
+        if (touchY < work->mPrevTouchY) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
-        v7 = v3->mX;
-        if (v7 >= 0x70 && v7 <= 0xa0) {
-            if (v6 >= 0x88) {
-                SetPictureAnim(v1->mUnk_34, 2);
+        touchX = touch->mX;
+        if (touchX >= 0x70 && touchX <= 0xa0) {
+            if (touchY >= 0x88) {
+                SetPictureAnim(work->mLeafPicture, 2);
                 PlaySoundEffect(0x21);
-                v1->mUnk_48 = 2;
+                work->mDragState = STUFF_CABBAGE_DRAG_DONE;
             }
-            v1->mUnk_4c = v3->mY;
+            work->mPrevTouchY = touch->mY;
             return;
         }
-        v1->mUnk_48 = 0;
-        v1->mUnk_30->mState = 3;
+        work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
         return;
     }
-    v1->mUnk_4e = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_30->mState = 6;
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+    work->mGuideTask->mState = 6;
+    work->mState = work->mState + 1;
 }

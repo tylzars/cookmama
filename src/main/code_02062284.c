@@ -14,393 +14,395 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-s32 data_0211277c;
+s32 gPeelPotatoStageFrameCount;
 
-void func_02062d18(void) {
-    struct Unk02062a74Z *v1;
-    s32 v2;
-    struct TouchState *v3;
-    s32 v4;
-    s32 v5;
-    struct Picture *v6;
-    s32 v7;
-    struct Picture *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+void AdvancePeelPotatoPlace(void) {
+    struct PeelPotatoWork *work;
+    s32 grabbed;
+    struct TouchState *touch;
+    s32 i;
+    s32 index;
+    struct Picture *picture;
+    s32 heldIndex;
+    struct Picture *held;
+    s32 deltaY;
+    s32 deltaX;
+    s32 offsetX;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_48;
-    if (v2 == 0) {
-        for (v4 = 0; v4 < 4; v4++) {
-            v5 = v4 + 7;
-            v6 = v1->mUnk_1c[v5];
-            if (v6->mAlpha != 0 && IsPicturePressed(v6, 0) != 0) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    grabbed = work->mGrabbedHandle;
+    if (grabbed == 0) {
+        for (i = 0; i < 4; i++) {
+            index = i + 7;
+            picture = work->mPictures[index];
+            if (picture->mAlpha != 0 && IsPicturePressed(picture, 0) != 0) {
                 SetYajiState(2);
                 PlaySoundEffect(0xb);
-                v1->mUnk_48 = v4 + 1;
-                v1->mUnk_50 = v1->mUnk_1c[v5]->mX - v3->mX;
-                v1->mUnk_54 = v1->mUnk_1c[v5]->mY - v3->mY;
-                v1->mUnk_1c[v5]->mPriority = 0xa;
+                work->mGrabbedHandle = i + 1;
+                work->mGripOffsetX = work->mPictures[index]->mX - touch->mX;
+                work->mGripOffsetY = work->mPictures[index]->mY - touch->mY;
+                work->mPictures[index]->mPriority = 0xa;
             }
         }
         return;
     }
-    v7 = v2 + 6;
-    if (v3->mTouch == 1) {
-        v1->mUnk_1c[v7]->mX = v3->mX + v1->mUnk_50;
-        v1->mUnk_1c[v7]->mY = v3->mY + v1->mUnk_54;
+    heldIndex = grabbed + 6;
+    if (touch->mTouch == 1) {
+        work->mPictures[heldIndex]->mX = touch->mX + work->mGripOffsetX;
+        work->mPictures[heldIndex]->mY = touch->mY + work->mGripOffsetY;
         return;
     }
-    v8 = v1->mUnk_1c[v7];
-    v10 = v8->mX - 0x44;
-    v9 = v8->mY - 0x58;
-    if (v10 * v10 + v9 * v9 <= 0x400) {
-        v8->mX = 0x44;
-        v1->mUnk_1c[v7]->mY = 0x44;
-        v1->mUnk_1c[v7]->mAlpha = 0;
-        v1->mUnk_1c[6]->mAlpha = 0x1f;
-        v1->mUnk_1c[5]->mAlpha = v1->mUnk_1c[6]->mAlpha;
-        v1->mUnk_1c[4]->mAlpha = v1->mUnk_1c[5]->mAlpha;
-        v1->mUnk_1c[3]->mAlpha = v1->mUnk_1c[4]->mAlpha;
-        v1->mUnk_1c[2]->mAlpha = v1->mUnk_1c[3]->mAlpha;
-        v1->mUnk_1c[0]->mFiles = &data_02112854;
-        SetPictureCell(v1->mUnk_1c[0], 0);
-        v1->mUnk_68 = 1;
+    held = work->mPictures[heldIndex];
+    deltaX = held->mX - 0x44;
+    deltaY = held->mY - 0x58;
+    if (deltaX * deltaX + deltaY * deltaY <= 0x400) {
+        held->mX = 0x44;
+        work->mPictures[heldIndex]->mY = 0x44;
+        work->mPictures[heldIndex]->mAlpha = 0;
+        work->mPictures[6]->mAlpha = 0x1f;
+        work->mPictures[5]->mAlpha = work->mPictures[6]->mAlpha;
+        work->mPictures[4]->mAlpha = work->mPictures[5]->mAlpha;
+        work->mPictures[3]->mAlpha = work->mPictures[4]->mAlpha;
+        work->mPictures[2]->mAlpha = work->mPictures[3]->mAlpha;
+        work->mPictures[0]->mFiles = &gPeelPotatoSp01Files;
+        SetPictureCell(work->mPictures[0], 0);
+        work->mState = PEEL_POTATO_STATE_PEEL;
     } else {
         SetYajiState(-1);
-        v11 = ((v1->mUnk_48 - 1) & 1) != 0 ? 0x18 : -0x20;
-        v1->mUnk_1c[v7]->mX = v11 + 0xc0;
-        v1->mUnk_1c[v7]->mY = (v1->mUnk_48 - 1) * 0x24 + 0x29;
-        v1->mUnk_1c[v7]->mPriority = 0x23;
+        offsetX = ((work->mGrabbedHandle - 1) & 1) != 0 ? 0x18 : -0x20;
+        work->mPictures[heldIndex]->mX = offsetX + 0xc0;
+        work->mPictures[heldIndex]->mY = (work->mGrabbedHandle - 1) * 0x24 + 0x29;
+        work->mPictures[heldIndex]->mPriority = 0x23;
     }
-    v1->mUnk_48 = 0;
+    work->mGrabbedHandle = 0;
 }
 
-void func_02062a74(void) {
-    struct Unk02062a74Z *v1;
-    s32 v2;
-    struct TouchState *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+void AdvancePeelPotatoPeel(void) {
+    struct PeelPotatoWork *work;
+    s32 frames;
+    struct TouchState *touch;
+    s32 stageLength;
+    s32 elapsed;
+    s32 stage;
+    s32 grabbed;
+    s32 i;
+    s32 skinIndex;
+    s32 fromY;
+    s32 fromX;
+    s32 angle;
+    BOOL inDirection;
+    s32 deltaY;
+    s32 deltaX;
 
-    v1 = GetCurrentTask();
-    v3 = GetTouch();
-    v2 = v1->mUnk_6c;
-    if (v2 < data_0211277c * 5) {
-        v1->mUnk_6c = v2 + 1;
-        v4 = data_0211277c;
-        v5 = v1->mUnk_6c;
-        if (v5 % v4 == 0) {
-            v6 = v5 / v4;
-            if (v6 < 5) {
-                SetPictureCell(v1->mUnk_1c[0], v6);
+    work = GetCurrentTask();
+    touch = GetTouch();
+    frames = work->mStateFrames;
+    if (frames < gPeelPotatoStageFrameCount * 5) {
+        work->mStateFrames = frames + 1;
+        stageLength = gPeelPotatoStageFrameCount;
+        elapsed = work->mStateFrames;
+        if (elapsed % stageLength == 0) {
+            stage = elapsed / stageLength;
+            if (stage < 5) {
+                SetPictureCell(work->mPictures[0], stage);
             } else {
-                v1->mUnk_4c = 0;
-                v1->mUnk_68 = 3;
-                v1->mUnk_6c = 0;
-                v1->mUnk_48 = 0;
+                work->mPeeledBits = 0;
+                work->mState = PEEL_POTATO_STATE_BURNED;
+                work->mStateFrames = 0;
+                work->mGrabbedHandle = 0;
                 return;
             }
         }
-        func_02062548(v1->mUnk_6c);
+        PeelPotatoAddStagePuffs(work->mStateFrames);
     }
-    v7 = v1->mUnk_48;
-    if (v7 == 0) {
-        for (v8 = 0; v8 < 4; v8++) {
-            if ((v1->mUnk_4c & (1 << v8)) == 0 && IsPictureDown(v1->mUnk_1c[v8 + 3], 0) != 0) {
-                v1->mUnk_48 = v8 + 1;
-                v1->mUnk_58 = v3->mX;
-                v1->mUnk_50 = v1->mUnk_58;
-                v1->mUnk_5c = v3->mY;
-                v1->mUnk_54 = v1->mUnk_5c;
+    grabbed = work->mGrabbedHandle;
+    if (grabbed == 0) {
+        for (i = 0; i < 4; i++) {
+            if ((work->mPeeledBits & (1 << i)) == 0 && IsPictureDown(work->mPictures[i + 3], 0) != 0) {
+                work->mGrabbedHandle = i + 1;
+                work->mGrabX = touch->mX;
+                work->mGripOffsetX = work->mGrabX;
+                work->mGrabY = touch->mY;
+                work->mGripOffsetY = work->mGrabY;
             }
         }
         return;
     }
-    v9 = v7 + 2;
-    if (v3->mTouch == 1) {
-        v10 = v3->mY - 0x58;
-        v11 = v3->mX - 0x44;
-        if (v11 * v11 + v10 * v10 < 9) {
+    skinIndex = grabbed + 2;
+    if (touch->mTouch == 1) {
+        fromY = touch->mY - 0x58;
+        fromX = touch->mX - 0x44;
+        if (fromX * fromX + fromY * fromY < 9) {
             return;
         }
-        v13 = (u16) (FX_Atan2Idx(v10, v11) + 0x4000);
-        switch (v1->mUnk_48) {
+        angle = (u16) (FX_Atan2Idx(fromY, fromX) + 0x4000);
+        switch (work->mGrabbedHandle) {
             case 2:
-                v14 = v13 >= 0x1000 && v13 <= 0x3000;
+                inDirection = angle >= 0x1000 && angle <= 0x3000;
                 break;
             case 4:
-                v14 = v13 >= 0x5000 && v13 <= 0x7000;
+                inDirection = angle >= 0x5000 && angle <= 0x7000;
                 break;
             case 3:
-                v14 = v13 >= 0x9000 && v13 <= 0xb000;
+                inDirection = angle >= 0x9000 && angle <= 0xb000;
                 break;
             case 1:
-                v14 = v13 >= 0xd000 && v13 <= 0xf000;
+                inDirection = angle >= 0xd000 && angle <= 0xf000;
                 break;
         }
-        if (v14 == 1) {
-            v15 = v3->mY - v1->mUnk_5c;
-            v16 = v3->mX - v1->mUnk_58;
-            if (v16 * v16 + v15 * v15 >= 0x240) {
+        if (inDirection == TRUE) {
+            deltaY = touch->mY - work->mGrabY;
+            deltaX = touch->mX - work->mGrabX;
+            if (deltaX * deltaX + deltaY * deltaY >= 0x240) {
                 PlaySoundEffect(0x23);
-                func_02062348(-v9);
-                SetPictureAnim(v1->mUnk_1c[v9], v1->mUnk_48 - 1);
-                v1->mUnk_4c = v1->mUnk_4c | (1 << v1->mUnk_48 - 1);
-                v1->mUnk_48 = 0;
-                if (v1->mUnk_4c == 0xf) {
-                    v1->mUnk_4c = 0;
-                    v1->mUnk_68 = 2;
-                    v1->mUnk_6c = 0;
+                PeelPotatoAddPuffs(-skinIndex);
+                SetPictureAnim(work->mPictures[skinIndex], work->mGrabbedHandle - 1);
+                work->mPeeledBits = work->mPeeledBits | (1 << work->mGrabbedHandle - 1);
+                work->mGrabbedHandle = 0;
+                if (work->mPeeledBits == 0xf) {
+                    work->mPeeledBits = 0;
+                    work->mState = PEEL_POTATO_STATE_PEELED;
+                    work->mStateFrames = 0;
                 }
             }
-            v1->mUnk_50 = v3->mX;
-            v1->mUnk_54 = v3->mY;
+            work->mGripOffsetX = touch->mX;
+            work->mGripOffsetY = touch->mY;
             return;
         }
-        v1->mUnk_48 = 0;
+        work->mGrabbedHandle = 0;
         return;
     }
-    v1->mUnk_48 = 0;
+    work->mGrabbedHandle = 0;
 }
 
-void func_020628cc(void) {
-    struct Unk02062a74Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void AdvancePeelPotatoPeeled(void) {
+    struct PeelPotatoWork *work;
+    s32 frames;
+    s32 slideFrames;
+    s32 i;
+    s32 cell;
+    s32 index;
+    s32 wave;
+    s32 offset;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_6c = v1->mUnk_6c + 1;
-    v2 = v1->mUnk_6c;
-    if (v2 < 0x28) {
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames < 0x28) {
         return;
     }
-    v3 = v2 - 0x28;
-    if (v3 <= 0x3c) {
-        if (v3 == 0x1e) {
+    slideFrames = frames - 0x28;
+    if (slideFrames <= 0x3c) {
+        if (slideFrames == 0x1e) {
             IncrementPieceCounter();
-            v4 = 0;
-            v5 = 6;
+            i = 0;
+            cell = 6;
             do {
-                v6 = v4 + 3;
-                FreePictureAnim(v1->mUnk_1c[v6]);
-                SetPictureCell(v1->mUnk_1c[v6], v5);
-                v4++;
-                v1->mUnk_1c[v6]->mAlpha = 0;
-                v5 += 7;
-            } while (v4 < 4);
-            v1->mUnk_1c[2]->mAlpha = 0;
-            v1->mUnk_1c[0]->mFiles = &data_021127ec;
-            SetPictureCell(v1->mUnk_1c[0], 3);
+                index = i + 3;
+                FreePictureAnim(work->mPictures[index]);
+                SetPictureCell(work->mPictures[index], cell);
+                i++;
+                work->mPictures[index]->mAlpha = 0;
+                cell += 7;
+            } while (i < 4);
+            work->mPictures[2]->mAlpha = 0;
+            work->mPictures[0]->mFiles = &gPeelPotatoSp00Files;
+            SetPictureCell(work->mPictures[0], 3);
         }
-        v7 = data_0207c53c[(v3 << 0xf) / 0x3c >> 4].mUnk_00[0] << 7;
-        v8 = v7 / 0x1000;
-        v1->mUnk_1c[1]->mX = 0x40 - v8;
-        v1->mUnk_1c[0]->mX = v1->mUnk_1c[1]->mX;
-        v1->mUnk_1c[6]->mX = 0x44 - v8;
-        v1->mUnk_1c[5]->mX = v1->mUnk_1c[6]->mX;
-        v1->mUnk_1c[4]->mX = v1->mUnk_1c[5]->mX;
-        v1->mUnk_1c[3]->mX = v1->mUnk_1c[4]->mX;
-        v1->mUnk_1c[2]->mX = v1->mUnk_1c[3]->mX;
+        wave = data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0] << 7;
+        offset = wave / 0x1000;
+        work->mPictures[1]->mX = 0x40 - offset;
+        work->mPictures[0]->mX = work->mPictures[1]->mX;
+        work->mPictures[6]->mX = 0x44 - offset;
+        work->mPictures[5]->mX = work->mPictures[6]->mX;
+        work->mPictures[4]->mX = work->mPictures[5]->mX;
+        work->mPictures[3]->mX = work->mPictures[4]->mX;
+        work->mPictures[2]->mX = work->mPictures[3]->mX;
         return;
     }
-    v1->mUnk_60 = v1->mUnk_60 + 1;
-    v1->mUnk_68 = 0;
-    v1->mUnk_6c = v1->mUnk_68;
-    if (v1->mUnk_60 + v1->mUnk_64 == 4) {
+    work->mPeeledCount = work->mPeeledCount + 1;
+    work->mState = PEEL_POTATO_STATE_PLACE;
+    work->mStateFrames = work->mState;
+    if (work->mPeeledCount + work->mBurnedCount == 4) {
         return;
     }
     SetYajiState(1);
 }
 
-void func_020626dc(void) {
-    struct Unk02062a74Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void AdvancePeelPotatoBurned(void) {
+    struct PeelPotatoWork *work;
+    s32 i;
+    s32 cell;
+    s32 index;
+    s32 frames;
+    s32 nextFrames;
+    s32 phase;
+    s32 wave;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_6c == 0) {
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
         PlaySoundEffect(0x25);
-        SetPictureCell(v1->mUnk_1c[1], 4);
-        v1->mUnk_1c[1]->mPriority = 0;
-        SetPictureCell(v1->mUnk_1c[2], 1);
-        v1->mUnk_1c[2]->mX = 0x64;
-        v2 = 0;
-        v1->mUnk_1c[0]->mAlpha = v2;
-        v3 = 6;
+        SetPictureCell(work->mPictures[1], 4);
+        work->mPictures[1]->mPriority = 0;
+        SetPictureCell(work->mPictures[2], 1);
+        work->mPictures[2]->mX = 0x64;
+        i = 0;
+        work->mPictures[0]->mAlpha = i;
+        cell = 6;
         do {
-            v4 = v2 + 3;
-            FreePictureAnim(v1->mUnk_1c[v4]);
-            SetPictureCell(v1->mUnk_1c[v4], v3);
-            v2++;
-            v1->mUnk_1c[v4]->mAlpha = 0;
-            v3 += 7;
-        } while (v2 < 4);
+            index = i + 3;
+            FreePictureAnim(work->mPictures[index]);
+            SetPictureCell(work->mPictures[index], cell);
+            i++;
+            work->mPictures[index]->mAlpha = 0;
+            cell += 7;
+        } while (i < 4);
     }
-    v5 = v1->mUnk_6c;
-    if (v5 % 0x12 == 0) {
+    frames = work->mStateFrames;
+    if (frames % 0x12 == 0) {
         PlaySoundEffect(0x1a);
     }
-    v1->mUnk_6c = v1->mUnk_6c + 1;
-    v6 = v1->mUnk_6c;
-    if (v6 <= 0xb4) {
-        v7 = v6 * 0xa0000;
-        v8 = data_0207c53c[(u16) (v7 / 0xb4) >> 4].mUnk_00[0] << 6;
-        v1->mUnk_1c[1]->mX = v8 / 0x1000 + 0x40;
+    work->mStateFrames = work->mStateFrames + 1;
+    nextFrames = work->mStateFrames;
+    if (nextFrames <= 0xb4) {
+        phase = nextFrames * 0xa0000;
+        wave = data_0207c53c[(u16) (phase / 0xb4) >> 4].mUnk_00[0] << 6;
+        work->mPictures[1]->mX = wave / 0x1000 + 0x40;
         return;
     }
-    SetPictureCell(v1->mUnk_1c[1], 2);
-    v1->mUnk_1c[1]->mPriority = 0x2d;
-    SetPictureCell(v1->mUnk_1c[2], 3);
-    v1->mUnk_1c[2]->mX = 0x44;
-    v1->mUnk_1c[2]->mAlpha = 0;
-    v1->mUnk_1c[0]->mFiles = &data_021127ec;
-    SetPictureCell(v1->mUnk_1c[0], 3);
-    v1->mUnk_1c[0]->mAlpha = 0x1f;
-    v1->mUnk_64 = v1->mUnk_64 + 1;
-    v1->mUnk_68 = 0;
-    v1->mUnk_6c = v1->mUnk_68;
-    if (v1->mUnk_60 + v1->mUnk_64 == 4) {
+    SetPictureCell(work->mPictures[1], 2);
+    work->mPictures[1]->mPriority = 0x2d;
+    SetPictureCell(work->mPictures[2], 3);
+    work->mPictures[2]->mX = 0x44;
+    work->mPictures[2]->mAlpha = 0;
+    work->mPictures[0]->mFiles = &gPeelPotatoSp00Files;
+    SetPictureCell(work->mPictures[0], 3);
+    work->mPictures[0]->mAlpha = 0x1f;
+    work->mBurnedCount = work->mBurnedCount + 1;
+    work->mState = PEEL_POTATO_STATE_PLACE;
+    work->mStateFrames = work->mState;
+    if (work->mPeeledCount + work->mBurnedCount == 4) {
         return;
     }
     SetYajiState(1);
 }
 
-void func_02062548(s32 a0) {
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    struct Picture *v6;
-    s16 b4[4] = {0x68, 0x10, 0x78, 0x30};
-    s16 b12[4] = {0x78, 0x70, 0x40, 0x30};
+void PeelPotatoAddStagePuffs(s32 frames) {
+    s32 stage;
+    s32 i;
+    s32 speed;
+    struct Picture *picture;
+    s16 positionsX[4] = {0x68, 0x10, 0x78, 0x30};
+    s16 positionsY[4] = {0x78, 0x70, 0x40, 0x30};
 
-    v1 = a0 / data_0211277c;
-    if (v1 == 2) {
-        if (a0 % 0x1e != 0) {
+    stage = frames / gPeelPotatoStageFrameCount;
+    if (stage == 2) {
+        if (frames % 0x1e != 0) {
             return;
         }
-    } else if (v1 == 3) {
-        if (a0 % 0x14 != 0) {
+    } else if (stage == 3) {
+        if (frames % 0x14 != 0) {
             return;
         }
     } else {
-        if (v1 != 4) {
+        if (stage != 4) {
             return;
         }
-        if (a0 % 0xa != 0) {
+        if (frames % 0xa != 0) {
             return;
         }
     }
-    v2 = v1 - 1 << 0xc;
-    v3 = 0;
+    speed = stage - 1 << 0xc;
+    i = 0;
     do {
-        v6 = CreatePicture(1, &data_02112854, 0, v3, 0x40);
-        v6->mX = b4[v3];
-        v6->mY = b12[v3];
-        v6->mPriority = 0x28;
-        SetPictureAnimSpeed(v6, v2);
-        v3++;
-    } while (v3 < 4);
+        picture = CreatePicture(1, &gPeelPotatoSp01Files, 0, i, 0x40);
+        picture->mX = positionsX[i];
+        picture->mY = positionsY[i];
+        picture->mPriority = 0x28;
+        SetPictureAnimSpeed(picture, speed);
+        i++;
+    } while (i < 4);
 }
 
-static inline u16 func_02062348_inline(struct RandomState *v1, u16 v2) {
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (v2 == 0) {
-        return v1->mValue >> 0x10;
+static inline u16 PeelPotatoRandomBelow(struct RandomState *state, u16 limit) {
+    state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
+    if (limit == 0) {
+        return state->mValue >> 0x10;
     }
-    return (u32) ((v1->mValue >> 0x10) * v2) >> 0x10;
+    return (u32) ((state->mValue >> 0x10) * limit) >> 0x10;
 }
 
-void func_02062348(s32 a0) {
-    s32 v1;
-    struct Unk02062a74Z *v2;
-    struct Picture *v13;
-    s32 v7;
-    s32 v4;
-    s16 *v6;
-    struct Picture *v5;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void PeelPotatoAddPuffs(s32 signedIndex) {
+    s32 index;
+    struct PeelPotatoWork *work;
+    struct Picture *puff;
+    s32 i;
+    s32 count;
+    s16 *bounds;
+    struct Picture *picture;
+    s32 taskPriority;
+    s32 pictureFlags;
+    s32 cell;
+    s32 zero;
+    s32 noAnim;
 
-    v1 = a0;
-    v2 = GetCurrentTask();
-    if (v1 >= 0) {
-        if (func_02062348_inline(GetRandomState(), 0x64) != 0) {
+    index = signedIndex;
+    work = GetCurrentTask();
+    if (index >= 0) {
+        if (PeelPotatoRandomBelow(GetRandomState(), 0x64) != 0) {
             return;
         }
-        v4 = 1;
+        count = 1;
     } else {
-        v1 *= -1;
-        v4 = 5;
+        index *= -1;
+        count = 5;
     }
-    v5 = v2->mUnk_1c[v1];
-    v6 = &NNS_G2dGetCellDataByIdx(v5->mFiles->mCells, v5->mImageIndex)->mMaxX;
-    v7 = 0;
-    if (v4 <= 0) {
+    picture = work->mPictures[index];
+    bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
+    i = 0;
+    if (count <= 0) {
         return;
     }
-    v8 = 0x11;
-    v9 = 1;
-    v10 = 0x20;
-    v11 = 0;
-    v12 = -1;
+    taskPriority = 0x11;
+    pictureFlags = 1;
+    cell = 0x20;
+    zero = 0;
+    noAnim = -1;
     do {
-        v13 = CreatePicture(1, &data_02112854, v10, v12, 1);
-        v13->mX = v6[2] + v2->mUnk_1c[v1]->mX + func_02062348_inline(GetRandomState(), v2->mUnk_1c[v1]->mWidth);
-        v13->mY = v6[3] + v2->mUnk_1c[v1]->mY + func_02062348_inline(GetRandomState(), v2->mUnk_1c[v1]->mHeight);
-        v13->mPriority = 0;
-        v13->mScaleY = 0;
-        v13->mScaleX = v13->mScaleY;
-        AddTask(func_02062284, 0x11)->mUnk_1c = (s32 *) v13;
-        v7++;
-    } while (v7 < v4);
+        puff = CreatePicture(1, &gPeelPotatoSp01Files, cell, noAnim, 1);
+        puff->mX = bounds[2] + work->mPictures[index]->mX +
+                   PeelPotatoRandomBelow(GetRandomState(), work->mPictures[index]->mWidth);
+        puff->mY = bounds[3] + work->mPictures[index]->mY +
+                   PeelPotatoRandomBelow(GetRandomState(), work->mPictures[index]->mHeight);
+        puff->mPriority = 0;
+        puff->mScaleY = 0;
+        puff->mScaleX = puff->mScaleY;
+        AddTask(AdvancePeelPotatoPuff, 0x11)->mUnk_1c = (s32 *) puff;
+        i++;
+    } while (i < count);
 }
 
-void func_02062284(void) {
-    struct Unk02062284Y *v1;
-    s32 v2;
-    struct Picture *v3;
-    s32 v4;
-    s32 v5;
+void AdvancePeelPotatoPuff(void) {
+    struct PeelPotatoPuffWork *work;
+    s32 frames;
+    struct Picture *picture;
+    s32 fade;
+    s32 priority;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_20 = v1->mUnk_20 + 1;
-    v2 = v1->mUnk_20;
-    if (v2 < 0x3c) {
-        v1->mUnk_1c->mScaleY = (v2 << 0xc) / 0x3c;
-        v3 = v1->mUnk_1c;
-        v3->mScaleX = v3->mScaleY;
-        v4 = v1->mUnk_20 * 0x1f;
-        v1->mUnk_1c->mAlpha = 0x1f - v4 / 0x3c;
-        v5 = v1->mUnk_20 * 5;
-        v1->mUnk_1c->mPriority = v5 / 0x3c;
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames < 0x3c) {
+        work->mPicture->mScaleY = (frames << 0xc) / 0x3c;
+        picture = work->mPicture;
+        picture->mScaleX = picture->mScaleY;
+        fade = work->mStateFrames * 0x1f;
+        work->mPicture->mAlpha = 0x1f - fade / 0x3c;
+        priority = work->mStateFrames * 5;
+        work->mPicture->mPriority = priority / 0x3c;
         return;
     }
-    FreePictureAndClearPointer(&v1->mUnk_1c);
-    v1->mUnk_10 = 1;
+    FreePictureAndClearPointer(&work->mPicture);
+    work->mRemoveRequested = TRUE;
 }

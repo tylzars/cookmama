@@ -5,73 +5,76 @@
 #include "main/code_0201c690.h"
 
 struct GuideWork;
-struct Unk0205da78Y;
-struct Unk0205df24Y;
+struct StuffCabbageWork;
+struct StuffCabbageLeafWork;
 struct Unk0205e4d8Y;
 struct PictureFiles;
 struct Picture;
+#define STUFF_CABBAGE_DRAG_IDLE 0
+#define STUFF_CABBAGE_DRAG_ACTIVE 1
+#define STUFF_CABBAGE_DRAG_DONE 2
 
-struct Unk0205da78Y {
-    /* 00 */ void (*mUnk_00)();
+struct StuffCabbageWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0205df24Y *mUnk_1c[5];
-    /* 30 */ struct GuideWork *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
-    /* 38 */ struct Picture *mUnk_38;
-    /* 3c */ struct Picture *mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ u16 mUnk_4a;
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u16 mUnk_4e;
+    /* 1c */ struct StuffCabbageLeafWork *mLeafTasks[5];
+    /* 30 */ struct GuideWork *mGuideTask;
+    /* 34 */ struct Picture *mLeafPicture;
+    /* 38 */ struct Picture *mStuffingPicture;
+    /* 3c */ struct Picture *mHintPicture;
+    /* 40 */ s32 mRollCount;
+    /* 44 */ s32 mState;
+    /* 48 */ u16 mDragState;
+    /* 4a */ u16 mPrevTouchX;
+    /* 4c */ u16 mPrevTouchY;
+    /* 4e */ u16 mStateFrames;
 };
 
-struct Unk0205df24Y {
-    /* 00 */ void (*mUnk_00)();
+struct StuffCabbageLeafWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s32 mIndex;
+    /* 24 */ BOOL mHideRequested;
 };
 
 struct Unk0205e4d8Y {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
+    /* 1c */ struct Picture *mFoodPicture;
     /* 20 */ s32 pad_20[14];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 58 */ s32 mPeeledCount;
+    /* 5c */ s32 mStateFrames;
+    /* 60 */ s32 mFoodCount;
 };
 
-extern void (*data_020bc9d0[])();
-extern void (*data_02111f68)();
-extern struct PictureFiles data_02111f6c;
-extern struct PictureFiles data_0211203c;
-extern struct PictureFiles data_021120a4;
-extern void (*data_02112110)();
+extern void (*gStuffCabbageStateFuncs[])();
+extern void (*gStuffCabbageNextScene)();
+extern struct PictureFiles gStuffCabbageSp10Files;
+extern struct PictureFiles gStuffCabbageKsp02Files;
+extern struct PictureFiles gStuffCabbageFontFiles;
+extern void (*gPeelNextScene)();
 
-void func_0205d8ec(void);
-void func_0205da78(void);
-void func_0205dc10(void);
-void func_0205dd04(void);
-void func_0205ddac(void);
-void func_0205de58(void);
-void func_0205def4(void);
-void func_0205df24(void);
-void func_0205df50(void);
-void func_0205dfc4(void);
-void func_0205e160(void);
-void func_0205e1d0(void);
-void func_0205e204(void);
-s32 func_0205e284(void);
-void func_0205e30c(void);
-void func_0205e328(void);
-void func_0205e364(void);
-void func_0205e40c(void);
-void func_0205e4d8(void);
+void AdvanceStuffCabbageDragDown(void);
+void AdvanceStuffCabbageDragLeft(void);
+void AdvanceStuffCabbageAddStuffing(void);
+void AdvanceStuffCabbagePlaceLeaf(void);
+void StuffCabbageWaitEnd(void);
+void StuffCabbagePlay(void);
+void StuffCabbageWaitStart(void);
+void AdvanceStuffCabbageLeaf(void);
+void StuffCabbageLeafInit(void);
+void StuffCabbageCreatePictures(void);
+void StuffCabbageStart(void);
+void StuffCabbageRelease(void);
+void StuffCabbageLoad(void);
+s32 StuffCabbageLoadScreen(void);
+void StuffCabbageExit(void);
+void StuffCabbageUpdate(void);
+void StuffCabbageInit(void);
+void PeelWaitEnd(void);
+void AdvancePeelSlideIn(void);

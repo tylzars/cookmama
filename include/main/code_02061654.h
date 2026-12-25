@@ -5,44 +5,49 @@
 #include "main/code_0201c690.h"
 
 struct Picture;
-struct Unk0206191cZ;
+struct WeighMeatWork;
+#define WEIGH_MEAT_FLAG_WEIGHING 1
+#define WEIGH_MEAT_FLAG_WEIGHT_HIDDEN 2
+#define WEIGH_MEAT_REMOVE_NONE 0
+#define WEIGH_MEAT_REMOVE_CIRCLED 1
+#define WEIGH_MEAT_REMOVE_STARTED 2
 
-struct Unk0206191cZ {
-    /* 00 */ void (*mUnk_00)();
+struct WeighMeatWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 1c */ struct Picture *mScalePicture;
+    /* 20 */ struct Picture *mButtonPicture;
+    /* 24 */ s32 mFlags;
+    /* 28 */ u16 mTrailX;
+    /* 2a */ u16 mTrailY;
+    /* 2c */ BOOL mStroking;
+    /* 30 */ s32 mPictureCount;
+    /* 34 */ s32 mStateFrames;
+    /* 38 */ s32 mTargetWeight;
+    /* 3c */ s32 mWeight;
+    /* 40 */ s32 mTriesRemaining;
+    /* 44 */ s32 mYajiFrames;
+    /* 48 */ s32 mRemoveState;
 };
 
-extern void (*data_02112598)();
-extern char data_0211259c[];
-extern struct PictureFiles data_02112644[];
-extern struct PictureFiles data_021126ac[];
-extern struct PictureFiles data_02112714[];
+extern void (*gWeighMeatNextScene)();
+extern char gWeighMeatText[];
+extern struct PictureFiles gWeighMeatSp10Files[];
+extern struct PictureFiles gWeighMeatKsp02Files[];
+extern struct PictureFiles gWeighMeatFontFiles[];
 
-void func_02061654(void);
-void func_02061814(void);
-void func_0206191c(void);
-void func_02061bec(void);
-void func_02061d6c(void);
-void func_02061dd4(void);
-void func_02061eac(void);
-void func_0206203c(void);
-void func_02062070(void);
-s32 func_020620fc(void);
-void func_02062184(void);
-void func_020621a0(void);
-void func_020621dc(void);
+void WeighMeatPieceInit(void);
+void WeighMeatWaitEnd(void);
+void WeighMeatPlay(void);
+void AdvanceWeighMeatShowTarget(void);
+void WeighMeatWaitStart(void);
+void WeighMeatCreatePictures(void);
+void WeighMeatStart(void);
+void WeighMeatRelease(void);
+void WeighMeatLoad(void);
+s32 WeighMeatLoadScreen(void);
+void WeighMeatExit(void);
+void WeighMeatUpdate(void);
+void WeighMeatInit(void);

@@ -5,8 +5,8 @@
 #include "main/code_0201c690.h"
 
 struct Unk02060ab8Y;
-struct Unk02060fd0V;
-struct Unk02061590W;
+struct WeighMeatDigitWork;
+struct WeighMeatPieceWork;
 struct PictureFiles;
 struct Picture;
 
@@ -16,49 +16,49 @@ struct Unk02060ab8Y {
     /* 20 */ struct Picture *mFinishPicture;
 };
 
-struct Unk02060fd0V {
-    /* 00 */ void (*mUnk_00)();
+struct WeighMeatDigitWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c[3];
-    /* 28 */ struct Unk0206191cZ *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 1c */ struct Picture *mDigitPictures[3];
+    /* 28 */ struct WeighMeatWork *mWork;
+    /* 2c */ s32 mShownWeight;
+    /* 30 */ BOOL mHidden;
 };
 
-struct Unk02061590W {
-    /* 00 */ void (*mUnk_00)();
+struct WeighMeatPieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Unk0206191cZ *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mShadowPicture;
+    /* 24 */ struct WeighMeatWork *mWork;
+    /* 28 */ s32 mPieceIndex;
+    /* 2c */ s32 mAngleSum;
+    /* 30 */ s32 mPrevAngle;
+    /* 34 */ BOOL mHasPrevAngle;
+    /* 38 */ s32 mOffsetY;
+    /* 3c */ s32 mStateFrames;
 };
 
-extern u8 data_020bd024[];
-extern struct PictureFiles data_02112460[];
-extern struct PictureFiles data_021124c8[];
-extern struct PictureFiles data_02112530[];
-extern struct PictureFiles data_021125dc;
+extern u8 gRemoveFoamBgPaletteName[];
+extern struct PictureFiles gRemoveFoamSp10Files[];
+extern struct PictureFiles gRemoveFoamKsp01Files[];
+extern struct PictureFiles gRemoveFoamFontFiles[];
+extern struct PictureFiles gWeighMeatSp00Files;
 
-void func_02060ab8(void);
-void func_02060ccc(void);
-void func_02060d28(void);
-void func_02060d5c(void);
-s32 func_02060de0(void);
-void func_02060e88(void);
-void func_02060ea4(void);
-void func_02060ee0(void);
-void func_02060f74(void);
-void func_02060fd0(void);
-void func_02061218(void);
-void func_020612bc(void);
-void func_020612c8(void);
-void func_02061374(void);
-void func_020613f4(void);
-void func_020614ec(void);
-void func_02061590(void);
+void RemoveFoamCreatePictures(void);
+void RemoveFoamStart(void);
+void RemoveFoamRelease(void);
+void RemoveFoamLoad(void);
+s32 RemoveFoamLoadScreen(void);
+void RemoveFoamExit(void);
+void RemoveFoamUpdate(void);
+void RemoveFoamInit(void);
+void WeighMeatAddTrailPicture(void);
+void AdvanceWeighMeatDigits(void);
+void WeighMeatDigitInit(void);
+void NopWeighMeatPiece(void);
+void AdvanceWeighMeatPieceRemove(void);
+void AdvanceWeighMeatPieceSubtract(void);
+void AdvanceWeighMeatPieceCircle(void);
+void AdvanceWeighMeatPieceBounce(void);
+void AdvanceWeighMeatPieceDrop(void);

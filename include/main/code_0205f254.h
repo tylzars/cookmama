@@ -4,59 +4,59 @@
 #include "main/code_020194b8.h"
 
 struct Task;
-struct Unk0205f254X;
-struct Unk0205f59cW;
-struct Unk0205fba4X;
-struct Unk0205febcZ;
+struct CharcoalGrillFireWork;
+struct CharcoalGrillFoodWork;
+struct CharcoalGrillFanWork;
+struct CharcoalGrillWork;
 struct PictureFiles;
 struct Picture;
 
-struct Unk0205f254X {
-    /* 00 */ void (*mUnk_00)();
+struct CharcoalGrillFireWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0205febcZ *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct CharcoalGrillWork *mWork;
+    /* 20 */ struct Picture *mCellPicture;
+    /* 24 */ struct Picture *mAnimPicture;
+    /* 28 */ s32 mSpotIndex;
 };
 
-struct Unk0205f59cW {
-    /* 00 */ void (*mUnk_00)();
+struct CharcoalGrillFoodWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0205febcZ *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 1c */ struct CharcoalGrillWork *mWork;
+    /* 20 */ struct Picture *mBackPicture;
+    /* 24 */ struct Picture *mFoodPicture;
+    /* 28 */ s32 mSlotIndex;
+    /* 2c */ s32 mCookLevel;
+    /* 30 */ s32 mStateFrames;
 };
 
-struct Unk0205fba4X {
-    /* 00 */ void (*mUnk_00)();
+struct CharcoalGrillFanWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0205febcZ *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
+    /* 1c */ struct CharcoalGrillWork *mWork;
+    /* 20 */ struct Picture *mPicture;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mSlotIndex;
 };
 
-extern s32 data_020bcdf0[];
-extern s32 data_020bce00[];
-extern s32 data_0211224c;
-extern struct PictureFiles data_02112254;
-extern struct PictureFiles data_021122bc;
-extern struct PictureFiles data_02112324;
+extern s32 gCharcoalGrillBackCells[];
+extern s32 gCharcoalGrillFoodKinds[];
+extern s32 gCharcoalGrillVariant;
+extern struct PictureFiles gCharcoalGrillSp00Files;
+extern struct PictureFiles gCharcoalGrillSp01Files;
+extern struct PictureFiles gCharcoalGrillSp10Files;
 
-void func_0205f254(void);
-void func_0205f3fc(void);
-struct Picture *func_0205f4f0(s32 a0);
-void func_0205f59c(void);
-void func_0205f774(s32 a0);
-void func_0205f8dc(void);
-void func_0205fa38(void);
-void func_0205fba4(void);
-void func_0205fc00(void);
-void func_0205fd40(void);
-struct Task *func_0205fde8(void);
+void AdvanceCharcoalGrillFire(void);
+void CharcoalGrillFireInit(void);
+struct Picture *CharcoalGrillShowJudge(s32 isMiss);
+void AdvanceCharcoalGrillLift(void);
+void CharcoalGrillAddSmoke(s32 stage);
+void AdvanceCharcoalGrillFood(void);
+void CharcoalGrillFoodInit(void);
+void AdvanceCharcoalGrillFanAnim(void);
+void AdvanceCharcoalGrillFan(void);
+void CharcoalGrillFanInit(void);
+struct Task *CharcoalGrillCreatePictures(void);

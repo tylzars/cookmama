@@ -383,12 +383,12 @@ void FoldDumplingInit(void) {
     gFoldDumplingNextScene = NULL;
     if (cooking->mCookMode == 4) {
         cooking->mStage.mStageCount = 0xa;
-        data_02112990 = 0;
+        gFoldDumplingVariant = 0;
     } else {
         variant = cooking->mUnk_14;
-        data_02112990 = variant;
+        gFoldDumplingVariant = variant;
         if (variant >= 4) {
-            data_02112990 = 0;
+            gFoldDumplingVariant = 0;
         }
     }
     FoldDumplingLoadScreen();
@@ -448,11 +448,11 @@ void FoldDumplingLoad(void) {
         {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
     };
 
-    names[0].mSource.mNcbrName[0x16] = data_02112990 + 0x30;
-    names[0].mSource.mCellsName[0x16] = data_02112990 + 0x30;
-    names[0].mSource.mCellAnimsName[0x16] = data_02112990 + 0x30;
-    names[0].mSource.mPaletteName[0x16] = data_02112990 + 0x30;
-    LoadPictureFiles(&names[0], &data_02112994);
+    names[0].mSource.mNcbrName[0x16] = gFoldDumplingVariant + 0x30;
+    names[0].mSource.mCellsName[0x16] = gFoldDumplingVariant + 0x30;
+    names[0].mSource.mCellAnimsName[0x16] = gFoldDumplingVariant + 0x30;
+    names[0].mSource.mPaletteName[0x16] = gFoldDumplingVariant + 0x30;
+    LoadPictureFiles(&names[0], &gFoldDumplingSp01Files);
     LoadPictureFiles(&names[1], &gFoldDumplingKsp01Files);
     CreateCookUPictures(0);
     LoadYaji();
@@ -463,7 +463,7 @@ void FoldDumplingRelease(void) {
     s32 i;
     struct PictureFiles *files;
 
-    files = &data_02112994;
+    files = &gFoldDumplingSp01Files;
     i = 0;
     do {
         ReleasePictureFiles(files);

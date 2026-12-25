@@ -18,418 +18,420 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
-struct Task *func_0205fde8(void) {
-    void *v1;
-    struct Picture *v2;
-    s32 v3;
-    s32 v4;
-    struct Task *v5;
-    struct Task *v6;
-    struct Task *v7;
+struct Task *CharcoalGrillCreatePictures(void) {
+    void *work;
+    struct Picture *picture;
+    s32 foodSlotCount;
+    s32 i;
+    struct Task *fanTask;
+    struct Task *foodTask;
+    struct Task *fireTask;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_02112254, 0, -1, 0);
-    v2->mX = 0x80;
-    v2->mY = 0x60;
-    v2->mPriority = 0x14;
-    v3 = data_0211224c == 1 ? 2 : 4;
-    for (v4 = 0; v4 < 4; v4++) {
-        if (v4 < v3) {
-            v5 = AddTask(func_0205fd40, 0x10);
-            v5->mUnk_1c = v1;
-            v5->mUnk_28 = v4;
-            v6 = AddTask(func_0205fa38, 0x10);
-            v6->mUnk_1c = v1;
-            v6->mUnk_28 = v4;
+    work = GetCurrentTask();
+    picture = CreatePicture(1, &gCharcoalGrillSp00Files, 0, -1, 0);
+    picture->mX = 0x80;
+    picture->mY = 0x60;
+    picture->mPriority = 0x14;
+    foodSlotCount = gCharcoalGrillVariant == 1 ? 2 : 4;
+    for (i = 0; i < 4; i++) {
+        if (i < foodSlotCount) {
+            fanTask = AddTask(CharcoalGrillFanInit, 0x10);
+            fanTask->mUnk_1c = work;
+            fanTask->mUnk_28 = i;
+            foodTask = AddTask(CharcoalGrillFoodInit, 0x10);
+            foodTask->mUnk_1c = work;
+            foodTask->mUnk_28 = i;
         }
-        v7 = AddTask(func_0205f3fc, 0x10);
-        v7->mUnk_1c = v1;
-        v7->mUnk_28 = v4;
+        fireTask = AddTask(CharcoalGrillFireInit, 0x10);
+        fireTask->mUnk_1c = work;
+        fireTask->mUnk_28 = i;
     }
-    return v7;
+    return fireTask;
 }
 
-s32 data_0211224c;
-struct PictureFiles data_02112254;
-struct PictureFiles data_021122bc;
-struct PictureFiles data_02112324;
+s32 gCharcoalGrillVariant;
+struct PictureFiles gCharcoalGrillSp00Files;
+struct PictureFiles gCharcoalGrillSp01Files;
+struct PictureFiles gCharcoalGrillSp10Files;
 
-s32 data_020bcdf0[4] = {2, 0, 0, 1};
-s32 data_020bce00[4] = {3, 0, 1, 2};
+s32 gCharcoalGrillBackCells[4] = {2, 0, 0, 1};
+s32 gCharcoalGrillFoodKinds[4] = {3, 0, 1, 2};
 
-void func_0205fd40(void) {
-    struct Unk0205fba4X *v1;
+void CharcoalGrillFanInit(void) {
+    struct CharcoalGrillFanWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_20 = CreatePicture(1, &data_021122bc, 6, -1, 0);
-    if (data_0211224c == 1) {
-        v1->mUnk_20->mX = (v1->mUnk_28 << 7) + 0x48;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gCharcoalGrillSp01Files, 6, -1, 0);
+    if (gCharcoalGrillVariant == 1) {
+        work->mPicture->mX = (work->mSlotIndex << 7) + 0x48;
     } else {
-        v1->mUnk_20->mX = (v1->mUnk_28 << 6) + 0x28;
+        work->mPicture->mX = (work->mSlotIndex << 6) + 0x28;
     }
-    v1->mUnk_20->mY = 0x90;
-    v1->mUnk_20->mPriority = 5;
-    v1->mUnk_20->mAlpha = 0x10;
-    v1->mUnk_00 = func_0205fc00;
+    work->mPicture->mY = 0x90;
+    work->mPicture->mPriority = 5;
+    work->mPicture->mAlpha = 0x10;
+    work->mUpdateCallback = AdvanceCharcoalGrillFan;
 }
 
-void func_0205fc00(void) {
-    struct Unk0205fba4X *v1;
-    struct TouchPoint *v2;
-    s32 v3;
-    struct Unk0205febcZ *v4;
-    s32 *v5;
-    struct Unk0205febcZ *v6;
-    struct Picture *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 *v13;
+void AdvanceCharcoalGrillFan(void) {
+    struct CharcoalGrillFanWork *work;
+    struct TouchPoint *touch;
+    s32 slot;
+    struct CharcoalGrillWork *grill;
+    s32 *levels;
+    struct CharcoalGrillWork *grillAgain;
+    struct Picture *picture;
+    s32 pictureX;
+    s32 touchX;
+    s32 pictureY;
+    s32 touchY;
+    s32 fanSlot;
+    s32 *fireLevels;
 
-    v1 = GetCurrentTask();
-    v2 = GetPressedTouch();
+    work = GetCurrentTask();
+    touch = GetPressedTouch();
     if (GetClockState() == 0) {
         return;
     }
-    v3 = v1->mUnk_28;
-    v4 = v1->mUnk_1c;
-    if (v4->mUnk_1c[v3] > 0) {
-        v5 = v4->mUnk_1c;
-        v5[v3] = v5[v3] - 1;
+    slot = work->mSlotIndex;
+    grill = work->mWork;
+    if (grill->mFireLevels[slot] > 0) {
+        levels = grill->mFireLevels;
+        levels[slot] = levels[slot] - 1;
     }
-    v6 = v1->mUnk_1c;
-    if (v6->mUnk_2c != 0) {
+    grillAgain = work->mWork;
+    if (grillAgain->mFanHandle != 0) {
         return;
     }
-    if (v2->mPressed != 1) {
+    if (touch->mPressed != 1) {
         return;
     }
-    v7 = v1->mUnk_20;
-    v8 = v7->mX;
-    v9 = v2->mX;
-    if (v9 < v8 - 0x20) {
+    picture = work->mPicture;
+    pictureX = picture->mX;
+    touchX = touch->mX;
+    if (touchX < pictureX - 0x20) {
         return;
     }
-    if (v9 > v8 + 0x20) {
+    if (touchX > pictureX + 0x20) {
         return;
     }
-    v10 = v7->mY;
-    v11 = v2->mY;
-    if (v11 < v10 - 0x30) {
+    pictureY = picture->mY;
+    touchY = touch->mY;
+    if (touchY < pictureY - 0x30) {
         return;
     }
-    if (v11 > v10 + 0x30) {
+    if (touchY > pictureY + 0x30) {
         return;
     }
-    v12 = v1->mUnk_28;
-    v13 = v6->mUnk_1c;
-    v13[v12] = v13[v12] + 0x96;
-    if (v1->mUnk_1c->mUnk_1c[v1->mUnk_28] >= 0x384) {
-        v1->mUnk_1c->mUnk_1c[v1->mUnk_28] = 0x383;
+    fanSlot = work->mSlotIndex;
+    fireLevels = grillAgain->mFireLevels;
+    fireLevels[fanSlot] = fireLevels[fanSlot] + 0x96;
+    if (work->mWork->mFireLevels[work->mSlotIndex] >= 0x384) {
+        work->mWork->mFireLevels[work->mSlotIndex] = 0x383;
     }
-    v1->mUnk_1c->mUnk_2c = v1->mUnk_28 + 1;
-    SetPictureAnim(v1->mUnk_20, 0);
+    work->mWork->mFanHandle = work->mSlotIndex + 1;
+    SetPictureAnim(work->mPicture, 0);
     PlaySoundEffect(0x3d);
-    v1->mUnk_20->mAlpha = 0x1f;
-    v1->mUnk_00 = func_0205fba4;
+    work->mPicture->mAlpha = 0x1f;
+    work->mUpdateCallback = AdvanceCharcoalGrillFanAnim;
 }
 
-void func_0205fba4(void) {
-    struct Unk0205fba4X *v1;
+void AdvanceCharcoalGrillFanAnim(void) {
+    struct CharcoalGrillFanWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_1c->mUnk_2c != v1->mUnk_28 + 1) {
+    work = GetCurrentTask();
+    if (work->mWork->mFanHandle != work->mSlotIndex + 1) {
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_20) == 0) {
+    if (IsPictureAnimFinished(work->mPicture) == 0) {
         return;
     }
-    v1->mUnk_1c->mUnk_2c = 0;
-    v1->mUnk_20->mAlpha = 0x10;
-    v1->mUnk_00 = func_0205fc00;
+    work->mWork->mFanHandle = 0;
+    work->mPicture->mAlpha = 0x10;
+    work->mUpdateCallback = AdvanceCharcoalGrillFan;
 }
 
-void func_0205fa38(void) {
-    struct Unk0205f59cW *v1;
-    struct Unk0205febcZ *v2;
+void CharcoalGrillFoodInit(void) {
+    struct CharcoalGrillFoodWork *work;
+    struct CharcoalGrillWork *grill;
 
-    v1 = GetCurrentTask();
-    if (data_0211224c == 1) {
-        v1->mUnk_24 = CreatePicture(1, &data_02112324, v1->mUnk_28 * 6, -1, 0);
-        v1->mUnk_24->mX = v1->mUnk_28 * 0x66 + 0x4c;
-        v1->mUnk_24->mY = 0x30;
-        v1->mUnk_24->mPriority = 0xa;
+    work = GetCurrentTask();
+    if (gCharcoalGrillVariant == 1) {
+        work->mFoodPicture = CreatePicture(1, &gCharcoalGrillSp10Files, work->mSlotIndex * 6, -1, 0);
+        work->mFoodPicture->mX = work->mSlotIndex * 0x66 + 0x4c;
+        work->mFoodPicture->mY = 0x30;
+        work->mFoodPicture->mPriority = 0xa;
     } else {
-        v1->mUnk_20 = CreatePicture(1, &data_02112324, data_020bcdf0[v1->mUnk_28], -1, 0);
-        v1->mUnk_20->mX = (v1->mUnk_28 + 1) * 0x33;
-        v1->mUnk_20->mY = 0x30;
-        v1->mUnk_20->mPriority = 0xb;
-        v1->mUnk_24 = CreatePicture(1, &data_02112324, data_020bce00[v1->mUnk_28] * 6 + 4, -1, 0);
-        v1->mUnk_24->mX = (v1->mUnk_28 + 1) * 0x33;
-        v1->mUnk_24->mY = 0x30;
-        v1->mUnk_24->mPriority = 0xa;
+        work->mBackPicture =
+            CreatePicture(1, &gCharcoalGrillSp10Files, gCharcoalGrillBackCells[work->mSlotIndex], -1, 0);
+        work->mBackPicture->mX = (work->mSlotIndex + 1) * 0x33;
+        work->mBackPicture->mY = 0x30;
+        work->mBackPicture->mPriority = 0xb;
+        work->mFoodPicture =
+            CreatePicture(1, &gCharcoalGrillSp10Files, gCharcoalGrillFoodKinds[work->mSlotIndex] * 6 + 4, -1, 0);
+        work->mFoodPicture->mX = (work->mSlotIndex + 1) * 0x33;
+        work->mFoodPicture->mY = 0x30;
+        work->mFoodPicture->mPriority = 0xa;
     }
-    v2 = v1->mUnk_1c;
-    v2->mUnk_38 = v2->mUnk_38 + 1;
-    v1->mUnk_00 = func_0205f8dc;
+    grill = work->mWork;
+    grill->mPlacedCount = grill->mPlacedCount + 1;
+    work->mUpdateCallback = AdvanceCharcoalGrillFood;
 }
 
-void func_0205f8dc(void) {
-    struct Unk0205f59cW *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Picture *v7;
+void AdvanceCharcoalGrillFood(void) {
+    struct CharcoalGrillFoodWork *work;
+    s32 fireLevel;
+    s32 level;
+    s32 stage;
+    s32 cell;
+    s32 otherLevel;
+    struct Picture *picture;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (GetClockState() == 0) {
         return;
     }
-    v2 = v1->mUnk_1c->mUnk_1c[v1->mUnk_28];
-    if (v2 == 0) {
-        v1->mUnk_2c = v1->mUnk_2c + 1;
-    } else if (v2 < 0x12c) {
-        v1->mUnk_2c = v1->mUnk_2c + 8;
-    } else if (v2 < 0x258) {
-        v1->mUnk_2c = v1->mUnk_2c + 0x20;
+    fireLevel = work->mWork->mFireLevels[work->mSlotIndex];
+    if (fireLevel == 0) {
+        work->mCookLevel = work->mCookLevel + 1;
+    } else if (fireLevel < 0x12c) {
+        work->mCookLevel = work->mCookLevel + 8;
+    } else if (fireLevel < 0x258) {
+        work->mCookLevel = work->mCookLevel + 0x20;
     } else {
-        v1->mUnk_2c = v1->mUnk_2c + 0x40;
+        work->mCookLevel = work->mCookLevel + 0x40;
     }
-    if (data_0211224c == 1) {
-        if (v1->mUnk_2c >= 0x9600) {
-            v1->mUnk_2c = 0x95ff;
+    if (gCharcoalGrillVariant == 1) {
+        if (work->mCookLevel >= 0x9600) {
+            work->mCookLevel = 0x95ff;
         }
-        v3 = v1->mUnk_2c;
-        v4 = v3 / 0x1e00;
-        v5 = v4 + v1->mUnk_28 * 6;
+        level = work->mCookLevel;
+        stage = level / 0x1e00;
+        cell = stage + work->mSlotIndex * 6;
     } else {
-        if (v1->mUnk_2c >= 0x4b00) {
-            v1->mUnk_2c = 0x4aff;
+        if (work->mCookLevel >= 0x4b00) {
+            work->mCookLevel = 0x4aff;
         }
-        v6 = v1->mUnk_2c;
-        v4 = v6 / 0xf00;
-        v5 = v4 + (data_020bce00[v1->mUnk_28] * 6 + 4);
+        otherLevel = work->mCookLevel;
+        stage = otherLevel / 0xf00;
+        cell = stage + (gCharcoalGrillFoodKinds[work->mSlotIndex] * 6 + 4);
     }
-    v7 = v1->mUnk_24;
-    if (v5 != v7->mImageIndex) {
-        SetPictureCell(v7, v5);
+    picture = work->mFoodPicture;
+    if (cell != picture->mImageIndex) {
+        SetPictureCell(picture, cell);
     }
-    func_0205f774(v4);
-    if (IsPicturePressed(v1->mUnk_24, 0) != 0) {
-        v1->mUnk_00 = func_0205f59c;
+    CharcoalGrillAddSmoke(stage);
+    if (IsPicturePressed(work->mFoodPicture, 0) != 0) {
+        work->mUpdateCallback = AdvanceCharcoalGrillLift;
     }
 }
 
-void func_0205f774(s32 a0) {
-    struct Unk0205f59cW *v1;
-    struct RandomState *v2;
-    s32 v3;
-    struct Picture *v4;
-    s32 v5;
-    struct RandomState *v6;
-    u16 v7;
-    struct Picture *v8;
-    s32 v9;
-    struct RandomState *v10;
-    u16 v11;
-    struct Picture *v12;
-    s32 v13;
-    s32 v14;
+void CharcoalGrillAddSmoke(s32 stage) {
+    struct CharcoalGrillFoodWork *work;
+    struct RandomState *state;
+    s32 multiplierOrAnim;
+    struct Picture *picture;
+    s32 width;
+    struct RandomState *xState;
+    u16 randomX;
+    struct Picture *foodPicture;
+    s32 height;
+    struct RandomState *yState;
+    u16 randomY;
+    struct Picture *yPicture;
+    s32 left;
+    s32 top;
 
-    v1 = GetCurrentTask();
-    if (a0 < 2) {
+    work = GetCurrentTask();
+    if (stage < 2) {
         return;
     }
-    v2 = GetRandomState();
-    v3 = v2->mMultiplier;
-    v2->mValue = v3 * v2->mValue + v2->mIncrement;
-    if ((u16) ((u32) ((v2->mValue >> 0x10) * 0x14) >> 0x10) != 0) {
+    state = GetRandomState();
+    multiplierOrAnim = state->mMultiplier;
+    state->mValue = multiplierOrAnim * state->mValue + state->mIncrement;
+    if ((u16) ((u32) ((state->mValue >> 0x10) * 0x14) >> 0x10) != 0) {
         return;
     }
-    if (a0 == 4) {
-        v3 = 2;
+    if (stage == 4) {
+        multiplierOrAnim = 2;
     } else {
-        v3 = 1;
+        multiplierOrAnim = 1;
     }
-    v4 = CreatePicture(1, &data_021122bc, 0, v3, 0x40);
-    v5 = v1->mUnk_24->mWidth;
-    v6 = GetRandomState();
-    v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-    if (v5 == 0) {
-        v7 = v6->mValue >> 0x10;
+    picture = CreatePicture(1, &gCharcoalGrillSp01Files, 0, multiplierOrAnim, 0x40);
+    width = work->mFoodPicture->mWidth;
+    xState = GetRandomState();
+    xState->mValue = xState->mMultiplier * xState->mValue + xState->mIncrement;
+    if (width == 0) {
+        randomX = xState->mValue >> 0x10;
     } else {
-        v7 = (u32) ((v6->mValue >> 0x10) * v5) >> 0x10;
+        randomX = (u32) ((xState->mValue >> 0x10) * width) >> 0x10;
     }
-    v8 = v1->mUnk_24;
-    v13 = v8->mX - v8->mWidth / 2;
-    v4->mX = v13 + v7;
-    v9 = v1->mUnk_24->mHeight;
-    v10 = GetRandomState();
-    v10->mValue = v10->mMultiplier * v10->mValue + v10->mIncrement;
-    if (v9 == 0) {
-        v11 = v10->mValue >> 0x10;
+    foodPicture = work->mFoodPicture;
+    left = foodPicture->mX - foodPicture->mWidth / 2;
+    picture->mX = left + randomX;
+    height = work->mFoodPicture->mHeight;
+    yState = GetRandomState();
+    yState->mValue = yState->mMultiplier * yState->mValue + yState->mIncrement;
+    if (height == 0) {
+        randomY = yState->mValue >> 0x10;
     } else {
-        v11 = (u32) ((v10->mValue >> 0x10) * v9) >> 0x10;
+        randomY = (u32) ((yState->mValue >> 0x10) * height) >> 0x10;
     }
-    v12 = v1->mUnk_24;
-    v14 = v12->mY - v12->mHeight / 2;
-    v4->mY = v14 + v11;
-    v4->mPriority = 0;
+    yPicture = work->mFoodPicture;
+    top = yPicture->mY - yPicture->mHeight / 2;
+    picture->mY = top + randomY;
+    picture->mPriority = 0;
 }
 
-void func_0205f59c(void) {
-    struct Unk0205f59cW *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0205febcZ *v8;
-    struct Unk0205febcZ *v9;
-    struct Unk0205febcZ *v10;
-    s32 v11;
+void AdvanceCharcoalGrillLift(void) {
+    struct CharcoalGrillFoodWork *work;
+    s32 frames;
+    s32 wave;
+    s32 elapsed;
+    s32 level;
+    s32 stage;
+    s32 otherLevel;
+    struct CharcoalGrillWork *grill;
+    struct CharcoalGrillWork *doneGrill;
+    struct CharcoalGrillWork *nextGrill;
+    s32 placed;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_30 = v1->mUnk_30 + 1;
-    v2 = v1->mUnk_30;
-    v3 = data_0207c53c[(v2 << 0xf) / 0x3c >> 4].mUnk_00[0] * 0x70;
-    v1->mUnk_24->mY = 0x30 - v3 / 0x1000;
-    if (data_0211224c != 1) {
-        v1->mUnk_20->mY = v1->mUnk_24->mY;
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    wave = data_0207c53c[(frames << 0xf) / 0x3c >> 4].mUnk_00[0] * 0x70;
+    work->mFoodPicture->mY = 0x30 - wave / 0x1000;
+    if (gCharcoalGrillVariant != 1) {
+        work->mBackPicture->mY = work->mFoodPicture->mY;
     }
-    v4 = v1->mUnk_30;
-    if (v4 == 1) {
-        if (data_0211224c == 1) {
-            v5 = v1->mUnk_2c;
-            v6 = v5 / 0x1e00;
+    elapsed = work->mStateFrames;
+    if (elapsed == 1) {
+        if (gCharcoalGrillVariant == 1) {
+            level = work->mCookLevel;
+            stage = level / 0x1e00;
         } else {
-            v7 = v1->mUnk_2c;
-            v6 = v7 / 0xf00;
+            otherLevel = work->mCookLevel;
+            stage = otherLevel / 0xf00;
         }
-        if ((u32) (v6 - 2) <= 1) {
-            func_0205f4f0(0);
+        if ((u32) (stage - 2) <= 1) {
+            CharcoalGrillShowJudge(0);
             IncrementPieceCounter();
-            v8 = v1->mUnk_1c;
-            v8->mUnk_30 = v8->mUnk_30 + 1;
+            grill = work->mWork;
+            grill->mGrilledCount = grill->mGrilledCount + 1;
             return;
         }
-        func_0205f4f0(1);
+        CharcoalGrillShowJudge(1);
         return;
     }
-    if (v4 == 0x1e) {
-        if (data_0211224c == 1) {
-            SetPictureCell(v1->mUnk_24, v1->mUnk_28 * 6);
+    if (elapsed == 0x1e) {
+        if (gCharcoalGrillVariant == 1) {
+            SetPictureCell(work->mFoodPicture, work->mSlotIndex * 6);
         } else {
-            SetPictureCell(v1->mUnk_24, data_020bce00[v1->mUnk_28] * 6 + 4);
+            SetPictureCell(work->mFoodPicture, gCharcoalGrillFoodKinds[work->mSlotIndex] * 6 + 4);
         }
-        v9 = v1->mUnk_1c;
-        v9->mUnk_3c = v9->mUnk_3c + 1;
+        doneGrill = work->mWork;
+        doneGrill->mFinishedCount = doneGrill->mFinishedCount + 1;
         if (GetCooking()->mCookMode == 4) {
             return;
         }
-        v10 = v1->mUnk_1c;
-        v11 = v10->mUnk_38;
-        if (v11 < v10->mUnk_40) {
-            v10->mUnk_38 = v11 + 1;
+        nextGrill = work->mWork;
+        placed = nextGrill->mPlacedCount;
+        if (placed < nextGrill->mFoodCount) {
+            nextGrill->mPlacedCount = placed + 1;
         } else {
-            v1->mUnk_10 = 1;
+            work->mRemoveRequested = TRUE;
         }
         return;
     }
-    if (v4 == 0x3c) {
-        v1->mUnk_30 = 0;
-        v1->mUnk_2c = 0;
-        v1->mUnk_00 = func_0205f8dc;
+    if (elapsed == 0x3c) {
+        work->mStateFrames = 0;
+        work->mCookLevel = 0;
+        work->mUpdateCallback = AdvanceCharcoalGrillFood;
     }
 }
 
-struct Picture *func_0205f4f0(s32 a0) {
-    struct Unk02038e60Z *v1;
-    s32 v2;
-    struct Picture *v3;
+struct Picture *CharcoalGrillShowJudge(s32 isMiss) {
+    struct Unk02038e60Z *work;
+    s32 anim;
+    struct Picture *picture;
 
-    v1 = GetCurrentTask();
-    if (a0 == 0) {
-        v2 = 0;
+    work = GetCurrentTask();
+    if (isMiss == 0) {
+        anim = 0;
         PlaySoundEffect(8);
     } else {
-        v2 = 1;
+        anim = 1;
         PlaySoundEffect(0xa);
     }
-    v3 = CreatePicture(1, &data_02112254, 0, v2, 0x40);
-    if (data_0211224c == 1) {
-        v3->mX = v1->mCutCount * 0x66 + 0x4c;
+    picture = CreatePicture(1, &gCharcoalGrillSp00Files, 0, anim, 0x40);
+    if (gCharcoalGrillVariant == 1) {
+        picture->mX = work->mCutCount * 0x66 + 0x4c;
     } else {
-        v3->mX = (v1->mCutCount + 1) * 0x33;
+        picture->mX = (work->mCutCount + 1) * 0x33;
     }
-    v3->mY = 0x30;
-    v3->mPriority = 0;
-    return v3;
+    picture->mY = 0x30;
+    picture->mPriority = 0;
+    return picture;
 }
 
-void func_0205f3fc(void) {
-    struct Unk0205f254X *v1;
-    s32 v2;
+void CharcoalGrillFireInit(void) {
+    struct CharcoalGrillFireWork *work;
+    s32 spot;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_28;
-    v1->mUnk_20 = CreatePicture(1, &data_02112254, v2 % 3 * 5 + 4, -1, 0);
-    v1->mUnk_20->mX = v1->mUnk_28 * 0x38 + 0x2c;
-    v1->mUnk_20->mY = 0x60;
-    v1->mUnk_20->mPriority = 0xf;
-    v1->mUnk_24 = CreatePicture(1, &data_021122bc, 0, 3, 0);
-    v1->mUnk_24->mX = (v1->mUnk_28 + 1) * 0x33;
-    v1->mUnk_24->mY = 0x30;
-    v1->mUnk_24->mPriority = 0xe;
-    v1->mUnk_00 = func_0205f254;
+    work = GetCurrentTask();
+    spot = work->mSpotIndex;
+    work->mCellPicture = CreatePicture(1, &gCharcoalGrillSp00Files, spot % 3 * 5 + 4, -1, 0);
+    work->mCellPicture->mX = work->mSpotIndex * 0x38 + 0x2c;
+    work->mCellPicture->mY = 0x60;
+    work->mCellPicture->mPriority = 0xf;
+    work->mAnimPicture = CreatePicture(1, &gCharcoalGrillSp01Files, 0, 3, 0);
+    work->mAnimPicture->mX = (work->mSpotIndex + 1) * 0x33;
+    work->mAnimPicture->mY = 0x30;
+    work->mAnimPicture->mPriority = 0xe;
+    work->mUpdateCallback = AdvanceCharcoalGrillFire;
 }
 
-void func_0205f254(void) {
-    struct Unk0205f254X *v1 = GetCurrentTask();
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk0205febcZ *v7;
-    s32 b0[4] = {106, 106, 107, 108};
+void AdvanceCharcoalGrillFire(void) {
+    struct CharcoalGrillFireWork *work = GetCurrentTask();
+    s32 anim;
+    s32 soundIndex;
+    s32 slot;
+    s32 level;
+    s32 levelStep;
+    struct CharcoalGrillWork *grill;
+    s32 fireSounds[4] = {106, 106, 107, 108};
 
-    v2 = 3;
-    if (data_0211224c == 1) {
-        v4 = v1->mUnk_28 / 2;
+    anim = 3;
+    if (gCharcoalGrillVariant == 1) {
+        slot = work->mSpotIndex / 2;
     } else {
-        v4 = v1->mUnk_28;
+        slot = work->mSpotIndex;
     }
-    v5 = v1->mUnk_1c->mUnk_1c[v4];
-    v3 = 0;
-    if (v5 != 0) {
-        v6 = v5 / 0x12c;
-        v2 = v6 + 4;
-        v3 = v6 + 1;
+    level = work->mWork->mFireLevels[slot];
+    soundIndex = 0;
+    if (level != 0) {
+        levelStep = level / 0x12c;
+        anim = levelStep + 4;
+        soundIndex = levelStep + 1;
     }
-    if (v2 == v1->mUnk_24->mImageIndex) {
+    if (anim == work->mAnimPicture->mImageIndex) {
         return;
     }
-    if ((data_0211224c != 1 || (v1->mUnk_28 & 1) != 1) && GetClockState() != 0 && IsIntroPlaying() == 0) {
-        v7 = v1->mUnk_1c;
-        if (v7->mUnk_44 == v4) {
+    if ((gCharcoalGrillVariant != 1 || (work->mSpotIndex & 1) != 1) && GetClockState() != 0 && IsIntroPlaying() == 0) {
+        grill = work->mWork;
+        if (grill->mHighestFireIndex == slot) {
             StopSound(0x6a);
             StopSound(0x6b);
             StopSound(0x6c);
-            PlaySoundEffect(b0[v3]);
-        } else if (v7->mUnk_1c[v7->mUnk_44] < v7->mUnk_1c[v4]) {
-            v7->mUnk_44 = v4;
+            PlaySoundEffect(fireSounds[soundIndex]);
+        } else if (grill->mFireLevels[grill->mHighestFireIndex] < grill->mFireLevels[slot]) {
+            grill->mHighestFireIndex = slot;
             StopSound(0x6a);
             StopSound(0x6b);
             StopSound(0x6c);
-            PlaySoundEffect(b0[v3]);
+            PlaySoundEffect(fireSounds[soundIndex]);
         }
     }
-    SetPictureAnim(v1->mUnk_24, v2);
-    SetPictureCell(v1->mUnk_20, (v1->mUnk_28 % 3 + 1) * 5 + v1->mUnk_1c->mUnk_1c[v4] / 0x12c);
+    SetPictureAnim(work->mAnimPicture, anim);
+    SetPictureCell(work->mCellPicture, (work->mSpotIndex % 3 + 1) * 5 + work->mWork->mFireLevels[slot] / 0x12c);
 }

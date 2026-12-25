@@ -26,368 +26,368 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-void (*data_021123f4)();
-struct PictureFiles data_021123f8;
+void (*gRemoveFoamNextScene)();
+struct PictureFiles gRemoveFoamSp00Files;
 
-s32 data_020bce10[5] = {0x32, 0x28, 0x1e, 0x14, 0xf};
-struct PictureFiles data_0211238c;
+s32 gRemoveFoamSpawnFrameCounts[5] = {0x32, 0x28, 0x1e, 0x14, 0xf};
+struct PictureFiles gCharcoalGrillFontFiles;
 
-void func_020609a8(void) {
-    struct Unk02060778X *v1;
-    struct RandomState *v2;
-    s32 v3;
-    s32 v4;
+void RemoveFoamPieceInit(void) {
+    struct RemoveFoamPieceWork *work;
+    struct RandomState *state;
+    s32 scaledX;
+    s32 scaledY;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_021123f8, 0, 0, 2);
-    v2 = GetRandomState();
-    v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
-    v1->mUnk_24 = (u16) ((u32) ((v2->mValue >> 0x10) * 0x8000) >> 0x10) * 2;
-    v3 = -data_0207c53c[v1->mUnk_24 >> 4].mUnk_00[0] * 0x28;
-    v1->mUnk_1c->mX = v3 / 0x1000 + 0x80;
-    v4 = data_0207c53c->mUnk_00[(v1->mUnk_24 >> 4) * 2 + 1] * 0x28;
-    v1->mUnk_1c->mY = v4 / 0x1000 + 0x60;
-    v1->mUnk_1c->mPriority = 6;
-    v1->mUnk_1c->mAngle = v1->mUnk_24;
-    SetPictureAnimSpeed(v1->mUnk_1c, 0x400);
-    v1->mUnk_00 = func_020608a4;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gRemoveFoamSp00Files, 0, 0, 2);
+    state = GetRandomState();
+    state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
+    work->mAngle = (u16) ((u32) ((state->mValue >> 0x10) * 0x8000) >> 0x10) * 2;
+    scaledX = -data_0207c53c[work->mAngle >> 4].mUnk_00[0] * 0x28;
+    work->mPicture->mX = scaledX / 0x1000 + 0x80;
+    scaledY = data_0207c53c->mUnk_00[(work->mAngle >> 4) * 2 + 1] * 0x28;
+    work->mPicture->mY = scaledY / 0x1000 + 0x60;
+    work->mPicture->mPriority = 6;
+    work->mPicture->mAngle = work->mAngle;
+    SetPictureAnimSpeed(work->mPicture, 0x400);
+    work->mUpdateCallback = AdvanceRemoveFoamDrift;
 }
 
-void func_020608a4(void) {
-    struct Unk02060778X *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void AdvanceRemoveFoamDrift(void) {
+    struct RemoveFoamPieceWork *work;
+    s32 frames;
+    s32 radius;
+    s32 scaledX;
+    s32 scaledY;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_30++;
-    v2 = v1->mUnk_30;
-    if (v2 <= 0x3c) {
-        v4 = v2 * 0x12 / 0x3c + 0x28;
-        v5 = v4 * -data_0207c53c[v1->mUnk_24 >> 4].mUnk_00[0];
-        v1->mUnk_1c->mX = v5 / 0x1000 + 0x80;
-        v6 = v4 * data_0207c53c->mUnk_00[(v1->mUnk_24 >> 4) * 2 + 1];
-        v1->mUnk_1c->mY = v6 / 0x1000 + 0x60;
+    work = GetCurrentTask();
+    work->mStateFrames++;
+    frames = work->mStateFrames;
+    if (frames <= 0x3c) {
+        radius = frames * 0x12 / 0x3c + 0x28;
+        scaledX = radius * -data_0207c53c[work->mAngle >> 4].mUnk_00[0];
+        work->mPicture->mX = scaledX / 0x1000 + 0x80;
+        scaledY = radius * data_0207c53c->mUnk_00[(work->mAngle >> 4) * 2 + 1];
+        work->mPicture->mY = scaledY / 0x1000 + 0x60;
         return;
     }
-    v1->mUnk_20->mUnk_2c++;
-    SetPictureAnim(v1->mUnk_1c, 1);
-    SetPictureAnimSpeed(v1->mUnk_1c, 0x400);
-    v1->mUnk_24 = 0;
-    v1->mUnk_30 = v1->mUnk_24;
-    v1->mUnk_00 = func_02060778;
+    work->mWork->mFoamCount++;
+    SetPictureAnim(work->mPicture, 1);
+    SetPictureAnimSpeed(work->mPicture, 0x400);
+    work->mAngle = 0;
+    work->mStateFrames = work->mAngle;
+    work->mUpdateCallback = AdvanceRemoveFoamCircle;
 }
 
-void func_02060778(void) {
-    struct Unk02060778X *v1;
-    struct TouchState *v2;
-    struct Picture *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Unk02060390Z *v9;
-    struct Unk02060390Z *v10;
+void AdvanceRemoveFoamCircle(void) {
+    struct RemoveFoamPieceWork *work;
+    struct TouchState *touch;
+    struct Picture *picture;
+    s32 deltaX;
+    s32 deltaY;
+    s32 touchAngle;
+    s32 turn;
+    s32 turned;
+    struct RemoveFoamWork *foamWork;
+    struct RemoveFoamWork *countWork;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_20->mUnk_28 == 0) {
-        v1->mUnk_2c = 0;
-        v1->mUnk_24 = 0;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mWork->mStroking == 0) {
+        work->mHasPrevAngle = FALSE;
+        work->mAngle = 0;
         return;
     }
-    v3 = v1->mUnk_1c;
-    v4 = v3->mX - v2->mX;
-    v5 = v3->mY - v2->mY;
-    if (v4 * v4 + v5 * v5 > 0x10) {
-        v6 = FX_Atan2Idx(v5, v4);
-        if (v1->mUnk_2c == 0) {
-            v1->mUnk_2c = 1;
+    picture = work->mPicture;
+    deltaX = picture->mX - touch->mX;
+    deltaY = picture->mY - touch->mY;
+    if (deltaX * deltaX + deltaY * deltaY > 0x10) {
+        touchAngle = FX_Atan2Idx(deltaY, deltaX);
+        if (work->mHasPrevAngle == FALSE) {
+            work->mHasPrevAngle = TRUE;
         } else {
-            v7 = v6 - v1->mUnk_28;
-            if (v7 > 0x8000) {
-                v1->mUnk_24 = v1->mUnk_24 + (v7 - 0x10000);
-            } else if (v7 < -0x8000) {
-                v1->mUnk_24 = v1->mUnk_24 + (v7 + 0x10000);
+            turn = touchAngle - work->mPrevAngle;
+            if (turn > 0x8000) {
+                work->mAngle = work->mAngle + (turn - 0x10000);
+            } else if (turn < -0x8000) {
+                work->mAngle = work->mAngle + (turn + 0x10000);
             } else {
-                v1->mUnk_24 = v1->mUnk_24 + v7;
+                work->mAngle = work->mAngle + turn;
             }
         }
-        v8 = v1->mUnk_24;
-        if (v8 < 0) {
-            v8 = -v8;
+        turned = work->mAngle;
+        if (turned < 0) {
+            turned = -turned;
         }
-        if (v8 > 0xe000) {
+        if (turned > 0xe000) {
             PlaySoundEffect(0x6d);
-            v9 = v1->mUnk_20;
-            v9->mUnk_2c = v9->mUnk_2c - 1;
-            v10 = v1->mUnk_20;
-            v10->mUnk_30 = v10->mUnk_30 + 1;
-            v1->mUnk_00 = func_0206070c;
+            foamWork = work->mWork;
+            foamWork->mFoamCount = foamWork->mFoamCount - 1;
+            countWork = work->mWork;
+            countWork->mRemovedCount = countWork->mRemovedCount + 1;
+            work->mUpdateCallback = AdvanceRemoveFoamFade;
         }
-        v1->mUnk_28 = v6;
+        work->mPrevAngle = touchAngle;
         return;
     }
-    v1->mUnk_2c = 0;
-    v1->mUnk_24 = 0;
+    work->mHasPrevAngle = FALSE;
+    work->mAngle = 0;
 }
 
-void func_0206070c(void) {
-    struct Unk02060778X *v1;
-    s32 v2;
-    s32 v3;
+void AdvanceRemoveFoamFade(void) {
+    struct RemoveFoamPieceWork *work;
+    s32 frames;
+    s32 faded;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_30 = v1->mUnk_30 + 1;
-    v2 = v1->mUnk_30;
-    if (v2 <= 0x1e) {
-        v3 = v2 * 0x1f;
-        v1->mUnk_1c->mAlpha = 0x1f - v3 / 0x1e;
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    if (frames <= 0x1e) {
+        faded = frames * 0x1f;
+        work->mPicture->mAlpha = 0x1f - faded / 0x1e;
         return;
     }
-    FreePictureAndClearPointer(&v1->mUnk_1c);
-    v1->mUnk_10 = 1;
+    FreePictureAndClearPointer(&work->mPicture);
+    work->mRemoveRequested = TRUE;
 }
 
-void func_020606c8(void) {
-    void (**v1)();
+void RemoveFoamWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
     PlaySoundEffect(0x2d);
     ShowYajiAnim8(0x80, 0x60);
-    *v1 = func_02060390;
+    *updateCallback = RemoveFoamPlay;
 }
 
-void func_02060390(void) {
-    struct Unk02060390Z *v1;
-    s32 v3;
-    struct TouchPoint *v4;
-    struct TouchState *v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v17;
-    s32 v13;
-    s32 v11;
-    s32 v12;
-    s32 v23;
-    s32 v24;
-    s32 v16;
-    s32 v15;
-    s32 v22;
-    s32 v14;
-    s32 v19;
-    s32 v20;
-    s32 *v21;
+void RemoveFoamPlay(void) {
+    struct RemoveFoamWork *work;
+    BOOL isSpawnDue;
+    struct TouchPoint *pressed;
+    struct TouchState *touch;
+    s32 touchY;
+    s32 trailY;
+    s32 touchX;
+    s32 trailX;
+    s32 distance;
+    s32 distanceSquared;
+    s32 deltaY;
+    s32 deltaX;
+    s32 cosine;
+    s32 sine;
+    s32 sineIndex;
+    s32 startX;
+    s32 startY;
+    s32 touchAngle;
+    s32 stepX;
+    s32 stepY;
+    s32 *trailCount;
 
-    v1 = GetCurrentTask();
-    v3 = 0;
-    v1->mUnk_20->mAngle += 0x24;
-    if (v1->mUnk_28 == 0) {
-        v4 = GetPressedTouch();
+    work = GetCurrentTask();
+    isSpawnDue = FALSE;
+    work->mSpinPicture->mAngle += 0x24;
+    if (work->mStroking == 0) {
+        pressed = GetPressedTouch();
         if (GetPressedTouch()->mPressed == 1) {
             SetYajiState(6);
             FreePicturesWithFlags(0x1000);
-            v1->mUnk_24 = v4->mX;
-            v1->mUnk_26 = v4->mY;
-            func_02060260();
-            v1->mUnk_3c = 1;
-            v1->mUnk_38 = 0;
-            v1->mUnk_28++;
+            work->mTrailX = pressed->mX;
+            work->mTrailY = pressed->mY;
+            RemoveFoamAddTrailPicture();
+            work->mTrailCount = 1;
+            work->mReleasedFrames = 0;
+            work->mStroking++;
             PlaySoundEffect(0x1c);
-        } else if (v1->mUnk_3c != 0) {
-            v1->mUnk_38++;
-            if (v1->mUnk_38 > 0x3c) {
+        } else if (work->mTrailCount != 0) {
+            work->mReleasedFrames++;
+            if (work->mReleasedFrames > 0x3c) {
                 FreePicturesWithFlags(0x1000);
-                v1->mUnk_3c = 0;
-                v1->mUnk_38 = 0;
+                work->mTrailCount = 0;
+                work->mReleasedFrames = 0;
             }
         }
     } else {
-        v5 = GetTouch();
-        if (v5->mTouch == 1) {
-            v7 = v5->mY;
-            v8 = v1->mUnk_26;
-            if (v8 < v7 + 2 && v8 > v7 - 2) {
-                v9 = v5->mX;
-                v10 = v1->mUnk_24;
-                if (v10 >= v9 + 2 || v10 <= v9 - 2) {
+        touch = GetTouch();
+        if (touch->mTouch == 1) {
+            touchY = touch->mY;
+            trailY = work->mTrailY;
+            if (trailY < touchY + 2 && trailY > touchY - 2) {
+                touchX = touch->mX;
+                trailX = work->mTrailX;
+                if (trailX >= touchX + 2 || trailX <= touchX - 2) {
                     goto l76;
                 }
             } else {
             l76:;
-                v11 = v7 - v8;
-                v12 = v5->mX - v1->mUnk_24;
-                v13 = v12 * v12 + v11 * v11;
-                v14 = FX_Atan2Idx(v11, v12);
-                v15 = v1->mUnk_24;
-                v22 = v1->mUnk_26;
-                v17 = 0;
-                if (v13 > 0) {
-                    v16 = v14 >> 4 << 1;
-                    v23 = data_0207c53c->mUnk_00[v16 + 1];
-                    v24 = data_0207c53c->mUnk_00[v16];
-                    v21 = &v1->mUnk_3c;
+                deltaY = touchY - trailY;
+                deltaX = touch->mX - work->mTrailX;
+                distanceSquared = deltaX * deltaX + deltaY * deltaY;
+                touchAngle = FX_Atan2Idx(deltaY, deltaX);
+                startX = work->mTrailX;
+                startY = work->mTrailY;
+                distance = 0;
+                if (distanceSquared > 0) {
+                    sineIndex = touchAngle >> 4 << 1;
+                    cosine = data_0207c53c->mUnk_00[sineIndex + 1];
+                    sine = data_0207c53c->mUnk_00[sineIndex];
+                    trailCount = &work->mTrailCount;
                     do {
-                        v19 = (s32) (u32) v17 * v23;
-                        v20 = (s32) (u32) v17 * v24;
-                        v1->mUnk_24 = v15 + v19 / 0x1000;
-                        v1->mUnk_26 = v22 + v20 / 0x1000;
-                        func_02060260();
-                        (*v21)++;
-                        if (v1->mUnk_3c > 0x80) {
-                            v1->mUnk_28 = 0;
+                        stepX = (s32) (u32) distance * cosine;
+                        stepY = (s32) (u32) distance * sine;
+                        work->mTrailX = startX + stepX / 0x1000;
+                        work->mTrailY = startY + stepY / 0x1000;
+                        RemoveFoamAddTrailPicture();
+                        (*trailCount)++;
+                        if (work->mTrailCount > 0x80) {
+                            work->mStroking = 0;
                             break;
                         }
-                        v17 += 2;
-                    } while (v13 > v17 * v17);
+                        distance += 2;
+                    } while (distanceSquared > distance * distance);
                 }
-                v1->mUnk_24 = v5->mX;
-                v1->mUnk_26 = v5->mY;
+                work->mTrailX = touch->mX;
+                work->mTrailY = touch->mY;
             }
         } else {
-            v1->mUnk_28 = 0;
+            work->mStroking = 0;
         }
-        if (v1->mUnk_28 == 0) {
+        if (work->mStroking == 0) {
             StopSound(0x1c);
         }
     }
-    if (v1->mUnk_2c < 0xa && GetClockFrames() < 0x654) {
-        v1->mUnk_34++;
+    if (work->mFoamCount < 0xa && GetClockFrames() < 0x654) {
+        work->mSpawnFrames++;
         if (GetCooking()->mCookMode == 4) {
-            if (v1->mUnk_34 == data_020bce10[GetCooking()->mStage.mStageIndex]) {
-                v3 = 1;
+            if (work->mSpawnFrames == gRemoveFoamSpawnFrameCounts[GetCooking()->mStage.mStageIndex]) {
+                isSpawnDue = TRUE;
             }
-        } else if (v1->mUnk_34 == 0x3c) {
-            v3 = 1;
+        } else if (work->mSpawnFrames == 0x3c) {
+            isSpawnDue = TRUE;
         }
-        if (v3 == 1) {
-            v1->mUnk_34 = 0;
-            ((struct Unk02060778X *) AddTask(func_020609a8, 0x11))->mUnk_20 = v1;
+        if (isSpawnDue == TRUE) {
+            work->mSpawnFrames = 0;
+            ((struct RemoveFoamPieceWork *) AddTask(RemoveFoamPieceInit, 0x11))->mWork = work;
         }
     }
-    if (GetClockState() != 2 && v1->mUnk_2c < 0xa) {
+    if (GetClockState() != 2 && work->mFoamCount < 0xa) {
         return;
     }
     FreePicturesWithFlags(0x1000);
-    v1->mUnk_34 = 0;
-    if (v1->mUnk_2c >= 0xa) {
+    work->mSpawnFrames = 0;
+    if (work->mFoamCount >= 0xa) {
         PlaySoundEffect(0x2f);
-        SetPictureAnim(v1->mUnk_1c, 2);
-        v1->mUnk_1c->mPriority = 2;
+        SetPictureAnim(work->mFrontPicture, 2);
+        work->mFrontPicture->mPriority = 2;
     }
     SetClockState(0);
     StopSound(0x1c);
-    v1->mUnk_00 = func_020602a8;
+    work->mUpdateCallback = RemoveFoamWaitEnd;
 }
 
-void func_020602a8(void) {
-    struct Unk02060390Z *v1;
-    struct CookingState *v2;
-    s32 v3;
+void RemoveFoamWaitEnd(void) {
+    struct RemoveFoamWork *work;
+    struct CookingState *cooking;
+    s32 foamCount;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_34 == 0) {
-        if (v2->mCookMode == 4) {
-            if (v1->mUnk_2c == 0) {
-                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
-                    v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mSpawnFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            if (work->mFoamCount == 0) {
+                if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
+                    cooking->mStage.mOutcome = 2;
                 }
                 RecordStepResult(0);
             } else {
-                v2->mStage.mOutcome = 1;
+                cooking->mStage.mOutcome = 1;
                 RecordStepResult(2);
             }
         } else {
-            v3 = v1->mUnk_2c;
-            if (v3 >= 0xa) {
+            foamCount = work->mFoamCount;
+            if (foamCount >= 0xa) {
                 RecordStepResult(2);
-            } else if (v3 == 0) {
+            } else if (foamCount == 0) {
                 RecordStepResult(0);
-            } else if (v3 <= 3) {
+            } else if (foamCount <= 3) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_34 = v1->mUnk_34 + 1;
+    work->mSpawnFrames = work->mSpawnFrames + 1;
     if (GetStepStatus() == 3) {
-        data_021123f4 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gRemoveFoamNextScene = AdvanceCooking;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_02060260(void) {
-    struct Unk02060390Z *v1;
-    struct Picture *v2;
+void RemoveFoamAddTrailPicture(void) {
+    struct RemoveFoamWork *work;
+    struct Picture *picture;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_021123f8, 0, -1, 0x1000);
-    v2->mX = v1->mUnk_24;
-    v2->mY = v1->mUnk_26;
+    work = GetCurrentTask();
+    picture = CreatePicture(1, &gRemoveFoamSp00Files, 0, -1, 0x1000);
+    picture->mX = work->mTrailX;
+    picture->mY = work->mTrailY;
 }
 
-void func_02060194(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
-    s32 v3;
+void CharcoalGrillInit(void) {
+    struct Unk0202f834Z *task;
+    struct CookingState *cooking;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_02112250 = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 0x28;
-        data_0211224c = 0;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gCharcoalGrillNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 0x28;
+        gCharcoalGrillVariant = 0;
     } else {
-        v3 = v2->mUnk_14;
-        data_0211224c = v3;
-        if (v3 >= 2) {
-            data_0211224c = 0;
+        variant = cooking->mUnk_14;
+        gCharcoalGrillVariant = variant;
+        if (variant >= 2) {
+            gCharcoalGrillVariant = 0;
         }
     }
-    func_020600b4();
-    func_0205fffc();
+    CharcoalGrillLoadScreen();
+    CharcoalGrillLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0205febc, 0x10);
-    v1->mUpdateCallback = func_02060158;
-    v1->mExitCallback = func_0206013c;
+    AddTask(CharcoalGrillStart, 0x10);
+    task->mUpdateCallback = CharcoalGrillUpdate;
+    task->mExitCallback = CharcoalGrillExit;
     SetDisplaysOn(1);
 }
 
-void func_02060158(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void CharcoalGrillUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02112250;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02112250 = 0;
+    task = GetCurrentTask();
+    nextScene = gCharcoalGrillNextScene;
+    if (nextScene != NULL) {
+        task->mNextSceneFunc = nextScene;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gCharcoalGrillNextScene = NULL;
     }
 }
 
-void func_0206013c(void) {
+void CharcoalGrillExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0205ffc8();
+    CharcoalGrillRelease();
 }
 
-s32 func_020600b4(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 CharcoalGrillLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/yama/bg/MG_bg30_b00.NCGR", "data/yama/bg/MG_bg30_b00.NCLR", "data/yama/bg/MG_bg30_b00.NSCR"},
         0,
         0,
@@ -397,76 +397,76 @@ s32 func_020600b4(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0205fffc(void) {
-    struct PictureFileNames b0[3] = {
+void CharcoalGrillLoad(void) {
+    struct PictureFileNames names[3] = {
         {{0, 0, "data/yama/sp/MG030_sp00.NCBR", "data/yama/sp/MG030_sp00.NCER", "data/yama/sp/MG030_sp00.NANR",
           "data/yama/sp/MG030_sp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG030_sp01.NCBR", "data/yama/sp/MG030_sp01.NCER", "data/yama/sp/MG030_sp01.NANR",
           "data/yama/sp/MG030_sp01.NCLR"}},
-        {{0, 0, "data/yama/sp/MG030_sp10.NCBR", "data/yama/sp/MG030_sp10.NCER", 0, "data/yama/sp/MG030_sp10.NCLR"}},
+        {{0, 0, "data/yama/sp/MG030_sp10.NCBR", "data/yama/sp/MG030_sp10.NCER", NULL, "data/yama/sp/MG030_sp10.NCLR"}},
     };
 
-    b0[2].mSource.mNcbrName[0x16] = data_0211224c + 0x30;
-    b0[2].mSource.mCellsName[0x16] = data_0211224c + 0x30;
-    b0[2].mSource.mPaletteName[0x16] = data_0211224c + 0x30;
-    LoadPictureFiles(&b0[0], &data_02112254);
-    LoadPictureFiles(&b0[1], &data_021122bc);
-    LoadPictureFiles(&b0[2], &data_02112324);
+    names[2].mSource.mNcbrName[0x16] = gCharcoalGrillVariant + 0x30;
+    names[2].mSource.mCellsName[0x16] = gCharcoalGrillVariant + 0x30;
+    names[2].mSource.mPaletteName[0x16] = gCharcoalGrillVariant + 0x30;
+    LoadPictureFiles(&names[0], &gCharcoalGrillSp00Files);
+    LoadPictureFiles(&names[1], &gCharcoalGrillSp01Files);
+    LoadPictureFiles(&names[2], &gCharcoalGrillSp10Files);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_0211238c);
+    LoadFontFiles(2, &gCharcoalGrillFontFiles);
 }
 
-void func_0205ffc8(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void CharcoalGrillRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02112254;
-    v2 = 0;
+    files = &gCharcoalGrillSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_0205febc(void) {
-    struct Unk0205febcZ *v1;
-    s32 v2;
-    struct RandomState *v3;
+void CharcoalGrillStart(void) {
+    struct CharcoalGrillWork *work;
+    s32 i;
+    struct RandomState *state;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_0211238c);
+    work = GetCurrentTask();
+    PrintStepTitle(&gCharcoalGrillFontFiles);
     AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x960);
     }
-    if (data_0211224c == 1) {
-        v1->mUnk_40 = 0xa;
+    if (gCharcoalGrillVariant == 1) {
+        work->mFoodCount = 0xa;
     } else {
-        v1->mUnk_40 = 0x14;
+        work->mFoodCount = 0x14;
     }
-    ShowPieceCounter(0x1e, v1->mUnk_40);
-    func_0205fde8();
-    for (v2 = 0; v2 < 4; v2++) {
-        v3 = GetRandomState();
-        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-        v1->mUnk_1c[v2] = (u16) ((u32) ((v3->mValue >> 0x10) * 0x12c) >> 0x10);
+    ShowPieceCounter(0x1e, work->mFoodCount);
+    CharcoalGrillCreatePictures();
+    for (i = 0; i < 4; i++) {
+        state = GetRandomState();
+        state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
+        work->mFireLevels[i] = (u16) ((u32) ((state->mValue >> 0x10) * 0x12c) >> 0x10);
     }
-    v1->mUnk_44 = 0;
-    for (v2 = 1; v2 < 4; v2++) {
-        if (v1->mUnk_1c[v1->mUnk_44] < v1->mUnk_1c[v2]) {
-            v1->mUnk_44 = v2;
+    work->mHighestFireIndex = 0;
+    for (i = 1; i < 4; i++) {
+        if (work->mFireLevels[work->mHighestFireIndex] < work->mFireLevels[i]) {
+            work->mHighestFireIndex = i;
         }
     }
-    v1->mUnk_00 = func_0205f21c;
+    work->mUpdateCallback = CharcoalGrillWaitStart;
 }

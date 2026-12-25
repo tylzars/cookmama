@@ -161,14 +161,14 @@ void AdvanceSpringRollTrail(void) {
     s32 fade;
 
     work = GetCurrentTask();
-    work->mUnk_24 = work->mUnk_24 + 1;
-    fade = work->mUnk_24 << 4;
-    work->mUnk_1c->mAlpha = 0x10 - fade / 0x20;
-    if (work->mUnk_24 != 0x20) {
+    work->mStateFrames = work->mStateFrames + 1;
+    fade = work->mStateFrames << 4;
+    work->mPicture->mAlpha = 0x10 - fade / 0x20;
+    if (work->mStateFrames != 0x20) {
         return;
     }
-    FreePictureAndClearPointer(&work->mUnk_1c);
-    work->mUnk_10 = TRUE;
+    FreePictureAndClearPointer(&work->mPicture);
+    work->mRemoveRequested = TRUE;
 }
 
 void PeelShrimpInit(void) {

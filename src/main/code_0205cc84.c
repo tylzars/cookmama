@@ -27,7 +27,7 @@ u8 gCutSquidBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
 struct PictureFiles gCutSquidFontFiles;
 
 void AdvanceStuffCabbageRollUp(void) {
-    struct Unk0205da78Y *work;
+    struct StuffCabbageWork *work;
     s32 dragState;
     struct TouchState *touch;
     u32 startX;
@@ -37,8 +37,8 @@ void AdvanceStuffCabbageRollUp(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    dragState = work->mUnk_48;
-    if (dragState == 0) {
+    dragState = work->mDragState;
+    if (dragState == STUFF_CABBAGE_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -56,48 +56,48 @@ void AdvanceStuffCabbageRollUp(void) {
         if (startY > 0xc0) {
             return;
         }
-        work->mUnk_30->mState = 1;
-        work->mUnk_48 = 1;
-        work->mUnk_4c = touch->mY;
+        work->mGuideTask->mState = 1;
+        work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
+        work->mPrevTouchY = touch->mY;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         y = touch->mY;
-        if (y > work->mUnk_4c) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+        if (y > work->mPrevTouchY) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         x = touch->mX;
         if (x >= 0x70 && x <= 0xa0) {
             if (y <= 0x88) {
-                SetPictureAnim(work->mUnk_34, 3);
+                SetPictureAnim(work->mLeafPicture, 3);
                 PlaySoundEffect(0x21);
-                work->mUnk_48 = 2;
+                work->mDragState = STUFF_CABBAGE_DRAG_DONE;
             }
-            work->mUnk_4c = touch->mY;
+            work->mPrevTouchY = touch->mY;
             return;
         }
-        work->mUnk_48 = 0;
-        work->mUnk_30->mState = 3;
+        work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
         return;
     }
-    work->mUnk_4e = 0;
-    work->mUnk_48 = 0;
-    work->mUnk_30->mState = 7;
-    work->mUnk_44 = work->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+    work->mGuideTask->mState = 7;
+    work->mState = work->mState + 1;
 }
 
 void AdvanceStuffCabbageRollLeft(void) {
-    struct Unk0205da78Y *work;
+    struct StuffCabbageWork *work;
     s32 dragState;
     struct TouchState *touch;
     u32 startX;
@@ -107,8 +107,8 @@ void AdvanceStuffCabbageRollLeft(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    dragState = work->mUnk_48;
-    if (dragState == 0) {
+    dragState = work->mDragState;
+    if (dragState == STUFF_CABBAGE_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -126,48 +126,48 @@ void AdvanceStuffCabbageRollLeft(void) {
         if (startY > 0xa0) {
             return;
         }
-        work->mUnk_30->mState = 1;
-        work->mUnk_48 = 1;
-        work->mUnk_4a = touch->mX;
+        work->mGuideTask->mState = 1;
+        work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
+        work->mPrevTouchX = touch->mX;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         x = touch->mX;
-        if (x > work->mUnk_4a) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+        if (x > work->mPrevTouchX) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         y = touch->mY;
         if (y >= 0x70 && y <= 0xa0) {
             if (x <= 0x68) {
-                SetPictureAnim(work->mUnk_34, 4);
+                SetPictureAnim(work->mLeafPicture, 4);
                 PlaySoundEffect(0x21);
-                work->mUnk_48 = 2;
+                work->mDragState = STUFF_CABBAGE_DRAG_DONE;
             }
-            work->mUnk_4a = touch->mX;
+            work->mPrevTouchX = touch->mX;
             return;
         }
-        work->mUnk_48 = 0;
-        work->mUnk_30->mState = 3;
+        work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
         return;
     }
-    work->mUnk_4e = 0;
-    work->mUnk_48 = 0;
-    work->mUnk_30->mState = 8;
-    work->mUnk_44 = work->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+    work->mGuideTask->mState = 8;
+    work->mState = work->mState + 1;
 }
 
 void AdvanceStuffCabbageRollRight(void) {
-    struct Unk0205da78Y *work;
+    struct StuffCabbageWork *work;
     s32 dragState;
     struct TouchState *touch;
     u32 startX;
@@ -177,8 +177,8 @@ void AdvanceStuffCabbageRollRight(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    dragState = work->mUnk_48;
-    if (dragState == 0) {
+    dragState = work->mDragState;
+    if (dragState == STUFF_CABBAGE_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -196,48 +196,48 @@ void AdvanceStuffCabbageRollRight(void) {
         if (startY > 0xa0) {
             return;
         }
-        work->mUnk_30->mState = 1;
-        work->mUnk_48 = 1;
-        work->mUnk_4a = touch->mX;
+        work->mGuideTask->mState = 1;
+        work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
+        work->mPrevTouchX = touch->mX;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         x = touch->mX;
-        if (x < work->mUnk_4a) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+        if (x < work->mPrevTouchX) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         y = touch->mY;
         if (y >= 0x70 && y <= 0xa0) {
             if (x >= 0x88) {
-                SetPictureAnim(work->mUnk_34, 5);
+                SetPictureAnim(work->mLeafPicture, 5);
                 PlaySoundEffect(0x21);
-                work->mUnk_48 = 2;
+                work->mDragState = STUFF_CABBAGE_DRAG_DONE;
             }
-            work->mUnk_4a = touch->mX;
+            work->mPrevTouchX = touch->mX;
             return;
         }
-        work->mUnk_48 = 0;
-        work->mUnk_30->mState = 3;
+        work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
         return;
     }
-    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
         return;
     }
-    work->mUnk_4e = 0;
-    work->mUnk_48 = 0;
-    work->mUnk_30->mState = 9;
-    work->mUnk_44 = work->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+    work->mGuideTask->mState = 9;
+    work->mState = work->mState + 1;
 }
 
 void AdvanceStuffCabbageRollDown(void) {
-    struct Unk0205da78Y *work;
+    struct StuffCabbageWork *work;
     s32 dragState;
     struct TouchState *touch;
     u32 startX;
@@ -247,8 +247,8 @@ void AdvanceStuffCabbageRollDown(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    dragState = work->mUnk_48;
-    if (dragState == 0) {
+    dragState = work->mDragState;
+    if (dragState == STUFF_CABBAGE_DRAG_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -266,83 +266,83 @@ void AdvanceStuffCabbageRollDown(void) {
         if (startY < 0x68) {
             return;
         }
-        work->mUnk_30->mState = 1;
-        work->mUnk_48 = 1;
-        work->mUnk_4c = touch->mY;
+        work->mGuideTask->mState = 1;
+        work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
+        work->mPrevTouchY = touch->mY;
         return;
     }
-    if (dragState == 1) {
+    if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         y = touch->mY;
-        if (y < work->mUnk_4c) {
-            work->mUnk_48 = 0;
-            work->mUnk_30->mState = 3;
+        if (y < work->mPrevTouchY) {
+            work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+            work->mGuideTask->mState = 3;
             return;
         }
         x = touch->mX;
         if (x >= 0x66 && x <= 0x96) {
             if (y >= 0xa0) {
-                SetPictureAnim(work->mUnk_34, 7);
-                work->mUnk_48 = 2;
+                SetPictureAnim(work->mLeafPicture, 7);
+                work->mDragState = STUFF_CABBAGE_DRAG_DONE;
             }
-            work->mUnk_4c = touch->mY;
+            work->mPrevTouchY = touch->mY;
             return;
         }
-        work->mUnk_48 = 0;
-        work->mUnk_30->mState = 3;
+        work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+        work->mGuideTask->mState = 3;
         return;
     }
-    work->mUnk_4e = work->mUnk_4e + 1;
-    if (work->mUnk_4e == 0x18) {
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames == 0x18) {
         PlaySoundEffect(0x42);
     }
-    if (IsPictureAnimFinished(work->mUnk_34) == 0) {
+    if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
         return;
     }
-    work->mUnk_4e = 0;
-    work->mUnk_48 = 0;
-    work->mUnk_30->mRemoveRequested = TRUE;
-    work->mUnk_44 = work->mUnk_44 + 1;
+    work->mStateFrames = 0;
+    work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
+    work->mGuideTask->mRemoveRequested = TRUE;
+    work->mState = work->mState + 1;
 }
 
 void AdvanceStuffCabbageSlideOut(void) {
-    struct Unk0205da78Y *work;
+    struct StuffCabbageWork *work;
     s32 scaled;
 
     work = GetCurrentTask();
-    work->mUnk_4e = work->mUnk_4e + 1;
-    if (work->mUnk_48 == 0) {
-        if (work->mUnk_4e == 0x1e) {
-            work->mUnk_4e = 0;
-            work->mUnk_48 = 1;
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mDragState == 0) {
+        if (work->mStateFrames == 0x1e) {
+            work->mStateFrames = 0;
+            work->mDragState = 1;
         }
         return;
     }
-    scaled = work->mUnk_4e * 0xa8;
-    work->mUnk_34->mX = 0x88 - scaled / 0x1e;
-    if (work->mUnk_4e != 0x1e) {
+    scaled = work->mStateFrames * 0xa8;
+    work->mLeafPicture->mX = 0x88 - scaled / 0x1e;
+    if (work->mStateFrames != 0x1e) {
         return;
     }
     IncrementPieceCounter();
-    work->mUnk_4e = 0;
-    work->mUnk_48 = 0;
-    FreePictureAnim(work->mUnk_34);
-    SetPictureCell(work->mUnk_34, 0);
-    work->mUnk_34->mAlpha = 0;
-    work->mUnk_34->mX = 0x88;
-    FreePictureAnim(work->mUnk_38);
-    SetPictureCell(work->mUnk_38, 4);
-    work->mUnk_38->mAlpha = 0;
-    work->mUnk_40 = work->mUnk_40 + 1;
-    if (work->mUnk_40 < 5 || GetCooking()->mCookMode == 4) {
-        work->mUnk_44 = 0;
+    work->mStateFrames = 0;
+    work->mDragState = 0;
+    FreePictureAnim(work->mLeafPicture);
+    SetPictureCell(work->mLeafPicture, 0);
+    work->mLeafPicture->mAlpha = 0;
+    work->mLeafPicture->mX = 0x88;
+    FreePictureAnim(work->mStuffingPicture);
+    SetPictureCell(work->mStuffingPicture, 4);
+    work->mStuffingPicture->mAlpha = 0;
+    work->mRollCount = work->mRollCount + 1;
+    if (work->mRollCount < 5 || GetCooking()->mCookMode == 4) {
+        work->mState = 0;
         return;
     }
-    work->mUnk_44 = work->mUnk_44 + 1;
+    work->mState = work->mState + 1;
 }
 
 void NopStuffCabbageState(void) {
@@ -353,7 +353,7 @@ void StuffCabbageGuideInit(void) {
     struct GuideWork *guide;
 
     guide = GetCurrentTask();
-    guide->mPicture = CreatePicture(1, &data_02111fd4, 2, -1, 0);
+    guide->mPicture = CreatePicture(1, &gStuffCabbageSp00Files, 2, -1, 0);
     guide->mPicture->mX = 0xa0;
     guide->mPicture->mY = 0x88;
     guide->mPicture->mAlpha = 0;
