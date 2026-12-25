@@ -135,7 +135,7 @@ void func_0204a3c8(void) {
     v1 = GetCurrentTask();
     v2 = func_0206e770();
     v4 = func_0206e764();
-    v3 = v1->mUnk_24;
+    v3 = v1->mFlags;
     if ((v3 & 0x8000) != 0) {
         return;
     }
@@ -144,9 +144,9 @@ void func_0204a3c8(void) {
         PlacePicture(data_0210fad8.mUnk_104, 0x80, (s16) (v5->mY + 0x14), (s16) (v5->mPriority - 1));
     }
     if (v2->mUnk_04 != 1) {
-        v6 = v1->mUnk_24;
+        v6 = v1->mFlags;
         if ((v6 & 0x200) != 0) {
-            v1->mUnk_24 = v6 & 0xfdff;
+            v1->mFlags = v6 & 0xfdff;
         }
         return;
     }
@@ -158,15 +158,15 @@ void func_0204a3c8(void) {
             v11 = v2->mUnk_02;
             v10 = v8->mY;
             if (v10 - 0x32 <= v11 && v11 <= v10 + 0x32) {
-                v1->mUnk_3e = v4->mUnk_02;
-                v1->mUnk_24 = v1->mUnk_24 | 0x200;
+                v1->mShownSetCount = v4->mUnk_02;
+                v1->mFlags = v1->mFlags | 0x200;
             }
         }
     }
-    v12 = v1->mUnk_24;
+    v12 = v1->mFlags;
     if ((v12 & 0x4000) == 0) {
         v13 = v2->mUnk_02;
-        v14 = v1->mUnk_3e + 3;
+        v14 = v1->mShownSetCount + 3;
         if (v14 >= v13) {
             return;
         }
@@ -175,14 +175,14 @@ void func_0204a3c8(void) {
         }
         SetPictureAnim(data_0210fad8.mUnk_00[0], 0);
         PlaySoundEffect(0x21);
-        v1->mUnk_24 = v1->mUnk_24 | 0x4000;
+        v1->mFlags = v1->mFlags | 0x4000;
         data_0210fad8.mUnk_104->mY = -0x32;
         data_0210fad8.mUnk_104->mAngle = 0x7fff;
-        v1->mUnk_24 = v1->mUnk_24 & 0xfdff;
+        v1->mFlags = v1->mFlags & 0xfdff;
         return;
     }
     v15 = v2->mUnk_02;
-    v16 = v1->mUnk_3e - 3;
+    v16 = v1->mShownSetCount - 3;
     if (v16 <= v15) {
         return;
     }
@@ -191,9 +191,9 @@ void func_0204a3c8(void) {
     }
     SetPictureAnim(data_0210fad8.mUnk_00[0], 1);
     PlaySoundEffect(0x22);
-    v1->mUnk_24 = v1->mUnk_24 | 0x8000;
+    v1->mFlags = v1->mFlags | 0x8000;
     data_0210fad8.mUnk_104->mY = -0x32;
-    v1->mUnk_24 = v1->mUnk_24 & 0xfdff;
+    v1->mFlags = v1->mFlags & 0xfdff;
 }
 
 void func_0204a240(void) {
@@ -235,7 +235,7 @@ void func_0204a240(void) {
             v9->mY = v9->mY + 5;
         }
     }
-    v10 = *v1->mUnk_24;
+    v10 = *v1->mFlags;
     if (((v10 & 0x20) == 0 || v2 < 8) && v2 < 0x22) {
         return;
     }
@@ -251,12 +251,12 @@ void func_0204a240(void) {
         } while (v11 < 6);
     }
     data_0210faa8 = 0;
-    v14 = v1->mUnk_24;
+    v14 = v1->mFlags;
     v15 = *v14;
     if ((v15 & 0x20) != 0) {
         *v14 = v15 & 0xffdf;
     }
-    v16 = v1->mUnk_24;
+    v16 = v1->mFlags;
     *v16 = *v16 & 0xfeff;
-    v1->mUnk_10 = 1;
+    v1->mRemoveRequested = 1;
 }

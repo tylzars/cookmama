@@ -73,7 +73,7 @@ void func_0204b8b4(void) {
     v1 = GetCurrentTask();
     func_0204b79c();
     func_0204b3a0();
-    func_02034394(&data_0210fbe8, &data_0210fe58);
+    CreateCaption(&data_0210fbe8, &data_0210fe58);
     v1->mUnk_24 = 0;
     v1->mUnk_2c = 0;
     v1->mUnk_30 = 0;

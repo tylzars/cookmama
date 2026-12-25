@@ -97,7 +97,7 @@ void func_0203089c(void) {
                 }
             }
         }
-        if (func_02034438(data_0210b1cc.mUnk_00, &v1->mUnk_30, v3, 0x35, 0x3e, 0x3f) == 1 &&
+        if (UpdateHeatKnob(data_0210b1cc.mUnk_00, &v1->mUnk_30, v3, 0x35, 0x3e, 0x3f) == 1 &&
             (v1->mUnk_24 & 0x400) != 0) {
             v13 = v3;
             if (v13 == 0) {
@@ -184,7 +184,7 @@ void func_0203089c(void) {
                 v1->mUnk_2c = 0;
             }
         }
-        v24 = func_020340d0(v1->mUnk_3a, v1->mUnk_2c);
+        v24 = GetNoteScrollCount(v1->mUnk_3a, v1->mUnk_2c);
         for (v26 = 0; v26 < v24; v26++) {
             v40 = v1->mUnk_38;
             if (v40 < v1->mUnk_34) {
@@ -240,7 +240,7 @@ void func_0203089c(void) {
                                         v58 = CreatePicture(1, &data_0210b3a8, -1, 1, 0);
                                         data_0210b1cc.mUnk_00[0x41] = v58;
                                         PlacePicture(v58, 0x94, 0, 1);
-                                        func_02034384((u8 *) b84[GetLanguage()]);
+                                        ShowCaption((u8 *) b84[GetLanguage()]);
                                         v2 = 1;
                                         v1->mUnk_24 |= 0x200;
                                     }

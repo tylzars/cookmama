@@ -7,66 +7,66 @@
 #include "main/code_020352f4.h"
 #include "main/code_0206e6a4.h"
 
-struct PictureFiles data_0210bdd4;
-struct PictureFiles data_0210be3c;
-struct PictureFiles data_0210bea4;
+struct PictureFiles gPanFryKsp00Files;
+struct PictureFiles gPanFrySp10Files;
+struct PictureFiles gPanFrySp00Files;
 
-void func_0203611c(void) {
-    s32 v6;
-    s32 v7;
-    struct Unk021139dc *v8;
-    struct Unk0210bc6c *v20;
+void PanFryCreatePictures(void) {
+    s32 i;
+    s32 slot;
+    struct Unk021139dc *random;
+    struct Unk0210bc6c *guide;
 
-    data_0210bcb4.mUnk_00 = CreatePicture(1, &data_0210be3c, 1, -1, 0);
-    PlacePicture(data_0210bcb4.mUnk_00, 0x81, 0x3d, 0xd);
-    if (data_0210bc74->mUnk_00 == 0) {
-        data_0210bcb4.mUnk_00->mX = -0x64;
+    gPanFryPictures.mFoodPicture = CreatePicture(1, &gPanFrySp10Files, 1, -1, 0);
+    PlacePicture(gPanFryPictures.mFoodPicture, 0x81, 0x3d, 0xd);
+    if (gPanFryRecipe->mStartsWithFood == 0) {
+        gPanFryPictures.mFoodPicture->mX = -0x64;
     }
-    data_0210bcb4.mUnk_0c = CreatePicture(1, &data_0210bea4, -1, 2, 0);
-    PlacePicture(data_0210bcb4.mUnk_0c, 0x81, 0x3d, 0x10);
-    data_0210bcb4.mUnk_11c = CreatePicture(1, &data_0210bdd4, 9, -1, 0);
-    PlacePicture(data_0210bcb4.mUnk_11c, -0x32, 0x9f, 9);
-    if (data_0210bc74->mUnk_00 == 0) {
-        data_0210bcb4.mUnk_0c->mX = -0x64;
+    gPanFryPictures.mUnk_0c = CreatePicture(1, &gPanFrySp00Files, -1, 2, 0);
+    PlacePicture(gPanFryPictures.mUnk_0c, 0x81, 0x3d, 0x10);
+    gPanFryPictures.mWrongHeatPicture = CreatePicture(1, &gPanFryKsp00Files, 9, -1, 0);
+    PlacePicture(gPanFryPictures.mWrongHeatPicture, -0x32, 0x9f, 9);
+    if (gPanFryRecipe->mStartsWithFood == 0) {
+        gPanFryPictures.mUnk_0c->mX = -0x64;
     }
-    data_0210bcb4.mUnk_d8 = CreatePicture(1, &data_0210bdd4, 2, -1, 0);
-    PlacePicture(data_0210bcb4.mUnk_d8, 0x81, 0x47, 0x14);
-    data_0210bcb4.mUnk_08 = CreatePicture(1, &data_0210bdd4, 5, -1, 0);
-    PlacePicture(data_0210bcb4.mUnk_08, 0x80, 0x47, 0x13);
-    for (v6 = 0; v6 < 6; v6++) {
-        v7 = v6 + 0x30;
-        ((struct Unk0210bc6c **) &data_0210bcb4)[v7] = CreatePicture(1, &data_0210bdd4, -1, 6, 0);
-        v8 = func_0206eab8();
-        v8->mUnk_00 = v8->mUnk_04 * v8->mUnk_00 + v8->mUnk_08;
-        PlacePicture(((struct Unk0210bc6c **) &data_0210bcb4)[v7],
-                     (u16) (((v8->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x59, 0x47, 0xb);
+    gPanFryPictures.mPanPicture = CreatePicture(1, &gPanFryKsp00Files, 2, -1, 0);
+    PlacePicture(gPanFryPictures.mPanPicture, 0x81, 0x47, 0x14);
+    gPanFryPictures.mUnk_08 = CreatePicture(1, &gPanFryKsp00Files, 5, -1, 0);
+    PlacePicture(gPanFryPictures.mUnk_08, 0x80, 0x47, 0x13);
+    for (i = 0; i < 6; i++) {
+        slot = i + 0x30;
+        ((struct Unk0210bc6c **) &gPanFryPictures)[slot] = CreatePicture(1, &gPanFryKsp00Files, -1, 6, 0);
+        random = func_0206eab8();
+        random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+        PlacePicture(((struct Unk0210bc6c **) &gPanFryPictures)[slot],
+                     (u16) (((random->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x59, 0x47, 0xb);
     }
-    data_0210bcb4.mUnk_04 = CreatePicture(1, &data_0210be3c, -1, 9, 0);
-    PlacePicture(data_0210bcb4.mUnk_04, 0x81, 0x3d, 0xc);
-    if (data_0210bc74->mUnk_00 == 0) {
-        data_0210bcb4.mUnk_04->mX = -0x64;
+    gPanFryPictures.mUnk_04 = CreatePicture(1, &gPanFrySp10Files, -1, 9, 0);
+    PlacePicture(gPanFryPictures.mUnk_04, 0x81, 0x3d, 0xc);
+    if (gPanFryRecipe->mStartsWithFood == 0) {
+        gPanFryPictures.mUnk_04->mX = -0x64;
     }
-    data_0210bcb4.mUnk_100 = CreatePicture(1, &data_0210bdd4, 1, -1, 0);
-    PlacePicture(data_0210bcb4.mUnk_100, 0xb4, 0xb3, 0xd);
-    data_0210bcb4.mUnk_104 = CreatePicture(1, &data_0210bdd4, 0, -1, 0);
-    PlacePicture(data_0210bcb4.mUnk_104, 0x98, 0xb4, 0xc);
-    data_0210bcb4.mUnk_dc = CreatePicture(1, &data_0210bdd4, -1, 8, 0x10);
-    PlacePicture(data_0210bcb4.mUnk_dc, 0x74, 0x77, 2);
-    data_0210bcb4.mUnk_e0 = CreatePicture(1, &data_0210bdd4, -1, 8, 0);
-    PlacePicture(data_0210bcb4.mUnk_e0, 0x8e, 0x77, 2);
-    data_0210bcb4.mUnk_e4 = CreatePicture(1, &data_0210bdd4, -1, 0xb, 0x10);
-    PlacePicture(data_0210bcb4.mUnk_e4, 0x60, 0x63, 0x16);
-    data_0210bcb4.mUnk_e8 = CreatePicture(1, &data_0210bdd4, -1, 0xb, 0);
-    PlacePicture(data_0210bcb4.mUnk_e8, 0xa2, 0x63, 0x16);
-    data_0210bcb4.mUnk_ec = CreatePicture(1, &data_0210bdd4, -1, 8, 0x10);
-    PlacePicture(data_0210bcb4.mUnk_ec, 0x74, 0x54, 0x16);
-    data_0210bcb4.mUnk_f0 = CreatePicture(1, &data_0210bdd4, -1, 0xb, 0);
-    PlacePicture(data_0210bcb4.mUnk_f0, 0x8e, 0x54, 0x16);
-    data_0210bcb4.mUnk_f4 = CreatePicture(1, &data_0210bdd4, -1, 0xd, 0x10);
-    PlacePicture(data_0210bcb4.mUnk_f4, 0x74, 0x6c, 0x16);
-    data_0210bcb4.mUnk_f8 = CreatePicture(1, &data_0210bdd4, -1, 0xd, 0);
-    PlacePicture(data_0210bcb4.mUnk_f8, 0x8e, 0x6c, 0x16);
-    v20 = CreatePicture(1, &data_0210bea4, 0, 0, 0);
-    data_0210bcb4.mUnk_fc = v20;
-    v20->mX = -0x32;
+    gPanFryPictures.mHeatTrackPicture = CreatePicture(1, &gPanFryKsp00Files, 1, -1, 0);
+    PlacePicture(gPanFryPictures.mHeatTrackPicture, 0xb4, 0xb3, 0xd);
+    gPanFryPictures.mHeatKnobPicture = CreatePicture(1, &gPanFryKsp00Files, 0, -1, 0);
+    PlacePicture(gPanFryPictures.mHeatKnobPicture, 0x98, 0xb4, 0xc);
+    gPanFryPictures.mHeatLowerLeft = CreatePicture(1, &gPanFryKsp00Files, -1, 8, 0x10);
+    PlacePicture(gPanFryPictures.mHeatLowerLeft, 0x74, 0x77, 2);
+    gPanFryPictures.mHeatLowerRight = CreatePicture(1, &gPanFryKsp00Files, -1, 8, 0);
+    PlacePicture(gPanFryPictures.mHeatLowerRight, 0x8e, 0x77, 2);
+    gPanFryPictures.mHeatOuterLeft = CreatePicture(1, &gPanFryKsp00Files, -1, 0xb, 0x10);
+    PlacePicture(gPanFryPictures.mHeatOuterLeft, 0x60, 0x63, 0x16);
+    gPanFryPictures.mHeatOuterRight = CreatePicture(1, &gPanFryKsp00Files, -1, 0xb, 0);
+    PlacePicture(gPanFryPictures.mHeatOuterRight, 0xa2, 0x63, 0x16);
+    gPanFryPictures.mHeatUpperLeft = CreatePicture(1, &gPanFryKsp00Files, -1, 8, 0x10);
+    PlacePicture(gPanFryPictures.mHeatUpperLeft, 0x74, 0x54, 0x16);
+    gPanFryPictures.mHeatUpperRight = CreatePicture(1, &gPanFryKsp00Files, -1, 0xb, 0);
+    PlacePicture(gPanFryPictures.mHeatUpperRight, 0x8e, 0x54, 0x16);
+    gPanFryPictures.mHeatMiddleLeft = CreatePicture(1, &gPanFryKsp00Files, -1, 0xd, 0x10);
+    PlacePicture(gPanFryPictures.mHeatMiddleLeft, 0x74, 0x6c, 0x16);
+    gPanFryPictures.mHeatMiddleRight = CreatePicture(1, &gPanFryKsp00Files, -1, 0xd, 0);
+    PlacePicture(gPanFryPictures.mHeatMiddleRight, 0x8e, 0x6c, 0x16);
+    guide = CreatePicture(1, &gPanFrySp00Files, 0, 0, 0);
+    gPanFryPictures.mTossGuidePicture = guide;
+    guide->mX = -0x32;
 }

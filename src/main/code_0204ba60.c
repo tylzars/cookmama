@@ -329,10 +329,10 @@ void func_0204bd18(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = (v1->mUnk_24 & 0x80) != 0 ? 0 : 2;
+    v2 = (v1->mFlags & 0x80) != 0 ? 0 : 2;
     func_0203773c(v2);
     func_02038384(0);
-    v1->mUnk_00 = func_0204bd50;
+    v1->mUpdateCallback = func_0204bd50;
 }
 
 void func_0204bc10(s32 a0) {
@@ -397,7 +397,7 @@ void func_0204bb08(void) {
     for (v1 = 0; v1 < 0x44; v1++) {
         data_0210fad8.mUnk_00[v1] = 0;
     }
-    func_02034174();
+    ReleaseCaption();
     func_0204b944();
 }
 

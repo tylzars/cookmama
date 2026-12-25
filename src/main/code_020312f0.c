@@ -43,7 +43,7 @@ void func_02031ac0(void) {
     if (v3 <= 8) {
         return;
     }
-    if (data_020b0618[data_0210b54c].mUnk_04 == 1) {
+    if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
         if (v3 < 0xd) {
             data_0210b584.mUnk_e0->mScaleX += 0x64;
             data_0210b584.mUnk_e0->mScaleY += 0x64;
@@ -69,11 +69,11 @@ void func_02031ac0(void) {
         *v1->mUnk_2c += 1;
     }
     data_0210b584.mUnk_00[v1->mUnk_32]->mAlpha = 0x14;
-    data_0210b550[v1->mUnk_32] = 0x10;
+    gTenderizeTimers[v1->mUnk_32] = 0x10;
     for (v10 = 0; v10 < 0x1a; v10++) {
-        if (data_0210b550[v10] > 0) {
-            data_0210b550[v10]--;
-            if (data_0210b550[v10] == 0) {
+        if (gTenderizeTimers[v10] > 0) {
+            gTenderizeTimers[v10]--;
+            if (gTenderizeTimers[v10] == 0) {
                 data_0210b584.mUnk_00[v10]->mAlpha = 0;
             }
         }
@@ -123,7 +123,7 @@ void func_020319c0(void) {
     for (v1 = 0; v1 < 0x43; v1++) {
         data_0210b1cc.mUnk_00[v1] = NULL;
     }
-    func_02034174();
+    ReleaseCaption();
     func_02031844();
 }
 
@@ -194,7 +194,7 @@ void func_020317b8(void) {
     v1 = GetCurrentTask();
     func_02031694();
     func_020312f0();
-    func_02034394(&data_0210b2d8, &data_0210b4e0);
+    CreateCaption(&data_0210b2d8, &data_0210b4e0);
     v2 = 0;
     v1->mUnk_24 = v2;
     v1->mUnk_2c = v2;

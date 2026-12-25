@@ -129,7 +129,7 @@ void func_0204da2c(void) {
     s16 v6;
 
     v1 = GetCurrentTask();
-    for (v2 = 0; v2 <= v1->mUnk_32; v2++) {
+    for (v2 = 0; v2 <= v1->mHeatLevel; v2++) {
         if (IsPictureAnimFinished(data_0211031c.mUnk_00[v2 + 7]) != 0 && func_0204da2c_inline(0xa) == 0) {
             SetPictureAnim(data_0211031c.mUnk_00[v2 + 7], func_0204da2c_inline(2));
             do {

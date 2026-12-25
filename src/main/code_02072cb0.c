@@ -236,7 +236,7 @@ void func_02072ed4(void) {
 }
 
 void func_02072eb4(void) {
-    func_02034174();
+    ReleaseCaption();
     DeleteAllTexts();
     FreeAllPictures();
     func_02072c7c();

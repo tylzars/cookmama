@@ -369,7 +369,7 @@ void func_02036f34(void) {
             func_0203773c(2);
         }
         func_02038384(0);
-        v1->mUnk_00 = func_02036eb8;
+        v1->mUnk_00 = MeltButterWaitEnd;
         return;
     }
     if ((v1->mUnk_24 & 1) == 0) {
@@ -409,7 +409,7 @@ void func_02036f34(void) {
             do {
                 v1->mUnk_2c = v11 + v13 / 0x1000;
                 v1->mUnk_2e = v12 + v14 / 0x1000;
-                func_02036b74();
+                MeltButterAddTrailSprite();
                 v4 += 6;
                 v13 += v15;
                 v14 += v16;
@@ -433,7 +433,7 @@ void func_02036f34(void) {
         }
         v1->mUnk_24 |= 2;
         func_02038384(0);
-        v1->mUnk_00 = func_02036eb8;
+        v1->mUnk_00 = MeltButterWaitEnd;
     }
     v1->mUnk_2c = data_0210c0b0.mUnk_00->mX;
     v1->mUnk_2e = data_0210c0b0.mUnk_00->mY;

@@ -9,7 +9,7 @@ struct Unk020317b8Z;
 struct Unk02031a8cZ;
 struct Unk02031ac0Y;
 struct PictureFiles;
-struct Unk0210bc68;
+struct CaptionTask;
 struct Unk0210b584;
 struct Unk0210bc6c;
 
@@ -51,22 +51,22 @@ struct Unk0210b584 {
     /* e4 */ struct Unk0210bc6c *mUnk_e4;
 };
 
-struct Unk0210bc68 {
+struct CaptionTask {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s16 mUnk_24;
+    /* 24 */ s16 mShownFrames;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ u8 *mUnk_28;
-    /* 2c */ u8 *mUnk_2c;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
+    /* 28 */ u8 *mFontFiles;
+    /* 2c */ u8 *mText;
+    /* 30 */ s16 mStatus;
+    /* 32 */ s16 mY;
 };
 
 extern u8 data_020b05e4[];
 extern struct PictureFiles data_0210b2d8;
 extern struct PictureFiles data_0210b478;
 extern struct PictureFiles data_0210b4e0;
-extern s32 data_0210b54c;
-extern s16 data_0210b550[];
+extern s32 gTenderizeVariant;
+extern s16 gTenderizeTimers[];
 extern struct Unk0210b584 data_0210b584;
 
 void func_020312f0(void);

@@ -2,40 +2,40 @@
 
 #include "types.h"
 
-struct Unk020b4cf4;
-struct Unk020b5354;
-struct Unk020b5354B;
+struct PanFryRecipe;
+struct PanFryNoteList;
+struct PanFryNote;
 
-struct Unk020b4cf4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
-    /* c */ s16 mUnk_0c;
+struct PanFryRecipe {
+    /* 0 */ s32 mStartsWithFood;
+    /* 4 */ s16 mNoteCount;
+    /* 6 */ s16 mCookStageMax;
+    /* 8 */ s16 mSp10Number;
+    /* a */ s16 mSp00Number;
+    /* c */ s16 mIc01Number;
     /* e */ u8 pad_0e[0x2];
     /* 10 */ char *mUnk_10;
     /* 14 */ char *mUnk_14;
     /* 18 */ u8 pad_18[0xc];
 };
 
-struct Unk020b5354B {
-    /* 0 */ s16 mUnk_00;
+struct PanFryNote {
+    /* 0 */ s16 mKind;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mLength;
 };
 
-struct Unk020b5354 {
-    /* 0 */ struct Unk020b5354B mUnk_00[20];
+struct PanFryNoteList {
+    /* 0 */ struct PanFryNote mNotes[20];
 };
 
-extern s16 data_020b4818[];
-extern s16 data_020b4938[];
-extern u8 *data_020b4ea4[5][12][5];
-extern struct Unk020b4cf4 *data_0210bc74;
-extern struct Unk020b5354 *data_0210bc88;
-extern s16 data_0210bc8c[];
-extern struct PictureFiles data_0210bf0c;
-extern struct PictureFiles data_0210bf74;
+extern s16 gPanFryNoteDelays[];
+extern s16 gPanFryNoteCells[];
+extern u8 *gPanFryIngredientNames[5][12][5];
+extern struct PanFryRecipe *gPanFryRecipe;
+extern struct PanFryNoteList *gPanFryNoteList;
+extern s16 gPanFryNoteStates[];
+extern struct PictureFiles gPanFryIc01Files;
+extern struct PictureFiles gPanFryUp00Files;
 
-void func_020352f4(void);
+void PanFryPlay(void);

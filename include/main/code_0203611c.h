@@ -5,8 +5,8 @@
 
 struct PictureFiles;
 
-extern struct PictureFiles data_0210bdd4;
-extern struct PictureFiles data_0210be3c;
-extern struct PictureFiles data_0210bea4;
+extern struct PictureFiles gPanFryKsp00Files;
+extern struct PictureFiles gPanFrySp10Files;
+extern struct PictureFiles gPanFrySp00Files;
 
-void func_0203611c(void);
+void PanFryCreatePictures(void);

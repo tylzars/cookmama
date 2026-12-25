@@ -15,267 +15,268 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk0210bcb4 data_0210bcb4;
+struct PanFryPictureSet gPanFryPictures;
 
-struct Unk0210b878B *data_0210bc78;
-s32 data_0210bc84;
+struct Unk0210b878B *gPanFryStage;
+s32 gPanFryRecipeIndex;
 
-s32 data_0210bc7c;
-s32 data_0210bc80;
+s32 gPanFryTossTopY;
+s32 gPanFryTossGrabY;
 
-void func_02035084(void) {
-    struct Unk02035084Z *v1;
-    struct Unk0211399c *v2;
-    struct Unk021139ac *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u32 v9;
-    s32 v10;
-    s32 v12;
-    s32 v13;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 *v18;
-    s32 v19;
-    struct Unk02035084W *v20;
+void PanFryCheckToss(void) {
+    struct PanFryWork *work;
+    struct Unk0211399c *touch;
+    struct Unk021139ac *pressed;
+    s32 onHandle;
+    s32 handleX;
+    s32 touchX;
+    s32 inColumn;
+    s32 leftX;
+    u32 touchY;
+    s32 grabbed;
+    s32 grabFlags;
+    s32 y;
+    s32 raisedFlags;
+    s32 turnY;
+    s32 newY;
+    s32 *flagsPtr;
+    s32 tossFlags;
+    struct Unk02035084W *toss;
 
-    v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = func_0206e764();
-    v4 = 0;
-    v5 = data_0210bcb4.mUnk_d8->mX;
-    v6 = v2->mUnk_00;
-    v7 = 0;
-    v8 = v5 - 0x18;
-    if (v8 <= v6 && v6 <= v5 + 0x18 && (u32) (v9 = v2->mUnk_02) >= 0x6f && v9 <= 0xa7) {
-        v4 = 1;
+    work = GetCurrentTask();
+    touch = func_0206e770();
+    pressed = func_0206e764();
+    onHandle = 0;
+    handleX = gPanFryPictures.mPanPicture->mX;
+    touchX = touch->mUnk_00;
+    inColumn = 0;
+    leftX = handleX - 0x18;
+    if (leftX <= touchX && touchX <= handleX + 0x18 && (u32) (touchY = touch->mUnk_02) >= 0x6f && touchY <= 0xa7) {
+        onHandle = 1;
     }
-    if (v8 <= v6 && v6 <= v5 + 0x18) {
-        v7 = 1;
+    if (leftX <= touchX && touchX <= handleX + 0x18) {
+        inColumn = 1;
     }
-    v10 = v1->mUnk_24 & 0x10;
-    if (v10 == 0 && v2->mUnk_04 == 1 && v4 == 1) {
-        data_0210bc80 = data_0210bc7c = v3->mUnk_02;
-        v12 = v1->mUnk_24;
-        if ((v12 & 8) != 0) {
-            v1->mUnk_24 = v12 & 0xfff7;
+    grabbed = work->mFlags & PANFRY_FLAG_GRABBED;
+    if (grabbed == 0 && touch->mUnk_04 == 1 && onHandle == 1) {
+        gPanFryTossGrabY = gPanFryTossTopY = pressed->mUnk_02;
+        grabFlags = work->mFlags;
+        if ((grabFlags & PANFRY_FLAG_RAISED) != 0) {
+            work->mFlags = grabFlags & 0xfff7;
         }
-        v1->mUnk_24 = v1->mUnk_24 | 0x10;
+        work->mFlags = work->mFlags | PANFRY_FLAG_GRABBED;
         return;
     }
-    if (v10 != 0 && (v2->mUnk_04 == 0 || v7 == 0) && v10 != 0) {
-        v1->mUnk_24 = v1->mUnk_24 & 0xffef;
+    if (grabbed != 0 && (touch->mUnk_04 == 0 || inColumn == 0) && grabbed != 0) {
+        work->mFlags = work->mFlags & 0xffef;
     }
-    v13 = v2->mUnk_02;
-    if (v13 <= data_0210bc80 - 0x96 && (v1->mUnk_24 & 0x10) != 0) {
-        data_0210bc78->mUnk_04 = 1;
+    y = touch->mUnk_02;
+    if (y <= gPanFryTossGrabY - 0x96 && (work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
+        gPanFryStage->mUnk_04 = 1;
         func_0203773c(2);
-        FreePictureAndClearPointer(&data_0210bcb4.mUnk_0c);
-        v1->mUnk_00 = func_02034c84;
-        v1->mUnk_24 = v1->mUnk_24 | 2;
+        FreePictureAndClearPointer(&gPanFryPictures.mUnk_0c);
+        work->mUpdateCallback = PanFryThrowPan;
+        work->mFlags = work->mFlags | PANFRY_FLAG_THROWN;
         return;
     }
-    if (v13 < data_0210bc7c) {
-        if ((v1->mUnk_24 & 0x10) != 0 && v7 == 1) {
-            v1->mUnk_24 = v1->mUnk_24 | 8;
-            data_0210bc7c = v2->mUnk_02;
+    if (y < gPanFryTossTopY) {
+        if ((work->mFlags & PANFRY_FLAG_GRABBED) != 0 && inColumn == 1) {
+            work->mFlags = work->mFlags | PANFRY_FLAG_RAISED;
+            gPanFryTossTopY = touch->mUnk_02;
         }
     }
-    v15 = v1->mUnk_24;
-    if ((v15 & 8) == 0) {
+    raisedFlags = work->mFlags;
+    if ((raisedFlags & PANFRY_FLAG_RAISED) == 0) {
         return;
     }
-    v16 = data_0210bc7c + 3;
-    v17 = v2->mUnk_02;
-    if (v17 < v16) {
+    turnY = gPanFryTossTopY + 3;
+    newY = touch->mUnk_02;
+    if (newY < turnY) {
         return;
     }
-    if ((v15 & 0x10) == 0) {
+    if ((raisedFlags & PANFRY_FLAG_GRABBED) == 0) {
         return;
     }
-    if (v7 != 1) {
+    if (inColumn != 1) {
         return;
     }
-    v1->mUnk_24 = v15 | 0x20;
-    v18 = &v1->mUnk_24;
-    if ((v1->mUnk_24 & 0x10) != 0) {
-        *v18 = *v18 & 0xffef;
+    work->mFlags = raisedFlags | PANFRY_FLAG_SHORT_TOSS;
+    flagsPtr = &work->mFlags;
+    if ((work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
+        *flagsPtr = *flagsPtr & 0xffef;
     }
-    v19 = v1->mUnk_24;
-    if ((v19 & 8) != 0) {
-        v1->mUnk_24 = v19 & 0xfff7;
+    tossFlags = work->mFlags;
+    if ((tossFlags & PANFRY_FLAG_RAISED) != 0) {
+        work->mFlags = tossFlags & 0xfff7;
     }
-    data_0210bc7c = v2->mUnk_02;
-    v1->mUnk_24 = v1->mUnk_24 | 0x100;
-    v1->mUnk_24 = v1->mUnk_24 | 0x200;
+    gPanFryTossTopY = touch->mUnk_02;
+    work->mFlags = work->mFlags | PANFRY_FLAG_TOSSING;
+    work->mFlags = work->mFlags | 0x200;
     StopSound(0x2b);
     PlaySoundEffect(0x2b);
-    v20 = (struct Unk02035084W *) AddTask(func_02034d88, 0x15);
-    v20->mUnk_24 = &v1->mUnk_24;
-    v20->mUnk_2a = v1->mUnk_38;
-    v20->mUnk_28 = 0;
+    toss = (struct Unk02035084W *) AddTask(AdvancePanFryToss, 0x15);
+    toss->mFlags = &work->mFlags;
+    toss->mTossCount = work->mTossCount;
+    toss->mTossFrames = 0;
 }
 
-void func_02034d88(void) {
-    struct Unk02035084W *v1;
-    s32 v19;
-    s32 v20;
-    struct Unk021139dc *v21;
+void AdvancePanFryToss(void) {
+    struct Unk02035084W *work;
+    s32 i;
+    s32 slot;
+    struct Unk021139dc *random;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_28++;
-    if (v1->mUnk_28 < 5) {
-        data_0210bcb4.mUnk_00->mY -= 5;
-        data_0210bcb4.mUnk_d8->mY -= 5;
-        data_0210bcb4.mUnk_08->mY -= 5;
-        data_0210bcb4.mUnk_04->mY -= 5;
-        data_0210bcb4.mUnk_0c->mY -= 5;
-        if ((*v1->mUnk_24 & 0x800) != 0) {
-            data_0210bcb4.mUnk_10c->mY -= 5;
+    work = GetCurrentTask();
+    work->mTossFrames++;
+    if (work->mTossFrames < 5) {
+        gPanFryPictures.mFoodPicture->mY -= 5;
+        gPanFryPictures.mPanPicture->mY -= 5;
+        gPanFryPictures.mUnk_08->mY -= 5;
+        gPanFryPictures.mUnk_04->mY -= 5;
+        gPanFryPictures.mUnk_0c->mY -= 5;
+        if ((*work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
+            gPanFryPictures.mFoodDropPicture->mY -= 5;
         }
-        if ((*v1->mUnk_24 & 0x2000) != 0) {
-            data_0210bcb4.mUnk_114->mY -= 5;
+        if ((*work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) != 0) {
+            gPanFryPictures.mPanDropPicture->mY -= 5;
         }
-        if ((*v1->mUnk_24 & 0x4000) != 0) {
-            data_0210bcb4.mUnk_118->mY -= 5;
+        if ((*work->mFlags & PANFRY_FLAG_HAS_ADDED) != 0) {
+            gPanFryPictures.mAddedPicture->mY -= 5;
         }
-    } else if (data_0210bcb4.mUnk_d8->mY < 0x47) {
-        data_0210bcb4.mUnk_00->mY += 5;
-        data_0210bcb4.mUnk_d8->mY += 5;
-        data_0210bcb4.mUnk_08->mY += 5;
-        data_0210bcb4.mUnk_04->mY += 5;
-        data_0210bcb4.mUnk_0c->mY += 5;
-        if ((*v1->mUnk_24 & 0x800) != 0) {
-            data_0210bcb4.mUnk_10c->mY += 5;
+    } else if (gPanFryPictures.mPanPicture->mY < 0x47) {
+        gPanFryPictures.mFoodPicture->mY += 5;
+        gPanFryPictures.mPanPicture->mY += 5;
+        gPanFryPictures.mUnk_08->mY += 5;
+        gPanFryPictures.mUnk_04->mY += 5;
+        gPanFryPictures.mUnk_0c->mY += 5;
+        if ((*work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
+            gPanFryPictures.mFoodDropPicture->mY += 5;
         }
-        if ((*v1->mUnk_24 & 0x2000) != 0) {
-            data_0210bcb4.mUnk_114->mY += 5;
+        if ((*work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) != 0) {
+            gPanFryPictures.mPanDropPicture->mY += 5;
         }
-        if ((*v1->mUnk_24 & 0x4000) != 0) {
-            data_0210bcb4.mUnk_118->mY += 5;
+        if ((*work->mFlags & PANFRY_FLAG_HAS_ADDED) != 0) {
+            gPanFryPictures.mAddedPicture->mY += 5;
         }
     }
-    if (((*v1->mUnk_24 & 0x20) == 0 || v1->mUnk_28 < 8) && v1->mUnk_28 < 0x22) {
+    if (((*work->mFlags & PANFRY_FLAG_SHORT_TOSS) == 0 || work->mTossFrames < 8) && work->mTossFrames < 0x22) {
         return;
     }
-    if ((*v1->mUnk_24 & 0x2000) != 0) {
-        data_0210bcb4.mUnk_114->mY = 0x47;
+    if ((*work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) != 0) {
+        gPanFryPictures.mPanDropPicture->mY = 0x47;
     }
-    if ((*v1->mUnk_24 & 0x4000) != 0) {
-        if (data_0210bc84 == 4 || data_0210bc84 == 5) {
-            data_0210bcb4.mUnk_118->mY = data_0210bcb4.mUnk_d8->mY;
+    if ((*work->mFlags & PANFRY_FLAG_HAS_ADDED) != 0) {
+        if (gPanFryRecipeIndex == 4 || gPanFryRecipeIndex == 5) {
+            gPanFryPictures.mAddedPicture->mY = gPanFryPictures.mPanPicture->mY;
         } else {
-            data_0210bcb4.mUnk_118->mY = 0x3c;
+            gPanFryPictures.mAddedPicture->mY = 0x3c;
         }
     }
-    SetPictureAnim(data_0210bcb4.mUnk_04, v1->mUnk_2a + 9);
-    for (v19 = 2; v19 < 6; v19++) {
-        v20 = v19 + 0x30;
-        SetPictureAnim((&data_0210bcb4.mUnk_00)[v20], 6);
-        v21 = func_0206eab8();
-        v21->mUnk_00 = v21->mUnk_04 * v21->mUnk_00 + v21->mUnk_08;
-        (&data_0210bcb4.mUnk_00)[v20]->mX = (u16) (((v21->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+    SetPictureAnim(gPanFryPictures.mUnk_04, work->mTossCount + 9);
+    for (i = 2; i < 6; i++) {
+        slot = i + 0x30;
+        SetPictureAnim((&gPanFryPictures.mFoodPicture)[slot], 6);
+        random = func_0206eab8();
+        random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+        (&gPanFryPictures.mFoodPicture)[slot]->mX = (u16) (((random->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
     }
-    SetPictureAnim(data_0210bcb4.mUnk_0c, 2);
-    if ((*v1->mUnk_24 & 0x20) != 0) {
-        *v1->mUnk_24 &= 0xffdf;
+    SetPictureAnim(gPanFryPictures.mUnk_0c, 2);
+    if ((*work->mFlags & PANFRY_FLAG_SHORT_TOSS) != 0) {
+        *work->mFlags &= 0xffdf;
     }
-    *v1->mUnk_24 &= 0xfeff;
-    v1->mUnk_10 = 1;
+    *work->mFlags &= 0xfeff;
+    work->mRemoveRequested = 1;
 }
 
-void func_02034c84(void) {
-    struct Unk02035084Z *v1;
-    struct Unk0210bc6c *v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
+void PanFryThrowPan(void) {
+    struct PanFryWork *work;
+    struct Unk0210bc6c *pan;
+    s32 panY;
+    struct Unk0210bc6c *foodOverlay;
+    struct Unk0210bc6c *panOverlay;
+    struct Unk0210bc6c *addedPicture;
+    struct Unk0210bc6c *food;
+    s32 foodY;
+    struct Unk0210bc6c *foodDrop;
+    struct Unk0210bc6c *panDrop;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_0206e764();
-    v2 = data_0210bcb4.mUnk_d8;
-    v3 = v2->mY;
-    if (v3 > 0x1f) {
-        v2->mY = v3 - 5;
-        v4 = data_0210bcb4.mUnk_04;
-        v4->mY = v4->mY - 5;
-        v5 = data_0210bcb4.mUnk_08;
-        v5->mY = v5->mY - 5;
-        if ((v1->mUnk_24 & 0x4000) != 0) {
-            v6 = data_0210bcb4.mUnk_118;
-            v6->mY = v6->mY - 5;
+    pan = gPanFryPictures.mPanPicture;
+    panY = pan->mY;
+    if (panY > 0x1f) {
+        pan->mY = panY - 5;
+        foodOverlay = gPanFryPictures.mUnk_04;
+        foodOverlay->mY = foodOverlay->mY - 5;
+        panOverlay = gPanFryPictures.mUnk_08;
+        panOverlay->mY = panOverlay->mY - 5;
+        if ((work->mFlags & PANFRY_FLAG_HAS_ADDED) != 0) {
+            addedPicture = gPanFryPictures.mAddedPicture;
+            addedPicture->mY = addedPicture->mY - 5;
         }
     }
-    v7 = data_0210bcb4.mUnk_00;
-    v8 = v7->mY;
-    if (v8 > -0x1e) {
-        v7->mY = v8 - 0xa;
-        if ((v1->mUnk_24 & 0x800) != 0) {
-            v9 = data_0210bcb4.mUnk_10c;
-            v9->mY = v9->mY - 0xa;
+    food = gPanFryPictures.mFoodPicture;
+    foodY = food->mY;
+    if (foodY > -0x1e) {
+        food->mY = foodY - 0xa;
+        if ((work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
+            foodDrop = gPanFryPictures.mFoodDropPicture;
+            foodDrop->mY = foodDrop->mY - 0xa;
         }
-        if ((v1->mUnk_24 & 0x2000) != 0) {
-            v10 = data_0210bcb4.mUnk_114;
-            v10->mY = v10->mY - 0xf;
+        if ((work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) != 0) {
+            panDrop = gPanFryPictures.mPanDropPicture;
+            panDrop->mY = panDrop->mY - 0xf;
         }
-        if (data_0210bcb4.mUnk_d8->mY > -0x1e) {
+        if (gPanFryPictures.mPanPicture->mY > -0x1e) {
             return;
         }
         PlaySoundEffect(0x19);
         return;
     }
-    v7->mY = -0x64;
-    data_0210bcb4.mUnk_00->mPriority = 0;
-    v1->mUnk_00 = func_02034b08;
+    food->mY = -0x64;
+    gPanFryPictures.mFoodPicture->mPriority = 0;
+    work->mUpdateCallback = PanFryWaitEnd;
 }
 
-void func_02034b08(void) {
-    struct Unk02035084Z *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk021139dc *v4;
-    struct Unk021139dc *v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
+void PanFryWaitEnd(void) {
+    struct PanFryWork *work;
+    s32 i;
+    s32 slot;
+    struct Unk021139dc *random;
+    struct Unk021139dc *randomX;
+    struct Unk0210bc6c *food;
+    s32 foodY;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_0206e764();
-    if ((v1->mUnk_24 & 2) == 0) {
-        for (v2 = 0; v2 <= 1; v2++) {
-            v3 = v2 + 0x30;
-            if (IsPictureAnimFinished((&data_0210bcb4.mUnk_00)[v3]) != 0) {
-                v4 = func_0206eab8();
-                v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-                if ((u16) (((v4->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
-                    if ((v1->mUnk_24 & 1) != 0) {
-                        SetPictureAnim((&data_0210bcb4.mUnk_00)[v3], 6);
+    if ((work->mFlags & PANFRY_FLAG_THROWN) == 0) {
+        for (i = 0; i <= 1; i++) {
+            slot = i + 0x30;
+            if (IsPictureAnimFinished((&gPanFryPictures.mFoodPicture)[slot]) != 0) {
+                random = func_0206eab8();
+                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+                if ((u16) (((random->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
+                    if ((work->mFlags & PANFRY_FLAG_FINISHED) != 0) {
+                        SetPictureAnim((&gPanFryPictures.mFoodPicture)[slot], 6);
                     } else {
-                        SetPictureAnim((&data_0210bcb4.mUnk_00)[v3], 7);
+                        SetPictureAnim((&gPanFryPictures.mFoodPicture)[slot], 7);
                     }
-                    v5 = func_0206eab8();
-                    v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-                    (&data_0210bcb4.mUnk_00)[v3]->mX = (u16) (((v5->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+                    randomX = func_0206eab8();
+                    randomX->mUnk_00 = randomX->mUnk_04 * randomX->mUnk_00 + randomX->mUnk_08;
+                    (&gPanFryPictures.mFoodPicture)[slot]->mX =
+                        (u16) (((randomX->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
                 }
             }
         }
-        if (IsPictureAnimFinished(data_0210bcb4.mUnk_0c) != 0) {
-            SetPictureAnim(data_0210bcb4.mUnk_0c, 2);
+        if (IsPictureAnimFinished(gPanFryPictures.mUnk_0c) != 0) {
+            SetPictureAnim(gPanFryPictures.mUnk_0c, 2);
         }
     } else {
-        v6 = data_0210bcb4.mUnk_00;
-        v7 = v6->mY;
-        if (v7 < 0xfa) {
-            v6->mY = v7 + 2;
-            if (data_0210bcb4.mUnk_00->mY >= 0xfa) {
+        food = gPanFryPictures.mFoodPicture;
+        foodY = food->mY;
+        if (foodY < 0xfa) {
+            food->mY = foodY + 2;
+            if (gPanFryPictures.mFoodPicture->mY >= 0xfa) {
                 PlaySoundEffect(0x24);
             }
         }
@@ -284,5 +285,5 @@ void func_02034b08(void) {
         return;
     }
     func_020380f0(func_02019c34);
-    v1->mUnk_10 = 1;
+    work->mRemoveRequested = 1;
 }

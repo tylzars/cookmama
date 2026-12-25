@@ -18,7 +18,9 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk020b21c4 data_020b21c4[36] = {
+#define CAPTION_SHOWING 1
+#define CAPTION_CLOSED 2
+struct StewRecipe gStewRecipes[36] = {
     {12, 11, 0, 0, 0, 4, 4, 0, {"\177]", "W\207F\206", 0, 0, 0}},
     {4, 12, 0, 0, 0, 1, 0, 0, {"S\223v", 0, 0, 0, 0}},
     {7, 13, 2, 0, 0, 1, 1, 0, {"", 0, 0, 0, 0}},
@@ -65,7 +67,7 @@ struct Unk020b21c4 data_020b21c4[36] = {
     {7, 20, 0, 0, 0, 1, 0, 0, {"\270\343\254\244\342", 0, 0, 0, 0}},
 };
 
-struct Unk02032a5cY data_020b34e4[36][20] = {
+struct StewNote gStewNotes[36][20] = {
     {
         {3, 200, 0x1000}, {1, 200, 0x1000}, {3, 200, 0x1000}, {5, 200, 0x1000}, {3, 200, 0x1000},
         {0, 200, 0x1000}, {3, 200, 0x1000}, {6, 200, 0x1000}, {3, 200, 0x1000}, {1, 200, 0x1000},
@@ -274,439 +276,441 @@ struct Unk02032a5cY data_020b34e4[36][20] = {
         {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},       {0, 0, 0},
     },
 };
-struct Unk0210bc68 *data_0210bc68;
-struct Unk0210bc6c *data_0210bc6c;
-s32 data_0210bc70;
+struct CaptionTask *gCaptionTask;
+struct Unk0210bc6c *gCaptionPicture;
+s32 gCaptionText;
 
-void func_02034a8c(void) {
-    struct Unk0203270cZ *v1;
-    struct Unk0210bc6c *v2;
-    s32 *v3;
-    struct Unk0210bc6c *v4;
+void AdvancePanFryDropOnPan(void) {
+    struct Unk0203270cZ *work;
+    struct Unk0210bc6c *drop;
+    s32 *flags;
+    struct Unk0210bc6c *landed;
 
-    v1 = GetCurrentTask();
-    v2 = data_0210bcb4.mUnk_114;
-    v2->mY = v2->mY + 5;
-    if (data_0210bcb4.mUnk_114->mY < data_0210bcb4.mUnk_d8->mY) {
+    work = GetCurrentTask();
+    drop = gPanFryPictures.mPanDropPicture;
+    drop->mY = drop->mY + 5;
+    if (gPanFryPictures.mPanDropPicture->mY < gPanFryPictures.mPanPicture->mY) {
         return;
     }
-    v3 = v1->mUnk_24;
-    *v3 = *v3 | 0x2000;
-    v1->mUnk_10 = 1;
-    if ((*v1->mUnk_24 & 0x2000) != 0) {
-        v4 = data_0210bcb4.mUnk_114;
-        v4->mY = v4->mY - 5;
+    flags = work->mFlags;
+    *flags = *flags | PANFRY_FLAG_HAS_PAN_DROP;
+    work->mRemoveRequested = 1;
+    if ((*work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) != 0) {
+        landed = gPanFryPictures.mPanDropPicture;
+        landed->mY = landed->mY - 5;
     }
 }
 
-void func_02034974(void) {
-    struct Unk020346a0Z *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    s32 *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    s32 v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
+void AdvancePanFrySpread(void) {
+    struct Unk020346a0Z *work;
+    struct Unk0210bc6c *drop;
+    struct Unk0210bc6c *landed;
+    struct Unk0210bc6c *hidden;
+    s32 *flags;
+    struct Unk0210bc6c *wider;
+    struct Unk0210bc6c *taller;
+    struct Unk0210bc6c *drifting;
+    s32 y;
+    struct Unk0210bc6c *grown;
+    struct Unk0210bc6c *full;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_28 == 0) {
-        v2 = data_0210bcb4.mUnk_118;
-        v2->mY = v2->mY + 5;
-        v3 = data_0210bcb4.mUnk_118;
-        if (v3->mY < data_0210bcb4.mUnk_d8->mY - 0xb) {
+    work = GetCurrentTask();
+    if (work->mLandedFrames == 0) {
+        drop = gPanFryPictures.mAddedPicture;
+        drop->mY = drop->mY + 5;
+        landed = gPanFryPictures.mAddedPicture;
+        if (landed->mY < gPanFryPictures.mPanPicture->mY - 0xb) {
             return;
         }
-        SetPictureCell(v3, 5);
-        data_0210bcb4.mUnk_118->mY = data_0210bcb4.mUnk_d8->mY - 0xb;
-        data_0210bcb4.mUnk_118->mPriority = 0xf;
-        data_0210bcb4.mUnk_118->mScaleY = 0;
-        v4 = data_0210bcb4.mUnk_118;
-        v4->mScaleX = v4->mScaleY;
-        v5 = v1->mUnk_24;
-        *v5 = *v5 | 0x4000;
-        v1->mUnk_28 = 1;
+        SetPictureCell(landed, 5);
+        gPanFryPictures.mAddedPicture->mY = gPanFryPictures.mPanPicture->mY - 0xb;
+        gPanFryPictures.mAddedPicture->mPriority = 0xf;
+        gPanFryPictures.mAddedPicture->mScaleY = 0;
+        hidden = gPanFryPictures.mAddedPicture;
+        hidden->mScaleX = hidden->mScaleY;
+        flags = work->mFlags;
+        *flags = *flags | PANFRY_FLAG_HAS_ADDED;
+        work->mLandedFrames = 1;
         return;
     }
-    v6 = data_0210bcb4.mUnk_118;
-    v6->mScaleX = v6->mScaleX + 0xc8;
-    v7 = data_0210bcb4.mUnk_118;
-    v7->mScaleY = v7->mScaleY + 0xc8;
-    v8 = data_0210bcb4.mUnk_118;
-    v9 = v8->mY;
-    if (v9 > 0x46) {
-        v8->mY = v9 - 1;
+    wider = gPanFryPictures.mAddedPicture;
+    wider->mScaleX = wider->mScaleX + 0xc8;
+    taller = gPanFryPictures.mAddedPicture;
+    taller->mScaleY = taller->mScaleY + 0xc8;
+    drifting = gPanFryPictures.mAddedPicture;
+    y = drifting->mY;
+    if (y > 0x46) {
+        drifting->mY = y - 1;
     }
-    v10 = data_0210bcb4.mUnk_118;
-    if (v10->mScaleX < 0x1000) {
+    grown = gPanFryPictures.mAddedPicture;
+    if (grown->mScaleX < 0x1000) {
         return;
     }
-    v10->mScaleY = 0x1000;
-    v11 = data_0210bcb4.mUnk_118;
-    v11->mScaleX = v11->mScaleY;
-    v1->mUnk_10 = 1;
+    grown->mScaleY = 0x1000;
+    full = gPanFryPictures.mAddedPicture;
+    full->mScaleX = full->mScaleY;
+    work->mRemoveRequested = 1;
 }
 
-void func_02034900(void) {
-    struct Unk0203270cZ *v1;
-    s32 *v2;
+void AdvancePanFryAddFood(void) {
+    struct Unk0203270cZ *work;
+    s32 *flags;
 
-    v1 = GetCurrentTask();
-    if (IsPictureAnimFinished(data_0210bcb4.mUnk_118) == 0) {
+    work = GetCurrentTask();
+    if (IsPictureAnimFinished(gPanFryPictures.mAddedPicture) == 0) {
         return;
     }
     PlaySoundEffect(0x29);
-    FreePictureAndClearPointer(&data_0210bcb4.mUnk_118);
-    data_0210bcb4.mUnk_00->mX = 0x81;
-    data_0210bcb4.mUnk_04->mX = 0x81;
+    FreePictureAndClearPointer(&gPanFryPictures.mAddedPicture);
+    gPanFryPictures.mFoodPicture->mX = 0x81;
+    gPanFryPictures.mUnk_04->mX = 0x81;
     PlaySoundEffect(0x26);
-    v2 = v1->mUnk_24;
-    *v2 = *v2 | 4;
-    v1->mUnk_10 = 1;
+    flags = work->mFlags;
+    *flags = *flags | PANFRY_FLAG_HAS_FOOD;
+    work->mRemoveRequested = 1;
 }
 
-void func_020348a4(void) {
-    struct Unk02031a8cZ *v1;
-    struct Unk0210bc6c *v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
+void AdvancePanFryDropOnFood(void) {
+    struct Unk02031a8cZ *work;
+    struct Unk0210bc6c *drop;
+    s32 floorY;
+    struct Unk0210bc6c *landed;
 
-    v1 = GetCurrentTask();
-    v2 = data_0210bcb4.mUnk_10c;
-    v2->mY = v2->mY + 4;
-    v3 = data_0210bcb4.mUnk_00->mY - 0xa;
-    v4 = data_0210bcb4.mUnk_10c;
-    if (v4->mY < v3) {
+    work = GetCurrentTask();
+    drop = gPanFryPictures.mFoodDropPicture;
+    drop->mY = drop->mY + 4;
+    floorY = gPanFryPictures.mFoodPicture->mY - 0xa;
+    landed = gPanFryPictures.mFoodDropPicture;
+    if (landed->mY < floorY) {
         return;
     }
-    v4->mY = v3;
-    SetPictureAnim(data_0210bcb4.mUnk_10c, 0);
-    v1->mUnk_10 = 1;
+    landed->mY = floorY;
+    SetPictureAnim(gPanFryPictures.mFoodDropPicture, 0);
+    work->mUnk_10 = 1;
 }
 
-void func_020347c0(void) {
-    struct Unk020346a0Z *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    s32 *v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
-    struct Unk0210bc6c *v8;
+void AdvancePanFryFadeDrop(void) {
+    struct Unk020346a0Z *work;
+    s32 frames;
+    struct Unk0210bc6c *drop;
+    struct Unk0210bc6c *landed;
+    s32 *flags;
+    struct Unk0210bc6c *fading;
+    s32 alpha;
+    struct Unk0210bc6c *showing;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_28;
-    if (v2 == 0) {
-        v3 = data_0210bcb4.mUnk_118;
-        v3->mY = v3->mY + 5;
-        v4 = data_0210bcb4.mUnk_118;
-        if (v4->mY < 0x3c) {
+    work = GetCurrentTask();
+    frames = work->mLandedFrames;
+    if (frames == 0) {
+        drop = gPanFryPictures.mAddedPicture;
+        drop->mY = drop->mY + 5;
+        landed = gPanFryPictures.mAddedPicture;
+        if (landed->mY < 0x3c) {
             return;
         }
-        v4->mY = data_0210bcb4.mUnk_d8->mY;
-        SetPictureAnim(data_0210bcb4.mUnk_118, 0);
-        data_0210bcb4.mUnk_118->mAlpha = 0;
+        landed->mY = gPanFryPictures.mPanPicture->mY;
+        SetPictureAnim(gPanFryPictures.mAddedPicture, 0);
+        gPanFryPictures.mAddedPicture->mAlpha = 0;
         PlaySoundEffect(0x29);
-        v5 = v1->mUnk_24;
-        *v5 = *v5 | 0x4000;
-        v1->mUnk_28 = 1;
+        flags = work->mFlags;
+        *flags = *flags | PANFRY_FLAG_HAS_ADDED;
+        work->mLandedFrames = 1;
         return;
     }
-    if (v2 < 0x19) {
-        v8 = data_0210bcb4.mUnk_118;
-        v8->mAlpha = v8->mAlpha + 1;
-    } else if (v2 >= 0x64) {
-        v6 = data_0210bcb4.mUnk_118;
-        v7 = v6->mAlpha;
-        if (v7 != 0) {
-            v6->mAlpha = v7 - 1;
+    if (frames < 0x19) {
+        showing = gPanFryPictures.mAddedPicture;
+        showing->mAlpha = showing->mAlpha + 1;
+    } else if (frames >= 0x64) {
+        fading = gPanFryPictures.mAddedPicture;
+        alpha = fading->mAlpha;
+        if (alpha != 0) {
+            fading->mAlpha = alpha - 1;
         } else {
-            v1->mUnk_10 = 1;
+            work->mRemoveRequested = 1;
         }
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
+    work->mLandedFrames = work->mLandedFrames + 1;
 }
 
-void func_020346a0(void) {
-    struct Unk020346a0Z *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
-    s32 *v9;
+void AdvancePanFrySpreadFood(void) {
+    struct Unk020346a0Z *work;
+    struct Unk0210bc6c *drop;
+    struct Unk0210bc6c *landed;
+    struct Unk0210bc6c *hidden;
+    struct Unk0210bc6c *wider;
+    struct Unk0210bc6c *taller;
+    struct Unk0210bc6c *drifting;
+    s32 y;
+    s32 *flags;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_28 == 0) {
-        v2 = data_0210bcb4.mUnk_118;
-        v2->mY = v2->mY + 5;
-        v3 = data_0210bcb4.mUnk_118;
-        if (v3->mY < 0x3c) {
+    work = GetCurrentTask();
+    if (work->mLandedFrames == 0) {
+        drop = gPanFryPictures.mAddedPicture;
+        drop->mY = drop->mY + 5;
+        landed = gPanFryPictures.mAddedPicture;
+        if (landed->mY < 0x3c) {
             return;
         }
-        SetPictureCell(v3, 5);
-        data_0210bcb4.mUnk_118->mPriority = 5;
-        data_0210bcb4.mUnk_118->mScaleY = 0;
-        v4 = data_0210bcb4.mUnk_118;
-        v4->mScaleX = v4->mScaleY;
-        v1->mUnk_28 = 1;
+        SetPictureCell(landed, 5);
+        gPanFryPictures.mAddedPicture->mPriority = 5;
+        gPanFryPictures.mAddedPicture->mScaleY = 0;
+        hidden = gPanFryPictures.mAddedPicture;
+        hidden->mScaleX = hidden->mScaleY;
+        work->mLandedFrames = 1;
         return;
     }
-    v5 = data_0210bcb4.mUnk_118;
-    v5->mScaleX = v5->mScaleX + 0xc8;
-    v6 = data_0210bcb4.mUnk_118;
-    v6->mScaleY = v6->mScaleY + 0xc8;
-    v7 = data_0210bcb4.mUnk_118;
-    v8 = v7->mY;
-    if (v8 > 0x46) {
-        v7->mY = v8 - 1;
+    wider = gPanFryPictures.mAddedPicture;
+    wider->mScaleX = wider->mScaleX + 0xc8;
+    taller = gPanFryPictures.mAddedPicture;
+    taller->mScaleY = taller->mScaleY + 0xc8;
+    drifting = gPanFryPictures.mAddedPicture;
+    y = drifting->mY;
+    if (y > 0x46) {
+        drifting->mY = y - 1;
     }
-    if (data_0210bcb4.mUnk_118->mScaleX < 0x1000) {
+    if (gPanFryPictures.mAddedPicture->mScaleX < 0x1000) {
         return;
     }
-    FreePictureAndClearPointer(&data_0210bcb4.mUnk_118);
-    data_0210bcb4.mUnk_00->mX = 0x81;
-    if (data_0210bc84 != 8) {
-        data_0210bcb4.mUnk_04->mX = 0x81;
+    FreePictureAndClearPointer(&gPanFryPictures.mAddedPicture);
+    gPanFryPictures.mFoodPicture->mX = 0x81;
+    if (gPanFryRecipeIndex != 8) {
+        gPanFryPictures.mUnk_04->mX = 0x81;
     }
     PlaySoundEffect(0x26);
-    v9 = v1->mUnk_24;
-    *v9 = *v9 | 4;
-    v1->mUnk_10 = 1;
+    flags = work->mFlags;
+    *flags = *flags | PANFRY_FLAG_HAS_FOOD;
+    work->mRemoveRequested = 1;
 }
 
-s32 func_0203468c(s32 a0) {
-    return (u32) (a0 - 5) <= 6;
+BOOL IsPanFryAddNote(s32 kind) {
+    return (u32) (kind - 5) <= 6;
 }
 
-s32 func_02034438(struct Unk0210bc6c **a0, s16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk0211399c *v1;
-    s32 v11;
-    s32 v12;
+BOOL UpdateHeatKnob(struct Unk0210bc6c **pictures, s16 *level, s32 prevLevel, s32 heatFirst, s32 trackIndex,
+                    s32 knobIndex) {
+    struct Unk0211399c *touch;
+    s32 trackX;
+    s32 knobX;
 
-    v1 = func_0206e770();
-    if (v1->mUnk_04 == 1) {
-        if (a0[a5]->mX - 0x14 <= v1->mUnk_00 && v1->mUnk_00 <= a0[a5]->mX + 0x14) {
-            if (a0[a5]->mY - 0x14 <= v1->mUnk_02 && v1->mUnk_02 <= a0[a5]->mY + 0x14 &&
-                v1->mUnk_02 >= a0[a5]->mY - 0xa) {
-                a0[a5]->mX = v1->mUnk_00;
-                if (a0[a5]->mX < a0[a4]->mX - 0x1c) {
-                    a0[a5]->mX = a0[a4]->mX - 0x1c;
+    touch = func_0206e770();
+    if (touch->mUnk_04 == 1) {
+        if (pictures[knobIndex]->mX - 0x14 <= touch->mUnk_00 && touch->mUnk_00 <= pictures[knobIndex]->mX + 0x14) {
+            if (pictures[knobIndex]->mY - 0x14 <= touch->mUnk_02 && touch->mUnk_02 <= pictures[knobIndex]->mY + 0x14 &&
+                touch->mUnk_02 >= pictures[knobIndex]->mY - 0xa) {
+                pictures[knobIndex]->mX = touch->mUnk_00;
+                if (pictures[knobIndex]->mX < pictures[trackIndex]->mX - 0x1c) {
+                    pictures[knobIndex]->mX = pictures[trackIndex]->mX - 0x1c;
                 }
-                if (a0[a5]->mX > a0[a4]->mX + 0x1c) {
-                    a0[a5]->mX = a0[a4]->mX + 0x1c;
+                if (pictures[knobIndex]->mX > pictures[trackIndex]->mX + 0x1c) {
+                    pictures[knobIndex]->mX = pictures[trackIndex]->mX + 0x1c;
                 }
-                v11 = a0[a4]->mX;
-                v12 = a0[a5]->mX;
-                if (v12 < v11 - 0xa) {
-                    *a1 = 2;
-                    if (a2 != *a1) {
-                        SetPictureAnim(a0[a3], 8);
-                        SetPictureAnim(a0[a3 + 1], 8);
-                        SetPictureAnim(a0[a3 + 2], 0xb);
-                        SetPictureAnim(a0[a3 + 3], 0xb);
-                        SetPictureAnim(a0[a3 + 4], 8);
-                        SetPictureAnim(a0[a3 + 5], 0xb);
-                        return 1;
+                trackX = pictures[trackIndex]->mX;
+                knobX = pictures[knobIndex]->mX;
+                if (knobX < trackX - 0xa) {
+                    *level = 2;
+                    if (prevLevel != *level) {
+                        SetPictureAnim(pictures[heatFirst], 8);
+                        SetPictureAnim(pictures[heatFirst + 1], 8);
+                        SetPictureAnim(pictures[heatFirst + 2], 0xb);
+                        SetPictureAnim(pictures[heatFirst + 3], 0xb);
+                        SetPictureAnim(pictures[heatFirst + 4], 8);
+                        SetPictureAnim(pictures[heatFirst + 5], 0xb);
+                        return TRUE;
                     }
-                } else if (v12 < v11 + 0xc) {
-                    *a1 = 1;
-                    if (a2 != *a1) {
-                        SetPictureAnim(a0[a3], 9);
-                        SetPictureAnim(a0[a3 + 1], 9);
-                        SetPictureAnim(a0[a3 + 2], 0xc);
-                        SetPictureAnim(a0[a3 + 3], 0xc);
-                        SetPictureAnim(a0[a3 + 4], 9);
-                        SetPictureAnim(a0[a3 + 5], 0xc);
-                        return 1;
+                } else if (knobX < trackX + 0xc) {
+                    *level = 1;
+                    if (prevLevel != *level) {
+                        SetPictureAnim(pictures[heatFirst], 9);
+                        SetPictureAnim(pictures[heatFirst + 1], 9);
+                        SetPictureAnim(pictures[heatFirst + 2], 0xc);
+                        SetPictureAnim(pictures[heatFirst + 3], 0xc);
+                        SetPictureAnim(pictures[heatFirst + 4], 9);
+                        SetPictureAnim(pictures[heatFirst + 5], 0xc);
+                        return TRUE;
                     }
                 } else {
-                    *a1 = 0;
-                    if (a2 != *a1) {
-                        SetPictureAnim(a0[a3], 0xa);
-                        SetPictureAnim(a0[a3 + 1], 0xa);
-                        SetPictureAnim(a0[a3 + 2], 0xd);
-                        SetPictureAnim(a0[a3 + 3], 0xd);
-                        SetPictureAnim(a0[a3 + 4], 0xa);
-                        SetPictureAnim(a0[a3 + 5], 0xd);
-                        return 1;
+                    *level = 0;
+                    if (prevLevel != *level) {
+                        SetPictureAnim(pictures[heatFirst], 0xa);
+                        SetPictureAnim(pictures[heatFirst + 1], 0xa);
+                        SetPictureAnim(pictures[heatFirst + 2], 0xd);
+                        SetPictureAnim(pictures[heatFirst + 3], 0xd);
+                        SetPictureAnim(pictures[heatFirst + 4], 0xa);
+                        SetPictureAnim(pictures[heatFirst + 5], 0xd);
+                        return TRUE;
                     }
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-struct Unk0210bc68 *func_02034394(void *a0, void *a1) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc68 *v3;
-    struct Unk0210bc68 *v4;
+struct CaptionTask *CreateCaption(void *files, void *fontFiles) {
+    struct Unk0210bc6c *picture;
+    struct Unk0210bc6c *popup;
+    struct CaptionTask *task;
+    struct CaptionTask *result;
 
-    v1 = CreatePicture(1, a0, 7, -1, 1);
-    data_0210bc6c = v1;
-    PlacePicture(v1, 0x80, 0x60, 1);
-    data_0210bc6c->mScaleY = 0;
-    v2 = data_0210bc6c;
-    v2->mScaleX = v2->mScaleY;
-    data_0210bc70 = -1;
-    v3 = (struct Unk0210bc68 *) AddTask(func_020341bc, 0x15);
-    data_0210bc68 = v3;
-    v3->mUnk_28 = a1;
-    v4 = data_0210bc68;
-    v4->mUnk_30 = 2;
-    return v4;
+    picture = CreatePicture(1, files, 7, -1, 1);
+    gCaptionPicture = picture;
+    PlacePicture(picture, 0x80, 0x60, 1);
+    gCaptionPicture->mScaleY = 0;
+    popup = gCaptionPicture;
+    popup->mScaleX = popup->mScaleY;
+    gCaptionText = -1;
+    task = (struct CaptionTask *) AddTask(AdvanceCaption, 0x15);
+    gCaptionTask = task;
+    task->mFontFiles = fontFiles;
+    result = gCaptionTask;
+    result->mStatus = CAPTION_CLOSED;
+    return result;
 }
 
-void func_02034384(u8 *a0) {
-    func_020342ec(a0, 0x60);
+void ShowCaption(u8 *text) {
+    ShowCaptionAt(text, 0x60);
 }
 
-void func_020342ec(u8 *a0, s16 a1) {
-    s32 v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+void ShowCaptionAt(u8 *text, s16 y) {
+    s32 handle;
+    struct Unk0210bc6c *picture;
+    struct Unk0210bc6c *popup;
 
-    v1 = data_0210bc70;
-    if (v1 != -1) {
-        DeleteText(3, v1);
+    handle = gCaptionText;
+    if (handle != -1) {
+        DeleteText(3, handle);
     }
-    v2 = data_0210bc6c;
-    data_0210bc70 = -1;
-    v2->mScaleY = 0;
-    v3 = data_0210bc6c;
-    v3->mScaleX = v3->mScaleY;
-    data_0210bc6c->mY = a1;
-    data_0210bc68->mUnk_24 = 0;
-    data_0210bc68->mUnk_2c = a0;
-    data_0210bc68->mUnk_30 = 1;
-    data_0210bc68->mUnk_32 = a1;
+    picture = gCaptionPicture;
+    gCaptionText = -1;
+    picture->mScaleY = 0;
+    popup = gCaptionPicture;
+    popup->mScaleX = popup->mScaleY;
+    gCaptionPicture->mY = y;
+    gCaptionTask->mShownFrames = 0;
+    gCaptionTask->mText = text;
+    gCaptionTask->mStatus = CAPTION_SHOWING;
+    gCaptionTask->mY = y;
 }
 
-void func_020341bc(void) {
-    struct Unk0210bc68 *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc68 *v5;
-    struct Unk0210bc6c *v6;
+void AdvanceCaption(void) {
+    struct CaptionTask *task;
+    s32 frames;
+    s32 scale;
+    struct Unk0210bc6c *picture;
+    struct CaptionTask *printer;
+    struct Unk0210bc6c *closing;
 
-    v1 = data_0210bc68;
-    if (v1->mUnk_30 != 1) {
+    task = gCaptionTask;
+    if (task->mStatus != CAPTION_SHOWING) {
         return;
     }
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    v2 = data_0210bc68->mUnk_24;
-    if (v2 <= 5) {
-        v3 = v2 << 0xc;
-        data_0210bc6c->mScaleY = v3 / 5;
-        v4 = data_0210bc6c;
-        v4->mScaleX = v4->mScaleY;
+    task->mShownFrames = task->mShownFrames + 1;
+    frames = gCaptionTask->mShownFrames;
+    if (frames <= 5) {
+        scale = frames << 0xc;
+        gCaptionPicture->mScaleY = scale / 5;
+        picture = gCaptionPicture;
+        picture->mScaleX = picture->mScaleY;
     }
-    v5 = data_0210bc68;
-    if (v5->mUnk_24 == 5) {
-        data_0210bc70 = CreateText(3, 0x80, v5->mUnk_32, 0, v5->mUnk_28, v5->mUnk_2c, -1, 0x10, 1);
+    printer = gCaptionTask;
+    if (printer->mShownFrames == 5) {
+        gCaptionText = CreateText(3, 0x80, printer->mY, 0, printer->mFontFiles, printer->mText, -1, 0x10, 1);
     }
-    if (data_0210bc68->mUnk_24 < 0x64) {
+    if (gCaptionTask->mShownFrames < 0x64) {
         return;
     }
-    DeleteText(3, data_0210bc70);
-    data_0210bc6c->mScaleY = 0;
-    v6 = data_0210bc6c;
-    v6->mScaleX = v6->mScaleY;
-    data_0210bc68->mUnk_30 = 2;
+    DeleteText(3, gCaptionText);
+    gCaptionPicture->mScaleY = 0;
+    closing = gCaptionPicture;
+    closing->mScaleX = closing->mScaleY;
+    gCaptionTask->mStatus = CAPTION_CLOSED;
 }
 
-void func_02034174(void) {
-    s32 v1;
+void ReleaseCaption(void) {
+    s32 handle;
 
-    v1 = data_0210bc70;
-    if (v1 != -1) {
-        DeleteText(3, v1);
-        data_0210bc70 = -1;
+    handle = gCaptionText;
+    if (handle != -1) {
+        DeleteText(3, handle);
+        gCaptionText = -1;
     }
-    FreePictureAndClearPointer((&data_0210bc6c));
+    FreePictureAndClearPointer((&gCaptionPicture));
 }
 
-s32 func_020340d0(s32 a0, s32 a1) {
-    s16 v1;
-    s32 v2;
+s32 GetNoteScrollCount(s32 speed, s32 frame) {
+    s16 count;
+    s32 rest;
 
-    if (a0 > 5) {
-        a0 = 5;
+    if (speed > 5) {
+        speed = 5;
     }
-    v1 = 0;
-    if (a0 == 2) {
+    count = 0;
+    if (speed == 2) {
         return 1;
     }
-    if (a0 == 5) {
+    if (speed == 5) {
         return 2;
     }
-    if (a0 >= 2) {
-        v1 = 1;
+    if (speed >= 2) {
+        count = 1;
     }
-    v2 = a0 % 3;
-    if (v2 == 0) {
-        if (a1 % 3 == 0) {
-            v1++;
+    rest = speed % 3;
+    if (rest == 0) {
+        if (frame % 3 == 0) {
+            count++;
         }
     }
-    if (v2 == 1) {
-        if (a1 % 3 != 0) {
-            v1++;
+    if (rest == 1) {
+        if (frame % 3 != 0) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-void func_02033f08(void) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk021139dc *v4;
-    s32 v5;
-    s32 v6;
+void StewInit(void) {
+    void *task;
+    s32 cooking;
+    s32 variant;
+    struct Unk021139dc *random;
+    s32 index;
+    s32 recipeIndex;
 
-    v1 = GetCurrentTask();
-    v2 = (s32) func_020197fc();
-    *(s32 *) ((u8 *) &data_0210b878) = v2 + 0x30;
-    if (*(s16 *) ((u8 *) v2 + 0x16) != 4) {
-        v3 = *(s16 *) ((u8 *) v2 + 0x14);
-        if (v3 >= 0x24) {
-            v3 = 0x23;
+    task = GetCurrentTask();
+    cooking = (s32) func_020197fc();
+    *(s32 *) ((u8 *) &gStewStage) = cooking + 0x30;
+    if (*(s16 *) ((u8 *) cooking + 0x16) != 4) {
+        variant = *(s16 *) ((u8 *) cooking + 0x14);
+        if (variant >= 0x24) {
+            variant = 0x23;
         }
-        *(u16 *) ((u8 *) &data_0210b874) = v3;
+        *(u16 *) ((u8 *) &gStewRecipeIndex) = variant;
     } else {
         do {
-            v4 = func_0206eab8();
-            *(s32 *) ((u8 *) v4) = *(s32 *) ((u8 *) v4 + 4) * *(s32 *) ((u8 *) v4) + *(s32 *) ((u8 *) v4 + 8);
-            *(u16 *) ((u8 *) &data_0210b874) = (u32) (((u32) * (s32 *) ((u8 *) v4) >> 0x10) * 0x24) >> 0x10;
-            v5 = *(s16 *) ((u8 *) &data_0210b874);
-        } while (v5 == 3 || v5 == 6 || v5 == 0xf || v5 == 0x10 || v5 == 0x11 || v5 == 0x13 || v5 == 0x18 ||
-                 v5 == 0x1c || v5 == 0x22 ||
-                 ((u32) * (u8 *) ((u8 *) *(s32 *) ((u8 *) &data_0210b878)) >= 2 &&
-                  *(s16 *) ((u8 *) data_020b21c4 + (s16) v5 * 0x24) <= 0xa));
+            random = func_0206eab8();
+            *(s32 *) ((u8 *) random) =
+                *(s32 *) ((u8 *) random + 4) * *(s32 *) ((u8 *) random) + *(s32 *) ((u8 *) random + 8);
+            *(u16 *) ((u8 *) &gStewRecipeIndex) = (u32) (((u32) * (s32 *) ((u8 *) random) >> 0x10) * 0x24) >> 0x10;
+            index = *(s16 *) ((u8 *) &gStewRecipeIndex);
+        } while (index == 3 || index == 6 || index == 0xf || index == 0x10 || index == 0x11 || index == 0x13 ||
+                 index == 0x18 || index == 0x1c || index == 0x22 ||
+                 ((u32) * (u8 *) ((u8 *) *(s32 *) ((u8 *) &gStewStage)) >= 2 &&
+                  *(s16 *) ((u8 *) gStewRecipes + (s16) index * 0x24) <= 0xa));
     }
-    *(u8 *) ((u8 *) v2 + 0x31) = 3;
-    v6 = *(s16 *) ((u8 *) &data_0210b874);
-    data_0210b880 = (struct Unk02032a5cY *) (v6 * 0x78 + (s32) data_020b34e4);
-    *(s32 *) ((u8 *) &data_0210b87c) = v6 * 0x24 + (s32) data_020b21c4;
-    func_02033e20();
-    func_02033d64();
+    *(u8 *) ((u8 *) cooking + 0x31) = 3;
+    recipeIndex = *(s16 *) ((u8 *) &gStewRecipeIndex);
+    gStewNoteList = (struct StewNote *) (recipeIndex * 0x78 + (s32) gStewNotes);
+    *(s32 *) ((u8 *) &gStewRecipe) = recipeIndex * 0x24 + (s32) gStewRecipes;
+    StewLoadScreen();
+    StewLoad();
     func_0206df2c();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_02033c40, 0x10);
-    *(s32 *) ((u8 *) v1) = (s32) func_02038100;
-    *(s32 *) ((u8 *) v1 + 0x14) = (s32) func_02033ec8;
+    func_020380f0(NULL);
+    AddTask(StewStart, 0x10);
+    *(s32 *) ((u8 *) task) = (s32) func_02038100;
+    *(s32 *) ((u8 *) task + 0x14) = (s32) StewExit;
     SetDisplaysOn(1);
 }

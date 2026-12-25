@@ -8,38 +8,38 @@
 struct PictureFileNames;
 struct Unk020366e0Z;
 struct Unk02036b74X;
-struct Unk020b4cf4;
-struct Unk020b5354;
+struct PanFryRecipe;
+struct PanFryNoteList;
 struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210c0b0;
 
 struct Unk020366e0Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
+    /* 24 */ s32 mFlags;
+    /* 28 */ u16 mNoteFrames;
+    /* 2a */ u16 mCookFrames;
+    /* 2c */ u16 mPressTimer;
+    /* 2e */ s16 mHeatLevel;
+    /* 30 */ u16 mTargetHeatLevel;
+    /* 32 */ u16 mSpawnedCount;
+    /* 34 */ u16 mNoteCount;
+    /* 36 */ u16 mFirstNoteIndex;
+    /* 38 */ u16 mTossCount;
+    /* 3a */ u16 mCookStage;
+    /* 3c */ u16 mSpeed;
+    /* 3e */ u16 mButtonCount;
+    /* 40 */ u16 mIngredientIndex;
 };
 
 struct Unk02036b74X {
     /* 00 */ s32 pad_00[11];
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 2c */ s16 mTrailX;
+    /* 2e */ s16 mTrailY;
+    /* 30 */ s32 mMeltCount;
+    /* 34 */ s32 mTrailCount;
+    /* 38 */ s32 mMarkCount;
 };
 
 struct Unk0210c0b0 {
@@ -48,23 +48,23 @@ struct Unk0210c0b0 {
     /* 8 */ struct Unk0210bc6c *mUnk_08;
 };
 
-extern struct Unk020b4cf4 data_020b4cf4[];
-extern struct Unk020b5354 data_020b5354[];
-extern u8 data_020b58f4[];
-extern struct PictureFiles data_0210bfdc;
-extern struct PictureFiles data_0210c044;
+extern struct PanFryRecipe gPanFryRecipes[];
+extern struct PanFryNoteList gPanFryNotes[];
+extern u8 gPanFryBgPaletteName[];
+extern struct PictureFiles gPanFryMainFontFiles;
+extern struct PictureFiles gPanFryFontFiles;
 extern struct Unk0210c0b0 data_0210c0b0;
 extern struct Unk0210bc6c *data_0210c0bc[0x12];
 extern s16 data_0210c104[0x50];
 extern struct Unk0210bc6c *data_0210c344[0x168];
 
-void func_020365a4(void);
-void func_02036698(void);
-void func_020366e0(void);
-void func_020367bc(void);
-void func_020367f0(void);
-s32 func_020368f4(void);
-void func_0203699c(void);
-void func_020369dc(void);
-void func_02036b74(void);
-void func_02036eb8(void);
+void PanFryCreateNotePictures(void);
+void PanFryWaitStart(void);
+void PanFryStart(void);
+void PanFryRelease(void);
+void PanFryLoad(void);
+s32 PanFryLoadScreen(void);
+void PanFryExit(void);
+void PanFryInit(void);
+void MeltButterAddTrailSprite(void);
+void MeltButterWaitEnd(void);

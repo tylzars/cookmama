@@ -19,11 +19,11 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk0210b878B *data_0210b878;
-struct Unk02032a5cY *data_0210b880;
-s16 data_0210b884[20];
+struct Unk0210b878B *gStewStage;
+struct StewNote *gStewNoteList;
+s16 gStewNoteStates[20];
 
-u8 *data_020b26d4[5][36][5] = {
+u8 *gStewIngredientNames[5][36][5] = {
     {
         {(u8 *) "Miso", (u8 *) "Soy sauce", (u8 *) "", (u8 *) "", 0},
         {(u8 *) "Kelp", (u8 *) "", (u8 *) "", (u8 *) "", 0},
@@ -216,301 +216,303 @@ u8 *data_020b26d4[5][36][5] = {
     },
 };
 
-s16 data_020b1dd0[8] = {0xb, 0xc, 0xd, 0x14, 0x15, 0x10, 0x10, 0x10};
+s16 gStewNoteCells[8] = {0xb, 0xc, 0xd, 0x14, 0x15, 0x10, 0x10, 0x10};
 
-void func_02032a5c(void) {
-    struct Unk02033c40Z *v1;
-    s32 v21;
-    s32 v19;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk020d3328 *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unk021139dc *v13;
-    s32 v14;
-    struct Unk02032a5cY *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v47;
-    s32 v39;
-    s32 v50;
-    s32 v51;
-    s32 v53;
-    struct Unk0210bc6c *v54;
-    s32 v55;
-    struct Unk0203270cZ *v56;
-    struct Unk0210bc6c *v57;
-    s32 v58;
-    s32 v59;
-    s32 v60;
-    struct Unk0210bc6c *v61;
-    s32 v62;
-    struct Unk0210bc6c *v63;
-    struct Unk0210b878B *v64;
-    s32 v67;
-    s32 v69;
+void StewPlay(void) {
+    struct StewWork *work;
+    s32 step;
+    s32 stepCount;
+    s32 isHit;
+    s32 sawHeatNote;
+    s32 isMissed;
+    s32 prevLevel;
+    s32 offsetY;
+    struct Unk020d3328 *cooking;
+    s32 level;
+    s32 i;
+    s32 baseCell;
+    s32 slot;
+    s32 set;
+    struct Unk021139dc *random;
+    s32 next;
+    struct StewNote *notes;
+    s32 index;
+    s32 isAdd;
+    s32 buttonId;
+    s32 halfLength;
+    s32 note;
+    s32 blownCellBase;
+    s32 stage;
+    s32 barX;
+    struct Unk0210bc6c *addedPicture;
+    s32 kind;
+    struct Unk0203270cZ *dropWork;
+    struct Unk0210bc6c *bar;
+    s32 addFlags;
+    s32 missedKind;
+    s32 cellOrResult;
+    struct Unk0210bc6c *firstPicture;
+    s32 pictureY;
+    struct Unk0210bc6c *secondPicture;
+    struct Unk0210b878B *progress;
+    s32 blowFlags;
+    s32 tapFlags;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_0206e770();
     func_0206e764();
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
-    v5 = v1->mUnk_32;
-    v6 = data_0210b87c->mUnk_04 != 2 ? 0 : 0x10;
-    v7 = func_020197fc();
-    if ((v1->mUnk_24 & 8) == 0) {
-        v1->mUnk_36 = 0;
-        v1->mUnk_24 = 8;
+    isHit = 0;
+    sawHeatNote = 0;
+    isMissed = 0;
+    prevLevel = work->mHeatLevel;
+    offsetY = gStewRecipe->mKind != 2 ? 0 : 0x10;
+    cooking = func_020197fc();
+    if ((work->mFlags & STEW_FLAG_STARTED) == 0) {
+        work->mSpawnedCount = 0;
+        work->mFlags = STEW_FLAG_STARTED;
     }
-    if (func_02034438(data_0210b8ac, &v1->mUnk_32, v5, 0x2e, 0x36, 0x37) == 1) {
-        if (v5 == 0) {
+    if (UpdateHeatKnob(gStewPictures, &work->mHeatLevel, prevLevel, 0x2e, 0x36, 0x37) == TRUE) {
+        if (prevLevel == 0) {
             StopSound(0x2c);
-        } else if (v5 == 1) {
+        } else if (prevLevel == 1) {
             StopSound(0x2d);
         } else {
             StopSound(0x2e);
         }
-        v8 = v1->mUnk_32;
-        if (v8 == 0) {
+        level = work->mHeatLevel;
+        if (level == 0) {
             PlaySoundEffect(0x2c);
-        } else if (v8 == 1) {
+        } else if (level == 1) {
             PlaySoundEffect(0x2d);
         } else {
             PlaySoundEffect(0x2e);
         }
     }
-    if ((v1->mUnk_24 & 0x100) == 0) {
-        func_0203285c();
+    if ((work->mFlags & STEW_FLAG_STIRRING) == 0) {
+        StewCheckStir();
     } else {
-        v9 = 0;
-        if ((s16) v1->mUnk_3e * 3 > 0) {
+        i = 0;
+        if ((s16) work->mShownSetCount * 3 > 0) {
             do {
-                v11 = v9 + 0x3f;
-                v12 = v9 / 3 + data_0210b87c->mUnk_06;
-                if (IsPictureAnimFinished(data_0210b8ac[v11]) != 0) {
-                    v13 = func_0206eab8();
-                    v13->mUnk_00 = v13->mUnk_04 * v13->mUnk_00 + v13->mUnk_08;
-                    SetPictureAnim(data_0210b8ac[v11],
-                                   v12 * 3 + 0xb + (u16) ((u32) ((v13->mUnk_00 >> 0x10) * 3) >> 0x10));
+                slot = i + 0x3f;
+                set = i / 3 + gStewRecipe->mFirstIngredient;
+                if (IsPictureAnimFinished(gStewPictures[slot]) != 0) {
+                    random = func_0206eab8();
+                    random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+                    SetPictureAnim(gStewPictures[slot],
+                                   set * 3 + 0xb + (u16) ((u32) ((random->mUnk_00 >> 0x10) * 3) >> 0x10));
                 }
-                v9++;
-            } while (v9 < (s16) v1->mUnk_3e * 3);
+                i++;
+            } while (i < (s16) work->mShownSetCount * 3);
         }
-        if (IsPictureAnimFinished(data_0210b8ac[0x38]) != 0) {
-            v1->mUnk_24 &= 0xfeff;
+        if (IsPictureAnimFinished(gStewPictures[0x38]) != 0) {
+            work->mFlags &= 0xfeff;
         }
     }
     if (func_0206e53c() > 0xa) {
-        v1->mUnk_24 |= 0x200;
+        work->mFlags |= STEW_FLAG_BLOWN;
     }
-    if ((v1->mUnk_24 & 0x2000) != 0 && v1->mUnk_48[v1->mUnk_42] == func_0206d7c8()) {
-        v1->mUnk_24 |= 0x1000;
+    if ((work->mFlags & STEW_FLAG_ADD_DUE) != 0 && work->mButtonIds[work->mIngredientIndex] == func_0206d7c8()) {
+        work->mFlags |= STEW_FLAG_ADD_TAPPED;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    v14 = v1->mUnk_36;
-    if (v14 < v1->mUnk_38) {
-        v15 = data_0210b880;
-        if (v1->mUnk_28 >= v15[(s16) v14].mUnk_02 / data_0210b878->mUnk_00) {
-            data_0210b8ac[v1->mUnk_36 + 2] =
-                CreatePicture(4, &data_0210bb30, data_020b1dd0[v15[(s16) v14].mUnk_00], -1, 0);
-            PlacePicture(data_0210b8ac[v1->mUnk_36 + 2], 0xfa, 0xb4, 1);
-            data_0210b8ac[v1->mUnk_36 + 0x16] = CreatePicture(4, &data_0210bb30, 9, -1, 1);
-            PlacePicture(data_0210b8ac[v1->mUnk_36 + 0x16], 0xfa, 0xb4, 1);
-            v16 = v1->mUnk_36;
-            data_0210b8ac[v16 + 0x16]->mScaleX = data_0210b880[(s16) v16].mUnk_04;
-            v17 = func_020323fc(data_0210b880[(s16) v1->mUnk_36].mUnk_00);
-            if (v17 != 0) {
-                v18 = func_0206d878(v17);
-                v1->mUnk_48[v1->mUnk_40] = v18;
-                func_0206d8ac(v18, &data_0210ba60, 0xdc, (s16) ((v18 << 5) + 0x14), v1->mUnk_40 + 7);
-                v1->mUnk_40 = v1->mUnk_40 + 1;
+    work->mNoteFrames = work->mNoteFrames + 1;
+    next = work->mSpawnedCount;
+    if (next < work->mNoteCount) {
+        notes = gStewNoteList;
+        if (work->mNoteFrames >= notes[(s16) next].mDelay / gStewStage->mUnk_00) {
+            gStewPictures[work->mSpawnedCount + 2] =
+                CreatePicture(4, &gStewUp00Files, gStewNoteCells[notes[(s16) next].mKind], -1, 0);
+            PlacePicture(gStewPictures[work->mSpawnedCount + 2], 0xfa, 0xb4, 1);
+            gStewPictures[work->mSpawnedCount + 0x16] = CreatePicture(4, &gStewUp00Files, 9, -1, 1);
+            PlacePicture(gStewPictures[work->mSpawnedCount + 0x16], 0xfa, 0xb4, 1);
+            index = work->mSpawnedCount;
+            gStewPictures[index + 0x16]->mScaleX = gStewNoteList[(s16) index].mLength;
+            isAdd = IsStewAddNote(gStewNoteList[(s16) work->mSpawnedCount].mKind);
+            if (isAdd != 0) {
+                buttonId = func_0206d878(isAdd);
+                work->mButtonIds[work->mNextButtonIndex] = buttonId;
+                func_0206d8ac(buttonId, &gStewSp10Files, 0xdc, (s16) ((buttonId << 5) + 0x14),
+                              work->mNextButtonIndex + 7);
+                work->mNextButtonIndex = work->mNextButtonIndex + 1;
             }
-            v1->mUnk_36 = v1->mUnk_36 + 1;
-            v1->mUnk_28 = 0;
+            work->mSpawnedCount = work->mSpawnedCount + 1;
+            work->mNoteFrames = 0;
         }
     }
-    v19 = func_020340d0(v1->mUnk_3c, v1->mUnk_28);
-    for (v21 = 0; v21 < v19; v21++) {
-        for (v39 = v1->mUnk_3a; v39 < v1->mUnk_36; v39++) {
-            v47 = (u32) (data_0210b8ac[v39 + 0x16]->mScaleX << 8) >> 0x10;
-            data_0210b8ac[v39 + 2]->mX--;
-            data_0210b8ac[v39 + 0x16]->mX--;
-            if (data_0210b8ac[v39 + 0x16]->mX - v47 - 2 == 0x28) {
-                SetPictureCell(data_0210b8ac[v39 + 0x16], 0xa);
-                if (func_020323fc(data_0210b880[v39].mUnk_00) == 1) {
-                    v1->mUnk_24 |= 0x2000;
-                    func_0206d76c(v1->mUnk_48[v1->mUnk_42]);
+    stepCount = GetNoteScrollCount(work->mSpeed, work->mNoteFrames);
+    for (step = 0; step < stepCount; step++) {
+        for (note = work->mFirstNoteIndex; note < work->mSpawnedCount; note++) {
+            halfLength = (u32) (gStewPictures[note + 0x16]->mScaleX << 8) >> 0x10;
+            gStewPictures[note + 2]->mX--;
+            gStewPictures[note + 0x16]->mX--;
+            if (gStewPictures[note + 0x16]->mX - halfLength - 2 == 0x28) {
+                SetPictureCell(gStewPictures[note + 0x16], 0xa);
+                if (IsStewAddNote(gStewNoteList[note].mKind) == TRUE) {
+                    work->mFlags |= STEW_FLAG_ADD_DUE;
+                    func_0206d76c(work->mButtonIds[work->mIngredientIndex]);
                 }
             }
-            if (data_0210b880[v39].mUnk_00 == 4) {
-                v10 = (v1->mUnk_24 & 0x800) != 0 ? 0 : 3;
-                for (v51 = 0; v51 <= 1; v51++) {
-                    if (data_0210b8ac[v39 + 0x16]->mX == 0x8c - v51 * 0x32) {
-                        if (v1->mUnk_44 < v51 + 1) {
-                            SetPictureCell(data_0210b8ac[0x4e], v10 + 1 + v51);
-                            v1->mUnk_44 = v51 + 1;
+            if (gStewNoteList[note].mKind == 4) {
+                baseCell = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 3;
+                for (stage = 0; stage <= 1; stage++) {
+                    if (gStewPictures[note + 0x16]->mX == 0x8c - stage * 0x32) {
+                        if (work->mBoilStage < stage + 1) {
+                            SetPictureCell(gStewPictures[0x4e], baseCell + 1 + stage);
+                            work->mBoilStage = stage + 1;
                         } else {
-                            v1->mUnk_46 = v51 + 1;
+                            work->mNextBoilStage = stage + 1;
                         }
                     }
                 }
             }
-            if (data_0210b884[v39] == 0) {
-                v53 = data_0210b8ac[v39 + 0x16]->mX;
-                if (v53 - v47 - 2 <= 0x28 && v47 + v53 >= 0x28) {
-                    switch (data_0210b880[v39].mUnk_00) {
+            if (gStewNoteStates[note] == 0) {
+                barX = gStewPictures[note + 0x16]->mX;
+                if (barX - halfLength - 2 <= 0x28 && halfLength + barX >= 0x28) {
+                    switch (gStewNoteList[note].mKind) {
                         case 2:
-                            if (v1->mUnk_32 == 0) {
-                                v2 = 1;
+                            if (work->mHeatLevel == 0) {
+                                isHit = 1;
                             }
-                            v1->mUnk_34 = 0;
+                            work->mTargetHeatLevel = 0;
                             break;
                         case 1:
-                            if (v1->mUnk_32 == 1) {
-                                v2 = 1;
+                            if (work->mHeatLevel == 1) {
+                                isHit = 1;
                             }
-                            v1->mUnk_34 = 1;
+                            work->mTargetHeatLevel = 1;
                             break;
                         case 0:
-                            if (v1->mUnk_32 == 2) {
-                                v2 = 1;
+                            if (work->mHeatLevel == 2) {
+                                isHit = 1;
                             }
-                            v1->mUnk_34 = 2;
+                            work->mTargetHeatLevel = 2;
                             break;
                         case 4:
-                            if ((v1->mUnk_24 & 0x200) != 0) {
-                                v2 = 1;
-                                v1->mUnk_44 = v1->mUnk_46;
-                                v1->mUnk_46 = 0;
-                                v50 = (v1->mUnk_24 & 0x800) != 0 ? 0 : 3;
-                                SetPictureCell(data_0210b8ac[0x4e], v50 + v1->mUnk_44);
+                            if ((work->mFlags & STEW_FLAG_BLOWN) != 0) {
+                                isHit = 1;
+                                work->mBoilStage = work->mNextBoilStage;
+                                work->mNextBoilStage = 0;
+                                blownCellBase = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 3;
+                                SetPictureCell(gStewPictures[0x4e], blownCellBase + work->mBoilStage);
                             }
                             break;
                         case 3:
-                            if ((v1->mUnk_24 & 0x100) != 0) {
-                                v2 = 1;
+                            if ((work->mFlags & STEW_FLAG_STIRRING) != 0) {
+                                isHit = 1;
                             }
                             break;
                         case 5:
                         case 6:
                         case 7:
-                            if ((v1->mUnk_24 & 0x1000) != 0) {
-                                v54 = CreatePicture(1, &data_0210ba60, v1->mUnk_42 + 0xb, -1, 0);
-                                data_0210b8ac[0x51] = v54;
-                                PlacePicture(v54, 0x81, 0, 4);
-                                v55 = data_0210b880[v39].mUnk_00;
-                                v56 = (struct Unk0203270cZ *) (v55 == 5   ? AddTask(func_0203270c, 0x15)
-                                                               : v55 == 7 ? AddTask(func_02032598, 0x15)
-                                                                          : AddTask(func_020326c0, 0x15));
-                                v56->mUnk_24 = &v1->mUnk_24;
-                                v56->mUnk_34 = &v1->mUnk_3e;
-                                v2 = 1;
-                                func_02034384(data_020b26d4[GetLanguage()][data_0210b874][v1->mUnk_42]);
-                                v1->mUnk_42 = v1->mUnk_42 + 1;
+                            if ((work->mFlags & STEW_FLAG_ADD_TAPPED) != 0) {
+                                addedPicture = CreatePicture(1, &gStewSp10Files, work->mIngredientIndex + 0xb, -1, 0);
+                                gStewPictures[0x51] = addedPicture;
+                                PlacePicture(addedPicture, 0x81, 0, 4);
+                                kind = gStewNoteList[note].mKind;
+                                dropWork = (struct Unk0203270cZ *) (kind == 5   ? AddTask(AdvanceStewDropSoup, 0x15)
+                                                                    : kind == 7 ? AddTask(AdvanceStewDropPieces, 0x15)
+                                                                                : AddTask(AdvanceStewDrop, 0x15));
+                                dropWork->mFlags = &work->mFlags;
+                                dropWork->mShownSetCount = &work->mShownSetCount;
+                                isHit = 1;
+                                ShowCaption(
+                                    gStewIngredientNames[GetLanguage()][gStewRecipeIndex][work->mIngredientIndex]);
+                                work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
                     }
-                    if (v2 == 1) {
-                        data_0210b884[v39] = 1;
-                        SetPictureAnim(data_0210b8ac[0], 1);
+                    if (isHit == 1) {
+                        gStewNoteStates[note] = NOTE_HIT;
+                        SetPictureAnim(gStewPictures[0], 1);
                         PlaySoundEffect(8);
                     }
-                    if ((u32) (u16) data_0210b880[v39].mUnk_00 <= 2) {
-                        v3 = 1;
+                    if ((u32) (u16) gStewNoteList[note].mKind <= 2) {
+                        sawHeatNote = 1;
                     }
                 }
             }
-            v57 = data_0210b8ac[v39 + 0x16];
-            if (v47 + v57->mX == 0x28) {
-                SetPictureCell(v57, 9);
-                v58 = v1->mUnk_24;
-                if ((v58 & 0x2000) != 0) {
-                    v1->mUnk_24 = v58 & 0xdfff;
+            bar = gStewPictures[note + 0x16];
+            if (halfLength + bar->mX == 0x28) {
+                SetPictureCell(bar, 9);
+                addFlags = work->mFlags;
+                if ((addFlags & STEW_FLAG_ADD_DUE) != 0) {
+                    work->mFlags = addFlags & 0xdfff;
                 }
             }
-            if (data_0210b884[v39] == 0 && v47 + data_0210b8ac[v39 + 0x16]->mX < 0x28) {
-                v4 = 1;
-                data_0210b884[v39] = 0x80;
-                v1->mUnk_24 |= 0x80;
-                SetPictureAnim(data_0210b8ac[0], 2);
+            if (gStewNoteStates[note] == 0 && halfLength + gStewPictures[note + 0x16]->mX < 0x28) {
+                isMissed = 1;
+                gStewNoteStates[note] = NOTE_MISSED;
+                work->mFlags |= STEW_FLAG_MISTAKE;
+                SetPictureAnim(gStewPictures[0], 2);
                 PlaySoundEffect(0xa);
-                v59 = data_0210b880[v39].mUnk_00;
-                if (v59 == 4 || func_020323fc(v59) == 1 || v7->mUnk_16 == 4) {
-                    data_0210b878->mUnk_04 = 1;
+                missedKind = gStewNoteList[note].mKind;
+                if (missedKind == 4 || IsStewAddNote(missedKind) == TRUE || cooking->mUnk_16 == 4) {
+                    gStewStage->mUnk_04 = 1;
                     func_0203773c(2);
-                    if (data_0210b880[v39].mUnk_00 == 4) {
+                    if (gStewNoteList[note].mKind == 4) {
                         PlaySoundEffect(0x2f);
-                        v60 = (v1->mUnk_24 & 0x800) != 0 ? 0 : 2;
-                        v61 = CreatePicture(1, &data_0210ba60, -1, v60 + 7, 0);
-                        v62 = v6 + 0x3f;
-                        data_0210b8ac[0x4f] = v61;
-                        PlacePicture(v61, 0x81, (s16) (s32) v62, 0x27);
-                        v63 = CreatePicture(1, &data_0210ba60, -1, v60 + 8, 0);
-                        data_0210b8ac[0x50] = v63;
-                        PlacePicture(v63, 0x81, (s16) v62, 1);
+                        cellOrResult = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 2;
+                        firstPicture = CreatePicture(1, &gStewSp10Files, -1, cellOrResult + 7, 0);
+                        pictureY = offsetY + 0x3f;
+                        gStewPictures[0x4f] = firstPicture;
+                        PlacePicture(firstPicture, 0x81, (s16) (s32) pictureY, 0x27);
+                        secondPicture = CreatePicture(1, &gStewSp10Files, -1, cellOrResult + 8, 0);
+                        gStewPictures[0x50] = secondPicture;
+                        PlacePicture(secondPicture, 0x81, (s16) pictureY, 1);
                     }
-                    func_02032464();
-                    v1->mUnk_00 = func_02032430;
+                    StewStopHeatSound();
+                    work->mUpdateCallback = StewWaitEnd;
                     return;
                 }
             }
-            if (v47 + data_0210b8ac[v39 + 0x16]->mX <= -0x50) {
-                FreePictureAndClearPointer(&data_0210b8ac[v39 + 2]);
-                FreePictureAndClearPointer(&data_0210b8ac[v39 + 0x16]);
-                v1->mUnk_3a = v1->mUnk_3a + 1;
-                if (v1->mUnk_3a >= v1->mUnk_38) {
-                    if ((v1->mUnk_24 & 0x80) == 0) {
-                        v64 = data_0210b878;
-                        if (v64->mUnk_01 - 1 <= v64->mUnk_00) {
-                            v64->mUnk_04 = 2;
+            if (halfLength + gStewPictures[note + 0x16]->mX <= -0x50) {
+                FreePictureAndClearPointer(&gStewPictures[note + 2]);
+                FreePictureAndClearPointer(&gStewPictures[note + 0x16]);
+                work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
+                if (work->mFirstNoteIndex >= work->mNoteCount) {
+                    if ((work->mFlags & STEW_FLAG_MISTAKE) == 0) {
+                        progress = gStewStage;
+                        if (progress->mUnk_01 - 1 <= progress->mUnk_00) {
+                            progress->mUnk_04 = 2;
                         }
-                        v60 = 0;
+                        cellOrResult = 0;
                     } else {
-                        data_0210b878->mUnk_04 = 1;
-                        v60 = 1;
+                        gStewStage->mUnk_04 = 1;
+                        cellOrResult = 1;
                     }
-                    func_0203773c(v60);
-                    v1->mUnk_00 = func_02032430;
-                    func_02032464();
+                    func_0203773c(cellOrResult);
+                    work->mUpdateCallback = StewWaitEnd;
+                    StewStopHeatSound();
                     return;
                 }
             }
         }
-        v67 = v1->mUnk_24;
-        if ((v67 & 0x200) != 0) {
-            v1->mUnk_24 = v67 & 0xfdff;
+        blowFlags = work->mFlags;
+        if ((blowFlags & STEW_FLAG_BLOWN) != 0) {
+            work->mFlags = blowFlags & 0xfdff;
         }
     }
-    if (v19 <= 0) {
+    if (stepCount <= 0) {
         return;
     }
-    if (v3 == 0 && v1->mUnk_34 != v1->mUnk_32) {
-        v1->mUnk_24 |= 0x80;
-        if (data_0210b8ac[0x52]->mX == -0x32 && v4 == 0) {
+    if (sawHeatNote == 0 && work->mTargetHeatLevel != work->mHeatLevel) {
+        work->mFlags |= STEW_FLAG_MISTAKE;
+        if (gStewPictures[0x52]->mX == -0x32 && isMissed == 0) {
             StopSound(0xa);
             PlaySoundEffect(0xa);
         }
-        data_0210b8ac[0x52]->mX = 0xb4;
-        if (v7->mUnk_16 == 4) {
-            data_0210b878->mUnk_04 = 1;
+        gStewPictures[0x52]->mX = 0xb4;
+        if (cooking->mUnk_16 == 4) {
+            gStewStage->mUnk_04 = 1;
             func_0203773c(2);
-            v1->mUnk_00 = func_02032430;
+            work->mUpdateCallback = StewWaitEnd;
             return;
         }
     } else {
-        data_0210b8ac[0x52]->mX = -0x32;
+        gStewPictures[0x52]->mX = -0x32;
     }
-    v69 = v1->mUnk_24;
-    if ((v69 & 0x1000) != 0) {
-        v1->mUnk_24 = v69 & 0xefff;
+    tapFlags = work->mFlags;
+    if ((tapFlags & STEW_FLAG_ADD_TAPPED) != 0) {
+        work->mFlags = tapFlags & 0xefff;
     }
 }

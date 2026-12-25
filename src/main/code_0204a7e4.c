@@ -92,7 +92,7 @@ void func_0204a7e4(void) {
                 }
             }
         }
-        if (func_02034438(data_0210fad8.mUnk_00, &v1->mUnk_32, v5, 0x35, 0x3e, 0x3f) == 1 &&
+        if (UpdateHeatKnob(data_0210fad8.mUnk_00, &v1->mUnk_32, v5, 0x35, 0x3e, 0x3f) == 1 &&
             (v1->mUnk_24 & 0x800) != 0) {
             if (v5 == 0) {
                 StopSound(0x26);
@@ -160,7 +160,7 @@ void func_0204a7e4(void) {
             v1->mUnk_36 = v1->mUnk_36 + 1;
             v1->mUnk_2c = 0;
         }
-        v3 = func_020340d0(v1->mUnk_3c, v1->mUnk_2c);
+        v3 = GetNoteScrollCount(v1->mUnk_3c, v1->mUnk_2c);
         for (v2 = 0; v2 < v3; v2++) {
             for (v4 = v1->mUnk_3a; v4 < v1->mUnk_36; v4++) {
                 v21 = v4 + 4;
@@ -212,7 +212,7 @@ void func_0204a7e4(void) {
                                     v26->mUnk_28 = 0;
                                     v26->mUnk_2c = 0;
                                     v26->mUnk_30 = &v1->mUnk_32;
-                                    func_02034384((u8 *) b116[GetLanguage()]);
+                                    ShowCaption((u8 *) b116[GetLanguage()]);
                                     v6 = 1;
                                 }
                                 break;
@@ -227,9 +227,9 @@ void func_0204a7e4(void) {
                                     v26->mUnk_28 = 0;
                                     v26->mUnk_2c = 1;
                                     if (data_0210faa0 == 0) {
-                                        func_02034384((u8 *) b136[GetLanguage()]);
+                                        ShowCaption((u8 *) b136[GetLanguage()]);
                                     } else {
-                                        func_02034384((u8 *) b156[GetLanguage()]);
+                                        ShowCaption((u8 *) b156[GetLanguage()]);
                                     }
                                     v6 = 1;
                                 }

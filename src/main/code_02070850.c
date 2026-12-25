@@ -84,7 +84,7 @@ void func_020713c0(void) {
 
     v1 = GetCurrentTask();
     func_02019b4c(&data_02113ca4);
-    func_02034394(&data_02113d0c, &data_02113d74);
+    CreateCaption(&data_02113d0c, &data_02113d74);
     AddTask(func_02038288, 0x15);
     func_02038394(0xe10);
     v2 = 0;
@@ -245,7 +245,7 @@ void func_02070d0c(void) {
             } else {
                 PlaySoundEffect(0x33);
             }
-            func_020342ec((u8 *) data_020bf978[GetLanguage()][data_020bf654][v4], 0x18);
+            ShowCaptionAt((u8 *) data_020bf978[GetLanguage()][data_020bf654][v4], 0x18);
         }
     }
     if (v2->mUnk_04 == 1) {

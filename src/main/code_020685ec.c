@@ -455,7 +455,7 @@ void func_02068888(void) {
 }
 
 void func_02068868(void) {
-    func_02034174();
+    ReleaseCaption();
     DeleteAllTexts();
     FreeAllPictures();
     func_02068654();
@@ -533,7 +533,7 @@ void func_020685ec(void) {
 
     v1 = GetCurrentTask();
     func_02019b4c(data_02113030);
-    func_02034394(&data_02112ef8, data_02113098);
+    CreateCaption(&data_02112ef8, data_02113098);
     AddTask(func_02038288, 0x15);
     func_02038394(0x708);
     func_0206df1c(data_02112f60);

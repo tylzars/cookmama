@@ -18,14 +18,14 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk020b4cf4 *data_0210bc74;
+struct PanFryRecipe *gPanFryRecipe;
 
-struct Unk020b5354 *data_0210bc88;
-s16 data_0210bc8c[20];
-struct PictureFiles data_0210bf0c;
-struct PictureFiles data_0210bf74;
+struct PanFryNoteList *gPanFryNoteList;
+s16 gPanFryNoteStates[20];
+struct PictureFiles gPanFryIc01Files;
+struct PictureFiles gPanFryUp00Files;
 
-u8 *data_020b4ea4[5][12][5] = {
+u8 *gPanFryIngredientNames[5][12][5] = {
     {
         {(u8 *) "", (u8 *) "", 0, 0, 0},
         {(u8 *) "Egg", (u8 *) "Water", 0, 0, 0},
@@ -98,350 +98,360 @@ u8 *data_020b4ea4[5][12][5] = {
     },
 };
 
-s16 data_020b4818[6] = {0xfa, 0xc8, 0x50, 0x42, 0x3a, 0x2d};
-s16 data_020b4938[12] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x10, 0x17, 0x10, 0x10, 0x10, 0x10};
+s16 gPanFryNoteDelays[6] = {0xfa, 0xc8, 0x50, 0x42, 0x3a, 0x2d};
+s16 gPanFryNoteCells[12] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x10, 0x17, 0x10, 0x10, 0x10, 0x10};
 
-void func_020352f4(void) {
-    struct Unk02035084Z *v1;
-    s32 v24;
-    s32 v22;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk020d3328 *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    struct Unk021139dc *v10;
-    struct Unk021139dc *v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v47;
-    s32 v49;
-    s32 v50;
-    s32 v53;
-    u32 v55;
-    s32 v56;
-    s32 v60;
-    struct Unk0210bc6c *v63;
-    struct Unk0210bc6c *v64;
-    s32 v65;
-    struct Unk02035084W *v66;
-    s32 v70;
-    s32 v71;
-    struct Unk0210b878B *v72;
-    s32 v76;
-    s32 v77;
+void PanFryPlay(void) {
+    struct PanFryWork *work;
+    s32 step;
+    s32 stepCount;
+    s32 isHit;
+    s32 sawHeatNote;
+    s32 isMissed;
+    s32 prevLevel;
+    struct Unk020d3328 *cooking;
+    s32 bubbleCount;
+    s32 i;
+    s32 slot;
+    struct Unk021139dc *random;
+    struct Unk021139dc *randomX;
+    s32 level;
+    s32 flags;
+    s32 pressTimer;
+    s32 interval;
+    s32 frames;
+    s32 stage;
+    s32 next;
+    s32 index;
+    s32 isAdd;
+    s32 buttonId;
+    s32 note;
+    s32 iconSlot;
+    s32 barSlot;
+    s32 scaleX;
+    u32 scaled;
+    s32 halfLength;
+    s32 tossCount;
+    struct Unk0210bc6c *panDropPicture;
+    struct Unk0210bc6c *addedPicture;
+    s32 kind;
+    struct Unk02035084W *dropWork;
+    s32 missedKind;
+    s32 result;
+    struct Unk0210b878B *progress;
+    s32 addFlags;
+    s32 pressFlags;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_0206e770();
     func_0206e764();
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
-    v5 = v1->mUnk_2e;
-    v6 = func_020197fc();
-    v7 = IsPictureDown(data_0210bcb4.mUnk_00, 0) != 0 ? 6 : 2;
-    for (v8 = 0; v8 < v7; v8++) {
-        v9 = v8 + 0x30;
-        if (IsPictureAnimFinished(((struct Unk0210bc6c **) &data_0210bcb4)[v9]) != 0) {
-            v10 = func_0206eab8();
-            v10->mUnk_00 = v10->mUnk_04 * v10->mUnk_00 + v10->mUnk_08;
-            if ((u16) ((u32) (((u32) v10->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
-                SetPictureAnim(((struct Unk0210bc6c **) &data_0210bcb4)[v9], 6);
-                v11 = func_0206eab8();
-                v11->mUnk_00 = v11->mUnk_04 * v11->mUnk_00 + v11->mUnk_08;
-                ((struct Unk0210bc6c **) &data_0210bcb4)[v9]->mX =
-                    (u16) ((u32) (((u32) v11->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+    isHit = 0;
+    sawHeatNote = 0;
+    isMissed = 0;
+    prevLevel = work->mHeatLevel;
+    cooking = func_020197fc();
+    bubbleCount = IsPictureDown(gPanFryPictures.mFoodPicture, 0) != 0 ? 6 : 2;
+    for (i = 0; i < bubbleCount; i++) {
+        slot = i + 0x30;
+        if (IsPictureAnimFinished(((struct Unk0210bc6c **) &gPanFryPictures)[slot]) != 0) {
+            random = func_0206eab8();
+            random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+            if ((u16) ((u32) (((u32) random->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
+                SetPictureAnim(((struct Unk0210bc6c **) &gPanFryPictures)[slot], 6);
+                randomX = func_0206eab8();
+                randomX->mUnk_00 = randomX->mUnk_04 * randomX->mUnk_00 + randomX->mUnk_08;
+                ((struct Unk0210bc6c **) &gPanFryPictures)[slot]->mX =
+                    (u16) ((u32) (((u32) randomX->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
             }
         }
     }
-    if (func_02034438(&data_0210bcb4.mUnk_00, &v1->mUnk_2e, v5, 0x37, 0x40, 0x41) == 1 && (v1->mUnk_24 & 4) != 0) {
+    if (UpdateHeatKnob(&gPanFryPictures.mFoodPicture, &work->mHeatLevel, prevLevel, 0x37, 0x40, 0x41) == TRUE &&
+        (work->mFlags & PANFRY_FLAG_HAS_FOOD) != 0) {
         StopSound(0x26);
         StopSound(0x27);
         StopSound(0x28);
-        v12 = v1->mUnk_2e;
-        if (v12 == 0) {
+        level = work->mHeatLevel;
+        if (level == 0) {
             PlaySoundEffect(0x26);
-        } else if (v12 == 1) {
+        } else if (level == 1) {
             PlaySoundEffect(0x27);
         } else {
             PlaySoundEffect(0x28);
         }
     }
-    v13 = v1->mUnk_24;
-    if ((v13 & 0x100) == 0 && (v13 & 4) != 0 && v1->mUnk_38 + v1->mUnk_3a < 3) {
-        func_02035084();
+    flags = work->mFlags;
+    if ((flags & PANFRY_FLAG_TOSSING) == 0 && (flags & PANFRY_FLAG_HAS_FOOD) != 0 &&
+        work->mTossCount + work->mCookStage < 3) {
+        PanFryCheckToss();
     }
-    if ((v1->mUnk_24 & 0x100) == 0 && IsPicturePressed(data_0210bcb4.mUnk_00, 0) != 0) {
-        v1->mUnk_24 |= 0x8000;
+    if ((work->mFlags & PANFRY_FLAG_TOSSING) == 0 && IsPicturePressed(gPanFryPictures.mFoodPicture, 0) != 0) {
+        work->mFlags |= PANFRY_FLAG_PRESSED;
     }
-    if ((v1->mUnk_24 & 0x400) != 0 && v1->mUnk_42[v1->mUnk_40] == func_0206d7c8()) {
-        v1->mUnk_24 |= 0x1000;
-        v1->mUnk_24 &= 0xfbff;
+    if ((work->mFlags & PANFRY_FLAG_ADD_DUE) != 0 && work->mButtonIds[work->mIngredientIndex] == func_0206d7c8()) {
+        work->mFlags |= PANFRY_FLAG_ADD_TAPPED;
+        work->mFlags &= 0xfbff;
     }
-    v14 = v1->mUnk_2c;
-    if (v14 > 0) {
-        if (v14 == 0xf) {
+    pressTimer = work->mPressTimer;
+    if (pressTimer > 0) {
+        if (pressTimer == 0xf) {
             StopSound(0x29);
         }
-        v1->mUnk_2c = v1->mUnk_2c - 1;
+        work->mPressTimer = work->mPressTimer - 1;
     }
-    if (v1->mUnk_2c == 0 && (v1->mUnk_24 & 0x2000) == 0 && IsPicturePressed(data_0210bcb4.mUnk_00, 0) != 0) {
+    if (work->mPressTimer == 0 && (work->mFlags & PANFRY_FLAG_HAS_PAN_DROP) == 0 &&
+        IsPicturePressed(gPanFryPictures.mFoodPicture, 0) != 0) {
         StopSound(0x29);
         PlaySoundEffect(0x29);
-        v1->mUnk_2c = 0x28;
+        work->mPressTimer = 0x28;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (data_0210bc74->mUnk_06 > 0 && (v1->mUnk_24 & 4) != 0) {
-        v1->mUnk_2a = v1->mUnk_2a + 1;
-        v15 = 0x190 / data_0210bc78->mUnk_00;
-        v16 = v1->mUnk_2a;
-        v17 = v16 / v15;
-        if (v16 % v15 == 0 && v17 <= data_0210bc74->mUnk_06) {
-            SetPictureCell(data_0210bcb4.mUnk_00, (v17 << 1) + 1);
-            v1->mUnk_3a = v1->mUnk_3a + 1;
+    work->mNoteFrames = work->mNoteFrames + 1;
+    if (gPanFryRecipe->mCookStageMax > 0 && (work->mFlags & PANFRY_FLAG_HAS_FOOD) != 0) {
+        work->mCookFrames = work->mCookFrames + 1;
+        interval = 0x190 / gPanFryStage->mUnk_00;
+        frames = work->mCookFrames;
+        stage = frames / interval;
+        if (frames % interval == 0 && stage <= gPanFryRecipe->mCookStageMax) {
+            SetPictureCell(gPanFryPictures.mFoodPicture, (stage << 1) + 1);
+            work->mCookStage = work->mCookStage + 1;
         }
     }
-    v18 = v1->mUnk_32;
-    if (v18 < v1->mUnk_34 && v1->mUnk_28 >= data_020b4818[data_0210bc78->mUnk_00]) {
-        ((struct Unk0210bc6c **) &data_0210bcb4)[v1->mUnk_32 + 6] =
-            CreatePicture(4, &data_0210bf74, data_020b4938[data_0210bc88->mUnk_00[(s16) v18].mUnk_00], -1, 0);
-        PlacePicture(((struct Unk0210bc6c **) &data_0210bcb4)[v1->mUnk_32 + 6], 0xfa, 0xb4, 1);
-        ((struct Unk0210bc6c **) &data_0210bcb4)[v1->mUnk_32 + 0x1a] = CreatePicture(4, &data_0210bf74, 9, -1, 1);
-        PlacePicture(((struct Unk0210bc6c **) &data_0210bcb4)[v1->mUnk_32 + 0x1a], 0xfa, 0xb4, 1);
-        v19 = v1->mUnk_32;
-        ((struct Unk0210bc6c **) &data_0210bcb4)[v19 + 0x1a]->mScaleX = data_0210bc88->mUnk_00[(s16) v19].mUnk_04;
-        v20 = func_0203468c(data_0210bc88->mUnk_00[v1->mUnk_32].mUnk_00);
-        if (v20 == 1) {
-            v21 = func_0206d878(v20);
-            v1->mUnk_42[v1->mUnk_3e] = v21;
-            if (data_0210bc88->mUnk_00[v1->mUnk_32].mUnk_00 != 7) {
-                func_0206d8ac(v21, &data_0210bf0c, 0xdc, (s16) ((v21 << 5) + 0x14), v1->mUnk_3e);
+    next = work->mSpawnedCount;
+    if (next < work->mNoteCount && work->mNoteFrames >= gPanFryNoteDelays[gPanFryStage->mUnk_00]) {
+        ((struct Unk0210bc6c **) &gPanFryPictures)[work->mSpawnedCount + 6] =
+            CreatePicture(4, &gPanFryUp00Files, gPanFryNoteCells[gPanFryNoteList->mNotes[(s16) next].mKind], -1, 0);
+        PlacePicture(((struct Unk0210bc6c **) &gPanFryPictures)[work->mSpawnedCount + 6], 0xfa, 0xb4, 1);
+        ((struct Unk0210bc6c **) &gPanFryPictures)[work->mSpawnedCount + 0x1a] =
+            CreatePicture(4, &gPanFryUp00Files, 9, -1, 1);
+        PlacePicture(((struct Unk0210bc6c **) &gPanFryPictures)[work->mSpawnedCount + 0x1a], 0xfa, 0xb4, 1);
+        index = work->mSpawnedCount;
+        ((struct Unk0210bc6c **) &gPanFryPictures)[index + 0x1a]->mScaleX =
+            gPanFryNoteList->mNotes[(s16) index].mLength;
+        isAdd = IsPanFryAddNote(gPanFryNoteList->mNotes[work->mSpawnedCount].mKind);
+        if (isAdd == 1) {
+            buttonId = func_0206d878(isAdd);
+            work->mButtonIds[work->mButtonCount] = buttonId;
+            if (gPanFryNoteList->mNotes[work->mSpawnedCount].mKind != 7) {
+                func_0206d8ac(buttonId, &gPanFryIc01Files, 0xdc, (s16) ((buttonId << 5) + 0x14), work->mButtonCount);
             } else {
-                func_0206d8ac(v21, &data_0210bf0c, 0xdc, (s16) ((v21 << 5) + 0x14), 2);
+                func_0206d8ac(buttonId, &gPanFryIc01Files, 0xdc, (s16) ((buttonId << 5) + 0x14), 2);
             }
-            v1->mUnk_3e = v1->mUnk_3e + 1;
+            work->mButtonCount = work->mButtonCount + 1;
         }
-        v1->mUnk_32 = v1->mUnk_32 + 1;
-        v1->mUnk_28 = 0;
+        work->mSpawnedCount = work->mSpawnedCount + 1;
+        work->mNoteFrames = 0;
     }
-    v22 = func_020340d0(v1->mUnk_3c, v1->mUnk_28);
-    for (v24 = 0; v24 < v22; v24++) {
-        for (v47 = v1->mUnk_36; v47 < v1->mUnk_32; v47++) {
-            v49 = v47 + 6;
-            v50 = v47 + 0x1a;
-            v53 = ((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mScaleX;
-            ((struct Unk0210bc6c **) &data_0210bcb4)[v49]->mX--;
-            v55 = v53 << 8;
-            v56 = v55 >> 0x10;
-            ((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX--;
-            if (((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX - (v55 >> 0x10) - 2 == 0x28) {
-                SetPictureCell(((struct Unk0210bc6c **) &data_0210bcb4)[v50], 0xa);
-                if (func_0203468c(data_0210bc88->mUnk_00[v47].mUnk_00) == 1) {
-                    v1->mUnk_24 |= 0x400;
-                    func_0206d76c(v1->mUnk_42[v1->mUnk_40]);
+    stepCount = GetNoteScrollCount(work->mSpeed, work->mNoteFrames);
+    for (step = 0; step < stepCount; step++) {
+        for (note = work->mFirstNoteIndex; note < work->mSpawnedCount; note++) {
+            iconSlot = note + 6;
+            barSlot = note + 0x1a;
+            scaleX = ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mScaleX;
+            ((struct Unk0210bc6c **) &gPanFryPictures)[iconSlot]->mX--;
+            scaled = scaleX << 8;
+            halfLength = scaled >> 0x10;
+            ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX--;
+            if (((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX - (scaled >> 0x10) - 2 == 0x28) {
+                SetPictureCell(((struct Unk0210bc6c **) &gPanFryPictures)[barSlot], 0xa);
+                if (IsPanFryAddNote(gPanFryNoteList->mNotes[note].mKind) == TRUE) {
+                    work->mFlags |= PANFRY_FLAG_ADD_DUE;
+                    func_0206d76c(work->mButtonIds[work->mIngredientIndex]);
                 }
-                if (data_0210bc88->mUnk_00[v47].mUnk_00 == 4) {
-                    PlacePicture(data_0210bcb4.mUnk_fc, 0x94, 0x8f, 1);
+                if (gPanFryNoteList->mNotes[note].mKind == 4) {
+                    PlacePicture(gPanFryPictures.mTossGuidePicture, 0x94, 0x8f, 1);
                 }
-                if (data_0210bc88->mUnk_00[v47].mUnk_00 == 3) {
+                if (gPanFryNoteList->mNotes[note].mKind == 3) {
                     func_0206dd6c(0x81, 0x3d);
                 }
             }
-            if (data_0210bc8c[v47] == 0) {
-                if (((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX - v56 - 2 <= 0x28 &&
-                    v56 + ((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX >= 0x28) {
-                    switch (data_0210bc88->mUnk_00[v47].mUnk_00) {
+            if (gPanFryNoteStates[note] == 0) {
+                if (((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX - halfLength - 2 <= 0x28 &&
+                    halfLength + ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX >= 0x28) {
+                    switch (gPanFryNoteList->mNotes[note].mKind) {
                         case 3:
-                            if ((v1->mUnk_24 & 0x8000) != 0) {
+                            if ((work->mFlags & PANFRY_FLAG_PRESSED) != 0) {
                                 func_0206dc78(2);
-                                v2 = 1;
+                                isHit = 1;
                             }
                             break;
                         case 4:
-                            if ((v1->mUnk_24 & 0x100) != 0) {
-                                SetPictureAnim(data_0210bcb4.mUnk_00, v1->mUnk_38 + 3);
-                                v60 = v1->mUnk_38;
-                                v2 = 1;
-                                if (v60 < 2) {
-                                    v1->mUnk_38 = v60 + 1;
+                            if ((work->mFlags & PANFRY_FLAG_TOSSING) != 0) {
+                                SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 3);
+                                tossCount = work->mTossCount;
+                                isHit = 1;
+                                if (tossCount < 2) {
+                                    work->mTossCount = tossCount + 1;
                                 }
-                                v1->mUnk_24 ^= 0x20;
-                                data_0210bcb4.mUnk_fc->mX = -0x32;
+                                work->mFlags ^= PANFRY_FLAG_SHORT_TOSS;
+                                gPanFryPictures.mTossGuidePicture->mX = -0x32;
                             }
                             break;
                         case 5:
-                            if ((v1->mUnk_24 & 0x1000) != 0) {
-                                data_0210bcb4.mUnk_10c = CreatePicture(1, &data_0210bf0c, 4, -1, 0);
-                                PlacePicture(data_0210bcb4.mUnk_10c, 0x81, 0,
-                                             (s16) (data_0210bcb4.mUnk_00->mPriority - 1));
-                                v1->mUnk_24 |= 0x800;
-                                func_02034384(data_020b4ea4[GetLanguage()][data_0210bc84][v1->mUnk_40]);
-                                AddTask(func_020348a4, 0x15);
-                                v2 = 1;
-                                v1->mUnk_40 = v1->mUnk_40 + 1;
+                            if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
+                                gPanFryPictures.mFoodDropPicture = CreatePicture(1, &gPanFryIc01Files, 4, -1, 0);
+                                PlacePicture(gPanFryPictures.mFoodDropPicture, 0x81, 0,
+                                             (s16) (gPanFryPictures.mFoodPicture->mPriority - 1));
+                                work->mFlags |= PANFRY_FLAG_HAS_FOOD_DROP;
+                                ShowCaption(
+                                    gPanFryIngredientNames[GetLanguage()][gPanFryRecipeIndex][work->mIngredientIndex]);
+                                AddTask(AdvancePanFryDropOnFood, 0x15);
+                                isHit = 1;
+                                work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
                         case 7:
-                            if ((v1->mUnk_24 & 0x1000) != 0) {
-                                v63 = CreatePicture(1, &data_0210bf0c, 3, -1, 0);
-                                data_0210bcb4.mUnk_114 = v63;
-                                PlacePicture(v63, 0x81, 0, 0xb);
-                                ((struct Unk02035084W *) AddTask(func_02034a8c, 0x15))->mUnk_24 = &v1->mUnk_24;
-                                v2 = 1;
-                                v1->mUnk_40 = v1->mUnk_40 + 1;
+                            if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
+                                panDropPicture = CreatePicture(1, &gPanFryIc01Files, 3, -1, 0);
+                                gPanFryPictures.mPanDropPicture = panDropPicture;
+                                PlacePicture(panDropPicture, 0x81, 0, 0xb);
+                                ((struct Unk02035084W *) AddTask(AdvancePanFryDropOnPan, 0x15))->mFlags = &work->mFlags;
+                                isHit = 1;
+                                work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
                         case 6:
                         case 9:
                         case 0xa:
                         case 0xb:
-                            if ((v1->mUnk_24 & 0x1000) != 0) {
-                                v64 = CreatePicture(1, &data_0210bf0c, 4, -1, 9);
-                                data_0210bcb4.mUnk_118 = v64;
-                                PlacePicture(v64, 0x81, 0, 0xb);
-                                v65 = data_0210bc88->mUnk_00[v47].mUnk_00;
-                                v66 = (struct Unk02035084W *) (v65 == 0xa   ? AddTask(func_020347c0, 0x15)
-                                                               : v65 == 0xb ? AddTask(func_020346a0, 0x15)
-                                                                            : AddTask(func_02034974, 0x15));
-                                v66->mUnk_24 = &v1->mUnk_24;
-                                v66->mUnk_28 = 0;
-                                func_02034384(data_020b4ea4[GetLanguage()][data_0210bc84][v1->mUnk_40]);
-                                v2 = 1;
-                                v1->mUnk_40 = v1->mUnk_40 + 1;
+                            if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
+                                addedPicture = CreatePicture(1, &gPanFryIc01Files, 4, -1, 9);
+                                gPanFryPictures.mAddedPicture = addedPicture;
+                                PlacePicture(addedPicture, 0x81, 0, 0xb);
+                                kind = gPanFryNoteList->mNotes[note].mKind;
+                                dropWork =
+                                    (struct Unk02035084W *) (kind == 0xa   ? AddTask(AdvancePanFryFadeDrop, 0x15)
+                                                             : kind == 0xb ? AddTask(AdvancePanFrySpreadFood, 0x15)
+                                                                           : AddTask(AdvancePanFrySpread, 0x15));
+                                dropWork->mFlags = &work->mFlags;
+                                dropWork->mTossFrames = 0;
+                                ShowCaption(
+                                    gPanFryIngredientNames[GetLanguage()][gPanFryRecipeIndex][work->mIngredientIndex]);
+                                isHit = 1;
+                                work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
                         case 8:
-                            if ((v1->mUnk_24 & 0x1000) != 0) {
-                                data_0210bcb4.mUnk_118 = CreatePicture(1, &data_0210bf0c, -1, 0, 0);
-                                PlacePicture(data_0210bcb4.mUnk_118, 0x81, 0x3d,
-                                             (s16) (data_0210bcb4.mUnk_00->mPriority - 1));
-                                func_02034384(data_020b4ea4[GetLanguage()][data_0210bc84][v1->mUnk_40]);
-                                ((struct Unk02035084W *) AddTask(func_02034900, 0x15))->mUnk_24 = &v1->mUnk_24;
-                                v2 = 1;
-                                v1->mUnk_40 = v1->mUnk_40 + 1;
+                            if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
+                                gPanFryPictures.mAddedPicture = CreatePicture(1, &gPanFryIc01Files, -1, 0, 0);
+                                PlacePicture(gPanFryPictures.mAddedPicture, 0x81, 0x3d,
+                                             (s16) (gPanFryPictures.mFoodPicture->mPriority - 1));
+                                ShowCaption(
+                                    gPanFryIngredientNames[GetLanguage()][gPanFryRecipeIndex][work->mIngredientIndex]);
+                                ((struct Unk02035084W *) AddTask(AdvancePanFryAddFood, 0x15))->mFlags = &work->mFlags;
+                                isHit = 1;
+                                work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
                         case 2:
-                            if (v1->mUnk_2e == 0) {
-                                v2 = 1;
+                            if (work->mHeatLevel == 0) {
+                                isHit = 1;
                             }
-                            v1->mUnk_30 = 0;
+                            work->mTargetHeatLevel = 0;
                             break;
                         case 1:
-                            if (v1->mUnk_2e == 1) {
-                                v2 = 1;
+                            if (work->mHeatLevel == 1) {
+                                isHit = 1;
                             }
-                            v1->mUnk_30 = 1;
+                            work->mTargetHeatLevel = 1;
                             break;
                         case 0:
-                            if (v1->mUnk_2e == 2) {
-                                v2 = 1;
+                            if (work->mHeatLevel == 2) {
+                                isHit = 1;
                             }
-                            v1->mUnk_30 = 2;
+                            work->mTargetHeatLevel = 2;
                             break;
                     }
-                    if (v2 == 1) {
-                        data_0210bc8c[v47] = 1;
-                        SetPictureAnim(data_0210bcb4.mUnk_10, 1);
+                    if (isHit == 1) {
+                        gPanFryNoteStates[note] = NOTE_HIT;
+                        SetPictureAnim(gPanFryPictures.mJudgePicture, 1);
                         StopSound(8);
                         PlaySoundEffect(8);
                     }
-                    if ((u16) data_0210bc88->mUnk_00[v47].mUnk_00 <= 2) {
-                        v3 = 1;
+                    if ((u16) gPanFryNoteList->mNotes[note].mKind <= 2) {
+                        sawHeatNote = 1;
                     }
                 }
             }
-            if (v56 + ((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX == 0x28) {
-                SetPictureCell(((struct Unk0210bc6c **) &data_0210bcb4)[v50], 9);
-                if (data_0210bc88->mUnk_00[v47].mUnk_00 == 3) {
+            if (halfLength + ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX == 0x28) {
+                SetPictureCell(((struct Unk0210bc6c **) &gPanFryPictures)[barSlot], 9);
+                if (gPanFryNoteList->mNotes[note].mKind == 3) {
                     func_0206dc78(2);
                 }
             }
-            if (data_0210bc8c[v47] == 0 && v56 + ((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX < 0x28) {
-                v4 = 1;
-                data_0210bc8c[v47] = 0x80;
-                v1->mUnk_24 |= 0x80;
-                SetPictureAnim(data_0210bcb4.mUnk_10, 2);
+            if (gPanFryNoteStates[note] == 0 &&
+                halfLength + ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX < 0x28) {
+                isMissed = 1;
+                gPanFryNoteStates[note] = NOTE_MISSED;
+                work->mFlags |= PANFRY_FLAG_MISTAKE;
+                SetPictureAnim(gPanFryPictures.mJudgePicture, 2);
                 StopSound(0xa);
                 PlaySoundEffect(0xa);
-                v70 = data_0210bc88->mUnk_00[v47].mUnk_00;
-                if (v70 == 4) {
-                    data_0210bc78->mUnk_04 = 1;
+                missedKind = gPanFryNoteList->mNotes[note].mKind;
+                if (missedKind == 4) {
+                    gPanFryStage->mUnk_04 = 1;
                     func_0203773c(2);
-                    SetPictureAnim(data_0210bcb4.mUnk_00, v1->mUnk_38 + 6);
-                    SetPictureAnim(data_0210bcb4.mUnk_0c, 1);
-                    v1->mUnk_00 = func_02034b08;
+                    SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 6);
+                    SetPictureAnim(gPanFryPictures.mUnk_0c, 1);
+                    work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
-                if (func_0203468c(v70) == 1 || v6->mUnk_16 == 4) {
-                    data_0210bc78->mUnk_04 = 1;
-                    if (data_0210bc88->mUnk_00[v47].mUnk_00 == 9) {
-                        SetPictureCell(data_0210bcb4.mUnk_00, 9);
+                if (IsPanFryAddNote(missedKind) == TRUE || cooking->mUnk_16 == 4) {
+                    gPanFryStage->mUnk_04 = 1;
+                    if (gPanFryNoteList->mNotes[note].mKind == 9) {
+                        SetPictureCell(gPanFryPictures.mFoodPicture, 9);
                     }
                     func_0203773c(2);
-                    v1->mUnk_00 = func_02034b08;
+                    work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
             }
-            if (v56 + ((struct Unk0210bc6c **) &data_0210bcb4)[v50]->mX <= -0x50) {
-                FreePictureAndClearPointer(&((struct Unk0210bc6c **) &data_0210bcb4)[v49]);
-                FreePictureAndClearPointer(&((struct Unk0210bc6c **) &data_0210bcb4)[v50]);
-                v1->mUnk_36 = v1->mUnk_36 + 1;
-                if (v1->mUnk_36 >= v1->mUnk_34) {
-                    if ((v1->mUnk_24 & 0x80) == 0) {
-                        v71 = 0;
-                        v72 = data_0210bc78;
-                        if (v72->mUnk_01 - 1 <= v72->mUnk_00) {
-                            v72->mUnk_04 = 2;
+            if (halfLength + ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX <= -0x50) {
+                FreePictureAndClearPointer(&((struct Unk0210bc6c **) &gPanFryPictures)[iconSlot]);
+                FreePictureAndClearPointer(&((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]);
+                work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
+                if (work->mFirstNoteIndex >= work->mNoteCount) {
+                    if ((work->mFlags & PANFRY_FLAG_MISTAKE) == 0) {
+                        result = 0;
+                        progress = gPanFryStage;
+                        if (progress->mUnk_01 - 1 <= progress->mUnk_00) {
+                            progress->mUnk_04 = 2;
                         }
                     } else {
-                        v71 = 1;
-                        data_0210bc78->mUnk_04 = v71;
+                        result = 1;
+                        gPanFryStage->mUnk_04 = result;
                     }
-                    func_0203773c(v71);
-                    v1->mUnk_24 |= 1;
-                    v1->mUnk_00 = func_02034b08;
+                    func_0203773c(result);
+                    work->mFlags |= PANFRY_FLAG_FINISHED;
+                    work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
             }
         }
     }
-    if (v22 <= 0) {
+    if (stepCount <= 0) {
         return;
     }
-    if (v3 == 0 && v1->mUnk_30 != v1->mUnk_2e) {
-        v1->mUnk_24 |= 0x80;
-        if (data_0210bcb4.mUnk_11c->mX == -0x32 && v4 == 0) {
+    if (sawHeatNote == 0 && work->mTargetHeatLevel != work->mHeatLevel) {
+        work->mFlags |= PANFRY_FLAG_MISTAKE;
+        if (gPanFryPictures.mWrongHeatPicture->mX == -0x32 && isMissed == 0) {
             StopSound(0xa);
             PlaySoundEffect(0xa);
         }
-        data_0210bcb4.mUnk_11c->mX = 0xb4;
-        if (v6->mUnk_16 == 4) {
-            data_0210bc78->mUnk_04 = 1;
+        gPanFryPictures.mWrongHeatPicture->mX = 0xb4;
+        if (cooking->mUnk_16 == 4) {
+            gPanFryStage->mUnk_04 = 1;
             func_0203773c(2);
-            v1->mUnk_00 = func_02034b08;
+            work->mUpdateCallback = PanFryWaitEnd;
             return;
         }
     } else {
-        data_0210bcb4.mUnk_11c->mX = -0x32;
+        gPanFryPictures.mWrongHeatPicture->mX = -0x32;
     }
-    v76 = v1->mUnk_24;
-    if ((v76 & 0x1000) != 0) {
-        v1->mUnk_24 = v76 & 0xefff;
+    addFlags = work->mFlags;
+    if ((addFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
+        work->mFlags = addFlags & 0xefff;
     }
-    v77 = v1->mUnk_24;
-    if ((v77 & 0x8000) != 0) {
-        v1->mUnk_24 = v77 & 0x7fff;
+    pressFlags = work->mFlags;
+    if ((pressFlags & PANFRY_FLAG_PRESSED) != 0) {
+        work->mFlags = pressFlags & 0x7fff;
     }
 }

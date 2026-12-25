@@ -21,30 +21,30 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_0210ba60;
-struct PictureFiles data_0210bb30;
+struct PictureFiles gStewSp10Files;
+struct PictureFiles gStewUp00Files;
 
-u8 data_020b45c4[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-struct PictureFiles data_0210b9f8;
-struct PictureFiles data_0210bac8;
-struct PictureFiles data_0210bb98;
-struct PictureFiles data_0210bc00;
+u8 gStewBgPaletteName[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+struct PictureFiles gStewKsp00Files;
+struct PictureFiles gStewKsp02Files;
+struct PictureFiles gStewMainFontFiles;
+struct PictureFiles gStewFontFiles;
 
-void func_02033ec8(void) {
-    s32 v1;
+void StewExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x53; v1++) {
-        ((s32 *) data_0210b8ac)[v1] = 0;
+    for (i = 0; i < 0x53; i++) {
+        ((s32 *) gStewPictures)[i] = 0;
     }
-    func_02034174();
-    func_02033d30();
+    ReleaseCaption();
+    StewRelease();
 }
 
-s32 func_02033e20(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 StewLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
          0,
          0,
@@ -55,17 +55,17 @@ s32 func_02033e20(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b45c4));
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gStewBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02033d64(void) {
-    struct PictureFileNames b0[6] = {
+void StewLoad(void) {
+    struct PictureFileNames names[6] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG004_sp10.NCBR", "data/tonaki/obj/MG004_sp10.NCER", "data/tonaki/obj/MG004_sp10.NANR",
@@ -78,206 +78,207 @@ void func_02033d64(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_0210b87c->mUnk_02);
-    LoadPictureFiles(&b0[0], &data_0210b9f8);
-    LoadPictureFiles(&b0[1], &data_0210ba60);
-    LoadPictureFiles(&b0[2], &data_0210bac8);
-    LoadPictureFiles(&b0[4], &data_0210bb98);
-    LoadPictureFiles(&b0[5], &data_0210bc00);
-    LoadPictureFiles(&b0[3], &data_0210bb30);
+    func_020379c8(&names[1], 0x18, gStewRecipe->mFileNumber);
+    LoadPictureFiles(&names[0], &gStewKsp00Files);
+    LoadPictureFiles(&names[1], &gStewSp10Files);
+    LoadPictureFiles(&names[2], &gStewKsp02Files);
+    LoadPictureFiles(&names[4], &gStewMainFontFiles);
+    LoadPictureFiles(&names[5], &gStewFontFiles);
+    LoadPictureFiles(&names[3], &gStewUp00Files);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_02033d30(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void StewRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210b9f8;
-    v2 = 0;
+    files = &gStewKsp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 6);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 6);
 }
 
-void func_02033c40(void) {
-    struct Unk02033c40Z *v1;
-    s32 v2;
+void StewStart(void) {
+    struct StewWork *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_020197fc();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_30 = 0;
-    v1->mUnk_32 = 2;
-    v1->mUnk_34 = v1->mUnk_32;
-    v1->mUnk_36 = 0;
-    v1->mUnk_38 = data_0210b87c->mUnk_00;
-    v1->mUnk_3e = data_0210b87c->mUnk_0c;
-    v1->mUnk_3a = 0;
-    v1->mUnk_44 = 0;
-    v1->mUnk_46 = 0;
-    v1->mUnk_3c = data_0210b878->mUnk_00 + 1;
-    v1->mUnk_40 = data_0210b87c->mUnk_06;
-    v1->mUnk_42 = data_0210b87c->mUnk_06;
-    for (v2 = 0; v2 < 0x14; v2++) {
-        data_0210b884[v2] = 0;
+    work->mFlags = 0;
+    work->mNoteFrames = 0;
+    work->mUnk_2c = 0;
+    work->mUnk_30 = 0;
+    work->mHeatLevel = 2;
+    work->mTargetHeatLevel = work->mHeatLevel;
+    work->mSpawnedCount = 0;
+    work->mNoteCount = gStewRecipe->mNoteCount;
+    work->mShownSetCount = gStewRecipe->mStartSetCount;
+    work->mFirstNoteIndex = 0;
+    work->mBoilStage = 0;
+    work->mNextBoilStage = 0;
+    work->mSpeed = gStewStage->mUnk_00 + 1;
+    work->mNextButtonIndex = gStewRecipe->mFirstIngredient;
+    work->mIngredientIndex = gStewRecipe->mFirstIngredient;
+    for (i = 0; i < 0x14; i++) {
+        gStewNoteStates[i] = 0;
     }
-    func_02033b1c();
-    func_020335b0();
-    func_02034394(&data_0210b9f8, &data_0210bc00);
+    StewCreateNotePictures();
+    StewCreatePictures();
+    CreateCaption(&gStewKsp00Files, &gStewFontFiles);
     AddTask(func_0206e510, 0x15);
-    v1->mUnk_00 = func_02033c10;
+    work->mUpdateCallback = StewWaitStart;
 }
 
-void func_02033c10(void) {
-    void (**v1)();
+void StewWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     PlaySoundEffect(0x2e);
-    *v1 = func_02032a5c;
+    *updateCallback = StewPlay;
 }
 
-void func_02033b1c(void) {
-    void *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
+void StewCreateNotePictures(void) {
+    void *files;
+    struct Unk0210bc6c *back;
+    struct Unk0210bc6c *front;
+    struct Unk0210bc6c *target;
+    struct Unk0210bc6c *judge;
 
-    v1 = func_020383b0();
-    func_02019b4c(&data_0210bc00);
-    v2 = CreatePicture(4, &data_0210bb30, 0, -1, 0);
-    (*(struct Unk02033b1cZ *) data_0210b8ac).mUnk_a8 = v2;
-    PlacePicture(v2, 0x80, 0x60, 2);
-    v3 = CreatePicture(4, &data_0210bb30, 1, -1, 0);
-    (*(struct Unk02033b1cZ *) data_0210b8ac).mUnk_ac = v3;
-    PlacePicture(v3, 0x80, 0x60, 0);
-    v4 = CreatePicture(4, &data_0210bb30, -1, 0, 0);
-    (*(struct Unk02033b1cZ *) data_0210b8ac).mUnk_04 = v4;
-    PlacePicture(v4, 0x28, 0x91, 0);
-    v5 = CreatePicture(4, v1, 0x11, -1, 0);
-    (*(struct Unk02033b1cZ *) data_0210b8ac).mUnk_00 = v5;
-    PlacePicture(v5, 0x14, 0xa8, 0);
+    files = func_020383b0();
+    func_02019b4c(&gStewFontFiles);
+    back = CreatePicture(4, &gStewUp00Files, 0, -1, 0);
+    (*(struct Unk02033b1cZ *) gStewPictures).mUnk_a8 = back;
+    PlacePicture(back, 0x80, 0x60, 2);
+    front = CreatePicture(4, &gStewUp00Files, 1, -1, 0);
+    (*(struct Unk02033b1cZ *) gStewPictures).mUnk_ac = front;
+    PlacePicture(front, 0x80, 0x60, 0);
+    target = CreatePicture(4, &gStewUp00Files, -1, 0, 0);
+    (*(struct Unk02033b1cZ *) gStewPictures).mTargetPicture = target;
+    PlacePicture(target, 0x28, 0x91, 0);
+    judge = CreatePicture(4, files, 0x11, -1, 0);
+    (*(struct Unk02033b1cZ *) gStewPictures).mJudgePicture = judge;
+    PlacePicture(judge, 0x14, 0xa8, 0);
 }
 
-static inline u16 func_020335b0_inline(struct Unk021139dc *v1, u16 v2) {
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
-    if (v2 == 0) {
-        return v1->mUnk_00 >> 0x10;
+static inline u16 StewRandomBelow(struct Unk021139dc *state, u16 range) {
+    state->mUnk_00 = state->mUnk_04 * state->mUnk_00 + state->mUnk_08;
+    if (range == 0) {
+        return state->mUnk_00 >> 0x10;
     }
-    return ((v1->mUnk_00 >> 0x10) * v2) >> 0x10;
+    return ((state->mUnk_00 >> 0x10) * range) >> 0x10;
 }
 
-void func_020335b0(void) {
-    s32 v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    s32 v21;
-    s32 v22;
-    s32 v24;
-    s32 v28;
-    s32 v29;
-    s32 v26;
+void StewCreatePictures(void) {
+    s32 potKind;
+    s32 offsetY;
+    struct Unk0210bc6c *oneBack;
+    struct Unk0210bc6c *twoFront;
+    struct Unk0210bc6c *twoBack;
+    struct Unk0210bc6c *zeroFront;
+    struct Unk0210bc6c *zeroBack;
+    struct Unk0210bc6c *track;
+    struct Unk0210bc6c *knob;
+    struct Unk0210bc6c *wrongHeat;
+    struct Unk0210bc6c *lowerLeft;
+    struct Unk0210bc6c *lowerRight;
+    struct Unk0210bc6c *outerLeft;
+    struct Unk0210bc6c *outerRight;
+    struct Unk0210bc6c *upperLeft;
+    struct Unk0210bc6c *upperRight;
+    s32 recipeIndex;
+    s32 i;
+    s32 baseSlot;
+    s32 slot;
+    s32 set;
+    s32 piece;
 
-    v1 = data_0210b87c->mUnk_04;
-    v2 = v1 != 2 ? 0 : 0x10;
-    if (v1 == 0) {
-        v6 = CreatePicture(1, &data_0210b9f8, 4, -1, 0);
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_b0 = v6;
-        PlacePicture(v6, 0x81, 0x3f, 3);
-        v7 = CreatePicture(1, &data_0210b9f8, 3, -1, 0);
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_b4 = v7;
-        PlacePicture(v7, 0x81, 0x3f, 0x28);
-    } else if (v1 == 1) {
-        v3 = CreatePicture(1, &data_0210b9f8, 2, -1, 0);
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_b0 = v3;
-        PlacePicture(v3, 0x81, 0x47, 0x28);
+    potKind = gStewRecipe->mKind;
+    offsetY = potKind != 2 ? 0 : 0x10;
+    if (potKind == 0) {
+        zeroFront = CreatePicture(1, &gStewKsp00Files, 4, -1, 0);
+        (*(struct Unk020335b0W *) gStewPictures).mUnk_b0 = zeroFront;
+        PlacePicture(zeroFront, 0x81, 0x3f, 3);
+        zeroBack = CreatePicture(1, &gStewKsp00Files, 3, -1, 0);
+        (*(struct Unk020335b0W *) gStewPictures).mUnk_b4 = zeroBack;
+        PlacePicture(zeroBack, 0x81, 0x3f, 0x28);
+    } else if (potKind == 1) {
+        oneBack = CreatePicture(1, &gStewKsp00Files, 2, -1, 0);
+        (*(struct Unk020335b0W *) gStewPictures).mUnk_b0 = oneBack;
+        PlacePicture(oneBack, 0x81, 0x47, 0x28);
     } else {
-        v4 = CreatePicture(1, &data_0210bac8, 2, -1, 0);
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_b0 = v4;
-        PlacePicture(v4, 0x81, 0x3f, 3);
-        v5 = CreatePicture(1, &data_0210bac8, 1, -1, 0);
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_b4 = v5;
-        PlacePicture(v5, 0x81, 0x3f, 0x28);
+        twoFront = CreatePicture(1, &gStewKsp02Files, 2, -1, 0);
+        (*(struct Unk020335b0W *) gStewPictures).mUnk_b0 = twoFront;
+        PlacePicture(twoFront, 0x81, 0x3f, 3);
+        twoBack = CreatePicture(1, &gStewKsp02Files, 1, -1, 0);
+        (*(struct Unk020335b0W *) gStewPictures).mUnk_b4 = twoBack;
+        PlacePicture(twoBack, 0x81, 0x3f, 0x28);
     }
-    v8 = CreatePicture(1, &data_0210b9f8, 1, -1, 0);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_d8 = v8;
-    PlacePicture(v8, 0xb4, 0xb3, 3);
-    v9 = CreatePicture(1, &data_0210b9f8, 0, -1, 0);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_dc = v9;
-    PlacePicture(v9, 0x98, 0xb4, 2);
-    v10 = CreatePicture(1, &data_0210b9f8, 9, -1, 0);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_148 = v10;
-    PlacePicture(v10, -0x32, 0x9f, 1);
-    v11 = CreatePicture(1, &data_0210b9f8, -1, 8, 0x10);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_b8 = v11;
-    PlacePicture(v11, 0x74, 0x77, 2);
-    v12 = CreatePicture(1, &data_0210b9f8, -1, 8, 0);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_bc = v12;
-    PlacePicture(v12, 0x8e, 0x77, 2);
-    v13 = CreatePicture(1, &data_0210b9f8, -1, 0xb, 0x10);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_c0 = v13;
-    PlacePicture(v13, 0x60, 0x63, 0x29);
-    v14 = CreatePicture(1, &data_0210b9f8, -1, 0xb, 0);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_c4 = v14;
-    PlacePicture(v14, 0xa2, 0x63, 0x29);
-    v15 = CreatePicture(1, &data_0210b9f8, -1, 8, 0x10);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_c8 = v15;
-    PlacePicture(v15, 0x74, 0x54, 0x29);
-    v16 = CreatePicture(1, &data_0210b9f8, -1, 0xb, 0);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_cc = v16;
-    PlacePicture(v16, 0x8e, 0x54, 0x29);
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_138 = CreatePicture(1, &data_0210ba60, 3, -1, 0);
-    if (data_0210b87c->mUnk_04 == 1) {
-        PlacePicture((*(struct Unk020335b0W *) data_0210b8ac).mUnk_138, 0x81, 0x5b, 0x27);
+    track = CreatePicture(1, &gStewKsp00Files, 1, -1, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatTrackPicture = track;
+    PlacePicture(track, 0xb4, 0xb3, 3);
+    knob = CreatePicture(1, &gStewKsp00Files, 0, -1, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatKnobPicture = knob;
+    PlacePicture(knob, 0x98, 0xb4, 2);
+    wrongHeat = CreatePicture(1, &gStewKsp00Files, 9, -1, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mWrongHeatPicture = wrongHeat;
+    PlacePicture(wrongHeat, -0x32, 0x9f, 1);
+    lowerLeft = CreatePicture(1, &gStewKsp00Files, -1, 8, 0x10);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatLowerLeft = lowerLeft;
+    PlacePicture(lowerLeft, 0x74, 0x77, 2);
+    lowerRight = CreatePicture(1, &gStewKsp00Files, -1, 8, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatLowerRight = lowerRight;
+    PlacePicture(lowerRight, 0x8e, 0x77, 2);
+    outerLeft = CreatePicture(1, &gStewKsp00Files, -1, 0xb, 0x10);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatOuterLeft = outerLeft;
+    PlacePicture(outerLeft, 0x60, 0x63, 0x29);
+    outerRight = CreatePicture(1, &gStewKsp00Files, -1, 0xb, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatOuterRight = outerRight;
+    PlacePicture(outerRight, 0xa2, 0x63, 0x29);
+    upperLeft = CreatePicture(1, &gStewKsp00Files, -1, 8, 0x10);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatUpperLeft = upperLeft;
+    PlacePicture(upperLeft, 0x74, 0x54, 0x29);
+    upperRight = CreatePicture(1, &gStewKsp00Files, -1, 0xb, 0);
+    (*(struct Unk020335b0W *) gStewPictures).mHeatUpperRight = upperRight;
+    PlacePicture(upperRight, 0x8e, 0x54, 0x29);
+    (*(struct Unk020335b0W *) gStewPictures).mSurfacePicture = CreatePicture(1, &gStewSp10Files, 3, -1, 0);
+    if (gStewRecipe->mKind == 1) {
+        PlacePicture((*(struct Unk020335b0W *) gStewPictures).mSurfacePicture, 0x81, 0x5b, 0x27);
     } else {
-        PlacePicture((*(struct Unk020335b0W *) data_0210b8ac).mUnk_138, 0x81, (s16) (v2 + 0x3f), 0x27);
+        PlacePicture((*(struct Unk020335b0W *) gStewPictures).mSurfacePicture, 0x81, (s16) (offsetY + 0x3f), 0x27);
     }
-    (*(struct Unk020335b0W *) data_0210b8ac).mUnk_e0 = CreatePicture(1, &data_0210ba60, 0x10, -1, 0);
-    PlacePicture((*(struct Unk020335b0W *) data_0210b8ac).mUnk_e0, 0x81, (s16) (data_0210b87c->mUnk_08 + 0x2b + v2),
-                 0x22);
-    v21 = data_0210b874;
-    if (v21 != 1 && v21 != 0x16) {
-        for (v22 = 0; v22 < 6; v22++) {
-            u16 v23 = func_020335b0_inline(func_0206eab8(), 3);
-            v24 = v22 + 0x39;
-            (*(struct Unk020335b0W *) data_0210b8ac).mUnk_00[v24] = CreatePicture(1, &data_0210ba60, -1, v23 + 4, 0);
-            (*(struct Unk020335b0W *) data_0210b8ac).mUnk_00[v24]->mPriority = 0x24;
-            func_020324b4(v24);
+    (*(struct Unk020335b0W *) gStewPictures).mStirPicture = CreatePicture(1, &gStewSp10Files, 0x10, -1, 0);
+    PlacePicture((*(struct Unk020335b0W *) gStewPictures).mStirPicture, 0x81,
+                 (s16) (gStewRecipe->mSurfaceOffsetY + 0x2b + offsetY), 0x22);
+    recipeIndex = gStewRecipeIndex;
+    if (recipeIndex != 1 && recipeIndex != 0x16) {
+        for (i = 0; i < 6; i++) {
+            u16 random = StewRandomBelow(func_0206eab8(), 3);
+            baseSlot = i + 0x39;
+            (*(struct Unk020335b0W *) gStewPictures).mPictures[baseSlot] =
+                CreatePicture(1, &gStewSp10Files, -1, random + 4, 0);
+            (*(struct Unk020335b0W *) gStewPictures).mPictures[baseSlot]->mPriority = 0x24;
+            StewScatterPiece(baseSlot);
         }
-        func_02037748(data_0210b8ac, 6, 0x39, 0x19);
+        func_02037748(gStewPictures, 6, 0x39, 0x19);
     }
-    for (v26 = 0; v26 < data_0210b87c->mUnk_0a * 3; v26++) {
-        v28 = v26 + 0x3f;
-        v29 = v26 / 3;
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_00[v28] =
-            CreatePicture(1, &data_0210ba60, -1, (v29 + data_0210b87c->mUnk_06) * 3 + 0xb, 0);
-        (*(struct Unk020335b0W *) data_0210b8ac).mUnk_00[v28]->mPriority = 5;
-        if (v29 >= data_0210b87c->mUnk_0c) {
-            (*(struct Unk020335b0W *) data_0210b8ac).mUnk_00[v28]->mX = -0x64;
+    for (piece = 0; piece < gStewRecipe->mSetCount * 3; piece++) {
+        slot = piece + 0x3f;
+        set = piece / 3;
+        (*(struct Unk020335b0W *) gStewPictures).mPictures[slot] =
+            CreatePicture(1, &gStewSp10Files, -1, (set + gStewRecipe->mFirstIngredient) * 3 + 0xb, 0);
+        (*(struct Unk020335b0W *) gStewPictures).mPictures[slot]->mPriority = 5;
+        if (set >= gStewRecipe->mStartSetCount) {
+            (*(struct Unk020335b0W *) gStewPictures).mPictures[slot]->mX = -0x64;
         } else {
-            func_020324b4(v28);
+            StewScatterPiece(slot);
         }
     }
-    func_02032410(data_0210b87c->mUnk_0c * 3);
+    StewSortPieces(gStewRecipe->mStartSetCount * 3);
 }

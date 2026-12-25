@@ -27,7 +27,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020b4cf4 data_020b4cf4[12] = {
+struct PanFryRecipe gPanFryRecipes[12] = {
     {1, 15, 0, 10, 0, 1},
     {0, 6, 3, 11, 0, 0, {0}, "\x83\x5e\x83\x7d\x83\x53", "\x82\xdd\x82\xb8"},
     {1, 18, 0, 10, 0, 1, {0}, "\x82\xdf\x82\xbe\x82\xdc\x82\xe2\x82\xab"},
@@ -41,7 +41,7 @@ struct Unk020b4cf4 data_020b4cf4[12] = {
     {0, 10, 1, 17, 0, 5, {0}, "\x82\xbd\x82\xcb"},
     {1, 14, 0, 10, 0, 3, {0}, "\x83\x67\x83\x7d\x83\x67\x83\x73\x83\x85\x81\x5b\x83\x8c"},
 };
-struct Unk020b5354 data_020b5354[12] = {
+struct PanFryNoteList gPanFryNotes[12] = {
     {{{4, {0xc8, 0}, 0x2000}, {3, {0xc8, 0}, 0x1000}, {3, {0xc8, 0}, 0x800},  {3, {0xc8, 0}, 0x800},
       {1, {0xc8, 0}, 0x1000}, {3, {0xc8, 0}, 0x1000}, {2, {0xc8, 0}, 0x1000}, {4, {0xc8, 0}, 0x2000},
       {0, {0xc8, 0}, 0x2000}, {3, {0xc8, 0}, 0x800},  {3, {0xc8, 0}, 0x800},  {3, {0xc8, 0}, 0x1000},
@@ -102,155 +102,155 @@ struct Unk020b5354 data_020b5354[12] = {
       {4, {0xc8, 0}, 0x2000}, {4, {0xc8, 0}, 0x2000}, {3, {0xc8, 0}, 0x800},  {6, {0xc8, 0}, 0x1000},
       {2, {0xc8, 0}, 0x2000}, {7, {0xc8, 0}, 0x1000}, {0, {0, 0}, 0},         {0, {0, 0}, 0},
       {0, {0, 0}, 0},         {0, {0, 0}, 0},         {0, {0, 0}, 0},         {0, {0, 0}, 0}}}};
-u8 data_020b58f4[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-struct PictureFiles data_0210bfdc;
-struct PictureFiles data_0210c044;
+u8 gPanFryBgPaletteName[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+struct PictureFiles gPanFryMainFontFiles;
+struct PictureFiles gPanFryFontFiles;
 
-void func_02036eb8(void) {
-    struct Unk0203058cZ *v1;
-    struct Unk0210bc6c *v2;
-    u32 v3;
-    struct Unk0210bc6c *v4;
+void MeltButterWaitEnd(void) {
+    struct Unk0203058cZ *work;
+    struct Unk0210bc6c *picture;
+    u32 scale;
+    struct Unk0210bc6c *shrunk;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     func_0206e764();
-    if ((v1->mUnk_24 & 2) != 0) {
-        v2 = data_0210c0b0.mUnk_00;
-        v3 = v2->mScaleX;
-        if (v3 != 0) {
-            if (v3 >= 0x14) {
-                v2->mScaleX = v3 - 0x14;
+    if ((work->mUnk_24 & 2) != 0) {
+        picture = data_0210c0b0.mUnk_00;
+        scale = picture->mScaleX;
+        if (scale != 0) {
+            if (scale >= 0x14) {
+                picture->mScaleX = scale - 0x14;
             } else {
-                v2->mScaleX = 0;
+                picture->mScaleX = 0;
             }
-            v4 = data_0210c0b0.mUnk_00;
-            v4->mScaleY = v4->mScaleX;
+            shrunk = data_0210c0b0.mUnk_00;
+            shrunk->mScaleY = shrunk->mScaleX;
         }
     }
     if (func_02019808() != 3) {
         return;
     }
     func_020380f0(func_02019c34);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = 1;
 }
 
-void func_02036b74(void) {
-    s16 v7;
-    s16 v8;
-    s16 v9;
-    s16 v10;
-    s32 v6;
-    s32 v11;
-    s32 v5;
-    s32 v4;
-    s16 v2;
-    s16 v3;
-    struct Unk02036b74X *v1;
+void MeltButterAddTrailSprite(void) {
+    s16 ringY;
+    s16 ringX;
+    s16 xFactor;
+    s16 yFactor;
+    s32 ring;
+    s32 radius;
+    s32 i;
+    s32 isFree;
+    s16 x;
+    s16 y;
+    struct Unk02036b74X *work;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c - 0xc;
-    v3 = v1->mUnk_2e - 0xc;
-    v4 = 1;
-    if (v1->mUnk_30 >= 0x168) {
+    work = GetCurrentTask();
+    x = work->mTrailX - 0xc;
+    y = work->mTrailY - 0xc;
+    isFree = 1;
+    if (work->mMeltCount >= 0x168) {
         return;
     }
-    for (v5 = 0; v5 < v1->mUnk_34; v5++) {
-        if (data_0210c344[v5]->mX - 2 < v2 + 2 && v2 - 2 <= data_0210c344[v5]->mX + 2 &&
-            data_0210c344[v5]->mY - 2 < v3 + 2 && v3 - 2 <= data_0210c344[v5]->mY + 2) {
-            v4 = 0;
+    for (i = 0; i < work->mTrailCount; i++) {
+        if (data_0210c344[i]->mX - 2 < x + 2 && x - 2 <= data_0210c344[i]->mX + 2 && data_0210c344[i]->mY - 2 < y + 2 &&
+            y - 2 <= data_0210c344[i]->mY + 2) {
+            isFree = 0;
         }
     }
-    if (v4 == 1) {
-        data_0210c344[v1->mUnk_34] = CreatePicture(2, &data_0210c1a4[1], 3, -1, 8);
-        data_0210c344[v1->mUnk_34]->mX = v2;
-        data_0210c344[v1->mUnk_34]->mY = v3;
-        data_0210c344[v1->mUnk_34]->mPriority = 9;
-        data_0210c344[v1->mUnk_34]->mAlpha = 0x10;
-        SetImagePictureRect(data_0210c344[v1->mUnk_34], 0, 0, 0x18, 0x18);
-        data_0210c344[v1->mUnk_34]->mQuad->mPaletteNumber = 0;
-        v1->mUnk_34 = v1->mUnk_34 + 1;
+    if (isFree == 1) {
+        data_0210c344[work->mTrailCount] = CreatePicture(2, &data_0210c1a4[1], 3, -1, 8);
+        data_0210c344[work->mTrailCount]->mX = x;
+        data_0210c344[work->mTrailCount]->mY = y;
+        data_0210c344[work->mTrailCount]->mPriority = 9;
+        data_0210c344[work->mTrailCount]->mAlpha = 0x10;
+        SetImagePictureRect(data_0210c344[work->mTrailCount], 0, 0, 0x18, 0x18);
+        data_0210c344[work->mTrailCount]->mQuad->mPaletteNumber = 0;
+        work->mTrailCount = work->mTrailCount + 1;
     }
-    v1->mUnk_30 = v1->mUnk_30 + 1;
-    if (v1->mUnk_30 % 0x14 == 0) {
-        data_0210c0bc[v1->mUnk_38] = CreatePicture(1, &data_0210c1a4[1], -1, 1, 0);
-        data_0210c0bc[v1->mUnk_38]->mX = v1->mUnk_2c;
-        data_0210c0bc[v1->mUnk_38]->mY = v1->mUnk_2e;
-        data_0210c0bc[v1->mUnk_38]->mPriority = 4;
-        v1->mUnk_38 = v1->mUnk_38 + 1;
+    work->mMeltCount = work->mMeltCount + 1;
+    if (work->mMeltCount % 0x14 == 0) {
+        data_0210c0bc[work->mMarkCount] = CreatePicture(1, &data_0210c1a4[1], -1, 1, 0);
+        data_0210c0bc[work->mMarkCount]->mX = work->mTrailX;
+        data_0210c0bc[work->mMarkCount]->mY = work->mTrailY;
+        data_0210c0bc[work->mMarkCount]->mPriority = 4;
+        work->mMarkCount = work->mMarkCount + 1;
     }
-    for (v5 = 0; v5 < 0x10; v5++) {
-        v9 = ((s16 *) data_0207c53c)[(v5 * 0xffff / 16 >> 4) * 2 + 1];
-        v10 = ((s16 *) data_0207c53c)[(v5 * 0xffff / 16 >> 4) * 2];
-        for (v6 = 0; v6 < 5; v6++) {
-            v11 = v6 * 0x3c / 5;
-            v8 = v11 * v9 / 0x1000 + 0x80;
-            v7 = v11 * v10 / 0x1000 + 0x58;
-            if (v1->mUnk_2c - 0xc <= v8 && v8 <= v1->mUnk_2c + 0xc && v1->mUnk_2e - 0xc <= v7 &&
-                v7 <= v1->mUnk_2e + 0xc && data_0210c104[v5 + v6 * 0x10] == 0) {
-                data_0210c104[v5 + v6 * 0x10] = 1;
+    for (i = 0; i < 0x10; i++) {
+        xFactor = ((s16 *) data_0207c53c)[(i * 0xffff / 16 >> 4) * 2 + 1];
+        yFactor = ((s16 *) data_0207c53c)[(i * 0xffff / 16 >> 4) * 2];
+        for (ring = 0; ring < 5; ring++) {
+            radius = ring * 0x3c / 5;
+            ringX = radius * xFactor / 0x1000 + 0x80;
+            ringY = radius * yFactor / 0x1000 + 0x58;
+            if (work->mTrailX - 0xc <= ringX && ringX <= work->mTrailX + 0xc && work->mTrailY - 0xc <= ringY &&
+                ringY <= work->mTrailY + 0xc && data_0210c104[i + ring * 0x10] == 0) {
+                data_0210c104[i + ring * 0x10] = 1;
             }
         }
     }
 }
 
-void func_020369dc(void) {
-    struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
-    s32 v3;
-    struct Unk021139dc *v4;
-    u16 v5;
-    s32 v6;
+void PanFryInit(void) {
+    struct Unk02008cf8B *task;
+    struct Unk020d3328 *cooking;
+    s32 variant;
+    struct Unk021139dc *random;
+    u16 index;
+    s32 recipeIndex;
 
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    data_0210bc78 = &v2->mUnk_30;
-    if (v2->mUnk_16 != 4) {
-        v3 = v2->mUnk_14;
-        if (v3 >= 0xc) {
-            v3 = 0xb;
+    task = GetCurrentTask();
+    cooking = func_020197fc();
+    gPanFryStage = &cooking->mUnk_30;
+    if (cooking->mUnk_16 != 4) {
+        variant = cooking->mUnk_14;
+        if (variant >= 0xc) {
+            variant = 0xb;
         }
-        data_0210bc84 = v3;
+        gPanFryRecipeIndex = variant;
     } else {
         do {
-            v4 = func_0206eab8();
-            v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-            v5 = (u32) ((v4->mUnk_00 >> 0x10) * 0xc) >> 0x10;
-            data_0210bc84 = v5;
-        } while (v5 == 3 || v5 == 9 || (data_0210bc78->mUnk_00 != 0 && data_020b4cf4[v5].mUnk_04 <= 8));
+            random = func_0206eab8();
+            random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+            index = (u32) ((random->mUnk_00 >> 0x10) * 0xc) >> 0x10;
+            gPanFryRecipeIndex = index;
+        } while (index == 3 || index == 9 || (gPanFryStage->mUnk_00 != 0 && gPanFryRecipes[index].mNoteCount <= 8));
     }
-    v2->mUnk_30.mUnk_01 = 3;
-    v6 = data_0210bc84;
-    data_0210bc74 = &data_020b4cf4[v6];
-    data_0210bc88 = &data_020b5354[v6];
-    func_020368f4();
-    func_020367f0();
+    cooking->mUnk_30.mUnk_01 = 3;
+    recipeIndex = gPanFryRecipeIndex;
+    gPanFryRecipe = &gPanFryRecipes[recipeIndex];
+    gPanFryNoteList = &gPanFryNotes[recipeIndex];
+    PanFryLoadScreen();
+    PanFryLoad();
     func_0206df2c();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(func_0206e77c, 5);
     AddTask(func_0206e494, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_020366e0, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_0203699c;
+    func_020380f0(NULL);
+    AddTask(PanFryStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = PanFryExit;
     SetDisplaysOn(1);
 }
 
-void func_0203699c(void) {
-    s32 v1;
+void PanFryExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x48; v1++) {
-        ((s32 *) &data_0210bcb4)[v1] = 0;
+    for (i = 0; i < 0x48; i++) {
+        ((s32 *) &gPanFryPictures)[i] = 0;
     }
-    func_02034174();
-    func_020367bc();
+    ReleaseCaption();
+    PanFryRelease();
 }
 
-s32 func_020368f4(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 PanFryLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
          0,
          0,
@@ -261,17 +261,17 @@ s32 func_020368f4(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b58f4));
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gPanFryBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_020367f0(void) {
-    struct PictureFileNames b0[7] = {
+void PanFryLoad(void) {
+    struct PictureFileNames names[7] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG001_sp10.NCBR", "data/tonaki/obj/MG001_sp10.NCER", "data/tonaki/obj/MG001_sp10.NANR",
@@ -286,97 +286,97 @@ void func_020367f0(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_0210bc74->mUnk_08);
-    func_020379c8(&b0[2], 0x18, data_0210bc74->mUnk_0a);
-    func_020379c8(&b0[3], 0x18, data_0210bc74->mUnk_0c);
-    LoadPictureFiles(&b0[0], &data_0210bdd4);
-    LoadPictureFiles(&b0[1], &data_0210be3c);
-    LoadPictureFiles(&b0[2], &data_0210bea4);
-    LoadPictureFiles(&b0[3], &data_0210bf0c);
-    LoadPictureFiles(&b0[5], &data_0210bfdc);
-    LoadPictureFiles(&b0[6], &data_0210c044);
-    LoadPictureFiles(&b0[4], &data_0210bf74);
+    func_020379c8(&names[1], 0x18, gPanFryRecipe->mSp10Number);
+    func_020379c8(&names[2], 0x18, gPanFryRecipe->mSp00Number);
+    func_020379c8(&names[3], 0x18, gPanFryRecipe->mIc01Number);
+    LoadPictureFiles(&names[0], &gPanFryKsp00Files);
+    LoadPictureFiles(&names[1], &gPanFrySp10Files);
+    LoadPictureFiles(&names[2], &gPanFrySp00Files);
+    LoadPictureFiles(&names[3], &gPanFryIc01Files);
+    LoadPictureFiles(&names[5], &gPanFryMainFontFiles);
+    LoadPictureFiles(&names[6], &gPanFryFontFiles);
+    LoadPictureFiles(&names[4], &gPanFryUp00Files);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_020367bc(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void PanFryRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210bdd4;
-    v2 = 0;
+    files = &gPanFryKsp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 7);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 7);
 }
 
-void func_020366e0(void) {
-    struct Unk020366e0Z *v1;
-    s32 v2;
+void PanFryStart(void) {
+    struct Unk020366e0Z *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    func_020365a4();
-    func_0203611c();
-    func_02034394(&data_0210bdd4, &data_0210c044);
-    if (data_0210bc74->mUnk_00 == 0) {
-        v1->mUnk_24 = 0;
+    work = GetCurrentTask();
+    PanFryCreateNotePictures();
+    PanFryCreatePictures();
+    CreateCaption(&gPanFryKsp00Files, &gPanFryFontFiles);
+    if (gPanFryRecipe->mStartsWithFood == 0) {
+        work->mFlags = 0;
     } else {
-        v1->mUnk_24 = 4;
+        work->mFlags = PANFRY_FLAG_HAS_FOOD;
     }
-    v1->mUnk_28 = 0;
-    v1->mUnk_2a = 0;
-    v1->mUnk_2e = 2;
-    v1->mUnk_30 = v1->mUnk_2e;
-    v1->mUnk_32 = 0;
-    v1->mUnk_34 = data_0210bc74->mUnk_04;
-    v1->mUnk_38 = 0;
-    v1->mUnk_3a = 0;
-    v1->mUnk_36 = 0;
-    v1->mUnk_3e = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_3c = data_0210bc78->mUnk_00 + 1;
-    for (v2 = 0; v2 < 0x14; v2++) {
-        data_0210bc8c[v2] = 0;
+    work->mNoteFrames = 0;
+    work->mCookFrames = 0;
+    work->mHeatLevel = 2;
+    work->mTargetHeatLevel = work->mHeatLevel;
+    work->mSpawnedCount = 0;
+    work->mNoteCount = gPanFryRecipe->mNoteCount;
+    work->mTossCount = 0;
+    work->mCookStage = 0;
+    work->mFirstNoteIndex = 0;
+    work->mButtonCount = 0;
+    work->mIngredientIndex = 0;
+    work->mPressTimer = 0;
+    work->mSpeed = gPanFryStage->mUnk_00 + 1;
+    for (i = 0; i < 0x14; i++) {
+        gPanFryNoteStates[i] = 0;
     }
-    v1->mUnk_00 = func_02036698;
+    work->mUpdateCallback = PanFryWaitStart;
 }
 
-void func_02036698(void) {
-    void (**v1)();
+void PanFryWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
-    if (data_0210bc74->mUnk_00 == 1) {
+    if (gPanFryRecipe->mStartsWithFood == 1) {
         PlaySoundEffect(0x28);
     }
-    *v1 = func_020352f4;
+    *updateCallback = PanFryPlay;
 }
 
-void func_020365a4(void) {
-    void *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
+void PanFryCreateNotePictures(void) {
+    void *files;
+    struct Unk0210bc6c *back;
+    struct Unk0210bc6c *front;
+    struct Unk0210bc6c *target;
+    struct Unk0210bc6c *judge;
 
-    v1 = func_020383b0();
-    func_02019b4c(&data_0210c044);
-    v2 = CreatePicture(4, &data_0210bf74, 0, -1, 0);
-    data_0210bcb4.mUnk_b8 = v2;
-    PlacePicture(v2, 0x80, 0x60, 2);
-    v3 = CreatePicture(4, &data_0210bf74, 1, -1, 0);
-    data_0210bcb4.mUnk_bc = v3;
-    PlacePicture(v3, 0x80, 0x60, 0);
-    v4 = CreatePicture(4, &data_0210bf74, -1, 0, 0);
-    data_0210bcb4.mUnk_14 = v4;
-    PlacePicture(v4, 0x28, 0x91, 0);
-    v5 = CreatePicture(4, v1, 0x11, -1, 0);
-    data_0210bcb4.mUnk_10 = v5;
-    PlacePicture(v5, 0x14, 0xa8, 0);
+    files = func_020383b0();
+    func_02019b4c(&gPanFryFontFiles);
+    back = CreatePicture(4, &gPanFryUp00Files, 0, -1, 0);
+    gPanFryPictures.mUnk_b8 = back;
+    PlacePicture(back, 0x80, 0x60, 2);
+    front = CreatePicture(4, &gPanFryUp00Files, 1, -1, 0);
+    gPanFryPictures.mUnk_bc = front;
+    PlacePicture(front, 0x80, 0x60, 0);
+    target = CreatePicture(4, &gPanFryUp00Files, -1, 0, 0);
+    gPanFryPictures.mTargetPicture = target;
+    PlacePicture(target, 0x28, 0x91, 0);
+    judge = CreatePicture(4, files, 0x11, -1, 0);
+    gPanFryPictures.mJudgePicture = judge;
+    PlacePicture(judge, 0x14, 0xa8, 0);
 }

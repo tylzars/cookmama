@@ -48,7 +48,7 @@ void func_02072ac8(void) {
     v1 = GetCurrentTask();
     v2 = func_020197fc();
     func_02019b4c(data_02113f8c);
-    func_02034394(data_02113f24, data_02113ff4);
+    CreateCaption(data_02113f24, data_02113ff4);
     func_020718dc();
     func_020729e8();
     for (v3 = 0; v3 < 8; v3++) {
@@ -293,7 +293,7 @@ void func_020722b8(void) {
             v14->mUnk_44 = v14->mUnk_44 + 1;
             v1->mUnk_1c->mUnk_54 = 1;
             PlaySoundEffect(8);
-            func_02034384((u8 *) data_02113de4[data_02113de8->mUnk_04[v1->mUnk_28]].mUnk_08[GetLanguage()]);
+            ShowCaption((u8 *) data_02113de4[data_02113de8->mUnk_04[v1->mUnk_28]].mUnk_08[GetLanguage()]);
         } else {
             v1->mUnk_00 = func_02071cb8;
             func_0207225c();

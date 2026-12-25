@@ -96,17 +96,17 @@ void func_02041654(void) {
     struct Unk02041654Y *v4;
 
     v1 = GetCurrentTask();
-    v2 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mUnk_1c + 0xb];
+    v2 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb];
     v2->mUnk_0c = v2->mUnk_0c + 0xc8;
-    v3 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mUnk_1c + 0xb];
+    v3 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb];
     v3->mUnk_0e = v3->mUnk_0e + 0xc8;
-    v4 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mUnk_1c + 0xb];
+    v4 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb];
     if (v4->mUnk_0c < 0x1000) {
         return;
     }
     v4->mUnk_0c = 0x1000;
-    ((struct Unk02041654Y **) data_0210e3a8)[v1->mUnk_1c + 0xb]->mUnk_0e = 0x1000;
-    v1->mUnk_10 = 1;
+    ((struct Unk02041654Y **) data_0210e3a8)[v1->mStirFrames + 0xb]->mUnk_0e = 0x1000;
+    v1->mRemoveRequested = 1;
 }
 
 void func_02041620(void) {

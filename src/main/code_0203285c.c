@@ -9,79 +9,79 @@
 #include "main/code_02031cc4.h"
 #include "main/code_0206e6a4.h"
 
-void func_0203285c(void) {
-    struct Unk0203285cZ *v1;
-    struct Unk0211399c *v2;
-    s32 v3;
-    s32 v4;
-    s32 *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v16;
-    struct Unk021139dc *v17;
+void StewCheckStir(void) {
+    struct Unk0203285cZ *work;
+    struct Unk0211399c *touch;
+    s32 flags;
+    s32 held;
+    s32 *flagsPtr;
+    s32 sideFlags;
+    s32 sideBit;
+    s32 leftX;
+    s32 touchX;
+    s32 rightX;
+    s32 rereadTouchX;
+    s32 newFlags;
+    s32 swiped;
+    s32 i;
+    s32 set;
+    struct Unk021139dc *random;
 
-    v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    if (IsPictureDown((*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0, 0) != 0) {
-        v1->mUnk_24 = v1->mUnk_24 | 0x20;
+    work = GetCurrentTask();
+    touch = func_0206e770();
+    if (IsPictureDown((*(struct Unk0203285cU *) gStewPictures).mStirPicture, 0) != 0) {
+        work->mFlags = work->mFlags | STEW_FLAG_STIR_HELD;
     }
-    v3 = v1->mUnk_24;
-    v4 = v3 & 0x20;
-    if (v4 == 0) {
+    flags = work->mFlags;
+    held = flags & STEW_FLAG_STIR_HELD;
+    if (held == 0) {
         return;
     }
-    if (v2->mUnk_04 != 1) {
-        v5 = &v1->mUnk_24;
-        v1->mUnk_24 = v3 & 0xffdf;
-        if ((v1->mUnk_24 & 2) != 0) {
-            *v5 = *v5 & 0xfffd;
+    if (touch->mUnk_04 != 1) {
+        flagsPtr = &work->mFlags;
+        work->mFlags = flags & 0xffdf;
+        if ((work->mFlags & STEW_FLAG_SWIPED) != 0) {
+            *flagsPtr = *flagsPtr & 0xfffd;
         }
-        v6 = v1->mUnk_24;
-        v7 = v6 & 2;
-        if (v7 != 0) {
-            v7 = v6 & 0xfffd;
-            v1->mUnk_24 = v7;
+        sideFlags = work->mFlags;
+        sideBit = sideFlags & STEW_FLAG_SWIPED;
+        if (sideBit != 0) {
+            sideBit = sideFlags & 0xfffd;
+            work->mFlags = sideBit;
         }
         return;
     }
-    v8 = (*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0->mX - 3;
-    v9 = v2->mUnk_00;
-    if (v9 <= v8) {
-        v1->mUnk_24 = v3 | 2;
+    leftX = (*(struct Unk0203285cU *) gStewPictures).mStirPicture->mX - 3;
+    touchX = touch->mUnk_00;
+    if (touchX <= leftX) {
+        work->mFlags = flags | STEW_FLAG_SWIPED;
     }
-    v10 = (*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0->mX + 3;
-    v11 = v2->mUnk_00;
-    if (v11 >= v10) {
-        v1->mUnk_24 = v1->mUnk_24 | 2;
+    rightX = (*(struct Unk0203285cU *) gStewPictures).mStirPicture->mX + 3;
+    rereadTouchX = touch->mUnk_00;
+    if (rereadTouchX >= rightX) {
+        work->mFlags = work->mFlags | STEW_FLAG_SWIPED;
     }
-    v12 = v1->mUnk_24;
-    v13 = v12 & 2;
-    if (v13 == 0) {
+    newFlags = work->mFlags;
+    swiped = newFlags & STEW_FLAG_SWIPED;
+    if (swiped == 0) {
         return;
     }
-    if (v13 == 0) {
+    if (swiped == 0) {
         return;
     }
-    v1->mUnk_24 = v12 & 0xffdf;
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-    v1->mUnk_24 = v1->mUnk_24 | 0x100;
+    work->mFlags = newFlags & 0xffdf;
+    work->mFlags = work->mFlags & 0xfffd;
+    work->mFlags = work->mFlags & 0xfffd;
+    work->mFlags = work->mFlags | STEW_FLAG_STIRRING;
     PlaySoundEffect(0x3c);
-    SetPictureAnim((*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0, 0);
-    (*(struct Unk0203285cU *) data_0210b8ac).mUnk_e0->mPriority = 4;
-    ((struct Unk020327f8Z *) AddTask(func_020327f8, 0x15))->mUnk_1c = 0;
-    for (v14 = 0; v14 < v1->mUnk_3e * 3; v14++) {
-        v16 = v14 / 3 + data_0210b87c->mUnk_06;
-        v17 = func_0206eab8();
-        v17->mUnk_00 = v17->mUnk_04 * v17->mUnk_00 + v17->mUnk_08;
-        SetPictureAnim((*(struct Unk0203285cU *) data_0210b8ac).mUnk_00[v14 + 0x3f],
-                       v16 * 3 + 0xb + (u16) ((u32) ((v17->mUnk_00 >> 0x10) * 3) >> 0x10));
+    SetPictureAnim((*(struct Unk0203285cU *) gStewPictures).mStirPicture, 0);
+    (*(struct Unk0203285cU *) gStewPictures).mStirPicture->mPriority = 4;
+    ((struct Unk020327f8Z *) AddTask(AdvanceStewStir, 0x15))->mStirFrames = 0;
+    for (i = 0; i < work->mShownSetCount * 3; i++) {
+        set = i / 3 + gStewRecipe->mFirstIngredient;
+        random = func_0206eab8();
+        random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+        SetPictureAnim((*(struct Unk0203285cU *) gStewPictures).mPictures[i + 0x3f],
+                       set * 3 + 0xb + (u16) ((u32) ((random->mUnk_00 >> 0x10) * 3) >> 0x10));
     }
 }
