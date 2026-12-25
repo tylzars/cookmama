@@ -1,22 +1,15 @@
 #include "main/code_02021b44.h"
-#include "code_020015b0.h"
-#include "main/code_020187d8.h"
-#include "main/code_020194b8.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c078.h"
-#include "main/code_0201f1a4.h"
 #include "main/code_02021928.h"
-#include "main/code_0202a2a0.h"
 #include "main/code_0202ae20.h"
-#include "main/code_0202bb04.h"
 #include "main/code_0202d308.h"
-#include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
-#include "registers.h"
+#include "code_020015b0.h"
+#include "main/code_0201f1a4.h"
+#include "main/code_02027e0c.h"
+#include "main/code_0202dfd8.h"
 
-struct PictureFiles gStepResultOj01Files;
 
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;
@@ -116,12 +109,12 @@ void AdvanceStepResult(void) {
                     return;
                 }
             }
-            work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, -1, 2, 0);
+            work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 2, 0);
             PlacePicture(work->mUnk_44, 0x80, 0x60, 1);
             if (cooking->mCookMode == 4) {
                 if (cooking->mStage.mOutcome == 0) {
                     work->mResultPicture =
-                        CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, PICTURE_SCALED);
+                        CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, PICTURE_SCALED);
                 } else {
                     switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                         case 0:
@@ -137,11 +130,11 @@ void AdvanceStepResult(void) {
                             cell = 6;
                             break;
                     }
-                    work->mResultPicture = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, cell, -1, PICTURE_SCALED);
+                    work->mResultPicture = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, cell, -1, PICTURE_SCALED);
                 }
             } else {
                 work->mResultPicture =
-                    CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult, -1, PICTURE_SCALED);
+                    CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult, -1, PICTURE_SCALED);
             }
             PlacePicture(work->mResultPicture, 0x80, 0x60, 1);
             work->mResultPicture->mScaleY = 0;
@@ -149,7 +142,7 @@ void AdvanceStepResult(void) {
             layers = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((layers & ~4) << 8);
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
-            work->mOj01Picture = CreatePicture(PICTURE_KIND_SUB, &gStepResultOj01Files, -1, 0, 0);
+            work->mOj01Picture = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles[1], -1, 0, 0);
             PlacePicture(work->mOj01Picture, 0x80, 0x60, 0);
             break;
         case 3:

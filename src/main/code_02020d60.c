@@ -1,38 +1,30 @@
-#include "main/code_02020c84.h"
-#include "code_020015b0.h"
+#include "main/code_02020d60.h"
 #include "code_020084c8.h"
-#include "fixed_arctangent.h"
-#include "main/code_02000b44.h"
-#include "main/code_020166d8.h"
-#include "main/code_020187d8.h"
-#include "main/code_020194b8.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c078.h"
-#include "main/code_0201c690.h"
-#include "main/code_0201d884.h"
 #include "main/code_0201e4c8.h"
-#include "main/code_02020884.h"
-#include "main/code_0202a2a0.h"
 #include "main/code_0202ae20.h"
-#include "main/code_0202bb04.h"
 #include "main/code_0202c648.h"
-#include "main/code_0202d308.h"
-#include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02037b8c.h"
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
-#include "registers.h"
+#include "code_020015b0.h"
+#include "fixed_arctangent.h"
+#include "main/code_0201d884.h"
+#include "main/code_02027e0c.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+
+// The files of each element:
+// 0: MG041_sp00
+// 1: MG041_sp10
+// 2: the font
+struct PictureFiles gSeparateSproutsFiles[3];
 
 s32 gSeparateSproutsCounts[3] = {7, 0xc, 0x12};
-u8 gSeparateSproutsPalettePath[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
-s32 gSeparateSproutsDoneCount;
-s32 gSeparateSproutsRemaining;
-s32 gSeparateSproutsCount;
 void (*gSeparateSproutsNextScene)();
-struct PictureFiles gSeparateSproutsFiles;
-struct PictureFiles gSeparateSproutsSp10Files;
-struct PictureFiles gSeparateSproutsFontFiles;
+s32 gSeparateSproutsRemaining;
+s32 gSeparateSproutsDoneCount;
+s32 gSeparateSproutsCount;
 
 void SeparateSproutsInit(void) {
     struct Unk02008cf8B *task;
@@ -71,7 +63,7 @@ void SeparateSproutsExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    files = &gSeparateSproutsFiles;
+    files = gSeparateSproutsFiles;
     fileIndex = 0;
     do {
         ReleasePictureFiles(files);
@@ -103,7 +95,7 @@ void SeparateSproutsLoadBg(void) {
 
     LoadBackground(&backgrounds[0], 0);
     LoadBackground(&backgrounds[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, gSeparateSproutsPalettePath);
+    LoadPaletteRange(0, 1, 5, 8, "data/tonaki/bg/MG_bg54_a00b.NCLR");
     LoadCookUBackgrounds();
 }
 
@@ -119,7 +111,7 @@ void SeparateSproutsLoad(void) {
 
     CreateCookUPictures(0);
     for (fileIndex = 0; fileIndex < 3; fileIndex++) {
-        LoadPictureFiles(&fileNames[fileIndex], &(&gSeparateSproutsFiles)[fileIndex]);
+        LoadPictureFiles(&fileNames[fileIndex], &gSeparateSproutsFiles[fileIndex]);
     }
     LoadFontPalette(3);
 }
@@ -139,7 +131,7 @@ void AdvanceSeparateSprouts(void) {
     switch (state) {
         case 0:
             NopSeparateSprouts(work);
-            PrintStepTitle(&gSeparateSproutsFontFiles);
+            PrintStepTitle(&gSeparateSproutsFiles[2]);
             AddSeparateSproutsTasks();
             AddTask(InitClock, 0x15);
             SetClockFrameCount(0x438);
@@ -217,9 +209,10 @@ void AdvanceSeparateSproutsHint(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            work->mSwingPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, 0xc, -1, PICTURE_ROTATED);
+            work->mSwingPicture =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles[1], 0xc, -1, PICTURE_ROTATED);
             PlacePicture(work->mSwingPicture, 0x80, 0x68, 9);
-            work->mBlinkPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, 0xd, -1, 0);
+            work->mBlinkPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles[1], 0xd, -1, 0);
             PlacePicture(work->mBlinkPicture, 0x80, 0x68, 9);
             work->mState = work->mState + 1;
             break;
@@ -304,10 +297,10 @@ void AdvanceSeparateSproutsItem(void) {
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
             roll = (u32) ((random->mValue >> 0x10) * 0x64) >> 0x10;
             cell = roll % 2 != 0 ? 3 : 8;
-            work->mSproutPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, (u16) cell, -1, 0);
+            work->mSproutPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles[1], (u16) cell, -1, 0);
             PlacePicture(work->mSproutPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
-            work->mRootPicture =
-                CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsSp10Files, work->mSproutPicture->mImageIndex + 1, -1, 0x82);
+            work->mRootPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles[1],
+                                               work->mSproutPicture->mImageIndex + 1, -1, 0x82);
             PlacePicture(work->mRootPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
             work->mState = work->mState + 1;
             break;
@@ -404,7 +397,8 @@ void AdvanceSeparateSproutsItem(void) {
                     work->mProgressFrames = work->mProgressFrames + 1;
                     if (work->mProgressFrames > 0x3c || (work->mHardPullCount == 1 && work->mProgressFrames > 0x28)) {
                         work->mState = 2;
-                        work->mOutcomePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles, -1, 0, PICTURE_FREE_AT_END);
+                        work->mOutcomePicture =
+                            CreatePicture(PICTURE_KIND_3D_CELL, gSeparateSproutsFiles, -1, 0, PICTURE_FREE_AT_END);
                         PlacePicture(work->mOutcomePicture, work->mRootPicture->mX, 0x60, 0xa);
                         PlaySoundEffect(0x74);
                         gSeparateSproutsDoneCount = gSeparateSproutsDoneCount + 1;
@@ -412,7 +406,8 @@ void AdvanceSeparateSproutsItem(void) {
                         work->mState = 2;
                         work->mSproutPicture->mImageIndex += 2;
                         work->mRootPicture->mImageIndex += 2;
-                        work->mOutcomePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateSproutsFiles, -1, 1, PICTURE_FREE_AT_END);
+                        work->mOutcomePicture =
+                            CreatePicture(PICTURE_KIND_3D_CELL, gSeparateSproutsFiles, -1, 1, PICTURE_FREE_AT_END);
                         PlacePicture(work->mOutcomePicture, work->mRootPicture->mX, 0x60, 0xa);
                         PlaySoundEffect(0x24);
                     }
@@ -440,26 +435,4 @@ s32 GetSeparateSproutsItemX(struct SeparateSproutsItemWork *work) {
         left += spacing / 2;
     }
     return left + work->mIndex * spacing;
-}
-
-void PourPotInit(void) {
-    struct Unk02008cf8B *v1;
-
-    v1 = GetCurrentTask();
-    gPourPotRunning = TRUE;
-    gPourPotNextScene = 0;
-    gPourPotRemaining = 0x2710;
-    gPourPotScore = 0;
-    gPourMidPieceCount = 0;
-    PourPotInitDisplay();
-    PourPotLoadBg();
-    PourPotLoad();
-    AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(UpdateTouch, 5);
-    AddTask(UpdateKeys, 5);
-    AddCommonTasks(1);
-    AddTask(AdvancePourPot, 0x10);
-    v1->mUnk_00 = PourPotUpdate;
-    v1->mUnk_14 = PourPotExit;
-    SetDisplaysOn(1);
 }

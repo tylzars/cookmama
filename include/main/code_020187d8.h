@@ -56,7 +56,7 @@ struct RecipeRecord {
 
 struct SingleStepRecord {
     /* 0 */ u8 mUnlockOrder;
-    /* 1 */ u8 mPlayed;
+    /* 1 */ s8 mPlayed;
     /* 2 */ s8 mRecord;
 };
 struct SaveData {

@@ -2,8 +2,11 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Picture;
+struct PourWork;
+struct PictureFiles;
 
 struct PourPotControlWork {
     /* 00 */ u8 pad_00[0x10];
@@ -20,6 +23,38 @@ struct PourPotControlWork {
     /* 44 */ struct Picture *mPictures[10];
 };
 
-extern struct PictureFiles gPourPotSp10Files;
-
 void AdvancePourPotControl(void);
+
+extern s32 gPourPotRunning;
+extern s32 gPourMidPieceCount;
+extern void (*gPourPotNextScene)();
+extern struct PictureFiles gPourPotFiles[5];
+
+void StartPourPotControl(void);
+void CreatePourPotPictures(struct PourWork *work);
+void AdvancePourPot(void);
+void PourPotLoad(void);
+void PourPotLoadBg(void);
+s32 PourPotInitDisplay(void);
+void PourPotExit(void);
+void PourPotUpdate(void);
+
+struct TouchState {
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
+    /* 04 */ u16 mTouch;
+    /* 06 */ u16 mValidity;
+    /* 08 */ u16 mPrevX;
+    /* 0a */ u16 mPrevY;
+    /* 0c */ u16 mPrevTouch;
+    /* 0e */ u16 mPrevValidity;
+    /* 10 */ u16 mPressedX;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mPressed;
+    /* 16 */ u16 mUnk_16;
+};
+
+extern s32 gPourPotRemaining;
+extern s32 gPourPotScore;
+
+void PourPotInit(void);

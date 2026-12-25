@@ -8,7 +8,7 @@
 #include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
 #include "main/code_0201a04c.h"
-#include "main/code_0202a2a0.h"
+#include "main/code_02027e0c.h"
 #include "main/code_0202bb04.h"
 #include "main/code_02053080.h"
 #include "sprite_animation_control.h"

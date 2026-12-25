@@ -1,17 +1,16 @@
 #include "main/code_02021928.h"
-#include "main/code_020187d8.h"
-#include "main/code_020194b8.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c690.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_02053080.h"
 
-struct PictureFiles gStepResultFiles;
+// The files of each element:
+// 0: info_U01_oj00*
+// 1: info_U01_oj01
+struct PictureFiles gStepResultFiles[2];
 
-u8 gStepResultPalettePath[36] = "data/is/menu/obj/info_U01_oj01.NCLR";
+
 
 void StepResultExit(struct StepResultWork *work) {
     s32 i;
@@ -27,7 +26,7 @@ void StepResultExit(struct StepResultWork *work) {
         i++;
         slot++;
     } while (i < 0xa);
-    files = &gStepResultFiles;
+    files = gStepResultFiles;
     j = 0;
     do {
         ReleasePictureFiles(files);
@@ -63,19 +62,19 @@ void StepResultLoad(void) {
     digitIndex = StrlenWrapper(name) - 6;
     name[digitIndex] = result + 0x31;
     for (i = 0; i < 2; i++) {
-        LoadPictureFiles(&fileNames[i], &(&gStepResultFiles)[i]);
+        LoadPictureFiles(&fileNames[i], &gStepResultFiles[i]);
     }
-    LoadPaletteRange(1, 2, 6, 3, gStepResultPalettePath);
+    LoadPaletteRange(1, 2, 6, 3, "data/is/menu/obj/info_U01_oj01.NCLR");
 }
 
 void CreateStepResultPictures(struct StepResultWork *work) {
     struct CookingState *cooking;
 
     cooking = GetCooking();
-    work->mUnk_3c = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, -1, 1, 0);
+    work->mUnk_3c = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 1, 0);
     PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_3c, 0x2000);
-    work->mUnk_40 = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
+    work->mUnk_40 = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
     PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
     if (cooking->mCookMode != 4) {
         return;

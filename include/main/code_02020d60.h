@@ -4,11 +4,7 @@
 #include "main/code_0201c690.h"
 #include "main/code_020194b8.h"
 
-struct SeparateSproutsItemWork;
-struct SeparateSproutsHintWork;
-struct PictureFiles;
 struct Picture;
-struct TouchState;
 
 struct SeparateSproutsItemWork {
     /* 00 */ s32 pad_00[7];
@@ -45,43 +41,22 @@ struct SeparateSproutsHintWork {
     /* 58 */ struct Picture *mBlinkPicture;
 };
 
-struct TouchState {
-    /* 00 */ u16 mX;
-    /* 02 */ u16 mY;
-    /* 04 */ u16 mTouch;
-    /* 06 */ u16 mValidity;
-    /* 08 */ u16 mPrevX;
-    /* 0a */ u16 mPrevY;
-    /* 0c */ u16 mPrevTouch;
-    /* 0e */ u16 mPrevValidity;
-    /* 10 */ u16 mPressedX;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mPressed;
-    /* 16 */ u16 mUnk_16;
-};
-
 extern s32 gSeparateSproutsCounts[];
-extern u8 gSeparateSproutsPalettePath[];
-extern s32 gPourPotRemaining;
-extern s32 gPourPotScore;
 extern s32 gSeparateSproutsDoneCount;
 extern s32 gSeparateSproutsRemaining;
 extern s32 gSeparateSproutsCount;
 extern void (*gSeparateSproutsNextScene)();
-extern struct PictureFiles gSeparateSproutsFiles;
-extern struct PictureFiles gSeparateSproutsSp10Files;
-extern struct PictureFiles gSeparateSproutsFontFiles;
+extern struct PictureFiles gSeparateSproutsFiles[3];
 
-void PourPotInit(void);
-s32 GetSeparateSproutsItemX(struct SeparateSproutsItemWork *work);
-void AdvanceSeparateSproutsItem(void);
-void AdvanceSeparateSproutsHint(void);
-void AddSeparateSproutsTasks(void);
-void NopSeparateSprouts();
-void AdvanceSeparateSprouts(void);
-void SeparateSproutsLoad(void);
-void SeparateSproutsLoadBg(void);
-s32 SeparateSproutsInitDisplay(void);
-void SeparateSproutsExit(void);
-void SeparateSproutsUpdate(void);
 void SeparateSproutsInit(void);
+void SeparateSproutsUpdate(void);
+void SeparateSproutsExit(void);
+s32 SeparateSproutsInitDisplay(void);
+void SeparateSproutsLoadBg(void);
+void SeparateSproutsLoad(void);
+void AdvanceSeparateSprouts(void);
+void NopSeparateSprouts();
+void AddSeparateSproutsTasks(void);
+void AdvanceSeparateSproutsHint(void);
+void AdvanceSeparateSproutsItem(void);
+s32 GetSeparateSproutsItemX(struct SeparateSproutsItemWork *work);

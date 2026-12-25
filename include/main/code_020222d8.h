@@ -3,13 +3,10 @@
 #include "types.h"
 #include "main/code_020187d8.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
+#include "main/code_0201d884.h"
 
-struct PauseWork;
-struct PauseWaitWork;
-struct RecipeChangeView;
 struct PictureFileNames;
-struct Unk020227c4X;
-struct RecipeMarkerWork;
 struct PictureFiles;
 struct Picture;
 
@@ -39,11 +36,6 @@ struct RecipeChangeView {
     /* 9 */ u8 pad_09[0xf];
 };
 
-struct Unk020227c4X {
-    /* 0 */ s32 pad_00[3];
-    /* c */ struct RecipeRecord mUnk_0c[1];
-};
-
 struct RecipeMarkerWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;
@@ -61,7 +53,7 @@ struct RecipeMarkerWork {
 
 extern s32 gRecipeSelectState;
 extern s32 gSelectedRecipe;
-extern struct PictureFiles gRecipeSelectFiles[6];
+extern struct PictureFiles gRecipeSelectFiles[13];
 
 void AdvancePause(void);
 void AdvancePauseWait(void);
@@ -70,3 +62,175 @@ BOOL SetPictureFileNumberOfRecipe(struct PictureFileNames *fileNames, s32 recipe
 void SetBgFileNumberOfRecipe(struct BackgroundFileNames *fileNames, s32 recipeId);
 s32 GetScoreRank(s32 useCurrent, s32 recipeId);
 void AdvanceRecipeMarker(void);
+
+struct NewRecipeWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 pad_24[1];
+    /* 28 */ struct Picture *mFramePicture;
+    /* 2c */ struct Picture *mRecipePicture;
+};
+
+extern s32 gRecipePage;
+extern s32 gRecipePageCount;
+extern s32 gRecipeCount;
+extern s16 gRecipeTable[];
+
+// every unlocked recipe
+#define RECIPE_TABLE_ALL 0
+// recipes of mix group 1, listed when a mix starts
+#define RECIPE_TABLE_MIX_BASE 1
+// recipes of mix group 2, mixed with the first one
+#define RECIPE_TABLE_MIX_WITH 2
+void AdvanceNewRecipePopup(void);
+void BuildRecipeTable(s32 filter);
+
+struct MenuButtonWork {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mKind;
+    /* 28 */ s32 mDelayFrameCount;
+    /* 2c */ s32 pad_2c[5];
+    /* 40 */ void (*mNextSceneFunc)();
+    /* 44 */ struct Picture *mPicture;
+};
+
+extern void (*gRecipeSelectNextScene)();
+extern s32 gFirstMixRecipe;
+extern s32 gNewRecipeShowing;
+extern s32 gRecipePageTurning;
+extern s32 gRecipeCloseRequested;
+extern s32 gConfirmingMix;
+
+void AdvanceRecipeButton(void);
+
+void PrintRecipePrompt(void);
+void PrintNewRecipeText(void);
+void PrintMixName(void);
+
+struct PromptWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mPrevSelected;
+    /* 28 */ s32 mPrevFirstMix;
+    /* 2c */ s32 mPrevScreenState;
+    /* 30 */ s32 pad_30[8];
+    /* 50 */ struct Picture *mPicture;
+};
+
+struct RecipeIconWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mSlot;
+    /* 28 */ s32 mRecipeId;
+    /* 2c */ s32 mShrinking;
+    /* 30 */ s32 mScaleAxis;
+    /* 34 */ s32 mScaleTurnCount;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mSwayBackward;
+    /* 40 */ s32 mSwayAxis;
+    /* 44 */ s32 mSwayTurnCount;
+    /* 48 */ s32 mSwayFrames;
+    /* 4c */ s16 mHomeX;
+    /* 4e */ s16 mHomeY;
+    /* 50 */ struct Picture *mPicture;
+    /* 54 */ struct Picture *mRankPicture;
+    /* 58 */ u8 mUnk_58[0x4];
+    /* 5c */ u8 mUnk_5c[0x4];
+};
+
+void AdvanceRecipePrompt(void);
+void SetupRecipeIconWobble(struct RecipeIconWork *work);
+void PlaceRecipeIcon(struct RecipeIconWork *work);
+
+struct RecipeMarkerWorkView {
+    /* 00 */ s32 pad_00[9];
+    /* 24 */ s32 mRecipeId;
+    /* 28 */ u16 mX;
+    /* 2a */ u16 mY;
+};
+
+void AdvanceRecipeIcon(void);
+
+struct FillerIconWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[3];
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mSlot;
+    /* 28 */ s32 pad_28[10];
+    /* 50 */ struct Picture *mPictures[4];
+};
+
+struct MixPictureWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 pad_24[1];
+    /* 28 */ struct Picture *mRecipePicture;
+    /* 2c */ struct Picture *mUnk_2c;
+    /* 30 */ struct Picture *mUnk_30;
+};
+
+extern struct PictureFiles gRecipeFoodFiles[2];
+
+void AdvanceFillerIcons(void);
+void AddRecipeIcons(s32 page);
+void AdvanceMixPicture(void);
+
+struct MixBannerWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 pad_24[1];
+    /* 28 */ struct Picture *mPicture;
+};
+
+struct RecipeSelectWork {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ struct Picture *mUnk_24;
+    /* 28 */ struct Picture *mUnk_28;
+    /* 2c */ struct Picture *mUnk_2c;
+    /* 30 */ struct Picture *mUnk_30;
+    /* 34 */ struct Picture *mUnk_34;
+    /* 38 */ s32 pad_38[3];
+    /* 44 */ struct Picture *mUnk_44;
+    /* 48 */ struct Picture *mUnk_48;
+    /* 4c */ struct Picture *mUnk_4c;
+};
+
+void AdvanceMixBanner(void);
+void AdvanceRecipePageArrow(void);
+void AddRecipePageArrows(void);
+void RefreshRecipeListPictures(struct RecipeSelectWork *work);
+void CreateRecipeSelectPictures(struct RecipeSelectWork *work);
+void AdvanceRecipeSelect(void);
+
+extern s32 gMixBackgroundShown;
+
+void AdvanceRecipeSelectScroll(void);
+void ReleaseRecipeFoodFiles(void);
+void LoadRecipeFoodFiles(void);
+void RecipeSelectLoad(void);
+void LoadMixRecipeBg(void);
+void RecipeSelectLoadBg(s32 layout);
+void RecipeSelectInitDisplay(void);
+void RecipeSelectExit(void);
+void RecipeSelectUpdate(void);
+void RecipeSelectInit(void);

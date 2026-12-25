@@ -6,7 +6,8 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c078.h"
 #include "main/code_0201c690.h"
-#include "main/code_02020c84.h"
+#include "main/code_02020080.h"
+#include "main/code_02020d60.h"
 
 #define NUMBER_PAD_NONE 0
 #define NUMBER_PAD_ZERO 1

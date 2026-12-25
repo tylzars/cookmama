@@ -27,8 +27,7 @@ struct StepResultWork {
     /* 48 */ struct Picture *mResultPicture;
 };
 
-extern u8 gStepResultPalettePath[];
-extern struct PictureFiles gStepResultFiles;
+extern struct PictureFiles gStepResultFiles[2];
 
 void CreateStepResultPictures(struct StepResultWork *work);
 void StepResultLoad(void);
