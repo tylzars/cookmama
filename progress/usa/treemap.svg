@@ -43,8 +43,7 @@
 <rect class="linked" x="70.7" y="353.0" width="31.90" height="48.0"/>
 <rect class="matched" x="102.6" y="353.0" width="36.92" height="48.0"/>
 <rect class="todo gap" x="144.1" y="76.0" width="80.4" height="52.3" stroke-width="2"/>
-<rect class="linked" x="144.1" y="77.0" width="0.17" height="50.3"/>
-<rect class="matched" x="144.3" y="77.0" width="80.24" height="50.3"/>
+<rect class="matched" x="144.1" y="77.0" width="80.41" height="50.3"/>
 <rect class="todo gap" x="144.1" y="128.3" width="80.4" height="125.4" stroke-width="2"/>
 <rect class="matched" x="144.1" y="129.3" width="80.41" height="123.4"/>
 <rect class="todo gap" x="144.1" y="253.7" width="80.4" height="148.3" stroke-width="2"/>
