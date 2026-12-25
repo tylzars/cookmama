@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_02031cc4.h"
 
 struct Unk02042e20Z;
 struct Unk02043188Z;
@@ -9,8 +10,7 @@ struct Unk020434f0Z;
 struct Unk02043758X;
 struct Unk02043758Y;
 struct Unk020438c4Z;
-struct Unk0204395cY;
-struct Unk0204395cZ;
+struct Unk0204395cT;
 struct Unk020439f0Z;
 struct Unk020d34c4;
 
@@ -73,12 +73,8 @@ struct Unk020438c4Z {
     /* 36 */ u16 mUnk_36;
 };
 
-struct Unk0204395cY {
-    /* 0 */ s32 mUnk_00[2];
-};
-
-struct Unk0204395cZ {
-    /* 0 */ s32 mUnk_00[4];
+struct Unk0204395cT {
+    /* 00 */ struct Unk020379c8 mUnk_00[3];
 };
 
 struct Unk020439f0Z {

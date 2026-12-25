@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk0202f35c;
 struct Unk020552c0Z;
@@ -22,7 +23,6 @@ struct Unk0205df24Y;
 struct Unk0205df24Z;
 struct Unk0205df50Y;
 struct Unk0205dfc4X;
-struct Unk0205e204Y;
 struct Unk0205e204Z;
 struct Unk0205e284X;
 struct Unk0205e284Y;
@@ -161,12 +161,8 @@ struct Unk0205dfc4X {
     /* 3c */ struct Unk020552c0Z *mUnk_3c;
 };
 
-struct Unk0205e204Y {
-    /* 0 */ s32 mUnk_00[2];
-};
-
 struct Unk0205e204Z {
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ struct Unk020226d0 mUnk_00[3];
 };
 
 struct Unk0205e284Z {
@@ -200,7 +196,7 @@ struct Unk0205e4d8Y {
 };
 
 extern struct Unk0205e284X data_02084070;
-extern u8 data_0208408c[];
+extern struct Unk0205e204Z data_0208408c;
 extern s32 (*data_020bc9d0[])();
 extern s32 (*data_02111f68)();
 extern struct Unk020d34c4 data_02111f6c;

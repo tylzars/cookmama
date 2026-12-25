@@ -166,6 +166,15 @@ struct Unk02068368Z {
     /* 0 */ s32 mUnk_00[3];
 };
 
+struct Unk02068368S {
+    /* 0 */ s16 mUnk_00[3];
+};
+
+struct Unk02068368X {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ struct Unk020553c0Y *mUnk_1c[10];
+};
+
 struct Unk020be37c {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;

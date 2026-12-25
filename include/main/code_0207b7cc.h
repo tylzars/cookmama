@@ -17,6 +17,7 @@ struct Unk0207bd88X;
 struct Unk0207bd88_109;
 struct Unk0207bd88_110;
 struct Unk0207bd88_111;
+struct Unk0207bd88_114;
 struct Unk02116cd4;
 
 struct Unk0207bb28X {
@@ -54,6 +55,17 @@ struct Unk0207bd88_110 {
 struct Unk0207bd88_111 {
     /* 00 */ struct Unk0207bd88W mUnk_00;
     /* 10 */ s32 pad_10[1];
+};
+
+struct Unk0207bd88_114 {
+    /* 0 */ u32 mUnk_00_0 : 8;
+    u32 mUnk_00_8 : 6;
+    u32 mUnk_00_14 : 2;
+    u32 mUnk_00_16 : 9;
+    u32 mUnk_00_25 : 3;
+    u32 mUnk_00_28 : 1;
+    u32 mUnk_00_29 : 1;
+    u32 mUnk_00_30 : 2;
 };
 
 extern struct Unk0207bd88T data_02084e44;

@@ -2,22 +2,19 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk0206b714V;
 struct Unk0206b714W;
 struct Unk0206b714Y;
 struct Unk0206b714Z;
-struct Unk0206b854Y;
-struct Unk0206b854Z;
+struct Unk0206b854X;
 struct Unk0206b8d4X;
 struct Unk0206b8d4Y;
 struct Unk0206b8d4Z;
 struct Unk0206ba6cX;
 struct Unk0206bc1cV;
 struct Unk0206bc1cW;
-struct Unk0206bc1cX;
-struct Unk0206bc1cY;
-struct Unk0206bc1cZ;
 struct Unk0206bcf4X;
 struct Unk0206bcf4Z;
 struct Unk0206be8cX;
@@ -26,7 +23,6 @@ struct Unk0206c030V;
 struct Unk0206c030W;
 struct Unk0206c030X;
 struct Unk0206c030Z;
-struct Unk0206c124V;
 struct Unk0206c124X;
 struct Unk0206c124Y;
 struct Unk0206c124Z;
@@ -66,12 +62,8 @@ struct Unk0206b714Z {
     /* 28 */ s32 mUnk_28;
 };
 
-struct Unk0206b854Y {
-    /* 0 */ s32 mUnk_00[2];
-};
-
-struct Unk0206b854Z {
-    /* 0 */ s32 mUnk_00[4];
+struct Unk0206b854X {
+    /* 0 */ struct Unk020226d0 mUnk_00[3];
 };
 
 struct Unk0206b8d4Z {
@@ -92,13 +84,9 @@ struct Unk0206ba6cX {
     /* 2 */ u8 pad_02[0x2];
 };
 
-struct Unk0206bc1cX {
-    /* 0 */ s32 pad_00[1];
-};
-
 struct Unk0206bc1cV {
-    /* 00 */ struct Unk0206bc1cX mUnk_00[13];
-    /* 34 */ struct Unk0206bc1cW *mUnk_34;
+    /* 00 */ s32 pad_00[8];
+    /* 20 */ struct Unk0206bc1cW *mUnk_20[6];
     /* 38 */ s32 pad_38[2];
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
@@ -107,20 +95,10 @@ struct Unk0206bc1cV {
 };
 
 struct Unk0206bc1cW {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s16 mUnk_08;
-};
-
-struct Unk0206bc1cY {
     /* 00 */ s32 pad_00[2];
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ s16 mUnk_08;
     /* 0a */ u8 pad_0a[0x10];
     /* 1a */ u16 mUnk_1a;
-};
-
-struct Unk0206bc1cZ {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
 };
 
 struct Unk0206bcf4X {
@@ -200,14 +178,6 @@ struct Unk0206c030Z {
     /* 20 */ s32 mUnk_20;
 };
 
-struct Unk0206c124V {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 pad_08[1];
-};
-
 struct Unk0206c124X {
     /* 00 */ s32 pad_00[12];
     /* 30 */ struct Unk0206c124Z *mUnk_30;
@@ -274,7 +244,7 @@ struct Unk0206c338Z {
 
 extern struct Unk0206b714V data_0208486c;
 extern struct Unk0206b8d4X data_02084878;
-extern u8 data_02084894[];
+extern struct Unk0206b854X data_02084894;
 extern s32 (*data_020beb1c[])();
 extern u8 data_021134b8[];
 extern s32 (*data_02113520)();
