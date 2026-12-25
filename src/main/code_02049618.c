@@ -310,11 +310,11 @@ void SandwichWaitStart(void) {
     i = 0;
     y = 0x10;
     do {
-        func_0206d8e0(i, &gSandwichSp10Files, 0xf0, y, i);
+        ShowKeptButton(i, &gSandwichSp10Files, 0xf0, y, i);
         i++;
         y += 0x20;
     } while (i < 6);
-    func_0206d8e0(6, &gSandwichSp10Files, 0x10, 0x10, 6);
+    ShowKeptButton(6, &gSandwichSp10Files, 0x10, 0x10, 6);
     *updateSlot = SandwichPlay;
 }
 
@@ -385,7 +385,7 @@ void SandwichPlay(void) {
             }
         }
     }
-    button = func_0206d7c8();
+    button = GetAndClosePressedButton();
     if (button == SANDWICH_BUTTON_REMOVE && work->mDroppingCount == 0 && (work->mFlags & SANDWICH_FLAG_LANDED) == 0) {
         layerCount = work->mLayerCount;
         if (layerCount == 0) {
@@ -396,19 +396,19 @@ void SandwichPlay(void) {
             buttonSlot = 0;
             buttonY = 0x10;
             do {
-                func_0206d8e0(buttonSlot, &gSandwichSp10Files, 0xf0, buttonY, buttonSlot);
+                ShowKeptButton(buttonSlot, &gSandwichSp10Files, 0xf0, buttonY, buttonSlot);
                 buttonSlot++;
                 buttonY += 0x20;
             } while (buttonSlot < 5);
             if (work->mThickLayerCount < SANDWICH_MAX_THICK) {
-                func_0206d8e0(5, &gSandwichSp10Files, 0xf0, 0xb0, 5);
+                ShowKeptButton(5, &gSandwichSp10Files, 0xf0, 0xb0, 5);
             }
         }
         work->mLayerCount = work->mLayerCount - 1;
         gSandwichPictures.mLayerPictures[work->mLayerCount]->mX = -0x64;
         if (work->mLayerKinds[work->mLayerCount] == SANDWICH_KIND_THICK) {
             if (work->mThickLayerCount >= SANDWICH_MAX_THICK) {
-                func_0206d8e0(5, &gSandwichSp10Files, 0xf0, 0xb0, 5);
+                ShowKeptButton(5, &gSandwichSp10Files, 0xf0, 0xb0, 5);
             }
             work->mThickLayerCount = work->mThickLayerCount - 1;
         }
@@ -454,7 +454,7 @@ void SandwichPlay(void) {
             if (kind == SANDWICH_KIND_THICK && (thickCount = work->mThickLayerCount) < SANDWICH_MAX_THICK) {
                 work->mThickLayerCount = thickCount + 1;
                 if (work->mThickLayerCount >= SANDWICH_MAX_THICK) {
-                    func_0206d788(thickButton);
+                    CloseButton(thickButton);
                 }
             }
         }
@@ -465,7 +465,7 @@ void SandwichPlay(void) {
     }
     for (i = 0; i < 6; i++) {
         if (i != SANDWICH_KIND_THICK || work->mThickLayerCount < SANDWICH_MAX_THICK) {
-            func_0206d788(i);
+            CloseButton(i);
         }
     }
 }

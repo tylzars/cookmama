@@ -4,63 +4,63 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk0206ce88X;
+struct PieceCounterWork;
 struct Picture;
-struct Unk02113804;
-struct Unk02113844B;
+struct ButtonWork;
+struct YajiWork;
 
-struct Unk0206ce88X {
-    /* 00 */ void (*mUnk_00)();
+struct PieceCounterWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Picture *mUnk_1c[20];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 1c */ struct Picture *mPictures[20];
+    /* 6c */ s32 mMax;
+    /* 70 */ s32 mCount;
+    /* 74 */ s32 mMode;
 };
 
-struct Unk02113844B {
+struct YajiWork {
     /* 00 */ s32 pad_00[5];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 1c */ void *mFiles;
+    /* 20 */ struct Picture *mPicture;
+    /* 24 */ s32 mState;
+    /* 28 */ s32 mStateFrames;
+    /* 2c */ s32 mSlot;
 };
 
-extern char *data_020bedb8;
-extern char data_020bee5c[];
-extern char data_020bee70[];
-extern char data_020bee84[];
-extern struct Unk0206ce88X *data_02113798;
-extern struct PictureFiles data_0211379c;
-extern struct Unk02113804 *data_02113804[0x10];
-extern struct Unk02113844B *data_02113844[0xa];
-extern struct PictureFiles data_0211386c[];
+extern char *gPieceCounterPaletteName;
+extern char gPieceCounterCharsFormat[];
+extern char gPieceCounterCellsFormat[];
+extern char gPieceCounterPaletteFormat[];
+extern struct PieceCounterWork *gPieceCounterWork;
+extern struct PictureFiles gPieceCounterFiles;
+extern struct ButtonWork *gButtonTasks[0x10];
+extern struct YajiWork *gYajiTasks[0xa];
+extern struct PictureFiles gYajiFiles[];
 
-void func_0206ce88(void);
-void func_0206d0bc(void);
-void func_0206d0c0(void);
-void func_0206d384(void);
-void func_0206d3b0(void);
-void func_0206d3c4(s32 a0);
-void func_0206d4c8(void);
-void func_0206d4f0(s32 a0, s32 a1, s32 a2);
-void func_0206d550(s32 a0, s32 a1);
-void func_0206d580(struct Unk02113804 *a0);
-void func_0206d598(void);
-void func_0206d60c(void);
-void func_0206d6a4(void);
-void func_0206d734(void);
-void func_0206d76c(s32 a0);
-void func_0206d788(s32 a0);
-s32 func_0206d7c8(void);
-s32 func_0206d878(s32 a0);
-void func_0206d8ac(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
-struct Unk02113804 *func_0206d8e0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
-void func_0206d914(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
-void func_0206da04(struct Unk02113844B *a0);
-void func_0206da44(struct Unk02113844B *a0);
+void IncrementPieceCounter(void);
+void NopPieceCounterUpdate(void);
+void CreatePieceCounterPictures(void);
+void PieceCounterStart(void);
+void ReleasePieceCounter(void);
+void LoadPieceCounter(s32 stepNumber);
+void PieceCounterExit(void);
+void ShowPieceCounterEx(s32 stepNumber, s32 max, s32 mode);
+void ShowPieceCounter(s32 stepNumber, s32 max);
+void ButtonExit(struct ButtonWork *work);
+void AdvanceButtonShrink(void);
+void AdvanceButtonPulse(void);
+void AdvanceButtonGrow(void);
+void AdvanceButtonDelay(void);
+void EnableButton(s32 slot);
+void CloseButton(s32 slot);
+s32 GetAndClosePressedButton(void);
+s32 FindFreeButtonSlot(s32 slot);
+void ShowDisabledButton(s32 slot, void *files, s32 x, s32 y, s32 cell);
+struct ButtonWork *ShowKeptButton(s32 slot, void *files, s32 x, s32 y, s32 cell);
+void ShowButton(s32 slot, void *files, s32 x, s32 y, s32 cell);
+void FirstYajiExit(struct YajiWork *work);
+void YajiExit(struct YajiWork *work);

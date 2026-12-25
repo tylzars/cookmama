@@ -7,70 +7,70 @@
 struct Picture;
 struct PictureSource;
 struct Task;
-struct Unk0206c3d4Y;
-struct Unk0206c3d4Z;
-struct Unk0206c8d4Z;
+struct RollSushiItemWork;
+struct RollSushiPickView;
+struct RollSushiStartView;
 struct PictureFiles;
-struct Unk0211372cB;
+struct MeterWork;
 
-struct Unk0206c3d4Y {
+struct RollSushiItemWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Unk0206c3d4Z *mUnk_20;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct RollSushiPickView *mRollWork;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mKind;
 };
 
-struct Unk0206c3d4Z {
+struct RollSushiPickView {
     /* 00 */ s32 pad_00[18];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 48 */ s32 mWantedKind;
+    /* 4c */ s32 mPickedKind;
 };
 
-struct Unk0206c8d4Z {
-    /* 00 */ void (*mUnk_00)();
+struct RollSushiStartView {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Task *mUnk_1c;
+    /* 1c */ struct Task *mGuideTask;
 };
 
-struct Unk0211372cB {
-    /* 00 */ void (*mUnk_00)();
+struct MeterWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Picture *mUnk_1c[3];
-    /* 28 */ s32 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 1c */ struct Picture *mBarPictures[3];
+    /* 28 */ s32 *mValuePtr;
+    /* 2c */ s32 mShownWidth;
+    /* 30 */ s32 mGoal;
+    /* 34 */ BOOL mImmediate;
 };
 
-extern u8 data_020bed98[];
-extern struct PictureFiles data_02113524;
-extern struct PictureFiles data_0211358c;
-extern struct PictureFiles data_0211365c;
-extern struct PictureFiles data_021136c4;
-extern struct Unk0211372cB *data_0211372c;
-extern struct PictureFiles data_02113730;
+extern u8 gMeterPaletteName[];
+extern struct PictureFiles gRollSushiSp10Files;
+extern struct PictureFiles gRollSushiSp11Files;
+extern struct PictureFiles gRollSushiKspFiles;
+extern struct PictureFiles gRollSushiFontFiles;
+extern struct MeterWork *gMeterWork;
+extern struct PictureFiles gMeterFiles;
 
-void func_0206c3d4(void);
-void func_0206c454(void);
-void func_0206c5e8(void);
-void func_0206c8d4(void);
-void func_0206c93c(void);
-void func_0206c970(void);
-s32 func_0206c9f8(void);
-void func_0206ca80(void);
-void func_0206ca9c(void);
-void func_0206cad8(void);
-s32 func_0206cb6c(void);
-void func_0206cba8(void);
-struct Picture *func_0206cc54(void);
-void func_0206cd50(void);
-void func_0206cd7c(void);
-void func_0206cd90(void);
-void func_0206cdf8(void);
-void func_0206ce20(s32 *a0, s32 a1, s32 a2);
-void func_0206ce78(void *a0, s32 a1);
+void AdvanceRollSushiItem(void);
+void RollSushiItemInit(void);
+void RollSushiCreatePictures(void);
+void RollSushiStart(void);
+void RollSushiRelease(void);
+void RollSushiLoad(void);
+s32 RollSushiLoadScreen(void);
+void RollSushiExit(void);
+void RollSushiUpdate(void);
+void RollSushiInit(void);
+BOOL IsMeterCaughtUp(void);
+void AdvanceMeter(void);
+struct Picture *CreateMeterPictures(void);
+void MeterStart(void);
+void ReleaseMeter(void);
+void LoadMeter(void);
+void MeterExit(void);
+void ShowMeterEx(s32 *value, s32 goal, BOOL immediate);
+void ShowMeter(void *value, s32 goal);

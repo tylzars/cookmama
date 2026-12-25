@@ -16,7 +16,7 @@ struct StuffPieceWork {
     /* 04 */ s32 pad_04[6];
     /* 1c */ struct Picture *mPicture;
     /* 20 */ struct Picture *mSecondPicture;
-    /* 24 */ struct Unk020693dcZ *mWork;
+    /* 24 */ struct StuffWork *mWork;
     /* 28 */ s32 mIndex;
     /* 2c */ s32 mAngleSum;
     /* 30 */ s32 mPrevAngle;
@@ -28,8 +28,8 @@ extern struct SauteTossRecipe gSauteTossRecipes[];
 extern u8 gSauteTossBgPaletteName[];
 extern struct PictureFiles gSauteTossFontFiles[];
 extern struct PictureFiles gSauteTossMainFontFiles[];
-extern s32 data_02113104;
-extern struct PictureFiles data_02113170;
+extern s32 gStuffVariant;
+extern struct PictureFiles gStuffSp10Files;
 
 void SauteTossStart(void);
 void SauteTossRelease(void);

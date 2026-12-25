@@ -123,7 +123,7 @@ void AdvanceSpringRollSlideOut(void) {
     if (work->mStateFrames != 0x1e) {
         return;
     }
-    func_0206ce88();
+    IncrementPieceCounter();
     work->mStateFrames = 0;
     work->mStep = 0;
     FreePictureAnim(work->mWrapPicture);
@@ -283,7 +283,7 @@ void PeelShrimpStart(void) {
     }
     roundCount = gPeelShrimpVariant == 0 ? 5 : 0xa;
     work->mMashCount = roundCount;
-    func_0206d550(0x28, work->mMashCount);
+    ShowPieceCounter(0x28, work->mMashCount);
     PeelShrimpCreatePictures();
     work->mUpdateCallback = PeelShrimpWaitStart;
 }
@@ -387,7 +387,7 @@ void AdvancePeelShrimpSlideOut(void) {
     }
     work->mStateFrames = 0;
     work->mGuideTask->mRemoveRequested = TRUE;
-    func_0206ce88();
+    IncrementPieceCounter();
     work->mDoneCount = work->mDoneCount + 1;
     if (work->mDoneCount < work->mRoundCount || GetCooking()->mCookMode == 4) {
         work->mState = 0;

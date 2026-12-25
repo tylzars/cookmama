@@ -219,7 +219,7 @@ void func_0205edb0(void) {
     CreateFirstYaji(&data_02112114);
     v2 = GetCooking()->mUnk_14 == 0 ? 3 : 5;
     v1->mUnk_60 = v2;
-    func_0206d550(0x1a, v1->mUnk_60);
+    ShowPieceCounter(0x1a, v1->mUnk_60);
     func_0205ec20();
     v1->mUnk_00 = func_0205ebdc;
 }
@@ -432,7 +432,7 @@ void func_0205e5cc(void) {
         return;
     }
     v1->mUnk_5c = 0;
-    func_0206ce88();
+    IncrementPieceCounter();
     v1->mUnk_58 = v1->mUnk_58 + 1;
     if (v1->mUnk_58 < v1->mUnk_60 || GetCooking()->mCookMode == 4) {
         v1->mUnk_00 = func_0205e4d8;

@@ -209,7 +209,7 @@ void DeepFryPlay(void) {
                     work->mFlags |= 0x100;
                 }
                 if (gDeepFryPieces[i].mDoneness == 2) {
-                    func_0206ce88();
+                    IncrementPieceCounter();
                 }
                 work->mServedCount++;
                 work->mDoneCount++;

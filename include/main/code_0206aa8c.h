@@ -3,89 +3,91 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0206aa8cX;
-struct Unk0206abe4Z;
-struct Unk0206ac78Y;
-struct Unk0206af00X;
-struct Unk0206b12cW;
+struct SushiRiceCirclerWork;
+struct SushiRiceButtonWork;
+struct SushiRiceGuideWork;
+struct SushiRicePieceWork;
+struct SushiRiceWork;
 struct Unk0206c5e8W;
 struct PictureFiles;
 struct Picture;
 
-struct Unk0206aa8cX {
-    /* 00 */ void (*mUnk_00)();
+struct SushiRiceCirclerWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Unk0206b12cW *mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct SushiRiceWork *mRiceWork;
+    /* 24 */ s32 mTurnFrames;
 };
 
-struct Unk0206abe4Z {
+struct SushiRiceButtonWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ struct Unk0206c5e8W *mUnk_20;
+    /* 20 */ struct Unk0206c5e8W *mRiceWork;
 };
 
-struct Unk0206ac78Y {
-    /* 00 */ void (*mUnk_00)();
+struct SushiRiceGuideWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mBlinkFrames;
 };
 
-struct Unk0206af00X {
-    /* 00 */ void (*mUnk_00)();
+struct SushiRicePieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Unk0206b12cW *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ struct Picture *mBackPicture;
+    /* 24 */ struct SushiRiceWork *mRiceWork;
+    /* 28 */ s32 mIndex;
 };
 
-struct Unk0206b12cW {
-    /* 00 */ void (*mUnk_00)();
+struct SushiRiceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Unk0206ac78Y *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 1c */ struct Picture *mFanPicture;
+    /* 20 */ struct Picture *mBlowPromptPicture;
+    /* 24 */ struct SushiRiceGuideWork *mGuideTask;
+    /* 28 */ s32 mState;
+// Strokes done this round; the circler sets it to 1 when it has gone round.
+    /* 2c */ s32 mStrokeCount;
+    /* 30 */ s32 mRoundCount;
+    /* 34 */ s32 mStateFrames;
+// The circler's angle; while stroking, TRUE once a stroke reached the bottom.
+    /* 38 */ s32 mCircleAngle;
+    /* 3c */ s32 mStrokeState;
     /* 40 */ u8 pad_40[0x2];
-    /* 42 */ s16 mUnk_42;
+    /* 42 */ s16 mLastTouchY;
 };
 
-extern void (*data_020be964[])();
-extern void (*data_0211337c)();
-extern struct PictureFiles data_02113380;
-extern struct PictureFiles data_021133e8[];
-extern struct PictureFiles data_02113450[];
+extern void (*gSushiRicePlayFuncs[])();
+extern void (*gSushiRiceNextScene)();
+extern struct PictureFiles gSushiRiceSp00Files;
+extern struct PictureFiles gSushiRiceSp01Files[];
+extern struct PictureFiles gSushiRiceSp10Files[];
 
-void func_0206aa8c(void);
-void func_0206ab88(void);
-void func_0206abe4(void);
-void func_0206ac34(void);
-void func_0206ac78(void);
-void func_0206ad64(void);
-void func_0206add4(void);
-void func_0206af00(void);
-void func_0206af60(void);
-void func_0206b084(void);
-void func_0206b090(void);
-void func_0206b12c(void);
-void func_0206b364(void);
-void func_0206b3b8(void);
-void func_0206b464(void);
-void func_0206b4b8(void);
-void func_0206b594(void);
-void func_0206b5f4(void);
-void func_0206b624(void);
+void AdvanceSushiRiceCircler(void);
+void SushiRiceCirclerInit(void);
+void AdvanceSushiRiceButtonWait(void);
+void AdvanceSushiRiceButtonShow(void);
+void AdvanceSushiRiceGuide(void);
+void SushiRiceGuideInit(void);
+void AdvanceSushiRicePieceWaitStroke(void);
+void AdvanceSushiRicePieceWaitCircle(void);
+void SushiRicePieceInit(void);
+void NopSushiRiceDone(void);
+void AdvanceSushiRiceFanOut(void);
+void AdvanceSushiRiceStroke(void);
+void AdvanceSushiRiceWaitBlow(void);
+void AdvanceSushiRiceFanIn(void);
+void AdvanceSushiRiceCircle(void);
+void SushiRiceWaitEnd(void);
+void SushiRicePlay(void);
+void SushiRiceWaitStart(void);
+void SushiRiceCreatePictures(void);

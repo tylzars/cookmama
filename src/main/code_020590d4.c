@@ -182,7 +182,7 @@ void TearLeafStart(void) {
     } else {
         SetClockFrameCount(0x384);
     }
-    func_0206d550(0xf, 0xc);
+    ShowPieceCounter(0xf, 0xc);
     TearLeafCreatePictures();
     *update = TearLeafWaitStart;
 }
@@ -254,7 +254,7 @@ void TearLeafPlay(void) {
             if (distance < TEAR_LEAF_RIP_DISTANCE) {
                 PlaySoundEffect(0x5b);
                 work->mGoodCount = work->mGoodCount + 1;
-                func_0206ce88();
+                IncrementPieceCounter();
             } else {
                 PlaySoundEffect(0x5c);
                 if (GetCooking()->mCookMode == 4) {

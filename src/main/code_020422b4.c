@@ -202,7 +202,7 @@ void CoatFoodsStart(void) {
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x708);
-    func_0206d550(0x2e, 4);
+    ShowPieceCounter(0x2e, 4);
     work->mUpdateCallback = CoatFoodsWaitStart;
 }
 
@@ -382,7 +382,7 @@ void CoatFoodsPlay(void) {
                 work->mTargetX = work->mDoneCount * 0x14 + 0xaa;
                 work->mTargetY = 0x2a;
                 work->mState = COAT_FOODS_STATE_PICK;
-                func_0206ce88();
+                IncrementPieceCounter();
                 work->mDoneCount = work->mDoneCount + 1;
                 work->mPieceDone[work->mPieceIndex] = TRUE;
                 if (work->mDoneCount < 4) {

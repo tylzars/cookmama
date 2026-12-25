@@ -483,7 +483,7 @@ void FoldDumplingStart(void) {
     } else {
         SetClockFrameCount(0x708);
     }
-    func_0206d550(0x26, 5);
+    ShowPieceCounter(0x26, 5);
     FoldDumplingCreatePictures();
     *updateCallback = FoldDumplingWaitStart;
 }

@@ -43,7 +43,7 @@ void CutWaitEnd(void) {
 
     work = GetCurrentTask();
     scene = GetCooking();
-    if (func_0206cb6c() == 0) {
+    if (IsMeterCaughtUp() == FALSE) {
         return;
     }
     if (work->mStateFrames == 0xa) {

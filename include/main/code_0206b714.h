@@ -4,52 +4,54 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
+// The second filling group of the items.
+#define ROLL_SUSHI_KIND_SECOND_FILLING 3
 struct GuideWork;
-struct Unk0206c030V;
+struct RollSushiWork;
 struct PictureFiles;
 struct Picture;
 
-struct Unk0206c030V {
-    /* 00 */ void (*mUnk_00)();
+struct RollSushiWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct GuideWork *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20[6];
-    /* 38 */ struct Picture *mUnk_38;
-    /* 3c */ struct Picture *mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u16 mUnk_50;
-    /* 52 */ u16 mUnk_52;
+    /* 1c */ struct GuideWork *mGuideTask;
+    /* 20 */ struct Picture *mRollPictures[6];
+    /* 38 */ struct Picture *mTapGuidePicture;
+    /* 3c */ struct Picture *mSecondTapGuidePicture;
+    /* 40 */ s32 mRollCount;
+    /* 44 */ s32 mState;
+    /* 48 */ s32 mWantedKind;
+    /* 4c */ s32 mPickedKind;
+    /* 50 */ u16 mFoldState;
+    /* 52 */ u16 mLastTouchX;
     /* 54 */ u8 pad_54[0x2];
-    /* 56 */ u16 mUnk_56;
+    /* 56 */ u16 mStateFrames;
 };
 
-extern void (*data_020beb1c[])();
-extern struct PictureFiles data_021134b8[];
-extern void (*data_02113520)();
-extern struct PictureFiles data_021135f4;
+extern void (*gRollSushiPlayFuncs[])();
+extern struct PictureFiles gSushiRiceFontFiles[];
+extern void (*gRollSushiNextScene)();
+extern struct PictureFiles gRollSushiSp00Files;
 
-void func_0206b714(void);
-void func_0206b820(void);
-void func_0206b854(void);
-s32 func_0206b8d4(void);
-void func_0206b95c(void);
-void func_0206b978(void);
-void func_0206b9b4(void);
-void func_0206ba5c(struct GuideWork *a0);
-void func_0206ba6c(void);
-void func_0206bb90(void);
-void func_0206bc10(void);
-void func_0206bc1c(void);
-void func_0206bcf4(void);
-void func_0206be8c(void);
-void func_0206c030(void);
-void func_0206c124(void);
-void func_0206c1fc(void);
-void func_0206c2b8(void);
-void func_0206c338(void);
-void func_0206c3a4(void);
+void SushiRiceStart(void);
+void SushiRiceRelease(void);
+void SushiRiceLoad(void);
+s32 SushiRiceLoadScreen(void);
+void SushiRiceExit(void);
+void SushiRiceUpdate(void);
+void SushiRiceInit(void);
+void RollSushiGuideExit(struct GuideWork *work);
+void AdvanceRollSushiGuide(void);
+void RollSushiGuideInit(void);
+void NopRollSushiDone(void);
+void AdvanceRollSushiSlideOut(void);
+void AdvanceRollSushiFoldRight(void);
+void AdvanceRollSushiFoldLeft(void);
+void AdvanceRollSushiPickFilling(void);
+void AdvanceRollSushiAddRice(void);
+void AdvanceRollSushiPickSeaweed(void);
+void RollSushiWaitEnd(void);
+void RollSushiPlay(void);
+void RollSushiWaitStart(void);

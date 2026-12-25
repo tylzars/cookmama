@@ -20,167 +20,168 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_021135f4;
+struct PictureFiles gRollSushiSp00Files;
 
-u8 data_020bed98[32] = "data/com/obj/MG012_up00.NCLR";
-struct PictureFiles data_02113524;
-struct PictureFiles data_0211358c;
-struct PictureFiles data_0211365c;
-struct PictureFiles data_021136c4;
-struct Unk0211372cB *data_0211372c;
-struct PictureFiles data_02113730;
+u8 gMeterPaletteName[32] = "data/com/obj/MG012_up00.NCLR";
+struct PictureFiles gRollSushiSp10Files;
+struct PictureFiles gRollSushiSp11Files;
+struct PictureFiles gRollSushiKspFiles;
+struct PictureFiles gRollSushiFontFiles;
+struct MeterWork *gMeterWork;
+struct PictureFiles gMeterFiles;
 
-void func_0206ce78(void *a0, s32 a1) {
-    func_0206ce20(a0, a1, 0);
+// A meter whose bar fills as the value nears the goal; it eases one pixel a frame.
+void ShowMeter(void *value, s32 goal) {
+    ShowMeterEx(value, goal, FALSE);
 }
 
-void func_0206ce20(s32 *a0, s32 a1, s32 a2) {
-    struct Unk0211372cB *v1;
+void ShowMeterEx(s32 *value, s32 goal, BOOL immediate) {
+    struct MeterWork *work;
 
-    func_0206cd90();
-    v1 = (struct Unk0211372cB *) AddTask(func_0206cd50, 0x10);
-    data_0211372c = v1;
-    v1->mUnk_28 = a0;
-    data_0211372c->mUnk_30 = a1;
-    data_0211372c->mUnk_34 = a2;
-    data_0211372c->mUnk_14 = func_0206cdf8;
+    LoadMeter();
+    work = (struct MeterWork *) AddTask(MeterStart, 0x10);
+    gMeterWork = work;
+    work->mValuePtr = value;
+    gMeterWork->mGoal = goal;
+    gMeterWork->mImmediate = immediate;
+    gMeterWork->mExitCallback = MeterExit;
 }
 
-void func_0206cdf8(void) {
-    data_0211372c = 0;
+void MeterExit(void) {
+    gMeterWork = NULL;
     FreeAllPictures();
-    func_0206cd7c();
+    ReleaseMeter();
 }
 
-void func_0206cd90(void) {
-    struct PictureFileNames b4 = {{2, "data/com/obj/MG012_up00.NCGR", 0, "data/com/obj/MG012_up00.NCER"}};
+void LoadMeter(void) {
+    struct PictureFileNames names = {{2, "data/com/obj/MG012_up00.NCGR", 0, "data/com/obj/MG012_up00.NCER"}};
 
-    LoadPictureFiles(&b4, &data_02113730);
-    LoadPaletteRange(1, 2, 0, 3, data_020bed98);
+    LoadPictureFiles(&names, &gMeterFiles);
+    LoadPaletteRange(1, 2, 0, 3, gMeterPaletteName);
 }
 
-void func_0206cd7c(void) {
-    ReleasePictureFiles(&data_02113730);
+void ReleaseMeter(void) {
+    ReleasePictureFiles(&gMeterFiles);
 }
 
-void func_0206cd50(void) {
-    func_0206cc54();
-    data_0211372c->mUnk_00 = func_0206cba8;
+void MeterStart(void) {
+    CreateMeterPictures();
+    gMeterWork->mUpdateCallback = AdvanceMeter;
 }
 
-struct Picture *func_0206cc54(void) {
-    struct Picture *v1;
-    struct Picture *v2;
-    s32 v3;
-    s32 v4;
-    struct Picture *v5;
+struct Picture *CreateMeterPictures(void) {
+    struct Picture *backPicture;
+    struct Picture *frontPicture;
+    s32 i;
+    s32 noAnim;
+    struct Picture *barPicture;
 
-    v1 = CreatePicture(4, &data_02113730, 0, -1, 0);
-    v1->mX = 0x80;
-    v1->mY = 0x60;
-    v1->mPriority = 2;
-    v2 = CreatePicture(4, &data_02113730, 1, -1, 0);
-    v3 = 0;
-    v2->mX = 0x80;
-    v2->mY = 0x60;
-    v2->mPriority = v3;
-    v4 = -1;
+    backPicture = CreatePicture(4, &gMeterFiles, 0, -1, 0);
+    backPicture->mX = 0x80;
+    backPicture->mY = 0x60;
+    backPicture->mPriority = 2;
+    frontPicture = CreatePicture(4, &gMeterFiles, 1, -1, 0);
+    i = 0;
+    frontPicture->mX = 0x80;
+    frontPicture->mY = 0x60;
+    frontPicture->mPriority = i;
+    noAnim = -1;
     do {
-        data_0211372c->mUnk_1c[v3] = CreatePicture(4, &data_02113730, 7, v4, 0);
-        data_0211372c->mUnk_1c[v3]->mX = 8;
-        data_0211372c->mUnk_1c[v3]->mY = 0x60;
-        v5 = data_0211372c->mUnk_1c[v3];
-        v3++;
-        v5->mPriority = 1;
-    } while (v3 < 3);
-    return v5;
+        gMeterWork->mBarPictures[i] = CreatePicture(4, &gMeterFiles, 7, noAnim, 0);
+        gMeterWork->mBarPictures[i]->mX = 8;
+        gMeterWork->mBarPictures[i]->mY = 0x60;
+        barPicture = gMeterWork->mBarPictures[i];
+        i++;
+        barPicture->mPriority = 1;
+    } while (i < 3);
+    return barPicture;
 }
 
-void func_0206cba8(void) {
-    struct Unk0211372cB *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0211372cB *v6;
-    s32 v7;
-    struct Picture *v8;
+void AdvanceMeter(void) {
+    struct MeterWork *work;
+    s32 width;
+    s32 shown;
+    s32 upperWidth;
+    s32 i;
+    struct MeterWork *current;
+    s32 barWidth;
+    struct Picture *bar;
 
-    v1 = data_0211372c;
-    v2 = *v1->mUnk_28 * 0xf0 / v1->mUnk_30;
-    if (v2 == 0) {
+    work = gMeterWork;
+    width = *work->mValuePtr * 0xf0 / work->mGoal;
+    if (width == 0) {
         return;
     }
-    if (v1->mUnk_34 != 0) {
-        v1->mUnk_2c = v2;
+    if (work->mImmediate != FALSE) {
+        work->mShownWidth = width;
     } else {
-        v3 = v1->mUnk_2c;
-        v4 = v2 + 1;
-        if (v3 < v4) {
-            v1->mUnk_2c = v3 + 1;
-        } else if (v3 > v4) {
-            v1->mUnk_2c = v3 - 1;
+        shown = work->mShownWidth;
+        upperWidth = width + 1;
+        if (shown < upperWidth) {
+            work->mShownWidth = shown + 1;
+        } else if (shown > upperWidth) {
+            work->mShownWidth = shown - 1;
         } else {
-            v1->mUnk_2c = v2;
+            work->mShownWidth = width;
         }
     }
-    for (v5 = 0; v5 < 3; v5++) {
-        v6 = data_0211372c;
-        v7 = v6->mUnk_2c - v5 * 0x60;
-        if (v7 <= 0) {
+    for (i = 0; i < 3; i++) {
+        current = gMeterWork;
+        barWidth = current->mShownWidth - i * 0x60;
+        if (barWidth <= 0) {
             return;
         }
-        v8 = v6->mUnk_1c[v5];
-        v8->mX = v7 + 8;
+        bar = current->mBarPictures[i];
+        bar->mX = barWidth + 8;
     }
 }
 
-s32 func_0206cb6c(void) {
-    struct Unk0211372cB *v1;
+BOOL IsMeterCaughtUp(void) {
+    struct MeterWork *work;
 
-    v1 = data_0211372c;
-    return v1->mUnk_2c == *v1->mUnk_28 * 0xf0 / v1->mUnk_30;
+    work = gMeterWork;
+    return work->mShownWidth == *work->mValuePtr * 0xf0 / work->mGoal;
 }
 
-void func_0206cad8(void) {
-    struct Unk02008cf8B *v1;
+void RollSushiInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_02113520 = 0;
-    func_0206c9f8();
-    func_0206c970();
+    task = GetCurrentTask();
+    gRollSushiNextScene = NULL;
+    RollSushiLoadScreen();
+    RollSushiLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0206c8d4, 0x10);
-    v1->mUnk_00 = func_0206ca9c;
-    v1->mUnk_14 = func_0206ca80;
+    AddTask(RollSushiStart, 0x10);
+    task->mUnk_00 = RollSushiUpdate;
+    task->mUnk_14 = RollSushiExit;
     SetDisplaysOn(1);
 }
 
-void func_0206ca9c(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void RollSushiUpdate(void) {
+    struct Unk0202f834Z *work;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02113520;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02113520 = 0;
+    work = GetCurrentTask();
+    nextScene = gRollSushiNextScene;
+    if (nextScene != NULL) {
+        work->mNextSceneFunc = nextScene;
+        work->mUpdateCallback = FadeOutToNextScene;
+        gRollSushiNextScene = NULL;
     }
 }
 
-void func_0206ca80(void) {
+void RollSushiExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0206c93c();
+    RollSushiRelease();
 }
 
-s32 func_0206c9f8(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 RollSushiLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
         0,
         0,
@@ -188,17 +189,17 @@ s32 func_0206c9f8(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0206c970(void) {
-    struct PictureFileNames v1[4] = {
+void RollSushiLoad(void) {
+    struct PictureFileNames names[4] = {
         {{0, 0, "data/yama/sp/MG069_sp10.NCBR", "data/yama/sp/MG069_sp10.NCER", 0, "data/yama/sp/MG069_sp10.NCLR"}},
         {{0, 0, "data/yama/sp/MG069_sp11.NCBR", "data/yama/sp/MG069_sp11.NCER", "data/yama/sp/MG069_sp11.NANR",
           "data/yama/sp/MG069_sp11.NCLR"}},
@@ -206,168 +207,170 @@ void func_0206c970(void) {
           "data/yama/sp/MG069_sp00.NCLR"}},
         {{0, 0, "data/com/obj/MG_a_ksp02.NCBR", "data/com/obj/MG_a_ksp02.NCER", 0, "data/com/obj/MG_a_ksp02.NCLR"}}};
 
-    LoadPictureFiles(&v1[0], &data_02113524);
-    LoadPictureFiles(&v1[1], &data_0211358c);
-    LoadPictureFiles(&v1[2], &data_021135f4);
-    LoadPictureFiles(&v1[3], &data_0211365c);
+    LoadPictureFiles(&names[0], &gRollSushiSp10Files);
+    LoadPictureFiles(&names[1], &gRollSushiSp11Files);
+    LoadPictureFiles(&names[2], &gRollSushiSp00Files);
+    LoadPictureFiles(&names[3], &gRollSushiKspFiles);
     CreateCookUPictures(0);
-    LoadFontFiles(2, &data_021136c4);
+    LoadFontFiles(2, &gRollSushiFontFiles);
 }
 
-void func_0206c93c(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void RollSushiRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02113524;
-    v2 = 0;
+    files = &gRollSushiSp10Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_0206c8d4(void) {
-    struct Unk0206c8d4Z *v1;
+void RollSushiStart(void) {
+    struct RollSushiStartView *work;
 
-    v1 = GetCurrentTask();
-    PrintStepTitle(&data_021136c4);
+    work = GetCurrentTask();
+    PrintStepTitle(&gRollSushiFontFiles);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x708);
-    func_0206d550(0x45, 6);
-    func_0206c5e8();
-    v1->mUnk_1c = AddTask(func_0206bb90, 0x11);
-    v1->mUnk_00 = func_0206c3a4;
+    ShowPieceCounter(0x45, 6);
+    RollSushiCreatePictures();
+    work->mGuideTask = AddTask(RollSushiGuideInit, 0x11);
+    work->mUpdateCallback = RollSushiWaitStart;
 }
 
-void func_0206c5e8(void) {
-    struct Unk0206c5e8W *v1;
-    struct Picture *v2;
-    struct Task *v3;
-    s32 v4;
+void RollSushiCreatePictures(void) {
+    struct Unk0206c5e8W *work;
+    struct Picture *picture;
+    struct Task *item;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_021135f4, 0, -1, 0);
-    v2->mX = 0x30;
-    v2->mY = 0x60;
-    v2->mPriority = 0x32;
-    v2 = CreatePicture(1, &data_02113524, 6, -1, 0);
-    v2->mX = 0x38;
-    v2->mY = 0x68;
-    v2->mPriority = 0x28;
-    v2 = CreatePicture(1, &data_0211365c, 0, -1, 0);
-    v2->mX = 0xc0;
-    v2->mY = 0x30;
-    v2->mPriority = 0x32;
-    for (v4 = 0; v4 < 2; v4++) {
-        v2 = CreatePicture(1, &data_0211365c, 3, -1, 0);
-        v2->mX = 0xe0 - v4 * 0x40;
-        v2->mY = 0x90;
-        v2->mPriority = 0x32;
+    work = GetCurrentTask();
+    picture = CreatePicture(1, &gRollSushiSp00Files, 0, -1, 0);
+    picture->mX = 0x30;
+    picture->mY = 0x60;
+    picture->mPriority = 0x32;
+    picture = CreatePicture(1, &gRollSushiSp10Files, 6, -1, 0);
+    picture->mX = 0x38;
+    picture->mY = 0x68;
+    picture->mPriority = 0x28;
+    picture = CreatePicture(1, &gRollSushiKspFiles, 0, -1, 0);
+    picture->mX = 0xc0;
+    picture->mY = 0x30;
+    picture->mPriority = 0x32;
+    for (i = 0; i < 2; i++) {
+        picture = CreatePicture(1, &gRollSushiKspFiles, 3, -1, 0);
+        picture->mX = 0xe0 - i * 0x40;
+        picture->mY = 0x90;
+        picture->mPriority = 0x32;
     }
-    for (v4 = 0; v4 < 4; v4++) {
-        v1->mUnk_20[v4] = CreatePicture(1, &data_0211358c, 0, -1, 0);
-        v1->mUnk_20[v4]->mX = 0x80;
-        v1->mUnk_20[v4]->mY = 0x48;
-        v1->mUnk_20[v4]->mPriority = v4 < 2 ? 0xb - v4 : 0x1e;
-        v1->mUnk_20[v4]->mAlpha = 0;
+    for (i = 0; i < 4; i++) {
+        work->mUnk_20[i] = CreatePicture(1, &gRollSushiSp11Files, 0, -1, 0);
+        work->mUnk_20[i]->mX = 0x80;
+        work->mUnk_20[i]->mY = 0x48;
+        work->mUnk_20[i]->mPriority = i < 2 ? 0xb - i : 0x1e;
+        work->mUnk_20[i]->mAlpha = 0;
     }
-    v1->mUnk_20[4] = CreatePicture(1, &data_0211358c, 0x20, -1, 0);
-    v1->mUnk_20[4]->mX = 0x80;
-    v1->mUnk_20[4]->mY = 0x48;
-    v1->mUnk_20[4]->mPriority = 0x15;
-    v1->mUnk_20[4]->mAlpha = 0;
-    v1->mUnk_20[5] = CreatePicture(1, &data_02113524, 1, -1, 0);
-    v1->mUnk_20[5]->mX = 0x80;
-    v1->mUnk_20[5]->mY = 0x38;
-    v1->mUnk_20[5]->mPriority = 0x14;
-    v1->mUnk_20[5]->mAlpha = 0;
-    for (v4 = 0; v4 < 2; v4++) {
-        v1->mUnk_20[v4 + 6] = CreatePicture(1, &data_021135f4, 0, 2, 0);
-        v1->mUnk_20[v4 + 6]->mPriority = 0xa;
-        v1->mUnk_20[v4 + 6]->mAlpha = 0;
+    work->mUnk_20[4] = CreatePicture(1, &gRollSushiSp11Files, 0x20, -1, 0);
+    work->mUnk_20[4]->mX = 0x80;
+    work->mUnk_20[4]->mY = 0x48;
+    work->mUnk_20[4]->mPriority = 0x15;
+    work->mUnk_20[4]->mAlpha = 0;
+    work->mUnk_20[5] = CreatePicture(1, &gRollSushiSp10Files, 1, -1, 0);
+    work->mUnk_20[5]->mX = 0x80;
+    work->mUnk_20[5]->mY = 0x38;
+    work->mUnk_20[5]->mPriority = 0x14;
+    work->mUnk_20[5]->mAlpha = 0;
+    for (i = 0; i < 2; i++) {
+        work->mUnk_20[i + 6] = CreatePicture(1, &gRollSushiSp00Files, 0, 2, 0);
+        work->mUnk_20[i + 6]->mPriority = 0xa;
+        work->mUnk_20[i + 6]->mAlpha = 0;
     }
-    for (v4 = 0; v4 < 6; v4++) {
-        v3 = AddTask(func_0206c454, 0x11);
-        v3->mUnk_20 = v1;
-        v3->mUnk_24 = v4;
-        v3->mUnk_28 = 1;
-        v3 = AddTask(func_0206c454, 0x11);
-        v3->mUnk_20 = v1;
-        v3->mUnk_24 = v4;
-        v3->mUnk_28 = 2;
-        v3 = AddTask(func_0206c454, 0x11);
-        v3->mUnk_20 = v1;
-        v3->mUnk_24 = v4;
-        v3->mUnk_28 = 3;
+    for (i = 0; i < 6; i++) {
+        item = AddTask(RollSushiItemInit, 0x11);
+        item->mUnk_20 = work;
+        item->mUnk_24 = i;
+        item->mUnk_28 = 1;
+        item = AddTask(RollSushiItemInit, 0x11);
+        item->mUnk_20 = work;
+        item->mUnk_24 = i;
+        item->mUnk_28 = 2;
+        item = AddTask(RollSushiItemInit, 0x11);
+        item->mUnk_20 = work;
+        item->mUnk_24 = i;
+        item->mUnk_28 = ROLL_SUSHI_KIND_SECOND_FILLING;
     }
 }
 
-void func_0206c454(void) {
-    void *v1 = GetCurrentTask();
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 b4[3] = {0, 4, 1};
+void RollSushiItemInit(void) {
+    void *item = GetCurrentTask();
+    s32 cells;
+    s32 kind;
+    s32 ringAngleX;
+    s32 ringX;
+    s32 ringAngleY;
+    s32 ringY;
+    s32 columnIndex;
+    s32 rowIndex;
+    s32 itemCells[3] = {0, 4, 1};
 
-    v2 = (s32) b4;
-    *(s32 *) ((u8 *) v1 + 0x1c) = (s32) CreatePicture(
-        1, (void *) ((s32) &data_02113524), *(s32 *) ((u8 *) v2 + (*(s32 *) ((u8 *) v1 + 0x28) - 1 << 2)), -1, 0);
-    v3 = *(s32 *) ((u8 *) v1 + 0x28);
-    switch (v3) {
+    cells = (s32) itemCells;
+    *(s32 *) ((u8 *) item + 0x1c) =
+        (s32) CreatePicture(1, (void *) ((s32) &gRollSushiSp10Files),
+                            *(s32 *) ((u8 *) cells + (*(s32 *) ((u8 *) item + 0x28) - 1 << 2)), -1, 0);
+    kind = *(s32 *) ((u8 *) item + 0x28);
+    switch (kind) {
         case 1:
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 6) = (*(s32 *) ((u8 *) v1 + 0x24) << 1) + 0xc0;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 8) = 0x30;
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = (*(s32 *) ((u8 *) item + 0x24) << 1) + 0xc0;
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = 0x30;
             break;
         case 2:
-            v4 = *(s32 *) ((u8 *) v1 + 0x24) << 0x10;
-            v5 = *(s16 *) ((u8 *) data_0207c53c + (v4 / 6 >> 4 << 2)) << 3;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 6) = v5 / 0x1000 + 0xa0;
-            v6 = *(s32 *) ((u8 *) v1 + 0x24) << 0x10;
-            v7 = *(s16 *) ((u8 *) data_0207c53c + ((v6 / 6 >> 4 << 1) + 1 << 1)) << 3;
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 8) = 0x90 - v7 / 0x1000;
+            ringAngleX = *(s32 *) ((u8 *) item + 0x24) << 0x10;
+            ringX = *(s16 *) ((u8 *) data_0207c53c + (ringAngleX / 6 >> 4 << 2)) << 3;
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = ringX / 0x1000 + 0xa0;
+            ringAngleY = *(s32 *) ((u8 *) item + 0x24) << 0x10;
+            ringY = *(s16 *) ((u8 *) data_0207c53c + ((ringAngleY / 6 >> 4 << 1) + 1 << 1)) << 3;
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = 0x90 - ringY / 0x1000;
             break;
-        case 3:
-            v8 = *(s32 *) ((u8 *) v1 + 0x24);
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 6) = (v8 % 3 << 4) + 0xd0;
-            v9 = *(s32 *) ((u8 *) v1 + 0x24);
-            *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 8) = (v9 / 3 << 5) + 0x80;
+        case ROLL_SUSHI_KIND_SECOND_FILLING:
+            columnIndex = *(s32 *) ((u8 *) item + 0x24);
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 6) = (columnIndex % 3 << 4) + 0xd0;
+            rowIndex = *(s32 *) ((u8 *) item + 0x24);
+            *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 8) = (rowIndex / 3 << 5) + 0x80;
             break;
     }
-    *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x1c) + 0xa) = *(s32 *) ((u8 *) v1 + 0x24) + 0x28;
-    *(s32 *) ((u8 *) v1) = (s32) func_0206c3d4;
+    *(u16 *) ((u8 *) *(s32 *) ((u8 *) item + 0x1c) + 0xa) = *(s32 *) ((u8 *) item + 0x24) + 0x28;
+    *(s32 *) ((u8 *) item) = (s32) AdvanceRollSushiItem;
 }
 
-void func_0206c3d4(void) {
-    struct Unk0206c3d4Y *v1;
-    s32 v2;
-    struct Unk0206c3d4Z *v3;
+void AdvanceRollSushiItem(void) {
+    struct RollSushiItemWork *work;
+    s32 kind;
+    struct RollSushiPickView *rollWork;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_28;
-    if ((u32) (v2 - 2) <= 1) {
-        v3 = v1->mUnk_20;
-        if (v3->mUnk_48 != 2) {
+    work = GetCurrentTask();
+    kind = work->mKind;
+    if ((u32) (kind - 2) <= 1) {
+        rollWork = work->mRollWork;
+// Either filling kind may be pressed while the first one is due.
+        if (rollWork->mWantedKind != 2) {
             return;
         }
     } else {
-        v3 = v1->mUnk_20;
-        if (v3->mUnk_48 != v2) {
+        rollWork = work->mRollWork;
+        if (rollWork->mWantedKind != kind) {
             return;
         }
     }
-    if (v3->mUnk_4c != 0) {
+    if (rollWork->mPickedKind != 0) {
         return;
     }
-    if (IsPicturePressed(v1->mUnk_1c, 0) == 0) {
+    if (IsPicturePressed(work->mPicture, 0) == 0) {
         return;
     }
-    v1->mUnk_20->mUnk_4c = v1->mUnk_28;
-    FreePictureAndClearPointer((&v1->mUnk_1c));
-    v1->mUnk_10 = 1;
+    work->mRollWork->mPickedKind = work->mKind;
+    FreePictureAndClearPointer((&work->mPicture));
+    work->mRemoveRequested = 1;
 }

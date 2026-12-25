@@ -109,7 +109,7 @@ void FryDumplingCheckTurn(void) {
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     SetPictureAnim(gFryDumplingPictures[work->mHeldIndex + 0x1d],
                    (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10) + 1);
-    func_0206ce88();
+    IncrementPieceCounter();
     work->mTurnedCount = work->mTurnedCount + 1;
 }
 
@@ -267,7 +267,7 @@ void RiceBallStart(void) {
     SetClockFrameCount(0x7d0);
     RiceBallPrintTitleAndPictures();
     RiceBallCreatePictures();
-    func_0206d550(0x3d, 3);
+    ShowPieceCounter(0x3d, 3);
     *updateSlot = RiceBallWaitStart;
 }
 
@@ -369,7 +369,7 @@ void RiceBallPlayPrepare(void) {
                 i = 0;
                 y = 0x10;
                 do {
-                    func_0206d8e0(i, &gRiceBallSp10Files, 0xf0, y, i + 0xd);
+                    ShowKeptButton(i, &gRiceBallSp10Files, 0xf0, y, i + 0xd);
                     i++;
                     y += 0x20;
                 } while (i < 3);
@@ -393,13 +393,13 @@ void RiceBallPlayChoose(void) {
         RiceBallSetResult();
         return;
     }
-    button = func_0206d7c8();
+    button = GetAndClosePressedButton();
     for (i = 0; i < 3; i++) {
         if (button == i) {
             SetPictureCell(gRiceBallPictures.mFillingPicture, i + 9);
             PlacePicture(gRiceBallPictures.mFillingPicture, 0x78, 0, 8);
             for (i = 0; i < 3; i++) {
-                func_0206d788(i);
+                CloseButton(i);
             }
             PlaySoundEffect(0x19);
             *updateSlot = RiceBallPlayAddFilling;

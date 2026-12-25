@@ -311,7 +311,7 @@ void TenderizeStart(void) {
     }
     TenderizePrintTitle();
     TenderizeCreatePictures();
-    func_0206ce78(&work->mProgress, work->mGoal);
+    ShowMeter(&work->mProgress, work->mGoal);
     work->mUpdateCallback = TenderizeWaitStart;
 }
 

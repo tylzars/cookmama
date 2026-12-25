@@ -187,7 +187,8 @@ void PanFryPlay(void) {
     if ((work->mFlags & PANFRY_FLAG_TOSSING) == 0 && IsPicturePressed(gPanFryPictures.mFoodPicture, 0) != 0) {
         work->mFlags |= PANFRY_FLAG_PRESSED;
     }
-    if ((work->mFlags & PANFRY_FLAG_ADD_DUE) != 0 && work->mButtonIds[work->mIngredientIndex] == func_0206d7c8()) {
+    if ((work->mFlags & PANFRY_FLAG_ADD_DUE) != 0 &&
+        work->mButtonIds[work->mIngredientIndex] == GetAndClosePressedButton()) {
         work->mFlags |= PANFRY_FLAG_ADD_TAPPED;
         work->mFlags &= 0xfbff;
     }
@@ -227,12 +228,13 @@ void PanFryPlay(void) {
         ((struct Picture **) &gPanFryPictures)[index + 0x1a]->mScaleX = gPanFryNoteList->mNotes[(s16) index].mLength;
         isAdd = IsPanFryAddNote(gPanFryNoteList->mNotes[work->mSpawnedCount].mKind);
         if (isAdd == 1) {
-            buttonId = func_0206d878(isAdd);
+            buttonId = FindFreeButtonSlot(isAdd);
             work->mButtonIds[work->mButtonCount] = buttonId;
             if (gPanFryNoteList->mNotes[work->mSpawnedCount].mKind != 7) {
-                func_0206d8ac(buttonId, &gPanFryIc01Files, 0xdc, (s16) ((buttonId << 5) + 0x14), work->mButtonCount);
+                ShowDisabledButton(buttonId, &gPanFryIc01Files, 0xdc, (s16) ((buttonId << 5) + 0x14),
+                                   work->mButtonCount);
             } else {
-                func_0206d8ac(buttonId, &gPanFryIc01Files, 0xdc, (s16) ((buttonId << 5) + 0x14), 2);
+                ShowDisabledButton(buttonId, &gPanFryIc01Files, 0xdc, (s16) ((buttonId << 5) + 0x14), 2);
             }
             work->mButtonCount = work->mButtonCount + 1;
         }
@@ -253,7 +255,7 @@ void PanFryPlay(void) {
                 SetPictureCell(((struct Picture **) &gPanFryPictures)[barSlot], 0xa);
                 if (IsPanFryAddNote(gPanFryNoteList->mNotes[note].mKind) == TRUE) {
                     work->mFlags |= PANFRY_FLAG_ADD_DUE;
-                    func_0206d76c(work->mButtonIds[work->mIngredientIndex]);
+                    EnableButton(work->mButtonIds[work->mIngredientIndex]);
                 }
                 if (gPanFryNoteList->mNotes[note].mKind == 4) {
                     PlacePicture(gPanFryPictures.mTossGuidePicture, 0x94, 0x8f, 1);

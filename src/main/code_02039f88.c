@@ -246,7 +246,7 @@ void PeelEggNextRound(void) {
         }
     }
     work->mDoneCount++;
-    func_0206ce88();
+    IncrementPieceCounter();
     NopPeelEggRound();
     if (gPeelEggCooking->mCookMode == 4 || work->mDoneCount < work->mRoundCount) {
         PeelEggCreatePictures();
@@ -328,8 +328,8 @@ void SliceUpInit(void) {
     task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = SliceUpExit;
     for (i = 0; i < gSliceUpChoices.mCount; i++) {
-        func_0206d914(i, &gSliceUpIc00Files, gSliceUpButtonPositions[i].mX, gSliceUpButtonPositions[i].mY,
-                      gSliceUpChoices.mItemIndices[i] + 0x1d);
+        ShowButton(i, &gSliceUpIc00Files, gSliceUpButtonPositions[i].mX, gSliceUpButtonPositions[i].mY,
+                   gSliceUpChoices.mItemIndices[i] + 0x1d);
     }
     PrintStepTitle(&gSliceUpFontFiles);
     SetDisplaysOn(TRUE);
@@ -417,7 +417,7 @@ void SliceUpWaitChoice(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    touched = func_0206d7c8();
+    touched = GetAndClosePressedButton();
     for (i = 0; i < gSliceUpChoices.mCount; i++) {
         if (i == touched) {
             work->mChoiceIndex = i;

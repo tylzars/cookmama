@@ -276,7 +276,7 @@ void RollCoatingLiftPiece(void) {
     gRollCoatingPieces[(s16) work->mPieceIndex].mNextEffect = 0;
     gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide = 0;
     gRollCoatingPieces[(s16) work->mPieceIndex].mFlags = 0;
-    func_0206ce88();
+    IncrementPieceCounter();
     rollingCount = work->mRollingCount;
     *rollingCount = *rollingCount - 1;
     work->mRemoveRequested = TRUE;

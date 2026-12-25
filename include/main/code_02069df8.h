@@ -4,42 +4,42 @@
 #include "main/code_0201c690.h"
 
 struct PictureSource;
-struct Unk0206a518Y;
+struct PoundRiceWork;
 struct Picture;
 
-struct Unk0206a518Y {
-    /* 00 */ void (*mUnk_00)();
+struct PoundRiceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ struct Picture *mUnk_20;
-    /* 24 */ struct Picture *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
+    /* 1c */ struct Picture *mRicePicture;
+    /* 20 */ struct Picture *mMalletPicture;
+    /* 24 */ struct Picture *mHandPicture;
+    /* 28 */ s32 mStruckTarget;
+    /* 2c */ s32 mPaceLevel;
+    /* 30 */ s32 mHandDurationPercent;
+    /* 34 */ s32 mMalletDurationPercent;
+    /* 38 */ s32 mHandState;
+    /* 3c */ s32 mHandFrames;
+    /* 40 */ s32 mMalletState;
+    /* 44 */ s32 mMalletFrames;
+    /* 48 */ s32 mPoundCount;
+    /* 4c */ s32 mHandHitCount;
 };
 
-extern void (*data_021132a8)();
-extern struct PictureFiles data_02113314;
+extern void (*gPoundRiceNextScene)();
+extern struct PictureFiles gPoundRiceFontFiles;
 
-void func_02069df8(void);
-void func_0206a15c(void);
-void func_0206a430(void);
-void func_0206a518(void);
-void func_0206a668(void);
-void func_0206a6a4(void);
-void func_0206a7b8(void);
-void func_0206a86c(void);
-void func_0206a8a0(void);
-s32 func_0206a904(void);
-void func_0206a98c(void);
-void func_0206a9a8(void);
-void func_0206a9e4(void);
+void PoundRiceUpdateMallet(void);
+void PoundRiceUpdateHand(void);
+void PoundRiceWaitEnd(void);
+void PoundRicePlay(void);
+void PoundRiceWaitStart(void);
+void PoundRiceCreatePictures(void);
+void PoundRiceStart(void);
+void PoundRiceRelease(void);
+void PoundRiceLoad(void);
+s32 PoundRiceLoadScreen(void);
+void PoundRiceExit(void);
+void PoundRiceUpdate(void);
+void PoundRiceInit(void);

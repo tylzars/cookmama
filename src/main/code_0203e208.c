@@ -181,7 +181,7 @@ void CoatStart(void) {
     } else {
         SetClockFrameCount(0x5dc);
     }
-    func_0206d550(9, work->mDoneLimit);
+    ShowPieceCounter(9, work->mDoneLimit);
     work->mUpdateCallback = CoatWaitStart;
 }
 
@@ -372,7 +372,7 @@ void CoatTurnIngredient(void) {
     }
     if (*work->mDoneCountPtr < work->mDoneLimit) {
         if (GetClockState() != 2) {
-            func_0206ce88();
+            IncrementPieceCounter();
         }
         doneCount = work->mDoneCountPtr;
         *doneCount = *doneCount + 1;

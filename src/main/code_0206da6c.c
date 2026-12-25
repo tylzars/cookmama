@@ -278,9 +278,9 @@ void LoadYaji(void) {
     struct PictureFileNames names = {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER",
                                       "data/com/obj/MG_yaji00.NANR", "data/com/obj/MG_yaji00.NCLR"}};
 
-    LoadPictureFiles(&names, data_0211386c);
-    CreateFirstYaji(data_0211386c);
-    data_02113844[0]->mUnk_14 = func_0206da04;
+    LoadPictureFiles(&names, gYajiFiles);
+    CreateFirstYaji(gYajiFiles);
+    gYajiTasks[0]->mExitCallback = FirstYajiExit;
 }
 
 void CreateFirstYaji(void *files) {
@@ -288,21 +288,21 @@ void CreateFirstYaji(void *files) {
 }
 
 void CreateSharedYaji(s32 slot) {
-    CreateYaji(data_0211386c, slot);
+    CreateYaji(gYajiFiles, slot);
 }
 
 void CreateYaji(void *files, s32 slot) {
     if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (((struct Unk0206de84Z **) data_02113844)[slot]) {
+    if (((struct Unk0206de84Z **) gYajiTasks)[slot]) {
         return;
     }
-    ((struct Unk0206de84Z **) data_02113844)[slot] = (struct Unk0206de84Z *) AddTask(UpdateYaji, 0x12);
-    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_1c = files;
-    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_24 = 0;
-    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_2c = slot;
-    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_14 = func_0206da44;
+    ((struct Unk0206de84Z **) gYajiTasks)[slot] = (struct Unk0206de84Z *) AddTask(UpdateYaji, 0x12);
+    ((struct Unk0206de84Z **) gYajiTasks)[slot]->mUnk_1c = files;
+    ((struct Unk0206de84Z **) gYajiTasks)[slot]->mUnk_24 = 0;
+    ((struct Unk0206de84Z **) gYajiTasks)[slot]->mUnk_2c = slot;
+    ((struct Unk0206de84Z **) gYajiTasks)[slot]->mUnk_14 = YajiExit;
 }
 
 void ShowYaji(s32 x, s32 y, s32 cell, s32 anim) {
@@ -317,20 +317,20 @@ void ShowYajiEx(s32 x, s32 y, s32 cell, s32 anim, s32 slot) {
     if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (!data_02113844[slot]) {
+    if (!gYajiTasks[slot]) {
         return;
     }
-    FreePictureAndClearPointer(&data_02113844[slot]->mUnk_20);
+    FreePictureAndClearPointer(&gYajiTasks[slot]->mPicture);
     if (cell < 0) {
         cell *= -1;
         delayed = 1;
     }
-    data_02113844[slot]->mUnk_20 = CreatePicture(1, data_02113844[slot]->mUnk_1c, cell, anim, 0);
-    data_02113844[slot]->mUnk_20->mX = x;
-    data_02113844[slot]->mUnk_20->mY = y;
-    data_02113844[slot]->mUnk_20->mPriority = 0xa;
-    data_02113844[slot]->mUnk_20->mAlpha = 0;
-    data_02113844[slot]->mUnk_24 = delayed == 1 ? -1 : 1;
+    gYajiTasks[slot]->mPicture = CreatePicture(1, gYajiTasks[slot]->mFiles, cell, anim, 0);
+    gYajiTasks[slot]->mPicture->mX = x;
+    gYajiTasks[slot]->mPicture->mY = y;
+    gYajiTasks[slot]->mPicture->mPriority = 0xa;
+    gYajiTasks[slot]->mPicture->mAlpha = 0;
+    gYajiTasks[slot]->mState = delayed == 1 ? -1 : 1;
 }
 
 void ShowYajiAnim0(s32 x, s32 y) {
@@ -353,15 +353,15 @@ void ShowYajiAnimEx(s32 x, s32 y, s32 anim, s32 slot) {
     if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (!data_02113844[slot]) {
+    if (!gYajiTasks[slot]) {
         return;
     }
-    FreePictureAndClearPointer(&data_02113844[slot]->mUnk_20);
-    data_02113844[slot]->mUnk_20 = CreatePicture(1, data_02113844[slot]->mUnk_1c, 0, anim, 0);
-    data_02113844[slot]->mUnk_20->mX = x;
-    data_02113844[slot]->mUnk_20->mY = y;
-    data_02113844[slot]->mUnk_20->mPriority = 0xa;
-    data_02113844[slot]->mUnk_24 = 8;
+    FreePictureAndClearPointer(&gYajiTasks[slot]->mPicture);
+    gYajiTasks[slot]->mPicture = CreatePicture(1, gYajiTasks[slot]->mFiles, 0, anim, 0);
+    gYajiTasks[slot]->mPicture->mX = x;
+    gYajiTasks[slot]->mPicture->mY = y;
+    gYajiTasks[slot]->mPicture->mPriority = 0xa;
+    gYajiTasks[slot]->mState = 8;
 }
 
 void SetYajiState(s32 state) {
@@ -379,7 +379,7 @@ void SetYajiStateEx(s32 state, s32 slot) {
     if (slot >= 0xa) {
         OS_Terminate();
     }
-    yaji = ((struct Unk0206dbb0Z **) data_02113844)[slot];
+    yaji = ((struct Unk0206dbb0Z **) gYajiTasks)[slot];
     if (!yaji) {
         return;
     }
@@ -404,7 +404,7 @@ void SetYajiStateEx(s32 state, s32 slot) {
     size = state < 0 ? -state : state;
     if (current != size) {
         yaji->mUnk_28 = 0;
-        ((struct Unk0206dbb0Z **) data_02113844)[slot]->mUnk_24 = state;
+        ((struct Unk0206dbb0Z **) gYajiTasks)[slot]->mUnk_24 = state;
     }
 }
 

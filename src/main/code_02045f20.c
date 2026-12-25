@@ -263,13 +263,13 @@ void ArrangePlateWaitStart(void) {
         return;
     }
     for (i = 0; i < 6; i++) {
-        func_0206d8e0(i, &gArrangePlateSp10Files, 0xf0 - (i / 6 << 5), 0xb0 - (i % 6 << 5), i + 3);
+        ShowKeptButton(i, &gArrangePlateSp10Files, 0xf0 - (i / 6 << 5), 0xb0 - (i % 6 << 5), i + 3);
     }
-    func_0206d8e0(7, &gArrangePlateSp10Files, 0xd0, 0x10, 0);
+    ShowKeptButton(7, &gArrangePlateSp10Files, 0xd0, 0x10, 0);
     if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
-        func_0206d8e0(6, &gArrangePlateSp10Files, 0xd0, 0x30, 9);
+        ShowKeptButton(6, &gArrangePlateSp10Files, 0xd0, 0x30, 9);
     }
-    func_0206d8e0(8, &gArrangePlateSp10Files, 0x10, 0x10, 0xa);
+    ShowKeptButton(8, &gArrangePlateSp10Files, 0x10, 0x10, 0xa);
     *work = ArrangePlatePlay;
 }
 
@@ -340,52 +340,52 @@ void ArrangePlatePlay(void) {
     }
     if (work->mButtonTimer == 1) {
         if ((work->mFlags & ARRANGE_PLATE_FLAG_REMOVE_MODE) != 0) {
-            func_0206d8e0(8, &gArrangePlateSp10Files, 0x10, 0x10, 0x18);
+            ShowKeptButton(8, &gArrangePlateSp10Files, 0x10, 0x10, 0x18);
         } else {
-            func_0206d8e0(8, &gArrangePlateSp10Files, 0x10, 0x10, 0xa);
+            ShowKeptButton(8, &gArrangePlateSp10Files, 0x10, 0x10, 0xa);
         }
     }
-    button = func_0206d7c8();
+    button = GetAndClosePressedButton();
     if (button == 8 && work->mButtonTimer == 0) {
         flags = work->mFlags;
         if ((flags & ARRANGE_PLATE_FLAG_REMOVE_MODE) == 0) {
             if (work->mStandingCount + work->mFoodCount <= 0 && (flags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
                 PlaySoundEffect(4);
             } else {
-                func_0206d788(8);
+                CloseButton(8);
                 work->mButtonTimer = 0x24;
                 work->mToggleTimer = 0x23;
                 PlaySoundEffect(0x15);
                 gArrangePlatePictures.mRemoveModePicture->mY = 0x60;
                 work->mFlags = work->mFlags | ARRANGE_PLATE_FLAG_REMOVE_MODE;
                 if ((work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
-                    func_0206d788(7);
+                    CloseButton(7);
                 }
                 if ((work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) == 0) {
                     for (j = 0; j < 6; j++) {
-                        func_0206d788(j);
+                        CloseButton(j);
                     }
                 }
                 if (work->mStandingCount < 5 && gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
-                    func_0206d788(6);
+                    CloseButton(6);
                 }
             }
         } else if (work->mToggleTimer == 0) {
-            func_0206d788(8);
+            CloseButton(8);
             gArrangePlatePictures.mRemoveModePicture->mY = 0x83;
             PlaySoundEffect(0x15);
             work->mButtonTimer = 0x24;
             work->mFlags = work->mFlags & (0xffff & ~ARRANGE_PLATE_FLAG_REMOVE_MODE);
             if ((work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) == 0) {
                 for (i = 0; i < 6; i++) {
-                    func_0206d8e0(i, &gArrangePlateSp10Files, 0xf0 - (i / 6 << 5), 0xb0 - (i % 6 << 5), i + 3);
+                    ShowKeptButton(i, &gArrangePlateSp10Files, 0xf0 - (i / 6 << 5), 0xb0 - (i % 6 << 5), i + 3);
                 }
             }
             if ((work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
-                func_0206d8e0(7, &gArrangePlateSp10Files, 0xd0, 0x10, 0);
+                ShowKeptButton(7, &gArrangePlateSp10Files, 0xd0, 0x10, 0);
             }
             if (work->mStandingCount < 5 && gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
-                func_0206d8e0(6, &gArrangePlateSp10Files, 0xd0, 0x30, 9);
+                ShowKeptButton(6, &gArrangePlateSp10Files, 0xd0, 0x30, 9);
             }
         }
     }

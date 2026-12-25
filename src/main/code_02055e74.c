@@ -142,7 +142,7 @@ void MakeShapePlay(void) {
             if (work->mStateFrames == 0x10) {
                 SetPictureAnim(work->mLeftHandPicture, 0);
                 work->mShapeCount++;
-                func_0206ce88();
+                IncrementPieceCounter();
             }
             work->mFoodPicture->mX =
                 0x20 - data_0207c53c[(work->mStateFrames << 0xf) / 0x1e >> 4].mUnk_00[0] * 0x40 / 0x1000;

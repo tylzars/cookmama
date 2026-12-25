@@ -146,7 +146,7 @@ void KneadStart(void) {
 
     work = GetCurrentTask();
     PrintStepTitle(&gKneadFontFiles);
-    func_0206ce78(&work->mStrokeCount, 0xa);
+    ShowMeter(&work->mStrokeCount, 0xa);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x384);
     CreateFirstYaji(&gKneadSp00Files);

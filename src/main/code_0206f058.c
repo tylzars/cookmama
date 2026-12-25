@@ -102,7 +102,7 @@ void CutStart(void) {
 
     handler = GetCurrentTask();
     PrintStepTitle(gCutFontFiles);
-    func_0206ce78(handler + 18, gCutParams->mCutLimit);
+    ShowMeter(handler + 18, gCutParams->mCutLimit);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(gCutParams->mClockFrameCount);
     CreateFirstYaji(&gCutSp00Files);

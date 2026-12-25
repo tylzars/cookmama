@@ -119,7 +119,7 @@ void func_0203089c(void) {
         if ((v1->mUnk_28 & 0x100) == 0) {
             func_020306d0();
         }
-        if ((v1->mUnk_24 & 0x800) != 0 && func_0206d7c8() == 0) {
+        if ((v1->mUnk_24 & 0x800) != 0 && GetAndClosePressedButton() == 0) {
             v1->mUnk_28 |= 1;
         }
         if ((v1->mUnk_24 & 0x200) != 0 && IsPictureAnimFinished(data_0210b1cc.mUnk_00[0x41]) != 0) {
@@ -178,7 +178,7 @@ void func_0203089c(void) {
                 v23 = v1->mUnk_34;
                 data_0210b1cc.mUnk_00[v23 + 0x18]->mScaleX = data_020b056c[(s16) v23].mUnk_04;
                 if (data_020b056c[(s16) v1->mUnk_34].mUnk_00 == 3) {
-                    func_0206d8ac(0, &data_0210b3a8, 0xdc, 0x14, 0);
+                    ShowDisabledButton(0, &data_0210b3a8, 0xdc, 0x14, 0);
                 }
                 v1->mUnk_34 = v1->mUnk_34 + 1;
                 v1->mUnk_2c = 0;
@@ -204,7 +204,7 @@ void func_0203089c(void) {
                     if (v50->mX - (v48 >> 0x10) - 2 == 0x28) {
                         SetPictureCell(v50, 0xa);
                         if (v41->mUnk_00 == 3) {
-                            func_0206d76c(0);
+                            EnableButton(0);
                             v1->mUnk_24 |= 0x800;
                         }
                         if (v41->mUnk_00 == 4) {

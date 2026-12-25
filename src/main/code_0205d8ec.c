@@ -212,7 +212,7 @@ void func_0205e160(void) {
     } else {
         SetClockFrameCount(0x834);
     }
-    func_0206d550(0x19, 5);
+    ShowPieceCounter(0x19, 5);
     func_0205dfc4();
     *v1 = func_0205def4;
 }

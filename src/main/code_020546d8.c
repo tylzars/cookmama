@@ -127,7 +127,7 @@ void DeepFryInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_0206d550(2, gDeepFryParams[gDeepFryVariant].mPieceCount);
+    ShowPieceCounter(2, gDeepFryParams[gDeepFryVariant].mPieceCount);
     RequestNextScene(NULL);
     AddTask(DeepFryStart, 0x10);
     task->mUpdateCallback = UpdateSceneRequest;

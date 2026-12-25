@@ -294,7 +294,7 @@ void RollCoatingStart(void) {
     } else {
         SetClockFrameCount(0x1324);
     }
-    func_0206d550(0x2d, gRollCoatingVariants[gRollCoatingVariant].mGoal);
+    ShowPieceCounter(0x2d, gRollCoatingVariants[gRollCoatingVariant].mGoal);
     work->mUpdateCallback = RollCoatingWaitStart;
 }
 

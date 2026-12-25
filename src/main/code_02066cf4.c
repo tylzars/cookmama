@@ -170,7 +170,7 @@ void RollMeatballStart(void) {
     } else {
         SetClockFrameCount(0x708);
     }
-    func_0206d550(0x30, 0xa);
+    ShowPieceCounter(0x30, 0xa);
     RollMeatballCreatePictures();
     for (i = 0; i < 0xa; i++) {
         piece = (struct RollMeatballPieceWork *) AddTask(RollMeatballPieceInit, 0x11);
@@ -350,7 +350,7 @@ void AdvanceRollMeatballSlideOut(void) {
     slideFrames = frames - 0x14;
     if (slideFrames <= 0x3c) {
         if (slideFrames == 0x1e) {
-            func_0206ce88();
+            IncrementPieceCounter();
             work->mBallPicture->mX = 0x40;
             work->mBallPicture->mY = 0x62;
             work->mBallPicture->mAlpha = 0;

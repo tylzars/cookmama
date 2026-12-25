@@ -18,463 +18,467 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-void (*data_0211337c)();
-struct PictureFiles data_02113380;
-struct PictureFiles data_021133e8[1];
-struct PictureFiles data_02113450[1];
+void (*gSushiRiceNextScene)();
+struct PictureFiles gSushiRiceSp00Files;
+struct PictureFiles gSushiRiceSp01Files[1];
+struct PictureFiles gSushiRiceSp10Files[1];
 
-void (*data_020be964[6])() = {func_0206b464, func_0206b3b8, func_0206b364, func_0206b12c, func_0206b090, func_0206b084};
+void (*gSushiRicePlayFuncs[6])() = {AdvanceSushiRiceCircle, AdvanceSushiRiceFanIn,  AdvanceSushiRiceWaitBlow,
+                                    AdvanceSushiRiceStroke, AdvanceSushiRiceFanOut, NopSushiRiceDone};
 
-void func_0206b624(void) {
-    struct Unk0206b12cW *v1;
-    struct Picture *v2;
+void SushiRiceCreatePictures(void) {
+    struct SushiRiceWork *work;
+    struct Picture *backPicture;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_02113380, 0, -1, 0);
-    v2->mX = 0x80;
-    v2->mY = 0x60;
-    v2->mPriority = 0x3c;
-    v1->mUnk_1c = CreatePicture(1, data_021133e8, 6, -1, 0x10);
-    v1->mUnk_1c->mX = -0x18;
-    v1->mUnk_1c->mY = 0x80;
-    v1->mUnk_1c->mPriority = 0xf;
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_20 = CreatePicture(1, data_02113450, 0x11, -1, 0);
-    v1->mUnk_20->mX = 0x80;
-    v1->mUnk_20->mY = 0x60;
-    v1->mUnk_20->mPriority = 0xa;
-    v1->mUnk_20->mAlpha = 0;
+    work = GetCurrentTask();
+    backPicture = CreatePicture(1, &gSushiRiceSp00Files, 0, -1, 0);
+    backPicture->mX = 0x80;
+    backPicture->mY = 0x60;
+    backPicture->mPriority = 0x3c;
+    work->mFanPicture = CreatePicture(1, gSushiRiceSp01Files, 6, -1, 0x10);
+    work->mFanPicture->mX = -0x18;
+    work->mFanPicture->mY = 0x80;
+    work->mFanPicture->mPriority = 0xf;
+    work->mFanPicture->mAlpha = 0;
+    work->mBlowPromptPicture = CreatePicture(1, gSushiRiceSp10Files, 0x11, -1, 0);
+    work->mBlowPromptPicture->mX = 0x80;
+    work->mBlowPromptPicture->mY = 0x60;
+    work->mBlowPromptPicture->mPriority = 0xa;
+    work->mBlowPromptPicture->mAlpha = 0;
 }
 
-void func_0206b5f4(void) {
-    void (**v1)();
+void SushiRiceWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_0206b594;
+    *updateCallback = SushiRicePlay;
 }
 
-void func_0206b594(void) {
-    struct Unk0206b12cW *v1;
+void SushiRicePlay(void) {
+    struct SushiRiceWork *work;
 
-    v1 = GetCurrentTask();
-    data_020be964[v1->mUnk_28]();
-    if (v1->mUnk_28 == 4) {
+    work = GetCurrentTask();
+    gSushiRicePlayFuncs[work->mState]();
+    if (work->mState == 4) {
         return;
     }
-    if (GetClockState() != 2 && v1->mUnk_28 != 5) {
+    if (GetClockState() != 2 && work->mState != 5) {
         return;
     }
-    v1->mUnk_34 = 0;
+    work->mStateFrames = 0;
     SetClockState(0);
-    v1->mUnk_00 = func_0206b4b8;
+    work->mUpdateCallback = SushiRiceWaitEnd;
 }
 
-void func_0206b4b8(void) {
-    struct Unk0206b12cW *v1;
-    struct CookingState *v2;
-    s32 v3;
+void SushiRiceWaitEnd(void) {
+    struct SushiRiceWork *work;
+    struct CookingState *cooking;
+    s32 roundCount;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_34 == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v2->mStage.mStageIndex;
-            if (v1->mUnk_30 == 4) {
-                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
-                    v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mStateFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = cooking->mStage.mStageIndex;
+            if (work->mRoundCount == 4) {
+                if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
+                    cooking->mStage.mOutcome = 2;
                 }
                 RecordStepResult(0);
             } else {
-                v2->mStage.mOutcome = 1;
+                cooking->mStage.mOutcome = 1;
                 RecordStepResult(2);
             }
         } else {
-            v3 = v1->mUnk_30;
-            if (v3 == 4) {
+            roundCount = work->mRoundCount;
+            if (roundCount == 4) {
                 RecordStepResult(0);
-            } else if (v3 >= 3) {
+            } else if (roundCount >= 3) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_34 = v1->mUnk_34 + 1;
+    work->mStateFrames = work->mStateFrames + 1;
     if (GetStepStatus() == 3) {
-        data_0211337c = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gSushiRiceNextScene = AdvanceCooking;
+        work->mRemoveRequested = 1;
     }
 }
 
-void func_0206b464(void) {
-    struct Unk0206b12cW *v1;
+void AdvanceSushiRiceCircle(void) {
+    struct SushiRiceWork *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_34 == 0) {
-        AddTask(func_0206ac34, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) v1;
-        v1->mUnk_34 = 1;
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        AddTask(AdvanceSushiRiceButtonShow, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) work;
+        work->mStateFrames = 1;
     }
-    if (v1->mUnk_2c != 0) {
-        v1->mUnk_2c = 0;
-        v1->mUnk_34 = 0;
-        v1->mUnk_28 = 1;
+    if (work->mStrokeCount != 0) {
+        work->mStrokeCount = 0;
+        work->mStateFrames = 0;
+        work->mState = 1;
     }
 }
 
-void func_0206b3b8(void) {
-    struct Unk0206b12cW *v1;
-    s32 v2;
-    s32 v3;
+void AdvanceSushiRiceFanIn(void) {
+    struct SushiRiceWork *work;
+    s32 frames;
+    s32 offset;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_34 == 0) {
-        v1->mUnk_1c->mAlpha = 0x10;
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        work->mFanPicture->mAlpha = 0x10;
     }
-    v1->mUnk_34 = v1->mUnk_34 + 1;
-    v2 = v1->mUnk_34;
-    v3 = data_0207c53c[(v2 << 0xe) / 0x1e >> 4].mUnk_00[0] * 0x58;
-    v1->mUnk_1c->mX = v3 / 0x1000 - 0x18;
-    if (v1->mUnk_34 != 0x1e) {
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    offset = data_0207c53c[(frames << 0xe) / 0x1e >> 4].mUnk_00[0] * 0x58;
+    work->mFanPicture->mX = offset / 0x1000 - 0x18;
+    if (work->mStateFrames != 0x1e) {
         return;
     }
-    v1->mUnk_34 = 0;
-    v1->mUnk_28 = 2;
-    v1->mUnk_20->mAlpha = 0x1f;
+    work->mStateFrames = 0;
+    work->mState = 2;
+    work->mBlowPromptPicture->mAlpha = 0x1f;
 }
 
-void func_0206b364(void) {
-    struct Unk0206b12cW *v1;
+void AdvanceSushiRiceWaitBlow(void) {
+    struct SushiRiceWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (GetMicSample() < 0xa) {
         return;
     }
-    v1->mUnk_38 = 0;
-    v1->mUnk_20->mAlpha = 0;
-    SetPictureAnim(v1->mUnk_1c, 1);
+    work->mCircleAngle = 0;
+    work->mBlowPromptPicture->mAlpha = 0;
+    SetPictureAnim(work->mFanPicture, 1);
     PlaySoundEffect(0x3e);
-    v1->mUnk_1c->mAlpha = 0x1f;
-    v1->mUnk_28 = 3;
+    work->mFanPicture->mAlpha = 0x1f;
+    work->mState = 3;
 }
 
-void func_0206b12c(void) {
-    struct Unk0206b12cW *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void AdvanceSushiRiceStroke(void) {
+    struct SushiRiceWork *work;
+    struct TouchState *touch;
+    s32 strokeState;
+    s32 startX;
+    s32 columnX;
+    u32 startY;
+    s32 dragY;
+    s32 dragColumnX;
+    s32 dragX;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_34 == 0) {
-        v1->mUnk_24->mUnk_20 = v1->mUnk_2c + 4;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mStateFrames == 0) {
+        work->mGuideTask->mState = work->mStrokeCount + 4;
     }
-    v1->mUnk_34 = v1->mUnk_34 + 1;
-    v3 = v1->mUnk_3c;
-    if (v3 == 0) {
-        if (v2->mTouch != 1) {
+    work->mStateFrames = work->mStateFrames + 1;
+    strokeState = work->mStrokeState;
+    if (strokeState == 0) {
+        if (touch->mTouch != 1) {
             return;
         }
-        v5 = (v1->mUnk_2c << 4) + 0x60;
-        v4 = v2->mX;
-        if (v4 < v5 - 0x18) {
+        columnX = (work->mStrokeCount << 4) + 0x60;
+        startX = touch->mX;
+        if (startX < columnX - 0x18) {
             return;
         }
-        if (v4 > v5 + 0x18) {
+        if (startX > columnX + 0x18) {
             return;
         }
-        v6 = v2->mY;
-        if (v6 > 0x30) {
+        startY = touch->mY;
+        if (startY > 0x30) {
             return;
         }
-        if (v6 < 0x20) {
+        if (startY < 0x20) {
             return;
         }
-        v1->mUnk_24->mUnk_20 = 1;
-        v1->mUnk_3c = 1;
-        v1->mUnk_42 = v2->mY;
+        work->mGuideTask->mState = 1;
+        work->mStrokeState = 1;
+        work->mLastTouchY = touch->mY;
         return;
     }
-    if (v3 == 1) {
-        if (v2->mTouch != 1) {
-            v1->mUnk_3c = 0;
-            v1->mUnk_24->mUnk_20 = 3;
+    if (strokeState == 1) {
+        if (touch->mTouch != 1) {
+            work->mStrokeState = 0;
+            work->mGuideTask->mState = 3;
             return;
         }
-        v8 = (v1->mUnk_2c << 4) + 0x60;
-        v7 = v2->mY;
-        if (v7 < v1->mUnk_42) {
-            v1->mUnk_3c = 0;
-            v1->mUnk_24->mUnk_20 = 3;
+        dragColumnX = (work->mStrokeCount << 4) + 0x60;
+        dragY = touch->mY;
+        if (dragY < work->mLastTouchY) {
+            work->mStrokeState = 0;
+            work->mGuideTask->mState = 3;
             return;
         }
-        v9 = v2->mX;
-        if (v9 >= v8 - 0x18 && v9 <= v8 + 0x18) {
-            if ((u32) v7 >= 0x98) {
+        dragX = touch->mX;
+        if (dragX >= dragColumnX - 0x18 && dragX <= dragColumnX + 0x18) {
+            if ((u32) dragY >= 0x98) {
                 PlaySoundEffect(0x7d);
-                v1->mUnk_3c = 2;
-                v1->mUnk_38 = 1;
+                work->mStrokeState = 2;
+                work->mCircleAngle = 1;
             }
-            v1->mUnk_42 = v2->mY;
+            work->mLastTouchY = touch->mY;
             return;
         }
-        v1->mUnk_3c = 0;
-        v1->mUnk_24->mUnk_20 = 3;
+        work->mStrokeState = 0;
+        work->mGuideTask->mState = 3;
         return;
     }
-    v1->mUnk_34 = 0;
-    v1->mUnk_3c = 0;
-    v1->mUnk_38 = 0;
-    FreePictureAnim(v1->mUnk_1c);
+    work->mStateFrames = 0;
+    work->mStrokeState = 0;
+    work->mCircleAngle = 0;
+    FreePictureAnim(work->mFanPicture);
     StopSound(0x3e);
-    SetPictureCell(v1->mUnk_1c, 6);
-    v1->mUnk_1c->mAlpha = 0x10;
-    v1->mUnk_28 = 2;
-    v1->mUnk_2c = v1->mUnk_2c + 1;
-    if (v1->mUnk_2c == 5) {
-        v1->mUnk_2c = 0;
-        v1->mUnk_30 = v1->mUnk_30 + 1;
-        if (v1->mUnk_30 == 4) {
-            v1->mUnk_28 = 4;
+    SetPictureCell(work->mFanPicture, 6);
+    work->mFanPicture->mAlpha = 0x10;
+    work->mState = 2;
+    work->mStrokeCount = work->mStrokeCount + 1;
+    if (work->mStrokeCount == 5) {
+        work->mStrokeCount = 0;
+        work->mRoundCount = work->mRoundCount + 1;
+        if (work->mRoundCount == 4) {
+            work->mState = 4;
         } else {
-            v1->mUnk_20->mAlpha = 0x1f;
+            work->mBlowPromptPicture->mAlpha = 0x1f;
         }
         return;
     }
-    v1->mUnk_20->mAlpha = 0x1f;
+    work->mBlowPromptPicture->mAlpha = 0x1f;
 }
 
-void func_0206b090(void) {
-    struct Unk0206b12cW *v1;
-    s32 v2;
-    s32 v3;
+void AdvanceSushiRiceFanOut(void) {
+    struct SushiRiceWork *work;
+    s32 frames;
+    s32 offset;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_34 == 0) {
-        v1->mUnk_1c->mAlpha = 0x10;
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        work->mFanPicture->mAlpha = 0x10;
     }
-    v1->mUnk_34 = v1->mUnk_34 + 1;
-    v2 = v1->mUnk_34;
-    v3 = data_0207c53c[(v2 << 0xe) / 0x1e >> 4].mUnk_00[0] * 0x58;
-    v1->mUnk_1c->mX = 0x40 - v3 / 0x1000;
-    if (v1->mUnk_34 == 0x1e) {
-        v1->mUnk_34 = 0;
-        v1->mUnk_28 = 5;
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
+    offset = data_0207c53c[(frames << 0xe) / 0x1e >> 4].mUnk_00[0] * 0x58;
+    work->mFanPicture->mX = 0x40 - offset / 0x1000;
+    if (work->mStateFrames == 0x1e) {
+        work->mStateFrames = 0;
+        work->mState = 5;
     }
 }
 
-void func_0206b084(void) {
+void NopSushiRiceDone(void) {
     GetCurrentTask();
 }
 
-void func_0206af60(void) {
-    struct Unk0206af00X *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void SushiRicePieceInit(void) {
+    struct SushiRicePieceWork *work;
+    s32 index;
+    s32 ringCount;
+    s32 radius;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, data_02113450, 0, -1, 0);
-    v1->mUnk_20 = CreatePicture(1, data_02113450, 1, -1, 0);
-    v2 = v1->mUnk_28;
-    if (v2 >= 4) {
-        v2 -= 4;
-        v3 = 8;
-        v4 = 0x20;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, gSushiRiceSp10Files, 0, -1, 0);
+    work->mBackPicture = CreatePicture(1, gSushiRiceSp10Files, 1, -1, 0);
+    index = work->mIndex;
+    if (index >= 4) {
+        index -= 4;
+        ringCount = 8;
+        radius = 0x20;
     } else {
-        v3 = 4;
-        v4 = 0x10;
+        ringCount = 4;
+        radius = 0x10;
     }
-    v1->mUnk_1c->mX = v4 * ((s16 *) data_0207c53c)[(u16) ((v2 << 0x10) / v3) >> 4 << 1] / 0x1000 + 0x80;
-    v1->mUnk_1c->mY = v4 * ((s16 *) data_0207c53c)[((u16) ((v2 << 0x10) / v3) >> 4 << 1) + 1] / 0x1000 + 0x60;
-    v1->mUnk_1c->mPriority = 0x28;
-    v1->mUnk_20->mX = v1->mUnk_1c->mX;
-    v1->mUnk_20->mY = v1->mUnk_1c->mY;
-    v1->mUnk_20->mPriority = 0x32;
-    v1->mUnk_00 = func_0206af00;
+    work->mPicture->mX =
+        radius * ((s16 *) data_0207c53c)[(u16) ((index << 0x10) / ringCount) >> 4 << 1] / 0x1000 + 0x80;
+    work->mPicture->mY =
+        radius * ((s16 *) data_0207c53c)[((u16) ((index << 0x10) / ringCount) >> 4 << 1) + 1] / 0x1000 + 0x60;
+    work->mPicture->mPriority = 0x28;
+    work->mBackPicture->mX = work->mPicture->mX;
+    work->mBackPicture->mY = work->mPicture->mY;
+    work->mBackPicture->mPriority = 0x32;
+    work->mUpdateCallback = AdvanceSushiRicePieceWaitCircle;
 }
 
-void func_0206af00(void) {
-    struct Unk0206af00X *v1;
-    struct Picture *v2;
+void AdvanceSushiRicePieceWaitCircle(void) {
+    struct SushiRicePieceWork *work;
+    struct Picture *picture;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_1c;
-    if (0x10000 - FX_Atan2Idx(v2->mY - 0x60, v2->mX - 0x80) > v1->mUnk_24->mUnk_38) {
+    work = GetCurrentTask();
+    picture = work->mPicture;
+    if (0x10000 - FX_Atan2Idx(picture->mY - 0x60, picture->mX - 0x80) > work->mRiceWork->mCircleAngle) {
         return;
     }
-    SetPictureCell(v1->mUnk_1c, 3);
-    SetPictureCell(v1->mUnk_20, 4);
-    v1->mUnk_00 = func_0206add4;
+    SetPictureCell(work->mPicture, 3);
+    SetPictureCell(work->mBackPicture, 4);
+    work->mUpdateCallback = AdvanceSushiRicePieceWaitStroke;
 }
 
-void func_0206add4(void) {
-    struct Unk0206af00X *v1;
-    s32 v3;
-    struct Unk0206b12cW *v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void AdvanceSushiRicePieceWaitStroke(void) {
+    struct SushiRicePieceWork *work;
+    BOOL reached;
+    struct SushiRiceWork *riceWork;
+    s32 column;
+    s32 secondIndex;
+    s32 thirdIndex;
+    s32 fourthIndex;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    v3 = 0;
-    if (v2->mUnk_28 < 3) {
+    work = GetCurrentTask();
+    riceWork = work->mRiceWork;
+    reached = FALSE;
+    if (riceWork->mState < 3) {
         return;
     }
-    if (v2->mUnk_38 == 0) {
+    if (riceWork->mCircleAngle == 0) {
         return;
     }
-    v4 = v2->mUnk_2c;
-    switch (v4) {
+    column = riceWork->mStrokeCount;
+    switch (column) {
         case 0:
-            if (v1->mUnk_28 == 0xa) {
-                v3 = 1;
+            if (work->mIndex == 0xa) {
+                reached = TRUE;
             }
             break;
         case 1:
-            v5 = v1->mUnk_28;
-            if (v5 == 9 || v5 == 3 || v5 == 0xb) {
-                v3 = 1;
+            secondIndex = work->mIndex;
+            if (secondIndex == 9 || secondIndex == 3 || secondIndex == 0xb) {
+                reached = TRUE;
             }
             break;
         case 2:
-            v6 = v1->mUnk_28;
-            if (v6 == 8 || v6 == 2 || v6 == 0 || v6 == 4) {
-                v3 = 1;
+            thirdIndex = work->mIndex;
+            if (thirdIndex == 8 || thirdIndex == 2 || thirdIndex == 0 || thirdIndex == 4) {
+                reached = TRUE;
             }
             break;
         case 3:
-            v7 = v1->mUnk_28;
-            if (v7 == 7 || v7 == 1 || v7 == 5) {
-                v3 = 1;
+            fourthIndex = work->mIndex;
+            if (fourthIndex == 7 || fourthIndex == 1 || fourthIndex == 5) {
+                reached = TRUE;
             }
             break;
         case 4:
-            if (v1->mUnk_28 == 6) {
-                v3 = 1;
+            if (work->mIndex == 6) {
+                reached = TRUE;
             }
             break;
     }
-    if (v3 == 0) {
+    if (reached == FALSE) {
         return;
     }
-    SetPictureCell(v1->mUnk_1c, v2->mUnk_30 * 3 + 6);
-    SetPictureCell(v1->mUnk_20, v1->mUnk_24->mUnk_30 * 3 + 7);
-    v1->mUnk_00 = func_0206add4;
+    SetPictureCell(work->mPicture, riceWork->mRoundCount * 3 + 6);
+    SetPictureCell(work->mBackPicture, work->mRiceWork->mRoundCount * 3 + 7);
+    work->mUpdateCallback = AdvanceSushiRicePieceWaitStroke;
 }
 
-void func_0206ad64(void) {
-    struct Unk0206ac78Y *v1;
+void SushiRiceGuideInit(void) {
+    struct SushiRiceGuideWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02113380, 7, -1, 0);
-    v1->mUnk_1c->mX = 0x60;
-    v1->mUnk_1c->mY = 0x60;
-    v1->mUnk_1c->mAlpha = 0;
-    v1->mUnk_20 = 2;
-    v1->mUnk_00 = func_0206ac78;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gSushiRiceSp00Files, 7, -1, 0);
+    work->mPicture->mX = 0x60;
+    work->mPicture->mY = 0x60;
+    work->mPicture->mAlpha = 0;
+    work->mState = 2;
+    work->mUpdateCallback = AdvanceSushiRiceGuide;
 }
 
-void func_0206ac78(void) {
-    struct Unk0206ac78Y *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AdvanceSushiRiceGuide(void) {
+    struct SushiRiceGuideWork *work;
+    s32 state;
+    s32 phase;
+    s32 alpha;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_20;
-    if (v2 != 0) {
-        if (v2 == 1) {
-            v1->mUnk_1c->mAlpha = 0;
-            v1->mUnk_20 = 2;
+    work = GetCurrentTask();
+    state = work->mState;
+    if (state != 0) {
+        if (state == 1) {
+            work->mPicture->mAlpha = 0;
+            work->mState = 2;
             return;
         }
-        if (v2 == 3) {
-            v1->mUnk_24 = 0;
-            v1->mUnk_20 = 0;
+        if (state == 3) {
+            work->mBlinkFrames = 0;
+            work->mState = 0;
             return;
         }
-        if (v2 < 4) {
+        if (state < 4) {
             return;
         }
-        v1->mUnk_1c->mX = (v2 - 4 << 4) + 0x60;
-        v1->mUnk_24 = 0;
-        v1->mUnk_20 = 0;
+        work->mPicture->mX = (state - 4 << 4) + 0x60;
+        work->mBlinkFrames = 0;
+        work->mState = 0;
         return;
     }
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    if (v1->mUnk_24 >= 0x20) {
-        v1->mUnk_24 = 0;
+    work->mBlinkFrames = work->mBlinkFrames + 1;
+    if (work->mBlinkFrames >= 0x20) {
+        work->mBlinkFrames = 0;
     }
-    v3 = v1->mUnk_24 << 0xf;
-    v4 = data_0207c53c[v3 / 32 >> 4].mUnk_00[0] * 0x1f;
-    v1->mUnk_1c->mAlpha = v4 / 0x1000;
+    phase = work->mBlinkFrames << 0xf;
+    alpha = data_0207c53c[phase / 32 >> 4].mUnk_00[0] * 0x1f;
+    work->mPicture->mAlpha = alpha / 0x1000;
 }
 
-void func_0206ac34(void) {
-    void (**v1)();
+void AdvanceSushiRiceButtonShow(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
-    func_0206d914(0, &data_02113380, 0xe0, 0x20, 4);
-    *v1 = func_0206abe4;
+    updateCallback = GetCurrentTask();
+    ShowButton(0, &gSushiRiceSp00Files, 0xe0, 0x20, 4);
+    *updateCallback = AdvanceSushiRiceButtonWait;
 }
 
-void func_0206abe4(void) {
-    struct Unk0206abe4Z *v1;
+void AdvanceSushiRiceButtonWait(void) {
+    struct SushiRiceButtonWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (GetClockState() == 0) {
         return;
     }
-    if (func_0206d7c8() != 0) {
+    if (GetAndClosePressedButton() != 0) {
         return;
     }
     PlaySoundEffect(0x40);
-    AddTask(func_0206ab88, 0x11)->mUnk_20 = v1->mUnk_20;
-    v1->mUnk_10 = 1;
+    AddTask(SushiRiceCirclerInit, 0x11)->mUnk_20 = work->mRiceWork;
+    work->mRemoveRequested = 1;
 }
 
-void func_0206ab88(void) {
-    struct Unk0206aa8cX *v1;
+void SushiRiceCirclerInit(void) {
+    struct SushiRiceCirclerWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, data_021133e8, 0, 0, 0);
-    v1->mUnk_1c->mX = 0xd0;
-    v1->mUnk_1c->mY = 0x60;
-    v1->mUnk_00 = func_0206aa8c;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, gSushiRiceSp01Files, 0, 0, 0);
+    work->mPicture->mX = 0xd0;
+    work->mPicture->mY = 0x60;
+    work->mUpdateCallback = AdvanceSushiRiceCircler;
 }
 
-void func_0206aa8c(void) {
-    struct Unk0206aa8cX *v1;
-    s32 v2;
-    const struct Unk0207c53c *v3;
-    s32 v4;
-    s32 v5;
+// Moves a picture once round a circle in 120 frames; the pieces watch its angle.
+void AdvanceSushiRiceCircler(void) {
+    struct SushiRiceCirclerWork *work;
+    s32 frames;
+    const struct Unk0207c53c *sineTable;
+    s32 offsetX;
+    s32 offsetY;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = v1->mUnk_24 + 1;
-    v2 = v1->mUnk_24;
-    v1->mUnk_20->mUnk_38 = (v2 << 0x10) / 0x78;
-    v3 = data_0207c53c;
-    v4 = v3->mUnk_00[((u16) v1->mUnk_20->mUnk_38 >> 4 << 1) + 1] * 0x30;
-    v1->mUnk_1c->mX = v4 / 0x1000 + 0xa0;
-    v5 = v3->mUnk_00[(u16) v1->mUnk_20->mUnk_38 >> 4 << 1] * 0x30;
-    v1->mUnk_1c->mY = 0x60 - v5 / 0x1000;
-    if (v1->mUnk_24 != 0x78) {
+    work = GetCurrentTask();
+    work->mTurnFrames = work->mTurnFrames + 1;
+    frames = work->mTurnFrames;
+    work->mRiceWork->mCircleAngle = (frames << 0x10) / 0x78;
+    sineTable = data_0207c53c;
+    offsetX = sineTable->mUnk_00[((u16) work->mRiceWork->mCircleAngle >> 4 << 1) + 1] * 0x30;
+    work->mPicture->mX = offsetX / 0x1000 + 0xa0;
+    offsetY = sineTable->mUnk_00[(u16) work->mRiceWork->mCircleAngle >> 4 << 1] * 0x30;
+    work->mPicture->mY = 0x60 - offsetY / 0x1000;
+    if (work->mTurnFrames != 0x78) {
         return;
     }
     StopSound(0x40);
-    v1->mUnk_20->mUnk_2c = 1;
-    FreePictureAndClearPointer(&v1->mUnk_1c);
-    v1->mUnk_10 = 1;
+    work->mRiceWork->mStrokeCount = 1;
+    FreePictureAndClearPointer(&work->mPicture);
+    work->mRemoveRequested = 1;
 }

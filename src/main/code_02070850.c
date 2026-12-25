@@ -170,7 +170,7 @@ void SauteWaitStart(void) {
     if (gSauteIngredientCount > 0) {
         y = 0x20;
         do {
-            func_0206d914(piece, &gSauteSp10Files, 0xe0, y, gSauteRecipe->mIngredients[piece]);
+            ShowButton(piece, &gSauteSp10Files, 0xe0, y, gSauteRecipe->mIngredients[piece]);
             piece++;
             y += 0x20;
         } while (piece < gSauteIngredientCount);
@@ -178,7 +178,7 @@ void SauteWaitStart(void) {
     for (seasoning = 0; seasoning < gSauteSeasoningCount; seasoning++) {
         slot = seasoning + gSauteIngredientCount;
         anim = gSauteRecipe->mIngredients[slot] != 0x1f ? 6 : 7;
-        func_0206d8ac(slot, &gSauteSp10Files, 0xe0, (slot << 5) + 0x20, anim);
+        ShowDisabledButton(slot, &gSauteSp10Files, 0xe0, (slot << 5) + 0x20, anim);
     }
     SetClockState(1);
     PlaySoundEffect(0x35);
@@ -214,7 +214,7 @@ void SautePlay(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     finished = 0;
-    button = func_0206d7c8();
+    button = GetAndClosePressedButton();
     if (button >= 0) {
         if (button < gSauteIngredientCount) {
             work->mIngredientStates[button] = 1;
@@ -226,7 +226,7 @@ void SautePlay(void) {
                 seasoning = 0;
                 if (seasonings > 0) {
                     do {
-                        func_0206d76c(seasoning + gSauteIngredientCount);
+                        EnableButton(seasoning + gSauteIngredientCount);
                         seasoning++;
                     } while (seasoning < gSauteSeasoningCount);
                 }

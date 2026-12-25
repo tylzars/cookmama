@@ -201,7 +201,7 @@ void func_0206365c(void) {
     if (v1->mUnk_70 != 0x20) {
         return;
     }
-    func_0206ce88();
+    IncrementPieceCounter();
     v1->mUnk_70 = 0;
     v1->mUnk_68 = 0;
     SetPictureCell(v1->mUnk_54, 0);
@@ -330,7 +330,7 @@ void func_0206335c(void) {
     } else {
         data_0211277c = 0x28;
     }
-    func_0206d550(0x24, 4);
+    ShowPieceCounter(0x24, 4);
     func_0206313c();
     v1->mUnk_00 = func_020630f8;
 }

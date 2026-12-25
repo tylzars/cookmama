@@ -7,7 +7,7 @@ struct AddToppingsWork;
 struct AddToppingsLayout;
 struct PictureFiles;
 struct Picture;
-struct Unk02113804;
+struct ButtonWork;
 #define ADD_TOPPINGS_FLAG_FULL 1
 #define ADD_TOPPINGS_FLAG_REMOVE_MODE 2
 
@@ -29,17 +29,17 @@ struct AddToppingsLayout {
     /* 8 */ s16 mCenterY;
 };
 
-struct Unk02113804 {
-    /* 00 */ void (*mUnk_00)();
+struct ButtonWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void (*mUnk_14)();
+    /* 10 */ s32 mRemoveRequested;
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ u8 pad_18[0x4];
-    /* 1c */ struct Picture *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 1c */ struct Picture *mPicture;
+    /* 20 */ s32 mSlot;
+    /* 24 */ s32 mStateFrames;
+    /* 28 */ s32 mStatus;
+    /* 2c */ BOOL mDisabled;
 };
 
 extern struct AddToppingsLayout gAddToppingsLayouts[];

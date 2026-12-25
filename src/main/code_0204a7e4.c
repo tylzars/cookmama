@@ -120,7 +120,7 @@ void PanFryEggPlay(void) {
         if ((work->mFlags & PANFRYEGG_FLAG_TOSSING) == 0 && IsPicturePressed(gPanFryEggPictures.mPictures[0], 0) != 0) {
             work->mPressFlags |= PANFRYEGG_PRESS_FOOD;
         }
-        if ((work->mFlags & PANFRYEGG_FLAG_ADD_DUE) != 0 && func_0206d7c8() == 0) {
+        if ((work->mFlags & PANFRYEGG_FLAG_ADD_DUE) != 0 && GetAndClosePressedButton() == 0) {
             work->mPressFlags |= PANFRYEGG_PRESS_ADD;
         }
         flags = work->mFlags;
@@ -153,10 +153,10 @@ void PanFryEggPlay(void) {
             spawned = work->mSpawnedCount;
             gPanFryEggPictures.mPictures[spawned + 0x18]->mScaleX = gPanFryEggNoteList->mNotes[(s16) spawned].mLength;
             if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == 3) {
-                func_0206d8ac(0, &gPanFryEggSp00Files, 0xdc, 0x14, 0);
+                ShowDisabledButton(0, &gPanFryEggSp00Files, 0xdc, 0x14, 0);
             }
             if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == 4) {
-                func_0206d8ac(0, &gPanFryEggSp00Files, 0xdc, 0x14, 1);
+                ShowDisabledButton(0, &gPanFryEggSp00Files, 0xdc, 0x14, 1);
             }
             work->mSpawnedCount = work->mSpawnedCount + 1;
             work->mNoteFrames = 0;
@@ -174,7 +174,7 @@ void PanFryEggPlay(void) {
                 if (gPanFryEggPictures.mPictures[barSlot]->mX - (shiftedScale >> 0x10) - 2 == 0x28) {
                     SetPictureCell(gPanFryEggPictures.mPictures[barSlot], 0xa);
                     if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - 3) <= 1) {
-                        func_0206d76c(0);
+                        EnableButton(0);
                         work->mFlags |= PANFRYEGG_FLAG_ADD_DUE;
                     }
                     if (gPanFryEggNoteList->mNotes[note].mKind == 6) {

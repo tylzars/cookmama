@@ -139,7 +139,7 @@ void CutShapeStart(void) {
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x258);
-    func_0206d550(0x36, 0xf);
+    ShowPieceCounter(0x36, 0xf);
     CutShapePrintTitle();
     CutShapeCreatePictures();
     work->mUpdateCallback = CutShapeWaitStart;
@@ -210,7 +210,7 @@ void CutShapePlay(void) {
             cutterAgain = gCutShapePictures.mCutterPicture;
             PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 0x66], cutterAgain->mX, cutterAgain->mY, 0xa);
             if (CutShapeFits(0xe) != 0) {
-                func_0206ce88();
+                IncrementPieceCounter();
                 work->mCleanCount = work->mCleanCount + 1;
             }
             work->mCutCount = work->mCutCount + 1;
@@ -410,15 +410,15 @@ void AddToppingsWaitStart(void) {
         if (gAddToppingsLayouts[variant].mKindCount > 0) {
             buttonY = 0x10;
             do {
-                func_0206d8e0(i, &gAddToppingsSp10Files, 0xf0, buttonY, i + 2);
+                ShowKeptButton(i, &gAddToppingsSp10Files, 0xf0, buttonY, i + 2);
                 i++;
                 buttonY += 0x20;
             } while (i < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
         }
-        func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
+        ShowKeptButton(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
         *work = AddToppingsPlay;
         return;
     }
-    func_0206d914(0, &gAddToppingsSp13Files, 0xf0, 0x10, 0);
+    ShowButton(0, &gAddToppingsSp13Files, 0xf0, 0x10, 0);
     *work = AddToppingsWaitCenterPicture;
 }

@@ -377,7 +377,7 @@ void ChopStart(void) {
 
     work = GetCurrentTask();
     PrintStepTitle(&gChopFontFiles);
-    func_0206ce20(&work->mCutCount, gChopParams->mCutCount, 1);
+    ShowMeterEx(&work->mCutCount, gChopParams->mCutCount, TRUE);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(gChopParams->mClockFrameCount);
     ChopCreatePictures();

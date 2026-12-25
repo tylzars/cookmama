@@ -122,7 +122,7 @@ void PlaceOnStickInit(void) {
     }
     AddTask(InitClock, 0x15);
     SetClockState(1);
-    func_0206d550(0x1d, 3);
+    ShowPieceCounter(0x1d, 3);
     RequestNextScene(NULL);
     work = (struct PlaceOnStickWork *) AddTask(PlaceOnStickStart, 0x10);
     work->mCorrectCount = 0;

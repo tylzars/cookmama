@@ -195,7 +195,7 @@ void func_020628cc(void) {
     v3 = v2 - 0x28;
     if (v3 <= 0x3c) {
         if (v3 == 0x1e) {
-            func_0206ce88();
+            IncrementPieceCounter();
             v4 = 0;
             v5 = 6;
             do {

@@ -73,7 +73,7 @@ void BreakEggStart(void) {
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x320);
-    func_0206d550(0x10, 3);
+    ShowPieceCounter(0x10, 3);
     work->mUpdateCallback = BreakEggWaitStart;
 }
 
@@ -341,7 +341,7 @@ void BreakEggDropContents(void) {
             gBreakEggPictures.mContentsPicture->mY >= 0x7f) {
             PlaySoundEffect(0x32);
             gBreakEggPictures.mContentsPicture->mAlpha = 0;
-            func_0206ce88();
+            IncrementPieceCounter();
             work->mEggCount++;
             if (work->mEggCount < 3 || gBreakEggCooking->mCookMode == 4) {
                 work->mWaitFrames = 0;

@@ -225,7 +225,7 @@ void SeparateYolkStart(void) {
     work->mGoal = 0x40;
     SeparateYolkPrintTitle();
     SeparateYolkCreatePictures();
-    func_0206ce78(&work->mAmount, work->mGoal);
+    ShowMeter(&work->mAmount, work->mGoal);
     AddTask(InitClock, 0x15);
     SetClockState(0);
     if (cooking->mCookMode != 4) {

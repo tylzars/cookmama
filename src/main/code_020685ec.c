@@ -64,7 +64,7 @@ struct PictureFiles gSauteTossFontFiles[1];
 struct PictureFiles gSauteTossMainFontFiles[1];
 
 void AdvanceStuffPushDown(void) {
-    struct Unk020693dcZ *work;
+    struct StuffWork *work;
     struct TouchState *touch;
     s32 step;
     u32 startX;
@@ -74,11 +74,11 @@ void AdvanceStuffPushDown(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (work->mUnk_58 == 0) {
+    if (work->mYajiShown == FALSE) {
         ShowYaji(0x40, 0x68, 1, -1);
-        work->mUnk_58 = 1;
+        work->mYajiShown = TRUE;
     }
-    step = work->mUnk_38;
+    step = work->mStep;
     if (step == 0) {
         if (touch->mTouch != 1) {
             return;
@@ -98,21 +98,21 @@ void AdvanceStuffPushDown(void) {
             return;
         }
         SetYajiState(2);
-        work->mUnk_38 = 1;
-        work->mUnk_36 = touch->mY;
+        work->mStep = 1;
+        work->mLastTouchY = touch->mY;
         return;
     }
     if (step != 1) {
         return;
     }
     if (touch->mTouch != 1) {
-        work->mUnk_38 = 0;
+        work->mStep = 0;
         SetYajiState(1);
         return;
     }
     touchY = touch->mY;
-    if (touchY < work->mUnk_36) {
-        work->mUnk_38 = 0;
+    if (touchY < work->mLastTouchY) {
+        work->mStep = 0;
         SetYajiState(1);
         return;
     }
@@ -120,86 +120,86 @@ void AdvanceStuffPushDown(void) {
     if (touchX >= 0x28 && touchX <= 0x58) {
         if (touchY >= 0x80) {
             PlaySoundEffect(0x22);
-            if (work->mUnk_40 >= 0xf) {
-                SetPictureCell(work->mUnk_24, 0x16);
+            if (work->mPortionCount >= 0xf) {
+                SetPictureCell(work->mFillingPicture, 0x16);
             } else {
-                SetPictureCell(work->mUnk_20, 0x14);
-                work->mUnk_24->mAlpha = 0;
+                SetPictureCell(work->mWrapPicture, 0x14);
+                work->mFillingPicture->mAlpha = 0;
             }
-            work->mUnk_58 = 0;
-            work->mUnk_38 = 0;
-            work->mUnk_48 = 2;
+            work->mYajiShown = FALSE;
+            work->mStep = 0;
+            work->mState = 2;
         }
-        work->mUnk_36 = touch->mY;
+        work->mLastTouchY = touch->mY;
         return;
     }
-    work->mUnk_38 = 0;
+    work->mStep = 0;
     SetYajiState(1);
 }
 
 void AdvanceStuffShapeWrap(void) {
-    struct Unk020693dcZ *work;
+    struct StuffWork *work;
     struct Picture *fillingPicture;
 
     work = GetCurrentTask();
-    if (IsPicturePressed(work->mUnk_20, 0) == 0) {
+    if (IsPicturePressed(work->mWrapPicture, 0) == 0) {
         return;
     }
     PlaySoundEffect(0x1a);
-    SetPictureAnim(work->mUnk_20, 1);
-    fillingPicture = work->mUnk_24;
+    SetPictureAnim(work->mWrapPicture, 1);
+    fillingPicture = work->mFillingPicture;
     SetPictureAnim(fillingPicture, fillingPicture->mImageIndex - 0xd);
-    work->mUnk_2c->mAlpha = 0;
-    work->mUnk_48 = 5;
+    work->mTapGuidePicture->mAlpha = 0;
+    work->mState = 5;
 }
 
 void AdvanceStuffAddGarnish(void) {
-    struct Unk020693dcZ *work;
+    struct StuffWork *work;
     s32 step;
     s32 angle;
     s32 lift;
     s32 fade;
 
     work = GetCurrentTask();
-    step = work->mUnk_38;
+    step = work->mStep;
     if (step == 0) {
-        if (IsPictureAnimFinished(work->mUnk_20) == 0) {
+        if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
             return;
         }
-        work->mUnk_2c->mX = 0x40;
-        work->mUnk_2c->mY = 0x40;
-        work->mUnk_2c->mAlpha = 0x1f;
-        work->mUnk_38 = 1;
+        work->mTapGuidePicture->mX = 0x40;
+        work->mTapGuidePicture->mY = 0x40;
+        work->mTapGuidePicture->mAlpha = 0x1f;
+        work->mStep = 1;
         return;
     }
     if (step == 1) {
-        if (IsPicturePressed(work->mUnk_28, 0) == 0) {
+        if (IsPicturePressed(work->mGarnishSourcePicture, 0) == 0) {
             return;
         }
         PlaySoundEffect(0x19);
-        work->mUnk_2c->mAlpha = 0;
-        work->mUnk_38 = 2;
+        work->mTapGuidePicture->mAlpha = 0;
+        work->mStep = 2;
         return;
     }
     if (step != 2) {
         return;
     }
-    work->mUnk_54 = work->mUnk_54 + 1;
-    angle = work->mUnk_54 << 0xe;
+    work->mStateFrames = work->mStateFrames + 1;
+    angle = work->mStateFrames << 0xe;
     lift = ((s16 *) data_0207c53c)[(angle / 16 >> 4 << 1) + 1] << 4;
-    work->mUnk_30->mY = 0x78 - lift / 0x1000;
-    fade = work->mUnk_54 * 0x1f;
-    work->mUnk_30->mAlpha = fade / 0x10;
-    if (work->mUnk_54 != 0x10) {
+    work->mGarnishPicture->mY = 0x78 - lift / 0x1000;
+    fade = work->mStateFrames * 0x1f;
+    work->mGarnishPicture->mAlpha = fade / 0x10;
+    if (work->mStateFrames != 0x10) {
         return;
     }
-    work->mUnk_38 = 0;
-    work->mUnk_54 = work->mUnk_38;
-    work->mUnk_48 = 2;
+    work->mStep = 0;
+    work->mStateFrames = work->mStep;
+    work->mState = 2;
 }
 
 void AdvanceStuffSlideOut(void) {
-    struct Unk020693dcZ *work;
+    struct StuffWork *work;
     s32 frames;
     s32 slideFrames;
     s32 variant;
@@ -207,60 +207,60 @@ void AdvanceStuffSlideOut(void) {
     s32 portionCount;
 
     work = GetCurrentTask();
-    work->mUnk_54 = work->mUnk_54 + 1;
-    frames = work->mUnk_54;
+    work->mStateFrames = work->mStateFrames + 1;
+    frames = work->mStateFrames;
     if (frames < 0x3c) {
         return;
     }
     slideFrames = frames - 0x3c;
     if (slideFrames <= 0x3c) {
         if (slideFrames == 0x1e) {
-            func_0206ce88();
-            variant = data_02113104;
+            IncrementPieceCounter();
+            variant = gStuffVariant;
             if (variant == 1) {
-                SetPictureCell(work->mUnk_20, 1);
+                SetPictureCell(work->mWrapPicture, 1);
             } else if (variant == 2) {
-                FreePictureAnim(work->mUnk_20);
-                FreePictureAnim(work->mUnk_24);
-                SetPictureCell(work->mUnk_20, 1);
-                work->mUnk_30->mAlpha = 0;
+                FreePictureAnim(work->mWrapPicture);
+                FreePictureAnim(work->mFillingPicture);
+                SetPictureCell(work->mWrapPicture, 1);
+                work->mGarnishPicture->mAlpha = 0;
             }
-            work->mUnk_24->mAlpha = 0;
-            if (work->mUnk_4c == 4) {
-                work->mUnk_20->mAlpha = 0;
+            work->mFillingPicture->mAlpha = 0;
+            if (work->mStuffedCount == 4) {
+                work->mWrapPicture->mAlpha = 0;
             }
         }
-        offset = (work->mUnk_1c->mWidth + 8) * data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0];
-        work->mUnk_24->mX = 0x40 - offset / 0x1000;
-        work->mUnk_20->mX = work->mUnk_24->mX;
-        work->mUnk_1c->mX = work->mUnk_20->mX;
-        if (data_02113104 == 2) {
-            work->mUnk_30->mX = work->mUnk_1c->mX;
+        offset = (work->mBasePicture->mWidth + 8) * data_0207c53c[(slideFrames << 0xf) / 0x3c >> 4].mUnk_00[0];
+        work->mFillingPicture->mX = 0x40 - offset / 0x1000;
+        work->mWrapPicture->mX = work->mFillingPicture->mX;
+        work->mBasePicture->mX = work->mWrapPicture->mX;
+        if (gStuffVariant == 2) {
+            work->mGarnishPicture->mX = work->mBasePicture->mX;
         }
         return;
     }
-    work->mUnk_4c = work->mUnk_4c + 1;
-    portionCount = work->mUnk_40;
+    work->mStuffedCount = work->mStuffedCount + 1;
+    portionCount = work->mPortionCount;
     if (portionCount >= 0xa && portionCount < 0xf) {
-        work->mUnk_50 = work->mUnk_50 + 2;
+        work->mScore = work->mScore + 2;
     } else if (portionCount >= 5) {
-        work->mUnk_50 = work->mUnk_50 + 1;
+        work->mScore = work->mScore + 1;
     }
-    work->mUnk_40 = 0;
-    work->mUnk_54 = 0;
-    work->mUnk_48 = 0;
+    work->mPortionCount = 0;
+    work->mStateFrames = 0;
+    work->mState = 0;
 }
 
 void StuffCreateTrailPicture(void) {
-    struct Unk020693dcZ *work;
+    struct StuffWork *work;
     struct Picture *mark;
 
     work = GetCurrentTask();
-    mark = CreatePicture(1, &data_02113170, 0, -1, 0x1000);
-    mark->mX = work->mUnk_34;
-    mark->mY = work->mUnk_36;
+    mark = CreatePicture(1, &gStuffSp10Files, 0, -1, 0x1000);
+    mark->mX = work->mLastTouchX;
+    mark->mY = work->mLastTouchY;
     mark->mPriority = 0xa;
-    work->mUnk_3c = work->mUnk_3c + 1;
+    work->mTrailCount = work->mTrailCount + 1;
 }
 
 void StuffPieceInit(void) {
@@ -277,8 +277,8 @@ void StuffPieceInit(void) {
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     kind = ((random->mValue >> 0x10) * 6) >> 0x10;
-    work->mPicture = CreatePicture(1, &data_02113170, kind + 3, -1, 0);
-    work->mSecondPicture = CreatePicture(1, &data_02113170, kind + 9, -1, 0);
+    work->mPicture = CreatePicture(1, &gStuffSp10Files, kind + 3, -1, 0);
+    work->mSecondPicture = CreatePicture(1, &gStuffSp10Files, kind + 9, -1, 0);
     index = work->mIndex;
     if (index >= 0x28) {
         index -= 0x28;
@@ -314,7 +314,7 @@ void StuffPieceInit(void) {
 void AdvanceStuffPieceWaitCircle(void) {
     struct StuffPieceWork *work;
     struct TouchState *touch;
-    struct Unk020693dcZ *stepWork;
+    struct StuffWork *stepWork;
     struct Picture *piece;
     s32 penDy;
     s32 penDx;
@@ -325,10 +325,10 @@ void AdvanceStuffPieceWaitCircle(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     stepWork = work->mWork;
-    if (stepWork->mUnk_48 != 0) {
+    if (stepWork->mState != 0) {
         return;
     }
-    if (stepWork->mUnk_38 == 0) {
+    if (stepWork->mStep == 0) {
         work->mHasPrevAngle = FALSE;
         work->mAngleSum = 0;
         return;
@@ -355,7 +355,7 @@ void AdvanceStuffPieceWaitCircle(void) {
             turned = -turned;
         }
         if (turned > 0xe000) {
-            work->mWork->mUnk_5c = 1;
+            work->mWork->mSoundPending = TRUE;
             work->mUpdateCallback = AdvanceStuffPieceWaitLift;
         }
         work->mPrevAngle = angle;
@@ -367,26 +367,26 @@ void AdvanceStuffPieceWaitCircle(void) {
 
 void AdvanceStuffPieceWaitLift(void) {
     struct StuffPieceWork *work;
-    struct Unk020693dcZ *stepWork;
-    struct Unk020693dcZ *countWork;
-    struct Unk020693dcZ *takenWork;
+    struct StuffWork *stepWork;
+    struct StuffWork *countWork;
+    struct StuffWork *takenWork;
 
     work = GetCurrentTask();
     if (GetClockState() == 0) {
         return;
     }
     stepWork = work->mWork;
-    if (stepWork->mUnk_38 != 0) {
+    if (stepWork->mStep != 0) {
         return;
     }
-    if (stepWork->mUnk_5c == 1) {
+    if (stepWork->mSoundPending == TRUE) {
         PlaySoundEffect(0x1b);
-        work->mWork->mUnk_5c = 0;
+        work->mWork->mSoundPending = FALSE;
     }
     countWork = work->mWork;
-    countWork->mUnk_40 = countWork->mUnk_40 + 1;
+    countWork->mPortionCount = countWork->mPortionCount + 1;
     takenWork = work->mWork;
-    takenWork->mUnk_44 = takenWork->mUnk_44 + 1;
+    takenWork->mTakenCount = takenWork->mTakenCount + 1;
     work->mPicture->mPriority = 0xf;
     work->mSecondPicture->mPriority = 0x10;
     work->mUpdateCallback = AdvanceStuffPieceLift;

@@ -39,7 +39,7 @@ void ArrangePlatePlayAdd(s32 button) {
     if (button == 7 && (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
         PlacePicture(gArrangePlatePictures.mSinglePiecePicture, 0x80, 0x60, 0x31);
         work->mFlags |= ARRANGE_PLATE_FLAG_SINGLE_PLACED;
-        func_0206d788(7);
+        CloseButton(7);
         PlaySoundEffect(0xc);
     }
     if (work->mStandingCount < 5 && button == 6) {
@@ -59,7 +59,7 @@ void ArrangePlatePlayAdd(s32 button) {
         work->mStandingCount++;
         ArrangePlateSortStandingFood();
         if (work->mStandingCount >= 5) {
-            func_0206d788(6);
+            CloseButton(6);
         }
         PlaySoundEffect(0xc);
     }
@@ -95,7 +95,7 @@ void ArrangePlatePlayAdd(s32 button) {
     }
     if (work->mFoodCount == 0x14 && (work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) == 0) {
         for (i = 0; i < 6; i++) {
-            func_0206d788(i);
+            CloseButton(i);
         }
         work->mFlags |= ARRANGE_PLATE_FLAG_FOOD_FULL;
     }

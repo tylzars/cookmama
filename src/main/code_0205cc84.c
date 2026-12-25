@@ -327,7 +327,7 @@ void AdvanceStuffCabbageSlideOut(void) {
     if (work->mUnk_4e != 0x1e) {
         return;
     }
-    func_0206ce88();
+    IncrementPieceCounter();
     work->mUnk_4e = 0;
     work->mUnk_48 = 0;
     FreePictureAnim(work->mUnk_34);

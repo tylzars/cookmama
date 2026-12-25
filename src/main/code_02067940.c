@@ -162,7 +162,7 @@ void SauteTossWaitStart(void) {
     y = 0x20;
     do {
         if (gSauteTossRecipe->mAdds[i].mKind != 0) {
-            func_0206d8ac(i, gSauteTossSp00Files, 0xe0, y, i);
+            ShowDisabledButton(i, gSauteTossSp00Files, 0xe0, y, i);
             work->mAddsRemaining++;
         }
         i++;
@@ -257,7 +257,7 @@ void SauteTossPlay(void) {
     if (newState == SAUTE_TOSS_STATE_ADDING) {
         return;
     }
-    pressed = func_0206d7c8();
+    pressed = GetAndClosePressedButton();
     if (pressed != -1) {
         ShowCaptionAt((u8 *) gSauteTossAddNames[GetLanguage()][gSauteTossRecipeIndex][pressed], 0x80);
         SetYajiState(2);
@@ -273,8 +273,8 @@ void SauteTossPlay(void) {
         if (frames < 0x2d0) {
             work->mCookFrames = frames + 1;
             if (work->mCookFrames == 0x2d0) {
-                func_0206d788(0);
-                func_0206d788(1);
+                CloseButton(0);
+                CloseButton(1);
                 fullFrames = work->mCookFrames;
                 SauteTossSpawnPuffs(-(fullFrames / 0xf0));
                 SetYajiState(2);
@@ -282,8 +282,8 @@ void SauteTossPlay(void) {
             newFrames = work->mCookFrames;
             if (newFrames % 0xf0 == 0) {
                 if (newFrames / 0xf0 == 1) {
-                    func_0206d76c(0);
-                    func_0206d76c(1);
+                    EnableButton(0);
+                    EnableButton(1);
                 }
                 FreePictureAnim(work->mPictures[3]);
                 if (work->mFoodChanged != TRUE) {

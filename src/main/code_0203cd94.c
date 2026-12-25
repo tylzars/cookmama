@@ -28,7 +28,7 @@ void PlaceOnStickJudge(void) {
         if (matched == 1) {
             work->mCorrectCount++;
             gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(1, &gPlaceOnStickSp00Files, 2, -1, 0);
-            func_0206ce88();
+            IncrementPieceCounter();
         } else {
             gPlaceOnStickPictures.mPictures[i + 0x3f] = CreatePicture(1, &gPlaceOnStickSp00Files, 3, -1, 0);
             work->mFlags |= PLACE_ON_STICK_FAILED;

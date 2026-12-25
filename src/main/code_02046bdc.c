@@ -285,7 +285,7 @@ void RiceBallPlayFinishBall(void) {
     work->mStateFrames = 0;
     SetPictureCell(gRiceBallPictures.mUnk_08, 0);
     FreePictureAndClearPointer(&gRiceBallPictures.mWrapPicture);
-    func_0206ce88();
+    IncrementPieceCounter();
     work->mBallCount = work->mBallCount + 1;
     if (work->mBallCount >= 3 && gRiceBallCooking->mCookMode != 4) {
         work->mUpdateCallback = RiceBallSetResult;

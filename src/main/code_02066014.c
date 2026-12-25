@@ -84,7 +84,7 @@ void SpringRollStart(void) {
     PrintStepTitle(&gSpringRollFontFiles);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x834);
-    func_0206d550(0x2f, 5);
+    ShowPieceCounter(0x2f, 5);
     SpringRollCreatePictures();
     *updateCallback = SpringRollWaitStart;
 }

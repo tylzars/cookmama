@@ -455,7 +455,7 @@ void func_0205febc(void) {
     } else {
         v1->mUnk_40 = 0x14;
     }
-    func_0206d550(0x1e, v1->mUnk_40);
+    ShowPieceCounter(0x1e, v1->mUnk_40);
     func_0205fde8();
     for (v2 = 0; v2 < 4; v2++) {
         v3 = GetRandomState();

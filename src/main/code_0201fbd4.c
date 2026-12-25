@@ -119,7 +119,7 @@ void SeparateStockLoad(void) {
     };
 
     CreateCookUPictures(0);
-    func_0206ce78(&gSeparateStockScore, 0x2710);
+    ShowMeter(&gSeparateStockScore, 0x2710);
     for (fileIndex = 0; fileIndex < 5; fileIndex++) {
         LoadPictureFiles(&fileNames[fileIndex], &gSeparateStockFiles[fileIndex]);
     }

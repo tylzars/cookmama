@@ -95,7 +95,7 @@ void PeelEggInit(void) {
     AddTask(InitClock, 0x15);
     SetClockState(1);
     SetClockFrameCount(0x7d0);
-    func_0206d550(0x21, work->mRoundCount);
+    ShowPieceCounter(0x21, work->mRoundCount);
     i = 0;
     unused = 0;
     do {

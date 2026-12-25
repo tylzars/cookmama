@@ -407,7 +407,7 @@ void MakeShapeStart(void) {
     } else {
         SetClockFrameCount(0x5dc);
     }
-    func_0206d550(0xa, 5);
+    ShowPieceCounter(0xa, 5);
     MakeShapeCreatePictures();
     for (i = 1; i < 5; i++) {
         piece = (struct Unk02056c6cZ *) AddTask(MakeShapePieceInit, 0x11);

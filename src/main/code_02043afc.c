@@ -66,7 +66,7 @@ void AddToppingsWaitCenterPicture(void) {
         *work = AddToppingsWaitEnd;
         return;
     }
-    if (func_0206d7c8() != 0) {
+    if (GetAndClosePressedButton() != 0) {
         return;
     }
     centerPicture = CreatePicture(1, &gAddToppingsSp13Files, -1, 0, 0);
@@ -98,12 +98,12 @@ void AddToppingsShowButtons(void) {
     if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
         y = 0x10;
         do {
-            func_0206d8e0(i, &gAddToppingsSp10Files, 0xf0, y, i + 2);
+            ShowKeptButton(i, &gAddToppingsSp10Files, 0xf0, y, i + 2);
             i++;
             y += 0x20;
         } while (i < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
     }
-    func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
+    ShowKeptButton(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
     work->mUpdateCallback = AddToppingsPlay;
 }
 
@@ -138,18 +138,18 @@ void AddToppingsPlay(void) {
     }
     if (work->mButtonTimer == 1) {
         if ((work->mFlags & ADD_TOPPINGS_FLAG_REMOVE_MODE) != 0) {
-            func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x12);
+            ShowKeptButton(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x12);
         } else {
-            func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
+            ShowKeptButton(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
         }
     }
-    button = func_0206d7c8();
+    button = GetAndClosePressedButton();
     if (button == 0xa && work->mButtonTimer == 0) {
         if ((work->mFlags & ADD_TOPPINGS_FLAG_REMOVE_MODE) == 0) {
             if (work->mPlacedCount == 0) {
                 PlaySoundEffect(4);
             } else {
-                func_0206d788(0xa);
+                CloseButton(0xa);
                 work->mToggleTimer = 0x23;
                 work->mButtonTimer = 0x24;
                 PlaySoundEffect(0x15);
@@ -159,14 +159,14 @@ void AddToppingsPlay(void) {
                     kind = 0;
                     if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
                         do {
-                            func_0206d788(kind);
+                            CloseButton(kind);
                             kind++;
                         } while (kind < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
                     }
                 }
             }
         } else if (work->mToggleTimer == 0) {
-            func_0206d788(0xa);
+            CloseButton(0xa);
             work->mButtonTimer = 0x24;
             gAddToppingsPictures[0x20]->mY = 0x83;
             PlaySoundEffect(0x15);
@@ -176,7 +176,7 @@ void AddToppingsPlay(void) {
                 if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
                     y = 0x10;
                     do {
-                        func_0206d8e0(i, &gAddToppingsSp10Files, 0xf0, y, i + 2);
+                        ShowKeptButton(i, &gAddToppingsSp10Files, 0xf0, y, i + 2);
                         i++;
                         y += 0x20;
                     } while (i < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
@@ -258,7 +258,7 @@ void AddToppingsPlayAdd(s32 button) {
         closeIndex = 0;
         if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
             do {
-                func_0206d788(closeIndex);
+                CloseButton(closeIndex);
                 closeIndex++;
             } while (closeIndex < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
         }

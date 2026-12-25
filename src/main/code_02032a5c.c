@@ -312,7 +312,8 @@ void StewPlay(void) {
     if (GetMicSample() > 0xa) {
         work->mFlags |= STEW_FLAG_BLOWN;
     }
-    if ((work->mFlags & STEW_FLAG_ADD_DUE) != 0 && work->mButtonIds[work->mIngredientIndex] == func_0206d7c8()) {
+    if ((work->mFlags & STEW_FLAG_ADD_DUE) != 0 &&
+        work->mButtonIds[work->mIngredientIndex] == GetAndClosePressedButton()) {
         work->mFlags |= STEW_FLAG_ADD_TAPPED;
     }
     work->mNoteFrames = work->mNoteFrames + 1;
@@ -329,10 +330,10 @@ void StewPlay(void) {
             gStewPictures[index + 0x16]->mScaleX = gStewNoteList[(s16) index].mLength;
             isAdd = IsStewAddNote(gStewNoteList[(s16) work->mSpawnedCount].mKind);
             if (isAdd != 0) {
-                buttonId = func_0206d878(isAdd);
+                buttonId = FindFreeButtonSlot(isAdd);
                 work->mButtonIds[work->mNextButtonIndex] = buttonId;
-                func_0206d8ac(buttonId, &gStewSp10Files, 0xdc, (s16) ((buttonId << 5) + 0x14),
-                              work->mNextButtonIndex + 7);
+                ShowDisabledButton(buttonId, &gStewSp10Files, 0xdc, (s16) ((buttonId << 5) + 0x14),
+                                   work->mNextButtonIndex + 7);
                 work->mNextButtonIndex = work->mNextButtonIndex + 1;
             }
             work->mSpawnedCount = work->mSpawnedCount + 1;
@@ -349,7 +350,7 @@ void StewPlay(void) {
                 SetPictureCell(gStewPictures[note + 0x16], 0xa);
                 if (IsStewAddNote(gStewNoteList[note].mKind) == TRUE) {
                     work->mFlags |= STEW_FLAG_ADD_DUE;
-                    func_0206d76c(work->mButtonIds[work->mIngredientIndex]);
+                    EnableButton(work->mButtonIds[work->mIngredientIndex]);
                 }
             }
             if (gStewNoteList[note].mKind == 4) {

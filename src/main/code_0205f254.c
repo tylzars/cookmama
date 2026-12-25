@@ -313,7 +313,7 @@ void func_0205f59c(void) {
         }
         if ((u32) (v6 - 2) <= 1) {
             func_0205f4f0(0);
-            func_0206ce88();
+            IncrementPieceCounter();
             v8 = v1->mUnk_1c;
             v8->mUnk_30 = v8->mUnk_30 + 1;
             return;

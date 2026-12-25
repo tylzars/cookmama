@@ -22,55 +22,55 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-void (*data_021132a8)();
-struct PictureFiles data_02113314;
+void (*gPoundRiceNextScene)();
+struct PictureFiles gPoundRiceFontFiles;
 
-struct PictureFiles data_021132ac;
+struct PictureFiles gPoundRiceSp00Files;
 
-void func_0206a9e4(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
+void PoundRiceInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    data_021132a8 = 0;
-    if (v2->mCookMode == 4) {
-        v2->mStage.mStageCount = 5;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gPoundRiceNextScene = NULL;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageCount = 5;
     }
-    func_0206a904();
-    func_0206a8a0();
+    PoundRiceLoadScreen();
+    PoundRiceLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0206a7b8, 0x10);
-    v1->mUnk_00 = func_0206a9a8;
-    v1->mUnk_14 = func_0206a98c;
+    AddTask(PoundRiceStart, 0x10);
+    task->mUnk_00 = PoundRiceUpdate;
+    task->mUnk_14 = PoundRiceExit;
     SetDisplaysOn(1);
 }
 
-void func_0206a9a8(void) {
-    struct Unk02008cf8B *v1;
-    void (*v2)();
+void PoundRiceUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_021132a8;
-    if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = FadeOutToNextScene;
-        data_021132a8 = 0;
+    task = GetCurrentTask();
+    nextScene = gPoundRiceNextScene;
+    if (nextScene != NULL) {
+        task->mUnk_1c = nextScene;
+        task->mUnk_00 = FadeOutToNextScene;
+        gPoundRiceNextScene = NULL;
     }
 }
 
-void func_0206a98c(void) {
+void PoundRiceExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0206a86c();
+    PoundRiceRelease();
 }
 
-s32 func_0206a904(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 PoundRiceLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/yama/bg/MG_bg60_b00.NCGR", "data/yama/bg/MG_bg60_b00.NCLR", "data/yama/bg/MG_bg60_b00.NSCR"},
         0,
         0,
@@ -79,362 +79,362 @@ s32 func_0206a904(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0206a8a0(void) {
-    struct PictureFileNames b0 = {{0, 0, "data/yama/sp/MG060_sp00.NCBR", "data/yama/sp/MG060_sp00.NCER",
-                                   "data/yama/sp/MG060_sp00.NANR", "data/yama/sp/MG060_sp00.NCLR"}};
+void PoundRiceLoad(void) {
+    struct PictureFileNames names = {{0, 0, "data/yama/sp/MG060_sp00.NCBR", "data/yama/sp/MG060_sp00.NCER",
+                                      "data/yama/sp/MG060_sp00.NANR", "data/yama/sp/MG060_sp00.NCLR"}};
 
-    LoadPictureFiles(&b0, &data_021132ac);
+    LoadPictureFiles(&names, &gPoundRiceSp00Files);
     CreateCookUPictures(0);
     LoadYaji();
-    LoadFontFiles(2, &data_02113314);
+    LoadFontFiles(2, &gPoundRiceFontFiles);
 }
 
-void func_0206a86c(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void PoundRiceRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_021132ac;
-    v2 = 0;
+    files = &gPoundRiceSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 2);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 2);
 }
 
-void func_0206a7b8(void) {
-    struct Unk0206a518Y *v1 = GetCurrentTask();
-    struct CookingState *v2 = GetCooking();
-    s16 b0[5] = {0x0e10, 0x0bb8, 0x0960, 0x0708, 0x05dc};
+void PoundRiceStart(void) {
+    struct PoundRiceWork *work = GetCurrentTask();
+    struct CookingState *cooking = GetCooking();
+    s16 clockFrameCounts[5] = {0x0e10, 0x0bb8, 0x0960, 0x0708, 0x05dc};
 
-    PrintStepTitle(&data_02113314);
-    func_0206ce78(&v1->mUnk_48, 0x1e);
+    PrintStepTitle(&gPoundRiceFontFiles);
+    ShowMeter(&work->mPoundCount, 0x1e);
     AddTask(InitClock, 0x15);
-    if (v2->mCookMode == 4) {
-        SetClockFrameCount(b0[v2->mStage.mStageIndex]);
+    if (cooking->mCookMode == 4) {
+        SetClockFrameCount(clockFrameCounts[cooking->mStage.mStageIndex]);
     } else {
         SetClockFrameCount(0xe10);
     }
-    func_0206a6a4();
-    v1->mUnk_00 = func_0206a668;
+    PoundRiceCreatePictures();
+    work->mUpdateCallback = PoundRiceWaitStart;
 }
 
-void func_0206a6a4(void) {
-    struct Unk0206a518Y *v1;
-    struct Picture *v2;
+void PoundRiceCreatePictures(void) {
+    struct PoundRiceWork *work;
+    struct Picture *frontPicture;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(1, &data_021132ac, 7, -1, 0);
-    v2->mX = 0x80;
-    v2->mY = 0x60;
-    v2->mPriority = 0xa;
-    v1->mUnk_1c = CreatePicture(1, &data_021132ac, 1, -1, 1);
-    v1->mUnk_1c->mX = 0x80;
-    v1->mUnk_1c->mY = 0x60;
-    v1->mUnk_1c->mPriority = 0x28;
-    v1->mUnk_20 = CreatePicture(1, &data_021132ac, 0, -1, 0);
-    v1->mUnk_20->mX = 0x80;
-    v1->mUnk_20->mY = -0x20;
-    v1->mUnk_20->mPriority = 0x1e;
-    v1->mUnk_24 = CreatePicture(1, &data_021132ac, 5, -1, 0);
-    v1->mUnk_24->mX = 0x80;
-    v1->mUnk_24->mY = -0x30;
-    v1->mUnk_24->mPriority = 0x23;
+    work = GetCurrentTask();
+    frontPicture = CreatePicture(1, &gPoundRiceSp00Files, 7, -1, 0);
+    frontPicture->mX = 0x80;
+    frontPicture->mY = 0x60;
+    frontPicture->mPriority = 0xa;
+    work->mRicePicture = CreatePicture(1, &gPoundRiceSp00Files, 1, -1, 1);
+    work->mRicePicture->mX = 0x80;
+    work->mRicePicture->mY = 0x60;
+    work->mRicePicture->mPriority = 0x28;
+    work->mMalletPicture = CreatePicture(1, &gPoundRiceSp00Files, 0, -1, 0);
+    work->mMalletPicture->mX = 0x80;
+    work->mMalletPicture->mY = -0x20;
+    work->mMalletPicture->mPriority = 0x1e;
+    work->mHandPicture = CreatePicture(1, &gPoundRiceSp00Files, 5, -1, 0);
+    work->mHandPicture->mX = 0x80;
+    work->mHandPicture->mY = -0x30;
+    work->mHandPicture->mPriority = 0x23;
 }
 
-void func_0206a668(void) {
-    struct Unk0206a518Y *v1;
+void PoundRiceWaitStart(void) {
+    struct PoundRiceWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
     ShowYajiAnim0(0x80, 0x60);
-    v1->mUnk_00 = func_0206a518;
+    work->mUpdateCallback = PoundRicePlay;
 }
 
-void func_0206a518(void) {
-    struct Unk0206a518Y *v1;
-    struct Picture *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Picture *v6;
+void PoundRicePlay(void) {
+    struct PoundRiceWork *work;
+    struct Picture *hand;
+    s32 handFrames;
+    s32 shakePhase;
+    s32 shakeOffset;
+    struct Picture *raisedHand;
 
-    v1 = GetCurrentTask();
-    func_02069df8();
-    if (v1->mUnk_28 != 2) {
-        func_0206a15c();
+    work = GetCurrentTask();
+    PoundRiceUpdateMallet();
+    if (work->mStruckTarget != 2) {
+        PoundRiceUpdateHand();
     } else {
-        v2 = v1->mUnk_24;
-        if (v2->mY > -0x30) {
-            v1->mUnk_3c = v1->mUnk_3c + 1;
-            if (v1->mUnk_3c == 0x18) {
+        hand = work->mHandPicture;
+        if (hand->mY > -0x30) {
+            work->mHandFrames = work->mHandFrames + 1;
+            if (work->mHandFrames == 0x18) {
                 PlaySoundEffect(0x20);
             }
-            v3 = v1->mUnk_3c;
-            v4 = v3 % 0x1e;
-            v5 = data_0207c53c[(v4 << 0x10) / 0x1e >> 4].mUnk_00[0] << 4;
-            v1->mUnk_24->mX = v5 / 0x1000 + 0x80;
-            v6 = v1->mUnk_24;
-            v6->mY = v6->mY - 2;
+            handFrames = work->mHandFrames;
+            shakePhase = handFrames % 0x1e;
+            shakeOffset = data_0207c53c[(shakePhase << 0x10) / 0x1e >> 4].mUnk_00[0] << 4;
+            work->mHandPicture->mX = shakeOffset / 0x1000 + 0x80;
+            raisedHand = work->mHandPicture;
+            raisedHand->mY = raisedHand->mY - 2;
         } else {
-            v2->mX = 0x80;
-            v1->mUnk_24->mY = -0x30;
-            v1->mUnk_28 = 0;
-            v1->mUnk_38 = 0;
-            v1->mUnk_3c = 0;
-            v1->mUnk_2c = 0;
+            hand->mX = 0x80;
+            work->mHandPicture->mY = -0x30;
+            work->mStruckTarget = 0;
+            work->mHandState = 0;
+            work->mHandFrames = 0;
+            work->mPaceLevel = 0;
         }
     }
-    if (v1->mUnk_38 != 0) {
+    if (work->mHandState != 0) {
         return;
     }
-    if (v1->mUnk_40 != 0) {
+    if (work->mMalletState != 0) {
         return;
     }
-    if (GetClockState() != 2 && v1->mUnk_48 != 0x1e) {
+    if (GetClockState() != 2 && work->mPoundCount != 0x1e) {
         return;
     }
     SetClockState(0);
-    v1->mUnk_00 = func_0206a430;
+    work->mUpdateCallback = PoundRiceWaitEnd;
 }
 
-void func_0206a430(void) {
-    struct Unk0206a518Y *v1;
-    struct CookingState *v2;
-    s32 v3;
+void PoundRiceWaitEnd(void) {
+    struct PoundRiceWork *work;
+    struct CookingState *cooking;
+    s32 poundCount;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    if (v1->mUnk_44 == 0) {
-        if (v2->mCookMode == 4) {
-            v2->mStage.mPoints = v2->mStage.mStageIndex;
-            if (v1->mUnk_48 == 0x1e) {
-                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
-                    v2->mStage.mOutcome = 2;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    if (work->mMalletFrames == 0) {
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = cooking->mStage.mStageIndex;
+            if (work->mPoundCount == 0x1e) {
+                if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
+                    cooking->mStage.mOutcome = 2;
                 }
                 RecordStepResult(0);
             } else {
-                v2->mStage.mOutcome = 1;
+                cooking->mStage.mOutcome = 1;
                 RecordStepResult(2);
             }
         } else {
-            v3 = v1->mUnk_48;
-            if (v3 == 0x1e && v1->mUnk_4c == 0) {
+            poundCount = work->mPoundCount;
+            if (poundCount == 0x1e && work->mHandHitCount == 0) {
                 RecordStepResult(0);
-            } else if (v3 >= 0x18) {
+            } else if (poundCount >= 0x18) {
                 RecordStepResult(1);
             } else {
                 RecordStepResult(2);
             }
         }
     }
-    v1->mUnk_44 = v1->mUnk_44 + 1;
+    work->mMalletFrames = work->mMalletFrames + 1;
     if (GetStepStatus() == 3) {
-        data_021132a8 = AdvanceCooking;
-        v1->mUnk_10 = 1;
+        gPoundRiceNextScene = AdvanceCooking;
+        work->mRemoveRequested = 1;
     }
 }
 
-void func_0206a15c(void) {
-    struct Unk0206a518Y *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void PoundRiceUpdateHand(void) {
+    struct PoundRiceWork *work;
+    s32 handState;
+    s32 durationCut;
+    s32 frames;
+    s32 paceLevel;
+    s32 malletState;
+    s32 scaledFrames;
+    s32 reachFrameCount;
+    s32 reachOffset;
+    s32 scaledReturnFrames;
+    s32 returnFrameCount;
+    s32 returnOffset;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_38;
-    switch (v2) {
+    work = GetCurrentTask();
+    handState = work->mHandState;
+    switch (handState) {
         case 0:
-            if (v1->mUnk_28 == 1) {
-                v1->mUnk_3c = 0;
-                v1->mUnk_38 = 1;
-                v3 = v1->mUnk_2c * 0x50;
-                v1->mUnk_30 = 0x64 - v3 / 0xa;
+            if (work->mStruckTarget == 1) {
+                work->mHandFrames = 0;
+                work->mHandState = 1;
+                durationCut = work->mPaceLevel * 0x50;
+                work->mHandDurationPercent = 0x64 - durationCut / 0xa;
                 return;
             }
-            if (v1->mUnk_40 != 0) {
+            if (work->mMalletState != 0) {
                 return;
             }
-            v4 = v1->mUnk_3c;
-            if (v4 % 0x3c == 0 && (v5 = v1->mUnk_2c) != 0) {
-                v1->mUnk_2c = v5 - 1;
+            frames = work->mHandFrames;
+            if (frames % 0x3c == 0 && (paceLevel = work->mPaceLevel) != 0) {
+                work->mPaceLevel = paceLevel - 1;
             }
-            v1->mUnk_3c = v1->mUnk_3c + 1;
-            if (v1->mUnk_3c != 0x78) {
+            work->mHandFrames = work->mHandFrames + 1;
+            if (work->mHandFrames != 0x78) {
                 return;
             }
-            v1->mUnk_2c = 0;
-            v1->mUnk_3c = 0;
-            v1->mUnk_38 = 1;
-            v1->mUnk_30 = 0x64;
+            work->mPaceLevel = 0;
+            work->mHandFrames = 0;
+            work->mHandState = 1;
+            work->mHandDurationPercent = 0x64;
             break;
         case 1:
-            if (v1->mUnk_3c < 0xf) {
-                v6 = v1->mUnk_40;
-                if (v6 == 1) {
+            if (work->mHandFrames < 0xf) {
+                malletState = work->mMalletState;
+                if (malletState == 1) {
                     return;
                 }
-                if (v6 == 2) {
+                if (malletState == 2) {
                     return;
                 }
             }
-            v1->mUnk_3c = v1->mUnk_3c + 1;
-            v7 = v1->mUnk_30 * 0x1e;
-            v8 = v7 / 0x64;
-            v9 = data_0207c53c[(v1->mUnk_3c << 0xe) / v8 >> 4].mUnk_00[0] * 0x90;
-            v1->mUnk_24->mY = v9 / 0x1000 - 0x30;
-            if (v1->mUnk_3c != v8) {
+            work->mHandFrames = work->mHandFrames + 1;
+            scaledFrames = work->mHandDurationPercent * 0x1e;
+            reachFrameCount = scaledFrames / 0x64;
+            reachOffset = data_0207c53c[(work->mHandFrames << 0xe) / reachFrameCount >> 4].mUnk_00[0] * 0x90;
+            work->mHandPicture->mY = reachOffset / 0x1000 - 0x30;
+            if (work->mHandFrames != reachFrameCount) {
                 return;
             }
-            SetPictureAnim(v1->mUnk_24, 1);
-            SetPictureAnim(v1->mUnk_1c, 0);
-            SetPictureAnimSpeed(v1->mUnk_24, 0x64000 / v1->mUnk_30);
-            SetPictureAnimSpeed(v1->mUnk_1c, 0x64000 / v1->mUnk_30);
-            v1->mUnk_3c = 0;
-            v1->mUnk_38 = 2;
+            SetPictureAnim(work->mHandPicture, 1);
+            SetPictureAnim(work->mRicePicture, 0);
+            SetPictureAnimSpeed(work->mHandPicture, 0x64000 / work->mHandDurationPercent);
+            SetPictureAnimSpeed(work->mRicePicture, 0x64000 / work->mHandDurationPercent);
+            work->mHandFrames = 0;
+            work->mHandState = 2;
             PlaySoundEffect(0x1a);
             break;
         case 2:
-            if (IsPictureAnimFinished(v1->mUnk_24) != 0) {
-                v1->mUnk_28 = 0;
-                v1->mUnk_38 = 3;
+            if (IsPictureAnimFinished(work->mHandPicture) != 0) {
+                work->mStruckTarget = 0;
+                work->mHandState = 3;
             }
             break;
         case 3:
-            v1->mUnk_3c = v1->mUnk_3c + 1;
-            v10 = v1->mUnk_30 * 0x1e;
-            v11 = v10 / 0x64;
-            v12 = data_0207c53c[(v1->mUnk_3c << 0xe) / v11 >> 4].mUnk_00[0] * 0x90;
-            v1->mUnk_24->mY = 0x60 - v12 / 0x1000;
-            if (v1->mUnk_3c == v11) {
-                v1->mUnk_3c = 0;
-                v1->mUnk_38 = 0;
+            work->mHandFrames = work->mHandFrames + 1;
+            scaledReturnFrames = work->mHandDurationPercent * 0x1e;
+            returnFrameCount = scaledReturnFrames / 0x64;
+            returnOffset = data_0207c53c[(work->mHandFrames << 0xe) / returnFrameCount >> 4].mUnk_00[0] * 0x90;
+            work->mHandPicture->mY = 0x60 - returnOffset / 0x1000;
+            if (work->mHandFrames == returnFrameCount) {
+                work->mHandFrames = 0;
+                work->mHandState = 0;
             }
             break;
     }
 }
 
-void func_02069df8(void) {
-    struct Unk0206a518Y *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    struct Picture *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+void PoundRiceUpdateMallet(void) {
+    struct PoundRiceWork *work;
+    s32 malletState;
+    s32 handState;
+    s32 paceLevel;
+    s32 durationCut;
+    s32 swingOffset;
+    s32 scaledFrames;
+    s32 squashFrameCount;
+    s32 frames;
+    s32 bounceFrameCount;
+    s32 bounceOffset;
+    s32 scale;
+    struct Picture *rice;
+    s32 scaledLiftFrames;
+    s32 liftFrameCount;
+    s32 liftOffset;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_40;
-    switch (v2) {
+    work = GetCurrentTask();
+    malletState = work->mMalletState;
+    switch (malletState) {
         case 0:
             if (GetClockState() == 2) {
                 return;
             }
-            if (v1->mUnk_48 == 0x1e) {
+            if (work->mPoundCount == 0x1e) {
                 return;
             }
-            if (v1->mUnk_28 == 2) {
+            if (work->mStruckTarget == 2) {
                 return;
             }
-            if (IsPicturePressed(v1->mUnk_1c, 0) == 0) {
+            if (IsPicturePressed(work->mRicePicture, 0) == 0) {
                 return;
             }
             SetYajiState(4);
-            v3 = v1->mUnk_38;
-            if (v3 == 3) {
-                v4 = v1->mUnk_2c;
-                if (v4 < 0xa) {
-                    v1->mUnk_2c = v4 + 1;
+            handState = work->mHandState;
+            if (handState == 3) {
+                paceLevel = work->mPaceLevel;
+                if (paceLevel < 0xa) {
+                    work->mPaceLevel = paceLevel + 1;
                 }
-            } else if (v3 == 2 || (v3 == 1 && v1->mUnk_3c >= 0xf)) {
-                v1->mUnk_3c = 0;
-                FreePictureAnim(v1->mUnk_24);
-                SetPictureCell(v1->mUnk_24, 5);
-                v1->mUnk_28 = 2;
-                v1->mUnk_4c++;
+            } else if (handState == 2 || (handState == 1 && work->mHandFrames >= 0xf)) {
+                work->mHandFrames = 0;
+                FreePictureAnim(work->mHandPicture);
+                SetPictureCell(work->mHandPicture, 5);
+                work->mStruckTarget = 2;
+                work->mHandHitCount++;
             }
-            v5 = v1->mUnk_2c * 0x50;
-            v1->mUnk_34 = 0x64 - v5 / 0xa;
-            v1->mUnk_40 = 1;
+            durationCut = work->mPaceLevel * 0x50;
+            work->mMalletDurationPercent = 0x64 - durationCut / 0xa;
+            work->mMalletState = 1;
             break;
         case 1:
-            v1->mUnk_44++;
-            v7 = ((s16 *) data_0207c53c)[(((v1->mUnk_44 << 0xe) / 2) >> 4) * 2 + 1] * 0x18;
-            v1->mUnk_20->mY = 0x58 - v7 / 0x1000;
-            if (v1->mUnk_44 != 2) {
+            work->mMalletFrames++;
+            swingOffset = ((s16 *) data_0207c53c)[(((work->mMalletFrames << 0xe) / 2) >> 4) * 2 + 1] * 0x18;
+            work->mMalletPicture->mY = 0x58 - swingOffset / 0x1000;
+            if (work->mMalletFrames != 2) {
                 return;
             }
-            if (v1->mUnk_28 != 2) {
+            if (work->mStruckTarget != 2) {
                 PlaySoundEffect(0x7a);
-                func_02069d40(0);
-                v1->mUnk_48++;
+                PoundRiceCreateImpact(FALSE);
+                work->mPoundCount++;
             } else {
                 PlaySoundEffect(0x7b);
-                func_02069d40(1);
+                PoundRiceCreateImpact(TRUE);
             }
-            v1->mUnk_44 = 0;
-            v1->mUnk_40 = 2;
+            work->mMalletFrames = 0;
+            work->mMalletState = 2;
             break;
         case 2:
-            v1->mUnk_44++;
-            v8 = v1->mUnk_34 * 0x1e;
-            v9 = v8 / 0x64;
-            v10 = v1->mUnk_44;
-            v11 = v9 / 4;
-            if (v10 <= v11) {
-                v12 = data_0207c53c[(u16) ((v10 << 0x10) / v11) >> 4].mUnk_00[0] << 2;
-                v1->mUnk_1c->mY = 0x60 - v12 / 0x1000;
+            work->mMalletFrames++;
+            scaledFrames = work->mMalletDurationPercent * 0x1e;
+            squashFrameCount = scaledFrames / 0x64;
+            frames = work->mMalletFrames;
+            bounceFrameCount = squashFrameCount / 4;
+            if (frames <= bounceFrameCount) {
+                bounceOffset = data_0207c53c[(u16) ((frames << 0x10) / bounceFrameCount) >> 4].mUnk_00[0] << 2;
+                work->mRicePicture->mY = 0x60 - bounceOffset / 0x1000;
             }
-            v13 = data_0207c53c[(v1->mUnk_44 << 0xf) / v9 >> 4].mUnk_00[0] + 0x1000;
-            v1->mUnk_1c->mScaleY = v13 > 0x1200 ? 0x1200 : v13;
-            v15 = v1->mUnk_1c;
-            v15->mScaleX = v15->mScaleY;
-            if (v1->mUnk_44 != v9) {
+            scale = data_0207c53c[(work->mMalletFrames << 0xf) / squashFrameCount >> 4].mUnk_00[0] + 0x1000;
+            work->mRicePicture->mScaleY = scale > 0x1200 ? 0x1200 : scale;
+            rice = work->mRicePicture;
+            rice->mScaleX = rice->mScaleY;
+            if (work->mMalletFrames != squashFrameCount) {
                 return;
             }
-            if (v1->mUnk_28 != 2) {
-                v1->mUnk_28 = 1;
+            if (work->mStruckTarget != 2) {
+                work->mStruckTarget = 1;
             }
-            v1->mUnk_44 = 0;
-            v1->mUnk_40 = 3;
+            work->mMalletFrames = 0;
+            work->mMalletState = 3;
             break;
         case 3:
-            v1->mUnk_44++;
-            v16 = v1->mUnk_34 * 0x1e;
-            v17 = v16 / 0x64;
-            v18 = data_0207c53c[(v1->mUnk_44 << 0xe) / v17 >> 4].mUnk_00[0] * 0x78;
-            v1->mUnk_20->mY = 0x58 - v18 / 0x1000;
-            if (v1->mUnk_44 == v17) {
-                v1->mUnk_44 = 0;
-                v1->mUnk_40 = 0;
+            work->mMalletFrames++;
+            scaledLiftFrames = work->mMalletDurationPercent * 0x1e;
+            liftFrameCount = scaledLiftFrames / 0x64;
+            liftOffset = data_0207c53c[(work->mMalletFrames << 0xe) / liftFrameCount >> 4].mUnk_00[0] * 0x78;
+            work->mMalletPicture->mY = 0x58 - liftOffset / 0x1000;
+            if (work->mMalletFrames == liftFrameCount) {
+                work->mMalletFrames = 0;
+                work->mMalletState = 0;
             }
             break;
     }

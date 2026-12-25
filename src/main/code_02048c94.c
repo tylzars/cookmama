@@ -159,7 +159,7 @@ void FryDumplingStart(void) {
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0xa8c);
-    func_0206d550(0x3e, 0xe);
+    ShowPieceCounter(0x3e, 0xe);
     work->mUpdateCallback = FryDumplingWaitStart;
 }
 
