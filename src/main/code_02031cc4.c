@@ -24,11 +24,13 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk0210b584 data_0210b584;
+struct Unk0210bc6c *data_0210b8ac[0x53];
+
 struct Unk020b0604 data_020b0604[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
 struct Unk020b0618 data_020b0618[3] = {{10, 0, 1}, {11, 1, 0}, {12, 1, 0}};
 struct Unk020d3328 *data_0210b548;
 struct Unk020d34c4 data_0210b66c[5];
-struct Unk0210bc6c *data_0210b9f0[2];
 
 s32 data_0210b54c;
 s16 data_0210b550[26];
@@ -64,7 +66,7 @@ void func_0203270c(void) {
     if ((*(struct Unk0203270cW *) data_0210b8ac).mUnk_144->mUnk_08 < 0x3f) {
         return;
     }
-    func_0202b1a0(data_0210b9f0);
+    func_0202b1a0(&data_0210b8ac[0x51]);
     v3 = data_0210b874;
     if (v3 != 1 && v3 != 0x16) {
         for (v4 = 0; v4 < 6; v4++) {
@@ -90,7 +92,7 @@ void func_020326c0(void) {
     if ((*(struct Unk0210b8ac *) data_0210b8ac).mUnk_144->mUnk_08 < 0x3f) {
         return;
     }
-    func_0202b1a0(data_0210b9f0);
+    func_0202b1a0(&data_0210b8ac[0x51]);
     v1->mUnk_10 = 1;
 }
 
@@ -115,7 +117,7 @@ void func_02032598(void) {
     }
     *v1->mUnk_34 += 1;
     func_02032410((s16) *v1->mUnk_34 * 3);
-    func_0202b1a0(data_0210b9f0);
+    func_0202b1a0(&data_0210b8ac[0x51]);
     v1->mUnk_10 = 1;
 }
 

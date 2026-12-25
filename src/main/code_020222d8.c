@@ -17,6 +17,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d34c4 data_020d471c[6];
+
 void func_020228b4(void) {
     struct Unk020228b4Y *v1;
     s32 v3;
@@ -30,14 +32,14 @@ void func_020228b4(void) {
     v1 = func_0202f368();
     switch (v1->mUnk_20) {
         case 0:
-            v1->mUnk_30 = func_0202b024(1, &data_020d471c, -1, 0xc, 2);
+            v1->mUnk_30 = func_0202b024(1, data_020d471c, -1, 0xc, 2);
             func_0202b014(v1->mUnk_30, v1->mUnk_28, v1->mUnk_2a, 0x29);
             func_0202bc4c(v1->mUnk_30, 0x19);
-            v1->mUnk_34 = func_0202b024(1, &data_020d471c, 0x4a, -1, 2);
+            v1->mUnk_34 = func_0202b024(1, data_020d471c, 0x4a, -1, 2);
             func_0202b014(v1->mUnk_34, v1->mUnk_28, v1->mUnk_2a, 0x2a);
             v1->mUnk_34->mUnk_10 = v1->mUnk_30->mUnk_10 + 0xffffe002;
             func_0202bc4c(v1->mUnk_34, 0);
-            v1->mUnk_38 = func_0202b024(1, &data_020d471c, 0x49, -1, 2);
+            v1->mUnk_38 = func_0202b024(1, data_020d471c, 0x49, -1, 2);
             func_0202b014(v1->mUnk_38, v1->mUnk_28, v1->mUnk_2a, 0x2b);
             v1->mUnk_38->mUnk_10 = v1->mUnk_34->mUnk_10 + 0xffffe002;
             func_0202bc4c(v1->mUnk_38, 0);

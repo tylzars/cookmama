@@ -44,8 +44,6 @@ struct Unk02055238Z {
 };
 
 extern u8 data_020bb7a0[];
-extern struct Unk0210bc6c *data_0211109c[];
-extern struct Unk0210bc6c *data_021110ac[];
 extern struct Unk020d34c4 data_021111ac;
 extern struct Unk020d34c4 data_0211127c;
 extern struct Unk020d34c4 data_0211134c;

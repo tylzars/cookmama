@@ -52,22 +52,22 @@ void func_020232a0(void) {
             v4 = v2->mUnk_24;
             switch (v4) {
                 case 2:
-                    v2->mUnk_44 = func_0202b024(1, &data_020d471c, -1, 9, 1);
+                    v2->mUnk_44 = func_0202b024(1, data_020d471c, -1, 9, 1);
                     func_0202b014(v2->mUnk_44, 0xd0, 0xb4, 0x1f);
                     v2->mUnk_28 = 0xa;
                     break;
                 case 1:
-                    v2->mUnk_44 = func_0202b024(1, &data_020d471c, -1, 8, 1);
+                    v2->mUnk_44 = func_0202b024(1, data_020d471c, -1, 8, 1);
                     func_0202b014(v2->mUnk_44, 0x80, 0xb4, 0x1f);
                     v2->mUnk_28 = 0;
                     break;
                 case 3:
-                    v2->mUnk_44 = func_0202b024(1, &data_020d471c, -1, 4, 1);
+                    v2->mUnk_44 = func_0202b024(1, data_020d471c, -1, 4, 1);
                     func_0202b014(v2->mUnk_44, 0x30, 0xb4, 0x1f);
                     v2->mUnk_28 = 5;
                     break;
                 case 0:
-                    v2->mUnk_44 = func_0202b024(1, &data_020d471c, -1, 7, 1);
+                    v2->mUnk_44 = func_0202b024(1, data_020d471c, -1, 7, 1);
                     func_0202b014(v2->mUnk_44, 0x30, 0xb4, 0x1f);
                     v2->mUnk_28 = 5;
                     break;

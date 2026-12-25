@@ -277,7 +277,6 @@ struct Unk02032a5cY data_020b34e4[36][20] = {
 struct Unk0210bc68 *data_0210bc68;
 struct Unk0210bc6c *data_0210bc6c;
 s32 data_0210bc70;
-struct Unk0210bc6c *data_0210bdcc[2];
 
 void func_02034a8c(void) {
     struct Unk0203270cZ *v1;
@@ -360,7 +359,7 @@ void func_02034900(void) {
         return;
     }
     func_0202ec14(0x29);
-    func_0202b1a0(data_0210bdcc);
+    func_0202b1a0(&data_0210bcb4.mUnk_118);
     data_0210bcb4.mUnk_00->mUnk_06 = 0x81;
     data_0210bcb4.mUnk_04->mUnk_06 = 0x81;
     func_0202ec14(0x26);
@@ -470,7 +469,7 @@ void func_020346a0(void) {
     if (data_0210bcb4.mUnk_118->mUnk_0c < 0x1000) {
         return;
     }
-    func_0202b1a0(data_0210bdcc);
+    func_0202b1a0(&data_0210bcb4.mUnk_118);
     data_0210bcb4.mUnk_00->mUnk_06 = 0x81;
     if (data_0210bc84 != 8) {
         data_0210bcb4.mUnk_04->mUnk_06 = 0x81;

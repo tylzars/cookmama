@@ -72,13 +72,13 @@ void func_02022cdc(void) {
     v2 = func_0202f368();
     switch (v2->mUnk_20) {
         case 0:
-            v2->mUnk_28 = func_0202b024(1, &data_020d471c, 0, -1, 1);
+            v2->mUnk_28 = func_0202b024(1, data_020d471c, 0, -1, 1);
             func_0202b014(v2->mUnk_28, 0x80, 0x6e, 9);
             v2->mUnk_28->mUnk_0c = 0x340;
             v2->mUnk_28->mUnk_0e = 0x100;
             v3 = func_02018f0c();
             v3--;
-            v2->mUnk_2c = func_0202b024(1, &(&data_020d471c)[v3 / 0x10 + 1], v3 % 0x10, -1, 1);
+            v2->mUnk_2c = func_0202b024(1, &data_020d471c[v3 / 0x10 + 1], v3 % 0x10, -1, 1);
             func_0202b014(v2->mUnk_2c, 0x80, 0x5c, 8);
             v2->mUnk_2c->mUnk_0c = v2->mUnk_28->mUnk_0e = 0;
             v2->mUnk_20 = v2->mUnk_20 + 1;

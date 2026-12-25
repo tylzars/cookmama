@@ -12,6 +12,8 @@
 #include "code_0200d82c.h"
 #include "thread_scheduler_2.h"
 
+s32 data_020c5320;
+
 CARDiCommon gAccessState;
 
 u8 data_020c4ca0[96];

@@ -56,7 +56,7 @@ struct Unk0207c53c {
     /* 0 */ s16 mUnk_00[2];
 };
 
-extern struct Unk0207c53c data_0207c53c[];
+extern const struct Unk0207c53c data_0207c53c[];
 extern struct Unk0202b4b8X **data_020afa44;
 extern struct Unk0207754c **data_020afa48;
 extern s32 data_020d5290;

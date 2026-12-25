@@ -56,7 +56,7 @@ void func_02050a1c(void) {
     v4 = v3->mUnk_06;
     v5 = v3->mUnk_08;
     func_0202b1a0((struct Unk0210bc6c **) ((u8 *) data_021108c4 + v2));
-    v6 = data_021108d0[v1->mUnk_24].mUnk_00 == 0 ? 5 : 1;
+    v6 = data_021108c4[v1->mUnk_24].mUnk_0c == 0 ? 5 : 1;
     data_021108c4[v1->mUnk_24].mUnk_00 = func_0202b024(3, &data_021109cc, v6, -1, 0);
     func_0202b014(data_021108c4[v1->mUnk_24].mUnk_00, v4, v5, 1);
     v1->mUnk_10 = 1;

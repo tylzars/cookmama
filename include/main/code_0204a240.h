@@ -15,7 +15,6 @@ struct Unk0204a5b4Z {
 
 extern s32 data_0210faa8;
 extern s32 data_0210faac;
-extern struct Unk0210bc6c *data_0210fbcc[5];
 
 void func_0204a240(void);
 void func_0204a3c8(void);

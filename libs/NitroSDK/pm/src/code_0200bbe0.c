@@ -6,6 +6,8 @@
 #include "power_request_lock_and_callback.h"
 #include "thread_scheduler_2.h"
 
+PMData16 PMi_RegisterBuffer[4];
+
 volatile s32 PMi_SyncFlag;
 volatile s32 PMi_SleepEndFlag;
 u32 PMi_LCDCount;

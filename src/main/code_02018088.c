@@ -83,14 +83,14 @@ s32 func_020185f4(u8 *a0) {
         return 0;
     }
     v2 = func_0202e6ac(v1, 0, 0x10);
-    data_020c8184.mUnk_00 = v2;
+    data_020c8184 = v2;
     if (v2 == 0) {
         return 0;
     }
     if (MB_ReadSegment(&b0, v2, v1) == 0) {
         FS_CloseFile(&b0);
     }
-    if (MB_RegisterFile(a0, (SegmentBuffer *) data_020c8184.mUnk_00) == 0) {
+    if (MB_RegisterFile(a0, (SegmentBuffer *) data_020c8184) == 0) {
         FS_CloseFile(&b0);
         func_0201678c(4);
         return 0;

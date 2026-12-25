@@ -31,7 +31,7 @@ void func_0201b118(void) {
     v1 = func_020197fc();
     func_0202dd68(3);
     func_0201f4a0(5)->mUnk_18 = v1->mUnk_28->mUnk_10;
-    func_0201f4ec(5, data_020d3594);
+    func_0201f4ec(5, &data_020d3594);
     func_0201f4a0(6)->mUnk_18 = v1->mUnk_28->mUnk_14;
-    func_0201f4ec(6, data_020d3594);
+    func_0201f4ec(6, &data_020d3594);
 }

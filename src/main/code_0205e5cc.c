@@ -414,7 +414,7 @@ void func_0205e6f4(void) {
 void func_0205e5cc(void) {
     struct Unk0205e5ccY *v1;
     s32 v2;
-    struct Unk0207c53c *v3;
+    const struct Unk0207c53c *v3;
     s32 v4;
     s32 v5;
     s32 v6;

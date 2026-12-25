@@ -11,15 +11,17 @@
 #include "main/code_020166d8.h"
 #include "main/code_0202dfd8.h"
 
-struct Unk020c8184 *func_0201803c(void) {
-    struct Unk020c8184 *v1;
+void *data_020c8184;
 
-    v1 = data_020c8184.mUnk_00;
+void *func_0201803c(void) {
+    void *v1;
+
+    v1 = data_020c8184;
     if (!v1) {
         return v1;
     }
     func_0202e680(v1);
-    data_020c8184.mUnk_00 = 0;
+    data_020c8184 = 0;
     return &data_020c8184;
 }
 

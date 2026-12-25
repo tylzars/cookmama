@@ -48,6 +48,7 @@ struct Unk02031ac0Y {
 struct Unk0210b584 {
     /* 00 */ struct Unk0210bc6c *mUnk_00[56];
     /* e0 */ struct Unk0210bc6c *mUnk_e0;
+    /* e4 */ struct Unk0210bc6c *mUnk_e4;
 };
 
 struct Unk0210bc68 {

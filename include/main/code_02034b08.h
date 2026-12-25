@@ -48,7 +48,6 @@ struct Unk02035084Z {
 extern struct Unk0210b878B *data_0210bc78;
 extern s32 data_0210bc7c;
 extern s32 data_0210bc80;
-extern struct Unk0210bc6c *data_0210bcc0[67];
 
 void func_02034b08(void);
 void func_02034c84(void);

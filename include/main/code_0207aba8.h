@@ -53,7 +53,7 @@ extern const struct Unk0207b544 data_02084ddc[4];
 extern const struct Unk0207b544 data_02084df4[4];
 extern const struct Unk0207b544 data_02084e0c[4];
 extern const struct Unk02084dac data_02084e24[4];
-extern u16 *data_02084e5c[];
+extern u16 *const data_02084e5c[];
 extern s32 data_021174ec;
 extern struct Unk0202e848 *data_021174f0;
 

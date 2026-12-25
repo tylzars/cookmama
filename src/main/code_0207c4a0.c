@@ -2,6 +2,11 @@
 #include "main/code_0207aba8.h"
 #include "registers.h"
 
+u16 *const data_02084e5c[8] = {
+    (u16 *) 0x4000008, (u16 *) 0x400000a, (u16 *) 0x400000c, (u16 *) 0x400000e,
+    (u16 *) 0x4001008, (u16 *) 0x400100a, (u16 *) 0x400100c, (u16 *) 0x400100e,
+};
+
 void func_0207c4a0(s32 *a0, s32 *a1, s32 a2) {
     s32 v1;
     s32 v2;

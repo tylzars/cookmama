@@ -17,6 +17,11 @@
 #include "multiboot_communication.h"
 #include "wireless_beacon_wep_settings.h"
 
+u16 mbi_life_frame = 0xffff;
+u16 mbi_life_cam = 40;
+u16 mbi_life_mp = 40;
+u16 mbi_life_table_no = 0xffff;
+
 ScanParam gScanParams;
 
 void MBi_ChildCallback(WirelessMessage *result) {

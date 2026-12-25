@@ -67,7 +67,7 @@ struct Unk020228b4Y {
 
 extern s32 data_020d4590;
 extern s32 data_020d45a4;
-extern struct Unk020d34c4 data_020d471c;
+extern struct Unk020d34c4 data_020d471c[6];
 
 void func_020222d8(void);
 void func_020225ac(void);

@@ -132,7 +132,6 @@ struct Unk020b6648 data_020b6648[21] = {
      {0x10, 0, 0, 0, 0xf0, 0xff, 0, 0, 0xd0, 0xff, 0, 0, 0, 0, 0, 0, 0, 0,
       0,    0, 0, 0, 0,    0,    0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0}}};
 
-s16 data_0210cc2e[3];
 struct Unk020d34c4 data_0210cca8;
 
 void func_02039ef0(void) {
@@ -145,7 +144,7 @@ void func_02039ef0(void) {
                                   "data/tonaki/obj/MG014_sp12.NANR", "data/tonaki/obj/MG014_sp12.NCLR"}};
 
         v1 = &b4;
-        func_020379c8(v1, 0x18, data_0210cc2e[v2->mUnk_3a] + 0xc);
+        func_020379c8(v1, 0x18, data_0210cc2c.mUnk_02[v2->mUnk_3a] + 0xc);
         func_0202e0b8(&b4, &data_0210ce48);
         func_0202e404(1, 1, 0, 5, b4.mUnk_00.mUnk_14);
         func_0202e38c(3);

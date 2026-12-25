@@ -222,7 +222,7 @@ void func_0202b694(s32 a0, u8 *a1, struct Unk0210bc6c *a2) {
 }
 
 void func_0202b634(struct Unk0210bc6c *a0) {
-    struct Unk0207c53c *v1;
+    const struct Unk0207c53c *v1;
     s32 v2;
 
     if ((a0->mUnk_04 & 2) != 0) {

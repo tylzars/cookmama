@@ -13,6 +13,8 @@
 #include "wireless_init_and_command_send.h"
 #include "wireless_library_init_and_messaging.h"
 
+OSMessageQueue bufMsgQ;
+
 u16 wmInitialized;
 u8 data_020c5590[40];
 struct Unk0200e3acU data_020c5600[10];
@@ -67,13 +69,13 @@ s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
         WM_SetPortCallback((u16) v4, 0, 0);
         v4++;
     } while (v4 < 0x10);
-    OS_InitMessageQueue((OSMessageQueue *) bufMsgQ, (OSMessage *) data_020c5590, 0xa);
+    OS_InitMessageQueue(&bufMsgQ, (OSMessage *) data_020c5590, 0xa);
     v5 = data_020c5600;
     v6 = 0;
     do {
         v5->mUnk_00 = 0x8000;
         DC_StoreRange(v5, 2);
-        OS_SendMessage((OSMessageQueue *) bufMsgQ, (OSMessage) v5, 1);
+        OS_SendMessage(&bufMsgQ, (OSMessage) v5, 1);
         v6++;
         v5++;
     } while (v6 < 0xa);

@@ -3,6 +3,8 @@
 #include "code_020015b0.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
+s32 data_020c2b7c;
+
 void GXS_EndLoadOBJExtPltt(void) {
     s32 v1;
 

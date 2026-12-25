@@ -30,8 +30,6 @@ struct Unk020d34c4 data_021112e4;
 void (*data_02111484)();
 
 u8 data_020bb7a0[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-struct Unk0210bc6c *data_0211109c[4];
-struct Unk0210bc6c *data_021110ac[3];
 struct Unk020d34c4 data_021111ac;
 struct Unk020d34c4 data_0211127c;
 struct Unk020d34c4 data_0211134c;
@@ -328,8 +326,8 @@ void func_020546d8(void) {
         v5++;
     } while (v5 < 2);
     if (data_02110ff0 == 0xc) {
-        func_0202b1a0(data_021110ac);
-        func_0202b1a0(data_0211109c);
+        func_0202b1a0(&data_02110ffc.mUnk_b0);
+        func_0202b1a0(data_02110ffc.mUnk_a0);
         v14 = func_0202b024(1, &data_0211134c, 0, -1, 0);
         data_02110ffc.mUnk_b0 = v14;
         func_0202b014(v14, 0x32, 0x3c, 0x19);

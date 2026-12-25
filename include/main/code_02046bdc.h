@@ -41,6 +41,7 @@ struct Unk0210f358 {
     /* 28 */ struct Unk0210bc6c *mUnk_28;
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 34 */ u8 pad_34[0xc];
 };
 
 extern struct Unk020d34c4 data_0210f1b4;

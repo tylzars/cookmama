@@ -14,6 +14,9 @@
 #include "wireless_beacon_wep_settings.h"
 #include "wireless_link_level_and_channels.h"
 
+ScanParam data_020c62c0;
+struct Unk020c63c0 data_020c63c0;
+
 u16 data_020c6264;
 struct Unk020c6274B *data_020c6274;
 struct Unk020c6320 data_020c6320[4];
@@ -22,8 +25,6 @@ u16 data_020c6260;
 u16 data_020c6268;
 u32 data_020c6270;
 ParentParameter data_020c62e0;
-u8 data_020c63c4[76];
-u8 data_020c6410[112];
 u8 data_020c6480[512];
 u8 data_020c6680[512];
 struct Unk020c6880 data_020c6880[5];
@@ -393,25 +394,25 @@ void func_02017294(void) {
 
     v1 = WM_GetAllowedChannel();
     if (v1 == 0x8000) {
-        data_020c62c0.mUnk_04 = 1;
+        data_020c62c0.mChannel = 1;
         return;
     }
     if (v1 == 0) {
-        data_020c62c0.mUnk_04 = 1;
+        data_020c62c0.mChannel = 1;
         return;
     }
     v2 = 0;
-    v3 = data_020c62c0.mUnk_04;
+    v3 = data_020c62c0.mChannel;
     do {
         v4 = v3 % 0x10;
         if ((v1 & (1 << v4)) != 0) {
-            data_020c62c0.mUnk_04 = v4 + 1;
+            data_020c62c0.mChannel = v4 + 1;
             return;
         }
         v2++;
         v3++;
     } while (v2 < 0x10);
-    data_020c62c0.mUnk_04 = 1;
+    data_020c62c0.mChannel = 1;
 }
 
 s32 func_02017158(void) {
@@ -422,9 +423,9 @@ s32 func_02017158(void) {
 
     for (v1 = 0; v1 < 4; v1++) {
         v2 = &data_020c6320[v1];
-        if (func_02017fa4(&v2->mUnk_20, data_020c63c4, 6) == 0) {
+        if (func_02017fa4(&v2->mUnk_20, data_020c63c0.mUnk_04, 6) == 0) {
             data_020c6284[v1] = 1;
-            func_02017fec(v2, data_020c6410, 0x20);
+            func_02017fec(v2, data_020c63c0.mUnk_50, 0x20);
             return v1;
         }
     }
@@ -432,8 +433,8 @@ s32 func_02017158(void) {
         v4 = &data_020c6320[v3];
         if (v4->mUnk_20 == 0 && v4->mUnk_21 == 0 && v4->mUnk_22 == 0 && v4->mUnk_23 == 0 && v4->mUnk_24 == 0 &&
             v4->mUnk_25 == 0) {
-            func_02017fec(&v4->mUnk_20, data_020c63c4, 6);
-            func_02017fec(v4, data_020c6410, 0x20);
+            func_02017fec(&v4->mUnk_20, data_020c63c0.mUnk_04, 6);
+            func_02017fec(v4, data_020c63c0.mUnk_50, 0x20);
             data_020c6284[v3] = 1;
             return v3;
         }

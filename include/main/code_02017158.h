@@ -82,8 +82,6 @@ extern u16 data_020c6260;
 extern u16 data_020c6268;
 extern u32 data_020c6270;
 extern ParentParameter data_020c62e0;
-extern u8 data_020c63c4[];
-extern u8 data_020c6410[];
 extern u8 data_020c6480[];
 extern u8 data_020c6680[];
 extern struct Unk020c6880 data_020c6880[];

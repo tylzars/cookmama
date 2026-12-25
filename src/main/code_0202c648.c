@@ -24,6 +24,8 @@
 #include "main/code_02053080.h"
 #include "registers.h"
 
+struct Unk020e8fdc data_020e8fdc[2];
+
 char data_020afa4c[4] = "*";
 struct Unk0202c610 *data_020e82a4;
 s8 *data_020e82a8;

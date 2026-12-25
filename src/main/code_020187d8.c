@@ -296,10 +296,20 @@ s32 func_02018ea0(void) {
 }
 
 void func_02018e44(void) {
-    struct Unk02080adc b0;
+    struct Unk02019338 b0[2] = {
+        {{3, "data/is/err/bg/errormes_D_bg00*.NCGR", "data/is/err/bg/errormes_D_bg00.NCLR",
+          "data/is/err/bg/errormes_D_bg00.NSCR"},
+         0,
+         0,
+         1},
+        {{3, "data/is/err/bg/errormes_D_bg01*.NCGR", "data/is/err/bg/errormes_D_bg01.NCLR",
+          "data/is/err/bg/errormes_D_bg01.NSCR"},
+         0,
+         0,
+         1},
+    };
 
-    b0 = data_02080adc;
-    func_0202e4c4(&b0.mUnk_00[data_020d3310], 0);
+    func_0202e4c4(&b0[data_020d3310], 0);
 }
 
 void func_02018e40(void) {}

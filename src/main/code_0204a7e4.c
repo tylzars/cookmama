@@ -17,6 +17,9 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+s16 data_0210faa0;
+struct Unk020b9878 *data_0210faa4;
+
 s16 data_0210fab0[20];
 
 s16 data_020b94c4[8] = {0xb, 0xc, 0xd, 0x10, 0x10, 0x13, 0xf, 0xe};

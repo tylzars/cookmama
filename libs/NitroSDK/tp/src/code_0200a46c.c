@@ -1,6 +1,8 @@
 #include "code_0200a46c.h"
 #include "touch_panel_calibration_and_sampling.h"
 
+struct Unk020c4bb4 gTouchPanelState;
+
 void func_0200a48c(struct Unk0200a600 *a0) {
     s32 v1;
     s32 v2;

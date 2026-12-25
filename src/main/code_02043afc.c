@@ -22,6 +22,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020b855c data_020b855c[3] = {{0, 10, 6, 128, 96}, {1, 11, 5, 128, 96}, {2, 12, 3, 128, 96}};
+
 s32 data_0210e7d4;
 s16 data_0210e7d8[40];
 s32 data_0210e828[30];

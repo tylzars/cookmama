@@ -362,7 +362,7 @@ void func_0206565c(void) {
 void func_020654ec(void) {
     struct Unk020654ecW *v1;
     s32 v2;
-    struct Unk0207c53c *v3;
+    const struct Unk0207c53c *v3;
     s32 v4;
     s32 v5;
     s32 v6;

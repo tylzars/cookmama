@@ -5,6 +5,8 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207b7cc.h"
 
+struct Unk021165d4 data_021165d4[32];
+
 u16 data_020c2b10 = 0xfffe;
 u16 data_02116544;
 s32 data_02116548;
@@ -34,8 +36,8 @@ void func_02078dc8(s32 a0, s32 a1, s32 a2) {
 
     if (data_02116548 != 0) {
         v1 = data_02116550;
-        data_021166e4[v1].mUnk_00 = data_021166e4[v1].mUnk_00 + a0;
-        data_021166e8[v1].mUnk_00 = data_021166e8[v1].mUnk_00 + a1;
+        data_021166d4[v1].mUnk_10 = data_021166d4[v1].mUnk_10 + a0;
+        data_021166d4[v1].mUnk_14 = data_021166d4[v1].mUnk_14 + a1;
         data_02116554[v1] = data_02116554[v1] + a2;
         return;
     }

@@ -401,7 +401,7 @@ void func_020447a8(void) {
     v2 = data_0210e7d4;
     if (v2 != 2) {
         v3 = 0;
-        if (data_020b8560[v2].mUnk_00 > 0) {
+        if (data_020b855c[v2].mUnk_04 > 0) {
             v4 = 0x10;
             do {
                 func_0206d8e0(v3, &data_0210e924, 0xf0, v4, v3 + 2);

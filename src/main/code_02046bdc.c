@@ -28,6 +28,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk0210f358 data_0210f358;
+
 struct Unk020d34c4 data_0210f1b4;
 struct Unk020d34c4 data_0210f21c;
 struct Unk020d34c4 data_0210f284;

@@ -7,7 +7,8 @@
 s32 (*data_020c608c)();
 
 s32 data_020c6088;
-u8 data_020c60d0[96];
+Unk020c6090 mbss;
+GameInfoBlock gGameInfoBlock;
 
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     u32 count;

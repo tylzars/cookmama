@@ -10,6 +10,8 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk0210b1cc data_0210b1cc;
+
 s32 data_0210b1a0;
 
 void func_020306d0(void) {

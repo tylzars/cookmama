@@ -56,7 +56,6 @@ extern struct Unk0210bc6c *data_0210bc6c;
 extern s32 data_0210bc70;
 extern s32 data_0210bc84;
 extern struct Unk0210bcb4 data_0210bcb4;
-extern struct Unk0210bc6c *data_0210bdcc[2];
 
 void func_02033f08(void);
 s32 func_020340d0(s32 a0, s32 a1);

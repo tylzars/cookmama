@@ -10,6 +10,8 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 
+struct Unk020d34c4 data_020d3594;
+
 void func_0201aac4(void) {
     s32 v4;
     s32 v26;
@@ -83,11 +85,11 @@ void func_0201aac4(void) {
                             v27->mUnk_04 = 0x80;
                             v27->mUnk_06 = v5 * 0x1e + 0x4e;
                             func_020537ac(v28->mUnk_18 + 1, v1->mUnk_2c->mUnk_08[v5].mUnk_04[func_0202f6d0()]);
-                            v2->mUnk_3c[v5] = func_0201f4ec(v26 + 8, data_020d3594);
+                            v2->mUnk_3c[v5] = func_0201f4ec(v26 + 8, &data_020d3594);
                         } else {
                             func_0202ec14(0x15);
                             func_0201f4a0(8);
-                            v2->mUnk_3c[v5] = func_0201f4ec(8, data_020d3594);
+                            v2->mUnk_3c[v5] = func_0201f4ec(8, &data_020d3594);
                         }
                     }
                     v29 = v2->mUnk_1c - v2->mUnk_28[v5];

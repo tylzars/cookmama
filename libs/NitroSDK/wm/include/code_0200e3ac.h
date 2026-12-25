@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_0200e04c.h"
+#include "wireless_init_and_command_send.h"
 
 struct Unk0200e3acU;
 
@@ -10,7 +11,7 @@ struct Unk0200e3acU {
     /* 2 */ u8 pad_02[0xfe];
 };
 
-extern u8 bufMsgQ[];
+extern OSMessageQueue bufMsgQ;
 extern u8 data_020c5590[];
 extern struct Unk0200e3acU data_020c5600[10];
 

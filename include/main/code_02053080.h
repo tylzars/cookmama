@@ -86,7 +86,7 @@ struct Unk020546d8T {
     /* 94 */ struct Unk0210bc6c *mUnk_94;
     /* 98 */ struct Unk0210bc6c *mUnk_98;
     /* 9c */ struct Unk0210bc6c *mUnk_9c;
-    /* a0 */ s32 pad_a0[2];
+    /* a0 */ struct Unk0210bc6c *mUnk_a0[2];
     /* a8 */ struct Unk0210bc6c *mUnk_a8;
     /* ac */ s32 pad_ac[1];
     /* b0 */ struct Unk0210bc6c *mUnk_b0;

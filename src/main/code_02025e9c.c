@@ -287,7 +287,7 @@ void func_02026220(void) {
     func_0202dd48();
     func_0202b0f0();
     func_0202c59c();
-    v1 = &data_020d471c;
+    v1 = data_020d471c;
     v2 = 0;
     do {
         func_0202e5e0(v1);
@@ -394,7 +394,7 @@ void func_02025f88(void) {
     struct Unk020226d0 *v4;
 
     v4 = b4;
-    v3 = &data_020d471c;
+    v3 = data_020d471c;
     for (v5 = 0; v5 < 0xd; v5++) {
         func_0202e0b8(v4, v3);
         v3++;
@@ -409,11 +409,11 @@ void func_02025f2c(void) {
                               "data/is/food/obj/menu_120c.NCLR"}};
 
     func_020226d0(&b0, data_020d45a4);
-    func_0202e0b8(&b0, &data_020d464c);
+    func_0202e0b8(&b0, data_020d464c);
 }
 
 void func_02025f18(void) {
-    func_0202e5e0(&data_020d464c);
+    func_0202e5e0(data_020d464c);
 }
 
 void func_02025e9c(void) {

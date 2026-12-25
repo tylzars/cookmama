@@ -101,9 +101,9 @@ void func_02016ee0(struct Unk02016ee0 *a0, s32 a1) {
 }
 
 void func_02016e8c(void) {
-    data_020c62c0.mUnk_00 = &data_020c63c0;
-    data_020c62c0.mUnk_04 = 1;
-    data_020c62c0.mUnk_06 = WM_GetDispersionScanPeriod();
+    data_020c62c0.mScanBuf = (u8 *) &data_020c63c0;
+    data_020c62c0.mChannel = 1;
+    data_020c62c0.mMaxChannelTime = WM_GetDispersionScanPeriod();
     data_020c62c0.mUnk_08 = 0xff;
     data_020c62c0.mUnk_09 = 0xff;
     data_020c62c0.mUnk_0a = 0xff;

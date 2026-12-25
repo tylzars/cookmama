@@ -13,6 +13,8 @@
 #include "code_02009990.h"
 #include "file_command_handlers.h"
 
+FileCommandData data_020c4b2c;
+
 FSArchive *arc_list;
 
 u32 FS_RegisterArchiveName(FSArchive *archive, const char *name, s32 nameLen) {

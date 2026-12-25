@@ -11,6 +11,8 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk021110bc data_021110bc[10];
+
 struct Unk020546d8U data_02110ff4;
 
 void func_02053a78(void) {

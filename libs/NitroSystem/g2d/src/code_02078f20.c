@@ -12,6 +12,8 @@
 #include "main/code_0207b7cc.h"
 #include "registers.h"
 
+struct Unk0207bd88T data_021166d4[32];
+
 struct Unk0207bd88T data_020c2b18[1] = {{0x1000, 0, 0, 0x1000, 0, 0}};
 u16 data_02116540;
 struct Unk0202e848 *data_0211654c;
@@ -136,7 +138,7 @@ void func_020794fc(struct Unk0207754c *a0) {
     void *v1;
     s32 v2;
     s32 v3;
-    struct Unk0207c53c *v4;
+    const struct Unk0207c53c *v4;
     s32 v5;
 
     v1 = a0->mUnk_2c;

@@ -92,16 +92,14 @@ struct Unk02052b00_108 {
     /* 24 */ void *mUnk_24;
     /* 28 */ struct Unk0210bc6c *mUnk_28;
     /* 2c */ struct Unk0210bc6c *mUnk_2c;
+    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 34 */ struct Unk0210bc6c *mUnk_34;
 };
 
 extern s16 data_02110da4;
 extern s16 data_02110da8;
 extern s16 data_02110dac;
 extern struct Unk02052b00_108 data_02110db0;
-extern struct Unk0210bc6c *data_02110dc0[];
-extern struct Unk0210bc6c *data_02110dc4[];
-extern struct Unk0210bc6c *data_02110dd4[];
-extern struct Unk0210bc6c *data_02110dd8[];
 extern struct Unk020d34c4 data_02110de8;
 extern struct Unk020d34c4 data_02110e50;
 

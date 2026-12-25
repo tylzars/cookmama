@@ -38,7 +38,7 @@ struct Unk020d34c4 data_021120a4;
 void func_0205e4d8(void) {
     struct Unk0205e4d8Y *v1;
     s32 v2;
-    struct Unk0207c53c *v3;
+    const struct Unk0207c53c *v3;
     s32 v4;
     s32 v5;
     s32 v6;

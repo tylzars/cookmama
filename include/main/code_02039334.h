@@ -69,7 +69,6 @@ struct Unk02082324 {
 };
 
 extern struct Unk020b6648 data_020b6648[];
-extern s16 data_0210cc2e[];
 extern struct Unk020d34c4 data_0210cca8;
 
 void func_02039334(void);

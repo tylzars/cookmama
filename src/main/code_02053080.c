@@ -28,6 +28,8 @@
 #include "string_length_count.h"
 #include "registers.h"
 
+struct Unk020546d8T data_02110ffc;
+
 s32 data_02110ff0;
 struct Unk020bb258 data_020bb258[4] = {{0, 10, 4, 41}, {1, 11, 4, 41}, {2, 11, 0, 54}, {3, 11, 6, 46}};
 struct Unk020537e8V data_020bb704[13] = {

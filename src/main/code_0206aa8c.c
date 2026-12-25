@@ -457,7 +457,7 @@ void func_0206ab88(void) {
 void func_0206aa8c(void) {
     struct Unk0206aa8cX *v1;
     s32 v2;
-    struct Unk0207c53c *v3;
+    const struct Unk0207c53c *v3;
     s32 v4;
     s32 v5;
 

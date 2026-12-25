@@ -67,8 +67,6 @@ extern struct Unk020d34c4 data_02110b04;
 extern s32 data_02110b6c;
 extern struct Unk020d3328 *data_02110b70;
 extern struct Unk02110b7c data_02110b7c;
-extern struct Unk0210bc6c *data_02110b8c;
-extern struct Unk0210bc6c *data_02110b94;
 extern struct Unk020d34c4 data_02110b9c;
 extern struct Unk020d34c4 data_02110c04;
 

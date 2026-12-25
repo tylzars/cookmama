@@ -18,6 +18,8 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020d34c4 data_020d464c[2];
+
 s32 data_020d4594;
 s32 data_020d459c;
 s32 data_020d45a0;
@@ -44,11 +46,11 @@ void func_02024f6c(void) {
             if (func_02019758(data_020d45a4)->mUnk_14 != 5) {
                 func_0201cfa4(data_020d49f4);
             }
-            v1->mUnk_28 = func_0202b024(1, &data_020d464c, 0, -1, 0);
+            v1->mUnk_28 = func_0202b024(1, data_020d464c, 0, -1, 0);
             func_0202b014(v1->mUnk_28, 0x80, 0x60, 0x32);
-            v1->mUnk_2c = func_0202b024(1, &data_020d464c, 1, -1, 0);
+            v1->mUnk_2c = func_0202b024(1, data_020d464c, 1, -1, 0);
             func_0202b014(v1->mUnk_2c, 0x80, 0x60, 0x33);
-            v1->mUnk_30 = func_0202b024(1, &data_020d464c, 2, -1, 0);
+            v1->mUnk_30 = func_0202b024(1, data_020d464c, 2, -1, 0);
             func_0202b014(v1->mUnk_30, 0x80, 0x60, 0x34);
             func_0202bc4c(v1->mUnk_30, 0xf);
             v1->mUnk_20 = v1->mUnk_20 + 1;

@@ -107,7 +107,7 @@ void func_02071e7c(void) {
     s32 v2;
     struct Unk0210bc6c *v3;
     struct Unk0210bc6c *v4;
-    struct Unk0207c53c *v5;
+    const struct Unk0207c53c *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -189,7 +189,7 @@ void func_02071cb8(void) {
 
 void func_02071ba8(void) {
     struct Unk020722b8W *v1;
-    struct Unk0207c53c *v2;
+    const struct Unk0207c53c *v2;
     s32 v3;
     s32 v4;
     s32 v5;

@@ -25,8 +25,6 @@ struct Unk020b056c data_020b056c[20] = {
     {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},
     {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},
 };
-struct Unk0210bc6c *data_0210b2c0[4];
-struct Unk0210bc6c *data_0210b2d0[2];
 
 void func_0203089c(void) {
     struct Unk020306d0Z *v1;
@@ -135,7 +133,7 @@ void func_0203089c(void) {
             v17 = data_0210b1cc.mUnk_00[0x40];
             v17->mUnk_08 = v17->mUnk_08 + 4;
             if (data_0210b1cc.mUnk_00[0x40]->mUnk_08 >= 0x37) {
-                func_0202b1a0((struct Unk0210bc6c **) data_0210b2d0);
+                func_0202b1a0(&data_0210b1cc.mUnk_00[0x41]);
                 func_0202ebc4(0x35);
                 v18 = v1->mUnk_30;
                 if (v18 == 0) {
@@ -230,7 +228,7 @@ void func_0203089c(void) {
                                         if (v54 < 4) {
                                             v1->mUnk_3e = v54 + 1;
                                         }
-                                        func_0202b1a0((struct Unk0210bc6c **) data_0210b2c0);
+                                        func_0202b1a0(&data_0210b1cc.mUnk_00[0x3d]);
                                         data_020b0234.mUnk_02 = data_0210b1cc.mUnk_00[0]->mUnk_08 -
                                                                 data_020b022c[v1->mUnk_3e] - (v1->mUnk_3e + 1) * 0x14;
                                         data_020b0234.mUnk_06 = data_0210b1cc.mUnk_00[0]->mUnk_08 -

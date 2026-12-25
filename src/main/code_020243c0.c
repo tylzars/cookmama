@@ -80,7 +80,7 @@ void func_020243c0(void) {
     switch (v4) {
         case 0:
             v23 = v3->mUnk_28 - 1;
-            v3->mUnk_50 = func_0202b024(1, &(&data_020d471c)[v23 / 0x10 + 1], v23 % 0x10, -1, 1);
+            v3->mUnk_50 = func_0202b024(1, &data_020d471c[v23 / 0x10 + 1], v23 % 0x10, -1, 1);
             func_02024340(v3);
             if (func_020197fc()->mUnk_16 != 3) {
                 v3->mUnk_54 = func_0202b024(1, data_020d498c, -1, func_020227c4(0, v3->mUnk_28), 1);

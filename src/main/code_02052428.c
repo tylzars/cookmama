@@ -24,10 +24,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0210bc6c *data_02110dc0[1];
-struct Unk0210bc6c *data_02110dc4[4];
-struct Unk0210bc6c *data_02110dd4[1];
-struct Unk0210bc6c *data_02110dd8[4];
+struct Unk02052b00_108 data_02110db0;
 
 s16 data_02110da4;
 s16 data_02110da8;
@@ -131,7 +128,7 @@ void func_02052b00(void) {
     }
     if (func_0202ac30(data_02110db0.mUnk_14, 0) != 0) {
         func_0202ec14(0xb);
-        func_0202b1a0(data_02110dd4);
+        func_0202b1a0((struct Unk0210bc6c **) &data_02110db0.mUnk_24);
         v7 = v1->mUnk_24;
         if (v7 < 3) {
             func_0202bfe4(data_02110db0.mUnk_2c, 5);
@@ -163,7 +160,7 @@ void func_02052b00(void) {
     }
     v1->mUnk_1c = 0;
     func_0202bfe4(data_02110db0.mUnk_14, 0);
-    func_0202b1a0(data_02110dd8);
+    func_0202b1a0(&data_02110db0.mUnk_28);
     data_02110db0.mUnk_2c->mUnk_06 = -0x14;
     v1->mUnk_20 = v1->mUnk_20 & 0xffbf;
     v1->mUnk_20 = v1->mUnk_20 & 0xffdf;
@@ -191,7 +188,7 @@ void func_0205267c(void) {
     v1 = func_0202f368();
     v2 = v1->mUnk_24 + 1 << 1;
     if ((v1->mUnk_20 & 2) == 0 && (v1->mUnk_1c = v1->mUnk_1c + 1) >= 4) {
-        func_0202b1a0(data_02110dc0);
+        func_0202b1a0(&data_02110db0.mUnk_10);
         v3 = func_0202b024(1, &data_02110e50, 8, -1, 0);
         v4 = data_02110db0.mUnk_14;
         data_02110db0.mUnk_10 = v3;
@@ -265,7 +262,7 @@ void func_0205267c(void) {
     v1->mUnk_20 = v1->mUnk_20 & 0xfffd;
     v1->mUnk_1c = 0;
     data_02110db0.mUnk_18->mUnk_06 = -0x14;
-    func_0202b1a0(data_02110dc0);
+    func_0202b1a0(&data_02110db0.mUnk_10);
     if (data_02110da8 != 0) {
         data_02110db0.mUnk_10 = func_0202b024(1, &data_02110e50, 7, -1, 0);
     } else {
@@ -277,7 +274,7 @@ void func_0205267c(void) {
         return;
     }
     v1->mUnk_24 = 0;
-    func_0202b1a0(data_02110dc4);
+    func_0202b1a0(&data_02110db0.mUnk_14);
     v18 = func_0202b024(1, &data_02110e50, 0, -1, 0);
     data_02110db0.mUnk_14 = v18;
     func_0202b014(v18, 0xe2, 0x89, 0xb);

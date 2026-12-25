@@ -17,6 +17,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk02110b7c data_02110b7c;
+
 struct Unk020d34c4 data_02110b9c;
 struct Unk020d34c4 data_02110c04;
 

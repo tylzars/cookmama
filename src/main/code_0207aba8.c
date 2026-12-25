@@ -16,6 +16,8 @@
 #include "main/code_0207c4a0.h"
 #include "registers.h"
 
+struct Unk0202e848 *data_021174f0;
+
 s32 data_021174ec;
 
 const u16 data_02084dbc[8] = {8, 10, 0, 0, 0x1008, 0x100a, 0, 0};

@@ -18,6 +18,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020b4cf4 *data_0210bc74;
+
 struct Unk020b5354 *data_0210bc88;
 s16 data_0210bc8c[20];
 struct Unk020d34c4 data_0210bf0c;

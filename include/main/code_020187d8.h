@@ -12,7 +12,6 @@ struct Unk02019480Y;
 struct Unk02019480Z;
 struct Unk0201aac4;
 struct Unk0201aac4B;
-struct Unk02080adc;
 struct Unk02080cd0B;
 struct Unk0202d4f8;
 struct Unk020a5780;
@@ -96,10 +95,6 @@ struct Unk0202d4f8 {
     /* 18 */ char *mUnk_18;
 };
 
-struct Unk02080adc {
-    /* 0 */ struct Unk0202d4f8 mUnk_00[2];
-};
-
 struct Unk020a5780 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -150,7 +145,6 @@ struct Unk020d3328 {
     /* 17c */ void (*mUnk_17c)();
 };
 
-extern struct Unk02080adc data_02080adc;
 extern s32 data_02089748[];
 extern struct Unk020c8198 data_020c8198[];
 extern s32 data_020d3310;
