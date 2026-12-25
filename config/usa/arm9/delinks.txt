@@ -445,6 +445,16 @@ libs/NitroSDK/wm/src/wireless_beacon_wep_settings.c:
     .text       start:0x0200f740 end:0x0200f964
 
 // provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_02014cf0.c:
+    complete
+    .text       start:0x02014cf0 end:0x02015090
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/cartridge_init_and_removal_handling.c:
+    complete
+    .text       start:0x02015090 end:0x0201525c
+
+// provisional: file name and boundaries
 libs/msl/src/code_020152f8.c:
     complete
     .text       start:0x020152f8 end:0x02015344
