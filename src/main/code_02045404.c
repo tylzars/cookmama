@@ -249,7 +249,7 @@ void ArrangePlateWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 // Takes the topmost pressed food out of the draw order and returns it, or -1.

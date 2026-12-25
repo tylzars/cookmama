@@ -54,7 +54,7 @@ extern const struct BgSizeEntry gAffineBgSizes[4];
 extern const struct BgSizeEntry gTextBgSizes[4];
 extern const struct BgModeTable gTextBgModeTables[4];
 extern u16 *const gBgControlRegs[];
-extern s32 data_021174ec;
+extern s32 gAffineBgAreaOver;
 extern struct Unk0202e848 *gCurrentCellRenderer;
 
 void CopyTextScreenRect(u16 *dest, struct Unk0207aba8B *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,

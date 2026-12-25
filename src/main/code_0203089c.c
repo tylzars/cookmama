@@ -14,315 +14,344 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk020b0234 data_020b0234 = {0x60, -1, 0xa0, 0x27};
-s16 data_0210b1a4[20];
+struct PanFryRollEggGrabRect gPanFryRollEggGrabRect = {0x60, -1, 0xa0, 0x27};
+s16 gPanFryRollEggNoteStates[20];
 
-s16 data_020b022c[4] = {0x24, 0x1c, 0x10, 8};
-s16 data_020b023c[6] = {0xb, 0xc, 0xd, 0x10, 0x11, 0};
-struct Unk020b056c data_020b056c[20] = {
-    {3, 200, 0x1000}, {4, 200, 0x2000}, {4, 200, 0x2000}, {1, 200, 0x1000}, {4, 200, 0x2000},
-    {0, 200, 0x1000}, {4, 200, 0x2000}, {0, 0, 0},        {0, 0, 0},        {0, 0, 0},
-    {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},
-    {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},        {0, 0, 0},
+s16 gPanFryRollEggGrabOffsets[4] = {0x24, 0x1c, 0x10, 8};
+s16 gPanFryRollEggNoteCells[6] = {0xb, 0xc, 0xd, 0x10, 0x11, 0};
+struct PanFryRollEggNote gPanFryRollEggNotes[20] = {
+    {PAN_FRY_ROLL_EGG_NOTE_ADD_EGG, 200, 0x1000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {PAN_FRY_ROLL_EGG_NOTE_HEAT_ONE, 200, 0x1000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {PAN_FRY_ROLL_EGG_NOTE_HEAT_TWO, 200, 0x1000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
 };
 
-void func_0203089c(void) {
-    struct Unk020306d0Z *v1;
-    s32 v26;
-    s32 v24;
-    s32 v2;
-    s32 v5;
-    s32 v7;
-    s32 v3;
-    struct Unk020b056c *v41;
-    long v43;
-    s32 v40;
-    s32 v6;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct RandomState *v11;
-    struct RandomState *v12;
-    s32 v13;
-    s32 v14;
-    struct Picture *v15;
-    struct Picture *v16;
-    struct Picture *v17;
-    s32 v18;
-    struct Picture *v19;
-    u32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v42;
-    struct Picture *v44;
-    s32 v45;
-    s32 v46;
-    struct Picture *v47;
-    u32 v48;
-    s32 v49;
-    struct Picture *v50;
-    struct Picture *v51;
-    s32 v52;
-    s32 v53;
-    s32 v54;
-    struct Picture *v58;
-    struct Picture *v59;
-    s32 v60;
+void PanFryRollEggPlay(void) {
+    struct PanFryRollEggWork *work;
+    s32 step;
+    s32 scrollCount;
+    s32 isHit;
+    s32 heatNoteAtMark;
+    s32 justPassed;
+    s32 prevHeatLevel;
+    struct PanFryRollEggNote *note;
+    long barSlot;
+    s32 noteIndex;
+    s32 flags;
+    s32 sizzleCount;
+    s32 i;
+    s32 slot;
+    struct RandomState *random;
+    struct RandomState *xRandom;
+    s32 stopLevel;
+    s32 playLevel;
+    struct Picture *dropPicture;
+    struct Picture *sourcePicture;
+    struct Picture *fallingPicture;
+    s32 landedLevel;
+    struct Picture *eggPicture;
+    u32 eggScale;
+    s32 cookFrames;
+    s32 spawned;
+    s32 spawnedIndex;
+    s32 iconSlot;
+    struct Picture *iconPicture;
+    s32 freeSlot;
+    s32 barScale;
+    struct Picture *barPicture;
+    u32 shiftedScale;
+    s32 halfWidth;
+    struct Picture *movedBar;
+    struct Picture *guidePicture;
+    s32 barX;
+    s32 kind;
+    s32 rollCount;
+    struct Picture *newSource;
+    struct Picture *passingBar;
+    s32 endFlags;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
     GetPressedTouch();
-    v2 = 0;
-    v3 = v1->mUnk_30;
+    isHit = FALSE;
+    prevHeatLevel = work->mHeatLevel;
     {
-        char *b84[5] = {"Egg", "Egg", "Egg", "Egg", "Egg"};
+        char *captions[5] = {"Egg", "Egg", "Egg", "Egg", "Egg"};
 
-        v5 = 0;
-        v6 = v1->mUnk_24;
-        v7 = 0;
-        if ((v6 & 0x400) != 0) {
-            v8 = IsPictureDown((void *) (data_0210b1cc.mUnk_00[0]), v2) != 0 ? 6 : 2;
-            for (v9 = 0; v9 < v8; v9++) {
-                v10 = v9 + 0x2e;
-                if (IsPictureAnimFinished(data_0210b1cc.mUnk_00[v10]) != 0) {
-                    v11 = GetRandomState();
-                    v11->mValue = v11->mMultiplier * v11->mValue + v11->mIncrement;
-                    if ((u16) ((u32) ((v11->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
-                        SetPictureAnim(data_0210b1cc.mUnk_00[v10], 6);
-                        v12 = GetRandomState();
-                        v12->mValue = v12->mMultiplier * v12->mValue + v12->mIncrement;
-                        data_0210b1cc.mUnk_00[v10]->mX = (u16) ((u32) ((v12->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
+        heatNoteAtMark = FALSE;
+        flags = work->mFlags;
+        justPassed = FALSE;
+        if ((flags & PAN_FRY_ROLL_EGG_FLAG_HAS_EGG) != 0) {
+            sizzleCount = IsPictureDown(gPanFryRollEggPictures.mPictures[0], isHit) != 0 ? 6 : 2;
+            for (i = 0; i < sizzleCount; i++) {
+                slot = i + 0x2e;
+                if (IsPictureAnimFinished(gPanFryRollEggPictures.mPictures[slot]) != 0) {
+                    random = GetRandomState();
+                    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                    if ((u16) ((u32) ((random->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
+                        SetPictureAnim(gPanFryRollEggPictures.mPictures[slot], 6);
+                        xRandom = GetRandomState();
+                        xRandom->mValue = xRandom->mMultiplier * xRandom->mValue + xRandom->mIncrement;
+                        gPanFryRollEggPictures.mPictures[slot]->mX =
+                            (u16) ((u32) ((xRandom->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
                     }
                 }
             }
         }
-        if (UpdateHeatKnob(data_0210b1cc.mUnk_00, &v1->mUnk_30, v3, 0x35, 0x3e, 0x3f) == TRUE &&
-            (v1->mUnk_24 & 0x400) != 0) {
-            v13 = v3;
-            if (v13 == 0) {
+        if (UpdateHeatKnob(gPanFryRollEggPictures.mPictures, &work->mHeatLevel, prevHeatLevel, 0x35, 0x3e, 0x3f) ==
+                TRUE &&
+            (work->mFlags & PAN_FRY_ROLL_EGG_FLAG_HAS_EGG) != 0) {
+            stopLevel = prevHeatLevel;
+            if (stopLevel == 0) {
                 StopSound(0x26);
-            } else if (v13 == 1) {
+            } else if (stopLevel == 1) {
                 StopSound(0x27);
             } else {
                 StopSound(0x28);
             }
-            v14 = v1->mUnk_30;
-            if (v14 == 0) {
+            playLevel = work->mHeatLevel;
+            if (playLevel == 0) {
                 PlaySoundEffect(0x26);
-            } else if (v14 == 1) {
+            } else if (playLevel == 1) {
                 PlaySoundEffect(0x27);
             } else {
                 PlaySoundEffect(0x28);
             }
         }
-        if ((v1->mUnk_28 & 0x100) == 0) {
-            func_020306d0();
+        if ((work->mPressFlags & PAN_FRY_ROLL_EGG_PRESS_ROLL) == 0) {
+            PanFryRollEggCheckDrag();
         }
-        if ((v1->mUnk_24 & 0x800) != 0 && GetAndClosePressedButton() == 0) {
-            v1->mUnk_28 |= 1;
+        if ((work->mFlags & PAN_FRY_ROLL_EGG_FLAG_ADD_DUE) != 0 && GetAndClosePressedButton() == 0) {
+            work->mPressFlags |= PAN_FRY_ROLL_EGG_PRESS_ADD;
         }
-        if ((v1->mUnk_24 & 0x200) != 0 && IsPictureAnimFinished(data_0210b1cc.mUnk_00[0x41]) != 0) {
-            v15 = data_0210b1cc.mUnk_00[0x40];
-            if (v15->mY < 0) {
-                v16 = data_0210b1cc.mUnk_00[0x41];
-                PlacePicture(v15, (s16) (v16->mX - 0x14), v16->mY, (s16) (data_0210b1cc.mUnk_00[0]->mPriority - 1));
+        if ((work->mFlags & PAN_FRY_ROLL_EGG_FLAG_DROPPING) != 0 &&
+            IsPictureAnimFinished(gPanFryRollEggPictures.mPictures[0x41]) != 0) {
+            dropPicture = gPanFryRollEggPictures.mPictures[0x40];
+            if (dropPicture->mY < 0) {
+                sourcePicture = gPanFryRollEggPictures.mPictures[0x41];
+                PlacePicture(dropPicture, (s16) (sourcePicture->mX - 0x14), sourcePicture->mY,
+                             (s16) (gPanFryRollEggPictures.mPictures[0]->mPriority - 1));
             }
-            v17 = data_0210b1cc.mUnk_00[0x40];
-            v17->mY = v17->mY + 4;
-            if (data_0210b1cc.mUnk_00[0x40]->mY >= 0x37) {
-                FreePictureAndClearPointer(&data_0210b1cc.mUnk_00[0x41]);
+            fallingPicture = gPanFryRollEggPictures.mPictures[0x40];
+            fallingPicture->mY = fallingPicture->mY + 4;
+            if (gPanFryRollEggPictures.mPictures[0x40]->mY >= 0x37) {
+                FreePictureAndClearPointer(&gPanFryRollEggPictures.mPictures[0x41]);
                 StopSound(0x35);
-                v18 = v1->mUnk_30;
-                if (v18 == 0) {
+                landedLevel = work->mHeatLevel;
+                if (landedLevel == 0) {
                     PlaySoundEffect(0x26);
-                } else if (v18 == 1) {
+                } else if (landedLevel == 1) {
                     PlaySoundEffect(0x27);
                 } else {
                     PlaySoundEffect(0x28);
                 }
-                data_0210b1cc.mUnk_00[0]->mY = 0x37;
-                v1->mUnk_24 &= 0xfdff;
-                v1->mUnk_24 |= 0x400;
-                data_0210b1cc.mUnk_00[0x40]->mY = -0x32;
+                gPanFryRollEggPictures.mPictures[0]->mY = 0x37;
+                work->mFlags &= 0xfdff;
+                work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_HAS_EGG;
+                gPanFryRollEggPictures.mPictures[0x40]->mY = -0x32;
             }
         }
-        if ((v1->mUnk_24 & 0x400) != 0 && (v1->mUnk_28 & 0x100) == 0) {
-            v19 = data_0210b1cc.mUnk_00[0];
-            v20 = v19->mScaleX;
-            if (v20 < 0x1000) {
-                v19->mScaleX = v20 + 0xc8;
+        if ((work->mFlags & PAN_FRY_ROLL_EGG_FLAG_HAS_EGG) != 0 &&
+            (work->mPressFlags & PAN_FRY_ROLL_EGG_PRESS_ROLL) == 0) {
+            eggPicture = gPanFryRollEggPictures.mPictures[0];
+            eggScale = eggPicture->mScaleX;
+            if (eggScale < 0x1000) {
+                eggPicture->mScaleX = eggScale + 0xc8;
             } else {
-                v19->mScaleX = 0x1000;
+                eggPicture->mScaleX = 0x1000;
             }
-            v21 = v1->mUnk_2e;
-            if (v21 < 0x64) {
-                v1->mUnk_2e = v21 + 1;
-                if (v1->mUnk_2e == 0x32) {
-                    SetPictureCell(data_0210b1cc.mUnk_00[0], 2);
+            cookFrames = work->mCookFrames;
+            if (cookFrames < 0x64) {
+                work->mCookFrames = cookFrames + 1;
+                if (work->mCookFrames == 0x32) {
+                    SetPictureCell(gPanFryRollEggPictures.mPictures[0], 2);
                 }
-                if (v1->mUnk_2e == 0x64) {
-                    SetPictureCell(data_0210b1cc.mUnk_00[0], 3);
+                if (work->mCookFrames == 0x64) {
+                    SetPictureCell(gPanFryRollEggPictures.mPictures[0], 3);
                 }
-            }
-        }
-        v1->mUnk_2c = v1->mUnk_2c + 1;
-        v22 = v1->mUnk_34;
-        if (v22 < v1->mUnk_36) {
-            if (v1->mUnk_2c >= data_020b056c[(s16) v22].mUnk_02) {
-                data_0210b1cc.mUnk_00[v1->mUnk_34 + 4] =
-                    CreatePicture(4, &data_0210b410, data_020b023c[data_020b056c[(s16) v22].mUnk_00], -1, 0);
-                PlacePicture(data_0210b1cc.mUnk_00[v1->mUnk_34 + 4], 0xfa, 0xb4, 1);
-                data_0210b1cc.mUnk_00[v1->mUnk_34 + 0x18] = CreatePicture(4, &data_0210b410, 9, -1, 1);
-                PlacePicture(data_0210b1cc.mUnk_00[v1->mUnk_34 + 0x18], 0xfa, 0xb4, 1);
-                v23 = v1->mUnk_34;
-                data_0210b1cc.mUnk_00[v23 + 0x18]->mScaleX = data_020b056c[(s16) v23].mUnk_04;
-                if (data_020b056c[(s16) v1->mUnk_34].mUnk_00 == 3) {
-                    ShowDisabledButton(0, &data_0210b3a8, 0xdc, 0x14, 0);
-                }
-                v1->mUnk_34 = v1->mUnk_34 + 1;
-                v1->mUnk_2c = 0;
             }
         }
-        v24 = GetNoteScrollCount(v1->mUnk_3a, v1->mUnk_2c);
-        for (v26 = 0; v26 < v24; v26++) {
-            v40 = v1->mUnk_38;
-            if (v40 < v1->mUnk_34) {
-                v41 = &data_020b056c[v40];
+        work->mNoteFrames = work->mNoteFrames + 1;
+        spawned = work->mSpawnedCount;
+        if (spawned < work->mNoteCount) {
+            if (work->mNoteFrames >= gPanFryRollEggNotes[(s16) spawned].mDelay) {
+                gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 4] =
+                    CreatePicture(4, &gPanFryRollEggUpFiles,
+                                  gPanFryRollEggNoteCells[gPanFryRollEggNotes[(s16) spawned].mKind], -1, 0);
+                PlacePicture(gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 4], 0xfa, 0xb4, 1);
+                gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 0x18] =
+                    CreatePicture(4, &gPanFryRollEggUpFiles, 9, -1, 1);
+                PlacePicture(gPanFryRollEggPictures.mPictures[work->mSpawnedCount + 0x18], 0xfa, 0xb4, 1);
+                spawnedIndex = work->mSpawnedCount;
+                gPanFryRollEggPictures.mPictures[spawnedIndex + 0x18]->mScaleX =
+                    gPanFryRollEggNotes[(s16) spawnedIndex].mLength;
+                if (gPanFryRollEggNotes[(s16) work->mSpawnedCount].mKind == PAN_FRY_ROLL_EGG_NOTE_ADD_EGG) {
+                    ShowDisabledButton(0, &gPanFryRollEggSp00Files, 0xdc, 0x14, 0);
+                }
+                work->mSpawnedCount = work->mSpawnedCount + 1;
+                work->mNoteFrames = 0;
+            }
+        }
+        scrollCount = GetNoteScrollCount(work->mSpeed, work->mNoteFrames);
+        for (step = 0; step < scrollCount; step++) {
+            noteIndex = work->mFirstNoteIndex;
+            if (noteIndex < work->mSpawnedCount) {
+                note = &gPanFryRollEggNotes[noteIndex];
                 do {
-                    v42 = v40 + 4;
-                    v43 = v40 + 0x18;
-                    v44 = data_0210b1cc.mUnk_00[v42];
-                    v45 = v42;
-                    v46 = data_0210b1cc.mUnk_00[v43]->mScaleX;
-                    v44->mX = v44->mX - 1;
-                    v47 = data_0210b1cc.mUnk_00[v43];
-                    v48 = v46 << 8;
-                    v49 = v48 >> 0x10;
-                    v47->mX = v47->mX - 1;
-                    v50 = data_0210b1cc.mUnk_00[v43];
-                    if (v50->mX - (v48 >> 0x10) - 2 == 0x28) {
-                        SetPictureCell(v50, 0xa);
-                        if (v41->mUnk_00 == 3) {
+                    iconSlot = noteIndex + 4;
+                    barSlot = noteIndex + 0x18;
+                    iconPicture = gPanFryRollEggPictures.mPictures[iconSlot];
+                    freeSlot = iconSlot;
+                    barScale = gPanFryRollEggPictures.mPictures[barSlot]->mScaleX;
+                    iconPicture->mX = iconPicture->mX - 1;
+                    barPicture = gPanFryRollEggPictures.mPictures[barSlot];
+                    shiftedScale = barScale << 8;
+                    halfWidth = shiftedScale >> 0x10;
+                    barPicture->mX = barPicture->mX - 1;
+                    movedBar = gPanFryRollEggPictures.mPictures[barSlot];
+                    if (movedBar->mX - (shiftedScale >> 0x10) - 2 == 0x28) {
+                        SetPictureCell(movedBar, 0xa);
+                        if (note->mKind == PAN_FRY_ROLL_EGG_NOTE_ADD_EGG) {
                             EnableButton(0);
-                            v1->mUnk_24 |= 0x800;
+                            work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_ADD_DUE;
                         }
-                        if (v41->mUnk_00 == 4) {
-                            v51 = CreatePicture(1, &data_0210b340, 0, 8, 0);
-                            data_0210b1cc.mUnk_00[0x3d] = v51;
-                            PlacePicture(v51, 0x80, (s16) (data_0210b1cc.mUnk_00[0]->mY - data_020b022c[v1->mUnk_3e]),
+                        if (note->mKind == PAN_FRY_ROLL_EGG_NOTE_ROLL) {
+                            guidePicture = CreatePicture(1, &gPanFryRollEggSp10Files, 0, 8, 0);
+                            gPanFryRollEggPictures.mPictures[0x3d] = guidePicture;
+                            PlacePicture(guidePicture, 0x80,
+                                         (s16) (gPanFryRollEggPictures.mPictures[0]->mY -
+                                                gPanFryRollEggGrabOffsets[work->mRollCount]),
                                          1);
                         }
                     }
-                    if (data_0210b1a4[v40] == 0) {
-                        v52 = data_0210b1cc.mUnk_00[v43]->mX;
-                        if (v52 - v49 - 2 <= 0x28 && v49 + v52 >= 0x28) {
-                            v53 = v41->mUnk_00;
-                            switch (v53) {
-                                case 4:
-                                    if ((v1->mUnk_28 & 0x100) != 0) {
-                                        SetPictureAnim(data_0210b1cc.mUnk_00[0], v1->mUnk_3e << 1);
-                                        v54 = v1->mUnk_3e;
-                                        if (v54 < 4) {
-                                            v1->mUnk_3e = v54 + 1;
+                    if (gPanFryRollEggNoteStates[noteIndex] == 0) {
+                        barX = gPanFryRollEggPictures.mPictures[barSlot]->mX;
+                        if (barX - halfWidth - 2 <= 0x28 && halfWidth + barX >= 0x28) {
+                            kind = note->mKind;
+                            switch (kind) {
+                                case PAN_FRY_ROLL_EGG_NOTE_ROLL:
+                                    if ((work->mPressFlags & PAN_FRY_ROLL_EGG_PRESS_ROLL) != 0) {
+                                        SetPictureAnim(gPanFryRollEggPictures.mPictures[0], work->mRollCount << 1);
+                                        rollCount = work->mRollCount;
+                                        if (rollCount < 4) {
+                                            work->mRollCount = rollCount + 1;
                                         }
-                                        FreePictureAndClearPointer(&data_0210b1cc.mUnk_00[0x3d]);
-                                        data_020b0234.mUnk_02 = data_0210b1cc.mUnk_00[0]->mY -
-                                                                data_020b022c[v1->mUnk_3e] - (v1->mUnk_3e + 1) * 0x14;
-                                        data_020b0234.mUnk_06 = data_0210b1cc.mUnk_00[0]->mY -
-                                                                data_020b022c[v1->mUnk_3e] + (v1->mUnk_3e + 1) * 0x14;
-                                        v2 = 1;
+                                        FreePictureAndClearPointer(&gPanFryRollEggPictures.mPictures[0x3d]);
+                                        gPanFryRollEggGrabRect.mTop = gPanFryRollEggPictures.mPictures[0]->mY -
+                                                                      gPanFryRollEggGrabOffsets[work->mRollCount] -
+                                                                      (work->mRollCount + 1) * 0x14;
+                                        gPanFryRollEggGrabRect.mBottom = gPanFryRollEggPictures.mPictures[0]->mY -
+                                                                         gPanFryRollEggGrabOffsets[work->mRollCount] +
+                                                                         (work->mRollCount + 1) * 0x14;
+                                        isHit = TRUE;
                                     }
                                     break;
-                                case 3:
-                                    if ((v1->mUnk_28 & 1) != 0) {
-                                        SetPictureCell(data_0210b1cc.mUnk_00[0x40], 3);
-                                        v58 = CreatePicture(1, &data_0210b3a8, -1, 1, 0);
-                                        data_0210b1cc.mUnk_00[0x41] = v58;
-                                        PlacePicture(v58, 0x94, 0, 1);
-                                        ShowCaption((u8 *) b84[GetLanguage()]);
-                                        v2 = 1;
-                                        v1->mUnk_24 |= 0x200;
+                                case PAN_FRY_ROLL_EGG_NOTE_ADD_EGG:
+                                    if ((work->mPressFlags & PAN_FRY_ROLL_EGG_PRESS_ADD) != 0) {
+                                        SetPictureCell(gPanFryRollEggPictures.mPictures[0x40], 3);
+                                        newSource = CreatePicture(1, &gPanFryRollEggSp00Files, -1, 1, 0);
+                                        gPanFryRollEggPictures.mPictures[0x41] = newSource;
+                                        PlacePicture(newSource, 0x94, 0, 1);
+                                        ShowCaption((u8 *) captions[GetLanguage()]);
+                                        isHit = TRUE;
+                                        work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_DROPPING;
                                     }
                                     break;
-                                case 2:
-                                    if (v1->mUnk_30 == 0) {
-                                        v2 = 1;
+                                case PAN_FRY_ROLL_EGG_NOTE_HEAT_ZERO:
+                                    if (work->mHeatLevel == 0) {
+                                        isHit = TRUE;
                                     }
-                                    v1->mUnk_32 = 0;
+                                    work->mTargetHeatLevel = 0;
                                     break;
-                                case 1:
-                                    if (v1->mUnk_30 == 1) {
-                                        v2 = 1;
+                                case PAN_FRY_ROLL_EGG_NOTE_HEAT_ONE:
+                                    if (work->mHeatLevel == 1) {
+                                        isHit = TRUE;
                                     }
-                                    v1->mUnk_32 = 1;
+                                    work->mTargetHeatLevel = 1;
                                     break;
-                                case 0:
-                                    if (v1->mUnk_30 == 2) {
-                                        v2 = 1;
+                                case PAN_FRY_ROLL_EGG_NOTE_HEAT_TWO:
+                                    if (work->mHeatLevel == 2) {
+                                        isHit = TRUE;
                                     }
-                                    v1->mUnk_32 = 2;
+                                    work->mTargetHeatLevel = 2;
                                     break;
                             }
-                            if (v2 == 1) {
-                                data_0210b1a4[v40] = 1;
-                                SetPictureAnim(data_0210b1cc.mUnk_00[2], 1);
+                            if (isHit == TRUE) {
+                                gPanFryRollEggNoteStates[noteIndex] = PAN_FRY_ROLL_EGG_NOTE_HIT;
+                                SetPictureAnim(gPanFryRollEggPictures.mPictures[2], 1);
                                 PlaySoundEffect(8);
                             }
-                            if ((u16) v41->mUnk_00 <= 2) {
-                                v5 = 1;
+                            if ((u16) note->mKind <= PAN_FRY_ROLL_EGG_NOTE_HEAT_ZERO) {
+                                heatNoteAtMark = TRUE;
                             }
                         }
                     }
-                    v59 = data_0210b1cc.mUnk_00[v43];
-                    if (v49 + v59->mX == 0x28) {
-                        SetPictureCell(v59, 9);
-                        v60 = v1->mUnk_24;
-                        if ((v60 & 0x800) != 0) {
-                            v1->mUnk_24 = v60 & 0xf7ff;
+                    passingBar = gPanFryRollEggPictures.mPictures[barSlot];
+                    if (halfWidth + passingBar->mX == 0x28) {
+                        SetPictureCell(passingBar, 9);
+                        endFlags = work->mFlags;
+                        if ((endFlags & PAN_FRY_ROLL_EGG_FLAG_ADD_DUE) != 0) {
+                            work->mFlags = endFlags & 0xf7ff;
                         }
                     }
-                    if (data_0210b1a4[v40] == 0 && v49 + data_0210b1cc.mUnk_00[v43]->mX < 0x28) {
-                        v7 = 1;
-                        data_0210b1a4[v40] = 2;
-                        v1->mUnk_24 |= 2;
-                        SetPictureAnim(data_0210b1cc.mUnk_00[2], 2);
+                    if (gPanFryRollEggNoteStates[noteIndex] == 0 &&
+                        halfWidth + gPanFryRollEggPictures.mPictures[barSlot]->mX < 0x28) {
+                        justPassed = TRUE;
+                        gPanFryRollEggNoteStates[noteIndex] = PAN_FRY_ROLL_EGG_NOTE_PASSED;
+                        work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_MISTAKE;
+                        SetPictureAnim(gPanFryRollEggPictures.mPictures[2], 2);
                         PlaySoundEffect(0xa);
-                        if ((u16) (s16) (v41->mUnk_00 - 3) <= 1) {
+                        if ((u16) (s16) (note->mKind - 3) <= 1) {
                             RecordStepResultWrapper(2);
-                            v1->mUnk_00 = func_0203058c;
+                            work->mUpdateCallback = PanFryRollEggWaitEnd;
                             return;
                         }
                     }
-                    if (v49 + data_0210b1cc.mUnk_00[v43]->mX <= -0x50) {
-                        FreePictureAndClearPointer((struct Picture **) &data_0210b1cc.mUnk_00[v45]);
-                        FreePictureAndClearPointer((struct Picture **) &data_0210b1cc.mUnk_00[v43]);
-                        v1->mUnk_38 = v1->mUnk_38 + 1;
-                        if (v1->mUnk_38 >= v1->mUnk_36) {
-                            RecordStepResultWrapper((v1->mUnk_24 & 2) != 0 ? 1 : 0);
-                            v1->mUnk_24 |= 1;
-                            v1->mUnk_00 = func_0203058c;
+                    if (halfWidth + gPanFryRollEggPictures.mPictures[barSlot]->mX <= -0x50) {
+                        FreePictureAndClearPointer(&gPanFryRollEggPictures.mPictures[freeSlot]);
+                        FreePictureAndClearPointer(&gPanFryRollEggPictures.mPictures[barSlot]);
+                        work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
+                        if (work->mFirstNoteIndex >= work->mNoteCount) {
+                            RecordStepResultWrapper((work->mFlags & PAN_FRY_ROLL_EGG_FLAG_MISTAKE) != 0 ? 1 : 0);
+                            work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_FINISHED;
+                            work->mUpdateCallback = PanFryRollEggWaitEnd;
                             return;
                         }
                     }
-                    v41++;
-                    v40++;
-                } while (v40 < v1->mUnk_34);
+                    note++;
+                    noteIndex++;
+                } while (noteIndex < work->mSpawnedCount);
             }
         }
-        if (v24 <= 0) {
+        if (scrollCount <= 0) {
             return;
         }
-        if (v5 == 0 && v1->mUnk_32 != v1->mUnk_30) {
-            v1->mUnk_24 |= 2;
-            if (data_0210b1cc.mUnk_00[0x42]->mX == -0x32 && v7 == 0) {
+        if (heatNoteAtMark == 0 && work->mTargetHeatLevel != work->mHeatLevel) {
+            work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_MISTAKE;
+            if (gPanFryRollEggPictures.mPictures[0x42]->mX == -0x32 && justPassed == 0) {
                 StopSound(0xa);
                 PlaySoundEffect(0xa);
             }
-            data_0210b1cc.mUnk_00[0x42]->mX = 0xb4;
+            gPanFryRollEggPictures.mPictures[0x42]->mX = 0xb4;
         } else {
-            data_0210b1cc.mUnk_00[0x42]->mX = -0x32;
+            gPanFryRollEggPictures.mPictures[0x42]->mX = -0x32;
         }
-        v1->mUnk_28 = 0;
+        work->mPressFlags = 0;
     }
 }

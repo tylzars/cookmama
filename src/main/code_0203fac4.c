@@ -42,7 +42,7 @@ void CookAmountWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    task->mUnk_10 = TRUE;
+    task->mRemoveRequested = TRUE;
 }
 
 BOOL CookAmountIsInPan(s32 xPos, s32 yPos) {

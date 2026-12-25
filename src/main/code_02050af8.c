@@ -98,7 +98,7 @@ void BreakEggWaitEnd(void) {
     }
     data_02110b6c = 0;
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 void RemoveTendonInit(void) {
@@ -145,8 +145,8 @@ s32 RemoveTendonLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&backgrounds[0], 0);
-    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, gRemoveTendonBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     powerControl = reg_GX_POWCNT & ~0x8000;
@@ -213,7 +213,7 @@ void RemoveTendonStart(void) {
         work->mTendonCount = (s16) ((u16) (((random->mValue >> 0x10) * 2) >> 0x10) + 2);
     } else {
         work->mExampleFrameCount = gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mValue;
-        work->mTendonCount = gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mUnk_04;
+        work->mTendonCount = gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mTendonCount;
     }
     work->mCutCount = 0;
     work->mFlags = 0;
@@ -254,7 +254,7 @@ void RemoveTendonWaitExample(void) {
     if (cooking->mCookMode != 4) {
         SetClockFrameCount((s16) (work->mTendonCount * 0x5a));
     } else {
-        SetClockFrameCount(gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mUnk_02);
+        SetClockFrameCount(gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mClockFrameCount);
     }
     GetCooking()->mUnk_1c = 0;
     work->mUpdateCallback = RemoveTendonWaitStart;

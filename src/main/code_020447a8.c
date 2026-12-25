@@ -248,7 +248,7 @@ void CutShapeWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 // TRUE when a square of this radius at the cutter is on the dough and no earlier cut is within twice the radius.

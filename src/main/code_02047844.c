@@ -140,7 +140,7 @@ void FryDumplingWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    task->mUnk_10 = TRUE;
+    task->mRemoveRequested = TRUE;
 }
 
 void AdvanceFryDumplingEffects(void) {

@@ -117,7 +117,7 @@ void PlaceOnStickWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    task->mUnk_10 = TRUE;
+    task->mRemoveRequested = TRUE;
 }
 
 BOOL PlaceOnStickDoPicturesOverlap(struct Picture *first, struct Picture *second) {

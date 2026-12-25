@@ -322,7 +322,7 @@ void RiceBallWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    task->mUnk_10 = TRUE;
+    task->mRemoveRequested = TRUE;
 }
 
 void PourHotWaterInit(void) {

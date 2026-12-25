@@ -24,7 +24,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0210b584 data_0210b584;
+struct TenderizePictures gTenderizePictures;
 struct Picture *gStewPictures[0x53];
 
 struct TenderizeGoal gTenderizeGoals[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
@@ -43,13 +43,13 @@ void AdvanceStewStir(void) {
     work = GetCurrentTask();
     work->mStirFrames = work->mStirFrames + 1;
     if (work->mStirFrames == 0x30) {
-        (*(struct Unk0210b8ac *) gStewPictures).mStirPicture->mPriority = 0x26;
+        (*(struct StewPictureSet *) gStewPictures).mStirPicture->mPriority = 0x26;
     }
-    if (IsPictureAnimFinished((*(struct Unk0210b8ac *) gStewPictures).mStirPicture) == 0) {
+    if (IsPictureAnimFinished((*(struct StewPictureSet *) gStewPictures).mStirPicture) == 0) {
         return;
     }
-    (*(struct Unk0210b8ac *) gStewPictures).mStirPicture->mPriority = 0x22;
-    work->mRemoveRequested = 1;
+    (*(struct StewPictureSet *) gStewPictures).mStirPicture->mPriority = 0x22;
+    work->mRemoveRequested = TRUE;
 }
 
 void AdvanceStewDropSoup(void) {
@@ -79,7 +79,7 @@ void AdvanceStewDropSoup(void) {
     SetPictureCell((*(struct Unk0203270cW *) gStewPictures).mSurfacePicture, 0);
     flags = work->mFlags;
     *flags = *flags | STEW_FLAG_SOUP_CHANGED;
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void AdvanceStewDrop(void) {
@@ -87,17 +87,17 @@ void AdvanceStewDrop(void) {
     struct Picture *added;
 
     work = GetCurrentTask();
-    added = (*(struct Unk0210b8ac *) gStewPictures).mAddedPicture;
+    added = (*(struct StewPictureSet *) gStewPictures).mAddedPicture;
     added->mY = added->mY + 4;
-    if ((*(struct Unk0210b8ac *) gStewPictures).mAddedPicture->mY < 0x3f) {
+    if ((*(struct StewPictureSet *) gStewPictures).mAddedPicture->mY < 0x3f) {
         return;
     }
     FreePictureAndClearPointer(&gStewPictures[0x51]);
-    work->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void AdvanceStewDropPieces(void) {
-    struct Unk02032598Z *work;
+    struct StewDropPiecesWork *work;
     struct Picture *added;
     s32 i;
     s32 slot;
@@ -118,7 +118,7 @@ void AdvanceStewDropPieces(void) {
     *work->mShownSetCount += 1;
     StewSortPieces((s16) *work->mShownSetCount * 3);
     FreePictureAndClearPointer(&gStewPictures[0x51]);
-    work->mRemoveRequested = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void StewScatterPiece(s32 slot) {
@@ -176,7 +176,7 @@ void StewWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
 void StewSortPieces(s32 count) {
@@ -221,7 +221,7 @@ void TenderizeExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (i = 0; i < 0x3a; i++) {
-        data_0210b584.mUnk_00[i] = NULL;
+        gTenderizePictures.mPictures[i] = NULL;
     }
     TenderizeRelease();
 }
@@ -285,7 +285,7 @@ void TenderizeRelease(void) {
 }
 
 void TenderizeStart(void) {
-    struct Unk02032068Z *work;
+    struct TenderizeStartWork *work;
     s32 zero;
     s32 i;
     struct CookingState *cooking;
@@ -338,12 +338,12 @@ void TenderizeCreatePictures(void) {
         {28, 7},    {34, -5},   {52, -5},   {46, 7},   {58, 1},   {16, -24}, {24, -20}, {44, -18},
     };
 
-    data_0210b584.mUnk_e0 = CreatePicture(1, &gTenderizeFiles[1], 0, -1, 1);
-    PlacePicture(data_0210b584.mUnk_e0, 0x80, 0x60, 0xc);
+    gTenderizePictures.mMeatPicture = CreatePicture(1, &gTenderizeFiles[1], 0, -1, 1);
+    PlacePicture(gTenderizePictures.mMeatPicture, 0x80, 0x60, 0xc);
     for (i = 0; i < 0x1a; i++) {
-        data_0210b584.mUnk_00[i] = CreatePicture(1, &gTenderizeFiles[0], 3, -1, 9);
-        PlacePicture(data_0210b584.mUnk_00[i], (s16) (offsets[i].mX + 0x80), (s16) (offsets[i].mY + 0x60), 0xa);
-        data_0210b584.mUnk_00[i]->mAlpha = 0;
+        gTenderizePictures.mPictures[i] = CreatePicture(1, &gTenderizeFiles[0], 3, -1, 9);
+        PlacePicture(gTenderizePictures.mPictures[i], (s16) (offsets[i].mX + 0x80), (s16) (offsets[i].mY + 0x60), 0xa);
+        gTenderizePictures.mPictures[i]->mAlpha = 0;
     }
     ShowYajiAnim0(0x80, 0x60);
 }
@@ -365,26 +365,26 @@ void TenderizePlay(void) {
         }
         gTenderizeCooking->mStage.mOutcome = 1;
         RecordStepResultWrapper(2);
-        work->mUpdateCallback = func_02031a8c;
+        work->mUpdateCallback = TenderizeWaitEnd;
         return;
     }
     for (i = 0; i < 0x1a; i++) {
-        if (IsPicturePressed(data_0210b584.mUnk_00[i], 0) != 0 && work->mDropCount < 6) {
+        if (IsPicturePressed(gTenderizePictures.mPictures[i], 0) != 0 && work->mDropCount < 6) {
             if ((work->mFlags & 2) == 0) {
                 SetYajiState(2);
                 work->mFlags = work->mFlags | 2;
             }
-            data_0210b584.mUnk_00[work->mDropIndex + 0x32] = CreatePicture(1, &gTenderizeFiles[0], -1, 0, 0);
+            gTenderizePictures.mPictures[work->mDropIndex + 0x32] = CreatePicture(1, &gTenderizeFiles[0], -1, 0, 0);
             if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
-                PlacePicture(data_0210b584.mUnk_00[work->mDropIndex + 0x32], touch->mX, (s16) (touch->mY + 0x34),
+                PlacePicture(gTenderizePictures.mPictures[work->mDropIndex + 0x32], touch->mX, (s16) (touch->mY + 0x34),
                              (s16) (work->mDropIndex + 1));
                 PlaySoundEffect(0x76);
             } else {
-                PlacePicture(data_0210b584.mUnk_00[work->mDropIndex + 0x32], (s16) ((u16) touch->mX + 0xa),
+                PlacePicture(gTenderizePictures.mPictures[work->mDropIndex + 0x32], (s16) ((u16) touch->mX + 0xa),
                              (s16) (touch->mY - 0x28), (s16) (work->mDropIndex + 1));
                 PlaySoundEffect(0x33);
             }
-            task = AddTask(func_02031ac0, 0x15);
+            task = AddTask(AdvanceTenderizeHit, 0x15);
             task->mUnk_24 = 0;
             task->mUnk_28 = 0;
             task->mUnk_30 = work->mDropIndex;
@@ -407,5 +407,5 @@ void TenderizePlay(void) {
         cooking->mStage.mOutcome = 2;
     }
     RecordStepResultWrapper(0);
-    work->mUpdateCallback = func_02031a8c;
+    work->mUpdateCallback = TenderizeWaitEnd;
 }

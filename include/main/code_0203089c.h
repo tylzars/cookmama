@@ -3,18 +3,18 @@
 #include "types.h"
 struct Picture;
 
-struct Unk020b056c {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct PanFryRollEggNote {
+    /* 0 */ s16 mKind;
+    /* 2 */ s16 mDelay;
+    /* 4 */ u16 mLength;
 };
 
-extern s16 data_020b022c[];
-extern s16 data_020b023c[];
-extern struct Unk020b056c data_020b056c[20];
-extern s16 data_0210b1a4[];
-extern struct PictureFiles data_0210b340;
-extern struct PictureFiles data_0210b3a8;
-extern struct PictureFiles data_0210b410;
+extern s16 gPanFryRollEggGrabOffsets[];
+extern s16 gPanFryRollEggNoteCells[];
+extern struct PanFryRollEggNote gPanFryRollEggNotes[20];
+extern s16 gPanFryRollEggNoteStates[];
+extern struct PictureFiles gPanFryRollEggSp10Files;
+extern struct PictureFiles gPanFryRollEggSp00Files;
+extern struct PictureFiles gPanFryRollEggUpFiles;
 
-void func_0203089c(void);
+void PanFryRollEggPlay(void);

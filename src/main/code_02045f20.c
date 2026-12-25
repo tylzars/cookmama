@@ -132,7 +132,7 @@ void PourHotWaterWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 void ArrangePlateInit(void) {

@@ -18,7 +18,7 @@
 
 struct Unk0202e848 *gCurrentCellRenderer;
 
-s32 data_021174ec;
+s32 gAffineBgAreaOver;
 
 const u16 gBgExtPlttControlRegs[8] = {8, 10, 0, 0, 0x1008, 0x100a, 0, 0};
 
@@ -341,13 +341,13 @@ void SetupTextBg(s32 bgIndex, struct Unk0207ae64 *colorMode, s32 width, s32 heig
 }
 
 void SetupAffineBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 charBase) {
-    SetAffineBgControl(bgIndex, FindBgSize(gAffineBgSizes, width, height)->mSizeCode, data_021174ec, screenBase,
+    SetAffineBgControl(bgIndex, FindBgSize(gAffineBgSizes, width, height)->mSizeCode, gAffineBgAreaOver, screenBase,
                        charBase);
 }
 
 void SetupAffineExtBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 charBase) {
-    SetAffineExtBgControl(bgIndex, FindBgSize(gAffineExtBgSizes, width, height)->mSizeCode, data_021174ec, screenBase,
-                          charBase);
+    SetAffineExtBgControl(bgIndex, FindBgSize(gAffineExtBgSizes, width, height)->mSizeCode, gAffineBgAreaOver,
+                          screenBase, charBase);
 }
 
 void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct Unk0207b398 *pltt, struct PaletteSlotTable *slots) {

@@ -21,115 +21,115 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_0210b340;
-struct PictureFiles data_0210b3a8;
-struct PictureFiles data_0210b410;
+struct PictureFiles gPanFryRollEggSp10Files;
+struct PictureFiles gPanFryRollEggSp00Files;
+struct PictureFiles gPanFryRollEggUpFiles;
 
-u8 data_020b05e4[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-struct PictureFiles data_0210b2d8;
-struct PictureFiles data_0210b478;
-struct PictureFiles data_0210b4e0;
+u8 gPanFryRollEggBgPaletteName[32] = "data/com/bg/MG_bg02_b00b.NCLR";
+struct PictureFiles gPanFryRollEggKspFiles;
+struct PictureFiles gPanFryRollEggMainFontFiles;
+struct PictureFiles gPanFryRollEggFontFiles;
 
-void func_02031ac0(void) {
-    struct Unk02031ac0Y *v1;
-    s32 v3;
-    s32 v4;
-    s32 v10;
+void AdvanceTenderizeHit(void) {
+    struct TenderizeHitWork *work;
+    s32 frames;
+    s32 dropSlot;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v4 = v1->mUnk_30 + 0x32;
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    v3 = v1->mUnk_28;
-    if (v3 <= 8) {
+    work = GetCurrentTask();
+    dropSlot = work->mDropIndex + 0x32;
+    work->mHitFrames = work->mHitFrames + 1;
+    frames = work->mHitFrames;
+    if (frames <= 8) {
         return;
     }
     if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
-        if (v3 < 0xd) {
-            data_0210b584.mUnk_e0->mScaleX += 0x64;
-            data_0210b584.mUnk_e0->mScaleY += 0x64;
-            for (v10 = 0; v10 < 0x1a; v10++) {
-                data_0210b584.mUnk_00[v10]->mScaleX += 0x190;
-                data_0210b584.mUnk_00[v10]->mScaleY += 0x190;
+        if (frames < 0xd) {
+            gTenderizePictures.mMeatPicture->mScaleX += 0x64;
+            gTenderizePictures.mMeatPicture->mScaleY += 0x64;
+            for (i = 0; i < 0x1a; i++) {
+                gTenderizePictures.mPictures[i]->mScaleX += 0x190;
+                gTenderizePictures.mPictures[i]->mScaleY += 0x190;
             }
-        } else if (v3 < 0x11) {
-            data_0210b584.mUnk_e0->mScaleX -= 0x64;
-            data_0210b584.mUnk_e0->mScaleY -= 0x64;
-            for (v10 = 0; v10 < 0x1a; v10++) {
-                data_0210b584.mUnk_00[v10]->mScaleX -= 0x190;
-                data_0210b584.mUnk_00[v10]->mScaleY -= 0x190;
+        } else if (frames < 0x11) {
+            gTenderizePictures.mMeatPicture->mScaleX -= 0x64;
+            gTenderizePictures.mMeatPicture->mScaleY -= 0x64;
+            for (i = 0; i < 0x1a; i++) {
+                gTenderizePictures.mPictures[i]->mScaleX -= 0x190;
+                gTenderizePictures.mPictures[i]->mScaleY -= 0x190;
             }
         }
     }
-    if (v1->mUnk_28 < 0x11) {
+    if (work->mHitFrames < 0x11) {
         return;
     }
-    if (data_0210b584.mUnk_00[v1->mUnk_32]->mAlpha == 0) {
-        *v1->mUnk_2c += 0x19;
+    if (gTenderizePictures.mPictures[work->mSpotIndex]->mAlpha == 0) {
+        *work->mProgress += 0x19;
     } else {
-        *v1->mUnk_2c += 1;
+        *work->mProgress += 1;
     }
-    data_0210b584.mUnk_00[v1->mUnk_32]->mAlpha = 0x14;
-    gTenderizeTimers[v1->mUnk_32] = 0x10;
-    for (v10 = 0; v10 < 0x1a; v10++) {
-        if (gTenderizeTimers[v10] > 0) {
-            gTenderizeTimers[v10]--;
-            if (gTenderizeTimers[v10] == 0) {
-                data_0210b584.mUnk_00[v10]->mAlpha = 0;
+    gTenderizePictures.mPictures[work->mSpotIndex]->mAlpha = 0x14;
+    gTenderizeTimers[work->mSpotIndex] = 0x10;
+    for (i = 0; i < 0x1a; i++) {
+        if (gTenderizeTimers[i] > 0) {
+            gTenderizeTimers[i]--;
+            if (gTenderizeTimers[i] == 0) {
+                gTenderizePictures.mPictures[i]->mAlpha = 0;
             }
         }
     }
-    if (*v1->mUnk_2c > v1->mUnk_38) {
-        *v1->mUnk_2c = v1->mUnk_38;
+    if (*work->mProgress > work->mGoal) {
+        *work->mProgress = work->mGoal;
     }
-    FreePictureAndClearPointer(&data_0210b584.mUnk_00[v4]);
-    *v1->mUnk_34 -= 1;
-    v1->mUnk_10 = 1;
+    FreePictureAndClearPointer(&gTenderizePictures.mPictures[dropSlot]);
+    *work->mDropCount -= 1;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_02031a8c(void) {
-    struct Unk02031a8cZ *v1;
+void TenderizeWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_02031a00(void) {
-    struct Unk02008cf8B *v1;
+void PanFryRollEggInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    func_02031918();
-    func_02031878();
+    task = GetCurrentTask();
+    PanFryRollEggLoadScreen();
+    PanFryRollEggLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     RequestNextScene(NULL);
-    AddTask(func_020317b8, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_020319c0;
+    AddTask(PanFryRollEggStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = PanFryRollEggExit;
     SetDisplaysOn(1);
 }
 
-void func_020319c0(void) {
-    s32 v1;
+void PanFryRollEggExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x43; v1++) {
-        data_0210b1cc.mUnk_00[v1] = NULL;
+    for (i = 0; i < 0x43; i++) {
+        gPanFryRollEggPictures.mPictures[i] = NULL;
     }
     ReleaseCaption();
-    func_02031844();
+    PanFryRollEggRelease();
 }
 
-s32 func_02031918(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 PanFryRollEggLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b00a.NSCR"},
          0,
          0,
@@ -140,17 +140,17 @@ s32 func_02031918(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], NULL);
-    LoadBackground(&b4[1], NULL);
-    LoadPaletteRange(0, 1, 5, 8, data_020b05e4);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 8, gPanFryRollEggBgPaletteName);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02031878(void) {
-    struct PictureFileNames b0[6] = {
+void PanFryRollEggLoad(void) {
+    struct PictureFileNames names[6] = {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", "data/com/obj/MG_b_ksp00.NANR",
           "data/com/obj/MG_b_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG023_sp10.NCBR", "data/tonaki/obj/MG023_sp10.NCER", "data/tonaki/obj/MG023_sp10.NANR",
@@ -163,157 +163,157 @@ void func_02031878(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210b2d8);
-    LoadPictureFiles(&b0[1], &data_0210b340);
-    LoadPictureFiles(&b0[2], &data_0210b3a8);
-    LoadPictureFiles(&b0[4], &data_0210b478);
-    LoadPictureFiles(&b0[5], &data_0210b4e0);
-    LoadPictureFiles(&b0[3], &data_0210b410);
+    LoadPictureFiles(&names[0], &gPanFryRollEggKspFiles);
+    LoadPictureFiles(&names[1], &gPanFryRollEggSp10Files);
+    LoadPictureFiles(&names[2], &gPanFryRollEggSp00Files);
+    LoadPictureFiles(&names[4], &gPanFryRollEggMainFontFiles);
+    LoadPictureFiles(&names[5], &gPanFryRollEggFontFiles);
+    LoadPictureFiles(&names[3], &gPanFryRollEggUpFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_02031844(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void PanFryRollEggRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210b2d8;
-    v2 = 0;
+    files = &gPanFryRollEggKspFiles;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 6);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 6);
 }
 
-void func_020317b8(void) {
-    struct Unk020317b8Z *v1;
-    s32 v2;
-    s32 v3;
+void PanFryRollEggStart(void) {
+    struct PanFryRollEggStartWork *work;
+    s32 zero;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    func_02031694();
-    func_020312f0();
-    CreateCaption(&data_0210b2d8, &data_0210b4e0);
-    v2 = 0;
-    v1->mUnk_24 = v2;
-    v1->mUnk_2c = v2;
-    v1->mUnk_30 = 2;
-    v1->mUnk_32 = v1->mUnk_30;
-    v1->mUnk_34 = v2;
-    v1->mUnk_36 = 7;
-    v1->mUnk_38 = v2;
-    v1->mUnk_3a = 1;
-    for (v3 = 0; v3 < 0x14; v3++) {
-        data_0210b1a4[v3] = 0;
+    work = GetCurrentTask();
+    PanFryRollEggPrintTitleAndPictures();
+    PanFryRollEggCreatePictures();
+    CreateCaption(&gPanFryRollEggKspFiles, &gPanFryRollEggFontFiles);
+    zero = 0;
+    work->mFlags = zero;
+    work->mNoteFrames = zero;
+    work->mHeatLevel = 2;
+    work->mTargetHeatLevel = work->mHeatLevel;
+    work->mSpawnedCount = zero;
+    work->mNoteCount = 7;
+    work->mFirstNoteIndex = zero;
+    work->mSpeed = 1;
+    for (i = 0; i < 0x14; i++) {
+        gPanFryRollEggNoteStates[i] = 0;
     }
-    v1->mUnk_00 = func_02031788;
+    work->mUpdateCallback = PanFryRollEggWaitStart;
 }
 
-void func_02031788(void) {
-    void (**v1)();
+void PanFryRollEggWaitStart(void) {
+    void (**updateCallback)();
 
-    v1 = GetCurrentTask();
+    updateCallback = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     PlaySoundEffect(0x35);
-    *v1 = func_0203089c;
+    *updateCallback = PanFryRollEggPlay;
 }
 
-void func_02031694(void) {
-    void *v1;
-    struct Picture *v2;
-    struct Picture *v3;
-    struct Picture *v4;
-    struct Picture *v5;
+void PanFryRollEggPrintTitleAndPictures(void) {
+    void *cookFiles;
+    struct Picture *backPicture;
+    struct Picture *frontPicture;
+    struct Picture *markPicture;
+    struct Picture *judgePicture;
 
-    v1 = GetCookUFiles();
-    PrintStepTitle(&data_0210b4e0);
-    v2 = CreatePicture(4, &data_0210b410, 0, -1, 0);
-    data_0210b1cc.mUnk_00[0x2c] = v2;
-    PlacePicture(v2, 0x80, 0x60, 2);
-    v3 = CreatePicture(4, &data_0210b410, 1, -1, 0);
-    data_0210b1cc.mUnk_00[0x2d] = v3;
-    PlacePicture(v3, 0x80, 0x60, 0);
-    v4 = CreatePicture(4, &data_0210b410, -1, 0, 0);
-    data_0210b1cc.mUnk_00[3] = v4;
-    PlacePicture(v4, 0x28, 0x91, 0);
-    v5 = CreatePicture(4, v1, 0x11, -1, 0);
-    data_0210b1cc.mUnk_00[2] = v5;
-    PlacePicture(v5, 0x14, 0xa8, 0);
+    cookFiles = GetCookUFiles();
+    PrintStepTitle(&gPanFryRollEggFontFiles);
+    backPicture = CreatePicture(4, &gPanFryRollEggUpFiles, 0, -1, 0);
+    gPanFryRollEggPictures.mPictures[0x2c] = backPicture;
+    PlacePicture(backPicture, 0x80, 0x60, 2);
+    frontPicture = CreatePicture(4, &gPanFryRollEggUpFiles, 1, -1, 0);
+    gPanFryRollEggPictures.mPictures[0x2d] = frontPicture;
+    PlacePicture(frontPicture, 0x80, 0x60, 0);
+    markPicture = CreatePicture(4, &gPanFryRollEggUpFiles, -1, 0, 0);
+    gPanFryRollEggPictures.mPictures[3] = markPicture;
+    PlacePicture(markPicture, 0x28, 0x91, 0);
+    judgePicture = CreatePicture(4, cookFiles, 0x11, -1, 0);
+    gPanFryRollEggPictures.mPictures[2] = judgePicture;
+    PlacePicture(judgePicture, 0x14, 0xa8, 0);
 }
 
-void func_020312f0(void) {
-    struct Picture *v1;
-    struct Picture *v2;
-    struct Picture *v3;
-    s32 v4;
-    s32 v5;
-    struct Picture *v6;
-    struct Picture *v7;
-    struct Picture *v8;
-    struct Picture *v9;
-    struct Picture *v10;
-    struct Picture *v11;
-    struct Picture *v12;
-    struct Picture *v13;
-    struct Picture *v14;
-    struct Picture *v15;
-    struct Picture *v16;
-    struct Picture *v17;
-    struct Picture *v18;
+void PanFryRollEggCreatePictures(void) {
+    struct Picture *eggPicture;
+    struct Picture *panBackPicture;
+    struct Picture *panFrontPicture;
+    s32 i;
+    s32 slot;
+    struct Picture *dropPicture;
+    struct Picture *eggForPriority;
+    struct Picture *trackPicture;
+    struct Picture *knobPicture;
+    struct Picture *wrongHeatPicture;
+    struct Picture *heatLowerLeft;
+    struct Picture *heatLowerRight;
+    struct Picture *heatOuterLeft;
+    struct Picture *heatOuterRight;
+    struct Picture *heatUpperLeft;
+    struct Picture *heatUpperRight;
+    struct Picture *heatMiddleLeft;
+    struct Picture *heatMiddleRight;
 
-    v1 = CreatePicture(1, &data_0210b340, 1, -1, 1);
-    data_0210b1cc.mUnk_00[0] = v1;
-    PlacePicture(v1, 0x80, -0x32, 3);
-    data_0210b1cc.mUnk_00[0]->mScaleX = 0x800;
-    v2 = CreatePicture(1, &data_0210b3a8, 6, -1, 0);
-    data_0210b1cc.mUnk_00[0x34] = v2;
-    PlacePicture(v2, 0x81, 0x47, 0xa);
-    v3 = CreatePicture(1, &data_0210b3a8, 7, -1, 0);
-    data_0210b1cc.mUnk_00[1] = v3;
-    PlacePicture(v3, 0x81, 0x47, 9);
-    for (v4 = 0; v4 < 6; v4++) {
-        v5 = v4 + 0x2e;
-        data_0210b1cc.mUnk_00[v5] = CreatePicture(1, &data_0210b2d8, -1, 6, 0);
-        PlacePicture(data_0210b1cc.mUnk_00[v5], -0x32, 0x47, 1);
+    eggPicture = CreatePicture(1, &gPanFryRollEggSp10Files, 1, -1, 1);
+    gPanFryRollEggPictures.mPictures[0] = eggPicture;
+    PlacePicture(eggPicture, 0x80, -0x32, 3);
+    gPanFryRollEggPictures.mPictures[0]->mScaleX = 0x800;
+    panBackPicture = CreatePicture(1, &gPanFryRollEggSp00Files, 6, -1, 0);
+    gPanFryRollEggPictures.mPictures[0x34] = panBackPicture;
+    PlacePicture(panBackPicture, 0x81, 0x47, 0xa);
+    panFrontPicture = CreatePicture(1, &gPanFryRollEggSp00Files, 7, -1, 0);
+    gPanFryRollEggPictures.mPictures[1] = panFrontPicture;
+    PlacePicture(panFrontPicture, 0x81, 0x47, 9);
+    for (i = 0; i < 6; i++) {
+        slot = i + 0x2e;
+        gPanFryRollEggPictures.mPictures[slot] = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 6, 0);
+        PlacePicture(gPanFryRollEggPictures.mPictures[slot], -0x32, 0x47, 1);
     }
-    v6 = CreatePicture(1, &data_0210b3a8, 3, -1, 0);
-    v7 = data_0210b1cc.mUnk_00[0];
-    data_0210b1cc.mUnk_00[0x40] = v6;
-    PlacePicture(v6, 0x80, -0x32, (s16) (v7->mPriority - 1));
-    v8 = CreatePicture(1, &data_0210b2d8, 1, -1, 0);
-    data_0210b1cc.mUnk_00[0x3e] = v8;
-    PlacePicture(v8, 0xb4, 0xb3, 3);
-    v9 = CreatePicture(1, &data_0210b2d8, 0, -1, 0);
-    data_0210b1cc.mUnk_00[0x3f] = v9;
-    PlacePicture(v9, 0x98, 0xb4, 2);
-    v10 = CreatePicture(1, &data_0210b2d8, 9, -1, 0);
-    data_0210b1cc.mUnk_00[0x42] = v10;
-    PlacePicture(v10, -0x32, 0x9f, 1);
-    v11 = CreatePicture(1, &data_0210b2d8, -1, 8, 0x10);
-    data_0210b1cc.mUnk_00[0x35] = v11;
-    PlacePicture(v11, 0x74, 0x77, 2);
-    v12 = CreatePicture(1, &data_0210b2d8, -1, 8, 0);
-    data_0210b1cc.mUnk_00[0x36] = v12;
-    PlacePicture(v12, 0x8e, 0x77, 2);
-    v13 = CreatePicture(1, &data_0210b2d8, -1, 0xb, 0x10);
-    data_0210b1cc.mUnk_00[0x37] = v13;
-    PlacePicture(v13, 0x60, 0x63, 0xc);
-    v14 = CreatePicture(1, &data_0210b2d8, -1, 0xb, 0);
-    data_0210b1cc.mUnk_00[0x38] = v14;
-    PlacePicture(v14, 0xa2, 0x63, 0xc);
-    v15 = CreatePicture(1, &data_0210b2d8, -1, 8, 0x10);
-    data_0210b1cc.mUnk_00[0x39] = v15;
-    PlacePicture(v15, 0x74, 0x54, 0xc);
-    v16 = CreatePicture(1, &data_0210b2d8, -1, 0xb, 0);
-    data_0210b1cc.mUnk_00[0x3a] = v16;
-    PlacePicture(v16, 0x8e, 0x54, 0xc);
-    v17 = CreatePicture(1, &data_0210b2d8, -1, 0xd, 0x10);
-    data_0210b1cc.mUnk_00[0x3b] = v17;
-    PlacePicture(v17, 0x74, 0x6c, 0xc);
-    v18 = CreatePicture(1, &data_0210b2d8, -1, 0xd, 0);
-    data_0210b1cc.mUnk_00[0x3c] = v18;
-    PlacePicture(v18, 0x8e, 0x6c, 0xc);
+    dropPicture = CreatePicture(1, &gPanFryRollEggSp00Files, 3, -1, 0);
+    eggForPriority = gPanFryRollEggPictures.mPictures[0];
+    gPanFryRollEggPictures.mPictures[0x40] = dropPicture;
+    PlacePicture(dropPicture, 0x80, -0x32, (s16) (eggForPriority->mPriority - 1));
+    trackPicture = CreatePicture(1, &gPanFryRollEggKspFiles, 1, -1, 0);
+    gPanFryRollEggPictures.mPictures[0x3e] = trackPicture;
+    PlacePicture(trackPicture, 0xb4, 0xb3, 3);
+    knobPicture = CreatePicture(1, &gPanFryRollEggKspFiles, 0, -1, 0);
+    gPanFryRollEggPictures.mPictures[0x3f] = knobPicture;
+    PlacePicture(knobPicture, 0x98, 0xb4, 2);
+    wrongHeatPicture = CreatePicture(1, &gPanFryRollEggKspFiles, 9, -1, 0);
+    gPanFryRollEggPictures.mPictures[0x42] = wrongHeatPicture;
+    PlacePicture(wrongHeatPicture, -0x32, 0x9f, 1);
+    heatLowerLeft = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 8, 0x10);
+    gPanFryRollEggPictures.mPictures[0x35] = heatLowerLeft;
+    PlacePicture(heatLowerLeft, 0x74, 0x77, 2);
+    heatLowerRight = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 8, 0);
+    gPanFryRollEggPictures.mPictures[0x36] = heatLowerRight;
+    PlacePicture(heatLowerRight, 0x8e, 0x77, 2);
+    heatOuterLeft = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 0xb, 0x10);
+    gPanFryRollEggPictures.mPictures[0x37] = heatOuterLeft;
+    PlacePicture(heatOuterLeft, 0x60, 0x63, 0xc);
+    heatOuterRight = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 0xb, 0);
+    gPanFryRollEggPictures.mPictures[0x38] = heatOuterRight;
+    PlacePicture(heatOuterRight, 0xa2, 0x63, 0xc);
+    heatUpperLeft = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 8, 0x10);
+    gPanFryRollEggPictures.mPictures[0x39] = heatUpperLeft;
+    PlacePicture(heatUpperLeft, 0x74, 0x54, 0xc);
+    heatUpperRight = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 0xb, 0);
+    gPanFryRollEggPictures.mPictures[0x3a] = heatUpperRight;
+    PlacePicture(heatUpperRight, 0x8e, 0x54, 0xc);
+    heatMiddleLeft = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 0xd, 0x10);
+    gPanFryRollEggPictures.mPictures[0x3b] = heatMiddleLeft;
+    PlacePicture(heatMiddleLeft, 0x74, 0x6c, 0xc);
+    heatMiddleRight = CreatePicture(1, &gPanFryRollEggKspFiles, -1, 0xd, 0);
+    gPanFryRollEggPictures.mPictures[0x3c] = heatMiddleRight;
+    PlacePicture(heatMiddleRight, 0x8e, 0x6c, 0xc);
 }

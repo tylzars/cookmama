@@ -5,49 +5,49 @@
 #include "main/code_0201c690.h"
 
 struct PictureSource;
-struct Unk020317b8Z;
+struct PanFryRollEggStartWork;
 struct Unk02031a8cZ;
-struct Unk02031ac0Y;
+struct TenderizeHitWork;
 struct PictureFiles;
 struct CaptionTask;
-struct Unk0210b584;
+struct TenderizePictures;
 struct Picture;
 
-struct Unk020317b8Z {
-    /* 00 */ void (*mUnk_00)();
+struct PanFryRollEggStartWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ u16 mUnk_2c;
+    /* 2c */ u16 mNoteFrames;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
+    /* 30 */ s16 mHeatLevel;
+    /* 32 */ u16 mTargetHeatLevel;
+    /* 34 */ u16 mSpawnedCount;
+    /* 36 */ u16 mNoteCount;
+    /* 38 */ u16 mFirstNoteIndex;
+    /* 3a */ u16 mSpeed;
 };
 
 struct Unk02031a8cZ {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
 };
 
-struct Unk02031ac0Y {
+struct TenderizeHitWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[5];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 *mUnk_2c;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 *mUnk_34;
-    /* 38 */ s16 mUnk_38;
+    /* 28 */ s32 mHitFrames;
+    /* 2c */ s32 *mProgress;
+    /* 30 */ s16 mDropIndex;
+    /* 32 */ s16 mSpotIndex;
+    /* 34 */ s16 *mDropCount;
+    /* 38 */ s16 mGoal;
 };
 
-struct Unk0210b584 {
-    /* 00 */ struct Picture *mUnk_00[56];
-    /* e0 */ struct Picture *mUnk_e0;
+struct TenderizePictures {
+    /* 00 */ struct Picture *mPictures[56];
+    /* e0 */ struct Picture *mMeatPicture;
     /* e4 */ struct Picture *mUnk_e4;
 };
 
@@ -61,22 +61,22 @@ struct CaptionTask {
     /* 32 */ s16 mY;
 };
 
-extern u8 data_020b05e4[];
-extern struct PictureFiles data_0210b2d8;
-extern struct PictureFiles data_0210b478;
-extern struct PictureFiles data_0210b4e0;
+extern u8 gPanFryRollEggBgPaletteName[];
+extern struct PictureFiles gPanFryRollEggKspFiles;
+extern struct PictureFiles gPanFryRollEggMainFontFiles;
+extern struct PictureFiles gPanFryRollEggFontFiles;
 extern s32 gTenderizeVariant;
 extern s16 gTenderizeTimers[];
-extern struct Unk0210b584 data_0210b584;
+extern struct TenderizePictures gTenderizePictures;
 
-void func_020312f0(void);
-void func_02031694(void);
-void func_02031788(void);
-void func_020317b8(void);
-void func_02031844(void);
-void func_02031878(void);
-s32 func_02031918(void);
-void func_020319c0(void);
-void func_02031a00(void);
-void func_02031a8c(void);
-void func_02031ac0(void);
+void PanFryRollEggCreatePictures(void);
+void PanFryRollEggPrintTitleAndPictures(void);
+void PanFryRollEggWaitStart(void);
+void PanFryRollEggStart(void);
+void PanFryRollEggRelease(void);
+void PanFryRollEggLoad(void);
+s32 PanFryRollEggLoadScreen(void);
+void PanFryRollEggExit(void);
+void PanFryRollEggInit(void);
+void TenderizeWaitEnd(void);
+void AdvanceTenderizeHit(void);

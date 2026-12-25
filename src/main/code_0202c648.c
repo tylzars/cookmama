@@ -278,7 +278,7 @@ void AdvanceFadeIn(void) {
 
     task = GetCurrentTask();
     if (task->mFadeFrames == 0) {
-        gFadingIn = 1;
+        gFadingIn = TRUE;
         task->mFadeFrames = 1;
         task->mExitFunc = ExitFadeIn;
     }
@@ -301,7 +301,7 @@ void AdvanceFadeIn(void) {
 }
 
 void ExitFadeIn(void) {
-    gFadingIn = 0;
+    gFadingIn = FALSE;
     gMainBrightness = 0;
     gSubBrightness = 0;
 }

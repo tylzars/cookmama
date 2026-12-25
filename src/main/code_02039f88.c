@@ -283,7 +283,7 @@ void PeelEggWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 void SliceUpInit(void) {

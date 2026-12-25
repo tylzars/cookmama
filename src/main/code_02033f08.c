@@ -386,7 +386,7 @@ void AdvancePanFryDropOnFood(void) {
     }
     landed->mY = floorY;
     SetPictureAnim(gPanFryPictures.mFoodDropPicture, 0);
-    work->mUnk_10 = 1;
+    work->mRemoveRequested = 1;
 }
 
 void AdvancePanFryFadeDrop(void) {

@@ -5,10 +5,10 @@
 #include "main/code_0201c690.h"
 
 struct TenderizeWork;
-struct Unk02032068Z;
+struct TenderizeStartWork;
 struct Unk02032464Z;
 struct Unk02032598V;
-struct Unk02032598Z;
+struct StewDropPiecesWork;
 struct Unk0203270cW;
 struct Unk0203270cZ;
 struct Unk020327f8Z;
@@ -22,7 +22,7 @@ struct TenderizeVariantInfo;
 struct StewRecipe;
 struct CookingState;
 struct PictureFiles;
-struct Unk0210b8ac;
+struct StewPictureSet;
 struct Picture;
 
 #define STEW_FLAG_SWIPED 2
@@ -45,7 +45,7 @@ struct TenderizeWork {
     /* 34 */ s16 mGoal;
 };
 
-struct Unk02032068Z {
+struct TenderizeStartWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mFlags;
@@ -66,7 +66,7 @@ struct Unk02032598V {
     /* 144 */ struct Picture *mAddedPicture;
 };
 
-struct Unk02032598Z {
+struct StewDropPiecesWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[8];
@@ -152,7 +152,7 @@ struct StewRecipe {
     /* 10 */ const char *mUnk_10[5];
 };
 
-struct Unk0210b8ac {
+struct StewPictureSet {
     /* 000 */ struct Picture *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0x24];

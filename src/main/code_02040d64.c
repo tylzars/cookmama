@@ -118,7 +118,7 @@ void CoatFoodsWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    task->mUnk_10 = TRUE;
+    task->mRemoveRequested = TRUE;
 }
 
 void CookAmountInit(void) {

@@ -315,7 +315,7 @@ void MeasureRiceWaitEnd(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    work->mUnk_10 = TRUE;
+    work->mRemoveRequested = TRUE;
 }
 
 s32 MeasureRiceDoPicturesOverlap(struct Picture *first, struct Picture *second) {
