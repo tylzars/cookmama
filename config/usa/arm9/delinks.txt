@@ -1380,6 +1380,10 @@ src/main/code_0201f1a4.c:
     .text       start:0x0201f1a4 end:0x0201f504
 
 // provisional: file name and boundaries
+src/main/code_0201f504.c:
+    .text       start:0x0201f504 end:0x0201fbd4
+
+// provisional: file name and boundaries
 src/main/code_0201fbd4.c:
     .text       start:0x0201fbd4 end:0x02020080
 
