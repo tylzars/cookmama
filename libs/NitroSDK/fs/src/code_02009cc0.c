@@ -1,6 +1,6 @@
 #include "code_02009cc0.h"
 
-extern u32 is_init;
+u32 is_init;
 void FSi_InitRom(u32 dmaNo);
 
 void FS_Init(u32 dmaNo) {

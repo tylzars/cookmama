@@ -23,7 +23,7 @@
 #include "code_02009990.h"
 #include "code_02011324.h"
 #include "code_02011714.h"
-#include "code_02004b18.h"
+#include "code_02004850.h"
 #include "code_0200eacc.h"
 #include "dma_busy_and_transfer_wait.h"
 #include "main/code_0201662c.h"

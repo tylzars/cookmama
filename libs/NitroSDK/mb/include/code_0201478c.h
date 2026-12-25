@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 typedef struct Unk0200fbc4F {
     /* 00 */ struct Unk0200fbc4F *mUnk_00;

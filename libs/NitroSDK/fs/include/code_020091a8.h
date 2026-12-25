@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 #define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
 #define ARCHIVE_SYNC_COMMANDS_MASK 0x1fc

@@ -1,11 +1,7 @@
 #include "code_02075720.h"
 #include "code_02003798.h"
-#include "code_020740bc.h"
+#include "code_02073e2c.h"
 
-extern NNSFndList sFreeCommandList;
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
 NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
@@ -25,14 +21,6 @@ void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *a0, const void *a1, u32 a2, SNDBank
 void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **a0, int a1);
 NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
 void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index);
-
-void FreeCommandBuffer(LoadCommand *command) {
-    u32 enabled;
-
-    enabled = OS_DisableInterrupts();
-    NNS_FndAppendListObject(&sFreeCommandList, command);
-    OS_RestoreInterrupts(enabled);
-}
 
 // Sets each player's sequence count and channels and creates its heaps.
 BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {

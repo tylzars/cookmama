@@ -1,7 +1,7 @@
 #include "code_02074d70.h"
 #include "code_02006db8.h"
 #include "code_02007b1c.h"
-#include "code_020740bc.h"
+#include "code_02073e2c.h"
 #include "code_02074a7c.h"
 #include "sound_archive_data_loading.h"
 

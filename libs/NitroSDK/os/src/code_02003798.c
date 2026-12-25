@@ -1,9 +1,9 @@
 #include "code_02003798.h"
+#include "code_027e0000.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
-extern u32 OSi_IrqThreadQueue;
-extern u16 OSi_IrqCallbackInfoIndex[8];
+u16 OSi_IrqCallbackInfoIndex[8] = {8, 9, 10, 11, 3, 4, 5, 6};
 
 void OSi_IrqCallback(int index) {
     void (*callback)(u32);

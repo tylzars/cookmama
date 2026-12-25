@@ -1,8 +1,8 @@
 #include "multiboot_request_data_pieces.h"
 
-extern PieceSizes gPieceSizes;
+PieceSizes gPieceSizes;
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
-extern MbRequestPieceBuf *req_buf;
+MbRequestPieceBuf *req_buf;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 void MBi_SetChildMPMaxSize(s32 packetSize) {

@@ -1,13 +1,20 @@
 #include "code_02073e2c.h"
 #include "code_02005850.h"
 #include "code_02006db8.h"
-#include "code_020072f8.h"
+#include "code_020070e8.h"
 #include "code_020730bc.h"
 #include "code_02075e58.h"
 #include "frame_heap_alloc_and_archive_files.h"
 #include "sound_command_requests.h"
 #include "sound_fader.h"
 #include "thread_sync_and_console_info_6.h"
+
+s32 sCaptureClearedWord;
+
+void InitCaptureState(void) {
+    sCaptureClearedWord = 0;
+    sCapParam.mActiveFlag = 0;
+}
 
 OSMessageQueue data_021149f4;
 CaptureParam sCapParam;

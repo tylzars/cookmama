@@ -1,10 +1,10 @@
 #include "code_02014cf0.h"
 #include "console_type_detection.h"
 #include "lock_word_and_bus_ownership.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
-void OS_Terminate(void);
-extern u16 CTRDGi_Work[2];
+u16 CTRDGi_Work[2];
+
 s32 OS_GetLockID(void);
 void CpuSet(void *a, void *b, u32 c);
 u32 OS_DisableInterrupts(void);
@@ -14,35 +14,6 @@ u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 OS_TryLockCartridge(u16 a0);
 s32 OS_UnLockCartridge(u16 a);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
-
-void CTRDGi_CallbackForInitModuleInfo(u32 tag, u32 data) {
-    if ((data & 0x3f) == 1) {
-        CTRDGi_Work[0] = 1;
-        return;
-    }
-    OS_Terminate();
-}
-
-void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
-    s32 v1;
-
-    if ((data & 0x3f) == 0x11) {
-        v1 = 0;
-        if (data_020c6180 != 0) {
-            v1 = data_020c6180(v1);
-        }
-        if (v1 != 0) {
-            CTRDG_TerminateForPulledOut();
-        }
-    } else {
-        OS_Terminate();
-    }
-}
-
-void CTRDG_TerminateForPulledOut(void) {
-    CTRDGi_SendtoPxi(2);
-    OS_Terminate();
-}
 
 void CTRDGi_InitCommon(void) {
     u32 z;

@@ -2,10 +2,10 @@
 #include "code_0200622c.h"
 
 void PXI_Init(void);
-extern CARDPulledOutCallback gRemovalCallback;
+CARDPulledOutCallback gRemovalCallback;
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 void OS_Terminate(void);
-extern u32 gRemovalSeen;
+u32 gRemovalSeen;
 u32 PM_ForceToPowerOff(void);
 void CARDi_SendtoPxi(u32 data, u32 wait);
 

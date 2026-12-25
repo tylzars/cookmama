@@ -1,9 +1,5 @@
 #include "code_0200563c.h"
 #include "code_02004850.h"
-#include "code_020049cc.h"
-#include "code_02004b18.h"
-#include "code_02005040.h"
-#include "thread_scheduler_2.h"
 
 void OS_InitMutex(OSMutex *mutex) {
     mutex->mQueue.mTail = 0;

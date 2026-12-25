@@ -6,6 +6,8 @@
 #include "code_02003834.h"
 #include "code_0200386c.h"
 #include "code_02005fd0.h"
+#include "code_02006110.h"
+#include "code_02005fec.h"
 #include "code_02006440.h"
 #include "code_02008ea4.h"
 #include "code_02009990.h"

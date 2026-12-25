@@ -1,13 +1,13 @@
 #include "code_02007f70.h"
 #include "code_02003798.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32));
 u32 OS_RestoreInterrupts(u32 a);
-extern u16 FifoCtrlInit;
-extern PXIFifoCallback FifoRecvCallbackTable[32];
+u16 FifoCtrlInit;
+PXIFifoCallback FifoRecvCallbackTable[32];
 u32 OS_DisableInterrupts(void);
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 

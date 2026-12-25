@@ -2,9 +2,11 @@
 #include "code_02005be0.h"
 #include "code_02005c60.h"
 #include "code_02005fd0.h"
+#include "code_02006110.h"
+#include "code_02005fec.h"
 #include "code_0200622c.h"
 #include "code_02006c1c.h"
-#include "code_0201525c.h"
+#include "code_02014fd4.h"
 #include "vram_lock_init_and_release.h"
 
 void OS_InitLock(void);

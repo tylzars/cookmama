@@ -1,9 +1,5 @@
 #include "code_0201485c.h"
-#include "code_02004918.h"
-#include "code_02004b18.h"
-#include "code_02004d00.h"
-#include "code_02004d2c.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 void MBi_TaskThread(Unk02011324D *argument) {
     s32 v2;

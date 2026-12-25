@@ -6,7 +6,7 @@ void OS_SetArenaLo(OSArenaId id, void *newLo);
 void *OS_GetInitArenaLo(u32 arenaId);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 void *OS_GetInitArenaHi(s32 arenaId);
-extern u32 OSi_Initialized;
+u32 OSi_Initialized;
 
 void OS_InitArena(void) {
     if (OSi_Initialized != 0) {

@@ -1,6 +1,6 @@
 #include "code_0200599c.h"
 #include "code_02003834.h"
-#include "code_02004d2c.h"
+#include "code_02004850.h"
 #include "console_type_detection.h"
 
 s32 OSi_MainExArenaEnabled;

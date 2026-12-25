@@ -1,7 +1,7 @@
 #include "code_02000f2c.h"
 
-extern u16 gDispOn;
-extern u16 gSavedDispMode;
+u16 gDispOn = 1;
+u16 gSavedDispMode;
 
 u32 GX_VBlankIntr(BOOL enable) {
     u32 previous;

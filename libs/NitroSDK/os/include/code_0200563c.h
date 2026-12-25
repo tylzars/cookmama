@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
 void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);

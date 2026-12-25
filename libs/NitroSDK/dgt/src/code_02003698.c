@@ -1,9 +1,9 @@
 #include "code_02003698.h"
+#include "code_027e0000.h"
 
 u32 OS_DisableInterrupts(void);
 extern char HW_DTCM[];
 u32 OS_RestoreInterrupts(u32 a);
-extern OSThreadQueue OSi_IrqThreadQueue;
 void OS_SleepThread(OSThreadQueue *queue);
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {

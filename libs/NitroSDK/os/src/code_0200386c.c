@@ -1,6 +1,6 @@
 #include "code_0200386c.h"
 
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
+OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32)) {
     s32 i;

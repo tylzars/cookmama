@@ -1,6 +1,6 @@
 #include "code_0207364c.h"
 #include "code_02006db8.h"
-#include "code_020072f8.h"
+#include "code_020070e8.h"
 
 void SND_PrepareSeq(int playerNo, const void *base, u32 offset, const void *bank);
 void InitPlayer(NNSSndSeqPlayer *seq);

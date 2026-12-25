@@ -1,12 +1,9 @@
 #include "code_0200d82c.h"
 #include "code_02004850.h"
-#include "code_02004ae4.h"
-#include "code_02004b18.h"
 #include "code_02007f70.h"
 #include "code_0200c768.h"
 #include "code_0200c800.h"
 #include "code_0200ca98.h"
-#include "thread_scheduler_2.h"
 
 void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err) {
     if (tag != 0xb) {

@@ -13,8 +13,7 @@
 #include "code_020084c8.h"
 #include "code_02008ea4.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
-#include "code_02004b18.h"
+#include "code_02004850.h"
 
 // Sets up the system buffer for the DMA channel dmaNo and clears WMArm9Buf.mScanOnlyFlag.
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {

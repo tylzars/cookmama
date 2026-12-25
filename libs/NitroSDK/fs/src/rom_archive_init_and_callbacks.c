@@ -2,18 +2,18 @@
 #include "code_02008ea4.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
-extern FSArchive fsi_arc_rom;
+FSArchive fsi_arc_rom;
 void FS_InitArchive(FSArchive *arc);
 s32 OS_GetLockID(void);
-extern u32 fsi_default_dma_no;
+u32 fsi_default_dma_no;
 s32 FSi_ReadDummyCallback(FSArchive *a0, void *a1, u32 a2, u32 a3);
 s32 FSi_WriteDummyCallback(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 void CARD_Init(void);
-extern u32 fsi_card_lock_id;
+u32 fsi_card_lock_id;
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
-extern char gRomArchiveLabel[4];
-extern OverlayTableImage fsi_ovt7;
-extern OverlayTableImage fsi_ovt9;
+char gRomArchiveLabel[4] = "rom";
+OverlayTableImage fsi_ovt7;
+OverlayTableImage fsi_ovt9;
 
 // Archive callback that rejects every command.
 FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command) {

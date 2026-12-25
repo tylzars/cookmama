@@ -1,10 +1,7 @@
 #include "code_020145a8.h"
-#include "code_02004ae4.h"
-#include "code_02004b18.h"
-#include "code_02004d2c.h"
+#include "code_02004850.h"
 #include "code_02006440.h"
 #include "code_0201478c.h"
-#include "thread_scheduler_2.h"
 
 Unk02011324D *mbi_task_work;
 

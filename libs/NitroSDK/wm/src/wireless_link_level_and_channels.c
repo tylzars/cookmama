@@ -1,6 +1,6 @@
 #include "wireless_link_level_and_channels.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 s32 WMi_CheckInitialized(void);
 

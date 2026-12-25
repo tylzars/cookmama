@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "lock_word_and_bus_ownership.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 #define BOOT_TYPE_MULTIBOOT 2
 #define SYSTEM_BUTTON_XY_CLOSED 0x8000

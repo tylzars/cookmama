@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_020730bc.h"
-#include "code_020740bc.h"
+#include "code_02073e2c.h"
 #include "code_02074a7c.h"
 
 void SeqDisposeCallback(void *mem, u32 size, void *data1, u32 data2);

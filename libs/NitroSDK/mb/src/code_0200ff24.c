@@ -3,7 +3,7 @@
 #include "multiboot_communication.h"
 #include "multiboot_request_data_pieces.h"
 
-extern u8 prev_fid;
+u8 prev_fid = 0xff;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);

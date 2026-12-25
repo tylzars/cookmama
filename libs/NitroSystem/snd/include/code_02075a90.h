@@ -14,13 +14,13 @@ struct Unk02114aa8 {
 };
 
 extern struct Unk02114aa8 *data_02114aa8;
-extern OSMutex data_02114f80;
-extern u8 data_02114f98[];
+extern struct Unk02114aa8 sStrmThread;
 extern NNSSndStrmPlayer data_02114fa4[4];
-extern s16 gVolumeDecibelTable[];
+extern const s16 gVolumeDecibelTable[];
 
 void FreeChannel(NNSSndStrmPlayer *player);
 void ReleaseStreamPlayer(NNSSndStrmPlayer *player);
 void ForceStopStream(NNSSndStrmPlayer *player);
 void FreePlayer(NNSSndStrmPlayer *player);
 void NNSi_SndArcStrmMain(void);
+void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player);

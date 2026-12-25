@@ -1,6 +1,6 @@
 #include "cell_transfer_state.h"
 
-extern NNSG2dCellTransferState *s_pCellStateArray;
+NNSG2dCellTransferState *s_pCellStateArray;
 
 NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle) {
     return s_pCellStateArray + handle;

@@ -1,6 +1,5 @@
 #include "code_0200c768.h"
 #include "code_02004850.h"
-#include "code_02004b18.h"
 
 s32 data_020c4c9c;
 

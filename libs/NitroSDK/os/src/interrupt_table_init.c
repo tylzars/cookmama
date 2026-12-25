@@ -1,6 +1,5 @@
 #include "interrupt_table_init.h"
-
-extern OSThreadQueue OSi_IrqThreadQueue;
+#include "code_027e0000.h"
 
 // Empties the queue of threads waiting for an interrupt.
 void OS_InitIrqTable(void) {

@@ -2,10 +2,9 @@
 
 #include "registers.h"
 #include "code_02003798.h"
+#include "code_027e0000.h"
 
 #define DTCM_STACKS_END OFFSET_PTR(u8, &OSi_IrqThreadQueue, 0x3f80)
-
-extern void (*data_027e0008[22])(void);
 
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);

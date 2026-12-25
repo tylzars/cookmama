@@ -1,8 +1,8 @@
 #include "code_02075ee4.h"
 #include "code_02003798.h"
 
-extern NNSFndList gHeapList;
-extern u32 gHeapListInitialized;
+NNSFndList gHeapList;
+u32 gHeapListInitialized;
 
 // Returns the innermost heap in list whose memory contains memBlock, looking into the child lists first.
 NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {

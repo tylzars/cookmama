@@ -4,11 +4,11 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "wireless_beacon_wep_settings.h"
 
-s32 (*data_020c608c)();
-
 s32 data_020c6088;
+
+s32 (*data_020c608c)();
 Unk020c6090 mbss;
-GameInfoBlock gGameInfoBlock;
+GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     u32 count;

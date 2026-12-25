@@ -2,8 +2,6 @@
 #include "card_backup_identify_and_requests.h"
 #include "code_0200386c.h"
 #include "code_02004850.h"
-#include "code_02004ae4.h"
-#include "code_02004b18.h"
 #include "code_02006c1c.h"
 #include "code_0200c768.h"
 #include "code_0200ca98.h"
@@ -11,7 +9,6 @@
 #include "code_0200d794.h"
 #include "code_0200da90.h"
 #include "dma_and_halfword_copy_and_fill.h"
-#include "thread_scheduler_2.h"
 
 void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &gAccessState;

@@ -1,11 +1,11 @@
 #include "sound_lock_init_and_command_channel.h"
 #include "types.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
-extern u32 sSndInitialized;
+u32 sSndInitialized;
 void SND_CommandInit(void);
 void OS_InitMutex(OSMutex *mutex);
-extern OSMutex sSndMutex;
+OSMutex sSndMutex;
 void SND_AlarmInit(void);
 
 void SND_Init(void) {

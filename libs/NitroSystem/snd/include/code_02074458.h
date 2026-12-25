@@ -1,5 +1,5 @@
 #pragma once
 
-#include "code_020740bc.h"
+#include "code_02073e2c.h"
 
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);

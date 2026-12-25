@@ -1,9 +1,6 @@
 #include "code_0200ca98.h"
 #include "card_backup_identify_and_requests.h"
 #include "code_02004850.h"
-#include "code_020049cc.h"
-#include "code_02004ae4.h"
-#include "code_02004b18.h"
 #include "code_02006440.h"
 #include "code_020084c8.h"
 #include "code_02008ea4.h"
@@ -17,9 +14,9 @@
 #include "code_0200db00.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "main/code_02000b44.h"
-#include "thread_scheduler_2.h"
 
-struct Unk0200d794Z data_020c5340;
+s32 data_020c5320;
+struct Unk0200d794Z data_020c5340 __attribute__((aligned(32)));
 
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     struct Unk0200d794Z *v1;

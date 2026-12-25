@@ -1,4 +1,4 @@
-#include "code_02075b3c.h"
+#include "code_02075a90.h"
 #include "code_02004850.h"
 #include "code_0200563c.h"
 #include "code_020730bc.h"
@@ -6,13 +6,19 @@
 #include "code_02075720.h"
 #include "code_02075e58.h"
 #include "main/code_0202ec14.h"
-#include "sound_archive_stream_player.h"
 #include "sound_fader.h"
+#include "code_02075ee4.h"
+#include "code_02003798.h"
+#include "code_02073e2c.h"
 
 struct Unk02114aa8 *data_02114aa8;
-struct OSMutex data_02114f80;
-u8 data_02114f98[12];
+NNSFndList sFreeCommandList;
+struct Unk02114aa8 sStrmThread;
 NNSSndStrmPlayer data_02114fa4[4];
+
+u32 OS_DisableInterrupts(void);
+u32 OS_RestoreInterrupts(u32 a);
+void NNS_FndAppendListObject(NNSFndList *list, void *object);
 
 void NNSi_SndArcStrmMain(void) {
     s32 v1;
@@ -67,7 +73,7 @@ void ForceStopStream(NNSSndStrmPlayer *player) {
     struct Unk02114aa8 *v1;
     struct Unk02114aa8 *v2;
 
-    OS_LockMutex(&data_02114f80);
+    OS_LockMutex(&sStrmThread.mUnk_4c8);
     v1 = data_02114aa8;
     if (v1 != 0) {
         OS_LockMutex(&v1->mUnk_4c8);
@@ -79,7 +85,7 @@ void ForceStopStream(NNSSndStrmPlayer *player) {
         player->mUnk_16c(player);
     }
     ReleaseStreamPlayer(player);
-    OS_UnlockMutex(&data_02114f80);
+    OS_UnlockMutex(&sStrmThread.mUnk_4c8);
     v2 = data_02114aa8;
     if (v2 == 0) {
         return;
@@ -95,7 +101,7 @@ void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
     }
     FreeChannel(player);
     player->mUnk_164(player);
-    RemoveCommandByPlayer((NNSFndList *) data_02114f98, player);
+    RemoveCommandByPlayer(&sStrmThread.mUnk_4e0, player);
     v1 = data_02114aa8;
     if (v1 != 0) {
         RemoveCommandByPlayer(&v1->mUnk_4e0, player);
@@ -115,4 +121,32 @@ void FreeChannel(NNSSndStrmPlayer *player) {
         return;
     }
     NNS_SndStrmFreeChannel(&player->mStream);
+}
+
+void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {
+    u32 enabled;
+    LoadCommand *request;
+    LoadCommand *next;
+
+    enabled = OS_DisableInterrupts();
+    request = NNS_FndGetNextListObject(commandList, 0);
+    if (request != 0) {
+        do {
+            next = NNS_FndGetNextListObject(commandList, request);
+            if (request->mPlayer == player) {
+                NNS_FndRemoveListObject(commandList, request);
+                FreeCommandBuffer(request);
+            }
+            request = next;
+        } while (request != 0);
+    }
+    OS_RestoreInterrupts(enabled);
+}
+
+void FreeCommandBuffer(LoadCommand *command) {
+    u32 enabled;
+
+    enabled = OS_DisableInterrupts();
+    NNS_FndAppendListObject(&sFreeCommandList, command);
+    OS_RestoreInterrupts(enabled);
 }

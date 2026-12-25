@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 #define HASH_BLOCK_BIT_COUNT_OFFSET 0x38
 #define HASH_BLOCK_OFFSET_MASK 0x3f

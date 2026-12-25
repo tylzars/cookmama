@@ -3,7 +3,7 @@
 #include "code_0200c4c4.h"
 #include "code_0200c540.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 extern RTCWork rtcWork;
 void RtcWaitBusy(void);

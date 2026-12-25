@@ -1,7 +1,7 @@
 #include "code_0200a908.h"
 #include "code_0200622c.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 #include "touch_panel_calibration_and_sampling.h"
 
 extern TouchPanelState gTouchPanelState;
@@ -9,7 +9,7 @@ void OS_Terminate(void);
 void PXI_Init(void);
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern u16 gTouchPanelInitialized;
+u16 gTouchPanelInitialized;
 
 void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
     u32 command;

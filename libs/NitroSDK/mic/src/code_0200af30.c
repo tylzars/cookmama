@@ -2,15 +2,15 @@
 #include "code_020091a8.h"
 #include "code_0200622c.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 #include "code_0200ac70.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
 void PXI_Init(void);
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern u16 micInitialized;
-extern MICWork micWork;
+u16 micInitialized;
+MICWork micWork;
 BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

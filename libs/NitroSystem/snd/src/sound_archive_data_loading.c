@@ -1,7 +1,7 @@
 #include "sound_archive_data_loading.h"
 #include "code_02073b70.h"
 
-extern SNDWaveArc sWaveArcHeader;
+SNDWaveArc sWaveArcHeader;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void *NNS_SndArcGetFileAddress(u32 fileId);
 s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);

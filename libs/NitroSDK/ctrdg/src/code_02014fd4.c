@@ -1,18 +1,41 @@
-#include "cartridge_init_and_removal_handling.h"
+#include "code_02014fd4.h"
+#include "code_02007f64.h"
+#include "code_02007f70.h"
+#include "code_02014cf0.h"
 #include "code_0200386c.h"
 #include "code_020066a0.h"
-#include "code_02014cf0.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 #include "registers.h"
+#include "lock_word_and_bus_ownership.h"
+
+s32 gCartridgeInfoLoaded;
+s32 (*data_020c6180)(s32);
+s32 data_020c617c;
+CartridgeHeaderBuffer gCartridgeHeaderBuffer __attribute__((aligned(32)));
 
 void WaitByLoop(s32 a);
-extern s32 gCartridgeInfoLoaded;
 extern u16 CTRDGi_Work[2];
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-extern CartridgeHeaderBuffer gCartridgeHeaderBuffer;
 void DC_FlushAll(void);
+void OS_Terminate(void);
+
+void CTRDG_Init(void) {
+    if (data_020c617c != 0) {
+        return;
+    }
+    data_020c617c = 1;
+    CTRDGi_InitCommon();
+    PXI_Init();
+    while (!PXI_IsCallbackReady(13, 1)) {
+    }
+    PXI_SetFifoRecvCallback(13, CTRDGi_CallbackForInitModuleInfo);
+    InitModuleInfo();
+    PXI_SetFifoRecvCallback(13, 0);
+    PXI_SetFifoRecvCallback(13, CTRDGi_PulledOutCallback);
+    data_020c6180 = 0;
+}
 
 void InitModuleInfo(void) {
     CTRDGLockByProc lock;
@@ -60,4 +83,33 @@ void InitModuleInfo(void) {
     reg_OS_IME;
     reg_OS_IME = ime;
     OS_SetIrqMask(irq);
+}
+
+void CTRDGi_CallbackForInitModuleInfo(u32 tag, u32 data) {
+    if ((data & 0x3f) == 1) {
+        CTRDGi_Work[0] = 1;
+        return;
+    }
+    OS_Terminate();
+}
+
+void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
+    s32 v1;
+
+    if ((data & 0x3f) == 0x11) {
+        v1 = 0;
+        if (data_020c6180 != 0) {
+            v1 = data_020c6180(v1);
+        }
+        if (v1 != 0) {
+            CTRDG_TerminateForPulledOut();
+        }
+    } else {
+        OS_Terminate();
+    }
+}
+
+void CTRDG_TerminateForPulledOut(void) {
+    CTRDGi_SendtoPxi(2);
+    OS_Terminate();
 }

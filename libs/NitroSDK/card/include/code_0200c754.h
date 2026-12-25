@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 #define ROM_READ_PAGE_SIZE 0x200
 #define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000

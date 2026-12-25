@@ -7,8 +7,8 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void PXI_Init(void);
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern u16 gRtcInitialized;
-extern RTCWork rtcWork;
+u16 gRtcInitialized;
+RTCWork rtcWork;
 
 // Sends the command that writes status register 2.
 BOOL RTCi_WriteRawStatus2Async(void) {

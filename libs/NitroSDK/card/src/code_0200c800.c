@@ -1,22 +1,15 @@
 #include "code_0200c800.h"
 #include "code_02004850.h"
-#include "code_02004918.h"
-#include "code_02004ae4.h"
-#include "code_02004b18.h"
-#include "code_02004d2c.h"
 #include "code_0200622c.h"
 #include "code_02006440.h"
 #include "code_02007f70.h"
 #include "code_020084c8.h"
 #include "code_0200c768.h"
 #include "code_0200d82c.h"
-#include "thread_scheduler_2.h"
 
-s32 data_020c5320;
+CARDiCommon gAccessState __attribute__((aligned(32)));
 
-CARDiCommon gAccessState;
-
-u8 data_020c4ca0[96];
+u8 data_020c4ca0[96] __attribute__((aligned(32)));
 
 void CARDi_SetTask(void (*task)()) {
     CARDiCommon *const v1 = &gAccessState;

@@ -4,7 +4,7 @@
 #include "code_02009990.h"
 #include "code_020730bc.h"
 #include "code_02073b70.h"
-#include "code_020740bc.h"
+#include "code_02073e2c.h"
 #include "code_020740f4.h"
 #include "main/code_0202ec14.h"
 #include "sound_heap_allocation_and_levels.h"

@@ -1,6 +1,6 @@
 #include "code_02001230.h"
 
-extern VramBankMasks gVramBankMasks;
+VramBankMasks gVramBankMasks;
 
 s32 GetBgExtPlttVramBanks(void) {
     return gVramBankMasks.mBgExtPltt;

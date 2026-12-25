@@ -1,7 +1,7 @@
 #include "code_02074a7c.h"
 #include "code_020091a8.h"
 #include "code_02073b70.h"
-#include "code_020740bc.h"
+#include "code_02073e2c.h"
 #include "code_02074714.h"
 
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);

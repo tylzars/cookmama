@@ -2,8 +2,10 @@
 #include "console_type_detection.h"
 
 void OSi_ExceptionHandler(void);
-extern u32 OSi_UserExceptionHandler;
-extern u32 OSi_DebuggerHandler;
+u32 OSi_UserExceptionHandler;
+u32 OSi_DebuggerHandler;
+u32 OSi_UserExceptionHandlerArg;
+u8 OSi_ExContext[0x80];
 
 void OS_InitException(void) {
     u32 v = *(u32 *) 0x027ffd9c;

@@ -1,6 +1,6 @@
 #include "code_0200e64c.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 void OS_GetMacAddress(void *macAddress);
 

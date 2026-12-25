@@ -8,7 +8,7 @@ void WaitByLoop(s32 a);
 s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 void MIi_CpuClear32(u32 data, void *destp, u32 size);
-extern u32 gLockInitialized;
+u32 gLockInitialized;
 
 int OS_SPrintf(char *dst, const char *fmt, ...) {
     char *args = (char *) (((u32) &fmt) & ~3) + 4;

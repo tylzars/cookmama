@@ -1,11 +1,8 @@
 #include "code_020147d4.h"
-#include "code_02004ae4.h"
-#include "code_02004b18.h"
-#include "code_02004d2c.h"
+#include "code_02004850.h"
 #include "code_020145a8.h"
 #include "code_0201478c.h"
 #include "code_0201485c.h"
-#include "thread_scheduler_2.h"
 
 void MBi_InitTaskThread(Unk02011324D *a0, u32 a1) {
     s32 v1;

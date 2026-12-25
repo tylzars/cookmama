@@ -1,14 +1,14 @@
 #include "code_0200622c.h"
 #include "console_type_detection.h"
-#include "thread_scheduler_2.h"
+#include "code_02004850.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 void PXI_Init(void);
-extern u16 OSi_IsInitReset;
+vu16 OSi_IsResetOccurred;
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern vu16 OSi_IsResetOccurred;
+u16 OSi_IsInitReset;
 void OS_Terminate(void);
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.

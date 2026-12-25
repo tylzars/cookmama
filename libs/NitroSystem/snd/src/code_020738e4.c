@@ -1,11 +1,11 @@
 #include "code_020738e4.h"
 
-extern NNSFndList sPrioList;
+NNSFndList sFreeSeqPlayerList;
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
-extern NNSSndPlayer sPlayer[32];
-extern NNSSndSeqPlayer sSeqPlayer[16];
-extern NNSFndList sFreeSeqPlayerList;
+NNSSndPlayer sPlayer[32];
+NNSSndSeqPlayer sSeqPlayer[16];
+NNSFndList sPrioList;
 
 // Marks the sequence of handle as a plain sequence number: NNSSndSeqPlayer.mSeqType 1 and NNSSndSeqPlayer.mSeqNo.
 void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number) {

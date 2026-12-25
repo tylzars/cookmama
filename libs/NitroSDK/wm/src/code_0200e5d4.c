@@ -2,7 +2,7 @@
 #include "wireless_library_init_and_messaging.h"
 #include "code_0200c540.h"
 
-extern u32 tgid_bak;
+u32 tgid_bak = 0x10000;
 s32 RTC_GetTime(void *time);
 s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
 extern WMArm9Buf *wm9buf;

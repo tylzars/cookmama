@@ -4,7 +4,7 @@
 #include "code_0200eddc.h"
 
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-extern u8 tmpUserGameInfoBuf[128];
+u8 tmpUserGameInfoBuf[128] __attribute__((aligned(32)));
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_SendCommandDirect(void *data, u32 length);

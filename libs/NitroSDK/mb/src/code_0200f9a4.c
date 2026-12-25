@@ -5,7 +5,7 @@
 s32 MBi_CommParentSendDLFileInfo(void);
 s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask);
 s32 MBi_CommParentSendBlock(void);
-extern u32 gNextSendBlockSetMask;
+u32 gNextSendBlockSetMask;
 
 s32 MBi_CommParentSendData(void) {
     u16 f[5];
