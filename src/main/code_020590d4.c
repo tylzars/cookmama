@@ -395,18 +395,18 @@ void func_02059208(void) {
 }
 
 void func_020591b0(void) {
-    struct Unk0205094cZ *v1;
+    struct RemoveTendonResultWork *v1;
 
     v1 = GetCurrentTask();
-    v1->mUnk_2c = v1->mUnk_2c + 1;
-    if (v1->mUnk_2c != 8) {
+    v1->mTendonCount = v1->mTendonCount + 1;
+    if (v1->mTendonCount != 8) {
         return;
     }
-    v1->mUnk_2c = 0;
-    if (v1->mUnk_30 == 1) {
-        v1->mUnk_00 = func_02059084;
+    v1->mTendonCount = 0;
+    if (v1->mCutCount == 1) {
+        v1->mUpdateCallback = func_02059084;
     } else {
-        v1->mUnk_00 = func_020590d4;
+        v1->mUpdateCallback = func_020590d4;
     }
 }
 

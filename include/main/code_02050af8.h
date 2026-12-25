@@ -4,83 +4,84 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02050af8Z;
-struct Unk02050d6cU;
-struct Unk02050d6cV;
-struct Unk02051618Z;
-struct Unk020bac26;
+#define REMOVE_TENDON_WAIT_RELEASE 2
+struct RemoveTendonWork;
+struct RemoveTendonPictures;
+struct RemoveTendonOffset;
+struct BreakEggResultWork;
+struct RemoveTendonRowValue;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk02110b7c;
+struct BreakEggPictures;
 
-struct Unk02050af8Z {
-    /* 00 */ void (*mUnk_00)();
+struct RemoveTendonWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34[8];
-    /* 44 */ s16 mUnk_44;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mExampleFrames;
+    /* 2c */ s32 mTendonCount;
+    /* 30 */ s32 mCutCount;
+    /* 34 */ s16 mIsOffsetUsed[8];
+    /* 44 */ s16 mExampleFrameCount;
 };
 
-struct Unk02050d6cU {
-    /* 0 */ struct Unk0210bc6c *mUnk_00[2];
+struct RemoveTendonPictures {
+    /* 0 */ struct Unk0210bc6c *mPictures[2];
 };
 
-struct Unk02050d6cV {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct RemoveTendonOffset {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk02051618Z {
-    /* 00 */ void (*mUnk_00)();
+struct BreakEggResultWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mWaitFrames;
+    /* 2c */ s32 mEggCount;
 };
 
-struct Unk020bac26 {
-    /* 0 */ s16 mUnk_00;
+struct RemoveTendonRowValue {
+    /* 0 */ s16 mValue;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
 };
 
-struct Unk02110b7c {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[4];
-    /* 10 */ struct Unk0210bc6c *mUnk_10;
-    /* 14 */ struct Unk0210bc6c *mUnk_14;
-    /* 18 */ struct Unk0210bc6c *mUnk_18;
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+struct BreakEggPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[4];
+    /* 10 */ struct Unk0210bc6c *mEggPicture;
+    /* 14 */ struct Unk0210bc6c *mContentsPicture;
+    /* 18 */ struct Unk0210bc6c *mFrontPicture;
+    /* 1c */ struct Unk0210bc6c *mOffsetPicture;
 };
 
-extern struct Unk020bac26 data_020bac24[];
-extern struct Unk02050d6cV data_020baeb8[];
-extern u8 data_020baed8[];
-extern struct Unk02050d6cU data_021108bc;
-extern struct PictureFiles data_02110964;
-extern struct PictureFiles data_02110a34;
-extern struct PictureFiles data_02110a9c;
-extern struct PictureFiles data_02110b04;
+extern struct RemoveTendonRowValue gRemoveTendonExampleFrameCounts[];
+extern struct RemoveTendonOffset gRemoveTendonOffsets[];
+extern u8 gRemoveTendonBgPaletteName[];
+extern struct RemoveTendonPictures gRemoveTendonPictures;
+extern struct PictureFiles gRemoveTendonSp00Files;
+extern struct PictureFiles gRemoveTendonSp10Files;
+extern struct PictureFiles gRemoveTendonMainFontFiles;
+extern struct PictureFiles gRemoveTendonFontFiles;
 extern s32 data_02110b6c;
-extern struct CookingState *data_02110b70;
-extern struct Unk02110b7c data_02110b7c;
-extern struct PictureFiles data_02110b9c;
-extern struct PictureFiles data_02110c04;
+extern struct CookingState *gBreakEggCooking;
+extern struct BreakEggPictures gBreakEggPictures;
+extern struct PictureFiles gBreakEggSp00Files;
+extern struct PictureFiles gBreakEggSp10Files;
 
-void func_02050af8(void);
-void func_02050d6c(void);
-s32 func_02051090(void);
-void func_020510a4(void);
-void func_020510d8(void);
-void func_020511f4(void);
-void func_02051340(void);
-void func_02051374(void);
-s32 func_02051450(void);
-void func_020514f8(void);
-void func_02051534(void);
-void func_020515d4(void);
-void func_02051618(void);
-void func_0205168c(void);
+void RemoveTendonPlay(void);
+void RemoveTendonCreatePictures(void);
+s32 RemoveTendonPrintTitle(void);
+void RemoveTendonWaitStart(void);
+void RemoveTendonWaitExample(void);
+void RemoveTendonStart(void);
+void RemoveTendonRelease(void);
+void RemoveTendonLoad(void);
+s32 RemoveTendonLoadScreen(void);
+void RemoveTendonExit(void);
+void RemoveTendonInit(void);
+void BreakEggWaitEnd(void);
+void BreakEggSetResult(void);
+void BreakEggWaitNextEgg(void);

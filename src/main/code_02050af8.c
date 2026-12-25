@@ -25,116 +25,116 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020bac26 data_020bac24[3] = {{300, 400, 5}, {480, 360, 6}, {600, 320, 8}};
-struct Unk02050d6cV data_020baeb8[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
-                                        {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
-struct PictureFiles data_021109cc;
-struct CookingState *data_02110b70;
+struct RemoveTendonRowValue gRemoveTendonExampleFrameCounts[3] = {{300, 400, 5}, {480, 360, 6}, {600, 320, 8}};
+struct RemoveTendonOffset gRemoveTendonOffsets[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
+                                                     {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
+struct PictureFiles gRemoveTendonMainSp00Files;
+struct CookingState *gBreakEggCooking;
 
-u8 data_020baed8[32] = "data/com/bg/MG_bg01_b00b.NCLR";
-struct Unk02050d6cU data_021108bc;
-struct Unk021108c4 data_021108c4[8];
-struct PictureFiles data_02110964;
-struct PictureFiles data_02110a34;
-struct PictureFiles data_02110a9c;
-struct PictureFiles data_02110b04;
+u8 gRemoveTendonBgPaletteName[32] = "data/com/bg/MG_bg01_b00b.NCLR";
+struct RemoveTendonPictures gRemoveTendonPictures;
+struct RemoveTendonTendon gRemoveTendonTendons[8];
+struct PictureFiles gRemoveTendonSp00Files;
+struct PictureFiles gRemoveTendonSp10Files;
+struct PictureFiles gRemoveTendonMainFontFiles;
+struct PictureFiles gRemoveTendonFontFiles;
 s32 data_02110b6c;
 
-void func_0205168c(void) {
-    struct Unk02051618Z *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    struct Unk0210bc6c *v5;
+void BreakEggWaitNextEgg(void) {
+    struct BreakEggResultWork *work;
+    struct Unk0210bc6c *egg;
+    struct Unk0210bc6c *front;
+    struct Unk0210bc6c *eggPicture;
+    struct Unk0210bc6c *offsetBase;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_28++;
-    if (v1->mUnk_28 < 0x14) {
+    work = GetCurrentTask();
+    work->mWaitFrames++;
+    if (work->mWaitFrames < 0x14) {
         return;
     }
     SetYajiState(1);
-    FreePictureAndClearPointer(&data_02110b7c.mUnk_10);
-    v2 = CreatePicture(1, &data_02110c04, 1, -1, 0);
-    data_02110b7c.mUnk_10 = v2;
-    PlacePicture(v2, 0xc8, 0x3c, 3);
-    FreePictureAndClearPointer(&data_02110b7c.mUnk_18);
-    v3 = CreatePicture(1, &data_02110b9c, 4, -1, 0);
-    data_02110b7c.mUnk_18 = v3;
-    v4 = data_02110b7c.mUnk_10;
-    PlacePicture(v3, v4->mX, v4->mY, (s16) (v4->mPriority - 1));
-    v5 = data_02110b7c.mUnk_10;
-    PlacePicture(data_02110b7c.mUnk_1c, (s16) (v5->mX + 0x58), (s16) (v5->mY + 0x60),
-                 (s16) (data_02110b7c.mUnk_00[0]->mPriority - 1));
-    v1->mUnk_28 = 0;
-    v1->mUnk_00 = func_02051e14;
+    FreePictureAndClearPointer(&gBreakEggPictures.mEggPicture);
+    egg = CreatePicture(1, &gBreakEggSp10Files, 1, -1, 0);
+    gBreakEggPictures.mEggPicture = egg;
+    PlacePicture(egg, 0xc8, 0x3c, 3);
+    FreePictureAndClearPointer(&gBreakEggPictures.mFrontPicture);
+    front = CreatePicture(1, &gBreakEggSp00Files, 4, -1, 0);
+    gBreakEggPictures.mFrontPicture = front;
+    eggPicture = gBreakEggPictures.mEggPicture;
+    PlacePicture(front, eggPicture->mX, eggPicture->mY, (s16) (eggPicture->mPriority - 1));
+    offsetBase = gBreakEggPictures.mEggPicture;
+    PlacePicture(gBreakEggPictures.mOffsetPicture, (s16) (offsetBase->mX + 0x58), (s16) (offsetBase->mY + 0x60),
+                 (s16) (gBreakEggPictures.mPictures[0]->mPriority - 1));
+    work->mWaitFrames = 0;
+    work->mUpdateCallback = BreakEggPlay;
 }
 
-void func_02051618(void) {
-    struct Unk02051618Z *v1;
-    s32 v2;
-    s32 v3;
-    struct CookingState *v4;
+void BreakEggSetResult(void) {
+    struct BreakEggResultWork *work;
+    s32 eggCount;
+    s32 result;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c;
-    v3 = (v2 >= 3 && (v1->mUnk_24 & 0x40) == 0) ? 0 : v2 >= 1 ? 1 : 2;
-    v4 = data_02110b70;
-    if (v4->mCookMode == 4) {
-        v4->mStage.mPoints = v2;
-        data_02110b70->mStage.mOutcome = 1;
+    work = GetCurrentTask();
+    eggCount = work->mEggCount;
+    result = (eggCount >= 3 && (work->mFlags & BREAK_EGG_WASTED) == 0) ? 0 : eggCount >= 1 ? 1 : 2;
+    cooking = gBreakEggCooking;
+    if (cooking->mCookMode == 4) {
+        cooking->mStage.mPoints = eggCount;
+        gBreakEggCooking->mStage.mOutcome = 1;
     }
-    RecordStepResultWrapper(v3);
+    RecordStepResultWrapper(result);
     SetClockState(0);
-    v1->mUnk_00 = func_020515d4;
+    work->mUpdateCallback = BreakEggWaitEnd;
 }
 
-void func_020515d4(void) {
-    struct Unk02031a8cZ *v1;
+void BreakEggWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     data_02110b6c = 0;
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-void func_02051534(void) {
-    struct Unk0202f834Z *v1;
-    struct CookingState *v2;
+void RemoveTendonInit(void) {
+    struct Unk0202f834Z *work;
+    struct CookingState *cooking;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    func_02051450();
-    func_02051374();
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    RemoveTendonLoadScreen();
+    RemoveTendonLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
-    v2->mUnk_1c = 1;
+    cooking->mUnk_1c = 1;
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_020511f4, 0x10);
-    v1->mUpdateCallback = UpdateSceneRequest;
-    v1->mExitCallback = func_020514f8;
+    RequestNextScene(NULL);
+    AddTask(RemoveTendonStart, 0x10);
+    work->mUpdateCallback = UpdateSceneRequest;
+    work->mExitCallback = RemoveTendonExit;
     SetDisplaysOn(1);
 }
 
-void func_020514f8(void) {
-    s32 v1;
+void RemoveTendonExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 2; v1++) {
-        data_021108bc.mUnk_00[v1] = 0;
+    for (i = 0; i < 2; i++) {
+        gRemoveTendonPictures.mPictures[i] = NULL;
     }
-    func_02051340();
+    RemoveTendonRelease();
 }
 
-s32 func_02051450(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 RemoveTendonLoadScreen(void) {
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
@@ -145,18 +145,18 @@ s32 func_02051450(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, data_020baed8);
+    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, gRemoveTendonBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-void func_02051374(void) {
-    s32 v3;
-    struct PictureFileNames b4[5] = {
+void RemoveTendonLoad(void) {
+    s32 variant;
+    struct PictureFileNames pictureNames[5] = {
         {{0, 0, "data/tonaki/obj/MG042_sp00.NCBR", "data/tonaki/obj/MG042_sp00.NCER", "data/tonaki/obj/MG042_sp00.NANR",
           "data/tonaki/obj/MG042_sp00.NCLR"}},
         {{1, "data/tonaki/obj/MG042_sp00.NCGR", 0, "data/tonaki/obj/MG042_sp00.NCER", "data/tonaki/obj/MG042_sp00.NANR",
@@ -167,231 +167,237 @@ void func_02051374(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    v3 = GetCooking()->mUnk_14;
-    if (v3 >= 2) {
-        v3 = 1;
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 2) {
+        variant = 1;
     }
-    SetPictureFileNumber(&b4[2], 0x18, v3 + 0xa);
-    LoadPictureFiles(&b4[0], &data_02110964);
-    LoadPictureFiles(&b4[2], &data_02110a34);
-    LoadPictureFiles(&b4[1], &data_021109cc);
-    LoadPictureFiles(&b4[3], &data_02110a9c);
-    LoadPictureFiles(&b4[4], &data_02110b04);
+    SetPictureFileNumber(&pictureNames[2], 0x18, variant + 0xa);
+    LoadPictureFiles(&pictureNames[0], &gRemoveTendonSp00Files);
+    LoadPictureFiles(&pictureNames[2], &gRemoveTendonSp10Files);
+    LoadPictureFiles(&pictureNames[1], &gRemoveTendonMainSp00Files);
+    LoadPictureFiles(&pictureNames[3], &gRemoveTendonMainFontFiles);
+    LoadPictureFiles(&pictureNames[4], &gRemoveTendonFontFiles);
     CreateCookUPictures(0);
-    LoadPaletteRange(1, 1, 5, 1, b4[2].mSource.mPaletteName);
-    InitBubble(&data_02110b04);
+    LoadPaletteRange(1, 1, 5, 1, pictureNames[2].mSource.mPaletteName);
+    InitBubble(&gRemoveTendonFontFiles);
     LoadFontPalette(3);
 }
 
-void func_02051340(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void RemoveTendonRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02110964;
-    v2 = 0;
+    files = &gRemoveTendonSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_020511f4(void) {
-    struct Unk02050af8Z *v1 = GetCurrentTask();
-    struct CookingState *v2;
-    struct RandomState *v4;
-    s32 v5;
-    char *b0[5] = {"Remember!", "Remember!", "Remember!", "Remember!", "Remember!"};
+void RemoveTendonStart(void) {
+    struct RemoveTendonWork *work = GetCurrentTask();
+    struct CookingState *cooking;
+    struct RandomState *random;
+    s32 i;
+    char *texts[5] = {"Remember!", "Remember!", "Remember!", "Remember!", "Remember!"};
 
-    v2 = GetCooking();
-    data_021108b8 = &v2->mStage;
-    data_021108b8->mStageCount = 3;
-    if (v2->mCookMode != 4) {
-        v1->mUnk_44 = 0x12c;
-        v4 = GetRandomState();
-        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
-        v1->mUnk_2c = (s16) ((u16) (((v4->mValue >> 0x10) * 2) >> 0x10) + 2);
+    cooking = GetCooking();
+    gRemoveTendonStage = &cooking->mStage;
+    gRemoveTendonStage->mStageCount = 3;
+    if (cooking->mCookMode != 4) {
+        work->mExampleFrameCount = 0x12c;
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        work->mTendonCount = (s16) ((u16) (((random->mValue >> 0x10) * 2) >> 0x10) + 2);
     } else {
-        v1->mUnk_44 = data_020bac24[data_021108b8->mStageIndex].mUnk_00;
-        v1->mUnk_2c = data_020bac24[data_021108b8->mStageIndex].mUnk_04;
+        work->mExampleFrameCount = gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mValue;
+        work->mTendonCount = gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mUnk_04;
     }
-    v1->mUnk_30 = 0;
-    v1->mUnk_24 = 0;
-    for (v5 = 0; v5 < 8; v5++) {
-        v1->mUnk_34[v5] = 0;
+    work->mCutCount = 0;
+    work->mFlags = 0;
+    for (i = 0; i < 8; i++) {
+        work->mIsOffsetUsed[i] = FALSE;
     }
-    func_02051090();
-    func_02050d6c();
+    RemoveTendonPrintTitle();
+    RemoveTendonCreatePictures();
     AddTask(InitClock, 0x15);
     SetClockState(1);
-    SetClockFrameCount(v1->mUnk_44);
-    ShowBubble(b0[GetLanguage()]);
-    v1->mUnk_00 = func_020510d8;
+    SetClockFrameCount(work->mExampleFrameCount);
+    ShowBubble(texts[GetLanguage()]);
+    work->mUpdateCallback = RemoveTendonWaitExample;
 }
 
-void func_020510d8(void) {
-    struct Unk02050af8Z *v1;
-    struct TouchPoint *v2;
-    struct CookingState *v3;
-    s32 v5;
+void RemoveTendonWaitExample(void) {
+    struct RemoveTendonWork *work;
+    struct TouchPoint *press;
+    struct CookingState *cooking;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = GetPressedTouch();
-    v3 = GetCooking();
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if ((v2->mPressed != 1 || v1->mUnk_28 < 6) && v1->mUnk_28 < v1->mUnk_44) {
+    work = GetCurrentTask();
+    press = GetPressedTouch();
+    cooking = GetCooking();
+    work->mExampleFrames = work->mExampleFrames + 1;
+    if ((press->mPressed != 1 || work->mExampleFrames < 6) && work->mExampleFrames < work->mExampleFrameCount) {
         return;
     }
     StopSound(0xe);
     StopSound(0xf);
     StopSound(0x10);
-    v1->mUnk_28 = 0;
+    work->mExampleFrames = 0;
     SetClockState(0);
     SetClockFrames(0);
-    for (v5 = 0; v5 < v1->mUnk_2c; v5++) {
-        data_021108c4[v5].mUnk_00->mAlpha = 0;
+    for (i = 0; i < work->mTendonCount; i++) {
+        gRemoveTendonTendons[i].mPicture->mAlpha = 0;
     }
-    if (v3->mCookMode != 4) {
-        SetClockFrameCount((s16) (v1->mUnk_2c * 0x5a));
+    if (cooking->mCookMode != 4) {
+        SetClockFrameCount((s16) (work->mTendonCount * 0x5a));
     } else {
-        SetClockFrameCount(data_020bac24[data_021108b8->mStageIndex].mUnk_02);
+        SetClockFrameCount(gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mUnk_02);
     }
     GetCooking()->mUnk_1c = 0;
-    v1->mUnk_00 = func_020510a4;
+    work->mUpdateCallback = RemoveTendonWaitStart;
 }
 
-void func_020510a4(void) {
-    void (**v1)();
+void RemoveTendonWaitStart(void) {
+    void (**work)();
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     HideBubble();
     SetClockState(1);
-    *v1 = func_02050af8;
+    *work = RemoveTendonPlay;
 }
 
-s32 func_02051090(void) {
-    return PrintStepTitle(&data_02110b04);
+s32 RemoveTendonPrintTitle(void) {
+    return PrintStepTitle(&gRemoveTendonFontFiles);
 }
 
-static inline u16 func_02050d6c_inline(u16 a0) {
-    struct RandomState *v1;
+static inline u16 RemoveTendonRandom(u16 bound) {
+    struct RandomState *random;
 
-    v1 = GetRandomState();
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    return ((v1->mValue >> 0x10) * a0) >> 0x10;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    return ((random->mValue >> 0x10) * bound) >> 0x10;
 }
 
-void func_02050d6c(void) {
-    struct Unk02050af8Z *v1;
-    u32 v2;
-    s32 v4;
-    u16 v8;
+void RemoveTendonCreatePictures(void) {
+    struct RemoveTendonWork *work;
+    u32 winOut;
+    s32 i;
+    u16 offsetIndex;
 
-    v1 = GetCurrentTask();
-    data_021108bc.mUnk_00[0] = CreatePicture(3, &data_02110a34, 0, -1, 0);
-    PlacePicture(data_021108bc.mUnk_00[0], 0x80, 0x60, 2);
-    data_021108bc.mUnk_00[1] = CreatePicture(3, &data_02110a34, 1, -1, 0);
-    PlacePicture(data_021108bc.mUnk_00[1], 0x80, 0x60, 0);
-    SetPictureWindowMode(data_021108bc.mUnk_00[1]);
+    work = GetCurrentTask();
+    gRemoveTendonPictures.mPictures[0] = CreatePicture(3, &gRemoveTendonSp10Files, 0, -1, 0);
+    PlacePicture(gRemoveTendonPictures.mPictures[0], 0x80, 0x60, 2);
+    gRemoveTendonPictures.mPictures[1] = CreatePicture(3, &gRemoveTendonSp10Files, 1, -1, 0);
+    PlacePicture(gRemoveTendonPictures.mPictures[1], 0x80, 0x60, 0);
+    SetPictureWindowMode(gRemoveTendonPictures.mPictures[1]);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
-    v2 = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
-    reg_G2_WINOUT = v2 | 0x2000;
-    v2 = (reg_G2_WINOUT & ~0x3f) | 0xd;
-    reg_G2_WINOUT = v2 | 0x20;
-    for (v4 = 0; v4 < v1->mUnk_2c; v4++) {
+    winOut = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
+    reg_G2_WINOUT = winOut | 0x2000;
+    winOut = (reg_G2_WINOUT & ~0x3f) | 0xd;
+    reg_G2_WINOUT = winOut | 0x20;
+    for (i = 0; i < work->mTendonCount; i++) {
         do {
-            v8 = func_02050d6c_inline(8);
-        } while (v1->mUnk_34[v8] == 1);
-        v1->mUnk_34[v8] = 1;
-        data_021108c4[v4].mUnk_0c = func_02050d6c_inline(2);
-        data_021108c4[v4].mUnk_00 = CreatePicture(1, &data_02110964, 0, data_021108c4[v4].mUnk_0c + 4, 8);
-        data_021108c4[v4].mUnk_00->mX = data_021108bc.mUnk_00[0]->mX + data_020baeb8[v8].mUnk_00;
-        data_021108c4[v4].mUnk_00->mX += (s16) func_02050d6c_inline(8);
-        data_021108c4[v4].mUnk_00->mY = data_021108bc.mUnk_00[0]->mY + data_020baeb8[v8].mUnk_02;
-        data_021108c4[v4].mUnk_00->mY += (s16) func_02050d6c_inline(8);
-        data_021108c4[v4].mUnk_00->mPriority = 2;
-        if (data_021108c4[v4].mUnk_0c == 1) {
-            data_021108c4[v4].mUnk_06 = data_021108c4[v4].mUnk_00->mY - 0x14;
-            data_021108c4[v4].mUnk_0a = data_021108c4[v4].mUnk_00->mY + 0x14;
-            data_021108c4[v4].mUnk_04 = data_021108c4[v4].mUnk_00->mX - 0x20;
-            data_021108c4[v4].mUnk_08 = data_021108c4[v4].mUnk_00->mX + 0x20;
+            offsetIndex = RemoveTendonRandom(8);
+        } while (work->mIsOffsetUsed[offsetIndex] == TRUE);
+        work->mIsOffsetUsed[offsetIndex] = TRUE;
+        gRemoveTendonTendons[i].mIsSideways = RemoveTendonRandom(2);
+        gRemoveTendonTendons[i].mPicture =
+            CreatePicture(1, &gRemoveTendonSp00Files, 0, gRemoveTendonTendons[i].mIsSideways + 4, 8);
+        gRemoveTendonTendons[i].mPicture->mX =
+            gRemoveTendonPictures.mPictures[0]->mX + gRemoveTendonOffsets[offsetIndex].mX;
+        gRemoveTendonTendons[i].mPicture->mX += (s16) RemoveTendonRandom(8);
+        gRemoveTendonTendons[i].mPicture->mY =
+            gRemoveTendonPictures.mPictures[0]->mY + gRemoveTendonOffsets[offsetIndex].mY;
+        gRemoveTendonTendons[i].mPicture->mY += (s16) RemoveTendonRandom(8);
+        gRemoveTendonTendons[i].mPicture->mPriority = 2;
+        if (gRemoveTendonTendons[i].mIsSideways == TRUE) {
+            gRemoveTendonTendons[i].mTop = gRemoveTendonTendons[i].mPicture->mY - 0x14;
+            gRemoveTendonTendons[i].mBottom = gRemoveTendonTendons[i].mPicture->mY + 0x14;
+            gRemoveTendonTendons[i].mLeft = gRemoveTendonTendons[i].mPicture->mX - 0x20;
+            gRemoveTendonTendons[i].mRight = gRemoveTendonTendons[i].mPicture->mX + 0x20;
         } else {
-            data_021108c4[v4].mUnk_06 = data_021108c4[v4].mUnk_00->mY - 0x20;
-            data_021108c4[v4].mUnk_0a = data_021108c4[v4].mUnk_00->mY + 0x20;
-            data_021108c4[v4].mUnk_04 = data_021108c4[v4].mUnk_00->mX - 0x14;
-            data_021108c4[v4].mUnk_08 = data_021108c4[v4].mUnk_00->mX + 0x14;
+            gRemoveTendonTendons[i].mTop = gRemoveTendonTendons[i].mPicture->mY - 0x20;
+            gRemoveTendonTendons[i].mBottom = gRemoveTendonTendons[i].mPicture->mY + 0x20;
+            gRemoveTendonTendons[i].mLeft = gRemoveTendonTendons[i].mPicture->mX - 0x14;
+            gRemoveTendonTendons[i].mRight = gRemoveTendonTendons[i].mPicture->mX + 0x14;
         }
-        data_021108c4[v4].mUnk_10 = 0;
+        gRemoveTendonTendons[i].mFlags = 0;
     }
 }
 
-void func_02050af8(void) {
-    struct Unk02050af8Z *v1;
-    struct TouchState *v2;
-    s32 v4;
+void RemoveTendonPlay(void) {
+    struct RemoveTendonWork *work;
+    struct TouchState *touch;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if ((v1->mUnk_24 & 2) == 0) {
-        for (v4 = 0; v4 < v1->mUnk_2c; v4++) {
-            if ((data_021108c4[v4].mUnk_10 & 1) == 0) {
-                if (data_021108c4[v4].mUnk_0c == 0) {
-                    if (v2->mTouch == 1 && data_021108c4[v4].mUnk_04 <= v2->mX && v2->mX <= data_021108c4[v4].mUnk_08) {
-                        if (v2->mY < data_021108c4[v4].mUnk_06 + 0xa) {
-                            data_021108c4[v4].mUnk_10 |= 4;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if ((work->mFlags & REMOVE_TENDON_WAIT_RELEASE) == 0) {
+        for (i = 0; i < work->mTendonCount; i++) {
+            if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_CUT) == 0) {
+                if (gRemoveTendonTendons[i].mIsSideways == FALSE) {
+                    if (touch->mTouch == 1 && gRemoveTendonTendons[i].mLeft <= touch->mX &&
+                        touch->mX <= gRemoveTendonTendons[i].mRight) {
+                        if (touch->mY < gRemoveTendonTendons[i].mTop + 0xa) {
+                            gRemoveTendonTendons[i].mFlags |= REMOVE_TENDON_TOP_OR_LEFT_END;
                         }
-                        if (v2->mY > data_021108c4[v4].mUnk_0a - 0xa) {
-                            data_021108c4[v4].mUnk_10 |= 8;
+                        if (touch->mY > gRemoveTendonTendons[i].mBottom - 0xa) {
+                            gRemoveTendonTendons[i].mFlags |= REMOVE_TENDON_BOTTOM_OR_RIGHT_END;
                         }
                     } else {
-                        if ((data_021108c4[v4].mUnk_10 & 4) != 0) {
-                            data_021108c4[v4].mUnk_10 &= 0xfffb;
+                        if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_TOP_OR_LEFT_END) != 0) {
+                            gRemoveTendonTendons[i].mFlags &= 0xfffb;
                         }
-                        if ((data_021108c4[v4].mUnk_10 & 8) != 0) {
-                            data_021108c4[v4].mUnk_10 &= 0xfff7;
+                        if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_BOTTOM_OR_RIGHT_END) != 0) {
+                            gRemoveTendonTendons[i].mFlags &= 0xfff7;
                         }
                     }
                 } else {
-                    if (v2->mTouch == 1 && data_021108c4[v4].mUnk_06 <= v2->mY && v2->mY <= data_021108c4[v4].mUnk_0a) {
-                        if (v2->mX < data_021108c4[v4].mUnk_04 + 0xa) {
-                            data_021108c4[v4].mUnk_10 |= 4;
+                    if (touch->mTouch == 1 && gRemoveTendonTendons[i].mTop <= touch->mY &&
+                        touch->mY <= gRemoveTendonTendons[i].mBottom) {
+                        if (touch->mX < gRemoveTendonTendons[i].mLeft + 0xa) {
+                            gRemoveTendonTendons[i].mFlags |= REMOVE_TENDON_TOP_OR_LEFT_END;
                         }
-                        if (v2->mX > data_021108c4[v4].mUnk_08 - 0xa) {
-                            data_021108c4[v4].mUnk_10 |= 8;
+                        if (touch->mX > gRemoveTendonTendons[i].mRight - 0xa) {
+                            gRemoveTendonTendons[i].mFlags |= REMOVE_TENDON_BOTTOM_OR_RIGHT_END;
                         }
                     } else {
-                        if ((data_021108c4[v4].mUnk_10 & 4) != 0) {
-                            data_021108c4[v4].mUnk_10 &= 0xfffb;
+                        if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_TOP_OR_LEFT_END) != 0) {
+                            gRemoveTendonTendons[i].mFlags &= 0xfffb;
                         }
-                        if ((data_021108c4[v4].mUnk_10 & 8) != 0) {
-                            data_021108c4[v4].mUnk_10 &= 0xfff7;
+                        if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_BOTTOM_OR_RIGHT_END) != 0) {
+                            gRemoveTendonTendons[i].mFlags &= 0xfff7;
                         }
                     }
                 }
-                if ((data_021108c4[v4].mUnk_10 & 4) != 0 && (data_021108c4[v4].mUnk_10 & 8) != 0) {
+                if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_TOP_OR_LEFT_END) != 0 &&
+                    (gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_BOTTOM_OR_RIGHT_END) != 0) {
                     PlaySoundEffect(0x75);
-                    if (data_021108c4[v4].mUnk_0c == 0) {
-                        SetPictureAnim(data_021108c4[v4].mUnk_00, 6);
+                    if (gRemoveTendonTendons[i].mIsSideways == FALSE) {
+                        SetPictureAnim(gRemoveTendonTendons[i].mPicture, 6);
                     } else {
-                        SetPictureAnim(data_021108c4[v4].mUnk_00, 7);
+                        SetPictureAnim(gRemoveTendonTendons[i].mPicture, 7);
                     }
-                    data_021108c4[v4].mUnk_00->mAlpha = 0x1f;
-                    data_021108c4[v4].mUnk_10 |= 1;
-                    v1->mUnk_24 |= 2;
-                    v1->mUnk_30++;
-                    AddTask(func_02050a1c, 0x15)->mUnk_24 = v4;
+                    gRemoveTendonTendons[i].mPicture->mAlpha = 0x1f;
+                    gRemoveTendonTendons[i].mFlags |= REMOVE_TENDON_CUT;
+                    work->mFlags |= REMOVE_TENDON_WAIT_RELEASE;
+                    work->mCutCount++;
+                    AddTask(RemoveTendonCreateCutPicture, 0x15)->mUnk_24 = i;
                     break;
                 }
             }
         }
-    } else if (v2->mTouch != 1) {
-        v1->mUnk_24 &= 0xfffd;
+    } else if (touch->mTouch != 1) {
+        work->mFlags &= 0xfffd;
     }
-    if (v1->mUnk_30 != v1->mUnk_2c && GetClockState() != 2) {
+    if (work->mCutCount != work->mTendonCount && GetClockState() != 2) {
         return;
     }
-    func_0205094c();
+    RemoveTendonSetResult();
 }

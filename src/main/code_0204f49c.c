@@ -28,148 +28,153 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02110580;
+struct PictureFiles gWashRiceFontFiles;
 
-char data_020ba858[16] = "%d_a00a.NCGR";
-char data_020ba868[16] = "%d_a00a.NCLR";
-char data_020ba878[16] = "%d_a00a.NSCR";
-u8 data_020ba888[32] = "data/com/bg/MG_bg02_a00b.NCLR";
-struct PictureFiles data_02110518;
+char gWashRiceBgCharsFormat[16] = "%d_a00a.NCGR";
+char gWashRiceBgPaletteFormat[16] = "%d_a00a.NCLR";
+char gWashRiceBgScreenMapFormat[16] = "%d_a00a.NSCR";
+u8 gWashRiceBgPaletteName[32] = "data/com/bg/MG_bg02_a00b.NCLR";
+struct PictureFiles gWashRiceMainFontFiles;
 
-static inline u16 func_0204faf0_inline(u16 a0) {
-    struct RandomState *v1;
+static inline u16 SteamRandom(u16 bound) {
+    struct RandomState *random;
 
-    v1 = GetRandomState();
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (a0 == 0) {
-        return v1->mValue >> 0x10;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (bound == 0) {
+        return random->mValue >> 0x10;
     }
-    return ((v1->mValue >> 0x10) * a0) >> 0x10;
+    return ((random->mValue >> 0x10) * bound) >> 0x10;
 }
 
-s32 func_0204faf0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk0204faf0Z *v3;
-    struct TouchState *v4;
-    s32 v5;
-    s32 v14;
-    s32 v6;
-    s16 v9;
-    s16 v10;
-    s32 v11;
-    s32 v12;
-    s32 v18;
-    s32 v23;
+BOOL SteamDragPicture(s32 index, s32 needed, s32 doneFlag, s32 radius, s32 sound) {
+    struct SteamDragWork *work;
+    struct TouchState *touch;
+    BOOL isOverlapping;
+    s32 tries;
+    s32 radiusSquared;
+    s16 offsetY;
+    s16 offsetX;
+    s32 i;
+    s32 range;
+    BOOL isClear;
+    s32 j;
 
-    v3 = GetCurrentTask();
-    v4 = GetTouch();
-    v5 = 0;
-    if (v3->mUnk_28 == -1 && IsPicturePressed(data_021105ec.mUnk_00[a0], v5) != 0) {
-        v3->mUnk_28 = a0;
-        v3->mUnk_52 = data_021105ec.mUnk_00[a0]->mX;
-        v3->mUnk_54 = data_021105ec.mUnk_00[a0]->mY;
-        v3->mUnk_56 = data_021105ec.mUnk_00[a0]->mPriority;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    isOverlapping = FALSE;
+    if (work->mHeldIndex == -1 && IsPicturePressed(gSteamPictures.mPictures[index], isOverlapping) != 0) {
+        work->mHeldIndex = index;
+        work->mHeldStartX = gSteamPictures.mPictures[index]->mX;
+        work->mHeldStartY = gSteamPictures.mPictures[index]->mY;
+        work->mHeldStartPriority = gSteamPictures.mPictures[index]->mPriority;
         PlaySoundEffect(0xb);
     }
-    if (v3->mUnk_28 == a0) {
-        if (v4->mTouch == 1) {
-            data_021105ec.mUnk_00[a0]->mX = v4->mX;
-            data_021105ec.mUnk_00[a0]->mY = v4->mY;
-            data_021105ec.mUnk_00[a0]->mPriority = 0;
-            data_021105ec.mUnk_00[0x12]->mX = -0x32;
-            data_021105ec.mUnk_00[0x13]->mX = -0x32;
-            return 1;
+    if (work->mHeldIndex == index) {
+        if (touch->mTouch == 1) {
+            gSteamPictures.mPictures[index]->mX = touch->mX;
+            gSteamPictures.mPictures[index]->mY = touch->mY;
+            gSteamPictures.mPictures[index]->mPriority = 0;
+            gSteamPictures.mPictures[0x12]->mX = -0x32;
+            gSteamPictures.mPictures[0x13]->mX = -0x32;
+            return TRUE;
         }
-        v6 = a3 * a3;
-        v9 = data_021105ec.mUnk_00[a0]->mY - data_021105ec.mUnk_00[0xe]->mY;
-        v10 = data_021105ec.mUnk_00[a0]->mX - data_021105ec.mUnk_00[0xe]->mX;
-        if (v10 * v10 + v9 * v9 < v6) {
-            if ((v3->mUnk_24 & 1) == 0) {
-                for (v11 = 0; v11 < v3->mUnk_34; v11++) {
-                    if (func_0204f98c(data_021105ec.mUnk_00[a0], data_021105ec.mUnk_00[v11 + 5], 0) != 0 &&
-                        a0 != v11 + 5) {
-                        v5 = 1;
+        radiusSquared = radius * radius;
+        offsetY = gSteamPictures.mPictures[index]->mY - gSteamPictures.mPictures[0xe]->mY;
+        offsetX = gSteamPictures.mPictures[index]->mX - gSteamPictures.mPictures[0xe]->mX;
+        if (offsetX * offsetX + offsetY * offsetY < radiusSquared) {
+            if ((work->mFlags & STEAM_ITEMS_IN) == 0) {
+                for (i = 0; i < work->mItemCount; i++) {
+                    if (SteamDoPicturesOverlap(gSteamPictures.mPictures[index], gSteamPictures.mPictures[i + 5], 0) !=
+                            0 &&
+                        index != i + 5) {
+                        isOverlapping = TRUE;
                         break;
                     }
                 }
             }
-            if (v5 == 1) {
-                v12 = a3 * 2;
-                for (v14 = 0; v14 < 0x2710; v14++) {
-                    v18 = 1;
-                    data_021105ec.mUnk_00[a0]->mX = data_021105ec.mUnk_00[0xe]->mX - a3 + func_0204faf0_inline(v12);
-                    data_021105ec.mUnk_00[a0]->mY = data_021105ec.mUnk_00[0xe]->mY - a3 + func_0204faf0_inline(v12);
-                    for (v23 = 0; v23 < v3->mUnk_34; v23++) {
-                        if (func_0204f98c(data_021105ec.mUnk_00[a0], data_021105ec.mUnk_00[v23 + 5], 0) != 0 &&
-                            a0 != v23 + 5) {
-                            v18 = 0;
+            if (isOverlapping == TRUE) {
+                range = radius * 2;
+                for (tries = 0; tries < 0x2710; tries++) {
+                    isClear = TRUE;
+                    gSteamPictures.mPictures[index]->mX =
+                        gSteamPictures.mPictures[0xe]->mX - radius + SteamRandom(range);
+                    gSteamPictures.mPictures[index]->mY =
+                        gSteamPictures.mPictures[0xe]->mY - radius + SteamRandom(range);
+                    for (j = 0; j < work->mItemCount; j++) {
+                        if (SteamDoPicturesOverlap(gSteamPictures.mPictures[index], gSteamPictures.mPictures[j + 5],
+                                                   0) != 0 &&
+                            index != j + 5) {
+                            isClear = FALSE;
                             break;
                         }
                     }
-                    v9 = data_021105ec.mUnk_00[a0]->mY - data_021105ec.mUnk_00[0xe]->mY;
-                    v10 = data_021105ec.mUnk_00[a0]->mX - data_021105ec.mUnk_00[0xe]->mX;
-                    if (v10 * v10 + v9 * v9 < v6 && v18 == 1) {
+                    offsetY = gSteamPictures.mPictures[index]->mY - gSteamPictures.mPictures[0xe]->mY;
+                    offsetX = gSteamPictures.mPictures[index]->mX - gSteamPictures.mPictures[0xe]->mX;
+                    if (offsetX * offsetX + offsetY * offsetY < radiusSquared && isClear == TRUE) {
                         break;
                     }
                 }
-                if (v14 == 0x2710) {
-                    v3->mUnk_28 = -1;
-                    func_0204f804();
-                    data_021105ec.mUnk_00[a0]->mX = v3->mUnk_52;
-                    data_021105ec.mUnk_00[a0]->mY = v3->mUnk_54;
-                    data_021105ec.mUnk_00[a0]->mPriority = v3->mUnk_56;
-                    return 0;
+                if (tries == 0x2710) {
+                    work->mHeldIndex = -1;
+                    SteamPlaceGuides();
+                    gSteamPictures.mPictures[index]->mX = work->mHeldStartX;
+                    gSteamPictures.mPictures[index]->mY = work->mHeldStartY;
+                    gSteamPictures.mPictures[index]->mPriority = work->mHeldStartPriority;
+                    return FALSE;
                 }
             }
-            if (v3->mUnk_38[a0] == 0) {
-                v3->mUnk_32++;
-                v3->mUnk_36++;
+            if (work->mIsPlaced[index] == FALSE) {
+                work->mStagePlacedCount++;
+                work->mPlacedCount++;
             }
-            if (v3->mUnk_32 >= a1) {
-                v3->mUnk_24 |= a2;
-                v3->mUnk_32 = 0;
+            if (work->mStagePlacedCount >= needed) {
+                work->mFlags |= doneFlag;
+                work->mStagePlacedCount = 0;
             }
-            if (a4 != 0) {
-                PlaySoundEffect(a4);
+            if (sound != 0) {
+                PlaySoundEffect(sound);
             }
-            if (a0 == 0) {
-                data_021105ec.mUnk_00[a0]->mPriority = 3;
+            if (index == 0) {
+                gSteamPictures.mPictures[index]->mPriority = 3;
             } else {
-                data_021105ec.mUnk_00[a0]->mPriority = 0x10;
+                gSteamPictures.mPictures[index]->mPriority = 0x10;
             }
-            v3->mUnk_38[a0] = 1;
+            work->mIsPlaced[index] = TRUE;
         } else {
-            data_021105ec.mUnk_00[a0]->mX = v3->mUnk_52;
-            data_021105ec.mUnk_00[a0]->mY = v3->mUnk_54;
-            data_021105ec.mUnk_00[a0]->mPriority = v3->mUnk_56;
+            gSteamPictures.mPictures[index]->mX = work->mHeldStartX;
+            gSteamPictures.mPictures[index]->mY = work->mHeldStartY;
+            gSteamPictures.mPictures[index]->mPriority = work->mHeldStartPriority;
         }
-        v3->mUnk_28 = -1;
-        func_0204f804();
+        work->mHeldIndex = -1;
+        SteamPlaceGuides();
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0204f9f4(void) {
-    struct Unk0204faf0Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct RandomState *v5;
-    struct RandomState *v6;
+void SteamWaitEnd(void) {
+    struct SteamDragWork *work;
+    s32 flags;
+    s32 i;
+    s32 index;
+    struct RandomState *random;
+    struct RandomState *randomX;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
-    v2 = v1->mUnk_24;
-    if ((v2 & 8) != 0 && (v2 & 4) != 0) {
-        for (v3 = 0; v3 < 3; v3++) {
-            v4 = v3 + 0xf;
-            if (IsPictureAnimFinished(data_021105ec.mUnk_00[v4]) != 0) {
-                v5 = GetRandomState();
-                v5->mValue = v5->mMultiplier * v5->mValue + v5->mIncrement;
-                if ((u16) ((u32) ((v5->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
-                    SetPictureAnim(data_021105ec.mUnk_00[v4], 6);
-                    v6 = GetRandomState();
-                    v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-                    data_021105ec.mUnk_00[v4]->mX = (u16) ((u32) ((v6->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
+    flags = work->mFlags;
+    if ((flags & STEAM_SWITCHED_ON) != 0 && (flags & STEAM_LID_ON) != 0) {
+        for (i = 0; i < 3; i++) {
+            index = i + 0xf;
+            if (IsPictureAnimFinished(gSteamPictures.mPictures[index]) != 0) {
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                if ((u16) ((u32) ((random->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
+                    SetPictureAnim(gSteamPictures.mPictures[index], 6);
+                    randomX = GetRandomState();
+                    randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+                    gSteamPictures.mPictures[index]->mX =
+                        (u16) ((u32) ((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
                 }
             }
         }
@@ -178,105 +183,105 @@ void func_0204f9f4(void) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
-s32 func_0204f98c(void *a0, void *a1, s32 a2) {
-    struct Rect b0;
-    struct Rect b8;
+BOOL SteamDoPicturesOverlap(void *picture, void *other, s32 inset) {
+    struct Rect rect;
+    struct Rect otherRect;
 
-    GetPictureRect(a0, &b0);
-    GetPictureRect(a1, &b8);
-    b0.mLeft = b0.mLeft + a2;
-    b0.mRight = b0.mRight - a2;
-    b0.mTop = b0.mTop + a2;
-    b0.mBottom = b0.mBottom - a2;
-    return DoRectsOverlap(&b0, &b8);
+    GetPictureRect(picture, &rect);
+    GetPictureRect(other, &otherRect);
+    rect.mLeft = rect.mLeft + inset;
+    rect.mRight = rect.mRight - inset;
+    rect.mTop = rect.mTop + inset;
+    rect.mBottom = rect.mBottom - inset;
+    return DoRectsOverlap(&rect, &otherRect);
 }
 
-void func_0204f804(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void SteamPlaceGuides(void) {
+    s32 flags;
+    s32 i;
+    s32 index;
 
-    v1 = ((struct Unk0204faf0Z *) GetCurrentTask())->mUnk_24;
-    if ((v1 & 1) == 0) {
-        PlacePicture(data_021105ec.mUnk_00[0x12], 0xe6, 0x1e, 1);
+    flags = ((struct SteamDragWork *) GetCurrentTask())->mFlags;
+    if ((flags & STEAM_ITEMS_IN) == 0) {
+        PlacePicture(gSteamPictures.mPictures[0x12], 0xe6, 0x1e, 1);
         return;
     }
-    if ((v1 & 2) == 0) {
-        SetPictureAnim(data_021105ec.mUnk_00[0x12], 8);
-        SetPictureAnim(data_021105ec.mUnk_00[0x13], 8);
-        PlacePicture(data_021105ec.mUnk_00[0x12], 0xa0, 0x5f, 1);
-        PlacePicture(data_021105ec.mUnk_00[0x13], 0x5c, 0x91, 1);
-        PlacePicture(data_021105ec.mUnk_00[0x14], 0x20, 0x5f, 1);
-        PlacePicture(data_021105ec.mUnk_00[0x15], 0x5c, 0x13, 1);
+    if ((flags & STEAM_CLOTH_CLOSED) == 0) {
+        SetPictureAnim(gSteamPictures.mPictures[0x12], 8);
+        SetPictureAnim(gSteamPictures.mPictures[0x13], 8);
+        PlacePicture(gSteamPictures.mPictures[0x12], 0xa0, 0x5f, 1);
+        PlacePicture(gSteamPictures.mPictures[0x13], 0x5c, 0x91, 1);
+        PlacePicture(gSteamPictures.mPictures[0x14], 0x20, 0x5f, 1);
+        PlacePicture(gSteamPictures.mPictures[0x15], 0x5c, 0x13, 1);
         return;
     }
-    if ((v1 & 4) == 0) {
-        v2 = 2;
+    if ((flags & STEAM_LID_ON) == 0) {
+        i = 2;
         do {
-            v3 = v2 + 0x12;
-            v2++;
-            data_021105ec.mUnk_00[v3]->mX = -0x32;
-        } while (v2 < 4);
-        SetPictureAnim(data_021105ec.mUnk_00[0x12], 2);
-        SetPictureAnim(data_021105ec.mUnk_00[0x13], 0xa);
-        PlacePicture(data_021105ec.mUnk_00[0x12], 0xb4, 0, 1);
-        PlacePicture(data_021105ec.mUnk_00[0x13], 0x82, 0x3c, 1);
+            index = i + 0x12;
+            i++;
+            gSteamPictures.mPictures[index]->mX = -0x32;
+        } while (i < 4);
+        SetPictureAnim(gSteamPictures.mPictures[0x12], 2);
+        SetPictureAnim(gSteamPictures.mPictures[0x13], 0xa);
+        PlacePicture(gSteamPictures.mPictures[0x12], 0xb4, 0, 1);
+        PlacePicture(gSteamPictures.mPictures[0x13], 0x82, 0x3c, 1);
         return;
     }
-    data_021105ec.mUnk_00[0x13]->mX = -0x32;
-    SetPictureAnim(data_021105ec.mUnk_00[0x12], 8);
-    PlacePicture(data_021105ec.mUnk_00[0x12], 0x14, 0xa2, 1);
+    gSteamPictures.mPictures[0x13]->mX = -0x32;
+    SetPictureAnim(gSteamPictures.mPictures[0x12], 8);
+    PlacePicture(gSteamPictures.mPictures[0x12], 0x14, 0xa2, 1);
 }
 
-void func_0204f73c(void) {
-    struct Unk0204f73cZ *v1;
-    struct CookingState *v2;
-    s32 v3;
+void WashRiceInit(void) {
+    struct WashRiceInitWork *work;
+    struct CookingState *cooking;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    v1->mUnk_30 = 1;
-    v3 = v2->mUnk_14;
-    if (v3 >= 0xd) {
-        v3 = 0xc;
+    work = GetCurrentTask();
+    cooking = GetCooking();
+    work->mMode = 1;
+    variant = cooking->mUnk_14;
+    if (variant >= 0xd) {
+        variant = 0xc;
     }
-    data_021102c8 = v3;
-    if (v3 == 2) {
-        data_021102c8 = 1;
+    gWashRiceVariant = variant;
+    if (variant == 2) {
+        gWashRiceVariant = 1;
     }
-    func_0204f588();
-    func_0204f49c();
+    WashRiceLoadScreen();
+    WashRiceLoad();
     LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_0204f3d4, 0x10)->mUnk_30 = v1->mUnk_30;
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_0204f700;
+    RequestNextScene(NULL);
+    AddTask(WashRiceStart, 0x10)->mUnk_30 = work->mMode;
+    work->mUpdateCallback = UpdateSceneRequest;
+    work->mExitCallback = WashRiceExit;
     SetDisplaysOn(1);
 }
 
-void func_0204f700(void) {
-    s32 v1;
+void WashRiceExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x31; v1++) {
-        data_0211031c.mUnk_00[v1] = 0;
+    for (i = 0; i < 0x31; i++) {
+        gWashRicePictures.mLayerPictures[i] = NULL;
     }
-    func_0204f468();
+    WashRiceRelease();
 }
 
-s32 func_0204f588(void) {
-    struct Unk0204f73cZ *v3 = GetCurrentTask();
-    s32 v1;
-    s32 v5;
-    struct BackgroundFileNames b4[3] = {
+s32 WashRiceLoadScreen(void) {
+    struct WashRiceInitWork *work = GetCurrentTask();
+    s32 bgNumber;
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[3] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -288,39 +293,39 @@ s32 func_0204f588(void) {
          1},
     };
 
-    if (v3->mUnk_30 == 0) {
-        v1 = 2;
+    if (work->mMode == 0) {
+        bgNumber = 2;
     } else {
-        v1 = 0;
+        bgNumber = 0;
     }
-    OS_SPrintf((char *) (b4[0].mSource.mCharsName + 0x12), data_020ba858, v1);
-    OS_SPrintf((char *) (b4[0].mSource.mPaletteName + 0x12), data_020ba868, v1);
-    OS_SPrintf((char *) (b4[0].mSource.mScreenMapName + 0x12), data_020ba878, v1);
+    OS_SPrintf((char *) (backgrounds[0].mSource.mCharsName + 0x12), gWashRiceBgCharsFormat, bgNumber);
+    OS_SPrintf((char *) (backgrounds[0].mSource.mPaletteName + 0x12), gWashRiceBgPaletteFormat, bgNumber);
+    OS_SPrintf((char *) (backgrounds[0].mSource.mScreenMapName + 0x12), gWashRiceBgScreenMapFormat, bgNumber);
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    if (data_021102c8 != 0xb) {
-        LoadBackground(&b4[0], 0);
+    if (gWashRiceVariant != 0xb) {
+        LoadBackground(&backgrounds[0], 0);
     } else {
-        LoadBackground(&b4[2], 0);
+        LoadBackground(&backgrounds[2], 0);
     }
-    if (v3->mUnk_30 == 0 || data_021102c8 == 0xb) {
-        LoadBackground(&b4[1], 0);
+    if (work->mMode == 0 || gWashRiceVariant == 0xb) {
+        LoadBackground(&backgrounds[1], 0);
     }
     LoadCookUBackgrounds();
-    LoadPaletteRange(0, 1, 5, 8, data_020ba888);
-    if (v3->mUnk_30 == 0 || data_021102c8 == 0xb) {
+    LoadPaletteRange(0, 1, 5, 8, gWashRiceBgPaletteName);
+    if (work->mMode == 0 || gWashRiceVariant == 0xb) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     } else {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     }
-    v5 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v5;
-    return v5;
+    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-void func_0204f49c(void) {
-    void *v1 = GetCurrentTask();
-    struct PictureFileNames b0[5] = {
+void WashRiceLoad(void) {
+    void *work = GetCurrentTask();
+    struct PictureFileNames pictureNames[5] = {
         {{0, 0, "data/tonaki/obj/MG005_sp11.NCBR", "data/tonaki/obj/MG005_sp11.NCER", "data/tonaki/obj/MG005_sp11.NANR",
           "data/tonaki/obj/MG005_sp11.NCLR"}},
         {{0, 0, "data/com/obj/MG_a_ksp01.NCBR", "data/com/obj/MG_a_ksp01.NCER", 0, "data/com/obj/MG_a_ksp01.NCLR"}},
@@ -330,17 +335,17 @@ void func_0204f49c(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    SetPictureFileNumber(&b0[0], 0x18, data_021102c8 + 0xa);
-    if (data_021102c8 == 0xb) {
-        SetPictureFileNumber(&b0[1], 0x15, 0);
+    SetPictureFileNumber(&pictureNames[0], 0x18, gWashRiceVariant + 0xa);
+    if (gWashRiceVariant == 0xb) {
+        SetPictureFileNumber(&pictureNames[1], 0x15, 0);
     } else {
-        SetPictureFileNumber(&b0[1], 0x15, 1);
+        SetPictureFileNumber(&pictureNames[1], 0x15, 1);
     }
-    LoadPictureFiles(&b0[0], &data_021103e0);
-    LoadPictureFiles(&b0[1], &data_02110448);
-    LoadPictureFiles(&b0[3], &data_02110518);
-    LoadPictureFiles(&b0[4], &data_02110580);
-    LoadPictureFiles(&b0[2], &data_021104b0);
+    LoadPictureFiles(&pictureNames[0], &gWashRiceSp11Files);
+    LoadPictureFiles(&pictureNames[1], &gWashRiceKsp01Files);
+    LoadPictureFiles(&pictureNames[3], &gWashRiceMainFontFiles);
+    LoadPictureFiles(&pictureNames[4], &gWashRiceFontFiles);
+    LoadPictureFiles(&pictureNames[2], &gWashRiceUp00Files);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }

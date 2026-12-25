@@ -3,83 +3,92 @@
 #include "types.h"
 #include "main/code_0201c690.h"
 
+#define BREAK_EGG_HELD 1
+#define BREAK_EGG_CRACKED 2
+#define BREAK_EGG_OPENING 4
+#define BREAK_EGG_TRACKING 0x10
+#define BREAK_EGG_HIT_RIM 0x20
+#define BREAK_EGG_WASTED 0x40
+#define BREAK_EGG_CRACK_MOVE_SQUARED 0x190
+#define BREAK_EGG_SMASH_MOVE_SQUARED 0xe10
+#define BREAK_EGG_CRACK_HIT_COUNT 3
 struct PictureFileNames;
-struct Unk020517bcZ;
-struct Unk020519ccZ;
-struct Unk02051b04Z;
-struct Unk02051cb8Z;
-struct Unk02051e14Z;
+struct BreakEggDropWork;
+struct BreakEggHitWork;
+struct BreakEggTrackWork;
+struct BreakEggDragWork;
+struct BreakEggPlayWork;
 struct Unk0210bc6c;
-struct Unk020522fcZ;
+struct BreakEggStartWork;
 
-struct Unk020517bcZ {
-    /* 00 */ void (*mUnk_00)();
+struct BreakEggDropWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mWaitFrames;
+    /* 2c */ s32 mEggCount;
 };
 
-struct Unk020519ccZ {
-    /* 00 */ void (*mUnk_00)();
+struct BreakEggHitWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mWaitFrames;
     /* 2c */ s32 pad_2c[1];
-    /* 30 */ s16 mUnk_30;
+    /* 30 */ s16 mHitCount;
 };
 
-struct Unk02051b04Z {
+struct BreakEggTrackWork {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mWaitFrames;
     /* 2c */ u8 pad_2c[0x6];
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
+    /* 32 */ s16 mPrevEggX;
+    /* 34 */ s16 mPrevEggY;
+    /* 36 */ u16 mMaxMoveSquared;
 };
 
-struct Unk02051cb8Z {
+struct BreakEggDragWork {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ u8 pad_28[0xa];
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
+    /* 32 */ u16 mPrevEggX;
+    /* 34 */ u16 mPrevEggY;
 };
 
-struct Unk02051e14Z {
-    /* 00 */ void (*mUnk_00)();
+struct BreakEggPlayWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mWaitFrames;
     /* 2c */ u8 pad_2c[0x6];
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
+    /* 32 */ u16 mPrevEggX;
+    /* 34 */ u16 mPrevEggY;
 };
 
-struct Unk020522fcZ {
-    /* 00 */ void (*mUnk_00)();
+struct BreakEggStartWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mWaitFrames;
     /* 2c */ s32 pad_2c[1];
-    /* 30 */ u16 mUnk_30;
+    /* 30 */ u16 mHitCount;
 };
 
-extern s16 data_02110b74[];
-extern struct PictureFiles data_02110c6c;
-extern struct PictureFiles data_02110cd4;
-extern struct PictureFiles data_02110d3c;
+extern s16 gBreakEggBowlBounds[];
+extern struct PictureFiles gBreakEggUpperSp10Files;
+extern struct PictureFiles gBreakEggMainFontFiles;
+extern struct PictureFiles gBreakEggFontFiles;
 
-void func_020517bc(void);
-s32 func_020519cc(u32 a0);
-void func_02051b04(void);
-void func_02051b80(void);
-void func_02051cb8(void);
-void func_02051e14(void);
-void func_0205209c(void);
-void func_02052234(void);
-void func_020522cc(void);
-void func_020522fc(void);
-void func_0205235c(void);
-void func_02052390(void);
+void BreakEggDropContents(void);
+BOOL BreakEggCrackEgg(u32 moveSquared);
+void BreakEggTrackWeakHit(void);
+void BreakEggHitRim(void);
+void BreakEggDragEgg(void);
+void BreakEggPlay(void);
+void BreakEggCreatePictures(void);
+void BreakEggCreateUpperPictures(void);
+void BreakEggWaitStart(void);
+void BreakEggStart(void);
+void BreakEggRelease(void);
+void BreakEggLoad(void);

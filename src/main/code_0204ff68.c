@@ -25,133 +25,133 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk0204ff68W data_020bab28[4] = {
+struct SteamRect gSteamFlapRects[4] = {
     {0x88, 0x27, 0xb8, 0x97}, {0x24, 0x83, 0x94, 0xb3}, {8, 0x27, 0x38, 0x97}, {0x24, 0xf, 0x94, 0x3f}};
-struct Unk0204faf0S data_021105ec;
-struct StageProgress *data_021108b8;
+struct SteamPictures gSteamPictures;
+struct StageProgress *gRemoveTendonStage;
 
-u8 data_020babc8[32] = "data/com/bg/MG_bg03_a00b.NCLR";
-s32 data_021105e8;
-struct PictureFiles data_02110648;
-struct PictureFiles data_021106b0;
-struct PictureFiles data_02110718;
-struct PictureFiles data_02110780;
-struct PictureFiles data_021107e8;
-struct PictureFiles data_02110850;
+u8 gSteamBgPaletteName[32] = "data/com/bg/MG_bg03_a00b.NCLR";
+s32 gSteamVariant;
+struct PictureFiles gSteamSp01Files;
+struct PictureFiles gSteamSp02Files;
+struct PictureFiles gSteamSp10Files;
+struct PictureFiles gSteamKsp00Files;
+struct PictureFiles gSteamMainFontFiles;
+struct PictureFiles gSteamFontFiles;
 
-void func_02050a1c(void) {
-    struct Unk0203058cZ *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    s16 v4;
-    s16 v5;
-    s32 v6;
+void RemoveTendonCreateCutPicture(void) {
+    struct Unk0203058cZ *work;
+    s32 offset;
+    struct Unk0210bc6c *picture;
+    s16 oldX;
+    s16 oldY;
+    s32 anim;
 
-    v1 = GetCurrentTask();
-    if (IsPictureAnimFinished(data_021108c4[v1->mUnk_24].mUnk_00) == 0) {
+    work = GetCurrentTask();
+    if (IsPictureAnimFinished(gRemoveTendonTendons[work->mUnk_24].mPicture) == 0) {
         return;
     }
-    v2 = v1->mUnk_24 * 0x14;
-    v3 = *(struct Unk0210bc6c **) ((u8 *) data_021108c4 + v2);
-    v4 = v3->mX;
-    v5 = v3->mY;
-    FreePictureAndClearPointer((struct Unk0210bc6c **) ((u8 *) data_021108c4 + v2));
-    v6 = data_021108c4[v1->mUnk_24].mUnk_0c == 0 ? 5 : 1;
-    data_021108c4[v1->mUnk_24].mUnk_00 = CreatePicture(3, &data_021109cc, v6, -1, 0);
-    PlacePicture(data_021108c4[v1->mUnk_24].mUnk_00, v4, v5, 1);
-    v1->mUnk_10 = 1;
+    offset = work->mUnk_24 * 0x14;
+    picture = *(struct Unk0210bc6c **) ((u8 *) gRemoveTendonTendons + offset);
+    oldX = picture->mX;
+    oldY = picture->mY;
+    FreePictureAndClearPointer((struct Unk0210bc6c **) ((u8 *) gRemoveTendonTendons + offset));
+    anim = gRemoveTendonTendons[work->mUnk_24].mIsSideways == FALSE ? 5 : 1;
+    gRemoveTendonTendons[work->mUnk_24].mPicture = CreatePicture(3, &gRemoveTendonMainSp00Files, anim, -1, 0);
+    PlacePicture(gRemoveTendonTendons[work->mUnk_24].mPicture, oldX, oldY, 1);
+    work->mUnk_10 = TRUE;
 }
 
-void func_0205094c(void) {
-    struct Unk0205094cZ *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct StageProgress *v5;
-    s32 v6;
-    struct Unk021108c4 *v7;
+void RemoveTendonSetResult(void) {
+    struct RemoveTendonResultWork *work;
+    s32 tendonCount;
+    s32 cutCount;
+    s32 result;
+    struct StageProgress *stage;
+    s32 i;
+    struct RemoveTendonTendon *tendon;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c;
-    v3 = v1->mUnk_30;
-    if (v3 == v2) {
-        v5 = data_021108b8;
-        if (v5->mStageCount - 1 <= v5->mStageIndex) {
-            v5->mOutcome = 2;
+    work = GetCurrentTask();
+    tendonCount = work->mTendonCount;
+    cutCount = work->mCutCount;
+    if (cutCount == tendonCount) {
+        stage = gRemoveTendonStage;
+        if (stage->mStageCount - 1 <= stage->mStageIndex) {
+            stage->mOutcome = 2;
         }
-        v4 = 0;
-    } else if (v3 >= v2 / 2) {
-        v4 = 1;
-        data_021108b8->mOutcome = v4;
+        result = 0;
+    } else if (cutCount >= tendonCount / 2) {
+        result = 1;
+        gRemoveTendonStage->mOutcome = result;
     } else {
-        v4 = 2;
-        data_021108b8->mOutcome = 1;
+        result = 2;
+        gRemoveTendonStage->mOutcome = 1;
     }
-    RecordStepResultWrapper(v4);
-    v6 = 0;
-    if (v1->mUnk_2c > 0) {
-        v7 = data_021108c4;
+    RecordStepResultWrapper(result);
+    i = 0;
+    if (work->mTendonCount > 0) {
+        tendon = gRemoveTendonTendons;
         do {
-            v6++;
-            if ((v7->mUnk_10 & 1) == 0) {
-                v7->mUnk_00->mAlpha = 0x1f;
+            i++;
+            if ((tendon->mFlags & REMOVE_TENDON_CUT) == 0) {
+                tendon->mPicture->mAlpha = 0x1f;
             }
-            v7++;
-        } while (v6 < v1->mUnk_2c);
+            tendon++;
+        } while (i < work->mTendonCount);
     }
     SetClockState(0);
-    v1->mUnk_00 = func_02050918;
+    work->mUpdateCallback = RemoveTendonWaitEnd;
 }
 
-void func_02050918(void) {
-    struct Unk02031a8cZ *v1;
+void RemoveTendonWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-void func_02050870(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void SteamInit(void) {
+    struct Unk02008cf8B *work;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    if (v2 >= 2) {
-        v2 = 1;
+    work = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 2) {
+        variant = 1;
     }
-    data_021105e8 = v2;
-    func_0205078c();
-    func_020506d0();
+    gSteamVariant = variant;
+    SteamLoadScreen();
+    SteamLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    RequestNextScene(0);
-    AddTask(func_02050584, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_02050834;
+    RequestNextScene(NULL);
+    AddTask(SteamStart, 0x10);
+    work->mUnk_00 = UpdateSceneRequest;
+    work->mUnk_14 = SteamExit;
     SetDisplaysOn(1);
 }
 
-void func_02050834(void) {
-    s32 v1;
+void SteamExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x17; v1++) {
-        data_021105ec.mUnk_00[v1] = 0;
+    for (i = 0; i < 0x17; i++) {
+        gSteamPictures.mPictures[i] = NULL;
     }
-    func_0205069c();
+    SteamRelease();
 }
 
-s32 func_0205078c(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 SteamLoadScreen(void) {
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg03_a00a.NCGR", "data/com/bg/MG_bg03_a00a.NCLR", "data/com/bg/MG_bg03_a00a.NSCR"},
          0,
          0,
@@ -162,17 +162,17 @@ s32 func_0205078c(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020babc8));
+    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gSteamBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-void func_020506d0(void) {
-    struct PictureFileNames b0[6] = {
+void SteamLoad(void) {
+    struct PictureFileNames pictureNames[6] = {
         {{0, 0, "data/tonaki/obj/MG027_sp01.NCBR", "data/tonaki/obj/MG027_sp01.NCER", "data/tonaki/obj/MG027_sp01.NANR",
           "data/tonaki/obj/MG027_sp01.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG027_sp02.NCBR", "data/tonaki/obj/MG027_sp02.NCER", "data/tonaki/obj/MG027_sp02.NANR",
@@ -185,188 +185,188 @@ void func_020506d0(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    SetPictureFileNumber(&b0[2], 0x18, data_021105e8 + 0xa);
-    LoadPictureFiles(&b0[0], &data_02110648);
-    LoadPictureFiles(&b0[1], &data_021106b0);
-    LoadPictureFiles(&b0[2], &data_02110718);
-    LoadPictureFiles(&b0[3], &data_02110780);
-    LoadPictureFiles(&b0[4], &data_021107e8);
-    LoadPictureFiles(&b0[5], &data_02110850);
+    SetPictureFileNumber(&pictureNames[2], 0x18, gSteamVariant + 0xa);
+    LoadPictureFiles(&pictureNames[0], &gSteamSp01Files);
+    LoadPictureFiles(&pictureNames[1], &gSteamSp02Files);
+    LoadPictureFiles(&pictureNames[2], &gSteamSp10Files);
+    LoadPictureFiles(&pictureNames[3], &gSteamKsp00Files);
+    LoadPictureFiles(&pictureNames[4], &gSteamMainFontFiles);
+    LoadPictureFiles(&pictureNames[5], &gSteamFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_0205069c(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void SteamRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02110648;
-    v2 = 0;
+    files = &gSteamSp01Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 6);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 6);
 }
 
-void func_02050584(void) {
-    struct Unk02050584Y *v1;
-    struct RandomState *v2;
-    struct RandomState *v3;
-    s32 v4;
+void SteamStart(void) {
+    struct SteamStartWork *work;
+    struct RandomState *random;
+    struct RandomState *otherRandom;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_28 = -1;
-    v1->mUnk_36 = 0;
-    if (data_021105e8 == 0) {
-        v2 = GetRandomState();
-        v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
-        v1->mUnk_34 = (u16) ((u32) ((v2->mValue >> 0x10) * 5) >> 0x10) + 3;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mUnk_2c = 0;
+    work->mHeldIndex = -1;
+    work->mPlacedCount = 0;
+    if (gSteamVariant == 0) {
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        work->mItemCount = (u16) ((u32) ((random->mValue >> 0x10) * 5) >> 0x10) + 3;
     } else {
-        v3 = GetRandomState();
-        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-        v1->mUnk_34 = (u16) ((u32) ((v3->mValue >> 0x10) * 3) >> 0x10) + 2;
+        otherRandom = GetRandomState();
+        otherRandom->mValue = otherRandom->mMultiplier * otherRandom->mValue + otherRandom->mIncrement;
+        work->mItemCount = (u16) ((u32) ((otherRandom->mValue >> 0x10) * 3) >> 0x10) + 2;
     }
-    v1->mUnk_30 = v1->mUnk_34 + 5;
-    v1->mUnk_32 = 0;
-    for (v4 = 0; v4 < 0xd; v4++) {
-        v1->mUnk_38[v4] = 0;
+    work->mUnk_30 = work->mItemCount + 5;
+    work->mStagePlacedCount = 0;
+    for (i = 0; i < 0xd; i++) {
+        work->mIsPlaced[i] = FALSE;
     }
-    func_0205054c();
-    func_02050234();
+    SteamPrintTitle();
+    SteamCreatePictures();
     AddTask(InitClock, 0x15);
     SetClockState(1);
     SetClockFrameCount(0x640);
-    v1->mUnk_00 = func_02050560;
+    work->mUpdateCallback = SteamWaitStart;
 }
 
-void func_02050560(void) {
-    void (**v1)();
+void SteamWaitStart(void) {
+    void (**work)();
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() == 0) {
-        *v1 = func_0204ff68;
+        *work = SteamPlay;
     }
 }
 
-s32 func_0205054c(void) {
-    return PrintStepTitle(&data_02110850);
+s32 SteamPrintTitle(void) {
+    return PrintStepTitle(&gSteamFontFiles);
 }
 
-void func_02050234(void) {
-    struct Unk02050234Z *v1;
-    s32 v3;
-    s32 v7;
-    s32 v4;
+void SteamCreatePictures(void) {
+    struct SteamPictureWork *work;
+    s32 i;
+    s32 itemY;
+    s32 index;
 
-    v1 = GetCurrentTask();
-    data_021105ec.mUnk_00[0xe] = CreatePicture(1, &data_021106b0, 0, -1, 0);
-    PlacePicture(data_021105ec.mUnk_00[0xe], 0x5d, 0x60, v1->mUnk_34 + 0x13);
-    for (v3 = 0; v3 < 4; v3++) {
-        v4 = v3 + 1;
-        data_021105ec.mUnk_00[v4] = CreatePicture(1, &data_021106b0, 2, -1, 2);
-        data_021105ec.mUnk_00[v4]->mAngle = v3 * 0xffff / 4;
+    work = GetCurrentTask();
+    gSteamPictures.mPictures[0xe] = CreatePicture(1, &gSteamSp02Files, 0, -1, 0);
+    PlacePicture(gSteamPictures.mPictures[0xe], 0x5d, 0x60, work->mItemCount + 0x13);
+    for (i = 0; i < 4; i++) {
+        index = i + 1;
+        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamSp02Files, 2, -1, 2);
+        gSteamPictures.mPictures[index]->mAngle = i * 0xffff / 4;
     }
-    PlacePicture(data_021105ec.mUnk_00[0x1], 0x5d, 0x61, 0x12);
-    PlacePicture(data_021105ec.mUnk_00[0x2], 0x5c, 0x60, 0x11);
-    PlacePicture(data_021105ec.mUnk_00[0x3], 0x5d, 0x5f, 0x10);
-    PlacePicture(data_021105ec.mUnk_00[0x4], 0x5e, 0x60, 0xf);
-    data_021105ec.mUnk_00[0xd] = CreatePicture(1, &data_02110648, 2, -1, 0);
-    PlacePicture(data_021105ec.mUnk_00[0xd], 0x14, 0xb6, 0x10);
-    for (v3 = 0; v3 < v1->mUnk_34; v3++) {
-        v7 = v3 * 0xf + 0x32;
-        v4 = v3 + 5;
-        data_021105ec.mUnk_00[v4] = CreatePicture(1, &data_02110718, 1, -1, 0);
-        PlacePicture(data_021105ec.mUnk_00[v4], 0xe6, v7, v1->mUnk_34 + 0x10 - v3);
+    PlacePicture(gSteamPictures.mPictures[0x1], 0x5d, 0x61, 0x12);
+    PlacePicture(gSteamPictures.mPictures[0x2], 0x5c, 0x60, 0x11);
+    PlacePicture(gSteamPictures.mPictures[0x3], 0x5d, 0x5f, 0x10);
+    PlacePicture(gSteamPictures.mPictures[0x4], 0x5e, 0x60, 0xf);
+    gSteamPictures.mPictures[0xd] = CreatePicture(1, &gSteamSp01Files, 2, -1, 0);
+    PlacePicture(gSteamPictures.mPictures[0xd], 0x14, 0xb6, 0x10);
+    for (i = 0; i < work->mItemCount; i++) {
+        itemY = i * 0xf + 0x32;
+        index = i + 5;
+        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamSp10Files, 1, -1, 0);
+        PlacePicture(gSteamPictures.mPictures[index], 0xe6, itemY, work->mItemCount + 0x10 - i);
     }
-    data_021105ec.mUnk_00[0x16] = CreatePicture(1, &data_02110648, 1, -1, 0);
-    PlacePicture(data_021105ec.mUnk_00[0x16], 0xe6, 0x64, v1->mUnk_34 + 0x17);
-    data_021105ec.mUnk_00[0] = CreatePicture(1, &data_02110648, 0, -1, 0);
-    PlacePicture(data_021105ec.mUnk_00[0], 0xb4, 0xa, v1->mUnk_34 + 0x16);
-    for (v3 = 0; v3 < 4; v3++) {
-        v4 = v3 + 0x12;
-        data_021105ec.mUnk_00[v4] = CreatePicture(1, &data_02110648, -1, 8, 0);
-        data_021105ec.mUnk_00[v4]->mX = -0x32;
+    gSteamPictures.mPictures[0x16] = CreatePicture(1, &gSteamSp01Files, 1, -1, 0);
+    PlacePicture(gSteamPictures.mPictures[0x16], 0xe6, 0x64, work->mItemCount + 0x17);
+    gSteamPictures.mPictures[0] = CreatePicture(1, &gSteamSp01Files, 0, -1, 0);
+    PlacePicture(gSteamPictures.mPictures[0], 0xb4, 0xa, work->mItemCount + 0x16);
+    for (i = 0; i < 4; i++) {
+        index = i + 0x12;
+        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamSp01Files, -1, 8, 0);
+        gSteamPictures.mPictures[index]->mX = -0x32;
     }
-    for (v3 = 0; v3 < 3; v3++) {
-        v4 = v3 + 0xf;
-        data_021105ec.mUnk_00[v4] = CreatePicture(1, &data_02110780, -1, 6, 0);
-        PlacePicture(data_021105ec.mUnk_00[v4], -0x32, 0x60, 1);
+    for (i = 0; i < 3; i++) {
+        index = i + 0xf;
+        gSteamPictures.mPictures[index] = CreatePicture(1, &gSteamKsp00Files, -1, 6, 0);
+        PlacePicture(gSteamPictures.mPictures[index], -0x32, 0x60, 1);
     }
-    func_0204f804();
+    SteamPlaceGuides();
 }
 
-void func_0204ff68(void) {
-    struct Unk0204ff68Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v6;
-    s32 v12;
+void SteamPlay(void) {
+    struct SteamPlayWork *work;
+    struct TouchState *touch;
+    struct TouchPoint *press;
+    s32 i;
+    s32 index;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    press = GetPressedTouch();
     if (GetClockState() == 2) {
         RecordStepResultWrapper(2);
         SetClockState(0);
-        v1->mUnk_00 = func_0204f9f4;
+        work->mUpdateCallback = SteamWaitEnd;
         return;
     }
-    if ((v1->mUnk_24 & 2) != 0 && func_0204faf0(0, 0, 4, 8, 0x36) != 0) {
+    if ((work->mFlags & STEAM_CLOTH_CLOSED) != 0 && SteamDragPicture(0, 0, STEAM_LID_ON, 8, 0x36) != 0) {
         return;
     }
-    if ((v1->mUnk_24 & 1) == 0) {
-        for (v6 = 0; v6 < v1->mUnk_34; v6++) {
-            if (func_0204faf0(v6 + 5, v1->mUnk_34, 1, 0x24, 0) != 0) {
+    if ((work->mFlags & STEAM_ITEMS_IN) == 0) {
+        for (i = 0; i < work->mItemCount; i++) {
+            if (SteamDragPicture(i + 5, work->mItemCount, STEAM_ITEMS_IN, 0x24, 0) != 0) {
                 return;
             }
         }
     }
-    if ((v1->mUnk_24 & 1) != 0) {
-        for (v6 = 0; v6 < 4; v6++) {
-            v12 = v6 + 1;
-            if (v1->mUnk_38[v12] == 0 && v3->mPressed == 1 && data_020bab28[v6].mUnk_00 <= v2->mX &&
-                v2->mX <= data_020bab28[v6].mUnk_04 && data_020bab28[v6].mUnk_02 <= v2->mY &&
-                v2->mY <= data_020bab28[v6].mUnk_06) {
-                SetPictureAnim(data_021105ec.mUnk_00[v12], 0);
-                v1->mUnk_36++;
-                v1->mUnk_32++;
-                data_021105ec.mUnk_00[v12]->mPriority = 0x10 - v1->mUnk_36;
+    if ((work->mFlags & STEAM_ITEMS_IN) != 0) {
+        for (i = 0; i < 4; i++) {
+            index = i + 1;
+            if (work->mIsPlaced[index] == FALSE && press->mPressed == 1 && gSteamFlapRects[i].mLeft <= touch->mX &&
+                touch->mX <= gSteamFlapRects[i].mRight && gSteamFlapRects[i].mTop <= touch->mY &&
+                touch->mY <= gSteamFlapRects[i].mBottom) {
+                SetPictureAnim(gSteamPictures.mPictures[index], 0);
+                work->mPlacedCount++;
+                work->mStagePlacedCount++;
+                gSteamPictures.mPictures[index]->mPriority = 0x10 - work->mPlacedCount;
                 PlaySoundEffect(0x21);
-                data_021105ec.mUnk_00[v6 + 0x12]->mX = -0x32;
-                if (v1->mUnk_32 == 4) {
-                    v1->mUnk_24 |= 2;
-                    v1->mUnk_32 = 0;
-                    func_0204f804();
+                gSteamPictures.mPictures[i + 0x12]->mX = -0x32;
+                if (work->mStagePlacedCount == 4) {
+                    work->mFlags |= STEAM_CLOTH_CLOSED;
+                    work->mStagePlacedCount = 0;
+                    SteamPlaceGuides();
                 }
-                v1->mUnk_38[v12] = 1;
+                work->mIsPlaced[index] = TRUE;
             }
         }
     }
-    if (v3->mPressed != 1) {
+    if (press->mPressed != 1) {
         return;
     }
-    if (data_021105ec.mUnk_00[0xd]->mX - 0x19 > v3->mX) {
+    if (gSteamPictures.mPictures[0xd]->mX - 0x19 > press->mX) {
         return;
     }
-    if (v3->mX > data_021105ec.mUnk_00[0xd]->mX + 0x19) {
+    if (press->mX > gSteamPictures.mPictures[0xd]->mX + 0x19) {
         return;
     }
-    if (data_021105ec.mUnk_00[0xd]->mY - 0xf > v3->mY) {
+    if (gSteamPictures.mPictures[0xd]->mY - 0xf > press->mY) {
         return;
     }
-    if (v3->mY > data_021105ec.mUnk_00[0xd]->mY + 0xf) {
+    if (press->mY > gSteamPictures.mPictures[0xd]->mY + 0xf) {
         return;
     }
-    SetPictureCell(data_021105ec.mUnk_00[0xd], 3);
-    if ((v1->mUnk_24 & 4) != 0) {
-        data_021105ec.mUnk_00[0x12]->mX = -0x32;
+    SetPictureCell(gSteamPictures.mPictures[0xd], 3);
+    if ((work->mFlags & STEAM_LID_ON) != 0) {
+        gSteamPictures.mPictures[0x12]->mX = -0x32;
     }
     PlaySoundEffect(0x38);
-    RecordStepResultWrapper((v1->mUnk_24 & 4) != 0 ? 0 : 2);
+    RecordStepResultWrapper((work->mFlags & STEAM_LID_ON) != 0 ? 0 : 2);
     SetClockState(0);
-    v1->mUnk_24 |= 8;
-    v1->mUnk_00 = func_0204f9f4;
+    work->mFlags |= STEAM_SWITCHED_ON;
+    work->mUpdateCallback = SteamWaitEnd;
 }

@@ -2,33 +2,33 @@
 
 #include "types.h"
 
-struct Unk0204f3d4Z;
+struct WashRiceStartWork;
 struct Unk0210bc6c;
 
-struct Unk0204f3d4Z {
-    /* 00 */ void (*mUnk_00)();
+struct WashRiceStartWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[9];
-    /* 28 */ s16 mUnk_28;
+    /* 28 */ s16 mStirDirection;
     /* 2a */ u8 pad_2a[0x2];
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
+    /* 2c */ u16 mPlayFrames;
+    /* 2e */ u16 mFadedLayerCount;
+    /* 30 */ s16 mMode;
+    /* 32 */ u16 mSpotCount;
+    /* 34 */ s16 mClockFrameCount;
+    /* 36 */ u16 mFlags;
     /* 38 */ s32 pad_38[1];
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
+    /* 3c */ u16 mStirSpeed;
+    /* 3e */ u16 mPrevStirSpeed;
     /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 42 */ u16 mRadiusMax;
+    /* 44 */ BOOL mIsStirring;
+    /* 48 */ BOOL mCrossedZero;
 };
 
-extern struct PictureFiles data_021104b0;
-extern struct PictureFiles data_02110580;
+extern struct PictureFiles gWashRiceUp00Files;
+extern struct PictureFiles gWashRiceFontFiles;
 
-void func_0204f2b8(void);
-void func_0204f3a4(void);
-void func_0204f3d4(void);
-void func_0204f468(void);
+void WashRiceCreateUpperPictures(void);
+void WashRiceWaitStart(void);
+void WashRiceStart(void);
+void WashRiceRelease(void);

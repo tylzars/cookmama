@@ -5,22 +5,26 @@
 #include "main/code_0201c690.h"
 #include "main/code_0204ba60.h"
 
+#define ROLL_COATING_PRESSED 1
+#define ROLL_COATING_PIECE_ROLLING 8
+#define ROLL_COATING_ROLL_LEFT 2
+#define ROLL_COATING_ROLL_RIGHT 4
 struct PictureFileNames;
-struct Unk0204c8dcZ;
-struct Unk0204c9ecZ;
-struct Unk0204cec4T;
-struct Unk0204cec4U;
-struct Unk0204cec4W;
-struct Unk0204cec4Z;
+struct SliceOnionInitWork;
+struct RollCoatingRollWork;
+struct RollCoatingVariant;
+struct RollCoatingNewRollWork;
+struct RollCoatingPiece;
+struct RollCoatingPlayWork;
 struct Unk020b9ba8;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk0204c8dcZ {
-    /* 00 */ void (*mUnk_00)(void);
+struct SliceOnionInitWork {
+    /* 00 */ void (*mUpdateCallback)(void);
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)(void);
+    /* 14 */ void (*mExitCallback)(void);
     /* 18 */ s32 pad_18[6];
     /* 30 */ s32 mUnk_30;
     /* 34 */ u8 pad_34[0x6];
@@ -28,72 +32,72 @@ struct Unk0204c8dcZ {
     /* 3c */ u16 mUnk_3c;
 };
 
-struct Unk0204c9ecZ {
-    /* 00 */ void (*mUnk_00)(void);
+struct RollCoatingRollWork {
+    /* 00 */ void (*mUpdateCallback)(void);
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ s16 *mUnk_20;
-    /* 24 */ s16 mUnk_24;
+    /* 20 */ s16 *mDoneCount;
+    /* 24 */ s16 mPieceIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s16 *mUnk_28;
+    /* 28 */ s16 *mRollingCount;
 };
 
-struct Unk0204cec4T {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
+struct RollCoatingVariant {
+    /* 0 */ s16 mPieceCount;
+    /* 2 */ s16 mGoal;
+    /* 4 */ s16 mPictureNumber;
+    /* 6 */ s16 mCoatPerLevel;
+    /* 8 */ s16 mClockFrameCount;
 };
 
-struct Unk0204cec4U {
+struct RollCoatingNewRollWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s16 *mUnk_20;
-    /* 24 */ u16 mUnk_24;
+    /* 1c */ s32 *mFlags;
+    /* 20 */ s16 *mDoneCount;
+    /* 24 */ u16 mPieceIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s16 *mUnk_28;
+    /* 28 */ s16 *mRollingCount;
 };
 
-struct Unk0204cec4W {
-    /* 00 */ s32 mUnk_00;
+struct RollCoatingPiece {
+    /* 00 */ s32 mFlags;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c[2];
-    /* 10 */ s16 mUnk_10;
+    /* 0a */ s16 mCoatSide;
+    /* 0c */ s16 mCoats[2];
+    /* 10 */ s16 mNextEffect;
     /* 12 */ u8 pad_12[0x2];
 };
 
-struct Unk0204cec4Z {
-    /* 00 */ void (*mUnk_00)(void);
+struct RollCoatingPlayWork {
+    /* 00 */ void (*mUpdateCallback)(void);
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s16 mPressX;
     /* 2a */ u8 pad_2a[0x2];
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
+    /* 2c */ s16 mPieceIndex;
+    /* 2e */ s16 mDoneCount;
+    /* 30 */ s16 mRollingCount;
 };
 
-extern struct Unk020b9ba8 data_020b9ba8[];
-extern u8 data_020ba28c[];
-extern struct Unk0204cec4T data_020ba4cc[];
-extern struct PictureFiles data_0210fff8;
-extern struct PictureFiles data_02110060;
-extern struct CookingState *data_021100c8;
-extern s32 data_021100d0;
-extern struct Unk0204cec4W data_021100d4[];
-extern struct Unk0210bc6c *data_021100fc[0xb];
-extern struct PictureFiles data_02110190;
+extern struct Unk020b9ba8 gSliceOnionLayoutData[];
+extern u8 gSliceOnionBgPaletteName[];
+extern struct RollCoatingVariant gRollCoatingVariants[];
+extern struct PictureFiles gSliceOnionMainFontFiles;
+extern struct PictureFiles gSliceOnionFontFiles;
+extern struct CookingState *gRollCoatingCooking;
+extern s32 gRollCoatingVariant;
+extern struct RollCoatingPiece gRollCoatingPieces[];
+extern struct Unk0210bc6c *gRollCoatingPictures[0xb];
+extern struct PictureFiles gRollCoatingSp10Files;
 
-void func_0204c744(void);
-void func_0204c778(void);
-s32 func_0204c7f8(void);
-void func_0204c8a0(void);
-void func_0204c8dc(void);
-void func_0204c9b8(void);
-void func_0204c9ec(void);
-void func_0204cc40(void);
-void func_0204cec4(void);
+void SliceOnionRelease(void);
+void SliceOnionLoad(void);
+s32 SliceOnionLoadScreen(void);
+void SliceOnionExit(void);
+void SliceOnionInit(void);
+void RollCoatingWaitEnd(void);
+void RollCoatingLiftPiece(void);
+void RollCoatingRollPiece(void);
+void RollCoatingPlay(void);

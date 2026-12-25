@@ -3,52 +3,56 @@
 #include "types.h"
 #include "main/code_0201c690.h"
 
+#define STEAM_ITEMS_IN 1
+#define STEAM_CLOTH_CLOSED 2
+#define STEAM_LID_ON 4
+#define STEAM_SWITCHED_ON 8
 struct PictureFileNames;
-struct Unk0204f73cZ;
-struct Unk0204faf0S;
-struct Unk0204faf0Z;
+struct WashRiceInitWork;
+struct SteamPictures;
+struct SteamDragWork;
 struct Unk0210bc6c;
 
-struct Unk0204f73cZ {
-    /* 00 */ void (*mUnk_00)();
+struct WashRiceInitWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[6];
-    /* 30 */ s16 mUnk_30;
+    /* 30 */ s16 mMode;
 };
 
-struct Unk0204faf0S {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[23];
+struct SteamPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[23];
 };
 
-struct Unk0204faf0Z {
+struct SteamDragWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mHeldIndex;
     /* 2c */ u8 pad_2c[0x6];
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38[13];
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
-    /* 56 */ s16 mUnk_56;
+    /* 32 */ s16 mStagePlacedCount;
+    /* 34 */ s16 mItemCount;
+    /* 36 */ s16 mPlacedCount;
+    /* 38 */ s16 mIsPlaced[13];
+    /* 52 */ s16 mHeldStartX;
+    /* 54 */ s16 mHeldStartY;
+    /* 56 */ s16 mHeldStartPriority;
 };
 
-extern char data_020ba858[];
-extern char data_020ba868[];
-extern char data_020ba878[];
-extern u8 data_020ba888[];
-extern struct PictureFiles data_02110518;
-extern struct Unk0204faf0S data_021105ec;
+extern char gWashRiceBgCharsFormat[];
+extern char gWashRiceBgPaletteFormat[];
+extern char gWashRiceBgScreenMapFormat[];
+extern u8 gWashRiceBgPaletteName[];
+extern struct PictureFiles gWashRiceMainFontFiles;
+extern struct SteamPictures gSteamPictures;
 
-void func_0204f49c(void);
-s32 func_0204f588(void);
-void func_0204f700(void);
-void func_0204f73c(void);
-void func_0204f804(void);
-s32 func_0204f98c(void *a0, void *a1, s32 a2);
-void func_0204f9f4(void);
-s32 func_0204faf0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void WashRiceLoad(void);
+s32 WashRiceLoadScreen(void);
+void WashRiceExit(void);
+void WashRiceInit(void);
+void SteamPlaceGuides(void);
+BOOL SteamDoPicturesOverlap(void *picture, void *other, s32 inset);
+void SteamWaitEnd(void);
+BOOL SteamDragPicture(s32 index, s32 needed, s32 doneFlag, s32 radius, s32 sound);

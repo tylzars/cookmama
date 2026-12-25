@@ -14,307 +14,318 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct PictureFiles data_021103e0;
+struct PictureFiles gWashRiceSp11Files;
 
-static inline u16 func_0204de70_inline(u16 a0) {
-    struct RandomState *v1;
+static inline u16 WashRicePlayRandom(u16 bound) {
+    struct RandomState *random;
 
-    v1 = GetRandomState();
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (a0 == 0) {
-        return v1->mValue >> 0x10;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (bound == 0) {
+        return random->mValue >> 0x10;
     }
-    return ((v1->mValue >> 0x10) * a0) >> 0x10;
+    return ((random->mValue >> 0x10) * bound) >> 0x10;
 }
 
-void func_0204de70(void) {
-    struct Unk0204de70S *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s32 v4;
-    s16 v5;
-    s32 v6;
-    s16 v7;
-    s16 v8;
-    s32 v9;
-    struct Unk0204ddb8Z *v10;
-    struct Unk0204dba4Z *v11;
-    s16 v12;
-    s16 v13;
-    s16 v14;
+void WashRicePlay(void) {
+    struct WashRicePlayWork *work;
+    struct TouchState *touch;
+    s32 value;
+    s32 result;
+    s16 i;
+    s32 sector;
+    s16 turn;
+    s16 swirlTurn;
+    s32 advance;
+    struct WashRiceFadeWork *fadeWork;
+    struct WashRiceScatterWork *scatterWork;
+    s16 interval;
+    s16 offsetX;
+    s16 offsetY;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
+    work = GetCurrentTask();
+    touch = GetTouch();
     if (GetClockState() == 2) {
-        v3 = data_0211031c.mUnk_74->mX;
-        if (v3 >= 0xc8 && v3 <= 0xe0) {
-            v4 = 0;
-        } else if (v3 >= 0x70 && v3 <= 0xc8) {
-            v4 = 1;
+        value = gWashRicePictures.mIndicatorPicture->mX;
+        if (value >= 0xc8 && value <= 0xe0) {
+            result = 0;
+        } else if (value >= 0x70 && value <= 0xc8) {
+            result = 1;
         } else {
-            v4 = 2;
+            result = 2;
         }
-        RecordStepResultWrapper(v4);
-        if ((v1->mUnk_36 & 4) != 0) {
-            FreePictureAndClearPointer(&data_0211031c.mUnk_18);
+        RecordStepResultWrapper(result);
+        if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
+            FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
         }
         SetClockState(0);
-        v1->mUnk_00 = func_0204d9e8;
+        work->mUpdateCallback = WashRiceWaitEnd;
         return;
     }
-    if (v1->mUnk_30 == 0) {
-        func_0204da2c();
+    if (work->mMode == 0) {
+        WashRiceRespawnSpots();
     }
-    if (IsPicturePressed(data_0211031c.mUnk_00[0], 0) != 0) {
-        v3 = FX_Atan2Idx(v2->mX - 0x80, v2->mY - 0x60);
-        for (v5 = 0; v5 < 0x20; v5++) {
-            if (v5 * 0xffff / 0x20 <= v3 && v3 <= (v5 + 1) * 0xffff / 0x20) {
-                v1->mUnk_24 = v5;
-                v1->mUnk_26 = 0x10;
+    if (IsPicturePressed(gWashRicePictures.mLayerPictures[0], 0) != 0) {
+        value = FX_Atan2Idx(touch->mX - 0x80, touch->mY - 0x60);
+        for (i = 0; i < 0x20; i++) {
+            if (i * 0xffff / 0x20 <= value && value <= (i + 1) * 0xffff / 0x20) {
+                work->mPrevSector = i;
+                work->mTurnSector = 0x10;
                 break;
             }
         }
-        v1->mUnk_38 = v2->mX;
-        v1->mUnk_3a = v2->mY;
+        work->mPrevTouchX = touch->mX;
+        work->mPrevTouchY = touch->mY;
         SetYajiState(2);
-        v1->mUnk_44 = 1;
+        work->mIsStirring = TRUE;
     }
-    if (v2->mTouch == 1 && v1->mUnk_44 == 1) {
-        if (v1->mUnk_30 == 0) {
-            if ((v1->mUnk_36 & 4) == 0 && (v1->mUnk_38 != v2->mX || v1->mUnk_3a != v2->mY)) {
-                v1->mUnk_36 |= 4;
-                data_0211031c.mUnk_18 = CreatePicture(1, &data_021103e0, 1, -1, 2);
-                PlacePicture(data_0211031c.mUnk_18, 0x80, 0x60, 1);
+    if (touch->mTouch == 1 && work->mIsStirring == TRUE) {
+        if (work->mMode == 0) {
+            if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) == 0 &&
+                (work->mPrevTouchX != touch->mX || work->mPrevTouchY != touch->mY)) {
+                work->mFlags |= WASH_RICE_TOUCH_SHOWN;
+                gWashRicePictures.mTouchPicture = CreatePicture(1, &gWashRiceSp11Files, 1, -1, 2);
+                PlacePicture(gWashRicePictures.mTouchPicture, 0x80, 0x60, 1);
             }
-            if ((v1->mUnk_36 & 4) != 0 && v1->mUnk_38 == v2->mX && v1->mUnk_3a == v2->mY) {
-                FreePictureAndClearPointer(&data_0211031c.mUnk_18);
-                v1->mUnk_36 &= 0xfffb;
+            if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0 && work->mPrevTouchX == touch->mX &&
+                work->mPrevTouchY == touch->mY) {
+                FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
+                work->mFlags &= 0xfffb;
             }
-            if ((v1->mUnk_36 & 4) != 0) {
-                data_0211031c.mUnk_18->mX = v2->mX;
-                data_0211031c.mUnk_18->mY = v2->mY;
-                data_0211031c.mUnk_18->mAngle = 0xffff - FX_Atan2Idx(v1->mUnk_38 - v2->mX, v1->mUnk_3a - v2->mY);
-                v1->mUnk_38 = v2->mX;
-                v1->mUnk_3a = v2->mY;
+            if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
+                gWashRicePictures.mTouchPicture->mX = touch->mX;
+                gWashRicePictures.mTouchPicture->mY = touch->mY;
+                gWashRicePictures.mTouchPicture->mAngle =
+                    0xffff - FX_Atan2Idx(work->mPrevTouchX - touch->mX, work->mPrevTouchY - touch->mY);
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
             }
         }
-        v3 = FX_Atan2Idx(v2->mX - 0x80, v2->mY - 0x60);
-        for (v5 = 0; v5 < 0x20; v5++) {
-            if (v5 * 0xffff / 0x20 <= v3 && v3 <= (v5 + 1) * 0xffff / 0x20) {
-                v6 = v5;
+        value = FX_Atan2Idx(touch->mX - 0x80, touch->mY - 0x60);
+        for (i = 0; i < 0x20; i++) {
+            if (i * 0xffff / 0x20 <= value && value <= (i + 1) * 0xffff / 0x20) {
+                sector = i;
                 break;
             }
         }
-        if (v1->mUnk_28 == -1) {
-            if ((v6 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v6) {
-                v1->mUnk_28 = 0;
-            } else if ((v6 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v6) {
-                v1->mUnk_28 = 1;
+        if (work->mStirDirection == WASH_RICE_STIR_NONE) {
+            if ((sector < 8 && work->mPrevSector > 0x18) || work->mPrevSector < sector) {
+                work->mStirDirection = WASH_RICE_STIR_RISING;
+            } else if ((sector > 0x18 && work->mPrevSector < 8) || work->mPrevSector > sector) {
+                work->mStirDirection = WASH_RICE_STIR_FALLING;
             }
-        } else if (v1->mUnk_28 == 0) {
-            if ((v6 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v6) {
-                if (v1->mUnk_3c == 0) {
-                    v1->mUnk_3c = 1;
+        } else if (work->mStirDirection == WASH_RICE_STIR_RISING) {
+            if ((sector < 8 && work->mPrevSector > 0x18) || work->mPrevSector < sector) {
+                if (work->mStirSpeed == 0) {
+                    work->mStirSpeed = 1;
                 }
-                if (v6 < 8 && v1->mUnk_24 > 0x18) {
-                    v1->mUnk_48 = 1;
+                if (sector < 8 && work->mPrevSector > 0x18) {
+                    work->mCrossedZero = TRUE;
                 }
-                if (v1->mUnk_48 == 1 && v1->mUnk_26 < v6) {
-                    if (v1->mUnk_3c < 0) {
-                        v1->mUnk_3c = v1->mUnk_3c + 5 < 0 ? (s16) (v1->mUnk_3c + 5) : (s16) 0;
+                if (work->mCrossedZero == TRUE && work->mTurnSector < sector) {
+                    if (work->mStirSpeed < 0) {
+                        work->mStirSpeed = work->mStirSpeed + 5 < 0 ? (s16) (work->mStirSpeed + 5) : (s16) 0;
                     }
-                    v1->mUnk_3c++;
-                    v1->mUnk_48 = 0;
-                    v1->mUnk_36 |= 8;
-                    PlaySoundEffect(data_020ba808[data_021102c8].mUnk_02);
+                    work->mStirSpeed++;
+                    work->mCrossedZero = FALSE;
+                    work->mFlags |= WASH_RICE_TURNED;
+                    PlaySoundEffect(gWashRiceVariants[gWashRiceVariant].mTurnSound);
                 }
-            } else if ((v6 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v6) {
-                v1->mUnk_28 = -1;
-                v1->mUnk_48 = 0;
+            } else if ((sector > 0x18 && work->mPrevSector < 8) || work->mPrevSector > sector) {
+                work->mStirDirection = WASH_RICE_STIR_NONE;
+                work->mCrossedZero = FALSE;
             }
-        } else if ((v6 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v6) {
-            if (v1->mUnk_3c == 0) {
-                v1->mUnk_3c = -1;
+        } else if ((sector > 0x18 && work->mPrevSector < 8) || work->mPrevSector > sector) {
+            if (work->mStirSpeed == 0) {
+                work->mStirSpeed = -1;
             }
-            if (v6 > 0x18 && v1->mUnk_24 < 8) {
-                v1->mUnk_48 = 1;
+            if (sector > 0x18 && work->mPrevSector < 8) {
+                work->mCrossedZero = TRUE;
             }
-            if (v1->mUnk_48 == 1 && v1->mUnk_26 > v6) {
-                if (v1->mUnk_3c > 0) {
-                    v1->mUnk_3c = v1->mUnk_3c - 5 > 0 ? (s16) (v1->mUnk_3c - 5) : (s16) 0;
+            if (work->mCrossedZero == TRUE && work->mTurnSector > sector) {
+                if (work->mStirSpeed > 0) {
+                    work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : (s16) 0;
                 }
-                v1->mUnk_3c--;
-                v1->mUnk_48 = 0;
-                v1->mUnk_36 |= 8;
-                PlaySoundEffect(data_020ba808[data_021102c8].mUnk_02);
+                work->mStirSpeed--;
+                work->mCrossedZero = FALSE;
+                work->mFlags |= WASH_RICE_TURNED;
+                PlaySoundEffect(gWashRiceVariants[gWashRiceVariant].mTurnSound);
             }
-        } else if ((v6 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v6) {
-            v1->mUnk_28 = -1;
-            v1->mUnk_48 = 0;
+        } else if ((sector < 8 && work->mPrevSector > 0x18) || work->mPrevSector < sector) {
+            work->mStirDirection = WASH_RICE_STIR_NONE;
+            work->mCrossedZero = FALSE;
         }
-        v1->mUnk_24 = v6;
+        work->mPrevSector = sector;
     } else {
-        if (v1->mUnk_44 == 1) {
+        if (work->mIsStirring == TRUE) {
             SetYajiState(1);
         }
-        v1->mUnk_28 = -1;
-        v1->mUnk_44 = 0;
+        work->mStirDirection = WASH_RICE_STIR_NONE;
+        work->mIsStirring = FALSE;
     }
-    if (v1->mUnk_3c > 0) {
-        v1->mUnk_2a = 0;
+    if (work->mStirSpeed > 0) {
+        work->mAngleRises = FALSE;
     } else {
-        v1->mUnk_2a = 1;
+        work->mAngleRises = TRUE;
     }
-    if (ABS(v1->mUnk_3c) > 0) {
-        v7 = (ABS(v1->mUnk_3c) + 1) * 0x64;
-        if (v1->mUnk_2a == 0) {
-            for (v5 = 0; v5 < 3; v5++) {
-                data_0211031c.mUnk_00[v5]->mAngle = data_0211031c.mUnk_00[v5]->mAngle - v7 >= 0
-                                                        ? (u16) (data_0211031c.mUnk_00[v5]->mAngle - v7)
-                                                        : (u16) (0xffff - data_0211031c.mUnk_00[v5]->mAngle);
-                if (data_020ba808[data_021102c8].mUnk_00 == 1) {
-                    data_0211031c.mUnk_00[v5 + 3]->mAngle =
-                        data_0211031c.mUnk_00[v5 + 3]->mAngle - v7 >= 0
-                            ? (u16) (data_0211031c.mUnk_00[v5 + 3]->mAngle - v7)
-                            : (u16) (0xffff - data_0211031c.mUnk_00[v5 + 3]->mAngle);
+    if (ABS(work->mStirSpeed) > 0) {
+        turn = (ABS(work->mStirSpeed) + 1) * 0x64;
+        if (work->mAngleRises == FALSE) {
+            for (i = 0; i < 3; i++) {
+                gWashRicePictures.mLayerPictures[i]->mAngle =
+                    gWashRicePictures.mLayerPictures[i]->mAngle - turn >= 0
+                        ? (u16) (gWashRicePictures.mLayerPictures[i]->mAngle - turn)
+                        : (u16) (0xffff - gWashRicePictures.mLayerPictures[i]->mAngle);
+                if (gWashRiceVariants[gWashRiceVariant].mHasSecondLayers == TRUE) {
+                    gWashRicePictures.mLayerPictures[i + 3]->mAngle =
+                        gWashRicePictures.mLayerPictures[i + 3]->mAngle - turn >= 0
+                            ? (u16) (gWashRicePictures.mLayerPictures[i + 3]->mAngle - turn)
+                            : (u16) (0xffff - gWashRicePictures.mLayerPictures[i + 3]->mAngle);
                 }
             }
-            v8 = (ABS(v1->mUnk_3c) + 1) * 0xc8;
-            if (v1->mUnk_30 == 0) {
-                for (v5 = 0; v5 < 0xa; v5++) {
-                    data_021102cc.mUnk_00[v5].mUnk_04 = data_021102cc.mUnk_00[v5].mUnk_04 - v8 >= 0
-                                                            ? (u16) (data_021102cc.mUnk_00[v5].mUnk_04 - v8)
-                                                            : (u16) (0xffff - data_021102cc.mUnk_00[v5].mUnk_04);
-                    data_021102cc.mUnk_00[v5].mUnk_00->mX =
-                        (s16) data_021102cc.mUnk_00[v5].mUnk_06 *
-                            (s16) data_0207c53c->mUnk_00[(data_021102cc.mUnk_00[v5].mUnk_04 >> 4) * 2 + 1] / 0x1000 +
+            swirlTurn = (ABS(work->mStirSpeed) + 1) * 0xc8;
+            if (work->mMode == 0) {
+                for (i = 0; i < 0xa; i++) {
+                    gWashRiceSwirlPieces.mPieces[i].mAngle =
+                        gWashRiceSwirlPieces.mPieces[i].mAngle - swirlTurn >= 0
+                            ? (u16) (gWashRiceSwirlPieces.mPieces[i].mAngle - swirlTurn)
+                            : (u16) (0xffff - gWashRiceSwirlPieces.mPieces[i].mAngle);
+                    gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
+                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
+                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
+                            0x1000 +
                         0x80;
-                    data_021102cc.mUnk_00[v5].mUnk_00->mY =
-                        (s16) data_021102cc.mUnk_00[v5].mUnk_06 *
-                            (s16) data_0207c53c->mUnk_00[(data_021102cc.mUnk_00[v5].mUnk_04 >> 4) * 2] / 0x1000 +
+                    gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
+                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
+                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
                         0x60;
                 }
             }
         } else {
-            for (v5 = 0; v5 < 3; v5++) {
-                data_0211031c.mUnk_00[v5]->mAngle = v7 + data_0211031c.mUnk_00[v5]->mAngle <= 0xffff
-                                                        ? (u16) (v7 + data_0211031c.mUnk_00[v5]->mAngle)
-                                                        : (u16) (v7 + data_0211031c.mUnk_00[v5]->mAngle - 0xffff);
-                if (data_020ba808[data_021102c8].mUnk_00 == 1) {
-                    data_0211031c.mUnk_00[v5 + 3]->mAngle =
-                        v7 + data_0211031c.mUnk_00[v5 + 3]->mAngle <= 0xffff
-                            ? (u16) (v7 + data_0211031c.mUnk_00[v5 + 3]->mAngle)
-                            : (u16) (v7 + data_0211031c.mUnk_00[v5 + 3]->mAngle - 0xffff);
+            for (i = 0; i < 3; i++) {
+                gWashRicePictures.mLayerPictures[i]->mAngle =
+                    turn + gWashRicePictures.mLayerPictures[i]->mAngle <= 0xffff
+                        ? (u16) (turn + gWashRicePictures.mLayerPictures[i]->mAngle)
+                        : (u16) (turn + gWashRicePictures.mLayerPictures[i]->mAngle - 0xffff);
+                if (gWashRiceVariants[gWashRiceVariant].mHasSecondLayers == TRUE) {
+                    gWashRicePictures.mLayerPictures[i + 3]->mAngle =
+                        turn + gWashRicePictures.mLayerPictures[i + 3]->mAngle <= 0xffff
+                            ? (u16) (turn + gWashRicePictures.mLayerPictures[i + 3]->mAngle)
+                            : (u16) (turn + gWashRicePictures.mLayerPictures[i + 3]->mAngle - 0xffff);
                 }
             }
-            v8 = (ABS(v1->mUnk_3c) + 1) * 0xc8;
-            if (v1->mUnk_30 == 0) {
-                for (v5 = 0; v5 < 0xa; v5++) {
-                    data_021102cc.mUnk_00[v5].mUnk_04 = v8 + data_021102cc.mUnk_00[v5].mUnk_04 <= 0xffff
-                                                            ? (u16) (v8 + data_021102cc.mUnk_00[v5].mUnk_04)
-                                                            : (u16) (v8 + data_021102cc.mUnk_00[v5].mUnk_04 - 0xffff);
-                    data_021102cc.mUnk_00[v5].mUnk_00->mX =
-                        (s16) data_021102cc.mUnk_00[v5].mUnk_06 *
-                            (s16) data_0207c53c->mUnk_00[(data_021102cc.mUnk_00[v5].mUnk_04 >> 4) * 2 + 1] / 0x1000 +
+            swirlTurn = (ABS(work->mStirSpeed) + 1) * 0xc8;
+            if (work->mMode == 0) {
+                for (i = 0; i < 0xa; i++) {
+                    gWashRiceSwirlPieces.mPieces[i].mAngle =
+                        swirlTurn + gWashRiceSwirlPieces.mPieces[i].mAngle <= 0xffff
+                            ? (u16) (swirlTurn + gWashRiceSwirlPieces.mPieces[i].mAngle)
+                            : (u16) (swirlTurn + gWashRiceSwirlPieces.mPieces[i].mAngle - 0xffff);
+                    gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
+                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
+                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
+                            0x1000 +
                         0x80;
-                    data_021102cc.mUnk_00[v5].mUnk_00->mY =
-                        (s16) data_021102cc.mUnk_00[v5].mUnk_06 *
-                            (s16) data_0207c53c->mUnk_00[(data_021102cc.mUnk_00[v5].mUnk_04 >> 4) * 2] / 0x1000 +
+                    gWashRiceSwirlPieces.mPieces[i].mPicture->mY =
+                        (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
+                            (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2] / 0x1000 +
                         0x60;
                 }
             }
         }
     }
-    if ((v1->mUnk_2e == 0 && data_0211031c.mUnk_74->mX >= 0x70) ||
-        (v1->mUnk_2e == 1 && data_0211031c.mUnk_74->mX >= 0xc8)) {
-        v10 = (struct Unk0204ddb8Z *) AddTask(func_0204ddb8, 0x15);
-        v10->mUnk_1e = v1->mUnk_2e;
-        v10->mUnk_1c = 0;
-        v1->mUnk_2e++;
+    if ((work->mFadedLayerCount == 0 && gWashRicePictures.mIndicatorPicture->mX >= 0x70) ||
+        (work->mFadedLayerCount == 1 && gWashRicePictures.mIndicatorPicture->mX >= 0xc8)) {
+        fadeWork = (struct WashRiceFadeWork *) AddTask(WashRiceFadeLayer, 0x15);
+        fadeWork->mLayerIndex = work->mFadedLayerCount;
+        fadeWork->mFadeFrames = 0;
+        work->mFadedLayerCount++;
     }
-    v12 = 4 - ABS(v1->mUnk_3c) / 0xc;
-    if (v12 == 0) {
-        v12 = 1;
+    interval = 4 - ABS(work->mStirSpeed) / 0xc;
+    if (interval == 0) {
+        interval = 1;
     }
-    if (v1->mUnk_2c % v12 == 0) {
-        v9 = 0;
-        if (ABS(v1->mUnk_3c) > 5) {
-            v9 = 1;
-        } else if (ABS(v1->mUnk_3c) > 0) {
-            if (v1->mUnk_2c % 8 == 0) {
-                v9 = 1;
+    if (work->mPlayFrames % interval == 0) {
+        advance = 0;
+        if (ABS(work->mStirSpeed) > 5) {
+            advance = 1;
+        } else if (ABS(work->mStirSpeed) > 0) {
+            if (work->mPlayFrames % 8 == 0) {
+                advance = 1;
             }
         } else {
-            data_0211031c.mUnk_74->mX =
-                data_0211031c.mUnk_74->mX - 1 > 0x10 ? (s16) (data_0211031c.mUnk_74->mX - 1) : (s16) 0x10;
+            gWashRicePictures.mIndicatorPicture->mX = gWashRicePictures.mIndicatorPicture->mX - 1 > 0x10
+                                                          ? (s16) (gWashRicePictures.mIndicatorPicture->mX - 1)
+                                                          : (s16) 0x10;
         }
-        data_0211031c.mUnk_74->mX += v9;
-        if (data_0211031c.mUnk_74->mX > 0xf0) {
-            data_0211031c.mUnk_74->mX = 0xf0;
+        gWashRicePictures.mIndicatorPicture->mX += advance;
+        if (gWashRicePictures.mIndicatorPicture->mX > WASH_RICE_INDICATOR_MAX) {
+            gWashRicePictures.mIndicatorPicture->mX = WASH_RICE_INDICATOR_MAX;
         }
-        if (data_0211031c.mUnk_74->mX < 0x10) {
-            data_0211031c.mUnk_74->mX = 0x10;
+        if (gWashRicePictures.mIndicatorPicture->mX < 0x10) {
+            gWashRicePictures.mIndicatorPicture->mX = 0x10;
         }
-        if (data_0211031c.mUnk_74->mX == 0xf0) {
-            if (data_0211031c.mUnk_74->mX == 0xf0) {
-                v11 = (struct Unk0204dba4Z *) AddTask(func_0204dba4, 0x15);
-                v11->mUnk_28 = 0;
-                v11->mUnk_24 = v1->mUnk_2a;
-                v11->mUnk_26 = v1->mUnk_3c;
-                v11->mUnk_2c = v1->mUnk_30;
-                if (v1->mUnk_30 == 0) {
-                    for (v5 = 0; v5 < 0xa; v5++) {
-                        data_0211031c.mUnk_00[v5 + 0x12] = CreatePicture(1, &data_021103e0, -1, 2, 2);
-                        PlacePicture(data_0211031c.mUnk_00[v5 + 0x12], data_021102cc.mUnk_00[v5].mUnk_00->mX,
-                                     data_021102cc.mUnk_00[v5].mUnk_00->mY,
-                                     (s16) (data_021102cc.mUnk_00[v5].mUnk_00->mPriority + 1));
+        if (gWashRicePictures.mIndicatorPicture->mX == WASH_RICE_INDICATOR_MAX) {
+            if (gWashRicePictures.mIndicatorPicture->mX == WASH_RICE_INDICATOR_MAX) {
+                scatterWork = (struct WashRiceScatterWork *) AddTask(WashRiceScatter, 0x15);
+                scatterWork->mScatterFrames = 0;
+                scatterWork->mAngleRises = work->mAngleRises;
+                scatterWork->mStirSpeed = work->mStirSpeed;
+                scatterWork->mMode = work->mMode;
+                if (work->mMode == 0) {
+                    for (i = 0; i < 0xa; i++) {
+                        gWashRicePictures.mLayerPictures[i + 0x12] = CreatePicture(1, &gWashRiceSp11Files, -1, 2, 2);
+                        PlacePicture(gWashRicePictures.mLayerPictures[i + 0x12],
+                                     gWashRiceSwirlPieces.mPieces[i].mPicture->mX,
+                                     gWashRiceSwirlPieces.mPieces[i].mPicture->mY,
+                                     (s16) (gWashRiceSwirlPieces.mPieces[i].mPicture->mPriority + 1));
                     }
                 } else {
-                    for (v5 = 0; v5 < 0xa; v5++) {
-                        data_021102cc.mUnk_00[v5].mUnk_00 =
-                            CreatePicture(1, &data_021103e0, -1, func_0204de70_inline(2) + 1, 2);
-                        data_021102cc.mUnk_00[v5].mUnk_00->mX =
-                            (s16) data_021102cc.mUnk_00[v5].mUnk_06 *
-                                (s16) data_0207c53c->mUnk_00[(data_021102cc.mUnk_00[v5].mUnk_04 >> 4) * 2 + 1] /
+                    for (i = 0; i < 0xa; i++) {
+                        gWashRiceSwirlPieces.mPieces[i].mPicture =
+                            CreatePicture(1, &gWashRiceSp11Files, -1, WashRicePlayRandom(2) + 1, 2);
+                        gWashRiceSwirlPieces.mPieces[i].mPicture->mX =
+                            (s16) gWashRiceSwirlPieces.mPieces[i].mRadius *
+                                (s16) data_0207c53c->mUnk_00[(gWashRiceSwirlPieces.mPieces[i].mAngle >> 4) * 2 + 1] /
                                 0x1000 +
                             0x80;
                     }
                 }
             }
-            PlaySoundEffect(data_020ba808[data_021102c8].mUnk_04);
+            PlaySoundEffect(gWashRiceVariants[gWashRiceVariant].mOverflowSound);
             RecordStepResultWrapper(2);
-            if ((v1->mUnk_36 & 4) != 0) {
-                FreePictureAndClearPointer(&data_0211031c.mUnk_18);
+            if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
+                FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
             }
             SetClockState(0);
-            v1->mUnk_00 = func_0204d9e8;
+            work->mUpdateCallback = WashRiceWaitEnd;
         }
     }
-    v1->mUnk_2c++;
-    if (v1->mUnk_2c % (v1->mUnk_34 / 8) == 0 && v1->mUnk_32 < 0xa && v1->mUnk_30 == 0) {
+    work->mPlayFrames++;
+    if (work->mPlayFrames % (work->mClockFrameCount / 8) == 0 && work->mSpotCount < 0xa && work->mMode == 0) {
         do {
-            data_0211031c.mUnk_00[v1->mUnk_32 + 7]->mX = func_0204de70_inline(0x8c) + 0x3a;
-            data_0211031c.mUnk_00[v1->mUnk_32 + 7]->mY = func_0204de70_inline(0x8c) + 0x1a;
-            v13 = data_0211031c.mUnk_00[v1->mUnk_32 + 7]->mX - 0x80;
-            v14 = data_0211031c.mUnk_00[v1->mUnk_32 + 7]->mY - 0x60;
-        } while (v13 * v13 + v14 * v14 > 0x1081);
-        v1->mUnk_32++;
+            gWashRicePictures.mLayerPictures[work->mSpotCount + 7]->mX = WashRicePlayRandom(0x8c) + 0x3a;
+            gWashRicePictures.mLayerPictures[work->mSpotCount + 7]->mY = WashRicePlayRandom(0x8c) + 0x1a;
+            offsetX = gWashRicePictures.mLayerPictures[work->mSpotCount + 7]->mX - 0x80;
+            offsetY = gWashRicePictures.mLayerPictures[work->mSpotCount + 7]->mY - 0x60;
+        } while (offsetX * offsetX + offsetY * offsetY > 0x1081);
+        work->mSpotCount++;
     }
-    if (v1->mUnk_2c % 0x19 != 0) {
+    if (work->mPlayFrames % 0x19 != 0) {
         return;
     }
-    if ((v1->mUnk_36 & 8) == 0) {
-        if (v1->mUnk_3c < 0) {
-            v1->mUnk_3c = v1->mUnk_3c + 5 < 0 ? (s16) (v1->mUnk_3c + 5) : (s16) 0;
+    if ((work->mFlags & WASH_RICE_TURNED) == 0) {
+        if (work->mStirSpeed < 0) {
+            work->mStirSpeed = work->mStirSpeed + 5 < 0 ? (s16) (work->mStirSpeed + 5) : (s16) 0;
         }
-        if (v1->mUnk_3c > 0) {
-            v1->mUnk_3c = v1->mUnk_3c - 5 > 0 ? (s16) (v1->mUnk_3c - 5) : (s16) 0;
+        if (work->mStirSpeed > 0) {
+            work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : (s16) 0;
         }
     } else {
-        v1->mUnk_36 &= 0xfff7;
+        work->mFlags &= 0xfff7;
     }
-    if (v1->mUnk_3e == 0 && v1->mUnk_3c == 0 && v2->mTouch != 1) {
-        v1->mUnk_44 = 0;
+    if (work->mPrevStirSpeed == 0 && work->mStirSpeed == 0 && touch->mTouch != 1) {
+        work->mIsStirring = FALSE;
     }
-    v1->mUnk_3e = v1->mUnk_3c;
+    work->mPrevStirSpeed = work->mStirSpeed;
 }

@@ -22,11 +22,11 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct CookingState *data_021100c8;
-s32 data_021100d0;
-struct Unk0210bc6c *data_021100fc[0xb];
+struct CookingState *gRollCoatingCooking;
+s32 gRollCoatingVariant;
+struct Unk0210bc6c *gRollCoatingPictures[0xb];
 
-struct Unk020b9ba8 data_020b9ba8[21] = {
+struct Unk020b9ba8 gSliceOnionLayoutData[21] = {
     {2, {1}, {{0, -20}, {0, 25}}},
     {1, {0}, {0}},
     {1, {1}, {0}},
@@ -49,278 +49,290 @@ struct Unk020b9ba8 data_020b9ba8[21] = {
     {4, {0}, {{32}, {8}, {-16}, {-40}}},
     {5, {0, 0, 0, 0, 4}, {{48}, {16}, {-16}, {-48}}},
 };
-u8 data_020ba28c[32] = "data/com/bg/MG_bg01_a00b.NCLR";
-struct Unk0204cec4T data_020ba4cc[6] = {{1, 4, 10, 20, 2880}, {1, 8, 11, 10, 3360}, {1, 5, 12, 15, 2700},
-                                        {1, 6, 13, 10, 2520}, {1, 5, 14, 15, 2700}, {1, 8, 15, 10, 3360}};
-struct PictureFiles data_0210fff8;
-struct PictureFiles data_02110060;
-struct Unk0204cec4W data_021100d4[2];
+u8 gSliceOnionBgPaletteName[32] = "data/com/bg/MG_bg01_a00b.NCLR";
+struct RollCoatingVariant gRollCoatingVariants[6] = {{1, 4, 10, 20, 2880}, {1, 8, 11, 10, 3360}, {1, 5, 12, 15, 2700},
+                                                     {1, 6, 13, 10, 2520}, {1, 5, 14, 15, 2700}, {1, 8, 15, 10, 3360}};
+struct PictureFiles gSliceOnionMainFontFiles;
+struct PictureFiles gSliceOnionFontFiles;
+struct RollCoatingPiece gRollCoatingPieces[2];
 
-void func_0204cec4(void) {
-    struct Unk0204cec4Z *v1;
-    struct TouchState *v2;
-    struct CookingState *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0204cec4W *v6;
-    s32 v12;
-    s32 v13;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    struct Unk0210bc6c *v23;
-    struct Unk0210bc6c *v24;
-    s32 v25;
-    s32 v26;
-    struct Unk0204cec4U *v27;
+void RollCoatingPlay(void) {
+    struct RollCoatingPlayWork *work;
+    struct TouchState *touch;
+    struct CookingState *cooking;
+    s32 goal;
+    s32 i;
+    struct RollCoatingPiece *piece;
+    s32 maxCoat;
+    s32 j;
+    s32 flags;
+    s32 pressX;
+    s32 touchX;
+    s32 endX;
+    s32 rightLimit;
+    s32 pressedIndex;
+    struct Unk0210bc6c *rightPicture;
+    struct Unk0210bc6c *leftPicture;
+    s32 rolledIndex;
+    s32 coatAnim;
+    struct RollCoatingNewRollWork *rollWork;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_2e >= data_020ba4cc[data_021100d0].mUnk_02 && data_021100c8->mCookMode != 4) {
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mDoneCount >= gRollCoatingVariants[gRollCoatingVariant].mGoal && gRollCoatingCooking->mCookMode != 4) {
         RecordStepResultWrapper(0);
         SetClockState(0);
-        v1->mUnk_00 = func_0204c9b8;
+        work->mUpdateCallback = RollCoatingWaitEnd;
         return;
     }
-    if (v1->mUnk_30 == 0 && GetClockState() == 2) {
-        v3 = data_021100c8;
-        if (v3->mCookMode == 4) {
-            v3->mStage.mPoints = v1->mUnk_2e;
-            data_021100c8->mStage.mOutcome = 1;
+    if (work->mRollingCount == 0 && GetClockState() == 2) {
+        cooking = gRollCoatingCooking;
+        if (cooking->mCookMode == 4) {
+            cooking->mStage.mPoints = work->mDoneCount;
+            gRollCoatingCooking->mStage.mOutcome = 1;
             RecordStepResultWrapper(0);
         } else {
-            v4 = data_020ba4cc[data_021100d0].mUnk_02;
-            if (v1->mUnk_2e >= v4 / 2) {
+            goal = gRollCoatingVariants[gRollCoatingVariant].mGoal;
+            if (work->mDoneCount >= goal / 2) {
                 RecordStepResultWrapper(1);
             } else {
                 RecordStepResultWrapper(2);
             }
         }
         SetClockState(0);
-        v1->mUnk_00 = func_0204c9b8;
+        work->mUpdateCallback = RollCoatingWaitEnd;
         return;
     }
-    for (v5 = 0; v5 < data_020ba4cc[data_021100d0].mUnk_00; v5++) {
-        v6 = &data_021100d4[v5];
-        if ((v6->mUnk_00 & 8) != 0) {
+    for (i = 0; i < gRollCoatingVariants[gRollCoatingVariant].mPieceCount; i++) {
+        piece = &gRollCoatingPieces[i];
+        if ((piece->mFlags & ROLL_COATING_PIECE_ROLLING) != 0) {
             break;
         }
-        if (IsPicturePressed(data_021100fc[v5 + 8], 0) != 0) {
-            v1->mUnk_2c = v5;
+        if (IsPicturePressed(gRollCoatingPictures[i + 8], 0) != 0) {
+            work->mPieceIndex = i;
             PlaySoundEffect(0x77);
-            v1->mUnk_28 = v2->mX;
-            v1->mUnk_24 = v1->mUnk_24 | 1;
-            v6->mUnk_0c[v6->mUnk_0a ^ 1] = v6->mUnk_0c[v6->mUnk_0a ^ 1] + 2;
-            v12 = data_020ba4cc[data_021100d0].mUnk_06 << 1;
-            if (v6->mUnk_0c[v6->mUnk_0a ^ 1] > v12) {
-                v6->mUnk_0c[data_021100d4[(s16) v1->mUnk_2c].mUnk_0a ^ 1] = v12;
+            work->mPressX = touch->mX;
+            work->mFlags = work->mFlags | ROLL_COATING_PRESSED;
+            piece->mCoats[piece->mCoatSide ^ 1] = piece->mCoats[piece->mCoatSide ^ 1] + 2;
+            maxCoat = gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel << 1;
+            if (piece->mCoats[piece->mCoatSide ^ 1] > maxCoat) {
+                piece->mCoats[gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^ 1] = maxCoat;
             }
-            for (v13 = 0; v13 < 2; v13++) {
-                SetPictureAnim(data_021100fc[v6->mUnk_10 + 2], 0);
-                PlacePicture(data_021100fc[v6->mUnk_10 + 2], data_021100fc[v5 + 8]->mX, data_021100fc[v5 + 8]->mY,
-                             0x15);
-                v6->mUnk_10 = (v6->mUnk_10 + 1) % 6;
+            for (j = 0; j < 2; j++) {
+                SetPictureAnim(gRollCoatingPictures[piece->mNextEffect + 2], 0);
+                PlacePicture(gRollCoatingPictures[piece->mNextEffect + 2], gRollCoatingPictures[i + 8]->mX,
+                             gRollCoatingPictures[i + 8]->mY, 0x15);
+                piece->mNextEffect = (piece->mNextEffect + 1) % 6;
             }
         }
     }
-    v16 = v1->mUnk_24;
-    if ((v16 & 1) == 0) {
+    flags = work->mFlags;
+    if ((flags & ROLL_COATING_PRESSED) == 0) {
         return;
     }
-    if (v2->mTouch != 1) {
-        v1->mUnk_24 = v16 & 0xfffe;
+    if (touch->mTouch != 1) {
+        work->mFlags = flags & 0xfffe;
         return;
     }
-    v17 = v1->mUnk_28;
-    v18 = v2->mX;
-    if (v17 + 0xa >= v18 || data_021100fc[v1->mUnk_2c + 8]->mX > 0x80) {
-        if (v18 >= v17 - 0xa) {
+    pressX = work->mPressX;
+    touchX = touch->mX;
+    if (pressX + 0xa >= touchX || gRollCoatingPictures[work->mPieceIndex + 8]->mX > 0x80) {
+        if (touchX >= pressX - 0xa) {
             return;
         }
-        if (data_021100fc[v1->mUnk_2c + 8]->mX < 0x80) {
+        if (gRollCoatingPictures[work->mPieceIndex + 8]->mX < 0x80) {
             return;
         }
     }
     PlaySoundEffect(0x34);
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
-    data_021100d4[(s16) v1->mUnk_2c].mUnk_00 |= 8;
-    v20 = v2->mX;
-    v21 = v1->mUnk_28 + 0xa;
-    if (v21 < v20) {
-        data_021100d4[(s16) v1->mUnk_2c].mUnk_08 = 4;
+    work->mFlags = work->mFlags & 0xfffe;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mFlags |= ROLL_COATING_PIECE_ROLLING;
+    endX = touch->mX;
+    rightLimit = work->mPressX + 0xa;
+    if (rightLimit < endX) {
+        gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_08 = ROLL_COATING_ROLL_RIGHT;
     } else {
-        data_021100d4[(s16) v1->mUnk_2c].mUnk_08 = 2;
+        gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_08 = ROLL_COATING_ROLL_LEFT;
     }
-    v22 = v1->mUnk_2c;
-    if (data_021100d4[(s16) v22].mUnk_08 == 4) {
-        v23 = data_021100fc[v22 + 8];
-        if (v23->mX == 0x80) {
-            SetPictureAnim(v23, 0);
+    pressedIndex = work->mPieceIndex;
+    if (gRollCoatingPieces[(s16) pressedIndex].mUnk_08 == ROLL_COATING_ROLL_RIGHT) {
+        rightPicture = gRollCoatingPictures[pressedIndex + 8];
+        if (rightPicture->mX == 0x80) {
+            SetPictureAnim(rightPicture, 0);
         } else {
-            SetPictureAnim(v23, 3);
+            SetPictureAnim(rightPicture, 3);
         }
     } else {
-        v24 = data_021100fc[v22 + 8];
-        if (v24->mX == 0x80) {
-            SetPictureAnim(v24, 2);
+        leftPicture = gRollCoatingPictures[pressedIndex + 8];
+        if (leftPicture->mX == 0x80) {
+            SetPictureAnim(leftPicture, 2);
         } else {
-            SetPictureAnim(v24, 1);
+            SetPictureAnim(leftPicture, 1);
         }
     }
-    v25 = v1->mUnk_2c;
-    v26 =
-        data_021100d4[v25].mUnk_08 == 2
-            ? (data_021100d4[v25].mUnk_0c[data_021100d4[v25].mUnk_0a] / data_020ba4cc[data_021100d0].mUnk_06 << 2) + 6
-            : (data_021100d4[v25].mUnk_0c[data_021100d4[v25].mUnk_0a] / data_020ba4cc[data_021100d0].mUnk_06 << 2) + 4;
-    SetPictureAnim(data_021100fc[v25], v26);
-    v1->mUnk_30 = v1->mUnk_30 + 1;
-    v27 = (struct Unk0204cec4U *) AddTask(func_0204cc40, 0x15);
-    v27->mUnk_24 = v1->mUnk_2c;
-    v27->mUnk_1c = &v1->mUnk_24;
-    v27->mUnk_20 = &v1->mUnk_2e;
-    v27->mUnk_28 = &v1->mUnk_30;
+    rolledIndex = work->mPieceIndex;
+    coatAnim = gRollCoatingPieces[rolledIndex].mUnk_08 == ROLL_COATING_ROLL_LEFT
+                   ? (gRollCoatingPieces[rolledIndex].mCoats[gRollCoatingPieces[rolledIndex].mCoatSide] /
+                          gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel
+                      << 2) +
+                         6
+                   : (gRollCoatingPieces[rolledIndex].mCoats[gRollCoatingPieces[rolledIndex].mCoatSide] /
+                          gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel
+                      << 2) +
+                         4;
+    SetPictureAnim(gRollCoatingPictures[rolledIndex], coatAnim);
+    work->mRollingCount = work->mRollingCount + 1;
+    rollWork = (struct RollCoatingNewRollWork *) AddTask(RollCoatingRollPiece, 0x15);
+    rollWork->mPieceIndex = work->mPieceIndex;
+    rollWork->mFlags = &work->mFlags;
+    rollWork->mDoneCount = &work->mDoneCount;
+    rollWork->mRollingCount = &work->mRollingCount;
 }
 
-void func_0204cc40(void) {
-    struct Unk0204c9ecZ *v1;
-    s32 v2;
-    s32 v3;
+void RollCoatingRollPiece(void) {
+    struct RollCoatingRollWork *work;
+    s32 index;
+    s32 maxCoat;
 
-    v1 = GetCurrentTask();
-    data_021100d4[(s16) v1->mUnk_24].mUnk_04++;
-    data_021100fc[v1->mUnk_24 + 8]->mX += data_021100d4[(s16) v1->mUnk_24].mUnk_08 == 4 ? 2 : -2;
-    data_021100fc[v1->mUnk_24]->mX = data_021100fc[v1->mUnk_24 + 8]->mX;
-    v2 = v1->mUnk_24;
-    if (data_021100d4[v2].mUnk_04 == 0xc) {
-        SetPictureAnim(
-            data_021100fc[v2],
-            data_021100d4[v2].mUnk_08 == 2
-                ? (data_021100d4[v2].mUnk_0c[data_021100d4[v2].mUnk_0a ^ 1] / data_020ba4cc[data_021100d0].mUnk_06
-                   << 2) +
-                      7
-                : (data_021100d4[v2].mUnk_0c[data_021100d4[v2].mUnk_0a ^ 1] / data_020ba4cc[data_021100d0].mUnk_06
-                   << 2) +
-                      5);
+    work = GetCurrentTask();
+    gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_04++;
+    gRollCoatingPictures[work->mPieceIndex + 8]->mX +=
+        gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_08 == ROLL_COATING_ROLL_RIGHT ? 2 : -2;
+    gRollCoatingPictures[work->mPieceIndex]->mX = gRollCoatingPictures[work->mPieceIndex + 8]->mX;
+    index = work->mPieceIndex;
+    if (gRollCoatingPieces[index].mUnk_04 == 0xc) {
+        SetPictureAnim(gRollCoatingPictures[index],
+                       gRollCoatingPieces[index].mUnk_08 == ROLL_COATING_ROLL_LEFT
+                           ? (gRollCoatingPieces[index].mCoats[gRollCoatingPieces[index].mCoatSide ^ 1] /
+                                  gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel
+                              << 2) +
+                                 7
+                           : (gRollCoatingPieces[index].mCoats[gRollCoatingPieces[index].mCoatSide ^ 1] /
+                                  gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel
+                              << 2) +
+                                 5);
     }
-    if (data_021100d4[(s16) v1->mUnk_24].mUnk_04 <= 0x1e) {
+    if (gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_04 <= 0x1e) {
         return;
     }
-    data_021100d4[(s16) v1->mUnk_24].mUnk_04 = 0;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_0a ^= 1;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_0c[data_021100d4[(s16) v1->mUnk_24].mUnk_0a ^ 1]++;
-    v3 = data_020ba4cc[data_021100d0].mUnk_06 * 2;
-    if (data_021100d4[(s16) v1->mUnk_24].mUnk_0c[data_021100d4[(s16) v1->mUnk_24].mUnk_0a ^ 1] > v3) {
-        data_021100d4[(s16) v1->mUnk_24].mUnk_0c[data_021100d4[(s16) v1->mUnk_24].mUnk_0a ^ 1] = v3;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mUnk_04 = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^= 1;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^ 1]++;
+    maxCoat = gRollCoatingVariants[gRollCoatingVariant].mCoatPerLevel * 2;
+    if (gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^ 1] >
+        maxCoat) {
+        gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide ^ 1] =
+            maxCoat;
     }
-    if (data_021100d4[(s16) v1->mUnk_24].mUnk_0c[0] >= v3 && data_021100d4[(s16) v1->mUnk_24].mUnk_0c[1] >= v3) {
-        v1->mUnk_00 = func_0204c9ec;
+    if (gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[0] >= maxCoat &&
+        gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[1] >= maxCoat) {
+        work->mUpdateCallback = RollCoatingLiftPiece;
         return;
     }
-    *v1->mUnk_28 = *v1->mUnk_28 - 1;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_00 &= 0xfff7;
-    v1->mUnk_10 = 1;
+    *work->mRollingCount = *work->mRollingCount - 1;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mFlags &= 0xfff7;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_0204c9ec(void) {
-    struct Unk0204c9ecZ *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    s16 v5;
-    s32 v6;
-    s16 *v7;
-    s32 v8;
-    s32 v9;
-    s16 *v10;
+void RollCoatingLiftPiece(void) {
+    struct RollCoatingRollWork *work;
+    s32 lastIndex;
+    struct Unk0210bc6c *piecePicture;
+    struct Unk0210bc6c *coatPicture;
+    s16 baseY;
+    s32 pictureIndex;
+    s16 *doneCount;
+    s32 newIndex;
+    s32 newCoatIndex;
+    s16 *rollingCount;
 
-    v1 = GetCurrentTask();
-    v2 = data_020ba4cc[data_021100d0].mUnk_00 - 1;
-    v3 = data_021100fc[v1->mUnk_24 + 8];
-    v3->mY = v3->mY - 5;
-    v4 = data_021100fc[v1->mUnk_24];
-    v4->mY = v4->mY - 5;
-    v5 = 0x60 - v2 * 0x19;
-    v6 = v1->mUnk_24 + 8;
-    if (data_021100fc[v6]->mY >= -0x32) {
+    work = GetCurrentTask();
+    lastIndex = gRollCoatingVariants[gRollCoatingVariant].mPieceCount - 1;
+    piecePicture = gRollCoatingPictures[work->mPieceIndex + 8];
+    piecePicture->mY = piecePicture->mY - 5;
+    coatPicture = gRollCoatingPictures[work->mPieceIndex];
+    coatPicture->mY = coatPicture->mY - 5;
+    baseY = 0x60 - lastIndex * 0x19;
+    pictureIndex = work->mPieceIndex + 8;
+    if (gRollCoatingPictures[pictureIndex]->mY >= -0x32) {
         return;
     }
-    FreePictureAndClearPointer(&data_021100fc[v6]);
-    FreePictureAndClearPointer(&data_021100fc[v1->mUnk_24]);
-    v7 = v1->mUnk_20;
-    *v7 = *v7 + 1;
-    if (*v1->mUnk_20 < data_020ba4cc[data_021100d0].mUnk_02 || data_021100c8->mCookMode == 4) {
-        data_021100fc[v1->mUnk_24 + 8] = CreatePicture(1, &data_02110190, 0, -1, 0);
-        v8 = v1->mUnk_24;
-        PlacePicture(data_021100fc[v8 + 8], 0x80, (s16) (v5 + v8 * 0x28), (s16) (0x14 - (v8 << 1)));
-        data_021100fc[v1->mUnk_24] = CreatePicture(1, &data_02110190, 0x10, -1, 0);
-        v9 = v1->mUnk_24;
-        PlacePicture(data_021100fc[v9], 0x80, (s16) (v5 + v9 * 0x28), (s16) (0x13 - (v9 << 1)));
+    FreePictureAndClearPointer(&gRollCoatingPictures[pictureIndex]);
+    FreePictureAndClearPointer(&gRollCoatingPictures[work->mPieceIndex]);
+    doneCount = work->mDoneCount;
+    *doneCount = *doneCount + 1;
+    if (*work->mDoneCount < gRollCoatingVariants[gRollCoatingVariant].mGoal || gRollCoatingCooking->mCookMode == 4) {
+        gRollCoatingPictures[work->mPieceIndex + 8] = CreatePicture(1, &gRollCoatingSp10Files, 0, -1, 0);
+        newIndex = work->mPieceIndex;
+        PlacePicture(gRollCoatingPictures[newIndex + 8], 0x80, (s16) (baseY + newIndex * 0x28),
+                     (s16) (0x14 - (newIndex << 1)));
+        gRollCoatingPictures[work->mPieceIndex] = CreatePicture(1, &gRollCoatingSp10Files, 0x10, -1, 0);
+        newCoatIndex = work->mPieceIndex;
+        PlacePicture(gRollCoatingPictures[newCoatIndex], 0x80, (s16) (baseY + newCoatIndex * 0x28),
+                     (s16) (0x13 - (newCoatIndex << 1)));
     }
-    data_021100d4[(s16) v1->mUnk_24].mUnk_0c[0] = 0;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_0c[1] = 0;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_10 = 0;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_0a = 0;
-    data_021100d4[(s16) v1->mUnk_24].mUnk_00 = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[0] = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mCoats[1] = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mNextEffect = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mCoatSide = 0;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mFlags = 0;
     func_0206ce88();
-    v10 = v1->mUnk_28;
-    *v10 = *v10 - 1;
-    v1->mUnk_10 = 1;
+    rollingCount = work->mRollingCount;
+    *rollingCount = *rollingCount - 1;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_0204c9b8(void) {
-    struct Unk02031a8cZ *v1;
+void RollCoatingWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     RequestNextScene(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-void func_0204c8dc(void) {
-    struct Unk0204c8dcZ *v1;
+void SliceOnionInit(void) {
+    struct SliceOnionInitWork *work;
 
-    v1 = GetCurrentTask();
-    func_0204c7f8();
-    func_0204c778();
+    work = GetCurrentTask();
+    SliceOnionLoadScreen();
+    SliceOnionLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    PrintStepTitle(&data_02110060);
-    v1->mUnk_30 = 0;
-    v1->mUnk_3c = 0;
-    v1->mUnk_3a = 0;
-    data_0210fec0 = data_020b9ba8;
+    PrintStepTitle(&gSliceOnionFontFiles);
+    work->mUnk_30 = 0;
+    work->mUnk_3c = 0;
+    work->mUnk_3a = 0;
+    data_0210fec0 = gSliceOnionLayoutData;
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x190);
-    RequestNextScene(0);
+    RequestNextScene(NULL);
     AddTask(func_0204c70c, 0x10);
-    v1->mUnk_00 = UpdateSceneRequest;
-    v1->mUnk_14 = func_0204c8a0;
+    work->mUpdateCallback = UpdateSceneRequest;
+    work->mExitCallback = SliceOnionExit;
     SetDisplaysOn(1);
 }
 
-void func_0204c8a0(void) {
-    s32 v1;
+void SliceOnionExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x16; v1++) {
-        data_0210fed0[v1] = 0;
+    for (i = 0; i < 0x16; i++) {
+        data_0210fed0[i] = NULL;
     }
-    func_0204c744();
+    SliceOnionRelease();
 }
 
-s32 func_0204c7f8(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 SliceOnionLoadScreen(void) {
+    s32 powerControl;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -331,17 +343,17 @@ s32 func_0204c7f8(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, data_020ba28c);
+    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, gSliceOnionBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = powerControl;
+    return powerControl;
 }
 
-void func_0204c778(void) {
-    struct PictureFileNames b0[4] = {
+void SliceOnionLoad(void) {
+    struct PictureFileNames pictureNames[4] = {
         {{0, 0, "data/tonaki/obj/MG014_sp00.NCBR", "data/tonaki/obj/MG014_sp00.NCER", "data/tonaki/obj/MG014_sp00.NANR",
           "data/tonaki/obj/MG014_sp00.NCLR"}},
         {{1, "data/tonaki/obj/MG014_sp11.NCGR", 0, "data/tonaki/obj/MG014_sp11.NCER", "data/tonaki/obj/MG014_sp11.NANR",
@@ -350,23 +362,23 @@ void func_0204c778(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210ff28);
-    LoadPictureFiles(&b0[1], &data_0210ff90);
-    LoadPictureFiles(&b0[2], &data_0210fff8);
-    LoadPictureFiles(&b0[3], &data_02110060);
+    LoadPictureFiles(&pictureNames[0], &data_0210ff28);
+    LoadPictureFiles(&pictureNames[1], &data_0210ff90);
+    LoadPictureFiles(&pictureNames[2], &gSliceOnionMainFontFiles);
+    LoadPictureFiles(&pictureNames[3], &gSliceOnionFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_0204c744(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void SliceOnionRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210ff28;
-    v2 = 0;
+    files = &data_0210ff28;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }

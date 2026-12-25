@@ -4,93 +4,96 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
+#define REMOVE_TENDON_CUT 1
+#define REMOVE_TENDON_TOP_OR_LEFT_END 4
+#define REMOVE_TENDON_BOTTOM_OR_RIGHT_END 8
 struct PictureFileNames;
-struct Unk0204ff68W;
-struct Unk0204ff68Z;
-struct Unk02050234Z;
-struct Unk02050584Y;
-struct Unk0205094cZ;
+struct SteamRect;
+struct SteamPlayWork;
+struct SteamPictureWork;
+struct SteamStartWork;
+struct RemoveTendonResultWork;
 struct PictureFiles;
 struct StageProgress;
 struct Unk0210bc6c;
-struct Unk021108c4;
+struct RemoveTendonTendon;
 
-struct Unk0204ff68W {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+struct SteamRect {
+    /* 0 */ s16 mLeft;
+    /* 2 */ s16 mTop;
+    /* 4 */ s16 mRight;
+    /* 6 */ s16 mBottom;
 };
 
-struct Unk0204ff68Z {
-    /* 00 */ void (*mUnk_00)();
+struct SteamPlayWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ u8 pad_28[0xa];
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38[1];
+    /* 32 */ s16 mStagePlacedCount;
+    /* 34 */ s16 mItemCount;
+    /* 36 */ s16 mPlacedCount;
+    /* 38 */ s16 mIsPlaced[1];
 };
 
-struct Unk02050234Z {
+struct SteamPictureWork {
     /* 00 */ s32 pad_00[13];
-    /* 34 */ s16 mUnk_34;
+    /* 34 */ s16 mItemCount;
 };
 
-struct Unk02050584Y {
-    /* 00 */ void (*mUnk_00)();
+struct SteamStartWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mHeldIndex;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s16 mUnk_38[13];
+    /* 32 */ u16 mStagePlacedCount;
+    /* 34 */ s16 mItemCount;
+    /* 36 */ u16 mPlacedCount;
+    /* 38 */ s16 mIsPlaced[13];
 };
 
-struct Unk0205094cZ {
-    /* 00 */ void (*mUnk_00)();
+struct RemoveTendonResultWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[10];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 2c */ s32 mTendonCount;
+    /* 30 */ s32 mCutCount;
 };
 
-struct Unk021108c4 {
-    /* 00 */ struct Unk0210bc6c *mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+struct RemoveTendonTendon {
+    /* 00 */ struct Unk0210bc6c *mPicture;
+    /* 04 */ s16 mLeft;
+    /* 06 */ s16 mTop;
+    /* 08 */ s16 mRight;
+    /* 0a */ s16 mBottom;
+    /* 0c */ BOOL mIsSideways;
+    /* 10 */ s32 mFlags;
 };
 
-extern struct Unk0204ff68W data_020bab28[];
-extern u8 data_020babc8[];
-extern s32 data_021105e8;
-extern struct PictureFiles data_02110648;
-extern struct PictureFiles data_021106b0;
-extern struct PictureFiles data_02110718;
-extern struct PictureFiles data_02110780;
-extern struct PictureFiles data_021107e8;
-extern struct PictureFiles data_02110850;
-extern struct StageProgress *data_021108b8;
-extern struct Unk021108c4 data_021108c4[];
-extern struct PictureFiles data_021109cc;
+extern struct SteamRect gSteamFlapRects[];
+extern u8 gSteamBgPaletteName[];
+extern s32 gSteamVariant;
+extern struct PictureFiles gSteamSp01Files;
+extern struct PictureFiles gSteamSp02Files;
+extern struct PictureFiles gSteamSp10Files;
+extern struct PictureFiles gSteamKsp00Files;
+extern struct PictureFiles gSteamMainFontFiles;
+extern struct PictureFiles gSteamFontFiles;
+extern struct StageProgress *gRemoveTendonStage;
+extern struct RemoveTendonTendon gRemoveTendonTendons[];
+extern struct PictureFiles gRemoveTendonMainSp00Files;
 
-void func_0204ff68(void);
-void func_02050234(void);
-s32 func_0205054c(void);
-void func_02050560(void);
-void func_02050584(void);
-void func_0205069c(void);
-void func_020506d0(void);
-s32 func_0205078c(void);
-void func_02050834(void);
-void func_02050870(void);
-void func_02050918(void);
-void func_0205094c(void);
-void func_02050a1c(void);
+void SteamPlay(void);
+void SteamCreatePictures(void);
+s32 SteamPrintTitle(void);
+void SteamWaitStart(void);
+void SteamStart(void);
+void SteamRelease(void);
+void SteamLoad(void);
+s32 SteamLoadScreen(void);
+void SteamExit(void);
+void SteamInit(void);
+void RemoveTendonWaitEnd(void);
+void RemoveTendonSetResult(void);
+void RemoveTendonCreateCutPicture(void);

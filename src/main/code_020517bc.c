@@ -17,18 +17,18 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk02110b7c data_02110b7c;
+struct BreakEggPictures gBreakEggPictures;
 
-struct PictureFiles data_02110b9c;
-struct PictureFiles data_02110c04;
+struct PictureFiles gBreakEggSp00Files;
+struct PictureFiles gBreakEggSp10Files;
 
-s16 data_02110b74[4];
-struct PictureFiles data_02110c6c;
-struct PictureFiles data_02110cd4;
-struct PictureFiles data_02110d3c;
+s16 gBreakEggBowlBounds[4];
+struct PictureFiles gBreakEggUpperSp10Files;
+struct PictureFiles gBreakEggMainFontFiles;
+struct PictureFiles gBreakEggFontFiles;
 
-void func_02052390(void) {
-    struct PictureFileNames b0[5] = {
+void BreakEggLoad(void) {
+    struct PictureFileNames pictureNames[5] = {
         {{0, 0, "data/tonaki/obj/MG016_sp00.NCBR", "data/tonaki/obj/MG016_sp00.NCER", "data/tonaki/obj/MG016_sp00.NANR",
           "data/tonaki/obj/MG016_sp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG016_sp10.NCBR", "data/tonaki/obj/MG016_sp10.NCER", "data/tonaki/obj/MG016_sp10.NANR",
@@ -39,334 +39,337 @@ void func_02052390(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    LoadPictureFiles(&b0[0], &data_02110b9c);
-    LoadPictureFiles(&b0[1], &data_02110c04);
-    LoadPictureFiles(&b0[2], &data_02110c6c);
-    LoadPictureFiles(&b0[3], &data_02110cd4);
-    LoadPictureFiles(&b0[4], &data_02110d3c);
+    LoadPictureFiles(&pictureNames[0], &gBreakEggSp00Files);
+    LoadPictureFiles(&pictureNames[1], &gBreakEggSp10Files);
+    LoadPictureFiles(&pictureNames[2], &gBreakEggUpperSp10Files);
+    LoadPictureFiles(&pictureNames[3], &gBreakEggMainFontFiles);
+    LoadPictureFiles(&pictureNames[4], &gBreakEggFontFiles);
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_0205235c(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void BreakEggRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_02110b9c;
-    v2 = 0;
+    files = &gBreakEggSp00Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_020522fc(void) {
-    struct Unk020522fcZ *v1;
+void BreakEggStart(void) {
+    struct BreakEggStartWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_28 = 0;
-    v1->mUnk_24 = 0;
-    v1->mUnk_30 = 0;
-    func_02052234();
-    func_0205209c();
+    work = GetCurrentTask();
+    work->mWaitFrames = 0;
+    work->mFlags = 0;
+    work->mHitCount = 0;
+    BreakEggCreateUpperPictures();
+    BreakEggCreatePictures();
     AddTask(InitClock, 0x15);
     SetClockState(0);
     SetClockFrameCount(0x320);
     func_0206d550(0x10, 3);
-    v1->mUnk_00 = func_020522cc;
+    work->mUpdateCallback = BreakEggWaitStart;
 }
 
-void func_020522cc(void) {
-    void (**v1)();
+void BreakEggWaitStart(void) {
+    void (**work)();
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_02051e14;
+    *work = BreakEggPlay;
 }
 
-void func_02052234(void) {
-    s32 v1;
+void BreakEggCreateUpperPictures(void) {
+    s32 i;
 
-    PrintStepTitle(&data_02110d3c);
-    for (v1 = 0; v1 < 3; v1++) {
-        data_02110b7c.mUnk_00[v1 + 1] = CreatePicture(4, &data_02110c6c, 1, -1, 8);
-        data_02110b7c.mUnk_00[v1 + 1]->mX = v1 * 0x14 + 0x14;
-        data_02110b7c.mUnk_00[v1 + 1]->mY = 0xa0;
-        data_02110b7c.mUnk_00[v1 + 1]->mAlpha = 0;
+    PrintStepTitle(&gBreakEggFontFiles);
+    for (i = 0; i < 3; i++) {
+        gBreakEggPictures.mPictures[i + 1] = CreatePicture(4, &gBreakEggUpperSp10Files, 1, -1, 8);
+        gBreakEggPictures.mPictures[i + 1]->mX = i * 0x14 + 0x14;
+        gBreakEggPictures.mPictures[i + 1]->mY = 0xa0;
+        gBreakEggPictures.mPictures[i + 1]->mAlpha = 0;
     }
 }
 
-void func_0205209c(void) {
-    data_02110b7c.mUnk_00[0] = CreatePicture(1, &data_02110b9c, 0, -1, 0);
-    PlacePicture(data_02110b7c.mUnk_00[0], 0x32, 0x8b, 0xa);
-    data_02110b7c.mUnk_10 = CreatePicture(1, &data_02110c04, 1, -1, 0);
-    PlacePicture(data_02110b7c.mUnk_10, 0xc8, 0x3c, 3);
-    data_02110b7c.mUnk_18 = CreatePicture(1, &data_02110b9c, 4, -1, 0);
-    PlacePicture(data_02110b7c.mUnk_18, 0xc8, 0x3c, (s16) (data_02110b7c.mUnk_10->mPriority - 1));
-    data_02110b7c.mUnk_1c = CreatePicture(1, &data_02110b9c, 2, -1, 0);
-    PlacePicture(data_02110b7c.mUnk_1c, 0x120, 0x9c, (s16) (data_02110b7c.mUnk_00[0]->mPriority - 1));
-    data_02110b7c.mUnk_14 = CreatePicture(1, &data_02110c04, 0, -1, 8);
-    PlacePicture(data_02110b7c.mUnk_14, 0xc8, 0x3c, 0xb);
-    data_02110b7c.mUnk_14->mAlpha = 0;
-    data_02110b74[2] = data_02110b7c.mUnk_00[0]->mX - 0x28;
-    data_02110b74[0] = data_02110b7c.mUnk_00[0]->mX + 0x28;
-    data_02110b74[1] = data_02110b7c.mUnk_00[0]->mY - 0x14;
-    data_02110b74[3] = data_02110b7c.mUnk_00[0]->mY + 0x14;
+void BreakEggCreatePictures(void) {
+    gBreakEggPictures.mPictures[0] = CreatePicture(1, &gBreakEggSp00Files, 0, -1, 0);
+    PlacePicture(gBreakEggPictures.mPictures[0], 0x32, 0x8b, 0xa);
+    gBreakEggPictures.mEggPicture = CreatePicture(1, &gBreakEggSp10Files, 1, -1, 0);
+    PlacePicture(gBreakEggPictures.mEggPicture, 0xc8, 0x3c, 3);
+    gBreakEggPictures.mFrontPicture = CreatePicture(1, &gBreakEggSp00Files, 4, -1, 0);
+    PlacePicture(gBreakEggPictures.mFrontPicture, 0xc8, 0x3c, (s16) (gBreakEggPictures.mEggPicture->mPriority - 1));
+    gBreakEggPictures.mOffsetPicture = CreatePicture(1, &gBreakEggSp00Files, 2, -1, 0);
+    PlacePicture(gBreakEggPictures.mOffsetPicture, 0x120, 0x9c, (s16) (gBreakEggPictures.mPictures[0]->mPriority - 1));
+    gBreakEggPictures.mContentsPicture = CreatePicture(1, &gBreakEggSp10Files, 0, -1, 8);
+    PlacePicture(gBreakEggPictures.mContentsPicture, 0xc8, 0x3c, 0xb);
+    gBreakEggPictures.mContentsPicture->mAlpha = 0;
+    gBreakEggBowlBounds[2] = gBreakEggPictures.mPictures[0]->mX - 0x28;
+    gBreakEggBowlBounds[0] = gBreakEggPictures.mPictures[0]->mX + 0x28;
+    gBreakEggBowlBounds[1] = gBreakEggPictures.mPictures[0]->mY - 0x14;
+    gBreakEggBowlBounds[3] = gBreakEggPictures.mPictures[0]->mY + 0x14;
     ShowYaji(0x8a, 0x56, 0, 2);
 }
 
-void func_02051e14(void) {
-    struct Unk02051e14Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
+void BreakEggPlay(void) {
+    struct BreakEggPlayWork *work;
+    struct TouchState *touch;
+    struct TouchPoint *press;
+    BOOL isOnEgg;
+    s32 touchX;
+    struct Unk0210bc6c *egg;
+    s32 eggX;
+    s32 touchY;
+    s32 eggY;
+    s32 *flags;
+    struct Unk0210bc6c *frontBase;
+    struct Unk0210bc6c *offsetBase;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    v4 = 0;
-    if (GetClockState() == 2 && (v1->mUnk_24 & 2) == 0) {
-        func_02051618();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    press = GetPressedTouch();
+    isOnEgg = FALSE;
+    if (GetClockState() == 2 && (work->mFlags & BREAK_EGG_CRACKED) == 0) {
+        BreakEggSetResult();
         return;
     }
-    v5 = v2->mX;
-    if ((v5 - 0x10 > 0x6a || v2->mY < 0x6b) && v2->mTouch == 1) {
-        v6 = data_02110b7c.mUnk_10;
-        v7 = v6->mX;
-        if (v7 - 0x20 <= v5 && v5 <= v7 + 0x30) {
-            v8 = v2->mY;
-            v9 = v6->mY;
-            if (v9 - 0x20 <= v8 && v8 <= v9 + 0x20) {
-                v4 = 1;
+    touchX = touch->mX;
+    if ((touchX - 0x10 > 0x6a || touch->mY < 0x6b) && touch->mTouch == 1) {
+        egg = gBreakEggPictures.mEggPicture;
+        eggX = egg->mX;
+        if (eggX - 0x20 <= touchX && touchX <= eggX + 0x30) {
+            touchY = touch->mY;
+            eggY = egg->mY;
+            if (eggY - 0x20 <= touchY && touchY <= eggY + 0x20) {
+                isOnEgg = TRUE;
             }
         }
     }
-    if (v4 == 1) {
-        v1->mUnk_24 = v1->mUnk_24 | 1;
+    if (isOnEgg == TRUE) {
+        work->mFlags = work->mFlags | BREAK_EGG_HELD;
         SetYajiState(2);
-        if (v3->mPressed == 1) {
-            data_02110b7c.mUnk_10->mX = v2->mX - 0x10;
-            data_02110b7c.mUnk_10->mY = v2->mY;
-            v1->mUnk_32 = data_02110b7c.mUnk_10->mX;
-            v1->mUnk_34 = data_02110b7c.mUnk_10->mY;
+        if (press->mPressed == 1) {
+            gBreakEggPictures.mEggPicture->mX = touch->mX - 0x10;
+            gBreakEggPictures.mEggPicture->mY = touch->mY;
+            work->mPrevEggX = gBreakEggPictures.mEggPicture->mX;
+            work->mPrevEggY = gBreakEggPictures.mEggPicture->mY;
         }
     }
-    func_02051cb8();
-    if ((v1->mUnk_24 & 0x10) != 0) {
-        func_02051b04();
+    BreakEggDragEgg();
+    if ((work->mFlags & BREAK_EGG_TRACKING) != 0) {
+        BreakEggTrackWeakHit();
     }
-    if ((v1->mUnk_24 & 2) != 0 && IsPictureAnimFinished(data_02110b7c.mUnk_10) != 0) {
-        if ((v1->mUnk_24 & 4) == 0) {
-            SetPictureAnim(data_02110b7c.mUnk_18, 0);
-            SetPictureAnim(data_02110b7c.mUnk_10, 1);
-            v1->mUnk_24 = v1->mUnk_24 | 4;
+    if ((work->mFlags & BREAK_EGG_CRACKED) != 0 && IsPictureAnimFinished(gBreakEggPictures.mEggPicture) != 0) {
+        if ((work->mFlags & BREAK_EGG_OPENING) == 0) {
+            SetPictureAnim(gBreakEggPictures.mFrontPicture, 0);
+            SetPictureAnim(gBreakEggPictures.mEggPicture, 1);
+            work->mFlags = work->mFlags | BREAK_EGG_OPENING;
         } else {
-            v1->mUnk_28 = 0;
-            v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-            v10 = &v1->mUnk_24;
-            v1->mUnk_24 = v1->mUnk_24 & 0xfffb;
-            if ((v1->mUnk_24 & 1) != 0) {
-                *v10 = *v10 & 0xfffe;
+            work->mWaitFrames = 0;
+            work->mFlags = work->mFlags & 0xfffd;
+            flags = &work->mFlags;
+            work->mFlags = work->mFlags & 0xfffb;
+            if ((work->mFlags & BREAK_EGG_HELD) != 0) {
+                *flags = *flags & 0xfffe;
             }
-            data_02110b7c.mUnk_14->mX = data_02110b7c.mUnk_10->mX;
-            data_02110b7c.mUnk_14->mY = data_02110b7c.mUnk_10->mY;
-            data_02110b7c.mUnk_14->mAlpha = 0x1f;
-            v1->mUnk_00 = func_020517bc;
+            gBreakEggPictures.mContentsPicture->mX = gBreakEggPictures.mEggPicture->mX;
+            gBreakEggPictures.mContentsPicture->mY = gBreakEggPictures.mEggPicture->mY;
+            gBreakEggPictures.mContentsPicture->mAlpha = 0x1f;
+            work->mUpdateCallback = BreakEggDropContents;
         }
     }
-    v11 = data_02110b7c.mUnk_10;
-    PlacePicture(data_02110b7c.mUnk_18, v11->mX, v11->mY, (s16) (v11->mPriority - 1));
-    v12 = data_02110b7c.mUnk_10;
-    PlacePicture(data_02110b7c.mUnk_1c, (s16) (v12->mX + 0x58), (s16) (v12->mY + 0x60),
-                 (s16) (data_02110b7c.mUnk_00[0]->mPriority - 1));
+    frontBase = gBreakEggPictures.mEggPicture;
+    PlacePicture(gBreakEggPictures.mFrontPicture, frontBase->mX, frontBase->mY, (s16) (frontBase->mPriority - 1));
+    offsetBase = gBreakEggPictures.mEggPicture;
+    PlacePicture(gBreakEggPictures.mOffsetPicture, (s16) (offsetBase->mX + 0x58), (s16) (offsetBase->mY + 0x60),
+                 (s16) (gBreakEggPictures.mPictures[0]->mPriority - 1));
 }
 
-void func_02051cb8(void) {
-    struct Unk02051cb8Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
+void BreakEggDragEgg(void) {
+    struct BreakEggDragWork *work;
+    struct TouchState *touch;
+    s32 flags;
+    s32 rimFlags;
+    struct Unk0210bc6c *egg;
+    struct Unk0210bc6c *movedEgg;
+    s32 endFlags;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
+    work = GetCurrentTask();
+    touch = GetTouch();
     GetPressedTouch();
-    v3 = v1->mUnk_24;
-    if ((v3 & 1) == 0) {
+    flags = work->mFlags;
+    if ((flags & BREAK_EGG_HELD) == 0) {
         return;
     }
-    if (v2->mTouch != 1) {
-        v1->mUnk_24 = v3 & 0xfffe;
+    if (touch->mTouch != 1) {
+        work->mFlags = flags & 0xfffe;
         return;
     }
-    if (v2->mX > 0x80 && (v3 & 0x20) != 0) {
-        v1->mUnk_24 = v3 & 0xffdf;
+    if (touch->mX > 0x80 && (flags & BREAK_EGG_HIT_RIM) != 0) {
+        work->mFlags = flags & 0xffdf;
     }
-    v4 = v1->mUnk_24;
-    if ((v4 & 2) == 0) {
-        v5 = data_02110b7c.mUnk_10;
-        if (v5->mX > 0x56 && v5->mY < 0x75 && v2->mX - 0x20 <= 0x6a && v2->mY + 0x14 >= 0x6b && (v4 & 0x20) == 0) {
-            v1->mUnk_24 = v4 | 0x20;
-            func_02051b80();
+    rimFlags = work->mFlags;
+    if ((rimFlags & BREAK_EGG_CRACKED) == 0) {
+        egg = gBreakEggPictures.mEggPicture;
+        if (egg->mX > 0x56 && egg->mY < 0x75 && touch->mX - 0x20 <= 0x6a && touch->mY + 0x14 >= 0x6b &&
+            (rimFlags & BREAK_EGG_HIT_RIM) == 0) {
+            work->mFlags = rimFlags | BREAK_EGG_HIT_RIM;
+            BreakEggHitRim();
         }
     }
-    if (v2->mX - 0x10 > 0x6a || v2->mY < 0x6b) {
-        v1->mUnk_32 = data_02110b7c.mUnk_10->mX;
-        v1->mUnk_34 = data_02110b7c.mUnk_10->mY;
-        data_02110b7c.mUnk_10->mX = v2->mX - 0x10;
-        data_02110b7c.mUnk_10->mY = v2->mY;
-        v6 = data_02110b7c.mUnk_10;
-        if (v6->mY < 0x3c) {
-            v6->mY = 0x3c;
+    if (touch->mX - 0x10 > 0x6a || touch->mY < 0x6b) {
+        work->mPrevEggX = gBreakEggPictures.mEggPicture->mX;
+        work->mPrevEggY = gBreakEggPictures.mEggPicture->mY;
+        gBreakEggPictures.mEggPicture->mX = touch->mX - 0x10;
+        gBreakEggPictures.mEggPicture->mY = touch->mY;
+        movedEgg = gBreakEggPictures.mEggPicture;
+        if (movedEgg->mY < 0x3c) {
+            movedEgg->mY = 0x3c;
         }
         return;
     }
-    v7 = v1->mUnk_24;
-    if ((v7 & 1) != 0) {
-        v1->mUnk_24 = v7 & 0xfffe;
+    endFlags = work->mFlags;
+    if ((endFlags & BREAK_EGG_HELD) != 0) {
+        work->mFlags = endFlags & 0xfffe;
     }
 }
 
-void func_02051b80(void) {
-    struct Unk02051b04Z *v1;
-    struct TouchState *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    s16 v5;
-    s16 v6;
-    u16 v7;
+void BreakEggHitRim(void) {
+    struct BreakEggTrackWork *work;
+    struct TouchState *touch;
+    struct Unk0210bc6c *frontBase;
+    struct Unk0210bc6c *offsetBase;
+    s16 moveY;
+    s16 moveX;
+    u16 moveSquared;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v1->mUnk_32 >= 0x80 && v1->mUnk_34 <= 0x60) {
-        data_02110b7c.mUnk_10->mX = 0x6a;
-        data_02110b7c.mUnk_10->mY = 0x6b;
-        v3 = data_02110b7c.mUnk_10;
-        PlacePicture(data_02110b7c.mUnk_18, v3->mX, v3->mY, (s16) (v3->mPriority - 1));
-        v4 = data_02110b7c.mUnk_10;
-        PlacePicture(data_02110b7c.mUnk_1c, (s16) (v4->mX + 0x58), (s16) (v4->mY + 0x60),
-                     (s16) (data_02110b7c.mUnk_00[0]->mPriority - 1));
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (work->mPrevEggX >= 0x80 && work->mPrevEggY <= 0x60) {
+        gBreakEggPictures.mEggPicture->mX = 0x6a;
+        gBreakEggPictures.mEggPicture->mY = 0x6b;
+        frontBase = gBreakEggPictures.mEggPicture;
+        PlacePicture(gBreakEggPictures.mFrontPicture, frontBase->mX, frontBase->mY, (s16) (frontBase->mPriority - 1));
+        offsetBase = gBreakEggPictures.mEggPicture;
+        PlacePicture(gBreakEggPictures.mOffsetPicture, (s16) (offsetBase->mX + 0x58), (s16) (offsetBase->mY + 0x60),
+                     (s16) (gBreakEggPictures.mPictures[0]->mPriority - 1));
     }
-    v5 = v2->mY - v1->mUnk_34;
-    v6 = v2->mX - 0x10 - v1->mUnk_32;
-    v7 = v6 * v6 + v5 * v5;
-    if (v7 >= 0x190) {
-        func_020519cc(v7);
+    moveY = touch->mY - work->mPrevEggY;
+    moveX = touch->mX - 0x10 - work->mPrevEggX;
+    moveSquared = moveX * moveX + moveY * moveY;
+    if (moveSquared >= BREAK_EGG_CRACK_MOVE_SQUARED) {
+        BreakEggCrackEgg(moveSquared);
     } else {
-        v1->mUnk_24 = v1->mUnk_24 | 0x10;
-        v1->mUnk_36 = 0;
-        v1->mUnk_28 = 0;
+        work->mFlags = work->mFlags | BREAK_EGG_TRACKING;
+        work->mMaxMoveSquared = 0;
+        work->mWaitFrames = 0;
     }
-    v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
+    work->mFlags = work->mFlags & 0xfffe;
 }
 
-void func_02051b04(void) {
-    struct Unk02051b04Z *v1;
-    struct TouchState *v2;
-    s16 v3;
-    s16 v4;
-    u16 v5;
+void BreakEggTrackWeakHit(void) {
+    struct BreakEggTrackWork *work;
+    struct TouchState *touch;
+    s16 moveY;
+    s16 moveX;
+    u16 moveSquared;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = v2->mY - v1->mUnk_34;
-    v4 = v2->mX - 0x10 - v1->mUnk_32;
-    v5 = v4 * v4 + v3 * v3;
-    if (v1->mUnk_36 < v5) {
-        v1->mUnk_36 = v5;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    moveY = touch->mY - work->mPrevEggY;
+    moveX = touch->mX - 0x10 - work->mPrevEggX;
+    moveSquared = moveX * moveX + moveY * moveY;
+    if (work->mMaxMoveSquared < moveSquared) {
+        work->mMaxMoveSquared = moveSquared;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (v1->mUnk_28 >= 5) {
-        v1->mUnk_24 = v1->mUnk_24 ^ 0x10;
+    work->mWaitFrames = work->mWaitFrames + 1;
+    if (work->mWaitFrames >= 5) {
+        work->mFlags = work->mFlags ^ BREAK_EGG_TRACKING;
     }
 }
 
-s32 func_020519cc(u32 a0) {
-    struct Unk020519ccZ *v1;
+BOOL BreakEggCrackEgg(u32 moveSquared) {
+    struct BreakEggHitWork *work;
 
-    v1 = GetCurrentTask();
-    if (a0 >= 0xe10) {
-        v1->mUnk_28 = 0;
-        v1->mUnk_30 = 0;
-        SetPictureCell(data_02110b7c.mUnk_10, 3);
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
-        data_02110b7c.mUnk_14->mX = data_02110b7c.mUnk_10->mX;
-        data_02110b7c.mUnk_14->mY = data_02110b7c.mUnk_10->mY;
-        data_02110b7c.mUnk_14->mAlpha = 0x1f;
+    work = GetCurrentTask();
+    if (moveSquared >= BREAK_EGG_SMASH_MOVE_SQUARED) {
+        work->mWaitFrames = 0;
+        work->mHitCount = 0;
+        SetPictureCell(gBreakEggPictures.mEggPicture, 3);
+        work->mFlags = work->mFlags & 0xfffd;
+        work->mFlags = work->mFlags & 0xfffe;
+        gBreakEggPictures.mContentsPicture->mX = gBreakEggPictures.mEggPicture->mX;
+        gBreakEggPictures.mContentsPicture->mY = gBreakEggPictures.mEggPicture->mY;
+        gBreakEggPictures.mContentsPicture->mAlpha = 0x1f;
         PlaySoundEffect(0x5f);
-        v1->mUnk_00 = func_020517bc;
-        return 1;
+        work->mUpdateCallback = BreakEggDropContents;
+        return TRUE;
     }
-    if (a0 >= 0x190) {
-        v1->mUnk_30 = v1->mUnk_30 + 1;
-        if (v1->mUnk_30 >= 3) {
-            v1->mUnk_30 = 0;
-            SetPictureAnim(data_02110b7c.mUnk_10, 0);
-            v1->mUnk_28 = 0;
+    if (moveSquared >= BREAK_EGG_CRACK_MOVE_SQUARED) {
+        work->mHitCount = work->mHitCount + 1;
+        if (work->mHitCount >= BREAK_EGG_CRACK_HIT_COUNT) {
+            work->mHitCount = 0;
+            SetPictureAnim(gBreakEggPictures.mEggPicture, 0);
+            work->mWaitFrames = 0;
             PlaySoundEffect(0x5e);
-            v1->mUnk_24 = v1->mUnk_24 | 2;
+            work->mFlags = work->mFlags | BREAK_EGG_CRACKED;
         } else {
             PlaySoundEffect(0x5d);
             PlaySoundEffect(0x5d);
             PlaySoundEffect(0x5d);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020517bc(void) {
-    struct Unk020517bcZ *v1;
+void BreakEggDropContents(void) {
+    struct BreakEggDropWork *work;
 
-    v1 = GetCurrentTask();
-    if (data_02110b7c.mUnk_14->mY < 0xb4) {
-        data_02110b7c.mUnk_14->mY += 5;
-        if (data_02110b7c.mUnk_14->mX <= 0x56 && data_02110b7c.mUnk_14->mX > 0xf && data_02110b7c.mUnk_14->mY >= 0x7f) {
+    work = GetCurrentTask();
+    if (gBreakEggPictures.mContentsPicture->mY < 0xb4) {
+        gBreakEggPictures.mContentsPicture->mY += 5;
+        if (gBreakEggPictures.mContentsPicture->mX <= 0x56 && gBreakEggPictures.mContentsPicture->mX > 0xf &&
+            gBreakEggPictures.mContentsPicture->mY >= 0x7f) {
             PlaySoundEffect(0x32);
-            data_02110b7c.mUnk_14->mAlpha = 0;
+            gBreakEggPictures.mContentsPicture->mAlpha = 0;
             func_0206ce88();
-            v1->mUnk_2c++;
-            if (v1->mUnk_2c < 3 || data_02110b70->mCookMode == 4) {
-                v1->mUnk_28 = 0;
-                v1->mUnk_00 = func_0205168c;
+            work->mEggCount++;
+            if (work->mEggCount < 3 || gBreakEggCooking->mCookMode == 4) {
+                work->mWaitFrames = 0;
+                work->mUpdateCallback = BreakEggWaitNextEgg;
                 return;
             }
-            func_02051618();
+            BreakEggSetResult();
         }
         return;
     }
-    if (v1->mUnk_28 == 0x14) {
+    if (work->mWaitFrames == 0x14) {
         PlaySoundEffect(0x25);
-        data_02110b7c.mUnk_14->mAlpha = 0;
+        gBreakEggPictures.mContentsPicture->mAlpha = 0;
         SetYajiState(1);
-        v1->mUnk_24 |= 0x40;
-        FreePictureAndClearPointer(&data_02110b7c.mUnk_10);
-        data_02110b7c.mUnk_10 = CreatePicture(1, &data_02110c04, 1, -1, 0);
-        PlacePicture(data_02110b7c.mUnk_10, 0xc8, 0x3c, 3);
-        FreePictureAndClearPointer(&data_02110b7c.mUnk_18);
-        data_02110b7c.mUnk_18 = CreatePicture(1, &data_02110b9c, 4, -1, 0);
-        PlacePicture(data_02110b7c.mUnk_18, data_02110b7c.mUnk_10->mX, data_02110b7c.mUnk_10->mY,
-                     (s16) (data_02110b7c.mUnk_10->mPriority - 1));
-        PlacePicture(data_02110b7c.mUnk_1c, (s16) (data_02110b7c.mUnk_10->mX + 0x58),
-                     (s16) (data_02110b7c.mUnk_10->mY + 0x60), (s16) (data_02110b7c.mUnk_00[0]->mPriority - 1));
-        v1->mUnk_28 = 0;
-        v1->mUnk_00 = func_02051e14;
+        work->mFlags |= BREAK_EGG_WASTED;
+        FreePictureAndClearPointer(&gBreakEggPictures.mEggPicture);
+        gBreakEggPictures.mEggPicture = CreatePicture(1, &gBreakEggSp10Files, 1, -1, 0);
+        PlacePicture(gBreakEggPictures.mEggPicture, 0xc8, 0x3c, 3);
+        FreePictureAndClearPointer(&gBreakEggPictures.mFrontPicture);
+        gBreakEggPictures.mFrontPicture = CreatePicture(1, &gBreakEggSp00Files, 4, -1, 0);
+        PlacePicture(gBreakEggPictures.mFrontPicture, gBreakEggPictures.mEggPicture->mX,
+                     gBreakEggPictures.mEggPicture->mY, (s16) (gBreakEggPictures.mEggPicture->mPriority - 1));
+        PlacePicture(gBreakEggPictures.mOffsetPicture, (s16) (gBreakEggPictures.mEggPicture->mX + 0x58),
+                     (s16) (gBreakEggPictures.mEggPicture->mY + 0x60),
+                     (s16) (gBreakEggPictures.mPictures[0]->mPriority - 1));
+        work->mWaitFrames = 0;
+        work->mUpdateCallback = BreakEggPlay;
         return;
     }
-    v1->mUnk_28++;
+    work->mWaitFrames++;
 }

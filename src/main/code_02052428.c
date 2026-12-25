@@ -327,9 +327,9 @@ void func_020524ec(void) {
 
     v1 = GetCurrentTask();
     func_02052428();
-    func_02052390();
+    BreakEggLoad();
     v2 = GetCooking();
-    data_02110b70 = v2;
+    gBreakEggCooking = v2;
     if (v2->mCookMode != 4) {
         v2->mStage.mStageCount = 3;
     } else {
@@ -339,9 +339,9 @@ void func_020524ec(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    CreateFirstYaji(&data_02110c04);
+    CreateFirstYaji(&gBreakEggSp10Files);
     RequestNextScene(0);
-    AddTask(func_020522fc, 0x10);
+    AddTask(BreakEggStart, 0x10);
     v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_020524b0;
     SetDisplaysOn(1);
@@ -353,9 +353,9 @@ void func_020524b0(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (v1 = 0; v1 < 8; v1++) {
-        data_02110b7c.mUnk_00[v1] = 0;
+        gBreakEggPictures.mPictures[v1] = 0;
     }
-    func_0205235c();
+    BreakEggRelease();
 }
 
 s32 func_02052428(void) {

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-extern struct PictureFiles data_02110448;
+extern struct PictureFiles gWashRiceKsp01Files;
 
-void func_0204ec4c(void);
+void WashRiceCreatePictures(void);

@@ -11,75 +11,75 @@
 #include "main/code_0204de70.h"
 #include "main/code_0204ec4c.h"
 
-struct PictureFiles data_021104b0;
+struct PictureFiles gWashRiceUp00Files;
 
-void func_0204f468(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void WashRiceRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_021103e0;
-    v2 = 0;
+    files = &gWashRiceSp11Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 5);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
 }
 
-void func_0204f3d4(void) {
-    struct Unk0204f3d4Z *v1;
-    s32 v2;
+void WashRiceStart(void) {
+    struct WashRiceStartWork *work;
+    s32 radius;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_32 = 2;
-    v2 = v1->mUnk_30 == 0 ? 0x48 : 0x28;
-    v1->mUnk_42 = v2;
-    func_0204f2b8();
-    func_0204ec4c();
-    v1->mUnk_34 = 0x3e8;
+    work = GetCurrentTask();
+    work->mSpotCount = 2;
+    radius = work->mMode == 0 ? 0x48 : 0x28;
+    work->mRadiusMax = radius;
+    WashRiceCreateUpperPictures();
+    WashRiceCreatePictures();
+    work->mClockFrameCount = 0x3e8;
     AddTask(InitClock, 0x15);
     SetClockState(0);
-    SetClockFrameCount(v1->mUnk_34);
-    v1->mUnk_28 = -1;
-    v1->mUnk_2c = 0;
-    v1->mUnk_2e = 0;
-    v1->mUnk_36 = 0;
-    v1->mUnk_3c = 0;
-    v1->mUnk_3e = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_48 = 0;
-    v1->mUnk_44 = 0;
-    v1->mUnk_00 = func_0204f3a4;
+    SetClockFrameCount(work->mClockFrameCount);
+    work->mStirDirection = WASH_RICE_STIR_NONE;
+    work->mPlayFrames = 0;
+    work->mFadedLayerCount = 0;
+    work->mFlags = 0;
+    work->mStirSpeed = 0;
+    work->mPrevStirSpeed = 0;
+    work->mUnk_40 = 0;
+    work->mCrossedZero = FALSE;
+    work->mIsStirring = FALSE;
+    work->mUpdateCallback = WashRiceWaitStart;
 }
 
-void func_0204f3a4(void) {
-    void (**v1)();
+void WashRiceWaitStart(void) {
+    void (**work)();
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     SetClockState(1);
-    *v1 = func_0204de70;
+    *work = WashRicePlay;
 }
 
-void func_0204f2b8(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    void *v3;
-    struct Unk0210bc6c *v4;
+void WashRiceCreateUpperPictures(void) {
+    struct Unk0210bc6c *firstPicture;
+    struct Unk0210bc6c *secondPicture;
+    void *indicatorPicture;
+    struct Unk0210bc6c *lastPicture;
 
-    PrintStepTitle(&data_02110580);
-    v1 = CreatePicture(4, &data_021104b0, 0, -1, 0);
-    data_0211031c.mUnk_44 = v1;
-    PlacePicture(v1, 0x80, 0x60, 2);
-    v2 = CreatePicture(4, &data_021104b0, 1, -1, 0);
-    data_0211031c.mUnk_70 = v2;
-    PlacePicture(v2, 0x80, 0x78, 1);
-    v3 = CreatePicture(4, &data_021104b0, -1, 0, 0);
-    data_0211031c.mUnk_74 = v3;
-    PlacePicture(v3, 0x10, 0xb4, 0);
-    v4 = CreatePicture(4, &data_021104b0, 0x1c, -1, 0);
-    data_0211031c.mUnk_90 = v4;
-    PlacePicture(v4, 0x80, 0x60, 1);
+    PrintStepTitle(&gWashRiceFontFiles);
+    firstPicture = CreatePicture(4, &gWashRiceUp00Files, 0, -1, 0);
+    gWashRicePictures.mUnk_44 = firstPicture;
+    PlacePicture(firstPicture, 0x80, 0x60, 2);
+    secondPicture = CreatePicture(4, &gWashRiceUp00Files, 1, -1, 0);
+    gWashRicePictures.mUnk_70 = secondPicture;
+    PlacePicture(secondPicture, 0x80, 0x78, 1);
+    indicatorPicture = CreatePicture(4, &gWashRiceUp00Files, -1, 0, 0);
+    gWashRicePictures.mIndicatorPicture = indicatorPicture;
+    PlacePicture(indicatorPicture, 0x10, 0xb4, 0);
+    lastPicture = CreatePicture(4, &gWashRiceUp00Files, 0x1c, -1, 0);
+    gWashRicePictures.mUnk_90 = lastPicture;
+    PlacePicture(lastPicture, 0x80, 0x60, 1);
 }
