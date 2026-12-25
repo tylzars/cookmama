@@ -31,10 +31,10 @@ s32 func_020716e8(void) {
 
     func_0202c490();
     func_0202c3c4();
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
     func_02038554();
-    func_0202e404(0, 1, 5, 4, data_020bff0c);
+    LoadPaletteRange(0, 1, 5, 4, data_020bff0c);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -68,10 +68,10 @@ void func_0207150c(void) {
     OS_SPrintf((char *) (b0[2].mUnk_00.mUnk_04 + 0x16), data_020bfee8, data_02113b5c->mUnk_04);
     OS_SPrintf((char *) (b0[2].mUnk_00.mUnk_0c + 0x16), data_020bfef4, data_02113b5c->mUnk_04);
     OS_SPrintf((char *) (b0[2].mUnk_00.mUnk_14 + 0x16), data_020bff00, data_02113b5c->mUnk_04);
-    func_0202e0b8(&b0[0], &data_02113b6c);
-    func_0202e0b8(&b0[1], &data_02113bd4);
-    func_0202e0b8(&b0[2], &data_02113c3c);
-    func_0202e0b8(&b0[3], &data_02113d0c);
+    LoadPictureFiles(&b0[0], &data_02113b6c);
+    LoadPictureFiles(&b0[1], &data_02113bd4);
+    LoadPictureFiles(&b0[2], &data_02113c3c);
+    LoadPictureFiles(&b0[3], &data_02113d0c);
     func_020383bc(0);
     func_0206ea34(2, &data_02113ca4);
     func_0206ea34(1, &data_02113d74);

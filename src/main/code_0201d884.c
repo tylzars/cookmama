@@ -33,7 +33,7 @@ void func_0201e490(void) {
     void (**v2)();
 
     v1 = func_020197fc();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     if (v1->mUnk_1c != 0) {
         return;
     }
@@ -62,13 +62,13 @@ void func_0201e150(void) {
 
     func_0206e764();
     v1 = func_020197fc();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     switch (v2->mUnk_20) {
         case 0:
-            func_0202ed64();
+            StopMusic();
             func_0202bab0(4, 1);
             func_0202bab0(1, 1);
-            func_0202f318(1);
+            SetTasksPaused(1);
             v2->mUnk_20 = v2->mUnk_20 + 1;
             v2->mUnk_24 = 0;
             break;
@@ -105,7 +105,7 @@ void func_0201e150(void) {
             v10->mUnk_0c = v10->mUnk_0e;
             v2->mUnk_1c = 0;
             v2->mUnk_20 = v2->mUnk_20 + 1;
-            func_0202ec14(0xd);
+            PlaySoundEffect(0xd);
             break;
         case 3:
             v2->mUnk_1c = v2->mUnk_1c + 1;
@@ -149,13 +149,13 @@ void func_0201e150(void) {
             func_0202b1a0((&v2->mUnk_28));
             func_0202bab0(4, 0);
             func_0202bab0(1, 0);
-            func_0202f318(0);
+            SetTasksPaused(0);
             if (v1->mUnk_16 == 4) {
-                func_0202edb0(2);
+                PlayMusic(2);
             } else {
                 v18 = func_0206eab8();
                 v18->mUnk_00 = v18->mUnk_04 * v18->mUnk_00 + v18->mUnk_08;
-                func_0202edb0((u16) ((u16) ((u32) ((v18->mUnk_00 >> 0x10) * 4) >> 0x10) + 3));
+                PlayMusic((u16) ((u16) ((u32) ((v18->mUnk_00 >> 0x10) * 4) >> 0x10) + 3));
             }
             v2->mUnk_10 = 1;
             v2->mUnk_20 = 0x63;
@@ -177,7 +177,7 @@ void func_0201e130(s32 a0) {
 void func_0201e07c(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020d379c = 0;
     func_0201df2c();
     func_0201de94();
@@ -185,27 +185,27 @@ void func_0201e07c(void) {
     if (func_020197fc()->mUnk_16 == 3) {
         func_0201dd98();
     }
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(0);
-    func_0202f564(func_0201d884, 0x10);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(0);
+    AddTask(func_0201d884, 0x10);
     v1->mUnk_00 = func_0201e03c;
     v1->mUnk_14 = func_0201dfd0;
     func_0202c1a0(1);
-    func_0202edb0(7);
+    PlayMusic(7);
 }
 
 void func_0201e03c(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (data_020d379c == 0) {
         return;
     }
-    func_0202ed64();
+    StopMusic();
     v1->mUnk_1c = data_020d379c;
-    v1->mUnk_00 = func_0202f834;
+    v1->mUnk_00 = FadeOutToNextScene;
 }
 
 void func_0201dfd0(void) {
@@ -226,11 +226,11 @@ void func_0201dfd0(void) {
     v3 = &data_020d380c;
     v4 = 0;
     do {
-        func_0202e5e0(v3);
+        ReleasePictureFiles(v3);
         v4++;
         v3++;
     } while (v4 < 7);
-    func_0202e5e0(&data_020d37a4);
+    ReleasePictureFiles(&data_020d37a4);
 }
 
 s32 func_0201df2c(void) {
@@ -268,13 +268,13 @@ void func_0201de94(void) {
 
     if (func_020197fc()->mUnk_16 == 1) {
         func_02019338(&b0[0]);
-        func_0202e4c4(&b0[0], 0);
+        LoadBackground(&b0[0], 0);
     } else {
         func_0202274c((struct Unk0202274c *) &b0[1], func_020197fc()->mUnk_04);
-        func_0202e4c4(&b0[1], 0);
+        LoadBackground(&b0[1], 0);
     }
     *(vu16 *) HW_BG_PLTT = 0x7fdc;
-    func_0202e4c4(&b0[2], 0);
+    LoadBackground(&b0[2], 0);
 }
 
 void func_0201de04(void) {
@@ -295,10 +295,10 @@ void func_0201de04(void) {
     };
 
     for (v5 = 0; v5 < 7; v5++) {
-        func_0202e0b8(&b4[v5], &(&data_020d380c)[v5]);
+        LoadPictureFiles(&b4[v5], &(&data_020d380c)[v5]);
     }
-    func_0202e404(1, 2, 0, 3, data_020a9e14);
-    func_0202e38c(3);
+    LoadPaletteRange(1, 2, 0, 3, data_020a9e14);
+    LoadFontPalette(3);
 }
 
 void func_0201dd98(void) {
@@ -310,10 +310,10 @@ void func_0201dd98(void) {
     };
 
     if (func_020226d0(&b0[0], func_020197fc()->mUnk_00) != 0) {
-        func_0202e0b8(&b0[0], &data_020d37a4);
+        LoadPictureFiles(&b0[0], &data_020d37a4);
         return;
     }
-    func_0202e0b8(&b0[1], &data_020d37a4);
+    LoadPictureFiles(&b0[1], &data_020d37a4);
 }
 
 void func_0201d884(void) {
@@ -326,7 +326,7 @@ void func_0201d884(void) {
     s32 v19;
 
     v1 = func_0206e764();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     v3 = func_020197fc();
     switch (v2->mUnk_20) {
         case 0:
@@ -363,7 +363,7 @@ void func_0201d884(void) {
             }
             func_0202bea8(v2->mUnk_30, 0x2000);
             func_0202bea8(v2->mUnk_34, 0x2000);
-            func_0202ec14(5);
+            PlaySoundEffect(5);
             v2->mUnk_20 = 1;
             break;
         case 1:
@@ -371,7 +371,7 @@ void func_0201d884(void) {
                 return;
             }
             if (v2->mUnk_1c == 0) {
-                func_0202ec14(8);
+                PlaySoundEffect(8);
                 for (v14 = 0; v14 < 6; v14++) {
                     func_0202be24(3, v2->mUnk_2c[v14 + 5]);
                 }
@@ -415,20 +415,20 @@ void func_0201d884(void) {
             if (func_0202bdf4(v2->mUnk_5c) != 1) {
                 return;
             }
-            func_0202f564(func_0201d068, 0x10);
+            AddTask(func_0201d068, 0x10);
             v2->mUnk_20 = v2->mUnk_20 + 1;
             break;
         case 5:
             v2->mUnk_1c = v2->mUnk_1c + 1;
             if (v2->mUnk_1c >= 0x474) {
-                func_0202ec14(2);
+                PlaySoundEffect(2);
                 v2->mUnk_28 = func_02026298;
                 v2->mUnk_20 = 0x63;
             }
             if (v1->mUnk_04 != 1) {
                 return;
             }
-            func_0202ec14(2);
+            PlaySoundEffect(2);
             v2->mUnk_28 = func_02026298;
             v2->mUnk_20 = 0x63;
             break;
@@ -442,7 +442,7 @@ void func_0201d884(void) {
             break;
         case 0x64:
             if (func_0202bdcc(v2->mUnk_30) == 6 && v2->mUnk_1c == 0) {
-                func_0202ec14(6);
+                PlaySoundEffect(6);
                 v2->mUnk_1c = 1;
             }
             if (func_0202bdf4(v2->mUnk_30) != 1) {

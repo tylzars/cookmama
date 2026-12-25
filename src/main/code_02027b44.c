@@ -73,7 +73,7 @@ s32 func_02027e18(void) {
 
     v1 = func_0201943c();
     func_02019758(0);
-    func_0202f7e0();
+    GetSaveData();
     v2 = func_0201955c(0);
     v3 = data_020d4ef4;
     if (v3 != 0) {
@@ -108,16 +108,16 @@ void *func_02027e0c(void) {
 void func_02027d70(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020d4c74 = 0;
     data_020d4c6c = 0;
-    func_0202ed64();
+    StopMusic();
     func_02027c80();
     func_02027b44();
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(0);
-    func_0202f564(func_0202750c, 0x10);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(0);
+    AddTask(func_0202750c, 0x10);
     v1->mUnk_00 = func_02027d30;
     v1->mUnk_14 = func_02027cf0;
     func_0202c1a0(1);
@@ -127,13 +127,13 @@ void func_02027d70(void) {
 void func_02027d30(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (data_020d4c74 == 0) {
         return;
     }
-    func_0202ed64();
+    StopMusic();
     v1->mUnk_1c = data_020d4c74;
-    v1->mUnk_00 = func_0202f834;
+    v1->mUnk_00 = FadeOutToNextScene;
 }
 
 void func_02027cf0(void) {
@@ -146,7 +146,7 @@ void func_02027cf0(void) {
     v1 = &data_020d4c78;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 6);
@@ -195,19 +195,19 @@ void func_02027bac(s32 a0) {
         {{6, "data/is/title/bg/top_U01_bg000.NCGR", 0, "data/is/title/bg/top_U01_bg000.NSCR"}, 0, 2, 3},
     };
 
-    func_0202e4c4(&b4[a0], 0);
+    LoadBackground(&b4[a0], 0);
     if (a0 == 7) {
-        func_0202e404(0, 2, 4, 8, data_020af340);
+        LoadPaletteRange(0, 2, 4, 8, data_020af340);
         return;
     }
     if (a0 == 4) {
-        func_0202e404(0, 1, 1, 8, data_020af364);
+        LoadPaletteRange(0, 1, 1, 8, data_020af364);
         return;
     }
     if (a0 != 5) {
         return;
     }
-    func_0202e404(0, 1, 1, 8, data_020af388);
+    LoadPaletteRange(0, 1, 1, 8, data_020af388);
 }
 
 void func_02027b44(void) {
@@ -230,9 +230,9 @@ void func_02027b44(void) {
     v3 = &data_020d4c78;
     v4 = b0;
     for (v5 = 0; v5 < 6; v5++) {
-        func_0202e0b8(v4, v3);
+        LoadPictureFiles(v4, v3);
         v3++;
         v4++;
     }
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }

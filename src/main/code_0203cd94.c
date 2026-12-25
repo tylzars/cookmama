@@ -12,7 +12,7 @@ void func_0203cd94(void) {
     s32 i;
     s32 f;
 
-    p = func_0202f368();
+    p = GetCurrentTask();
     for (i = 0; i < p->mUnk_2a; i++) {
         f = 1;
         for (j = 0; j < 4; j++) {

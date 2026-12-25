@@ -45,7 +45,7 @@ void func_0203b054(void) {
     s16 v9;
     s16 v10;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e770();
     v4 = 0;
     v5 = 0;
@@ -140,7 +140,7 @@ void func_0203b054(void) {
                 v1->mUnk_2e++;
             }
             v4 = v1->mUnk_2e * 0x1f / 0x1f;
-            func_0202ec14(0x3c);
+            PlaySoundEffect(0x3c);
             data_0210d114[0]->mUnk_1a = v4;
             if (v1->mUnk_2e < 0x1f && v1->mUnk_2e % 0xf == 0 && data_0210d114[0]->mUnk_1a < 0x19) {
                 for (v9 = 0; v9 < 4; v9++) {

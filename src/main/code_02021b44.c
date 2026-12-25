@@ -41,7 +41,7 @@ void func_02021b44(void) {
 
     v1 = func_0206e764();
     v2 = func_020197fc();
-    v3 = func_0202f368();
+    v3 = GetCurrentTask();
     v4 = v3->mUnk_20;
     switch (v4) {
         case 0:
@@ -49,19 +49,19 @@ void func_02021b44(void) {
             if (v5 == 0) {
                 func_02038384(0);
                 v3->mUnk_14 = func_02021ae8;
-                func_0202ed64();
+                StopMusic();
             } else if (v5 == 0x1b) {
-                func_0202ebc4(-1);
+                StopSound(-1);
             } else if (v5 == 0x1c) {
-                func_0202ec14(0x11);
+                PlaySoundEffect(0x11);
             }
             v3->mUnk_1c++;
             if (v3->mUnk_1c <= 0x1e) {
                 return;
             }
-            func_0202edb0(8);
-            func_0202eb60(v3->mUnk_34);
-            func_0202eb48(1);
+            PlayMusic(8);
+            SetMusicVolume(v3->mUnk_34);
+            PauseMusic(1);
             v3->mUnk_1c = 0;
             v3->mUnk_20 = -1;
             func_0202bab0(4, 1);
@@ -105,7 +105,7 @@ void func_02021b44(void) {
                 func_0201f4a0(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0xf);
                 func_0201f4ec(v2->mUnk_3c[v2->mUnk_38].mUnk_04 + 0xf, func_0202df58(2));
             }
-            func_0202ec14(0x14 - v2->mUnk_3c[v2->mUnk_38].mUnk_04);
+            PlaySoundEffect(0x14 - v2->mUnk_3c[v2->mUnk_38].mUnk_04);
             break;
         case 2:
             if (func_0202bdcc(v3->mUnk_3c) < 0xa) {
@@ -164,7 +164,7 @@ void func_02021b44(void) {
                 v3->mUnk_20 = 0x63;
                 v12 = v3->mUnk_40;
                 func_0202bfe4(v12, v12->mUnk_18 + 3);
-                func_0202eb48(0);
+                PauseMusic(0);
             }
             if (func_0202bdf4(v3->mUnk_38) == 0) {
                 return;
@@ -185,17 +185,17 @@ void func_02021b44(void) {
         case 0x63:
             v3->mUnk_34 += 4;
             func_0202adb8(&v3->mUnk_34, 0, 0x7f);
-            func_0202eb60(v3->mUnk_34);
+            SetMusicVolume(v3->mUnk_34);
             if (v3->mUnk_1c == 8) {
                 switch (v2->mUnk_3c[v2->mUnk_38].mUnk_04) {
                     case 0:
-                        func_0202ed98(0x100);
+                        SetMusicTempoRatio(0x100);
                         break;
                     case 1:
-                        func_0202ed98(0xc0);
+                        SetMusicTempoRatio(0xc0);
                         break;
                     case 2:
-                        func_0202ed98(0x80);
+                        SetMusicTempoRatio(0x80);
                         break;
                 }
             }
@@ -233,16 +233,16 @@ void func_02021b44(void) {
             if (v2->mUnk_1a != 3) {
                 return;
             }
-            func_0202eb60(0x7f);
+            SetMusicVolume(0x7f);
             v20 = v2->mUnk_16;
             if (v20 == 1 || v20 == 3) {
                 if (v2->mUnk_38 != v2->mUnk_3a - 1) {
-                    func_0202ed64();
+                    StopMusic();
                 }
             } else {
-                func_0202ed64();
+                StopMusic();
             }
-            func_0202ec14(2);
+            PlaySoundEffect(2);
             v3->mUnk_20 = 0xc7;
             break;
     }

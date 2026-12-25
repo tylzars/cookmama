@@ -56,7 +56,7 @@ void func_02023ab0(void) {
     func_0202dd68(4);
     if (func_02018f0c() != 0) {
         if (func_020194b8() == 0x4c) {
-            func_0202ec14(0x14);
+            PlaySoundEffect(0x14);
             func_0201f4a0(0x38);
             func_0201f4ec(0x38, data_020d4bfc);
             return;

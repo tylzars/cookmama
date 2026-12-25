@@ -43,7 +43,7 @@ void func_0204de70(void) {
     s16 v13;
     s16 v14;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e770();
     if (func_02038374() == 2) {
         v3 = data_0211031c.mUnk_74->mUnk_06;
@@ -127,7 +127,7 @@ void func_0204de70(void) {
                     v1->mUnk_3c++;
                     v1->mUnk_48 = 0;
                     v1->mUnk_36 |= 8;
-                    func_0202ec14(data_020ba808[data_021102c8].mUnk_02);
+                    PlaySoundEffect(data_020ba808[data_021102c8].mUnk_02);
                 }
             } else if ((v6 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v6) {
                 v1->mUnk_28 = -1;
@@ -147,7 +147,7 @@ void func_0204de70(void) {
                 v1->mUnk_3c--;
                 v1->mUnk_48 = 0;
                 v1->mUnk_36 |= 8;
-                func_0202ec14(data_020ba808[data_021102c8].mUnk_02);
+                PlaySoundEffect(data_020ba808[data_021102c8].mUnk_02);
             }
         } else if ((v6 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v6) {
             v1->mUnk_28 = -1;
@@ -228,7 +228,7 @@ void func_0204de70(void) {
     }
     if ((v1->mUnk_2e == 0 && data_0211031c.mUnk_74->mUnk_06 >= 0x70) ||
         (v1->mUnk_2e == 1 && data_0211031c.mUnk_74->mUnk_06 >= 0xc8)) {
-        v10 = (struct Unk0204ddb8Z *) func_0202f564(func_0204ddb8, 0x15);
+        v10 = (struct Unk0204ddb8Z *) AddTask(func_0204ddb8, 0x15);
         v10->mUnk_1e = v1->mUnk_2e;
         v10->mUnk_1c = 0;
         v1->mUnk_2e++;
@@ -258,7 +258,7 @@ void func_0204de70(void) {
         }
         if (data_0211031c.mUnk_74->mUnk_06 == 0xf0) {
             if (data_0211031c.mUnk_74->mUnk_06 == 0xf0) {
-                v11 = (struct Unk0204dba4Z *) func_0202f564(func_0204dba4, 0x15);
+                v11 = (struct Unk0204dba4Z *) AddTask(func_0204dba4, 0x15);
                 v11->mUnk_28 = 0;
                 v11->mUnk_24 = v1->mUnk_2a;
                 v11->mUnk_26 = v1->mUnk_3c;
@@ -282,7 +282,7 @@ void func_0204de70(void) {
                     }
                 }
             }
-            func_0202ec14(data_020ba808[data_021102c8].mUnk_04);
+            PlaySoundEffect(data_020ba808[data_021102c8].mUnk_04);
             func_0203773c(2);
             if ((v1->mUnk_36 & 4) != 0) {
                 func_0202b1a0(&data_0211031c.mUnk_18);

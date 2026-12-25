@@ -64,9 +64,9 @@ void func_0202c570(void) {
     G3X_InitMtxStack();
     func_0202c4f8();
     func_0202c1e8();
-    func_0202e770();
+    InitRenderers();
     func_0202c15c();
-    func_0202f000();
+    InitVBlankIntr();
 }
 
 void func_0202c4f8(void) {

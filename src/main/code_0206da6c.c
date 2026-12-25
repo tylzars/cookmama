@@ -36,7 +36,7 @@ void func_0206e644(void) {
     MIC_Init();
     PM_SetAmp(1);
     PM_SetAmpGain(2);
-    data_02113964 = func_0202e6ac(0x80, 0, 0x20);
+    data_02113964 = AllocMemory(0x80, 0, 0x20);
     data_0211396c.mCallback = (PMSleepCallback) func_0206e630;
     data_0211396c.mArg = 0;
     PM_AppendPostSleepCallback(&data_0211396c);
@@ -91,7 +91,7 @@ s32 func_0206e53c(void) {
 void func_0206e510(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e5d4();
     v1->mUnk_00 = func_0206e54c;
     v1->mUnk_14 = func_0206e5b0;
@@ -142,15 +142,15 @@ s32 func_0206e37c(s32 a0) {
 void func_0206e2e8(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_021138d4 = 0;
     func_0206e238();
     func_0206e1f0();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(0);
-    func_0202f564(func_0206e1bc, 0x10);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(0);
+    AddTask(func_0206e1bc, 0x10);
     v1->mUnk_00 = func_0206e2ac;
     v1->mUnk_14 = func_0206e294;
     func_0202c1a0(1);
@@ -160,11 +160,11 @@ void func_0206e2ac(void) {
     struct Unk02008cf8B *v1;
     void (*v2)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = data_021138d4;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = func_0202f834;
+        v1->mUnk_00 = FadeOutToNextScene;
         data_021138d4 = 0;
     }
 }
@@ -188,17 +188,17 @@ void func_0206e1f0(void) {
     struct Unk020226d0 b0 = {
         {0, 0, "data/yama/sp/MG_mess00*.NCBR", "data/yama/sp/MG_mess000.NCER", 0, "data/yama/sp/MG_mess000.NCLR"}};
 
-    func_0202e0b8(&b0, &data_021138d8);
+    LoadPictureFiles(&b0, &data_021138d8);
 }
 
 void func_0206e1dc(void) {
-    func_0202e5e0(&data_021138d8);
+    ReleasePictureFiles(&data_021138d8);
 }
 
 void func_0206e1bc(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e0b4();
     *v1 = func_0206e090;
 }
@@ -207,7 +207,7 @@ void func_0206e0b4(void) {
     struct Unk0206e0b4Y *v1;
     struct Unk020d3328 *v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     v1->mUnk_1c = func_0202b024(1, &data_021138d8, 0, -1, 1);
     v1->mUnk_1c->mUnk_06 = 0x80;
@@ -229,7 +229,7 @@ void func_0206e0b4(void) {
 void func_0206e090(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0202cab4() == 0) {
         *v1 = func_0206df94;
     }
@@ -245,7 +245,7 @@ void func_0206df94(void) {
     struct Unk0206df94Y *v7;
     struct Unk0206df94Z *v8;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = 0x1000;
     v1->mUnk_28 = v1->mUnk_28 + 1;
     v3 = v1->mUnk_28;
@@ -276,7 +276,7 @@ void func_0206df2c(void) {
     struct Unk020226d0 b0 = {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER",
                               "data/com/obj/MG_yaji00.NANR", "data/com/obj/MG_yaji00.NCLR"}};
 
-    func_0202e0b8(&b0, data_0211386c);
+    LoadPictureFiles(&b0, data_0211386c);
     func_0206df1c(data_0211386c);
     data_02113844[0]->mUnk_14 = func_0206da04;
 }
@@ -296,7 +296,7 @@ void func_0206de84(void *a0, s32 a1) {
     if (((struct Unk0206de84Z **) data_02113844)[a1]) {
         return;
     }
-    ((struct Unk0206de84Z **) data_02113844)[a1] = (struct Unk0206de84Z *) func_0202f564(func_0206da6c, 0x12);
+    ((struct Unk0206de84Z **) data_02113844)[a1] = (struct Unk0206de84Z *) AddTask(func_0206da6c, 0x12);
     ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_1c = a0;
     ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_24 = 0;
     ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_2c = a1;
@@ -408,7 +408,7 @@ void func_0206dbb0(s32 a0, s32 a1) {
 void func_0206da6c(void) {
     struct Unk0206da6cY *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (v1->mUnk_24 != 7) {
         if (v1->mUnk_24 == 2 || v1->mUnk_24 == 4 || v1->mUnk_24 == 6) {
             v1->mUnk_20->mUnk_1a = 0;

@@ -49,7 +49,7 @@ void func_02039284(void) {
     s32 v3;
     struct Unk020b6438 *v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e764();
     v3 = v1->mUnk_30;
     v4 = data_0210cc20;
@@ -75,7 +75,7 @@ void func_020390ac(void) {
     struct Unk020b6438 *v5;
     u32 v6;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e764();
     v2 = (v1->mUnk_28 - 1) / data_0210cc24->mUnk_00;
     v3 = 0;
@@ -99,7 +99,7 @@ void func_020390ac(void) {
             if (v1->mUnk_3c < data_0210cc2c.mUnk_00) {
                 func_0202b1a0((&data_0210cc3c[v2]));
                 func_02038fdc();
-                func_0202e5e0(&data_0210ce48);
+                ReleasePictureFiles(&data_0210ce48);
                 v1->mUnk_24 = 0;
                 v1->mUnk_3a = -1;
                 v1->mUnk_00 = func_02039f88;
@@ -131,7 +131,7 @@ void func_02038fdc(void) {
     struct Unk020390acZ *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     for (v2 = 0; v2 < 0xa; v2++) {
         if (data_0210cc3c[v2 + 2]) {
             func_0202b1a0((&data_0210cc3c[v2 + 2]));
@@ -150,7 +150,7 @@ void func_02038fdc(void) {
 void func_02038fa8(void) {
     struct Unk02031a8cZ *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e764();
     if (func_02019808() != 3) {
         return;
@@ -163,7 +163,7 @@ void func_02038f70(void) {
     struct Unk020390acZ *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_3c == 2 ? 1 : 2;
     func_0203773c(v2);
     func_02038384(0);
@@ -174,7 +174,7 @@ void func_02038e60(s32 a0) {
     s32 v1;
     struct Unk0210bc6c *v2;
 
-    v1 = ((struct Unk020390acZ *) func_0202f368())->mUnk_28 % data_0210cc24->mUnk_00 + 2;
+    v1 = ((struct Unk020390acZ *) GetCurrentTask())->mUnk_28 % data_0210cc24->mUnk_00 + 2;
     if (a0 == 1 || a0 == 4) {
         v2 = data_0210cc3c[v1];
         data_0210cc34.mUnk_02 = v2->mUnk_08 - 0xf;
@@ -201,7 +201,7 @@ void func_02038db8(void) {
     struct Unk02008cf8B *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc()->mUnk_14;
     if (v2 >= 3) {
         v2 = 2;
@@ -209,12 +209,12 @@ void func_02038db8(void) {
     data_0210ca50 = v2;
     func_02038cd4();
     func_02038c38();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(1);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(1);
     func_020380f0(0);
-    func_0202f564(func_02038b8c, 0x10);
+    AddTask(func_02038b8c, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_02038d7c;
     func_0202c1a0(1);
@@ -244,9 +244,9 @@ s32 func_02038cd4(void) {
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
-    func_0202e404(0, 1, 5, 8, data_020b60e4);
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, data_020b60e4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -264,12 +264,12 @@ void func_02038c38(void) {
     };
 
     func_020379c8(&b0[0], 0x18, data_0210ca50 + 0xa);
-    func_0202e0b8(&b0[1], &data_0210cae8);
-    func_0202e0b8(&b0[2], &data_0210cb50);
-    func_0202e0b8(&b0[3], &data_0210cbb8);
-    func_0202e0b8(&b0[0], &data_0210ca80);
+    LoadPictureFiles(&b0[1], &data_0210cae8);
+    LoadPictureFiles(&b0[2], &data_0210cb50);
+    LoadPictureFiles(&b0[3], &data_0210cbb8);
+    LoadPictureFiles(&b0[0], &data_0210ca80);
     func_020383bc(0);
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_02038c04(void) {
@@ -279,7 +279,7 @@ void func_02038c04(void) {
     v1 = &data_0210ca80;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 4);
@@ -288,12 +288,12 @@ void func_02038c04(void) {
 void func_02038b8c(void) {
     struct Unk02038748Z *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_1c = 0;
     v1->mUnk_24 = 0;
     func_02038b48();
     func_020389a0();
-    func_0202f564(func_02038288, 0x15);
+    AddTask(func_02038288, 0x15);
     func_02038384(0);
     func_02038394((s16) (data_020b5eac[data_0210ca50].mUnk_06 * 0x3c));
     v1->mUnk_00 = func_02038b5c;
@@ -302,7 +302,7 @@ void func_02038b8c(void) {
 void func_02038b5c(void) {
     struct Unk02038748Z *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0201e140() != 0) {
         return;
     }
@@ -354,12 +354,12 @@ void func_02038748(void) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk0202f35c *v9;
+    struct Task *v9;
     s32 v10;
     s32 v12;
     s32 v13;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e770();
     if (func_02038374() == 2) {
         func_0203773c(2);
@@ -388,10 +388,10 @@ void func_02038748(void) {
             if ((v8 & 8) == 0) {
                 return;
             }
-            func_0202ec14(0x57);
+            PlaySoundEffect(0x57);
             func_0202bfe4(data_0210ca5c[v1->mUnk_24], 5);
             v1->mUnk_1c = v1->mUnk_1c & 0xffb3;
-            v9 = func_0202f564(func_02038698, 0x15);
+            v9 = AddTask(func_02038698, 0x15);
             v9->mUnk_24 = v1->mUnk_24;
             v9->mUnk_20 = 0;
             v1->mUnk_24 = v1->mUnk_24 + 1;

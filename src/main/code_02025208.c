@@ -30,7 +30,7 @@ void func_02025a3c(void) {
     s32 v3;
 
     func_0206e764();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     switch (v1->mUnk_20) {
         case 0:
@@ -38,11 +38,11 @@ void func_02025a3c(void) {
             data_020d4590 = 1;
             func_02025820(v1);
             func_02024e64(data_020d458c);
-            func_0202f564(func_02023e84, 0x10);
-            func_0202f564(func_020232a0, 0x10)->mUnk_24 = 3;
-            func_0202f564(func_020232a0, 0x10)->mUnk_24 = 2;
-            func_0202f564(func_020232a0, 0x10)->mUnk_24 = 1;
-            func_0202f564(func_020232a0, 0x10)->mUnk_24 = 0;
+            AddTask(func_02023e84, 0x10);
+            AddTask(func_020232a0, 0x10)->mUnk_24 = 3;
+            AddTask(func_020232a0, 0x10)->mUnk_24 = 2;
+            AddTask(func_020232a0, 0x10)->mUnk_24 = 1;
+            AddTask(func_020232a0, 0x10)->mUnk_24 = 0;
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 1:
@@ -58,14 +58,14 @@ void func_02025a3c(void) {
             }
             func_0202bea8(v1->mUnk_28, 0x2000);
             func_0202bea8(v1->mUnk_2c, 0x2000);
-            func_0202ec14(5);
+            PlaySoundEffect(5);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 2:
             if (func_0202bdf4(v1->mUnk_28) != 1) {
                 return;
             }
-            func_0202ec14(0x15);
+            PlaySoundEffect(0x15);
             data_020d4590 = 0;
             func_0202577c();
             v1->mUnk_20 = 0xa;
@@ -81,11 +81,11 @@ void func_02025a3c(void) {
             func_0202bea8(v1->mUnk_2c, 0x2000);
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 0x4d;
-            func_0202ec14(0x16);
+            PlaySoundEffect(0x16);
             break;
         case 0x4d:
             if (func_0202bdcc(v1->mUnk_28) == 6 && v1->mUnk_1c == 0) {
-                func_0202ec14(6);
+                PlaySoundEffect(6);
                 v1->mUnk_1c = 1;
             }
             if (data_020d4590 == 6) {
@@ -96,7 +96,7 @@ void func_02025a3c(void) {
             }
             v1->mUnk_1c = v1->mUnk_1c + 1;
             if (v1->mUnk_1c > 8) {
-                func_0202ec14(5);
+                PlaySoundEffect(5);
                 func_0202be24(1, v1->mUnk_28);
                 func_0202be24(1, v1->mUnk_2c);
                 v3 = data_020d4598;
@@ -112,8 +112,8 @@ void func_02025a3c(void) {
                     }
                     func_02024e64(data_020d458c);
                 } else {
-                    func_0202f564(func_02025208, 0x10);
-                    func_0202f564(func_02024f6c, 0x10);
+                    AddTask(func_02025208, 0x10);
+                    AddTask(func_02024f6c, 0x10);
                 }
                 func_020257d8((struct Unk020257d8Z *) v1);
                 v1->mUnk_20 = 2;
@@ -131,7 +131,7 @@ void func_02025a3c(void) {
             break;
         case 0x58:
             data_020d4590 = 0;
-            func_0202f564(func_02022cdc, 0x10);
+            AddTask(func_02022cdc, 0x10);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 0x59:
@@ -196,7 +196,7 @@ void func_0202577c(void) {
         return;
     }
     for (v1 = 0; v1 < 2; v1++) {
-        func_0202f564(func_0202544c, 0x20)->mUnk_24 = v1;
+        AddTask(func_0202544c, 0x20)->mUnk_24 = v1;
     }
 }
 
@@ -220,7 +220,7 @@ void func_0202544c(void) {
     s32 v17;
     s32 v18;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
@@ -305,7 +305,7 @@ void func_0202544c(void) {
                         data_020d458c = 0;
                     }
                 }
-                func_0202ec14(7);
+                PlaySoundEffect(7);
                 data_020d4588 = 1;
             }
             v1->mUnk_20 = 2;
@@ -334,7 +334,7 @@ void func_02025208(void) {
     struct Unk0210bc6c *v14;
     struct Unk0210bc6c *v15;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:

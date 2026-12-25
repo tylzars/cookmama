@@ -20,7 +20,7 @@ void *func_0201803c(void) {
     if (!v1) {
         return v1;
     }
-    func_0202e680(v1);
+    FreeMemory(v1);
     data_020c8184 = 0;
     return &data_020c8184;
 }

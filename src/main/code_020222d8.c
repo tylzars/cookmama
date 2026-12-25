@@ -29,7 +29,7 @@ void func_020228b4(void) {
     s32 v8;
     struct Unk0210bc6c *v9;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     switch (v1->mUnk_20) {
         case 0:
             v1->mUnk_30 = func_0202b024(1, data_020d471c, -1, 0xc, 2);
@@ -123,7 +123,7 @@ s32 func_020227c4(s32 a0, s32 a1) {
 
     v1 = 3;
     v2 = func_020197fc();
-    v3 = (struct Unk020227c4X *) func_0202f7e0();
+    v3 = (struct Unk020227c4X *) GetSaveData();
     if (a0 == 0) {
         v4 = v2->mUnk_16;
         if ((u16) (s16) (v4 - 1) <= 1) {
@@ -203,7 +203,7 @@ s32 func_0202262c(s32 a0) {
 
     v1 = 0;
     v2 = func_02019758(a0);
-    v3 = (struct Unk02019480Y *) func_0202f7e0();
+    v3 = (struct Unk02019480Y *) GetSaveData();
     for (v4 = 0; v2->mUnk_18[v4] != 0; v4++) {
         v5 = v2->mUnk_18[v4];
         if (v5 > 0x128) {
@@ -224,7 +224,7 @@ void func_020225ac(void) {
     struct Unk020225acZ *v1;
     struct Unk020d3328 *v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     if (func_0206e37c(1) != 8) {
         return;
@@ -237,7 +237,7 @@ void func_020225ac(void) {
     }
     v1->mUnk_2c = func_02038374();
     func_02038384(0);
-    func_0202f318(1);
+    SetTasksPaused(1);
     v1->mUnk_20 = 0;
     v1->mUnk_00 = func_020222d8;
 }
@@ -247,7 +247,7 @@ void func_020222d8(void) {
 
     func_0206e764();
     func_020197fc();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     switch (v1->mUnk_20) {
         case 0:
             v1->mUnk_1c = v1->mUnk_1c + 1;
@@ -279,7 +279,7 @@ void func_020222d8(void) {
             func_02019a14();
             v1->mUnk_30 = func_0202b024(4, func_020383b0(), 4, -1, 0x800);
             func_0202b014(v1->mUnk_30, 0x80, 0x60, 1);
-            func_0202eb78(0);
+            SetMasterVolume(0);
             break;
         case 1:
             v1->mUnk_20 = v1->mUnk_20 + 1;
@@ -317,9 +317,9 @@ void func_020222d8(void) {
             func_0202bab0(4, 0);
             func_0202bab0(1, 0);
             func_0202ba58(0x8000, 0);
-            func_0202eb78(0x7f);
+            SetMasterVolume(0x7f);
             v1->mUnk_00 = func_020225ac;
-            func_0202f318(0);
+            SetTasksPaused(0);
             break;
         case 0x63:
             break;

@@ -92,7 +92,7 @@ void func_02072024(void) {
     s32 v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_2c;
     if (v2 == 0x10) {
         return;
@@ -112,7 +112,7 @@ void func_02071e7c(void) {
     s32 v7;
     s32 v8;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_2c;
     if (v2 == 0) {
         v3 = v1->mUnk_20;
@@ -156,7 +156,7 @@ void func_02071cb8(void) {
     struct Unk0210bc6c *v6;
     s32 v7;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (v1->mUnk_2c == 0) {
         v2 = v1->mUnk_20;
         v2->mUnk_10 = v2->mUnk_06 < 0x80 ? 0x6000 : 0xa000;
@@ -194,7 +194,7 @@ void func_02071ba8(void) {
     s32 v4;
     s32 v5;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_2c = 0;
     v2 = data_0207c53c;
     v3 = (u16) (0xc000 / (data_02113ddc + 1) * (v1->mUnk_28 + 1) - 0x2000) >> 4 << 1;
@@ -216,7 +216,7 @@ void func_02071af4(void) {
     struct Unk02071984X *v1;
     struct Unk02072ac8Z *v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_24;
     v1->mUnk_1c =
         func_0202b024(4, data_02113ebc, data_02113de4[data_02113de8->mUnk_04[v2->mUnk_24[v2->mUnk_44]]].mUnk_00, -1, 0);
@@ -236,7 +236,7 @@ void func_02071984(void) {
     s32 v6;
     s32 v7;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_24;
     if (v2->mUnk_54 == 1) {
         v3 = v1->mUnk_2c;
@@ -276,7 +276,7 @@ void func_02071984(void) {
 void *func_020718dc(void) {
     struct Unk0210bc6c *v1;
 
-    func_0202d308(3, 0x80, 0xb0, 0, data_02113ff4, (u8 *) data_020c1fb4[data_02113de8->mUnk_00 - 0xa][func_0202f6d0()],
+    func_0202d308(3, 0x80, 0xb0, 0, data_02113ff4, (u8 *) data_020c1fb4[data_02113de8->mUnk_00 - 0xa][GetLanguage()],
                   -1, 0x10, 1);
     v1 = func_0202b024(1, data_02113f24, 8, -1, 0);
     v1->mUnk_06 = 0x80;
@@ -289,7 +289,7 @@ void func_020717ec(void) {
     struct Unk020d3328 *v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     v3 = 0;
     data_020bf654 = 1;
@@ -302,13 +302,13 @@ void func_020717ec(void) {
     data_02113b5c = &data_020bfaf8[data_020bf654];
     func_020716e8();
     func_0207150c();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(1);
-    func_0202f564(func_020713c0, 0x10);
-    v1->mUnk_00 = func_020717b0;
-    v1->mUnk_14 = func_02071790;
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(1);
+    AddTask(func_020713c0, 0x10);
+    v1->mUpdateCallback = func_020717b0;
+    v1->mExitCallback = func_02071790;
     func_0202c1a0(1);
 }
 
@@ -316,11 +316,11 @@ void func_020717b0(void) {
     struct Unk0202f834Z *v1;
     void (*v2)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = data_02113b60;
     if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = func_0202f834;
+        v1->mNextSceneFunc = v2;
+        v1->mUpdateCallback = FadeOutToNextScene;
         data_02113b60 = 0;
     }
 }

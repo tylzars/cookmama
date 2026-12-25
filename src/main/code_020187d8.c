@@ -28,7 +28,7 @@ s32 func_02019480(s32 a0) {
     struct Unk02019480Y *v1;
     s32 v2;
 
-    v1 = (struct Unk02019480Y *) func_0202f7e0();
+    v1 = (struct Unk02019480Y *) GetSaveData();
     for (v2 = 0; v2 < 0x51; v2++) {
         if (a0 == v1->mUnk_0c[v2].mUnk_00) {
             return v2;
@@ -45,7 +45,7 @@ s32 func_0201943c(void) {
     s32 v1;
 
     v1 = func_020193f4();
-    v2 = (struct Unk02019480Y *) func_0202f7e0();
+    v2 = (struct Unk02019480Y *) GetSaveData();
     v3 = 0;
     v4 = 0;
     if (v1 > 0) {
@@ -81,7 +81,7 @@ s32 func_020193bc(s32 a0) {
     struct Unk02019480Y *v1;
     s32 v2;
 
-    v1 = (struct Unk02019480Y *) func_0202f7e0();
+    v1 = (struct Unk02019480Y *) GetSaveData();
     v2 = 0;
     do {
         if (a0 == v1->mUnk_ae[v2].mUnk_00) {
@@ -117,7 +117,7 @@ s32 func_020192e8(s32 a0) {
     s32 v3;
 
     v1 = func_020197fc();
-    v2 = (struct Unk02019480Y *) func_0202f7e0();
+    v2 = (struct Unk02019480Y *) GetSaveData();
     v3 = v1->mUnk_16;
     if (v3 == 1) {
         if (v2->mUnk_0c[v1->mUnk_00].mUnk_01 < a0) {
@@ -160,7 +160,7 @@ void func_020191f0(void) {
 
     v1 = func_020194b8() + 1;
     v2 = func_020197fc();
-    v3 = func_0202f7e0();
+    v3 = GetSaveData();
     if (v2->mUnk_16 != 1) {
         return;
     }
@@ -190,7 +190,7 @@ void func_02019118(void) {
     struct Unk020a5780 *v6;
 
     v1 = func_020197fc();
-    v2 = func_0202f7e0();
+    v2 = GetSaveData();
     v3 = func_0201955c(0);
     if (v1->mUnk_16 != 1) {
         return;
@@ -255,10 +255,10 @@ void func_02018f1c(void) {
 
     v1 = 0;
     v2 = func_02019674(0);
-    v3 = (struct Unk02019480Y *) func_0202f7e0();
+    v3 = (struct Unk02019480Y *) GetSaveData();
     v4 = func_0201955c(0);
-    func_020537c4(v3, 0, 0x108);
-    func_0202f7c4();
+    func_020537c4(v3, 0, SAVE_DATA_SIZE);
+    SetSaveDataMagic();
     for (v6 = 0; v2[v6] != 0; v6++) {
     }
     v5 = v6;
@@ -309,7 +309,7 @@ void func_02018e44(void) {
          1},
     };
 
-    func_0202e4c4(&b0[data_020d3310], 0);
+    LoadBackground(&b0[data_020d3310], 0);
 }
 
 void func_02018e40(void) {}
@@ -324,12 +324,12 @@ void func_02018e24(void) {}
 void func_02018dc0(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020d3310 = 0;
     func_02018ea0();
     func_02018e28();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f224(0);
+    AddTask(func_0202caf0, 0xff01);
+    AddCommonTasks(0);
     v1->mUnk_00 = func_02018d50;
     v1->mUnk_14 = func_02018e24;
     func_0202c1a0(1);
@@ -338,19 +338,19 @@ void func_02018dc0(void) {
 void func_02018d5c(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020d3310 = 1;
     func_02018ea0();
     func_02018e28();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f224(0);
+    AddTask(func_0202caf0, 0xff01);
+    AddCommonTasks(0);
     v1->mUnk_00 = func_02018d50;
     v1->mUnk_14 = func_02018e24;
     func_0202c1a0(1);
 }
 
 void func_02018d50(void) {
-    func_0202f368();
+    GetCurrentTask();
 }
 
 void func_02018cc8(s32 a0) {

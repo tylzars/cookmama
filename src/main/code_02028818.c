@@ -16,7 +16,7 @@ void func_02028818(void) {
     s32 v3;
     struct Unk02019544 *v4;
     struct Unk0202d4f8 *v5;
-    struct Unk02028818X *v2 = &((struct Unk02028818Y *) func_0202f7e0())->mUnk_ae;
+    struct Unk02028818X *v2 = &((struct Unk02028818Y *) GetSaveData())->mUnk_ae;
     char *b0[11] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " "};
 
     func_0202dd68(4);
@@ -51,7 +51,7 @@ void func_02028818(void) {
                 func_0201f4ec(0x27, data_020d5228);
                 break;
             case 1:
-                if (func_0203047c() != 3) {
+                if (GetDownloadState() != 3) {
                     func_0201f4a0(0x28);
                     func_0201f4ec(0x28, data_020d5228);
                 } else {

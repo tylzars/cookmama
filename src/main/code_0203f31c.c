@@ -45,7 +45,7 @@ void func_0203f31c(void) {
     s32 v35;
     s32 v36;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v3 = func_0206e770();
     v2 = v1->mUnk_24;
     if ((v2 & 1) == 0) {
@@ -62,7 +62,7 @@ void func_0203f31c(void) {
     if ((v2 & 2) == 0) {
         v1->mUnk_28 = v1->mUnk_28 + 1;
         if (v1->mUnk_28 == 0x10) {
-            func_0202ec14(0x29);
+            PlaySoundEffect(0x29);
         }
         if (v1->mUnk_28 < 0x10) {
             return;
@@ -115,7 +115,7 @@ void func_0203f31c(void) {
                     data_0210ddc4.mUnk_28->mUnk_08 = 0x4c;
                     data_0210ddc4.mUnk_58->mUnk_08 = 0x4c;
                     if ((v1->mUnk_24 & 0x1000) != 0) {
-                        func_0202ec14(0x2b);
+                        PlaySoundEffect(0x2b);
                         v1->mUnk_2a = v1->mUnk_2a + 1;
                         v1->mUnk_24 = v1->mUnk_24 & 0xefff;
                     }
@@ -153,7 +153,7 @@ void func_0203f31c(void) {
                 func_0202bfe4(data_0210ddc4.mUnk_00[v12 + 0xb], 6);
             }
         }
-        func_0202ec14(0x1f);
+        PlaySoundEffect(0x1f);
         if (v1->mUnk_2e < 0xa) {
             do {
                 v23 = func_0206eab8();
@@ -193,7 +193,7 @@ void func_0203f31c(void) {
         for (v12 = 0; v12 < 8; v12++) {
             func_0202b1a0((&data_0210ddc4.mUnk_00[v12 + 0x19]));
         }
-        func_0202ebc4(0x2c);
+        StopSound(0x2c);
         func_0206de68(0xc1, 0x4c, 0, 4);
         return;
     }
@@ -208,7 +208,7 @@ void func_0203f31c(void) {
         return;
     }
     if (v3->mUnk_04 != 1) {
-        func_0202ec14(0x19);
+        PlaySoundEffect(0x19);
         v1->mUnk_24 = v1->mUnk_24 & 0xdfff;
         v34 = data_0210ddc4.mUnk_28->mUnk_06;
         v35 = v34 - 0x38;

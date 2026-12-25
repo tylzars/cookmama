@@ -52,7 +52,7 @@ void func_020416dc(void) {
     struct Unk020416dcY *v4;
     struct Unk020416dcZ *v5;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_2a + 6;
     if (v1->mUnk_48 > 0) {
         v1->mUnk_46 = 0;
@@ -95,7 +95,7 @@ void func_02041654(void) {
     struct Unk02041654Y *v3;
     struct Unk02041654Y *v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mUnk_1c + 0xb];
     v2->mUnk_0c = v2->mUnk_0c + 0xc8;
     v3 = ((struct Unk02041654Y **) data_0210e3a8)[v1->mUnk_1c + 0xb];
@@ -112,7 +112,7 @@ void func_02041654(void) {
 void func_02041620(void) {
     struct Unk02031a8cZ *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e764();
     if (func_02019808() != 3) {
         return;
@@ -126,7 +126,7 @@ void func_02041548(void) {
     struct Unk020d3328 *v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     data_0210e05c = &v2->mUnk_30;
     if (v2->mUnk_16 != 4) {
@@ -140,13 +140,13 @@ void func_02041548(void) {
     }
     func_02041454();
     func_02041398();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(1);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(1);
     func_0206df2c();
     func_020380f0(0);
-    func_0202f564(func_02041190, 0x10);
+    AddTask(func_02041190, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_0204150c;
     func_0202c1a0(1);
@@ -176,10 +176,10 @@ s32 func_02041454(void) {
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
     *(volatile s32 *) 0x4000018 = 0x28;
-    func_0202e404(0, 1, 5, 8, (void *) ((s32) data_020b7fd4));
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b7fd4));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -201,14 +201,14 @@ void func_02041398(void) {
     };
 
     func_020379c8(&b0[1], 0x18, data_0210e058 + 0xa);
-    func_0202e0b8(&b0[0], &data_0210e134);
-    func_0202e0b8(&b0[1], &data_0210e19c);
-    func_0202e0b8(&b0[2], &data_0210e204);
-    func_0202e0b8(&b0[3], &data_0210e26c);
-    func_0202e0b8(&b0[4], &data_0210e2d4);
-    func_0202e0b8(&b0[5], &data_0210e33c);
+    LoadPictureFiles(&b0[0], &data_0210e134);
+    LoadPictureFiles(&b0[1], &data_0210e19c);
+    LoadPictureFiles(&b0[2], &data_0210e204);
+    LoadPictureFiles(&b0[3], &data_0210e26c);
+    LoadPictureFiles(&b0[4], &data_0210e2d4);
+    LoadPictureFiles(&b0[5], &data_0210e33c);
     func_020383bc(0);
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_02041364(void) {
@@ -218,7 +218,7 @@ void func_02041364(void) {
     v1 = &data_0210e134;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 6);
@@ -241,7 +241,7 @@ void func_02041190(void) {
     s32 v3;
     s32 v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_020197fc();
     data_0210e05c->mUnk_01 = 3;
     v1->mUnk_38 = 3;
@@ -271,20 +271,20 @@ void func_02041190(void) {
 }
 
 void func_020410b4(void) {
-    struct Unk02041190Z *v1 = func_0202f368();
+    struct Unk02041190Z *v1 = GetCurrentTask();
     struct Unk02040c0cZ *v2;
     s32 v3;
     char *b0[5] = {"%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama", "%n #for Mama"};
 
     func_020537c4(data_0210e074, 0x20, 0x20);
-    func_020537ac(data_0210e074, b0[func_0202f6d0()]);
+    func_020537ac(data_0210e074, b0[GetLanguage()]);
     if (func_0201e140() != 0) {
         return;
     }
-    func_0202ec14(0x26);
+    PlaySoundEffect(0x26);
     func_0202db24((char *) data_0210e074, v1->mUnk_2a[0]);
     func_02037f5c(data_0210e074);
-    v2 = (struct Unk02040c0cZ *) func_0202f564(func_02040c0c, 0x15);
+    v2 = (struct Unk02040c0cZ *) AddTask(func_02040c0c, 0x15);
     v2->mUnk_1c = &v1->mUnk_24;
     v2->mUnk_20 = 0;
     v2->mUnk_2c = v1->mUnk_38;
@@ -295,7 +295,7 @@ void func_020410b4(void) {
 }
 
 s32 func_02041094(void) {
-    func_0202f368();
+    GetCurrentTask();
     return func_02019b4c(&data_0210e33c);
 }
 

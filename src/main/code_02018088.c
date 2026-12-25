@@ -82,7 +82,7 @@ s32 func_020185f4(u8 *a0) {
         func_0201678c(4);
         return 0;
     }
-    v2 = func_0202e6ac(v1, 0, 0x10);
+    v2 = AllocMemory(v1, 0, 0x10);
     data_020c8184 = v2;
     if (v2 == 0) {
         return 0;

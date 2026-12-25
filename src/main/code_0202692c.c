@@ -24,7 +24,7 @@ void func_0202692c(void) {
     struct Unk0210bc6c **v11;
     s32 v12;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:

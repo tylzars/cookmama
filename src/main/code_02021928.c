@@ -30,7 +30,7 @@ void func_02021ae8(struct Unk02021928Z *a0) {
     v3 = &data_020d44a8;
     v4 = 0;
     do {
-        func_0202e5e0(v3);
+        ReleasePictureFiles(v3);
         v4++;
         v3++;
     } while (v4 < 2);
@@ -63,9 +63,9 @@ void func_020219f4(void) {
     v4 = func_020537a0(v3) - 6;
     v3[v4] = v2 + 0x31;
     for (v5 = 0; v5 < 2; v5++) {
-        func_0202e0b8(&b0[v5], &(&data_020d44a8)[v5]);
+        LoadPictureFiles(&b0[v5], &(&data_020d44a8)[v5]);
     }
-    func_0202e404(1, 2, 6, 3, data_020ae538);
+    LoadPaletteRange(1, 2, 6, 3, data_020ae538);
 }
 
 void func_02021928(struct Unk02021928Z *a0) {

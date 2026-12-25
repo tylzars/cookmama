@@ -45,7 +45,7 @@ void func_0204ddb8(void) {
     struct Unk0210bc6c *v3;
     struct Unk0210bc6c *v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_1c = v1->mUnk_1c + 1;
     v2 = v1->mUnk_1c;
     if (v2 % 3 != 0) {
@@ -67,7 +67,7 @@ void func_0204dba4(void) {
     s16 v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = ABS(v1->mUnk_26) * 0x64;
     v1->mUnk_28++;
     if (v1->mUnk_28 < 0x14) {
@@ -129,7 +129,7 @@ void func_0204da2c(void) {
     s16 v5;
     s16 v6;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     for (v2 = 0; v2 <= v1->mUnk_32; v2++) {
         if (func_0202bdf4(data_0211031c.mUnk_00[v2 + 7]) != 0 && func_0204da2c_inline(0xa) == 0) {
             func_0202bfe4(data_0211031c.mUnk_00[v2 + 7], func_0204da2c_inline(2));
@@ -148,7 +148,7 @@ void func_0204da2c(void) {
 void func_0204d9e8(void) {
     struct Unk0204d9e8Z *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e764();
     if (v1->mUnk_30 == 0) {
         func_0204da2c();
@@ -166,7 +166,7 @@ void func_0204d90c(void) {
     s32 v3;
     struct Unk0210b878B *v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     data_021100c8 = v2;
     v3 = v2->mUnk_14;
@@ -182,12 +182,12 @@ void func_0204d90c(void) {
     v4->mUnk_01 = 7;
     func_0204d828();
     func_0204d77c();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(1);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(1);
     func_020380f0(0);
-    func_0202f564(func_0204d630, 0x10);
+    AddTask(func_0204d630, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_0204d8d0;
     func_0202c1a0(1);
@@ -217,9 +217,9 @@ s32 func_0204d828(void) {
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
-    func_0202e404(0, 1, 5, 8, data_020ba508);
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, data_020ba508);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -237,12 +237,12 @@ void func_0204d77c(void) {
     };
 
     func_020379c8(&b0[1], 0x18, data_020ba4cc[data_021100d0].mUnk_04);
-    func_0202e0b8(&b0[0], &data_02110128);
-    func_0202e0b8(&b0[1], &data_02110190);
-    func_0202e0b8(&b0[2], &data_021101f8);
-    func_0202e0b8(&b0[3], &data_02110260);
+    LoadPictureFiles(&b0[0], &data_02110128);
+    LoadPictureFiles(&b0[1], &data_02110190);
+    LoadPictureFiles(&b0[2], &data_021101f8);
+    LoadPictureFiles(&b0[3], &data_02110260);
     func_020383bc(0);
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_0204d748(void) {
@@ -252,7 +252,7 @@ void func_0204d748(void) {
     v1 = &data_02110128;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 4);
@@ -265,7 +265,7 @@ void func_0204d630(void) {
     s32 v3;
     struct Unk020d3328 *v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     func_0204d5ec();
     func_0204d404();
@@ -286,7 +286,7 @@ void func_0204d630(void) {
     v1->mUnk_2c = 0;
     v1->mUnk_2e = 0;
     v1->mUnk_30 = 0;
-    func_0202f564(func_02038288, 0x15);
+    AddTask(func_02038288, 0x15);
     func_02038384(0);
     if (v2->mUnk_16 != 4) {
         func_02038394(data_020ba4cc[data_021100d0].mUnk_08);
@@ -300,7 +300,7 @@ void func_0204d630(void) {
 void func_0204d600(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0201e140() != 0) {
         return;
     }
@@ -316,7 +316,7 @@ void func_0204d404(void) {
     s32 v1;
     s16 v2;
 
-    func_0202f368();
+    GetCurrentTask();
     v2 = 0x60 - (data_020ba4cc[data_021100d0].mUnk_00 - 1) * 0x19;
     for (v1 = 0; v1 < data_020ba4cc[data_021100d0].mUnk_00; v1++) {
         data_021100fc[v1 + 8] = func_0202b024(1, &data_02110190, 0, -1, 0);

@@ -55,9 +55,9 @@ s32 func_02033e20(void) {
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
-    func_0202e404(0, 1, 5, 8, (void *) ((s32) data_020b45c4));
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b45c4));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -79,14 +79,14 @@ void func_02033d64(void) {
     };
 
     func_020379c8(&b0[1], 0x18, data_0210b87c->mUnk_02);
-    func_0202e0b8(&b0[0], &data_0210b9f8);
-    func_0202e0b8(&b0[1], &data_0210ba60);
-    func_0202e0b8(&b0[2], &data_0210bac8);
-    func_0202e0b8(&b0[4], &data_0210bb98);
-    func_0202e0b8(&b0[5], &data_0210bc00);
-    func_0202e0b8(&b0[3], &data_0210bb30);
+    LoadPictureFiles(&b0[0], &data_0210b9f8);
+    LoadPictureFiles(&b0[1], &data_0210ba60);
+    LoadPictureFiles(&b0[2], &data_0210bac8);
+    LoadPictureFiles(&b0[4], &data_0210bb98);
+    LoadPictureFiles(&b0[5], &data_0210bc00);
+    LoadPictureFiles(&b0[3], &data_0210bb30);
     func_020383bc(0);
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_02033d30(void) {
@@ -96,7 +96,7 @@ void func_02033d30(void) {
     v1 = &data_0210b9f8;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 6);
@@ -106,7 +106,7 @@ void func_02033c40(void) {
     struct Unk02033c40Z *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_020197fc();
     v1->mUnk_24 = 0;
     v1->mUnk_28 = 0;
@@ -129,18 +129,18 @@ void func_02033c40(void) {
     func_02033b1c();
     func_020335b0();
     func_02034394(&data_0210b9f8, &data_0210bc00);
-    func_0202f564(func_0206e510, 0x15);
+    AddTask(func_0206e510, 0x15);
     v1->mUnk_00 = func_02033c10;
 }
 
 void func_02033c10(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0201e140() != 0) {
         return;
     }
-    func_0202ec14(0x2e);
+    PlaySoundEffect(0x2e);
     *v1 = func_02032a5c;
 }
 

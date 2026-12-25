@@ -40,7 +40,7 @@ void func_0206ef28(void) {
     s32 v4;
     s32 v5;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     if (func_0206cb6c() == 0) {
         return;
@@ -89,24 +89,24 @@ void func_0206ed6c(void) {
     struct Unk020bf1b4 *v7;
     s32 v8;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_48 = v1->mUnk_48 + 1;
     v2 = data_02113a1c;
     if (v2 == 3) {
         v3 = v1->mUnk_48 - 1;
-        func_0202ec14(0x45);
+        PlaySoundEffect(0x45);
     } else if (v2 == 4 || v2 == 1) {
         v3 = v1->mUnk_48 - 1;
-        func_0202ec14(0x44);
+        PlaySoundEffect(0x44);
     } else if (v2 == 5) {
         v3 = v1->mUnk_48 <= 5 ? v1->mUnk_48 - 1 : 0xa - v1->mUnk_48;
-        func_0202ec14(0x44);
+        PlaySoundEffect(0x44);
     } else if (v2 == 7 || v2 == 8) {
         v3 = v1->mUnk_48 <= 3 ? v1->mUnk_48 - 1 : 3;
-        func_0202ec14(0x44);
+        PlaySoundEffect(0x44);
     } else {
         v3 = v1->mUnk_48 != 1;
-        func_0202ec14(0x44);
+        PlaySoundEffect(0x44);
     }
     v4 = func_0202b024(1, &data_02113a8c, 0, v3, 0);
     v5 = data_02113a20;
@@ -127,7 +127,7 @@ void func_0206ed08(s32 a0, s32 a1, s32 a2) {
     if (data_02113a08.mUnk_00[a0]) {
         return;
     }
-    data_02113a08.mUnk_00[a0] = func_0202e6ac(a1 * 0x14, 0, 0x10);
+    data_02113a08.mUnk_00[a0] = AllocMemory(a1 * 0x14, 0, 0x10);
     data_02113a08.mUnk_00[a0]->mUnk_08 = 0;
     data_02113a08.mUnk_00[a0]->mUnk_0c = a2;
     data_021139f8[a0] = a1;
@@ -140,7 +140,7 @@ void func_0206ecd8(s32 a0) {
     if (!v1) {
         return;
     }
-    func_0202e680(v1);
+    FreeMemory(v1);
     data_02113a08.mUnk_00[a0] = 0;
 }
 
@@ -254,12 +254,12 @@ void func_0206ea34(s32 a0, struct Unk020d34c4 *a1) {
 
     if ((a0 & 1) != 0) {
         b0.mUnk_00.mUnk_00 = 1;
-        func_0202e0b8(&b0, a1);
+        LoadPictureFiles(&b0, a1);
     } else if ((a0 & 2) != 0) {
         b0.mUnk_00.mUnk_00 = 2;
-        func_0202e0b8(&b0, a1);
+        LoadPictureFiles(&b0, a1);
     }
-    func_0202e38c(a0);
+    LoadFontPalette(a0);
 }
 
 void *func_0206e94c(s32 a0, s32 a1) {

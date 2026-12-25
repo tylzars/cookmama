@@ -5,7 +5,7 @@
 #include "main/code_0201c690.h"
 
 struct Unk02025f2cZ;
-struct Unk0202f35c;
+struct Task;
 struct Unk02037fd8V;
 struct Unk020383bcT;
 struct Unk020383bcU;

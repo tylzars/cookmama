@@ -20,7 +20,7 @@ void func_0204f468(void) {
     v1 = &data_021103e0;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 5);
@@ -30,14 +30,14 @@ void func_0204f3d4(void) {
     struct Unk0204f3d4Z *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_32 = 2;
     v2 = v1->mUnk_30 == 0 ? 0x48 : 0x28;
     v1->mUnk_42 = v2;
     func_0204f2b8();
     func_0204ec4c();
     v1->mUnk_34 = 0x3e8;
-    func_0202f564(func_02038288, 0x15);
+    AddTask(func_02038288, 0x15);
     func_02038384(0);
     func_02038394(v1->mUnk_34);
     v1->mUnk_28 = -1;
@@ -55,7 +55,7 @@ void func_0204f3d4(void) {
 void func_0204f3a4(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0201e140() != 0) {
         return;
     }

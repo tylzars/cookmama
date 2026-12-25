@@ -6,7 +6,7 @@
 
 struct Unk0210bc6c;
 struct Unk02025f2cZ;
-struct Unk0202f35c;
+struct Task;
 struct Unk0206c3d4Y;
 struct Unk0206c3d4Z;
 struct Unk0206c8d4Z;
@@ -32,7 +32,7 @@ struct Unk0206c3d4Z {
 struct Unk0206c8d4Z {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0202f35c *mUnk_1c;
+    /* 1c */ struct Task *mUnk_1c;
 };
 
 struct Unk0211372cB {

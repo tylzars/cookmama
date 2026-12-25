@@ -19,7 +19,7 @@ void func_0202304c(s32 a0) {
 
     v1 = func_020194b8();
     v2 = func_02019758(0);
-    func_0202f7e0();
+    GetSaveData();
     func_020537c4(data_020d45a8, 0, 0xa2);
     switch (a0) {
         case 0:
@@ -69,7 +69,7 @@ void func_02022cdc(void) {
     s32 v3;
 
     v1 = func_0206e764();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     switch (v2->mUnk_20) {
         case 0:
             v2->mUnk_28 = func_0202b024(1, data_020d471c, 0, -1, 1);
@@ -90,7 +90,7 @@ void func_02022cdc(void) {
                 v2->mUnk_28->mUnk_0e += 0x200;
                 if (v2->mUnk_1c == 6) {
                     func_02023dac();
-                    func_0202ec14(0x15);
+                    PlaySoundEffect(0x15);
                 }
             } else if (v2->mUnk_1c <= 0xb) {
                 v2->mUnk_28->mUnk_0c -= 0x100;
@@ -114,7 +114,7 @@ void func_02022cdc(void) {
                 v2->mUnk_28->mUnk_0e = v2->mUnk_28->mUnk_0c;
                 if (v2->mUnk_1c == 4) {
                     func_0202dd68(3);
-                    func_0202ec14(0x16);
+                    PlaySoundEffect(0x16);
                 }
             } else {
                 v2->mUnk_28->mUnk_0e = 0;

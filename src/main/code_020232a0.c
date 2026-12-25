@@ -46,7 +46,7 @@ void func_020232a0(void) {
     s32 v29;
 
     v1 = func_020197fc();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     switch (v2->mUnk_20) {
         case 0:
             v4 = v2->mUnk_24;
@@ -107,7 +107,7 @@ void func_020232a0(void) {
                 return;
             }
             if (v2->mUnk_24 == 0) {
-                func_0202ec14(0x15);
+                PlaySoundEffect(0x15);
             }
             v2->mUnk_1c = 0;
             v2->mUnk_20 = 1;
@@ -157,7 +157,7 @@ void func_020232a0(void) {
             }
             if (v20 <= 9) {
                 if (v20 == 4 && v2->mUnk_24 == 0 && data_020d4590 == 0) {
-                    func_0202ec14(0x16);
+                    PlaySoundEffect(0x16);
                 }
                 v23 = v2->mUnk_44;
                 v23->mUnk_0c = v23->mUnk_0c - 0x200;
@@ -211,7 +211,7 @@ void func_020232a0(void) {
                     func_0202c03c(v2->mUnk_44, v2->mUnk_24 + 9);
                     if (v2->mUnk_24 == 0) {
                         data_020d4590 = 0;
-                        func_0202ec14(3);
+                        PlaySoundEffect(3);
                         if (data_020d4598 == 0) {
                             return;
                         }
@@ -249,7 +249,7 @@ void func_020232a0(void) {
                         data_020d457c = data_020d45a4;
                         data_020d4594 = 1;
                     }
-                    func_0202ec14(2);
+                    PlaySoundEffect(2);
                     break;
                 case 3:
                     if (data_020d4590 != 0) {
@@ -269,7 +269,7 @@ void func_020232a0(void) {
                         data_020d457c = 0;
                         data_020d45a4 = 0;
                         data_020d4594 = 1;
-                        func_0202ec14(3);
+                        PlaySoundEffect(3);
                         v2->mUnk_20 = 2;
                         return;
                     }
@@ -281,7 +281,7 @@ void func_020232a0(void) {
                     data_020d458c = 0;
                     data_020d4590 = 0;
                     v2->mUnk_40 = func_0201f3dc;
-                    func_0202ec14(3);
+                    PlaySoundEffect(3);
                     data_020d4594 = 1;
                     v2->mUnk_20 = 2;
                     return;

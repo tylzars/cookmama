@@ -755,7 +755,7 @@ s32 func_0201f4ec(s32 a0, void *a1) {
 }
 
 struct Unk0202d4f8 *func_0201f4a0(s32 a0) {
-    data_020ad4d8[a0].mUnk_18 = data_020acf38[a0][func_0202f6d0()];
+    data_020ad4d8[a0].mUnk_18 = data_020acf38[a0][GetLanguage()];
     return &data_020ad4d8[a0];
 }
 
@@ -766,32 +766,32 @@ struct Unk0202d4f8 *func_0201f48c(s32 a0) {
 void func_0201f3dc(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020d3aec = 0;
     func_020537c4(func_020197fc(), 0, 0x180);
     func_0201f2b4();
     func_0201f20c();
     func_0201f1a4();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(0);
-    func_0202f564(func_0201f118, 0x10);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(0);
+    AddTask(func_0201f118, 0x10);
     v1->mUnk_00 = func_0201f3a8;
     v1->mUnk_14 = func_0201f368;
     func_0202c1a0(1);
-    func_0202edb0(1);
+    PlayMusic(1);
 }
 
 void func_0201f3a8(void) {
     struct Unk0201f3a8Z *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = data_020d3aec;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = func_0202f834;
+        v1->mUnk_00 = FadeOutToNextScene;
     }
 }
 
@@ -805,7 +805,7 @@ void func_0201f368(void) {
     v1 = data_020d3af4;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 0xa);
@@ -845,10 +845,10 @@ s32 func_0201f20c(void) {
          3},
     };
 
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
-    func_0202e4c4(&b4[2], 0);
-    func_0202e404(0, 2, 0, 1, data_020aa42c);
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
+    LoadBackground(&b4[2], 0);
+    LoadPaletteRange(0, 2, 0, 1, data_020aa42c);
     *(volatile s32 *) 0x4001014 = 0x40000;
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
@@ -861,7 +861,7 @@ void func_0201f1a4(void) {
 
     b0 = data_02080e90;
     for (v1 = 0; v1 < 0xa; v1++) {
-        func_0202e0b8(&b0.mUnk_00[v1], &data_020d3af4[v1]);
+        LoadPictureFiles(&b0.mUnk_00[v1], &data_020d3af4[v1]);
     }
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }

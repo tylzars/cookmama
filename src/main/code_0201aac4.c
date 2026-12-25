@@ -41,7 +41,7 @@ void func_0201aac4(void) {
     struct Unk0210bc6c *v50;
 
     v1 = func_020197fc();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     v1->mUnk_2c = func_02019598(v1->mUnk_1e);
     v3 = v2->mUnk_20;
     v4 = v1->mUnk_2c->mUnk_00;
@@ -75,7 +75,7 @@ void func_0201aac4(void) {
                     if (v25 - v24 == 8) {
                         if (v5 != v4) {
                             v26 = 2;
-                            if (((struct Unk02019480Y *) func_0202f7e0())
+                            if (((struct Unk02019480Y *) GetSaveData())
                                     ->mUnk_0c[v1->mUnk_2c->mUnk_08[v5].mUnk_00]
                                     .mUnk_00 != 0) {
                                 v26 = 1;
@@ -84,10 +84,10 @@ void func_0201aac4(void) {
                             v28 = v27;
                             v27->mUnk_04 = 0x80;
                             v27->mUnk_06 = v5 * 0x1e + 0x4e;
-                            func_020537ac(v28->mUnk_18 + 1, v1->mUnk_2c->mUnk_08[v5].mUnk_04[func_0202f6d0()]);
+                            func_020537ac(v28->mUnk_18 + 1, v1->mUnk_2c->mUnk_08[v5].mUnk_04[GetLanguage()]);
                             v2->mUnk_3c[v5] = func_0201f4ec(v26 + 8, &data_020d3594);
                         } else {
-                            func_0202ec14(0x15);
+                            PlaySoundEffect(0x15);
                             func_0201f4a0(8);
                             v2->mUnk_3c[v5] = func_0201f4ec(8, &data_020d3594);
                         }
@@ -124,9 +124,9 @@ void func_0201aac4(void) {
                     v2->mUnk_1c = 0;
                     v2->mUnk_20 = v2->mUnk_20 + 1;
                     if (v5 == v1->mUnk_2c->mUnk_00 - 1) {
-                        func_0202ec14(3);
+                        PlaySoundEffect(3);
                     } else {
-                        func_0202ec14(7);
+                        PlaySoundEffect(7);
                     }
                 }
             }
@@ -154,7 +154,7 @@ void func_0201aac4(void) {
                         } else {
                             func_0202dcb0(func_0201f4a0(8)->mUnk_00, v2->mUnk_3c[v5]);
                             data_020d34a8 = v2->mUnk_24;
-                            func_0202ec14(0x16);
+                            PlaySoundEffect(0x16);
                         }
                     }
                     v45 = v2->mUnk_1c - v2->mUnk_28[v5];

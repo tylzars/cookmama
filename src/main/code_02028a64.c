@@ -24,14 +24,14 @@ u8 data_020d5020[104];
 u8 data_020d5088[104];
 u8 data_020d50f0[104];
 
-void (*data_020af3d8[4])() = {func_02027d70, 0, 0, func_020302a0};
+void (*data_020af3d8[4])() = {func_02027d70, 0, 0, InitInfoPages};
 
 void func_02029600(void) {
     struct Unk02029600Z *v1;
     s32 v2;
 
     func_020197fc();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
@@ -73,8 +73,8 @@ void func_0202907c(void) {
 
     func_0206e764();
     v1 = func_020197fc();
-    v2 = &((struct Unk0202907cU *) func_0202f7e0())->mUnk_ae;
-    v3 = func_0202f368();
+    v2 = &((struct Unk0202907cU *) GetSaveData())->mUnk_ae;
+    v3 = GetCurrentTask();
     v4 = v3->mUnk_20;
     switch (v4) {
         case 0:
@@ -121,10 +121,10 @@ void func_0202907c(void) {
                 func_0202c03c(v3->mUnk_58, 0);
                 if (data_020d4ef4 == 0) {
                     if (data_020d4f14[v3->mUnk_24 + (data_020d4f08 << 2)] == 0) {
-                        func_0202ec14(4);
+                        PlaySoundEffect(4);
                         v3->mUnk_20 = 0x58;
                     } else {
-                        func_0202ec14(2);
+                        PlaySoundEffect(2);
                         func_020537c4(v1, 0, 0x180);
                         v1->mUnk_16 = 4;
                         v1->mUnk_10 = data_020d4f14[v3->mUnk_24 + (data_020d4f08 << 2)];
@@ -134,7 +134,7 @@ void func_0202907c(void) {
                         v3->mUnk_20 = 0x62;
                     }
                 } else {
-                    func_0202ec14(2);
+                    PlaySoundEffect(2);
                     v10 = data_020af3d8[v3->mUnk_24];
                     if (v10 != 0) {
                         v3->mUnk_80 = v10;
@@ -283,7 +283,7 @@ void func_02028a64(void) {
     struct Unk0210bc6c *v15;
     s32 v16;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:

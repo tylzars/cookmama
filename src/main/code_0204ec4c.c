@@ -31,7 +31,7 @@ void func_0204ec4c(void) {
     s16 v4;
     s16 v5;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     for (v3 = 0; v3 < 3; v3++) {
         data_0211031c.mUnk_00[v3] = func_0202b024(1, &data_021103e0, v3, -1, 0xa);

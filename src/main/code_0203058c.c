@@ -27,7 +27,7 @@ void func_020306d0(void) {
     struct Unk0211399c *v2;
     struct Unk021139ac *v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e770();
     v3 = func_0206e764();
     v4 = v1->mUnk_24;
@@ -64,7 +64,7 @@ void func_020306d0(void) {
         v10 = v1->mUnk_3c + 3;
         v11 = v2->mUnk_02;
         if (v11 >= v10) {
-            func_0202ec14(0x22);
+            PlaySoundEffect(0x22);
             v1->mUnk_24 = v1->mUnk_24 & 0xffef;
             v1->mUnk_28 = v1->mUnk_28 | 0x100;
             v1->mUnk_3c = v2->mUnk_02;
@@ -85,7 +85,7 @@ void func_0203058c(void) {
     struct Unk0210bc6c *v7;
     s32 v8;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206e764();
     v2 = v1->mUnk_24;
     if ((v2 & 4) == 0) {

@@ -42,7 +42,7 @@ void func_02020080(void) {
 
     v1 = func_0206e770();
     func_020197fc();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     switch (v2->mUnk_20) {
         case 0:
             v2->mUnk_44[0] = func_0202b024(1, &data_020d4158, 3, -1, 0x82);
@@ -128,18 +128,18 @@ void func_02020080(void) {
                         if (v8 != 0) {
                             if (v8 >= 4) {
                                 if (v2->mUnk_44[1]->mUnk_18 < 4) {
-                                    func_0202ebc4(0x3a);
-                                    func_0202ec14(0x39);
+                                    StopSound(0x3a);
+                                    PlaySoundEffect(0x39);
                                 }
                             } else if (v2->mUnk_44[1]->mUnk_18 == 0) {
-                                func_0202ec14(0x3a);
+                                PlaySoundEffect(0x3a);
                             } else if (v2->mUnk_44[1]->mUnk_18 >= 4) {
-                                func_0202ebc4(0x39);
-                                func_0202ec14(0x3a);
+                                StopSound(0x39);
+                                PlaySoundEffect(0x3a);
                             }
                         } else {
-                            func_0202ebc4(0x3a);
-                            func_0202ebc4(0x39);
+                            StopSound(0x3a);
+                            StopSound(0x39);
                         }
                         func_0202bfe4(v2->mUnk_44[1], v8);
                         func_0202bfe4(v2->mUnk_44[2], v2->mUnk_44[1]->mUnk_18 + 6);
@@ -187,7 +187,7 @@ void func_02020080(void) {
                                 func_0202bfe4(v2->mUnk_44[v2->mUnk_34 + 3], v2->mUnk_34 + 12);
                                 v2->mUnk_44[v2->mUnk_34 + 3]->mUnk_1a = 0x1f;
                                 v2->mUnk_34++;
-                                func_0202ec14(0x24);
+                                PlaySoundEffect(0x24);
                             }
                             break;
                         case 4:
@@ -196,7 +196,7 @@ void func_02020080(void) {
                                 v2->mUnk_38++;
                                 func_0202bfe4(v2->mUnk_44[8], 0x11);
                                 v2->mUnk_44[8]->mUnk_1a = 0x1f;
-                                func_0202ec14(0x25);
+                                PlaySoundEffect(0x25);
                             }
                             break;
                         case 5:
@@ -205,14 +205,14 @@ void func_02020080(void) {
                                 v2->mUnk_38++;
                                 func_0202bfe4(v2->mUnk_44[9], 0x12);
                                 v2->mUnk_44[9]->mUnk_1a = 0x1f;
-                                func_0202ec14(0x25);
+                                PlaySoundEffect(0x25);
                             }
                             break;
                     }
                 }
             } else {
-                func_0202ebc4(0x3a);
-                func_0202ebc4(0x39);
+                StopSound(0x3a);
+                StopSound(0x39);
                 v2->mUnk_20 = 3;
                 v2->mUnk_44[0]->mUnk_10 = 0;
                 func_0202bfe4(v2->mUnk_44[1], 0);

@@ -76,7 +76,7 @@ void func_0202ba04(void) {
     v2 = 0;
     do {
         if (v1->mUnk_00 == 3) {
-            func_0202b694(3, data_02100a74, v1);
+            func_0202b694(3, gRendererMain, v1);
         }
         v2++;
         v1++;
@@ -91,7 +91,7 @@ void func_0202b9b0(void) {
     v2 = 0;
     do {
         if (v1->mUnk_00 == 4) {
-            func_0202b694(4, data_021009dc, v1);
+            func_0202b694(4, gRendererSub, v1);
         }
         v2++;
         v1++;
@@ -106,7 +106,7 @@ void func_0202b95c(void) {
     v2 = 0;
     do {
         if (v1->mUnk_00 == 1) {
-            func_0202b694(1, data_02100b0c, v1);
+            func_0202b694(1, gRenderer3d, v1);
         }
         v2++;
         v1++;

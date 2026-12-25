@@ -59,7 +59,7 @@ void func_0201f504(void) {
 
     v1 = func_0206e770();
     v2 = func_020197fc();
-    v3 = func_0202f368();
+    v3 = GetCurrentTask();
     switch (v3->mUnk_20) {
         case 0:
             v3->mUnk_38[0] = func_0202b024(1, &data_020d3f3c, 3, -1, 0x82);
@@ -119,18 +119,18 @@ void func_0201f504(void) {
                         if (v5 != 0) {
                             if (v5 >= 4) {
                                 if (v3->mUnk_38[1]->mUnk_18 < 4) {
-                                    func_0202ebc4(0x3a);
-                                    func_0202ec14(0x39);
+                                    StopSound(0x3a);
+                                    PlaySoundEffect(0x39);
                                 }
                             } else if (v3->mUnk_38[1]->mUnk_18 == 0) {
-                                func_0202ec14(0x3a);
+                                PlaySoundEffect(0x3a);
                             } else if (v3->mUnk_38[1]->mUnk_18 >= 4) {
-                                func_0202ebc4(0x39);
-                                func_0202ec14(0x3a);
+                                StopSound(0x39);
+                                PlaySoundEffect(0x3a);
                             }
                         } else {
-                            func_0202ebc4(0x3a);
-                            func_0202ebc4(0x39);
+                            StopSound(0x3a);
+                            StopSound(0x39);
                         }
                         v3->mUnk_34 = 0;
                         func_0202bfe4(v3->mUnk_38[1], v5);
@@ -171,12 +171,12 @@ void func_0201f504(void) {
                         }
                         func_0202b014(v3->mUnk_38[(s32) (v6 + 3)], 0x80, 0x60, 0x19);
                         data_020d3f14[v6] = 1;
-                        func_0202ec14(0x3b);
+                        PlaySoundEffect(0x3b);
                     }
                 }
             } else {
-                func_0202ebc4(0x3a);
-                func_0202ebc4(0x39);
+                StopSound(0x3a);
+                StopSound(0x39);
                 v3->mUnk_20 = 3;
                 v3->mUnk_38[0]->mUnk_10 = 0;
                 func_0202bfe4(v3->mUnk_38[1], 0);

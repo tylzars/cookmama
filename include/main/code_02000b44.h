@@ -4,7 +4,7 @@
 
 struct Unk02019480Y;
 struct Unk0202e6ac;
-struct Unk0202f35c;
+struct Task;
 struct Unk0210bc6c;
 struct Unk0206c5e8W;
 
@@ -14,15 +14,15 @@ struct Unk0202e6ac {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk0202f35c {
-    /* 00 */ void (*mUnk_00)();
-    /* 04 */ struct Unk0202f35c *mUnk_04;
-    /* 08 */ struct Unk0202f35c *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void (*mUnk_14)();
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+struct Task {
+    /* 00 */ void (*mUpdateCallback)();
+    /* 04 */ struct Task *mPrev;
+    /* 08 */ struct Task *mNext;
+    /* 0c */ s32 mArg;
+    /* 10 */ s32 mRemoveRequested;
+    /* 14 */ void (*mExitCallback)();
+    /* 18 */ u16 mPriority;
+    /* 1a */ u16 mPaused;
     /* 1c */ s32 *mUnk_1c;
     /* 20 */ struct Unk0206c5e8W *mUnk_20;
     /* 24 */ s32 mUnk_24;
@@ -47,8 +47,8 @@ struct Unk0206c5e8W {
     /* 40 */ s32 mUnk_40;
 };
 
-extern u8 data_0210aca0[];
-extern struct Unk02019480Y data_0210adb0;
+extern u8 gSavedSaveData[];
+extern struct Unk02019480Y gSaveData;
 
 s32 func_02000b44(s32 a0);
 s32 func_02000b48(s32 a0);

@@ -5426,7 +5426,7 @@ void func_02019c34(void) {
     s32 v4;
     struct Unk020a7358 *v5;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     data_020d3318 = func_0201c8e8;
     if (v2->mUnk_18 == 0) {
@@ -5460,7 +5460,7 @@ void func_02019c34(void) {
             v2->mUnk_3c[v2->mUnk_38].mUnk_00 = v2->mUnk_10;
             func_02019bc8();
             data_020d3318 = v2->mUnk_28->mUnk_08;
-            func_0202ed64();
+            StopMusic();
             v2->mUnk_18 = 1;
             v2->mUnk_1a = 1;
         }
@@ -5637,7 +5637,7 @@ void func_02019818(s32 a0) {
     if (v1->mUnk_16 == 4) {
         if (v1->mUnk_30.mUnk_04 != 0) {
             v1->mUnk_36 = 0;
-            v2 = ((struct Unk02019480Y *) func_0202f7e0())->mUnk_ae;
+            v2 = ((struct Unk02019480Y *) GetSaveData())->mUnk_ae;
             v3 = func_020194f4(v1->mUnk_3c[v1->mUnk_38].mUnk_00);
             v4 = func_0201955c(v3);
             v5 = &v2[v3];
@@ -5678,15 +5678,15 @@ void func_02019818(s32 a0) {
                     v1->mUnk_36 = 1;
                 }
             }
-            func_0202f564(func_02021b44, 0x40);
+            AddTask(func_02021b44, 0x40);
             return;
         }
         v1->mUnk_3c[v1->mUnk_38].mUnk_04 = a0;
-        func_0202f564(func_02021b44, 0x40);
+        AddTask(func_02021b44, 0x40);
         return;
     }
     v1->mUnk_3c[v1->mUnk_38].mUnk_04 = a0;
-    func_0202f564(func_02021b44, 0x40);
+    AddTask(func_02021b44, 0x40);
 }
 
 s32 func_02019808(void) {
@@ -5698,9 +5698,9 @@ struct Unk020d3328 *func_020197fc(void) {
 }
 
 struct Unk020a7358 *func_02019758(s32 a0) {
-    data_020a7358[a0].mUnk_04 = data_020a1608[a0].mUnk_00[func_0202f6d0()].mUnk_00;
-    data_020a7358[a0].mUnk_08 = data_020a1608[a0].mUnk_00[func_0202f6d0()].mUnk_04;
-    data_020a7358[a0].mUnk_0c = data_020a1608[a0].mUnk_00[func_0202f6d0()].mUnk_08;
+    data_020a7358[a0].mUnk_04 = data_020a1608[a0].mUnk_00[GetLanguage()].mUnk_00;
+    data_020a7358[a0].mUnk_08 = data_020a1608[a0].mUnk_00[GetLanguage()].mUnk_04;
+    data_020a7358[a0].mUnk_0c = data_020a1608[a0].mUnk_00[GetLanguage()].mUnk_08;
     return &data_020a7358[a0];
 }
 
@@ -5724,7 +5724,7 @@ char *func_02019684(s32 a0, s32 a1) {
     if (data_0209fac4[v2] == 0) {
         return data_020a1608[0].mUnk_00[0].mUnk_00;
     }
-    return data_020a0b18[func_0202f6d0()][v2][v1];
+    return data_020a0b18[GetLanguage()][v2][v1];
 }
 
 s32 *func_02019674(s32 a0) {
@@ -5738,11 +5738,11 @@ struct Unk020a5780 *func_020195ac(s32 a0) {
     v1 = func_020197fc();
     if (v1->mUnk_16 == 4) {
         v2 = func_020194f4(v1->mUnk_3c[v1->mUnk_38].mUnk_00);
-        data_020a5780[a0].mUnk_10 = data_0209ff90[v2].mUnk_00[func_0202f6d0()];
+        data_020a5780[a0].mUnk_10 = data_0209ff90[v2].mUnk_00[GetLanguage()];
     } else {
-        data_020a5780[a0].mUnk_10 = data_020a2940[a0].mUnk_00[func_0202f6d0()];
+        data_020a5780[a0].mUnk_10 = data_020a2940[a0].mUnk_00[GetLanguage()];
     }
-    data_020a5780[a0].mUnk_14 = data_020a4060[a0].mUnk_00[func_0202f6d0()];
+    data_020a5780[a0].mUnk_14 = data_020a4060[a0].mUnk_00[GetLanguage()];
     return &data_020a5780[a0];
 }
 
@@ -5751,7 +5751,7 @@ void *func_02019598(s32 a0) {
 }
 
 void *func_0201955c(s32 a0) {
-    data_0209fb90[a0].mUnk_0c = data_0209fd60[a0].mUnk_00[func_0202f6d0()];
+    data_0209fb90[a0].mUnk_0c = data_0209fd60[a0].mUnk_00[GetLanguage()];
     return &data_0209fb90[a0];
 }
 
@@ -5782,7 +5782,7 @@ s32 func_020194b8(void) {
     s32 v2;
     struct Unk02019480Y *v1;
 
-    v1 = (struct Unk02019480Y *) func_0202f7e0();
+    v1 = (struct Unk02019480Y *) GetSaveData();
     v2 = 0;
     v3 = 0;
     do {

@@ -35,7 +35,7 @@ u8 data_020d40dc[104];
 void func_0201ffb8(void) {
     struct Unk02008cf8B *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020d3f04 = 1;
     data_020d3f08 = 0;
     data_020d3f0c = 0x2710;
@@ -43,11 +43,11 @@ void func_0201ffb8(void) {
     func_0201fee8();
     func_0201fea8();
     func_0201fe1c();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(1);
-    func_0202f564(func_0201fcb0, 0x10);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(1);
+    AddTask(func_0201fcb0, 0x10);
     v1->mUnk_00 = func_0201ff84;
     v1->mUnk_14 = func_0201ff44;
     func_0202c1a0(1);
@@ -57,11 +57,11 @@ void func_0201ff84(void) {
     struct Unk02008cf8B *v1;
     void (*v2)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = data_020d3f08;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = func_0202f834;
+        v1->mUnk_00 = FadeOutToNextScene;
     }
 }
 
@@ -75,7 +75,7 @@ void func_0201ff44(void) {
     v1 = data_020d3f3c;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 5);
@@ -100,7 +100,7 @@ void func_0201fea8(void) {
         0,
         1};
 
-    func_0202e4c4(&b0, 0);
+    LoadBackground(&b0, 0);
     func_02038554();
 }
 
@@ -121,9 +121,9 @@ void func_0201fe1c(void) {
     func_020383bc(0);
     func_0206ce78(&data_020d3f10, 0x2710);
     for (v1 = 0; v1 < 5; v1++) {
-        func_0202e0b8(&b0[v1], &data_020d3f3c[v1]);
+        LoadPictureFiles(&b0[v1], &data_020d3f3c[v1]);
     }
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_0201fcb0(void) {
@@ -133,7 +133,7 @@ void func_0201fcb0(void) {
     s32 v4;
 
     func_0206e764();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_020197fc();
     v2 = v1->mUnk_20;
     switch (v2) {
@@ -142,7 +142,7 @@ void func_0201fcb0(void) {
             func_0201fbf8(v1);
             func_02019b4c(data_020d40dc);
             func_0201fbd4();
-            func_0202f564(func_02038288, 0x15);
+            AddTask(func_02038288, 0x15);
             func_02038394(0x474);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
@@ -190,5 +190,5 @@ void func_0201fbf8(struct Unk0201fbf8Z *a0) {
 
 void func_0201fbd4(void) {
     func_020197fc();
-    func_0202f564(func_0201f504, 0x10);
+    AddTask(func_0201f504, 0x10);
 }

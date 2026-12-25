@@ -32,7 +32,7 @@ void func_0202750c(void) {
     s32 v14;
 
     func_0206e764();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_020197fc();
     v2 = v1->mUnk_20;
     v3 = v2 + 3;
@@ -135,9 +135,9 @@ void func_0202750c(void) {
             *(volatile s32 *) 0x400101c = 0x1ff0000 & (v9 / 2 << 0x10);
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 6;
-            func_0202f564(func_02026d38, 0x10);
-            func_0202f564(func_0202692c, 0x10);
-            func_0202edb0(0);
+            AddTask(func_02026d38, 0x10);
+            AddTask(func_0202692c, 0x10);
+            PlayMusic(0);
             break;
         case 9:
             v1->mUnk_1c = v1->mUnk_1c + 1;
@@ -179,7 +179,7 @@ void func_0202750c(void) {
             if (data_020d4c70 != 7) {
                 return;
             }
-            func_0202ec14(9);
+            PlaySoundEffect(9);
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
             *(volatile s32 *) 0x4001018 = 0x40000;
             data_020d4c70 = 8;
@@ -191,8 +191,8 @@ void func_0202750c(void) {
             if (v1->mUnk_1c <= 0x3c) {
                 return;
             }
-            func_0202f564(func_020265b8, 0xff01);
-            func_0202f564(func_02026428, 0xff01);
+            AddTask(func_020265b8, 0xff01);
+            AddTask(func_02026428, 0xff01);
             v1->mUnk_1c = 0;
             v1->mUnk_20 = 0xb;
             break;
@@ -210,7 +210,7 @@ void func_0202750c(void) {
             data_020d4c68 = 0;
             v1->mUnk_1c = 0;
             v1->mUnk_20 = v1->mUnk_20 + 1;
-            func_0202ed30(0x78);
+            StopMusicEx(0x78);
             break;
         case 0xf:
             v1->mUnk_1c = v1->mUnk_1c + 1;

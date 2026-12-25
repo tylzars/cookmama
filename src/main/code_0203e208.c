@@ -37,7 +37,7 @@ void func_0203edf4(void) {
     struct Unk021139dc *v3;
     struct Unk021139dc *v4;
 
-    func_0202f368();
+    GetCurrentTask();
     for (v1 = 0; v1 < 0xa; v1++) {
         v2 = v1 + 0xb;
         if (func_0202bdf4(data_0210ddc4.mUnk_00[v2]) != 0) {
@@ -71,7 +71,7 @@ void func_0203ec70(void) {
     struct Unk02008cf8B *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc()->mUnk_14;
     if (v2 >= 9) {
         v2 = 8;
@@ -82,12 +82,12 @@ void func_0203ec70(void) {
     }
     func_0203eb8c();
     func_0203eaa0();
-    func_0202f564(func_0202caf0, 0xff01);
-    func_0202f564(func_0206e77c, 5);
-    func_0202f564(func_0206e494, 5);
-    func_0202f224(1);
+    AddTask(func_0202caf0, 0xff01);
+    AddTask(func_0206e77c, 5);
+    AddTask(func_0206e494, 5);
+    AddCommonTasks(1);
     func_020380f0(0);
-    func_0202f564(func_0203e9b4, 0x10);
+    AddTask(func_0203e9b4, 0x10);
     v1->mUnk_00 = func_02038100;
     v1->mUnk_14 = func_0203ec34;
     func_0202c1a0(1);
@@ -117,9 +117,9 @@ s32 func_0203eb8c(void) {
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4(&b4[0], 0);
-    func_0202e4c4(&b4[1], 0);
-    func_0202e404(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
+    LoadBackground(&b4[0], 0);
+    LoadBackground(&b4[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     v1 = *(vu16 *) 0x4000304 & ~0x8000;
     *(vu16 *) 0x4000304 = v1;
@@ -140,13 +140,13 @@ void func_0203eaa0(void) {
 
     func_020379c8(&b0[1], 0x18, data_020b77b0[data_0210db50].mUnk_02);
     func_020379c8(&b0[0], 0x18, data_020b77b0[data_0210db50].mUnk_04);
-    func_0202e0b8(&b0[0], &data_0210dba8[0]);
-    func_0202e0b8(&b0[1], &data_0210dba8[1]);
-    func_0202e0b8(&b0[3], &data_0210dba8[3]);
-    func_0202e0b8(&b0[4], &data_0210dba8[4]);
-    func_0202e0b8(&b0[2], &data_0210dba8[2]);
+    LoadPictureFiles(&b0[0], &data_0210dba8[0]);
+    LoadPictureFiles(&b0[1], &data_0210dba8[1]);
+    LoadPictureFiles(&b0[3], &data_0210dba8[3]);
+    LoadPictureFiles(&b0[4], &data_0210dba8[4]);
+    LoadPictureFiles(&b0[2], &data_0210dba8[2]);
     func_020383bc(0);
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_0203ea6c(void) {
@@ -156,7 +156,7 @@ void func_0203ea6c(void) {
     v1 = &data_0210dba8[0];
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 5);
@@ -165,14 +165,14 @@ void func_0203ea6c(void) {
 void func_0203e9b4(void) {
     struct Unk0203e9b4Z *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_1c = 0;
     v1->mUnk_24 = 0;
     v1->mUnk_2c = data_020b77b0[data_0210db50].mUnk_00 << 2;
     v1->mUnk_2e = 0;
     func_0203e904();
     func_0203e768();
-    func_0202f564(func_02038288, 0x15);
+    AddTask(func_02038288, 0x15);
     func_02038384(0);
     if (data_020b77b0[data_0210db50].mUnk_00 == 1) {
         func_02038394(0x384);
@@ -186,7 +186,7 @@ void func_0203e9b4(void) {
 void func_0203e984(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0201e140() != 0) {
         return;
     }
@@ -259,7 +259,7 @@ void func_0203e42c(void) {
     s16 v7;
     struct Unk0203e42cU *v21;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e770();
     if (v1->mUnk_24 == v1->mUnk_2c || func_02038374() == 2) {
         if (v1->mUnk_2e != 0) {
@@ -322,9 +322,9 @@ void func_0203e42c(void) {
     }
     func_0202bfe4(v3, v7);
     data_0210db54[v1->mUnk_28].mUnk_08 = 1;
-    func_0202ec14(0x34);
+    PlaySoundEffect(0x34);
     v1->mUnk_2e++;
-    v21 = (struct Unk0203e42cU *) func_0202f564(func_0203e208, 0x15);
+    v21 = (struct Unk0203e42cU *) AddTask(func_0203e208, 0x15);
     v21->mUnk_24 = v1->mUnk_28;
     v21->mUnk_1c = 0;
     v21->mUnk_20 = &v1->mUnk_24;
@@ -345,7 +345,7 @@ void func_0203e208(void) {
     u16 v17;
     s32 *v20;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_24;
     v1->mUnk_1c++;
     data_0210db54[v2].mUnk_00->mUnk_06 += (s16) data_0210db54[v2].mUnk_06 == 1 ? -1 : 1;

@@ -70,9 +70,9 @@ extern struct Unk0202b4b8X *data_020d5e9c[];
 extern struct Unk0207754c data_020d5ea0[];
 extern struct Unk0210bc6c data_020db2a0[];
 extern struct Unk0202b4b8X data_020e0aa0[];
-extern u8 data_021009dc[];
-extern u8 data_02100a74[];
-extern u8 data_02100b0c[];
+extern u8 gRendererSub[];
+extern u8 gRendererMain[];
+extern u8 gRenderer3d[];
 
 void func_0202ae20(struct Unk0202ae20 *a0, struct Unk0202add4 *a1);
 void func_0202afa0(s32 a0, s32 a1, s32 a2);

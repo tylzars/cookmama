@@ -28,7 +28,7 @@ void func_0202a244(void) {
         return;
     }
     for (v1 = 0; v1 < 2; v1++) {
-        func_0202f564(func_02029f20, 0x20)->mUnk_24 = v1;
+        AddTask(func_02029f20, 0x20)->mUnk_24 = v1;
     }
 }
 
@@ -52,7 +52,7 @@ void func_02029f20(void) {
     s32 v17;
     s32 v18;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
@@ -136,7 +136,7 @@ void func_02029f20(void) {
                         data_020d4f08 = 0;
                     }
                 }
-                func_0202ec14(7);
+                PlaySoundEffect(7);
             }
             data_020d4f00 = 1;
             v1->mUnk_20 = 2;
@@ -156,7 +156,7 @@ void func_02029d08(void) {
     struct Unk0202d4f8 *v4;
 
     v1 = func_020197fc();
-    v2 = func_0202f368();
+    v2 = GetCurrentTask();
     v3 = v2->mUnk_20;
     switch (v3) {
         case 0:
@@ -210,7 +210,7 @@ void func_02029b50(void) {
 
     func_0206e764();
     func_020197fc();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
@@ -273,11 +273,11 @@ void func_02029790(void) {
 
     func_0206e764();
     func_020197fc();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
-            func_0202f564(func_02030368, 0x10);
+            AddTask(UpdateLinkLevelIcon, 0x10);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             func_0201f4a0(0x25);
@@ -293,28 +293,28 @@ void func_02029790(void) {
                 func_0202b014(v1->mUnk_28[v3 + 4], 0x80, 0x58, 0x28);
                 v3++;
             } while (v3 < 3);
-            func_0202ee28();
-            func_0202ee70();
-            func_02030578();
-            func_020304b8();
+            ReleaseSound();
+            SetupSoundSmallHeap();
+            ResetDownloadState();
+            UpdateDownloadHost();
             v1->mUnk_20 = v1->mUnk_20 + 1;
             v1->mUnk_1c = 0;
             break;
         case 1:
             if (data_020d4efc == 5 && data_020d4ef8 == 0) {
-                func_0203048c();
+                StopDownloadHost();
                 v1->mUnk_20 = 0x63;
-            } else if (func_0203047c() == 3) {
+            } else if (GetDownloadState() == 3) {
                 v1->mUnk_20 = 0xc7;
             }
             if (func_0202bdcc(v1->mUnk_30) == 2 && v1->mUnk_1c > 0xa) {
                 v1->mUnk_1c = 0;
                 if (data_020d4f0c == 0) {
-                    func_0202ec14(0x73);
+                    PlaySoundEffect(0x73);
                 }
             }
             if (v1->mUnk_20 == 1) {
-                func_020304b8();
+                UpdateDownloadHost();
             }
             v1->mUnk_1c = v1->mUnk_1c + 1;
             break;
@@ -326,9 +326,9 @@ void func_02029790(void) {
                 func_0202b1a0(&v1->mUnk_28[v3]);
             }
             v1->mUnk_10 = 1;
-            func_0202ee28();
-            func_0202ef24();
-            func_0202edb0(1);
+            ReleaseSound();
+            InitSound();
+            PlayMusic(1);
             break;
         case 0xc7:
             func_0202dd48();
@@ -373,7 +373,7 @@ void func_020296cc(s32 a0) {
     func_020197fc();
     v1 = 4;
     if (data_020d4ef4 == 0 && data_020d4eec == 0) {
-        func_0202f564(func_02029600, 0x20);
+        AddTask(func_02029600, 0x20);
         return;
     }
     if (a0 == data_020d4eec - 1) {
@@ -388,7 +388,7 @@ void func_020296cc(s32 a0) {
         return;
     }
     do {
-        func_0202f564(func_0202907c, 0x20)->mUnk_24 = v4;
+        AddTask(func_0202907c, 0x20)->mUnk_24 = v4;
         v4++;
     } while (v4 < v1);
 }

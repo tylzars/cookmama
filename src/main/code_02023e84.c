@@ -81,7 +81,7 @@ void func_02023e84(void) {
     struct Unk0210bc6c *v15;
     s32 v16;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     switch (v1->mUnk_20) {
         case 0:
             v1->mUnk_50 = func_0202b024(4, data_020d4b2c, 1, -1, 1);

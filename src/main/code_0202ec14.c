@@ -43,12 +43,14 @@
 #include "sound_heap_allocation_and_levels.h"
 #include "sound_player_control.h"
 
-u8 data_0210aca0[272];
-struct Unk02019480Y data_0210adb0;
+#define MUSIC_NONE 0x3e7
+#define SAVE_DATA_MAGIC 0x218
+u8 gSavedSaveData[272];
+struct Unk02019480Y gSaveData;
 
-u16 data_020afab4 = 0x3e7;
-u8 *data_020afab8 = (u8 *) "/Data/sound/sound_data.sdat";
-struct Unk020afad8 data_020afad8[126] = {
+u16 gCurrentMusic = MUSIC_NONE;
+u8 *gSoundArchivePath = (u8 *) "/Data/sound/sound_data.sdat";
+struct SoundEffectEntry gSoundEffectTable[126] = {
     {0, 0, 0, 0, 0},     {9, 0, 2, 0, 60},    {9, 0, 2, 1, 60},    {9, 0, 2, 2, 60},    {9, 0, 2, 3, 60},
     {9, 0, 2, 4, 60},    {9, 0, 2, 5, 60},    {9, 0, 2, 6, 60},    {9, 0, 2, 7, 60},    {9, 0, 2, 8, 60},
     {9, 0, 2, 9, 60},    {9, 0, 2, 10, 60},   {9, 0, 2, 11, 60},   {9, 0, 2, 12, 60},   {9, 0, 2, 13, 60},
@@ -76,343 +78,343 @@ struct Unk020afad8 data_020afad8[126] = {
     {89, 80, 82, 0, 60}, {90, 81, 83, 0, 60}, {91, 82, 84, 0, 60}, {91, 82, 84, 1, 60}, {92, 83, 85, 0, 60},
     {93, 84, 86, 0, 60},
 };
-struct Unk020afd50B *data_020afd50 = (struct Unk020afd50B *) data_02100c9c;
-struct NNSSndSeqPlayer *data_02100ba4;
-struct NNSSndHeap *data_02100ba8;
-struct NNSSndSeqPlayer *data_02100bac;
-struct Unk0202e6ac *data_02100bb0;
-s32 data_02100bb4[20];
-struct Unk02100c04 data_02100c04;
-u16 data_02100c94;
-struct Unk0202f35c *data_02100c98;
-struct Unk0202f35c *data_02100c9c[256];
-struct Unk0202f35c data_0210109c[256];
-u8 data_0210ac9c;
+struct Unk020afd50B *gFreeTaskTop = (struct Unk020afd50B *) gFreeTaskStack;
+struct NNSSndSeqPlayer *gSoundEffectHandle;
+struct NNSSndHeap *gSoundHeap;
+struct NNSSndSeqPlayer *gMusicHandle;
+struct Unk0202e6ac *gSoundHeapBuffer;
+s32 gFrameSoundEffects[20];
+struct Unk02100c04 gSoundArchive;
+u16 gCardLockId;
+struct Task *gCurrentTask;
+struct Task *gFreeTaskStack[256];
+struct Task gTaskPool[256];
+u8 gLanguagePlusOne;
 
-void func_0202f8b4(void) {
-    data_0210ac9c = 1;
-    func_0202f638();
-    func_0202ef24();
+void InitGame(void) {
+    gLanguagePlusOne = 1;
+    InitTaskList();
+    InitSound();
     func_0202b2e8();
     func_0202c918();
 }
 
-void func_0202f834(void) {
-    struct Unk0202f834Z *v1;
-    struct Unk0202f35c *v2;
+void FadeOutToNextScene(void) {
+    struct Unk0202f834Z *work;
+    struct Task *task;
 
-    v1 = func_0202f368();
+    work = GetCurrentTask();
     if (func_0202cab4() != 0) {
         return;
     }
-    if (v1->mUnk_24 == 0 && func_0202ca14() != 0x10) {
+    if (work->mSkipFadeOut == 0 && func_0202ca14() != 0x10) {
         return;
     }
     func_0202cc20(0x10);
-    func_0202f378();
-    if (v1->mUnk_1c == 0) {
+    RequestRemoveAllTasks();
+    if (work->mNextSceneFunc == NULL) {
         return;
     }
-    v2 = func_0202f564(func_0202f7f8, 0xff02);
-    v2->mUnk_20 = (struct Unk0206c5e8W *) v1->mUnk_1c;
-    if (func_0202f6e8() != 0) {
-        v2->mUnk_20 = (struct Unk0206c5e8W *) func_02018d5c;
+    task = AddTask(StartNextScene, 0xff02);
+    task->mUnk_20 = (struct Unk0206c5e8W *) work->mNextSceneFunc;
+    if (WriteChangedSaveData() != 0) {
+        task->mUnk_20 = (struct Unk0206c5e8W *) func_02018d5c;
     }
 }
 
-void func_0202f7f8(void) {
-    struct Unk0202f7f8Z *v1;
-    s32 v2;
+void StartNextScene(void) {
+    struct Unk0202f7f8Z *work;
+    s32 frames;
 
-    v1 = func_0202f368();
-    v2 = v1->mUnk_28;
-    v1->mUnk_28 = v2 + 1;
-    if (v2 == 0) {
+    work = GetCurrentTask();
+    frames = work->mWaitFrames;
+    work->mWaitFrames = frames + 1;
+    if (frames == 0) {
         return;
     }
-    func_0202f564(v1->mUnk_20, 0xff02);
-    v1->mUnk_10 = 1;
+    AddTask(work->mNextSceneFunc, 0xff02);
+    work->mRemoveRequested = 1;
 }
 
-u16 *func_0202f7ec(void) {
-    return &data_0210adb0.mUnk_00;
+u16 *GetSaveDataBuffer(void) {
+    return &gSaveData.mUnk_00;
 }
 
-struct Unk02019480Y *func_0202f7e0(void) {
-    return &data_0210adb0;
+struct Unk02019480Y *GetSaveData(void) {
+    return &gSaveData;
 }
 
-void func_0202f7c4(void) {
-    func_0202f7e0()->mUnk_04 = 0x218;
+void SetSaveDataMagic(void) {
+    GetSaveData()->mUnk_04 = SAVE_DATA_MAGIC;
 }
 
-s32 func_0202f770(void) {
-    struct Unk02019480Y *v1;
-    s32 v2;
+BOOL IsSaveDataValid(void) {
+    struct Unk02019480Y *save;
+    s32 crc;
 
-    v1 = func_0202f7e0();
-    v2 = GetCRC16(0, v1->mUnk_02, func_0202f768() - 2);
-    if (func_0202f7e0()->mUnk_04 == 0x218) {
-        return v2 == func_0202f7e0()->mUnk_00;
+    save = GetSaveData();
+    crc = GetCRC16(0, save->mUnk_02, GetSaveDataSize() - 2);
+    if (GetSaveData()->mUnk_04 == SAVE_DATA_MAGIC) {
+        return crc == GetSaveData()->mUnk_00;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202f768(void) {
-    return 0x108;
+s32 GetSaveDataSize(void) {
+    return SAVE_DATA_SIZE;
 }
 
-void func_0202f74c(struct Unk02019480Y *a0, u8 *a1) {
-    func_020537dc(a1, a0, 0x108);
+void CopySaveData(struct Unk02019480Y *source, u8 *dest) {
+    func_020537dc(dest, source, SAVE_DATA_SIZE);
 }
 
-s32 func_0202f6e8(void) {
-    s32 v1;
+BOOL WriteChangedSaveData(void) {
+    s32 error;
 
-    v1 = 0;
-    if (func_020537d0(&data_0210adb0.mUnk_00, data_0210aca0, 0x108) != 0) {
-        data_0210adb0.mUnk_00 = GetCRC16(v1, ((struct Unk02019480Y *) &data_0210adb0)->mUnk_02, 0x106);
-        v1 = func_0202f144();
-        func_0202f74c(&data_0210adb0, data_0210aca0);
+    error = 0;
+    if (func_020537d0(&gSaveData.mUnk_00, gSavedSaveData, SAVE_DATA_SIZE) != 0) {
+        gSaveData.mUnk_00 = GetCRC16(error, ((struct Unk02019480Y *) &gSaveData)->mUnk_02, 0x106);
+        error = WriteSaveData();
+        CopySaveData(&gSaveData, gSavedSaveData);
     }
-    return v1;
+    return error;
 }
 
-s32 func_0202f6d0(void) {
-    return (data_0210ac9c - 1) & 0xff;
+s32 GetLanguage(void) {
+    return (gLanguagePlusOne - 1) & 0xff;
 }
 
-struct Unk0202f35c **func_0202f638(void) {
-    u32 v2;
-    struct Unk020afd50B *v3;
+struct Task **InitTaskList(void) {
+    u32 i;
+    struct Unk020afd50B *stackTop;
 
-    for (v2 = 0; v2 < 0x100; v2++) {
-        data_02100c9c[v2] = &data_0210109c[v2];
+    for (i = 0; i < 0x100; i++) {
+        gFreeTaskStack[i] = &gTaskPool[i];
     }
-    v3 = data_020afd50 + 2;
-    data_02100c9c[0] = 0;
-    data_0210109c[0].mUnk_00 = func_0202f358;
-    data_0210109c[0].mUnk_18 = 0;
-    data_0210109c[0].mUnk_04 = 0;
-    data_0210109c[0].mUnk_08 = &data_0210109c[1];
-    data_02100c9c[1] = 0;
-    data_020afd50 = v3;
-    data_0210109c[1].mUnk_00 = func_0202f358;
-    data_0210109c[1].mUnk_18 = 0xffff;
-    data_0210109c[1].mUnk_04 = data_0210109c;
-    data_0210109c[1].mUnk_08 = 0;
-    data_02100c98 = data_0210109c;
-    return &data_02100c98;
+    stackTop = gFreeTaskTop + 2;
+    gFreeTaskStack[0] = NULL;
+    gTaskPool[0].mUpdateCallback = NopTask;
+    gTaskPool[0].mPriority = 0;
+    gTaskPool[0].mPrev = NULL;
+    gTaskPool[0].mNext = &gTaskPool[1];
+    gFreeTaskStack[1] = NULL;
+    gFreeTaskTop = stackTop;
+    gTaskPool[1].mUpdateCallback = NopTask;
+    gTaskPool[1].mPriority = 0xffff;
+    gTaskPool[1].mPrev = gTaskPool;
+    gTaskPool[1].mNext = NULL;
+    gCurrentTask = gTaskPool;
+    return &gCurrentTask;
 }
 
-struct Unk0202f35c *func_0202f564(void (*a0)(), u32 a1) {
-    struct Unk0202f35c *v1;
+struct Task *AddTask(void (*callback)(), u32 priority) {
+    struct Task *next;
 
-    v1 = func_0202f35c();
-    if (data_020afd50 == (struct Unk020afd50B *) &data_02100c9c[255]) {
+    next = GetTaskListHead();
+    if (gFreeTaskTop == (struct Unk020afd50B *) &gFreeTaskStack[255]) {
         OS_Terminate();
     }
-    data_020afd50->mUnk_00->mUnk_00 = a0;
-    data_020afd50->mUnk_00->mUnk_18 = a1;
-    data_020afd50->mUnk_00->mUnk_0c = 0;
+    gFreeTaskTop->mTask->mUpdateCallback = callback;
+    gFreeTaskTop->mTask->mPriority = priority;
+    gFreeTaskTop->mTask->mArg = 0;
     while (TRUE) {
-        if (v1->mUnk_18 > a1) {
-            data_020afd50->mUnk_00->mUnk_08 = v1;
-            data_020afd50->mUnk_00->mUnk_04 = v1->mUnk_04;
-            v1->mUnk_04->mUnk_08 = data_020afd50->mUnk_00;
-            v1->mUnk_04 = data_020afd50->mUnk_00;
+        if (next->mPriority > priority) {
+            gFreeTaskTop->mTask->mNext = next;
+            gFreeTaskTop->mTask->mPrev = next->mPrev;
+            next->mPrev->mNext = gFreeTaskTop->mTask;
+            next->mPrev = gFreeTaskTop->mTask;
             break;
         }
-        v1 = v1->mUnk_08;
+        next = next->mNext;
     }
-    data_020afd50->mUnk_00 = 0;
-    data_020afd50++;
-    return v1->mUnk_04;
+    gFreeTaskTop->mTask = NULL;
+    gFreeTaskTop++;
+    return next->mPrev;
 }
 
-struct Unk0202f35c *func_0202f488(void (*a0)(), u32 a1, struct Unk020e8fdcB *a2) {
-    struct Unk0202f35c *v1;
+struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct Unk020e8fdcB *arg) {
+    struct Task *next;
 
-    v1 = func_0202f35c();
-    if (data_020afd50 == (struct Unk020afd50B *) &data_02100c9c[255]) {
+    next = GetTaskListHead();
+    if (gFreeTaskTop == (struct Unk020afd50B *) &gFreeTaskStack[255]) {
         OS_Terminate();
     }
-    data_020afd50->mUnk_00->mUnk_00 = a0;
-    data_020afd50->mUnk_00->mUnk_18 = a1;
-    data_020afd50->mUnk_00->mUnk_0c = (s32) a2;
+    gFreeTaskTop->mTask->mUpdateCallback = callback;
+    gFreeTaskTop->mTask->mPriority = priority;
+    gFreeTaskTop->mTask->mArg = (s32) arg;
     while (TRUE) {
-        if (v1->mUnk_18 > a1) {
-            data_020afd50->mUnk_00->mUnk_08 = v1;
-            data_020afd50->mUnk_00->mUnk_04 = v1->mUnk_04;
-            v1->mUnk_04->mUnk_08 = data_020afd50->mUnk_00;
-            v1->mUnk_04 = data_020afd50->mUnk_00;
+        if (next->mPriority > priority) {
+            gFreeTaskTop->mTask->mNext = next;
+            gFreeTaskTop->mTask->mPrev = next->mPrev;
+            next->mPrev->mNext = gFreeTaskTop->mTask;
+            next->mPrev = gFreeTaskTop->mTask;
             break;
         }
-        v1 = v1->mUnk_08;
+        next = next->mNext;
     }
-    data_020afd50->mUnk_00 = 0;
-    data_020afd50++;
-    return v1->mUnk_04;
+    gFreeTaskTop->mTask = NULL;
+    gFreeTaskTop++;
+    return next->mPrev;
 }
 
-void func_0202f430(void) {
-    struct Unk0202f35c *v1;
+void RunTasks(void) {
+    struct Task *task;
 
-    v1 = func_0202f35c();
+    task = GetTaskListHead();
     while (TRUE) {
-        v1 = v1->mUnk_08;
-        if (v1) {
-            data_02100c98 = v1;
-            if (v1->mUnk_1a == 0) {
-                v1->mUnk_00();
+        task = task->mNext;
+        if (task) {
+            gCurrentTask = task;
+            if (task->mPaused == 0) {
+                task->mUpdateCallback();
             }
             continue;
         }
         break;
     }
-    data_02100c98 = func_0202f35c();
-    func_0202f3a8();
+    gCurrentTask = GetTaskListHead();
+    RemoveRequestedTasks();
 }
 
-void func_0202f3a8(void) {
-    struct Unk0202f35c *v1;
-    struct Unk0202f35c *v2;
-    void (*v3)();
+void RemoveRequestedTasks(void) {
+    struct Task *task;
+    struct Task *next;
+    void (*exitCallback)();
 
-    v1 = func_0202f35c();
+    task = GetTaskListHead();
     do {
-        v2 = v1->mUnk_08;
-        if (v1->mUnk_10 == 1) {
-            v1->mUnk_04->mUnk_08 = v2;
-            v1->mUnk_08->mUnk_04 = v1->mUnk_04;
-            v3 = v1->mUnk_14;
-            if (v3 != 0) {
-                v3(v1);
+        next = task->mNext;
+        if (task->mRemoveRequested == 1) {
+            task->mPrev->mNext = next;
+            task->mNext->mPrev = task->mPrev;
+            exitCallback = task->mExitCallback;
+            if (exitCallback != NULL) {
+                exitCallback(task);
             }
-            MI_CpuFill8(v1, 0, 0x9c);
-            data_020afd50--;
-            data_020afd50->mUnk_00 = v1;
+            MI_CpuFill8(task, 0, 0x9c);
+            gFreeTaskTop--;
+            gFreeTaskTop->mTask = task;
         }
-        v1 = v2;
-    } while (v2->mUnk_08);
+        task = next;
+    } while (next->mNext);
 }
 
-void func_0202f378(void) {
-    struct Unk0202f35c *v1;
+void RequestRemoveAllTasks(void) {
+    struct Task *task;
 
-    v1 = func_0202f35c()->mUnk_08;
+    task = GetTaskListHead()->mNext;
     while (TRUE) {
-        if (v1->mUnk_08) {
-            v1->mUnk_10 = 1;
-            v1 = v1->mUnk_08;
+        if (task->mNext) {
+            task->mRemoveRequested = 1;
+            task = task->mNext;
             continue;
         }
         break;
     }
 }
 
-void *func_0202f368(void) {
-    return data_02100c98;
+void *GetCurrentTask(void) {
+    return gCurrentTask;
 }
 
-struct Unk0202f35c *func_0202f35c(void) {
-    return data_0210109c;
+struct Task *GetTaskListHead(void) {
+    return gTaskPool;
 }
 
-void func_0202f358(void) {}
+void NopTask(void) {}
 
-void func_0202f318(s32 a0) {
-    struct Unk0202f35c *v1;
+void SetTasksPaused(s32 paused) {
+    struct Task *task;
 
-    v1 = func_0202f35c();
+    task = GetTaskListHead();
     while (TRUE) {
-        if (v1->mUnk_08 == 0) {
+        if (task->mNext == NULL) {
             return;
         }
-        if (v1->mUnk_18 >= 0x10 && v1->mUnk_18 <= 0x3f) {
-            v1->mUnk_1a = a0;
+        if (task->mPriority >= 0x10 && task->mPriority <= 0x3f) {
+            task->mPaused = paused;
         }
-        v1 = v1->mUnk_08;
+        task = task->mNext;
     }
 }
 
-void func_0202f224(s32 a0) {
-    func_0202f564(func_0202eb14, 0x50);
-    func_0202f564(func_0202ba04, 0x51);
-    func_0202f564(func_0202eae0, 0x52);
-    func_0202f564(func_0202eb00, 0x5a);
-    func_0202f564(func_0202b9b0, 0x5b);
-    func_0202f564(func_0202eac0, 0x5c);
-    func_0202f564(func_0202eb34, 0x60);
-    func_0202f564(func_0202b95c, 0x61);
-    func_0202f564(func_0202eb28, 0x62);
-    func_0202f564(func_0202b910, 0x70);
-    func_0202f564(func_0202c890, 0x70);
-    if (a0 == 0) {
+void AddCommonTasks(s32 withPauseTasks) {
+    AddTask(BeginRenderMain, 0x50);
+    AddTask(func_0202ba04, 0x51);
+    AddTask(EndRenderMain, 0x52);
+    AddTask(BeginRenderSub, 0x5a);
+    AddTask(func_0202b9b0, 0x5b);
+    AddTask(EndRenderSub, 0x5c);
+    AddTask(BeginRender3d, 0x60);
+    AddTask(func_0202b95c, 0x61);
+    AddTask(EndRender3d, 0x62);
+    AddTask(func_0202b910, 0x70);
+    AddTask(func_0202c890, 0x70);
+    if (withPauseTasks == 0) {
         return;
     }
     if (func_020197fc()->mUnk_1a != 1) {
         return;
     }
-    func_0202f564(func_020225ac, 0x40);
-    func_0202f564(func_0201e490, 0x40);
+    AddTask(func_020225ac, 0x40);
+    AddTask(func_0201e490, 0x40);
 }
 
-void func_0202f208(void) {
+void VBlankIntr(void) {
     (*(struct Unk0202f208Z *) &OSi_IrqThreadQueue).mUnk_3ff8 =
         (*(struct Unk0202f208Z *) &OSi_IrqThreadQueue).mUnk_3ff8 | 1;
 }
 
-void func_0202f1c8(s32 a0) {
-    data_02100c94 = OS_GetLockID();
-    CARD_LockBackup(data_02100c94);
+void InitSaveBackup(s32 a0) {
+    gCardLockId = OS_GetLockID();
+    CARD_LockBackup(gCardLockId);
     CARD_IdentifyBackup(0x901);
-    CARD_UnlockBackup(data_02100c94);
+    CARD_UnlockBackup(gCardLockId);
 }
 
-s32 func_0202f144(void) {
-    s32 v1;
-    s32 v2;
+BOOL WriteSaveData(void) {
+    s32 error;
+    s32 size;
 
-    v1 = 0;
-    CARD_LockBackup(data_02100c94);
-    v2 = func_0202f768();
-    CARDi_RequestStreamCommand(func_0202f7ec(), 0, v2, 0, 0, 1, 8, 0xa, 2);
+    error = 0;
+    CARD_LockBackup(gCardLockId);
+    size = GetSaveDataSize();
+    CARDi_RequestStreamCommand(GetSaveDataBuffer(), NULL, size, 0, 0, 1, 8, 0xa, 2);
     CARD_WaitBackupAsync();
     if (CARD_GetResultCode() != 0) {
-        v1 = 1;
+        error = 1;
     }
-    CARD_UnlockBackup(data_02100c94);
-    return v1;
+    CARD_UnlockBackup(gCardLockId);
+    return error;
 }
 
-s32 func_0202f0c4(void) {
-    s32 v1;
-    s32 v2;
+BOOL ReadSaveData(void) {
+    s32 error;
+    s32 size;
 
-    v1 = 0;
-    CARD_LockBackup(data_02100c94);
-    v2 = func_0202f768();
-    if (CARDi_RequestStreamCommand(0, func_0202f7ec(), v2, 0, 0, 0, 6, 1, 0) == 0) {
+    error = 0;
+    CARD_LockBackup(gCardLockId);
+    size = GetSaveDataSize();
+    if (CARDi_RequestStreamCommand(NULL, GetSaveDataBuffer(), size, 0, 0, 0, 6, 1, 0) == 0) {
         CARD_GetResultCode();
-        v1 = 1;
+        error = 1;
     }
-    CARD_UnlockBackup(data_02100c94);
-    return v1;
+    CARD_UnlockBackup(gCardLockId);
+    return error;
 }
 
-void func_0202f07c(void) {
-    func_0202f040();
-    func_0202e710();
+void InitSystem(void) {
+    InitOs();
+    InitMainHeap();
     func_0202c570();
     func_0202cf28();
     func_0206e908();
     func_0206e8b4();
     func_0206e644();
-    func_0202f1c8(func_0206eac4((u16) * (volatile s32 *) 0x27ffc3c));
+    InitSaveBackup(func_0206eac4((u16) * (volatile s32 *) 0x27ffc3c));
 }
 
-s32 func_0202f040(void) {
+s32 InitOs(void) {
     s32 v1;
 
     OS_Init();
@@ -426,134 +428,134 @@ s32 func_0202f040(void) {
     return v1;
 }
 
-void func_0202f000(void) {
-    OS_SetIrqFunction(1, (void (*)(u32)) func_0202f208);
+void InitVBlankIntr(void) {
+    OS_SetIrqFunction(1, (void (*)(u32)) VBlankIntr);
     OS_SetIrqMask(1);
     reg_OS_IME;
     reg_OS_IME = 1;
     GX_VBlankIntr(1);
 }
 
-void func_0202ef24(void) {
-    struct Unk0202e6ac *v1;
-    NNSSndHeap *v2;
-    u8 *v3;
+void InitSound(void) {
+    struct Unk0202e6ac *heapBuffer;
+    NNSSndHeap *heap;
+    u8 *path;
 
-    data_020afab4 = 0x3e7;
+    gCurrentMusic = MUSIC_NONE;
     NNS_SndInit();
-    v1 = func_0202e6ac(0xc0000, 0, -0x10);
-    data_02100bb0 = v1;
-    v2 = NNS_SndHeapCreate(v1, 0xc0000);
-    v3 = data_020afab8;
-    data_02100ba8 = v2;
-    NNS_SndArcInit(&data_02100c04, v3, v2, 0);
-    NNS_SndArcPlayerSetup(data_02100ba8);
+    heapBuffer = AllocMemory(0xc0000, 0, -0x10);
+    gSoundHeapBuffer = heapBuffer;
+    heap = NNS_SndHeapCreate(heapBuffer, 0xc0000);
+    path = gSoundArchivePath;
+    gSoundHeap = heap;
+    NNS_SndArcInit(&gSoundArchive, path, heap, 0);
+    NNS_SndArcPlayerSetup(gSoundHeap);
     if (NNS_SndArcGetPlayerInfo(0xa)) {
         NNS_SndPlayerSetPlayableSeqCount(0xa, 0x10);
         NNS_SndArcGetPlayerInfo(0xa);
     }
-    NNS_SndArcLoadGroup(9, data_02100ba8);
-    NNS_SndHeapSaveState(data_02100ba8);
-    NNS_SndHandleInit(&data_02100bac);
-    NNS_SndHandleInit(&data_02100ba4);
+    NNS_SndArcLoadGroup(9, gSoundHeap);
+    NNS_SndHeapSaveState(gSoundHeap);
+    NNS_SndHandleInit(&gMusicHandle);
+    NNS_SndHandleInit(&gSoundEffectHandle);
 }
 
-void func_0202ee70(void) {
-    struct Unk0202e6ac *v1;
-    NNSSndHeap *v2;
-    u8 *v3;
+void SetupSoundSmallHeap(void) {
+    struct Unk0202e6ac *heapBuffer;
+    NNSSndHeap *heap;
+    u8 *path;
 
-    data_020afab4 = 0x3e7;
-    v1 = func_0202e6ac(0x20000, 0, -0x10);
-    data_02100bb0 = v1;
-    v2 = NNS_SndHeapCreate(v1, 0x20000);
-    v3 = data_020afab8;
-    data_02100ba8 = v2;
-    NNS_SndArcInit(&data_02100c04, v3, v2, 0);
-    NNS_SndArcPlayerSetup(data_02100ba8);
-    NNS_SndArcLoadGroup(9, data_02100ba8);
-    NNS_SndHeapSaveState(data_02100ba8);
-    NNS_SndHandleInit(&data_02100bac);
-    NNS_SndHandleInit(&data_02100ba4);
+    gCurrentMusic = MUSIC_NONE;
+    heapBuffer = AllocMemory(0x20000, 0, -0x10);
+    gSoundHeapBuffer = heapBuffer;
+    heap = NNS_SndHeapCreate(heapBuffer, 0x20000);
+    path = gSoundArchivePath;
+    gSoundHeap = heap;
+    NNS_SndArcInit(&gSoundArchive, path, heap, 0);
+    NNS_SndArcPlayerSetup(gSoundHeap);
+    NNS_SndArcLoadGroup(9, gSoundHeap);
+    NNS_SndHeapSaveState(gSoundHeap);
+    NNS_SndHandleInit(&gMusicHandle);
+    NNS_SndHandleInit(&gSoundEffectHandle);
 }
 
-void func_0202ee28(void) {
-    NNS_SndHandleReleaseSeq(&data_02100bac);
-    NNS_SndHandleReleaseSeq(&data_02100ba4);
-    NNS_SndHeapDestroy(data_02100ba8);
-    func_0202e680(data_02100bb0);
+void ReleaseSound(void) {
+    NNS_SndHandleReleaseSeq(&gMusicHandle);
+    NNS_SndHandleReleaseSeq(&gSoundEffectHandle);
+    NNS_SndHeapDestroy(gSoundHeap);
+    FreeMemory(gSoundHeapBuffer);
 }
 
-void func_0202edb0(u32 a0) {
-    if (data_020afab4 == a0) {
+void PlayMusic(u32 seqNo) {
+    if (gCurrentMusic == seqNo) {
         return;
     }
-    if (a0 >= 9) {
+    if (seqNo >= 9) {
         return;
     }
-    NNS_SndHeapLoadState(data_02100ba8, 1);
-    NNS_SndArcLoadSeq(a0, data_02100ba8);
-    NNS_SndArcPlayerStartSeq(&data_02100bac, a0);
-    NNS_SndPlayerSetChannelPriority(&data_02100bac, 0x7f);
-    func_0202ed98(0x100);
-    data_020afab4 = a0;
+    NNS_SndHeapLoadState(gSoundHeap, 1);
+    NNS_SndArcLoadSeq(seqNo, gSoundHeap);
+    NNS_SndArcPlayerStartSeq(&gMusicHandle, seqNo);
+    NNS_SndPlayerSetChannelPriority(&gMusicHandle, 0x7f);
+    SetMusicTempoRatio(0x100);
+    gCurrentMusic = seqNo;
 }
 
-void func_0202ed98(s32 a0) {
-    NNS_SndPlayerSetTempoRatio(&data_02100bac, a0);
+void SetMusicTempoRatio(s32 ratio) {
+    NNS_SndPlayerSetTempoRatio(&gMusicHandle, ratio);
 }
 
-u16 *func_0202ed64(void) {
-    NNS_SndPlayerStopSeq(&data_02100bac, 0x1e);
-    data_020afab4 = 0x3e7;
-    return &data_020afab4;
+u16 *StopMusic(void) {
+    NNS_SndPlayerStopSeq(&gMusicHandle, 0x1e);
+    gCurrentMusic = MUSIC_NONE;
+    return &gCurrentMusic;
 }
 
-void func_0202ed30(s32 a0) {
-    NNS_SndPlayerStopSeq(&data_02100bac, a0);
-    data_020afab4 = 0x3e7;
+void StopMusicEx(s32 fadeFrames) {
+    NNS_SndPlayerStopSeq(&gMusicHandle, fadeFrames);
+    gCurrentMusic = MUSIC_NONE;
 }
 
-void func_0202ed18(void) {
-    func_020747d8(data_02100ba8);
+void GetSoundHeapFreeSize(void) {
+    func_020747d8(gSoundHeap);
 }
 
-void func_0202ec14(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u8 *v5;
+void PlaySoundEffect(s32 effectNo) {
+    s32 playingCount;
+    s32 i;
+    s32 other;
+    s32 seqArcNo;
+    u8 *seqArcNoPtr;
 
-    if (a0 >= 0x7e) {
+    if (effectNo >= 0x7e) {
         return;
     }
-    if (a0 < 0) {
+    if (effectNo < 0) {
         return;
     }
-    func_0202ed18();
-    v1 = NNS_SndPlayerCountPlayingSeqByPlayerNo(0xa);
-    if (v1 >= 0xe) {
+    GetSoundHeapFreeSize();
+    playingCount = NNS_SndPlayerCountPlayingSeqByPlayerNo(0xa);
+    if (playingCount >= 0xe) {
         return;
     }
-    v2 = 0;
-    if (data_02100bb4[0] != 0) {
+    i = 0;
+    if (gFrameSoundEffects[0] != 0) {
         do {
-            v3 = data_02100bb4[v2];
-            if (a0 == v3) {
+            other = gFrameSoundEffects[i];
+            if (effectNo == other) {
                 return;
             }
-            v2++;
-        } while (data_02100bb4[v2] != 0);
+            i++;
+        } while (gFrameSoundEffects[i] != 0);
     }
-    data_02100bb4[v2] = a0;
-    v5 = &data_020afad8[0].mUnk_01 + a0 * sizeof(struct Unk020afad8);
-    v4 = *v5;
-    if (v4 == 0) {
-        NNS_SndArcPlayerStartSeqArc(&data_02100ba4, v4, data_020afad8[a0].mUnk_03);
+    gFrameSoundEffects[i] = effectNo;
+    seqArcNoPtr = &gSoundEffectTable[0].mSeqArcNo + effectNo * sizeof(struct SoundEffectEntry);
+    seqArcNo = *seqArcNoPtr;
+    if (seqArcNo == 0) {
+        NNS_SndArcPlayerStartSeqArc(&gSoundEffectHandle, seqArcNo, gSoundEffectTable[effectNo].mSeqArcIndex);
     } else {
-        NNS_SndArcLoadGroup(data_020afad8[a0].mUnk_00, data_02100ba8);
-        NNS_SndArcPlayerStartSeqArc(&data_02100ba4, *v5, data_020afad8[a0].mUnk_03);
+        NNS_SndArcLoadGroup(gSoundEffectTable[effectNo].mGroupNo, gSoundHeap);
+        NNS_SndArcPlayerStartSeqArc(&gSoundEffectHandle, *seqArcNoPtr, gSoundEffectTable[effectNo].mSeqArcIndex);
     }
-    NNS_SndPlayerSetChannelPriority(&data_02100ba4, data_020afad8[a0].mUnk_04);
+    NNS_SndPlayerSetChannelPriority(&gSoundEffectHandle, gSoundEffectTable[effectNo].mChannelPriority);
 }

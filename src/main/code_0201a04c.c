@@ -40,7 +40,7 @@ void func_0201a7bc(void) {
     struct Unk0210bc6c *v19;
 
     func_020197fc();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
@@ -126,7 +126,7 @@ void func_0201a7bc(void) {
             if (func_0202ac30(v1->mUnk_30, 0) == 0) {
                 return;
             }
-            func_0202ec14(3);
+            PlaySoundEffect(3);
             func_0202bda4(v1->mUnk_30);
             func_0202c03c(v1->mUnk_30, 6);
             v1->mUnk_2c = func_02026298;
@@ -164,7 +164,7 @@ void func_0201a50c(void) {
     struct Unk0210bc6c *v15;
     s32 v16;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
@@ -314,7 +314,7 @@ void func_0201a04c(void) {
     s32 v8;
     struct Unk0210bc6c *v9;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:

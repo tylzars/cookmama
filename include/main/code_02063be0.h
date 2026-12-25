@@ -5,7 +5,7 @@
 
 struct Unk0205ba0cY;
 struct Unk0210bc6c;
-struct Unk0202f35c;
+struct Task;
 struct Unk02063be0Y;
 struct Unk02064454X;
 struct Unk02064668Y;

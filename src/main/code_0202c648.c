@@ -129,7 +129,7 @@ s32 func_0202cf28(void) {
     OS_EnableIrqMask(0x40000);
     FS_Init(3);
     v1 = FS_TryLoadTable(0, 0);
-    v2 = func_0202e6ac(v1, 0, 0x10);
+    v2 = AllocMemory(v1, 0, 0x10);
     data_020e8358 = v2;
     return FS_TryLoadTable(v2, v1);
 }
@@ -157,7 +157,7 @@ NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
     func_020537ac(b0, a0);
     v1 = func_02053788(b0, data_020afa4c);
     if (v1 != 0) {
-        *v1 = func_0202f6d0() + 0x30;
+        *v1 = GetLanguage() + 0x30;
     }
     v2 = func_0202cc6c();
     if (v2 == -1) {
@@ -168,9 +168,9 @@ NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
     if (FS_OpenFile((FSFile *) &data_020e835c[v2].mUnk_08, (char *) b0) != 0) {
         v4 = data_020e835c[v2].mUnk_08.mProp.p.mUnk_08 - data_020e835c[v2].mUnk_08.mProp.p.mUnk_04;
         if (a1 == 0) {
-            data_020e835c[v2].mUnk_04 = func_0202e6ac(v4, 0, 0x10);
+            data_020e835c[v2].mUnk_04 = AllocMemory(v4, 0, 0x10);
         } else {
-            data_020e835c[v2].mUnk_04 = func_0202e6ac(v4, 0, -0x10);
+            data_020e835c[v2].mUnk_04 = AllocMemory(v4, 0, -0x10);
         }
         FS_ReadFile(&data_020e835c[v2].mUnk_08, data_020e835c[v2].mUnk_04, v4);
         data_020e835c[v2].mUnk_00 = 1;
@@ -201,7 +201,7 @@ void func_0202cd08(void *a0) {
         return;
     }
     if (data_020e835c[v1].mUnk_04 != 0) {
-        func_0202e680(data_020e835c[v1].mUnk_04);
+        FreeMemory(data_020e835c[v1].mUnk_04);
         data_020e835c[v1].mUnk_04 = 0;
     }
     data_020e835c[v1].mUnk_00 = 0;
@@ -215,7 +215,7 @@ void func_0202cc9c(s32 *a0) {
         return;
     }
     if (data_020e835c[v1].mUnk_04 != 0) {
-        func_0202e680(data_020e835c[v1].mUnk_04);
+        FreeMemory(data_020e835c[v1].mUnk_04);
         data_020e835c[v1].mUnk_04 = 0;
     }
     *a0 = 0;
@@ -273,7 +273,7 @@ void func_0202caf0(void) {
     struct Unk0202caf0Z *v1;
     s32 v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (v1->mUnk_1c == 0) {
         data_020e8354 = 1;
         v1->mUnk_1c = 1;

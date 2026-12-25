@@ -29,7 +29,7 @@ void func_0206b624(void) {
     struct Unk0206b12cW *v1;
     struct Unk0210bc6c *v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0202b024(1, &data_02113380, 0, -1, 0);
     v2->mUnk_06 = 0x80;
     v2->mUnk_08 = 0x60;
@@ -49,7 +49,7 @@ void func_0206b624(void) {
 void func_0206b5f4(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0201e140() != 0) {
         return;
     }
@@ -60,7 +60,7 @@ void func_0206b5f4(void) {
 void func_0206b594(void) {
     struct Unk0206b12cW *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     data_020be964[v1->mUnk_28]();
     if (v1->mUnk_28 == 4) {
         return;
@@ -78,7 +78,7 @@ void func_0206b4b8(void) {
     struct Unk020d3328 *v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_020197fc();
     if (v1->mUnk_34 == 0) {
         if (v2->mUnk_16 == 4) {
@@ -113,9 +113,9 @@ void func_0206b4b8(void) {
 void func_0206b464(void) {
     struct Unk0206b12cW *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (v1->mUnk_34 == 0) {
-        func_0202f564(func_0206ac34, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) v1;
+        AddTask(func_0206ac34, 0x11)->mUnk_20 = (struct Unk0206c5e8W *) v1;
         v1->mUnk_34 = 1;
     }
     if (v1->mUnk_2c != 0) {
@@ -130,7 +130,7 @@ void func_0206b3b8(void) {
     s32 v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (v1->mUnk_34 == 0) {
         v1->mUnk_1c->mUnk_1a = 0x10;
     }
@@ -149,14 +149,14 @@ void func_0206b3b8(void) {
 void func_0206b364(void) {
     struct Unk0206b12cW *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_0206e53c() < 0xa) {
         return;
     }
     v1->mUnk_38 = 0;
     v1->mUnk_20->mUnk_1a = 0;
     func_0202bfe4(v1->mUnk_1c, 1);
-    func_0202ec14(0x3e);
+    PlaySoundEffect(0x3e);
     v1->mUnk_1c->mUnk_1a = 0x1f;
     v1->mUnk_28 = 3;
 }
@@ -172,7 +172,7 @@ void func_0206b12c(void) {
     s32 v8;
     s32 v9;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = func_0206e770();
     if (v1->mUnk_34 == 0) {
         v1->mUnk_24->mUnk_20 = v1->mUnk_2c + 4;
@@ -219,7 +219,7 @@ void func_0206b12c(void) {
         v9 = v2->mUnk_00;
         if (v9 >= v8 - 0x18 && v9 <= v8 + 0x18) {
             if ((u32) v7 >= 0x98) {
-                func_0202ec14(0x7d);
+                PlaySoundEffect(0x7d);
                 v1->mUnk_3c = 2;
                 v1->mUnk_38 = 1;
             }
@@ -234,7 +234,7 @@ void func_0206b12c(void) {
     v1->mUnk_3c = 0;
     v1->mUnk_38 = 0;
     func_0202bda4(v1->mUnk_1c);
-    func_0202ebc4(0x3e);
+    StopSound(0x3e);
     func_0202c03c(v1->mUnk_1c, 6);
     v1->mUnk_1c->mUnk_1a = 0x10;
     v1->mUnk_28 = 2;
@@ -257,7 +257,7 @@ void func_0206b090(void) {
     s32 v2;
     s32 v3;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (v1->mUnk_34 == 0) {
         v1->mUnk_1c->mUnk_1a = 0x10;
     }
@@ -272,7 +272,7 @@ void func_0206b090(void) {
 }
 
 void func_0206b084(void) {
-    func_0202f368();
+    GetCurrentTask();
 }
 
 void func_0206af60(void) {
@@ -281,7 +281,7 @@ void func_0206af60(void) {
     s32 v3;
     s32 v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_1c = func_0202b024(1, data_02113450, 0, -1, 0);
     v1->mUnk_20 = func_0202b024(1, data_02113450, 1, -1, 0);
     v2 = v1->mUnk_28;
@@ -306,7 +306,7 @@ void func_0206af00(void) {
     struct Unk0206af00X *v1;
     struct Unk0210bc6c *v2;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_1c;
     if (0x10000 - FX_Atan2Idx(v2->mUnk_08 - 0x60, v2->mUnk_06 - 0x80) > v1->mUnk_24->mUnk_38) {
         return;
@@ -325,7 +325,7 @@ void func_0206add4(void) {
     s32 v6;
     s32 v7;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_24;
     v3 = 0;
     if (v2->mUnk_28 < 3) {
@@ -376,7 +376,7 @@ void func_0206add4(void) {
 void func_0206ad64(void) {
     struct Unk0206ac78Y *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_1c = func_0202b024(1, &data_02113380, 7, -1, 0);
     v1->mUnk_1c->mUnk_06 = 0x60;
     v1->mUnk_1c->mUnk_08 = 0x60;
@@ -391,7 +391,7 @@ void func_0206ac78(void) {
     s32 v3;
     s32 v4;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = v1->mUnk_20;
     if (v2 != 0) {
         if (v2 == 1) {
@@ -424,7 +424,7 @@ void func_0206ac78(void) {
 void func_0206ac34(void) {
     void (**v1)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_0206d914(0, &data_02113380, 0xe0, 0x20, 4);
     *v1 = func_0206abe4;
 }
@@ -432,22 +432,22 @@ void func_0206ac34(void) {
 void func_0206abe4(void) {
     struct Unk0206abe4Z *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     if (func_02038374() == 0) {
         return;
     }
     if (func_0206d7c8() != 0) {
         return;
     }
-    func_0202ec14(0x40);
-    func_0202f564(func_0206ab88, 0x11)->mUnk_20 = v1->mUnk_20;
+    PlaySoundEffect(0x40);
+    AddTask(func_0206ab88, 0x11)->mUnk_20 = v1->mUnk_20;
     v1->mUnk_10 = 1;
 }
 
 void func_0206ab88(void) {
     struct Unk0206aa8cX *v1;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_1c = func_0202b024(1, data_021133e8, 0, 0, 0);
     v1->mUnk_1c->mUnk_06 = 0xd0;
     v1->mUnk_1c->mUnk_08 = 0x60;
@@ -461,7 +461,7 @@ void func_0206aa8c(void) {
     s32 v4;
     s32 v5;
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v1->mUnk_24 = v1->mUnk_24 + 1;
     v2 = v1->mUnk_24;
     v1->mUnk_20->mUnk_38 = (v2 << 0x10) / 0x78;
@@ -473,7 +473,7 @@ void func_0206aa8c(void) {
     if (v1->mUnk_24 != 0x78) {
         return;
     }
-    func_0202ebc4(0x40);
+    StopSound(0x40);
     v1->mUnk_20->mUnk_2c = 1;
     func_0202b1a0(&v1->mUnk_1c);
     v1->mUnk_10 = 1;

@@ -9,7 +9,7 @@ struct NNSSndHeap;
 struct NNSSndSeqPlayer;
 struct Unk02019480Y;
 struct Unk0202f208Z;
-struct Unk0202f35c;
+struct Task;
 struct Unk0202f7f8Z;
 struct Unk0202f834Z;
 struct Unk02074144Y;
@@ -17,11 +17,12 @@ struct Unk020741f0B;
 struct Unk02074e88;
 struct Unk02074e88B;
 struct Unk02075e58;
-struct Unk020afad8;
+struct SoundEffectEntry;
 struct Unk020afd50B;
 struct Unk020e8fdcB;
 struct Unk02100c04;
 
+#define SAVE_DATA_SIZE 0x108
 struct Unk0202f208Z {
     /* 0000 */ s32 pad_00[4094];
     /* 3ff8 */ s32 mUnk_3ff8;
@@ -29,21 +30,21 @@ struct Unk0202f208Z {
 
 struct Unk0202f7f8Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ void (*mUnk_20)();
+    /* 20 */ void (*mNextSceneFunc)();
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mWaitFrames;
 };
 
 struct Unk0202f834Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[4];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ void (*mUnk_1c)();
+    /* 1c */ void (*mNextSceneFunc)();
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mSkipFadeOut;
 };
 
 struct Unk020741f0B {
@@ -77,16 +78,16 @@ struct Unk02075e58 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk020afad8 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct SoundEffectEntry {
+    /* 0 */ u8 mGroupNo;
+    /* 1 */ u8 mSeqArcNo;
     /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
+    /* 3 */ u8 mSeqArcIndex;
+    /* 4 */ u8 mChannelPriority;
 };
 
 struct Unk020afd50B {
-    /* 0 */ struct Unk0202f35c *mUnk_00;
+    /* 0 */ struct Task *mTask;
 };
 
 struct Unk02100c04 {
@@ -107,54 +108,54 @@ struct Unk02100c04 {
 };
 
 s32 GetCRC16();
-extern u16 data_020afab4;
-extern u8 *data_020afab8;
-extern struct Unk020afad8 data_020afad8[126];
-extern struct Unk020afd50B *data_020afd50;
-extern struct NNSSndSeqPlayer *data_02100ba4;
-extern struct NNSSndHeap *data_02100ba8;
-extern struct Unk02100c04 data_02100c04;
-extern u16 data_02100c94;
-extern struct Unk0202f35c *data_02100c98;
-extern struct Unk0202f35c *data_02100c9c[256];
-extern struct Unk0202f35c data_0210109c[256];
-extern u8 data_0210ac9c;
+extern u16 gCurrentMusic;
+extern u8 *gSoundArchivePath;
+extern struct SoundEffectEntry gSoundEffectTable[126];
+extern struct Unk020afd50B *gFreeTaskTop;
+extern struct NNSSndSeqPlayer *gSoundEffectHandle;
+extern struct NNSSndHeap *gSoundHeap;
+extern struct Unk02100c04 gSoundArchive;
+extern u16 gCardLockId;
+extern struct Task *gCurrentTask;
+extern struct Task *gFreeTaskStack[256];
+extern struct Task gTaskPool[256];
+extern u8 gLanguagePlusOne;
 
-void func_0202ec14(s32 a0);
-void func_0202ed18(void);
-void func_0202ed30(s32 a0);
-u16 *func_0202ed64(void);
-void func_0202ed98(s32 a0);
-void func_0202edb0(u32 a0);
-void func_0202ee28(void);
-void func_0202ee70(void);
-void func_0202ef24(void);
-void func_0202f000(void);
-s32 func_0202f040(void);
-void func_0202f07c(void);
-s32 func_0202f0c4(void);
-s32 func_0202f144(void);
-void func_0202f1c8(s32 a0);
-void func_0202f208(void);
-void func_0202f224(s32 a0);
-void func_0202f318(s32 a0);
-void func_0202f358(void);
-struct Unk0202f35c *func_0202f35c(void);
-void *func_0202f368(void);
-void func_0202f378(void);
-void func_0202f3a8(void);
-void func_0202f430(void);
-struct Unk0202f35c *func_0202f488(void (*a0)(), u32 a1, struct Unk020e8fdcB *a2);
-struct Unk0202f35c *func_0202f564(void (*a0)(), u32 a1);
-struct Unk0202f35c **func_0202f638(void);
-s32 func_0202f6d0(void);
-s32 func_0202f6e8(void);
-void func_0202f74c(struct Unk02019480Y *a0, u8 *a1);
-s32 func_0202f768(void);
-s32 func_0202f770(void);
-void func_0202f7c4(void);
-struct Unk02019480Y *func_0202f7e0(void);
-u16 *func_0202f7ec(void);
-void func_0202f7f8(void);
-void func_0202f834(void);
-void func_0202f8b4(void);
+void PlaySoundEffect(s32 effectNo);
+void GetSoundHeapFreeSize(void);
+void StopMusicEx(s32 fadeFrames);
+u16 *StopMusic(void);
+void SetMusicTempoRatio(s32 ratio);
+void PlayMusic(u32 seqNo);
+void ReleaseSound(void);
+void SetupSoundSmallHeap(void);
+void InitSound(void);
+void InitVBlankIntr(void);
+s32 InitOs(void);
+void InitSystem(void);
+BOOL ReadSaveData(void);
+BOOL WriteSaveData(void);
+void InitSaveBackup(s32 a0);
+void VBlankIntr(void);
+void AddCommonTasks(s32 withPauseTasks);
+void SetTasksPaused(s32 paused);
+void NopTask(void);
+struct Task *GetTaskListHead(void);
+void *GetCurrentTask(void);
+void RequestRemoveAllTasks(void);
+void RemoveRequestedTasks(void);
+void RunTasks(void);
+struct Task *AddTaskWithArg(void (*callback)(), u32 priority, struct Unk020e8fdcB *arg);
+struct Task *AddTask(void (*callback)(), u32 priority);
+struct Task **InitTaskList(void);
+s32 GetLanguage(void);
+BOOL WriteChangedSaveData(void);
+void CopySaveData(struct Unk02019480Y *source, u8 *dest);
+s32 GetSaveDataSize(void);
+BOOL IsSaveDataValid(void);
+void SetSaveDataMagic(void);
+struct Unk02019480Y *GetSaveData(void);
+u16 *GetSaveDataBuffer(void);
+void StartNextScene(void);
+void FadeOutToNextScene(void);
+void InitGame(void);

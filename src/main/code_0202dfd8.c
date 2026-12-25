@@ -29,351 +29,352 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0207a3a8.h"
 
-u8 data_021009dc[152];
-u8 data_02100a74[152];
-u8 data_02100b0c[152];
+u8 gRendererSub[152];
+u8 gRendererMain[152];
+u8 gRenderer3d[152];
 
-const struct Unk0202e848V data_020819c0 = {{0, 0xc0000}};
-char data_020afa88[12] = "font_base00";
-char data_020afa94[32] = "data/font/obj/font_base00.NCLR";
-struct Unk021008c8B *data_021008c8;
-struct Unk02077e54 data_021008e8;
-struct Unk02077e54 data_021008cc;
-struct Unk0202e848B data_02100994;
-struct Unk0202e848B data_0210094c;
-struct Unk0202e848B data_02100904;
+const struct Unk0202e848V gSubSurfaceOrigin = {{0, 0xc0000}};
+char gFontName[12] = "font_base00";
+char gFontBase00NclrName[32] = "data/font/obj/font_base00.NCLR";
+struct Unk021008c8B *gMainHeap;
+struct Unk02077e54 gOamManagerMain;
+struct Unk02077e54 gOamManagerSub;
+struct Unk0202e848B gSurface3d;
+struct Unk0202e848B gSurfaceSub;
+struct Unk0202e848B gSurfaceMain;
 
-void func_0202ebc4(s32 a0) {
-    if (a0 < 0) {
+void StopSound(s32 effectNo) {
+    if (effectNo < 0) {
         NNS_SndPlayerStopSeqAll(0xf);
         return;
     }
-    StopSeqPlayersBySeqNoAndArc(data_020afad8[a0].mUnk_01, data_020afad8[a0].mUnk_03, 0xf);
+    StopSeqPlayersBySeqNoAndArc(gSoundEffectTable[effectNo].mSeqArcNo, gSoundEffectTable[effectNo].mSeqArcIndex, 0xf);
 }
 
-struct Unk0202e6ac *func_0202eb84(void) {
-    struct Unk0202e6ac *v1;
+struct Unk0202e6ac *UpdateSound(void) {
+    struct Unk0202e6ac *heapBuffer;
 
-    v1 = data_02100bb0;
-    if (v1 == 0) {
-        return v1;
+    heapBuffer = gSoundHeapBuffer;
+    if (heapBuffer == NULL) {
+        return heapBuffer;
     }
     NNS_SndMain();
-    return func_020537c4(data_02100bb4, 0, 0x50);
+    return func_020537c4(gFrameSoundEffects, 0, 0x50);
 }
 
-void func_0202eb78(s32 a0) {
-    NNS_SndSetMasterVolume(a0);
+void SetMasterVolume(s32 volume) {
+    NNS_SndSetMasterVolume(volume);
 }
 
-void func_0202eb60(s32 a0) {
-    NNS_SndPlayerSetVolume(&data_02100bac, a0);
+void SetMusicVolume(s32 volume) {
+    NNS_SndPlayerSetVolume(&gMusicHandle, volume);
 }
 
-void func_0202eb48(s32 a0) {
-    NNS_SndPlayerPause(&data_02100bac, a0);
+void PauseMusic(s32 pause) {
+    NNS_SndPlayerPause(&gMusicHandle, pause);
 }
 
-void func_0202eb34(void) {
-    func_020792e8((struct Unk0202e848 *) data_02100b0c);
+void BeginRender3d(void) {
+    func_020792e8((struct Unk0202e848 *) gRenderer3d);
 }
 
-void func_0202eb28(void) {
+void EndRender3d(void) {
     func_02079268();
 }
 
-void func_0202eb14(void) {
-    func_020792e8((struct Unk0202e848 *) data_02100a74);
+void BeginRenderMain(void) {
+    func_020792e8((struct Unk0202e848 *) gRendererMain);
 }
 
-void func_0202eb00(void) {
-    func_020792e8((struct Unk0202e848 *) data_021009dc);
+void BeginRenderSub(void) {
+    func_020792e8((struct Unk0202e848 *) gRendererSub);
 }
 
-void func_0202eae0(void) {
+void EndRenderMain(void) {
     func_02079268();
-    func_0207795c(&data_021008e8);
+    func_0207795c(&gOamManagerMain);
 }
 
-void func_0202eac0(void) {
+void EndRenderSub(void) {
     func_02079268();
-    func_0207795c(&data_021008cc);
+    func_0207795c(&gOamManagerSub);
 }
 
-void func_0202eaa8(void *a0, s32 a1) {
-    func_02077e54(a0, 0, 0x80, a1);
+void InitOamManager(void *manager, s32 screen) {
+    func_02077e54(manager, 0, 0x80, screen);
 }
 
-static inline u8 func_0202ea34_inline(struct Unk0202ea34 *a0) {
+static inline u8 IsCellRadiusVisible_inline(struct Unk0202ea34 *a0) {
     return (u8) (a0->mUnk_02 & 0x3f) << 2;
 }
 
-s32 func_0202ea34(struct Unk0202ea34 *a0, struct Unk0202ea34B *a1, struct Unk0202ea34C *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+BOOL IsCellRadiusVisible(struct Unk0202ea34 *cell, struct Unk0202ea34B *mtx, struct Unk0202ea34C *viewRect) {
+    s32 radius;
+    s32 deltaY;
+    s32 deltaX;
+    s32 top;
+    s32 left;
+    s32 right;
+    s32 bottom;
 
-    v1 = func_0202ea34_inline(a0) << 0xc;
-    v3 = a1->mUnk_10 - a2->mUnk_00;
-    v2 = a1->mUnk_14 - a2->mUnk_04;
-    v7 = v2 + v1;
-    v4 = v2 - v1;
-    v5 = v3 - v1;
-    v6 = v3 + v1;
-    if (v7 > 0 && v4 < a2->mUnk_0c && v6 > 0 && v5 < a2->mUnk_08) {
-        return 1;
+    radius = IsCellRadiusVisible_inline(cell) << 0xc;
+    deltaX = mtx->mUnk_10 - viewRect->mUnk_00;
+    deltaY = mtx->mUnk_14 - viewRect->mUnk_04;
+    bottom = deltaY + radius;
+    top = deltaY - radius;
+    left = deltaX - radius;
+    right = deltaX + radius;
+    if (bottom > 0 && top < viewRect->mUnk_0c && right > 0 && left < viewRect->mUnk_08) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202e9ac(struct Unk0202e9ac *a0, struct Unk0202e9acB *a1, struct Unk0202e9acC *a2) {
-    struct Unk0202e9acD *v1;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+BOOL IsCellRectVisible(struct Unk0202e9ac *cell, struct Unk0202e9acB *mtx, struct Unk0202e9acC *viewRect) {
+    struct Unk0202e9acD *rect;
+    s32 deltaX;
+    s32 deltaY;
+    s32 maxY;
+    s32 minX;
+    s32 maxX;
+    s32 minY;
 
-    v1 = &a0->mUnk_08;
-    v2 = a1->mUnk_10 - a2->mUnk_00;
-    v3 = a1->mUnk_14 - a2->mUnk_04;
-    v6 = v2 + (v1->mUnk_04 << 0xc);
-    v7 = v2 + (v1->mUnk_00 << 0xc);
-    v8 = v3 + (v1->mUnk_06 << 0xc);
-    v5 = v3 + (v1->mUnk_02 << 0xc);
-    if (v1->mUnk_00 == -0x8000) {
-        return 1;
+    rect = &cell->mUnk_08;
+    deltaX = mtx->mUnk_10 - viewRect->mUnk_00;
+    deltaY = mtx->mUnk_14 - viewRect->mUnk_04;
+    minX = deltaX + (rect->mUnk_04 << 0xc);
+    maxX = deltaX + (rect->mUnk_00 << 0xc);
+    minY = deltaY + (rect->mUnk_06 << 0xc);
+    maxY = deltaY + (rect->mUnk_02 << 0xc);
+    if (rect->mUnk_00 == -0x8000) {
+        return TRUE;
     }
-    if (v5 > 0 && v8 < a2->mUnk_0c && v7 > 0 && v6 < a2->mUnk_08) {
-        return 1;
+    if (maxY > 0 && minY < viewRect->mUnk_0c && maxX > 0 && minX < viewRect->mUnk_08) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0202e944(struct Unk0202e848 *a0, struct Unk0202e848B *a1) {
-    func_020793b4(a1);
-    a1->mUnk_00.mUnk_00 = 0;
-    a1->mUnk_00.mUnk_04 = 0;
-    a1->mUnk_08 = 0x100000;
-    a1->mUnk_0c = 0xc0000;
-    a1->mUnk_28 = 0;
-    a1->mUnk_2c = 0;
-    a1->mUnk_34 = func_0202ea34;
-    a1->mUnk_14 = 0;
-    func_02079424(a0);
-    func_02079414(a0, a1);
+void InitRenderer3d(struct Unk0202e848 *renderer, struct Unk0202e848B *surface) {
+    func_020793b4(surface);
+    surface->mUnk_00.mUnk_00 = 0;
+    surface->mUnk_00.mUnk_04 = 0;
+    surface->mUnk_08 = 0x100000;
+    surface->mUnk_0c = 0xc0000;
+    surface->mUnk_28 = NULL;
+    surface->mUnk_2c = NULL;
+    surface->mUnk_34 = IsCellRadiusVisible;
+    surface->mUnk_14 = 0;
+    func_02079424(renderer);
+    func_02079414(renderer, surface);
 }
 
-void func_0202e848(void *a0, struct Unk0202e848B *a1, struct Unk0202e848B *a2) {
-    s32 *v1;
-    struct Unk0202e848Y b0;
+void InitRenderers2d(void *mainRenderer, struct Unk0202e848B *mainSurface, struct Unk0202e848B *subSurface) {
+    s32 *originWords;
+    struct Unk0202e848Y origin;
 
-    func_020793b4(a1);
-    func_020793b4(a2);
-    v1 = (s32 *) &b0;
-    v1[0] = 0;
-    v1[1] = 0;
-    a1->mUnk_00 = b0;
-    a1->mUnk_08 = 0x100000;
-    a1->mUnk_0c = 0xc0000;
-    a1->mUnk_28 = func_0202e828;
-    a1->mUnk_2c = func_0202e7f0;
-    a1->mUnk_34 = func_0202e9ac;
-    a1->mUnk_14 = 1;
-    a2->mUnk_00 = data_020819c0.mUnk_00;
-    a2->mUnk_08 = 0x100000;
-    a2->mUnk_0c = 0xc0000;
-    a2->mUnk_28 = func_0202e808;
-    a2->mUnk_2c = func_0202e7d8;
-    a2->mUnk_34 = func_0202e9ac;
-    a2->mUnk_34 = 0;
-    a2->mUnk_14 = 2;
-    func_02079424(a0);
-    func_02079414(a0, a1);
-    func_02079424((struct Unk0202e848 *) data_021009dc);
-    func_02079414((struct Unk0202e848 *) data_021009dc, a2);
+    func_020793b4(mainSurface);
+    func_020793b4(subSurface);
+    originWords = (s32 *) &origin;
+    originWords[0] = 0;
+    originWords[1] = 0;
+    mainSurface->mUnk_00 = origin;
+    mainSurface->mUnk_08 = 0x100000;
+    mainSurface->mUnk_0c = 0xc0000;
+    mainSurface->mUnk_28 = AddOamMain;
+    mainSurface->mUnk_2c = AddAffineMain;
+    mainSurface->mUnk_34 = IsCellRectVisible;
+    mainSurface->mUnk_14 = 1;
+    subSurface->mUnk_00 = gSubSurfaceOrigin.mUnk_00;
+    subSurface->mUnk_08 = 0x100000;
+    subSurface->mUnk_0c = 0xc0000;
+    subSurface->mUnk_28 = AddOamSub;
+    subSurface->mUnk_2c = AddAffineSub;
+    subSurface->mUnk_34 = IsCellRectVisible;
+    subSurface->mUnk_34 = NULL;
+    subSurface->mUnk_14 = 2;
+    func_02079424(mainRenderer);
+    func_02079414(mainRenderer, mainSurface);
+    func_02079424((struct Unk0202e848 *) gRendererSub);
+    func_02079414((struct Unk0202e848 *) gRendererSub, subSurface);
 }
 
-s32 func_0202e828(struct Unk02077978B *a0, s32 a1) {
-    return func_02077d70(&data_021008e8, a0, a1);
+s32 AddOamMain(struct Unk02077978B *oam, s32 affineIndex) {
+    return func_02077d70(&gOamManagerMain, oam, affineIndex);
 }
 
-s32 func_0202e808(struct Unk02077978B *a0, s32 a1) {
-    return func_02077d70(&data_021008cc, a0, a1);
+s32 AddOamSub(struct Unk02077978B *oam, s32 affineIndex) {
+    return func_02077d70(&gOamManagerSub, oam, affineIndex);
 }
 
-s32 func_0202e7f0(struct Unk02077c9cY *a0) {
-    return func_02077c9c(&data_021008e8, a0);
+s32 AddAffineMain(struct Unk02077c9cY *mtx) {
+    return func_02077c9c(&gOamManagerMain, mtx);
 }
 
-s32 func_0202e7d8(struct Unk02077c9cY *a0) {
-    return func_02077c9c(&data_021008cc, a0);
+s32 AddAffineSub(struct Unk02077c9cY *mtx) {
+    return func_02077c9c(&gOamManagerSub, mtx);
 }
 
-void func_0202e770(void) {
+void InitRenderers(void) {
     func_02077fbc();
-    func_0202eaa8(&data_021008e8, 0);
-    func_0202eaa8(&data_021008cc, 1);
-    func_0202e944((struct Unk0202e848 *) data_02100b0c, &data_02100994);
-    func_0202e848(data_02100a74, &data_02100904, &data_0210094c);
+    InitOamManager(&gOamManagerMain, 0);
+    InitOamManager(&gOamManagerSub, 1);
+    InitRenderer3d((struct Unk0202e848 *) gRenderer3d, &gSurface3d);
+    InitRenderers2d(gRendererMain, &gSurfaceMain, &gSurfaceSub);
     func_0207713c();
 }
 
-s32 func_0202e710(void) {
-    u32 v1;
-    u32 v2;
+BOOL InitMainHeap(void) {
+    u32 arenaLo;
+    u32 arenaSize;
 
-    v1 = (u32) OS_GetArenaLo(0);
-    v2 = ((u32) OS_GetArenaHi(0) & ~0xf) - ((v1 + 0xf) & ~0xf);
-    data_021008c8 = (struct Unk021008c8B *) NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, v2, 0x10), v2, 0);
-    return data_021008c8 != 0;
+    arenaLo = (u32) OS_GetArenaLo(0);
+    arenaSize = ((u32) OS_GetArenaHi(0) & ~0xf) - ((arenaLo + 0xf) & ~0xf);
+    gMainHeap = (struct Unk021008c8B *) NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, arenaSize, 0x10), arenaSize, 0);
+    return gMainHeap != NULL;
 }
 
-void *func_0202e6ec(s32 *a0) {
-    void *v1;
+void *FreeMemoryAndClearPointer(s32 *blockPtr) {
+    void *block;
 
-    v1 = (void *) (*a0);
-    if (v1 == 0) {
-        return v1;
+    block = (void *) (*blockPtr);
+    if (block == NULL) {
+        return block;
     }
-    func_0202e680(v1);
-    *a0 = 0;
-    return 0;
+    FreeMemory(block);
+    *blockPtr = 0;
+    return NULL;
 }
 
-void *func_0202e6ac(s32 a0, s32 a1, s32 a2) {
-    void *v1;
+void *AllocMemory(s32 size, s32 fill, s32 alignment) {
+    void *block;
 
-    v1 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) data_021008c8, a0, a2);
-    func_020537c4(v1, a1, a0);
-    return v1;
+    block = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) gMainHeap, size, alignment);
+    func_020537c4(block, fill, size);
+    return block;
 }
 
-void func_0202e680(void *a0) {
-    if (a0 == 0) {
+void FreeMemory(void *block) {
+    if (block == NULL) {
         return;
     }
-    NNS_FndFreeToExpHeap((NNSFndHeapHandle) data_021008c8, a0);
+    NNS_FndFreeToExpHeap((NNSFndHeapHandle) gMainHeap, block);
 }
 
-struct Unk0206eaec *func_0202e5e0(struct Unk020d34c4 *a0) {
-    struct Unk0206eaec *v1;
-    struct Unk0206eaec *v2;
+struct Unk0206eaec *ReleasePictureFiles(struct Unk020d34c4 *files) {
+    struct Unk0206eaec *paletteBlock;
+    struct Unk0206eaec *charsBlock;
 
-    if (a0->mUnk_04 != 0) {
-        func_0202cc9c((s32 *) (&a0->mUnk_04));
+    if (files->mUnk_04 != NULL) {
+        func_0202cc9c((s32 *) (&files->mUnk_04));
     }
-    if (a0->mUnk_00 != 0) {
-        func_0202cc9c((s32 *) a0);
+    if (files->mUnk_00 != NULL) {
+        func_0202cc9c((s32 *) files);
     }
-    if (a0->mUnk_08 != 0) {
-        func_0202cc9c(&a0->mUnk_08);
+    if (files->mUnk_08 != 0) {
+        func_0202cc9c(&files->mUnk_08);
     }
-    if (a0->mUnk_0c != 0) {
-        func_0202cc9c((s32 *) (&a0->mUnk_0c));
+    if (files->mUnk_0c != NULL) {
+        func_0202cc9c((s32 *) (&files->mUnk_0c));
     }
-    if (a0->mUnk_10 != 0) {
-        func_0202cc9c((s32 *) (&a0->mUnk_10));
+    if (files->mUnk_10 != NULL) {
+        func_0202cc9c((s32 *) (&files->mUnk_10));
     }
-    v1 = a0->mUnk_64;
-    if (v1) {
-        func_0206eaec(v1);
-        a0->mUnk_64 = 0;
+    paletteBlock = files->mUnk_64;
+    if (paletteBlock) {
+        func_0206eaec(paletteBlock);
+        files->mUnk_64 = NULL;
     }
-    v2 = a0->mUnk_60;
-    if (!v2) {
-        return v2;
+    charsBlock = files->mUnk_60;
+    if (!charsBlock) {
+        return charsBlock;
     }
-    func_0206eaec(v2);
-    a0->mUnk_60 = 0;
-    return 0;
+    func_0206eaec(charsBlock);
+    files->mUnk_60 = NULL;
+    return NULL;
 }
 
-void func_0202e4c4(void *a0, void *a1) {
-    struct Unk020226d0 *v0;
-    enum { UNK0202E4C4_0 } v1;
-    struct Unk020d34c4 b0;
+void LoadBackground(void *names, void *keepOut) {
+    struct Unk020226d0 *record;
+    enum { UNK0202E4C4_0 } fromEnd;
+    struct Unk020d34c4 files;
 
-    v0 = a0;
-    func_020537c4(&b0, 0, 0x68);
-    v1 = UNK0202E4C4_0;
-    if (v0->mUnk_00.mUnk_0c != 0) {
-        b0.mUnk_08 = (s32) func_0202e080(v0->mUnk_00.mUnk_0c, &b0.mUnk_14, v1);
-        if (b0.mUnk_08 == 0) {
+    record = names;
+    func_020537c4(&files, 0, 0x68);
+    fromEnd = UNK0202E4C4_0;
+    if (record->mUnk_00.mUnk_0c != NULL) {
+        files.mUnk_08 = (s32) LoadScreenMapFile(record->mUnk_00.mUnk_0c, &files.mUnk_14, fromEnd);
+        if (files.mUnk_08 == 0) {
             return;
         }
     }
-    if (v0->mUnk_00.mUnk_04 != 0) {
-        b0.mUnk_04 = func_0202e048(v0->mUnk_00.mUnk_04, (s32 *) &b0.mUnk_1c, v1);
-        if (b0.mUnk_04 == 0) {
+    if (record->mUnk_00.mUnk_04 != NULL) {
+        files.mUnk_04 = LoadBgCharsFile(record->mUnk_00.mUnk_04, (s32 *) &files.mUnk_1c, fromEnd);
+        if (files.mUnk_04 == NULL) {
             return;
         }
     }
-    if (v0->mUnk_00.mUnk_08 != 0) {
-        b0.mUnk_00 = func_0202dfd8(v0->mUnk_00.mUnk_08, &b0.mUnk_18, 1);
-        if (b0.mUnk_00 == 0) {
+    if (record->mUnk_00.mUnk_08 != NULL) {
+        files.mUnk_00 = LoadPaletteFile(record->mUnk_00.mUnk_08, &files.mUnk_18, 1);
+        if (files.mUnk_00 == NULL) {
             return;
         }
     }
-    func_0207a9cc(v0->mUnk_00.mUnk_00, b0.mUnk_14, (struct Unk0207ae64 *) b0.mUnk_1c, (struct Unk0207b398 *) b0.mUnk_18,
-                  0, 0, (s32) v0->mUnk_00.mUnk_14, v0->mUnk_00.pad_18[0]);
-    if (v0->mUnk_00.mUnk_10 == 0 || a1 == 0) {
-        func_0202e5e0(&b0);
+    func_0207a9cc(record->mUnk_00.mUnk_00, files.mUnk_14, (struct Unk0207ae64 *) files.mUnk_1c,
+                  (struct Unk0207b398 *) files.mUnk_18, NULL, NULL, (s32) record->mUnk_00.mUnk_14,
+                  record->mUnk_00.pad_18[0]);
+    if (record->mUnk_00.mUnk_10 == NULL || keepOut == NULL) {
+        ReleasePictureFiles(&files);
         return;
     }
-    if (b0.mUnk_00 != 0) {
-        func_0202cc9c((s32 *) &b0.mUnk_00);
+    if (files.mUnk_00 != NULL) {
+        func_0202cc9c((s32 *) &files.mUnk_00);
     }
-    func_020537dc(a1, &b0, 0x68);
+    func_020537dc(keepOut, &files, 0x68);
 }
 
-void func_0202e404(s32 a0, s32 a1, s32 a2, s32 a3, void *a4) {
-    u8 *v3;
-    s32 v2;
-    s32 v4;
-    struct Unk020d34c4 b0;
+void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *path) {
+    u8 *source;
+    s32 size;
+    s32 offset;
+    struct Unk020d34c4 files;
 
-    b0.mUnk_00 = func_0202dfd8(a4, &b0.mUnk_18, 1);
-    v2 = a3 << 5;
-    v3 = (u8 *) b0.mUnk_18->mUnk_0c + (a2 << 5);
-    v4 = a2 << 5;
-    DC_FlushRange(v3, v2);
-    if (a1 == 1) {
-        if (a0 == 0) {
-            GX_LoadBGPltt(v3, v4, v2);
+    files.mUnk_00 = LoadPaletteFile(path, &files.mUnk_18, 1);
+    size = rowCount << 5;
+    source = (u8 *) files.mUnk_18->mUnk_0c + (firstRow << 5);
+    offset = firstRow << 5;
+    DC_FlushRange(source, size);
+    if (screen == 1) {
+        if (isObj == 0) {
+            GX_LoadBGPltt(source, offset, size);
         } else {
-            GX_LoadOBJPltt(v3, v4, v2);
+            GX_LoadOBJPltt(source, offset, size);
         }
-    } else if (a0 == 0) {
-        GXS_LoadBGPltt(v3, v4, v2);
+    } else if (isObj == 0) {
+        GXS_LoadBGPltt(source, offset, size);
     } else {
-        GXS_LoadOBJPltt(v3, v4, v2);
+        GXS_LoadOBJPltt(source, offset, size);
     }
-    func_0202cd08(b0.mUnk_00);
+    func_0202cd08(files.mUnk_00);
 }
 
-void func_0202e38c(s32 a0) {
-    u8 *v2;
-    struct Unk020d34c4 b0;
+void LoadFontPalette(s32 screens) {
+    u8 *palette;
+    struct Unk020d34c4 files;
 
-    b0.mUnk_00 = func_0202dfd8(data_020afa94, &b0.mUnk_18, 1);
-    v2 = b0.mUnk_18->mUnk_0c;
-    DC_FlushRange(v2 + 0x1a0, 0x60);
-    if ((a0 & 1) != 0) {
-        GX_LoadOBJPltt(v2 + 0x1a0, 0x1a0, 0x60);
+    files.mUnk_00 = LoadPaletteFile(gFontBase00NclrName, &files.mUnk_18, 1);
+    palette = files.mUnk_18->mUnk_0c;
+    DC_FlushRange(palette + 0x1a0, 0x60);
+    if ((screens & 1) != 0) {
+        GX_LoadOBJPltt(palette + 0x1a0, 0x1a0, 0x60);
     }
-    if ((a0 & 2) != 0) {
-        GXS_LoadOBJPltt(v2 + 0x1a0, 0x1a0, 0x60);
+    if ((screens & 2) != 0) {
+        GXS_LoadOBJPltt(palette + 0x1a0, 0x1a0, 0x60);
     }
-    func_0202cd08(b0.mUnk_00);
+    func_0202cd08(files.mUnk_00);
 }
 
-void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
+void LoadPictureFiles(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
     char *v1;
     struct Unk020780bc *v2;
     s32 v3;
@@ -388,13 +389,13 @@ void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
     char *v12;
     char *v13;
 
-    a1->mUnk_64 = 0;
-    a1->mUnk_60 = 0;
+    a1->mUnk_64 = NULL;
+    a1->mUnk_60 = NULL;
     func_020788b0(&a1->mUnk_28);
     func_02078868(&a1->mUnk_4c);
     v1 = a0->mUnk_00.mUnk_14;
-    if (v1 != 0) {
-        a1->mUnk_00 = func_0202dfd8(v1, &a1->mUnk_18, 1);
+    if (v1 != NULL) {
+        a1->mUnk_00 = LoadPaletteFile(v1, &a1->mUnk_18, 1);
         v2 = a1->mUnk_18;
         DC_FlushRange(v2->mUnk_0c, v2->mUnk_08);
         v3 = a0->mUnk_00.mUnk_00;
@@ -410,8 +411,8 @@ void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
         func_0202cc9c((s32 *) a1);
     }
     v5 = a0->mUnk_00.mUnk_04;
-    if (v5 != 0) {
-        a1->mUnk_04 = func_0202e010(v5, &a1->mUnk_1c, 1);
+    if (v5 != NULL) {
+        a1->mUnk_04 = LoadObjCharsFile(v5, &a1->mUnk_1c, 1);
         v6 = a1->mUnk_1c;
         DC_FlushRange(v6->mUnk_14, v6->mUnk_10);
         v7 = a1->mUnk_1c;
@@ -427,13 +428,13 @@ void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
             func_020785f0(a1->mUnk_1c, a1->mUnk_60->mUnk_08, a0->mUnk_00.mUnk_00, &a1->mUnk_28);
         }
         func_0202cc9c((s32 *) (&a1->mUnk_04));
-        if (func_02053788(a0->mUnk_00.mUnk_04, data_020afa88)) {
+        if (func_02053788(a0->mUnk_00.mUnk_04, gFontName)) {
             data_021008bc[a0->mUnk_00.mUnk_00] = a1;
         }
     }
     v9 = a0->mUnk_00.mUnk_08;
-    if (v9 != 0) {
-        a1->mUnk_04 = func_0202e010(v9, &a1->mUnk_1c, 1);
+    if (v9 != NULL) {
+        a1->mUnk_04 = LoadObjCharsFile(v9, &a1->mUnk_1c, 1);
         v10 = a1->mUnk_1c;
         DC_FlushRange(v10->mUnk_14, v10->mUnk_10);
         v11 = a1->mUnk_1c;
@@ -450,56 +451,56 @@ void func_0202e0b8(struct Unk020226d0 *a0, struct Unk020d34c4 *a1) {
         }
     }
     v12 = a0->mUnk_00.mUnk_0c;
-    if (v12 != 0) {
+    if (v12 != NULL) {
         a1->mUnk_0c = func_0202dfa0(v12, &a1->mUnk_20, 0);
     }
     v13 = a0->mUnk_00.mUnk_10;
-    if (v13 == 0) {
+    if (v13 == NULL) {
         return;
     }
     a1->mUnk_10 = func_0202df68(v13, &a1->mUnk_24, 0);
 }
 
-NNSG2dBinaryFileHeader *func_0202e080(char *a0, void *a1, s32 a2) {
-    NNSG2dBinaryFileHeader *v1;
+NNSG2dBinaryFileHeader *LoadScreenMapFile(char *path, void *screenData, s32 fromEnd) {
+    NNSG2dBinaryFileHeader *file;
 
-    v1 = func_0202cefc(a0, a2);
-    if (v1 == 0) {
-        return 0;
+    file = func_0202cefc(path, fromEnd);
+    if (file == NULL) {
+        return NULL;
     }
-    NNS_G2dGetUnpackedScreenData(v1, a1);
-    return v1;
+    NNS_G2dGetUnpackedScreenData(file, screenData);
+    return file;
 }
 
-void *func_0202e048(char *a0, s32 *a1, s32 a2) {
-    NNSG2dBinaryFileHeader *v1;
+void *LoadBgCharsFile(char *path, s32 *charData, s32 fromEnd) {
+    NNSG2dBinaryFileHeader *file;
 
-    v1 = func_0202cefc(a0, a2);
-    if (v1 == 0) {
-        return 0;
+    file = func_0202cefc(path, fromEnd);
+    if (file == NULL) {
+        return NULL;
     }
-    func_02076f18(v1, a1);
-    return v1;
+    func_02076f18(file, charData);
+    return file;
 }
 
-NNSFndList *func_0202e010(char *a0, void *a1, s32 a2) {
-    NNSG2dBinaryFileHeader *v1;
+NNSFndList *LoadObjCharsFile(char *path, void *charData, s32 fromEnd) {
+    NNSG2dBinaryFileHeader *file;
 
-    v1 = func_0202cefc(a0, a2);
-    if (v1 == 0) {
-        return 0;
+    file = func_0202cefc(path, fromEnd);
+    if (file == NULL) {
+        return NULL;
     }
-    func_02076f78(v1, a1);
-    return (NNSFndList *) v1;
+    func_02076f78(file, charData);
+    return (NNSFndList *) file;
 }
 
-void *func_0202dfd8(char *a0, void *a1, s32 a2) {
-    NNSG2dBinaryFileHeader *v1;
+void *LoadPaletteFile(char *path, void *paletteData, s32 fromEnd) {
+    NNSG2dBinaryFileHeader *file;
 
-    v1 = func_0202cefc(a0, a2);
-    if (v1 == 0) {
-        return 0;
+    file = func_0202cefc(path, fromEnd);
+    if (file == NULL) {
+        return NULL;
     }
-    GetUnpackedPaletteData(v1, a1);
-    return v1;
+    GetUnpackedPaletteData(file, paletteData);
+    return file;
 }

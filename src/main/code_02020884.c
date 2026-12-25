@@ -30,11 +30,11 @@ void func_02020c50(void) {
     struct Unk02008cf8B *v1;
     void (*v2)();
 
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     v2 = data_020d4154;
     if (v2 != 0) {
         v1->mUnk_1c = v2;
-        v1->mUnk_00 = func_0202f834;
+        v1->mUnk_00 = FadeOutToNextScene;
     }
 }
 
@@ -48,7 +48,7 @@ void func_02020c10(void) {
     v1 = data_020d4158;
     v2 = 0;
     do {
-        func_0202e5e0(v1);
+        ReleasePictureFiles(v1);
         v2++;
         v1++;
     } while (v2 < 5);
@@ -73,7 +73,7 @@ void func_02020b74(void) {
         0,
         1};
 
-    func_0202e4c4(&b0, 0);
+    LoadBackground(&b0, 0);
     func_02038554();
 }
 
@@ -112,9 +112,9 @@ void func_02020a80(void) {
     v3 = func_020537a0(v2) - 6;
     v2[v3] = v1 + 0x30;
     for (v4 = 0; v4 < 5; v4++) {
-        func_0202e0b8(&b0[v4], &data_020d4158[v4]);
+        LoadPictureFiles(&b0[v4], &data_020d4158[v4]);
     }
-    func_0202e38c(3);
+    LoadFontPalette(3);
 }
 
 void func_02020960(void) {
@@ -124,7 +124,7 @@ void func_02020960(void) {
     s32 v4;
 
     func_0206e764();
-    v1 = func_0202f368();
+    v1 = GetCurrentTask();
     func_020197fc();
     v2 = v1->mUnk_20;
     switch (v2) {
@@ -132,7 +132,7 @@ void func_02020960(void) {
             func_020208a8(v1);
             func_02019b4c(data_020d42f8);
             func_02020884();
-            func_0202f564(func_02038288, 0x15);
+            AddTask(func_02038288, 0x15);
             func_02038394(0x384);
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
@@ -180,5 +180,5 @@ void func_020208a8(struct Unk0201fbf8Z *a0) {
 
 void func_02020884(void) {
     func_020197fc();
-    func_0202f564(func_02020080, 0x10);
+    AddTask(func_02020080, 0x10);
 }

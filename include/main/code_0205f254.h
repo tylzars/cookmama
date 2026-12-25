@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
-struct Unk0202f35c;
+struct Task;
 struct Unk0205f254X;
 struct Unk0205f59cW;
 struct Unk0205fba4X;
@@ -59,4 +59,4 @@ void func_0205fa38(void);
 void func_0205fba4(void);
 void func_0205fc00(void);
 void func_0205fd40(void);
-struct Unk0202f35c *func_0205fde8(void);
+struct Task *func_0205fde8(void);
