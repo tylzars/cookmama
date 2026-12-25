@@ -28,10 +28,11 @@ struct Unk0210bcb4 {
     /* 00c */ struct Unk0210bc6c *mUnk_0c;
     /* 010 */ struct Unk0210bc6c *mUnk_10;
     /* 014 */ struct Unk0210bc6c *mUnk_14;
-    /* 018 */ u8 pad_18[0xa0];
+    /* 018 */ struct Unk0210bc6c *mUnk_18[20];
+    /* 068 */ struct Unk0210bc6c *mUnk_68[20];
     /* 0b8 */ struct Unk0210bc6c *mUnk_b8;
     /* 0bc */ struct Unk0210bc6c *mUnk_bc;
-    /* 0c0 */ u8 pad_c0[0x18];
+    /* 0c0 */ struct Unk0210bc6c *mUnk_c0[6];
     /* 0d8 */ struct Unk0210bc6c *mUnk_d8;
     /* 0dc */ struct Unk0210bc6c *mUnk_dc;
     /* 0e0 */ struct Unk0210bc6c *mUnk_e0;

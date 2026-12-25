@@ -26,9 +26,9 @@ struct Unk020b5354 {
     /* 0 */ struct Unk020b5354B mUnk_00[20];
 };
 
-extern u8 data_020b4818[];
-extern u8 data_020b4938[];
-extern u8 data_020b4ea4[];
+extern s16 data_020b4818[];
+extern s16 data_020b4938[];
+extern u8 *data_020b4ea4[][12][5];
 extern struct Unk020b4cf4 *data_0210bc74;
 extern struct Unk020b5354 *data_0210bc88;
 extern s16 data_0210bc8c[];
