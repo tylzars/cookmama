@@ -7,11 +7,8 @@ struct TexImageInfo;
 struct TexRect;
 struct ScreenData;
 struct Unk0207a9cc;
-struct Unk0207aab4;
-struct Unk0207aba8B;
 struct Unk0207ae64;
 struct Unk0207ae64B;
-struct Unk0207af10B;
 struct Unk0207b398;
 struct PaletteSlotTable;
 struct OamSizeRow;
@@ -48,29 +45,13 @@ struct TexRect {
     /* 14 */ s32 mHeight;
 };
 
-struct Unk0207aab4 {
-    /* 0 */ u8 pad_00[0x2];
-};
-
 struct ScreenData {
     /* 0 */ u16 mWidth;
     /* 2 */ u16 mHeight;
-    /* 4 */ u8 pad_04[0x2];
+    /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mFormat;
     /* 8 */ s32 mSize;
-    /* c */ struct Unk0207aab4 mData[1];
-};
-
-struct Unk0207aba8B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0xa];
-    /* c */ u16 mUnk_0c;
-};
-
-struct Unk0207af10B {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+    /* c */ u16 mData[1];
 };
 
 struct OamSizeRow {

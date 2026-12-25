@@ -355,13 +355,12 @@ void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct Unk0207b398 *pltt, s
     UploadBgStdPltt(bgIndex, pltt, slots);
 }
 
-void UploadBgPalette(s32 bgIndex, struct Unk0207b398 *pltt, struct Unk0207af10B *screen,
-                     struct PaletteSlotTable *slots) {
+void UploadBgPalette(s32 bgIndex, struct Unk0207b398 *pltt, struct ScreenData *screen, struct PaletteSlotTable *slots) {
     s32 format;
     s32 extEnabled;
     s32 extended;
 
-    format = screen->mUnk_06;
+    format = screen->mFormat;
     if (format == 0 && screen->mUnk_04 == 1) {
         extEnabled = bgIndex <= 3 ? (reg_GX_DISPCNT & 0x40000000) != 0 : (reg_GXS_DB_DISPCNT & 0x40000000) != 0;
         UploadBgStdOrExtPltt(bgIndex, extEnabled, pltt, slots);
@@ -453,7 +452,7 @@ void SetupBgControl(s32 bgIndex, s32 format, struct Unk0207ae64 *colorMode, s32 
     }
 }
 
-void CopyTextScreenRect(u16 *dest, struct Unk0207aba8B *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
+void CopyTextScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                         s32 width, s32 height) {
     u16 *data;
     s32 endY;
@@ -469,9 +468,9 @@ void CopyTextScreenRect(u16 *dest, struct Unk0207aba8B *screen, s32 srcX, s32 sr
     s32 destRow;
     s32 limitY;
 
-    data = &screen->mUnk_0c;
+    data = &screen->mData[0];
     endY = srcY + height;
-    srcWidth = screen->mUnk_00;
+    srcWidth = screen->mWidth;
     destX = destX;
     lastY = endY;
     row = destY;

@@ -10,7 +10,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0203058c.h"
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_02036b74.h"
@@ -577,7 +576,7 @@ void PlaceOnStickSetResult(void) {
 }
 
 void PlaceOnStickWaitEnd(void) {
-    struct Unk02031a8cZ *task;
+    struct PlaceOnStickWork *task;
 
     task = GetCurrentTask();
     GetPressedTouch();

@@ -16,7 +16,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0203058c.h"
 #include "main/code_02031a8c.h"
 #include "main/code_02036b74.h"
 #include "main/code_0203773c.h"
@@ -455,7 +454,7 @@ void SliceUpPlay(void) {
     s32 slot;
     s32 kind;
     s32 angle;
-    struct Task *task;
+    struct SliceUpGuideWork *task;
 
     work = GetCurrentTask();
     touch = GetTouch();
@@ -569,10 +568,10 @@ void SliceUpPlay(void) {
         return;
     }
     if (gSliceUpVariant != 0xe) {
-        task = AddTask(SliceUpRecreateGuide, 0x15);
-        task->mUnk_1c = &work->mCutCount;
-        task->mUnk_20 = (struct Unk0206c5e8W *) work->mCutCount;
-        task->mUnk_24 = 0;
+        task = (struct SliceUpGuideWork *) AddTask(SliceUpRecreateGuide, 0x15);
+        task->mWorkCutCount = &work->mCutCount;
+        task->mCutCount = work->mCutCount;
+        task->mStateFrames = 0;
     } else {
         SetPictureAnim(gSliceUpSprites[work->mCutCount + 0xd], work->mCutCount - 1);
     }
@@ -756,7 +755,7 @@ void SliceUpFreeSprites(void) {
 }
 
 void SliceUpWaitEnd(void) {
-    struct Unk02031a8cZ *work;
+    struct SliceUpWork *work;
 
     work = GetCurrentTask();
     GetPressedTouch();

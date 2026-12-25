@@ -6,10 +6,8 @@
 struct CellRenderer;
 struct CellTransferStateView;
 struct ScreenData;
-struct Unk0207aba8B;
 struct Unk0207ae64;
 struct Unk0207ae64B;
-struct Unk0207af10B;
 struct Unk0207b398;
 struct PaletteSlotTable;
 struct BgSizeEntry;
@@ -57,14 +55,13 @@ extern u16 *const gBgControlRegs[];
 extern s32 gAffineBgAreaOver;
 extern struct CellRenderer *gCurrentCellRenderer;
 
-void CopyTextScreenRect(u16 *dest, struct Unk0207aba8B *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
+void CopyTextScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                         s32 width, s32 height);
 void SetupBgControl(s32 bgIndex, s32 format, struct Unk0207ae64 *colorMode, s32 width, s32 height, s32 screenBase,
                     s32 charBase);
 void UploadBgScreen(s32 bgIndex, struct ScreenData *screen);
 void UploadBgChars(s32 bgIndex, struct Unk0207ae64 *chars, struct Unk0207ae64B *position);
-void UploadBgPalette(s32 bgIndex, struct Unk0207b398 *pltt, struct Unk0207af10B *screen,
-                     struct PaletteSlotTable *slots);
+void UploadBgPalette(s32 bgIndex, struct Unk0207b398 *pltt, struct ScreenData *screen, struct PaletteSlotTable *slots);
 void UploadBgStdOrExtPltt(s32 bgIndex, s32 extended, struct Unk0207b398 *pltt, struct PaletteSlotTable *slots);
 void SetupAffineExtBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 charBase);
 void SetupAffineBg(s32 bgIndex, s32 width, s32 height, s32 screenBase, s32 charBase);

@@ -16,7 +16,9 @@ struct Picture;
 
 struct CoatFoodsWork {
     /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ s32 pad_04[6];
+    /* 04 */ s32 pad_04[3];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
     /* 1c */ s32 mFlags;
     /* 20 */ s32 mStateFrames;
     /* 24 */ s32 mDoneCount;
@@ -41,7 +43,9 @@ struct CoatFoodsWork {
 };
 
 struct CoatFoodsGrowWork {
-    /* 00 */ s32 pad_00[7];
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
     /* 1c */ s16 mPieceIndex;
 };
 

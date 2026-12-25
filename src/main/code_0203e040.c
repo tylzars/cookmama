@@ -22,7 +22,6 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
-#include "main/code_0203058c.h"
 #include "main/code_0203be8c.h"
 #include "main/code_02020080.h"
 #include "main/code_0201803c.h"
@@ -392,7 +391,7 @@ void CoatNextIngredient(void) {
 }
 
 void CoatWaitEnd(void) {
-    struct Unk02031a8cZ *task;
+    struct CoatWork *task;
 
     task = GetCurrentTask();
     GetPressedTouch();

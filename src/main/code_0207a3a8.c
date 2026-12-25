@@ -40,7 +40,7 @@ void CopyScreenRect16(s32 dest, struct ScreenData *screen, s32 srcX, s32 srcY, s
                       s32 width, s32 height) {
     s32 srcStride = (u32) screen->mWidth >> 3;
     s32 endY = srcY + height;
-    struct Unk0207aab4 *src;
+    u16 *src;
     u16 *dst;
     s32 row;
     s32 rowBytes;
@@ -86,8 +86,7 @@ void CopyScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s3
     format = screen->mFormat;
     switch (format) {
         case SCREEN_FORMAT_TEXT:
-            CopyTextScreenRect(dest, (struct Unk0207aba8B *) screen, srcX, srcY, destX, destY, destWidth, width,
-                               height);
+            CopyTextScreenRect(dest, screen, srcX, srcY, destX, destY, destWidth, width, height);
             break;
         case SCREEN_FORMAT_AFFINE:
             CopyScreenRect8((s32) dest, (s32) screen, srcX, srcY, destX, destY, destWidth, width, height);

@@ -10,7 +10,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0203058c.h"
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_02036b74.h"
@@ -303,7 +302,7 @@ void SliceRecreateGuide(void) {
 }
 
 void SliceWaitEnd(void) {
-    struct Unk02031a8cZ *work;
+    struct SliceWork *work;
 
     work = GetCurrentTask();
     if (GetStepStatus() != 3) {

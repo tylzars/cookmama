@@ -30,7 +30,9 @@ struct PlaceOnStickPiece {
 
 struct PlaceOnStickWork {
     /* 00 */ void (*mUpdateCallback)();
-    /* 04 */ u8 pad_04[0x20];
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ u8 pad_14[0x10];
     /* 24 */ s16 mFlags;
     /* 26 */ s16 mStateFrames;
     /* 28 */ s16 mHeldPieceIndex;

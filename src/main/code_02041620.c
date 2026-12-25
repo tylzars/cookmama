@@ -11,7 +11,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0203058c.h"
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_02036b74.h"
@@ -681,27 +680,27 @@ void CoatFoodsUpdateSpin(void) {
 }
 
 void CoatFoodsGrowPicture(void) {
-    struct StewStirWork *work;
+    struct CoatFoodsGrowWork *work;
     struct Picture *picture;
     struct Picture *second;
     struct Picture *third;
 
     work = GetCurrentTask();
-    picture = gCoatFoodsPictures[work->mStirFrames + 0xb];
+    picture = gCoatFoodsPictures[work->mPieceIndex + 0xb];
     picture->mScaleX = picture->mScaleX + 0xc8;
-    second = gCoatFoodsPictures[work->mStirFrames + 0xb];
+    second = gCoatFoodsPictures[work->mPieceIndex + 0xb];
     second->mScaleY = second->mScaleY + 0xc8;
-    third = gCoatFoodsPictures[work->mStirFrames + 0xb];
+    third = gCoatFoodsPictures[work->mPieceIndex + 0xb];
     if (third->mScaleX < 0x1000) {
         return;
     }
     third->mScaleX = 0x1000;
-    gCoatFoodsPictures[work->mStirFrames + 0xb]->mScaleY = 0x1000;
+    gCoatFoodsPictures[work->mPieceIndex + 0xb]->mScaleY = 0x1000;
     work->mRemoveRequested = TRUE;
 }
 
 void CoatFoodsWaitEnd(void) {
-    struct Unk02031a8cZ *task;
+    struct CoatFoodsWork *task;
 
     task = GetCurrentTask();
     GetPressedTouch();

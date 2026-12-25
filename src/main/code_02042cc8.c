@@ -19,7 +19,6 @@
 #include "main/code_02038668.h"
 #include "main/code_02041620.h"
 #include "registers.h"
-#include "main/code_0203058c.h"
 #include "main/code_0204017c.h"
 #include "main/code_0206ce88.h"
 #include "main/code_02020080.h"
@@ -509,7 +508,7 @@ void RollDoughSetResult(void) {
 }
 
 void RollDoughWaitEnd(void) {
-    struct Unk02031a8cZ *work;
+    struct RollDoughWork *work;
 
     work = GetCurrentTask();
     GetPressedTouch();

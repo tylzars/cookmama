@@ -10,7 +10,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0203058c.h"
 #include "main/code_02031a8c.h"
 #include "main/code_0203773c.h"
 #include "main/code_02038668.h"
@@ -369,7 +368,7 @@ void PeelEggSetResult(void) {
 }
 
 void PeelEggWaitEnd(void) {
-    struct Unk02031a8cZ *work;
+    struct PeelEggWork *work;
 
     work = GetCurrentTask();
     GetPressedTouch();
