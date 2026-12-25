@@ -1,1 +1,17 @@
 # Data symbols the original link kept although nothing references them.
+NopAlwaysBitThirtyUncalled
+CompareFloatsThreeWay
+CompareFloatsThreeWayMerged
+_fneq
+_feq
+CompareFloatsEqualFlags
+_fls
+_fleq
+CompareFloatsOrderedFlags
+_fgr
+_fgeq
+CompareFloatsOrderedFlagsKeepNanTest
+FloatsAreUnordered
+FloatsAreOrdered
+DoublesAreUnordered
+DoublesAreOrdered

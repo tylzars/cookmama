@@ -10,6 +10,11 @@ libs/NitroSDK/dgt/src/code_02003698.c:
     .text       start:0x02003698 end:0x02003718
 
 // provisional: file name and boundaries
+libs/msl/src/thread_context_init.s:
+    complete
+    .text       start:0x02005188 end:0x020051ec
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/dma_and_halfword_copy_and_fill.c:
     complete
     .text       start:0x02006454 end:0x0200667c
@@ -48,3 +53,63 @@ libs/NitroSDK/mi/src/atomic_word_exchange.s:
 libs/NitroSDK/mi/src/code_02006c1c.c:
     complete
     .text       start:0x02006c1c end:0x02006ccc
+
+// provisional: file name and boundaries
+libs/msl/src/code_0200ac70.c:
+    complete
+    .text       start:0x0200ac70 end:0x0200ade0
+
+// provisional: file name and boundaries
+libs/msl/src/code_020152f8.c:
+    complete
+    .text       start:0x020152f8 end:0x02015344
+
+// provisional: file name and boundaries
+libs/msl/src/code_02015358.c:
+    complete
+    .text       start:0x02015358 end:0x02015378
+
+// provisional: file name and boundaries
+libs/msl/src/memory_copy_fill_and_search.c:
+    complete
+    .text       start:0x02015378 end:0x02015424
+
+// provisional: file name and boundaries
+libs/msl/src/string_length_count.c:
+    complete
+    .text       start:0x020155f4 end:0x02015610
+
+// provisional: file name and boundaries
+libs/msl/src/float_and_double_comparison.s:
+    complete
+    .text       start:0x0201568c end:0x0201597c
+
+// provisional: file name and boundaries
+libs/msl/src/asm_02015a9c.s:
+    complete
+    .text       start:0x02015a9c end:0x02015c2c
+
+// provisional: file name and boundaries
+libs/msl/src/asm_02015c30.s:
+    complete
+    .text       start:0x02015c30 end:0x02015dd4
+
+// provisional: file name and boundaries
+libs/msl/src/asm_02015dd8.s:
+    complete
+    .text       start:0x02015dd8 end:0x02015f7c
+
+// provisional: file name and boundaries
+libs/msl/src/asm_02015f80.s:
+    complete
+    .text       start:0x02015f80 end:0x02016020
+
+// provisional: file name and boundaries
+libs/msl/src/integer_multiply_and_divide.s:
+    complete
+    .text       start:0x02016020 end:0x02016618
+
+// provisional: file name and boundaries
+libs/msl/src/constant_return_stub.c:
+    complete
+    .text       start:0x02016624 end:0x0201662c
