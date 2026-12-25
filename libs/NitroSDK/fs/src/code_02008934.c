@@ -5,7 +5,7 @@
 #include "code_02008e40.h"
 #include "code_020091a8.h"
 
-void FSi_ReadTable(struct Unk02008d9c *param, void *dst, s32 len) {
+void FSi_ReadTable(FSiSyncReadParam *param, void *dst, s32 len) {
     FSArchive *v1;
     s32 v2;
     s32 v3;
@@ -74,7 +74,7 @@ s32 FSi_SeekDirCommand(FSFile *dir) {
     FSArchive *v1;
     FileCommandData *v2;
     struct Unk02008c60Z b0;
-    struct Unk02008d9c b8;
+    FSiSyncReadParam b8;
 
     v1 = dir->mArc;
     v2 = &dir->mArg;
@@ -96,7 +96,7 @@ s32 FSi_ReadDirCommand(FSFile *dir) {
     s32 v3;
     u8 b0;
     u16 b2;
-    struct Unk02008d9c b4;
+    FSiSyncReadParam b4;
 
     v1 = dir->mArg.e.mEntry;
     b4.mArc = dir->mArc;

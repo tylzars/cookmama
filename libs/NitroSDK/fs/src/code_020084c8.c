@@ -160,7 +160,7 @@ s32 FSi_OpenFileFastCommand(FSFile *file) {
     FSArchive *v1;
     s32 v2;
     struct Unk020084f8Z b0;
-    struct Unk020084f8Y b8;
+    FSiSyncReadParam b8;
 
     v1 = file->mArc;
     v2 = file->mArg.d.mId.mFileId;
@@ -169,7 +169,7 @@ s32 FSi_OpenFileFastCommand(FSFile *file) {
     }
     b8.mArc = v1;
     b8.mPos = v1->mFat + (v2 << 3);
-    FSi_ReadTable((struct Unk02008d9c *) (&b8), &b0, 8);
+    FSi_ReadTable(&b8, &b0, 8);
     file->mArg.w.mUnk_00 = b0.mTop;
     file->mArg.w.mUnk_04 = b0.mBottom;
     file->mArg.w.mUnk_08 = v2;

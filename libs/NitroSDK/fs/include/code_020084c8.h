@@ -4,15 +4,7 @@
 #include "code_020091a8.h"
 
 struct Unk02008cf8B;
-struct Unk020084f8Y;
 struct Unk020084f8Z;
-struct Unk02008d9c;
-
-struct Unk020084f8Y {
-    /* 0 */ FSArchive *mArc;
-    /* 4 */ s32 mPos;
-    /* 8 */ s32 pad_08[1];
-};
 
 struct Unk020084f8Z {
     /* 0 */ u32 mTop;
@@ -30,11 +22,6 @@ struct Unk02008cf8B {
     /* 20 */ s32 pad_20[10];
     /* 48 */ void (*mUnk_48)();
     /* 4c */ void (*mUnk_4c)();
-};
-
-struct Unk02008d9c {
-    /* 0 */ FSArchive *mArc;
-    /* 4 */ s32 mPos;
 };
 
 extern u8 data_02084e9c[];
