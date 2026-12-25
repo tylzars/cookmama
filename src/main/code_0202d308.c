@@ -23,8 +23,6 @@
 
 struct PictureFiles *gFontFiles[3];
 
-char gNumberString[16] = "????????????";
-
 NNSG2dBinaryFileHeader *LoadNcerFile(char *path, void *cells, s32 fromEnd) {
     NNSG2dBinaryFileHeader *data;
 
@@ -92,6 +90,8 @@ void SetTextsVisible(s32 pictureKind, s32 visible) {
         }
     }
 }
+
+char gNumberString[16] = "????????????";
 
 void DeleteTextsOfKind(s32 pictureKind) {
     s32 kindEnd;

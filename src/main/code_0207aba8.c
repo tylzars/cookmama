@@ -13,9 +13,9 @@
 #include "main/code_0207c4a0.h"
 #include "registers.h"
 
-struct CellRenderer *gCurrentCellRenderer;
-
 s32 gAffineBgAreaOver;
+
+struct CellRenderer *gCurrentCellRenderer;
 
 const u16 gBgExtPlttControlRegs[8] = {8, 10, 0, 0, 0x1008, 0x100a, 0, 0};
 
@@ -27,6 +27,13 @@ const struct BgModeTable gAffineBgModeTables[2] = {
 const struct BgModeTable gAffineExtBgModeTables[2] = {
     {{13, 13, 13, 5, 5, 5, 5, 13}},
     {{3, 3, 4, 3, 4, 5, 11, 11}},
+};
+
+const struct BgSizeEntry gAffineExtBgSizes[4] = {
+    {0x80, 0x80, 0},
+    {0x100, 0x100, 1},
+    {0x200, 0x200, 2},
+    {0x400, 0x400, 3},
 };
 
 const struct BgSizeEntry gAffineBgSizes[4] = {
@@ -41,13 +48,6 @@ const struct BgSizeEntry gTextBgSizes[4] = {
     {0x100, 0x200, 2},
     {0x200, 0x100, 1},
     {0x200, 0x200, 3},
-};
-
-const struct BgSizeEntry gAffineExtBgSizes[4] = {
-    {0x80, 0x80, 0},
-    {0x100, 0x100, 1},
-    {0x200, 0x200, 2},
-    {0x400, 0x400, 3},
 };
 
 const struct BgModeTable gTextBgModeTables[4] = {

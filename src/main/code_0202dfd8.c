@@ -33,9 +33,9 @@
 #include "main/code_0206eaec.h"
 #include "main/code_0207a3a8.h"
 
-struct CellRenderer gRendererSub;
-struct CellRenderer gRendererMain;
 struct CellRenderer gRenderer3d;
+struct CellRenderer gRendererMain;
+struct CellRenderer gRendererSub;
 
 const struct SubSurfaceOrigin gSubSurfaceOrigin = {{0, 0xc0000}};
 char gFontName[12] = "font_base00";
@@ -43,9 +43,9 @@ char gFontBase00NclrName[32] = "data/font/obj/font_base00.NCLR";
 struct MainHeapView *gMainHeap;
 struct OamManager gOamManagerMain;
 struct OamManager gOamManagerSub;
+struct RendererSurface gSurfaceMain;
 struct RendererSurface gSurface3d;
 struct RendererSurface gSurfaceSub;
-struct RendererSurface gSurfaceMain;
 
 void StopSound(s32 effectNo) {
     if (effectNo < 0) {

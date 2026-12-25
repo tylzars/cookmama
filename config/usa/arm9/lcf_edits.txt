@@ -26,3 +26,4 @@ alias data_021166e8 gMtxStack 20
 alias data_021144ec sPlayer 8
 alias data_021144fc sPlayer 24
 alias data_02114500 sPlayer 28
+alias gStepResultOj01Files gStepResultFiles 104

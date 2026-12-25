@@ -8177,9 +8177,6 @@ data_020a7364 kind:data(any) addr:0x020a7364
 @888 kind:data(any) addr:0x020a9d64 local
 @904 kind:data(any) addr:0x020a9d8c local
 gSteamAreas kind:data(any) addr:0x020a9db4
-data_020a9db8 kind:data(any) addr:0x020a9db8
-data_020a9dbc kind:data(any) addr:0x020a9dbc
-data_020a9dc0 kind:data(any) addr:0x020a9dc0
 @1479 kind:data(any) addr:0x020a9e14 local
 @898 kind:data(any) addr:0x020a9e3c local
 @904 kind:data(any) addr:0x020a9e5c local
@@ -8643,7 +8640,6 @@ data_020aa3f0 kind:data(any) addr:0x020aa3f0
 @1131 kind:data(any) addr:0x020acef0 local
 gTextStrings kind:data(any) addr:0x020acf38
 gTextParams kind:data(any) addr:0x020ad4d8
-data_020ad4f0 kind:data(any) addr:0x020ad4f0
 @881 kind:data(any) addr:0x020adcb8 local
 @880 kind:data(any) addr:0x020adcd4 local
 @878 kind:data(any) addr:0x020adcf0 local
@@ -10176,8 +10172,6 @@ data_020b72ec kind:data(any) addr:0x020b72ec
 @851 kind:data(any) addr:0x020b7770 local
 @852 kind:data(any) addr:0x020b7790 local
 gCoatVariants kind:data(any) addr:0x020b77b0
-data_020b77b2 kind:data(any) addr:0x020b77b2
-data_020b77b4 kind:data(any) addr:0x020b77b4
 @1301 kind:data(any) addr:0x020b77e8 local
 data_020b7808 kind:data(any) addr:0x020b7808
 data_020b7828 kind:data(any) addr:0x020b7828
@@ -10307,24 +10301,11 @@ data_020b7fd4 kind:data(any) addr:0x020b7fd4
 @853 kind:data(any) addr:0x020b8454 local
 @854 kind:data(any) addr:0x020b8478 local
 gRollDoughLayouts kind:data(any) addr:0x020b849c
-data_020b849e kind:data(any) addr:0x020b849e
-data_020b84a0 kind:data(any) addr:0x020b84a0
-data_020b84a2 kind:data(any) addr:0x020b84a2
-data_020b84a4 kind:data(any) addr:0x020b84a4
-data_020b84a6 kind:data(any) addr:0x020b84a6
-data_020b84a8 kind:data(any) addr:0x020b84a8
-data_020b84aa kind:data(any) addr:0x020b84aa
-data_020b84ac kind:data(any) addr:0x020b84ac
-data_020b84ae kind:data(any) addr:0x020b84ae
 @1380 kind:data(any) addr:0x020b84d8 local
 @844 kind:data(any) addr:0x020b84fc local
 @842 kind:data(any) addr:0x020b851c local
 @843 kind:data(any) addr:0x020b853c local
 gAddToppingsLayouts kind:data(any) addr:0x020b855c
-gAddToppingsSpNumbers kind:data(any) addr:0x020b855e
-gAddToppingsKindCounts kind:data(any) addr:0x020b8560
-data_020b8562 kind:data(any) addr:0x020b8562
-data_020b8564 kind:data(any) addr:0x020b8564
 @869 kind:data(any) addr:0x020b857c local
 @867 kind:data(any) addr:0x020b859c local
 @868 kind:data(any) addr:0x020b85bc local
@@ -10529,10 +10510,6 @@ data_020ba28c kind:data(any) addr:0x020ba28c
 @865 kind:data(any) addr:0x020ba48c local
 @866 kind:data(any) addr:0x020ba4ac local
 gRollCoatingVariants kind:data(any) addr:0x020ba4cc
-gRollCoatingGoals kind:data(any) addr:0x020ba4ce
-data_020ba4d0 kind:data(any) addr:0x020ba4d0
-gRollCoatingCoatsPerLevel kind:data(any) addr:0x020ba4d2
-data_020ba4d4 kind:data(any) addr:0x020ba4d4
 @1336 kind:data(any) addr:0x020ba508 local
 data_020ba528 kind:data(any) addr:0x020ba528
 data_020ba548 kind:data(any) addr:0x020ba548
@@ -10596,8 +10573,6 @@ data_020babc8 kind:data(any) addr:0x020babc8
 @868 kind:data(any) addr:0x020bac0c local
 @865 kind:data(any) addr:0x020bac18 local
 gRemoveTendonExampleFrameCounts kind:data(any) addr:0x020bac24
-gRemoveTendonCutFrameCounts kind:data(any) addr:0x020bac26
-gRemoveTendonCounts kind:data(any) addr:0x020bac28
 @822 kind:data(any) addr:0x020bac38 local
 @821 kind:data(any) addr:0x020bac58 local
 @818 kind:data(any) addr:0x020bac78 local
@@ -12208,8 +12183,6 @@ gScanParam kind:bss addr:0x020c62c0
 gParentParameter kind:bss addr:0x020c62e0
 gScannedParents kind:bss addr:0x020c6320
 gScanBssDesc kind:bss addr:0x020c63c0
-data_020c63c4 kind:bss addr:0x020c63c4
-data_020c6410 kind:bss addr:0x020c6410
 gMpSendBuffer kind:bss addr:0x020c6480
 gMpReceiveBuffer kind:bss addr:0x020c6680
 gAidDataBuffers kind:bss addr:0x020c6880
@@ -12217,20 +12190,7 @@ gWmSystemBuffer kind:bss addr:0x020c7280
 gMultiBootAutoDownload kind:bss addr:0x020c8180
 gMultiBootFileBuffer kind:bss addr:0x020c8184
 gMultiBootHeader kind:bss addr:0x020c8188
-data_020c818a kind:bss addr:0x020c818a
-data_020c818c kind:bss addr:0x020c818c
-data_020c818e kind:bss addr:0x020c818e
-data_020c8190 kind:bss addr:0x020c8190
-data_020c8192 kind:bss addr:0x020c8192
-data_020c8194 kind:bss addr:0x020c8194
 gMultiBootChildren kind:bss addr:0x020c8198
-data_020c81ae kind:bss addr:0x020c81ae
-data_020c81af kind:bss addr:0x020c81af
-data_020c81b0 kind:bss addr:0x020c81b0
-data_020c81b1 kind:bss addr:0x020c81b1
-data_020c81b2 kind:bss addr:0x020c81b2
-data_020c81b3 kind:bss addr:0x020c81b3
-data_020c81b4 kind:bss addr:0x020c81b4
 gMultiBootWork kind:bss addr:0x020c8210
 gErrorMessageIndex kind:bss addr:0x020d3310
 gNewRecipeId kind:bss addr:0x020d3314
@@ -12246,21 +12206,10 @@ gStepSelectNextScene kind:bss addr:0x020d34b8
 gRebuildStepCards kind:bss addr:0x020d34bc
 gStepArrowMovedBits kind:bss addr:0x020d34c0
 gStepSelectFiles kind:bss addr:0x020d34c4
-gStepCardFiles kind:bss addr:0x020d352c
-gStepSelectMainFontFiles kind:bss addr:0x020d3594
-gRecipeInfoU00Files kind:bss addr:0x020d35fc
-gRecipeCookObjFiles kind:bss addr:0x020d3664
-gCheerBubbleFiles kind:bss addr:0x020d36cc
-gStepSelectSubFontFiles kind:bss addr:0x020d3734
 gResultNextScene kind:bss addr:0x020d379c
 gSteamGrowPuffsEnabled kind:bss addr:0x020d37a0
 gResultFoodFiles kind:bss addr:0x020d37a4
 gResultFiles kind:bss addr:0x020d380c
-gResultInfoD02Files kind:bss addr:0x020d3874
-gResultSteamFiles kind:bss addr:0x020d38dc
-gResultInfoU02Files kind:bss addr:0x020d39ac
-gResultInfoU01Files kind:bss addr:0x020d3a14
-gResultFontFiles kind:bss addr:0x020d3a7c
 gIntroPlaying kind:bss addr:0x020d3ae4
 data_020d3ae8 kind:bss addr:0x020d3ae8
 gTitleMenuNextScene kind:bss addr:0x020d3aec
@@ -12273,27 +12222,17 @@ gSeparateStockRemaining kind:bss addr:0x020d3f0c
 gSeparateStockScore kind:bss addr:0x020d3f10
 gSeparateStockPictureShown kind:bss addr:0x020d3f14
 gSeparateStockFiles kind:bss addr:0x020d3f3c
-gSeparateStockSp00Files kind:bss addr:0x020d3fa4
-gSeparateStockSp10Files kind:bss addr:0x020d400c
-gSeparateStockYaji00Files kind:bss addr:0x020d4074
-gSeparateStockFontFiles kind:bss addr:0x020d40dc
 gPourPotRemaining kind:bss addr:0x020d4144
 gPourPotScore kind:bss addr:0x020d4148
 gPourPotRunning kind:bss addr:0x020d414c
 gPourMidPieceCount kind:bss addr:0x020d4150
 gPourPotNextScene kind:bss addr:0x020d4154
 gPourPotFiles kind:bss addr:0x020d4158
-gPourPotSp00Files kind:bss addr:0x020d41c0
-gPourPotSp10Files kind:bss addr:0x020d4228
-gPourPotYaji00Files kind:bss addr:0x020d4290
-gPourPotFontFiles kind:bss addr:0x020d42f8
 gSeparateSproutsDoneCount kind:bss addr:0x020d4360
 gSeparateSproutsRemaining kind:bss addr:0x020d4364
 gSeparateSproutsCount kind:bss addr:0x020d4368
 gSeparateSproutsNextScene kind:bss addr:0x020d436c
 gSeparateSproutsFiles kind:bss addr:0x020d4370
-gSeparateSproutsSp10Files kind:bss addr:0x020d43d8
-gSeparateSproutsFontFiles kind:bss addr:0x020d4440
 gStepResultFiles kind:bss addr:0x020d44a8
 gStepResultOj01Files kind:bss addr:0x020d4510
 gRecipeSelectNextScene kind:bss addr:0x020d4578
@@ -12324,9 +12263,6 @@ gCompletionFlags kind:bss addr:0x020d4c6c
 gOpeningState kind:bss addr:0x020d4c70
 gOpeningNextScene kind:bss addr:0x020d4c74
 gOpeningFiles kind:bss addr:0x020d4c78
-gCompletionFiles kind:bss addr:0x020d4ce0
-gOpeningAnimFiles kind:bss addr:0x020d4d48
-gOpeningTopU01Files kind:bss addr:0x020d4e18
 gInfoMenuNextScene kind:bss addr:0x020d4ee8
 gSingleStepPageCount kind:bss addr:0x020d4eec
 gSingleStepTableCount kind:bss addr:0x020d4ef0
@@ -12481,11 +12417,6 @@ gClockState kind:bss addr:0x0210c8f4
 gNextSceneFunc kind:bss addr:0x0210c8f8
 gCookUFlags kind:bss addr:0x0210c8fc
 gCookUPictures kind:bss addr:0x0210c900
-data_0210c904 kind:bss addr:0x0210c904
-data_0210c908 kind:bss addr:0x0210c908
-data_0210c90c kind:bss addr:0x0210c90c
-data_0210c910 kind:bss addr:0x0210c910
-data_0210c914 kind:bss addr:0x0210c914
 gMess02Files kind:bss addr:0x0210c918
 gBubbleFiles kind:bss addr:0x0210c980
 gCookUFiles kind:bss addr:0x0210c9e8
@@ -12511,10 +12442,7 @@ data_0210ce48 kind:bss addr:0x0210ce48
 gPeelEggCooking kind:bss addr:0x0210ceb0
 gPeelEggCrumbs kind:bss addr:0x0210ceb4
 gPeelEggSprites kind:bss addr:0x0210cf34
-data_0210cfb8 kind:bss addr:0x0210cfb8
 gPeelEggFiles kind:bss addr:0x0210cfbc
-data_0210d024 kind:bss addr:0x0210d024
-data_0210d08c kind:bss addr:0x0210d08c
 gBeatEggPieces kind:bss addr:0x0210d0f4
 gBeatEggSprites kind:bss addr:0x0210d114
 gBeatEggFiles kind:bss addr:0x0210d1c0
@@ -12534,28 +12462,11 @@ gPlaceOnStickCooking kind:bss addr:0x0210d518
 gPlaceOnStickTraySpotTaken kind:bss addr:0x0210d51c
 gPlaceOnStickPictures kind:bss addr:0x0210d540
 gPlaceOnStickFiles kind:bss addr:0x0210d650
-data_0210d6b8 kind:bss addr:0x0210d6b8
-data_0210d720 kind:bss addr:0x0210d720
-data_0210d788 kind:bss addr:0x0210d788
 gPlaceOnStickPieces kind:bss addr:0x0210d7f0
-data_0210d7f2 kind:bss addr:0x0210d7f2
-data_0210d7f4 kind:bss addr:0x0210d7f4
-data_0210d7f6 kind:bss addr:0x0210d7f6
-data_0210d7f8 kind:bss addr:0x0210d7f8
-data_0210d7fc kind:bss addr:0x0210d7fc
-data_0210d800 kind:bss addr:0x0210d800
-data_0210d804 kind:bss addr:0x0210d804
 gCoatVariant kind:bss addr:0x0210db50
 gCoatIngredients kind:bss addr:0x0210db54
-data_0210db58 kind:bss addr:0x0210db58
-data_0210db5a kind:bss addr:0x0210db5a
-data_0210db5c kind:bss addr:0x0210db5c
 gCoatPictures kind:bss addr:0x0210db6c
 gCoatFiles kind:bss addr:0x0210dba8
-data_0210dc10 kind:bss addr:0x0210dc10
-data_0210dc78 kind:bss addr:0x0210dc78
-data_0210dce0 kind:bss addr:0x0210dce0
-data_0210dd48 kind:bss addr:0x0210dd48
 gTossPanPieceOffsetY kind:bss addr:0x0210ddb0
 gTossPanPictures kind:bss addr:0x0210ddc4
 gTossPanFiles kind:bss addr:0x0210de50
@@ -12580,36 +12491,21 @@ data_0210e33c kind:bss addr:0x0210e33c
 gCoatFoodsVariant kind:bss addr:0x0210e3a4
 gCoatFoodsPictures kind:bss addr:0x0210e3a8
 gCoatFoodsFiles kind:bss addr:0x0210e418
-data_0210e480 kind:bss addr:0x0210e480
-data_0210e4e8 kind:bss addr:0x0210e4e8
-data_0210e550 kind:bss addr:0x0210e550
-data_0210e5b8 kind:bss addr:0x0210e5b8
-data_0210e620 kind:bss addr:0x0210e620
 gRollDoughVariant kind:bss addr:0x0210e688
 gRollDoughPictures kind:bss addr:0x0210e68c
 gRollDoughFiles kind:bss addr:0x0210e69c
-data_0210e704 kind:bss addr:0x0210e704
-data_0210e76c kind:bss addr:0x0210e76c
 gAddToppingsVariant kind:bss addr:0x0210e7d4
 gAddToppingsOrder kind:bss addr:0x0210e7d8
 gAddToppingsPieceUsed kind:bss addr:0x0210e828
 gAddToppingsPictures kind:bss addr:0x0210e8a0
 gAddToppingsFiles kind:bss addr:0x0210e924
-data_0210e98c kind:bss addr:0x0210e98c
-data_0210e9f4 kind:bss addr:0x0210e9f4
-data_0210ea5c kind:bss addr:0x0210ea5c
 gCutShapeFiles kind:bss addr:0x0210eac4
-data_0210eb2c kind:bss addr:0x0210eb2c
-data_0210eb94 kind:bss addr:0x0210eb94
 gCutShapePictures kind:bss addr:0x0210ebfc
 gArrangePlateVariant kind:bss addr:0x0210ef28
 gArrangePlateStandingOrder kind:bss addr:0x0210ef2c
 gArrangePlateFoodOrder kind:bss addr:0x0210ef38
 gArrangePlatePictures kind:bss addr:0x0210ef60
 gArrangePlateFiles kind:bss addr:0x0210efd4
-data_0210f03c kind:bss addr:0x0210f03c
-data_0210f0a4 kind:bss addr:0x0210f0a4
-data_0210f10c kind:bss addr:0x0210f10c
 gPourHotWaterPictures kind:bss addr:0x0210f174
 gPourHotWaterFiles kind:bss addr:0x0210f1b4
 data_0210f21c kind:bss addr:0x0210f21c
@@ -12617,24 +12513,11 @@ data_0210f284 kind:bss addr:0x0210f284
 data_0210f2ec kind:bss addr:0x0210f2ec
 gRiceBallCooking kind:bss addr:0x0210f354
 gRiceBallPictures kind:bss addr:0x0210f358
-data_0210f384 kind:bss addr:0x0210f384
 gRiceBallFiles kind:bss addr:0x0210f398
-data_0210f400 kind:bss addr:0x0210f400
-data_0210f468 kind:bss addr:0x0210f468
-data_0210f4d0 kind:bss addr:0x0210f4d0
-data_0210f538 kind:bss addr:0x0210f538
-data_0210f5a0 kind:bss addr:0x0210f5a0
 gFryDumplingPictures kind:bss addr:0x0210f608
-data_0210f60c kind:bss addr:0x0210f60c
 gFryDumplingFiles kind:bss addr:0x0210f708
-data_0210f770 kind:bss addr:0x0210f770
-data_0210f7d8 kind:bss addr:0x0210f7d8
-data_0210f840 kind:bss addr:0x0210f840
 gSandwichPictures kind:bss addr:0x0210f8a8
 gSandwichFiles kind:bss addr:0x0210f900
-data_0210f968 kind:bss addr:0x0210f968
-data_0210f9d0 kind:bss addr:0x0210f9d0
-data_0210fa38 kind:bss addr:0x0210fa38
 gPanFryEggVariant kind:bss addr:0x0210faa0
 gPanFryEggNoteList kind:bss addr:0x0210faa4
 gPanFryEggTossFrames kind:bss addr:0x0210faa8
@@ -12663,17 +12546,8 @@ gRollCoatingCooking kind:bss addr:0x021100c8
 gRollCoatingStage kind:bss addr:0x021100cc
 gRollCoatingVariant kind:bss addr:0x021100d0
 gRollCoatingPieces kind:bss addr:0x021100d4
-gRollCoatingRollFrames kind:bss addr:0x021100d8
-gRollCoatingRollDirections kind:bss addr:0x021100dc
-gRollCoatingCoatSides kind:bss addr:0x021100de
-gRollCoatingCoats kind:bss addr:0x021100e0
-gRollCoatingSecondCoats kind:bss addr:0x021100e2
-gRollCoatingNextEffects kind:bss addr:0x021100e4
 gRollCoatingPictures kind:bss addr:0x021100fc
 gRollCoatingFiles kind:bss addr:0x02110128
-data_02110190 kind:bss addr:0x02110190
-data_021101f8 kind:bss addr:0x021101f8
-data_02110260 kind:bss addr:0x02110260
 gWashRiceVariant kind:bss addr:0x021102c8
 gWashRiceSwirlPieces kind:bss addr:0x021102cc
 gWashRicePictures kind:bss addr:0x0211031c
@@ -12694,24 +12568,12 @@ data_02110850 kind:bss addr:0x02110850
 gRemoveTendonStage kind:bss addr:0x021108b8
 gRemoveTendonPictures kind:bss addr:0x021108bc
 gRemoveTendonTendons kind:bss addr:0x021108c4
-gRemoveTendonSideways kind:bss addr:0x021108d0
-gRemoveTendonFlags kind:bss addr:0x021108d4
 gRemoveTendonFiles kind:bss addr:0x02110964
-data_021109cc kind:bss addr:0x021109cc
-data_02110a34 kind:bss addr:0x02110a34
-data_02110a9c kind:bss addr:0x02110a9c
-data_02110b04 kind:bss addr:0x02110b04
 data_02110b6c kind:bss addr:0x02110b6c
 gBreakEggCooking kind:bss addr:0x02110b70
 gBreakEggBowlBounds kind:bss addr:0x02110b74
 gBreakEggPictures kind:bss addr:0x02110b7c
-gBreakEggEggPicture kind:bss addr:0x02110b8c
-gBreakEggFrontPicture kind:bss addr:0x02110b94
 gBreakEggFiles kind:bss addr:0x02110b9c
-data_02110c04 kind:bss addr:0x02110c04
-data_02110c6c kind:bss addr:0x02110c6c
-data_02110cd4 kind:bss addr:0x02110cd4
-data_02110d3c kind:bss addr:0x02110d3c
 gMeasureRiceHintY kind:bss addr:0x02110da4
 gMeasureRiceVariant kind:bss addr:0x02110da8
 gMeasureRiceHintX kind:bss addr:0x02110dac
@@ -12744,12 +12606,9 @@ data_021113b4 kind:bss addr:0x021113b4
 data_0211141c kind:bss addr:0x0211141c
 gMashPotatoNextScene kind:bss addr:0x02111484
 gMashPotatoFiles kind:bss addr:0x02111488
-data_021114f0 kind:bss addr:0x021114f0
-data_02111558 kind:bss addr:0x02111558
 gGrateVariant kind:bss addr:0x021115c0
 gGrateNextScene kind:bss addr:0x021115c4
 gGrateFiles kind:bss addr:0x021115c8
-data_02111630 kind:bss addr:0x02111630
 gMakeShapeNextScene kind:bss addr:0x02111698
 gMakeShapeFiles kind:bss addr:0x0211169c
 gDrawSauceNextScene kind:bss addr:0x0211183c
@@ -12878,14 +12737,6 @@ gQuadPolygonId kind:bss addr:0x02115574
 gQuadDrawMask kind:bss addr:0x02115578
 gNextOamOwnerId kind:bss addr:0x0211557c
 gOamBuffers kind:bss addr:0x02115580
-data_02115680 kind:bss addr:0x02115680
-data_02115a80 kind:bss addr:0x02115a80
-data_02115ac0 kind:bss addr:0x02115ac0
-data_02115bc0 kind:bss addr:0x02115bc0
-data_02115fc0 kind:bss addr:0x02115fc0
-data_02116000 kind:bss addr:0x02116000
-data_02116100 kind:bss addr:0x02116100
-data_02116500 kind:bss addr:0x02116500
 gAffineCacheCount kind:bss addr:0x02116540
 gNextAffineGroupId kind:bss addr:0x02116544
 gTranslateOnly kind:bss addr:0x02116548
