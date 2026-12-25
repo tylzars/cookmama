@@ -61,4 +61,3 @@ extern struct Unk02019480Y data_0210adb0;
 
 s32 func_02000b44(s32 a0);
 s32 func_02000b48(s32 a0);
-void main(void);

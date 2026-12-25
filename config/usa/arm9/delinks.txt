@@ -5,6 +5,14 @@
     .bss        start:0x020c2b40 end:0x02117500 kind:bss align:32
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/asm_02000000.s:
+    .text       start:0x02000000 end:0x02000800
+
+// provisional: file name and boundaries
+src/main/asm_02000920.s:
+    .text       start:0x02000920 end:0x02000934
+
+// provisional: file name and boundaries
 src/main/backward_decompress_and_autoload.s:
     complete
     .text       start:0x02000934 end:0x02000a58
@@ -20,7 +28,15 @@ src/main/cp15_init.s:
 
 // provisional: file name and boundaries
 src/main/code_02000b44.c:
-    .text       start:0x02000b44 end:0x02000c44
+    .text       start:0x02000b44 end:0x02000b4c
+
+// provisional: file name and boundaries
+libs/NitroSDK/init/src/build_info.c:
+    .text       start:0x02000b4c end:0x02000b88
+
+// provisional: file name and boundaries
+src/main/code_02000b88.c:
+    .text       start:0x02000b88 end:0x02000c44
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/fixed_divide_and_square_root.c:
@@ -478,6 +494,10 @@ libs/NitroSDK/mi/src/code_020066a0.c:
     .text       start:0x020066a0 end:0x020069d8
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/asm_020069d8.s:
+    .text       start:0x020069d8 end:0x020069ec
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/processor_copy_and_fill_loops.s:
     complete
     .text       start:0x020069ec end:0x02006a04
@@ -752,6 +772,10 @@ libs/NitroSDK/tp/src/code_0200a908.c:
     .text       start:0x0200a908 end:0x0200ac58
 
 // provisional: file name and boundaries
+libs/NitroSDK/mic/src/asm_0200ac58.s:
+    .text       start:0x0200ac58 end:0x0200ac70
+
+// provisional: file name and boundaries
 libs/msl/src/code_0200ac70.c:
     complete
     .text       start:0x0200ac70 end:0x0200ade0
@@ -824,6 +848,10 @@ libs/NitroSDK/pm/src/code_0200bbe0.c:
 libs/NitroSDK/pm/src/power_request_lock_and_callback.c:
     complete
     .text       start:0x0200bd90 end:0x0200be54
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/asm_0200be54.s:
+    .text       start:0x0200be54 end:0x0200be6c
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/real_time_clock_requests.c:
