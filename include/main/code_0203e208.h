@@ -156,7 +156,7 @@ extern struct Unk020d34c4 data_0210dba8;
 extern struct Unk020d34c4 data_0210dc78;
 extern struct Unk020d34c4 data_0210dce0;
 extern u8 data_0210dd48[];
-extern struct Unk0210bc6c *data_0210ddc4[];
+extern struct Unk0210ddc4 data_0210ddc4;
 
 void func_0203e208(void);
 void func_0203e42c(void);

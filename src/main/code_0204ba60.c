@@ -508,7 +508,7 @@ void func_0204bb08(void) {
     func_0202dd48();
     func_0202b0f0();
     for (v1 = 0; v1 < 0x44; v1++) {
-        ((s32 *) data_0210fad8)[v1] = 0;
+        data_0210fad8.mUnk_00[v1] = 0;
     }
     func_02034174();
     func_0204b944();

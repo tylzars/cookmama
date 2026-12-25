@@ -78,7 +78,7 @@ void func_0203cb6c(void) {
         v7++;
         v8++;
     } while (v7 < 0x44);
-    v9 = (struct Unk0210d7f0 *) (&data_0210d7f0);
+    v9 = data_0210d7f0;
     v10 = 0;
     do {
         func_0202b014(data_0210d540.mUnk_00[v10 + 0xc], (s16) (v10 / 6 * 0x16 + 0xdc), (s16) (v10 % 6 * 0x14 + 0x28),

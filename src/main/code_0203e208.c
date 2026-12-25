@@ -34,15 +34,14 @@ void func_0203edf4(void) {
     func_0202f368();
     for (v1 = 0; v1 < 0xa; v1++) {
         v2 = v1 + 0xb;
-        if (func_0202bdf4((*(struct Unk0210ddc4 *) data_0210ddc4).mUnk_00[v2]) != 0) {
+        if (func_0202bdf4(data_0210ddc4.mUnk_00[v2]) != 0) {
             v3 = func_0206eab8();
             v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
             if ((u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x1e) >> 0x10) == 0) {
-                func_0202bfe4((*(struct Unk0210ddc4 *) data_0210ddc4).mUnk_00[v2], 6);
+                func_0202bfe4(data_0210ddc4.mUnk_00[v2], 6);
                 v4 = func_0206eab8();
                 v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-                (*(struct Unk0210ddc4 *) data_0210ddc4).mUnk_00[v2]->mUnk_06 =
-                    (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x26;
+                data_0210ddc4.mUnk_00[v2]->mUnk_06 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x26;
             }
         }
     }
@@ -54,9 +53,10 @@ s32 func_0203ed34(s32 a0, s32 a1) {
     s32 y;
     s32 v2;
 
-    v1 = a0 - data_0210ddc4[10]->mUnk_06;
-    x = ((s16 *) data_0207c53c)[(FX_Atan2Idx((a1 - data_0210ddc4[10]->mUnk_08) << 1, v1) >> 4) * 2 + 1] * 0x30 / 0x1000;
-    v2 = a1 - data_0210ddc4[10]->mUnk_08;
+    v1 = a0 - data_0210ddc4.mUnk_28->mUnk_06;
+    x = ((s16 *) data_0207c53c)[(FX_Atan2Idx((a1 - data_0210ddc4.mUnk_28->mUnk_08) << 1, v1) >> 4) * 2 + 1] * 0x30 /
+        0x1000;
+    v2 = a1 - data_0210ddc4.mUnk_28->mUnk_08;
     y = ((s16 *) data_0207c53c)[(FX_Atan2Idx(v2, v1) >> 4) * 2] * 0x18 / 0x1000;
     return v1 * v1 + v2 * v2 < x * x + y * y;
 }
