@@ -1,0 +1,75 @@
+#pragma once
+
+#include "types.h"
+#include "cell_data_unpack.h"
+#include "main/code_0202dfd8.h"
+
+struct Unk0202e848;
+struct Unk0202e848B;
+struct Unk0207754c;
+struct Unk02078f20Y;
+struct Unk02078f20Z;
+struct Unk02079c14;
+struct Unk02079c14B;
+struct Unk0207bd88T;
+struct Unk0207bd88X;
+struct Unk0207bd88Y;
+struct Unk02116cd4;
+struct Unk021170d4;
+
+struct Unk02078f20Y {
+    /* 0 */ s32 mUnk_00[6];
+};
+
+struct Unk02078f20Z {
+    /* 0 */ s32 mUnk_00[4];
+};
+
+struct Unk02079c14B {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+struct Unk02079c14 {
+    /* 00 */ u8 pad_00[0x38];
+    /* 38 */ struct Unk02079c14B mUnk_38;
+};
+
+struct Unk0207bd88X {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u8 pad_02[0x2];
+    /* 4 */ struct Unk0207bd88Y *mUnk_04;
+};
+
+struct Unk0207bd88Y {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+};
+
+struct Unk021170d4 {
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u8 pad_02[0x2];
+    /* 004 */ struct Unk02116cd4 *mUnk_04[256];
+    /* 404 */ s32 mUnk_404;
+};
+
+extern s32 data_020c2b14;
+extern struct Unk0207bd88T data_020c2b18[];
+extern u16 data_02116540;
+extern struct Unk0202e848 *data_0211654c;
+extern u8 data_021165d8[];
+extern struct Unk02116cd4 data_02116cd4[];
+extern struct Unk021170d4 data_021170d4;
+extern struct Unk02116cd4 *data_021170d8[];
+
+void func_02078f20(void);
+void func_02079170(struct Unk0207754c *a0);
+void func_020791ec(NNSG2dCellDataWithBR *a0);
+void func_02079268(void);
+void func_020792e8(struct Unk0202e848 *a0);
+void func_020793b4(struct Unk0202e848B *a0);
+void func_02079414(struct Unk0202e848 *a0, struct Unk0202e848B *a1);
+void func_02079424(struct Unk0202e848 *a0);
+void func_020794fc(struct Unk0207754c *a0);
+void func_02079674(void *a0);

@@ -1,0 +1,19 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk02079c14;
+struct Unk0207a178Z;
+struct Unk0207bd88T;
+
+struct Unk0207a178Z {
+    /* 0 */ s32 mUnk_00[2];
+};
+
+void func_02079b5c(s32 a0, s32 a1, s32 a2);
+void func_02079c14(struct Unk02079c14 *a0, s32 a1, s32 a2);
+void func_02079e24(s32 a0, s32 a1);
+void func_02079ec4(s32 a0, s32 a1);
+void func_0207a000(void);
+void func_0207a178(void);
+s32 func_0207a240(void *a0, struct Unk0207bd88T *a1, struct Unk0207bd88T *a2);

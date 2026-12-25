@@ -1,0 +1,179 @@
+#include "main/code_020166d8.h"
+#include "code_02008ea4.h"
+#include "code_0200e04c.h"
+#include "code_0200e64c.h"
+#include "code_0200ebf8.h"
+#include "code_0200efa4.h"
+#include "code_02012a8c.h"
+#include "main/code_0201662c.h"
+#include "main/code_02017df0.h"
+#include "main/code_02018088.h"
+#include "main/code_0206e6a4.h"
+
+void func_02016f28(struct Unk02016f28 *a0, s32 a1) {
+    s32 v1;
+
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_00 = 4;
+        return;
+    }
+    v1 = data_020c6274->mUnk_04 - 0xd;
+    switch (v1) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            if (WM_PowerOn((WirelessMessageCallback) func_02016cf8) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+    }
+}
+
+void func_02016ee0(struct Unk02016ee0 *a0, s32 a1) {
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_00 = 4;
+        return;
+    }
+    data_020c6274->mUnk_00 = 1;
+    func_02017df0();
+}
+
+void func_02016e8c(void) {
+    data_020c62c0.mUnk_00 = &data_020c63c0;
+    data_020c62c0.mUnk_04 = 1;
+    data_020c62c0.mUnk_06 = WM_GetDispersionScanPeriod();
+    data_020c62c0.mUnk_08 = 0xff;
+    data_020c62c0.mUnk_09 = 0xff;
+    data_020c62c0.mUnk_0a = 0xff;
+    data_020c62c0.mUnk_0b = 0xff;
+    data_020c62c0.mUnk_0c = 0xff;
+    data_020c62c0.mUnk_0d = 0xff;
+}
+
+void func_02016ca4(struct Unk02016ca4 *a0, s32 a1) {
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_00 = 4;
+        return;
+    }
+    if (WM_Disable((WirelessMessageCallback) func_02016ee0) != 2) {
+        data_020c6274->mUnk_00 = 4;
+    }
+}
+
+void func_02016c40(struct Unk02016c40 *a0, s32 a1) {
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_00 = 4;
+        return;
+    }
+    data_020c6274->mUnk_08 = 0;
+    if (WM_PowerOff((WirelessMessageCallback) func_02016ca4) != 2) {
+        data_020c6274->mUnk_00 = 4;
+    }
+}
+
+void func_02016bd8(void) {
+    s32 v2;
+    struct Unk020c6320 *v1;
+
+    v1 = data_020c6320;
+    v2 = 0;
+    do {
+        if (data_020c6284[v2] != 0) {
+            MI_CpuFill8(v1, 0, 0x28);
+            data_020c6284[v2] = 0;
+        }
+        v2++;
+        v1++;
+    } while (v2 < 4);
+}
+
+void func_02016898(struct Unk02016898 *a0) {
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_04 = 1;
+        data_020c6274->mUnk_00 = 5;
+        if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+            data_020c6274->mUnk_00 = 4;
+        }
+        return;
+    }
+    if (data_020c6274->mUnk_04 != 0xe) {
+        return;
+    }
+    if (func_0200ed00(func_02016978, (u16 *) (&data_020c63c0), 0, 1, 0) == 2) {
+        return;
+    }
+    data_020c6274->mUnk_04 = 1;
+    data_020c6274->mUnk_00 = 5;
+    if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+        data_020c6274->mUnk_00 = 4;
+    }
+}
+
+s32 func_02016808(void) {
+    s32 v1;
+    struct Unk021139dc *v2;
+    u16 v3;
+    u16 v4;
+
+    if (data_020c626c == 0) {
+        v1 = *(volatile s32 *) 0x27ffc3c;
+        v2 = func_0206eab8();
+        v2->mUnk_00 = v2->mUnk_04 * v2->mUnk_00 + v2->mUnk_08;
+        v3 = v1;
+        if (v3 == 0) {
+            v4 = v2->mUnk_00 >> 0x10;
+        } else {
+            v4 = (u32) ((v2->mUnk_00 >> 0x10) * v3) >> 0x10;
+        }
+        data_020c626c = v4;
+    }
+    data_020c626c = data_020c626c + 1;
+    return data_020c626c;
+}
+
+// non-matching: size: 16 bytes smaller (0x54 vs 0x64); 12 words differ (first +0x34)
+void func_020167a4(s32 a0, s32 a1) {
+    func_02017e64();
+    data_020c6274->mUnk_00 = a1;
+    data_020c6274->mUnk_04 = a0;
+    if (WM_Enable((WirelessMessageCallback) func_02016f28) == 2) {
+        return;
+    }
+    data_020c6274->mUnk_00 = 4;
+}
+
+s32 func_0201678c(s32 a0) {
+    struct Unk020c6274B *v1;
+
+    v1 = data_020c6274;
+    if (v1) {
+        v1->mUnk_00 = a0;
+    }
+    return a0;
+}
+
+s32 func_02016734(u8 *a0) {
+    s32 v1;
+
+    if (MB_StartParentFromIdle(data_020c6264) != 0) {
+        data_020c6274->mUnk_00 = 4;
+        return -1;
+    }
+    v1 = func_020185f4(a0) == 0;
+    return -v1;
+}
+
+void func_020166d8(void) {
+    struct Unk020c6274B *v1;
+
+    v1 = data_020c6274;
+    if (!v1) {
+        return;
+    }
+    v1->mUnk_00 = 5;
+    data_020c6274->mUnk_04 = 1;
+    if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+        data_020c6274->mUnk_00 = 4;
+    }
+}

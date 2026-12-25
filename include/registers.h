@@ -6,13 +6,25 @@
 #define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
 #define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)
 #define reg_G2_BG0CNT (*(vu16 *) 0x04000008)
+#define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
+#define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
+#define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
 #define reg_G2_BG0OFS (*(vu32 *) 0x04000010)
+#define reg_G2_BG2PA (*(vu16 *) 0x04000020)
+#define reg_G2_BG2PD (*(vu16 *) 0x04000026)
+#define reg_G2_BG3PA (*(vu16 *) 0x04000030)
+#define reg_G2_BG3PD (*(vu16 *) 0x04000036)
+#define reg_G2_WINOUT (*(vu16 *) 0x0400004a)
+#define reg_G2_MOSAIC (*(vu16 *) 0x0400004c)
+#define reg_G2_BLDCNT (*(vu16 *) 0x04000050)
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
+#define reg_GX_MASTER_BRIGHT (*(vu16 *) 0x0400006c)
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
 #define reg_MI_DMA0CNT (*(vu32 *) 0x040000b8)
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
+#define reg_PAD_KEYINPUT (*(const vu16 *) 0x04000130)
 #define reg_PXI_SUBPINTF (*(vu16 *) 0x04000180)
 #define reg_PXI_SUBP_FIFO_CNT (*(vu16 *) 0x04000184)
 #define reg_PXI_SEND_FIFO (*(vu32 *) 0x04000188)
@@ -68,6 +80,17 @@
 #define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
 #define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
+#define reg_G2S_DB_BG0CNT (*(vu16 *) 0x04001008)
+#define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
+#define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
+#define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define reg_G2S_DB_BG2PA (*(vu16 *) 0x04001020)
+#define reg_G2S_DB_BG2PD (*(vu16 *) 0x04001026)
+#define reg_G2S_DB_BG3PA (*(vu16 *) 0x04001030)
+#define reg_G2S_DB_BG3PD (*(vu16 *) 0x04001036)
+#define reg_G2S_DB_MOSAIC (*(vu16 *) 0x0400104c)
+#define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
+#define reg_GXS_DB_MASTER_BRIGHT (*(vu16 *) 0x0400106c)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
@@ -78,6 +101,7 @@
 #define HW_DB_OAM 0x07000400
 #define HW_DB_OBJ_PLTT 0x05000600
 #define HW_DB_OBJ_VRAM 0x06600000
+#define HW_LCDC_VRAM_A 0x06800000
 #define HW_LCDC_VRAM_E 0x06880000
 #define HW_LCDC_VRAM_F 0x06890000
 #define HW_LCDC_VRAM_G 0x06894000
