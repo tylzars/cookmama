@@ -6,124 +6,124 @@
 #include "main/code_02031cc4.h"
 
 struct Unk02038748W;
-struct Unk02038748Z;
+struct SliceWork;
 struct Unk02038e60Z;
-struct Unk020390acZ;
+struct SliceUpWork;
 struct Unk02039284Z;
-struct Unk02039d00;
+struct SliceUpGuideOffset;
 struct Unk020812e8B;
-struct Unk020b5eac;
-struct Unk020b6438;
-struct Unk020b6648;
+struct SliceLayout;
+struct SliceUpItem;
+struct SliceUpPattern;
 struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210cc2c;
 
 struct Unk02038748W {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+    /* 0 */ s16 mLeft;
+    /* 2 */ s16 mTop;
+    /* 4 */ s16 mRight;
+    /* 6 */ s16 mBottom;
 };
 
-struct Unk02038748Z {
-    /* 00 */ void (*mUnk_00)();
+struct SliceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mFlags;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mCutCount;
 };
 
 struct Unk02038e60Z {
     /* 00 */ s32 pad_00[10];
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mCutCount;
 };
 
-struct Unk020390acZ {
-    /* 00 */ void (*mUnk_00)();
+struct SliceUpWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mCutCount;
+    /* 2c */ s32 mStateFrames;
+    /* 30 */ s32 mPatternIndex;
+    /* 34 */ s16 mPieceIndex;
     /* 36 */ u8 pad_36[0x4];
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
+    /* 3a */ s16 mChoiceIndex;
+    /* 3c */ s16 mDoneCount;
 };
 
 struct Unk02039284Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[9];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 28 */ s32 mCutCount;
+    /* 2c */ s32 mStateFrames;
+    /* 30 */ s32 mPatternIndex;
 };
 
-struct Unk02039d00 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct SliceUpGuideOffset {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk020b5eac {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+struct SliceLayout {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+    /* 4 */ s16 mSpacing;
+    /* 6 */ s16 mCutCount;
 };
 
-struct Unk020b6438 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04[2];
-    /* 08 */ s16 mUnk_08[2];
-    /* 0c */ s16 mUnk_0c[2];
-    /* 10 */ s16 mUnk_10;
+struct SliceUpItem {
+    /* 00 */ s16 mClockFrameCount;
+    /* 02 */ s16 mPatternCount;
+    /* 04 */ s16 mPatterns[2];
+    /* 08 */ s16 mCells[2];
+    /* 0c */ s16 mPieceCounts[2];
+    /* 10 */ s16 mHalfSpacing;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mSoundEffect;
 };
 
-struct Unk020b6648 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04[1];
+struct SliceUpPattern {
+    /* 00 */ s32 mCutCount;
+    /* 04 */ s32 mGuideKinds[1];
     /* 08 */ u8 pad_08[0x24];
-    /* 2c */ struct Unk02039d00 mUnk_2c[1];
+    /* 2c */ struct SliceUpGuideOffset mGuideOffsets[1];
     /* 30 */ u8 pad_30[0x24];
 };
 
 struct Unk0210cc2c {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02[3];
+    /* 0 */ s16 mCount;
+    /* 2 */ s16 mItemIndices[3];
 };
 
-extern struct Unk020b5eac data_020b5eac[];
-extern u8 data_020b60e4[];
-extern s32 data_0210ca50;
-extern struct Unk02038748W data_0210ca54;
-extern struct PictureFiles data_0210cae8;
-extern struct PictureFiles data_0210cb50;
-extern struct PictureFiles data_0210cbb8;
-extern struct Unk020b6438 *data_0210cc20;
-extern struct Unk020b6648 *data_0210cc24;
-extern s32 data_0210cc28;
-extern struct Unk0210cc2c data_0210cc2c;
-extern struct Unk02038748W data_0210cc34;
-extern struct Unk0210bc6c *data_0210cc3c[0x1b];
-extern struct PictureFiles data_0210ce48;
+extern struct SliceLayout gSliceLayouts[];
+extern u8 gSliceBgPaletteName[];
+extern s32 gSliceVariant;
+extern struct Unk02038748W gSliceBox;
+extern struct PictureFiles gSliceSp00Files;
+extern struct PictureFiles gSliceMainFontFiles;
+extern struct PictureFiles gSliceFontFiles;
+extern struct SliceUpItem *gSliceUpItem;
+extern struct SliceUpPattern *gSliceUpPattern;
+extern s32 gSliceUpVariant;
+extern struct Unk0210cc2c gSliceUpChoices;
+extern struct Unk02038748W gSliceUpBox;
+extern struct Unk0210bc6c *gSliceUpSprites[0x1b];
+extern struct PictureFiles gSliceUpSp12Files;
 
-void func_02038748(void);
-void func_020389a0(void);
-s32 func_02038b48(void);
-void func_02038b5c(void);
-void func_02038b8c(void);
-void func_02038c04(void);
-void func_02038c38(void);
-s32 func_02038cd4(void);
-void func_02038d7c(void);
-void func_02038db8(void);
-void func_02038e60(s32 a0);
-void func_02038f70(void);
-void func_02038fa8(void);
-void func_02038fdc(void);
-void func_020390ac(void);
-void func_02039284(void);
+void SlicePlay(void);
+void SliceCreatePictures(void);
+s32 SlicePrintTitle(void);
+void SliceWaitStart(void);
+void SliceStart(void);
+void SliceRelease(void);
+void SliceLoad(void);
+s32 SliceLoadScreen(void);
+void SliceExit(void);
+void SliceInit(void);
+void SliceUpShowGuideAndSetBox(s32 guideKind);
+void SliceUpTimeUp(void);
+void SliceUpWaitEnd(void);
+void SliceUpFreeSprites(void);
+void SliceUpAdvancePiece(void);
+void SliceUpWaitTouch(void);

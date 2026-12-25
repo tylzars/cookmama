@@ -290,7 +290,7 @@ void func_0204a7e4(void) {
                     SetPictureAnim(data_0210fad8.mUnk_08, 2);
                     PlaySoundEffect(0xa);
                     if ((u16) (s16) (data_0210faa4->mUnk_00[v4].mUnk_00 - 3) <= 3) {
-                        func_0203773c(2);
+                        RecordStepResultWrapper(2);
                         v1->mUnk_00 = func_02049e3c;
                         return;
                     }
@@ -300,7 +300,7 @@ void func_0204a7e4(void) {
                     FreePictureAndClearPointer((struct Unk0210bc6c **) &data_0210fad8.mUnk_00[v23]);
                     v1->mUnk_3a = v1->mUnk_3a + 1;
                     if (v1->mUnk_3a >= v1->mUnk_38) {
-                        func_0203773c((v1->mUnk_24 & 2) != 0 ? 1 : 0);
+                        RecordStepResultWrapper((v1->mUnk_24 & 2) != 0 ? 1 : 0);
                         v1->mUnk_24 |= 1;
                         v1->mUnk_00 = func_02049e3c;
                         return;

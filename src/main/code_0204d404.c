@@ -155,7 +155,7 @@ void func_0204d9e8(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -185,9 +185,9 @@ void func_0204d90c(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_0204d630, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_0204d8d0;
     SetDisplaysOn(1);
 }
@@ -215,7 +215,7 @@ s32 func_0204d828(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     LoadPaletteRange(0, 1, 5, 8, data_020ba508);
@@ -235,12 +235,12 @@ void func_0204d77c(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_020ba4cc[data_021100d0].mUnk_04);
+    SetPictureFileNumber(&b0[1], 0x18, data_020ba4cc[data_021100d0].mUnk_04);
     LoadPictureFiles(&b0[0], &data_02110128);
     LoadPictureFiles(&b0[1], &data_02110190);
     LoadPictureFiles(&b0[2], &data_021101f8);
     LoadPictureFiles(&b0[3], &data_02110260);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -285,12 +285,12 @@ void func_0204d630(void) {
     v1->mUnk_2c = 0;
     v1->mUnk_2e = 0;
     v1->mUnk_30 = 0;
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
     if (v2->mCookMode != 4) {
-        func_02038394(data_020ba4cc[data_021100d0].mUnk_08);
+        SetClockFrameCount(data_020ba4cc[data_021100d0].mUnk_08);
     } else {
-        func_02038394(0x1324);
+        SetClockFrameCount(0x1324);
     }
     func_0206d550(0x2d, data_020ba4cc[data_021100d0].mUnk_02);
     v1->mUnk_00 = func_0204d600;
@@ -303,7 +303,7 @@ void func_0204d600(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_0204cec4;
 }
 

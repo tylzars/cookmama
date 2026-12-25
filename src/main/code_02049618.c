@@ -182,7 +182,7 @@ void func_02049e3c(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -200,9 +200,9 @@ void func_02049d90(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_02049bb8, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_02049d00;
     SetDisplaysOn(1);
 }
@@ -253,7 +253,7 @@ s32 func_02049c94(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b0[0], 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -273,7 +273,7 @@ void func_02049c14(void) {
     LoadPictureFiles(&b0[1], &data_0210f968);
     LoadPictureFiles(&b0[2], &data_0210f9d0);
     LoadPictureFiles(&b0[3], &data_0210fa38);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -367,7 +367,7 @@ void func_02049618(void) {
     if (IsPicturePressed(data_0210f8a8.mUnk_54, 0) != 0) {
         PlaySoundEffect(1);
         SetPictureCell(data_0210f8a8.mUnk_54, 0xe);
-        func_0203773c(v1->mUnk_2c >= 2 ? 0 : 2);
+        RecordStepResultWrapper(v1->mUnk_2c >= 2 ? 0 : 2);
         v1->mUnk_00 = func_02049560;
         return;
     }

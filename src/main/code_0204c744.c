@@ -80,26 +80,26 @@ void func_0204cec4(void) {
     v1 = GetCurrentTask();
     v2 = GetTouch();
     if (v1->mUnk_2e >= data_020ba4cc[data_021100d0].mUnk_02 && data_021100c8->mCookMode != 4) {
-        func_0203773c(0);
-        func_02038384(0);
+        RecordStepResultWrapper(0);
+        SetClockState(0);
         v1->mUnk_00 = func_0204c9b8;
         return;
     }
-    if (v1->mUnk_30 == 0 && func_02038374() == 2) {
+    if (v1->mUnk_30 == 0 && GetClockState() == 2) {
         v3 = data_021100c8;
         if (v3->mCookMode == 4) {
             v3->mStage.mPoints = v1->mUnk_2e;
             data_021100c8->mStage.mOutcome = 1;
-            func_0203773c(0);
+            RecordStepResultWrapper(0);
         } else {
             v4 = data_020ba4cc[data_021100d0].mUnk_02;
             if (v1->mUnk_2e >= v4 / 2) {
-                func_0203773c(1);
+                RecordStepResultWrapper(1);
             } else {
-                func_0203773c(2);
+                RecordStepResultWrapper(2);
             }
         }
-        func_02038384(0);
+        SetClockState(0);
         v1->mUnk_00 = func_0204c9b8;
         return;
     }
@@ -278,7 +278,7 @@ void func_0204c9b8(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -297,12 +297,12 @@ void func_0204c8dc(void) {
     v1->mUnk_3c = 0;
     v1->mUnk_3a = 0;
     data_0210fec0 = data_020b9ba8;
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x190);
-    func_020380f0(0);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x190);
+    RequestNextScene(0);
     AddTask(func_0204c70c, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_0204c8a0;
     SetDisplaysOn(1);
 }
@@ -330,7 +330,7 @@ s32 func_0204c7f8(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     LoadPaletteRange(0, 1, 5, 8, data_020ba28c);
@@ -354,7 +354,7 @@ void func_0204c778(void) {
     LoadPictureFiles(&b0[1], &data_0210ff90);
     LoadPictureFiles(&b0[2], &data_0210fff8);
     LoadPictureFiles(&b0[3], &data_02110060);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 

@@ -67,7 +67,7 @@ void func_0204c6dc(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_0204c54c;
 }
 
@@ -86,7 +86,7 @@ void func_0204c54c(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    func_02038384(1);
+    SetClockState(1);
     v2 = 0;
     if (data_0210fec0->mUnk_00 > 0) {
         v3 = 1;
@@ -100,7 +100,7 @@ void func_0204c54c(void) {
             data_0210fed0[v8] = CreatePicture(v3, &data_0210ff28, v7, v4, 8);
             v9 = data_0210fec0;
             SetPictureAnim(data_0210fed0[v8], v9->mUnk_04[v2 % v9->mUnk_00]);
-            v10 = data_0210fed0[v1->mUnk_34];
+            v10 = data_0210fed0[v1->mPieceIndex];
             PlacePicture(data_0210fed0[v8], (s16) (v10->mX + data_0210fec0->mUnk_2c[v2].mUnk_00),
                          (s16) (v10->mY + data_0210fec0->mUnk_2c[v2].mUnk_02), v5);
             v2++;
@@ -113,8 +113,8 @@ void func_0204c54c(void) {
     v11 = (reg_G2_WINOUT & ~0x3f) | 0xd;
     reg_G2_WINOUT = v11 | 0x20;
     func_0204bc10(data_0210fec0->mUnk_04[0]);
-    v1->mUnk_2c = 0;
-    v1->mUnk_00 = func_0204bf10;
+    v1->mStateFrames = 0;
+    v1->mUpdateCallback = func_0204bf10;
 }
 
 s32 func_0204c548(s32 a0) {
@@ -128,8 +128,8 @@ void func_0204c3d0(void) {
     u32 v4;
 
     v1 = GetCurrentTask();
-    v2 = v1->mUnk_30 == 0 ? 0 : 0x10;
-    for (v3 = 0; v3 < v1->mUnk_30 + 1; v3++) {
+    v2 = v1->mPatternIndex == 0 ? 0 : 0x10;
+    for (v3 = 0; v3 < v1->mPatternIndex + 1; v3++) {
         data_0210fed0[v3 + 0x11] = CreatePicture(3, &data_0210ff90, 5, -1, 0);
         PlacePicture(data_0210fed0[v3 + 0x11], 0x82 - v2 + v3 * v2 * 2, 0x50, 1);
         SetPictureWindowMode(data_0210fed0[v3 + 0x11]);
@@ -160,108 +160,108 @@ void func_0204bf10(void) {
     v2 = GetTouch();
     v3 = GetPressedTouch();
     v4 = 0;
-    v5 = v1->mUnk_28 % data_0210fec0->mUnk_00 + 7;
-    if (func_02038374() == 2) {
+    v5 = v1->mCutCount % data_0210fec0->mUnk_00 + 7;
+    if (GetClockState() == 2) {
         func_0204bd18();
         return;
     }
-    v1->mUnk_2c++;
+    v1->mStateFrames++;
     if (v3->mPressed == 1) {
-        v1->mUnk_36 = v3->mX;
-        v1->mUnk_38 = v3->mY;
+        v1->mPrevTouchX = v3->mX;
+        v1->mPrevTouchY = v3->mY;
     }
-    v6 = data_0210fec0->mUnk_04[v1->mUnk_28 % data_0210fec0->mUnk_00];
+    v6 = data_0210fec0->mUnk_04[v1->mCutCount % data_0210fec0->mUnk_00];
     if (v6 == 0) {
         if (v2->mTouch == 1 && data_0210fec8.mUnk_00 <= v2->mX && v2->mX <= data_0210fec8.mUnk_04) {
             if (v2->mY < data_0210fec8.mUnk_02 + 0xa) {
-                v1->mUnk_24 |= 4;
+                v1->mFlags |= 4;
             }
             if (v2->mY > data_0210fec8.mUnk_06 - 0xa) {
-                v1->mUnk_24 |= 8;
+                v1->mFlags |= 8;
             }
         } else {
-            if ((v1->mUnk_24 & 4) != 0) {
-                v1->mUnk_24 &= 0xfffb;
+            if ((v1->mFlags & 4) != 0) {
+                v1->mFlags &= 0xfffb;
             }
-            if ((v1->mUnk_24 & 8) != 0) {
-                v1->mUnk_24 &= 0xfff7;
+            if ((v1->mFlags & 8) != 0) {
+                v1->mFlags &= 0xfff7;
             }
         }
     } else if (v6 == 1) {
         if (v2->mTouch == 1 && data_0210fec8.mUnk_02 <= v2->mY && v2->mY <= data_0210fec8.mUnk_06) {
             if (v2->mX < data_0210fec8.mUnk_00 + 0xa) {
-                v1->mUnk_24 |= 4;
+                v1->mFlags |= 4;
             }
             if (v2->mX > data_0210fec8.mUnk_04 - 0xa) {
-                v1->mUnk_24 |= 8;
+                v1->mFlags |= 8;
             }
         } else {
-            if ((v1->mUnk_24 & 4) != 0) {
-                v1->mUnk_24 &= 0xfffb;
+            if ((v1->mFlags & 4) != 0) {
+                v1->mFlags &= 0xfffb;
             }
-            if ((v1->mUnk_24 & 8) != 0) {
-                v1->mUnk_24 &= 0xfff7;
+            if ((v1->mFlags & 8) != 0) {
+                v1->mFlags &= 0xfff7;
             }
         }
     } else {
         if (v2->mTouch == 1 && data_0210fec8.mUnk_02 <= v2->mY && v2->mY <= data_0210fec8.mUnk_06 &&
             data_0210fec8.mUnk_00 <= v2->mX && v2->mX <= data_0210fec8.mUnk_04) {
-            if (v2->mX == v1->mUnk_36 && v2->mY == v1->mUnk_38) {
+            if (v2->mX == v1->mPrevTouchX && v2->mY == v1->mPrevTouchY) {
                 v4 = 1;
             } else {
                 v9 = (u16) (v6 == 2 ? 0 : 1);
-                v7 = v2->mX - v1->mUnk_36;
-                v8 = v2->mY - v1->mUnk_38;
+                v7 = v2->mX - v1->mPrevTouchX;
+                v8 = v2->mY - v1->mPrevTouchY;
                 v10 = FX_Atan2Idx((s16) v7, (s16) v8);
                 if (v9 * 0xffff / 4 <= v10 && v10 <= (v9 + 1) * 0xffff / 4) {
                     v4 = 1;
                 } else {
-                    v6 = data_0210fec0->mUnk_04[v1->mUnk_28 % data_0210fec0->mUnk_00] == 2 ? 2 : 3;
+                    v6 = data_0210fec0->mUnk_04[v1->mCutCount % data_0210fec0->mUnk_00] == 2 ? 2 : 3;
                     if (v6 * 0xffff / 4 <= v10 && v10 <= (v6 + 1) * 0xffff / 4) {
                         v4 = 1;
                     }
                 }
             }
-            v1->mUnk_36 = v2->mX;
-            v1->mUnk_38 = v2->mY;
+            v1->mPrevTouchX = v2->mX;
+            v1->mPrevTouchY = v2->mY;
         }
         if (v4 == 0) {
-            if ((v1->mUnk_24 & 4) != 0) {
-                v1->mUnk_24 &= 0xfffb;
+            if ((v1->mFlags & 4) != 0) {
+                v1->mFlags &= 0xfffb;
             }
-            if ((v1->mUnk_24 & 8) != 0) {
-                v1->mUnk_24 &= 0xfff7;
+            if ((v1->mFlags & 8) != 0) {
+                v1->mFlags &= 0xfff7;
             }
         } else {
             if (v2->mY < data_0210fec8.mUnk_02 + 0xa) {
-                v1->mUnk_24 |= 4;
+                v1->mFlags |= 4;
             }
             if (v2->mY > data_0210fec8.mUnk_06 - 0xa) {
-                v1->mUnk_24 |= 8;
+                v1->mFlags |= 8;
             }
         }
     }
-    if ((v1->mUnk_24 & 4) == 0 || (v1->mUnk_24 & 8) == 0) {
+    if ((v1->mFlags & 4) == 0 || (v1->mFlags & 8) == 0) {
         return;
     }
     PlaySoundEffect(0x57);
     (*(struct Unk0210fed0 *) data_0210fed0).mUnk_00[v5]->mAlpha = 0x1f;
     SetPictureAnim((*(struct Unk0210fed0 *) data_0210fed0).mUnk_00[v5],
-                   data_0210fec0->mUnk_04[v1->mUnk_28 % data_0210fec0->mUnk_00] + 5);
-    v1->mUnk_28++;
-    v1->mUnk_24 &= 0xfffb;
-    v1->mUnk_24 &= 0xfff7;
-    v1->mUnk_2c = 0;
-    if (v1->mUnk_28 % data_0210fec0->mUnk_00 == 0) {
-        v1->mUnk_24 |= 0x80;
-        v1->mUnk_00 = func_0204bd80;
+                   data_0210fec0->mUnk_04[v1->mCutCount % data_0210fec0->mUnk_00] + 5);
+    v1->mCutCount++;
+    v1->mFlags &= 0xfffb;
+    v1->mFlags &= 0xfff7;
+    v1->mStateFrames = 0;
+    if (v1->mCutCount % data_0210fec0->mUnk_00 == 0) {
+        v1->mFlags |= 0x80;
+        v1->mUpdateCallback = func_0204bd80;
         return;
     }
     v11 = AddTask(func_0204be00, 0x15);
-    v11->mUnk_1c = &v1->mUnk_24;
-    v11->mUnk_20 = (struct Unk0206c5e8W *) v1->mUnk_28;
+    v11->mUnk_1c = &v1->mFlags;
+    v11->mUnk_20 = (struct Unk0206c5e8W *) v1->mCutCount;
     v11->mUnk_24 = 0;
-    func_0204bc10(data_0210fec0->mUnk_04[v1->mUnk_28 % data_0210fec0->mUnk_00]);
+    func_0204bc10(data_0210fec0->mUnk_04[v1->mCutCount % data_0210fec0->mUnk_00]);
 }
 
 void func_0204be00(void) {
@@ -275,15 +275,15 @@ void func_0204be00(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    v2 = (v1->mUnk_20 - 1) % data_0210fec0->mUnk_00 + 7;
-    if ((*v1->mUnk_1c & 0x80) != 0) {
-        v1->mUnk_10 = 1;
+    v2 = (v1->mCutCount - 1) % data_0210fec0->mUnk_00 + 7;
+    if ((*v1->mWorkCutCount & 0x80) != 0) {
+        v1->mRemoveRequested = 1;
         return;
     }
-    v3 = v1->mUnk_24;
+    v3 = v1->mStateFrames;
     if (v3 < 0x14) {
-        v1->mUnk_24 = v3 + 1;
-        if (v1->mUnk_24 != 0x14) {
+        v1->mStateFrames = v3 + 1;
+        if (v1->mStateFrames != 0x14) {
             return;
         }
         v4 = data_0210fed0[v2];
@@ -292,11 +292,11 @@ void func_0204be00(void) {
         FreePictureAndClearPointer((&data_0210fed0[v2]));
         data_0210fed0[v2] = CreatePicture(3, &data_0210ff90, 0, -1, 0);
         v7 = data_0210fec0;
-        SetPictureCell(data_0210fed0[v2], v7->mUnk_04[(v1->mUnk_20 - 1) % v7->mUnk_00]);
+        SetPictureCell(data_0210fed0[v2], v7->mUnk_04[(v1->mCutCount - 1) % v7->mUnk_00]);
         PlacePicture(data_0210fed0[v2], v5, v6, 1);
         return;
     }
-    v1->mUnk_10 = 1;
+    v1->mRemoveRequested = 1;
 }
 
 void func_0204bd80(void) {
@@ -320,7 +320,7 @@ void func_0204bd50(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -330,8 +330,8 @@ void func_0204bd18(void) {
 
     v1 = GetCurrentTask();
     v2 = (v1->mFlags & 0x80) != 0 ? 0 : 2;
-    func_0203773c(v2);
-    func_02038384(0);
+    RecordStepResultWrapper(v2);
+    SetClockState(0);
     v1->mUpdateCallback = func_0204bd50;
 }
 
@@ -341,7 +341,7 @@ void func_0204bc10(s32 a0) {
     struct Unk0210bc6c *v2;
 
     v3 = GetCurrentTask();
-    v1 = v3->mUnk_28 % data_0210fec0->mUnk_00 + 7;
+    v1 = v3->mCutCount % data_0210fec0->mUnk_00 + 7;
     if (a0 == 1) {
         v2 = data_0210fed0[v1];
         data_0210fec8.mUnk_02 = v2->mY - 8;
@@ -382,9 +382,9 @@ void func_0204bb48(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     LoadYaji();
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_0204b8b4, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_0204bb08;
     SetDisplaysOn(1);
 }
@@ -413,7 +413,7 @@ s32 func_0204ba60(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b0[0], 0);
     LoadBackground(&b0[1], 0);
     LoadPaletteRange(0, 1, 5, 8, data_020b9968);

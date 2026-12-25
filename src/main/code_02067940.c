@@ -149,7 +149,7 @@ void func_020682a8(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     PlaySoundEffect(0x27);
     ShowYaji(0x80, 0x88, 0, 0);
     v2 = 0;
@@ -290,10 +290,10 @@ void func_02067e54(void) {
             }
         }
     }
-    if (func_02038374() != 2 && v1->mUnk_4c != 0x2d0) {
+    if (GetClockState() != 2 && v1->mUnk_4c != 0x2d0) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_02067d80;
 }
 

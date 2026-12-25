@@ -253,7 +253,7 @@ s32 AddIngredientsLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&background, NULL);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
@@ -288,7 +288,7 @@ void AddIngredientsLoad(void) {
     LoadPictureFiles(&names[1], gAddIngredientsSp10Files);
     LoadPictureFiles(&names[2], gAddIngredientsUp10Files);
     LoadPictureFiles(&names[3], gAddIngredientsBKsp00Files);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, gAddIngredientsFontFiles);
     LoadFontFiles(1, gAddIngredientsMainFontFiles);
 }

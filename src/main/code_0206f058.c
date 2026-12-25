@@ -57,7 +57,7 @@ s32 CutLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 5, gCutBgPaletteName);
@@ -80,7 +80,7 @@ void CutLoad(void) {
     names[1].mSource.mPaletteName[0x16] = gCutKind + 0x30;
     LoadPictureFiles(&names[0], &gCutSp00Files);
     LoadPictureFiles(&names[1], &gCutSp10Files);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, gCutFontFiles);
 }
 
@@ -103,8 +103,8 @@ void CutStart(void) {
     handler = GetCurrentTask();
     PrintStepTitle(gCutFontFiles);
     func_0206ce78(handler + 18, gCutParams->mCutLimit);
-    AddTask(func_02038288, 0x15);
-    func_02038394(gCutParams->mClockFrameCount);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(gCutParams->mClockFrameCount);
     CreateFirstYaji(&gCutSp00Files);
     CutCreatePictures();
     *handler = CutWaitStart;
@@ -193,7 +193,7 @@ void CutWaitStart(void) {
         return;
     }
     work->mStateFrames = 0;
-    func_02038384(1);
+    SetClockState(1);
     work->mDistanceLimit = gCutParams->mDistancePerCut;
     if (GetCooking()->mCookMode == 4) {
         if (gCutParams->mUseRandomDistance != 0) {
@@ -370,9 +370,9 @@ void CutPlay(void) {
             SetPictureColor(work->mSecondFoodPicture, shade, shade, shade);
         }
     }
-    if (finished != 1 && func_02038374() != 2) {
+    if (finished != 1 && GetClockState() != 2) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     work->mUpdateCallback = CutWaitEnd;
 }

@@ -83,7 +83,7 @@ void AdvanceSeparateStockControl(void) {
                 work->mState++;
                 return;
             }
-            if (func_02038374() == 2) {
+            if (GetClockState() == 2) {
                 work->mState = 0x63;
             }
             break;
@@ -184,7 +184,7 @@ void AdvanceSeparateStockControl(void) {
                 SetPictureAnim(work->mPictures[1], 0);
                 SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
-            if (gSeparateStockRemaining <= 0 || func_02038374() == 2) {
+            if (gSeparateStockRemaining <= 0 || GetClockState() == 2) {
                 work->mState = 0x63;
             }
             break;

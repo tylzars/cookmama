@@ -52,7 +52,7 @@ void func_0205b1c4(void) {
         return;
     }
     v1->mUnk_34 = 0;
-    func_02038384(1);
+    SetClockState(1);
     v1->mUnk_00 = func_0205b010;
 }
 
@@ -113,10 +113,10 @@ void func_0205b010(void) {
     if (v1->mUnk_34 != 0) {
         return;
     }
-    if (v2 != 1 && func_02038374() != 2) {
+    if (v2 != 1 && GetClockState() != 2) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_0205aed8;
 }
 

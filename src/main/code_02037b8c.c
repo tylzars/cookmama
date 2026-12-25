@@ -11,58 +11,58 @@
 #include "main/code_0202ec14.h"
 #include "main/code_020312f0.h"
 
-char data_020b5e6c[32] = "data/tonaki/obj/MG039_up00.NCLR";
-char data_020b5e8c[32] = "data/com/obj/cook_U_oj00.NCLR";
-s16 data_0210c8e4;
-s16 data_0210c8e8;
-s32 data_0210c8ec;
-struct Unk0210c8f0B *data_0210c8f0;
-s32 data_0210c8f4;
-void (*data_0210c8f8)();
-s32 data_0210c8fc;
-struct Unk0210c900 data_0210c900;
-struct PictureFiles data_0210c918;
-struct PictureFiles data_0210c980;
-struct PictureFiles data_0210c9e8;
+char gBubblePaletteName[32] = "data/tonaki/obj/MG039_up00.NCLR";
+char gCookUPaletteName[32] = "data/com/obj/cook_U_oj00.NCLR";
+s16 gClockFrameCount;
+s16 gClockFrames;
+s32 gBubbleTextIndex;
+struct BubbleWork *gBubbleWork;
+s32 gClockState;
+void (*gNextSceneFunc)();
+s32 gCookUFlags;
+struct CookUPictures gCookUPictures;
+struct PictureFiles gMess02Files;
+struct PictureFiles gBubbleFiles;
+struct PictureFiles gCookUFiles;
 
-void func_02038698(void) {
-    struct Unk02038698Z *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    s32 v4;
-    s16 v5;
+void SliceRecreateGuide(void) {
+    struct Unk02038698Z *work;
+    s32 index;
+    struct Unk0210bc6c *sprite;
+    s32 x;
+    s16 y;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_20 = v1->mUnk_20 + 1;
-    if (v1->mUnk_20 < 0x19) {
+    work = GetCurrentTask();
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames < 0x19) {
         return;
     }
-    v1->mUnk_20 = 0;
-    v2 = v1->mUnk_24;
-    v3 = data_0210ca5c[v2];
-    v4 = v3->mX;
-    v5 = v3->mY - 3;
-    FreePictureAndClearPointer(&(data_0210ca5c)[v2]);
-    data_0210ca5c[v1->mUnk_24] = CreatePicture(3, &data_0210ca80, 0, -1, 0);
-    PlacePicture(data_0210ca5c[v1->mUnk_24], v4, v5, 1);
-    v1->mUnk_10 = 1;
+    work->mStateFrames = 0;
+    index = work->mGuideIndex;
+    sprite = gSliceSprites[index];
+    x = sprite->mX;
+    y = sprite->mY - 3;
+    FreePictureAndClearPointer(&(gSliceSprites)[index]);
+    gSliceSprites[work->mGuideIndex] = CreatePicture(3, &gSliceSp10Files, 0, -1, 0);
+    PlacePicture(gSliceSprites[work->mGuideIndex], x, y, 1);
+    work->mRemoveRequested = TRUE;
 }
 
-void func_02038668(void) {
-    struct Unk02031a8cZ *v1;
+void SliceWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    RequestNextScene(AdvanceCooking);
+    work->mUnk_10 = TRUE;
 }
 
-void func_02038554(void) {
-    struct CookingState *v3;
-    s32 v4;
-    struct BackgroundFileNames b0[5] = {
+void LoadCookUBackgrounds(void) {
+    struct CookingState *cooking;
+    s32 gameKind;
+    struct BackgroundFileNames backgrounds[5] = {
         {{7, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 2},
         {{6, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG02.NSCR"}, 0, 6, 6},
         {{5, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG01.NSCR"}, 0, 8, 10},
@@ -70,318 +70,320 @@ void func_02038554(void) {
         {{5, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG04.NSCR"}, 0, 8, 10},
     };
 
-    v3 = GetCooking();
-    LoadBackground(&b0[0], 0);
-    LoadBackground(&b0[1], 0);
-    v4 = v3->mStepInfo->mGameKind;
-    if (v4 == 0 || v4 == 1 || v4 == 4 || v4 == 5 || v4 == 0xc || v4 == 0x13 || v4 == 0x15 || v4 == 0x17 || v4 == 0x1c ||
-        v4 == 0x25 || v4 == 0x2b || v4 == 0x3c || v4 == 0x46) {
-        LoadBackground(&b0[2], 0);
-    } else if (v4 == 6) {
-        LoadBackground(&b0[4], 0);
+    cooking = GetCooking();
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    gameKind = cooking->mStepInfo->mGameKind;
+    if (gameKind == 0 || gameKind == 1 || gameKind == 4 || gameKind == 5 || gameKind == 0xc || gameKind == 0x13 ||
+        gameKind == 0x15 || gameKind == 0x17 || gameKind == 0x1c || gameKind == 0x25 || gameKind == 0x2b ||
+        gameKind == 0x3c || gameKind == 0x46) {
+        LoadBackground(&backgrounds[2], NULL);
+    } else if (gameKind == 6) {
+        LoadBackground(&backgrounds[4], NULL);
     } else {
-        LoadBackground(&b0[3], 0);
+        LoadBackground(&backgrounds[3], NULL);
     }
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1e00;
 }
 
-void func_020383bc(s32 a0) {
-    struct PictureFileNames *v1;
-    struct PictureFileNames b4 = {
+void CreateCookUPictures(s32 flags) {
+    struct PictureFileNames *names;
+    struct PictureFileNames cookNames = {
         {2, "data/com/obj/cook_U_oj00.NCGR", 0, "data/com/obj/cook_U_oj00.NCER", "data/com/obj/cook_U_oj00.NANR"}};
-    struct PictureFileNames b44 = {
+    struct PictureFileNames messNames = {
         {0, 0, "data/com/obj/MG_mess02.NCBR", "data/com/obj/MG_mess02.NCER", 0, "data/com/obj/MG_mess02.NCLR"}};
 
-    v1 = &b4;
-    LoadPictureFiles(v1, &data_0210c9e8);
-    LoadPictureFiles(&b44, &data_0210c918);
-    LoadPaletteRange(1, 2, 5, 3, data_020b5e8c);
-    data_0210c900.mUnk_00 = CreatePicture(4, &data_0210c9e8, 0, -1, 0);
-    PlacePicture(data_0210c900.mUnk_00, 0x80, 0x60, 1);
-    data_0210c900.mUnk_08 = CreatePicture(4, &data_0210c9e8, -1, 4, 0);
-    PlacePicture(data_0210c900.mUnk_08, 0x80, 0x60, 1);
-    data_0210c900.mUnk_0c = CreatePicture(4, &data_0210c9e8, -1, 5, 0);
-    PlacePicture(data_0210c900.mUnk_0c, 0x80, 0x60, 1);
-    data_0210c900.mUnk_10 = CreatePicture(4, &data_0210c9e8, -1, 3, 0x800);
-    PlacePicture(data_0210c900.mUnk_10, 0x80, 0x60, 2);
-    data_0210c8fc = a0;
-    AddTask(func_02037cb8, 0x15)->mExitCallback = func_02037c34;
+    names = &cookNames;
+    LoadPictureFiles(names, &gCookUFiles);
+    LoadPictureFiles(&messNames, &gMess02Files);
+    LoadPaletteRange(1, 2, 5, 3, gCookUPaletteName);
+    gCookUPictures.mUnk_00 = CreatePicture(4, &gCookUFiles, 0, -1, 0);
+    PlacePicture(gCookUPictures.mUnk_00, 0x80, 0x60, 1);
+    gCookUPictures.mUnk_08 = CreatePicture(4, &gCookUFiles, -1, 4, 0);
+    PlacePicture(gCookUPictures.mUnk_08, 0x80, 0x60, 1);
+    gCookUPictures.mUnk_0c = CreatePicture(4, &gCookUFiles, -1, 5, 0);
+    PlacePicture(gCookUPictures.mUnk_0c, 0x80, 0x60, 1);
+    gCookUPictures.mUnk_10 = CreatePicture(4, &gCookUFiles, -1, 3, 0x800);
+    PlacePicture(gCookUPictures.mUnk_10, 0x80, 0x60, 2);
+    gCookUFlags = flags;
+    AddTask(NopCookUTask, 0x15)->mExitCallback = ExitCookUTask;
 }
 
-void *func_020383b0(void) {
-    return &data_0210c9e8;
+void *GetCookUFiles(void) {
+    return &gCookUFiles;
 }
 
-void *func_020383a4(void) {
-    return &data_0210c918;
+void *GetMess02Files(void) {
+    return &gMess02Files;
 }
 
-s32 func_02038394(s32 a0) {
-    data_0210c8e4 = a0;
-    return a0;
+s32 SetClockFrameCount(s32 frameCount) {
+    gClockFrameCount = frameCount;
+    return frameCount;
 }
 
-s32 func_02038384(s32 a0) {
-    data_0210c8f4 = a0;
-    return a0;
+s32 SetClockState(s32 state) {
+    gClockState = state;
+    return state;
 }
 
-s32 func_02038374(void) {
-    return data_0210c8f4;
+s32 GetClockState(void) {
+    return gClockState;
 }
 
-void func_0203835c(s32 a0) {
-    data_0210c8e8 = data_0210c8e8 + a0;
+void AddClockFrames(s32 frames) {
+    gClockFrames = gClockFrames + frames;
 }
 
-s32 func_0203834c(void) {
-    return data_0210c8e8;
+s32 GetClockFrames(void) {
+    return gClockFrames;
 }
 
-void func_0203830c(s32 a0) {
-    s32 v1;
+void SetClockFrames(s32 frames) {
+    s32 frameCount;
 
-    v1 = data_0210c8e4;
-    data_0210c8e8 = a0;
-    data_0210c900.mUnk_04->mAngle = (a0 << 0x10) / v1;
+    frameCount = gClockFrameCount;
+    gClockFrames = frames;
+    gCookUPictures.mClockSprite->mAngle = (frames << 0x10) / frameCount;
 }
 
-void func_02038288(void) {
-    void (**v1)();
-    void *v2;
+void InitClock(void) {
+    void (**updateCallback)();
+    void *sprite;
 
-    v1 = GetCurrentTask();
-    v2 = CreatePicture(4, &data_0210c9e8, 1, -1, 3);
-    data_0210c900.mUnk_04 = v2;
-    PlacePicture(v2, 0x48, 0x48, 0);
-    data_0210c8fc = data_0210c8fc | 1;
-    data_0210c8e8 = 0;
-    *v1 = func_0203813c;
+    updateCallback = GetCurrentTask();
+    sprite = CreatePicture(4, &gCookUFiles, 1, -1, 3);
+    gCookUPictures.mClockSprite = sprite;
+    PlacePicture(sprite, 0x48, 0x48, 0);
+    gCookUFlags = gCookUFlags | 1;
+    gClockFrames = 0;
+    *updateCallback = UpdateClock;
 }
 
-void func_0203813c(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateClock(void) {
+    s32 frameCount;
+    s32 fullCount;
+    s32 tripleCount;
 
     GetCurrentTask();
-    if (data_0210c8f4 != 1) {
+    if (gClockState != 1) {
         return;
     }
-    data_0210c8e8 = data_0210c8e8 + 1;
-    if (data_0210c8e8 == 2) {
+    gClockFrames = gClockFrames + 1;
+    if (gClockFrames == 2) {
         StopSound(0xe);
         PlaySoundEffect(0xe);
     }
-    v1 = data_0210c8e4;
-    if (data_0210c8e8 > v1) {
-        data_0210c8e8 = v1;
+    frameCount = gClockFrameCount;
+    if (gClockFrames > frameCount) {
+        gClockFrames = frameCount;
     }
-    data_0210c900.mUnk_04->mAngle = (data_0210c8e8 << 0x10) / v1;
-    v2 = data_0210c8e4;
-    if (data_0210c8e8 == v2 / 2) {
+    gCookUPictures.mClockSprite->mAngle = (gClockFrames << 0x10) / frameCount;
+    fullCount = gClockFrameCount;
+    if (gClockFrames == fullCount / 2) {
         StopSound(0xe);
         StopSound(0xf);
         PlaySoundEffect(0xf);
     }
-    v3 = (s16) data_0210c8e4 * 3;
-    if (data_0210c8e8 == v3 / 4) {
+    tripleCount = (s16) gClockFrameCount * 3;
+    if (gClockFrames == tripleCount / 4) {
         StopSound(0xf);
         StopSound(0x10);
         PlaySoundEffect(0x10);
     }
-    if (data_0210c8e8 < data_0210c8e4) {
+    if (gClockFrames < gClockFrameCount) {
         return;
     }
     StopSound(0x10);
-    data_0210c900.mUnk_04->mAngle = 0;
-    data_0210c8f4 = 2;
+    gCookUPictures.mClockSprite->mAngle = 0;
+    gClockState = 2;
 }
 
-void func_02038100(void) {
-    struct Unk02008cf8B *v1;
-    void (*v2)();
+void UpdateSceneRequest(void) {
+    struct Unk02008cf8B *task;
+    void (*nextScene)();
 
-    v1 = GetCurrentTask();
-    v2 = data_0210c8f8;
-    if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = FadeOutToNextScene;
-        data_0210c8f8 = 0;
+    task = GetCurrentTask();
+    nextScene = gNextSceneFunc;
+    if (nextScene != NULL) {
+        task->mUnk_1c = nextScene;
+        task->mUnk_00 = FadeOutToNextScene;
+        gNextSceneFunc = NULL;
     }
 }
 
-void func_020380f0(void (*a0)()) {
-    data_0210c8f8 = a0;
+void RequestNextScene(void (*nextScene)()) {
+    gNextSceneFunc = nextScene;
 }
 
-void func_02037fd8(void *a0) {
-    struct PictureFileNames *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210c8f0B *v4;
-    struct PictureFileNames b4 = {{2, "data/tonaki/obj/MG039_up00.NCGR", 0, "data/tonaki/obj/MG039_up00.NCER"}};
+void InitBubble(void *fontFiles) {
+    struct PictureFileNames *names;
+    struct Unk0210bc6c *sprite;
+    struct Unk0210bc6c *scaled;
+    struct BubbleWork *bubble;
+    struct PictureFileNames pictureNames = {
+        {2, "data/tonaki/obj/MG039_up00.NCGR", 0, "data/tonaki/obj/MG039_up00.NCER"}};
 
-    v1 = &b4;
-    LoadPictureFiles(v1, &data_0210c980);
-    LoadPaletteRange(1, 2, 0, 2, data_020b5e6c);
-    v2 = CreatePicture(4, &data_0210c980, 0, -1, 9);
-    data_0210c900.mUnk_14 = v2;
-    PlacePicture(v2, 0x80, 0x60, 1);
-    data_0210c900.mUnk_14->mScaleY = 0;
-    v3 = data_0210c900.mUnk_14;
-    v3->mScaleX = v3->mScaleY;
-    data_0210c900.mUnk_14->mAlpha = 0;
-    data_0210c8fc = data_0210c8fc | 2;
-    v4 = (struct Unk0210c8f0B *) AddTask(func_02037d78, 0x15);
-    data_0210c8f0 = v4;
-    v4->mUnk_20 = a0;
-    data_0210c8f0->mUnk_24 = 0;
-    data_0210c8f0->mUnk_14 = func_02037cc4;
+    names = &pictureNames;
+    LoadPictureFiles(names, &gBubbleFiles);
+    LoadPaletteRange(1, 2, 0, 2, gBubblePaletteName);
+    sprite = CreatePicture(4, &gBubbleFiles, 0, -1, 9);
+    gCookUPictures.mBubbleSprite = sprite;
+    PlacePicture(sprite, 0x80, 0x60, 1);
+    gCookUPictures.mBubbleSprite->mScaleY = 0;
+    scaled = gCookUPictures.mBubbleSprite;
+    scaled->mScaleX = scaled->mScaleY;
+    gCookUPictures.mBubbleSprite->mAlpha = 0;
+    gCookUFlags = gCookUFlags | 2;
+    bubble = (struct BubbleWork *) AddTask(UpdateBubble, 0x15);
+    gBubbleWork = bubble;
+    bubble->mFontFiles = fontFiles;
+    gBubbleWork->mFlags = 0;
+    gBubbleWork->mExitCallback = ExitBubble;
 }
 
-void func_02037f5c(char *a0) {
-    struct Unk0210c8f0B *v1;
-    s32 v2;
-    struct Unk0210c8f0B *v3;
+void ShowBubble(char *text) {
+    struct BubbleWork *bubble;
+    s32 flags;
+    struct BubbleWork *task;
 
-    v1 = data_0210c8f0;
-    v2 = v1->mUnk_24;
-    if ((v2 & 0x40) != 0) {
-        v1->mUnk_24 = v2 & 0xffbf;
-    } else if ((v2 & 4) != 0) {
-        func_02037cf4(a0);
+    bubble = gBubbleWork;
+    flags = bubble->mFlags;
+    if ((flags & 0x40) != 0) {
+        bubble->mFlags = flags & 0xffbf;
+    } else if ((flags & 4) != 0) {
+        SetBubbleText(text);
         return;
     }
-    data_0210c8f0->mUnk_1c = a0;
-    v3 = data_0210c8f0;
-    v3->mUnk_24 = v3->mUnk_24 | 4;
-    data_0210c900.mUnk_14->mAlpha = 0x1f;
+    gBubbleWork->mText = text;
+    task = gBubbleWork;
+    task->mFlags = task->mFlags | 4;
+    gCookUPictures.mBubbleSprite->mAlpha = 0x1f;
 }
 
-void func_02037f40(void) {
-    struct Unk0210c8f0B *v1;
+void HideBubble(void) {
+    struct BubbleWork *bubble;
 
-    v1 = data_0210c8f0;
-    v1->mUnk_24 = v1->mUnk_24 | 8;
+    bubble = gBubbleWork;
+    bubble->mFlags = bubble->mFlags | 8;
 }
 
-void func_02037d78(void) {
-    s32 v1;
-    struct Unk0210c8f0B *v2;
-    struct Unk0210bc6c *v3;
-    s32 v4;
-    u16 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210c8f0B *v8;
-    struct Unk0210c8f0B *v9;
-    struct Unk0210c8f0B *v10;
-    struct Unk0210bc6c *v11;
-    struct Unk0210bc6c *v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
+void UpdateBubble(void) {
+    s32 flags;
+    struct BubbleWork *bubble;
+    struct Unk0210bc6c *sprite;
+    s32 scale;
+    u16 clampedScale;
+    struct Unk0210bc6c *shrinking;
+    struct Unk0210bc6c *shrunk;
+    struct BubbleWork *hidden;
+    struct BubbleWork *unshown;
+    struct BubbleWork *closed;
+    struct Unk0210bc6c *growing;
+    struct Unk0210bc6c *growingY;
+    struct Unk0210bc6c *grown;
+    struct Unk0210bc6c *fullSprite;
 
-    v1 = data_0210c8f0->mUnk_24;
-    if ((v1 & 8) != 0 && (v1 & 0x40) == 0) {
-        if ((v1 & 0x10) != 0) {
-            DeleteText(4, data_0210c8ec);
-            v2 = data_0210c8f0;
-            v2->mUnk_24 = v2->mUnk_24 & 0xffef;
+    flags = gBubbleWork->mFlags;
+    if ((flags & 8) != 0 && (flags & 0x40) == 0) {
+        if ((flags & 0x10) != 0) {
+            DeleteText(4, gBubbleTextIndex);
+            bubble = gBubbleWork;
+            bubble->mFlags = bubble->mFlags & 0xffef;
         }
-        v3 = data_0210c900.mUnk_14;
-        v4 = v3->mScaleX - 0x199;
-        if (v4 >= 0) {
-            v5 = v4;
+        sprite = gCookUPictures.mBubbleSprite;
+        scale = sprite->mScaleX - 0x199;
+        if (scale >= 0) {
+            clampedScale = scale;
         } else {
-            v5 = 0;
+            clampedScale = 0;
         }
-        v3->mScaleX = v5;
-        v6 = data_0210c900.mUnk_14;
-        v6->mScaleY = v6->mScaleX;
-        v7 = data_0210c900.mUnk_14;
-        if (v7->mScaleX != 0) {
+        sprite->mScaleX = clampedScale;
+        shrinking = gCookUPictures.mBubbleSprite;
+        shrinking->mScaleY = shrinking->mScaleX;
+        shrunk = gCookUPictures.mBubbleSprite;
+        if (shrunk->mScaleX != 0) {
             return;
         }
-        v7->mAlpha = 0;
-        v8 = data_0210c8f0;
-        v8->mUnk_24 = v8->mUnk_24 & 0xfff7;
-        v9 = data_0210c8f0;
-        v9->mUnk_24 = v9->mUnk_24 & 0xfffb;
-        v10 = data_0210c8f0;
-        v10->mUnk_24 = v10->mUnk_24 | 0x40;
+        shrunk->mAlpha = 0;
+        hidden = gBubbleWork;
+        hidden->mFlags = hidden->mFlags & 0xfff7;
+        unshown = gBubbleWork;
+        unshown->mFlags = unshown->mFlags & 0xfffb;
+        closed = gBubbleWork;
+        closed->mFlags = closed->mFlags | 0x40;
         return;
     }
-    if ((v1 & 4) == 0) {
+    if ((flags & 4) == 0) {
         return;
     }
-    if ((v1 & 0x10) != 0) {
+    if ((flags & 0x10) != 0) {
         return;
     }
-    v11 = data_0210c900.mUnk_14;
-    v11->mScaleX = v11->mScaleX + 0x199;
-    v12 = data_0210c900.mUnk_14;
-    v12->mScaleY = v12->mScaleX;
-    v13 = data_0210c900.mUnk_14;
-    if (v13->mScaleX < 0x1000) {
+    growing = gCookUPictures.mBubbleSprite;
+    growing->mScaleX = growing->mScaleX + 0x199;
+    growingY = gCookUPictures.mBubbleSprite;
+    growingY->mScaleY = growingY->mScaleX;
+    grown = gCookUPictures.mBubbleSprite;
+    if (grown->mScaleX < 0x1000) {
         return;
     }
-    v13->mScaleY = 0x1000;
-    v14 = data_0210c900.mUnk_14;
-    v14->mScaleX = v14->mScaleY;
-    data_0210c8ec = CreateText(4, 0x1e, 0x7a, 0, data_0210c8f0->mUnk_20, (u8 *) data_0210c8f0->mUnk_1c, 0, 0xe, 0);
-    data_0210c8f0->mUnk_24 |= 0x10;
+    grown->mScaleY = 0x1000;
+    fullSprite = gCookUPictures.mBubbleSprite;
+    fullSprite->mScaleX = fullSprite->mScaleY;
+    gBubbleTextIndex = CreateText(4, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) gBubbleWork->mText, 0, 0xe, 0);
+    gBubbleWork->mFlags |= 0x10;
 }
 
-void func_02037cf4(char *a0) {
-    if ((data_0210c8f0->mUnk_24 & 0x10) == 0) {
+void SetBubbleText(char *text) {
+    if ((gBubbleWork->mFlags & 0x10) == 0) {
         return;
     }
-    DeleteText(4, data_0210c8ec);
-    data_0210c8ec = CreateText(4, 0x1e, 0x7a, 0, data_0210c8f0->mUnk_20, (u8 *) a0, 0, 0xe, 0);
+    DeleteText(4, gBubbleTextIndex);
+    gBubbleTextIndex = CreateText(4, 0x1e, 0x7a, 0, gBubbleWork->mFontFiles, (u8 *) text, 0, 0xe, 0);
 }
 
-void func_02037cc4(void) {
-    DeleteText(4, data_0210c8ec);
-    ReleasePictureFiles(&data_0210c980);
+void ExitBubble(void) {
+    DeleteText(4, gBubbleTextIndex);
+    ReleasePictureFiles(&gBubbleFiles);
 }
 
-void func_02037cb8(void) {
+void NopCookUTask(void) {
     GetCurrentTask();
 }
 
-void func_02037c34(void) {
-    s32 v1;
-    struct Unk0210bc6c **v2;
+void ExitCookUTask(void) {
+    s32 i;
+    struct Unk0210bc6c **sprite;
 
-    v1 = 0;
-    v2 = &data_0210c900.mUnk_00;
-    data_0210c8f4 = v1;
+    i = 0;
+    sprite = &gCookUPictures.mUnk_00;
+    gClockState = i;
     do {
-        FreePictureAndClearPointer(v2);
-        v1++;
-        v2++;
-    } while (v1 < 6);
-    if ((data_0210c8fc & 2) != 0) {
-        ReleasePictureFiles(&data_0210c980);
+        FreePictureAndClearPointer(sprite);
+        i++;
+        sprite++;
+    } while (i < 6);
+    if ((gCookUFlags & 2) != 0) {
+        ReleasePictureFiles(&gBubbleFiles);
     }
-    ReleasePictureFiles(&data_0210c9e8);
-    ReleasePictureFiles(&data_0210c918);
-    data_0210c8fc = 0;
+    ReleasePictureFiles(&gCookUFiles);
+    ReleasePictureFiles(&gMess02Files);
+    gCookUFlags = 0;
 }
 
-void func_02037b8c(void) {
-    if ((data_0210c8fc & 1) != 0) {
-        FreePictureAndClearPointer(&data_0210c900.mUnk_04);
+void FreeCookUPictures(void) {
+    if ((gCookUFlags & 1) != 0) {
+        FreePictureAndClearPointer(&gCookUPictures.mClockSprite);
     }
-    if ((data_0210c8fc & 2) != 0) {
-        FreePictureAndClearPointer(&data_0210c900.mUnk_14);
-        if ((data_0210c8f0->mUnk_24 & 0x10) != 0) {
-            DeleteText(4, data_0210c8ec);
+    if ((gCookUFlags & 2) != 0) {
+        FreePictureAndClearPointer(&gCookUPictures.mBubbleSprite);
+        if ((gBubbleWork->mFlags & 0x10) != 0) {
+            DeleteText(4, gBubbleTextIndex);
         }
     }
-    FreePictureAndClearPointer((struct Unk0210bc6c **) (&data_0210c900));
-    FreePictureAndClearPointer(&data_0210c900.mUnk_08);
-    FreePictureAndClearPointer(&data_0210c900.mUnk_0c);
-    FreePictureAndClearPointer(&data_0210c900.mUnk_10);
+    FreePictureAndClearPointer((struct Unk0210bc6c **) (&gCookUPictures));
+    FreePictureAndClearPointer(&gCookUPictures.mUnk_08);
+    FreePictureAndClearPointer(&gCookUPictures.mUnk_0c);
+    FreePictureAndClearPointer(&gCookUPictures.mUnk_10);
 }

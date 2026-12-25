@@ -37,9 +37,9 @@ void func_0204f3d4(void) {
     func_0204f2b8();
     func_0204ec4c();
     v1->mUnk_34 = 0x3e8;
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(v1->mUnk_34);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(v1->mUnk_34);
     v1->mUnk_28 = -1;
     v1->mUnk_2c = 0;
     v1->mUnk_2e = 0;
@@ -59,7 +59,7 @@ void func_0204f3a4(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_0204de70;
 }
 

@@ -270,6 +270,6 @@ void func_02053a78(void) {
     } else {
         v9 = 2;
     }
-    func_0203773c(v9);
+    RecordStepResultWrapper(v9);
     v1->mUnk_00 = func_020537e8;
 }

@@ -177,7 +177,7 @@ void func_0204f9f4(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -254,9 +254,9 @@ void func_0204f73c(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_0204f3d4, 0x10)->mUnk_30 = v1->mUnk_30;
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_0204f700;
     SetDisplaysOn(1);
 }
@@ -306,7 +306,7 @@ s32 func_0204f588(void) {
     if (v3->mUnk_30 == 0 || data_021102c8 == 0xb) {
         LoadBackground(&b4[1], 0);
     }
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadPaletteRange(0, 1, 5, 8, data_020ba888);
     if (v3->mUnk_30 == 0 || data_021102c8 == 0xb) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
@@ -330,17 +330,17 @@ void func_0204f49c(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    func_020379c8(&b0[0], 0x18, data_021102c8 + 0xa);
+    SetPictureFileNumber(&b0[0], 0x18, data_021102c8 + 0xa);
     if (data_021102c8 == 0xb) {
-        func_020379c8(&b0[1], 0x15, 0);
+        SetPictureFileNumber(&b0[1], 0x15, 0);
     } else {
-        func_020379c8(&b0[1], 0x15, 1);
+        SetPictureFileNumber(&b0[1], 0x15, 1);
     }
     LoadPictureFiles(&b0[0], &data_021103e0);
     LoadPictureFiles(&b0[1], &data_02110448);
     LoadPictureFiles(&b0[3], &data_02110518);
     LoadPictureFiles(&b0[4], &data_02110580);
     LoadPictureFiles(&b0[2], &data_021104b0);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }

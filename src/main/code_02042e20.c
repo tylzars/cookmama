@@ -47,7 +47,7 @@ s32 RollDoughLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], 0);
     LoadBackground(&backgrounds[1], 0);
     LoadPaletteRange(0, 1, 5, 8, gRollDoughBgPaletteName);
@@ -69,11 +69,11 @@ void RollDoughLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&pictureNames[0], 0x18, gRollDoughVariant + 0xa);
+    SetPictureFileNumber(&pictureNames[0], 0x18, gRollDoughVariant + 0xa);
     LoadPictureFiles(&pictureNames[0], &gRollDoughSp10Files);
     LoadPictureFiles(&pictureNames[1], &gRollDoughMainFontFiles);
     LoadPictureFiles(&pictureNames[2], &gRollDoughFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -100,9 +100,9 @@ void RollDoughStart(void) {
     work->mHeightLevel = 0;
     work->mSidewaysCellToggle = 0;
     work->mUpDownCellToggle = 0;
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x2ee);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x2ee);
     RollDoughPrintTitle();
     RollDoughCreatePictures();
     work->mUpdateCallback = RollDoughWaitStart;
@@ -115,7 +115,7 @@ void RollDoughWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *work = RollDoughPlay;
 }
 
@@ -167,7 +167,7 @@ void RollDoughPlay(void) {
     heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
     maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
-    if (func_02038374() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+    if (GetClockState() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
         RollDoughSetResult();
         return;
     }
@@ -249,7 +249,7 @@ void RollDoughRollSideways(void) {
     heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
     maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
-    if (func_02038374() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+    if (GetClockState() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
         RollDoughSetResult();
         return;
     }
@@ -354,7 +354,7 @@ void RollDoughRollUpDown(void) {
     heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
     maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
-    if (func_02038374() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+    if (GetClockState() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
         RollDoughSetResult();
         return;
     }

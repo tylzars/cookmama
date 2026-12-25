@@ -6,119 +6,119 @@
 
 struct PictureFileNames;
 struct Unk02039f88Z;
-struct Unk0203a200V;
-struct Unk0203a200W;
+struct SliceUpChoiceSet;
+struct SliceUpPosition;
 struct Unk0203a200X;
 struct Unk0203a624Z;
 struct Unk0203aa48Y;
-struct Unk0203aba0Z;
-struct Unk020b6438;
-struct Unk020b6eac;
-struct Unk020b6ef0;
+struct PeelEggWork;
+struct SliceUpItem;
+struct PeelEggPosition;
+struct PeelEggPieceSpots;
 struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210ceb4;
-struct Unk0210cf34;
+struct PeelEggCrumb;
+struct PeelEggSpriteList;
 
 struct Unk02039f88Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ u8 pad_04[0x36];
-    /* 3a */ u16 mUnk_3a;
+    /* 3a */ u16 mChoiceIndex;
 };
 
-struct Unk0203a200V {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02[3];
+struct SliceUpChoiceSet {
+    /* 0 */ s16 mCount;
+    /* 2 */ s16 mItemIndices[3];
 };
 
-struct Unk0203a200W {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct SliceUpPosition {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
 struct Unk0203a200X {
     /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ s32 mPatternIndex;
     /* 34 */ u8 pad_34[0x6];
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
+    /* 3a */ s16 mChoiceIndex;
+    /* 3c */ u16 mDoneCount;
 };
 
 struct Unk0203aa48Y {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk0203aba0Z {
-    /* 00 */ void (*mUnk_00)();
+struct PeelEggWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32[9];
-    /* 44 */ s16 mUnk_44[8];
+    /* 2c */ s16 mPieceIndex;
+    /* 2e */ s16 mRoundCount;
+    /* 30 */ s16 mDoneCount;
+    /* 32 */ s16 mTapCounts[9];
+    /* 44 */ s16 mPeeled[8];
 };
 
 struct Unk0203a624Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[4];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
+    /* 24 */ s16 mSpeed;
+    /* 26 */ s16 mPieceIndex;
 };
 
-struct Unk020b6eac {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct PeelEggPosition {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk020b6ef0 {
-    /* 0 */ s16 mUnk_00[5];
+struct PeelEggPieceSpots {
+    /* 0 */ s16 mSpots[5];
 };
 
-struct Unk0210ceb4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
+struct PeelEggCrumb {
+    /* 0 */ BOOL mFalling;
+    /* 4 */ s16 mSpeed;
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk0210cf34 {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[33];
-    /* 84 */ struct Unk0210bc6c *mUnk_84;
+struct PeelEggSpriteList {
+    /* 00 */ struct Unk0210bc6c *mSprites[33];
+    /* 84 */ struct Unk0210bc6c *mBaseSprite;
 };
 
-extern struct Unk0203a200W data_020b6104[];
-extern struct Unk0203a200V data_020b63b0[];
-extern struct Unk020b6438 data_020b6438[];
-extern u8 data_020b6d2c[];
-extern struct Unk020b6eac data_020b6eac[];
-extern struct Unk0203aa48Y data_020b6ecc[];
-extern struct Unk020b6ef0 data_020b6ef0[8];
-extern struct PictureFiles data_0210cd10;
-extern struct PictureFiles data_0210cd78;
-extern struct PictureFiles data_0210cde0;
-extern struct CookingState *data_0210ceb0;
-extern struct Unk0210ceb4 data_0210ceb4[0x10];
-extern struct Unk0210cf34 data_0210cf34;
-extern struct PictureFiles data_0210cfbc;
+extern struct SliceUpPosition gSliceUpButtonPositions[];
+extern struct SliceUpChoiceSet gSliceUpChoiceTable[];
+extern struct SliceUpItem gSliceUpItems[];
+extern u8 gSliceUpBgPaletteName[];
+extern struct PeelEggPosition gPeelEggPiecePositions[];
+extern struct Unk0203aa48Y gPeelEggSpotPositions[];
+extern struct PeelEggPieceSpots gPeelEggPieceSpots[8];
+extern struct PictureFiles gSliceUpIc00Files;
+extern struct PictureFiles gSliceUpMainFontFiles;
+extern struct PictureFiles gSliceUpFontFiles;
+extern struct CookingState *gPeelEggCooking;
+extern struct PeelEggCrumb gPeelEggCrumbs[0x10];
+extern struct PeelEggSpriteList gPeelEggSprites;
+extern struct PictureFiles gPeelEggSp00Files;
 
-void func_02039f88(void);
-void func_0203a038(void);
-void func_0203a06c(void);
-s32 func_0203a0ec(void);
-void func_0203a194(void);
-void func_0203a1d0(void);
-void func_0203a200(void);
-void func_0203a474(void);
-void func_0203a4ac(void);
-void func_0203a518(void);
-void func_0203a624(void);
-void func_0203a678(void);
-void func_0203a6f4(void);
-void func_0203aa48(void);
-void func_0203ab9c(void);
-void func_0203aba0(void);
-void func_0203abe4(void);
+void SliceUpWaitChoice(void);
+void SliceUpRelease(void);
+void SliceUpLoad(void);
+s32 SliceUpLoadScreen(void);
+void SliceUpExit(void);
+void SliceUpWaitStart(void);
+void SliceUpInit(void);
+void PeelEggWaitEnd(void);
+void PeelEggSetResult(void);
+void PeelEggNextRound(void);
+void PeelEggDropPiece(void);
+void PeelEggUpdateCrumbs(void);
+void PeelEggPlay(void);
+void PeelEggCreatePictures(void);
+void NopPeelEggRound(void);
+void PeelEggStartRound(void);
+void PeelEggRelease(void);

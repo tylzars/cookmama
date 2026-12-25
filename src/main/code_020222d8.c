@@ -235,8 +235,8 @@ void AdvancePauseWait(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    work->mSavedClockState = func_02038374();
-    func_02038384(0);
+    work->mSavedClockState = GetClockState();
+    SetClockState(0);
     SetTasksPaused(1);
     work->mState = 0;
     work->mUpdateCallback = AdvancePause;
@@ -277,7 +277,7 @@ void AdvancePause(void) {
             work->mStateFrames = 0;
             work->mState = 1;
             ShowPauseTexts();
-            work->mPausePicture = CreatePicture(4, func_020383b0(), 4, -1, 0x800);
+            work->mPausePicture = CreatePicture(4, GetCookUFiles(), 4, -1, 0x800);
             PlacePicture(work->mPausePicture, 0x80, 0x60, 1);
             SetMasterVolume(0);
             break;
@@ -312,7 +312,7 @@ void AdvancePause(void) {
             break;
         case 4:
             if (work->mSavedClockState != 0) {
-                func_02038384(1);
+                SetClockState(1);
             }
             SetPictureAnimsPaused(4, 0);
             SetPictureAnimsPaused(1, 0);

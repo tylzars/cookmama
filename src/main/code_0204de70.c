@@ -45,7 +45,7 @@ void func_0204de70(void) {
 
     v1 = GetCurrentTask();
     v2 = GetTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         v3 = data_0211031c.mUnk_74->mX;
         if (v3 >= 0xc8 && v3 <= 0xe0) {
             v4 = 0;
@@ -54,11 +54,11 @@ void func_0204de70(void) {
         } else {
             v4 = 2;
         }
-        func_0203773c(v4);
+        RecordStepResultWrapper(v4);
         if ((v1->mUnk_36 & 4) != 0) {
             FreePictureAndClearPointer(&data_0211031c.mUnk_18);
         }
-        func_02038384(0);
+        SetClockState(0);
         v1->mUnk_00 = func_0204d9e8;
         return;
     }
@@ -282,11 +282,11 @@ void func_0204de70(void) {
                 }
             }
             PlaySoundEffect(data_020ba808[data_021102c8].mUnk_04);
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
             if ((v1->mUnk_36 & 4) != 0) {
                 FreePictureAndClearPointer(&data_0211031c.mUnk_18);
             }
-            func_02038384(0);
+            SetClockState(0);
             v1->mUnk_00 = func_0204d9e8;
         }
     }

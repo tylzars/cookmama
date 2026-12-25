@@ -115,7 +115,7 @@ void MeltButterWaitEnd(void) {
     work = GetCurrentTask();
     GetPressedTouch();
     if ((work->mUnk_24 & 2) != 0) {
-        picture = data_0210c0b0.mUnk_00;
+        picture = gMeltButterSprites.mButterSprite;
         scale = picture->mScaleX;
         if (scale != 0) {
             if (scale >= 0x14) {
@@ -123,14 +123,14 @@ void MeltButterWaitEnd(void) {
             } else {
                 picture->mScaleX = 0;
             }
-            shrunk = data_0210c0b0.mUnk_00;
+            shrunk = gMeltButterSprites.mButterSprite;
             shrunk->mScaleY = shrunk->mScaleX;
         }
     }
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = 1;
 }
 
@@ -155,27 +155,27 @@ void MeltButterAddTrailSprite(void) {
         return;
     }
     for (i = 0; i < work->mTrailCount; i++) {
-        if (data_0210c344[i]->mX - 2 < x + 2 && x - 2 <= data_0210c344[i]->mX + 2 && data_0210c344[i]->mY - 2 < y + 2 &&
-            y - 2 <= data_0210c344[i]->mY + 2) {
+        if (gMeltButterTrailSprites[i]->mX - 2 < x + 2 && x - 2 <= gMeltButterTrailSprites[i]->mX + 2 &&
+            gMeltButterTrailSprites[i]->mY - 2 < y + 2 && y - 2 <= gMeltButterTrailSprites[i]->mY + 2) {
             isFree = 0;
         }
     }
     if (isFree == 1) {
-        data_0210c344[work->mTrailCount] = CreatePicture(2, &data_0210c1a4[1], 3, -1, 8);
-        data_0210c344[work->mTrailCount]->mX = x;
-        data_0210c344[work->mTrailCount]->mY = y;
-        data_0210c344[work->mTrailCount]->mPriority = 9;
-        data_0210c344[work->mTrailCount]->mAlpha = 0x10;
-        SetImagePictureRect(data_0210c344[work->mTrailCount], 0, 0, 0x18, 0x18);
-        data_0210c344[work->mTrailCount]->mQuad->mPaletteNumber = 0;
+        gMeltButterTrailSprites[work->mTrailCount] = CreatePicture(2, &gMeltButterFiles[1], 3, -1, 8);
+        gMeltButterTrailSprites[work->mTrailCount]->mX = x;
+        gMeltButterTrailSprites[work->mTrailCount]->mY = y;
+        gMeltButterTrailSprites[work->mTrailCount]->mPriority = 9;
+        gMeltButterTrailSprites[work->mTrailCount]->mAlpha = 0x10;
+        SetImagePictureRect(gMeltButterTrailSprites[work->mTrailCount], 0, 0, 0x18, 0x18);
+        gMeltButterTrailSprites[work->mTrailCount]->mQuad->mPaletteNumber = 0;
         work->mTrailCount = work->mTrailCount + 1;
     }
     work->mMeltCount = work->mMeltCount + 1;
     if (work->mMeltCount % 0x14 == 0) {
-        data_0210c0bc[work->mMarkCount] = CreatePicture(1, &data_0210c1a4[1], -1, 1, 0);
-        data_0210c0bc[work->mMarkCount]->mX = work->mTrailX;
-        data_0210c0bc[work->mMarkCount]->mY = work->mTrailY;
-        data_0210c0bc[work->mMarkCount]->mPriority = 4;
+        gMeltButterMarkSprites[work->mMarkCount] = CreatePicture(1, &gMeltButterFiles[1], -1, 1, 0);
+        gMeltButterMarkSprites[work->mMarkCount]->mX = work->mTrailX;
+        gMeltButterMarkSprites[work->mMarkCount]->mY = work->mTrailY;
+        gMeltButterMarkSprites[work->mMarkCount]->mPriority = 4;
         work->mMarkCount = work->mMarkCount + 1;
     }
     for (i = 0; i < 0x10; i++) {
@@ -186,8 +186,8 @@ void MeltButterAddTrailSprite(void) {
             ringX = radius * xFactor / 0x1000 + 0x80;
             ringY = radius * yFactor / 0x1000 + 0x58;
             if (work->mTrailX - 0xc <= ringX && ringX <= work->mTrailX + 0xc && work->mTrailY - 0xc <= ringY &&
-                ringY <= work->mTrailY + 0xc && data_0210c104[i + ring * 0x10] == 0) {
-                data_0210c104[i + ring * 0x10] = 1;
+                ringY <= work->mTrailY + 0xc && gMeltButterCells[i + ring * 0x10] == FALSE) {
+                gMeltButterCells[i + ring * 0x10] = TRUE;
             }
         }
     }
@@ -229,9 +229,9 @@ void PanFryInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(PanFryStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = PanFryExit;
     SetDisplaysOn(1);
 }
@@ -260,7 +260,7 @@ s32 PanFryLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gPanFryBgPaletteName));
@@ -286,9 +286,9 @@ void PanFryLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&names[1], 0x18, gPanFryRecipe->mSp10Number);
-    func_020379c8(&names[2], 0x18, gPanFryRecipe->mSp00Number);
-    func_020379c8(&names[3], 0x18, gPanFryRecipe->mIc01Number);
+    SetPictureFileNumber(&names[1], 0x18, gPanFryRecipe->mSp10Number);
+    SetPictureFileNumber(&names[2], 0x18, gPanFryRecipe->mSp00Number);
+    SetPictureFileNumber(&names[3], 0x18, gPanFryRecipe->mIc01Number);
     LoadPictureFiles(&names[0], &gPanFryKsp00Files);
     LoadPictureFiles(&names[1], &gPanFrySp10Files);
     LoadPictureFiles(&names[2], &gPanFrySp00Files);
@@ -296,7 +296,7 @@ void PanFryLoad(void) {
     LoadPictureFiles(&names[5], &gPanFryMainFontFiles);
     LoadPictureFiles(&names[6], &gPanFryFontFiles);
     LoadPictureFiles(&names[4], &gPanFryUp00Files);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -365,7 +365,7 @@ void PanFryCreateNotePictures(void) {
     struct Unk0210bc6c *target;
     struct Unk0210bc6c *judge;
 
-    files = func_020383b0();
+    files = GetCookUFiles();
     PrintStepTitle(&gPanFryFontFiles);
     back = CreatePicture(4, &gPanFryUp00Files, 0, -1, 0);
     gPanFryPictures.mUnk_b8 = back;

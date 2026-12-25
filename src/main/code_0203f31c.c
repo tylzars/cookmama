@@ -173,7 +173,7 @@ void TossPanPlay(void) {
         }
         work->mShakeCount = 0;
         if (work->mNoShakeCount >= 9) {
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
             SetPictureCell(gTossPanPictures.mFoodPicture, 3);
             work->mFlags = work->mFlags | TOSS_PAN_BURNT;
             work->mUpdateCallback = TossPanWaitEnd;

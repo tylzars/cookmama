@@ -90,7 +90,7 @@ void func_0205fc00(void) {
 
     v1 = GetCurrentTask();
     v2 = GetPressedTouch();
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         return;
     }
     v3 = v1->mUnk_28;
@@ -186,7 +186,7 @@ void func_0205f8dc(void) {
     struct Unk0210bc6c *v7;
 
     v1 = GetCurrentTask();
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         return;
     }
     v2 = v1->mUnk_1c->mUnk_1c[v1->mUnk_28];
@@ -363,9 +363,9 @@ struct Unk0210bc6c *func_0205f4f0(s32 a0) {
     }
     v3 = CreatePicture(1, &data_02112254, 0, v2, 0x40);
     if (data_0211224c == 1) {
-        v3->mX = v1->mUnk_28 * 0x66 + 0x4c;
+        v3->mX = v1->mCutCount * 0x66 + 0x4c;
     } else {
-        v3->mX = (v1->mUnk_28 + 1) * 0x33;
+        v3->mX = (v1->mCutCount + 1) * 0x33;
     }
     v3->mY = 0x30;
     v3->mPriority = 0;
@@ -415,7 +415,7 @@ void func_0205f254(void) {
     if (v2 == v1->mUnk_24->mImageIndex) {
         return;
     }
-    if ((data_0211224c != 1 || (v1->mUnk_28 & 1) != 1) && func_02038374() != 0 && IsIntroPlaying() == 0) {
+    if ((data_0211224c != 1 || (v1->mUnk_28 & 1) != 1) && GetClockState() != 0 && IsIntroPlaying() == 0) {
         v7 = v1->mUnk_1c;
         if (v7->mUnk_44 == v4) {
             StopSound(0x6a);

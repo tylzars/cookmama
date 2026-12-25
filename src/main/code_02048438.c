@@ -23,7 +23,7 @@ void func_02048bd4(void) {
 
     v1 = GetCurrentTask();
     GetTouch();
-    if ((v1->mUnk_24 & 1) == 0 && func_02038374() == 2) {
+    if ((v1->mUnk_24 & 1) == 0 && GetClockState() == 2) {
         v1->mUnk_00 = func_02048194;
         return;
     }
@@ -58,7 +58,7 @@ void func_020489c8(void) {
     v1 = GetCurrentTask();
     v2 = GetTouch();
     v3 = GetPressedTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         v1->mUnk_00 = func_02048194;
         return;
     }
@@ -186,7 +186,7 @@ void func_02048438(void) {
 
     v1 = GetCurrentTask();
     n = 0;
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         v1->mUnk_00 = func_02048194;
         return;
     }

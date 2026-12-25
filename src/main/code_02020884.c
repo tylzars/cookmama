@@ -74,7 +74,7 @@ void PourPotLoadBg(void) {
         1};
 
     LoadBackground(&background, NULL);
-    func_02038554();
+    LoadCookUBackgrounds();
 }
 
 void PourPotLoad(void) {
@@ -94,7 +94,7 @@ void PourPotLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020383bc(0);
+    CreateCookUPictures(0);
     variant = GetCooking()->mUnk_14;
     if (variant < 0 || variant > 3) {
         variant = 0;
@@ -132,15 +132,15 @@ void AdvancePourPot(void) {
             CreatePourPotPictures(work);
             PrintStepTitle(gPourPotFontFiles);
             StartPourPotControl();
-            AddTask(func_02038288, 0x15);
-            func_02038394(0x384);
+            AddTask(InitClock, 0x15);
+            SetClockFrameCount(0x384);
             work->mState = work->mState + 1;
             break;
         case 1:
             if (IsIntroPlaying() != FALSE) {
                 return;
             }
-            func_02038384(1);
+            SetClockState(1);
             work->mState = work->mState + 1;
             break;
         case 2:
@@ -149,7 +149,7 @@ void AdvancePourPot(void) {
             }
             break;
         case 3:
-            func_02038384(0);
+            SetClockState(0);
             grade = 0;
             count = gPourMidPieceCount;
             if (count < 2) {

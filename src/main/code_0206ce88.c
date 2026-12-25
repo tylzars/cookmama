@@ -269,7 +269,7 @@ void func_0206d0c0(void) {
     if (data_02113798->mUnk_74 == 2) {
         return;
     }
-    v1 = CreatePicture(4, func_020383b0(), 5, -1, 0);
+    v1 = CreatePicture(4, GetCookUFiles(), 5, -1, 0);
     v1->mX = 0x80;
     v1->mY = 0x60;
     v1->mPriority = 1;
@@ -277,13 +277,13 @@ void func_0206d0c0(void) {
         v1 = CreatePicture(4, &data_0211379c, 0, -1, 0);
         v1->mX = 0x28;
         v1->mY = 0x8c;
-        v1 = CreatePicture(4, func_020383b0(), 0x10, -1, 0);
+        v1 = CreatePicture(4, GetCookUFiles(), 0x10, -1, 0);
         v1->mX = 0x48;
         v1->mY = 0x8c;
-        data_02113798->mUnk_1c[0] = CreatePicture(4, func_020383b0(), 6, -1, 0);
+        data_02113798->mUnk_1c[0] = CreatePicture(4, GetCookUFiles(), 6, -1, 0);
         data_02113798->mUnk_1c[0]->mX = 0x6c;
         data_02113798->mUnk_1c[0]->mY = 0x8c;
-        data_02113798->mUnk_1c[1] = CreatePicture(4, func_020383b0(), 6, -1, 0);
+        data_02113798->mUnk_1c[1] = CreatePicture(4, GetCookUFiles(), 6, -1, 0);
         data_02113798->mUnk_1c[1]->mX = 0x60;
         data_02113798->mUnk_1c[1]->mY = 0x8c;
         data_02113798->mUnk_1c[1]->mAlpha = 0;

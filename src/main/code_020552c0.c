@@ -40,7 +40,7 @@ void func_02055e20(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     ShowYajiEx(0x80, 0x70, 0, 7, 0);
     *v1 = func_02055ddc;
 }
@@ -50,10 +50,10 @@ void func_02055ddc(void) {
 
     v1 = GetCurrentTask();
     func_02055a6c();
-    if (v1->mUnk_2c < v1->mUnk_40 && func_02038374() != 2) {
+    if (v1->mUnk_2c < v1->mUnk_40 && GetClockState() != 2) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_0205596c;
 }
 
@@ -248,7 +248,7 @@ void func_0205575c(void) {
     struct Unk0205596cZ *v2;
 
     v1 = GetCurrentTask();
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         return;
     }
     v1->mUnk_1c->mY = (v1->mUnk_20->mUnk_38 << 3) / 0x200 + 0x58;
@@ -329,7 +329,7 @@ s32 func_02055558(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4, 0);
     LoadPaletteRange(0, 1, 5, 5, data_020bb920);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
@@ -346,7 +346,7 @@ void func_020554ec(void) {
 
     LoadPictureFiles(&b0[0], &data_02111488);
     LoadPictureFiles(&b0[1], &data_02111558);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadYaji();
     LoadFontFiles(2, &data_021114f0);
 }
@@ -369,8 +369,8 @@ void func_02055474(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(&data_021114f0);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0x4b0);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x4b0);
     func_020553c0();
     *v1 = func_02055278;
 }

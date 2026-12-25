@@ -372,7 +372,7 @@ void func_02068a54(void) {
     struct Unk020693dcZ *v4;
 
     v1 = GetCurrentTask();
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         return;
     }
     v2 = v1->mUnk_24;
@@ -475,7 +475,7 @@ s32 func_020687c0(void) {
     InitDisplayAndVramPools();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadPaletteRange(0, 1, 5, 4, data_020be64c);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -510,7 +510,7 @@ void func_02068688(void) {
     LoadPictureFiles(&b0[0], &data_02112ef8);
     LoadPictureFiles(&b0[1], data_02112f60);
     LoadPictureFiles(&b0[2], data_02112fc8);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, data_02113030);
     LoadFontFiles(1, data_02113098);
 }
@@ -534,8 +534,8 @@ void func_020685ec(void) {
     v1 = GetCurrentTask();
     PrintStepTitle(data_02113030);
     CreateCaption(&data_02112ef8, data_02113098);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0x708);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x708);
     CreateFirstYaji(data_02112f60);
     func_02068368();
     *v1 = func_020682a8;

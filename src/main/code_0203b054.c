@@ -13,191 +13,192 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk0210d0f4 data_0210d0f4[4];
+struct BeatEggPiece gBeatEggPieces[4];
 
-static inline u16 func_0203b054_inline(u16 a0, s16 a1) {
-    s32 v1;
+static inline u16 SubtractBeatEggAngle(u16 angle, s16 step) {
+    s32 difference;
 
-    v1 = a0 - a1;
-    return v1 >= 0 ? (u16) v1 : (u16) (0xffff - a0);
+    difference = angle - step;
+    return difference >= 0 ? (u16) difference : (u16) (0xffff - angle);
 }
 
-static inline u16 func_0203b054_inline2(s32 a0) {
-    return a0 <= 0xffff ? (u16) a0 : (u16) (a0 - 0xffff);
+static inline u16 WrapBeatEggAngle(s32 angle) {
+    return angle <= 0xffff ? (u16) angle : (u16) (angle - 0xffff);
 }
 
-static inline void func_0203b054_inline3(s16 a0) {
-    data_0210d0f4[a0].mUnk_00->mX =
-        data_0210d0f4[a0].mUnk_06 * ((s16 *) data_0207c53c)[(data_0210d0f4[a0].mUnk_04 >> 4) * 2 + 1] / 0x1000 + 0x82;
-    data_0210d0f4[a0].mUnk_00->mY =
-        data_0210d0f4[a0].mUnk_06 * data_0207c53c[data_0210d0f4[a0].mUnk_04 >> 4].mUnk_00[0] / 0x1000 + 0x50;
+static inline void PlaceBeatEggPiece(s16 index) {
+    gBeatEggPieces[index].mSprite->mX =
+        gBeatEggPieces[index].mRadius * ((s16 *) data_0207c53c)[(gBeatEggPieces[index].mAngle >> 4) * 2 + 1] / 0x1000 +
+        0x82;
+    gBeatEggPieces[index].mSprite->mY =
+        gBeatEggPieces[index].mRadius * data_0207c53c[gBeatEggPieces[index].mAngle >> 4].mUnk_00[0] / 0x1000 + 0x50;
 }
 
-void func_0203b054(void) {
-    struct Unk0203bc00Z *v1;
-    struct TouchState *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s16 v8;
-    s16 v9;
-    s16 v10;
+void BeatEggPlay(void) {
+    struct BeatEggWork *work;
+    struct TouchState *touch;
+    s32 sector;
+    s32 turned;
+    BOOL moving;
+    s32 value;
+    s32 angle;
+    s16 i;
+    s16 j;
+    s16 step;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v4 = 0;
-    v5 = 0;
-    if (func_02038374() == 2 || (v1->mUnk_2e >= 0x1f && v1->mUnk_30 == 0) || v1->mUnk_30 >= 0x28) {
-        if (v1->mUnk_30 >= 0x28) {
-            v6 = 2;
-        } else if (v1->mUnk_2e >= 0x1f && v1->mUnk_30 == 0) {
-            v6 = 0;
-        } else if (v1->mUnk_2e >= 0x14) {
-            v6 = 1;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    turned = 0;
+    moving = FALSE;
+    if (GetClockState() == 2 || (work->mTurnCount >= 0x1f && work->mSplashCount == 0) || work->mSplashCount >= 0x28) {
+        if (work->mSplashCount >= 0x28) {
+            value = 2;
+        } else if (work->mTurnCount >= 0x1f && work->mSplashCount == 0) {
+            value = 0;
+        } else if (work->mTurnCount >= 0x14) {
+            value = 1;
         } else {
-            v6 = 2;
+            value = 2;
         }
-        v1->mUnk_34 |= 2;
-        func_0203773c(v6);
-        func_02038384(0);
-        v1->mUnk_00 = func_0203af04;
+        work->mFlags |= 2;
+        RecordStepResultWrapper(value);
+        SetClockState(0);
+        work->mUpdateCallback = BeatEggWaitEnd;
         return;
     }
-    if (IsPicturePressed(data_0210d114[0x2a], 0) != 0) {
-        v7 = FX_Atan2Idx(v2->mX - 0x82, v2->mY - 0x50);
-        for (v8 = 0; v8 < 0x20; v8++) {
-            if (v8 * 0xffff / 0x20 <= v7 && v7 <= (v8 + 1) * 0xffff / 0x20) {
-                v1->mUnk_24 = v8;
-                v1->mUnk_26 = 0x10;
+    if (IsPicturePressed(gBeatEggSprites[0x2a], 0) != 0) {
+        angle = FX_Atan2Idx(touch->mX - 0x82, touch->mY - 0x50);
+        for (i = 0; i < 0x20; i++) {
+            if (i * 0xffff / 0x20 <= angle && angle <= (i + 1) * 0xffff / 0x20) {
+                work->mPrevSector = i;
+                work->mHalfTurnSector = 0x10;
                 break;
             }
         }
-        v1->mUnk_36 = v2->mX;
-        v1->mUnk_38 = v2->mY;
-        v1->mUnk_34 |= 1;
+        work->mPressX = touch->mX;
+        work->mPressY = touch->mY;
+        work->mFlags |= 1;
         SetYajiState(2);
     }
-    if ((v1->mUnk_34 & 1) != 0) {
-        if (v2->mTouch != 1) {
+    if ((work->mFlags & 1) != 0) {
+        if (touch->mTouch != 1) {
             SetYajiState(1);
-            v1->mUnk_34 &= 0xfffe;
-            v1->mUnk_28 = -1;
+            work->mFlags &= 0xfffe;
+            work->mDirection = -1;
             return;
         }
-        v7 = FX_Atan2Idx(v2->mX - 0x82, v2->mY - 0x50);
-        for (v8 = 0; v8 < 0x20; v8++) {
-            if (v8 * 0xffff / 0x20 <= v7 && v7 <= (v8 + 1) * 0xffff / 0x20) {
-                v3 = v8;
+        angle = FX_Atan2Idx(touch->mX - 0x82, touch->mY - 0x50);
+        for (i = 0; i < 0x20; i++) {
+            if (i * 0xffff / 0x20 <= angle && angle <= (i + 1) * 0xffff / 0x20) {
+                sector = i;
                 break;
             }
         }
-        if (v1->mUnk_28 == -1) {
-            if ((v3 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v3) {
-                v1->mUnk_28 = 0;
-            } else if ((v3 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v3) {
-                v1->mUnk_28 = 1;
+        if (work->mDirection == -1) {
+            if ((sector < 8 && work->mPrevSector > 0x18) || work->mPrevSector < sector) {
+                work->mDirection = 0;
+            } else if ((sector > 0x18 && work->mPrevSector < 8) || work->mPrevSector > sector) {
+                work->mDirection = 1;
             }
-        } else if (v1->mUnk_28 == 0) {
-            if ((v3 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v3) {
-                v5 = 1;
-                if (v1->mUnk_3a == 0) {
-                    v1->mUnk_3a = 1;
+        } else if (work->mDirection == 0) {
+            if ((sector < 8 && work->mPrevSector > 0x18) || work->mPrevSector < sector) {
+                moving = TRUE;
+                if (work->mTurnSpeed == 0) {
+                    work->mTurnSpeed = 1;
                 }
-                if (v3 < 8 && v1->mUnk_24 > 0x18) {
-                    v1->mUnk_40 = 1;
+                if (sector < 8 && work->mPrevSector > 0x18) {
+                    work->mWrapped = TRUE;
                 }
-                if (v1->mUnk_40 == 1 && v1->mUnk_26 < v3) {
-                    v4 = 1;
-                    v1->mUnk_3a++;
-                    v1->mUnk_40 = 0;
+                if (work->mWrapped == TRUE && work->mHalfTurnSector < sector) {
+                    turned = 1;
+                    work->mTurnSpeed++;
+                    work->mWrapped = FALSE;
                 }
-            } else if ((v3 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v3) {
-                v1->mUnk_28 = -1;
-                v1->mUnk_40 = 0;
+            } else if ((sector > 0x18 && work->mPrevSector < 8) || work->mPrevSector > sector) {
+                work->mDirection = -1;
+                work->mWrapped = FALSE;
             }
-        } else if ((v3 > 0x18 && v1->mUnk_24 < 8) || v1->mUnk_24 > v3) {
-            v5 = 1;
-            if (v1->mUnk_3a == 0) {
-                v1->mUnk_3a = -1;
+        } else if ((sector > 0x18 && work->mPrevSector < 8) || work->mPrevSector > sector) {
+            moving = TRUE;
+            if (work->mTurnSpeed == 0) {
+                work->mTurnSpeed = -1;
             }
-            if (v3 > 0x18 && v1->mUnk_24 < 8) {
-                v1->mUnk_40 = 1;
+            if (sector > 0x18 && work->mPrevSector < 8) {
+                work->mWrapped = TRUE;
             }
-            if (v1->mUnk_40 == 1 && v1->mUnk_26 > v3) {
-                v4 = 1;
-                v1->mUnk_3a--;
-                v1->mUnk_40 = 0;
+            if (work->mWrapped == TRUE && work->mHalfTurnSector > sector) {
+                turned = 1;
+                work->mTurnSpeed--;
+                work->mWrapped = FALSE;
             }
-        } else if ((v3 < 8 && v1->mUnk_24 > 0x18) || v1->mUnk_24 < v3) {
-            v1->mUnk_28 = -1;
-            v1->mUnk_40 = 0;
+        } else if ((sector < 8 && work->mPrevSector > 0x18) || work->mPrevSector < sector) {
+            work->mDirection = -1;
+            work->mWrapped = FALSE;
         }
-        v1->mUnk_24 = v3;
-        if (v4 == 1) {
-            if (v1->mUnk_2e < 0x1f) {
-                v1->mUnk_2e++;
+        work->mPrevSector = sector;
+        if (turned == 1) {
+            if (work->mTurnCount < 0x1f) {
+                work->mTurnCount++;
             }
-            v4 = v1->mUnk_2e * 0x1f / 0x1f;
+            turned = work->mTurnCount * 0x1f / 0x1f;
             PlaySoundEffect(0x3c);
-            data_0210d114[0]->mAlpha = v4;
-            if (v1->mUnk_2e < 0x1f && v1->mUnk_2e % 0xf == 0 && data_0210d114[0]->mAlpha < 0x19) {
-                for (v9 = 0; v9 < 4; v9++) {
-                    SetPictureCell(data_0210d0f4[v9].mUnk_00, v1->mUnk_2e / 0xf);
-                    if (data_0210d114[0]->mAlpha >= 0x19) {
-                        data_0210d0f4[v9].mUnk_00->mX = -0x32;
+            gBeatEggSprites[0]->mAlpha = turned;
+            if (work->mTurnCount < 0x1f && work->mTurnCount % 0xf == 0 && gBeatEggSprites[0]->mAlpha < 0x19) {
+                for (j = 0; j < 4; j++) {
+                    SetPictureCell(gBeatEggPieces[j].mSprite, work->mTurnCount / 0xf);
+                    if (gBeatEggSprites[0]->mAlpha >= 0x19) {
+                        gBeatEggPieces[j].mSprite->mX = -0x32;
                     }
                 }
-                if (data_0210d114[0]->mAlpha >= 0x19) {
-                    v1->mUnk_34 |= 0x10;
+                if (gBeatEggSprites[0]->mAlpha >= 0x19) {
+                    work->mFlags |= 0x10;
                 }
             }
         }
     }
-    if (v1->mUnk_3a > 0) {
-        v1->mUnk_2a = 0;
+    if (work->mTurnSpeed > 0) {
+        work->mAngleIncreasing = FALSE;
     } else {
-        v1->mUnk_2a = 1;
+        work->mAngleIncreasing = TRUE;
     }
-    if (ABS(v1->mUnk_3a) > 0) {
-        v10 = (ABS(v1->mUnk_3a) + 1) * 0x64;
-        if (v1->mUnk_2a == 0) {
-            data_0210d114[0]->mAngle = func_0203b054_inline(data_0210d114[0]->mAngle, v10);
-            data_0210d114[1]->mAngle = func_0203b054_inline(data_0210d114[1]->mAngle, v10);
-            if ((v1->mUnk_34 & 0x10) == 0) {
-                v10 = (ABS(v1->mUnk_3a) + 1) * 0xc8;
-                for (v9 = 0; v9 < 4; v9++) {
-                    data_0210d0f4[v9].mUnk_04 = func_0203b054_inline(data_0210d0f4[v9].mUnk_04, v10);
-                    func_0203b054_inline3(v9);
+    if (ABS(work->mTurnSpeed) > 0) {
+        step = (ABS(work->mTurnSpeed) + 1) * 0x64;
+        if (work->mAngleIncreasing == FALSE) {
+            gBeatEggSprites[0]->mAngle = SubtractBeatEggAngle(gBeatEggSprites[0]->mAngle, step);
+            gBeatEggSprites[1]->mAngle = SubtractBeatEggAngle(gBeatEggSprites[1]->mAngle, step);
+            if ((work->mFlags & 0x10) == 0) {
+                step = (ABS(work->mTurnSpeed) + 1) * 0xc8;
+                for (j = 0; j < 4; j++) {
+                    gBeatEggPieces[j].mAngle = SubtractBeatEggAngle(gBeatEggPieces[j].mAngle, step);
+                    PlaceBeatEggPiece(j);
                 }
             }
         } else {
-            data_0210d114[0]->mAngle = func_0203b054_inline2(data_0210d114[0]->mAngle + v10);
-            data_0210d114[1]->mAngle = func_0203b054_inline2(data_0210d114[1]->mAngle + v10);
-            if ((v1->mUnk_34 & 0x10) == 0) {
-                v10 = (ABS(v1->mUnk_3a) + 1) * 0xc8;
-                for (v9 = 0; v9 < 4; v9++) {
-                    data_0210d0f4[v9].mUnk_04 = func_0203b054_inline2(v10 + data_0210d0f4[v9].mUnk_04);
-                    func_0203b054_inline3(v9);
+            gBeatEggSprites[0]->mAngle = WrapBeatEggAngle(gBeatEggSprites[0]->mAngle + step);
+            gBeatEggSprites[1]->mAngle = WrapBeatEggAngle(gBeatEggSprites[1]->mAngle + step);
+            if ((work->mFlags & 0x10) == 0) {
+                step = (ABS(work->mTurnSpeed) + 1) * 0xc8;
+                for (j = 0; j < 4; j++) {
+                    gBeatEggPieces[j].mAngle = WrapBeatEggAngle(step + gBeatEggPieces[j].mAngle);
+                    PlaceBeatEggPiece(j);
                 }
             }
         }
     }
-    v1->mUnk_2c++;
-    v6 = 0xa - (ABS(v1->mUnk_3a) - 0xf);
-    if (v6 < 1) {
-        v6 = 1;
+    work->mPlayFrames++;
+    value = 0xa - (ABS(work->mTurnSpeed) - 0xf);
+    if (value < 1) {
+        value = 1;
     }
-    if (ABS(v1->mUnk_3a) >= 0xf && v1->mUnk_2c % v6 == 0 && v1->mUnk_30 < 0x28) {
-        func_0203af38(v1->mUnk_30 + 2);
-        v1->mUnk_30++;
+    if (ABS(work->mTurnSpeed) >= 0xf && work->mPlayFrames % value == 0 && work->mSplashCount < 0x28) {
+        BeatEggAddSplash(work->mSplashCount + 2);
+        work->mSplashCount++;
     }
-    if (ABS(v1->mUnk_3a) < 0xf && v1->mUnk_2c % 0xa == 0 && v1->mUnk_30 > 0) {
-        v1->mUnk_30--;
-        data_0210d114[v1->mUnk_30 + 2]->mX = -0x32;
+    if (ABS(work->mTurnSpeed) < 0xf && work->mPlayFrames % 0xa == 0 && work->mSplashCount > 0) {
+        work->mSplashCount--;
+        gBeatEggSprites[work->mSplashCount + 2]->mX = -0x32;
     }
-    if (v1->mUnk_2c % 0x19 == 0 && v5 == 0 && v1->mUnk_3a != 0) {
-        v1->mUnk_3a += v1->mUnk_3a > 0 ? -1 : 1;
+    if (work->mPlayFrames % 0x19 == 0 && moving == 0 && work->mTurnSpeed != 0) {
+        work->mTurnSpeed += work->mTurnSpeed > 0 ? -1 : 1;
     }
 }

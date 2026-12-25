@@ -189,7 +189,7 @@ s32 func_0206c9f8(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b4, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -210,7 +210,7 @@ void func_0206c970(void) {
     LoadPictureFiles(&v1[1], &data_0211358c);
     LoadPictureFiles(&v1[2], &data_021135f4);
     LoadPictureFiles(&v1[3], &data_0211365c);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &data_021136c4);
 }
 
@@ -232,8 +232,8 @@ void func_0206c8d4(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(&data_021136c4);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0x708);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x708);
     func_0206d550(0x45, 6);
     func_0206c5e8();
     v1->mUnk_1c = AddTask(func_0206bb90, 0x11);

@@ -248,7 +248,7 @@ void ArrangePlateWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = TRUE;
 }
 

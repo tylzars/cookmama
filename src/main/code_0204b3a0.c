@@ -40,8 +40,8 @@ void func_0204b978(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_0210faa0 + 0xa);
-    func_020379c8(&b0[3], 0x18, data_0210faa0);
+    SetPictureFileNumber(&b0[1], 0x18, data_0210faa0 + 0xa);
+    SetPictureFileNumber(&b0[3], 0x18, data_0210faa0);
     LoadPictureFiles(&b0[0], &data_0210fbe8);
     LoadPictureFiles(&b0[1], &data_0210fc50);
     LoadPictureFiles(&b0[2], &data_0210fcb8);
@@ -49,7 +49,7 @@ void func_0204b978(void) {
     LoadPictureFiles(&b0[5], &data_0210fdf0);
     LoadPictureFiles(&b0[6], &data_0210fe58);
     LoadPictureFiles(&b0[4], &data_0210fd88);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -105,7 +105,7 @@ void func_0204b79c(void) {
     struct Unk0210bc6c *v4;
     struct Unk0210bc6c *v5;
 
-    v1 = func_020383b0();
+    v1 = GetCookUFiles();
     PrintStepTitle(&data_0210fe58);
     v2 = CreatePicture(4, &data_0210fd88, 0, -1, 0);
     data_0210fad8.mUnk_b0 = v2;

@@ -12,8 +12,8 @@ struct Unk020383bcU;
 struct Unk02038698Z;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210c8f0B;
-struct Unk0210c900;
+struct BubbleWork;
+struct CookUPictures;
 
 struct Unk02037fd8V {
     /* 0 */ struct PictureSource mUnk_00;
@@ -29,68 +29,68 @@ struct Unk020383bcU {
 
 struct Unk02038698Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ BOOL mRemoveRequested;
     /* 14 */ s32 pad_14[3];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ s32 mStateFrames;
+    /* 24 */ s32 mGuideIndex;
 };
 
-struct Unk0210c8f0B {
+struct BubbleWork {
     /* 00 */ s32 pad_00[5];
-    /* 14 */ void (*mUnk_14)();
+    /* 14 */ void (*mExitCallback)();
     /* 18 */ s32 pad_18[1];
-    /* 1c */ char *mUnk_1c;
-    /* 20 */ u8 *mUnk_20;
-    /* 24 */ s16 mUnk_24;
+    /* 1c */ char *mText;
+    /* 20 */ u8 *mFontFiles;
+    /* 24 */ s16 mFlags;
 };
 
-struct Unk0210c900 {
+struct CookUPictures {
     /* 00 */ struct Unk0210bc6c *mUnk_00;
-    /* 04 */ struct Unk0210bc6c *mUnk_04;
+    /* 04 */ struct Unk0210bc6c *mClockSprite;
     /* 08 */ struct Unk0210bc6c *mUnk_08;
     /* 0c */ struct Unk0210bc6c *mUnk_0c;
     /* 10 */ struct Unk0210bc6c *mUnk_10;
-    /* 14 */ struct Unk0210bc6c *mUnk_14;
+    /* 14 */ struct Unk0210bc6c *mBubbleSprite;
 };
 
-extern char data_020b5e6c[];
-extern char data_020b5e8c[];
-extern s16 data_0210c8e4;
-extern s16 data_0210c8e8;
-extern s32 data_0210c8ec;
-extern struct Unk0210c8f0B *data_0210c8f0;
-extern s32 data_0210c8f4;
-extern void (*data_0210c8f8)();
-extern s32 data_0210c8fc;
-extern struct Unk0210c900 data_0210c900;
-extern struct PictureFiles data_0210c918;
-extern struct PictureFiles data_0210c980;
-extern struct PictureFiles data_0210c9e8;
-extern struct Unk0210bc6c *data_0210ca5c[9];
-extern struct PictureFiles data_0210ca80;
+extern char gBubblePaletteName[];
+extern char gCookUPaletteName[];
+extern s16 gClockFrameCount;
+extern s16 gClockFrames;
+extern s32 gBubbleTextIndex;
+extern struct BubbleWork *gBubbleWork;
+extern s32 gClockState;
+extern void (*gNextSceneFunc)();
+extern s32 gCookUFlags;
+extern struct CookUPictures gCookUPictures;
+extern struct PictureFiles gMess02Files;
+extern struct PictureFiles gBubbleFiles;
+extern struct PictureFiles gCookUFiles;
+extern struct Unk0210bc6c *gSliceSprites[9];
+extern struct PictureFiles gSliceSp10Files;
 
-void func_02037b8c(void);
-void func_02037c34(void);
-void func_02037cb8(void);
-void func_02037cc4(void);
-void func_02037cf4(char *a0);
-void func_02037d78(void);
-void func_02037f40(void);
-void func_02037f5c(char *a0);
-void func_02037fd8(void *a0);
-void func_020380f0(void (*a0)());
-void func_02038100(void);
-void func_0203813c(void);
-void func_02038288(void);
-void func_0203830c(s32 a0);
-s32 func_0203834c(void);
-void func_0203835c(s32 a0);
-s32 func_02038374(void);
-s32 func_02038384(s32 a0);
-s32 func_02038394(s32 a0);
-void *func_020383a4(void);
-void *func_020383b0(void);
-void func_020383bc(s32 a0);
-void func_02038554(void);
-void func_02038668(void);
-void func_02038698(void);
+void FreeCookUPictures(void);
+void ExitCookUTask(void);
+void NopCookUTask(void);
+void ExitBubble(void);
+void SetBubbleText(char *text);
+void UpdateBubble(void);
+void HideBubble(void);
+void ShowBubble(char *text);
+void InitBubble(void *fontFiles);
+void RequestNextScene(void (*nextScene)());
+void UpdateSceneRequest(void);
+void UpdateClock(void);
+void InitClock(void);
+void SetClockFrames(s32 frames);
+s32 GetClockFrames(void);
+void AddClockFrames(s32 frames);
+s32 GetClockState(void);
+s32 SetClockState(s32 state);
+s32 SetClockFrameCount(s32 frameCount);
+void *GetMess02Files(void);
+void *GetCookUFiles(void);
+void CreateCookUPictures(s32 flags);
+void LoadCookUBackgrounds(void);
+void SliceWaitEnd(void);
+void SliceRecreateGuide(void);

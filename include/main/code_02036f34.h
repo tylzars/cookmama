@@ -6,45 +6,45 @@
 #include "main/code_02031cc4.h"
 
 struct PictureFileNames;
-struct Unk02036f34Z;
+struct MeltButterWork;
 struct Unk020812e8B;
-struct Unk020b5914;
+struct MeltButterFileNumbers;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk02036f34Z {
-    /* 00 */ void (*mUnk_00)();
+struct MeltButterWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 2c */ s16 mTrailX;
+    /* 2e */ s16 mTrailY;
+    /* 30 */ s32 mMeltCount;
+    /* 34 */ s32 mTrailCount;
+    /* 38 */ s32 mMarkCount;
 };
 
-struct Unk020b5914 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct MeltButterFileNumbers {
+    /* 0 */ s16 mKspNumber;
+    /* 2 */ s16 mSpNumber;
 };
 
-extern struct Unk020b5914 data_020b5914[];
-extern s32 data_0210c0ac;
-extern struct PictureFiles data_0210c1a4[4];
+extern struct MeltButterFileNumbers gMeltButterFileNumbers[];
+extern s32 gMeltButterVariant;
+extern struct PictureFiles gMeltButterFiles[4];
 
-void func_02036f34(void);
-void func_020372f8(void);
-s32 func_020373ac(void);
-void func_020373c0(void);
-void func_02037400(void);
-void func_02037478(void);
-void func_020374ac(void);
-s32 func_02037578(void);
-void func_02037620(void);
-void func_02037694(void);
-void func_0203773c(s32 a0);
-void func_02037748(struct Unk0210bc6c **a0, s32 a1, s32 a2, s32 a3);
-s32 func_0203781c(struct Unk0210bc6c *a0, s32 a1, s32 a2);
-s32 func_020378e0(struct Unk0210bc6c *a0, s32 a1, s32 a2);
-void func_020379c8(struct PictureFileNames *a0, s32 a1, s32 a2);
+void MeltButterPlay(void);
+void MeltButterCreatePictures(void);
+s32 MeltButterPrintTitle(void);
+void MeltButterWaitStart(void);
+void MeltButterStart(void);
+void MeltButterRelease(void);
+void MeltButterLoad(void);
+s32 MeltButterLoadScreen(void);
+void MeltButterExit(void);
+void MeltButterInit(void);
+void RecordStepResultWrapper(s32 result);
+void SetPicturePrioritiesByY(struct Unk0210bc6c **pictures, s32 count, s32 first, s32 priority);
+BOOL IsNearPicturePressed(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight);
+BOOL IsNearPictureDown(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight);
+void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 number);

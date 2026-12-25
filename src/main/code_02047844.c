@@ -125,7 +125,7 @@ void func_02048194(void) {
         }
     }
     v5 = v1 >= 0xe ? 0 : v1 >= 7 ? 1 : 2;
-    func_0203773c(v5);
+    RecordStepResultWrapper(v5);
     v2->mUnk_00 = func_02048160;
 }
 
@@ -137,7 +137,7 @@ void func_02048160(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -183,9 +183,9 @@ void func_02047fa0(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_02047dd4, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_02047f64;
     SetDisplaysOn(1);
 }
@@ -212,7 +212,7 @@ s32 func_02047ef8(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b0[0], 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     v1 = *(vu16 *) 0x4000304 & ~0x8000;
@@ -239,7 +239,7 @@ void func_02047e58(void) {
     LoadPictureFiles(&b0[3], &data_0210f4d0);
     LoadPictureFiles(&b0[4], &data_0210f538);
     LoadPictureFiles(&b0[5], &data_0210f5a0);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -260,9 +260,9 @@ void func_02047dd4(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x7d0);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x7d0);
     func_02047d1c();
     func_02047aac();
     func_0206d550(0x3d, 3);
@@ -276,7 +276,7 @@ void func_02047da4(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_02047904;
 }
 
@@ -385,7 +385,7 @@ void func_02047844(void) {
 
     v1 = GetCurrentTask();
     GetTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         func_020470e0();
         return;
     }

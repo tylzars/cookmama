@@ -47,7 +47,7 @@ void AdvanceStepResult(void) {
         case 0:
             frame = work->mStateFrames;
             if (frame == 0) {
-                func_02038384(0);
+                SetClockState(0);
                 work->mExitCallback = StepResultExit;
                 StopMusic();
             } else if (frame == 0x1b) {
@@ -80,7 +80,7 @@ void AdvanceStepResult(void) {
                 return;
             }
             SetSubPicturesHidden(1);
-            func_02037b8c();
+            FreeCookUPictures();
             work->mStateFrames = 0;
             work->mState = 1;
             break;

@@ -17,7 +17,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020b6648 data_020b6648[21] = {
+struct SliceUpPattern gSliceUpPatterns[21] = {
     {2,
      {1},
      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -132,305 +132,308 @@ struct Unk020b6648 data_020b6648[21] = {
      {0x10, 0, 0, 0, 0xf0, 0xff, 0, 0, 0xd0, 0xff, 0, 0, 0, 0, 0, 0, 0, 0,
       0,    0, 0, 0, 0,    0,    0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0}}};
 
-struct PictureFiles data_0210cca8;
+struct PictureFiles gSliceUpSp00Files;
 
-void func_02039ef0(void) {
-    struct PictureFileNames *v1;
-    struct Unk02039ef0Y *v2;
+void SliceUpLoadItem(void) {
+    struct PictureFileNames *names;
+    struct Unk02039ef0Y *work;
 
-    v2 = GetCurrentTask();
+    work = GetCurrentTask();
     {
-        struct PictureFileNames b4 = {{1, "data/tonaki/obj/MG014_sp12.NCGR", 0, "data/tonaki/obj/MG014_sp12.NCER",
-                                       "data/tonaki/obj/MG014_sp12.NANR", "data/tonaki/obj/MG014_sp12.NCLR"}};
+        struct PictureFileNames pictureNames = {{1, "data/tonaki/obj/MG014_sp12.NCGR", 0,
+                                                 "data/tonaki/obj/MG014_sp12.NCER", "data/tonaki/obj/MG014_sp12.NANR",
+                                                 "data/tonaki/obj/MG014_sp12.NCLR"}};
 
-        v1 = &b4;
-        func_020379c8(v1, 0x18, data_0210cc2c.mUnk_02[v2->mUnk_3a] + 0xc);
-        LoadPictureFiles(&b4, &data_0210ce48);
-        LoadPaletteRange(1, 1, 0, 5, b4.mSource.mPaletteName);
+        names = &pictureNames;
+        SetPictureFileNumber(names, 0x18, gSliceUpChoices.mItemIndices[work->mChoiceIndex] + 0xc);
+        LoadPictureFiles(&pictureNames, &gSliceUpSp12Files);
+        LoadPaletteRange(1, 1, 0, 5, pictureNames.mSource.mPaletteName);
         LoadFontPalette(3);
     }
 }
 
-void func_02039e84(void) {
-    struct Unk02039e84Z *v1;
+void SliceUpStartPattern(void) {
+    struct Unk02039e84Z *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_34 = 0;
-    v1->mUnk_2c = 0;
-    data_0210cc24 = &data_020b6648[(s16) data_0210cc20->mUnk_04[v1->mUnk_30]];
-    func_02039cfc();
-    func_02039ad4();
-    v1->mUnk_00 = func_02039d00;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mCutCount = 0;
+    work->mPieceIndex = 0;
+    work->mStateFrames = 0;
+    gSliceUpPattern = &gSliceUpPatterns[(s16) gSliceUpItem->mPatterns[work->mPatternIndex]];
+    NopSliceUpPattern();
+    SliceUpCreatePieces();
+    work->mUpdateCallback = SliceUpCreateGuides;
 }
 
-void func_02039d00(void) {
-    struct Unk02039d00Z *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    u32 v5;
+void SliceUpCreateGuides(void) {
+    struct Unk02039d00Z *work;
+    s32 i;
+    s32 slot;
+    struct Unk0210bc6c *sprite;
+    u32 windows;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
-    if (func_02038374() == 2) {
-        func_02038f70();
+    if (GetClockState() == 2) {
+        SliceUpTimeUp();
         return;
     }
-    for (v2 = 0; v2 < data_0210cc24->mUnk_00; v2++) {
-        v3 = v2 + 2;
-        data_0210cc3c[v3] = CreatePicture(1, &data_0210cca8, -1, 0, 8);
-        SetPictureAnim(data_0210cc3c[v3], data_0210cc24->mUnk_04[v2]);
-        PlacePicture(data_0210cc3c[v3], data_0210cc3c[v1->mUnk_34]->mX + data_0210cc24->mUnk_2c[v2].mUnk_00,
-                     data_0210cc3c[v1->mUnk_34]->mY + data_0210cc24->mUnk_2c[v2].mUnk_02, 1);
-        data_0210cc3c[v3]->mAlpha = 0;
+    for (i = 0; i < gSliceUpPattern->mCutCount; i++) {
+        slot = i + 2;
+        gSliceUpSprites[slot] = CreatePicture(1, &gSliceUpSp00Files, -1, 0, 8);
+        SetPictureAnim(gSliceUpSprites[slot], gSliceUpPattern->mGuideKinds[i]);
+        PlacePicture(gSliceUpSprites[slot],
+                     gSliceUpSprites[work->mPieceIndex]->mX + gSliceUpPattern->mGuideOffsets[i].mX,
+                     gSliceUpSprites[work->mPieceIndex]->mY + gSliceUpPattern->mGuideOffsets[i].mY, 1);
+        gSliceUpSprites[slot]->mAlpha = 0;
     }
-    if (data_0210cc28 != 0xe) {
+    if (gSliceUpVariant != 0xe) {
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
-        v5 = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
-        reg_G2_WINOUT = v5 | 0x2000;
-        v5 = (reg_G2_WINOUT & ~0x3f) | 0xd;
-        reg_G2_WINOUT = v5 | 0x20;
+        windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
+        reg_G2_WINOUT = windows | 0x2000;
+        windows = (reg_G2_WINOUT & ~0x3f) | 0xd;
+        reg_G2_WINOUT = windows | 0x20;
     }
-    func_02038e60(data_0210cc24->mUnk_04[0]);
-    v1->mUnk_2c = 0;
-    v1->mUnk_00 = func_02039550;
+    SliceUpShowGuideAndSetBox(gSliceUpPattern->mGuideKinds[0]);
+    work->mStateFrames = 0;
+    work->mUpdateCallback = SliceUpPlay;
 }
 
-s32 func_02039cfc(s32 a0) {
-    return a0;
+s32 NopSliceUpPattern(s32 value) {
+    return value;
 }
 
-void func_02039ad4(void) {
-    struct Unk02039ad4Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u32 v5;
+void SliceUpCreatePieces(void) {
+    struct Unk02039ad4Z *work;
+    s32 i;
+    s32 spacing;
+    s32 slot;
+    u32 windows;
 
-    v1 = GetCurrentTask();
-    v3 = data_0210cc20->mUnk_0c[v1->mUnk_30] == 1 ? 0 : data_0210cc20->mUnk_10;
-    for (v2 = 0; v2 < data_0210cc20->mUnk_0c[v1->mUnk_30]; v2++) {
-        if (data_0210cc28 != 0xe) {
-            v4 = v2 + 0xc;
-            data_0210cc3c[v4] = CreatePicture(3, &data_0210ce48, data_0210cc20->mUnk_08[v1->mUnk_30] + 1, -1, 0);
-            PlacePicture(data_0210cc3c[v4], 0x80 - v3 + v2 * v3 * 2, 0x5a, 1);
-            SetPictureWindowMode(data_0210cc3c[v4]);
+    work = GetCurrentTask();
+    spacing = gSliceUpItem->mPieceCounts[work->mPatternIndex] == 1 ? 0 : gSliceUpItem->mHalfSpacing;
+    for (i = 0; i < gSliceUpItem->mPieceCounts[work->mPatternIndex]; i++) {
+        if (gSliceUpVariant != 0xe) {
+            slot = i + 0xc;
+            gSliceUpSprites[slot] =
+                CreatePicture(3, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex] + 1, -1, 0);
+            PlacePicture(gSliceUpSprites[slot], 0x80 - spacing + i * spacing * 2, 0x5a, 1);
+            SetPictureWindowMode(gSliceUpSprites[slot]);
         }
-        data_0210cc3c[v2] = CreatePicture(3, &data_0210ce48, data_0210cc20->mUnk_08[v1->mUnk_30], -1, 0);
-        PlacePicture(data_0210cc3c[v2], 0x80 - v3 + v2 * v3 * 2, 0x5a, 2);
+        gSliceUpSprites[i] = CreatePicture(3, &gSliceUpSp12Files, gSliceUpItem->mCells[work->mPatternIndex], -1, 0);
+        PlacePicture(gSliceUpSprites[i], 0x80 - spacing + i * spacing * 2, 0x5a, 2);
     }
-    if (data_0210cc28 != 0xe) {
+    if (gSliceUpVariant != 0xe) {
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
-        v5 = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
-        reg_G2_WINOUT = v5 | 0x2000;
-        v5 = (reg_G2_WINOUT & ~0x3f) | 0xd;
-        reg_G2_WINOUT = v5 | 0x20;
+        windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
+        reg_G2_WINOUT = windows | 0x2000;
+        windows = (reg_G2_WINOUT & ~0x3f) | 0xd;
+        reg_G2_WINOUT = windows | 0x20;
         return;
     }
-    for (v2 = 0; v2 < 0xa; v2++) {
-        v4 = v2 + 0xe;
-        data_0210cc3c[v4] = CreatePicture(3, &data_0210ce48, v2 + 6, -1, 0);
-        PlacePicture(data_0210cc3c[v4], 0x80, 0x5a, 2);
+    for (i = 0; i < 0xa; i++) {
+        slot = i + 0xe;
+        gSliceUpSprites[slot] = CreatePicture(3, &gSliceUpSp12Files, i + 6, -1, 0);
+        PlacePicture(gSliceUpSprites[slot], 0x80, 0x5a, 2);
     }
 }
 
-void func_02039550(void) {
-    struct Unk02039550Z *v1;
-    struct TouchState *v2;
-    struct TouchPoint *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Task *v8;
+void SliceUpPlay(void) {
+    struct Unk02039550Z *work;
+    struct TouchState *touch;
+    struct TouchPoint *pressed;
+    BOOL followsGuide;
+    s32 slot;
+    s32 kind;
+    s32 angle;
+    struct Task *task;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    v4 = 0;
-    v5 = v1->mUnk_28 % data_0210cc24->mUnk_00 + 2;
-    if (func_02038374() == 2) {
-        func_02038f70();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    followsGuide = FALSE;
+    slot = work->mCutCount % gSliceUpPattern->mCutCount + 2;
+    if (GetClockState() == 2) {
+        SliceUpTimeUp();
         return;
     }
-    if ((v1->mUnk_24 & 0x80) == 0 && v2->mTouch == 1 && data_0210cc34.mUnk_02 <= v2->mY &&
-        v2->mY <= data_0210cc34.mUnk_06 && data_0210cc34.mUnk_00 <= v2->mX && v2->mX <= data_0210cc34.mUnk_04) {
-        v1->mUnk_24 |= 0x80;
-        v1->mUnk_36 = v3->mX;
-        v1->mUnk_38 = v3->mY;
+    if ((work->mFlags & 0x80) == 0 && touch->mTouch == 1 && gSliceUpBox.mTop <= touch->mY &&
+        touch->mY <= gSliceUpBox.mBottom && gSliceUpBox.mLeft <= touch->mX && touch->mX <= gSliceUpBox.mRight) {
+        work->mFlags |= 0x80;
+        work->mPrevTouchX = pressed->mX;
+        work->mPrevTouchY = pressed->mY;
     }
-    if (v2->mTouch != 1) {
-        if ((v1->mUnk_24 & 0x80) != 0) {
-            v1->mUnk_24 &= 0xff7f;
+    if (touch->mTouch != 1) {
+        if ((work->mFlags & 0x80) != 0) {
+            work->mFlags &= 0xff7f;
         }
-        if ((v1->mUnk_24 & 4) != 0) {
-            v1->mUnk_24 &= 0xfffb;
+        if ((work->mFlags & 4) != 0) {
+            work->mFlags &= 0xfffb;
         }
-        if ((v1->mUnk_24 & 8) != 0) {
-            v1->mUnk_24 &= 0xfff7;
+        if ((work->mFlags & 8) != 0) {
+            work->mFlags &= 0xfff7;
         }
     } else {
-        v6 = data_0210cc24->mUnk_04[v1->mUnk_28 % data_0210cc24->mUnk_00];
-        if (v6 == 0) {
-            if (v2->mTouch == 1 && data_0210cc34.mUnk_00 <= v2->mX && v2->mX <= data_0210cc34.mUnk_04) {
-                if (v2->mY < data_0210cc34.mUnk_02 + 0xa) {
-                    v1->mUnk_24 |= 4;
+        kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount];
+        if (kind == 0) {
+            if (touch->mTouch == 1 && gSliceUpBox.mLeft <= touch->mX && touch->mX <= gSliceUpBox.mRight) {
+                if (touch->mY < gSliceUpBox.mTop + 0xa) {
+                    work->mFlags |= 4;
                 }
-                if (v2->mY > data_0210cc34.mUnk_06 - 0xa) {
-                    v1->mUnk_24 |= 8;
+                if (touch->mY > gSliceUpBox.mBottom - 0xa) {
+                    work->mFlags |= 8;
                 }
             } else {
-                if ((v1->mUnk_24 & 4) != 0) {
-                    v1->mUnk_24 &= 0xfffb;
+                if ((work->mFlags & 4) != 0) {
+                    work->mFlags &= 0xfffb;
                 }
-                if ((v1->mUnk_24 & 8) != 0) {
-                    v1->mUnk_24 &= 0xfff7;
+                if ((work->mFlags & 8) != 0) {
+                    work->mFlags &= 0xfff7;
                 }
             }
-        } else if (v6 == 1 || v6 == 4) {
-            if (v2->mTouch == 1 && data_0210cc34.mUnk_02 <= v2->mY && v2->mY <= data_0210cc34.mUnk_06) {
-                if (v2->mX < data_0210cc34.mUnk_00 + 0xa) {
-                    v1->mUnk_24 |= 4;
+        } else if (kind == 1 || kind == 4) {
+            if (touch->mTouch == 1 && gSliceUpBox.mTop <= touch->mY && touch->mY <= gSliceUpBox.mBottom) {
+                if (touch->mX < gSliceUpBox.mLeft + 0xa) {
+                    work->mFlags |= 4;
                 }
-                if (v2->mX > data_0210cc34.mUnk_04 - 0xa) {
-                    v1->mUnk_24 |= 8;
+                if (touch->mX > gSliceUpBox.mRight - 0xa) {
+                    work->mFlags |= 8;
                 }
             } else {
-                if ((v1->mUnk_24 & 4) != 0) {
-                    v1->mUnk_24 &= 0xfffb;
+                if ((work->mFlags & 4) != 0) {
+                    work->mFlags &= 0xfffb;
                 }
-                if ((v1->mUnk_24 & 8) != 0) {
-                    v1->mUnk_24 &= 0xfff7;
+                if ((work->mFlags & 8) != 0) {
+                    work->mFlags &= 0xfff7;
                 }
             }
         } else {
-            if (v2->mTouch == 1 && data_0210cc34.mUnk_00 <= v2->mX && v2->mX <= data_0210cc34.mUnk_04) {
-                if (v2->mX == v1->mUnk_36 && v2->mY == v1->mUnk_38) {
-                    v4 = 1;
+            if (touch->mTouch == 1 && gSliceUpBox.mLeft <= touch->mX && touch->mX <= gSliceUpBox.mRight) {
+                if (touch->mX == work->mPrevTouchX && touch->mY == work->mPrevTouchY) {
+                    followsGuide = TRUE;
                 } else {
-                    v6 = v6 == 2 ? 0 : 3;
-                    v7 = FX_Atan2Idx((s16) (v2->mX - v1->mUnk_36), (s16) (v2->mY - v1->mUnk_38));
-                    if ((v6 - 1) * 0xffff / 8 <= v7 && v7 <= (v6 + 1) * 0xffff / 8) {
-                        v4 = 1;
+                    kind = kind == 2 ? 0 : 3;
+                    angle = FX_Atan2Idx((s16) (touch->mX - work->mPrevTouchX), (s16) (touch->mY - work->mPrevTouchY));
+                    if ((kind - 1) * 0xffff / 8 <= angle && angle <= (kind + 1) * 0xffff / 8) {
+                        followsGuide = TRUE;
                     } else {
-                        v6 = data_0210cc24->mUnk_04[v1->mUnk_28 % data_0210cc24->mUnk_00] == 2 ? 4 : 7;
-                        if ((v6 - 1) * 0xffff / 8 <= v7 && v7 <= (v6 + 1) * 0xffff / 8) {
-                            v4 = 1;
+                        kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount] == 2 ? 4 : 7;
+                        if ((kind - 1) * 0xffff / 8 <= angle && angle <= (kind + 1) * 0xffff / 8) {
+                            followsGuide = TRUE;
                         }
                     }
                 }
-                v1->mUnk_36 = v2->mX;
-                v1->mUnk_38 = v2->mY;
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
             }
-            if (v4 == 0) {
-                if ((v1->mUnk_24 & 4) != 0) {
-                    v1->mUnk_24 &= 0xfffb;
+            if (followsGuide == FALSE) {
+                if ((work->mFlags & 4) != 0) {
+                    work->mFlags &= 0xfffb;
                 }
-                if ((v1->mUnk_24 & 8) != 0) {
-                    v1->mUnk_24 &= 0xfff7;
+                if ((work->mFlags & 8) != 0) {
+                    work->mFlags &= 0xfff7;
                 }
             } else {
-                if (v2->mY < data_0210cc34.mUnk_02 + 0xa) {
-                    v1->mUnk_24 |= 4;
+                if (touch->mY < gSliceUpBox.mTop + 0xa) {
+                    work->mFlags |= 4;
                 }
-                if (v2->mY > data_0210cc34.mUnk_06 - 0xa) {
-                    v1->mUnk_24 |= 8;
+                if (touch->mY > gSliceUpBox.mBottom - 0xa) {
+                    work->mFlags |= 8;
                 }
             }
         }
     }
-    if ((v1->mUnk_24 & 4) == 0 || (v1->mUnk_24 & 8) == 0) {
+    if ((work->mFlags & 4) == 0 || (work->mFlags & 8) == 0) {
         return;
     }
-    PlaySoundEffect(data_0210cc20->mUnk_14);
-    data_0210cc3c[v5]->mAlpha = 0x1f;
-    v6 = data_0210cc24->mUnk_04[v1->mUnk_28 % data_0210cc24->mUnk_00];
-    SetPictureAnim(data_0210cc3c[v5], v6 != 4 ? v6 + 5 : 6);
-    v1->mUnk_28++;
-    v1->mUnk_24 &= 0xfffb;
-    v1->mUnk_24 &= 0xfff7;
-    v1->mUnk_24 &= 0xff7f;
-    v1->mUnk_2c = 0;
-    if (v1->mUnk_28 % data_0210cc24->mUnk_00 == 0) {
-        v1->mUnk_00 = func_02039334;
+    PlaySoundEffect(gSliceUpItem->mSoundEffect);
+    gSliceUpSprites[slot]->mAlpha = 0x1f;
+    kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount];
+    SetPictureAnim(gSliceUpSprites[slot], kind != 4 ? kind + 5 : 6);
+    work->mCutCount++;
+    work->mFlags &= 0xfffb;
+    work->mFlags &= 0xfff7;
+    work->mFlags &= 0xff7f;
+    work->mStateFrames = 0;
+    if (work->mCutCount % gSliceUpPattern->mCutCount == 0) {
+        work->mUpdateCallback = SliceUpFinishPiece;
         return;
     }
-    if (data_0210cc28 != 0xe) {
-        v8 = AddTask(func_02039430, 0x15);
-        v8->mUnk_1c = &v1->mUnk_28;
-        v8->mUnk_20 = (struct Unk0206c5e8W *) v1->mUnk_28;
-        v8->mUnk_24 = 0;
+    if (gSliceUpVariant != 0xe) {
+        task = AddTask(SliceUpRecreateGuide, 0x15);
+        task->mUnk_1c = &work->mCutCount;
+        task->mUnk_20 = (struct Unk0206c5e8W *) work->mCutCount;
+        task->mUnk_24 = 0;
     } else {
-        SetPictureAnim(data_0210cc3c[v1->mUnk_28 + 0xd], v1->mUnk_28 - 1);
+        SetPictureAnim(gSliceUpSprites[work->mCutCount + 0xd], work->mCutCount - 1);
     }
-    func_02038e60(data_0210cc24->mUnk_04[v1->mUnk_28 % data_0210cc24->mUnk_00]);
+    SliceUpShowGuideAndSetBox(gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount]);
 }
 
-void func_02039430(void) {
-    struct Unk02039430Z *v1;
-    s16 v6;
-    s16 v7;
-    s32 v3;
-    s32 v9;
+void SliceUpRecreateGuide(void) {
+    struct Unk02039430Z *work;
+    s16 x;
+    s16 y;
+    s32 slot;
+    s32 kind;
 
-    v1 = GetCurrentTask();
-    v3 = (v1->mUnk_20 - 1) % data_0210cc24->mUnk_00 + 2;
-    if (*v1->mUnk_1c % data_0210cc24->mUnk_00 == 0) {
-        v1->mUnk_10 = 1;
+    work = GetCurrentTask();
+    slot = (work->mCutCount - 1) % gSliceUpPattern->mCutCount + 2;
+    if (*work->mWorkCutCount % gSliceUpPattern->mCutCount == 0) {
+        work->mRemoveRequested = TRUE;
         return;
     }
-    if (v1->mUnk_24 < 0x14) {
-        v1->mUnk_24++;
-        if (v1->mUnk_24 != 0x14) {
+    if (work->mStateFrames < 0x14) {
+        work->mStateFrames++;
+        if (work->mStateFrames != 0x14) {
             return;
         }
-        v6 = data_0210cc3c[v3]->mX;
-        v7 = data_0210cc3c[v3]->mY;
-        FreePictureAndClearPointer((&data_0210cc3c[v3]));
-        data_0210cc3c[v3] = CreatePicture(3, &data_0210ce48, 0, -1, 0);
-        v9 = data_0210cc24->mUnk_04[(v1->mUnk_20 - 1) % data_0210cc24->mUnk_00];
-        if (v9 == 4) {
-            v9 = 1;
+        x = gSliceUpSprites[slot]->mX;
+        y = gSliceUpSprites[slot]->mY;
+        FreePictureAndClearPointer((&gSliceUpSprites[slot]));
+        gSliceUpSprites[slot] = CreatePicture(3, &gSliceUpSp12Files, 0, -1, 0);
+        kind = gSliceUpPattern->mGuideKinds[(work->mCutCount - 1) % gSliceUpPattern->mCutCount];
+        if (kind == 4) {
+            kind = 1;
         }
-        SetPictureCell(data_0210cc3c[v3], v9);
-        PlacePicture(data_0210cc3c[v3], v6, v7, 1);
+        SetPictureCell(gSliceUpSprites[slot], kind);
+        PlacePicture(gSliceUpSprites[slot], x, y, 1);
         return;
     }
-    v1->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_02039334(void) {
-    s32 v2;
-    struct Unk02039284Z *v1;
-    s32 v4;
-    s32 v6;
-    s32 v3;
-    s32 v5;
+void SliceUpFinishPiece(void) {
+    s32 cutCount;
+    struct Unk02039284Z *work;
+    s32 i;
+    s32 doneCount;
+    s32 piece;
+    s32 slot;
 
-    v1 = GetCurrentTask();
-    if (data_0210cc28 != 0xe) {
+    work = GetCurrentTask();
+    if (gSliceUpVariant != 0xe) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
-        v2 = data_0210cc24->mUnk_00;
-        v3 = (v1->mUnk_28 - 1) / v2;
-        v4 = 0;
-        if (v2 - 1 > 0) {
+        cutCount = gSliceUpPattern->mCutCount;
+        piece = (work->mCutCount - 1) / cutCount;
+        i = 0;
+        if (cutCount - 1 > 0) {
             do {
-                v5 = v4 + 2;
-                if (data_0210cc3c[v5]) {
-                    FreePictureAndClearPointer((&data_0210cc3c[v5]));
+                slot = i + 2;
+                if (gSliceUpSprites[slot]) {
+                    FreePictureAndClearPointer((&gSliceUpSprites[slot]));
                 }
-                v4++;
-            } while (v4 < data_0210cc24->mUnk_00 - 1);
+                i++;
+            } while (i < gSliceUpPattern->mCutCount - 1);
         }
-        SetPictureAnim(data_0210cc3c[v3], v1->mUnk_30);
-        FreePictureAndClearPointer((&data_0210cc3c[v3 + 0xc]));
+        SetPictureAnim(gSliceUpSprites[piece], work->mPatternIndex);
+        FreePictureAndClearPointer((&gSliceUpSprites[piece + 0xc]));
     } else {
-        v6 = v1->mUnk_28;
-        SetPictureAnim(data_0210cc3c[v6 + 0xd], v6 - 1);
+        doneCount = work->mCutCount;
+        SetPictureAnim(gSliceUpSprites[doneCount + 0xd], doneCount - 1);
     }
-    v1->mUnk_2c = 0;
-    func_02038384(0);
-    v1->mUnk_00 = func_02039284;
+    work->mStateFrames = 0;
+    SetClockState(0);
+    work->mUpdateCallback = SliceUpWaitTouch;
 }

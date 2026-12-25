@@ -69,7 +69,7 @@ void AdvancePourPotControl(void) {
                 work->mTouchStartY = touch->mY;
                 work->mFlowFrames = 0;
                 work->mState++;
-            } else if (func_02038374() == 2) {
+            } else if (GetClockState() == 2) {
                 work->mState = 99;
             }
             break;
@@ -219,7 +219,7 @@ void AdvancePourPotControl(void) {
                 SetPictureAnim(work->mPictures[1], 0);
                 SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
-            if (gPourPotRemaining == 0 || func_02038374() == 2) {
+            if (gPourPotRemaining == 0 || GetClockState() == 2) {
                 work->mState = 99;
             }
             break;

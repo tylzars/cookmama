@@ -158,7 +158,7 @@ void func_020606c8(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     PlaySoundEffect(0x2d);
     ShowYajiAnim8(0x80, 0x60);
     *v1 = func_02060390;
@@ -259,7 +259,7 @@ void func_02060390(void) {
             StopSound(0x1c);
         }
     }
-    if (v1->mUnk_2c < 0xa && func_0203834c() < 0x654) {
+    if (v1->mUnk_2c < 0xa && GetClockFrames() < 0x654) {
         v1->mUnk_34++;
         if (GetCooking()->mCookMode == 4) {
             if (v1->mUnk_34 == data_020bce10[GetCooking()->mStage.mStageIndex]) {
@@ -273,7 +273,7 @@ void func_02060390(void) {
             ((struct Unk02060778X *) AddTask(func_020609a8, 0x11))->mUnk_20 = v1;
         }
     }
-    if (func_02038374() != 2 && v1->mUnk_2c < 0xa) {
+    if (GetClockState() != 2 && v1->mUnk_2c < 0xa) {
         return;
     }
     FreePicturesWithFlags(0x1000);
@@ -283,7 +283,7 @@ void func_02060390(void) {
         SetPictureAnim(v1->mUnk_1c, 2);
         v1->mUnk_1c->mPriority = 2;
     }
-    func_02038384(0);
+    SetClockState(0);
     StopSound(0x1c);
     v1->mUnk_00 = func_020602a8;
 }
@@ -396,7 +396,7 @@ s32 func_020600b4(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
@@ -420,7 +420,7 @@ void func_0205fffc(void) {
     LoadPictureFiles(&b0[0], &data_02112254);
     LoadPictureFiles(&b0[1], &data_021122bc);
     LoadPictureFiles(&b0[2], &data_02112324);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &data_0211238c);
 }
 
@@ -444,11 +444,11 @@ void func_0205febc(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(&data_0211238c);
-    AddTask(func_02038288, 0x15);
+    AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
-        func_02038394(0xe10);
+        SetClockFrameCount(0xe10);
     } else {
-        func_02038394(0x960);
+        SetClockFrameCount(0x960);
     }
     if (data_0211224c == 1) {
         v1->mUnk_40 = 0xa;

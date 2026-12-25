@@ -72,8 +72,8 @@ void RollDoughSetResult(void) {
     } else {
         result = 2;
     }
-    func_0203773c(result);
-    func_02038384(0);
+    RecordStepResultWrapper(result);
+    SetClockState(0);
     work->mUpdateCallback = RollDoughWaitEnd;
 }
 
@@ -85,7 +85,7 @@ void RollDoughWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = TRUE;
 }
 
@@ -109,9 +109,9 @@ void CoatFoodsInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(CoatFoodsStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = CoatFoodsExit;
     SetDisplaysOn(1);
 }
@@ -137,7 +137,7 @@ s32 CoatFoodsLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&background, 0);
     LoadPaletteRange(0, 1, 5, 8, gCoatFoodsBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
@@ -160,14 +160,14 @@ void CoatFoodsLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&pictureNames[1], 0x18, gCoatFoodsVariant + 0xa);
+    SetPictureFileNumber(&pictureNames[1], 0x18, gCoatFoodsVariant + 0xa);
     LoadPictureFiles(&pictureNames[0], &gCoatFoodsSp00Files);
     LoadPictureFiles(&pictureNames[1], &gCoatFoodsSp10Files);
     LoadPictureFiles(&pictureNames[2], &gCoatFoodsAKsp01Files);
     LoadPictureFiles(&pictureNames[3], &gCoatFoodsAKsp02Files);
     LoadPictureFiles(&pictureNames[4], &gCoatFoodsMainFontFiles);
     LoadPictureFiles(&pictureNames[5], &gCoatFoodsFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -198,9 +198,9 @@ void CoatFoodsStart(void) {
     }
     CoatFoodsPrintTitle();
     CoatFoodsCreatePictures();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x708);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x708);
     func_0206d550(0x2e, 4);
     work->mUpdateCallback = CoatFoodsWaitStart;
 }
@@ -212,7 +212,7 @@ void CoatFoodsWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *work = CoatFoodsPlay;
 }
 
@@ -295,11 +295,11 @@ void CoatFoodsPlay(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if (work->mDoneCount == 4 || func_02038374() == 2) {
+    if (work->mDoneCount == 4 || GetClockState() == 2) {
         doneCount = work->mDoneCount;
         result = doneCount == 4 ? 0 : doneCount > 1 ? 1 : 2;
-        func_0203773c(result);
-        func_02038384(0);
+        RecordStepResultWrapper(result);
+        SetClockState(0);
         work->mUpdateCallback = CoatFoodsWaitEnd;
         return;
     }

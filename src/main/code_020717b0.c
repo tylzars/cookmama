@@ -266,7 +266,7 @@ void AddIngredientsPromptUpdate(void) {
     if (work->mRevealFrames >= 0xb4) {
         return;
     }
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         return;
     }
     work->mRevealFrames = work->mRevealFrames + 1;

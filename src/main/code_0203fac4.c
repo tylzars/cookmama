@@ -41,7 +41,7 @@ void CookAmountWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     task->mUnk_10 = TRUE;
 }
 
@@ -71,9 +71,9 @@ void TossPanInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(TossPanStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = TossPanExit;
     SetDisplaysOn(TRUE);
 }
@@ -101,7 +101,7 @@ s32 TossPanLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     *(volatile s32 *) 0x4000018 = 0x1bf;
@@ -129,13 +129,13 @@ void TossPanLoad(void) {
     if (variant >= 2) {
         variant = 1;
     }
-    func_020379c8(&names[2], 0x18, variant + 0xa);
+    SetPictureFileNumber(&names[2], 0x18, variant + 0xa);
     LoadPictureFiles(&names[0], &gTossPanKsp00Files);
     LoadPictureFiles(&names[1], &gTossPanSp00Files);
     LoadPictureFiles(&names[2], &gTossPanSp10Files);
     LoadPictureFiles(&names[3], &gTossPanMainFontFiles);
     LoadPictureFiles(&names[4], &gTossPanFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 

@@ -83,8 +83,8 @@ void func_02051618(void) {
         v4->mStage.mPoints = v2;
         data_02110b70->mStage.mOutcome = 1;
     }
-    func_0203773c(v3);
-    func_02038384(0);
+    RecordStepResultWrapper(v3);
+    SetClockState(0);
     v1->mUnk_00 = func_020515d4;
 }
 
@@ -97,7 +97,7 @@ void func_020515d4(void) {
         return;
     }
     data_02110b6c = 0;
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -114,9 +114,9 @@ void func_02051534(void) {
     AddTask(UpdateKeys, 5);
     v2->mUnk_1c = 1;
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_020511f4, 0x10);
-    v1->mUpdateCallback = func_02038100;
+    v1->mUpdateCallback = UpdateSceneRequest;
     v1->mExitCallback = func_020514f8;
     SetDisplaysOn(1);
 }
@@ -144,7 +144,7 @@ s32 func_02051450(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     LoadPaletteRange(0, 1, 5, 8, data_020baed8);
@@ -171,15 +171,15 @@ void func_02051374(void) {
     if (v3 >= 2) {
         v3 = 1;
     }
-    func_020379c8(&b4[2], 0x18, v3 + 0xa);
+    SetPictureFileNumber(&b4[2], 0x18, v3 + 0xa);
     LoadPictureFiles(&b4[0], &data_02110964);
     LoadPictureFiles(&b4[2], &data_02110a34);
     LoadPictureFiles(&b4[1], &data_021109cc);
     LoadPictureFiles(&b4[3], &data_02110a9c);
     LoadPictureFiles(&b4[4], &data_02110b04);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadPaletteRange(1, 1, 5, 1, b4[2].mSource.mPaletteName);
-    func_02037fd8(&data_02110b04);
+    InitBubble(&data_02110b04);
     LoadFontPalette(3);
 }
 
@@ -222,10 +222,10 @@ void func_020511f4(void) {
     }
     func_02051090();
     func_02050d6c();
-    AddTask(func_02038288, 0x15);
-    func_02038384(1);
-    func_02038394(v1->mUnk_44);
-    func_02037f5c(b0[GetLanguage()]);
+    AddTask(InitClock, 0x15);
+    SetClockState(1);
+    SetClockFrameCount(v1->mUnk_44);
+    ShowBubble(b0[GetLanguage()]);
     v1->mUnk_00 = func_020510d8;
 }
 
@@ -246,15 +246,15 @@ void func_020510d8(void) {
     StopSound(0xf);
     StopSound(0x10);
     v1->mUnk_28 = 0;
-    func_02038384(0);
-    func_0203830c(0);
+    SetClockState(0);
+    SetClockFrames(0);
     for (v5 = 0; v5 < v1->mUnk_2c; v5++) {
         data_021108c4[v5].mUnk_00->mAlpha = 0;
     }
     if (v3->mCookMode != 4) {
-        func_02038394((s16) (v1->mUnk_2c * 0x5a));
+        SetClockFrameCount((s16) (v1->mUnk_2c * 0x5a));
     } else {
-        func_02038394(data_020bac24[data_021108b8->mStageIndex].mUnk_02);
+        SetClockFrameCount(data_020bac24[data_021108b8->mStageIndex].mUnk_02);
     }
     GetCooking()->mUnk_1c = 0;
     v1->mUnk_00 = func_020510a4;
@@ -267,8 +267,8 @@ void func_020510a4(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02037f40();
-    func_02038384(1);
+    HideBubble();
+    SetClockState(1);
     *v1 = func_02050af8;
 }
 
@@ -390,7 +390,7 @@ void func_02050af8(void) {
     } else if (v2->mTouch != 1) {
         v1->mUnk_24 &= 0xfffd;
     }
-    if (v1->mUnk_30 != v1->mUnk_2c && func_02038374() != 2) {
+    if (v1->mUnk_30 != v1->mUnk_2c && GetClockState() != 2) {
         return;
     }
     func_0205094c();

@@ -47,7 +47,7 @@ void func_02055278(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     ShowYajiAnim0(0x80, 0x60);
     *v1 = func_02055238;
 }
@@ -57,10 +57,10 @@ void func_02055238(void) {
 
     v1 = GetCurrentTask();
     func_020550dc();
-    if (func_02038374() != 2 && v1->mUnk_5c != 0x30) {
+    if (GetClockState() != 2 && v1->mUnk_5c != 0x30) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_020551b8;
 }
 
@@ -127,9 +127,9 @@ void func_02055010(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_0206d550(2, data_020bb704[data_02110ff0].mUnk_02);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_02054cf0, 0x10);
-    v1->mUpdateCallback = func_02038100;
+    v1->mUpdateCallback = UpdateSceneRequest;
     v1->mExitCallback = func_02054fd4;
     SetDisplaysOn(1);
 }
@@ -157,7 +157,7 @@ s32 func_02054f18(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     *(volatile s32 *) 0x4000018 = 0x1b5;
@@ -183,7 +183,7 @@ void func_02054e34(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_020bb704[data_02110ff0].mUnk_00);
+    SetPictureFileNumber(&b0[1], 0x18, data_020bb704[data_02110ff0].mUnk_00);
     LoadPictureFiles(&b0[0], &data_021111ac);
     LoadPictureFiles(&b0[1], &data_02111214);
     LoadPictureFiles(&b0[2], &data_0211127c);
@@ -191,7 +191,7 @@ void func_02054e34(void) {
     LoadPictureFiles(&b0[4], &data_0211134c);
     LoadPictureFiles(&b0[5], &data_021113b4);
     LoadPictureFiles(&b0[6], &data_0211141c);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 

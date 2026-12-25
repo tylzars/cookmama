@@ -58,9 +58,9 @@ void CutShapeInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(CutShapeStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = CutShapeExit;
     SetDisplaysOn(1);
 }
@@ -88,7 +88,7 @@ s32 CutShapeLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], 0);
     LoadBackground(&backgrounds[1], 0);
     LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gCutShapeBgPaletteName));
@@ -110,8 +110,8 @@ void CutShapeLoad(void) {
     LoadPictureFiles(&pictureNames[0], &gCutShapeSp10Files);
     LoadPictureFiles(&pictureNames[1], &gCutShapeOj00Files);
     LoadPictureFiles(&pictureNames[2], &gCutShapeFontFiles);
-    func_020383bc(0);
-    func_02037fd8(&gCutShapeFontFiles);
+    CreateCookUPictures(0);
+    InitBubble(&gCutShapeFontFiles);
     LoadFontPalette(3);
 }
 
@@ -136,9 +136,9 @@ void CutShapeStart(void) {
     work->mUnk_28 = 0;
     work->mCutCount = 0;
     work->mCleanCount = 0;
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x258);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x258);
     func_0206d550(0x36, 0xf);
     CutShapePrintTitle();
     CutShapeCreatePictures();
@@ -154,9 +154,9 @@ void CutShapeWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *(s32 *) ((u8 *) work) = (s32) CutShapePlay;
-    func_02037f5c(bubbleTexts[GetLanguage()]);
+    ShowBubble(bubbleTexts[GetLanguage()]);
 }
 
 s32 CutShapePrintTitle(void) {
@@ -188,13 +188,13 @@ void CutShapePlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (func_02038374() == 2 || work->mCutCount >= 0x64 || work->mCleanCount >= 0xf) {
+    if (GetClockState() == 2 || work->mCutCount >= 0x64 || work->mCleanCount >= 0xf) {
         CutShapeSetResult();
         return;
     }
     if (IsPicturePressed(gCutShapePictures.mPictures[0], FALSE) != FALSE) {
         if ((work->mFlags & CUT_SHAPE_FLAG_BUBBLE_HIDDEN) == 0) {
-            func_02037f40();
+            HideBubble();
             work->mFlags = work->mFlags | CUT_SHAPE_FLAG_BUBBLE_HIDDEN;
         }
         gCutShapePictures.mCutterPicture->mX = touch->mX;
@@ -234,8 +234,8 @@ void CutShapeSetResult(void) {
     work = GetCurrentTask();
     cleanCount = work->mCleanCount;
     result = cleanCount >= 6 ? 0 : cleanCount >= 3 ? 1 : 2;
-    func_0203773c(result);
-    func_02038384(0);
+    RecordStepResultWrapper(result);
+    SetClockState(0);
     work->mUpdateCallback = CutShapeWaitEnd;
 }
 
@@ -247,7 +247,7 @@ void CutShapeWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = TRUE;
 }
 
@@ -299,9 +299,9 @@ void AddToppingsInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(AddToppingsStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = AddToppingsExit;
     SetDisplaysOn(1);
 }
@@ -346,7 +346,7 @@ s32 AddToppingsLoadScreen(void) {
     if (gAddToppingsVariant == 0) {
         LoadPaletteRange(0, 1, 9, 4, gAddToppingsBgPaletteName);
     }
-    func_02038554();
+    LoadCookUBackgrounds();
     if (gAddToppingsVariant == 0) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
     } else {
@@ -367,12 +367,12 @@ void AddToppingsLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&pictureNames[0], 0x18, gAddToppingsLayouts[gAddToppingsVariant].mUnk_02);
+    SetPictureFileNumber(&pictureNames[0], 0x18, gAddToppingsLayouts[gAddToppingsVariant].mUnk_02);
     LoadPictureFiles(&pictureNames[0], &gAddToppingsSp10Files);
     LoadPictureFiles(&pictureNames[1], &gAddToppingsSp13Files);
     LoadPictureFiles(&pictureNames[2], &gAddToppingsMainFontFiles);
     LoadPictureFiles(&pictureNames[3], &gAddToppingsFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 

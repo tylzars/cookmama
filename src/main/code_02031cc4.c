@@ -175,12 +175,12 @@ void StewWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = 1;
 }
 
 void StewSortPieces(s32 count) {
-    func_02037748(gStewPictures, count, 0x3f, 0xa);
+    SetPicturePrioritiesByY(gStewPictures, count, 0x3f, 0xa);
 }
 
 BOOL IsStewAddNote(s32 kind) {
@@ -208,9 +208,9 @@ void TenderizeInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     LoadYaji();
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(TenderizeStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = TenderizeExit;
     SetDisplaysOn(1);
 }
@@ -238,7 +238,7 @@ s32 TenderizeLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_b00b.NCLR");
@@ -260,14 +260,14 @@ void TenderizeLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&names[0], 0x18, gTenderizeVariants[gTenderizeVariant].mSp00Number);
-    func_020379c8(&names[1], 0x18, gTenderizeVariants[gTenderizeVariant].mSp10Number);
+    SetPictureFileNumber(&names[0], 0x18, gTenderizeVariants[gTenderizeVariant].mSp00Number);
+    SetPictureFileNumber(&names[1], 0x18, gTenderizeVariants[gTenderizeVariant].mSp10Number);
     LoadPictureFiles(&names[0], &gTenderizeFiles[0]);
     LoadPictureFiles(&names[1], &gTenderizeFiles[1]);
     LoadPictureFiles(&names[2], &gTenderizeFiles[2]);
     LoadPictureFiles(&names[3], &gTenderizeFiles[3]);
     LoadPictureFiles(&names[4], &gTenderizeFiles[4]);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -299,15 +299,15 @@ void TenderizeStart(void) {
     for (i = 0; i < 0x1a; i++) {
         gTenderizeTimers[i] = 0;
     }
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
     cooking = gTenderizeCooking;
     if (cooking->mCookMode != 4) {
         work->mGoal = 0x1f4;
-        func_02038394(0x1f4);
+        SetClockFrameCount(0x1f4);
     } else {
         work->mGoal = gTenderizeGoals[cooking->mStage.mStageIndex].mGoal;
-        func_02038394(gTenderizeGoals[gTenderizeCooking->mStage.mStageIndex].mClockFrameCount);
+        SetClockFrameCount(gTenderizeGoals[gTenderizeCooking->mStage.mStageIndex].mClockFrameCount);
     }
     TenderizePrintTitle();
     TenderizeCreatePictures();
@@ -322,7 +322,7 @@ void TenderizeWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *updateCallback = TenderizePlay;
 }
 
@@ -359,12 +359,12 @@ void TenderizePlay(void) {
 
     work = GetCurrentTask();
     touch = (struct Unk02031cc4Y *) GetTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         if (work->mDropCount > 0) {
             return;
         }
         gTenderizeCooking->mStage.mOutcome = 1;
-        func_0203773c(2);
+        RecordStepResultWrapper(2);
         work->mUpdateCallback = func_02031a8c;
         return;
     }
@@ -406,6 +406,6 @@ void TenderizePlay(void) {
     if (lastStage <= stageIndex) {
         cooking->mStage.mOutcome = 2;
     }
-    func_0203773c(0);
+    RecordStepResultWrapper(0);
     work->mUpdateCallback = func_02031a8c;
 }

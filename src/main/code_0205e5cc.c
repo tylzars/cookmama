@@ -41,7 +41,7 @@ void func_0205f21c(void) {
         return;
     }
     PlaySoundEffect(0x6a);
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_0205f1b0;
 }
 
@@ -55,10 +55,10 @@ void func_0205f1b0(void) {
     if (GetCooking()->mCookMode != 4 && v1->mUnk_3c == v1->mUnk_40) {
         v2 = 1;
     }
-    if (func_02038374() != 2 && v2 != 1) {
+    if (GetClockState() != 2 && v2 != 1) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_0205f0e4;
 }
 
@@ -159,7 +159,7 @@ s32 func_0205ef00(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     LoadPaletteRange(0, 1, 5, 2, (void *) ((s32) data_020bcc10));
@@ -191,7 +191,7 @@ void func_0205ee58(void) {
     ((s8 *) v1[1].mSource.mPaletteName)[0x16] = v2;
     LoadPictureFiles(&v1[0], &data_02112114);
     LoadPictureFiles(&v1[1], &data_0211217c);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &data_021121e4);
 }
 
@@ -214,8 +214,8 @@ void func_0205edb0(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(&data_021121e4);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0xe10);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0xe10);
     CreateFirstYaji(&data_02112114);
     v2 = GetCooking()->mUnk_14 == 0 ? 3 : 5;
     v1->mUnk_60 = v2;
@@ -259,7 +259,7 @@ void func_0205ebdc(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     ShowYaji(0x80, 0x60, 0, 0);
     *v1 = func_0205e6f4;
 }
@@ -403,10 +403,10 @@ void func_0205e6f4(void) {
         }
         v1->mUnk_52 = 1;
     }
-    if (func_02038374() != 2) {
+    if (GetClockState() != 2) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_34->mAlpha = 0;
     v1->mUnk_00 = func_0205e40c;
 }
@@ -438,6 +438,6 @@ void func_0205e5cc(void) {
         v1->mUnk_00 = func_0205e4d8;
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_0205e40c;
 }

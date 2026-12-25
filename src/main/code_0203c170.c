@@ -74,7 +74,7 @@ void PlaceOnStickShowAnswer(void) {
     for (i = 0xc; i < 0x24; i++) {
         PlacePicture(gPlaceOnStickPictures.mPictures[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), -0x14, 2);
     }
-    func_0203830c(0);
+    SetClockFrames(0);
     work->mUpdateCallback = PlaceOnStickStart;
 }
 
@@ -103,7 +103,7 @@ void PlaceOnStickSetResult(void) {
         result = 2;
         gPlaceOnStickCooking->mStage.mOutcome = 1;
     }
-    func_0203773c(result);
+    RecordStepResultWrapper(result);
     work->mUpdateCallback = PlaceOnStickWaitEnd;
 }
 
@@ -115,7 +115,7 @@ void PlaceOnStickWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     task->mUnk_10 = TRUE;
 }
 
@@ -135,7 +135,7 @@ void SeparateYolkInit(void) {
     task = GetCurrentTask();
     GetCooking();
     stage = &GetCooking()->mStage;
-    data_0210d360 = stage;
+    gSeparateYolkStage = stage;
     stage->mStageCount = 5;
     SeparateYolkLoadScreen();
     SeparateYolkLoad();
@@ -144,9 +144,9 @@ void SeparateYolkInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(SeparateYolkStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = SeparateYolkExit;
     SetDisplaysOn(TRUE);
 }
@@ -157,7 +157,7 @@ void SeparateYolkExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (i = 0; i < 4; i++) {
-        ((s32 *) data_0210d364)[i] = 0;
+        ((s32 *) gSeparateYolkSprites)[i] = 0;
     }
     SeparateYolkRelease();
 }
@@ -172,7 +172,7 @@ s32 SeparateYolkLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&background, NULL);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0x18, 0, 0);
@@ -195,7 +195,7 @@ void SeparateYolkLoad(void) {
     LoadPictureFiles(&names[1], &gSeparateYolkUp00Files);
     LoadPictureFiles(&names[2], &gSeparateYolkMainFontFiles);
     LoadPictureFiles(&names[3], &gSeparateYolkFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -225,12 +225,12 @@ void SeparateYolkStart(void) {
     SeparateYolkPrintTitle();
     SeparateYolkCreatePictures();
     func_0206ce78(&work->mAmount, work->mGoal);
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
     if (cooking->mCookMode != 4) {
-        func_02038394(0x5dc);
+        SetClockFrameCount(0x5dc);
     } else {
-        func_02038394(gSeparateYolkClockFrameCounts[data_0210d360->mStageIndex]);
+        SetClockFrameCount(gSeparateYolkClockFrameCounts[gSeparateYolkStage->mStageIndex]);
     }
     work->mUpdateCallback = SeparateYolkWaitStart;
 }
@@ -242,7 +242,7 @@ void SeparateYolkWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *updateCallback = SeparateYolkPlay;
 }
 
@@ -257,12 +257,12 @@ void SeparateYolkCreatePictures(void) {
     i = 0;
     xPos = 0x5a;
     do {
-        data_0210d364[i] = CreatePicture(1, &gSeparateYolkSp00Files, i, -1, 2);
-        PlacePicture(data_0210d364[i], (s16) xPos, 0x60, 0xc);
+        gSeparateYolkSprites[i] = CreatePicture(1, &gSeparateYolkSp00Files, i, -1, 2);
+        PlacePicture(gSeparateYolkSprites[i], (s16) xPos, 0x60, 0xc);
         i++;
         xPos += 0x3c;
     } while (i < 2);
-    ShowYaji((s16) (data_0210d364[0]->mX - 0x32), 0x7d, 0, 5);
+    ShowYaji((s16) (gSeparateYolkSprites[0]->mX - 0x32), 0x7d, 0, 5);
 }
 
 void SeparateYolkPlay(void) {
@@ -278,19 +278,19 @@ void SeparateYolkPlay(void) {
     touch = GetTouch();
     press = GetPressedTouch();
     side = work->mSide;
-    if (func_02038374() == 2 || work->mAmount >= work->mGoal) {
+    if (GetClockState() == 2 || work->mAmount >= work->mGoal) {
         if (work->mAmount >= work->mGoal) {
             SetYajiState(2);
         }
-        func_0203be8c();
+        SeparateYolkSetResult();
         return;
     }
     if (work->mSide == 0) {
-        shellX = data_0210d364[side]->mX - 0x30;
+        shellX = gSeparateYolkSprites[side]->mX - 0x30;
     } else {
-        shellX = data_0210d364[side]->mX + 0x30;
+        shellX = gSeparateYolkSprites[side]->mX + 0x30;
     }
-    shellY = data_0210d364[side]->mY + 0x20;
+    shellY = gSeparateYolkSprites[side]->mY + 0x20;
     if (press->mPressed == 1 && shellX - 0x30 <= touch->mX && touch->mX <= shellX + 0x30 &&
         shellY - 0x20 <= touch->mY && touch->mY <= shellY + 0x20) {
         work->mFlags = work->mFlags | SEPARATE_YOLK_DRAGGING;
@@ -306,16 +306,16 @@ void SeparateYolkPlay(void) {
     if ((work->mFlags & SEPARATE_YOLK_DRAGGING) == 0) {
         return;
     }
-    if ((work->mSide == 0 && touch->mX + 0x30 < data_0210d364[1]->mX) ||
-        (work->mSide == 1 && touch->mX - 0x30 > data_0210d364[0]->mX)) {
+    if ((work->mSide == 0 && touch->mX + 0x30 < gSeparateYolkSprites[1]->mX) ||
+        (work->mSide == 1 && touch->mX - 0x30 > gSeparateYolkSprites[0]->mX)) {
         if (work->mSide == 0) {
             newX = touch->mX + 0x30;
         } else {
             newX = touch->mX - 0x30;
         }
-        data_0210d364[side]->mX = newX;
+        gSeparateYolkSprites[side]->mX = newX;
     } else {
-        data_0210d364[side]->mX = data_0210d364[work->mSide ^ 1]->mX;
+        gSeparateYolkSprites[side]->mX = gSeparateYolkSprites[work->mSide ^ 1]->mX;
     }
 }
 
@@ -332,60 +332,60 @@ void SeparateYolkPour(void) {
     side = work->mSide;
     if (work->mStateFrames <= 0x10) {
         if (work->mStateFrames % 4 == 0) {
-            data_0210d364[side]->mAngle += side == 0 ? 0xccc : -0xccc;
-            data_0210d364[side]->mY -= 4;
+            gSeparateYolkSprites[side]->mAngle += side == 0 ? 0xccc : -0xccc;
+            gSeparateYolkSprites[side]->mY -= 4;
         }
     } else {
         work->mStateFrames = 0;
-        data_0210d364[side]->mY = 0x50;
+        gSeparateYolkSprites[side]->mY = 0x50;
         flags = 0;
         if (work->mSide != 0) {
             flags = 0x10;
         }
-        distance = data_0210d364[1]->mX - data_0210d364[0]->mX;
+        distance = gSeparateYolkSprites[1]->mX - gSeparateYolkSprites[0]->mX;
         if (distance <= 0xa) {
             if (work->mSide == 0) {
-                xPos = data_0210d364[side]->mX + 0x10;
+                xPos = gSeparateYolkSprites[side]->mX + 0x10;
             } else {
-                xPos = data_0210d364[side]->mX - 0x10;
+                xPos = gSeparateYolkSprites[side]->mX - 0x10;
             }
-            data_0210d364[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 3, flags);
-            PlacePicture(data_0210d364[2], xPos, 0x5d, 0xd);
-            data_0210d364[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide, flags);
-            PlacePicture(data_0210d364[3], xPos, 0x60, 0xe);
+            gSeparateYolkSprites[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 3, flags);
+            PlacePicture(gSeparateYolkSprites[2], xPos, 0x5d, 0xd);
+            gSeparateYolkSprites[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide, flags);
+            PlacePicture(gSeparateYolkSprites[3], xPos, 0x60, 0xe);
             PlaySoundEffect(0x32);
         } else if (distance <= 0x20) {
             gap = distance;
             if (work->mSide == 0) {
-                midX = data_0210d364[side]->mX + gap / 2;
+                midX = gSeparateYolkSprites[side]->mX + gap / 2;
             } else {
-                midX = data_0210d364[side]->mX - gap / 2;
+                midX = gSeparateYolkSprites[side]->mX - gap / 2;
             }
-            data_0210d364[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 2, (u16) (flags | 1));
-            PlacePicture(data_0210d364[2], midX, 0x5d, 0xd);
-            data_0210d364[2]->mScaleX = (gap << 0xc) / 0x20;
-            data_0210d364[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide, flags);
-            PlacePicture(data_0210d364[3], midX, 0x60, 0xe);
-            work->mAmount += data_0210d364[1]->mX - data_0210d364[0]->mX;
+            gSeparateYolkSprites[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 2, (u16) (flags | 1));
+            PlacePicture(gSeparateYolkSprites[2], midX, 0x5d, 0xd);
+            gSeparateYolkSprites[2]->mScaleX = (gap << 0xc) / 0x20;
+            gSeparateYolkSprites[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide, flags);
+            PlacePicture(gSeparateYolkSprites[3], midX, 0x60, 0xe);
+            work->mAmount += gSeparateYolkSprites[1]->mX - gSeparateYolkSprites[0]->mX;
             if (work->mAmount >= work->mGoal) {
                 work->mAmount = work->mGoal;
-                func_02038384(0);
+                SetClockState(0);
             }
             PlaySoundEffect(0x32);
         } else {
             if (work->mSide == 0) {
-                xPos = data_0210d364[side]->mX + 0x10;
+                xPos = gSeparateYolkSprites[side]->mX + 0x10;
             } else {
-                xPos = data_0210d364[side]->mX - 0x10;
+                xPos = gSeparateYolkSprites[side]->mX - 0x10;
             }
-            data_0210d364[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 6, flags);
-            PlacePicture(data_0210d364[2], xPos, 0x5d, 0xc);
-            data_0210d364[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide + 4, flags);
-            PlacePicture(data_0210d364[3], xPos, 0x60, 0xd);
+            gSeparateYolkSprites[2] = CreatePicture(1, &gSeparateYolkSp00Files, -1, 6, flags);
+            PlacePicture(gSeparateYolkSprites[2], xPos, 0x5d, 0xc);
+            gSeparateYolkSprites[3] = CreatePicture(1, &gSeparateYolkSp00Files, -1, work->mSide + 4, flags);
+            PlacePicture(gSeparateYolkSprites[3], xPos, 0x60, 0xd);
             work->mFlags = work->mFlags | SEPARATE_YOLK_DROPPED;
             PlaySoundEffect(0x19);
         }
-        work->mUpdateCallback = func_0203c10c;
+        work->mUpdateCallback = SeparateYolkWaitPour;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;

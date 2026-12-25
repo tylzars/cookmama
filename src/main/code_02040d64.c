@@ -117,7 +117,7 @@ void CoatFoodsWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     task->mUnk_10 = TRUE;
 }
 
@@ -145,9 +145,9 @@ void CookAmountInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     LoadYaji();
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(CookAmountStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = CookAmountExit;
     SetDisplaysOn(TRUE);
 }
@@ -175,7 +175,7 @@ s32 CookAmountLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     *(volatile s32 *) 0x4000018 = 0x28;
@@ -200,14 +200,14 @@ void CookAmountLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&names[1], 0x18, gCookAmountVariant + 0xa);
+    SetPictureFileNumber(&names[1], 0x18, gCookAmountVariant + 0xa);
     LoadPictureFiles(&names[0], &gCookAmountKsp00Files);
     LoadPictureFiles(&names[1], &gCookAmountSp10Files);
     LoadPictureFiles(&names[2], &gCookAmountSp00Files);
     LoadPictureFiles(&names[3], &gCookAmountSp01Files);
     LoadPictureFiles(&names[4], &gCookAmountMainFontFiles);
     LoadPictureFiles(&names[5], &gCookAmountFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -266,7 +266,7 @@ void CookAmountStart(void) {
     }
     CookAmountPrintTitle();
     CookAmountCreatePictures();
-    func_02037fd8(&gCookAmountFontFiles);
+    InitBubble(&gCookAmountFontFiles);
     work->mUpdateCallback = CookAmountWaitStart;
 }
 
@@ -283,7 +283,7 @@ void CookAmountWaitStart(void) {
     }
     PlaySoundEffect(0x26);
     InsertNumber((char *) gCookAmountMamaText, work->mAmounts[0]);
-    func_02037f5c(gCookAmountMamaText);
+    ShowBubble(gCookAmountMamaText);
     textWork = (struct CookAmountTextWork *) AddTask(CookAmountShowAmounts, 0x15);
     textWork->mFlagsPtr = &work->mFlags;
     textWork->mTextFrames = 0;
@@ -340,7 +340,7 @@ void CookAmountCreatePictures(void) {
                          (s16) (0xeb - i % 5 * 2), (s16) (0x84 - i % 5 * 0x10), 1);
         }
     }
-    func_02037748(gCookAmountPictures, gCookAmountPieceCounts[gCookAmountVariant], 1, 5);
+    SetPicturePrioritiesByY(gCookAmountPictures, gCookAmountPieceCounts[gCookAmountVariant], 1, 5);
     lid = CreatePicture(1, &gCookAmountSp00Files, 0x12, -1, 0);
     (*(struct CookAmountPictures *) gCookAmountPictures).mLidPicture = lid;
     PlacePicture(lid, 0xc8, 1, 5);

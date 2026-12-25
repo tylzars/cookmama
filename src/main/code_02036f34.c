@@ -26,199 +26,201 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020b5914 data_020b5914[3] = {{0, 0}, {0, 1}, {4, 0}};
-struct Unk0210c0b0 data_0210c0b0;
-struct Unk0210bc6c *data_0210c0bc[0x12];
-s16 data_0210c104[0x50];
-struct Unk0210bc6c *data_0210c344[0x168];
+struct MeltButterFileNumbers gMeltButterFileNumbers[3] = {{0, 0}, {0, 1}, {4, 0}};
+struct MeltButterSprites gMeltButterSprites;
+struct Unk0210bc6c *gMeltButterMarkSprites[0x12];
+s16 gMeltButterCells[0x50];
+struct Unk0210bc6c *gMeltButterTrailSprites[0x168];
 
-s32 data_0210c0ac;
-struct PictureFiles data_0210c1a4[4];
+s32 gMeltButterVariant;
+struct PictureFiles gMeltButterFiles[4];
 
-void func_020379c8(struct PictureFileNames *a0, s32 a1, s32 a2) {
-    s32 v1;
-    char *v2;
-    char *v3;
-    char *v4;
-    char *v5;
-    char *v6;
+void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 number) {
+    s32 pos;
+    char *bitmapName;
+    char *charsName;
+    char *cellsName;
+    char *cellAnimsName;
+    char *paletteName;
 
-    v1 = a1;
-    if (a2 < 0) {
+    pos = numberPos;
+    if (number < 0) {
         return;
     }
-    v2 = a0->mSource.mNcbrName;
-    if (a2 < 0xa) {
-        v1++;
+    bitmapName = names->mSource.mNcbrName;
+    if (number < 0xa) {
+        pos++;
     }
-    if (v2 != 0) {
-        if (!func_02053788(v2, "*")) {
-            OS_SPrintf(a0->mSource.mNcbrName + v1, "%d.NCBR", a2);
+    if (bitmapName != NULL) {
+        if (!func_02053788(bitmapName, "*")) {
+            OS_SPrintf(names->mSource.mNcbrName + pos, "%d.NCBR", number);
         } else {
-            OS_SPrintf(a0->mSource.mNcbrName + v1, "%d*.NCBR", a2);
+            OS_SPrintf(names->mSource.mNcbrName + pos, "%d*.NCBR", number);
         }
     }
-    v3 = a0->mSource.mCharsName;
-    if (v3 != 0) {
-        if (!func_02053788(v3, "*")) {
-            OS_SPrintf(a0->mSource.mCharsName + v1, "%d.NCGR", a2);
+    charsName = names->mSource.mCharsName;
+    if (charsName != NULL) {
+        if (!func_02053788(charsName, "*")) {
+            OS_SPrintf(names->mSource.mCharsName + pos, "%d.NCGR", number);
         } else {
-            OS_SPrintf(a0->mSource.mCharsName + v1, "%d*.NCGR", a2);
+            OS_SPrintf(names->mSource.mCharsName + pos, "%d*.NCGR", number);
         }
     }
-    v4 = a0->mSource.mCellsName;
-    if (v4 != 0) {
-        if (!func_02053788(v4, "*")) {
-            OS_SPrintf(a0->mSource.mCellsName + v1, "%d.NCER", a2);
+    cellsName = names->mSource.mCellsName;
+    if (cellsName != NULL) {
+        if (!func_02053788(cellsName, "*")) {
+            OS_SPrintf(names->mSource.mCellsName + pos, "%d.NCER", number);
         } else {
-            OS_SPrintf(a0->mSource.mCellsName + v1, "%d*.NCER", a2);
+            OS_SPrintf(names->mSource.mCellsName + pos, "%d*.NCER", number);
         }
     }
-    v5 = a0->mSource.mCellAnimsName;
-    if (v5 != 0) {
-        if (!func_02053788(v5, "*")) {
-            OS_SPrintf(a0->mSource.mCellAnimsName + v1, "%d.NANR", a2);
+    cellAnimsName = names->mSource.mCellAnimsName;
+    if (cellAnimsName != NULL) {
+        if (!func_02053788(cellAnimsName, "*")) {
+            OS_SPrintf(names->mSource.mCellAnimsName + pos, "%d.NANR", number);
         } else {
-            OS_SPrintf(a0->mSource.mCellAnimsName + v1, "%d*.NANR", a2);
+            OS_SPrintf(names->mSource.mCellAnimsName + pos, "%d*.NANR", number);
         }
     }
-    v6 = a0->mSource.mPaletteName;
-    if (v6 == 0) {
+    paletteName = names->mSource.mPaletteName;
+    if (paletteName == NULL) {
         return;
     }
-    if (!func_02053788(v6, "*")) {
-        OS_SPrintf(a0->mSource.mPaletteName + v1, "%d.NCLR", a2);
+    if (!func_02053788(paletteName, "*")) {
+        OS_SPrintf(names->mSource.mPaletteName + pos, "%d.NCLR", number);
         return;
     }
-    OS_SPrintf(a0->mSource.mPaletteName + v1, "%d*.NCLR", a2);
+    OS_SPrintf(names->mSource.mPaletteName + pos, "%d*.NCLR", number);
 }
 
-s32 func_020378e0(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
-    struct TouchState *v1;
-    s16 v2;
-    s16 v3;
-    s16 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+BOOL IsNearPictureDown(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight) {
+    struct TouchState *touch;
+    s16 x;
+    s16 y;
+    s16 *bounds;
+    s32 width;
+    s32 height;
+    s32 left;
+    s32 top;
 
-    v1 = GetTouch();
-    if ((a0->mFlags & 0x80) != 0) {
-        v4 = &NNS_G2dGetCellDataByIdx(a0->mFiles->mCells, a0->mImageIndex)->mMaxX;
-        v5 = v4[0] - v4[2];
-        if (v5 < 0) {
-            v5 = -v5;
+    touch = GetTouch();
+    if ((picture->mFlags & 0x80) != 0) {
+        bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
+        width = bounds[0] - bounds[2];
+        if (width < 0) {
+            width = -width;
         }
-        v6 = v4[1] - v4[3];
-        v7 = a0->mX + v4[2];
-        v2 = v7 + v5;
-        if (v6 < 0) {
-            v6 = -v6;
+        height = bounds[1] - bounds[3];
+        left = picture->mX + bounds[2];
+        x = left + width;
+        if (height < 0) {
+            height = -height;
         }
-        v8 = a0->mY + v4[3];
-        v3 = v8 + v6;
+        top = picture->mY + bounds[3];
+        y = top + height;
     } else {
-        v2 = a0->mX;
-        v3 = a0->mY;
+        x = picture->mX;
+        y = picture->mY;
     }
-    if (v2 - a1 <= v1->mX && v1->mX <= v2 + a1 && v3 - a2 <= v1->mY && v1->mY <= v3 + a2 && v1->mTouch == 1) {
-        return 1;
+    if (x - halfWidth <= touch->mX && touch->mX <= x + halfWidth && y - halfHeight <= touch->mY &&
+        touch->mY <= y + halfHeight && touch->mTouch == 1) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0203781c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
-    struct TouchPoint *v1;
-    s16 v2;
-    s16 v3;
-    s16 *v4;
+BOOL IsNearPicturePressed(struct Unk0210bc6c *picture, s32 halfWidth, s32 halfHeight) {
+    struct TouchPoint *touch;
+    s16 x;
+    s16 y;
+    s16 *bounds;
 
-    v1 = GetPressedTouch();
-    if ((a0->mFlags & 0x80) != 0) {
-        v4 = &NNS_G2dGetCellDataByIdx(a0->mFiles->mCells, a0->mImageIndex)->mMaxX;
-        v2 = a0->mX + v4[0];
-        v3 = a0->mY + v4[1];
+    touch = GetPressedTouch();
+    if ((picture->mFlags & 0x80) != 0) {
+        bounds = &NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex)->mMaxX;
+        x = picture->mX + bounds[0];
+        y = picture->mY + bounds[1];
     } else {
-        v2 = a0->mX;
-        v3 = a0->mY;
+        x = picture->mX;
+        y = picture->mY;
     }
-    if (v2 - a1 <= v1->mX && v1->mX <= v2 + a1 && v3 - a2 <= v1->mY && v1->mY <= v3 + a2 && v1->mPressed == 1) {
-        return 1;
+    if (x - halfWidth <= touch->mX && touch->mX <= x + halfWidth && y - halfHeight <= touch->mY &&
+        touch->mY <= y + halfHeight && touch->mPressed == 1) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02037748(struct Unk0210bc6c **a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 b0[50];
+void SetPicturePrioritiesByY(struct Unk0210bc6c **pictures, s32 count, s32 first, s32 priority) {
+    s32 i;
+    s32 j;
+    s32 swap;
+    s32 order[50];
 
-    for (v1 = 0; v1 < a1; v1++) {
-        b0[v1] = v1;
+    for (i = 0; i < count; i++) {
+        order[i] = i;
     }
-    for (v1 = 0; v1 < a1 - 1; v1++) {
-        for (v2 = v1 + 1; v2 < a1; v2++) {
-            if (a0[a2 + b0[v1]]->mY < a0[a2 + b0[v2]]->mY) {
-                v3 = b0[v1];
-                b0[v1] = b0[v2];
-                b0[v2] = v3;
+    for (i = 0; i < count - 1; i++) {
+        for (j = i + 1; j < count; j++) {
+            if (pictures[first + order[i]]->mY < pictures[first + order[j]]->mY) {
+                swap = order[i];
+                order[i] = order[j];
+                order[j] = swap;
             }
         }
     }
-    for (v1 = 0; v1 < a1; v1++) {
-        a0[a2 + b0[v1]]->mPriority = a3++;
+    for (i = 0; i < count; i++) {
+        pictures[first + order[i]]->mPriority = priority++;
     }
 }
 
-void func_0203773c(s32 a0) {
-    RecordStepResult(a0);
+void RecordStepResultWrapper(s32 result) {
+    RecordStepResult(result);
 }
 
-void func_02037694(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void MeltButterInit(void) {
+    struct Unk02008cf8B *task;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    if (v2 >= 3) {
-        v2 = 2;
+    task = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 3) {
+        variant = 2;
     }
-    data_0210c0ac = v2;
-    func_02037578();
-    func_020374ac();
+    gMeltButterVariant = variant;
+    MeltButterLoadScreen();
+    MeltButterLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_02037400, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_02037620;
-    SetDisplaysOn(1);
+    RequestNextScene(NULL);
+    AddTask(MeltButterStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = MeltButterExit;
+    SetDisplaysOn(TRUE);
 }
 
-void func_02037620(void) {
-    s32 v1;
+void MeltButterExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 3; v1++) {
-        (&data_0210c0b0.mUnk_00)[v1] = 0;
+    for (i = 0; i < 3; i++) {
+        (&gMeltButterSprites.mButterSprite)[i] = NULL;
     }
-    for (v1 = 0; v1 < 0x168; v1++) {
-        data_0210c344[v1] = 0;
+    for (i = 0; i < 0x168; i++) {
+        gMeltButterTrailSprites[i] = NULL;
     }
-    for (v1 = 0; v1 < 0x12; v1++) {
-        data_0210c0bc[v1] = 0;
+    for (i = 0; i < 0x12; i++) {
+        gMeltButterMarkSprites[i] = NULL;
     }
-    func_02037478();
+    MeltButterRelease();
 }
 
-s32 func_02037578(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 MeltButterLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
          0,
          0,
@@ -228,18 +230,18 @@ s32 func_02037578(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    func_02038554();
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadCookUBackgrounds();
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg02_a00b.NCLR");
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_020374ac(void) {
-    struct PictureFileNames b0[4] = {
+void MeltButterLoad(void) {
+    struct PictureFileNames pictureNames[4] = {
         {{0, 0, "data/com/obj/MG_a_ksp00*.NCBR", "data/com/obj/MG_a_ksp00.NCER", "data/com/obj/MG_a_ksp00.NANR",
           "data/com/obj/MG_a_ksp00.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG018_sp00.NCBR", "data/tonaki/obj/MG018_sp00.NCER", "data/tonaki/obj/MG018_sp00.NANR",
@@ -248,191 +250,193 @@ void func_020374ac(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[0], 0x15, data_020b5914[data_0210c0ac].mUnk_00);
-    func_020379c8(&b0[1], 0x18, data_020b5914[data_0210c0ac].mUnk_02);
-    LoadPictureFiles(&b0[0], &data_0210c1a4[0]);
-    LoadPictureFiles(&b0[1], &data_0210c1a4[1]);
-    LoadPictureFiles(&b0[2], &data_0210c1a4[2]);
-    LoadPictureFiles(&b0[3], &data_0210c1a4[3]);
-    func_020383bc(0);
+    SetPictureFileNumber(&pictureNames[0], 0x15, gMeltButterFileNumbers[gMeltButterVariant].mKspNumber);
+    SetPictureFileNumber(&pictureNames[1], 0x18, gMeltButterFileNumbers[gMeltButterVariant].mSpNumber);
+    LoadPictureFiles(&pictureNames[0], &gMeltButterFiles[0]);
+    LoadPictureFiles(&pictureNames[1], &gMeltButterFiles[1]);
+    LoadPictureFiles(&pictureNames[2], &gMeltButterFiles[2]);
+    LoadPictureFiles(&pictureNames[3], &gMeltButterFiles[3]);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
-void func_02037478(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void MeltButterRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210c1a4[0];
-    v2 = 0;
+    files = &gMeltButterFiles[0];
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 4);
 }
 
-void func_02037400(void) {
-    struct Unk02036f34Z *v1;
-    s32 v2;
+void MeltButterStart(void) {
+    struct MeltButterWork *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_30 = 0;
-    v1->mUnk_34 = 0;
-    v1->mUnk_38 = 0;
-    for (v2 = 0; v2 < 0x50; v2++) {
-        data_0210c104[v2] = 0;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mMeltCount = 0;
+    work->mTrailCount = 0;
+    work->mMarkCount = 0;
+    for (i = 0; i < 0x50; i++) {
+        gMeltButterCells[i] = FALSE;
     }
-    func_020373ac();
-    func_020372f8();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x12c);
-    v1->mUnk_00 = func_020373c0;
+    MeltButterPrintTitle();
+    MeltButterCreatePictures();
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x12c);
+    work->mUpdateCallback = MeltButterWaitStart;
 }
 
-void func_020373c0(void) {
-    struct Unk02036f34Z *v1;
+void MeltButterWaitStart(void) {
+    struct MeltButterWork *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     PlaySoundEffect(0x35);
     PlaySoundEffect(0x27);
-    v1->mUnk_00 = func_02036f34;
+    work->mUpdateCallback = MeltButterPlay;
 }
 
-s32 func_020373ac(void) {
-    return PrintStepTitle(&data_0210c1a4[3]);
+s32 MeltButterPrintTitle(void) {
+    return PrintStepTitle(&gMeltButterFiles[3]);
 }
 
-void func_020372f8(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+void MeltButterCreatePictures(void) {
+    struct Unk0210bc6c *butter;
+    struct Unk0210bc6c *base;
+    struct Unk0210bc6c *butterAnim;
 
-    v1 = CreatePicture(1, &data_0210c1a4[1], 2, -1, 1);
-    data_0210c0b0.mUnk_00 = v1;
-    PlacePicture(v1, 0x80, 0x60, 2);
-    v2 = CreatePicture(1, &data_0210c1a4[0], 2, -1, 0);
-    data_0210c0b0.mUnk_04 = v2;
-    PlacePicture(v2, 0x80, 0x58, 0xa);
-    v3 = CreatePicture(1, &data_0210c1a4[1], -1, 2, 0);
-    data_0210c0b0.mUnk_08 = v3;
-    PlacePicture(v3, 0x80, 0x60, 3);
+    butter = CreatePicture(1, &gMeltButterFiles[1], 2, -1, 1);
+    gMeltButterSprites.mButterSprite = butter;
+    PlacePicture(butter, 0x80, 0x60, 2);
+    base = CreatePicture(1, &gMeltButterFiles[0], 2, -1, 0);
+    gMeltButterSprites.mBaseSprite = base;
+    PlacePicture(base, 0x80, 0x58, 0xa);
+    butterAnim = CreatePicture(1, &gMeltButterFiles[1], -1, 2, 0);
+    gMeltButterSprites.mButterAnimSprite = butterAnim;
+    PlacePicture(butterAnim, 0x80, 0x60, 3);
 }
 
-void func_02036f34(void) {
-    struct Unk02036f34Z *v1;
-    struct TouchState *v2;
-    s32 v10;
-    s32 v4;
-    s32 v3;
-    s32 v5;
-    s32 v13;
-    s32 v15;
-    s32 v16;
-    s32 v14;
-    s32 v11;
-    s32 v12;
-    s16 v6;
-    s16 v7;
-    s16 v8;
-    s16 v9;
+void MeltButterPlay(void) {
+    struct MeltButterWork *work;
+    struct TouchState *touch;
+    s32 distanceSquared;
+    s32 i;
+    s32 coveredCount;
+    s32 angle;
+    s32 offsetX;
+    s32 offsetStepX;
+    s32 offsetStepY;
+    s32 offsetY;
+    s32 startX;
+    s32 startY;
+    s16 x;
+    s16 y;
+    s16 deltaX;
+    s16 deltaY;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = 0;
-    if (IsPictureDown(data_0210c0b0.mUnk_00, 0) != 0 && (v1->mUnk_24 & 1) == 0) {
-        v1->mUnk_2c = v2->mX;
-        v1->mUnk_2e = v2->mY;
-        v1->mUnk_24 |= 1;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    coveredCount = 0;
+    if (IsPictureDown(gMeltButterSprites.mButterSprite, 0) != 0 && (work->mFlags & 1) == 0) {
+        work->mTrailX = touch->mX;
+        work->mTrailY = touch->mY;
+        work->mFlags |= 1;
     }
-    if (v2->mTouch != 1 && (v1->mUnk_24 & 1) != 0) {
-        v1->mUnk_24 &= 0xfffe;
+    if (touch->mTouch != 1 && (work->mFlags & 1) != 0) {
+        work->mFlags &= 0xfffe;
     }
-    if (func_02038374() == 2) {
-        for (v4 = 0; v4 < 0x50; v4++) {
-            if (data_0210c104[v4] == 1) {
-                v3++;
+    if (GetClockState() == 2) {
+        for (i = 0; i < 0x50; i++) {
+            if (gMeltButterCells[i] == TRUE) {
+                coveredCount++;
             }
         }
-        if (v3 >= 0x4f) {
-            func_0203773c(0);
-        } else if (v3 >= 0x28) {
-            func_0203773c(1);
+        if (coveredCount >= 0x4f) {
+            RecordStepResultWrapper(0);
+        } else if (coveredCount >= 0x28) {
+            RecordStepResultWrapper(1);
         } else {
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
         }
-        func_02038384(0);
-        v1->mUnk_00 = MeltButterWaitEnd;
+        SetClockState(0);
+        work->mUpdateCallback = MeltButterWaitEnd;
         return;
     }
-    if ((v1->mUnk_24 & 1) == 0) {
+    if ((work->mFlags & 1) == 0) {
         return;
     }
-    v8 = v2->mX - 0x80;
-    v9 = v2->mY - 0x58;
-    if (v8 * v8 + v9 * v9 < 0xe10) {
-        v6 = v2->mX;
-        v7 = v2->mY;
+    deltaX = touch->mX - 0x80;
+    deltaY = touch->mY - 0x58;
+    if (deltaX * deltaX + deltaY * deltaY < 0xe10) {
+        x = touch->mX;
+        y = touch->mY;
     } else {
-        v5 = FX_Atan2Idx(v9, v8);
-        v6 = data_0207c53c->mUnk_00[(v5 >> 4) * 2 + 1] * 0x3c / 0x1000 + 0x80;
-        v7 = data_0207c53c->mUnk_00[(v5 >> 4) * 2] * 0x3c / 0x1000 + 0x58;
+        angle = FX_Atan2Idx(deltaY, deltaX);
+        x = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1] * 0x3c / 0x1000 + 0x80;
+        y = data_0207c53c->mUnk_00[(angle >> 4) * 2] * 0x3c / 0x1000 + 0x58;
     }
-    data_0210c0b0.mUnk_00->mX = v6;
-    data_0210c0b0.mUnk_00->mY = v7;
-    data_0210c0b0.mUnk_08->mX = v6;
-    data_0210c0b0.mUnk_08->mY = v7;
-    if (v1->mUnk_2e < data_0210c0b0.mUnk_00->mY + 6 && v1->mUnk_2e > data_0210c0b0.mUnk_00->mY - 6 &&
-        v1->mUnk_2c < data_0210c0b0.mUnk_00->mX + 6 && v1->mUnk_2c > data_0210c0b0.mUnk_00->mX - 6) {
+    gMeltButterSprites.mButterSprite->mX = x;
+    gMeltButterSprites.mButterSprite->mY = y;
+    gMeltButterSprites.mButterAnimSprite->mX = x;
+    gMeltButterSprites.mButterAnimSprite->mY = y;
+    if (work->mTrailY < gMeltButterSprites.mButterSprite->mY + 6 &&
+        work->mTrailY > gMeltButterSprites.mButterSprite->mY - 6 &&
+        work->mTrailX < gMeltButterSprites.mButterSprite->mX + 6 &&
+        work->mTrailX > gMeltButterSprites.mButterSprite->mX - 6) {
         return;
     }
-    v8 = data_0210c0b0.mUnk_00->mX - v1->mUnk_2c;
-    v9 = data_0210c0b0.mUnk_00->mY - v1->mUnk_2e;
-    v10 = v8 * v8 + v9 * v9;
-    v5 = FX_Atan2Idx(v9, v8);
-    v11 = v1->mUnk_2c;
-    v12 = v1->mUnk_2e;
-    v4 = 1;
-    if (v10 > 1) {
-        v13 = data_0207c53c->mUnk_00[(v5 >> 4) * 2 + 1];
-        v14 = data_0207c53c->mUnk_00[(v5 >> 4) * 2];
-        if (v4 * v4 < v10) {
-            v15 = v13 * 6;
-            v16 = v14 * 6;
+    deltaX = gMeltButterSprites.mButterSprite->mX - work->mTrailX;
+    deltaY = gMeltButterSprites.mButterSprite->mY - work->mTrailY;
+    distanceSquared = deltaX * deltaX + deltaY * deltaY;
+    angle = FX_Atan2Idx(deltaY, deltaX);
+    startX = work->mTrailX;
+    startY = work->mTrailY;
+    i = 1;
+    if (distanceSquared > 1) {
+        offsetX = data_0207c53c->mUnk_00[(angle >> 4) * 2 + 1];
+        offsetY = data_0207c53c->mUnk_00[(angle >> 4) * 2];
+        if (i * i < distanceSquared) {
+            offsetStepX = offsetX * 6;
+            offsetStepY = offsetY * 6;
             do {
-                v1->mUnk_2c = v11 + v13 / 0x1000;
-                v1->mUnk_2e = v12 + v14 / 0x1000;
+                work->mTrailX = startX + offsetX / 0x1000;
+                work->mTrailY = startY + offsetY / 0x1000;
                 MeltButterAddTrailSprite();
-                v4 += 6;
-                v13 += v15;
-                v14 += v16;
-            } while (v4 * v4 < v10);
+                i += 6;
+                offsetX += offsetStepX;
+                offsetY += offsetStepY;
+            } while (i * i < distanceSquared);
         }
     }
-    data_0210c0b0.mUnk_00->mScaleY = 0x1000 - (v1->mUnk_30 << 0xc) / 0x168;
-    data_0210c0b0.mUnk_00->mScaleX = data_0210c0b0.mUnk_00->mScaleY;
-    if (v1->mUnk_30 >= 0x168) {
-        for (v4 = 0; v4 < 0x50; v4++) {
-            if (data_0210c104[v4] == 1) {
-                v3++;
+    gMeltButterSprites.mButterSprite->mScaleY = 0x1000 - (work->mMeltCount << 0xc) / 0x168;
+    gMeltButterSprites.mButterSprite->mScaleX = gMeltButterSprites.mButterSprite->mScaleY;
+    if (work->mMeltCount >= 0x168) {
+        for (i = 0; i < 0x50; i++) {
+            if (gMeltButterCells[i] == TRUE) {
+                coveredCount++;
             }
         }
-        if (v3 >= 0x4f) {
-            func_0203773c(0);
-        } else if (v3 >= 0x28) {
-            func_0203773c(1);
+        if (coveredCount >= 0x4f) {
+            RecordStepResultWrapper(0);
+        } else if (coveredCount >= 0x28) {
+            RecordStepResultWrapper(1);
         } else {
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
         }
-        v1->mUnk_24 |= 2;
-        func_02038384(0);
-        v1->mUnk_00 = MeltButterWaitEnd;
+        work->mFlags |= 2;
+        SetClockState(0);
+        work->mUpdateCallback = MeltButterWaitEnd;
     }
-    v1->mUnk_2c = data_0210c0b0.mUnk_00->mX;
-    v1->mUnk_2e = data_0210c0b0.mUnk_00->mY;
+    work->mTrailX = gMeltButterSprites.mButterSprite->mX;
+    work->mTrailY = gMeltButterSprites.mButterSprite->mY;
 }

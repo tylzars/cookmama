@@ -310,7 +310,7 @@ s32 func_0205a134(void) {
     b0.mSource.mPaletteName[0x17] = v3;
     b0.mSource.mScreenMapName[0x17] = v3;
     LoadBackground(&b0, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     v4 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v4;
@@ -322,9 +322,9 @@ void func_0205a0cc(void) {
         {0, 0, "data/yama/sp/MG017_sp00*.NCBR", "data/yama/sp/MG017_sp00.NCER", 0, "data/yama/sp/MG017_sp00.NCLR"}};
 
     LoadPictureFiles(&b0, &data_02111c18);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &data_02111c80);
-    func_02037fd8(&data_02111c80);
+    InitBubble(&data_02111c80);
 }
 
 void func_0205a098(void) {
@@ -346,8 +346,8 @@ void func_0205a034(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(&data_02111c80);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0x12c);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x12c);
     v2 = GetCooking()->mUnk_14;
     if (v2 > 6) {
         v2 = 0;
@@ -389,10 +389,10 @@ void func_02059e0c(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     v2 = GetLanguage();
     OS_SPrintf(data_02111bf8, b0[v2], FormatPaddedNumber(v1->mUnk_5c, 0));
-    func_02037f5c(data_02111bf8);
+    ShowBubble(data_02111bf8);
     v1->mUnk_00 = func_02059c34;
 }
 
@@ -428,10 +428,10 @@ void func_02059c34(void) {
             SetPictureCell(v1->mUnk_1c[v1->mUnk_58], v1->mUnk_1c[v1->mUnk_58]->mImageIndex - 1);
         }
     }
-    if (func_02038374() != 2 && v1->mUnk_60 != 1) {
+    if (GetClockState() != 2 && v1->mUnk_60 != 1) {
         return;
     }
     v1->mUnk_54 = 0;
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_02059b8c;
 }

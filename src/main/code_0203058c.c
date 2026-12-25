@@ -56,7 +56,7 @@ void func_020306d0(void) {
     }
     if (v9 != 0 && v5 == 1 && data_0210b1a0 == 5) {
         if (v1->mUnk_3e < 4 && v2->mY >= v1->mUnk_3c + 0x32) {
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
             SetPictureAnim(data_0210b1cc.mUnk_00[0], (v1->mUnk_3e << 1) + 1);
             v1->mUnk_00 = func_0203058c;
             return;
@@ -118,6 +118,6 @@ void func_0203058c(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }

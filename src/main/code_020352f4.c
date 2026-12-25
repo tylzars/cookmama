@@ -388,7 +388,7 @@ void PanFryPlay(void) {
                 missedKind = gPanFryNoteList->mNotes[note].mKind;
                 if (missedKind == 4) {
                     gPanFryStage->mOutcome = 1;
-                    func_0203773c(2);
+                    RecordStepResultWrapper(2);
                     SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 6);
                     SetPictureAnim(gPanFryPictures.mUnk_0c, 1);
                     work->mUpdateCallback = PanFryWaitEnd;
@@ -399,7 +399,7 @@ void PanFryPlay(void) {
                     if (gPanFryNoteList->mNotes[note].mKind == 9) {
                         SetPictureCell(gPanFryPictures.mFoodPicture, 9);
                     }
-                    func_0203773c(2);
+                    RecordStepResultWrapper(2);
                     work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
@@ -419,7 +419,7 @@ void PanFryPlay(void) {
                         result = 1;
                         gPanFryStage->mOutcome = result;
                     }
-                    func_0203773c(result);
+                    RecordStepResultWrapper(result);
                     work->mFlags |= PANFRY_FLAG_FINISHED;
                     work->mUpdateCallback = PanFryWaitEnd;
                     return;
@@ -439,7 +439,7 @@ void PanFryPlay(void) {
         gPanFryPictures.mWrongHeatPicture->mX = 0xb4;
         if (cooking->mCookMode == 4) {
             gPanFryStage->mOutcome = 1;
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
             work->mUpdateCallback = PanFryWaitEnd;
             return;
         }

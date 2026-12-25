@@ -95,7 +95,7 @@ void func_020645fc(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_0206458c;
 }
 
@@ -104,7 +104,7 @@ void func_0206458c(void) {
 
     v1 = GetCurrentTask();
     data_020bd638[v1->mUnk_64]();
-    if (v1->mUnk_64 == 6 || func_02038374() != 2) {
+    if (v1->mUnk_64 == 6 || GetClockState() != 2) {
         if (GetCooking()->mCookMode == 4) {
             return;
         }
@@ -113,7 +113,7 @@ void func_0206458c(void) {
         }
     }
     v1->mUnk_70 = 0;
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_020644e0;
 }
 

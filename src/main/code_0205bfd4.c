@@ -42,7 +42,7 @@ void func_0205cb64(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     v1->mUnk_48 = (struct Unk0205ba0cY *) AddTask(func_0205bba8, 0x15);
     v1->mUnk_00 = func_0205cb08;
 }
@@ -52,10 +52,10 @@ void func_0205cb08(void) {
 
     v1 = GetCurrentTask();
     data_020bc7c8[v1->mUnk_4c]();
-    if ((v1->mUnk_54 == 2 || func_02038374() != 2) && v1->mUnk_4c != 0xa) {
+    if ((v1->mUnk_54 == 2 || GetClockState() != 2) && v1->mUnk_4c != 0xa) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_0205ca88;
 }
 

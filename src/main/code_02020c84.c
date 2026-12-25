@@ -104,7 +104,7 @@ void SeparateSproutsLoadBg(void) {
     LoadBackground(&backgrounds[0], 0);
     LoadBackground(&backgrounds[1], 0);
     LoadPaletteRange(0, 1, 5, 8, gSeparateSproutsPalettePath);
-    func_02038554();
+    LoadCookUBackgrounds();
 }
 
 void SeparateSproutsLoad(void) {
@@ -117,7 +117,7 @@ void SeparateSproutsLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020383bc(0);
+    CreateCookUPictures(0);
     for (fileIndex = 0; fileIndex < 3; fileIndex++) {
         LoadPictureFiles(&fileNames[fileIndex], &(&gSeparateSproutsFiles)[fileIndex]);
     }
@@ -141,26 +141,26 @@ void AdvanceSeparateSprouts(void) {
             NopSeparateSprouts(work);
             PrintStepTitle(gSeparateSproutsFontFiles);
             AddSeparateSproutsTasks();
-            AddTask(func_02038288, 0x15);
-            func_02038394(0x438);
+            AddTask(InitClock, 0x15);
+            SetClockFrameCount(0x438);
             work->mState = work->mState + 1;
             break;
         case 1:
             if (IsIntroPlaying() != 0) {
                 return;
             }
-            func_02038384(1);
+            SetClockState(1);
             work->mState = work->mState + 1;
             break;
         case 2:
-            if (gSeparateSproutsRemaining != 0 && func_02038374() != 2) {
+            if (gSeparateSproutsRemaining != 0 && GetClockState() != 2) {
                 return;
             }
-            func_02038384(0);
+            SetClockState(0);
             work->mState = work->mState + 1;
             break;
         case 3:
-            func_02038384(0);
+            SetClockState(0);
             done = gSeparateSproutsDoneCount;
             total = gSeparateSproutsCount;
             result = 0;
@@ -336,12 +336,12 @@ void AdvanceSeparateSproutsItem(void) {
                 work->mState = work->mState + 1;
                 return;
             }
-            if (func_02038374() == 2) {
+            if (GetClockState() == 2) {
                 work->mState = 0x63;
             }
             break;
         case 4:
-            if (func_02038374() != 1) {
+            if (GetClockState() != 1) {
                 work->mState = 0x63;
                 return;
             }

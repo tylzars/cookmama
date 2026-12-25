@@ -337,7 +337,7 @@ s32 func_020578d4(void) {
         LoadBackground(&b0[1], 0);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     }
-    func_02038554();
+    LoadCookUBackgrounds();
     v4 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v4;
     return v4;
@@ -354,7 +354,7 @@ void func_02057874(void) {
                                    97280}};
 
     LoadPictureFiles(&b0, &data_02111844);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &data_021118ac);
 }
 
@@ -367,8 +367,8 @@ void func_0205781c(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(&data_021118ac);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0xe10);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0xe10);
     func_02057754();
     *v1 = func_02057724;
 }

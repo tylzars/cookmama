@@ -62,7 +62,7 @@ void AddToppingsWaitCenterPicture(void) {
     work = GetCurrentTask();
     if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
         SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
-        func_0203773c(2);
+        RecordStepResultWrapper(2);
         *work = AddToppingsWaitEnd;
         return;
     }
@@ -85,7 +85,7 @@ void AddToppingsShowButtons(void) {
     work = GetCurrentTask();
     if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
         SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
-        func_0203773c(2);
+        RecordStepResultWrapper(2);
         work->mUpdateCallback = AddToppingsWaitEnd;
         return;
     }
@@ -124,7 +124,7 @@ void AddToppingsPlay(void) {
         PlaySoundEffect(1);
         SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
         result = work->mPlacedCount > 0 ? 0 : 2;
-        func_0203773c(result);
+        RecordStepResultWrapper(result);
         work->mUpdateCallback = AddToppingsWaitEnd;
         return;
     }
@@ -376,7 +376,7 @@ void AddToppingsWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = TRUE;
 }
 
@@ -396,9 +396,9 @@ void RollDoughInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(RollDoughStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = RollDoughExit;
     SetDisplaysOn(1);
 }

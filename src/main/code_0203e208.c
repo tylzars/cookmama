@@ -88,9 +88,9 @@ void CoatInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(CoatStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = CoatExit;
     SetDisplaysOn(TRUE);
 }
@@ -118,7 +118,7 @@ s32 CoatLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
@@ -140,14 +140,14 @@ void CoatLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&names[1], 0x18, gCoatVariants[gCoatVariant].mSp10FileNumber);
-    func_020379c8(&names[0], 0x18, gCoatVariants[gCoatVariant].mSp00FileNumber);
+    SetPictureFileNumber(&names[1], 0x18, gCoatVariants[gCoatVariant].mSp10FileNumber);
+    SetPictureFileNumber(&names[0], 0x18, gCoatVariants[gCoatVariant].mSp00FileNumber);
     LoadPictureFiles(&names[0], &gCoatFiles[0]);
     LoadPictureFiles(&names[1], &gCoatFiles[1]);
     LoadPictureFiles(&names[3], &gCoatFiles[3]);
     LoadPictureFiles(&names[4], &gCoatFiles[4]);
     LoadPictureFiles(&names[2], &gCoatFiles[2]);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -174,12 +174,12 @@ void CoatStart(void) {
     work->mTurningCount = 0;
     CoatPrintTitleAndPictures();
     CoatCreatePictures();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
     if (gCoatVariants[gCoatVariant].mIngredientCount == 1) {
-        func_02038394(0x384);
+        SetClockFrameCount(0x384);
     } else {
-        func_02038394(0x5dc);
+        SetClockFrameCount(0x5dc);
     }
     func_0206d550(9, work->mDoneLimit);
     work->mUpdateCallback = CoatWaitStart;
@@ -192,7 +192,7 @@ void CoatWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *updateCallback = CoatPlay;
 }
 
@@ -263,7 +263,7 @@ void CoatPlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (work->mDoneCount == work->mDoneLimit || func_02038374() == 2) {
+    if (work->mDoneCount == work->mDoneLimit || GetClockState() == 2) {
         if (work->mTurningCount != 0) {
             return;
         }
@@ -274,8 +274,8 @@ void CoatPlay(void) {
         } else {
             result = 2;
         }
-        func_0203773c(result);
-        func_02038384(0);
+        RecordStepResultWrapper(result);
+        SetClockState(0);
         work->mUpdateCallback = CoatWaitEnd;
         return;
     }
@@ -371,7 +371,7 @@ void CoatTurnIngredient(void) {
         return;
     }
     if (*work->mDoneCountPtr < work->mDoneLimit) {
-        if (func_02038374() != 2) {
+        if (GetClockState() != 2) {
             func_0206ce88();
         }
         doneCount = work->mDoneCountPtr;

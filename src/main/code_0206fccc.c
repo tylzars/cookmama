@@ -128,7 +128,7 @@ void SautePieceCook(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         cookLevel = work->mStateFrames / gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]];
         if (cookLevel == 2) {
             done = work->mSauteWork;

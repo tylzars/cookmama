@@ -324,7 +324,7 @@ s32 func_0205b7b8(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     LoadPaletteRange(0, 1, 5, 5, data_020bc608);
@@ -355,7 +355,7 @@ void func_0205b6cc(void) {
     OS_SPrintf((char *) (b0[1].mSource.mPaletteName + 0x15), data_020bc5fc, data_02111cf0->mUnk_02);
     LoadPictureFiles(&b0[0], &data_02111cf4);
     LoadPictureFiles(&b0[1], &data_02111d5c);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &data_02111dc4);
 }
 
@@ -378,8 +378,8 @@ void func_0205b630(void) {
     v1 = GetCurrentTask();
     PrintStepTitle(&data_02111dc4);
     func_0206ce20(&v1->mUnk_30, data_02111cf0->mUnk_10, 1);
-    AddTask(func_02038288, 0x15);
-    func_02038394(data_02111cf0->mUnk_00);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(data_02111cf0->mUnk_00);
     func_0205b34c();
     v1->mUnk_00 = func_0205b1c4;
 }

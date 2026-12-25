@@ -87,7 +87,7 @@ s32 func_020620fc(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b4, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -105,10 +105,10 @@ void func_02062070(void) {
     LoadPictureFiles(&b0[0], &data_021125dc);
     LoadPictureFiles(&b0[1], data_02112644);
     LoadPictureFiles(&b0[2], data_021126ac);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadYaji();
     LoadFontFiles(2, data_02112714);
-    func_02037fd8(data_02112714);
+    InitBubble(data_02112714);
 }
 
 void func_0206203c(void) {
@@ -136,8 +136,8 @@ void func_02061eac(void) {
     v1 = GetCurrentTask();
     v2 = GetCooking();
     PrintStepTitle(data_02112714);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0x708);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x708);
     v1->mUnk_38 = 0x12c;
     v3 = GetRandomState();
     v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
@@ -219,7 +219,7 @@ void func_02061bec(void) {
         return;
     }
     v1->mUnk_34 = 0;
-    func_02038384(1);
+    SetClockState(1);
     if (v1->mUnk_40 == 1) {
         OS_SPrintf((char *) data_0211259c, b0[GetLanguage()], FormatPaddedNumber(v1->mUnk_38, 0));
     } else {
@@ -227,7 +227,7 @@ void func_02061bec(void) {
     }
     func_020537b8(data_0211259c, FormatPaddedNumber(v1->mUnk_40, 0));
     func_020537b8(data_0211259c, b40[GetLanguage()]);
-    func_02037f5c(data_0211259c);
+    ShowBubble(data_0211259c);
     v1->mUnk_00 = func_0206191c;
 }
 
@@ -335,13 +335,13 @@ void func_0206191c(void) {
             StopSound(0x1c);
         }
     }
-    if (func_02038374() != 2 && v1->mUnk_3c > v1->mUnk_38 && v1->mUnk_40 != 0) {
+    if (GetClockState() != 2 && v1->mUnk_3c > v1->mUnk_38 && v1->mUnk_40 != 0) {
         return;
     }
     FreePicturesWithFlags(0x1000);
     v1->mUnk_24 = 1;
     v1->mUnk_34 = 0;
-    func_02038384(0);
+    SetClockState(0);
     StopSound(0x1c);
     v1->mUnk_00 = func_02061814;
 }

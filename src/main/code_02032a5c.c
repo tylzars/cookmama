@@ -448,7 +448,7 @@ void StewPlay(void) {
                 missedKind = gStewNoteList[note].mKind;
                 if (missedKind == 4 || IsStewAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
                     gStewStage->mOutcome = 1;
-                    func_0203773c(2);
+                    RecordStepResultWrapper(2);
                     if (gStewNoteList[note].mKind == 4) {
                         PlaySoundEffect(0x2f);
                         cellOrResult = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 2;
@@ -480,7 +480,7 @@ void StewPlay(void) {
                         gStewStage->mOutcome = 1;
                         cellOrResult = 1;
                     }
-                    func_0203773c(cellOrResult);
+                    RecordStepResultWrapper(cellOrResult);
                     work->mUpdateCallback = StewWaitEnd;
                     StewStopHeatSound();
                     return;
@@ -504,7 +504,7 @@ void StewPlay(void) {
         gStewPictures[0x52]->mX = 0xb4;
         if (cooking->mCookMode == 4) {
             gStewStage->mOutcome = 1;
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
             work->mUpdateCallback = StewWaitEnd;
             return;
         }

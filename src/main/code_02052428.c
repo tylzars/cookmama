@@ -46,7 +46,7 @@ void func_02052b00(void) {
 
     v1 = GetCurrentTask();
     v2 = GetTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         func_02052614();
         return;
     }
@@ -254,7 +254,7 @@ void func_0205267c(void) {
     }
     if (v17 == 0) {
         v1->mUnk_20 = v1->mUnk_20 | 0x80;
-        func_0203835c(0x64);
+        AddClockFrames(0x64);
     }
     if ((v1->mUnk_20 & 4) != 0) {
         v1->mUnk_28 = v1->mUnk_28 + (s16) (v1->mUnk_24 + 1);
@@ -295,8 +295,8 @@ void func_02052614(void) {
     v2 = v1->mUnk_28;
     v3 = v1->mUnk_26;
     v4 = (v3 == v2 && (v1->mUnk_20 & 0x80) == 0) ? 0 : (v3 - 2 <= v2 && v2 <= v3 + 5) ? 1 : 2;
-    func_0203773c(v4);
-    func_02038384(0);
+    RecordStepResultWrapper(v4);
+    SetClockState(0);
     v1->mUnk_00 = func_020525e0;
 }
 
@@ -308,7 +308,7 @@ void func_020525e0(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -340,9 +340,9 @@ void func_020524ec(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     CreateFirstYaji(&data_02110c04);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_020522fc, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_020524b0;
     SetDisplaysOn(1);
 }
@@ -368,7 +368,7 @@ s32 func_02052428(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4, 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0x18, 0, 0);

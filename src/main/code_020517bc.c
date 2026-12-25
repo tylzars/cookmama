@@ -44,7 +44,7 @@ void func_02052390(void) {
     LoadPictureFiles(&b0[2], &data_02110c6c);
     LoadPictureFiles(&b0[3], &data_02110cd4);
     LoadPictureFiles(&b0[4], &data_02110d3c);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -70,9 +70,9 @@ void func_020522fc(void) {
     v1->mUnk_30 = 0;
     func_02052234();
     func_0205209c();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x320);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x320);
     func_0206d550(0x10, 3);
     v1->mUnk_00 = func_020522cc;
 }
@@ -84,7 +84,7 @@ void func_020522cc(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_02051e14;
 }
 
@@ -137,7 +137,7 @@ void func_02051e14(void) {
     v2 = GetTouch();
     v3 = GetPressedTouch();
     v4 = 0;
-    if (func_02038374() == 2 && (v1->mUnk_24 & 2) == 0) {
+    if (GetClockState() == 2 && (v1->mUnk_24 & 2) == 0) {
         func_02051618();
         return;
     }

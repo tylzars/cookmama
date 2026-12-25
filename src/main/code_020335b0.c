@@ -54,7 +54,7 @@ s32 StewLoadScreen(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gStewBgPaletteName));
@@ -78,14 +78,14 @@ void StewLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, 0, 20992, 1024}},
     };
 
-    func_020379c8(&names[1], 0x18, gStewRecipe->mFileNumber);
+    SetPictureFileNumber(&names[1], 0x18, gStewRecipe->mFileNumber);
     LoadPictureFiles(&names[0], &gStewKsp00Files);
     LoadPictureFiles(&names[1], &gStewSp10Files);
     LoadPictureFiles(&names[2], &gStewKsp02Files);
     LoadPictureFiles(&names[4], &gStewMainFontFiles);
     LoadPictureFiles(&names[5], &gStewFontFiles);
     LoadPictureFiles(&names[3], &gStewUp00Files);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -151,7 +151,7 @@ void StewCreateNotePictures(void) {
     struct Unk0210bc6c *target;
     struct Unk0210bc6c *judge;
 
-    files = func_020383b0();
+    files = GetCookUFiles();
     PrintStepTitle(&gStewFontFiles);
     back = CreatePicture(4, &gStewUp00Files, 0, -1, 0);
     (*(struct Unk02033b1cZ *) gStewPictures).mUnk_a8 = back;
@@ -266,7 +266,7 @@ void StewCreatePictures(void) {
             (*(struct Unk020335b0W *) gStewPictures).mPictures[baseSlot]->mPriority = 0x24;
             StewScatterPiece(baseSlot);
         }
-        func_02037748(gStewPictures, 6, 0x39, 0x19);
+        SetPicturePrioritiesByY(gStewPictures, 6, 0x39, 0x19);
     }
     for (piece = 0; piece < gStewRecipe->mSetCount * 3; piece++) {
         slot = piece + 0x3f;

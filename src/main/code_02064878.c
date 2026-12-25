@@ -430,7 +430,7 @@ s32 func_020649d0(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b4, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -451,7 +451,7 @@ void func_0206491c(void) {
     b0[0].mSource.mPaletteName[0x16] = data_02112990 + 0x30;
     LoadPictureFiles(&b0[0], &data_02112994);
     LoadPictureFiles(&b0[1], &data_021129fc);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadYaji();
     LoadFontFiles(2, data_02112a64);
 }
@@ -474,11 +474,11 @@ void func_02064878(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(data_02112a64);
-    AddTask(func_02038288, 0x15);
+    AddTask(InitClock, 0x15);
     if (GetCooking()->mCookMode == 4) {
-        func_02038394(0xe10);
+        SetClockFrameCount(0xe10);
     } else {
-        func_02038394(0x708);
+        SetClockFrameCount(0x708);
     }
     func_0206d550(0x26, 5);
     func_020646ec();

@@ -33,7 +33,7 @@ s32 SauteLoadScreen(void) {
     InitDisplayAndVramPools();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadPaletteRange(0, 1, 5, 4, gSauteBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     power = reg_GX_POWCNT & ~0x8000;
@@ -72,7 +72,7 @@ void SauteLoad(void) {
     LoadPictureFiles(&names[1], &gSauteSp10Files);
     LoadPictureFiles(&names[2], &gSauteUp10Files);
     LoadPictureFiles(&names[3], &gSauteBKsp00Files);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontFiles(2, &gSauteFontFiles);
     LoadFontFiles(1, &gSauteMainFontFiles);
 }

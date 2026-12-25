@@ -49,17 +49,17 @@ void CookAmountShowAmounts(void) {
         if (work->mTextFrames == i * 0x64) {
             func_020537ac(gCookAmountNextText, texts[GetLanguage()][i - 1]);
             InsertNumber((char *) gCookAmountNextText, work->mAmounts[i]);
-            func_02037cf4(gCookAmountNextText);
+            SetBubbleText(gCookAmountNextText);
             return;
         }
     }
     if (work->mTextFrames == work->mAmountCount * 0x64) {
-        func_02037cf4(closing[GetLanguage()]);
+        SetBubbleText(closing[GetLanguage()]);
     }
     if (work->mTextFrames != (work->mAmountCount + 1) * 0x64) {
         return;
     }
-    func_02037f40();
+    HideBubble();
     ShowYajiAnim0(0x14, 0x96);
     *work->mFlagsPtr |= COOK_AMOUNT_TOLD;
     work->mRemoveRequested = TRUE;
@@ -110,14 +110,14 @@ void CookAmountPlay(void) {
             }
             gCookAmountPieceInPan[work->mDraggedIndex] = 1;
             gCookAmountPictures[work->mDraggedIndex + 1]->mPriority = 5;
-            func_02037748(gCookAmountPictures, gCookAmountPieceCounts[gCookAmountVariant], 1, 5);
+            SetPicturePrioritiesByY(gCookAmountPictures, gCookAmountPieceCounts[gCookAmountVariant], 1, 5);
             PlaySoundEffect(0x29);
             return;
         }
         gCookAmountPictures[dragged]->mX = touch->mX;
         gCookAmountPictures[dragged]->mY = touch->mY;
     }
-    if (func_0203781c(gCookAmountPictures[0x1b], 0xc, 0xc) == 0) {
+    if (IsNearPicturePressed(gCookAmountPictures[0x1b], 0xc, 0xc) == FALSE) {
         return;
     }
     SetPictureCell(gCookAmountPictures[0x1b], 0x14);
@@ -297,6 +297,6 @@ void CookAmountShowResult(void) {
     PlacePicture(gCookAmountPictures[0x1e], 0x80, 0x81, 1);
     OS_SPrintf(text, gCookAmountAnswerFormat, answerLabels[GetLanguage()], BuildNumberString(wanted));
     CreateText(3, 0x80, 0x81, 0, &gCookAmountMainFontFiles, (u8 *) text, -1, 0x10, 1);
-    func_0203773c(result);
+    RecordStepResultWrapper(result);
     work->mUpdateCallback = CookAmountWaitEnd;
 }

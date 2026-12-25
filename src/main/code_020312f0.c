@@ -94,7 +94,7 @@ void func_02031a8c(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -108,9 +108,9 @@ void func_02031a00(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(func_020317b8, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_020319c0;
     SetDisplaysOn(1);
 }
@@ -139,7 +139,7 @@ s32 func_02031918(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], NULL);
     LoadBackground(&b4[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, data_020b05e4);
@@ -169,7 +169,7 @@ void func_02031878(void) {
     LoadPictureFiles(&b0[4], &data_0210b478);
     LoadPictureFiles(&b0[5], &data_0210b4e0);
     LoadPictureFiles(&b0[3], &data_0210b410);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -228,7 +228,7 @@ void func_02031694(void) {
     struct Unk0210bc6c *v4;
     struct Unk0210bc6c *v5;
 
-    v1 = func_020383b0();
+    v1 = GetCookUFiles();
     PrintStepTitle(&data_0210b4e0);
     v2 = CreatePicture(4, &data_0210b410, 0, -1, 0);
     data_0210b1cc.mUnk_00[0x2c] = v2;

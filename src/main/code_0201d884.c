@@ -76,7 +76,7 @@ void AdvanceIntro(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            work->mPicture = CreatePicture(1, func_020383a4(), work->mImageIndex, -1, 1);
+            work->mPicture = CreatePicture(1, GetMess02Files(), work->mImageIndex, -1, 1);
             PlacePicture(work->mPicture, 0x80, 0x60, 0);
             work->mPicture->mScaleY = 0;
             flat = work->mPicture;

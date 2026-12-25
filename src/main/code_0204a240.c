@@ -71,7 +71,7 @@ void func_0204a5b4(void) {
     if (v12 <= data_0210faac - 0x96) {
         v13 = v1->mUnk_24;
         if ((v13 & 0x10) != 0 && (v13 & 0x800) != 0) {
-            func_0203773c(2);
+            RecordStepResultWrapper(2);
             FreePictureAndClearPointer(&data_0210fad8.mUnk_f4);
             v1->mUnk_00 = func_0204a1a0;
             v1->mUnk_24 = v1->mUnk_24 | 4;

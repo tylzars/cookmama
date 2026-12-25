@@ -109,7 +109,7 @@ s32 func_02069bac(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b4, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -142,7 +142,7 @@ void func_02069abc(void) {
     } else {
         LoadPictureFiles(&b0[3], &data_021131d8);
     }
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadYaji();
     LoadFontFiles(2, data_02113240);
 }
@@ -167,8 +167,8 @@ void func_02069a00(void) {
 
     v1 = GetCurrentTask();
     PrintStepTitle(data_02113240);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0xe10);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0xe10);
     func_0206d550(0x39, 5);
     func_020697ac();
     for (v2 = 0; v2 < 0x3c; v2++) {
@@ -231,7 +231,7 @@ void func_0206977c(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_020696c0;
 }
 
@@ -242,10 +242,10 @@ void func_020696c0(void) {
     v1 = GetCurrentTask();
     v2 = 0;
     data_020be66c[v1->mUnk_48]();
-    if (v1->mUnk_48 == 0 && (func_02038374() == 2 || v1->mUnk_4c == 5 || v1->mUnk_44 == 0x3c)) {
+    if (v1->mUnk_48 == 0 && (GetClockState() == 2 || v1->mUnk_4c == 5 || v1->mUnk_44 == 0x3c)) {
         v2 = 1;
     }
-    if ((u32) (v1->mUnk_48 - 3) <= 2 && func_02038374() == 2 && v1->mUnk_38 != 2) {
+    if ((u32) (v1->mUnk_48 - 3) <= 2 && GetClockState() == 2 && v1->mUnk_38 != 2) {
         v2 = 1;
     }
     if (v2 != 1) {
@@ -253,7 +253,7 @@ void func_020696c0(void) {
     }
     v1->mUnk_54 = 0;
     FreePicturesWithFlags(0x1000);
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_02069640;
 }
 

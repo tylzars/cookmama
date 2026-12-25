@@ -87,7 +87,7 @@ void func_0205094c(void) {
         v4 = 2;
         data_021108b8->mOutcome = 1;
     }
-    func_0203773c(v4);
+    RecordStepResultWrapper(v4);
     v6 = 0;
     if (v1->mUnk_2c > 0) {
         v7 = data_021108c4;
@@ -99,7 +99,7 @@ void func_0205094c(void) {
             v7++;
         } while (v6 < v1->mUnk_2c);
     }
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_02050918;
 }
 
@@ -111,7 +111,7 @@ void func_02050918(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -131,9 +131,9 @@ void func_02050870(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_02050584, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_02050834;
     SetDisplaysOn(1);
 }
@@ -161,7 +161,7 @@ s32 func_0205078c(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadBackground(&b4[0], 0);
     LoadBackground(&b4[1], 0);
     LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020babc8));
@@ -185,14 +185,14 @@ void func_020506d0(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[2], 0x18, data_021105e8 + 0xa);
+    SetPictureFileNumber(&b0[2], 0x18, data_021105e8 + 0xa);
     LoadPictureFiles(&b0[0], &data_02110648);
     LoadPictureFiles(&b0[1], &data_021106b0);
     LoadPictureFiles(&b0[2], &data_02110718);
     LoadPictureFiles(&b0[3], &data_02110780);
     LoadPictureFiles(&b0[4], &data_021107e8);
     LoadPictureFiles(&b0[5], &data_02110850);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -236,9 +236,9 @@ void func_02050584(void) {
     }
     func_0205054c();
     func_02050234();
-    AddTask(func_02038288, 0x15);
-    func_02038384(1);
-    func_02038394(0x640);
+    AddTask(InitClock, 0x15);
+    SetClockState(1);
+    SetClockFrameCount(0x640);
     v1->mUnk_00 = func_02050560;
 }
 
@@ -308,9 +308,9 @@ void func_0204ff68(void) {
     v1 = GetCurrentTask();
     v2 = GetTouch();
     v3 = GetPressedTouch();
-    if (func_02038374() == 2) {
-        func_0203773c(2);
-        func_02038384(0);
+    if (GetClockState() == 2) {
+        RecordStepResultWrapper(2);
+        SetClockState(0);
         v1->mUnk_00 = func_0204f9f4;
         return;
     }
@@ -365,8 +365,8 @@ void func_0204ff68(void) {
         data_021105ec.mUnk_00[0x12]->mX = -0x32;
     }
     PlaySoundEffect(0x38);
-    func_0203773c((v1->mUnk_24 & 4) != 0 ? 0 : 2);
-    func_02038384(0);
+    RecordStepResultWrapper((v1->mUnk_24 & 4) != 0 ? 0 : 2);
+    SetClockState(0);
     v1->mUnk_24 |= 8;
     v1->mUnk_00 = func_0204f9f4;
 }

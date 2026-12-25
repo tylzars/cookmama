@@ -426,7 +426,7 @@ void UpdateYaji(void) {
             work->mUnk_20->mAlpha = 0x1f;
             work->mUnk_24 = 8;
         } else if (work->mUnk_24 < 0) {
-            if (func_02038374() != 0) {
+            if (GetClockState() != 0) {
                 work->mUnk_28++;
                 if (work->mUnk_28 >= 0xb4) {
                     work->mUnk_28 = 0;

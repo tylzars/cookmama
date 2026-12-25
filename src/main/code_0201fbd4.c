@@ -101,7 +101,7 @@ void SeparateStockLoadBg(void) {
         1};
 
     LoadBackground(&background, NULL);
-    func_02038554();
+    LoadCookUBackgrounds();
 }
 
 void SeparateStockLoad(void) {
@@ -118,7 +118,7 @@ void SeparateStockLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020383bc(0);
+    CreateCookUPictures(0);
     func_0206ce78(&gSeparateStockScore, 0x2710);
     for (fileIndex = 0; fileIndex < 5; fileIndex++) {
         LoadPictureFiles(&fileNames[fileIndex], &gSeparateStockFiles[fileIndex]);
@@ -142,15 +142,15 @@ void AdvanceSeparateStock(void) {
             CreateSeparateStockPictures(work);
             PrintStepTitle(gSeparateStockFontFiles);
             StartSeparateStockControl();
-            AddTask(func_02038288, 0x15);
-            func_02038394(0x474);
+            AddTask(InitClock, 0x15);
+            SetClockFrameCount(0x474);
             work->mState = work->mState + 1;
             break;
         case 1:
             if (IsIntroPlaying() != FALSE) {
                 return;
             }
-            func_02038384(1);
+            SetClockState(1);
             work->mState = work->mState + 1;
             break;
         case 2:
@@ -159,7 +159,7 @@ void AdvanceSeparateStock(void) {
             }
             break;
         case 3:
-            func_02038384(0);
+            SetClockState(0);
             grade = 0;
             score = gSeparateStockScore;
             if (score < 7500.0) {

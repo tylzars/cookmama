@@ -708,9 +708,9 @@ void StewInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(StewStart, 0x10);
-    *(s32 *) ((u8 *) task) = (s32) func_02038100;
+    *(s32 *) ((u8 *) task) = (s32) UpdateSceneRequest;
     *(s32 *) ((u8 *) task + 0x14) = (s32) StewExit;
     SetDisplaysOn(1);
 }

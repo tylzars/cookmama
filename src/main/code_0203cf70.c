@@ -30,7 +30,7 @@ void PlaceOnStickPlay(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     found = 0;
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         work->mUpdateCallback = PlaceOnStickSetResult;
         return;
     }

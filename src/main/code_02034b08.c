@@ -73,7 +73,7 @@ void PanFryCheckToss(void) {
     y = touch->mY;
     if (y <= gPanFryTossGrabY - 0x96 && (work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
         gPanFryStage->mOutcome = 1;
-        func_0203773c(2);
+        RecordStepResultWrapper(2);
         FreePictureAndClearPointer(&gPanFryPictures.mUnk_0c);
         work->mUpdateCallback = PanFryThrowPan;
         work->mFlags = work->mFlags | PANFRY_FLAG_THROWN;
@@ -284,6 +284,6 @@ void PanFryWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mRemoveRequested = 1;
 }

@@ -94,7 +94,7 @@ void func_020474f0(void) {
     v2 = GetTouch();
     v3 = GetPressedTouch();
     v4 = 0;
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         func_020470e0();
         return;
     }
@@ -105,7 +105,7 @@ void func_020474f0(void) {
         v1->mUnk_2c = v3->mX;
         v1->mUnk_2e = v3->mY;
     }
-    if (func_020378e0(data_0210f358.mUnk_00, 0x28, 0x28) != 0) {
+    if (IsNearPictureDown(data_0210f358.mUnk_00, 0x28, 0x28) != FALSE) {
         v5 = v1->mUnk_2c;
         v6 = v2->mX;
         if (v6 == v5 && v2->mY == v1->mUnk_2e) {
@@ -305,8 +305,8 @@ void func_020470e0(void) {
         v4->mStage.mPoints = v2;
         data_0210f354->mStage.mOutcome = 1;
     }
-    func_0203773c(v3);
-    func_02038384(0);
+    RecordStepResultWrapper(v3);
+    SetClockState(0);
     v1->mUnk_00 = func_020470ac;
 }
 
@@ -318,7 +318,7 @@ void func_020470ac(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -332,9 +332,9 @@ void func_02047020(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_02046e6c, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_02046fe4;
     SetDisplaysOn(1);
 }
@@ -362,7 +362,7 @@ s32 func_02046f78(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b0[0], 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -383,7 +383,7 @@ void func_02046ef8(void) {
     LoadPictureFiles(&b0[1], &data_0210f21c);
     LoadPictureFiles(&b0[2], &data_0210f284);
     LoadPictureFiles(&b0[3], &data_0210f2ec);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -409,9 +409,9 @@ void func_02046e6c(void) {
     v1->mUnk_24 = 5;
     func_02046e28();
     func_02046bdc();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x12c);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x12c);
     v1->mUnk_00 = func_02046e3c;
 }
 
@@ -422,7 +422,7 @@ void func_02046e3c(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = PourHotWaterPlay;
 }
 

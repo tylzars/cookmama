@@ -277,7 +277,7 @@ s32 func_020634c8(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b4, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 9, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -299,7 +299,7 @@ void func_0206343c(void) {
     LoadPictureFiles(&b0[1], (struct PictureFiles *) &data_021127ec);
     LoadPictureFiles(&b0[2], (struct PictureFiles *) (&data_02112854));
     LoadPictureFiles(&b0[3], &data_021128bc);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadYaji();
     LoadFontFiles(2, &data_02112924);
 }
@@ -323,8 +323,8 @@ void func_0206335c(void) {
     s32 b0[5] = {40, 30, 25, 20, 15};
 
     PrintStepTitle(&data_02112924);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0x4b0);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0x4b0);
     if (v2->mCookMode == 4) {
         data_0211277c = b0[v2->mStage.mStageIndex];
     } else {
@@ -378,7 +378,7 @@ void func_020630f8(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     ShowYaji(0x88, 0x60, 0, 4);
     *v1 = func_02063010;
 }
@@ -407,7 +407,7 @@ void func_02063010(void) {
     if (v4 == 3) {
         return;
     }
-    if (func_02038374() != 2 && v1->mUnk_60 + v1->mUnk_64 != 4) {
+    if (GetClockState() != 2 && v1->mUnk_60 + v1->mUnk_64 != 4) {
         if (GetCooking()->mCookMode != 4) {
             return;
         }
@@ -416,7 +416,7 @@ void func_02063010(void) {
         }
     }
     v1->mUnk_6c = 0;
-    func_02038384(0);
+    SetClockState(0);
     v1->mUnk_00 = func_02062f34;
 }
 

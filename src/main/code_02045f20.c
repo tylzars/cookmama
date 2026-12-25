@@ -45,12 +45,12 @@ void PourHotWaterPlay(void) {
 
     work = GetCurrentTask();
     GetTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         PourHotWaterSetResult();
         return;
     }
     if ((work->mFlags & POUR_HOT_WATER_FLAG_POURING) == 0) {
-        if (func_0203781c(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == 0) {
+        if (IsNearPicturePressed(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == FALSE) {
             return;
         }
         if (work->mPourFrames < 0xd2) {
@@ -88,7 +88,7 @@ void PourHotWaterPlay(void) {
             PlacePicture(gPourHotWaterPictures.mOverflowPicture, 0x70, 0x54, 7);
         }
     }
-    if (func_0203781c(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == 0) {
+    if (IsNearPicturePressed(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == FALSE) {
         return;
     }
     if (work->mPourFrames < 0xd2) {
@@ -118,8 +118,8 @@ void PourHotWaterSetResult(void) {
         goal = work->mGoalLevel;
         result = level <= goal - 4 || goal + 4 <= level ? 2 : level <= goal - 1 || goal + 1 <= level;
     }
-    func_0203773c(result);
-    func_02038384(0);
+    RecordStepResultWrapper(result);
+    SetClockState(0);
     work->mUpdateCallback = PourHotWaterWaitEnd;
 }
 
@@ -131,7 +131,7 @@ void PourHotWaterWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = TRUE;
 }
 
@@ -157,9 +157,9 @@ void ArrangePlateInit(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     AddTask(ArrangePlateStart, 0x10);
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = ArrangePlateExit;
     SetDisplaysOn(1);
 }
@@ -210,7 +210,7 @@ s32 ArrangePlateLoadScreen(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&backgrounds[0], 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     power = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = power;
@@ -226,12 +226,12 @@ void ArrangePlateLoad(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&pictureNames[1], 0x18, gArrangePlateVariant + 0xa);
+    SetPictureFileNumber(&pictureNames[1], 0x18, gArrangePlateVariant + 0xa);
     LoadPictureFiles(&pictureNames[0], &gArrangePlateKsp02Files);
     LoadPictureFiles(&pictureNames[1], &gArrangePlateSp10Files);
     LoadPictureFiles(&pictureNames[2], &gArrangePlateMainFontFiles);
     LoadPictureFiles(&pictureNames[3], &gArrangePlateFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -326,7 +326,7 @@ void ArrangePlatePlay(void) {
         PlaySoundEffect(1);
         SetPictureCell(gArrangePlatePictures.mFinishPicture, 0x16);
         result = (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) != 0 ? 0 : 2;
-        func_0203773c(result);
+        RecordStepResultWrapper(result);
         work->mUpdateCallback = ArrangePlateWaitEnd;
         return;
     }

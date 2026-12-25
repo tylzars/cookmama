@@ -74,12 +74,12 @@ void AddIngredientsStart(void) {
         work->mOrder[pick + 1] = work->mOrder[0];
         work->mOrder[0] = held;
     }
-    AddTask(func_02038288, 0x15);
+    AddTask(InitClock, 0x15);
     if (scene->mCookMode == 4) {
         saved = scene->mStage.mStageIndex * 0x3c;
-        func_02038394((s16) (gAddIngredientsCount * (0xb4 - saved / 4)));
+        SetClockFrameCount((s16) (gAddIngredientsCount * (0xb4 - saved / 4)));
     } else {
-        func_02038394((s16) (gAddIngredientsCount * 0xb4));
+        SetClockFrameCount((s16) (gAddIngredientsCount * 0xb4));
     }
     work->mUpdateCallback = AddIngredientsWaitStart;
 }
@@ -109,7 +109,7 @@ void AddIngredientsWaitStart(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     AddTask(AddIngredientsPromptInit, 0x11)->mUnk_24 = (s32) handler;
     *handler = AddIngredientsPlay;
 }
@@ -121,10 +121,10 @@ void AddIngredientsPlay(void) {
     if (work->mPromptRequested != FALSE) {
         return;
     }
-    if (func_02038374() != 2 && work->mAddedCount != gAddIngredientsCount && work->mMissCount < 3) {
+    if (GetClockState() != 2 && work->mAddedCount != gAddIngredientsCount && work->mMissCount < 3) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     work->mUpdateCallback = AddIngredientsWaitEnd;
 }
 
@@ -237,7 +237,7 @@ void AddIngredientsItemDrag(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (func_02038374() == 0) {
+    if (GetClockState() == 0) {
         return;
     }
     parent = work->mAddIngredientsWork;
@@ -317,7 +317,7 @@ void AddIngredientsShowMiss(void) {
     struct Unk0210bc6c *mark;
 
     work = GetCurrentTask();
-    mark = CreatePicture(4, func_020383b0(), 0, 2, 0);
+    mark = CreatePicture(4, GetCookUFiles(), 0, 2, 0);
     mark->mX = work->mAddIngredientsWork->mMissCount * 0x28 + 0x20;
     mark->mY = 0xc0;
     PlaySoundEffect(0xa);

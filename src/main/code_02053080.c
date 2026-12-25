@@ -122,7 +122,7 @@ void func_020537e8(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -177,9 +177,9 @@ void func_020536b0(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
+    RequestNextScene(0);
     AddTask(func_02053408, 0x10);
-    v1->mUnk_00 = func_02038100;
+    v1->mUnk_00 = UpdateSceneRequest;
     v1->mUnk_14 = func_02053674;
     SetDisplaysOn(1);
 }
@@ -206,7 +206,7 @@ s32 func_02053608(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     LoadBackground(&b0, 0);
-    func_02038554();
+    LoadCookUBackgrounds();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -224,14 +224,14 @@ void func_02053524(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER", 0, 0, {0}, 20992, 1024}},
     };
 
-    func_020379c8(&b0[0], 0x18, data_020bb258[data_02110da8].mUnk_00);
-    func_020379c8(&b0[1], 0x18, data_020bb258[data_02110da8].mUnk_02);
+    SetPictureFileNumber(&b0[0], 0x18, data_020bb258[data_02110da8].mUnk_00);
+    SetPictureFileNumber(&b0[1], 0x18, data_020bb258[data_02110da8].mUnk_02);
     LoadPictureFiles(&b0[0], &data_02110de8);
     LoadPictureFiles(&b0[1], &data_02110e50);
     LoadPictureFiles(&b0[2], &data_02110eb8);
     LoadPictureFiles(&b0[3], &data_02110f20);
     LoadPictureFiles(&b0[4], &data_02110f88);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -270,9 +270,9 @@ void func_02053408(void) {
     }
     func_020533b8();
     func_02053080();
-    AddTask(func_02038288, 0x15);
-    func_02038384(0);
-    func_02038394(0x3e8);
+    AddTask(InitClock, 0x15);
+    SetClockState(0);
+    SetClockFrameCount(0x3e8);
     v1->mUnk_00 = func_020533d8;
 }
 
@@ -283,7 +283,7 @@ void func_020533d8(void) {
     if (IsIntroPlaying() != 0) {
         return;
     }
-    func_02038384(1);
+    SetClockState(1);
     *v1 = func_02052b00;
 }
 

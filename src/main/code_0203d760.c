@@ -77,7 +77,7 @@ void CoatWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     task->mUnk_10 = TRUE;
 }
 
@@ -119,14 +119,14 @@ void PlaceOnStickInit(void) {
             PlacePicture(gPlaceOnStickPictures.mPictures[i + 0xc], (s16) (i / 6 * 0x16 + 0xdc), -0x32, 2);
         }
     }
-    AddTask(func_02038288, 0x15);
-    func_02038384(1);
+    AddTask(InitClock, 0x15);
+    SetClockState(1);
     func_0206d550(0x1d, 3);
-    func_020380f0(NULL);
+    RequestNextScene(NULL);
     work = (struct Unk0203ddb4W *) AddTask(PlaceOnStickStart, 0x10);
     work->mCorrectCount = 0;
     work->mRoundCount = 0;
-    task->mUnk_00 = func_02038100;
+    task->mUnk_00 = UpdateSceneRequest;
     task->mUnk_14 = PlaceOnStickExit;
     SetDisplaysOn(TRUE);
 }
@@ -156,7 +156,7 @@ s32 PlaceOnStickLoadScreen(void) {
     InitDisplayAndVramPools();
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
-    func_02038554();
+    LoadCookUBackgrounds();
     LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gPlaceOnStickBgPaletteName));
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     power = reg_GX_POWCNT & ~0x8000;
@@ -175,15 +175,15 @@ void PlaceOnStickLoad(void) {
     };
 
     if (gPlaceOnStickVariant == 0) {
-        func_020379c8(&names[1], 0x18, 0xb);
+        SetPictureFileNumber(&names[1], 0x18, 0xb);
     } else {
-        func_020379c8(&names[1], 0x18, 0xa);
+        SetPictureFileNumber(&names[1], 0x18, 0xa);
     }
     LoadPictureFiles(&names[0], &gPlaceOnStickSp00Files);
     LoadPictureFiles(&names[1], &gPlaceOnStickSp10Files);
     LoadPictureFiles(&names[2], &gPlaceOnStickMainFontFiles);
     LoadPictureFiles(&names[3], &gPlaceOnStickFontFiles);
-    func_020383bc(0);
+    CreateCookUPictures(0);
     LoadFontPalette(3);
 }
 
@@ -240,8 +240,8 @@ void PlaceOnStickStart(void) {
         gPlaceOnStickPieces[i].mTakenFromTray = 0;
         gPlaceOnStickPieces[i].mStacked = 0;
     }
-    func_02038394((s16) (work->mStickCount * 0x4b0));
-    func_02038384(1);
+    SetClockFrameCount((s16) (work->mStickCount * 0x4b0));
+    SetClockState(1);
     for (stick = 0; stick < work->mStickCount; stick++) {
         for (level = 0; level < 4; level++) {
             work->mPlacedKinds[stick][level] = -1;
@@ -306,7 +306,7 @@ void PlaceOnStickWaitTouch(void) {
 
     work = GetCurrentTask();
     press = GetPressedTouch();
-    if (func_02038374() == 2) {
+    if (GetClockState() == 2) {
         work->mUpdateCallback = PlaceOnStickSetResult;
         return;
     }
@@ -317,7 +317,7 @@ void PlaceOnStickWaitTouch(void) {
         FreePictureAndClearPointer(&gPlaceOnStickPictures.mPictures[i + 0x30]);
     }
     gPlaceOnStickPictures.mPromptPicture->mY = 0xc8;
-    func_02038384(0);
+    SetClockState(0);
     StopSound(0xe);
     StopSound(0xf);
     StopSound(0x10);

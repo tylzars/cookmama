@@ -85,8 +85,8 @@ void SauteStart(void) {
     handler = GetCurrentTask();
     PrintStepTitle(&gSauteFontFiles);
     CreateCaption(&gSauteBKsp00Files, &gSauteMainFontFiles);
-    AddTask(func_02038288, 0x15);
-    func_02038394(0xe10);
+    AddTask(InitClock, 0x15);
+    SetClockFrameCount(0xe10);
     index = 0;
     recipe = gSauteRecipe;
     gSauteIngredientCount = index;
@@ -180,7 +180,7 @@ void SauteWaitStart(void) {
         anim = gSauteRecipe->mIngredients[slot] != 0x1f ? 6 : 7;
         func_0206d8ac(slot, &gSauteSp10Files, 0xe0, (slot << 5) + 0x20, anim);
     }
-    func_02038384(1);
+    SetClockState(1);
     PlaySoundEffect(0x35);
     *handler = SautePlay;
 }
@@ -304,10 +304,10 @@ void SautePlay(void) {
         SetPictureCell(work->mFinishPicture, 4);
         finished = 1;
     }
-    if (func_02038374() != 2 && finished != 1) {
+    if (GetClockState() != 2 && finished != 1) {
         return;
     }
-    func_02038384(0);
+    SetClockState(0);
     work->mUnk_00 = SauteWaitEnd;
 }
 
@@ -355,7 +355,7 @@ void SauteShowCookMark(s32 index, s32 cookLevel) {
     }
     column = 0x20 - gSauteIngredientCount * 6;
     column = column / 2 + 3;
-    work->mPictures[index + 2] = CreatePicture(4, func_020383b0(), 0, cookLevel, 0);
+    work->mPictures[index + 2] = CreatePicture(4, GetCookUFiles(), 0, cookLevel, 0);
     work->mPictures[index + 2]->mX = index * 0x30 + (column << 3) - 8;
     work->mPictures[index + 2]->mY = 0xc0;
     work->mPictures[index + 2]->mPriority = 0;

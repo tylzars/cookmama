@@ -67,12 +67,12 @@ void TossPanServe(void) {
         AddTask(TossPanUpdateEffects, 0x15);
         gTossPanPictures.mFoodPicture->mY = 0x5c;
         gTossPanPictures.mFoodPicture->mAngle = 0;
-        func_0203773c(0);
+        RecordStepResultWrapper(0);
         work->mUpdateCallback = TossPanWaitEnd;
         return;
     }
     AddTask(TossPanDropFood, 0x15);
-    func_0203773c(2);
+    RecordStepResultWrapper(2);
     work->mUpdateCallback = TossPanWaitEnd;
 }
 
@@ -139,6 +139,6 @@ void TossPanWaitEnd(void) {
     if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(AdvanceCooking);
+    RequestNextScene(AdvanceCooking);
     work->mUnk_10 = TRUE;
 }
