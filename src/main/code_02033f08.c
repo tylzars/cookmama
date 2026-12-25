@@ -454,7 +454,7 @@ void func_02033f08(void) {
     }
     *(u8 *) ((u8 *) v2 + 0x31) = 3;
     v6 = *(s16 *) ((u8 *) &data_0210b874);
-    *(s32 *) ((u8 *) data_0210b880) = v6 * 0x78 + (s32) data_020b34e4;
+    data_0210b880 = (struct Unk02032a5cY *) (v6 * 0x78 + (s32) data_020b34e4);
     *(s32 *) ((u8 *) &data_0210b87c) = v6 * 0x24 + (s32) data_020b21c4;
     func_02033e20();
     func_02033d64();

@@ -45,21 +45,22 @@ struct Unk02033c40Z {
     /* 00 */ s32 (*mUnk_00)();
     /* 04 */ s32 pad_04[8];
     /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
+    /* 28 */ s16 mUnk_28;
     /* 2a */ u8 pad_2a[0x2];
     /* 2c */ s32 mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ s16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
+    /* 34 */ s16 mUnk_34;
+    /* 36 */ s16 mUnk_36;
+    /* 38 */ s16 mUnk_38;
+    /* 3a */ s16 mUnk_3a;
+    /* 3c */ s16 mUnk_3c;
+    /* 3e */ s16 mUnk_3e;
+    /* 40 */ s16 mUnk_40;
+    /* 42 */ s16 mUnk_42;
+    /* 44 */ s16 mUnk_44;
+    /* 46 */ s16 mUnk_46;
+    /* 48 */ s16 mUnk_48[24];
 };
 
 struct Unk02033d64X {

@@ -45,7 +45,7 @@ extern s32 (*data_020d3f08)();
 extern s32 data_020d3f0c;
 extern s32 data_020d3f10;
 extern s32 data_020d3f14[];
-extern struct Unk020d34c4 data_020d3f3c;
+extern struct Unk020d34c4 data_020d3f3c[];
 extern u8 data_020d3fa4[];
 extern u8 data_020d4074[];
 extern u8 data_020d40dc[];

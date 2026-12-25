@@ -39,7 +39,7 @@ void func_02020c10(void) {
     func_0202dd48();
     func_0202b0f0();
     func_0202c59c();
-    v1 = &data_020d4158;
+    v1 = data_020d4158;
     v2 = 0;
     do {
         func_0202e5e0(v1);
@@ -53,7 +53,7 @@ s32 func_02020bb4(void) {
 
     func_0202c490();
     func_0202c3c4();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
@@ -96,7 +96,7 @@ void func_02020a80(void) {
     v3 = func_020537a0(v2) - 6;
     v2[v3] = v1 + 0x30;
     for (v4 = 0; v4 < 5; v4++) {
-        func_0202e0b8(&b0.mUnk_00[v4], &(&data_020d4158)[v4]);
+        func_0202e0b8(&b0.mUnk_00[v4], &data_020d4158[v4]);
     }
     func_0202e38c(3);
 }
@@ -154,7 +154,7 @@ void func_02020960(void) {
 }
 
 void func_020208a8(struct Unk0201fbf8Z *a0) {
-    a0->mUnk_24 = func_0202b024(1, &data_020d4158, 2, -1, 0);
+    a0->mUnk_24 = func_0202b024(1, data_020d4158, 2, -1, 0);
     func_0202b014(a0->mUnk_24, 0x80, 0x60, 0x1e);
     a0->mUnk_28 = func_0202b024(1, data_020d41c0, 0, -1, 0);
     func_0202b014(a0->mUnk_28, 0x80, 0x60, 0x14);

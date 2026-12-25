@@ -90,7 +90,7 @@ extern struct Unk0201ec00_108 data_020aa3f0[];
 extern s32 data_020d3ae8;
 extern s32 data_020d3aec;
 extern s32 data_020d3af0;
-extern struct Unk020d34c4 data_020d3af4;
+extern struct Unk020d34c4 data_020d3af4[];
 extern u8 data_020d3e34[];
 
 void func_0201e4c8(struct Unk0201e4c8 *a0);

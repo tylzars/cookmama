@@ -69,7 +69,7 @@ void func_0201f368(void) {
     func_0202dd48();
     func_0202b0f0();
     func_0202c59c();
-    v1 = &data_020d3af4;
+    v1 = data_020d3af4;
     v2 = 0;
     do {
         func_0202e5e0(v1);
@@ -83,9 +83,9 @@ s32 func_0201f2b4(void) {
 
     func_0202c490();
     func_0202c3c4();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 0x20, 0xa, 7);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1a00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xa, 7);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xd, 4);
     v1 = reg_GX_POWCNT & ~0x8000;
@@ -113,7 +113,7 @@ void func_0201f1a4(void) {
 
     b0 = data_02080e90;
     for (v1 = 0; v1 < 0xa; v1++) {
-        func_0202e0b8(&b0.mUnk_00[v1], &(&data_020d3af4)[v1]);
+        func_0202e0b8(&b0.mUnk_00[v1], &data_020d3af4[v1]);
     }
     func_0202e38c(3);
 }

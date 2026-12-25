@@ -54,7 +54,7 @@ void func_0201efb8(void) {
     v2 = v1->mUnk_20;
     switch (v2) {
         case 0:
-            v1->mUnk_24 = func_0202b024(1, &data_020d3af4, -1, 0, 1);
+            v1->mUnk_24 = func_0202b024(1, data_020d3af4, -1, 0, 1);
             func_0202b014(v1->mUnk_24, 0x80, 0x14, 0x3c);
             v1->mUnk_24->mUnk_0e = 0;
             v3 = v1->mUnk_24;
@@ -151,7 +151,7 @@ void func_0201ec00(void) {
             if (v2->mUnk_1c < 0xa) {
                 return;
             }
-            v2->mUnk_58 = func_0202b024(1, &data_020d3af4, v2->mUnk_24 + 4, -1, 1);
+            v2->mUnk_58 = func_0202b024(1, data_020d3af4, v2->mUnk_24 + 4, -1, 1);
             func_0201e948(v2, 0);
             v2->mUnk_58->mUnk_0c = 0;
             v2->mUnk_58->mUnk_0e = 0;
@@ -242,7 +242,7 @@ void func_0201e9e8(void) {
                 v4 = (u32) ((v3->mUnk_00 >> 0x10) * 5) >> 0x10;
                 v5 = func_0206eab8();
                 v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-                v1->mUnk_58 = func_0202b024(1, &((u8 *) &data_020d3af4)[v4 + 2],
+                v1->mUnk_58 = func_0202b024(1, &((u8 *) data_020d3af4)[v4 + 2],
                                             (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 0xf) >> 0x10), -1, 1);
                 func_0201e948(v1, v1->mUnk_28);
                 v1->mUnk_58->mUnk_0e = 0;
