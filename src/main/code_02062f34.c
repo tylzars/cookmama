@@ -26,6 +26,11 @@ struct Unk020d34c4 data_021127ec;
 struct Unk020d34c4 data_02112854;
 s32 data_02112990;
 struct Unk020d34c4 data_02112994;
+void (*data_020bd2c8[4])(void) = {func_02062d18, func_02062a74, func_020628cc, func_020626dc};
+void (*data_02112780)();
+struct Unk020d34c4 data_02112784;
+struct Unk020d34c4 data_021128bc;
+struct Unk020d34c4 data_02112924;
 
 void func_02063b84(void) {
     struct Unk02063b84Y *v1;
@@ -296,7 +301,7 @@ void func_0206343c(void) {
     func_0202e0b8(&b0[3], &data_021128bc);
     func_020383bc(0);
     func_0206df2c();
-    func_0206ea34(2, (struct Unk020d34c4 *) data_02112924);
+    func_0206ea34(2, &data_02112924);
 }
 
 void func_02063408(void) {
@@ -317,7 +322,7 @@ void func_0206335c(void) {
     struct Unk020d3328 *v2 = func_020197fc();
     s32 b0[5] = {40, 30, 25, 20, 15};
 
-    func_02019b4c(data_02112924);
+    func_02019b4c(&data_02112924);
     func_0202f564(func_02038288, 0x15);
     func_02038394(0x4b0);
     if (v2->mUnk_16 == 4) {

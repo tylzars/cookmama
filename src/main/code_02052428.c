@@ -1,4 +1,5 @@
 #include "main/code_02052428.h"
+#include "main/code_02053080.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
 #include "main/code_02000b44.h"
@@ -197,7 +198,7 @@ void func_0205267c(void) {
         v3->mUnk_06 = v4->mUnk_06 - 0x1b;
         data_02110db0.mUnk_10->mUnk_08 = data_02110db0.mUnk_14->mUnk_08 + 0x20;
         v5 = data_02110db0.mUnk_10;
-        v6 = data_020bb25e[data_02110da8].mUnk_00;
+        v6 = data_020bb258[data_02110da8].mUnk_06;
         v7 = data_02110db0.mUnk_00->mUnk_06;
         v8 = v5->mUnk_06;
         if (v7 - v6 < v8 && v8 < v7 + v6) {
@@ -228,7 +229,7 @@ void func_0205267c(void) {
     if ((v11 & 4) == 0) {
         if (data_02110db0.mUnk_14->mUnk_08 < data_02110db0.mUnk_00->mUnk_08) {
             if (data_02110db0.mUnk_10->mUnk_08 > data_02110db0.mUnk_0c->mUnk_08 - 0x20) {
-                v16 = data_020bb25e[data_02110da8].mUnk_00;
+                v16 = data_020bb258[data_02110da8].mUnk_06;
                 if (data_02110db0.mUnk_00->mUnk_06 - v16 < data_02110db0.mUnk_10->mUnk_06 &&
                     data_02110db0.mUnk_10->mUnk_06 < data_02110db0.mUnk_00->mUnk_06 + v16) {
                     v1->mUnk_20 = v11 | 4;

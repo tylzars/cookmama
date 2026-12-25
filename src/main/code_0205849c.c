@@ -1,4 +1,5 @@
 #include "main/code_0205849c.h"
+#include "main/code_0205781c.h"
 #include "code_020015b0.h"
 #include "code_020084c8.h"
 #include "fixed_arctangent.h"
@@ -21,6 +22,13 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
+
+s32 (*data_020bbd60[4])() = {func_0205849c, func_02057fd8, func_02057b18, func_02057ae0};
+void (*data_02111914)();
+struct Unk020d34c4 data_02111918;
+struct Unk020d34c4 data_02111980;
+struct Unk020d34c4 data_021119e8;
+struct Unk020d34c4 data_02111a50;
 
 void func_02059084(void) {
     struct Unk02059084Y *v1;

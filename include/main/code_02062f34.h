@@ -147,11 +147,11 @@ struct Unk02063b84Y {
     /* 24 */ s32 mUnk_24;
 };
 
-extern void (*data_020bd2c8[])();
+extern void (*data_020bd2c8[])(void);
 extern void (*data_02112780)();
 extern struct Unk020d34c4 data_02112784;
 extern struct Unk020d34c4 data_021128bc;
-extern u8 data_02112924[];
+extern struct Unk020d34c4 data_02112924;
 extern s32 data_02112990;
 extern struct Unk020d34c4 data_02112994;
 

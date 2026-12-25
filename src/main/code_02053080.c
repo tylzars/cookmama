@@ -29,6 +29,15 @@
 #include "registers.h"
 
 s32 data_02110ff0;
+struct Unk020bb258 data_020bb258[4] = {{0, 10, 4, 41}, {1, 11, 4, 41}, {2, 11, 0, 54}, {3, 11, 6, 46}};
+struct Unk020537e8V data_020bb704[13] = {
+    {10, 4, 1, {250, 100}}, {11, 8, 0, {200}},     {12, 5, 1, {250, 100}}, {13, 10, 0, {200}}, {14, 6, 1, {200, 50}},
+    {15, 6, 1, {200, 50}},  {16, 6, 0, {200}},     {17, 10, 1, {200, 50}}, {18, 10, 0, {200}}, {12, 5, 1, {200, 50}},
+    {20, 8, 1, {200, 50}},  {21, 8, 1, {200, 50}}, {22, 4, 1, {200, 50}},
+};
+struct Unk020d34c4 data_02110eb8;
+struct Unk020d34c4 data_02110f20;
+struct Unk020d34c4 data_02110f88;
 
 void func_020537e8(void) {
     struct Unk020537e8Y *v1;
@@ -214,12 +223,12 @@ void func_02053524(void) {
     };
 
     func_020379c8(&b0[0], 0x18, data_020bb258[data_02110da8].mUnk_00);
-    func_020379c8(&b0[1], 0x18, data_020bb25a[data_02110da8].mUnk_00);
+    func_020379c8(&b0[1], 0x18, data_020bb258[data_02110da8].mUnk_02);
     func_0202e0b8(&b0[0], &data_02110de8);
     func_0202e0b8(&b0[1], &data_02110e50);
     func_0202e0b8(&b0[2], &data_02110eb8);
     func_0202e0b8(&b0[3], &data_02110f20);
-    func_0202e0b8(&b0[4], (struct Unk020d34c4 *) data_02110f88);
+    func_0202e0b8(&b0[4], &data_02110f88);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -278,7 +287,7 @@ void func_020533d8(void) {
 
 s32 func_020533b8(void) {
     func_0202f368();
-    return func_02019b4c(data_02110f88);
+    return func_02019b4c(&data_02110f88);
 }
 
 void func_02053080(void) {
@@ -299,7 +308,7 @@ void func_02053080(void) {
     void *v15;
 
     v1 = func_0202f368();
-    v2 = func_0202b024(1, &data_02110eb8, data_020bb25c[data_02110da8].mUnk_00, -1, 0);
+    v2 = func_0202b024(1, &data_02110eb8, data_020bb258[data_02110da8].mUnk_04, -1, 0);
     data_02110db0.mUnk_00 = (struct Unk0202ae20 *) v2;
     func_0202b014(v2, 0x50, 0x7c, 0x14);
     if (data_02110da8 == 0) {

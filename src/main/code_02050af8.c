@@ -25,6 +25,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020bac26 data_020bac24[3] = {{300, 400, 5}, {480, 360, 6}, {600, 320, 8}};
 struct Unk02050d6cV data_020baeb8[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
                                         {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
 struct Unk020d34c4 data_021109cc;
@@ -32,6 +33,7 @@ struct Unk020d3328 *data_02110b70;
 
 u8 data_020baed8[32] = "data/com/bg/MG_bg01_b00b.NCLR";
 struct Unk02050d6cU data_021108bc;
+struct Unk021108c4 data_021108c4[8];
 struct Unk020d34c4 data_02110964;
 struct Unk020d34c4 data_02110a34;
 struct Unk020d34c4 data_02110a9c;
@@ -211,7 +213,7 @@ void func_020511f4(void) {
         v1->mUnk_2c = (s16) ((u16) (((v4->mUnk_00 >> 0x10) * 2) >> 0x10) + 2);
     } else {
         v1->mUnk_44 = data_020bac24[data_021108b8->mUnk_00].mUnk_00;
-        v1->mUnk_2c = data_020bac28[data_021108b8->mUnk_00].mUnk_00;
+        v1->mUnk_2c = data_020bac24[data_021108b8->mUnk_00].mUnk_04;
     }
     v1->mUnk_30 = 0;
     v1->mUnk_24 = 0;
@@ -252,7 +254,7 @@ void func_020510d8(void) {
     if (v3->mUnk_16 != 4) {
         func_02038394((s16) (v1->mUnk_2c * 0x5a));
     } else {
-        func_02038394(data_020bac26[data_021108b8->mUnk_00].mUnk_00);
+        func_02038394(data_020bac24[data_021108b8->mUnk_00].mUnk_02);
     }
     func_020197fc()->mUnk_1c = 0;
     v1->mUnk_00 = func_020510a4;
@@ -379,7 +381,7 @@ void func_02050af8(void) {
                         func_0202bfe4(data_021108c4[v4].mUnk_00, 7);
                     }
                     data_021108c4[v4].mUnk_00->mUnk_1a = 0x1f;
-                    data_021108d4[v4].mUnk_00 |= 1;
+                    data_021108c4[v4].mUnk_10 |= 1;
                     v1->mUnk_24 |= 2;
                     v1->mUnk_30++;
                     func_0202f564(func_02050a1c, 0x15)->mUnk_24 = v4;

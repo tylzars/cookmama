@@ -361,7 +361,7 @@ void func_02044914(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[0], 0x18, data_020b855e[data_0210e7d4].mUnk_00);
+    func_020379c8(&b0[0], 0x18, data_020b855c[data_0210e7d4].mUnk_02);
     func_0202e0b8(&b0[0], &data_0210e924);
     func_0202e0b8(&b0[1], &data_0210e98c);
     func_0202e0b8(&b0[2], &data_0210e9f4);

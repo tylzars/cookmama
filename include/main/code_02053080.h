@@ -5,7 +5,6 @@
 #include "main/code_02031cc4.h"
 
 struct Unk02053080X;
-struct Unk02053080Y;
 struct Unk02053080Z;
 struct Unk02053408Z;
 struct Unk020537e8V;
@@ -14,7 +13,6 @@ struct Unk020546d8T;
 struct Unk020546d8V;
 struct Unk02081d30B;
 struct Unk020bb258;
-struct Unk020bb25a;
 struct Unk020d34c4;
 struct Unk0210bc6c;
 struct Unk021110bc;
@@ -34,11 +32,6 @@ struct Unk02053080X {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ struct Unk0210bc6c *mUnk_30;
     /* 34 */ struct Unk0210bc6c *mUnk_34;
-};
-
-struct Unk02053080Y {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x6];
 };
 
 struct Unk02053080Z {
@@ -113,12 +106,9 @@ struct Unk020546d8V {
 
 struct Unk020bb258 {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x6];
-};
-
-struct Unk020bb25a {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x6];
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
+    /* 6 */ s16 mUnk_06;
 };
 
 struct Unk021110bc {
@@ -133,12 +123,10 @@ struct Unk021110bc {
 };
 
 extern struct Unk020bb258 data_020bb258[];
-extern struct Unk020bb25a data_020bb25a[];
-extern struct Unk02053080Y data_020bb25c[];
 extern struct Unk020537e8V data_020bb704[];
 extern struct Unk020d34c4 data_02110eb8;
 extern struct Unk020d34c4 data_02110f20;
-extern u8 data_02110f88[];
+extern struct Unk020d34c4 data_02110f88;
 extern s32 data_02110ff0;
 extern struct Unk020546d8T data_02110ffc;
 extern struct Unk021110bc data_021110bc[];
