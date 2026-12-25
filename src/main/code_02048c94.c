@@ -26,6 +26,8 @@
 struct Unk020d34c4 data_0210f7d8;
 struct Unk020d34c4 data_0210f840;
 
+struct Unk0210f8a8 data_0210f8a8;
+
 void func_02049594(void) {
     struct Unk02049594Z *v1;
     struct Unk0210bc6c *v2;

@@ -52,7 +52,7 @@ extern u8 data_020b74f0[];
 extern struct Unk020b77b0 data_020b77b0[];
 extern s16 data_0210d514;
 extern struct Unk020d34c4 data_0210d720;
-extern u8 data_0210d788[];
+extern struct Unk020d34c4 data_0210d788;
 extern s32 data_0210db50;
 extern struct Unk020d34c4 data_0210dba8[5];
 extern struct Unk0203e42cV data_0210db54[2];

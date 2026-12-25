@@ -9,6 +9,9 @@
 #include "sound_fader.h"
 #include "thread_sync_and_console_info_6.h"
 
+OSMessageQueue data_021149f4;
+CaptureParam sCapParam;
+
 void func_0207400c(void) {
     CaptureParam *v1;
     NNSSndFader *v3;

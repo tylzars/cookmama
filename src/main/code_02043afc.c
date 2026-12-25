@@ -22,6 +22,13 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_0210e7d4;
+s16 data_0210e7d8[40];
+s32 data_0210e828[30];
+struct Unk0210bc6c *data_0210e8a0[0x21];
+struct Unk020d34c4 data_0210e924;
+struct Unk020d34c4 data_0210e98c;
+
 s32 func_02044794(void) {
     return func_02019b4c(&data_0210ea5c);
 }

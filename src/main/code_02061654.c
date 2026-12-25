@@ -28,6 +28,8 @@
 #include "registers.h"
 
 void (*data_02112598)();
+struct Unk020d34c4 data_021125dc;
+
 char data_0211259c[64];
 struct Unk020d34c4 data_02112644[1];
 struct Unk020d34c4 data_021126ac[1];

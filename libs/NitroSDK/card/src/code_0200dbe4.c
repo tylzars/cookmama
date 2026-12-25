@@ -1,6 +1,8 @@
 #include "code_0200dbe4.h"
 #include "code_02004b18.h"
 
+struct Unk020c556cB *wm9buf;
+
 s32 func_0200dc18(void) {
     s32 v1;
     struct Unk020c556cB *v2;

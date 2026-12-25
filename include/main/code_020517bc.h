@@ -67,9 +67,9 @@ struct Unk020522fcZ {
 };
 
 extern s16 data_02110b74[];
-extern u8 data_02110c6c[];
-extern u8 data_02110cd4[];
-extern u8 data_02110d3c[];
+extern struct Unk020d34c4 data_02110c6c;
+extern struct Unk020d34c4 data_02110cd4;
+extern struct Unk020d34c4 data_02110d3c;
 
 void func_020517bc(void);
 s32 func_020519cc(u32 a0);

@@ -30,6 +30,8 @@ struct Unk020d34c4 data_0210f900;
 struct Unk020d34c4 data_0210f9d0;
 struct Unk020d34c4 data_0210fa38;
 
+struct Unk020d34c4 data_0210f968;
+
 void func_0204a1a0(void) {
     void (**v1)();
     struct Unk0210bc6c *v2;

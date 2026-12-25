@@ -5,6 +5,8 @@
 #include "code_02002b08.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
+s32 data_020c2b64;
+
 void func_02002bec(void) {
     s32 v1;
 

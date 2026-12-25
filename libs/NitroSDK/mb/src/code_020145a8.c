@@ -6,6 +6,8 @@
 #include "code_0201478c.h"
 #include "thread_scheduler_2.h"
 
+Unk02011324D *mbi_task_work;
+
 void MBi_SetTask(Unk0200fbc4F *a0, void (*a1)(), void (*a2)(), u32 a3) {
     u32 v1;
     Unk02011324D *v2;

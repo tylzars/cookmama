@@ -30,6 +30,11 @@ struct Unk020d3328 *data_0210b548;
 struct Unk020d34c4 data_0210b66c[5];
 struct Unk0210bc6c *data_0210b9f0[2];
 
+s32 data_0210b54c;
+s16 data_0210b550[26];
+s16 data_0210b874;
+struct Unk020b21c4 *data_0210b87c;
+
 void func_020327f8(void) {
     struct Unk020327f8Z *v1;
 
@@ -104,7 +109,7 @@ void func_02032598(void) {
     for (v5 = *v1->mUnk_34 * 3; v5 < (*v1->mUnk_34 + 1) * 3; v5++) {
         v6 = v5 + 0x3f;
         (*(struct Unk02032598V *) data_0210b8ac).mUnk_00[v6] =
-            func_0202b024(1, data_0210ba60, -1, (v5 / 3 + data_0210b87c->mUnk_06) * 3 + 0xb, 0);
+            func_0202b024(1, &data_0210ba60, -1, (v5 / 3 + data_0210b87c->mUnk_06) * 3 + 0xb, 0);
         (*(struct Unk02032598V *) data_0210b8ac).mUnk_00[v6]->mUnk_0a = 5;
         func_020324b4(v6);
     }

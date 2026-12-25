@@ -98,9 +98,9 @@ extern s32 data_02113b64;
 extern s32 data_02113b68;
 extern struct Unk020d34c4 data_02113bd4;
 extern struct Unk020d34c4 data_02113c3c;
-extern u8 data_02113ca4[];
+extern struct Unk020d34c4 data_02113ca4;
 extern struct Unk020d34c4 data_02113d0c;
-extern u8 data_02113d74[];
+extern struct Unk020d34c4 data_02113d74;
 
 void func_02070850(void);
 void func_02070b6c(s32 a0, s32 a1);

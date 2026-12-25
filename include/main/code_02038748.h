@@ -102,7 +102,7 @@ extern s32 data_0210ca50;
 extern struct Unk02038748W data_0210ca54;
 extern struct Unk020d34c4 data_0210cae8;
 extern struct Unk020d34c4 data_0210cb50;
-extern u8 data_0210cbb8[];
+extern struct Unk020d34c4 data_0210cbb8;
 extern struct Unk020b6438 *data_0210cc20;
 extern struct Unk020b6648 *data_0210cc24;
 extern s32 data_0210cc28;

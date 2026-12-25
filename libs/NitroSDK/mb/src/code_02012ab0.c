@@ -15,6 +15,10 @@
 #include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_request_data_pieces.h"
 
+u16 data_020c6130;
+MBiParam *p_mbi_param;
+struct Unk020c613cB *mbc;
+
 void *data_020c6134;
 
 s32 func_02012cc4(void) {

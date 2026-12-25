@@ -6,6 +6,11 @@
 #include "power_request_lock_and_callback.h"
 #include "thread_scheduler_2.h"
 
+volatile s32 PMi_SyncFlag;
+volatile s32 PMi_SleepEndFlag;
+u32 PMi_LCDCount;
+PMiWork PMi_Work;
+
 u16 data_020c4c0c;
 OSMutex data_020c4c34;
 

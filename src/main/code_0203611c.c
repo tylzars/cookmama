@@ -7,18 +7,22 @@
 #include "main/code_020352f4.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020d34c4 data_0210bdd4;
+struct Unk020d34c4 data_0210be3c;
+struct Unk020d34c4 data_0210bea4;
+
 void func_0203611c(void) {
     s32 v6;
     s32 v7;
     struct Unk021139dc *v8;
     struct Unk0210bc6c *v20;
 
-    data_0210bcb4.mUnk_00 = func_0202b024(1, (struct Unk020d34c4 *) data_0210be3c, 1, -1, 0);
+    data_0210bcb4.mUnk_00 = func_0202b024(1, &data_0210be3c, 1, -1, 0);
     func_0202b014(data_0210bcb4.mUnk_00, 0x81, 0x3d, 0xd);
     if (data_0210bc74->mUnk_00 == 0) {
         data_0210bcb4.mUnk_00->mUnk_06 = -0x64;
     }
-    data_0210bcb4.mUnk_0c = func_0202b024(1, (struct Unk020d34c4 *) data_0210bea4, -1, 2, 0);
+    data_0210bcb4.mUnk_0c = func_0202b024(1, &data_0210bea4, -1, 2, 0);
     func_0202b014(data_0210bcb4.mUnk_0c, 0x81, 0x3d, 0x10);
     data_0210bcb4.mUnk_11c = func_0202b024(1, &data_0210bdd4, 9, -1, 0);
     func_0202b014(data_0210bcb4.mUnk_11c, -0x32, 0x9f, 9);
@@ -37,7 +41,7 @@ void func_0203611c(void) {
         func_0202b014(((struct Unk0210bc6c **) &data_0210bcb4)[v7],
                       (u16) (((v8->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x59, 0x47, 0xb);
     }
-    data_0210bcb4.mUnk_04 = func_0202b024(1, (struct Unk020d34c4 *) data_0210be3c, -1, 9, 0);
+    data_0210bcb4.mUnk_04 = func_0202b024(1, &data_0210be3c, -1, 9, 0);
     func_0202b014(data_0210bcb4.mUnk_04, 0x81, 0x3d, 0xc);
     if (data_0210bc74->mUnk_00 == 0) {
         data_0210bcb4.mUnk_04->mUnk_06 = -0x64;
@@ -62,7 +66,7 @@ void func_0203611c(void) {
     func_0202b014(data_0210bcb4.mUnk_f4, 0x74, 0x6c, 0x16);
     data_0210bcb4.mUnk_f8 = func_0202b024(1, &data_0210bdd4, -1, 0xd, 0);
     func_0202b014(data_0210bcb4.mUnk_f8, 0x8e, 0x6c, 0x16);
-    v20 = func_0202b024(1, (struct Unk020d34c4 *) data_0210bea4, 0, 0, 0);
+    v20 = func_0202b024(1, &data_0210bea4, 0, 0, 0);
     data_0210bcb4.mUnk_fc = v20;
     v20->mUnk_06 = -0x32;
 }

@@ -49,6 +49,11 @@ struct Unk0202f35c *func_0205fde8(void) {
     return v7;
 }
 
+s32 data_0211224c;
+struct Unk020d34c4 data_02112254;
+struct Unk020d34c4 data_021122bc;
+struct Unk020d34c4 data_02112324;
+
 s32 data_020bcdf0[4] = {2, 0, 0, 1};
 s32 data_020bce00[4] = {3, 0, 1, 2};
 

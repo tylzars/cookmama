@@ -132,6 +132,9 @@ struct Unk020b6648 data_020b6648[21] = {
      {0x10, 0, 0, 0, 0xf0, 0xff, 0, 0, 0xd0, 0xff, 0, 0, 0, 0, 0, 0, 0, 0,
       0,    0, 0, 0, 0,    0,    0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0}}};
 
+s16 data_0210cc2e[3];
+struct Unk020d34c4 data_0210cca8;
+
 void func_02039ef0(void) {
     struct Unk020226d0 *v1;
     struct Unk02039ef0Y *v2;

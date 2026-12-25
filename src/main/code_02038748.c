@@ -24,13 +24,22 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk0210bc6c *data_0210ca5c[9];
+struct Unk020d34c4 data_0210ca80;
+struct Unk020b6438 *data_0210cc20;
+struct Unk020b6648 *data_0210cc24;
+s32 data_0210cc28;
+struct Unk02038748W data_0210cc34;
+struct Unk0210bc6c *data_0210cc3c[0x1b];
+struct Unk020d34c4 data_0210ce48;
+
 u8 data_020b60e4[32] = "data/com/bg/MG_bg01_a00b.NCLR";
 struct Unk020b5eac data_020b5eac[3] = {{160, 126, 10, 7}, {145, 126, 8, 5}, {158, 116, 9, 7}};
 s32 data_0210ca50;
 struct Unk02038748W data_0210ca54;
 struct Unk020d34c4 data_0210cae8;
 struct Unk020d34c4 data_0210cb50;
-u8 data_0210cbb8[104];
+struct Unk020d34c4 data_0210cbb8;
 
 void func_02039284(void) {
     struct Unk020390acZ *v1;
@@ -255,7 +264,7 @@ void func_02038c38(void) {
     func_020379c8(&b0[0], 0x18, data_0210ca50 + 0xa);
     func_0202e0b8(&b0[1], &data_0210cae8);
     func_0202e0b8(&b0[2], &data_0210cb50);
-    func_0202e0b8(&b0[3], (struct Unk020d34c4 *) data_0210cbb8);
+    func_0202e0b8(&b0[3], &data_0210cbb8);
     func_0202e0b8(&b0[0], &data_0210ca80);
     func_020383bc(0);
     func_0202e38c(3);
@@ -300,7 +309,7 @@ void func_02038b5c(void) {
 }
 
 s32 func_02038b48(void) {
-    return func_02019b4c(data_0210cbb8);
+    return func_02019b4c(&data_0210cbb8);
 }
 
 void func_020389a0(void) {

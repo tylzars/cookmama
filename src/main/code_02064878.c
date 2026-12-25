@@ -28,6 +28,11 @@
 
 struct Unk020d34c4 data_02112a64[1];
 
+void (*data_02112acc)();
+s32 data_02112ad0;
+struct Unk020d34c4 data_02112ad4;
+struct Unk020d34c4 data_02112b3c;
+
 void func_02065420(void) {
     struct Unk020651b4X *v1;
     struct Unk020d3328 *v2;

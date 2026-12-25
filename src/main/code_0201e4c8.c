@@ -14,6 +14,9 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d3aec;
+struct Unk020d34c4 data_020d3af4[8];
+
 s32 data_020d3ae8;
 s32 data_020d3af0;
 struct Unk020aa3ec data_020aa3ec[2][4] = {

@@ -37,6 +37,11 @@ struct Unk020b9878 data_020b9878[2] = {
       {5, 0xc8, 0x2000}, {2, 0xc8, 0x1000}, {6, 0xc8, 0x2000}, {7, 0xc8, 0x800},  {1, 0xc8, 0x1000},
       {7, 0xc8, 0x800},  {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},
       {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0}}}};
+struct Unk020b9ba8 *data_0210fec0;
+struct Unk0210bc6c *data_0210fed0[7];
+struct Unk020d34c4 data_0210ff28;
+struct Unk020d34c4 data_0210ff90;
+
 u8 data_020b9968[32] = "data/com/bg/MG_bg02_b00b.NCLR";
 s32 data_0210fec4;
 struct Unk0204bf10U data_0210fec8;

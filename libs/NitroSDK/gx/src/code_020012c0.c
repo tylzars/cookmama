@@ -2,6 +2,13 @@
 #include "code_0200140c.h"
 #include "registers.h"
 
+u16 data_020c2b50;
+u16 data_020c2b52;
+u16 data_020c2b56;
+u16 data_020c2b58;
+u16 data_020c2b5e;
+u16 data_020c2b60;
+
 u16 data_020c2b4a;
 u16 data_020c2b4c;
 u16 data_020c2b4e;

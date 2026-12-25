@@ -63,7 +63,7 @@ struct Unk0210bc68 {
 extern u8 data_020b05e4[];
 extern struct Unk020d34c4 data_0210b2d8;
 extern struct Unk020d34c4 data_0210b478;
-extern u8 data_0210b4e0[];
+extern struct Unk020d34c4 data_0210b4e0;
 extern s32 data_0210b54c;
 extern s16 data_0210b550[];
 extern struct Unk0210b584 data_0210b584;

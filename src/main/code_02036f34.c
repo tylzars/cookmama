@@ -27,6 +27,11 @@
 #include "registers.h"
 
 struct Unk020b5914 data_020b5914[3] = {{0, 0}, {0, 1}, {4, 0}};
+struct Unk0210c0b0 data_0210c0b0;
+struct Unk0210bc6c *data_0210c0bc[0x12];
+s16 data_0210c104[0x50];
+struct Unk0210bc6c *data_0210c344[0x168];
+
 s32 data_0210c0ac;
 struct Unk020d34c4 data_0210c1a4[4];
 

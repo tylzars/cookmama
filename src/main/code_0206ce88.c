@@ -15,6 +15,9 @@
 #include "main/code_02037b8c.h"
 #include "main/code_02043afc.h"
 
+struct Unk02113844B *data_02113844[0xa];
+struct Unk020d34c4 data_0211386c[1];
+
 char *data_020bedb8 = "data/yama/obj/MG002_ic00.NCLR";
 char data_020bee5c[20] = "%02d_ic%02d.NCGR";
 char data_020bee70[20] = "%02d_ic%02d.NCER";

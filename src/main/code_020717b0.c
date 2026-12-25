@@ -60,6 +60,14 @@ struct Unk020bfaf8 data_020bfaf8[24] = {
     {0, 27, 12, {2, 5, -1, -1}, {0, 1, 2, 2, 0}, {"", "", "", ""}},
     {0, 28, 25, {0, 1, -1, -1}, {1, 3, 2, 2, 0}, {"", "", "", ""}},
 };
+s32 data_02113ddc;
+struct Unk02071e7c *data_02113de4;
+struct Unk020722b8S *data_02113de8;
+struct Unk020d34c4 data_02113e54[1];
+struct Unk020d34c4 data_02113ebc[1];
+struct Unk020d34c4 data_02113f24[1];
+struct Unk020d34c4 data_02113ff4[1];
+
 char *data_020c1fb4[16][5] = {
     {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"},
     {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"},

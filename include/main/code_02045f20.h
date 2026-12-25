@@ -67,7 +67,7 @@ struct Unk020468ccZ {
 extern s16 data_020b8c10[];
 extern struct Unk020d34c4 data_0210efd4;
 extern struct Unk020d34c4 data_0210f0a4;
-extern u8 data_0210f10c[];
+extern struct Unk020d34c4 data_0210f10c;
 extern struct Unk020468ccT data_0210f174;
 
 void func_02045f20(void);

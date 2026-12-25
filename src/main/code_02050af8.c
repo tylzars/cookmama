@@ -27,6 +27,9 @@
 
 struct Unk02050d6cV data_020baeb8[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
                                         {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
+struct Unk020d34c4 data_021109cc;
+struct Unk020d3328 *data_02110b70;
+
 u8 data_020baed8[32] = "data/com/bg/MG_bg01_b00b.NCLR";
 struct Unk02050d6cU data_021108bc;
 struct Unk020d34c4 data_02110964;

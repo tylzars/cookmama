@@ -76,7 +76,7 @@ struct Unk020416dcZ {
 extern u8 data_020b7fd4[];
 extern char data_0210e074[];
 extern struct Unk020d34c4 data_0210e19c;
-extern u8 data_0210e33c[];
+extern struct Unk020d34c4 data_0210e33c;
 extern struct Unk0210bc6c *data_0210e3a8[0x1c];
 
 void func_02040d64(void);

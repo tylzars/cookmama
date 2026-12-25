@@ -4,6 +4,8 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "wireless_beacon_wep_settings.h"
 
+s32 (*data_020c608c)();
+
 s32 data_020c6088;
 u8 data_020c60d0[96];
 

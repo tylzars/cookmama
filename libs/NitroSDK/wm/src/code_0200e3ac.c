@@ -13,6 +13,7 @@
 #include "wireless_init_and_command_send.h"
 #include "wireless_library_init_and_messaging.h"
 
+u16 wmInitialized;
 u8 data_020c5590[40];
 struct Unk0200e3acU data_020c5600[10];
 

@@ -5,6 +5,12 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207b7cc.h"
 
+u16 data_020c2b10 = 0xfffe;
+u16 data_02116544;
+s32 data_02116548;
+s32 data_02116550;
+s32 data_02116554[32];
+
 void func_02078ed0(void) {
     long v1;
 

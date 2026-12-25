@@ -17,6 +17,8 @@
 #include "multiboot_communication.h"
 #include "wireless_beacon_wep_settings.h"
 
+ScanParam gScanParams;
+
 void func_02013138(WirelessMessage *a0) {
     MBiParam *b;
     ScanEntry *f;

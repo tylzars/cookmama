@@ -18,6 +18,11 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d4594;
+s32 data_020d459c;
+s32 data_020d45a0;
+s16 data_020d45a8[82];
+
 u8 data_020d49f4[104];
 u8 data_020d4a5c[104];
 

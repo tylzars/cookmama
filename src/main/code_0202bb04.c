@@ -26,6 +26,8 @@
 #include "sprite_animation_control.h"
 #include "registers.h"
 
+struct Unk0202c610 *data_020e82a0;
+
 s32 func_0202c610(struct Unk0202c610 *a0) {
     if (a0->mUnk_1c == 0) {
         return 0;

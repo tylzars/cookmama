@@ -5,6 +5,9 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202ec14.h"
 
+s32 data_020d4c64;
+s32 data_020d4c6c;
+
 u8 data_020d4ce0[104];
 
 void func_0202692c(void) {

@@ -29,6 +29,10 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0207a3a8.h"
 
+u8 data_021009dc[152];
+u8 data_02100a74[152];
+u8 data_02100b0c[152];
+
 const struct Unk0202e848V data_020819c0 = {{0, 0xc0000}};
 char data_020afa88[12] = "font_base00";
 char data_020afa94[32] = "data/font/obj/font_base00.NCLR";

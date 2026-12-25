@@ -23,6 +23,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 data_02111cec;
+struct Unk020bc3f8 *data_02111cf0;
+
 s32 data_020bc168[7] = {0x1e, 0x23, 0x28, 0x2d, 0xf, 0xc, 0xa};
 char data_02111bf8[32];
 struct Unk020d34c4 data_02111c18;

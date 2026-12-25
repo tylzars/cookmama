@@ -1,6 +1,9 @@
 #include "build_info.h"
 #include "code_020010ac.h"
 
+u8 data_020c2ec0[24];
+u8 data_020c2ed8[40];
+
 #pragma define_section BUILD_INFO_TEXT ".text"                                                                         \
                                        ".bss" abs32 RWX
 #pragma section BUILD_INFO_TEXT begin

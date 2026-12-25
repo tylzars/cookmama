@@ -21,9 +21,9 @@ struct Unk0203feccZ {
 
 extern u8 data_020b7aa8[];
 extern struct Unk020d34c4 data_0210de50;
-extern u8 data_0210df20[];
-extern u8 data_0210df88[];
-extern u8 data_0210dff0[];
+extern struct Unk020d34c4 data_0210df20;
+extern struct Unk020d34c4 data_0210df88;
+extern struct Unk020d34c4 data_0210dff0;
 extern s32 data_0210e058;
 extern struct Unk0210bc6c *data_0210e0b4[0x20];
 

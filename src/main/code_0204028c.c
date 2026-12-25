@@ -18,6 +18,12 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020b7b40[2] = {0xa, 5};
+struct Unk0210b878B *data_0210e05c;
+s16 data_0210e060[10];
+struct Unk0210bc6c *data_0210e0b4[0x20];
+struct Unk020d34c4 data_0210e134;
+
 char data_020b7fc4[8] = "%s : %s";
 char data_020b7fcc[8] = "%s : %s";
 char data_0210e094[32];

@@ -2,6 +2,8 @@
 #include "code_02004850.h"
 #include "code_02004b18.h"
 
+s32 data_020c4c9c;
+
 void func_0200c7c4(s32 a0) {
     data_020c4c9c = a0;
 }

@@ -28,6 +28,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d34c4 data_02110580;
+
 char data_020ba858[16] = "%d_a00a.NCGR";
 char data_020ba868[16] = "%d_a00a.NCLR";
 char data_020ba878[16] = "%d_a00a.NSCR";

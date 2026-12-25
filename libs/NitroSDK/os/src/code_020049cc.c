@@ -4,6 +4,8 @@
 
 s32 (*data_020c2c08)();
 
+OSThread **data_020c2c0c;
+
 void OSi_RescheduleThread(void) {
     OSThreadInfo *v1;
     OSThread *v2;

@@ -27,6 +27,9 @@
 
 struct Unk0204ff68W data_020bab28[4] = {
     {0x88, 0x27, 0xb8, 0x97}, {0x24, 0x83, 0x94, 0xb3}, {8, 0x27, 0x38, 0x97}, {0x24, 0xf, 0x94, 0x3f}};
+struct Unk0204faf0S data_021105ec;
+struct Unk0210b878B *data_021108b8;
+
 u8 data_020babc8[32] = "data/com/bg/MG_bg03_a00b.NCLR";
 s32 data_021105e8;
 struct Unk020d34c4 data_02110648;
@@ -34,7 +37,7 @@ struct Unk020d34c4 data_021106b0;
 struct Unk020d34c4 data_02110718;
 struct Unk020d34c4 data_02110780;
 struct Unk020d34c4 data_021107e8;
-u8 data_02110850[104];
+struct Unk020d34c4 data_02110850;
 
 void func_02050a1c(void) {
     struct Unk0203058cZ *v1;
@@ -188,7 +191,7 @@ void func_020506d0(void) {
     func_0202e0b8(&b0[2], &data_02110718);
     func_0202e0b8(&b0[3], &data_02110780);
     func_0202e0b8(&b0[4], &data_021107e8);
-    func_0202e0b8(&b0[5], (struct Unk020d34c4 *) data_02110850);
+    func_0202e0b8(&b0[5], &data_02110850);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -249,7 +252,7 @@ void func_02050560(void) {
 }
 
 s32 func_0205054c(void) {
-    return func_02019b4c(data_02110850);
+    return func_02019b4c(&data_02110850);
 }
 
 void func_02050234(void) {

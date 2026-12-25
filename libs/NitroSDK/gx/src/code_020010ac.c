@@ -5,6 +5,9 @@
 #include "frame_heap_alloc_and_archive_files.h"
 #include "registers.h"
 
+s32 GXi_DmaId = 3;
+u16 gVramLockId;
+
 s32 func_020010ac(void) {
     s32 v1;
     s32 v2;

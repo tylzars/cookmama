@@ -17,10 +17,13 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020d34c4 data_02110b9c;
+struct Unk020d34c4 data_02110c04;
+
 s16 data_02110b74[4];
-u8 data_02110c6c[104];
-u8 data_02110cd4[104];
-u8 data_02110d3c[104];
+struct Unk020d34c4 data_02110c6c;
+struct Unk020d34c4 data_02110cd4;
+struct Unk020d34c4 data_02110d3c;
 
 void func_02052390(void) {
     struct Unk020226d0 b0[5] = {
@@ -36,9 +39,9 @@ void func_02052390(void) {
 
     func_0202e0b8(&b0[0], &data_02110b9c);
     func_0202e0b8(&b0[1], &data_02110c04);
-    func_0202e0b8(&b0[2], (struct Unk020d34c4 *) data_02110c6c);
-    func_0202e0b8(&b0[3], (struct Unk020d34c4 *) data_02110cd4);
-    func_0202e0b8(&b0[4], (struct Unk020d34c4 *) data_02110d3c);
+    func_0202e0b8(&b0[2], &data_02110c6c);
+    func_0202e0b8(&b0[3], &data_02110cd4);
+    func_0202e0b8(&b0[4], &data_02110d3c);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -86,9 +89,9 @@ void func_020522cc(void) {
 void func_02052234(void) {
     s32 v1;
 
-    func_02019b4c(data_02110d3c);
+    func_02019b4c(&data_02110d3c);
     for (v1 = 0; v1 < 3; v1++) {
-        data_02110b7c.mUnk_00[v1 + 1] = func_0202b024(4, data_02110c6c, 1, -1, 8);
+        data_02110b7c.mUnk_00[v1 + 1] = func_0202b024(4, &data_02110c6c, 1, -1, 8);
         data_02110b7c.mUnk_00[v1 + 1]->mUnk_06 = v1 * 0x14 + 0x14;
         data_02110b7c.mUnk_00[v1 + 1]->mUnk_08 = 0xa0;
         data_02110b7c.mUnk_00[v1 + 1]->mUnk_1a = 0;

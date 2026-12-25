@@ -40,7 +40,7 @@ struct Unk0201d700Z {
     /* 5c */ struct Unk0210bc6c *mUnk_5c;
 };
 
-extern u8 data_020d37a4[];
+extern struct Unk020d34c4 data_020d37a4;
 extern struct Unk020d34c4 data_020d380c;
 extern u8 data_020d39ac[];
 extern u8 data_020d3a14[];

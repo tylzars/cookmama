@@ -19,6 +19,15 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0206fccc.h"
 
+s32 data_020bf654 = 1;
+void (*data_02113b60)();
+struct Unk020d34c4 data_02113b6c;
+struct Unk020d34c4 data_02113bd4;
+struct Unk020d34c4 data_02113c3c;
+struct Unk020d34c4 data_02113ca4;
+struct Unk020d34c4 data_02113d0c;
+struct Unk020d34c4 data_02113d74;
+
 char *data_020bf978[1][24][4] = {
     {
         {"", "", "", ""},
@@ -74,8 +83,8 @@ void func_020713c0(void) {
     s32 v7;
 
     v1 = func_0202f368();
-    func_02019b4c(data_02113ca4);
-    func_02034394(&data_02113d0c, data_02113d74);
+    func_02019b4c(&data_02113ca4);
+    func_02034394(&data_02113d0c, &data_02113d74);
     func_0202f564(func_02038288, 0x15);
     func_02038394(0xe10);
     v2 = 0;

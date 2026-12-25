@@ -13,6 +13,8 @@
 #include "code_02009990.h"
 #include "file_command_handlers.h"
 
+FSArchive *arc_list;
+
 u32 func_020090e8(FSArchive *a0, const char *a1, s32 a2) {
     s32 v1;
     s32 v2;

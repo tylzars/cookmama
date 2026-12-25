@@ -82,7 +82,7 @@ extern struct Unk020d34c4 data_021106b0;
 extern struct Unk020d34c4 data_02110718;
 extern struct Unk020d34c4 data_02110780;
 extern struct Unk020d34c4 data_021107e8;
-extern u8 data_02110850[];
+extern struct Unk020d34c4 data_02110850;
 extern struct Unk0210b878B *data_021108b8;
 extern struct Unk021108c4 data_021108c4[];
 extern struct Unk02050af8V data_021108d0[];

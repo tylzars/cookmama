@@ -19,6 +19,8 @@
 #include "main/code_02000b44.h"
 #include "thread_scheduler_2.h"
 
+struct Unk0200d794Z data_020c5340;
+
 void func_0200d250(CARDiCommon *a0) {
     struct Unk0200d794Z *v1;
     struct Unk0200d250Z *v2;

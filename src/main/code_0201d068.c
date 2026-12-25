@@ -13,6 +13,10 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020d34c4 data_020d37a4;
+struct Unk020d34c4 data_020d380c;
+u8 data_020d39ac[104];
+
 u8 data_020d3a14[104];
 u8 data_020d3a7c[104];
 
@@ -28,11 +32,11 @@ void func_0201d700(struct Unk0201d700Z *a0) {
     if (func_020197fc()->mUnk_16 != 3) {
         return;
     }
-    a0->mUnk_3c = func_0202b024(1, data_020d37a4, 0, -1, 0);
+    a0->mUnk_3c = func_0202b024(1, &data_020d37a4, 0, -1, 0);
     func_0202b014(a0->mUnk_3c, 0x80, 0x60, 0x32);
-    a0->mUnk_40 = func_0202b024(1, data_020d37a4, 1, -1, 0);
+    a0->mUnk_40 = func_0202b024(1, &data_020d37a4, 1, -1, 0);
     func_0202b014(a0->mUnk_40, 0x80, 0x60, 0x33);
-    a0->mUnk_44 = func_0202b024(1, data_020d37a4, 2, -1, 0);
+    a0->mUnk_44 = func_0202b024(1, &data_020d37a4, 2, -1, 0);
     func_0202b014(a0->mUnk_44, 0x80, 0x60, 0x34);
     func_0202bc4c(a0->mUnk_44, 0xf);
 }

@@ -28,6 +28,8 @@
 #include "string_length_count.h"
 #include "registers.h"
 
+s32 data_02110ff0;
+
 void func_020537e8(void) {
     struct Unk020537e8Y *v1;
     struct Unk0210bc6c *v2;

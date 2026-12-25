@@ -11,6 +11,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020d34c4 data_02110448;
+
 static inline u16 func_0204ec4c_inline(u16 a0) {
     struct Unk021139dc *v1;
 

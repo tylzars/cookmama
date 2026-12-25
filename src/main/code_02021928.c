@@ -9,6 +9,8 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_02053080.h"
 
+struct Unk020d34c4 data_020d44a8;
+
 u8 data_020ae538[36] = "data/is/menu/obj/info_U01_oj01.NCLR";
 
 void func_02021ae8(struct Unk02021928Z *a0) {

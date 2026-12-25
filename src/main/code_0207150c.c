@@ -73,6 +73,6 @@ void func_0207150c(void) {
     func_0202e0b8(&b0[2], &data_02113c3c);
     func_0202e0b8(&b0[3], &data_02113d0c);
     func_020383bc(0);
-    func_0206ea34(2, (struct Unk020d34c4 *) data_02113ca4);
-    func_0206ea34(1, (struct Unk020d34c4 *) data_02113d74);
+    func_0206ea34(2, &data_02113ca4);
+    func_0206ea34(1, &data_02113d74);
 }

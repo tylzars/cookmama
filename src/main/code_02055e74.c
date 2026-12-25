@@ -23,7 +23,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-u8 data_02111630[104];
+struct Unk020d34c4 data_02111630;
+
+void (*data_02111698)();
 
 void func_02056afc(void) {
     void (**v1)();
@@ -324,7 +326,7 @@ void func_020560c4(void) {
     func_020383bc(0);
     func_0206df2c();
     func_0206df04(1);
-    func_0206ea34(2, (struct Unk020d34c4 *) data_02111630);
+    func_0206ea34(2, &data_02111630);
 }
 
 void func_02056090(void) {
@@ -344,7 +346,7 @@ void func_0205602c(void) {
     struct Unk0206c5e8W *v1;
 
     v1 = func_0202f368();
-    func_02019b4c(data_02111630);
+    func_02019b4c(&data_02111630);
     func_0202f564(func_02038288, 0x15);
     v1->mUnk_40 = 0x800;
     func_02038394(0x708);

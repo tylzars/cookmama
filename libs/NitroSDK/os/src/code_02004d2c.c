@@ -13,6 +13,9 @@
 #include "frame_heap_alloc_and_archive_files.h"
 #include "thread_scheduler_4.h"
 
+OSThreadInfo OSi_ThreadInfo;
+OSThread OSi_IdleThread;
+
 s32 data_020c2c10;
 OSThread data_020c2ce4;
 u32 data_020c2da4[0x32];

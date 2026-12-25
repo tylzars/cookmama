@@ -13,6 +13,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk0210d0f4 data_0210d0f4[4];
+
 static inline u16 func_0203b054_inline(u16 a0, s16 a1) {
     s32 v1;
 

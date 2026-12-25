@@ -4,6 +4,11 @@
 #include "main/code_0202dfd8.h"
 #include "main/code_0207aba8.h"
 
+const struct Unk0207bd88_112 data_02084cf4[3] = {
+    {{8, 0x10, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}, {{0x10, 0x20, 0x20, 0x40}}};
+const struct Unk0207bd88_113 data_02084d0c[3] = {
+    {{8, 0x10, 0x20, 0x40}}, {{0x10, 0x20, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}};
+
 const s32 data_02084d24[2] = {3, 4};
 const s32 data_02084d2c[8] = {1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80};
 const struct Unk02084d4c data_02084d4c[3] = {{{0, 1, 2, 3}}, {{1, 2, 2, 3}}, {{0, 0, 1, 2}}};

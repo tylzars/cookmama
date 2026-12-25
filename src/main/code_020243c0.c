@@ -13,6 +13,11 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d4588;
+s32 data_020d4590;
+s32 data_020d4598;
+s32 data_020d45a4;
+
 u8 data_020d498c[104];
 
 void func_020243c0(void) {

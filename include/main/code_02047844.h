@@ -28,10 +28,10 @@ struct Unk020481f0Z {
 };
 
 extern struct Unk020d34c4 data_0210f398;
-extern u8 data_0210f468[];
+extern struct Unk020d34c4 data_0210f468;
 extern struct Unk020d34c4 data_0210f4d0;
 extern struct Unk020d34c4 data_0210f538;
-extern u8 data_0210f5a0[];
+extern struct Unk020d34c4 data_0210f5a0;
 extern struct Unk0210bc6c *data_0210f608[0x40];
 
 void func_02047844(void);

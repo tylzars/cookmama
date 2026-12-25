@@ -15,8 +15,8 @@ extern struct Unk020b056c data_020b056c[20];
 extern s16 data_0210b1a4[];
 extern struct Unk0210bc6c *data_0210b2c0[];
 extern struct Unk0210bc6c *data_0210b2d0[];
-extern u8 data_0210b340[];
-extern u8 data_0210b3a8[];
-extern u8 data_0210b410[];
+extern struct Unk020d34c4 data_0210b340;
+extern struct Unk020d34c4 data_0210b3a8;
+extern struct Unk020d34c4 data_0210b410;
 
 void func_0203089c(void);

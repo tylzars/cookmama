@@ -13,6 +13,8 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk020d34c4 *data_021008bc[3];
+
 char data_020afa78[16] = "????????????";
 
 NNSG2dBinaryFileHeader *func_0202dfa0(char *a0, void *a1, s32 a2) {

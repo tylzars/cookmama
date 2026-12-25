@@ -33,6 +33,8 @@ struct Unk020d34c4 data_0210f21c;
 struct Unk020d34c4 data_0210f284;
 struct Unk020d34c4 data_0210f2ec;
 
+struct Unk020d3328 *data_0210f354;
+
 static inline u16 func_02047768_inline(u16 a0) {
     struct Unk021139dc *v1;
 

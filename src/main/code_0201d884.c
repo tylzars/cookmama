@@ -230,7 +230,7 @@ void func_0201dfd0(void) {
         v4++;
         v3++;
     } while (v4 < 7);
-    func_0202e5e0((struct Unk020d34c4 *) data_020d37a4);
+    func_0202e5e0(&data_020d37a4);
 }
 
 s32 func_0201df2c(void) {
@@ -310,10 +310,10 @@ void func_0201dd98(void) {
     };
 
     if (func_020226d0(&b0[0], func_020197fc()->mUnk_00) != 0) {
-        func_0202e0b8(&b0[0], (struct Unk020d34c4 *) data_020d37a4);
+        func_0202e0b8(&b0[0], &data_020d37a4);
         return;
     }
-    func_0202e0b8(&b0[1], (struct Unk020d34c4 *) data_020d37a4);
+    func_0202e0b8(&b0[1], &data_020d37a4);
 }
 
 void func_0201d884(void) {

@@ -19,6 +19,11 @@
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d4f00;
+u8 data_020d5020[104];
+u8 data_020d5088[104];
+u8 data_020d50f0[104];
+
 void (*data_020af3d8[4])() = {func_02027d70, 0, 0, func_020302a0};
 
 void func_02029600(void) {

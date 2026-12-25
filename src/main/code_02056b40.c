@@ -26,6 +26,14 @@
 
 #pragma opt_strength_reduction off
 
+struct Unk020d34c4 data_0211169c;
+struct Unk020d34c4 data_02111704;
+struct Unk020d34c4 data_0211176c;
+struct Unk020d34c4 data_021117d4;
+void (*data_0211183c)();
+struct Unk02111840B *data_02111840;
+struct Unk020d34c4 data_02111844;
+
 void func_02057754(void) {
     struct Unk02057280X *v1;
     s32 v2;

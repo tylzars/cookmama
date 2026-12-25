@@ -26,10 +26,13 @@
 #include "registers.h"
 
 struct Unk020d34c4 data_0210f398;
-u8 data_0210f468[104];
+struct Unk020d34c4 data_0210f468;
 struct Unk020d34c4 data_0210f4d0;
 struct Unk020d34c4 data_0210f538;
-u8 data_0210f5a0[104];
+struct Unk020d34c4 data_0210f5a0;
+
+struct Unk020d34c4 data_0210f400;
+struct Unk0210bc6c *data_0210f608[0x40];
 
 void func_020481f0(void) {
     struct Unk020481f0Z *v1;
@@ -232,10 +235,10 @@ void func_02047e58(void) {
 
     func_0202e0b8(&b0[0], &data_0210f398);
     func_0202e0b8(&b0[1], &data_0210f400);
-    func_0202e0b8(&b0[2], (struct Unk020d34c4 *) data_0210f468);
+    func_0202e0b8(&b0[2], &data_0210f468);
     func_0202e0b8(&b0[3], &data_0210f4d0);
     func_0202e0b8(&b0[4], &data_0210f538);
-    func_0202e0b8(&b0[5], (struct Unk020d34c4 *) data_0210f5a0);
+    func_0202e0b8(&b0[5], &data_0210f5a0);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -281,7 +284,7 @@ void func_02047d1c(void) {
     s32 v1;
     s32 v2;
 
-    func_02019b4c(data_0210f5a0);
+    func_02019b4c(&data_0210f5a0);
     for (v1 = 0; v1 < 3; v1++) {
         v2 = v1 + 0xd;
         ((s32 *) &data_0210f358)[v2] = (s32) func_0202b024(4, &data_0210f4d0, 0, -1, 0);
@@ -319,7 +322,7 @@ void func_02047aac(void) {
     func_0202b014(((struct Unk0210bc6c **) &data_0210f358)[9], -0x32, 0x32, 8);
     ((struct Unk0210bc6c **) &data_0210f358)[10] = func_0202b024(1, &data_0210f400, 9, -1, 0);
     func_0202b014(((struct Unk0210bc6c **) &data_0210f358)[10], -0x32, 0x32, 3);
-    ((struct Unk0210bc6c **) &data_0210f358)[12] = func_0202b024(1, data_0210f468, 0, -1, 0);
+    ((struct Unk0210bc6c **) &data_0210f358)[12] = func_0202b024(1, &data_0210f468, 0, -1, 0);
     func_0202b014(((struct Unk0210bc6c **) &data_0210f358)[12], 0x82, 0x32, 0xd);
 }
 

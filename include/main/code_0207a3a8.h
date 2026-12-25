@@ -93,8 +93,8 @@ struct Unk02084d7c {
     /* 0 */ s32 mUnk_00[4];
 };
 
-extern struct Unk0207bd88_112 data_02084cf4[];
-extern struct Unk0207bd88_113 data_02084d0c[];
+extern const struct Unk0207bd88_112 data_02084cf4[];
+extern const struct Unk0207bd88_113 data_02084d0c[];
 extern const s32 data_02084d24[];
 extern const s32 data_02084d2c[];
 extern const struct Unk02084d4c data_02084d4c[];

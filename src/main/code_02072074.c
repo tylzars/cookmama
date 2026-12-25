@@ -16,6 +16,10 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_020717b0.h"
 
+void (*data_02113de0)();
+struct Unk020d34c4 data_02113dec;
+struct Unk020d34c4 data_02113f8c[1];
+
 void func_02072c7c(void) {
     s32 v2;
     struct Unk020d34c4 *v1;

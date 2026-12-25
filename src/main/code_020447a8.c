@@ -29,6 +29,8 @@
 struct Unk020b8788 data_020b8788 = {{0x64, 0x61, 0x74, 0x61, 0x2f, 0x74, 0x6f, 0x6e, 0x61, 0x6b, 0x69, 0x2f, 0x62,
                                      0x67, 0x2f, 0x4d, 0x47, 0x5f, 0x62, 0x67, 0x35, 0x33, 0x5f, 0x61, 0x30},
                                     {0x30, 0x2e, 0x4e, 0x43}};
+struct Unk020d34c4 data_0210ea5c;
+
 u8 data_020b87a8[8] = "%d.NCGR";
 u8 data_020b87b0[8] = "%d.NSCR";
 u8 data_020b87b8[8] = "%d.NCLR";
@@ -36,8 +38,8 @@ u8 data_020b87c0[36] = "data/tonaki/bg/MG_bg53_a00a.NCLR";
 u8 data_020b8a04[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
 struct Unk020d34c4 data_0210e9f4;
 struct Unk020d34c4 data_0210eac4;
-u8 data_0210eb2c[104];
-u8 data_0210eb94[104];
+struct Unk020d34c4 data_0210eb2c;
+struct Unk020d34c4 data_0210eb94;
 struct Unk02044df4W data_0210ebfc;
 
 void func_020453e0(void) {
@@ -105,10 +107,10 @@ void func_020451f0(void) {
     };
 
     func_0202e0b8(&b0[0], &data_0210eac4);
-    func_0202e0b8(&b0[1], (struct Unk020d34c4 *) data_0210eb2c);
-    func_0202e0b8(&b0[2], (struct Unk020d34c4 *) data_0210eb94);
+    func_0202e0b8(&b0[1], &data_0210eb2c);
+    func_0202e0b8(&b0[2], &data_0210eb94);
     func_020383bc(0);
-    func_02037fd8(data_0210eb94);
+    func_02037fd8(&data_0210eb94);
     func_0202e38c(3);
 }
 
@@ -157,18 +159,18 @@ void func_020450f0(void) {
 }
 
 s32 func_020450dc(void) {
-    return func_02019b4c(data_0210eb94);
+    return func_02019b4c(&data_0210eb94);
 }
 
 void func_02044fd8(void) {
     u32 v1;
 
-    data_0210ebfc.mUnk_00[0] = func_0202b024(3, data_0210eb2c, 0, -1, 0x80);
+    data_0210ebfc.mUnk_00[0] = func_0202b024(3, &data_0210eb2c, 0, -1, 0x80);
     func_0202b014(data_0210ebfc.mUnk_00[0], 0x80, 0x60, 2);
-    data_0210ebfc.mUnk_00[1] = func_0202b024(3, data_0210eb2c, 1, -1, 0);
+    data_0210ebfc.mUnk_00[1] = func_0202b024(3, &data_0210eb2c, 1, -1, 0);
     func_0202b014(data_0210ebfc.mUnk_00[1], 0x80, 0x60, 0);
     func_0202bd2c(data_0210ebfc.mUnk_00[1]);
-    data_0210ebfc.mUnk_328 = func_0202b024(3, data_0210eb2c, 3, -1, 0);
+    data_0210ebfc.mUnk_328 = func_0202b024(3, &data_0210eb2c, 3, -1, 0);
     func_0202b014(data_0210ebfc.mUnk_328, -0x32, 0x60, 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
     v1 = (reg_G2_WINOUT & ~0x3f00) | 0x1f00;

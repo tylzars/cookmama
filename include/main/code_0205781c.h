@@ -41,7 +41,7 @@ struct Unk02057b18Z {
     /* e */ u16 mUnk_0e;
 };
 
-extern u8 data_021118ac[];
+extern struct Unk020d34c4 data_021118ac;
 
 void func_0205781c(void);
 void func_02057860(void);

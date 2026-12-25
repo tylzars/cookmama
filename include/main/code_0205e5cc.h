@@ -91,7 +91,7 @@ extern u8 data_020bcc10[];
 extern struct Unk0205ec20T *data_0211210c;
 extern struct Unk020d34c4 data_02112114;
 extern struct Unk020d34c4 data_0211217c;
-extern u8 data_021121e4[];
+extern struct Unk020d34c4 data_021121e4;
 extern void (*data_02112250)();
 
 void func_0205e5cc(void);

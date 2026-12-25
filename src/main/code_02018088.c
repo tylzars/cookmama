@@ -18,6 +18,9 @@
 #include "main/code_0202dfd8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
+s32 data_020c8180;
+struct Unk020c8188 data_020c8188;
+
 const u8 data_02080acc[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 data_020c8210[45312];
 

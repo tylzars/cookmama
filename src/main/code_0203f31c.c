@@ -13,6 +13,8 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk0210ddc4 data_0210ddc4;
+
 s16 data_0210ddb0[10];
 
 void func_0203f31c(void) {
@@ -161,7 +163,7 @@ void func_0203f31c(void) {
                 v25->mUnk_00 = v25->mUnk_04 * v25->mUnk_00 + v25->mUnk_08;
                 v26 = data_0210ddc4.mUnk_28->mUnk_08 - 0x18 + (u16) ((u32) ((v25->mUnk_00 >> 0x10) * 0x30) >> 0x10);
             } while (func_0203ed34(v24, v26) == 0);
-            data_0210ddc4.mUnk_00[v1->mUnk_2e] = func_0202b024(1, data_0210deb8, -1, 2, 0);
+            data_0210ddc4.mUnk_00[v1->mUnk_2e] = func_0202b024(1, &data_0210deb8, -1, 2, 0);
             func_0202b014(data_0210ddc4.mUnk_00[v1->mUnk_2e], v24, v26, 2);
             v27 = v1->mUnk_2e;
             data_0210ddb0[v27] = data_0210ddc4.mUnk_28->mUnk_08 - data_0210ddc4.mUnk_00[v27]->mUnk_08;

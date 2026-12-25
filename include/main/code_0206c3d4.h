@@ -51,7 +51,7 @@ extern u8 data_020bed98[];
 extern struct Unk020d34c4 data_02113524;
 extern struct Unk020d34c4 data_0211358c;
 extern struct Unk020d34c4 data_0211365c;
-extern u8 data_021136c4[];
+extern struct Unk020d34c4 data_021136c4;
 extern struct Unk0211372cB *data_0211372c;
 extern struct Unk020d34c4 data_02113730;
 

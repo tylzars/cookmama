@@ -1,6 +1,8 @@
 #include "code_02007278.h"
 #include "code_02004b18.h"
 
+struct Unk020c2f6c *sReserveList;
+
 s32 func_020072b8(void) {
     s32 v1;
     s32 v2;

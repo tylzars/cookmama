@@ -26,10 +26,17 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d3328 *data_0210d518;
+s16 data_0210d51c[18];
+struct Unk0210d540 data_0210d540;
+struct Unk020d34c4 data_0210d650;
+struct Unk020d34c4 data_0210d6b8;
+s32 data_0210db50;
+
 u8 data_020b74f0[32] = "data/com/bg/MG_bg01_a00b.NCLR";
 s16 data_0210d514;
 struct Unk020d34c4 data_0210d720;
-u8 data_0210d788[104];
+struct Unk020d34c4 data_0210d788;
 
 void func_0203e074(void) {
     struct Unk0203e074Z *v1;
@@ -174,7 +181,7 @@ void func_0203dc18(void) {
     func_0202e0b8(&b0[0], &data_0210d650);
     func_0202e0b8(&b0[1], &data_0210d6b8);
     func_0202e0b8(&b0[2], &data_0210d720);
-    func_0202e0b8(&b0[3], (struct Unk020d34c4 *) data_0210d788);
+    func_0202e0b8(&b0[3], &data_0210d788);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -259,7 +266,7 @@ void func_0203da04(void) {
 }
 
 void func_0203d9f0(void) {
-    func_02019b4c(data_0210d788);
+    func_02019b4c(&data_0210d788);
 }
 
 void func_0203d810(void) {

@@ -15,6 +15,8 @@
 
 struct Unk0202b4b8X **data_020afa44 = data_020d56a0;
 struct Unk0207754c **data_020afa48 = data_020d52a0;
+struct Unk0210bc6c data_020db2a0[512];
+
 s32 data_020d5290;
 void *data_020d5294;
 struct Unk0210bc6c *data_020d5298;

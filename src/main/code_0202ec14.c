@@ -43,6 +43,9 @@
 #include "sound_heap_allocation_and_levels.h"
 #include "sound_player_control.h"
 
+u8 data_0210aca0[272];
+struct Unk02019480Y data_0210adb0;
+
 u16 data_020afab4 = 0x3e7;
 u8 *data_020afab8 = (u8 *) "/Data/sound/sound_data.sdat";
 struct Unk020afad8 data_020afad8[126] = {

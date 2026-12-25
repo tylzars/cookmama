@@ -28,6 +28,12 @@ struct Unk0210bc6c *data_02110dc4[4];
 struct Unk0210bc6c *data_02110dd4[1];
 struct Unk0210bc6c *data_02110dd8[4];
 
+s16 data_02110da4;
+s16 data_02110da8;
+s16 data_02110dac;
+struct Unk020d34c4 data_02110de8;
+struct Unk020d34c4 data_02110e50;
+
 void func_02052b00(void) {
     struct Unk02052b00Z *v1;
     struct Unk0211399c *v2;

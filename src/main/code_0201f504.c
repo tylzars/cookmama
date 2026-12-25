@@ -13,6 +13,8 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d3f04;
+
 u8 data_020d400c[104];
 
 static inline s32 func_0201f504_inline(u16 a0) {

@@ -66,7 +66,7 @@ struct Unk02056568Z {
     /* 3c */ s32 mUnk_3c;
 };
 
-extern u8 data_02111630[];
+extern struct Unk020d34c4 data_02111630;
 extern void (*data_02111698)();
 extern struct Unk020d34c4 data_02111704;
 

@@ -20,6 +20,10 @@
 #include "touch_panel_calibration_and_sampling.h"
 
 struct Unk0206e94cZ data_020befd4 = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
+void (*data_02113a18)();
+s32 data_02113a1c;
+struct Unk020bf1b4 *data_02113a20;
+
 u8 data_02113994;
 u8 data_02113998;
 struct Unk0211399c data_0211399c;

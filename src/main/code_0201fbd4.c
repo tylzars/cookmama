@@ -23,6 +23,11 @@
 #include "registers.h"
 
 void (*data_020d3f08)();
+s32 data_020d3f0c;
+s32 data_020d3f10;
+s32 data_020d3f14[10];
+struct Unk020d34c4 data_020d3f3c[1];
+
 u8 data_020d3fa4[104];
 u8 data_020d4074[104];
 u8 data_020d40dc[104];

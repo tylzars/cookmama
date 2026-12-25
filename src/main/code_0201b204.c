@@ -12,6 +12,10 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
+void (*data_020d34b8)();
+s32 data_020d34bc;
+struct Unk020d34c4 data_020d34c4;
+
 s32 data_020d34b4;
 s32 data_020d34c0;
 u8 data_020d352c[104];

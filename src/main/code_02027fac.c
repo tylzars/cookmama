@@ -11,6 +11,14 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 
+void (*data_020d4ee8)();
+s32 data_020d4ef8;
+s32 data_020d4efc;
+s32 data_020d4f04;
+s32 data_020d4f0c;
+s32 data_020d4f10;
+struct Unk020d34c4 data_020d4fb8;
+
 void func_02027fac(void) {
     struct Unk020d3328 *v1;
     struct Unk020232a0X *v2;

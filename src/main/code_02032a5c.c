@@ -19,6 +19,10 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+struct Unk0210b878B *data_0210b878;
+struct Unk02032a5cY *data_0210b880;
+s16 data_0210b884[20];
+
 u8 *data_020b26d4[5][36][5] = {
     {
         {(u8 *) "Miso", (u8 *) "Soy sauce", (u8 *) "", (u8 *) "", 0},
@@ -317,9 +321,9 @@ void func_02032a5c(void) {
         v15 = data_0210b880;
         if (v1->mUnk_28 >= v15[(s16) v14].mUnk_02 / data_0210b878->mUnk_00) {
             data_0210b8ac[v1->mUnk_36 + 2] =
-                func_0202b024(4, data_0210bb30, data_020b1dd0[v15[(s16) v14].mUnk_00], -1, 0);
+                func_0202b024(4, &data_0210bb30, data_020b1dd0[v15[(s16) v14].mUnk_00], -1, 0);
             func_0202b014(data_0210b8ac[v1->mUnk_36 + 2], 0xfa, 0xb4, 1);
-            data_0210b8ac[v1->mUnk_36 + 0x16] = func_0202b024(4, data_0210bb30, 9, -1, 1);
+            data_0210b8ac[v1->mUnk_36 + 0x16] = func_0202b024(4, &data_0210bb30, 9, -1, 1);
             func_0202b014(data_0210b8ac[v1->mUnk_36 + 0x16], 0xfa, 0xb4, 1);
             v16 = v1->mUnk_36;
             data_0210b8ac[v16 + 0x16]->mUnk_0c = data_0210b880[(s16) v16].mUnk_04;
@@ -327,7 +331,7 @@ void func_02032a5c(void) {
             if (v17 != 0) {
                 v18 = func_0206d878(v17);
                 v1->mUnk_48[v1->mUnk_40] = v18;
-                func_0206d8ac(v18, data_0210ba60, 0xdc, (s16) ((v18 << 5) + 0x14), v1->mUnk_40 + 7);
+                func_0206d8ac(v18, &data_0210ba60, 0xdc, (s16) ((v18 << 5) + 0x14), v1->mUnk_40 + 7);
                 v1->mUnk_40 = v1->mUnk_40 + 1;
             }
             v1->mUnk_36 = v1->mUnk_36 + 1;
@@ -400,7 +404,7 @@ void func_02032a5c(void) {
                         case 6:
                         case 7:
                             if ((v1->mUnk_24 & 0x1000) != 0) {
-                                v54 = func_0202b024(1, data_0210ba60, v1->mUnk_42 + 0xb, -1, 0);
+                                v54 = func_0202b024(1, &data_0210ba60, v1->mUnk_42 + 0xb, -1, 0);
                                 data_0210b8ac[0x51] = v54;
                                 func_0202b014(v54, 0x81, 0, 4);
                                 v55 = data_0210b880[v39].mUnk_00;
@@ -446,11 +450,11 @@ void func_02032a5c(void) {
                     if (data_0210b880[v39].mUnk_00 == 4) {
                         func_0202ec14(0x2f);
                         v60 = (v1->mUnk_24 & 0x800) != 0 ? 0 : 2;
-                        v61 = func_0202b024(1, data_0210ba60, -1, v60 + 7, 0);
+                        v61 = func_0202b024(1, &data_0210ba60, -1, v60 + 7, 0);
                         v62 = v6 + 0x3f;
                         data_0210b8ac[0x4f] = v61;
                         func_0202b014(v61, 0x81, (s16) (s32) v62, 0x27);
-                        v63 = func_0202b024(1, data_0210ba60, -1, v60 + 8, 0);
+                        v63 = func_0202b024(1, &data_0210ba60, -1, v60 + 8, 0);
                         data_0210b8ac[0x50] = v63;
                         func_0202b014(v63, 0x81, (s16) v62, 1);
                     }

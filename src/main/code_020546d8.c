@@ -25,6 +25,10 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+struct Unk020d34c4 data_02111214;
+struct Unk020d34c4 data_021112e4;
+void (*data_02111484)();
+
 u8 data_020bb7a0[32] = "data/com/bg/MG_bg02_b00b.NCLR";
 struct Unk020d34c4 data_021111ac;
 struct Unk020d34c4 data_0211127c;

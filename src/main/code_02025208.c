@@ -20,6 +20,8 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d458c;
+
 u8 data_020d4b94[104];
 
 void func_02025a3c(void) {

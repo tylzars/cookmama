@@ -20,6 +20,8 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+void (*data_020d4154)();
+
 u8 data_020d41c0[104];
 u8 data_020d4290[104];
 u8 data_020d42f8[104];

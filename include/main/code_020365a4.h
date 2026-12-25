@@ -51,8 +51,8 @@ struct Unk0210c0b0 {
 extern struct Unk020b4cf4 data_020b4cf4[];
 extern struct Unk020b5354 data_020b5354[];
 extern u8 data_020b58f4[];
-extern u8 data_0210bfdc[];
-extern u8 data_0210c044[];
+extern struct Unk020d34c4 data_0210bfdc;
+extern struct Unk020d34c4 data_0210c044;
 extern struct Unk0210c0b0 data_0210c0b0;
 extern struct Unk0210bc6c *data_0210c0bc[0x12];
 extern s16 data_0210c104[0x50];

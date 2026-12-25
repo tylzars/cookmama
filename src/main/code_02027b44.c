@@ -20,6 +20,12 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 data_020d4eec;
+s32 data_020d4ef0;
+s32 data_020d4ef4;
+s32 data_020d4f08;
+s16 data_020d4f14[82];
+
 u8 data_020af340[36] = "data/is/title/bg/top_U01_bg000.NCLR";
 u8 data_020af364[36] = "data/is/title/bg/top_D01_bg00.NCLR";
 u8 data_020af388[36] = "data/is/title/bg/top_D01_bg02.NCLR";

@@ -12,6 +12,12 @@
 #include "main/code_0207b7cc.h"
 #include "registers.h"
 
+struct Unk0207bd88T data_020c2b18[1] = {{0x1000, 0, 0, 0x1000, 0, 0}};
+u16 data_02116540;
+struct Unk0202e848 *data_0211654c;
+struct Unk0207bd88T data_021169d4[32];
+struct Unk02116cd4 data_02116cd4[32];
+
 s32 data_020c2b14 = -1;
 struct Unk021170d4 data_021170d4;
 

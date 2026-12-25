@@ -103,8 +103,8 @@ struct Unk020b5354 data_020b5354[12] = {
       {2, {0xc8, 0}, 0x2000}, {7, {0xc8, 0}, 0x1000}, {0, {0, 0}, 0},         {0, {0, 0}, 0},
       {0, {0, 0}, 0},         {0, {0, 0}, 0},         {0, {0, 0}, 0},         {0, {0, 0}, 0}}}};
 u8 data_020b58f4[32] = "data/com/bg/MG_bg02_b00b.NCLR";
-u8 data_0210bfdc[104];
-u8 data_0210c044[104];
+struct Unk020d34c4 data_0210bfdc;
+struct Unk020d34c4 data_0210c044;
 
 void func_02036eb8(void) {
     struct Unk0203058cZ *v1;
@@ -290,12 +290,12 @@ void func_020367f0(void) {
     func_020379c8(&b0[2], 0x18, data_0210bc74->mUnk_0a);
     func_020379c8(&b0[3], 0x18, data_0210bc74->mUnk_0c);
     func_0202e0b8(&b0[0], &data_0210bdd4);
-    func_0202e0b8(&b0[1], (struct Unk020d34c4 *) data_0210be3c);
-    func_0202e0b8(&b0[2], (struct Unk020d34c4 *) data_0210bea4);
-    func_0202e0b8(&b0[3], (struct Unk020d34c4 *) data_0210bf0c);
-    func_0202e0b8(&b0[5], (struct Unk020d34c4 *) data_0210bfdc);
-    func_0202e0b8(&b0[6], (struct Unk020d34c4 *) data_0210c044);
-    func_0202e0b8(&b0[4], (struct Unk020d34c4 *) data_0210bf74);
+    func_0202e0b8(&b0[1], &data_0210be3c);
+    func_0202e0b8(&b0[2], &data_0210bea4);
+    func_0202e0b8(&b0[3], &data_0210bf0c);
+    func_0202e0b8(&b0[5], &data_0210bfdc);
+    func_0202e0b8(&b0[6], &data_0210c044);
+    func_0202e0b8(&b0[4], &data_0210bf74);
     func_020383bc(0);
     func_0202e38c(3);
 }
@@ -320,7 +320,7 @@ void func_020366e0(void) {
     v1 = func_0202f368();
     func_020365a4();
     func_0203611c();
-    func_02034394(&data_0210bdd4, data_0210c044);
+    func_02034394(&data_0210bdd4, &data_0210c044);
     if (data_0210bc74->mUnk_00 == 0) {
         v1->mUnk_24 = 0;
     } else {
@@ -366,14 +366,14 @@ void func_020365a4(void) {
     struct Unk0210bc6c *v5;
 
     v1 = func_020383b0();
-    func_02019b4c(data_0210c044);
-    v2 = func_0202b024(4, data_0210bf74, 0, -1, 0);
+    func_02019b4c(&data_0210c044);
+    v2 = func_0202b024(4, &data_0210bf74, 0, -1, 0);
     data_0210bcb4.mUnk_b8 = v2;
     func_0202b014(v2, 0x80, 0x60, 2);
-    v3 = func_0202b024(4, data_0210bf74, 1, -1, 0);
+    v3 = func_0202b024(4, &data_0210bf74, 1, -1, 0);
     data_0210bcb4.mUnk_bc = v3;
     func_0202b014(v3, 0x80, 0x60, 0);
-    v4 = func_0202b024(4, data_0210bf74, -1, 0, 0);
+    v4 = func_0202b024(4, &data_0210bf74, -1, 0, 0);
     data_0210bcb4.mUnk_14 = v4;
     func_0202b014(v4, 0x28, 0x91, 0);
     v5 = func_0202b024(4, v1, 0x11, -1, 0);

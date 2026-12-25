@@ -3,6 +3,8 @@
 #include "code_02004d2c.h"
 #include "console_type_detection.h"
 
+s32 OSi_MainExArenaEnabled;
+
 void *func_02005a88(s32 a0) {
     switch (a0) {
         case 0:

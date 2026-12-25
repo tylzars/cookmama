@@ -16,6 +16,12 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
+void (*data_02112eec)();
+s32 data_02112ef0;
+struct Unk020be37c *data_02112ef4;
+struct Unk020d34c4 data_02112ef8;
+struct Unk020d34c4 data_02112fc8[1];
+
 char *data_020be46c[5][12][2] = {
     {
         {"Salt & Pepper", "Soy sauce"},

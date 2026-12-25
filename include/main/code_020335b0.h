@@ -65,7 +65,7 @@ extern u8 data_020b45c4[];
 extern struct Unk020d34c4 data_0210b9f8;
 extern struct Unk020d34c4 data_0210bac8;
 extern struct Unk020d34c4 data_0210bb98;
-extern u8 data_0210bc00[];
+extern struct Unk020d34c4 data_0210bc00;
 
 void func_020335b0(void);
 void func_02033b1c(void);

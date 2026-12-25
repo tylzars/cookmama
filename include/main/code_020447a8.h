@@ -77,8 +77,8 @@ extern u8 data_020b87c0[];
 extern u8 data_020b8a04[];
 extern struct Unk020d34c4 data_0210e9f4;
 extern struct Unk020d34c4 data_0210eac4;
-extern u8 data_0210eb2c[];
-extern u8 data_0210eb94[];
+extern struct Unk020d34c4 data_0210eb2c;
+extern struct Unk020d34c4 data_0210eb94;
 extern struct Unk02044df4W data_0210ebfc;
 extern struct Unk020d34c4 data_0210f03c;
 

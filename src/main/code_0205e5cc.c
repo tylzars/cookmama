@@ -24,11 +24,14 @@ struct Unk0205ec20T data_020bcb98[2] = {
      {{8, 0, 0x18, 0x40}, {0x20, 0, 0x10, 0x40}, {0x30, 0, 0x20, 0x40}, {0x50, 0, 0x10, 0x40}, {0x60, 0, 0x18, 0x40}}},
     {{{-16, -48}, {-8, -48}, {-8, -48}, {0, -48}, {0, -48}},
      {{0, 0, 0x10, 0x5e}, {0x10, 0, 8, 0}, {0x18, 0, 0x10, 0x5e}, {0x28, 0, 8, 0}, {0x30, 0, 0x10, 0x5e}}}};
+void (*data_02112110)();
+void (*data_02112250)();
+
 u8 data_020bcc10[32] = "data/com/bg/MG_bg01_a00b.NCLR";
 struct Unk0205ec20T *data_0211210c;
 struct Unk020d34c4 data_02112114;
 struct Unk020d34c4 data_0211217c;
-u8 data_021121e4[104];
+struct Unk020d34c4 data_021121e4;
 
 void func_0205f21c(void) {
     void (**v1)();
@@ -189,7 +192,7 @@ void func_0205ee58(void) {
     func_0202e0b8(&v1[0], &data_02112114);
     func_0202e0b8(&v1[1], &data_0211217c);
     func_020383bc(0);
-    func_0206ea34(2, (struct Unk020d34c4 *) data_021121e4);
+    func_0206ea34(2, &data_021121e4);
 }
 
 void func_0205ee24(void) {
@@ -210,7 +213,7 @@ void func_0205edb0(void) {
     s32 v2;
 
     v1 = func_0202f368();
-    func_02019b4c(data_021121e4);
+    func_02019b4c(&data_021121e4);
     func_0202f564(func_02038288, 0x15);
     func_02038394(0xe10);
     func_0206df1c(&data_02112114);

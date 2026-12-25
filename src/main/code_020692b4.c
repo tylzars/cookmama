@@ -25,6 +25,9 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
+s32 data_02113104;
+struct Unk020d34c4 data_02113170;
+
 void (*data_020be66c[6])() = {func_020693dc, func_020692b4, func_02068ddc, func_02069114, func_020690b8, func_02068f84};
 u8 data_020be864[32] = "data/yama/sp/MG057_sp12.NANR";
 void (*data_02113100)();

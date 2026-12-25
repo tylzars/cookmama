@@ -5,6 +5,9 @@
 #include "code_020066a0.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
+s32 sTexPltt;
+s32 gTexturePaletteLoadBankMask;
+
 void func_02003364(void *a0, s32 a1, s32 a2) {
     s32 v1;
     void *v2;

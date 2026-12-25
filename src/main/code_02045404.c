@@ -17,6 +17,11 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020b8bec[9] = {1, 0, 0, 0, 0, 0, 1, 0, 1};
+s32 data_0210ef28;
+s16 data_0210ef38[0x14];
+struct Unk0210ef60 data_0210ef60;
+
 s16 data_0210ef2c[6];
 
 void func_02045a80(s32 a0) {

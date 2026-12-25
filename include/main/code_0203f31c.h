@@ -16,6 +16,6 @@ struct Unk0203f31cV {
 };
 
 extern s16 data_0210ddb0[];
-extern u8 data_0210deb8[];
+extern struct Unk020d34c4 data_0210deb8;
 
 void func_0203f31c(void);

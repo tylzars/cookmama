@@ -7,6 +7,8 @@
 #include "code_02075720.h"
 #include "main/code_0202ec14.h"
 
+struct Unk02100c04 *sCurrent;
+
 NNSSndArc *func_02074448(void) {
     return (NNSSndArc *) sCurrent;
 }

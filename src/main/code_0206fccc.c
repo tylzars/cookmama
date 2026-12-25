@@ -18,6 +18,9 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0206f058.h"
 
+s32 data_020bf708[4] = {0x2d0, 0x258, 0x1e0, 0x168};
+struct Unk020bfaf8 *data_02113b5c;
+
 s32 data_020bf000[5] = {0, 3, 1, 2, 7};
 struct Unk020bf1b4 data_020bf1b4[5] = {{0x258, 0, 0, 0x70, 0x38, 0, 0x38, 0x70, 0x10, 0, 8, {0, 0}, 0x40, 0, 0xd, 0xa},
                                        {0x384, 0, 0, 0x90, 0x40, 0, 0x40, 0x90, 0x10, 0, 0x10, {0, 0}, 0xd0, 1, 8, 8},

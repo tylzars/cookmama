@@ -12,6 +12,12 @@
 #include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 
+s32 data_020d4144;
+s32 data_020d4148;
+s32 data_020d414c;
+s32 data_020d4150;
+struct Unk020d34c4 data_020d4158[1];
+
 u8 data_020d4228[104];
 
 static inline s32 func_02020080_inline(s32 a0) {
