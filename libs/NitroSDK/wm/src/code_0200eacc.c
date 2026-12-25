@@ -5,56 +5,56 @@
 #include "wireless_library_init_and_messaging.h"
 #include "code_0200e794.h"
 
-s32 WM_SetIndCallback(void (*a0)(void *)) {
-    s32 v1;
-    s32 v2;
+s32 WM_SetIndCallback(void (*callback)(void *)) {
+    s32 enabled;
+    s32 result;
 
-    v1 = OS_DisableInterrupts();
-    v2 = WMi_CheckInitialized();
-    if (v2 != 0) {
-        OS_RestoreInterrupts(v1);
-        return v2;
+    enabled = OS_DisableInterrupts();
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        OS_RestoreInterrupts(enabled);
+        return result;
     }
-    WMi_GetSystemWork()->mIndicationCallback = a0;
-    OS_RestoreInterrupts(v1);
+    WMi_GetSystemWork()->mIndicationCallback = callback;
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 
 s32 WM_SetPortCallback(s32 port, void (*callback)(), void *arg) {
-    s32 v1;
-    s32 v2;
-    WMArm9Buf *v3;
-    struct Unk0200eaccZ b0;
-    struct Unk0200eaccY b20;
+    s32 enabled;
+    s32 result;
+    WMArm9Buf *work;
+    struct PortMessageHead message;
+    struct PortMessageTail messageTail;
 
-    if (callback != 0) {
-        MI_CpuFill8(&b0, 0, 0x44);
-        b0.mUnk_00 = 0x82;
-        b0.mUnk_02 = 0;
-        b0.mUnk_04 = 0x19;
-        b0.mUnk_06 = port;
-        b0.mUnk_08 = 0;
-        b0.mUnk_0c = 0;
-        b0.mUnk_10 = 0;
-        b20.mUnk_06 = 0xffff;
-        b20.mUnk_08 = arg;
-        b0.mUnk_12 = 0;
-        OS_GetMacAddress(&b20);
+    if (callback != NULL) {
+        MI_CpuFill8(&message, 0, 0x44);
+        message.mCommand = 0x82;
+        message.mResultCode = 0;
+        message.mState = 0x19;
+        message.mPort = port;
+        message.mRecvBuf = 0;
+        message.mData = 0;
+        message.mLength = 0;
+        messageTail.mSeqNo = 0xffff;
+        messageTail.mArg = arg;
+        message.mAid = 0;
+        OS_GetMacAddress(&messageTail);
     }
-    v1 = OS_DisableInterrupts();
-    v2 = WMi_CheckInitialized();
-    if (v2 != 0) {
-        OS_RestoreInterrupts(v1);
-        return v2;
+    enabled = OS_DisableInterrupts();
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        OS_RestoreInterrupts(enabled);
+        return result;
     }
-    v3 = WMi_GetSystemWork();
-    v3->mPortCallbacks[port] = callback;
-    v3->mPortCallbackArgs[port] = arg;
-    if (callback != 0) {
-        b20.mUnk_0e = WM_GetConnectedAIDs();
-        b20.mUnk_0c = WM_GetAID();
-        callback(&b0);
+    work = WMi_GetSystemWork();
+    work->mPortCallbacks[port] = callback;
+    work->mPortCallbackArgs[port] = arg;
+    if (callback != NULL) {
+        messageTail.mConnectedAids = WM_GetConnectedAIDs();
+        messageTail.mOwnIndex = WM_GetAID();
+        callback(&message);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
     return 0;
 }

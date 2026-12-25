@@ -8,21 +8,21 @@ typedef struct WirelessMessage WirelessMessage;
 #define va_start(ap, parm) ((ap) = (va_list) (((unsigned) &(parm) & ~3) + 4))
 #define va_arg(ap, type) (*(type *) (((ap) += sizeof(type)) - sizeof(type)))
 
-struct Unk0200dc68Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14[6];
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 mUnk_24[0x18];
+struct WMPortRecvCallback {
+    /* 00 */ u16 mCommand;
+    /* 02 */ u16 mResultCode;
+    /* 04 */ u16 mState;
+    /* 06 */ u16 mPort;
+    /* 08 */ s32 mRecvBuf;
+    /* 0c */ s32 mData;
+    /* 10 */ u16 mLength;
+    /* 12 */ u16 mAid;
+    /* 14 */ u8 mPeerBytes[6];
+    /* 1a */ u16 mSeqNo;
+    /* 1c */ void *mArg;
+    /* 20 */ u16 mOwnIndex;
+    /* 22 */ u16 mConnectedAids;
+    /* 24 */ u8 mSsid[0x18];
     /* 3c */ u16 mUnk_3c;
     /* 3e */ u16 mUnk_3e;
     /* 40 */ u16 mUnk_40;
@@ -32,8 +32,8 @@ struct Unk0200dc68Z {
 typedef void (*WirelessMessageCallback)(WirelessMessage *);
 
 typedef struct WirelessRequestArea {
-    /* 000 */ u8 mUnk_000[0x100];
-    /* 100 */ u8 mUnk_100[4];
+    /* 000 */ u8 mRequest[0x100];
+    /* 100 */ u8 mMessageStart[4];
 } WirelessRequestArea;
 
 typedef struct WMStatus {
@@ -42,7 +42,7 @@ typedef struct WMStatus {
     /* 04 */ u8 mUnk_04[8];
     /* 0c */ u32 mMpFlag;
     /* 10 */ u8 mUnk_10[0x2c];
-    /* 3c */ u16 mUnk_3c;
+    /* 3c */ u16 mMpMaxSendSize;
     /* 3e */ u16 mMpRecvBufSize;
     /* 40 */ u8 mUnk_40[6];
     /* 46 */ u16 mUnk_46;
@@ -51,17 +51,17 @@ typedef struct WMStatus {
     /* 54 */ u8 mUnk_54[0x1e];
     /* 72 */ u16 mUnk_72;
     /* 74 */ u8 mUnk_74[8];
-    /* 7c */ void *mUnk_7c;
+    /* 7c */ void *mMpSendBuf;
     /* 80 */ u8 mUnk_80[6];
     /* 86 */ u16 mMpReadyBitmap;
     /* 88 */ u8 mUnk_88[0x10];
     /* 98 */ u16 mUnk_98;
     /* 9a */ u8 mUnk_9a[0x2];
-    /* 9c */ u16 mUnk_9c;
+    /* 9c */ u16 mSkipSizeCheck;
     /* 09e */ u8 pad_9e[0x1e];
     /* 0bc */ u16 mLinkLevel;
     /* 0be */ u8 mUnk_be[0x8];
-    /* 0c6 */ u16 mUnk_c6;
+    /* 0c6 */ u16 mPwrMgtMode;
     /* 0c8 */ u8 pad_c8[0x30];
     /* 0f8 */ u16 mMaxEntry;
     /* 0fa */ u8 mUnk_fa[0x88];
@@ -71,7 +71,7 @@ typedef struct WMStatus {
     // This station's number: 0 for the parent.
     /* 188 */ u16 mOwnMemberIndex;
     /* 18a */ u8 mUnk_18a[0x676];
-    /* 800 */ WirelessRequestArea mUnk_800;
+    /* 800 */ WirelessRequestArea mRequestStart;
 } WMStatus;
 
 typedef struct WirelessArm7Buffer {
@@ -96,8 +96,8 @@ typedef struct WMArm9Buf {
     /* 0c8 */ void (*mIndicationCallback)(void *a);
     /* 0cc */ WirelessPortCallback mPortCallbacks[16];
     /* 10c */ void *mPortCallbackArgs[16];
-    /* 14c */ u32 mUnk_14c;
-    /* 150 */ u16 mUnk_150;
+    /* 14c */ u32 mConnectedAidBitmap;
+    /* 150 */ u16 mOwnAid;
     /* 152 */ u8 pad_152[0xae];
     /* 200 */ WirelessArm7Buffer mArm7Buffer;
 } WMArm9Buf;
@@ -206,7 +206,7 @@ struct WirelessMessage {
     /* 1a */ u16 mSeqNo;
     /* 1c */ void *mArg;
     /* 20 */ u16 mOwnIndex;
-    /* 22 */ u16 mUnk_22;
+    /* 22 */ u16 mConnectedAids;
     union {
         /* 24 */ u8 mSsid[0x12];
         struct {
@@ -232,35 +232,35 @@ typedef struct OSMessageQueue {
     /* 1c */ s32 mCount;
 } OSMessageQueue;
 
-typedef struct Unk0200e17c {
-    /* 00 */ u16 mUnk_00;
+typedef struct CommandMessage {
+    /* 00 */ u16 mCommand;
     /* 02 */ u8 mUnk_02[2];
-    /* 04 */ u32 mUnk_04[63];
-} Unk0200e17c;
+    /* 04 */ u32 mArgs[63];
+} CommandMessage;
 
-struct Unk0200e3acU {
-    /* 0 */ u16 mUnk_00;
+struct CommandBuffer {
+    /* 0 */ u16 mCommand;
     /* 2 */ u8 pad_02[0xfe];
 };
 
 extern WMArm9Buf *wm9buf;
-extern struct Unk0200dc68Z data_020c55b8;
+extern struct WMPortRecvCallback data_020c55b8;
 extern u16 wmInitialized;
 extern OSMessageQueue bufMsgQ;
 extern u8 data_020c5590[];
-extern struct Unk0200e3acU data_020c5600[10];
+extern struct CommandBuffer data_020c5600[10];
 
 s32 WM_GetConnectedAIDs(void);
 s32 WM_GetAID(void);
 void WmClearFifoRecvFlag(void);
-void WmReceiveFifo(u32 a0, struct WirelessMessage *a1, s32 a2);
+void WmReceiveFifo(u32 tag, struct WirelessMessage *message, s32 err);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 s32 WMi_CheckIdle(void);
 s32 WMi_CheckInitialized(void);
 WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_SendCommandDirect(void *data, u32 length);
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-Unk0200e17c *WmGetCommandBuffer4Arm7(void);
+CommandMessage *WmGetCommandBuffer4Arm7(void);
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 WM_Finish(void);
 s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize);

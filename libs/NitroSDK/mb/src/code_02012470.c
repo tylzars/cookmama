@@ -2,23 +2,23 @@
 #include "code_020066a0.h"
 
 s32 mystrlen(const u16 *string);
-u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
+u32 MBi_ReadIconInfo(const u8 *path, void *buffer, BOOL isLarge);
 void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 
 void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record) {
-    u32 d;
-    u32 e;
+    u32 value;
+    u32 iconPaletteMissing;
 
     MIi_CpuClear16(0, entry, 0x4c0);
     entry->mDataAttr = 0;
-    d = MBi_ReadIconInfo(params->mIconCharPathp, entry, 1) == 0;
-    e = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
-    if (d | e) {
+    value = MBi_ReadIconInfo(params->mIconCharPathp, entry, TRUE) == 0;
+    iconPaletteMissing = MBi_ReadIconInfo(params->mIconPalettePathp, entry, FALSE) == 0;
+    if (value | iconPaletteMissing) {
         entry->mDataAttr = 1;
         MIi_CpuClearFast(0, entry, 0x220);
     }
     entry->mGgid = params->mGgid;
-    if (record != 0) {
+    if (record != NULL) {
         MIi_CpuCopy16(record, entry->mParent, 22);
     }
     entry->mMaxPlayerNum = params->mMaxPlayerNum;

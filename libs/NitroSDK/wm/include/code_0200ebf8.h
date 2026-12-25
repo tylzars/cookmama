@@ -3,22 +3,22 @@
 #include "types.h"
 #include "wireless_library_init_and_messaging.h"
 
-struct Unk0200ed00X;
-struct Unk0200ed00Y;
+struct StartConnectExTail;
+struct StartConnectExHead;
 
-struct Unk0200ed00X {
+struct StartConnectExTail {
     /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mPowerSave;
     /* 1c */ u8 pad_1c[0x2];
-    /* 1e */ u16 mUnk_1e;
+    /* 1e */ u16 mAuthMode;
     /* 20 */ s32 pad_20[1];
 };
 
-struct Unk0200ed00Y {
-    /* 0 */ u16 mUnk_00;
+struct StartConnectExHead {
+    /* 0 */ u16 mApiid;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 *mUnk_04;
+    /* 4 */ u16 *mPInfo;
 };
 
-s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1);
+s32 WM_Disconnect(WirelessMessageCallback callback, u32 aid);
 s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode);

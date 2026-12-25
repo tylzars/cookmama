@@ -1,21 +1,21 @@
 #include "code_0200ef34.h"
 #include "wireless_library_init_and_messaging.h"
 
-s32 WMi_StartParentEx(WirelessMessageCallback a, u32 b) {
-    WMArm9Buf *w;
-    s32 r;
+s32 WMi_StartParentEx(WirelessMessageCallback callback, u32 powerSave) {
+    WMArm9Buf *work;
+    s32 result;
 
-    r = WMi_CheckStateEx(1, 2);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(1, 2);
+    if (result != 0) {
+        return result;
     }
-    w = WMi_GetSystemWork();
-    w->mUnk_150 = 0;
-    w->mUnk_14c = 0;
-    WMi_SetCallbackTable(8, a);
-    r = WMi_SendCommand(8, 1, b);
-    if (r == 0) {
-        r = 2;
+    work = WMi_GetSystemWork();
+    work->mOwnAid = 0;
+    work->mConnectedAidBitmap = 0;
+    WMi_SetCallbackTable(8, callback);
+    result = WMi_SendCommand(8, 1, powerSave);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

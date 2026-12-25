@@ -9,26 +9,26 @@ typedef struct Unk02011f2c {
 } Unk02011f2c;
 
 typedef struct GameInfoBlock {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04a : 2;
-    /* 04 */ u8 mUnk_04b : 6;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
+    /* 00 */ u32 mGgid;
+    /* 04 */ u8 mDataAttr : 2;
+    /* 04 */ u8 mFileNo : 6;
+    /* 05 */ u8 mSeqNoFixed;
+    /* 06 */ u8 mSeqNoVolat;
+    /* 07 */ u8 mSequence;
+    /* 08 */ u16 mChecksum;
+    /* 0a */ u8 mFlagmentNoOrPlayerNum;
+    /* 0b */ u8 mFlagmentMaxNum;
     /* 0c */ union {
         u16 mH;
         u8 mB;
-    } mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ Unk02011f2c mUnk_10[4];
-    /* 68 */ u8 mUnk_68[8];
+    } mSizeOrPlayerFlag;
+    /* 0e */ u16 mDataOrChangeFlag;
+    /* 10 */ Unk02011f2c mMember[4];
+    /* 68 */ u8 mUserVolatData[8];
 } GameInfoBlock;
 
 typedef struct WMBssDesc {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mLength;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u8 mBssid[6];
     /* 0a */ u16 mSsidLength;
@@ -65,7 +65,7 @@ typedef struct GameInfoEntry {
     /* 4b6 */ u8 mPad[2];
     /* 4b8 */ u32 mGgid;
     /* 4bc */ struct GameInfoEntry *mNext;
-    /* 4c0 */ WMBssDesc mUnk_4c0;
+    /* 4c0 */ WMBssDesc mBssDesc;
     /* 580 */ u32 mUnk_580;
     /* 584 */ u32 mUnk_584;
     /* 588 */ u16 mUnk_588;
@@ -75,17 +75,17 @@ typedef struct GameInfoEntry {
     /* 58f */ u8 mUnk_58f;
 } GameInfoEntry;
 
-typedef struct Unk020c6090 {
-    /* 00 */ GameInfoEntry *mUnk_00;
-    /* 04 */ GameInfoEntry *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u8 mUnk_0c;
+typedef struct GameInfoList {
+    /* 00 */ GameInfoEntry *mFirst;
+    /* 04 */ GameInfoEntry *mCurrent;
+    /* 08 */ u8 *mSrcp;
+    /* 0c */ u8 mState;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-} Unk020c6090;
+    /* 0f */ u8 mFlagmentNo;
+    /* 10 */ u8 mFlagmentMaxNum;
+    /* 11 */ u8 mNextSequence;
+} GameInfoList;
 
 void MBi_InitSendVolatBeacon(void);
 void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr);

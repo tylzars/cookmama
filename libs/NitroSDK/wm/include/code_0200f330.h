@@ -2,4 +2,5 @@
 
 #include "types.h"
 
-s32 WM_SetMPDataToPortEx(void (*a0)(void *), void *a1, void *a2, s32 a3, u16 a4, u16 a5, u16 a6);
+s32 WM_SetMPDataToPortEx(void (*callback)(void *), void *arg, void *sendData, s32 sendDataSize, u16 destBitmap,
+                         u16 port, u16 prio);

@@ -9,15 +9,15 @@ typedef struct Unk0200ff24B {
     /* 04 */ u16 mUnk_04;
 } Unk0200ff24B;
 
-typedef struct Unk020100d4B {
-    /* 00 */ u8 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[16];
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u8 mUnk_18[22];
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 mUnk_30[1];
-} Unk020100d4B;
+typedef struct ChildMessageBuffer {
+    /* 00 */ u8 mKind;
+    /* 02 */ u16 mPieceRequest;
+    /* 04 */ u8 mData[16];
+    /* 14 */ u32 mGgid;
+    /* 18 */ u8 mUserInfo[22];
+    /* 2e */ u16 mVersion;
+    /* 30 */ u8 mFileId[1];
+} ChildMessageBuffer;
 
 typedef struct WMMpRecvData {
     /* 00 */ u8 mLength[4];
@@ -36,6 +36,6 @@ s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask);
 void MBi_CommParentRecvData(void *header);
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child);
 void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData);
-s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c);
+s32 MBi_CommChangeParentStateCallbackOnly(s32 child, s32 value, s32 data);
 void MBi_CommChangeParentState(s32 child, s32 value, s32 data);
-s32 MB_CommResponseRequest(s32 child, s32 pairIndex);
+BOOL MB_CommResponseRequest(s32 child, s32 pairIndex);

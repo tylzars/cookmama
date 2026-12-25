@@ -1,177 +1,178 @@
 #include "multiboot_parent_callback_and_block_info.h"
 
 void OS_Terminate(void);
-s32 _u32_div_f(s32 a, s32 b);
+s32 _u32_div_f(s32 dividend, s32 divisor);
 extern u32 MBi_defaultLoadSegList[];
 u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-u32 IsChildAidValid(u32 a);
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+u32 OS_RestoreInterrupts(u32 state);
+u32 IsChildAidValid(u32 aid);
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 
 void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
-    u32 *q;
-    s32 f1;
-    s32 f2;
+    u32 *pair;
+    s32 outOfBounds;
+    s32 useNextAddress;
     u32 end;
-    u32 x;
-    u32 n;
+    u32 address;
+    u32 size;
 
     switch (*kindWord) {
         case 0:
-            q = source->mMainRamRange;
-            if (q[0] >= 0x02000000 && q[0] < 0x022c0000 && q[0] + q[1] <= 0x022c0000) {
-                range->mUnk_08 = q[1];
-                range->mUnk_04 = q[0];
-                range->mUnk_00 = range->mUnk_04;
-                range->mUnk_0c = 0;
+            pair = source->mMainRamRange;
+            if (pair[0] >= 0x02000000 && pair[0] < 0x022c0000 && pair[0] + pair[1] <= 0x022c0000) {
+                range->mSize = pair[1];
+                range->mLoadAddr = pair[0];
+                range->mRecvAddr = range->mLoadAddr;
+                range->mTarget = 0;
                 return;
             }
             OS_Terminate();
             return;
         case 1:
-            q = source->mSubRamRange;
-            x = q[0];
-            n = q[1];
-            f1 = 0;
-            f2 = 0;
-            end = x + n;
-            if (x >= 0x02000000 && x < 0x023fe800) {
+            pair = source->mSubRamRange;
+            address = pair[0];
+            size = pair[1];
+            outOfBounds = 0;
+            useNextAddress = 0;
+            end = address + size;
+            if (address >= 0x02000000 && address < 0x023fe800) {
                 if (end > 0x02300000) {
-                    if (end < 0x023fe800 && n <= 0x40000) {
-                        f2 = 1;
+                    if (end < 0x023fe800 && size <= 0x40000) {
+                        useNextAddress = 1;
                     } else {
-                        f1 = 1;
+                        outOfBounds = 1;
                     }
                 }
-            } else if (x >= 0x037f8000 && x < 0x0380f000) {
+            } else if (address >= 0x037f8000 && address < 0x0380f000) {
                 if (end <= 0x0380f000) {
-                    f2 = 1;
+                    useNextAddress = 1;
                 } else {
-                    f1 = 1;
+                    outOfBounds = 1;
                 }
             } else {
-                f1 = 1;
+                outOfBounds = 1;
             }
-            if (f1 == 1) {
+            if (outOfBounds == 1) {
                 OS_Terminate();
             }
-            range->mUnk_08 = q[1];
-            range->mUnk_04 = q[0];
-            if (f2 == 0) {
-                range->mUnk_00 = range->mUnk_04;
+            range->mSize = pair[1];
+            range->mLoadAddr = pair[0];
+            if (useNextAddress == 0) {
+                range->mRecvAddr = range->mLoadAddr;
             } else {
-                range->mUnk_00 = *nextAddress;
-                *nextAddress = *nextAddress + range->mUnk_08;
+                range->mRecvAddr = *nextAddress;
+                *nextAddress = *nextAddress + range->mSize;
             }
-            range->mUnk_0c = 1;
+            range->mTarget = 1;
             return;
         case 2:
-            range->mUnk_08 = 352;
-            range->mUnk_04 = 0x027ffe00;
-            range->mUnk_00 = range->mUnk_04;
-            range->mUnk_0c = 0;
+            range->mSize = 352;
+            range->mLoadAddr = 0x027ffe00;
+            range->mRecvAddr = range->mLoadAddr;
+            range->mTarget = 0;
             return;
     }
 }
 
-s32 MBi_MakeBlockInfoTable(DownloadBlockTable *a, DownloadFileEntry *b) {
-    u16 *h;
-    u8 j;
-    u32 sum;
-    u8 i;
-    MbSegmentInfo *s;
-    u16 v;
-    h = a->mUnk_0c;
-    sum = 0;
-    if (b == 0) {
-        return 0;
+BOOL MBi_MakeBlockInfoTable(DownloadBlockTable *chunkTable, DownloadFileEntry *record) {
+    u16 *chunkStarts;
+    u8 rangeIndex;
+    u32 byteCount;
+    u8 segmentIndex;
+    MbSegmentInfo *range;
+    u16 nextChunk;
+    chunkStarts = chunkTable->mChunkStarts;
+    byteCount = 0;
+    if (record == NULL) {
+        return FALSE;
     }
-    j = 0;
+    rangeIndex = 0;
     do {
-        a->mUnk_00[j] = sum;
-        sum += b->mUnk_00c[j].mUnk_08;
-        j++;
-    } while (j < 3);
-    h[0] = 0;
-    i = 0;
+        chunkTable->mRangeOffsets[rangeIndex] = byteCount;
+        byteCount += record->mSeg[rangeIndex].mSize;
+        rangeIndex++;
+    } while (rangeIndex < 3);
+    chunkStarts[0] = 0;
+    segmentIndex = 0;
     do {
-        s = &b->mUnk_00c[i];
-        v = h[i] +
-            (u16) _u32_div_f((sum = s->mUnk_08) + GetChildUser_inline(mbc) - 1, mbc->mBlockSizeMax);
-        if (IsAbleToLoad(i, s->mUnk_04, sum) == 0) {
-            return 0;
+        range = &record->mSeg[segmentIndex];
+        nextChunk = chunkStarts[segmentIndex] +
+                    (u16) _u32_div_f((byteCount = range->mSize) + GetChildUser_inline(mbc) - 1, mbc->mBlockSizeMax);
+        if (IsAbleToLoad(segmentIndex, range->mLoadAddr, byteCount) == 0) {
+            return FALSE;
         }
-        if (i < 2) {
-            h[i + 1] = v;
+        if (segmentIndex < 2) {
+            chunkStarts[segmentIndex + 1] = nextChunk;
         } else {
-            a->mUnk_12 = v;
+            chunkTable->mChunkTotal = nextChunk;
         }
-        i = i + 1;
-        i = (u8) i;
-    } while (i < 3);
-    return 1;
+        segmentIndex = segmentIndex + 1;
+        segmentIndex = (u8) segmentIndex;
+    } while (segmentIndex < 3);
+    return TRUE;
 }
 
-s32 MBi_get_blockinfo(Unk0200fbc4B *a, DownloadBlockTable *b, u32 c, DownloadFileEntry *d) {
-    s8 i;
-    u32 off;
-    u32 t;
-    MbSegmentInfo *s;
+BOOL MBi_get_blockinfo(MultibootBlockInfo *result, DownloadBlockTable *chunkTable, u32 chunk,
+                       DownloadFileEntry *record) {
+    s8 rangeIndex;
+    u32 offset;
+    u32 chunkInRange;
+    MbSegmentInfo *range;
 
-    if (c >= b->mUnk_12) {
-        return 0;
+    if (chunk >= chunkTable->mChunkTotal) {
+        return FALSE;
     }
-    i = 2;
+    rangeIndex = 2;
     do {
-        if (c >= b->mUnk_0c[i]) {
+        if (chunk >= chunkTable->mChunkStarts[rangeIndex]) {
             break;
         }
-        i = i - 1;
-    } while (i >= 0);
-    if (i < 0) {
-        return 0;
+        rangeIndex = rangeIndex - 1;
+    } while (rangeIndex >= 0);
+    if (rangeIndex < 0) {
+        return FALSE;
     }
-    t = c - b->mUnk_0c[i];
-    off = t * mbc->mBlockSizeMax;
-    s = &d->mUnk_00c[i];
-    a->mUnk_04 = s->mUnk_08 - off;
-    if (a->mUnk_04 > mbc->mBlockSizeMax) {
-        a->mUnk_04 = mbc->mBlockSizeMax;
+    chunkInRange = chunk - chunkTable->mChunkStarts[rangeIndex];
+    offset = chunkInRange * mbc->mBlockSizeMax;
+    range = &record->mSeg[rangeIndex];
+    result->mSize = range->mSize - offset;
+    if (result->mSize > mbc->mBlockSizeMax) {
+        result->mSize = mbc->mBlockSizeMax;
     }
-    a->mUnk_08 = off + b->mUnk_00[i];
-    a->mUnk_00 = off + s->mUnk_00;
-    a->mUnk_0c = i;
-    return 1;
+    result->mOffset = offset + chunkTable->mRangeOffsets[rangeIndex];
+    result->mChildAddress = offset + range->mRecvAddr;
+    result->mSegmentNo = rangeIndex;
+    return TRUE;
 }
 
-s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {
+BOOL MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {
     switch (MBi_defaultLoadSegList[rangeIndex]) {
         case 2:
             if (address >= 0x027ffe00 && address + size <= 0x027fff60) {
-                return 1;
+                return TRUE;
             }
             break;
         case 0:
             if (address >= 0x02000000 && address + size <= 0x022c0000) {
-                return 1;
+                return TRUE;
             }
             break;
         case 1:
             if (address >= 0x022c0000 && address + size <= 0x02300000) {
-                return 1;
+                return TRUE;
             }
             if (address >= 0x02000000 && address + size <= 0x02300000) {
-                return 1;
+                return TRUE;
             }
             break;
         default:
-            return 0;
+            return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
-    u32 e;
+    u32 end;
 
     switch (MBi_defaultLoadSegList[rangeIndex]) {
         case 0:
@@ -179,16 +180,16 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
             return MBi_IsAbleToRecv(rangeIndex, address, size);
         case 1:
             if (address >= 0x02000000 && address < 0x023fe800) {
-                e = address + size;
+                end = address + size;
                 if (address < 0x02300000) {
-                    if (e > 0x02300000) {
+                    if (end > 0x02300000) {
                         return 0;
                     }
                 }
-                if (e <= 0x02300000) {
+                if (end <= 0x02300000) {
                     return 1;
                 }
-                if (e < 0x023fe800) {
+                if (end < 0x023fe800) {
                     if (size <= 262144) {
                         return 1;
                     }
@@ -196,8 +197,8 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
                 return 0;
             }
             if (address >= 0x037f8000 && address < 0x0380f000) {
-                e = address + size;
-                if (e <= 0x0380f000) {
+                end = address + size;
+                if (end <= 0x0380f000) {
                     return 1;
                 }
                 return 0;
@@ -209,25 +210,25 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     return 0;
 }
 
-void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32)) {
-    u32 intr;
+void MB_CommSetParentStateCallback(void (*parentStateCallback)(s32, s32, s32)) {
+    u32 enabled;
 
-    intr = OS_DisableInterrupts();
-    mbc->mParentCallback = a;
-    OS_RestoreInterrupts(intr);
+    enabled = OS_DisableInterrupts();
+    mbc->mParentCallback = parentStateCallback;
+    OS_RestoreInterrupts(enabled);
 }
 
 u8 *MB_CommGetChildUser(s32 child) {
-    u32 intr;
+    u32 savedInterrupts;
 
-    intr = OS_DisableInterrupts();
-    if (mbc != 0) {
+    savedInterrupts = OS_DisableInterrupts();
+    if (mbc != NULL) {
         if (IsChildAidValid(child) != 0) {
             MI_CpuCopy8(&mbc->mChildUser[child - 1], mbc->mChildUserBuf, 22);
-            OS_RestoreInterrupts(intr);
+            OS_RestoreInterrupts(savedInterrupts);
             return mbc->mChildUserBuf;
         }
     }
-    OS_RestoreInterrupts(intr);
-    return 0;
+    OS_RestoreInterrupts(savedInterrupts);
+    return NULL;
 }

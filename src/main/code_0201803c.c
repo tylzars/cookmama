@@ -239,7 +239,7 @@ s32 InitMultiBootParentComm(struct OwnerNickName *nickName, s32 nameLength, s32 
     MI_CpuCopy8(nickName, userInfo.mName, nameLength << 1);
     userInfo.mUnk_00 = (u8) favoriteColor;
     userInfo.mNameLength = nameLength;
-    userInfo.mUnk_00b = 0;
+    userInfo.mChildNo = 0;
     MI_CpuCopy8(gZeroBytes, &gMultiBootHeader, 0xe);
     tgid = GetNextTgid();
     MI_CpuFill8(gMultiBootWork, 0, 0xb100);

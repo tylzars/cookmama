@@ -6,68 +6,68 @@
 #include "wireless_library_init_and_messaging.h"
 
 s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
-    s32 v1;
-    WMArm9Buf *v2;
-    s32 v3;
-    struct Unk0200ed00Y b0;
-    struct Unk0200ed00X b8;
+    s32 checkResult;
+    WMArm9Buf *work;
+    s32 result;
+    struct StartConnectExHead request;
+    struct StartConnectExTail requestTail;
 
-    v1 = WMi_CheckStateEx(1, 2);
-    if (v1 != 0) {
-        return v1;
+    checkResult = WMi_CheckStateEx(1, 2);
+    if (checkResult != 0) {
+        return checkResult;
     }
     if (!pInfo) {
         return 6;
     }
     DC_StoreRange(pInfo, *pInfo << 1);
-    v2 = WMi_GetSystemWork();
-    v2->mUnk_150 = 0;
-    v2->mUnk_14c = 0;
+    work = WMi_GetSystemWork();
+    work->mOwnAid = 0;
+    work->mConnectedAidBitmap = 0;
     WMi_SetCallbackTable(0xc, (WirelessMessageCallback) callback);
-    b0.mUnk_00 = 0xc;
-    b0.mUnk_04 = pInfo;
-    if (ssid != 0) {
-        MI_CpuCopy8(ssid, &b8, 0x18);
+    request.mApiid = 0xc;
+    request.mPInfo = pInfo;
+    if (ssid != NULL) {
+        MI_CpuCopy8(ssid, &requestTail, 0x18);
     } else {
-        MI_CpuFill8(&b8, 0, 0x18);
+        MI_CpuFill8(&requestTail, 0, 0x18);
     }
-    b8.mUnk_18 = powerSave;
-    b8.mUnk_1e = authMode;
-    v3 = WMi_SendCommandDirect(&b0, 0x28);
-    if (v3 == 0) {
-        v3 = 2;
+    requestTail.mPowerSave = powerSave;
+    requestTail.mAuthMode = authMode;
+    result = WMi_SendCommandDirect(&request, 0x28);
+    if (result == 0) {
+        result = 2;
     }
-    return v3;
+    return result;
 }
 
-s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1) {
-    WMArm9Buf *v1;
-    WMStatus *v2;
-    s32 v3;
+s32 WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
+    WMArm9Buf *work;
+    WMStatus *status;
+    s32 result;
 
-    v1 = WMi_GetSystemWork();
-    v3 = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
-    if (v3 != 0) {
-        return v3;
+    work = WMi_GetSystemWork();
+    result = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
+    if (result != 0) {
+        return result;
     }
-    v2 = v1->mStatusArea;
-    if (v2->mState == 7 || v2->mState == 9) {
-        if (a1 < 1 || a1 > 15) {
+    status = work->mStatusArea;
+    if (status->mState == 7 || status->mState == 9) {
+        if (aid < 1 || aid > 15) {
             return 6;
         }
-        DC_InvalidateRange(&v2->mConnectedChildren, 2);
-        if ((v1->mStatusArea->mConnectedChildren & (1 << a1)) == 0) {
+        DC_InvalidateRange(&status->mConnectedChildren, 2);
+        if ((work->mStatusArea->mConnectedChildren & (1 << aid)) == 0) {
             return 7;
         }
     } else {
-        if (a1 != 0) {
+        if (aid != 0) {
             return 6;
         }
     }
-    WMi_SetCallbackTable(13, a0);
-    v3 = WMi_SendCommand(13, 1, 1 << a1);
-    if (v3 == 0) {
-        v3 = 2;
+    WMi_SetCallbackTable(13, callback);
+    result = WMi_SendCommand(13, 1, 1 << aid);
+    if (result == 0) {
+        result = 2;
     }
-    return v3;
+    return result;
 }

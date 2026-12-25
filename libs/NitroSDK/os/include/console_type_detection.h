@@ -226,7 +226,7 @@ typedef struct OSSystemWork {
     /* 396 */ u16 mWmCallbackControl;
     /* 398 */ u16 mUnk_398;
     /* 39a */ u8 mUnk_39a[6];
-    /* 3a0 */ struct ThreadSystem *mUnk_3a0;
+    /* 3a0 */ struct ThreadSystem *mThreadSystem;
     /* 3a4 */ u8 mUnk_3a4[4];
     /* 3a8 */ vu16 mButtonXY;
     /* 3aa */ u16 mTouchPanel[2];
@@ -247,11 +247,11 @@ typedef struct OSSystemWork {
 
 #define SYSTEM_WORK_PTR ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
-typedef void (*SwitchThreadCallback)(OSThread *a, OSThread *b);
+typedef void (*SwitchThreadCallback)(OSThread *current, OSThread *next);
 
 struct ThreadSystem {
     /* 00 */ u16 mIsNeedRescheduling;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mIrqDepth;
     union {
         /* 04 */ u16 mUnk_04;
         /* 04 */ OSThread *mUnk_04B;

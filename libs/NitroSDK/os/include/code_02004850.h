@@ -77,19 +77,19 @@ u32 OS_GetThreadPriority(OSThread *thread);
 void OS_SetThreadDestructor(OSThread *thread, void (*dtor)(void *));
 
 typedef struct OSThreadInfo {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ OSThread *mUnk_04;
-    /* 08 */ OSThread *mUnk_08;
-    /* 0c */ void (*mUnk_0c)(OSThread *, OSThread *);
+    /* 00 */ u16 mIsNeedRescheduling;
+    /* 02 */ u16 mIrqDepth;
+    /* 04 */ OSThread *mCurrent;
+    /* 08 */ OSThread *mList;
+    /* 0c */ void (*mSwitchCallback)(OSThread *, OSThread *);
 } OSThreadInfo;
 
 void *OS_SetSwitchThreadCallback(void *callback);
 
-s32 OS_SetThreadPriority(OSThread *thread, u32 prio);
+BOOL OS_SetThreadPriority(OSThread *thread, u32 prio);
 
 s32 OS_GetProcMode(void);
-OSThread *OS_SaveContext(OSThread *a0);
+OSThread *OS_SaveContext(OSThread *thread);
 extern u32 OSi_RescheduleCount;
 extern OSThreadInfo OSi_ThreadInfo;
 extern s32 (*data_020c2c08)();
@@ -105,10 +105,10 @@ void OS_WakeupThreadDirect(OSThread *thread);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32);
 
-void OS_WakeupThread(OSThreadQueue *a0);
-void OS_SleepThread(OSThreadQueue *a0);
+void OS_WakeupThread(OSThreadQueue *queue);
+void OS_SleepThread(OSThreadQueue *queue);
 void OSi_ExitThread_Destroy(void);
-void OSi_ExitThread(u32 a0);
+void OSi_ExitThread(u32 arg);
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg);
 

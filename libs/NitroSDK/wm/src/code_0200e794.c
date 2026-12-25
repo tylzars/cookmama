@@ -3,28 +3,28 @@
 #include "wireless_library_init_and_messaging.h"
 
 s32 WM_GetLinkLevel(void) {
-    WMArm9Buf *v1;
-    WMStatus *v2;
-    s32 v3;
+    WMArm9Buf *work;
+    WMStatus *status;
+    s32 state;
 
-    v1 = WMi_GetSystemWork();
+    work = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
-    DC_InvalidateRange(v1->mStatusArea, 2);
-    v2 = v1->mStatusArea;
-    v3 = v2->mState;
-    switch (v3) {
+    DC_InvalidateRange(work->mStatusArea, 2);
+    status = work->mStatusArea;
+    state = status->mState;
+    switch (state) {
         case 9:
-            DC_InvalidateRange(&v2->mConnectedChildren, 2);
-            v2 = v1->mStatusArea;
-            if (v2->mConnectedChildren == 0) {
+            DC_InvalidateRange(&status->mConnectedChildren, 2);
+            status = work->mStatusArea;
+            if (status->mConnectedChildren == 0) {
                 return 0;
             }
         case 0xa:
         case 0xb:
-            DC_InvalidateRange(&v2->mLinkLevel, 2);
-            return v1->mStatusArea->mLinkLevel;
+            DC_InvalidateRange(&status->mLinkLevel, 2);
+            return work->mStatusArea->mLinkLevel;
         default:
             return 0;
     }

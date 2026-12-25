@@ -3,13 +3,13 @@
 #include "types.h"
 struct Picture;
 
-struct Unk020123bcZ;
+struct IconFileView;
 
-struct Unk020123bcZ {
+struct IconFileView {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mStartPos;
+    /* 28 */ s32 mEndPos;
     /* 2c */ s32 pad_2c[7];
 };
 
-u32 MBi_ReadIconInfo(const u8 *a0, void *a1, s32 a2);
+u32 MBi_ReadIconInfo(const u8 *path, void *buffer, BOOL isLarge);

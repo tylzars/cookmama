@@ -83,7 +83,7 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
-    common->mCurTh = (OSThread *) OSi_ThreadInfo.mUnk_04;
+    common->mCurTh = (OSThread *) OSi_ThreadInfo.mCurrent;
     CARDi_ReadRomSyncCore(common);
 }
 
@@ -217,7 +217,7 @@ BOOL CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 c
         CARDi_SetTask(CARDi_RequestStreamCommandCore);
         return TRUE;
     }
-    gAccessState.mCurTh = OSi_ThreadInfo.mUnk_04;
+    gAccessState.mCurTh = OSi_ThreadInfo.mCurrent;
     CARDi_RequestStreamCommandCore((CARDiCommon *) common);
     return *common->mCmd == 0;
 }
@@ -248,7 +248,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     common->mCallbackArg = NULL;
     OS_RestoreInterrupts(savedInterrupts);
     CARDi_IdentifyBackupCore(type);
-    gAccessState.mCurTh = OSi_ThreadInfo.mUnk_04;
+    gAccessState.mCurTh = OSi_ThreadInfo.mCurrent;
     CARDi_Request(common, 2, 1);
     common->mCmd->mUnk_0c = 0;
     common->mCmd->mUnk_10 = common->mBackupCachePageBuf;

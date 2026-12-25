@@ -17,21 +17,21 @@ void *OS_GetInitArenaHi(s32 arenaId) {
         case 3:
             return (void *) 0x2000000;
         case 4: {
-            u32 v1 = (u32) &OSi_IrqThreadQueue + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
-            s32 v2 = (s32) SDK_SYS_STACKSIZE;
+            u32 irqStackBottom = (u32) &OSi_IrqThreadQueue + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
+            s32 sysStackSize = (s32) SDK_SYS_STACKSIZE;
 
-            if (v2 == 0) {
-                u32 v3 = (u32) &OSi_IrqThreadQueue;
+            if (sysStackSize == 0) {
+                u32 dtcmStart = (u32) &OSi_IrqThreadQueue;
 
-                if (v3 < 0x27e0060) {
-                    v3 = 0x27e0060;
+                if (dtcmStart < 0x27e0060) {
+                    dtcmStart = 0x27e0060;
                 }
-                return (void *) v3;
+                return (void *) dtcmStart;
             }
-            if (v2 < 0) {
-                return (void *) (0x27e0060 - v2);
+            if (sysStackSize < 0) {
+                return (void *) (0x27e0060 - sysStackSize);
             }
-            return (void *) (v1 - v2);
+            return (void *) (irqStackBottom - sysStackSize);
         }
         case 5:
             return (void *) 0x27ff680;

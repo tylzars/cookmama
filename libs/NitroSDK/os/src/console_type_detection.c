@@ -5,7 +5,7 @@ u32 OS_IsRunOnEmulator(void);
 u32 OSi_ConsoleTypeCache = -1;
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 state);
 u32 OS_DisableInterrupts(void);
 
 u32 OS_GetConsoleType(void) {

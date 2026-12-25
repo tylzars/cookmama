@@ -1,46 +1,46 @@
 #include "code_020122cc.h"
 #include "code_020066a0.h"
 
-extern Unk020c6090 mbss;
+extern GameInfoList mbss;
 
 void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u16 value) {
-    s32 i;
-    u8 e;
+    s32 recordIndex;
+    u8 count;
 
-    e = 1;
+    count = 1;
     MIi_CpuCopy16(records, entry->mMember, 0x14a);
-    for (i = 0; i < 15; i++) {
-        if (recordMask & (2 << i)) {
-            e++;
+    for (recordIndex = 0; recordIndex < 15; recordIndex++) {
+        if (recordMask & (2 << recordIndex)) {
+            count++;
         }
     }
-    entry->mNowPlayerNum = e;
+    entry->mNowPlayerNum = count;
     entry->mNowPlayerFlag = recordMask | 1;
     entry->mChangePlayerFlag = value;
     entry->mSeqNoVolat++;
 }
 
 s32 mystrlen(const u16 *string) {
-    s32 b;
+    s32 length;
 
-    b = 0;
+    length = 0;
     while (*string++ != 0) {
-        b++;
+        length++;
     }
-    return b;
+    return length;
 }
 
-void MB_AddGameInfo(GameInfoEntry *a) {
-    GameInfoEntry *b;
+void MB_AddGameInfo(GameInfoEntry *newEntry) {
+    GameInfoEntry *lastEntry;
 
-    b = mbss.mUnk_00;
-    if (b == 0) {
-        mbss.mUnk_00 = a;
+    lastEntry = mbss.mFirst;
+    if (lastEntry == NULL) {
+        mbss.mFirst = newEntry;
     } else {
-        while (b->mNext != 0) {
-            b = b->mNext;
+        while (lastEntry->mNext != NULL) {
+            lastEntry = lastEntry->mNext;
         }
-        b->mNext = a;
+        lastEntry->mNext = newEntry;
     }
-    a->mNext = 0;
+    newEntry->mNext = NULL;
 }

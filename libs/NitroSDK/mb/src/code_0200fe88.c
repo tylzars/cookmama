@@ -8,23 +8,24 @@
 #include "code_02009990.h"
 #include "multiboot_communication.h"
 
-void MBi_ReloadCache(DataRangeLoadJob *a0) {
-    MBiCacheList *v1;
-    MBiCacheInfo *v2;
-    s32 v3;
-    FSFile b4;
+void MBi_ReloadCache(DataRangeLoadJob *job) {
+    MBiCacheList *table;
+    MBiCacheInfo *range;
+    s32 offset;
+    FSFile file;
 
-    v1 = a0->mDataRangeTable;
-    v2 = a0->mDataRange;
-    FS_InitFile(&b4);
-    v3 = v2->mSrc;
-    if (FS_OpenFileDirect(&b4, FS_FindArchive((char *) v1->mUnk_10, v1->mUnk_14), v3, v3 + v2->mLen, -1) != 0) {
-        if (v2->mLen == FS_ReadFile(&b4, v2->mPtr, v2->mLen)) {
-            v2->mState = 2;
+    table = job->mDataRangeTable;
+    range = job->mDataRange;
+    FS_InitFile(&file);
+    offset = range->mSrc;
+    if (FS_OpenFileDirect(&file, FS_FindArchive((char *) table->mArcName, table->mArcNameLen), offset,
+                          offset + range->mLen, -1) != 0) {
+        if (range->mLen == FS_ReadFile(&file, range->mPtr, range->mLen)) {
+            range->mState = 2;
         }
-        FS_CloseFile(&b4);
+        FS_CloseFile(&file);
     }
-    if (v2->mState == 2) {
+    if (range->mState == 2) {
         return;
     }
     OS_Terminate();

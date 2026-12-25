@@ -637,12 +637,12 @@ void InitScanParam(void) {
     gScanParam.mScanBuf = (u8 *) &gScanBssDesc;
     gScanParam.mChannel = 1;
     gScanParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
-    gScanParam.mUnk_08 = 0xff;
-    gScanParam.mUnk_09 = 0xff;
-    gScanParam.mUnk_0a = 0xff;
-    gScanParam.mUnk_0b = 0xff;
-    gScanParam.mUnk_0c = 0xff;
-    gScanParam.mUnk_0d = 0xff;
+    gScanParam.mBssid0 = 0xff;
+    gScanParam.mBssid1 = 0xff;
+    gScanParam.mBssid2 = 0xff;
+    gScanParam.mBssid3 = 0xff;
+    gScanParam.mBssid4 = 0xff;
+    gScanParam.mBssid5 = 0xff;
 }
 
 void PowerOnCallback(struct Unk02016cf8 *message) {

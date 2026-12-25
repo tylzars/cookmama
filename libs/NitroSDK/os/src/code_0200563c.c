@@ -2,96 +2,96 @@
 #include "code_02004850.h"
 
 void OS_InitMutex(OSMutex *mutex) {
-    mutex->mQueue.mTail = 0;
+    mutex->mQueue.mTail = NULL;
     mutex->mQueue.mHead = mutex->mQueue.mTail;
-    mutex->mHolder = 0;
+    mutex->mHolder = NULL;
     mutex->mLockCount = 0;
 }
 
 void OS_LockMutex(OSMutex *mutex) {
-    s32 v1;
-    OSThread *v2;
-    OSThread *v3;
+    s32 enabled;
+    OSThread *current;
+    OSThread *holder;
 
-    v1 = OS_DisableInterrupts();
-    v2 = OSi_ThreadInfo.mUnk_04;
+    enabled = OS_DisableInterrupts();
+    current = OSi_ThreadInfo.mCurrent;
     while (TRUE) {
-        v3 = mutex->mHolder;
-        if (!v3) {
-            mutex->mHolder = v2;
+        holder = mutex->mHolder;
+        if (!holder) {
+            mutex->mHolder = current;
             mutex->mLockCount = mutex->mLockCount + 1;
-            OSi_EnqueueTail(v2, mutex);
+            OSi_EnqueueTail(current, mutex);
             break;
         }
-        if (v3 == v2) {
+        if (holder == current) {
             mutex->mLockCount = mutex->mLockCount + 1;
             break;
         }
-        v2->mMutex = mutex;
+        current->mMutex = mutex;
         OS_SleepThread(&mutex->mQueue);
-        v2->mMutex = 0;
+        current->mMutex = NULL;
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
 void OS_UnlockMutex(OSMutex *mutex) {
-    s32 v1;
-    OSThread *v2;
+    s32 enabled;
+    OSThread *current;
 
-    v1 = OS_DisableInterrupts();
-    v2 = OSi_ThreadInfo.mUnk_04;
-    if (mutex->mHolder == v2 && (mutex->mLockCount = mutex->mLockCount - 1) == 0) {
-        OSi_DequeueItem(v2, mutex);
-        mutex->mHolder = 0;
+    enabled = OS_DisableInterrupts();
+    current = OSi_ThreadInfo.mCurrent;
+    if (mutex->mHolder == current && (mutex->mLockCount = mutex->mLockCount - 1) == 0) {
+        OSi_DequeueItem(current, mutex);
+        mutex->mHolder = NULL;
         OS_WakeupThread(&mutex->mQueue);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
 void OSi_UnlockAllMutex(OSThread *thread) {
-    OSMutexQueue *v1;
-    OSMutex *v2;
+    OSMutexQueue *mutexQueue;
+    OSMutex *heldMutex;
 
     if (!thread->mMutexQueue.mHead) {
         return;
     }
-    v1 = &thread->mMutexQueue;
+    mutexQueue = &thread->mMutexQueue;
     do {
-        v2 = OSi_RemoveMutexLinkFromQueue(v1);
-        v2->mLockCount = 0;
-        v2->mHolder = 0;
-        OS_WakeupThread(&v2->mQueue);
+        heldMutex = OSi_RemoveMutexLinkFromQueue(mutexQueue);
+        heldMutex->mLockCount = 0;
+        heldMutex->mHolder = NULL;
+        OS_WakeupThread(&heldMutex->mQueue);
     } while (thread->mMutexQueue.mHead);
 }
 
 void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
-    OSMutex *v1;
+    OSMutex *tail;
 
-    v1 = thread->mMutexQueue.mTail;
-    if (!v1) {
+    tail = thread->mMutexQueue.mTail;
+    if (!tail) {
         thread->mMutexQueue.mHead = mutex;
     } else {
-        v1->mNext = mutex;
+        tail->mNext = mutex;
     }
-    mutex->mPrev = v1;
-    mutex->mNext = 0;
+    mutex->mPrev = tail;
+    mutex->mNext = NULL;
     thread->mMutexQueue.mTail = mutex;
 }
 
 void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
-    OSMutex *v1;
-    OSMutex *v2;
+    OSMutex *next;
+    OSMutex *prev;
 
-    v1 = mutex->mNext;
-    v2 = mutex->mPrev;
-    if (!v1) {
-        thread->mMutexQueue.mTail = v2;
+    next = mutex->mNext;
+    prev = mutex->mPrev;
+    if (!next) {
+        thread->mMutexQueue.mTail = prev;
     } else {
-        v1->mPrev = v2;
+        next->mPrev = prev;
     }
-    if (!v2) {
-        thread->mMutexQueue.mHead = v1;
+    if (!prev) {
+        thread->mMutexQueue.mHead = next;
     } else {
-        v2->mNext = v1;
+        prev->mNext = next;
     }
 }

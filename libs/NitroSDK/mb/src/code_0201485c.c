@@ -1,43 +1,45 @@
 #include "code_0201485c.h"
 #include "code_02004850.h"
 
-void MBi_TaskThread(Unk02011324D *argument) {
-    s32 v2;
-    Unk0200fbc4F *v3;
-    void (*v4)();
-    s32 v5;
-    void (*v6)();
-    u32 v7;
-    s32 v8;
+void MBi_TaskThread(WorkerQueue *argument) {
+    s32 irqState;
+    WorkerTask *task;
+    void (*runFunction)();
+    s32 savedInterrupts;
+    void (*doneFunction)();
+    u32 currentPriority;
+    s32 nextPriority;
 
     while (TRUE) {
-        v2 = OS_DisableInterrupts();
-        while (!argument->mUnk_c0) {
-            OS_SetThreadPriority(&argument->mUnk_00, 0);
-            OS_SleepThread(0);
+        irqState = OS_DisableInterrupts();
+        while (!argument->mFirstTask) {
+            OS_SetThreadPriority(&argument->mThread, 0);
+            OS_SleepThread(NULL);
         }
-        v3 = argument->mUnk_c0;
-        argument->mUnk_c0 = argument->mUnk_c0->mUnk_00;
-        OS_SetThreadPriority(&argument->mUnk_00, v3->mUnk_04b);
-        OS_RestoreInterrupts(v2);
-        v4 = v3->mUnk_08;
-        if (v4 != 0) {
-            v4(v3);
+        task = argument->mFirstTask;
+        argument->mFirstTask = argument->mFirstTask->mNext;
+        OS_SetThreadPriority(&argument->mThread, task->mPriority);
+        OS_RestoreInterrupts(irqState);
+        runFunction = task->mRun;
+        if (runFunction != NULL) {
+            runFunction(task);
         }
-        v5 = OS_DisableInterrupts();
-        v6 = v3->mUnk_0c;
-        v7 = OS_GetThreadPriority(&argument->mUnk_00);
-        v8 = !argument->mUnk_c0 ? 0 : v7 < argument->mUnk_c0->mUnk_04b ? argument->mUnk_c0->mUnk_04b : v7;
-        if (v8 != v7) {
-            OS_SetThreadPriority(&argument->mUnk_00, v8);
+        savedInterrupts = OS_DisableInterrupts();
+        doneFunction = task->mDone;
+        currentPriority = OS_GetThreadPriority(&argument->mThread);
+        nextPriority = !argument->mFirstTask                               ? 0
+                       : currentPriority < argument->mFirstTask->mPriority ? argument->mFirstTask->mPriority
+                                                                           : currentPriority;
+        if (nextPriority != currentPriority) {
+            OS_SetThreadPriority(&argument->mThread, nextPriority);
         }
-        v3->mUnk_00 = 0;
-        v3->mUnk_04a = 0;
-        if (v6 != 0) {
-            v6(v3);
+        task->mNext = NULL;
+        task->mInUse = 0;
+        if (doneFunction != NULL) {
+            doneFunction(task);
         }
-        if (v3 != &argument->mUnk_c4) {
-            OS_RestoreInterrupts(v5);
+        if (task != &argument->mStopTask) {
+            OS_RestoreInterrupts(savedInterrupts);
             continue;
         }
         break;

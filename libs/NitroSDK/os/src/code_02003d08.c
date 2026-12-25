@@ -4,7 +4,7 @@
 void string_put_char(dst_string *str, char character);
 void string_fill_char(dst_string *str, char character, int len);
 void string_put_string(dst_string *str, const char *src, int len);
-void WaitByLoop(s32 a);
+void WaitByLoop(s32 count);
 s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 void MIi_CpuClear32(u32 data, void *destp, u32 size);

@@ -10,15 +10,15 @@ s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSiz
     MpParameterBlock parameterBlock;
     MIi_CpuClear32(0, &parameterBlock, 28);
     parameterBlock.mFlags = 0x1e03;
-    parameterBlock.mUnk_04 = mpFreq;
+    parameterBlock.mMpFreq = mpFreq;
     parameterBlock.mDefaultRetryCount = defaultRetryCount;
     parameterBlock.mMinPollBmpMode = minPollBmpMode;
-    parameterBlock.mUnk_06 = mpFreq;
+    parameterBlock.mMpFreqSecond = mpFreq;
     parameterBlock.mSinglePacketMode = singlePacketMode;
     parameterBlock.mIgnoreFatalError = ignoreFatalError;
     if (fixFreqMode != 0) {
         parameterBlock.mFlags |= 4;
-        parameterBlock.mUnk_08 = mpFreq;
+        parameterBlock.mFixedFreq = mpFreq;
     }
     return StartMpFromParameterBlock(callback, recvBuf, recvBufSize, sendBuf, (u32) sendBufSize, &parameterBlock);
 }

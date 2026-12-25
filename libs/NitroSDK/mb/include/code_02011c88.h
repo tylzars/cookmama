@@ -6,6 +6,6 @@
 extern s32 data_020c6088;
 extern s32 (*data_020c608c)();
 extern GameInfoBlock gGameInfoBlock;
-extern Unk020c6090 mbss;
+extern GameInfoList mbss;
 
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr);

@@ -2,11 +2,11 @@
 #include "console_type_detection.h"
 #include "memory_arena_bounds_and_init.h"
 
-void OS_SetProtectionRegion1(u32 a);
+void OS_SetProtectionRegion1(u32 region);
 void *OS_GetInitArenaLo(u32 arenaId);
 void *OS_GetInitArenaHi(s32 arenaId);
 extern u32 OSi_MainExArenaEnabled;
-void OS_SetProtectionRegion2(u32 a);
+void OS_SetProtectionRegion2(u32 region);
 
 void OS_InitArenaEx(void) {
     OS_SetArenaHi(2, OS_GetInitArenaHi(2));

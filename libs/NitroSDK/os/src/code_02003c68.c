@@ -1,9 +1,9 @@
 #include "code_02003c68.h"
 
 u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
+u32 OS_RestoreInterrupts_IrqAndFiq(u32 state);
 u32 OS_DisableInterrupts_IrqAndFiq(void);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 state);
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     u32 savedIrqState;

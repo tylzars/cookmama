@@ -4,18 +4,19 @@
 #include "code_0201478c.h"
 #include "code_0201485c.h"
 
-void MBi_InitTaskThread(Unk02011324D *a0, u32 a1) {
-    s32 v1;
-    s32 v2;
+void MBi_InitTaskThread(WorkerQueue *workerQueue, u32 totalSize) {
+    s32 savedInterrupts;
+    s32 stackSize;
 
-    v1 = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (!mbi_task_work) {
-        mbi_task_work = a0;
-        MBi_InitTaskInfo(&a0->mUnk_c4);
-        a0->mUnk_c0 = 0;
-        v2 = (a1 - 0xe4) & ~3;
-        OS_CreateThread(&a0->mUnk_00, MBi_TaskThread, a0, &a0->mUnk_e4[v2], v2, 0);
-        OS_WakeupThreadDirect(&a0->mUnk_00);
+        mbi_task_work = workerQueue;
+        MBi_InitTaskInfo(&workerQueue->mStopTask);
+        workerQueue->mFirstTask = NULL;
+        stackSize = (totalSize - 0xe4) & ~3;
+        OS_CreateThread(&workerQueue->mThread, MBi_TaskThread, workerQueue, &workerQueue->mStack[stackSize], stackSize,
+                        0);
+        OS_WakeupThreadDirect(&workerQueue->mThread);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
 }

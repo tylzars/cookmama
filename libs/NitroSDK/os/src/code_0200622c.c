@@ -2,7 +2,7 @@
 #include "console_type_detection.h"
 #include "code_02004850.h"
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 void PXI_Init(void);
 vu16 OSi_IsResetOccurred;

@@ -3,22 +3,22 @@
 #include "types.h"
 #include "code_02004850.h"
 
-typedef struct Unk0200fbc4F {
-    /* 00 */ struct Unk0200fbc4F *mUnk_00;
-    /* 04 */ u32 mUnk_04a : 1;
-    /* 04 */ u32 mUnk_04b : 31;
-    /* 08 */ void (*mUnk_08)();
-    /* 0c */ void (*mUnk_0c)();
+typedef struct WorkerTask {
+    /* 00 */ struct WorkerTask *mNext;
+    /* 04 */ u32 mInUse : 1;
+    /* 04 */ u32 mPriority : 31;
+    /* 08 */ void (*mRun)();
+    /* 0c */ void (*mDone)();
     /* 10 */ u8 mUnk_10[0x10];
-} Unk0200fbc4F;
+} WorkerTask;
 
-typedef struct Unk02011324D {
-    /* 00 */ OSThread mUnk_00;
-    /* c0 */ Unk0200fbc4F *volatile mUnk_c0;
-    /* c4 */ Unk0200fbc4F mUnk_c4;
-    /* e4 */ u8 mUnk_e4[4];
-} Unk02011324D;
+typedef struct WorkerQueue {
+    /* 00 */ OSThread mThread;
+    /* c0 */ WorkerTask *volatile mFirstTask;
+    /* c4 */ WorkerTask mStopTask;
+    /* e4 */ u8 mStack[4];
+} WorkerQueue;
 
-u32 MBi_IsTaskBusy(Unk0200fbc4F *a);
-void MBi_InitTaskInfo(void *a);
+u32 MBi_IsTaskBusy(WorkerTask *task);
+void MBi_InitTaskInfo(void *taskInfo);
 s32 MBi_IsTaskAvailable(void);

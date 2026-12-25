@@ -5,7 +5,7 @@ WMArm9Buf *WMi_GetSystemWork(void);
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
-s32 WM_Init(void *a0, u16 a1);
+s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 s32 WMi_CheckIdle(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 
@@ -130,11 +130,11 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
     if (result != 0) {
         return result;
     }
-    if (pparaBuf == 0) {
+    if (pparaBuf == NULL) {
         return 6;
     }
     if (pparaBuf->mUserGameInfoLength != 0) {
-        if (pparaBuf->mUserGameInfo == 0) {
+        if (pparaBuf->mUserGameInfo == NULL) {
             return 6;
         }
     }
@@ -157,13 +157,13 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
 
 u32 WmCheckParentParameter(const ParentParameter *param) {
     if (param->mUserGameInfoLength > GAME_INFO_LENGTH_LIMIT) {
-        return 0;
+        return FALSE;
     }
     if (param->mBeaconPeriod < BEACON_PERIOD_MIN || param->mBeaconPeriod > BEACON_PERIOD_MAX) {
-        return 0;
+        return FALSE;
     }
     if (param->mChannel < 1 || param->mChannel > CHANNEL_NUMBER_LIMIT) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

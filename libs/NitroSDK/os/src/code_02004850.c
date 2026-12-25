@@ -25,217 +25,217 @@ u32 OSi_GetUnusedThreadId(void) {
 }
 
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
-    OSThread *v1;
-    OSThread *v2;
-    OSThread *v3;
+    OSThread *next;
+    OSThread *tail;
+    OSThread *prev;
 
-    for (v1 = queue->mHead; v1 && v1->mPriority <= thread->mPriority; v1 = v1->mLinkNext) {
-        if (v1 == thread) {
+    for (next = queue->mHead; next && next->mPriority <= thread->mPriority; next = next->mLinkNext) {
+        if (next == thread) {
             return;
         }
     }
-    if (!v1) {
-        v2 = queue->mTail;
-        if (!v2) {
+    if (!next) {
+        tail = queue->mTail;
+        if (!tail) {
             queue->mHead = thread;
         } else {
-            v2->mLinkNext = thread;
+            tail->mLinkNext = thread;
         }
-        thread->mLinkPrev = v2;
-        thread->mLinkNext = 0;
+        thread->mLinkPrev = tail;
+        thread->mLinkNext = NULL;
         queue->mTail = thread;
         return;
     }
-    v3 = v1->mLinkPrev;
-    if (!v3) {
+    prev = next->mLinkPrev;
+    if (!prev) {
         queue->mHead = thread;
     } else {
-        v3->mLinkNext = thread;
+        prev->mLinkNext = thread;
     }
-    thread->mLinkPrev = v3;
-    thread->mLinkNext = v1;
-    v1->mLinkPrev = thread;
+    thread->mLinkPrev = prev;
+    thread->mLinkNext = next;
+    next->mLinkPrev = thread;
 }
 
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
-    OSThread *v1;
-    OSThread *v2;
+    OSThread *thread;
+    OSThread *next;
 
-    v1 = queue->mHead;
-    if (v1) {
-        v2 = v1->mLinkNext;
-        queue->mHead = v2;
-        if (v2) {
-            v2->mLinkPrev = 0;
+    thread = queue->mHead;
+    if (thread) {
+        next = thread->mLinkNext;
+        queue->mHead = next;
+        if (next) {
+            next->mLinkPrev = NULL;
         } else {
-            queue->mTail = 0;
-            v1->mQueue = 0;
+            queue->mTail = NULL;
+            thread->mQueue = NULL;
         }
     }
-    return v1;
+    return thread;
 }
 
 OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread) {
-    OSThread *v1;
-    OSThread *v2;
-    OSThread *v3;
-    OSThread *v4;
+    OSThread *head;
+    OSThread *current;
+    OSThread *next;
+    OSThread *prev;
 
-    v1 = queue->mHead;
-    v2 = v1;
-    while (v2) {
-        v3 = v2->mLinkNext;
-        if (v2 == thread) {
-            v4 = v2->mLinkPrev;
-            if (v1 == v2) {
-                queue->mHead = v3;
+    head = queue->mHead;
+    current = head;
+    while (current) {
+        next = current->mLinkNext;
+        if (current == thread) {
+            prev = current->mLinkPrev;
+            if (head == current) {
+                queue->mHead = next;
             } else {
-                v4->mLinkNext = v3;
+                prev->mLinkNext = next;
             }
-            if (queue->mTail == v2) {
-                queue->mTail = v4;
+            if (queue->mTail == current) {
+                queue->mTail = prev;
             } else {
-                v3->mLinkPrev = v4;
+                next->mLinkPrev = prev;
             }
             break;
         }
-        v2 = v3;
+        current = next;
     }
-    return v2;
+    return current;
 }
 
 OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue) {
-    OSMutex *v1;
-    OSMutex *v2;
+    OSMutex *mutex;
+    OSMutex *next;
 
-    v1 = queue->mHead;
-    if (v1) {
-        v2 = v1->mNext;
-        queue->mHead = v2;
-        if (v2) {
-            v2->mPrev = 0;
+    mutex = queue->mHead;
+    if (mutex) {
+        next = mutex->mNext;
+        queue->mHead = next;
+        if (next) {
+            next->mPrev = NULL;
         } else {
-            queue->mTail = 0;
+            queue->mTail = NULL;
         }
     }
-    return v1;
+    return mutex;
 }
 
 void OSi_InsertThreadToList(OSThread *thread) {
-    OSThread *b;
-    OSThread *c = 0;
-    OSThread *d = OSi_ThreadInfo.mUnk_08;
-    OSThread *e;
-    b = d;
-    while (b != 0 && b->mPriority < thread->mPriority) {
-        e = b->mNext;
-        c = b;
-        b = e;
+    OSThread *current;
+    OSThread *prev = NULL;
+    OSThread *head = OSi_ThreadInfo.mList;
+    OSThread *nextThread;
+    current = head;
+    while (current != NULL && current->mPriority < thread->mPriority) {
+        nextThread = current->mNext;
+        prev = current;
+        current = nextThread;
     }
 
-    if (c == 0) {
-        thread->mNext = d;
-        OSi_ThreadInfo.mUnk_08 = thread;
+    if (prev == NULL) {
+        thread->mNext = head;
+        OSi_ThreadInfo.mList = thread;
     } else {
-        thread->mNext = c->mNext;
-        c->mNext = thread;
+        thread->mNext = prev->mNext;
+        prev->mNext = thread;
     }
 }
 
 void OSi_RemoveThreadFromList(OSThread *thread) {
-    OSThread *b = 0;
-    OSThread *c = OSi_ThreadInfo.mUnk_08;
+    OSThread *prev = NULL;
+    OSThread *current = OSi_ThreadInfo.mList;
 
-    while (c != 0 && c != thread) {
-        b = c;
-        c = c->mNext;
+    while (current != NULL && current != thread) {
+        prev = current;
+        current = current->mNext;
     }
-    if (b == 0) {
-        OSi_ThreadInfo.mUnk_08 = thread->mNext;
+    if (prev == NULL) {
+        OSi_ThreadInfo.mList = thread->mNext;
     } else {
-        b->mNext = thread->mNext;
+        prev->mNext = thread->mNext;
     }
 }
 
 void OS_InitThread(void) {
-    u8 *v1;
+    u8 *stackTop;
 
     if (data_020c2c10 != 0) {
         return;
     }
     data_020c2c10 = 1;
-    data_020c2c0c = &OSi_ThreadInfo.mUnk_04;
+    data_020c2c0c = &OSi_ThreadInfo.mCurrent;
     data_020c2ce4.mPriority = 0x10;
     data_020c2ce4.mId = 0;
     data_020c2ce4.mState = 1;
-    data_020c2ce4.mNext = 0;
+    data_020c2ce4.mNext = NULL;
     data_020c2ce4.mProfiler = 0;
-    OSi_ThreadInfo.mUnk_08 = &data_020c2ce4;
-    OSi_ThreadInfo.mUnk_04 = &data_020c2ce4;
+    OSi_ThreadInfo.mList = &data_020c2ce4;
+    OSi_ThreadInfo.mCurrent = &data_020c2ce4;
     if ((s32) SDK_SYS_STACKSIZE <= 0) {
-        v1 = (u8 *) 0x27e0060 - (s32) SDK_SYS_STACKSIZE;
+        stackTop = (u8 *) 0x27e0060 - (s32) SDK_SYS_STACKSIZE;
     } else {
-        v1 = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE - (s32) SDK_SYS_STACKSIZE;
+        stackTop = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE - (s32) SDK_SYS_STACKSIZE;
     }
     data_020c2ce4.mStackBottom = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
-    data_020c2ce4.mStackTop = v1;
+    data_020c2ce4.mStackTop = stackTop;
     data_020c2ce4.mStackWarningOffset = 0;
     *(u32 *) (data_020c2ce4.mStackBottom - 4) = 0xfddb597d;
     *(u32 *) data_020c2ce4.mStackTop = 0x7bf9dd5b;
-    data_020c2ce4.mExitQueue.mTail = 0;
-    data_020c2ce4.mExitQueue.mHead = 0;
-    OSi_ThreadInfo.mUnk_00 = 0;
-    OSi_ThreadInfo.mUnk_02 = 0;
-    SYSTEM_WORK_PTR->mUnk_3a0 = (struct ThreadSystem *) &OSi_ThreadInfo;
-    OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, 0, data_020c2da4 + 0x32, 0xc8, 0x1f);
+    data_020c2ce4.mExitQueue.mTail = NULL;
+    data_020c2ce4.mExitQueue.mHead = NULL;
+    OSi_ThreadInfo.mIsNeedRescheduling = 0;
+    OSi_ThreadInfo.mIrqDepth = 0;
+    SYSTEM_WORK_PTR->mThreadSystem = (struct ThreadSystem *) &OSi_ThreadInfo;
+    OS_SetSwitchThreadCallback(NULL);
+    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, NULL, data_020c2da4 + 0x32, 0xc8, 0x1f);
     OSi_IdleThread.mPriority = 0x20;
     OSi_IdleThread.mState = 1;
 }
 
 void OS_CreateThread(OSThread *thread, void (*func)(), void *arg, void *stack, u32 stackSize, u32 prio) {
-    s32 v1;
-    s32 v2;
-    u8 *v3;
+    s32 enabled;
+    s32 threadId;
+    u8 *stackTop;
 
-    v1 = OS_DisableInterrupts();
-    v2 = OSi_GetUnusedThreadId();
+    enabled = OS_DisableInterrupts();
+    threadId = OSi_GetUnusedThreadId();
     thread->mPriority = prio;
-    thread->mId = v2;
+    thread->mId = threadId;
     thread->mState = 0;
     thread->mProfiler = 0;
     OSi_InsertThreadToList(thread);
     thread->mStackBottom = stack;
-    v3 = (u8 *) stack - stackSize;
-    thread->mStackTop = v3;
+    stackTop = (u8 *) stack - stackSize;
+    thread->mStackTop = stackTop;
     thread->mStackWarningOffset = 0;
     *(u32 *) (thread->mStackBottom - 4) = 0xfddb597d;
     *(u32 *) thread->mStackTop = 0x7bf9dd5b;
-    thread->mExitQueue.mTail = 0;
+    thread->mExitQueue.mTail = NULL;
     thread->mExitQueue.mHead = thread->mExitQueue.mTail;
     ThreadInitContext(thread, func, (u8 *) stack - 4);
     thread->mR0 = (u32) arg;
     thread->mLr = OS_ExitThread;
-    MIi_CpuClear32(0, v3 + 4, stackSize - 8);
-    thread->mMutex = 0;
-    thread->mMutexQueue.mHead = 0;
-    thread->mMutexQueue.mTail = 0;
-    OS_SetThreadDestructor(thread, 0);
-    thread->mQueue = 0;
-    thread->mLinkNext = 0;
+    MIi_CpuClear32(0, stackTop + 4, stackSize - 8);
+    thread->mMutex = NULL;
+    thread->mMutexQueue.mHead = NULL;
+    thread->mMutexQueue.mTail = NULL;
+    OS_SetThreadDestructor(thread, NULL);
+    thread->mQueue = NULL;
+    thread->mLinkNext = NULL;
     thread->mLinkPrev = thread->mLinkNext;
     MIi_CpuClear32(0, thread->mSpecific, sizeof(thread->mSpecific));
-    thread->mAlarmForSleep = 0;
-    OS_RestoreInterrupts(v1);
+    thread->mAlarmForSleep = NULL;
+    OS_RestoreInterrupts(enabled);
 }
 
 void OS_ExitThread(void) {
     OS_DisableInterrupts();
-    OSi_ExitThread_ArgSpecified(OSi_ThreadInfo.mUnk_04, 0);
+    OSi_ExitThread_ArgSpecified(OSi_ThreadInfo.mCurrent, 0);
 }
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg) {
-    if (OSi_StackForDestructor != 0) {
+    if (OSi_StackForDestructor != NULL) {
         ThreadInitContext(thread, OSi_ExitThread, OSi_StackForDestructor);
         thread->mR0 = arg;
         thread->mCpsr |= 0x80;
@@ -246,71 +246,71 @@ void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg) {
     }
 }
 
-void OSi_ExitThread(u32 a0) {
-    OSThread *v1;
-    void (*v2)();
+void OSi_ExitThread(u32 arg) {
+    OSThread *current;
+    void (*destructor)();
 
-    v1 = *data_020c2c0c;
-    v2 = v1->mDestructor;
-    if (v2 != 0) {
-        v1->mDestructor = 0;
-        v2(a0, 0);
+    current = *data_020c2c0c;
+    destructor = current->mDestructor;
+    if (destructor != NULL) {
+        current->mDestructor = NULL;
+        destructor(arg, 0);
         OS_DisableInterrupts();
     }
     OSi_ExitThread_Destroy();
 }
 
 void OSi_ExitThread_Destroy(void) {
-    OSThread *v1;
-    OSThreadQueue *v2;
+    OSThread *current;
+    OSThreadQueue *queue;
 
-    v1 = *data_020c2c0c;
+    current = *data_020c2c0c;
     OS_DisableScheduler();
-    OSi_UnlockAllMutex(v1);
-    v2 = v1->mQueue;
-    if (v2 != 0) {
-        OSi_RemoveSpecifiedLinkFromQueue(v2, v1);
+    OSi_UnlockAllMutex(current);
+    queue = current->mQueue;
+    if (queue != NULL) {
+        OSi_RemoveSpecifiedLinkFromQueue(queue, current);
     }
-    OSi_RemoveThreadFromList(v1);
-    v1->mState = 2;
-    OS_WakeupThread(&v1->mExitQueue);
+    OSi_RemoveThreadFromList(current);
+    current->mState = 2;
+    OS_WakeupThread(&current->mExitQueue);
     OS_EnableScheduler();
     OSi_RescheduleThread();
     OS_Terminate();
 }
 
-void OS_SleepThread(OSThreadQueue *a0) {
-    s32 v1;
-    OSThread *v2;
+void OS_SleepThread(OSThreadQueue *queue) {
+    s32 enabled;
+    OSThread *current;
 
-    v1 = OS_DisableInterrupts();
-    v2 = *data_020c2c0c;
-    if (a0 != 0) {
-        v2->mQueue = a0;
-        OSi_InsertLinkToQueue(a0, v2);
+    enabled = OS_DisableInterrupts();
+    current = *data_020c2c0c;
+    if (queue != NULL) {
+        current->mQueue = queue;
+        OSi_InsertLinkToQueue(queue, current);
     }
-    v2->mState = 0;
+    current->mState = 0;
     OSi_RescheduleThread();
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
-void OS_WakeupThread(OSThreadQueue *a0) {
-    s32 v1;
-    OSThread *v2;
+void OS_WakeupThread(OSThreadQueue *queue) {
+    s32 enabled;
+    OSThread *wokenThread;
 
-    v1 = OS_DisableInterrupts();
-    if (a0->mHead != 0) {
-        while (a0->mHead != 0) {
-            v2 = OSi_RemoveLinkFromQueue(a0);
-            v2->mState = 1;
-            v2->mQueue = 0;
-            v2->mLinkPrev = v2->mLinkNext = 0;
+    enabled = OS_DisableInterrupts();
+    if (queue->mHead != NULL) {
+        while (queue->mHead != NULL) {
+            wokenThread = OSi_RemoveLinkFromQueue(queue);
+            wokenThread->mState = 1;
+            wokenThread->mQueue = NULL;
+            wokenThread->mLinkPrev = wokenThread->mLinkNext = NULL;
         }
-        a0->mTail = 0;
-        a0->mHead = a0->mTail;
+        queue->mTail = NULL;
+        queue->mHead = queue->mTail;
         OSi_RescheduleThread();
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
 void OS_WakeupThreadDirect(OSThread *thread) {
@@ -322,78 +322,78 @@ void OS_WakeupThreadDirect(OSThread *thread) {
 }
 
 OSThread *OS_SelectThread(void) {
-    OSThread *a;
+    OSThread *thread;
 
-    a = OSi_ThreadInfo.mUnk_08;
-    while (a != 0 && a->mState != 1) {
-        a = a->mNext;
+    thread = OSi_ThreadInfo.mList;
+    while (thread != NULL && thread->mState != 1) {
+        thread = thread->mNext;
     }
-    return a;
+    return thread;
 }
 
 void OSi_RescheduleThread(void) {
-    OSThreadInfo *v1;
-    OSThread *v2;
-    OSThread *v3;
-    s32 (*v4)();
-    void (*v5)();
+    OSThreadInfo *system;
+    OSThread *current;
+    OSThread *next;
+    s32 (*systemCallback)();
+    void (*switchCallback)();
 
-    v1 = &OSi_ThreadInfo;
+    system = &OSi_ThreadInfo;
     if (OSi_RescheduleCount) {
         return;
     }
-    if (v1->mUnk_02 != 0 || OS_GetProcMode() == 0x12) {
-        v1->mUnk_00 = 1;
+    if (system->mIrqDepth != 0 || OS_GetProcMode() == 0x12) {
+        system->mIsNeedRescheduling = 1;
         return;
     }
-    v2 = *data_020c2c0c;
-    v3 = OS_SelectThread();
-    if (v2 == v3) {
+    current = *data_020c2c0c;
+    next = OS_SelectThread();
+    if (current == next) {
         return;
     }
-    if (!v3) {
+    if (!next) {
         return;
     }
-    if (v2->mState != 2 && OS_SaveContext(v2)) {
+    if (current->mState != 2 && OS_SaveContext(current)) {
         return;
     }
-    v4 = data_020c2c08;
-    if (v4 != 0) {
-        v4(v2, v3);
+    systemCallback = data_020c2c08;
+    if (systemCallback != NULL) {
+        systemCallback(current, next);
     }
-    v5 = v1->mUnk_0c;
-    if (v5 != 0) {
-        v5(v2, v3);
+    switchCallback = system->mSwitchCallback;
+    if (switchCallback != NULL) {
+        switchCallback(current, next);
     }
-    OSi_ThreadInfo.mUnk_04 = v3;
-    OS_LoadContext((u8 *) v3);
+    OSi_ThreadInfo.mCurrent = next;
+    OS_LoadContext((u8 *) next);
 }
 
-s32 OS_SetThreadPriority(OSThread *thread, u32 prio) {
-    OSThread *c = OSi_ThreadInfo.mUnk_08;
-    OSThread *d = 0;
-    u32 e = OS_DisableInterrupts();
+BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
+    OSThread *current = OSi_ThreadInfo.mList;
+    OSThread *prev = NULL;
+    u32 enabled = OS_DisableInterrupts();
 
-    while (c != 0 && c != thread) {
-        d = c;
-        c = c->mNext;
+    while (current != NULL && current != thread) {
+        prev = current;
+        current = current->mNext;
     }
-    if (c == 0 || c == &OSi_IdleThread) {
-        OS_RestoreInterrupts(e);
-        return 0;
+    if (current == NULL || current == &OSi_IdleThread) {
+        OS_RestoreInterrupts(enabled);
+        return FALSE;
     }
-    if (c->mPriority != prio) {
-        if (d == 0) {
-            OSi_ThreadInfo.mUnk_08 = thread->mNext;
+    if (current->mPriority != prio) {
+        if (prev == NULL) {
+            OSi_ThreadInfo.mList = thread->mNext;
         } else {
-            d->mNext = thread->mNext;
+            prev->mNext = thread->mNext;
         }
         thread->mPriority = prio;
         OSi_InsertThreadToList(thread);
         OSi_RescheduleThread();
     }
-    OS_RestoreInterrupts(e);
-    return 1;
+    OS_RestoreInterrupts(enabled);
+    return TRUE;
 }
 
 u32 OS_GetThreadPriority(OSThread *thread) {
@@ -401,12 +401,12 @@ u32 OS_GetThreadPriority(OSThread *thread) {
 }
 
 void *OS_SetSwitchThreadCallback(void *callback) {
-    u32 b = OS_DisableInterrupts();
-    void *c = OSi_ThreadInfo.mUnk_0c;
+    u32 enabled = OS_DisableInterrupts();
+    void *previous = OSi_ThreadInfo.mSwitchCallback;
 
-    OSi_ThreadInfo.mUnk_0c = (void (*)(OSThread *, OSThread *)) callback;
-    OS_RestoreInterrupts(b);
-    return c;
+    OSi_ThreadInfo.mSwitchCallback = (void (*)(OSThread *, OSThread *)) callback;
+    OS_RestoreInterrupts(enabled);
+    return previous;
 }
 
 void OSi_IdleThreadProc(void) {
@@ -417,32 +417,32 @@ void OSi_IdleThreadProc(void) {
 }
 
 u32 OS_DisableScheduler(void) {
-    u32 a;
-    u32 b;
-    u32 c = OS_DisableInterrupts();
+    u32 current;
+    u32 count;
+    u32 enabled = OS_DisableInterrupts();
 
-    a = OSi_RescheduleCount;
-    if (a < 0xffffffff) {
-        b = a;
-        OSi_RescheduleCount = a + 1;
+    current = OSi_RescheduleCount;
+    if (current < 0xffffffff) {
+        count = current;
+        OSi_RescheduleCount = current + 1;
     }
-    OS_RestoreInterrupts(c);
-    return b;
+    OS_RestoreInterrupts(enabled);
+    return count;
 }
 
 u32 OS_EnableScheduler(void) {
-    u32 a;
-    u32 b;
-    u32 c = OS_DisableInterrupts();
+    u32 current;
+    u32 count;
+    u32 enabled = OS_DisableInterrupts();
 
-    b = 0;
-    a = OSi_RescheduleCount;
-    if (a != 0) {
-        b = a;
-        OSi_RescheduleCount = a - 1;
+    count = 0;
+    current = OSi_RescheduleCount;
+    if (current != 0) {
+        count = current;
+        OSi_RescheduleCount = current - 1;
     }
-    OS_RestoreInterrupts(c);
-    return b;
+    OS_RestoreInterrupts(enabled);
+    return count;
 }
 
 void OS_SetThreadDestructor(OSThread *thread, void (*dtor)(void *)) {

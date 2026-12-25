@@ -23,5 +23,5 @@ typedef struct MBiSegmentHeaderInfo {
 } MBiSegmentHeaderInfo;
 
 void MBi_MakeDownloadFileInfo(DownloadFileEntry *record, SegmentBuffer *source);
-s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source);
-void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag);
+BOOL MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source);
+void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, BOOL fillFlag);

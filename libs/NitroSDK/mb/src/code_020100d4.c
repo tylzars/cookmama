@@ -3,8 +3,8 @@
 #include "multiboot_beacon_and_game_info.h"
 
 u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-u32 IsChildAidValid(u32 a);
+u32 OS_RestoreInterrupts(u32 state);
+u32 IsChildAidValid(u32 aid);
 void MBi_ClearParentPieceBuffer(s32 child);
 s32 MBi_CommParentSendData(void);
 s32 MBi_GetGgid(void);
@@ -15,52 +15,52 @@ void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 reco
 s32 MBi_CommCallParentError(u32 aid, u16 errcode);
 u8 MBi_GetAttribute(void);
 void MB_SendGameInfoBeacon(s32 ggid, u16 tgid, s32 attr);
-void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk020100d4E *message, s32 child);
+void *MBi_SetRecvBufferFromChild(u8 *bytes, ChildMessage *message, s32 child);
 extern u32 gNextSendBlockSetMask;
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 u32 MBi_calc_nextsendblock(u32 first, u32 second);
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
 
-s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
-    s32 y;
-    s32 c;
-    u32 intr;
+BOOL MB_CommResponseRequest(s32 child, s32 pairIndex) {
+    s32 newValue;
+    s32 expectedValue;
+    u32 savedInterrupts;
 
-    intr = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     switch (pairIndex) {
         case 0:
-            c = 10;
-            y = 4;
+            expectedValue = 10;
+            newValue = 4;
             break;
         case 1:
-            c = 10;
-            y = 3;
+            expectedValue = 10;
+            newValue = 3;
             break;
         case 2:
-            c = 14;
-            y = 2;
+            expectedValue = 14;
+            newValue = 2;
             break;
         case 3:
-            c = 7;
-            y = 5;
+            expectedValue = 7;
+            newValue = 5;
             break;
         default:
-            OS_RestoreInterrupts(intr);
-            return 0;
+            OS_RestoreInterrupts(savedInterrupts);
+            return FALSE;
     }
-    if (mbc != 0) {
+    if (mbc != NULL) {
         if (IsChildAidValid(child) != 0) {
-            if (c == mbc->mPCommState[child - 1]) {
-                mbc->mReq2child[child - 1] = y;
-                OS_RestoreInterrupts(intr);
-                return 1;
+            if (expectedValue == mbc->mPCommState[child - 1]) {
+                mbc->mReq2child[child - 1] = newValue;
+                OS_RestoreInterrupts(savedInterrupts);
+                return TRUE;
             }
         }
     }
-    OS_RestoreInterrupts(intr);
-    return 0;
+    OS_RestoreInterrupts(savedInterrupts);
+    return FALSE;
 }
 
 void MBi_CommChangeParentState(s32 child, s32 value, s32 data) {
@@ -70,19 +70,19 @@ void MBi_CommChangeParentState(s32 child, s32 value, s32 data) {
     MBi_CommChangeParentStateCallbackOnly(child, value, data);
 }
 
-s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c) {
-    if (mbc->mParentCallback != 0) {
-        mbc->mParentCallback(a, b, c);
+s32 MBi_CommChangeParentStateCallbackOnly(s32 child, s32 value, s32 data) {
+    if (mbc->mParentCallback != NULL) {
+        mbc->mParentCallback(child, value, data);
     }
 }
 
 void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
     s32 i;
-    u8 k;
-    s32 id;
-    s32 id1;
-    s8 slot;
-    void (*cb)(s32 eventCode, s32 eventData, s32 c);
+    u8 entryIndex;
+    s32 aid;
+    s32 aidIndex;
+    s8 childEntryIndex;
+    void (*callback)(s32 eventCode, s32 eventData, s32 c);
 
     switch (eventCode) {
         case 21:
@@ -100,15 +100,20 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                 MI_CpuFill8(&mbc->mChildUser[eventData->mLength - 1], 0, 22);
                 MBi_ClearParentPieceBuffer(eventData->mLength);
                 mbc->mReq2child[eventData->mLength - 1] = 0;
-                id = eventData->mLength;
-                id1 = id - 1;
-                slot = mbc->mChildEntryIndex[id1];
-                if (slot != -1) {
-                    k = slot;
-                    ((MB_CommPWork *) ((u8 *) mbc + k * sizeof(DownloadFileEntry)))->mFileInfo[0].mGameinfoChildBmp &= ~(1 << id);
-                    ((MB_CommPWork *) ((u8 *) mbc + k * sizeof(DownloadFileEntry)))->mFileInfo[0].mGameinfoChangedBmp |= 1 << id;
-                    mbc->mChildEntryIndex[id1] = -1;
-                    ((MB_CommPWork *) ((u8 *) mbc + k * sizeof(DownloadFileEntry)))->mFileInfo[0].mPollbmp &= ~(1 << id);
+                aid = eventData->mLength;
+                aidIndex = aid - 1;
+                childEntryIndex = mbc->mChildEntryIndex[aidIndex];
+                if (childEntryIndex != -1) {
+                    entryIndex = childEntryIndex;
+                    ((MB_CommPWork *) ((u8 *) mbc + entryIndex * sizeof(DownloadFileEntry)))
+                        ->mFileInfo[0]
+                        .mGameinfoChildBmp &= ~(1 << aid);
+                    ((MB_CommPWork *) ((u8 *) mbc + entryIndex * sizeof(DownloadFileEntry)))
+                        ->mFileInfo[0]
+                        .mGameinfoChangedBmp |= 1 << aid;
+                    mbc->mChildEntryIndex[aidIndex] = -1;
+                    ((MB_CommPWork *) ((u8 *) mbc + entryIndex * sizeof(DownloadFileEntry)))->mFileInfo[0].mPollbmp &=
+                        ~(1 << aid);
                 }
                 if (mbc->mChildEntryBmp & (1 << eventData->mLength)) {
                     mbc->mChildNum--;
@@ -128,12 +133,12 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             MBi_CommParentSendData();
             break;
         case 28:
-            for (k = 0; k < 16; k++) {
-                if (mbc->mFileInfo[k].mEntryUsed != 0 && mbc->mFileInfo[k].mGameinfoChangedBmp != 0) {
-                    MB_UpdateGameInfoMember((struct GameInfoEntry *) mbc->mFileInfo[k].mUnk_0e4,
-                                            mbc->mChildUser, mbc->mFileInfo[k].mGameinfoChildBmp,
-                                            mbc->mFileInfo[k].mGameinfoChangedBmp);
-                    mbc->mFileInfo[k].mGameinfoChangedBmp = 0;
+            for (entryIndex = 0; entryIndex < 16; entryIndex++) {
+                if (mbc->mFileInfo[entryIndex].mEntryUsed != 0 && mbc->mFileInfo[entryIndex].mGameinfoChangedBmp != 0) {
+                    MB_UpdateGameInfoMember((struct GameInfoEntry *) mbc->mFileInfo[entryIndex].mGameInfo,
+                                            mbc->mChildUser, mbc->mFileInfo[entryIndex].mGameinfoChildBmp,
+                                            mbc->mFileInfo[entryIndex].mGameinfoChangedBmp);
+                    mbc->mFileInfo[entryIndex].mGameinfoChangedBmp = 0;
                 }
             }
             MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
@@ -206,25 +211,25 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             break;
     }
     if (eventCode == 17) {
-        cb = mbc->mParentCallback;
+        callback = mbc->mParentCallback;
         MIi_CpuClearFast(0, mbc, 32000);
-        mbc = 0;
-        if (cb != 0) {
-            cb(0, 12, 0);
+        mbc = NULL;
+        if (callback != NULL) {
+            callback(0, 12, 0);
         }
     }
 }
 
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
-    Unk020100d4B c;
-    s32 f;
-    s32 e;
-    u8 *d;
-    u8 g;
-    u8 h;
-    u8 i;
-    u16 j;
-    MBGameRegistry *l;
+    ChildMessageBuffer message;
+    s32 childValue;
+    s32 arrayIndex;
+    u8 *payload;
+    u8 value;
+    u8 bitCount;
+    u8 bitIndex;
+    u16 childBmp;
+    MBGameRegistry *registry;
 
     if (child == 0) {
         return;
@@ -232,140 +237,147 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     if (child > 15) {
         return;
     }
-    d = MBi_SetRecvBufferFromChild(childData + 10, (Unk020100d4E *) &c, child);
-    e = child - 1;
-    f = mbc->mPCommState[e];
-    g = c.mUnk_00;
-    switch (g) {
-    case 7:
-        if (f == 2) {
-            if (d == 0) {
-                return;
-            }
-            MI_CpuCopy8(d, &c.mUnk_14, 29);
-            mbc->mChildggid[child - 1] = c.mUnk_14;
-            mbc->mChildversion[child - 1] = c.mUnk_2e;
-            MI_CpuCopy8(c.mUnk_18, &mbc->mChildUser[child - 1], 22);
-            mbc->mChildUser[child - 1].mUnk_0_4 = child;
-            MBi_CommChangeParentState(child, 10, (s32) c.mUnk_18);
-        }
-        if (f != 10) {
-            return;
-        }
-        g = d[28];
-        h = 0;
-        if (g >= 16 || mbc->mFileInfo[g].mEntryUsed == 0 ||
-            mbc->mChildggid[e] !=
-                (l = (MBGameRegistry *) mbc->mFileInfo[g].mGameReg)->mGgid) {
-            mbc->mReq2child[e] = 4;
-        } else {
-            j = mbc->mFileInfo[g].mGameinfoChildBmp;
-            i = h;
-            do {
-                if ((1 << i) & j) {
-                    h++;
+    payload = MBi_SetRecvBufferFromChild(childData + 10, (ChildMessage *) &message, child);
+    arrayIndex = child - 1;
+    childValue = mbc->mPCommState[arrayIndex];
+    value = message.mKind;
+    switch (value) {
+        case 7:
+            if (childValue == 2) {
+                if (payload == NULL) {
+                    return;
                 }
-                i++;
-            } while (i < 16);
-            if (h >= l->mMaxPlayerNum) {
-                mbc->mReq2child[e] = 0;
-                MBi_CommChangeParentState(child, 11, 0);
+                MI_CpuCopy8(payload, &message.mGgid, 29);
+                mbc->mChildggid[child - 1] = message.mGgid;
+                mbc->mChildversion[child - 1] = message.mVersion;
+                MI_CpuCopy8(message.mUserInfo, &mbc->mChildUser[child - 1], 22);
+                mbc->mChildUser[child - 1].mUnk_0_4 = child;
+                MBi_CommChangeParentState(child, 10, (s32) message.mUserInfo);
+            }
+            if (childValue != 10) {
                 return;
             }
-        }
-        switch (mbc->mReq2child[e]) {
-        case 3: {
-            u32 m = 1 << child;
-            if (mbc->mChildEntryBmp & m) {
-                return;
+            value = payload[28];
+            bitCount = 0;
+            if (value >= 16 || mbc->mFileInfo[value].mEntryUsed == 0 ||
+                mbc->mChildggid[arrayIndex] != (registry = (MBGameRegistry *) mbc->mFileInfo[value].mGameReg)->mGgid) {
+                mbc->mReq2child[arrayIndex] = 4;
+            } else {
+                childBmp = mbc->mFileInfo[value].mGameinfoChildBmp;
+                bitIndex = bitCount;
+                do {
+                    if ((1 << bitIndex) & childBmp) {
+                        bitCount++;
+                    }
+                    bitIndex++;
+                } while (bitIndex < 16);
+                if (bitCount >= registry->mMaxPlayerNum) {
+                    mbc->mReq2child[arrayIndex] = 0;
+                    MBi_CommChangeParentState(child, 11, 0);
+                    return;
+                }
             }
-            mbc->mChildNum++;
-            mbc->mChildEntryBmp |= m;
-            mbc->mChildEntryIndex[child - 1] = g;
-            ((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mGameinfoChildBmp |= m;
-            ((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mGameinfoChangedBmp |= m;
-            mbc->mReq2child[child - 1] = 0;
-            MBi_CommChangeParentState(child, 5, 0);
+            switch (mbc->mReq2child[arrayIndex]) {
+                case 3: {
+                    u32 childBit = 1 << child;
+                    if (mbc->mChildEntryBmp & childBit) {
+                        return;
+                    }
+                    mbc->mChildNum++;
+                    mbc->mChildEntryBmp |= childBit;
+                    mbc->mChildEntryIndex[child - 1] = value;
+                    ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))
+                        ->mFileInfo[0]
+                        .mGameinfoChildBmp |= childBit;
+                    ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))
+                        ->mFileInfo[0]
+                        .mGameinfoChangedBmp |= childBit;
+                    mbc->mReq2child[child - 1] = 0;
+                    MBi_CommChangeParentState(child, 5, 0);
+                    break;
+                }
+                case 4:
+                    mbc->mReq2child[arrayIndex] = 0;
+                    MBi_CommChangeParentState(child, 4, 0);
+                    break;
+            }
             break;
-        }
-        case 4:
-            mbc->mReq2child[e] = 0;
-            MBi_CommChangeParentState(child, 4, 0);
-            break;
-        }
-        break;
-    case 8:
-        if (f == 5) {
-            MBi_CommChangeParentState(child, 14, 0);
-            return;
-        }
-        if (f != 14) {
-            return;
-        }
-        if (mbc->mReq2child[e] != 2) {
-            return;
-        }
-        g = mbc->mChildEntryIndex[e];
-        ((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mPollbmp |= 1 << child;
-        ((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mCurrentb = 0;
-        mbc->mReq2child[e] = 0;
-        MBi_CommChangeParentState(child, 6, 0);
-        break;
-    case 9:
-        if (f != 6) {
-            return;
-        }
-        g = mbc->mChildEntryIndex[e];
-        if (g == 0xff) {
-            return;
-        }
-        ((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mNextb = MBi_calc_nextsendblock(((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mNextb, c.mUnk_02);
-        gNextSendBlockSetMask |= 1 << g;
-        break;
-    case 10:
-        if (f == 6) {
-            g = mbc->mChildEntryIndex[e];
-            if (g == 0xff) {
+        case 8:
+            if (childValue == 5) {
+                MBi_CommChangeParentState(child, 14, 0);
                 return;
             }
-            ((MB_CommPWork *) ((u8 *) mbc + g * sizeof(DownloadFileEntry)))->mFileInfo[0].mPollbmp &= ~(1 << child);
-            MBi_CommChangeParentState(child, 7, 0);
-            return;
-        }
-        if (f != 7) {
-            return;
-        }
-        if (mbc->mReq2child[e] != 5) {
-            return;
-        }
-        mbc->mReq2child[e] = 0;
-        MBi_CommChangeParentState(child, 8, 0);
-        break;
-    case 11:
-        break;
+            if (childValue != 14) {
+                return;
+            }
+            if (mbc->mReq2child[arrayIndex] != 2) {
+                return;
+            }
+            value = mbc->mChildEntryIndex[arrayIndex];
+            ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))->mFileInfo[0].mPollbmp |= 1 << child;
+            ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))->mFileInfo[0].mCurrentb = 0;
+            mbc->mReq2child[arrayIndex] = 0;
+            MBi_CommChangeParentState(child, 6, 0);
+            break;
+        case 9:
+            if (childValue != 6) {
+                return;
+            }
+            value = mbc->mChildEntryIndex[arrayIndex];
+            if (value == 0xff) {
+                return;
+            }
+            ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))->mFileInfo[0].mNextb =
+                MBi_calc_nextsendblock(
+                    ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))->mFileInfo[0].mNextb,
+                    message.mPieceRequest);
+            gNextSendBlockSetMask |= 1 << value;
+            break;
+        case 10:
+            if (childValue == 6) {
+                value = mbc->mChildEntryIndex[arrayIndex];
+                if (value == 0xff) {
+                    return;
+                }
+                ((MB_CommPWork *) ((u8 *) mbc + value * sizeof(DownloadFileEntry)))->mFileInfo[0].mPollbmp &=
+                    ~(1 << child);
+                MBi_CommChangeParentState(child, 7, 0);
+                return;
+            }
+            if (childValue != 7) {
+                return;
+            }
+            if (mbc->mReq2child[arrayIndex] != 5) {
+                return;
+            }
+            mbc->mReq2child[arrayIndex] = 0;
+            MBi_CommChangeParentState(child, 8, 0);
+            break;
+        case 11:
+            break;
     }
 }
 
 void MBi_CommParentRecvData(void *header) {
-    u16 i;
-    u16 *p;
-    for (i = 0; i < 16; i++) {
-        if (mbc->mFileInfo[i].mEntryUsed != 0) {
-            mbc->mFileInfo[i].mNextb = 0;
+    u16 index;
+    u16 *childData;
+    for (index = 0; index < 16; index++) {
+        if (mbc->mFileInfo[index].mEntryUsed != 0) {
+            mbc->mFileInfo[index].mNextb = 0;
         }
     }
     gNextSendBlockSetMask = 0;
-    for (i = 1; i <= 15; i++) {
-        p = (u16 *) WM_ReadMPData(header, i);
-        if (p != 0 && *p != 0xffff && *p != 0) {
-            MBi_CommParentRecvDataPerChild((u8 *) p, i);
+    for (index = 1; index <= 15; index++) {
+        childData = (u16 *) WM_ReadMPData(header, index);
+        if (childData != NULL && *childData != 0xffff && *childData != 0) {
+            MBi_CommParentRecvDataPerChild((u8 *) childData, index);
         }
     }
 }
 
 s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask) {
-    Unk0200ff24B m;
-    m.mUnk_00 = messageKind;
-    MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &m, (u8 *) mbc);
+    Unk0200ff24B message;
+    message.mUnk_00 = messageKind;
+    MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &message, (u8 *) mbc);
     return MBi_BlockHeaderEnd(6, childMask, mbc);
 }

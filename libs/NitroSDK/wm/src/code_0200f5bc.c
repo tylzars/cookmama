@@ -21,9 +21,9 @@ s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s
         return result;
     }
     DC_InvalidateRange(&status->mOwnMemberIndex, 2);
-    DC_InvalidateRange(&status->mUnk_c6, 2);
+    DC_InvalidateRange(&status->mPwrMgtMode, 2);
     if (status->mOwnMemberIndex != 0) {
-        if (status->mUnk_c6 != 1) {
+        if (status->mPwrMgtMode != 1) {
             return 3;
         }
     }
@@ -37,8 +37,8 @@ s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s
     if ((sendBufSize & 0x1f) != 0) {
         return 6;
     }
-    DC_InvalidateRange(&status->mUnk_9c, 2);
-    if (status->mUnk_9c == 0) {
+    DC_InvalidateRange(&status->mSkipSizeCheck, 2);
+    if (status->mSkipSizeCheck == 0) {
         if (recvBufSize < WM_GetMPReceiveBufferSize()) {
             return 6;
         }

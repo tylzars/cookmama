@@ -3,83 +3,83 @@
 #include "code_02006440.h"
 #include "code_0201478c.h"
 
-Unk02011324D *mbi_task_work;
+WorkerQueue *mbi_task_work;
 
-void MBi_SetTask(Unk0200fbc4F *a0, void (*a1)(), void (*a2)(), u32 a3) {
-    u32 v1;
-    Unk02011324D *v2;
-    u32 v3;
-    s32 v4;
-    Unk0200fbc4F *v5;
-    Unk0200fbc4F *v6;
+void MBi_SetTask(WorkerTask *task, void (*run)(), void (*done)(), u32 requestedPriority) {
+    u32 priority;
+    WorkerQueue *workerQueue;
+    u32 threadPriority;
+    s32 savedInterrupts;
+    WorkerTask *previous;
+    WorkerTask *next;
 
-    v1 = a3;
-    v2 = mbi_task_work;
+    priority = requestedPriority;
+    workerQueue = mbi_task_work;
     if (MBi_IsTaskAvailable() == 0) {
         OS_Terminate();
     }
-    if (a0->mUnk_04a != 0) {
+    if (task->mInUse != 0) {
         OS_Terminate();
     }
-    if (v1 > 0x1f) {
-        v3 = OS_GetThreadPriority(&v2->mUnk_00);
-        if (v1 == 0x20) {
-            if (v3 != 0) {
-                v1 = v3 - 1;
+    if (priority > 0x1f) {
+        threadPriority = OS_GetThreadPriority(&workerQueue->mThread);
+        if (priority == 0x20) {
+            if (threadPriority != 0) {
+                priority = threadPriority - 1;
             } else {
-                v1 = 0;
+                priority = 0;
             }
-        } else if (v1 == 0x21) {
-            if (v3 < 0x1f) {
-                v1 = v3 + 1;
+        } else if (priority == 0x21) {
+            if (threadPriority < 0x1f) {
+                priority = threadPriority + 1;
             } else {
-                v1 = 0x1f;
+                priority = 0x1f;
             }
-        } else if (v1 == 0x22) {
-            v1 = v3;
+        } else if (priority == 0x22) {
+            priority = threadPriority;
         } else {
-            v1 = 0x1f;
+            priority = 0x1f;
         }
     }
-    v4 = OS_DisableInterrupts();
-    a0->mUnk_04a = 1;
-    a0->mUnk_04b = v1;
-    a0->mUnk_08 = a1;
-    a0->mUnk_0c = a2;
-    if (!v2->mUnk_c0) {
-        if (a0 == &v2->mUnk_c4) {
-            mbi_task_work = 0;
+    savedInterrupts = OS_DisableInterrupts();
+    task->mInUse = 1;
+    task->mPriority = priority;
+    task->mRun = run;
+    task->mDone = done;
+    if (!workerQueue->mFirstTask) {
+        if (task == &workerQueue->mStopTask) {
+            mbi_task_work = NULL;
         }
-        v2->mUnk_c0 = a0;
-        OS_WakeupThreadDirect(&v2->mUnk_00);
+        workerQueue->mFirstTask = task;
+        OS_WakeupThreadDirect(&workerQueue->mThread);
     } else {
-        v5 = v2->mUnk_c0;
-        if (a0 == &v2->mUnk_c4) {
-            while (v5->mUnk_00 != 0) {
-                v5 = v5->mUnk_00;
+        previous = workerQueue->mFirstTask;
+        if (task == &workerQueue->mStopTask) {
+            while (previous->mNext != NULL) {
+                previous = previous->mNext;
             }
-            v5->mUnk_00 = a0;
-            mbi_task_work = 0;
-        } else if (v5->mUnk_04b > v1) {
-            v2->mUnk_c0 = a0;
-            a0->mUnk_00 = v5;
+            previous->mNext = task;
+            mbi_task_work = NULL;
+        } else if (previous->mPriority > priority) {
+            workerQueue->mFirstTask = task;
+            task->mNext = previous;
         } else {
-            while ((v6 = v5->mUnk_00) != 0 && v6->mUnk_04b <= v1) {
-                v5 = v6;
+            while ((next = previous->mNext) != NULL && next->mPriority <= priority) {
+                previous = next;
             }
-            a0->mUnk_00 = v6;
-            v5->mUnk_00 = a0;
+            task->mNext = next;
+            previous->mNext = task;
         }
     }
-    OS_RestoreInterrupts(v4);
+    OS_RestoreInterrupts(savedInterrupts);
 }
 
 void MBi_EndTaskThread(void (*done)()) {
-    s32 v1;
+    s32 savedInterrupts;
 
-    v1 = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (MBi_IsTaskAvailable() != 0) {
-        MBi_SetTask(&mbi_task_work->mUnk_c4, 0, done, 0);
+        MBi_SetTask(&mbi_task_work->mStopTask, NULL, done, 0);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
 }

@@ -5,16 +5,16 @@ void DC_InvalidateRange(void *startAddr, u32 nBytes);
 WMArm9Buf *WMi_GetSystemWork(void);
 
 s32 WM_GetMPSendBufferSize(void) {
-    WMArm9Buf *w;
+    WMArm9Buf *work;
 
-    w = WMi_GetSystemWork();
+    work = WMi_GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&w->mStatusArea->mMpFlag, 4);
-    if (w->mStatusArea->mMpFlag == 1) {
+    DC_InvalidateRange(&work->mStatusArea->mMpFlag, 4);
+    if (work->mStatusArea->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&w->mStatusArea->mUnk_3c, 4);
-    return (w->mStatusArea->mUnk_3c + 31) & ~31;
+    DC_InvalidateRange(&work->mStatusArea->mMpMaxSendSize, 4);
+    return (work->mStatusArea->mMpMaxSendSize + 31) & ~31;
 }

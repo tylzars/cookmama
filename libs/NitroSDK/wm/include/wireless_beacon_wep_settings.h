@@ -3,16 +3,16 @@
 #include "types.h"
 #include "wireless_library_init_and_messaging.h"
 
-typedef struct Unk0200f740 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+typedef struct MeasureChannelRequest {
+    /* 00 */ u16 mApiid;
+    /* 02 */ u16 mCcaMode;
+    /* 04 */ u16 mEdThreshold;
+    /* 06 */ u16 mChannel;
+    /* 08 */ u16 mMeasureTime;
     /* 0a */ u8 mUnk_0a[2];
-} Unk0200f740;
+} MeasureChannelRequest;
 
-s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
+s32 WM_MeasureChannel(void (*callback)(void *), s32 ccaMode, s32 edThreshold, s32 channel, u16 measureTime);
 int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLifeTime, u32 frameLifeTime,
                    u16 mpLifeTime);
 int WM_SetBeaconIndication(WirelessMessageCallback callback, u16 flag);

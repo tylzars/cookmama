@@ -5,9 +5,9 @@
 
 typedef struct MpParameterBlock {
     /* 00 */ u32 mFlags;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+    /* 04 */ u16 mMpFreq;
+    /* 06 */ u16 mMpFreqSecond;
+    /* 08 */ u16 mFixedFreq;
     /* 0a */ u8 mUnk_0a[0xc];
     /* 16 */ u16 mDefaultRetryCount;
     /* 18 */ u8 mMinPollBmpMode;
