@@ -475,6 +475,41 @@ libs/NitroSDK/mic/src/code_0200af30.c:
     .text       start:0x0200af30 end:0x0200b224
 
 // provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200b284.c:
+    complete
+    .text       start:0x0200b284 end:0x0200b468
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/power_management_commands.c:
+    complete
+    .text       start:0x0200b468 end:0x0200b6a8
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200b6a8.c:
+    complete
+    .text       start:0x0200b6a8 end:0x0200b7d4
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200b810.c:
+    complete
+    .text       start:0x0200b810 end:0x0200b944
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200b980.c:
+    complete
+    .text       start:0x0200b980 end:0x0200ba00
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200ba3c.c:
+    complete
+    .text       start:0x0200ba3c end:0x0200bbe0
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/power_request_lock_and_callback.c:
+    complete
+    .text       start:0x0200bd90 end:0x0200be54
+
+// provisional: file name and boundaries
 libs/NitroSDK/rtc/src/real_time_clock_requests.c:
     complete
     .text       start:0x0200be6c end:0x0200bf00

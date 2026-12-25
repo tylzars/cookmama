@@ -47,6 +47,7 @@
 #define reg_CP_DIV_RESULT (*(vu64 *) 0x040002a0)
 #define reg_CP_SQRTCNT (*(vu16 *) 0x040002b0)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
+#define reg_GX_POWCNT (*(vu16 *) 0x04000304)
 #define reg_G3X_CLEAR_COLOR (*(vu32 *) 0x04000350)
 #define reg_G3X_CLEAR_DEPTH (*(vu16 *) 0x04000354)
 #define reg_G3X_CLRIMAGE_OFFSET (*(vu16 *) 0x04000356)
