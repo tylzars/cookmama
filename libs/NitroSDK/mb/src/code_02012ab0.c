@@ -15,6 +15,8 @@
 #include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_request_data_pieces.h"
 
+void *data_020c6134;
+
 s32 func_02012cc4(void) {
     s32 v1;
 

@@ -2,6 +2,13 @@
 #include "code_0200140c.h"
 #include "registers.h"
 
+u16 data_020c2b4a;
+u16 data_020c2b4c;
+u16 data_020c2b4e;
+u16 data_020c2b54;
+u16 data_020c2b5a;
+u16 data_020c2b5c;
+
 s32 func_020013f8(void) {
     return disableBankForX_(&data_020c2b4a);
 }

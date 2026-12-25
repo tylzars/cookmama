@@ -2,6 +2,8 @@
 #include "code_02004850.h"
 #include "thread_scheduler.h"
 
+s32 (*data_020c2c08)();
+
 void OSi_RescheduleThread(void) {
     struct Unk020c2c14 *v1;
     struct Unk0200563c *v2;

@@ -4,6 +4,8 @@
 #include "code_02007f70.h"
 #include "code_02014cf0.h"
 
+s32 data_020c617c;
+
 void CTRDG_Init(void) {
     if (data_020c617c != 0) {
         return;

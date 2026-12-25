@@ -13,6 +13,8 @@
 #include "wireless_init_and_command_send.h"
 #include "wireless_library_init_and_messaging.h"
 
+u8 data_020c5590[40];
+
 s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
     s32 v6;
     struct Unk0200e3acU *v5;
