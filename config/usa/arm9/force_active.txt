@@ -14,5 +14,8 @@ _fgeq
 CompareFloatsOrderedFlagsKeepNanTest
 FloatsAreUnordered
 FloatsAreOrdered
+CompareDoublesEqualNoNanCheck
+CompareDoublesOrderedNoNanCheck
+CompareDoublesZeroAddNoNanCheck
 DoublesAreUnordered
 DoublesAreOrdered

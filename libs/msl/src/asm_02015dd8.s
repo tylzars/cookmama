@@ -181,3 +181,11 @@ CompareDoublesOrderedFlagsZeroAdd_check_low_b:
     adds ip, ip, #0
     bx lr
     .size CompareDoublesOrderedFlagsZeroAdd, . - CompareDoublesOrderedFlagsZeroAdd
+
+// Entry into CompareDoublesOrderedFlagsZeroAdd past its NaN tests: the same compare into the flags.
+    .global CompareDoublesZeroAddNoNanCheck
+    .type CompareDoublesZeroAddNoNanCheck, @function
+CompareDoublesZeroAddNoNanCheck:
+    // compare r1:r0 with r3:r2; the flags are the result
+    b CompareDoublesOrderedFlagsZeroAdd_compare
+    .size CompareDoublesZeroAddNoNanCheck, . - CompareDoublesZeroAddNoNanCheck

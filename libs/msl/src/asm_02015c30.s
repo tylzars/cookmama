@@ -182,3 +182,11 @@ CompareDoublesOrderedFlags_check_low_b:
     adds ip, ip, #268435456
     bx lr
     .size CompareDoublesOrderedFlags, . - CompareDoublesOrderedFlags
+
+// Entry into CompareDoublesOrderedFlags past its NaN tests: the same compare into the flags.
+    .global CompareDoublesOrderedNoNanCheck
+    .type CompareDoublesOrderedNoNanCheck, @function
+CompareDoublesOrderedNoNanCheck:
+    // compare r1:r0 with r3:r2; the flags are the result
+    b CompareDoublesOrderedFlags_compare
+    .size CompareDoublesOrderedNoNanCheck, . - CompareDoublesOrderedNoNanCheck

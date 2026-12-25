@@ -179,3 +179,11 @@ CompareDoublesEqualFlags_check_low_b:
     movs ip, #1
     bx lr
     .size CompareDoublesEqualFlags, . - CompareDoublesEqualFlags
+
+// Entry into CompareDoublesEqualFlags past its NaN tests: the same compare into the flags.
+    .global CompareDoublesEqualNoNanCheck
+    .type CompareDoublesEqualNoNanCheck, @function
+CompareDoublesEqualNoNanCheck:
+    // compare r1:r0 with r3:r2; the flags are the result
+    b CompareDoublesEqualFlags_compare
+    .size CompareDoublesEqualNoNanCheck, . - CompareDoublesEqualNoNanCheck

@@ -1282,17 +1282,17 @@ libs/msl/src/float_and_double_comparison.s:
 // provisional: file name and boundaries
 libs/msl/src/asm_02015a9c.s:
     complete
-    .text       start:0x02015a9c end:0x02015c2c
+    .text       start:0x02015a9c end:0x02015c30
 
 // provisional: file name and boundaries
 libs/msl/src/asm_02015c30.s:
     complete
-    .text       start:0x02015c30 end:0x02015dd4
+    .text       start:0x02015c30 end:0x02015dd8
 
 // provisional: file name and boundaries
 libs/msl/src/asm_02015dd8.s:
     complete
-    .text       start:0x02015dd8 end:0x02015f7c
+    .text       start:0x02015dd8 end:0x02015f80
 
 // provisional: file name and boundaries
 libs/msl/src/asm_02015f80.s:
