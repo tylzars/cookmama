@@ -6,7 +6,7 @@ struct Unk0210bc6c;
 struct Unk02034c84Z;
 struct Unk02035084W;
 struct PanFryWork;
-struct Unk0210b878B;
+struct StageProgress;
 
 struct Unk02034c84Z {
     /* 00 */ void (*mUpdateCallback)();
@@ -45,7 +45,7 @@ struct PanFryWork {
     /* 42 */ s16 mButtonIds[3];
 };
 
-extern struct Unk0210b878B *gPanFryStage;
+extern struct StageProgress *gPanFryStage;
 extern s32 gPanFryTossTopY;
 extern s32 gPanFryTossGrabY;
 

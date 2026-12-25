@@ -35,36 +35,36 @@ struct PictureFiles data_02112b3c;
 
 void func_02065420(void) {
     struct Unk020651b4X *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_58 == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v1->mUnk_54;
-            v2->mUnk_30.mUnk_04 = 2;
-            func_02019818(0);
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v1->mUnk_54;
+            v2->mStage.mOutcome = 2;
+            RecordStepResult(0);
         } else {
             v3 = v1->mUnk_5c;
             v4 = v1->mUnk_54;
             if (v4 == v3) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
                 v5 = v3 << 3;
                 if (v4 >= v5 / 0xa) {
-                    func_02019818(1);
+                    RecordStepResult(1);
                 } else {
-                    func_02019818(2);
+                    RecordStepResult(2);
                 }
             }
         }
     }
     v1->mUnk_58 = v1->mUnk_58 + 1;
-    if (func_02019808() == 3) {
-        data_02112acc = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02112acc = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
@@ -372,14 +372,14 @@ void func_02064b7c(struct Unk0205ba0cY *a0) {
 
 void func_02064ab0(void) {
     struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_0211298c = 0;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 0xa;
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 0xa;
         data_02112990 = 0;
     } else {
         v3 = v2->mUnk_14;
@@ -473,9 +473,9 @@ void func_02064878(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    func_02019b4c(data_02112a64);
+    PrintStepTitle(data_02112a64);
     AddTask(func_02038288, 0x15);
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         func_02038394(0xe10);
     } else {
         func_02038394(0x708);

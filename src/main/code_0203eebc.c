@@ -135,9 +135,9 @@ void func_0203eebc(void) {
             }
         }
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }

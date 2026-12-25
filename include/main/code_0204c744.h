@@ -13,7 +13,7 @@ struct Unk0204cec4U;
 struct Unk0204cec4W;
 struct Unk0204cec4Z;
 struct Unk020b9ba8;
-struct Unk020d3328;
+struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
 
@@ -82,7 +82,7 @@ extern u8 data_020ba28c[];
 extern struct Unk0204cec4T data_020ba4cc[];
 extern struct PictureFiles data_0210fff8;
 extern struct PictureFiles data_02110060;
-extern struct Unk020d3328 *data_021100c8;
+extern struct CookingState *data_021100c8;
 extern s32 data_021100d0;
 extern struct Unk0204cec4W data_021100d4[];
 extern struct Unk0210bc6c *data_021100fc[0xb];

@@ -172,13 +172,13 @@ void func_02065ca4(void) {
 
 void func_02065be4(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_02112acc = 0;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 0xa;
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 0xa;
         data_02112ad0 = 0;
     } else {
         data_02112ad0 = v2->mUnk_14;
@@ -273,9 +273,9 @@ void func_02065958(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_02112ba4);
+    PrintStepTitle(&data_02112ba4);
     AddTask(func_02038288, 0x15);
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         func_02038394(0xe10);
     } else {
         func_02038394(0x834);
@@ -388,7 +388,7 @@ void func_020654ec(void) {
     v1->mUnk_38->mUnk_10 = 1;
     func_0206ce88();
     v1->mUnk_54 = v1->mUnk_54 + 1;
-    if (v1->mUnk_54 < v1->mUnk_5c || func_020197fc()->mUnk_16 == 4) {
+    if (v1->mUnk_54 < v1->mUnk_5c || GetCooking()->mCookMode == 4) {
         v1->mUnk_3c = 0;
         v1->mUnk_00 = func_020656c4;
         return;

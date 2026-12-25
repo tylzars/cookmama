@@ -29,7 +29,7 @@ void CreateResultPictures(struct ResultWork *work) {
     SetPictureAnimSpeed(work->mUnk_34, 0);
     work->mUnk_38 = CreatePicture(1, &gResultFiles, 4, -1, 0);
     PlacePicture(work->mUnk_38, 0x80, 0x60, 1);
-    if (func_020197fc()->mUnk_16 != 3) {
+    if (GetCooking()->mCookMode != 3) {
         return;
     }
     work->mUnk_3c = CreatePicture(1, &gResultFoodFiles, 0, -1, 0);
@@ -42,17 +42,17 @@ void CreateResultPictures(struct ResultWork *work) {
 }
 
 s32 PrintResultRecipeName(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct TextParams *params;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     DeleteTextsOfKind(4);
-    if (cooking->mUnk_16 == 3) {
+    if (cooking->mCookMode == 3) {
         params = SetupTextParams(0x18);
-        func_020537ac(params->mString, func_02019684(cooking->mUnk_04, cooking->mUnk_08));
+        func_020537ac(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
         return CreateTextFromTable(0x18, gResultFontFiles);
     }
-    SetupTextParams(0x17)->mString = cooking->mUnk_24->mUnk_04 + 1;
+    SetupTextParams(0x17)->mString = cooking->mRecipe->mName + 1;
     return CreateTextFromTable(0x17, gResultFontFiles);
 }
 
@@ -169,7 +169,7 @@ void AdvanceResultRank(void) {
     state = work->mState;
     switch (state) {
         case 0:
-            rank = GetScoreRank(1, func_020197fc()->mUnk_00);
+            rank = GetScoreRank(1, GetCooking()->mRecipeId);
             if (rank > 2) {
                 PlaySoundEffect(0x12);
                 work->mState = 0x63;
@@ -201,7 +201,7 @@ void AdvanceResultRank(void) {
                 if (work->mStateFrames != 6) {
                     return;
                 }
-                PlaySoundEffect(0x14 - GetScoreRank(1, func_020197fc()->mUnk_00));
+                PlaySoundEffect(0x14 - GetScoreRank(1, GetCooking()->mRecipeId));
                 return;
             }
             if (frames <= 0xb) {

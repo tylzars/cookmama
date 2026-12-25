@@ -69,7 +69,7 @@ void func_0204f2b8(void) {
     void *v3;
     struct Unk0210bc6c *v4;
 
-    func_02019b4c(&data_02110580);
+    PrintStepTitle(&data_02110580);
     v1 = CreatePicture(4, &data_021104b0, 0, -1, 0);
     data_0211031c.mUnk_44 = v1;
     PlacePicture(v1, 0x80, 0x60, 2);

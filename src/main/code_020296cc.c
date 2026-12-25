@@ -151,12 +151,12 @@ void AdvanceInfoMenuPageArrow(void) {
 }
 
 void AdvanceSingleStepDetail(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct SingleStepDetailWork *work;
     s32 state;
     struct TextParams *params;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -166,7 +166,7 @@ void AdvanceSingleStepDetail(void) {
             work->mRowPicture = CreatePicture(1, gInfoMenuEntryFiles, 0x1e, -1, 1);
             PlacePicture(work->mRowPicture, 0x80, 0x26, 0x28);
             work->mSingleStepPicture =
-                CreatePicture(1, gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mUnk_10) + 2, -1, 1);
+                CreatePicture(1, gInfoMenuEntryFiles, GetInfoMenuSingleStepIndex(cooking->mStepId) + 2, -1, 1);
             PlacePicture(work->mSingleStepPicture, 0x80, 0x26, 0x26);
             work->mState = -1;
             break;
@@ -177,7 +177,7 @@ void AdvanceSingleStepDetail(void) {
             }
             params = SetupTextParams(0x33);
             params->mString =
-                ((struct Unk02029d08W *) func_0201955c(GetInfoMenuSingleStepIndex(cooking->mUnk_10)))->mUnk_0c;
+                ((struct Unk02029d08W *) GetSingleStep(GetInfoMenuSingleStepIndex(cooking->mStepId)))->mUnk_0c;
             CreateTextFromTable(0x33, gInfoMenuFontFiles);
             work->mStateFrames = 0;
             work->mState = 1;
@@ -213,7 +213,7 @@ void AdvanceInitializeConfirm(void) {
     struct InitializeConfirmWork *work;
 
     GetPressedTouch();
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -276,7 +276,7 @@ void AdvanceSendDemo(void) {
     s32 waited;
 
     GetPressedTouch();
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -374,7 +374,7 @@ void AddInfoMenuEntries(s32 page) {
     s32 remainder;
     s32 i;
 
-    func_020197fc();
+    GetCooking();
     count = 4;
     if (gInfoMenuMode == 0 && gSingleStepPageCount == 0) {
         AddTask(AdvanceNoSingleStepsMessage, 0x20);

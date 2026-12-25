@@ -26,7 +26,7 @@
 
 struct Unk0210bc6c *data_0210d364[4];
 
-struct Unk0210b878B *data_0210d360;
+struct StageProgress *data_0210d360;
 
 u8 data_020b7100[32] = "data/com/bg/MG_bg02_a00b.NCLR";
 struct PictureFiles data_0210d1c0;
@@ -100,10 +100,10 @@ void func_0203bf28(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -112,7 +112,7 @@ void func_0203be8c(void) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk0210b878B *v5;
+    struct StageProgress *v5;
     s32 v6;
     s32 v7;
 
@@ -126,13 +126,13 @@ void func_0203be8c(void) {
     }
     if (v2 == 0) {
         v5 = data_0210d360;
-        v6 = v5->mUnk_00;
-        v7 = v5->mUnk_01 - 1;
+        v6 = v5->mStageIndex;
+        v7 = v5->mStageCount - 1;
         if (v7 <= v6) {
-            v5->mUnk_04 = 2;
+            v5->mOutcome = 2;
         }
     } else {
-        data_0210d360->mUnk_04 = 1;
+        data_0210d360->mOutcome = 1;
     }
     func_0203773c(v2);
     func_02038384(0);
@@ -251,7 +251,7 @@ void func_0203bbd0(void) {
 }
 
 s32 func_0203bbbc(void) {
-    return func_02019b4c(&data_0210d2f8);
+    return PrintStepTitle(&data_0210d2f8);
 }
 
 static inline u16 func_0203b950_inline(u16 a0) {

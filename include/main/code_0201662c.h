@@ -2,23 +2,23 @@
 
 #include "types.h"
 
-struct Unk020c6274B;
+struct WirelessWork;
 
-struct Unk020c6274B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct WirelessWork {
+    /* 00 */ s32 mState;
+    /* 04 */ s32 mMode;
     /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
+    /* 0a */ u16 mAidBits;
+    /* 0c */ s32 mMpStarted;
+    /* 10 */ s32 mSendBufferSize;
+    /* 14 */ s32 mReceiveBufferSize;
+    /* 18 */ u16 mChosenParentIndex;
 };
 
-extern struct Unk020c6274B *data_020c6274;
-extern u16 data_020c6294[];
+extern struct WirelessWork *gWireless;
+extern u16 gAidDataSizes[];
 extern void (*__sinit__[])(void);
 
-void func_0201662c(void);
-void func_0201665c(s32 a0);
-s32 func_02016684(void);
+void __call_static_initializers(void);
+void ClearAidDataSize(s32 aid);
+s32 GetWirelessLinkLevel(void);

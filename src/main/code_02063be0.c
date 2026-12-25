@@ -105,7 +105,7 @@ void func_0206458c(void) {
     v1 = GetCurrentTask();
     data_020bd638[v1->mUnk_64]();
     if (v1->mUnk_64 == 6 || func_02038374() != 2) {
-        if (func_020197fc()->mUnk_16 == 4) {
+        if (GetCooking()->mCookMode == 4) {
             return;
         }
         if (v1->mUnk_60 != 5) {
@@ -119,30 +119,30 @@ void func_0206458c(void) {
 
 void func_020644e0(void) {
     struct Unk02064454X *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_70 == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v1->mUnk_60;
-            v2->mUnk_30.mUnk_04 = 2;
-            func_02019818(0);
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v1->mUnk_60;
+            v2->mStage.mOutcome = 2;
+            RecordStepResult(0);
         } else {
             v3 = v1->mUnk_60;
             if (v3 == 5) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (v3 >= 4) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         }
     }
     v1->mUnk_70 = v1->mUnk_70 + 1;
-    if (func_02019808() == 3) {
-        data_0211298c = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_0211298c = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
@@ -160,7 +160,7 @@ void func_02064454(void) {
     }
     PlaySoundEffect(0xb);
     v1->mUnk_70 = 0;
-    if (func_020197fc()->mUnk_16 != 4) {
+    if (GetCooking()->mCookMode != 4) {
         v1->mUnk_1c[v1->mUnk_60]->mUnk_24 = 1;
     }
     v1->mUnk_54->mAlpha = 0x1f;

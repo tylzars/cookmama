@@ -22,7 +22,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020d3328 *data_021100c8;
+struct CookingState *data_021100c8;
 s32 data_021100d0;
 struct Unk0210bc6c *data_021100fc[0xb];
 
@@ -59,7 +59,7 @@ struct Unk0204cec4W data_021100d4[2];
 void func_0204cec4(void) {
     struct Unk0204cec4Z *v1;
     struct TouchState *v2;
-    struct Unk020d3328 *v3;
+    struct CookingState *v3;
     s32 v4;
     s32 v5;
     struct Unk0204cec4W *v6;
@@ -79,7 +79,7 @@ void func_0204cec4(void) {
 
     v1 = GetCurrentTask();
     v2 = GetTouch();
-    if (v1->mUnk_2e >= data_020ba4cc[data_021100d0].mUnk_02 && data_021100c8->mUnk_16 != 4) {
+    if (v1->mUnk_2e >= data_020ba4cc[data_021100d0].mUnk_02 && data_021100c8->mCookMode != 4) {
         func_0203773c(0);
         func_02038384(0);
         v1->mUnk_00 = func_0204c9b8;
@@ -87,9 +87,9 @@ void func_0204cec4(void) {
     }
     if (v1->mUnk_30 == 0 && func_02038374() == 2) {
         v3 = data_021100c8;
-        if (v3->mUnk_16 == 4) {
-            v3->mUnk_30.mUnk_02 = v1->mUnk_2e;
-            data_021100c8->mUnk_30.mUnk_04 = 1;
+        if (v3->mCookMode == 4) {
+            v3->mStage.mPoints = v1->mUnk_2e;
+            data_021100c8->mStage.mOutcome = 1;
             func_0203773c(0);
         } else {
             v4 = data_020ba4cc[data_021100d0].mUnk_02;
@@ -251,7 +251,7 @@ void func_0204c9ec(void) {
     FreePictureAndClearPointer(&data_021100fc[v1->mUnk_24]);
     v7 = v1->mUnk_20;
     *v7 = *v7 + 1;
-    if (*v1->mUnk_20 < data_020ba4cc[data_021100d0].mUnk_02 || data_021100c8->mUnk_16 == 4) {
+    if (*v1->mUnk_20 < data_020ba4cc[data_021100d0].mUnk_02 || data_021100c8->mCookMode == 4) {
         data_021100fc[v1->mUnk_24 + 8] = CreatePicture(1, &data_02110190, 0, -1, 0);
         v8 = v1->mUnk_24;
         PlacePicture(data_021100fc[v8 + 8], 0x80, (s16) (v5 + v8 * 0x28), (s16) (0x14 - (v8 << 1)));
@@ -275,10 +275,10 @@ void func_0204c9b8(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -292,7 +292,7 @@ void func_0204c8dc(void) {
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_02019b4c(&data_02110060);
+    PrintStepTitle(&data_02110060);
     v1->mUnk_30 = 0;
     v1->mUnk_3c = 0;
     v1->mUnk_3a = 0;

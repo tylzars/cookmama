@@ -106,7 +106,7 @@ void func_0204b79c(void) {
     struct Unk0210bc6c *v5;
 
     v1 = func_020383b0();
-    func_02019b4c(&data_0210fe58);
+    PrintStepTitle(&data_0210fe58);
     v2 = CreatePicture(4, &data_0210fd88, 0, -1, 0);
     data_0210fad8.mUnk_b0 = v2;
     PlacePicture(v2, 0x80, 0x60, 2);

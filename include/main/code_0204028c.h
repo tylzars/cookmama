@@ -6,7 +6,7 @@
 struct Unk020408f4Z;
 struct Unk02040c0cZ;
 struct PictureFiles;
-struct Unk0210b878B;
+struct StageProgress;
 struct Unk0210bc6c;
 
 struct Unk020408f4Z {
@@ -32,7 +32,7 @@ struct Unk02040c0cZ {
 extern s32 data_020b7b40[];
 extern char data_020b7fc4[];
 extern char data_020b7fcc[];
-extern struct Unk0210b878B *data_0210e05c;
+extern struct StageProgress *data_0210e05c;
 extern s16 data_0210e060[];
 extern char data_0210e094[];
 extern struct PictureFiles data_0210e134;

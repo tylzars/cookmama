@@ -14,185 +14,186 @@
 #include "wireless_beacon_wep_settings.h"
 #include "wireless_link_level_and_channels.h"
 
-ScanParam data_020c62c0;
-struct Unk020c63c0 data_020c63c0;
+ScanParam gScanParam;
+struct ScanBssDesc gScanBssDesc;
 
-u16 data_020c6264;
-struct Unk020c6274B *data_020c6274;
-struct Unk020c6320 data_020c6320[4];
+u16 gDecidedChannel;
+struct WirelessWork *gWireless;
+struct ScannedParent gScannedParents[4];
 
-u16 data_020c6260;
-u16 data_020c6268;
-u32 data_020c6270;
-ParentParameter data_020c62e0;
-u8 data_020c6480[512];
-u8 data_020c6680[512];
-struct Unk020c6880 data_020c6880[5];
+u16 gLowestBusyRatio;
+u16 gLowestBusyChannelMask;
+u32 gChannelRandomSeed;
+ParentParameter gParentParameter;
+u8 gMpSendBuffer[512];
+u8 gMpReceiveBuffer[512];
+struct AidDataBuffer gAidDataBuffers[5];
 
-s32 func_02017d4c(s32 a0) {
-    u32 v1;
-    s32 v2;
+s32 MeasureNextChannel(s32 first) {
+    u32 channel;
+    s32 allowed;
 
-    v1 = a0;
-    v2 = WM_GetAllowedChannel();
-    if (v2 == 0x8000) {
+    channel = first;
+    allowed = WM_GetAllowedChannel();
+    if (allowed == 0x8000) {
         return 3;
     }
-    if (v2 == 0) {
+    if (allowed == 0) {
         return 0xffff;
     }
-    while (((1 << v1 - 1) & v2) == 0) {
-        v1 = (u16) (v1 + 1);
-        if (v1 > 0x10) {
+    while (((1 << channel - 1) & allowed) == 0) {
+        channel = (u16) (channel + 1);
+        if (channel > 0x10) {
             return 0xffff;
         }
     }
-    return (u16) WM_MeasureChannel((void (*)()) func_0201790c, 3, 0x11, v1, 0x1e);
+    return (u16) WM_MeasureChannel((void (*)()) MeasureChannelCallback, 3, 0x11, channel, 0x1e);
 }
 
-s32 func_02017c70(u16 a0) {
-    s16 v3;
-    s16 v1;
-    u16 v2;
-    u16 v6;
-    s16 v4;
+s32 PickRandomChannel(u16 mask) {
+    s16 bit;
+    s16 last;
+    u16 count;
+    u16 skip;
+    s16 channel;
 
-    v1 = 0;
-    v2 = 0;
-    for (v3 = 0; v3 < 0x10; v3++) {
-        if ((a0 & (1 << v3)) != 0) {
-            v1 = v3 + 1;
-            v2++;
+    last = 0;
+    count = 0;
+    for (bit = 0; bit < 0x10; bit++) {
+        if ((mask & (1 << bit)) != 0) {
+            last = bit + 1;
+            count++;
         }
     }
-    if (v2 <= 1) {
-        return v1;
+    if (count <= 1) {
+        return last;
     }
-    data_020c6270 = data_020c6270 * 0x10dcd + 0x3039;
-    v6 = v2 * (data_020c6270 & 0xff) >> 8;
-    for (v4 = 0; v4 < 0x10; v4++) {
-        if ((a0 & 1) != 0) {
-            if (v6 == 0) {
-                return (s16) (v4 + 1);
+    gChannelRandomSeed = gChannelRandomSeed * 0x10dcd + 0x3039;
+    skip = count * (gChannelRandomSeed & 0xff) >> 8;
+    for (channel = 0; channel < 0x10; channel++) {
+        if ((mask & 1) != 0) {
+            if (skip == 0) {
+                return (s16) (channel + 1);
             }
-            v6--;
+            skip--;
         }
-        a0 = a0 >> 1;
+        mask = mask >> 1;
     }
     return 0;
 }
 
-void func_02017c34(s32 a0) {
-    s32 v1;
+void InitParentParameter(s32 ggid) {
+    s32 channel;
 
-    data_020c62e0.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
-    v1 = data_020c6264;
-    data_020c62e0.mGgid = a0;
-    data_020c62e0.mChannel = v1;
-    data_020c62e0.mTgid = func_02016808();
+    gParentParameter.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    channel = gDecidedChannel;
+    gParentParameter.mGgid = ggid;
+    gParentParameter.mChannel = channel;
+    gParentParameter.mTgid = GetNextTgid();
 }
 
-s32 func_02017b34(void) {
-    s32 v1;
-    s32 v3;
-    struct Unk02017b34Z b0;
+BOOL TryStartChannelMeasure(void) {
+    s32 seed;
+    s32 result;
+    struct MacAddress macAddress;
 
-    OS_GetMacAddress(&b0);
-    v1 = *HW_VBLANK_COUNT_BUF;
-    v1 = b0.mUnk_00 + v1 + b0.mUnk_02 + b0.mUnk_04;
-    data_020c6270 = v1;
-    data_020c6270 = data_020c6270 * 0x10dcd + 0x3039;
-    data_020c6264 = 0;
-    data_020c6260 = 0x65;
-    data_020c6274->mUnk_00 = 5;
-    v3 = func_02017d4c(1);
-    if (v3 == 0xffff) {
-        data_020c6274->mUnk_00 = 4;
-        WM_Reset((WirelessMessageCallback) func_02016c40);
-        return 0;
+    OS_GetMacAddress(&macAddress);
+    seed = *HW_VBLANK_COUNT_BUF;
+    seed = macAddress.mUnk_00 + seed + macAddress.mUnk_02 + macAddress.mUnk_04;
+    gChannelRandomSeed = seed;
+    gChannelRandomSeed = gChannelRandomSeed * 0x10dcd + 0x3039;
+    gDecidedChannel = 0;
+    gLowestBusyRatio = 0x65;
+    gWireless->mState = 5;
+    result = MeasureNextChannel(1);
+    if (result == 0xffff) {
+        gWireless->mState = 4;
+        WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+        return FALSE;
     }
-    if (v3 == 2) {
-        return 1;
+    if (result == 2) {
+        return TRUE;
     }
-    data_020c6274->mUnk_00 = 4;
-    WM_Reset((WirelessMessageCallback) func_02016c40);
-    return 0;
+    gWireless->mState = 4;
+    WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+    return FALSE;
 }
 
-void func_02017b00(struct Unk02017b00 *a0) {
-    s32 v1;
+void IndicationCallback(struct Unk02017b00 *message) {
+    s32 code;
 
-    v1 = a0->mUnk_02;
-    if (v1 == 0) {
+    code = message->mUnk_02;
+    if (code == 0) {
         return;
     }
-    if (v1 != 8) {
+    if (code != 8) {
         return;
     }
-    data_020c6274->mUnk_04 = 4;
-    data_020c6274->mUnk_00 = 4;
+    gWireless->mMode = 4;
+    gWireless->mState = 4;
 }
 
-void func_0201790c(struct Unk0201790c *a0) {
-    s32 v4;
-    s32 v3;
-    u32 v2;
-    u32 v1;
-    struct Unk0201790cZ b0;
-    struct Unk0201790cY b4;
+void MeasureChannelCallback(struct Unk0201790c *message) {
+    s32 result;
+    s32 channel;
+    u32 lowest;
+    u32 ratio;
+    struct OwnerInfoStart ownerStart;
+    struct OwnerNickName nickName;
 
-    if (a0->mUnk_02 != 0) {
-        data_020c6274->mUnk_00 = 4;
-        WM_Reset((WirelessMessageCallback) func_02016c40);
+    if (message->mUnk_02 != 0) {
+        gWireless->mState = 4;
+        WM_Reset((WirelessMessageCallback) WirelessResetCallback);
         return;
     }
-    v1 = a0->mUnk_0a;
-    v2 = data_020c6260;
-    v3 = a0->mUnk_08;
-    if (v2 > v1) {
-        data_020c6260 = v1;
-        data_020c6268 = 1 << v3 - 1;
-    } else if (v2 == v1) {
-        data_020c6268 = data_020c6268 | (1 << v3 - 1);
+    ratio = message->mUnk_0a;
+    lowest = gLowestBusyRatio;
+    channel = message->mUnk_08;
+    if (lowest > ratio) {
+        gLowestBusyRatio = ratio;
+        gLowestBusyChannelMask = 1 << channel - 1;
+    } else if (lowest == ratio) {
+        gLowestBusyChannelMask = gLowestBusyChannelMask | (1 << channel - 1);
     }
-    v4 = func_02017d4c((u16) (v3 + 1));
-    if (v4 == 0xffff) {
-        data_020c6274->mUnk_00 = 2;
-        data_020c6264 = func_02017c70(data_020c6268);
-        switch (data_020c6274->mUnk_04) {
+    result = MeasureNextChannel((u16) (channel + 1));
+    if (result == 0xffff) {
+        gWireless->mState = 2;
+        gDecidedChannel = PickRandomChannel(gLowestBusyChannelMask);
+        switch (gWireless->mMode) {
             case 0xf:
-                data_020c6274->mUnk_00 = 3;
-                OS_GetOwnerInfo((OwnerInfo *) (&b0));
-                func_02018708(&b4, b4.mUnk_14 & 0xff, b0.mUnk_01);
+                gWireless->mState = 3;
+                OS_GetOwnerInfo((OwnerInfo *) (&ownerStart));
+                InitMultiBootParentComm(&nickName, nickName.mNickNameLength & 0xff, ownerStart.mFavoriteColor);
                 break;
             case 0xd:
-                if (WM_SetIndCallback((void (*)(void *)) func_02017b00) != 0) {
-                    data_020c6274->mUnk_00 = 4;
-                    WM_Reset((WirelessMessageCallback) func_02016c40);
+                if (WM_SetIndCallback((void (*)(void *)) IndicationCallback) != 0) {
+                    gWireless->mState = 4;
+                    WM_Reset((WirelessMessageCallback) WirelessResetCallback);
                     return;
                 }
-                func_02017c34(0x218);
-                if (WM_SetParentParameter((WirelessMessageCallback) func_02017360, &data_020c62e0) == 2) {
+                InitParentParameter(0x218);
+                if (WM_SetParentParameter((WirelessMessageCallback) SetParentParameterCallback, &gParentParameter) ==
+                    2) {
                     return;
                 }
-                data_020c6274->mUnk_04 = 1;
-                data_020c6274->mUnk_00 = 5;
-                if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-                    data_020c6274->mUnk_00 = 4;
+                gWireless->mMode = 1;
+                gWireless->mState = 5;
+                if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                    gWireless->mState = 4;
                 }
                 break;
         }
     } else {
-        if (v4 == 2) {
+        if (result == 2) {
             return;
         }
-        data_020c6274->mUnk_00 = 4;
-        WM_Reset((WirelessMessageCallback) func_02016c40);
+        gWireless->mState = 4;
+        WM_Reset((WirelessMessageCallback) WirelessResetCallback);
     }
 }
 
-void func_020177bc(struct Unk020177bc *a0) {
-    switch (a0->mUnk_02) {
+void StartMpCallback(struct Unk020177bc *message) {
+    switch (message->mUnk_02) {
         case 9:
             break;
         case 0xd:
@@ -200,21 +201,21 @@ void func_020177bc(struct Unk020177bc *a0) {
         case 0xf:
             break;
         case 0:
-            switch (a0->mUnk_04) {
+            switch (message->mUnk_04) {
                 case 0xa:
-                    switch (data_020c6274->mUnk_04) {
+                    switch (gWireless->mMode) {
                         case 1:
-                            data_020c6274->mUnk_00 = 5;
-                            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-                                data_020c6274->mUnk_00 = 4;
+                            gWireless->mState = 5;
+                            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                                gWireless->mState = 4;
                             }
                             break;
                         case 0xd:
                         case 0xe:
                         case 0xf:
                         case 0x10:
-                            data_020c6274->mUnk_0c = 1;
-                            data_020c6274->mUnk_00 = data_020c6274->mUnk_04;
+                            gWireless->mMpStarted = TRUE;
+                            gWireless->mState = gWireless->mMode;
                             break;
                     }
                     break;
@@ -225,127 +226,127 @@ void func_020177bc(struct Unk020177bc *a0) {
             }
             break;
         default:
-            data_020c6274->mUnk_00 = 5;
-            data_020c6274->mUnk_04 = 1;
-            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-                data_020c6274->mUnk_00 = 4;
+            gWireless->mState = 5;
+            gWireless->mMode = 1;
+            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                gWireless->mState = 4;
             }
             break;
     }
 }
 
-void func_02017648(u32 a0, s32 a1, s32 a2) {
-    u16 v10;
-    struct Unk020c6274B *v9;
-    s32 v6;
-    struct Unk020c6274B *v5;
-    s32 v4;
-    struct Unk020c6274B *v3;
-    struct Unk020c6274B *v2;
-    u16 *v1;
+void StoreAidData(u32 aid, s32 data, s32 size) {
+    u16 i;
+    struct WirelessWork *sizeWork;
+    s32 offset;
+    struct WirelessWork *joinedWork;
+    s32 mode;
+    struct WirelessWork *work;
+    struct WirelessWork *lostWork;
+    u16 *source;
 
-    v1 = (u16 *) a1;
-    if (a0 > 4) {
+    source = (u16 *) data;
+    if (aid > 4) {
         return;
     }
-    if (a2 % 4 != 0) {
+    if (size % 4 != 0) {
         return;
     }
-    if (!v1) {
-        func_0201801c();
-        v2 = data_020c6274;
-        v2->mUnk_0a = v2->mUnk_0a & ~(1 << a0);
-        func_0201665c(a0);
-        func_02018004();
-        v3 = data_020c6274;
-        if (v3->mUnk_0a != 0) {
+    if (!source) {
+        SaveAndDisableInterrupts();
+        lostWork = gWireless;
+        lostWork->mAidBits = lostWork->mAidBits & ~(1 << aid);
+        ClearAidDataSize(aid);
+        RestoreSavedInterrupts();
+        work = gWireless;
+        if (work->mAidBits != 0) {
             return;
         }
-        v4 = v3->mUnk_04;
-        if (v4 != 0xe && v4 != 0x10) {
+        mode = work->mMode;
+        if (mode != 0xe && mode != 0x10) {
             return;
         }
-        v3->mUnk_04 = 1;
-        data_020c6274->mUnk_00 = 5;
-        if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-            data_020c6274->mUnk_00 = 4;
+        work->mMode = 1;
+        gWireless->mState = 5;
+        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            gWireless->mState = 4;
         }
         return;
     }
-    func_0201801c();
-    v5 = data_020c6274;
-    v5->mUnk_0a = v5->mUnk_0a | (1 << a0);
-    if (a2 == 0) {
-        func_02018004();
+    SaveAndDisableInterrupts();
+    joinedWork = gWireless;
+    joinedWork->mAidBits = joinedWork->mAidBits | (1 << aid);
+    if (size == 0) {
+        RestoreSavedInterrupts();
         return;
     }
-    v6 = data_020c6294[a0] / 2;
-    v9 = data_020c6274;
-    for (v10 = 0; v10 < (u16) ((u32) a2 >> 1) && v6 < v9->mUnk_14 / 2; v10++) {
-        data_020c6880[a0].mUnk_00[v6] = *v1;
-        v1++;
-        v6++;
+    offset = gAidDataSizes[aid] / 2;
+    sizeWork = gWireless;
+    for (i = 0; i < (u16) ((u32) size >> 1) && offset < sizeWork->mReceiveBufferSize / 2; i++) {
+        gAidDataBuffers[aid].mHalfwords[offset] = *source;
+        source++;
+        offset++;
     }
-    data_020c6294[a0] = v6 << 1;
-    func_02018004();
+    gAidDataSizes[aid] = offset << 1;
+    RestoreSavedInterrupts();
 }
 
-void func_020175e4(struct Unk020175e4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void PortReceiveCallback(struct Unk020175e4 *message) {
+    s32 aid;
+    s32 data;
+    s32 state;
 
-    v1 = a0->mUnk_12;
-    v2 = a0->mUnk_0c;
-    if (a0->mUnk_02 != 0) {
+    aid = message->mUnk_12;
+    data = message->mUnk_0c;
+    if (message->mUnk_02 != 0) {
         return;
     }
-    v3 = a0->mUnk_04;
-    switch (v3) {
+    state = message->mUnk_04;
+    switch (state) {
         case 0x15:
             break;
         default:
             return;
         case 7:
-            v2 = 1;
+            data = 1;
             break;
         case 9:
-            v2 = 0;
+            data = 0;
             break;
     }
-    func_02017648(v1, v2, a0->mUnk_10);
+    StoreAidData(aid, data, message->mUnk_10);
 }
 
-void func_02017434(struct Unk02017434 *a0) {
-    if (a0->mUnk_02 != 0) {
-        data_020c6274->mUnk_04 = 1;
-        data_020c6274->mUnk_00 = 5;
-        if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-            data_020c6274->mUnk_00 = 4;
+void StartParentCallback(struct Unk02017434 *message) {
+    if (message->mUnk_02 != 0) {
+        gWireless->mMode = 1;
+        gWireless->mState = 5;
+        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            gWireless->mState = 4;
         }
         return;
     }
-    switch (a0->mUnk_08) {
+    switch (message->mUnk_08) {
         case 0:
-            data_020c6274->mUnk_08 = 0;
-            if (data_020c6274->mUnk_04 != 0xd && data_020c6274->mUnk_04 != 0xf) {
+            gWireless->mUnk_08 = 0;
+            if (gWireless->mMode != 0xd && gWireless->mMode != 0xf) {
                 return;
             }
-            if (WM_SetPortCallback(0xc, (void (*)()) func_020175e4, 0) != 0) {
-                data_020c6274->mUnk_04 = 1;
-                if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-                    data_020c6274->mUnk_00 = 4;
+            if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, 0) != 0) {
+                gWireless->mMode = 1;
+                if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                    gWireless->mState = 4;
                 }
                 return;
             }
-            if (StartMpWithDefaultOptions((WirelessMessageCallback) func_020177bc, data_020c6680,
-                                          data_020c6274->mUnk_14, (u32) data_020c6480, data_020c6274->mUnk_10,
-                                          1) == 2) {
+            if (StartMpWithDefaultOptions((WirelessMessageCallback) StartMpCallback, gMpReceiveBuffer,
+                                          gWireless->mReceiveBufferSize, (u32) gMpSendBuffer,
+                                          gWireless->mSendBufferSize, 1) == 2) {
                 return;
             }
-            data_020c6274->mUnk_04 = 1;
-            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-                data_020c6274->mUnk_00 = 4;
+            gWireless->mMode = 1;
+            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                gWireless->mState = 4;
             }
             break;
         case 2:
@@ -357,86 +358,87 @@ void func_02017434(struct Unk02017434 *a0) {
     }
 }
 
-void func_02017360(struct Unk02017360 *a0) {
-    if (a0->mUnk_02 != 0) {
-        data_020c6274->mUnk_04 = 1;
-        data_020c6274->mUnk_00 = 5;
-        if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-            data_020c6274->mUnk_00 = 4;
+void SetParentParameterCallback(struct Unk02017360 *message) {
+    if (message->mUnk_02 != 0) {
+        gWireless->mMode = 1;
+        gWireless->mState = 5;
+        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            gWireless->mState = 4;
         }
         return;
     }
-    if (data_020c6274->mUnk_04 != 0xd && data_020c6274->mUnk_04 != 0xf) {
+    if (gWireless->mMode != 0xd && gWireless->mMode != 0xf) {
         return;
     }
-    if (WM_StartParent((WirelessMessageCallback) func_02017434) == 2) {
+    if (WM_StartParent((WirelessMessageCallback) StartParentCallback) == 2) {
         return;
     }
-    data_020c6274->mUnk_04 = 1;
-    data_020c6274->mUnk_00 = 5;
-    if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
-        data_020c6274->mUnk_00 = 4;
+    gWireless->mMode = 1;
+    gWireless->mState = 5;
+    if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        gWireless->mState = 4;
     }
 }
 
-s32 func_02017334(void) {
-    if (data_020c63c0.mUnk_3c >= 8 && data_020c63c0.mUnk_44 == 0x218) {
-        return 1;
+BOOL IsOwnGameParent(void) {
+    if (gScanBssDesc.mGameInfoLength >= 8 && gScanBssDesc.mGgid == 0x218) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02017294(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u16 v4;
+void AdvanceScanChannel(void) {
+    s32 allowed;
+    s32 tried;
+    s32 channel;
+    u16 bit;
 
-    v1 = WM_GetAllowedChannel();
-    if (v1 == 0x8000) {
-        data_020c62c0.mChannel = 1;
+    allowed = WM_GetAllowedChannel();
+    if (allowed == 0x8000) {
+        gScanParam.mChannel = 1;
         return;
     }
-    if (v1 == 0) {
-        data_020c62c0.mChannel = 1;
+    if (allowed == 0) {
+        gScanParam.mChannel = 1;
         return;
     }
-    v2 = 0;
-    v3 = data_020c62c0.mChannel;
+    tried = 0;
+    channel = gScanParam.mChannel;
     do {
-        v4 = v3 % 0x10;
-        if ((v1 & (1 << v4)) != 0) {
-            data_020c62c0.mChannel = v4 + 1;
+        bit = channel % 0x10;
+        if ((allowed & (1 << bit)) != 0) {
+            gScanParam.mChannel = bit + 1;
             return;
         }
-        v2++;
-        v3++;
-    } while (v2 < 0x10);
-    data_020c62c0.mChannel = 1;
+        tried++;
+        channel++;
+    } while (tried < 0x10);
+    gScanParam.mChannel = 1;
 }
 
-s32 func_02017158(void) {
-    struct Unk020c6320 *v4;
-    u16 v3;
-    struct Unk020c6320 *v2;
-    u16 v1;
+// Index of the scanned parent with the scan's address, a newly taken entry, or 4 when the list is full.
+s32 FindOrAddScannedParent(void) {
+    struct ScannedParent *freeEntry;
+    u16 j;
+    struct ScannedParent *entry;
+    u16 i;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = &data_020c6320[v1];
-        if (func_02017fa4(&v2->mUnk_20, data_020c63c0.mUnk_04, 6) == 0) {
-            data_020c6284[v1] = 1;
-            func_02017fec(v2, data_020c63c0.mUnk_50, 0x20);
-            return v1;
+    for (i = 0; i < 4; i++) {
+        entry = &gScannedParents[i];
+        if (CompareBytes(&entry->mBssid, gScanBssDesc.mBssid, 6) == 0) {
+            gScannedParentUsed[i] = TRUE;
+            CopyBytes(entry, gScanBssDesc.mUserGameInfo, 0x20);
+            return i;
         }
     }
-    for (v3 = 0; v3 < 4; v3++) {
-        v4 = &data_020c6320[v3];
-        if (v4->mUnk_20 == 0 && v4->mUnk_21 == 0 && v4->mUnk_22 == 0 && v4->mUnk_23 == 0 && v4->mUnk_24 == 0 &&
-            v4->mUnk_25 == 0) {
-            func_02017fec(&v4->mUnk_20, data_020c63c0.mUnk_04, 6);
-            func_02017fec(v4, data_020c63c0.mUnk_50, 0x20);
-            data_020c6284[v3] = 1;
-            return v3;
+    for (j = 0; j < 4; j++) {
+        freeEntry = &gScannedParents[j];
+        if (freeEntry->mBssid == 0 && freeEntry->mUnk_21 == 0 && freeEntry->mUnk_22 == 0 && freeEntry->mUnk_23 == 0 &&
+            freeEntry->mUnk_24 == 0 && freeEntry->mUnk_25 == 0) {
+            CopyBytes(&freeEntry->mBssid, gScanBssDesc.mBssid, 6);
+            CopyBytes(freeEntry, gScanBssDesc.mUserGameInfo, 0x20);
+            gScannedParentUsed[j] = TRUE;
+            return j;
         }
     }
     return 4;

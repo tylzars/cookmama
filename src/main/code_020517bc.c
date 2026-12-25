@@ -91,7 +91,7 @@ void func_020522cc(void) {
 void func_02052234(void) {
     s32 v1;
 
-    func_02019b4c(&data_02110d3c);
+    PrintStepTitle(&data_02110d3c);
     for (v1 = 0; v1 < 3; v1++) {
         data_02110b7c.mUnk_00[v1 + 1] = CreatePicture(4, &data_02110c6c, 1, -1, 8);
         data_02110b7c.mUnk_00[v1 + 1]->mX = v1 * 0x14 + 0x14;
@@ -341,7 +341,7 @@ void func_020517bc(void) {
             data_02110b7c.mUnk_14->mAlpha = 0;
             func_0206ce88();
             v1->mUnk_2c++;
-            if (v1->mUnk_2c < 3 || data_02110b70->mUnk_16 == 4) {
+            if (v1->mUnk_2c < 3 || data_02110b70->mCookMode == 4) {
                 v1->mUnk_28 = 0;
                 v1->mUnk_00 = func_0205168c;
                 return;

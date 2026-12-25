@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u16 func_02018074(u32 a);
+u16 GetMultiBootChildMask(u32 index);

@@ -37,7 +37,7 @@ void StepResultExit(struct StepResultWork *work) {
 }
 
 void StepResultLoad(void) {
-    struct Unk020d3328 *cooking = func_020197fc();
+    struct CookingState *cooking = GetCooking();
     s32 result;
     char *name;
     s32 digitIndex;
@@ -49,8 +49,8 @@ void StepResultLoad(void) {
           "data/is/menu/obj/info_U01_oj01.NANR"}},
     };
 
-    result = cooking->mUnk_3c[cooking->mUnk_38].mUnk_04;
-    if (cooking->mUnk_16 == 4 && cooking->mUnk_30.mUnk_04 == 0) {
+    result = cooking->mSteps[cooking->mStepIndex].mResult;
+    if (cooking->mCookMode == 4 && cooking->mStage.mOutcome == 0) {
         result = 1;
     }
     name = (char *) fileNames[1].mSource.mCharsName;
@@ -69,18 +69,18 @@ void StepResultLoad(void) {
 }
 
 void CreateStepResultPictures(struct StepResultWork *work) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work->mUnk_3c = CreatePicture(4, &gStepResultFiles, -1, 1, 0);
     PlacePicture(work->mUnk_3c, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mUnk_3c, 0x2000);
-    work->mUnk_40 = CreatePicture(4, &gStepResultFiles, -1, cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 + 3, 0);
+    work->mUnk_40 = CreatePicture(4, &gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
     PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
-    if (cooking->mUnk_16 != 4) {
+    if (cooking->mCookMode != 4) {
         return;
     }
-    if (cooking->mUnk_30.mUnk_04 != 0) {
+    if (cooking->mStage.mOutcome != 0) {
         return;
     }
     SetPictureAlpha(work->mUnk_40, 0);

@@ -119,10 +119,10 @@ void func_020537e8(void) {
             v4++;
         } while (v4 < v1->mUnk_2a);
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -163,7 +163,7 @@ void func_020536b0(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 4) {
         v2 = 3;
     }
@@ -289,7 +289,7 @@ void func_020533d8(void) {
 
 s32 func_020533b8(void) {
     GetCurrentTask();
-    return func_02019b4c(&data_02110f88);
+    return PrintStepTitle(&data_02110f88);
 }
 
 void func_02053080(void) {

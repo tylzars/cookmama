@@ -7,7 +7,7 @@
 struct PictureFileNames;
 struct Unk02046e6cZ;
 struct Unk020474f0Z;
-struct Unk020d3328;
+struct CookingState;
 struct PictureFiles;
 struct Unk0210bc6c;
 struct Unk0210f358;
@@ -48,7 +48,7 @@ extern struct PictureFiles data_0210f1b4;
 extern struct PictureFiles data_0210f21c;
 extern struct PictureFiles data_0210f284;
 extern struct PictureFiles data_0210f2ec;
-extern struct Unk020d3328 *data_0210f354;
+extern struct CookingState *data_0210f354;
 extern struct Unk0210f358 data_0210f358;
 extern struct PictureFiles data_0210f400;
 

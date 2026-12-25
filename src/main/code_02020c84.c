@@ -134,12 +134,12 @@ void AdvanceSeparateSprouts(void) {
 
     GetPressedTouch();
     work = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     state = work->mState;
     switch (state) {
         case 0:
             NopSeparateSprouts(work);
-            func_02019b4c(gSeparateSproutsFontFiles);
+            PrintStepTitle(gSeparateSproutsFontFiles);
             AddSeparateSproutsTasks();
             AddTask(func_02038288, 0x15);
             func_02038394(0x438);
@@ -172,12 +172,12 @@ void AdvanceSeparateSprouts(void) {
             } else if (done != total) {
                 result = 1;
             }
-            func_02019818(result);
+            RecordStepResult(result);
             work->mState = work->mState + 1;
             break;
         case 4:
-            if (func_02019808() == 3) {
-                gSeparateSproutsNextScene = func_02019c34;
+            if (GetStepStatus() == 3) {
+                gSeparateSproutsNextScene = AdvanceCooking;
                 work->mState = 0x63;
             }
             break;
@@ -188,11 +188,11 @@ void NopSeparateSprouts(void) {}
 
 void AddSeparateSproutsTasks(void) {
     s32 i;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 count;
     struct Task *item;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     gSeparateSproutsDoneCount = 0;
     count = gSeparateSproutsCounts[cooking->mUnk_14];
     gSeparateSproutsRemaining = count;
@@ -296,7 +296,7 @@ void AdvanceSeparateSproutsItem(void) {
     struct SeparateSproutsItemWork *work;
 
     touch = GetTouch();
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:

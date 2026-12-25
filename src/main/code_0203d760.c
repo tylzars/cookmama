@@ -26,7 +26,7 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020d3328 *data_0210d518;
+struct CookingState *data_0210d518;
 s16 data_0210d51c[18];
 struct Unk0210d540 data_0210d540;
 struct PictureFiles data_0210d650;
@@ -74,10 +74,10 @@ void func_0203e040(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -87,13 +87,13 @@ void func_0203ddb4(void) {
     s16 v3;
 
     v1 = GetCurrentTask();
-    data_0210d518 = func_020197fc();
-    if (data_0210d518->mUnk_16 != 4) {
+    data_0210d518 = GetCooking();
+    if (data_0210d518->mCookMode != 4) {
         data_0210d514 = data_0210d518->mUnk_14 >= 2 ? 1 : data_0210d518->mUnk_14;
     } else {
         data_0210d514 = 0;
     }
-    data_0210d518->mUnk_30.mUnk_01 = 3;
+    data_0210d518->mStage.mStageCount = 3;
     func_0203dcd0();
     func_0203dc18();
     AddTask(AdvanceFadeIn, 0xff01);
@@ -212,11 +212,11 @@ void func_0203da40(void) {
     v1->mUnk_2c = 0;
     v1->mUnk_28 = 0;
     v1->mUnk_2e = 0;
-    if (data_0210d518->mUnk_16 == 4) {
-        v1->mUnk_2a = data_0210d518->mUnk_30.mUnk_00 + 1;
-        if (data_0210d518->mUnk_30.mUnk_00 == 0) {
+    if (data_0210d518->mCookMode == 4) {
+        v1->mUnk_2a = data_0210d518->mStage.mStageIndex + 1;
+        if (data_0210d518->mStage.mStageIndex == 0) {
             v1->mUnk_30 = 7;
-        } else if (data_0210d518->mUnk_30.mUnk_00 == 0) {
+        } else if (data_0210d518->mStage.mStageIndex == 0) {
             v1->mUnk_30 = 8;
         } else {
             v1->mUnk_30 = 9;
@@ -266,7 +266,7 @@ void func_0203da04(void) {
 }
 
 void func_0203d9f0(void) {
-    func_02019b4c(&data_0210d788);
+    PrintStepTitle(&data_0210d788);
 }
 
 void func_0203d810(void) {

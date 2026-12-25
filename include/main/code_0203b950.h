@@ -12,7 +12,7 @@ struct Unk0203bf5cZ;
 struct Unk0203c058Z;
 struct Unk0203c10cZ;
 struct PictureFiles;
-struct Unk0210b878B;
+struct StageProgress;
 struct Unk0210bc6c;
 
 struct Unk0203bc00Z {
@@ -74,7 +74,7 @@ extern struct PictureFiles data_0210d1c0;
 extern struct PictureFiles data_0210d228;
 extern struct PictureFiles data_0210d290;
 extern struct PictureFiles data_0210d2f8;
-extern struct Unk0210b878B *data_0210d360;
+extern struct StageProgress *data_0210d360;
 extern struct Unk0210bc6c *data_0210d364[4];
 
 void func_0203b950(void);

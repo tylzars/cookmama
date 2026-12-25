@@ -329,7 +329,7 @@ void func_0205f59c(void) {
         }
         v9 = v1->mUnk_1c;
         v9->mUnk_3c = v9->mUnk_3c + 1;
-        if (func_020197fc()->mUnk_16 == 4) {
+        if (GetCooking()->mCookMode == 4) {
             return;
         }
         v10 = v1->mUnk_1c;

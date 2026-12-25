@@ -11,7 +11,7 @@ struct Unk02050234Z;
 struct Unk02050584Y;
 struct Unk0205094cZ;
 struct PictureFiles;
-struct Unk0210b878B;
+struct StageProgress;
 struct Unk0210bc6c;
 struct Unk021108c4;
 
@@ -77,7 +77,7 @@ extern struct PictureFiles data_02110718;
 extern struct PictureFiles data_02110780;
 extern struct PictureFiles data_021107e8;
 extern struct PictureFiles data_02110850;
-extern struct Unk0210b878B *data_021108b8;
+extern struct StageProgress *data_021108b8;
 extern struct Unk021108c4 data_021108c4[];
 extern struct PictureFiles data_021109cc;
 

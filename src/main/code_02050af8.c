@@ -29,7 +29,7 @@ struct Unk020bac26 data_020bac24[3] = {{300, 400, 5}, {480, 360, 6}, {600, 320, 
 struct Unk02050d6cV data_020baeb8[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
                                         {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
 struct PictureFiles data_021109cc;
-struct Unk020d3328 *data_02110b70;
+struct CookingState *data_02110b70;
 
 u8 data_020baed8[32] = "data/com/bg/MG_bg01_b00b.NCLR";
 struct Unk02050d6cU data_021108bc;
@@ -73,15 +73,15 @@ void func_02051618(void) {
     struct Unk02051618Z *v1;
     s32 v2;
     s32 v3;
-    struct Unk020d3328 *v4;
+    struct CookingState *v4;
 
     v1 = GetCurrentTask();
     v2 = v1->mUnk_2c;
     v3 = (v2 >= 3 && (v1->mUnk_24 & 0x40) == 0) ? 0 : v2 >= 1 ? 1 : 2;
     v4 = data_02110b70;
-    if (v4->mUnk_16 == 4) {
-        v4->mUnk_30.mUnk_02 = v2;
-        data_02110b70->mUnk_30.mUnk_04 = 1;
+    if (v4->mCookMode == 4) {
+        v4->mStage.mPoints = v2;
+        data_02110b70->mStage.mOutcome = 1;
     }
     func_0203773c(v3);
     func_02038384(0);
@@ -93,20 +93,20 @@ void func_020515d4(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
     data_02110b6c = 0;
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
 void func_02051534(void) {
     struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     func_02051450();
     func_02051374();
     AddTask(AdvanceFadeIn, 0xff01);
@@ -167,7 +167,7 @@ void func_02051374(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    v3 = func_020197fc()->mUnk_14;
+    v3 = GetCooking()->mUnk_14;
     if (v3 >= 2) {
         v3 = 1;
     }
@@ -198,22 +198,22 @@ void func_02051340(void) {
 
 void func_020511f4(void) {
     struct Unk02050af8Z *v1 = GetCurrentTask();
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     struct RandomState *v4;
     s32 v5;
     char *b0[5] = {"Remember!", "Remember!", "Remember!", "Remember!", "Remember!"};
 
-    v2 = func_020197fc();
-    data_021108b8 = &v2->mUnk_30;
-    data_021108b8->mUnk_01 = 3;
-    if (v2->mUnk_16 != 4) {
+    v2 = GetCooking();
+    data_021108b8 = &v2->mStage;
+    data_021108b8->mStageCount = 3;
+    if (v2->mCookMode != 4) {
         v1->mUnk_44 = 0x12c;
         v4 = GetRandomState();
         v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
         v1->mUnk_2c = (s16) ((u16) (((v4->mValue >> 0x10) * 2) >> 0x10) + 2);
     } else {
-        v1->mUnk_44 = data_020bac24[data_021108b8->mUnk_00].mUnk_00;
-        v1->mUnk_2c = data_020bac24[data_021108b8->mUnk_00].mUnk_04;
+        v1->mUnk_44 = data_020bac24[data_021108b8->mStageIndex].mUnk_00;
+        v1->mUnk_2c = data_020bac24[data_021108b8->mStageIndex].mUnk_04;
     }
     v1->mUnk_30 = 0;
     v1->mUnk_24 = 0;
@@ -232,12 +232,12 @@ void func_020511f4(void) {
 void func_020510d8(void) {
     struct Unk02050af8Z *v1;
     struct TouchPoint *v2;
-    struct Unk020d3328 *v3;
+    struct CookingState *v3;
     s32 v5;
 
     v1 = GetCurrentTask();
     v2 = GetPressedTouch();
-    v3 = func_020197fc();
+    v3 = GetCooking();
     v1->mUnk_28 = v1->mUnk_28 + 1;
     if ((v2->mPressed != 1 || v1->mUnk_28 < 6) && v1->mUnk_28 < v1->mUnk_44) {
         return;
@@ -251,12 +251,12 @@ void func_020510d8(void) {
     for (v5 = 0; v5 < v1->mUnk_2c; v5++) {
         data_021108c4[v5].mUnk_00->mAlpha = 0;
     }
-    if (v3->mUnk_16 != 4) {
+    if (v3->mCookMode != 4) {
         func_02038394((s16) (v1->mUnk_2c * 0x5a));
     } else {
-        func_02038394(data_020bac24[data_021108b8->mUnk_00].mUnk_02);
+        func_02038394(data_020bac24[data_021108b8->mStageIndex].mUnk_02);
     }
-    func_020197fc()->mUnk_1c = 0;
+    GetCooking()->mUnk_1c = 0;
     v1->mUnk_00 = func_020510a4;
 }
 
@@ -273,7 +273,7 @@ void func_020510a4(void) {
 }
 
 s32 func_02051090(void) {
-    return func_02019b4c(&data_02110b04);
+    return PrintStepTitle(&data_02110b04);
 }
 
 static inline u16 func_02050d6c_inline(u16 a0) {

@@ -13,10 +13,10 @@ void main(void) {
     InitSystem();
     InitGame();
     if (ReadSaveData() != 0) {
-        AddTask(func_02018dc0, 0xff02);
+        AddTask(SetupSaveReadErrorScreen, 0xff02);
     } else {
         if (IsSaveDataValid() == 0) {
-            func_02018f1c();
+            ResetSaveData();
         }
         CopySaveData(&gSaveData, gSavedSaveData);
         AddTask(OpeningInit, 0xff02);

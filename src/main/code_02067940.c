@@ -309,21 +309,21 @@ void func_02067d80(void) {
             v2 = v1->mUnk_4c;
             v3 = v2 / 0xf0;
             if (v3 == 1) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (v3 != 3) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         } else {
-            func_02019818(2);
+            RecordStepResult(2);
         }
     }
     v4 = v1->mUnk_4c;
     func_02067bcc(v4 / 0xf0);
     v1->mUnk_54 = v1->mUnk_54 + 1;
-    if (func_02019808() == 3) {
-        data_02112eec = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02112eec = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }

@@ -195,7 +195,7 @@ void DrawPicture(s32 kind, u8 *surface, struct Unk0210bc6c *picture) {
                 pausePicture = picture;
                 animFlags = pausePicture->mFlags;
                 if ((animFlags & 0x100) != 0) {
-                    if (kind == 4 && func_020197fc()->mUnk_1a != 0) {
+                    if (kind == 4 && GetCooking()->mStepStatus != 0) {
                         SetPictureObjMode(picture, 1);
                     }
                 } else {

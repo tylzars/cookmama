@@ -81,7 +81,7 @@ void func_0203cae8(void) {
     struct Unk0203cae8Z *v1;
     s32 v2;
     s32 v3;
-    struct Unk020d3328 *v4;
+    struct CookingState *v4;
     s32 v5;
     s32 v6;
 
@@ -89,18 +89,18 @@ void func_0203cae8(void) {
     v2 = v1->mUnk_6a;
     if (v2 >= v1->mUnk_30) {
         v4 = data_0210d518;
-        v5 = v4->mUnk_30.mUnk_00;
-        v6 = v4->mUnk_30.mUnk_01 - 1;
+        v5 = v4->mStage.mStageIndex;
+        v6 = v4->mStage.mStageCount - 1;
         if (v6 <= v5) {
-            v4->mUnk_30.mUnk_04 = 2;
+            v4->mStage.mOutcome = 2;
         }
         v3 = 0;
     } else if (v2 >= 2) {
         v3 = 1;
-        data_0210d518->mUnk_30.mUnk_04 = v3;
+        data_0210d518->mStage.mOutcome = v3;
     } else {
         v3 = 2;
-        data_0210d518->mUnk_30.mUnk_04 = 1;
+        data_0210d518->mStage.mOutcome = 1;
     }
     func_0203773c(v3);
     v1->mUnk_00 = func_0203cab4;
@@ -111,10 +111,10 @@ void func_0203cab4(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -129,13 +129,13 @@ s32 func_0203ca80(struct Unk0202ae20 *a0, struct Unk0202ae20 *a1) {
 
 void func_0203c9d0(void) {
     struct Unk02008cf8B *v1;
-    struct Unk0210b878B *v2;
+    struct StageProgress *v2;
 
     v1 = GetCurrentTask();
-    func_020197fc();
-    v2 = &func_020197fc()->mUnk_30;
+    GetCooking();
+    v2 = &GetCooking()->mStage;
     data_0210d360 = v2;
-    v2->mUnk_01 = 5;
+    v2->mStageCount = 5;
     func_0203c90c();
     func_0203c88c();
     LoadYaji();
@@ -213,10 +213,10 @@ void func_0203c858(void) {
 
 void func_0203c7a8(void) {
     struct Unk0203c7a8Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     v1->mUnk_28 = 0;
     v1->mUnk_24 = 0;
     v1->mUnk_30 = 0;
@@ -226,10 +226,10 @@ void func_0203c7a8(void) {
     func_0206ce78(&v1->mUnk_30, v1->mUnk_2c);
     AddTask(func_02038288, 0x15);
     func_02038384(0);
-    if (v2->mUnk_16 != 4) {
+    if (v2->mCookMode != 4) {
         func_02038394(0x5dc);
     } else {
-        func_02038394(data_020b7120[data_0210d360->mUnk_00]);
+        func_02038394(data_020b7120[data_0210d360->mStageIndex]);
     }
     v1->mUnk_00 = func_0203c778;
 }
@@ -246,7 +246,7 @@ void func_0203c778(void) {
 }
 
 s32 func_0203c764(void) {
-    return func_02019b4c(&data_0210d4ac);
+    return PrintStepTitle(&data_0210d4ac);
 }
 
 void func_0203c6c0(void) {

@@ -8,7 +8,7 @@
 #include "main/code_020187d8.h"
 
 struct Unk02008cf8B;
-struct Unk02019544;
+struct SingleStep;
 struct VramBlock;
 struct Unk020780bc;
 struct Unk0207a9cc;
@@ -16,21 +16,21 @@ struct Unk020780bcB;
 struct Unk020781c0;
 struct Unk020781c0B;
 struct Unk0209ff90;
-struct Unk020a1608;
-struct Unk020a1608B;
+struct RecipeTexts;
+struct RecipeText;
 struct Unk020a2940;
 struct Unk020a4060;
-struct Unk020a5780;
-struct Unk020a7358;
-struct Unk020d3320;
-struct Unk020d3328;
+struct StepInfo;
+struct Recipe;
+struct PauseTextSlots;
+struct CookingState;
 struct PictureFiles;
 
-struct Unk02019544 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ char *mUnk_0c;
+struct SingleStep {
+    /* 0 */ s32 mRecordKind;
+    /* 4 */ s32 mStepId;
+    /* 8 */ s32 mPointGoal;
+    /* c */ char *mText;
 };
 
 struct VramBlock {
@@ -78,14 +78,14 @@ struct Unk0209ff90 {
     /* 0 */ char *mUnk_00[5];
 };
 
-struct Unk020a1608B {
-    /* 0 */ char *mUnk_00;
+struct RecipeText {
+    /* 0 */ char *mName;
     /* 4 */ char *mUnk_04;
     /* 8 */ char *mUnk_08;
 };
 
-struct Unk020a1608 {
-    /* 0 */ struct Unk020a1608B mUnk_00[5];
+struct RecipeTexts {
+    /* 0 */ struct RecipeText mLanguages[5];
 };
 
 struct Unk020a2940 {
@@ -96,23 +96,24 @@ struct Unk020a4060 {
     /* 0 */ char *mUnk_00[5];
 };
 
-struct Unk020a7358 {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
+// A recipe. mStepIds ends with 0; an id above 0x129 is a recipe change entry (id - 0x129).
+struct Recipe {
+    /* 00 */ char *mNumber;
+    /* 04 */ char *mName;
     /* 08 */ char *mUnk_08;
     /* 0c */ char *mUnk_0c;
-    /* 10 */ s8 mUnk_10;
-    /* 11 */ s8 mUnk_11;
+    /* 10 */ s8 mUnlockRecipeId;
+    /* 11 */ s8 mMixGroup;
     /* 12 */ s8 mUnk_12;
     /* 13 */ s8 mUnk_13;
     /* 14 */ s8 mUnk_14;
     /* 15 */ u8 pad_15[0x3];
-    /* 18 */ s32 mUnk_18[20];
+    /* 18 */ s32 mStepIds[20];
 };
 
-struct Unk020d3320 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PauseTextSlots {
+    /* 0 */ s32 mHeadingSlot;
+    /* 4 */ s32 mInstructionSlot;
 };
 
 struct PictureFiles {
@@ -133,38 +134,38 @@ struct PictureFiles {
     /* 64 */ struct VramBlock *mPaletteBlock;
 };
 
-extern s32 data_0208f338[];
-extern s32 data_02094364[];
-extern s32 data_0209fac4[];
-extern struct Unk02019544 data_0209fb90[29];
-extern struct Unk0209ff90 data_0209fd60[28];
-extern struct Unk0209ff90 data_0209ff90[28];
-extern struct Unk0201aac4 data_020a01c0[23];
-extern char *data_020a0b18[1][100][7];
-extern struct Unk020a1608 data_020a1608[82];
-extern struct Unk020a2940 data_020a2940[296];
-extern struct Unk020a4060 data_020a4060[296];
-extern struct Unk020a5780 data_020a5780[297];
-extern struct Unk020a7358 data_020a7358[81];
-extern void (*data_020d3318)();
-extern s32 data_020d331c;
-extern struct Unk020d3320 data_020d3320;
-extern struct Unk020d3328 data_020d3328;
+extern s32 gMixRecipeIds[];
+extern s32 gStarterRecipeIds[];
+extern s32 gMixBaseRecipeIds[];
+extern struct SingleStep gSingleSteps[29];
+extern struct Unk0209ff90 gSingleStepTexts[28];
+extern struct Unk0209ff90 gSingleStepTitles[28];
+extern struct RecipeChange gRecipeChanges[23];
+extern char *gMixNames[1][100][7];
+extern struct RecipeTexts gRecipeTexts[82];
+extern struct Unk020a2940 gStepTitles[296];
+extern struct Unk020a4060 gStepInstructions[296];
+extern struct StepInfo gStepInfos[297];
+extern struct Recipe gRecipes[81];
+extern void (*gCookingNextScene)();
+extern s32 gStepTitleUnused;
+extern struct PauseTextSlots gPauseTextSlots;
+extern struct CookingState gCooking;
 
-s32 func_020194b8(void);
-s32 func_020194f4(s32 a0);
-struct Unk02019544 *func_02019544(s32 a0);
-void *func_0201955c(s32 a0);
-void *func_02019598(s32 a0);
-struct Unk020a5780 *func_020195ac(s32 a0);
-s32 *func_02019674(s32 a0);
-char *func_02019684(s32 a0, s32 a1);
-struct Unk020a7358 *func_02019758(s32 a0);
-struct Unk020d3328 *func_020197fc(void);
-s32 func_02019808(void);
-void func_02019818(s32 a0);
-void func_020199d0(void);
-void func_02019a14(void);
-s32 func_02019b4c(void *a0);
-s32 func_02019bc8(void);
-void func_02019c34(void);
+s32 GetUnlockedRecipeCount(void);
+s32 GetSingleStepIndex(s32 stepId);
+struct SingleStep *GetSingleStepByStepId(s32 stepId);
+void *GetSingleStep(s32 index);
+void *GetRecipeChange(s32 index);
+struct StepInfo *GetStepInfo(s32 stepId);
+s32 *GetStarterRecipeIds(s32 first);
+char *GetMixName(s32 mixRecipeId, s32 baseRecipeId);
+struct Recipe *GetRecipe(s32 recipeId);
+struct CookingState *GetCooking(void);
+s32 GetStepStatus(void);
+void RecordStepResult(s32 result);
+void HidePauseTexts(void);
+void ShowPauseTexts(void);
+s32 PrintStepTitle(void *files);
+s32 RefreshCurrentStep(void);
+void AdvanceCooking(void);

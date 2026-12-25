@@ -133,7 +133,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     v1 = common->mReqType;
     v2 = common->mReqMode;
     v3 = common->mReqRetry;
-    func_02000b44(0x2000b70);
+    OSi_ReferSymbol(0x2000b70);
     v4 = common->mBackupCachePageBuf;
     v5 = 1;
     do {
@@ -198,7 +198,7 @@ s32 CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 ca
     struct Unk0200cddcZ *v3;
 
     v1 = (struct Unk0200cddcY *) (&gAccessState);
-    func_02000b44(0x2000b70);
+    OSi_ReferSymbol(0x2000b70);
     v2 = OS_DisableInterrupts();
     if ((v1->mUnk_114 & 4) != 0) {
         v3 = &v1->mUnk_10c;
@@ -234,7 +234,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     s32 v6;
 
     v1 = &gAccessState;
-    func_02000b44(0x2000b70);
+    OSi_ReferSymbol(0x2000b70);
     if (type == 0) {
         OS_Terminate();
     }

@@ -35,46 +35,46 @@ struct VramPoolTable gVramPools;
 
 void CutWaitEnd(void) {
     struct Unk0206ef28Z *work;
-    struct Unk020d3328 *scene;
+    struct CookingState *scene;
     s32 cuts;
     s32 limit;
     s32 tenfold;
 
     work = GetCurrentTask();
-    scene = func_020197fc();
+    scene = GetCooking();
     if (func_0206cb6c() == 0) {
         return;
     }
     if (work->mUnk_4c == 0xa) {
-        if (scene->mUnk_16 == 4) {
-            scene->mUnk_30.mUnk_02 = scene->mUnk_30.mUnk_00;
+        if (scene->mCookMode == 4) {
+            scene->mStage.mPoints = scene->mStage.mStageIndex;
             if (work->mUnk_48 == gCutParams->mCutLimit) {
-                if (scene->mUnk_30.mUnk_00 == scene->mUnk_30.mUnk_01 - 1) {
-                    scene->mUnk_30.mUnk_04 = 2;
+                if (scene->mStage.mStageIndex == scene->mStage.mStageCount - 1) {
+                    scene->mStage.mOutcome = 2;
                 }
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
-                scene->mUnk_30.mUnk_04 = 1;
-                func_02019818(2);
+                scene->mStage.mOutcome = 1;
+                RecordStepResult(2);
             }
         } else {
             cuts = work->mUnk_48;
             limit = gCutParams->mCutLimit;
             if (cuts == limit) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
                 tenfold = limit << 3;
                 if (cuts >= tenfold / 0xa) {
-                    func_02019818(1);
+                    RecordStepResult(1);
                 } else {
-                    func_02019818(2);
+                    RecordStepResult(2);
                 }
             }
         }
     }
     work->mUnk_4c = work->mUnk_4c + 1;
-    if (func_02019808() == 3) {
-        gCutNextScene = func_02019c34;
+    if (GetStepStatus() == 3) {
+        gCutNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
 }

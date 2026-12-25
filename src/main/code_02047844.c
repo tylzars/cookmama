@@ -134,10 +134,10 @@ void func_02048160(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -171,14 +171,14 @@ void func_02048044(void) {
 
 void func_02047fa0(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
     func_02047ef8();
     func_02047e58();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_0210f354 = v2;
-    v2->mUnk_30.mUnk_01 = 5;
+    v2->mStage.mStageCount = 5;
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
@@ -284,7 +284,7 @@ void func_02047d1c(void) {
     s32 v1;
     s32 v2;
 
-    func_02019b4c(&data_0210f5a0);
+    PrintStepTitle(&data_0210f5a0);
     for (v1 = 0; v1 < 3; v1++) {
         v2 = v1 + 0xd;
         ((s32 *) &data_0210f358)[v2] = (s32) CreatePicture(4, &data_0210f4d0, 0, -1, 0);

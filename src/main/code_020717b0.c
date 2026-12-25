@@ -288,11 +288,11 @@ void *AddIngredientsShowBowlName(void) {
 
 void SauteInit(void) {
     struct Unk0202f834Z *task;
-    struct Unk020d3328 *scene;
+    struct CookingState *scene;
     s32 row;
 
     task = GetCurrentTask();
-    scene = func_020197fc();
+    scene = GetCooking();
     row = 0;
     gSauteRecipeIndex = 1;
     gSauteNextScene = NULL;

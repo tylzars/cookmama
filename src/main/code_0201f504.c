@@ -52,13 +52,13 @@ static inline s32 ComputeSeparateStockTarget(u16 angle) {
 void AdvanceSeparateStockControl(void) {
     long stage;
     s32 level;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct SeparateStockControlWork *work;
     s32 value;
     struct TouchState *touch;
 
     touch = GetTouch();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:

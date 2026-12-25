@@ -44,7 +44,7 @@ struct Unk020b6438 data_020b6438[22] = {
     {0x258, 1, {0xf, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},   {0x12c, 1, {0x10, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},
     {0x320, 1, {0x11, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x5a},  {0x1e0, 1, {0x12, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},
     {0x168, 1, {0x13, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},  {0x1e0, 1, {0x14, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54}};
-struct Unk020d3328 *data_0210ceb0;
+struct CookingState *data_0210ceb0;
 struct Unk0210ceb4 data_0210ceb4[0x10];
 struct Unk0210cf34 data_0210cf34;
 struct PictureFiles data_0210cfbc;
@@ -123,7 +123,7 @@ void func_0203a6f4(void) {
 
     v1 = GetCurrentTask();
     GetTouch();
-    if (func_02038374() == 2 || (data_0210ceb0->mUnk_16 != 4 && v1->mUnk_30 >= v1->mUnk_2e)) {
+    if (func_02038374() == 2 || (data_0210ceb0->mCookMode != 4 && v1->mUnk_30 >= v1->mUnk_2e)) {
         func_0203a4ac();
         return;
     }
@@ -246,7 +246,7 @@ void func_0203a518(void) {
     v1->mUnk_30++;
     func_0206ce88();
     func_0203ab9c();
-    if (data_0210ceb0->mUnk_16 == 4 || v1->mUnk_30 < v1->mUnk_2e) {
+    if (data_0210ceb0->mCookMode == 4 || v1->mUnk_30 < v1->mUnk_2e) {
         func_0203aa48();
     }
     v1->mUnk_00 = func_0203aba0;
@@ -256,15 +256,15 @@ void func_0203a4ac(void) {
     struct Unk0203aba0Z *v1;
     s32 v2;
     s32 v3;
-    struct Unk020d3328 *v4;
+    struct CookingState *v4;
 
     v1 = GetCurrentTask();
     v2 = v1->mUnk_30;
     v3 = v2 >= v1->mUnk_2e ? 0 : v2 > 1 ? 1 : 2;
     v4 = data_0210ceb0;
-    if (v4->mUnk_16 == 4) {
-        v4->mUnk_30.mUnk_02 = v2;
-        data_0210ceb0->mUnk_30.mUnk_04 = 1;
+    if (v4->mCookMode == 4) {
+        v4->mStage.mPoints = v2;
+        data_0210ceb0->mStage.mOutcome = 1;
     }
     func_0203773c(v3);
     func_02038384(0);
@@ -277,10 +277,10 @@ void func_0203a474(void) {
     v1 = GetCurrentTask();
     GetPressedTouch();
     func_0203a678();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -293,7 +293,7 @@ void func_0203a200(void) {
 
     v1 = GetCurrentTask();
     v2 = 0;
-    v3 = func_020197fc()->mUnk_14;
+    v3 = GetCooking()->mUnk_14;
     if (v3 >= 0x11) {
         v3 = 0x10;
     }
@@ -329,7 +329,7 @@ void func_0203a200(void) {
         func_0206d914(v4, &data_0210cd10, data_020b6104[v4].mUnk_00, data_020b6104[v4].mUnk_02,
                       data_0210cc2c.mUnk_02[v4] + 0x1d);
     }
-    func_02019b4c(&data_0210cde0);
+    PrintStepTitle(&data_0210cde0);
     SetDisplaysOn(1);
 }
 

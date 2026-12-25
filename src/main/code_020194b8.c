@@ -70,13 +70,13 @@
 #include "main/code_020717b0.h"
 #include "main/code_02072cb0.h"
 
-s32 data_0208f338[8] = {1, 0xa, 7, 0x16, 0x36, 0x48, 0x4b, 0};
-s32 data_02094364[16] = {1, 5, 0xb, 0xe, 0x11, 0x16, 0x1b, 0x1e, 0x26, 0x2c, 0x32, 0x36, 0x3c, 0x3e, 0x42, 0};
-s32 data_0209fac4[51] = {2,    0xb,  0xc,  0xd,  0xe,  0xf,  0x11, 0x12, 0x13, 0x14, 0x15, 0x1a, 0x1b,
-                         0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28,
-                         0x2a, 0x2b, 0x2c, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x39, 0x3b, 0x3c,
-                         0x3e, 0x3f, 0x40, 0x43, 0x45, 0x46, 0x49, 0x4a, 0x4c, 0x4d, 0x4f, 0};
-struct Unk02019544 data_0209fb90[29] = {
+s32 gMixRecipeIds[8] = {1, 0xa, 7, 0x16, 0x36, 0x48, 0x4b, 0};
+s32 gStarterRecipeIds[16] = {1, 5, 0xb, 0xe, 0x11, 0x16, 0x1b, 0x1e, 0x26, 0x2c, 0x32, 0x36, 0x3c, 0x3e, 0x42, 0};
+s32 gMixBaseRecipeIds[51] = {2,    0xb,  0xc,  0xd,  0xe,  0xf,  0x11, 0x12, 0x13, 0x14, 0x15, 0x1a, 0x1b,
+                             0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28,
+                             0x2a, 0x2b, 0x2c, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x39, 0x3b, 0x3c,
+                             0x3e, 0x3f, 0x40, 0x43, 0x45, 0x46, 0x49, 0x4a, 0x4c, 0x4d, 0x4f, 0};
+struct SingleStep gSingleSteps[29] = {
     {0, 1, 5,
      "\x82\xd9\x82\xa4\x82\xbf\x82\xe5\x82\xa4\x82\xf0\x82\xa4\x82\xb2\x82\xa9\x82\xb5\x82\xc4$"
      "\x82\xab\x82\xc1\x82\xc4\x82\xdd\x82\xe6\x82\xa4\x81I$"
@@ -220,7 +220,7 @@ struct Unk02019544 data_0209fb90[29] = {
      "\x82\xde\x82\xb8\x82\xa9\x82\xb5\x82\xad\x82\xc8\x82\xe9\x82\xe6\x81I"},
     {-1, 0, 0, 0},
 };
-struct Unk0209ff90 data_0209fd60[28] = {
+struct Unk0209ff90 gSingleStepTexts[28] = {
     {{"Move the knife and cut!\n\tAs you advance it becomes\n\tmore difficult!",
       "Move the knife and cut!  As you advance it becomes more difficult!", "blank", "blank", "blank"}},
     {{"Cook according to the \n\tdirections!\n\tAs you advance it becomes\n\tmore difficult!",
@@ -294,7 +294,7 @@ struct Unk0209ff90 data_0209fd60[28] = {
       "Add to the bowl what you \n\tsee on upper screen! \n\tAs you advance it becomes \n\tmore difficult!", "blank",
       "blank", "blank"}},
 };
-struct Unk0209ff90 data_0209ff90[28] = {
+struct Unk0209ff90 gSingleStepTitles[28] = {
     {{"%Cut!", "%blank", "%blank", "%blank", "%blank"}},
     {{"%Fry!", "%blank", "%blank", "%blank", "%blank"}},
     {{"%Stew!", "%blank", "%blank", "%blank", "%blank"}},
@@ -324,7 +324,7 @@ struct Unk0209ff90 data_0209ff90[28] = {
     {{"%Bread!", "%blank", "%blank", "%blank", "%blank"}},
     {{"%Add!", "%blank", "%blank", "%blank", "%blank"}},
 };
-struct Unk0201aac4 data_020a01c0[23] = {
+struct RecipeChange gRecipeChanges[23] = {
     {0,
      {0},
      "\x7fW\x88"
@@ -549,7 +549,7 @@ struct Unk0201aac4 data_020a01c0[23] = {
       {0, 0, {0}, {0, 0, 0, 0, 0}},
       {0, 0, {0}, {0, 0, 0, 0, 0}}}},
 };
-char *data_020a0b18[1][100][7] = {{
+char *gMixNames[1][100][7] = {{
     {"Rice cakes & rice bowl", "Rice cakes & chicken rice", "Rice cakes & fried rice", "Rice cakes & curry",
      "Rice cakes & spaghetti", "Rice cakes & soba", "Rice cakes & udon"},
     {"Fried egg & rice bowl", "Fried egg& chicken rice", "Egg fried rice", "Fried egg & curry rice",
@@ -711,7 +711,7 @@ char *data_020a0b18[1][100][7] = {{
     {0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0},
 }};
-struct Unk020a1608 data_020a1608[82] = {
+struct RecipeTexts gRecipeTexts[82] = {
     {{{"blank", "blank", "blank"}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
     {{{"%Boiled rice", "%Boiled rice#?", "%Rice bowl"},
       {"%blank", "%blank#?", "%blank"},
@@ -1051,7 +1051,7 @@ struct Unk020a1608 data_020a1608[82] = {
       {0, 0, 0},
       {0, 0, 0}}},
 };
-struct Unk020a2940 data_020a2940[296] = {
+struct Unk020a2940 gStepTitles[296] = {
     {{"NONE", "%0", "%0", "%0", "%0"}},
     {{"%Cut!", "%0", "%0", "%0", "%0"}},
     {{"%Cut!", "%0", "%0", "%0", "%0"}},
@@ -1349,7 +1349,7 @@ struct Unk020a2940 data_020a2940[296] = {
     {{"%Make a sandwich!", "%0", "%0", "%0", "%0"}},
     {{"%Roll the sushi!", "%0", "%0", "%0", "%0"}},
 };
-struct Unk020a4060 data_020a4060[296] = {
+struct Unk020a4060 gStepInstructions[296] = {
     {{"NONE", "%0", "%0", "%0", "%0"}},
     {{"Slice the konnyaku by $cutting up and down with $your knife.",
       "Slice the konnyaku by cutting up and down with your knife.", "0", "0", "0"}},
@@ -1909,7 +1909,7 @@ struct Unk020a4060 data_020a4060[296] = {
       "Touch seaweed, rice, then filling of your choice and follow the arrow to make hand-rolled sushi.", "0", "0",
       "0"}},
 };
-struct Unk020a5780 data_020a5780[297] = {
+struct StepInfo gStepInfos[297] = {
     {0, 0, 0, 0, {0}, 0, 0},
     {1,
      0,
@@ -4774,7 +4774,7 @@ struct Unk020a5780 data_020a5780[297] = {
      "\x82\xdc\x82\xab\x82\xdc\x82\xb5\x82\xe5\x82\xa4"},
     {0x128, 0, 0, 0, {0}, 0, 0},
 };
-struct Unk020a7358 data_020a7358[81] = {
+struct Recipe gRecipes[81] = {
     {"999",
      "\x7fW\x88"
      "F",
@@ -5414,383 +5414,383 @@ struct Unk020a7358 data_020a7358[81] = {
     {"490", "bf~MZW", "bf~MZW", "bf~MZW", 0, 0, 0, 3, 5, {0}, {0x9a, 0x9b, 0x57, 0xb1, 0x125, 0x127, 0, 0, 0, 0,
                                                                0,    0,    0,    0,    0,     0,     0, 0, 0, 0}},
 };
-void (*data_020d3318)();
-s32 data_020d331c;
-struct Unk020d3320 data_020d3320;
-struct Unk020d3328 data_020d3328;
+void (*gCookingNextScene)();
+s32 gStepTitleUnused;
+struct PauseTextSlots gPauseTextSlots;
+struct CookingState gCooking;
 
-void func_02019c34(void) {
-    void (**v1)();
-    struct Unk020d3328 *v2;
-    s32 v3;
-    s32 v4;
-    struct Unk020a7358 *v5;
+void AdvanceCooking(void) {
+    void (**nextScene)();
+    struct CookingState *cooking;
+    s32 i;
+    s32 added;
+    struct Recipe *baseRecipe;
 
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    data_020d3318 = StepSelectInit;
-    if (v2->mUnk_18 == 0) {
-        if (v2->mUnk_16 == 1 || v2->mUnk_16 == 2 || v2->mUnk_16 == 3) {
-            if (v2->mUnk_16 == 3) {
-                v2->mUnk_08 = v2->mUnk_00;
-                v2->mUnk_00 = v2->mUnk_04;
+    nextScene = GetCurrentTask();
+    cooking = GetCooking();
+    gCookingNextScene = StepSelectInit;
+    if (cooking->mStarted == FALSE) {
+        if (cooking->mCookMode == 1 || cooking->mCookMode == 2 || cooking->mCookMode == 3) {
+            if (cooking->mCookMode == 3) {
+                cooking->mBaseRecipeId = cooking->mRecipeId;
+                cooking->mRecipeId = cooking->mMixRecipeId;
             }
-            v2->mUnk_24 = func_02019758(v2->mUnk_00);
-            v2->mUnk_22 = v2->mUnk_3a = 0;
-            for (v3 = 0; v2->mUnk_24->mUnk_18[v3] != 0; v3++) {
-                v2->mUnk_22++;
-                if (v2->mUnk_24->mUnk_18[v3] < 0x128) {
-                    v2->mUnk_3c[v2->mUnk_38 + v2->mUnk_3a].mUnk_00 = v2->mUnk_24->mUnk_18[v3];
-                    v2->mUnk_3a++;
+            cooking->mRecipe = GetRecipe(cooking->mRecipeId);
+            cooking->mRecipeStepCount = cooking->mStepCount = 0;
+            for (i = 0; cooking->mRecipe->mStepIds[i] != 0; i++) {
+                cooking->mRecipeStepCount++;
+                if (cooking->mRecipe->mStepIds[i] < 0x128) {
+                    cooking->mSteps[cooking->mStepIndex + cooking->mStepCount].mStepId = cooking->mRecipe->mStepIds[i];
+                    cooking->mStepCount++;
                 }
             }
-            if (v2->mUnk_16 == 3) {
-                v5 = func_02019758(v2->mUnk_08);
-                for (v3 = 0, v4 = 0; v5->mUnk_18[v3] != 0; v3++) {
-                    if (v5->mUnk_18[v3] < 0x128 && func_0201906c(0, v5->mUnk_18[v3]) != 0) {
-                        v2->mUnk_3c[v2->mUnk_3a].mUnk_00 = v5->mUnk_18[v3];
-                        v4++;
-                        v2->mUnk_3a++;
+            if (cooking->mCookMode == 3) {
+                baseRecipe = GetRecipe(cooking->mBaseRecipeId);
+                for (i = 0, added = 0; baseRecipe->mStepIds[i] != 0; i++) {
+                    if (baseRecipe->mStepIds[i] < 0x128 && IsStepKeptInMix(0, baseRecipe->mStepIds[i]) != FALSE) {
+                        cooking->mSteps[cooking->mStepCount].mStepId = baseRecipe->mStepIds[i];
+                        added++;
+                        cooking->mStepCount++;
                     }
                 }
             }
-            func_02019bc8();
-            v2->mUnk_18 = 1;
-        } else if (v2->mUnk_16 == 4) {
-            v2->mUnk_3c[v2->mUnk_38].mUnk_00 = v2->mUnk_10;
-            func_02019bc8();
-            data_020d3318 = v2->mUnk_28->mUnk_08;
+            RefreshCurrentStep();
+            cooking->mStarted = TRUE;
+        } else if (cooking->mCookMode == 4) {
+            cooking->mSteps[cooking->mStepIndex].mStepId = cooking->mStepId;
+            RefreshCurrentStep();
+            gCookingNextScene = cooking->mStepInfo->mSceneFunc;
             StopMusic();
-            v2->mUnk_18 = 1;
-            v2->mUnk_1a = 1;
+            cooking->mStarted = TRUE;
+            cooking->mStepStatus = 1;
         }
-    } else if (v2->mUnk_16 == 1 || v2->mUnk_16 == 3) {
-        v2->mUnk_20++;
-        v2->mUnk_38++;
-        if (v2->mUnk_16 == 3) {
-            if (v2->mUnk_24->mUnk_18[v2->mUnk_20] > 0x129) {
-                v2->mUnk_20++;
+    } else if (cooking->mCookMode == 1 || cooking->mCookMode == 3) {
+        cooking->mRecipeStepIndex++;
+        cooking->mStepIndex++;
+        if (cooking->mCookMode == 3) {
+            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] > 0x129) {
+                cooking->mRecipeStepIndex++;
             }
-            if (func_0201906c(v2->mUnk_20, 0) == 0) {
-                v2->mUnk_20++;
+            if (IsStepKeptInMix(cooking->mRecipeStepIndex, 0) == FALSE) {
+                cooking->mRecipeStepIndex++;
             }
         }
-        if (v2->mUnk_20 != 0) {
-            if (v2->mUnk_24->mUnk_18[v2->mUnk_20] == 0) {
-                if (v2->mUnk_16 == 3) {
-                    if (v2->mUnk_00 == v2->mUnk_04) {
-                        v2->mUnk_00 = v2->mUnk_08;
-                        v2->mUnk_24 = func_02019758(v2->mUnk_00);
-                        v2->mUnk_20 = 0;
-                        v2->mUnk_3a = v2->mUnk_38;
-                        v4 = 0;
-                        for (v3 = v2->mUnk_20; v2->mUnk_24->mUnk_18[v3] != 0; v3++) {
-                            v2->mUnk_3c[v2->mUnk_38 + v4].mUnk_00 = 0;
-                            v4++;
+        if (cooking->mRecipeStepIndex != 0) {
+            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] == 0) {
+                if (cooking->mCookMode == 3) {
+                    if (cooking->mRecipeId == cooking->mMixRecipeId) {
+                        cooking->mRecipeId = cooking->mBaseRecipeId;
+                        cooking->mRecipe = GetRecipe(cooking->mRecipeId);
+                        cooking->mRecipeStepIndex = 0;
+                        cooking->mStepCount = cooking->mStepIndex;
+                        added = 0;
+                        for (i = cooking->mRecipeStepIndex; cooking->mRecipe->mStepIds[i] != 0; i++) {
+                            cooking->mSteps[cooking->mStepIndex + added].mStepId = 0;
+                            added++;
                         }
-                        v4 = 0;
-                        for (v3 = v2->mUnk_20; v2->mUnk_24->mUnk_18[v3] != 0; v3++) {
-                            if (v2->mUnk_24->mUnk_18[v3] < 0x128 && func_0201906c(v3, 0) != 0) {
-                                v2->mUnk_3c[v2->mUnk_38 + v4].mUnk_00 = v2->mUnk_24->mUnk_18[v3];
-                                v4++;
-                                v2->mUnk_3a++;
+                        added = 0;
+                        for (i = cooking->mRecipeStepIndex; cooking->mRecipe->mStepIds[i] != 0; i++) {
+                            if (cooking->mRecipe->mStepIds[i] < 0x128 && IsStepKeptInMix(i, 0) != FALSE) {
+                                cooking->mSteps[cooking->mStepIndex + added].mStepId = cooking->mRecipe->mStepIds[i];
+                                added++;
+                                cooking->mStepCount++;
                             }
                         }
-                        func_02019bc8();
+                        RefreshCurrentStep();
                     } else {
-                        func_020192e8(func_02019290());
-                        data_020d3318 = ResultInit;
+                        RecordRecipeScore(ComputeRecipeScore());
+                        gCookingNextScene = ResultInit;
                     }
                 } else {
-                    func_020191f0();
-                    func_02019118();
-                    func_020192e8(func_02019290());
-                    data_020d3318 = ResultInit;
+                    UnlockRecipes();
+                    UnlockSingleSteps();
+                    RecordRecipeScore(ComputeRecipeScore());
+                    gCookingNextScene = ResultInit;
                 }
             } else {
-                func_02019bc8();
+                RefreshCurrentStep();
             }
         }
-    } else if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_00++;
-        if (v2->mUnk_30.mUnk_04 != 0) {
-            data_020d3318 = InitInfoMenuMode0;
+    } else if (cooking->mCookMode == 4) {
+        cooking->mStage.mStageIndex++;
+        if (cooking->mStage.mOutcome != 0) {
+            gCookingNextScene = InitInfoMenuMode0;
         } else {
-            data_020d3318 = StageMessageInit;
-            v2->mUnk_1a = 1;
+            gCookingNextScene = StageMessageInit;
+            cooking->mStepStatus = 1;
         }
     }
-    *v1 = data_020d3318;
+    *nextScene = gCookingNextScene;
     SetIntroPlaying(1);
 }
 
-s32 func_02019bc8(void) {
-    struct Unk020d3328 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 RefreshCurrentStep(void) {
+    struct CookingState *cooking;
+    s32 mode;
+    s32 changeIndex;
+    s32 entry;
 
-    v1 = func_020197fc();
-    v1->mUnk_10 = v1->mUnk_3c[v1->mUnk_38].mUnk_00;
-    v1->mUnk_28 = func_020195ac(v1->mUnk_10);
-    v1->mUnk_14 = v1->mUnk_28->mUnk_0c;
-    v2 = v1->mUnk_16;
-    if (v2 != 1) {
-        return v2;
+    cooking = GetCooking();
+    cooking->mStepId = cooking->mSteps[cooking->mStepIndex].mStepId;
+    cooking->mStepInfo = GetStepInfo(cooking->mStepId);
+    cooking->mUnk_14 = cooking->mStepInfo->mUnk_0c;
+    mode = cooking->mCookMode;
+    if (mode != 1) {
+        return mode;
     }
-    v3 = 0x129;
-    v4 = v1->mUnk_24->mUnk_18[v1->mUnk_20];
-    if (v4 > v3) {
-        v3 = v4 - 0x129;
-        v1->mUnk_1e = v3;
+    changeIndex = 0x129;
+    entry = cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex];
+    if (entry > changeIndex) {
+        changeIndex = entry - 0x129;
+        cooking->mRecipeChangeIndex = changeIndex;
     }
-    return v3;
+    return changeIndex;
 }
 
-s32 func_02019b4c(void *a0) {
-    struct Unk020d3328 *v1;
-    struct TextParams *v2;
-    s32 v3;
+s32 PrintStepTitle(void *files) {
+    struct CookingState *cooking;
+    struct TextParams *params;
+    s32 slot;
 
-    v1 = func_020197fc();
-    if (!v1->mUnk_28) {
+    cooking = GetCooking();
+    if (!cooking->mStepInfo) {
         return -1;
     }
-    data_020d331c = 0;
-    v2 = SetupTextParams(0xb);
-    v2->mString = v1->mUnk_28->mUnk_10;
-    v3 = CreateTextFromTable(0xb, a0);
-    ResetTextModeAndAddFlags(v2->mPictureKind, v3, 0x800);
-    return v3;
+    gStepTitleUnused = 0;
+    params = SetupTextParams(0xb);
+    params->mString = cooking->mStepInfo->mTitle;
+    slot = CreateTextFromTable(0xb, files);
+    ResetTextModeAndAddFlags(params->mPictureKind, slot, 0x800);
+    return slot;
 }
 
-void func_02019a14(void) {
-    struct Unk020d3328 *v1;
-    struct PictureFiles *v2;
-    struct TextParams *v3;
-    s32 v4;
-    struct TextParams *v5;
-    s32 v6;
-    struct TextParams *v7;
-    s32 v8;
-    struct TextParams *v9;
-    s32 v10;
+void ShowPauseTexts(void) {
+    struct CookingState *cooking;
+    struct PictureFiles *fontFiles;
+    struct TextParams *singleHeadingParams;
+    s32 singleHeadingSlot;
+    struct TextParams *singleTextParams;
+    s32 singleTextSlot;
+    struct TextParams *headingParams;
+    s32 headingSlot;
+    struct TextParams *instructionParams;
+    s32 instructionSlot;
 
-    v1 = func_020197fc();
-    v2 = GetFontFiles(2);
-    if (!v1->mUnk_28) {
+    cooking = GetCooking();
+    fontFiles = GetFontFiles(2);
+    if (!cooking->mStepInfo) {
         return;
     }
-    if (v1->mUnk_16 == 4) {
-        data_020d3320.mUnk_04 = 0;
-        data_020d3320.mUnk_00 = 0;
-        v3 = SetupTextParams(0xd);
-        v4 = CreateTextFromTable(0xd, v2);
-        data_020d3320.mUnk_00 = v4;
-        ResetTextModeAndAddFlags(v3->mPictureKind, v4, 0x800);
-        v5 = SetupTextParams(0xe);
-        v5->mString = func_02019544(v1->mUnk_10)->mUnk_0c;
-        v6 = CreateTextFromTable(0xe, v2);
-        data_020d3320.mUnk_04 = v6;
-        ResetTextModeAndAddFlags(v5->mPictureKind, v6, 0x800);
+    if (cooking->mCookMode == 4) {
+        gPauseTextSlots.mInstructionSlot = 0;
+        gPauseTextSlots.mHeadingSlot = 0;
+        singleHeadingParams = SetupTextParams(0xd);
+        singleHeadingSlot = CreateTextFromTable(0xd, fontFiles);
+        gPauseTextSlots.mHeadingSlot = singleHeadingSlot;
+        ResetTextModeAndAddFlags(singleHeadingParams->mPictureKind, singleHeadingSlot, 0x800);
+        singleTextParams = SetupTextParams(0xe);
+        singleTextParams->mString = GetSingleStepByStepId(cooking->mStepId)->mText;
+        singleTextSlot = CreateTextFromTable(0xe, fontFiles);
+        gPauseTextSlots.mInstructionSlot = singleTextSlot;
+        ResetTextModeAndAddFlags(singleTextParams->mPictureKind, singleTextSlot, 0x800);
         return;
     }
-    data_020d3320.mUnk_04 = 0;
-    data_020d3320.mUnk_00 = 0;
-    v7 = SetupTextParams(0xd);
-    v8 = CreateTextFromTable(0xd, v2);
-    data_020d3320.mUnk_00 = v8;
-    ResetTextModeAndAddFlags(v7->mPictureKind, v8, 0x800);
-    v9 = SetupTextParams(0xe);
-    v9->mString = v1->mUnk_28->mUnk_14;
-    v10 = CreateTextFromTable(0xe, v2);
-    data_020d3320.mUnk_04 = v10;
-    ResetTextModeAndAddFlags(v9->mPictureKind, v10, 0x800);
+    gPauseTextSlots.mInstructionSlot = 0;
+    gPauseTextSlots.mHeadingSlot = 0;
+    headingParams = SetupTextParams(0xd);
+    headingSlot = CreateTextFromTable(0xd, fontFiles);
+    gPauseTextSlots.mHeadingSlot = headingSlot;
+    ResetTextModeAndAddFlags(headingParams->mPictureKind, headingSlot, 0x800);
+    instructionParams = SetupTextParams(0xe);
+    instructionParams->mString = cooking->mStepInfo->mInstructions;
+    instructionSlot = CreateTextFromTable(0xe, fontFiles);
+    gPauseTextSlots.mInstructionSlot = instructionSlot;
+    ResetTextModeAndAddFlags(instructionParams->mPictureKind, instructionSlot, 0x800);
 }
 
-void func_020199d0(void) {
-    DeleteText(SetupTextParams(0xd)->mPictureKind, data_020d3320.mUnk_00);
-    DeleteText(SetupTextParams(0xe)->mPictureKind, data_020d3320.mUnk_04);
+void HidePauseTexts(void) {
+    DeleteText(SetupTextParams(0xd)->mPictureKind, gPauseTextSlots.mHeadingSlot);
+    DeleteText(SetupTextParams(0xe)->mPictureKind, gPauseTextSlots.mInstructionSlot);
 }
 
-void func_02019818(s32 a0) {
-    struct Unk020d3328 *v1;
-    struct Unk020193bc *v2;
-    s32 v3;
-    struct Unk02019544 *v4;
-    struct Unk020193bc *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v14;
-    s32 v16;
+void RecordStepResult(s32 result) {
+    struct CookingState *cooking;
+    struct SingleStepRecord *records;
+    s32 singleIndex;
+    struct SingleStep *singleStep;
+    struct SingleStepRecord *record;
+    s32 recordBase;
+    s32 stage;
+    s32 recordAddress;
+    s32 pointBase;
+    s32 points;
+    s32 pointAddress;
+    s32 goalIndex;
+    s32 recordIndex;
+    s32 goalRecordIndex;
 
-    v1 = func_020197fc();
-    v1->mUnk_1a = 2;
-    if (v1->mUnk_28 == 0) {
+    cooking = GetCooking();
+    cooking->mStepStatus = 2;
+    if (cooking->mStepInfo == NULL) {
         return;
     }
-    if (v1->mUnk_16 == 4) {
-        if (v1->mUnk_30.mUnk_04 != 0) {
-            v1->mUnk_36 = 0;
-            v2 = ((struct Unk02019480Y *) GetSaveData())->mUnk_ae;
-            v3 = func_020194f4(v1->mUnk_3c[v1->mUnk_38].mUnk_00);
-            v4 = func_0201955c(v3);
-            v5 = &v2[v3];
-            v5->mUnk_01 = 1;
-            if (v4->mUnk_00 == 0) {
-                if (v1->mUnk_30.mUnk_04 == 2) {
-                    v1->mUnk_3c[v1->mUnk_38].mUnk_04 = 0;
-                    v5->mUnk_02 = v1->mUnk_30.mUnk_00 + 1;
+    if (cooking->mCookMode == 4) {
+        if (cooking->mStage.mOutcome != 0) {
+            cooking->mGoalWithoutRecord = FALSE;
+            records = ((struct SaveData *) GetSaveData())->mSingleSteps;
+            singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
+            singleStep = GetSingleStep(singleIndex);
+            record = &records[singleIndex];
+            record->mPlayed = TRUE;
+            if (singleStep->mRecordKind == 0) {
+                if (cooking->mStage.mOutcome == 2) {
+                    cooking->mSteps[cooking->mStepIndex].mResult = 0;
+                    record->mRecord = cooking->mStage.mStageIndex + 1;
                 } else {
-                    v6 = (s32) &v2->mUnk_02;
-                    v7 = v1->mUnk_30.mUnk_00;
-                    v8 = v6 + v3 * 3;
-                    if (*(s8 *) ((u8 *) v6 + v3 * 3) < v7) {
-                        *(u8 *) ((u8 *) v8) = v7;
-                        v1->mUnk_3c[v1->mUnk_38].mUnk_04 = 1;
+                    recordBase = (s32) &records->mRecord;
+                    stage = cooking->mStage.mStageIndex;
+                    recordAddress = recordBase + singleIndex * 3;
+                    if (*(s8 *) ((u8 *) recordBase + singleIndex * 3) < stage) {
+                        *(u8 *) ((u8 *) recordAddress) = stage;
+                        cooking->mSteps[cooking->mStepIndex].mResult = 1;
                     } else {
-                        v1->mUnk_3c[v1->mUnk_38].mUnk_04 = 2;
+                        cooking->mSteps[cooking->mStepIndex].mResult = 2;
                     }
                 }
             } else {
-                v9 = (s32) &v2->mUnk_02;
-                v1->mUnk_3c[v1->mUnk_38].mUnk_04 = 2;
-                v10 = (s8) v1->mUnk_30.mUnk_02;
-                v11 = v9 + v3 * 3;
-                if (*(s8 *) ((u8 *) v9 + v3 * 3) < v10) {
-                    *(u8 *) ((u8 *) v11) = v10;
-                    v14 = v1->mUnk_38;
+                pointBase = (s32) &records->mRecord;
+                cooking->mSteps[cooking->mStepIndex].mResult = 2;
+                points = (s8) cooking->mStage.mPoints;
+                pointAddress = pointBase + singleIndex * 3;
+                if (*(s8 *) ((u8 *) pointBase + singleIndex * 3) < points) {
+                    *(u8 *) ((u8 *) pointAddress) = points;
+                    recordIndex = cooking->mStepIndex;
 
-                    v1->mUnk_3c[v14].mUnk_04--;
-                    if (v4->mUnk_08 <= (s8) v1->mUnk_30.mUnk_02) {
-                        v16 = v1->mUnk_38;
-                        v1->mUnk_3c[v16].mUnk_04--;
+                    cooking->mSteps[recordIndex].mResult--;
+                    if (singleStep->mPointGoal <= (s8) cooking->mStage.mPoints) {
+                        goalRecordIndex = cooking->mStepIndex;
+                        cooking->mSteps[goalRecordIndex].mResult--;
                     }
-                } else if (v4->mUnk_08 <= v10) {
-                    v12 = v1->mUnk_38;
+                } else if (singleStep->mPointGoal <= points) {
+                    goalIndex = cooking->mStepIndex;
 
-                    v1->mUnk_3c[v12].mUnk_04--;
-                    v1->mUnk_36 = 1;
+                    cooking->mSteps[goalIndex].mResult--;
+                    cooking->mGoalWithoutRecord = TRUE;
                 }
             }
             AddTask(AdvanceStepResult, 0x40);
             return;
         }
-        v1->mUnk_3c[v1->mUnk_38].mUnk_04 = a0;
+        cooking->mSteps[cooking->mStepIndex].mResult = result;
         AddTask(AdvanceStepResult, 0x40);
         return;
     }
-    v1->mUnk_3c[v1->mUnk_38].mUnk_04 = a0;
+    cooking->mSteps[cooking->mStepIndex].mResult = result;
     AddTask(AdvanceStepResult, 0x40);
 }
 
-s32 func_02019808(void) {
-    return data_020d3328.mUnk_1a;
+s32 GetStepStatus(void) {
+    return gCooking.mStepStatus;
 }
 
-struct Unk020d3328 *func_020197fc(void) {
-    return &data_020d3328;
+struct CookingState *GetCooking(void) {
+    return &gCooking;
 }
 
-struct Unk020a7358 *func_02019758(s32 a0) {
-    data_020a7358[a0].mUnk_04 = data_020a1608[a0].mUnk_00[GetLanguage()].mUnk_00;
-    data_020a7358[a0].mUnk_08 = data_020a1608[a0].mUnk_00[GetLanguage()].mUnk_04;
-    data_020a7358[a0].mUnk_0c = data_020a1608[a0].mUnk_00[GetLanguage()].mUnk_08;
-    return &data_020a7358[a0];
+struct Recipe *GetRecipe(s32 recipeId) {
+    gRecipes[recipeId].mName = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mName;
+    gRecipes[recipeId].mUnk_08 = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mUnk_04;
+    gRecipes[recipeId].mUnk_0c = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mUnk_08;
+    return &gRecipes[recipeId];
 }
 
-char *func_02019684(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+char *GetMixName(s32 mixRecipeId, s32 baseRecipeId) {
+    s32 mix;
+    s32 base;
 
-    for (v1 = 0; data_0208f338[v1] != 0; v1++) {
-        if (a0 == data_0208f338[v1]) {
+    for (mix = 0; gMixRecipeIds[mix] != 0; mix++) {
+        if (mixRecipeId == gMixRecipeIds[mix]) {
             break;
         }
     }
-    if (data_0208f338[v1] == 0) {
-        return data_020a1608[0].mUnk_00[0].mUnk_00;
+    if (gMixRecipeIds[mix] == 0) {
+        return gRecipeTexts[0].mLanguages[0].mName;
     }
-    for (v2 = 0; data_0209fac4[v2] != 0; v2++) {
-        if (a1 == data_0209fac4[v2]) {
+    for (base = 0; gMixBaseRecipeIds[base] != 0; base++) {
+        if (baseRecipeId == gMixBaseRecipeIds[base]) {
             break;
         }
     }
-    if (data_0209fac4[v2] == 0) {
-        return data_020a1608[0].mUnk_00[0].mUnk_00;
+    if (gMixBaseRecipeIds[base] == 0) {
+        return gRecipeTexts[0].mLanguages[0].mName;
     }
-    return data_020a0b18[GetLanguage()][v2][v1];
+    return gMixNames[GetLanguage()][base][mix];
 }
 
-s32 *func_02019674(s32 a0) {
-    return &data_02094364[a0];
+s32 *GetStarterRecipeIds(s32 first) {
+    return &gStarterRecipeIds[first];
 }
 
-struct Unk020a5780 *func_020195ac(s32 a0) {
-    struct Unk020d3328 *v1;
-    s32 v2;
+struct StepInfo *GetStepInfo(s32 stepId) {
+    struct CookingState *cooking;
+    s32 singleIndex;
 
-    v1 = func_020197fc();
-    if (v1->mUnk_16 == 4) {
-        v2 = func_020194f4(v1->mUnk_3c[v1->mUnk_38].mUnk_00);
-        data_020a5780[a0].mUnk_10 = data_0209ff90[v2].mUnk_00[GetLanguage()];
+    cooking = GetCooking();
+    if (cooking->mCookMode == 4) {
+        singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
+        gStepInfos[stepId].mTitle = gSingleStepTitles[singleIndex].mUnk_00[GetLanguage()];
     } else {
-        data_020a5780[a0].mUnk_10 = data_020a2940[a0].mUnk_00[GetLanguage()];
+        gStepInfos[stepId].mTitle = gStepTitles[stepId].mUnk_00[GetLanguage()];
     }
-    data_020a5780[a0].mUnk_14 = data_020a4060[a0].mUnk_00[GetLanguage()];
-    return &data_020a5780[a0];
+    gStepInfos[stepId].mInstructions = gStepInstructions[stepId].mUnk_00[GetLanguage()];
+    return &gStepInfos[stepId];
 }
 
-void *func_02019598(s32 a0) {
-    return &data_020a01c0[a0];
+void *GetRecipeChange(s32 index) {
+    return &gRecipeChanges[index];
 }
 
-void *func_0201955c(s32 a0) {
-    data_0209fb90[a0].mUnk_0c = data_0209fd60[a0].mUnk_00[GetLanguage()];
-    return &data_0209fb90[a0];
+void *GetSingleStep(s32 index) {
+    gSingleSteps[index].mText = gSingleStepTexts[index].mUnk_00[GetLanguage()];
+    return &gSingleSteps[index];
 }
 
-struct Unk02019544 *func_02019544(s32 a0) {
-    return func_0201955c(func_020194f4(a0));
+struct SingleStep *GetSingleStepByStepId(s32 stepId) {
+    return GetSingleStep(GetSingleStepIndex(stepId));
 }
 
-s32 func_020194f4(s32 a0) {
-    struct Unk02019544 *v1;
-    s32 v2;
+s32 GetSingleStepIndex(s32 stepId) {
+    struct SingleStep *steps;
+    s32 i;
 
-    v1 = func_0201955c(0);
-    v2 = 0;
-    if (v1[0].mUnk_00 != -1) {
+    steps = GetSingleStep(0);
+    i = 0;
+    if (steps[0].mRecordKind != -1) {
         do {
-            if (a0 == v1[v2].mUnk_04) {
-                return v2;
+            if (stepId == steps[i].mStepId) {
+                return i;
             }
-            v2++;
-        } while (v1[v2].mUnk_00 != -1);
+            i++;
+        } while (steps[i].mRecordKind != -1);
     }
     return 0;
 }
 
-s32 func_020194b8(void) {
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    struct Unk02019480Y *v1;
+s32 GetUnlockedRecipeCount(void) {
+    s32 order;
+    s32 i;
+    s32 highest;
+    struct SaveData *save;
 
-    v1 = (struct Unk02019480Y *) GetSaveData();
-    v2 = 0;
-    v3 = 0;
+    save = (struct SaveData *) GetSaveData();
+    highest = 0;
+    i = 0;
     do {
-        v4 = v1->mUnk_0c[v3].mUnk_00;
-        v3++;
-        if (v4 > v2) {
-            v2 = v4;
+        order = save->mRecipes[i].mUnlockOrder;
+        i++;
+        if (order > highest) {
+            highest = order;
         }
-    } while (v3 < 0x51);
-    return v2;
+    } while (i < 0x51);
+    return highest;
 }

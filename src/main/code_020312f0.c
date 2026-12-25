@@ -91,10 +91,10 @@ void func_02031a8c(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -229,7 +229,7 @@ void func_02031694(void) {
     struct Unk0210bc6c *v5;
 
     v1 = func_020383b0();
-    func_02019b4c(&data_0210b4e0);
+    PrintStepTitle(&data_0210b4e0);
     v2 = CreatePicture(4, &data_0210b410, 0, -1, 0);
     data_0210b1cc.mUnk_00[0x2c] = v2;
     PlacePicture(v2, 0x80, 0x60, 2);

@@ -5,9 +5,9 @@
 #include "cell_data_unpack.h"
 #include "main/code_020194b8.h"
 
-struct Unk0201a04cY;
-struct Unk0201a3b0;
-struct Unk0201a7bcY;
+struct StepPickEffectWork;
+struct CheerBubbleWork;
+struct BackButtonWork;
 struct ImageQuad;
 struct Unk0202beb4;
 struct Unk0207754c;
@@ -17,38 +17,38 @@ struct Unk020788f8;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk0201a04cY {
+struct StepPickEffectWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[3];
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
-    /* 34 */ struct Unk0210bc6c *mUnk_34;
-    /* 38 */ struct Unk0210bc6c *mUnk_38;
+    /* 30 */ struct Unk0210bc6c *mFrontPicture;
+    /* 34 */ struct Unk0210bc6c *mMiddlePicture;
+    /* 38 */ struct Unk0210bc6c *mBackPicture;
 };
 
-struct Unk0201a3b0 {
+struct CheerBubbleWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
+    /* 24 */ s32 mTextSlot;
+    /* 28 */ s32 mShownCheerRequest;
     /* 2c */ s32 pad_2c[5];
-    /* 40 */ struct Unk0210bc6c *mUnk_40;
+    /* 40 */ struct Unk0210bc6c *mPicture;
 };
 
-struct Unk0201a7bcY {
+struct BackButtonWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mStateFrames;
+    /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ void (*mUnk_2c)();
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+    /* 28 */ s32 mPopDelay;
+    /* 2c */ void (*mNextSceneFunc)();
+    /* 30 */ struct Unk0210bc6c *mPicture;
 };
 
 struct Unk0202beb4 {
@@ -119,15 +119,20 @@ struct Unk0210bc6c {
     /* 28 */ struct Unk0207754c *mCellAnim;
 };
 
-extern s32 data_020d34a8;
-extern s32 data_020d34ac;
-extern s32 data_020d34b0;
-extern void (*data_020d34b8)();
-extern struct PictureFiles data_020d34c4;
-extern u8 data_020d36cc[];
-extern u8 data_020d3734[];
+extern s32 gRecipeChangePick;
+extern s32 gStepCheerRequest;
+// Values of gStepSelectState.
+#define STEP_SELECT_LOADING -1
+#define STEP_SELECT_READY 0
+#define STEP_SELECT_LEAVING 2
+#define STEP_SELECT_PICKED 1
+extern s32 gStepSelectState;
+extern void (*gStepSelectNextScene)();
+extern struct PictureFiles gStepSelectFiles;
+extern u8 gCheerBubbleFiles[];
+extern u8 gStepSelectSubFontFiles[];
 
-void func_0201a04c(void);
-void func_0201a3b0(struct Unk0201a3b0 *a0);
-void func_0201a50c(void);
-void func_0201a7bc(void);
+void AdvanceStepPickEffect(void);
+void PrintStepCheer(struct CheerBubbleWork *work);
+void AdvanceCheerBubble(void);
+void AdvanceBackButton(void);

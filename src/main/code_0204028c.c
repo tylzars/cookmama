@@ -19,7 +19,7 @@
 #include "main/code_0206e6a4.h"
 
 s32 data_020b7b40[2] = {0xa, 5};
-struct Unk0210b878B *data_0210e05c;
+struct StageProgress *data_0210e05c;
 s16 data_0210e060[10];
 struct Unk0210bc6c *data_0210e0b4[0x20];
 struct PictureFiles data_0210e134;
@@ -268,8 +268,8 @@ void func_0204028c(void) {
     }
     if (v5 == v4) {
         v3 = 0;
-        if (data_0210e05c->mUnk_01 - 1 <= data_0210e05c->mUnk_00) {
-            data_0210e05c->mUnk_04 = 2;
+        if (data_0210e05c->mStageCount - 1 <= data_0210e05c->mStageIndex) {
+            data_0210e05c->mOutcome = 2;
         }
     } else {
         v6 = v5 - v4;
@@ -278,10 +278,10 @@ void func_0204028c(void) {
         }
         if (v6 == 1) {
             v3 = 1;
-            data_0210e05c->mUnk_04 = v3;
+            data_0210e05c->mOutcome = v3;
         } else {
             v3 = 2;
-            data_0210e05c->mUnk_04 = 1;
+            data_0210e05c->mOutcome = 1;
         }
     }
     data_0210e0b4[0x1d] = CreatePicture(1, &data_0210e134, 7, -1, 0);

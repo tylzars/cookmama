@@ -9,7 +9,7 @@ struct SteamPuffWorkView;
 struct PictureFileNames;
 struct PictureSource;
 struct Unk020812e8B;
-struct Unk020a7358;
+struct Recipe;
 struct Unk0210bc6c;
 
 struct StepSelectScrollWork {

@@ -305,10 +305,10 @@ void func_020525e0(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -323,17 +323,17 @@ s32 func_020525ac(void *a0, struct Unk0202ae20 *a1) {
 
 void func_020524ec(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
     func_02052428();
     func_02052390();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_02110b70 = v2;
-    if (v2->mUnk_16 != 4) {
-        v2->mUnk_30.mUnk_01 = 3;
+    if (v2->mCookMode != 4) {
+        v2->mStage.mStageCount = 3;
     } else {
-        v2->mUnk_30.mUnk_01 = 4;
+        v2->mStage.mStageCount = 4;
     }
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);

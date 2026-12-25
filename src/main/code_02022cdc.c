@@ -14,18 +14,18 @@
 
 void BuildRecipeTable(s32 filter) {
     s32 unlockedCount;
-    struct Unk020a7358 *recipes;
+    struct Recipe *recipes;
     s32 i;
 
-    unlockedCount = func_020194b8();
-    recipes = func_02019758(0);
+    unlockedCount = GetUnlockedRecipeCount();
+    recipes = GetRecipe(0);
     GetSaveData();
     func_020537c4(gRecipeTable, 0, 0xa2);
     switch (filter) {
         case RECIPE_TABLE_ALL:
             gRecipeCount = 0;
             for (i = 0; i < unlockedCount; i++) {
-                gRecipeTable[gRecipeCount] = func_02019480(i + 1);
+                gRecipeTable[gRecipeCount] = GetRecipeIdByOrder(i + 1);
                 gRecipeCount++;
             }
             gRecipePageCount = gRecipeCount / 0xa;
@@ -36,8 +36,8 @@ void BuildRecipeTable(s32 filter) {
         case RECIPE_TABLE_MIX_BASE:
             gRecipeCount = 0;
             for (i = 0; i < unlockedCount; i++) {
-                if (recipes[func_02019480(i + 1)].mUnk_11 == 1) {
-                    gRecipeTable[gRecipeCount] = func_02019480(i + 1);
+                if (recipes[GetRecipeIdByOrder(i + 1)].mMixGroup == 1) {
+                    gRecipeTable[gRecipeCount] = GetRecipeIdByOrder(i + 1);
                     gRecipeCount++;
                 }
             }
@@ -50,8 +50,8 @@ void BuildRecipeTable(s32 filter) {
         case RECIPE_TABLE_MIX_WITH:
             gRecipeCount = 0;
             for (i = 0; i < unlockedCount; i++) {
-                if (recipes[func_02019480(i + 1)].mUnk_11 == 2) {
-                    gRecipeTable[gRecipeCount] = func_02019480(i + 1);
+                if (recipes[GetRecipeIdByOrder(i + 1)].mMixGroup == 2) {
+                    gRecipeTable[gRecipeCount] = GetRecipeIdByOrder(i + 1);
                     gRecipeCount++;
                 }
             }
@@ -76,7 +76,7 @@ void AdvanceNewRecipePopup(void) {
             PlacePicture(work->mFramePicture, 0x80, 0x6e, 9);
             work->mFramePicture->mScaleX = 0x340;
             work->mFramePicture->mScaleY = 0x100;
-            recipeIndex = func_02018f0c();
+            recipeIndex = GetNewRecipeId();
             recipeIndex--;
             work->mRecipePicture =
                 CreatePicture(1, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, 1);

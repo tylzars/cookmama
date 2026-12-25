@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_020166bc(void);
+s32 GetWirelessState(void);

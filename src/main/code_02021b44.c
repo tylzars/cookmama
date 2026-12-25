@@ -20,7 +20,7 @@ u8 gStepResultOj01Files[104];
 
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct StepResultWork *work;
     s32 state;
     s32 frame;
@@ -40,7 +40,7 @@ void AdvanceStepResult(void) {
     s32 cookMode;
 
     touch = GetPressedTouch();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -88,50 +88,50 @@ void AdvanceStepResult(void) {
             StepResultLoad();
             CreateStepResultPictures(work);
             work->mState++;
-            if (cooking->mUnk_16 == 4) {
-                if (cooking->mUnk_30.mUnk_04 != 0) {
-                    if (cooking->mUnk_36 != 0) {
+            if (cooking->mCookMode == 4) {
+                if (cooking->mStage.mOutcome != 0) {
+                    if (cooking->mGoalWithoutRecord != 0) {
                         SetupTextParams(0x16);
                         CreateTextFromTable(0x16, GetFontFiles(2));
                     } else {
-                        SetupTextParams(cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 + 0x13);
-                        CreateTextFromTable(cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 + 0x13, GetFontFiles(2));
+                        SetupTextParams(cooking->mSteps[cooking->mStepIndex].mResult + 0x13);
+                        CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0x13, GetFontFiles(2));
                     }
                 } else {
                     SetupTextParams(0x12);
                     CreateTextFromTable(0x12, GetFontFiles(2));
                 }
             } else {
-                SetupTextParams(cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 + 0xf);
-                CreateTextFromTable(cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 + 0xf, GetFontFiles(2));
+                SetupTextParams(cooking->mSteps[cooking->mStepIndex].mResult + 0xf);
+                CreateTextFromTable(cooking->mSteps[cooking->mStepIndex].mResult + 0xf, GetFontFiles(2));
             }
-            PlaySoundEffect(0x14 - cooking->mUnk_3c[cooking->mUnk_38].mUnk_04);
+            PlaySoundEffect(0x14 - cooking->mSteps[cooking->mStepIndex].mResult);
             break;
         case 2:
             if (GetPictureAnimFrame(work->mUnk_3c) < 0xa) {
-                if (cooking->mUnk_16 != 4) {
+                if (cooking->mCookMode != 4) {
                     return;
                 }
-                if (cooking->mUnk_30.mUnk_04 != 0) {
+                if (cooking->mStage.mOutcome != 0) {
                     return;
                 }
             }
             work->mUnk_44 = CreatePicture(4, &gStepResultFiles, -1, 2, 0);
             PlacePicture(work->mUnk_44, 0x80, 0x60, 1);
-            if (cooking->mUnk_16 == 4) {
-                if (cooking->mUnk_30.mUnk_04 == 0) {
+            if (cooking->mCookMode == 4) {
+                if (cooking->mStage.mOutcome == 0) {
                     work->mResultPicture =
-                        CreatePicture(4, &gStepResultFiles, cooking->mUnk_3c[cooking->mUnk_38].mUnk_04 != 0, -1, 1);
+                        CreatePicture(4, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, 1);
                 } else {
-                    switch (cooking->mUnk_3c[cooking->mUnk_38].mUnk_04) {
+                    switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                         case 0:
-                            cell =
-                                *(s32 *) (func_0201955c(func_020194f4(cooking->mUnk_3c[cooking->mUnk_38].mUnk_00))) == 0
-                                    ? 3
-                                    : 4;
+                            cell = *(s32 *) (GetSingleStep(
+                                       GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId))) == 0
+                                       ? 3
+                                       : 4;
                             break;
                         case 1:
-                            cell = cooking->mUnk_36 != 0 ? 1 : 5;
+                            cell = cooking->mGoalWithoutRecord != 0 ? 1 : 5;
                             break;
                         case 2:
                             cell = 6;
@@ -141,7 +141,7 @@ void AdvanceStepResult(void) {
                 }
             } else {
                 work->mResultPicture =
-                    CreatePicture(4, &gStepResultFiles, cooking->mUnk_3c[cooking->mUnk_38].mUnk_04, -1, 1);
+                    CreatePicture(4, &gStepResultFiles, cooking->mSteps[cooking->mStepIndex].mResult, -1, 1);
             }
             PlacePicture(work->mResultPicture, 0x80, 0x60, 1);
             work->mResultPicture->mScaleY = 0;
@@ -192,7 +192,7 @@ void AdvanceStepResult(void) {
             ClampS32(&work->mMusicVolume, 0, 0x7f);
             SetMusicVolume(work->mMusicVolume);
             if (work->mStateFrames == 8) {
-                switch (cooking->mUnk_3c[cooking->mUnk_38].mUnk_04) {
+                switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                     case 0:
                         SetMusicTempoRatio(0x100);
                         break;
@@ -230,18 +230,18 @@ void AdvanceStepResult(void) {
             }
             work->mStateFrames++;
             if (work->mStateFrames >= 0x12c) {
-                cooking->mUnk_1a = 3;
+                cooking->mStepStatus = 3;
             }
             if (touch->mPressed == 1 && work->mStateFrames >= 0x3c) {
-                cooking->mUnk_1a = 3;
+                cooking->mStepStatus = 3;
             }
-            if (cooking->mUnk_1a != 3) {
+            if (cooking->mStepStatus != 3) {
                 return;
             }
             SetMusicVolume(0x7f);
-            cookMode = cooking->mUnk_16;
+            cookMode = cooking->mCookMode;
             if (cookMode == 1 || cookMode == 3) {
-                if (cooking->mUnk_38 != cooking->mUnk_3a - 1) {
+                if (cooking->mStepIndex != cooking->mStepCount - 1) {
                     StopMusic();
                 }
             } else {

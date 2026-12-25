@@ -25,7 +25,7 @@ struct Unk02081d30B;
 struct TenderizeGoal;
 struct TenderizeVariantInfo;
 struct StewRecipe;
-struct Unk020d3328;
+struct CookingState;
 struct PictureFiles;
 struct Unk0210b8ac;
 struct Unk0210bc6c;
@@ -225,7 +225,7 @@ struct Unk0210b8ac {
 
 extern struct TenderizeGoal gTenderizeGoals[5];
 extern struct TenderizeVariantInfo gTenderizeVariants[3];
-extern struct Unk020d3328 *gTenderizeCooking;
+extern struct CookingState *gTenderizeCooking;
 extern struct PictureFiles gTenderizeFiles[5];
 extern s16 gStewRecipeIndex;
 extern struct StewRecipe *gStewRecipe;

@@ -135,10 +135,10 @@ void InitInfoMenuMode1(void) {
 void InitInfoMenu(void) {
     struct Unk02008cf8B *task;
 
-    func_0201955c(0);
+    GetSingleStep(0);
     GetSaveData();
     task = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     gInfoMenuNextScene = NULL;
     gInfoMenuPick = INFO_MENU_PICK_NONE;
     gInfoMenuSelectedRecipe = 0;
@@ -278,15 +278,15 @@ void AdvanceInfoMenuScroll(void) {
 
 void AdvanceInfoMenu(void) {
     struct InfoMenuWork *task;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 mode;
 
     GetPressedTouch();
     task = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     switch (task->mState) {
         case 0:
-            cooking->mUnk_1a = 0;
+            cooking->mStepStatus = 0;
             gInfoMenuState = 1;
             CreateInfoMenuPictures(task);
             AddTask(AdvanceInfoMenuPrompt, 0x10);

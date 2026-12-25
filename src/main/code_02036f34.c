@@ -173,7 +173,7 @@ void func_02037748(struct Unk0210bc6c **a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_0203773c(s32 a0) {
-    func_02019818(a0);
+    RecordStepResult(a0);
 }
 
 void func_02037694(void) {
@@ -181,7 +181,7 @@ void func_02037694(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 3) {
         v2 = 2;
     }
@@ -305,7 +305,7 @@ void func_020373c0(void) {
 }
 
 s32 func_020373ac(void) {
-    return func_02019b4c(&data_0210c1a4[3]);
+    return PrintStepTitle(&data_0210c1a4[3]);
 }
 
 void func_020372f8(void) {

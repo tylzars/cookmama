@@ -120,7 +120,7 @@ void func_02043894(void) {
 }
 
 s32 func_02043880(void) {
-    return func_02019b4c(&data_0210e76c);
+    return PrintStepTitle(&data_0210e76c);
 }
 
 void func_02043758(void) {

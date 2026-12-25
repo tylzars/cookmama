@@ -83,7 +83,7 @@ void SauteStart(void) {
     s32 owner;
 
     handler = GetCurrentTask();
-    func_02019b4c(&gSauteFontFiles);
+    PrintStepTitle(&gSauteFontFiles);
     CreateCaption(&gSauteBKsp00Files, &gSauteMainFontFiles);
     AddTask(func_02038288, 0x15);
     func_02038394(0xe10);
@@ -320,19 +320,19 @@ void SauteWaitEnd(void) {
         if (work->mUnk_5a == gSauteIngredientCount + gSauteSeasoningCount) {
             done = work->mUnk_40;
             if (done == 0x1e) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (done + work->mUnk_42 == 0x1e) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         } else {
-            func_02019818(2);
+            RecordStepResult(2);
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (func_02019808() == 3) {
-        gSauteNextScene = func_02019c34;
+    if (GetStepStatus() == 3) {
+        gSauteNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
 }

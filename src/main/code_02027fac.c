@@ -20,7 +20,7 @@ s32 gInfoMenuFirstMixRecipe;
 struct PictureFiles gInfoMenuFiles;
 
 void AdvanceInfoMenuButton(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct MenuButtonWork *work;
     s32 state;
     s32 kind;
@@ -56,7 +56,7 @@ void AdvanceInfoMenuButton(void) {
     s32 actionKind;
     s32 confirmedPick;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -119,7 +119,7 @@ void AdvanceInfoMenuButton(void) {
                     pickedKind = work->mKind;
                     if (pickedKind == 0 || pickedKind == 2) {
                         show = 1;
-                    } else if (pickedKind == 1 && cooking->mUnk_16 != 3) {
+                    } else if (pickedKind == 1 && cooking->mCookMode != 3) {
                         show = 1;
                     }
                     break;
@@ -244,33 +244,33 @@ void AdvanceInfoMenuButton(void) {
                         confirmedPick = gInfoMenuPick;
                         if (confirmedPick == INFO_MENU_PICK_INITIALIZE) {
                             work->mNextSceneFunc = TitleMenuInit;
-                            func_02018f1c();
+                            ResetSaveData();
                         } else if (confirmedPick == INFO_MENU_PICK_SINGLE_STEP) {
-                            work->mNextSceneFunc = func_02019c34;
+                            work->mNextSceneFunc = AdvanceCooking;
                         }
                         gInfoMenuPick = INFO_MENU_PICK_NONE;
                         gInfoMenuCloseRequested = TRUE;
                         work->mState = 2;
                         return;
                     }
-                    if (cooking->mUnk_16 != 3) {
+                    if (cooking->mCookMode != 3) {
                         func_020537c4(cooking, 0, 0x180);
-                        cooking->mUnk_16 = 1;
-                        cooking->mUnk_00 = gInfoMenuSelectedRecipe;
-                        cooking->mUnk_16 = 1;
+                        cooking->mCookMode = 1;
+                        cooking->mRecipeId = gInfoMenuSelectedRecipe;
+                        cooking->mCookMode = 1;
                         if (work->mKind == 1) {
-                            cooking->mUnk_16 = 2;
+                            cooking->mCookMode = 2;
                         }
-                        work->mNextSceneFunc = func_02019c34;
+                        work->mNextSceneFunc = AdvanceCooking;
                         gInfoMenuCloseRequested = TRUE;
                         work->mState = 2;
                     } else if (gInfoMenuFirstMixRecipe != 0) {
                         if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
                             func_020537c4(cooking, 0, 0x180);
-                            cooking->mUnk_16 = 3;
-                            cooking->mUnk_00 = gInfoMenuSelectedRecipe;
-                            cooking->mUnk_04 = gInfoMenuFirstMixRecipe;
-                            work->mNextSceneFunc = func_02019c34;
+                            cooking->mCookMode = 3;
+                            cooking->mRecipeId = gInfoMenuSelectedRecipe;
+                            cooking->mMixRecipeId = gInfoMenuFirstMixRecipe;
+                            work->mNextSceneFunc = AdvanceCooking;
                             gInfoMenuCloseRequested = TRUE;
                             work->mState = 2;
                         } else {
@@ -294,7 +294,7 @@ void AdvanceInfoMenuButton(void) {
                     }
                     FreePictureAnim(work->mPicture);
                     SetPictureCell(work->mPicture, 6);
-                    if (func_020197fc()->mUnk_16 == 3 && (firstMix = gInfoMenuFirstMixRecipe) != 0) {
+                    if (GetCooking()->mCookMode == 3 && (firstMix = gInfoMenuFirstMixRecipe) != 0) {
                         if (firstMix == 0) {
                             return;
                         }

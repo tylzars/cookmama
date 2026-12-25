@@ -2,23 +2,23 @@
 #include "code_0200e794.h"
 #include "main/code_02017df0.h"
 
-s32 func_02016684(void) {
-    if (!data_020c6274) {
+s32 GetWirelessLinkLevel(void) {
+    if (!gWireless) {
         return 0;
     }
     return (u16) WM_GetLinkLevel();
 }
 
-void func_0201665c(s32 a0) {
-    func_0201801c();
-    data_020c6294[a0] = 0;
-    func_02018004();
+void ClearAidDataSize(s32 aid) {
+    SaveAndDisableInterrupts();
+    gAidDataSizes[aid] = 0;
+    RestoreSavedInterrupts();
 }
 
-void func_0201662c(void) {
-    void (**v1)(void);
+void __call_static_initializers(void) {
+    void (**entry)(void);
 
-    for (v1 = __sinit__; v1 != 0 && *v1 != 0; v1++) {
-        (*v1)();
+    for (entry = __sinit__; entry != NULL && *entry != NULL; entry++) {
+        (*entry)();
     }
 }

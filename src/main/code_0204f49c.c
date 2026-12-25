@@ -174,10 +174,10 @@ void func_0204f9f4(void) {
             }
         }
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -233,11 +233,11 @@ void func_0204f804(void) {
 
 void func_0204f73c(void) {
     struct Unk0204f73cZ *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     v1->mUnk_30 = 1;
     v3 = v2->mUnk_14;
     if (v3 >= 0xd) {

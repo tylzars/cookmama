@@ -677,7 +677,7 @@ void StewInit(void) {
     s32 recipeIndex;
 
     task = GetCurrentTask();
-    cooking = (s32) func_020197fc();
+    cooking = (s32) GetCooking();
     *(s32 *) ((u8 *) &gStewStage) = cooking + 0x30;
     if (*(s16 *) ((u8 *) cooking + 0x16) != 4) {
         variant = *(s16 *) ((u8 *) cooking + 0x14);

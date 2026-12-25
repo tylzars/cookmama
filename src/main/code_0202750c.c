@@ -33,7 +33,7 @@ void AdvanceOpening(void) {
 
     GetPressedTouch();
     work = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     state = work->mState;
     caseNumber = state + 3;
     switch (caseNumber) {

@@ -12,428 +12,429 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
-void (*data_020d34b8)();
-s32 data_020d34bc;
-struct PictureFiles data_020d34c4;
+void (*gStepSelectNextScene)();
+s32 gRebuildStepCards;
+struct PictureFiles gStepSelectFiles;
 
-s32 data_020d34b4;
-s32 data_020d34c0;
-u8 data_020d352c[104];
+s32 gStepArrowBusy;
+s32 gStepArrowMovedBits;
+u8 gStepCardFiles[104];
 
-void func_0201bdf0(void) {
-    s32 v1;
+void CreateStepArrows(void) {
+    s32 arrowIndex;
 
-    func_020197fc();
-    for (v1 = 0; v1 < 2; v1++) {
-        AddTask(func_0201ba0c, 0x10)->mUnk_24 = v1;
+    GetCooking();
+    for (arrowIndex = 0; arrowIndex < 2; arrowIndex++) {
+        AddTask(AdvanceStepArrow, 0x10)->mUnk_24 = arrowIndex;
     }
 }
 
-void func_0201ba0c(void) {
-    struct Unk020d3328 *v1;
-    struct Unk0201b9cc *v2;
-    s32 v3;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    s32 v6;
-    struct Unk0210bc6c *v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    struct Unk0210bc6c *v11;
-    s32 v12;
-    struct Unk0210bc6c *v13;
-    struct Unk0210bc6c *v14;
-    struct Unk0210bc6c *v15;
-    struct Unk0210bc6c *v16;
-    struct Unk0210bc6c *v17;
-    s32 v18;
-    s32 v19;
+void AdvanceStepArrow(void) {
+    struct CookingState *cooking;
+    struct StepArrowWork *work;
+    s32 movedBits;
+    s32 state;
+    struct Unk0210bc6c *newPicture;
+    s32 popFrame;
+    struct Unk0210bc6c *growingPicture;
+    struct Unk0210bc6c *growingPictureCopy;
+    struct Unk0210bc6c *settlingPicture;
+    struct Unk0210bc6c *settlingPictureCopy;
+    struct Unk0210bc6c *restingPicture;
+    s32 shrinkFrame;
+    struct Unk0210bc6c *swellingPicture;
+    struct Unk0210bc6c *swellingPictureCopy;
+    struct Unk0210bc6c *shrinkingPicture;
+    struct Unk0210bc6c *shrinkingPictureCopy;
+    struct Unk0210bc6c *hiddenPicture;
+    s32 downIndex;
+    s32 upIndex;
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    v3 = data_020d34c0;
-    if (v3 != 0 && (v3 & (1 << v2->mUnk_24)) != 0) {
-        data_020d34c0 = 0;
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    movedBits = gStepArrowMovedBits;
+    if (movedBits != 0 && (movedBits & (1 << work->mArrowIndex)) != 0) {
+        gStepArrowMovedBits = 0;
     }
-    v4 = v2->mUnk_20;
-    switch (v4) {
+    state = work->mState;
+    switch (state) {
         case 0:
-            data_020d34b4 = 0;
-            v2->mUnk_2c = CreatePicture(1, &data_020d34c4, -1, v2->mUnk_24 + 0xa, 1);
-            if (v2->mUnk_24 == 0) {
-                PlacePicture(v2->mUnk_2c, 0xe, 0x7e, 9);
+            gStepArrowBusy = FALSE;
+            work->mPicture = CreatePicture(1, &gStepSelectFiles, -1, work->mArrowIndex + 0xa, 1);
+            if (work->mArrowIndex == 0) {
+                PlacePicture(work->mPicture, 0xe, 0x7e, 9);
             } else {
-                PlacePicture(v2->mUnk_2c, 0xf2, 0x7e, 9);
+                PlacePicture(work->mPicture, 0xf2, 0x7e, 9);
             }
-            v2->mUnk_2c->mScaleY = 0;
-            v5 = v2->mUnk_2c;
-            v5->mScaleX = v5->mScaleY;
-            if (func_0201b9cc(v2, v1) == 0) {
-                v2->mUnk_20 = 3;
+            work->mPicture->mScaleY = 0;
+            newPicture = work->mPicture;
+            newPicture->mScaleX = newPicture->mScaleY;
+            if (CanStepArrowMove(work, cooking) == FALSE) {
+                work->mState = 3;
             } else {
-                v2->mUnk_20 = v2->mUnk_20 + 1;
+                work->mState = work->mState + 1;
             }
             break;
         case 1:
-            data_020d34b4 = 1;
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v6 = v2->mUnk_1c;
-            if (v6 <= 9) {
-                v7 = v2->mUnk_2c;
-                v7->mScaleX = v7->mScaleX + 0x200;
-                v8 = v2->mUnk_2c;
-                v8->mScaleY = v8->mScaleX;
+            gStepArrowBusy = TRUE;
+            work->mStateFrames = work->mStateFrames + 1;
+            popFrame = work->mStateFrames;
+            if (popFrame <= 9) {
+                growingPicture = work->mPicture;
+                growingPicture->mScaleX = growingPicture->mScaleX + 0x200;
+                growingPictureCopy = work->mPicture;
+                growingPictureCopy->mScaleY = growingPictureCopy->mScaleX;
                 return;
             }
-            if (v6 <= 0xb) {
-                v9 = v2->mUnk_2c;
-                v9->mScaleX = v9->mScaleX - 0x100;
-                v10 = v2->mUnk_2c;
-                v10->mScaleY = v10->mScaleX;
+            if (popFrame <= 0xb) {
+                settlingPicture = work->mPicture;
+                settlingPicture->mScaleX = settlingPicture->mScaleX - 0x100;
+                settlingPictureCopy = work->mPicture;
+                settlingPictureCopy->mScaleY = settlingPictureCopy->mScaleX;
                 return;
             }
-            v2->mUnk_2c->mScaleY = 0x1000;
-            v11 = v2->mUnk_2c;
-            v11->mScaleX = v11->mScaleY;
-            data_020d34b4 = 0;
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = 3;
+            work->mPicture->mScaleY = 0x1000;
+            restingPicture = work->mPicture;
+            restingPicture->mScaleX = restingPicture->mScaleY;
+            gStepArrowBusy = FALSE;
+            work->mStateFrames = 0;
+            work->mState = 3;
             break;
         case 2:
-            data_020d34b4 = 1;
-            if (v2->mUnk_2c->mScaleX == 0) {
-                v2->mUnk_20 = 0x63;
+            gStepArrowBusy = TRUE;
+            if (work->mPicture->mScaleX == 0) {
+                work->mState = 0x63;
                 return;
             }
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            v12 = v2->mUnk_1c;
-            if (v12 <= 2) {
-                v13 = v2->mUnk_2c;
-                v13->mScaleX = v13->mScaleX + 0x100;
-                v14 = v2->mUnk_2c;
-                v14->mScaleY = v14->mScaleX;
+            work->mStateFrames = work->mStateFrames + 1;
+            shrinkFrame = work->mStateFrames;
+            if (shrinkFrame <= 2) {
+                swellingPicture = work->mPicture;
+                swellingPicture->mScaleX = swellingPicture->mScaleX + 0x100;
+                swellingPictureCopy = work->mPicture;
+                swellingPictureCopy->mScaleY = swellingPictureCopy->mScaleX;
                 return;
             }
-            if (v12 <= 9) {
-                v15 = v2->mUnk_2c;
-                v15->mScaleX = v15->mScaleX - 0x200;
-                v16 = v2->mUnk_2c;
-                v16->mScaleY = v16->mScaleX;
+            if (shrinkFrame <= 9) {
+                shrinkingPicture = work->mPicture;
+                shrinkingPicture->mScaleX = shrinkingPicture->mScaleX - 0x200;
+                shrinkingPictureCopy = work->mPicture;
+                shrinkingPictureCopy->mScaleY = shrinkingPictureCopy->mScaleX;
                 return;
             }
-            v2->mUnk_2c->mScaleY = 0;
-            v17 = v2->mUnk_2c;
-            v17->mScaleX = v17->mScaleY;
-            v2->mUnk_1c = 0;
-            if (data_020d34b0 != 0) {
-                v2->mUnk_20 = 0x63;
+            work->mPicture->mScaleY = 0;
+            hiddenPicture = work->mPicture;
+            hiddenPicture->mScaleX = hiddenPicture->mScaleY;
+            work->mStateFrames = 0;
+            if (gStepSelectState != STEP_SELECT_READY) {
+                work->mState = 0x63;
             } else {
-                v2->mUnk_20 = 3;
+                work->mState = 3;
             }
-            data_020d34b4 = 0;
+            gStepArrowBusy = FALSE;
             break;
         case 3:
-            if (data_020d34b0 != 0) {
-                v2->mUnk_20 = 2;
+            if (gStepSelectState != STEP_SELECT_READY) {
+                work->mState = 2;
                 return;
             }
-            if (IsPicturePressed(v2->mUnk_2c, data_020d34b4) == 0 && data_020d34c0 == 0) {
+            if (IsPicturePressed(work->mPicture, gStepArrowBusy) == 0 && gStepArrowMovedBits == 0) {
                 return;
             }
-            if (data_020d34c0 == 0) {
-                if (v2->mUnk_24 == 0) {
-                    v18 = v1->mUnk_38;
-                    if (v18 == 0) {
+            if (gStepArrowMovedBits == 0) {
+                if (work->mArrowIndex == 0) {
+                    downIndex = cooking->mStepIndex;
+                    if (downIndex == 0) {
                         return;
                     }
-                    v1->mUnk_38 = v18 - 1;
+                    cooking->mStepIndex = downIndex - 1;
                 } else {
-                    v19 = v1->mUnk_38;
-                    if (v19 == v1->mUnk_3a - 1) {
+                    upIndex = cooking->mStepIndex;
+                    if (upIndex == cooking->mStepCount - 1) {
                         return;
                     }
-                    v1->mUnk_38 = v19 + 1;
+                    cooking->mStepIndex = upIndex + 1;
                 }
-                data_020d34c0 = 1 << v2->mUnk_24;
-                func_02019bc8();
-                func_0201b118();
+                gStepArrowMovedBits = 1 << work->mArrowIndex;
+                RefreshCurrentStep();
+                PrintStepInfo();
                 PlaySoundEffect(7);
             }
-            if (func_0201b9cc(v2, v1) == 0) {
-                if (v2->mUnk_2c->mScaleX == 0) {
+            if (CanStepArrowMove(work, cooking) == FALSE) {
+                if (work->mPicture->mScaleX == 0) {
                     return;
                 }
-                data_020d34b4 = 1;
+                gStepArrowBusy = TRUE;
                 PlaySoundEffect(0x16);
-                v2->mUnk_20 = 2;
+                work->mState = 2;
                 return;
             }
-            if (v2->mUnk_2c->mScaleX != 0) {
+            if (work->mPicture->mScaleX != 0) {
                 return;
             }
-            data_020d34b4 = 1;
+            gStepArrowBusy = TRUE;
             PlaySoundEffect(0x15);
-            v2->mUnk_20 = 1;
+            work->mState = 1;
             break;
     }
 }
 
-s32 func_0201b9cc(struct Unk0201b9cc *a0, struct Unk020d3328 *a1) {
-    if (a0->mUnk_24 == 0) {
-        if (a1->mUnk_38 == 0) {
-            return 0;
+BOOL CanStepArrowMove(struct StepArrowWork *work, struct CookingState *cooking) {
+    if (work->mArrowIndex == 0) {
+        if (cooking->mStepIndex == 0) {
+            return FALSE;
         }
-    } else if (a1->mUnk_38 == a1->mUnk_3a - 1) {
-        return 0;
+    } else if (cooking->mStepIndex == cooking->mStepCount - 1) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0201b96c(s32 a0) {
-    s32 v1;
-    struct Unk020d3328 *v2;
+void CreateStepCards(s32 first) {
+    s32 i;
+    struct CookingState *cooking;
 
-    v1 = a0;
-    v2 = func_020197fc();
-    if (v2->mUnk_3c[v1].mUnk_00 == 0) {
+    i = first;
+    cooking = GetCooking();
+    if (cooking->mSteps[i].mStepId == 0) {
         return;
     }
     do {
-        AddTask(func_0201b420, 0x10)->mUnk_24 = v1;
-        v1++;
-    } while (v2->mUnk_3c[v1].mUnk_00 != 0);
+        AddTask(AdvanceStepCard, 0x10)->mUnk_24 = i;
+        i++;
+    } while (cooking->mSteps[i].mStepId != 0);
 }
 
-void func_0201b420(void) {
-    s16 v9;
-    s16 v10;
-    struct Unk020d3328 *v1;
-    struct Unk0201b204 *v2;
-    s32 v4;
-    struct Unk0210bc6c *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u16 v11;
-    u16 v12;
-    s32 v13;
-    struct Unk0210bc6c *v14;
-    s32 v15;
-    struct Unk0210bc6c *v16;
-    s32 v17;
-    struct Unk0210bc6c *v18;
-    struct RandomState *v19;
-    s32 v20;
-    s32 v23;
-    struct Unk0210bc6c *v24;
-    s32 v25;
-    struct Unk0210bc6c *v26;
-    s32 v27;
-    struct Unk0210bc6c *v28;
-    struct RandomState *v29;
+void AdvanceStepCard(void) {
+    s16 posX;
+    s16 posY;
+    struct CookingState *cooking;
+    struct StepCardWork *work;
+    s32 selectState;
+    struct Unk0210bc6c *picture;
+    s32 axis;
+    s32 scaleX;
+    s32 scaleY;
+    u16 newScaleX;
+    u16 newScaleY;
+    s32 shrinking;
+    struct Unk0210bc6c *smallPicture;
+    s32 flippedToGrow;
+    struct Unk0210bc6c *largePicture;
+    s32 flippedToShrink;
+    struct Unk0210bc6c *restScalePicture;
+    struct RandomState *random;
+    s32 moveFrames;
+    s32 movingBack;
+    struct Unk0210bc6c *lowPicture;
+    s32 flippedForward;
+    struct Unk0210bc6c *highPicture;
+    s32 flippedBack;
+    struct Unk0210bc6c *restPicture;
+    struct RandomState *moveRandom;
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    switch (v2->mUnk_20) {
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    switch (work->mState) {
         case 0:
-            v2->mUnk_54 =
-                CreatePicture(1, data_020d352c, func_020195ac(v1->mUnk_3c[v2->mUnk_24].mUnk_00)->mUnk_04, -1, 1);
-            func_0201b204(v2);
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mPicture = CreatePicture(1, gStepCardFiles,
+                                           GetStepInfo(cooking->mSteps[work->mStepIndex].mStepId)->mGameKind, -1, 1);
+            PlaceStepCard(work);
+            work->mState = work->mState + 1;
             break;
         case 1:
-            v4 = data_020d34b0;
-            if (v4 <= 0) {
-                if (data_020d34c0 != 0) {
-                    func_0201b204(v2);
-                    v2->mUnk_1c = v2->mUnk_1c + 1;
+            selectState = gStepSelectState;
+            if (selectState <= STEP_SELECT_READY) {
+                if (gStepArrowMovedBits != 0) {
+                    PlaceStepCard(work);
+                    work->mWaitFrames = work->mWaitFrames + 1;
                 }
-                if (data_020d34bc != 0 && v1->mUnk_38 <= v2->mUnk_24) {
-                    v2->mUnk_20 = 0x63;
+                if (gRebuildStepCards != FALSE && cooking->mStepIndex <= work->mStepIndex) {
+                    work->mState = 0x63;
                 }
-                if (v2->mUnk_24 - v1->mUnk_38 == 0 &&
-                    IsPicturePressed(v2->mUnk_54, data_020d34a8 | data_020d34b0) != 0) {
+                if (work->mStepIndex - cooking->mStepIndex == 0 &&
+                    IsPicturePressed(work->mPicture, gRecipeChangePick | gStepSelectState) != 0) {
                     PlaySoundEffect(2);
-                    AddTask(func_0201a04c, 0x10);
-                    v2->mUnk_50 = v1->mUnk_28->mUnk_08;
-                    data_020d34b0 = 1;
+                    AddTask(AdvanceStepPickEffect, 0x10);
+                    work->mNextSceneFunc = cooking->mStepInfo->mSceneFunc;
+                    gStepSelectState = STEP_SELECT_PICKED;
                 }
-            } else if (v4 == 2 && v2->mUnk_50 != 0) {
-                v2->mUnk_20 = 0xc7;
+            } else if (selectState == STEP_SELECT_LEAVING && work->mNextSceneFunc != NULL) {
+                work->mState = 0xc7;
             }
-            v5 = v2->mUnk_54;
-            v6 = v2->mUnk_2c;
-            v7 = v5->mScaleX;
-            v8 = v5->mScaleY;
-            v9 = v5->mX;
-            v10 = v5->mY;
-            if (v6 != -1) {
-                if (v2->mUnk_28 != 0) {
-                    v11 = v7 - 0x100;
-                    v12 = v8 - 0x100;
+            picture = work->mPicture;
+            axis = work->mStretchAxis;
+            scaleX = picture->mScaleX;
+            scaleY = picture->mScaleY;
+            posX = picture->mX;
+            posY = picture->mY;
+            if (axis != -1) {
+                if (work->mShrinking != FALSE) {
+                    newScaleX = scaleX - 0x100;
+                    newScaleY = scaleY - 0x100;
                 } else {
-                    v11 = v7 + 0x100;
-                    v12 = v8 + 0x100;
+                    newScaleX = scaleX + 0x100;
+                    newScaleY = scaleY + 0x100;
                 }
-                if (v6 == 0) {
-                    v5->mScaleX = v11;
-                    v2->mUnk_54->mScaleY = v12;
-                } else if (v6 == 1) {
-                    v5->mScaleX = v11;
-                } else if (v6 == 2) {
-                    v5->mScaleY = v12;
+                if (axis == 0) {
+                    picture->mScaleX = newScaleX;
+                    work->mPicture->mScaleY = newScaleY;
+                } else if (axis == 1) {
+                    picture->mScaleX = newScaleX;
+                } else if (axis == 2) {
+                    picture->mScaleY = newScaleY;
                 }
-                v13 = v2->mUnk_28;
-                if (v13 != 0) {
-                    v14 = v2->mUnk_54;
-                    if (v14->mScaleX < 0xc00 || v14->mScaleY < 0xc00) {
-                        v15 = v13 == 0;
-                        v2->mUnk_28 = v15;
-                        v2->mUnk_30 = v2->mUnk_30 + 1;
+                shrinking = work->mShrinking;
+                if (shrinking != FALSE) {
+                    smallPicture = work->mPicture;
+                    if (smallPicture->mScaleX < 0xc00 || smallPicture->mScaleY < 0xc00) {
+                        flippedToGrow = shrinking == FALSE;
+                        work->mShrinking = flippedToGrow;
+                        work->mStretchTurnCount = work->mStretchTurnCount + 1;
                     }
                 } else {
-                    v16 = v2->mUnk_54;
-                    if (v16->mScaleX > 0x1400 || v16->mScaleY > 0x1400) {
-                        v17 = v13 == 0;
-                        v2->mUnk_28 = v17;
-                        v2->mUnk_30 = v2->mUnk_30 + 1;
+                    largePicture = work->mPicture;
+                    if (largePicture->mScaleX > 0x1400 || largePicture->mScaleY > 0x1400) {
+                        flippedToShrink = shrinking == FALSE;
+                        work->mShrinking = flippedToShrink;
+                        work->mStretchTurnCount = work->mStretchTurnCount + 1;
                     }
                 }
-                if (v2->mUnk_30 >= 2) {
-                    v18 = v2->mUnk_54;
-                    if (v18->mScaleX == 0x1000 && v18->mScaleY == 0x1000) {
-                        v2->mUnk_30 = 0;
-                        v19 = GetRandomState();
-                        v19->mValue = v19->mMultiplier * v19->mValue + v19->mIncrement;
-                        v2->mUnk_2c = (u16) ((u32) ((v19->mValue >> 0x10) * 3) >> 0x10);
+                if (work->mStretchTurnCount >= 2) {
+                    restScalePicture = work->mPicture;
+                    if (restScalePicture->mScaleX == 0x1000 && restScalePicture->mScaleY == 0x1000) {
+                        work->mStretchTurnCount = 0;
+                        random = GetRandomState();
+                        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                        work->mStretchAxis = (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10);
                     }
                 }
             }
-            if (v2->mUnk_3c == -1) {
+            if (work->mMoveAxis == -1) {
                 return;
             }
-            v2->mUnk_44 = v2->mUnk_44 + 1;
-            v20 = v2->mUnk_44;
-            if (v20 % 3 != 0) {
+            work->mMoveFrames = work->mMoveFrames + 1;
+            moveFrames = work->mMoveFrames;
+            if (moveFrames % 3 != 0) {
                 return;
             }
-            if (v2->mUnk_38 != 0) {
-                v9--;
-                v10--;
+            if (work->mMoveBack != FALSE) {
+                posX--;
+                posY--;
             } else {
-                v9++;
-                v10++;
+                posX++;
+                posY++;
             }
-            if (v2->mUnk_3c == 0) {
-                v2->mUnk_54->mX = v9;
+            if (work->mMoveAxis == 0) {
+                work->mPicture->mX = posX;
             } else {
-                v2->mUnk_54->mY = v10;
+                work->mPicture->mY = posY;
             }
-            v23 = v2->mUnk_38;
-            if (v23 != 0) {
-                v24 = v2->mUnk_54;
-                if (v24->mX < v2->mUnk_48 - 1 || v24->mY < v2->mUnk_4c - 1) {
-                    v25 = v23 == 0;
-                    v2->mUnk_38 = v25;
-                    v2->mUnk_40 = v2->mUnk_40 + 1;
+            movingBack = work->mMoveBack;
+            if (movingBack != FALSE) {
+                lowPicture = work->mPicture;
+                if (lowPicture->mX < work->mBaseX - 1 || lowPicture->mY < work->mBaseY - 1) {
+                    flippedForward = movingBack == FALSE;
+                    work->mMoveBack = flippedForward;
+                    work->mMoveTurnCount = work->mMoveTurnCount + 1;
                 }
             } else {
-                v26 = v2->mUnk_54;
-                if (v26->mX > v2->mUnk_48 + 1 || v26->mY > v2->mUnk_4c + 1) {
-                    v27 = v23 == 0;
-                    v2->mUnk_38 = v27;
-                    v2->mUnk_40 = v2->mUnk_40 + 1;
+                highPicture = work->mPicture;
+                if (highPicture->mX > work->mBaseX + 1 || highPicture->mY > work->mBaseY + 1) {
+                    flippedBack = movingBack == FALSE;
+                    work->mMoveBack = flippedBack;
+                    work->mMoveTurnCount = work->mMoveTurnCount + 1;
                 }
             }
-            if (v2->mUnk_40 < 2) {
+            if (work->mMoveTurnCount < 2) {
                 return;
             }
-            v28 = v2->mUnk_54;
-            if (v28->mX != v2->mUnk_48) {
+            restPicture = work->mPicture;
+            if (restPicture->mX != work->mBaseX) {
                 return;
             }
-            if (v28->mY != v2->mUnk_4c) {
+            if (restPicture->mY != work->mBaseY) {
                 return;
             }
-            v2->mUnk_40 = 0;
-            v29 = GetRandomState();
-            v29->mValue = v29->mMultiplier * v29->mValue + v29->mIncrement;
-            v2->mUnk_3c = (u16) ((u32) ((v29->mValue >> 0x10) * 2) >> 0x10);
+            work->mMoveTurnCount = 0;
+            moveRandom = GetRandomState();
+            moveRandom->mValue = moveRandom->mMultiplier * moveRandom->mValue + moveRandom->mIncrement;
+            work->mMoveAxis = (u16) ((u32) ((moveRandom->mValue >> 0x10) * 2) >> 0x10);
             break;
         case 0x63:
-            FreePictureAndClearPointer((&v2->mUnk_54));
-            v2->mUnk_10 = 1;
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
             break;
         case 0xc7:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c <= 0x14) {
+            work->mWaitFrames = work->mWaitFrames + 1;
+            if (work->mWaitFrames <= 0x14) {
                 return;
             }
-            FreePictureAndClearPointer((&v2->mUnk_54));
-            v2->mUnk_10 = 1;
-            v1->mUnk_3c[v1->mUnk_38].mUnk_04 = 2;
-            data_020d34b8 = v2->mUnk_50;
-            v1->mUnk_1a = 1;
+            FreePictureAndClearPointer((&work->mPicture));
+            work->mRemoveRequested = TRUE;
+            cooking->mSteps[cooking->mStepIndex].mResult = 2;
+            gStepSelectNextScene = work->mNextSceneFunc;
+            cooking->mStepStatus = 1;
             StopMusic();
             break;
     }
 }
 
-void func_0201b204(struct Unk0201b204 *a0) {
-    s32 v1;
-    s32 v2;
-    struct RandomState *v3;
-    struct RandomState *v4;
-    struct RandomState *v5;
-    struct RandomState *v6;
-    s16 v7;
-    struct Unk0210bc6c *v8;
-    struct Unk0210bc6c *v9;
-    struct Unk0210bc6c *v10;
-    s32 v11;
+// Places the card of one step from its distance to the current step.
+void PlaceStepCard(struct StepCardWork *work) {
+    s32 offset;
+    s32 distance;
+    struct RandomState *stretchRandom;
+    struct RandomState *shrinkRandom;
+    struct RandomState *axisRandom;
+    struct RandomState *backRandom;
+    s16 posX;
+    struct Unk0210bc6c *clampedPicture;
+    struct Unk0210bc6c *scaledPicture;
+    struct Unk0210bc6c *placedPicture;
+    s32 centerDistance;
 
-    v1 = a0->mUnk_24 - func_020197fc()->mUnk_38;
-    v2 = v1 < 0 ? -v1 : v1;
-    if (v1 == 0) {
-        v3 = GetRandomState();
-        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
-        a0->mUnk_2c = (u16) ((u32) ((v3->mValue >> 0x10) * 3) >> 0x10);
-        v4 = GetRandomState();
-        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
-        a0->mUnk_28 = (u16) ((u32) ((v4->mValue >> 0x10) * 2) >> 0x10);
-        a0->mUnk_3c = -1;
-        a0->mUnk_54->mScaleX = 0x1000;
-        a0->mUnk_54->mScaleY = 0x1000;
-        PlacePicture(a0->mUnk_54, (s16) (v1 * 0x30 + 0x80), 0x96, 0x28);
+    offset = work->mStepIndex - GetCooking()->mStepIndex;
+    distance = offset < 0 ? -offset : offset;
+    if (offset == 0) {
+        stretchRandom = GetRandomState();
+        stretchRandom->mValue = stretchRandom->mMultiplier * stretchRandom->mValue + stretchRandom->mIncrement;
+        work->mStretchAxis = (u16) ((u32) ((stretchRandom->mValue >> 0x10) * 3) >> 0x10);
+        shrinkRandom = GetRandomState();
+        shrinkRandom->mValue = shrinkRandom->mMultiplier * shrinkRandom->mValue + shrinkRandom->mIncrement;
+        work->mShrinking = (u16) ((u32) ((shrinkRandom->mValue >> 0x10) * 2) >> 0x10);
+        work->mMoveAxis = -1;
+        work->mPicture->mScaleX = 0x1000;
+        work->mPicture->mScaleY = 0x1000;
+        PlacePicture(work->mPicture, (s16) (offset * 0x30 + 0x80), 0x96, 0x28);
     } else {
-        a0->mUnk_2c = -1;
-        v5 = GetRandomState();
-        v5->mValue = v5->mMultiplier * v5->mValue + v5->mIncrement;
-        a0->mUnk_3c = (u16) ((u32) ((v5->mValue >> 0x10) * 2) >> 0x10);
-        v6 = GetRandomState();
-        v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
-        a0->mUnk_38 = (u16) ((u32) ((v6->mValue >> 0x10) * 2) >> 0x10);
-        v7 = v2 > 4 ? (s16) 0x12c : (s16) (v1 * (0x30 - (v2 << 2)) + 0x80);
-        PlacePicture(a0->mUnk_54, v7, 0x90, 0x28);
-        a0->mUnk_54->mScaleX = 0x1000 - v2 * 0x300;
-        v8 = a0->mUnk_54;
-        if (v8->mScaleX > 0x1000) {
-            v8->mScaleX = 0x1000;
+        work->mStretchAxis = -1;
+        axisRandom = GetRandomState();
+        axisRandom->mValue = axisRandom->mMultiplier * axisRandom->mValue + axisRandom->mIncrement;
+        work->mMoveAxis = (u16) ((u32) ((axisRandom->mValue >> 0x10) * 2) >> 0x10);
+        backRandom = GetRandomState();
+        backRandom->mValue = backRandom->mMultiplier * backRandom->mValue + backRandom->mIncrement;
+        work->mMoveBack = (u16) ((u32) ((backRandom->mValue >> 0x10) * 2) >> 0x10);
+        posX = distance > 4 ? (s16) 0x12c : (s16) (offset * (0x30 - (distance << 2)) + 0x80);
+        PlacePicture(work->mPicture, posX, 0x90, 0x28);
+        work->mPicture->mScaleX = 0x1000 - distance * 0x300;
+        clampedPicture = work->mPicture;
+        if (clampedPicture->mScaleX > 0x1000) {
+            clampedPicture->mScaleX = 0x1000;
         }
-        v9 = a0->mUnk_54;
-        v9->mScaleY = v9->mScaleX;
+        scaledPicture = work->mPicture;
+        scaledPicture->mScaleY = scaledPicture->mScaleX;
     }
-    a0->mUnk_34 = 0;
-    a0->mUnk_30 = a0->mUnk_34;
-    a0->mUnk_44 = 0;
-    a0->mUnk_40 = a0->mUnk_44;
-    v10 = a0->mUnk_54;
-    v11 = 0x80 - v10->mX;
-    if (v11 < 0) {
-        v11 = -v11;
+    work->mUnk_34 = 0;
+    work->mStretchTurnCount = work->mUnk_34;
+    work->mMoveFrames = 0;
+    work->mMoveTurnCount = work->mMoveFrames;
+    placedPicture = work->mPicture;
+    centerDistance = 0x80 - placedPicture->mX;
+    if (centerDistance < 0) {
+        centerDistance = -centerDistance;
     }
-    SetPictureAlpha(v10, 0x1f - v11 / 7);
-    a0->mUnk_48 = a0->mUnk_54->mX;
-    a0->mUnk_4c = a0->mUnk_54->mY;
+    SetPictureAlpha(placedPicture, 0x1f - centerDistance / 7);
+    work->mBaseX = work->mPicture->mX;
+    work->mBaseY = work->mPicture->mY;
 }

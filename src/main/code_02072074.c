@@ -35,7 +35,7 @@ void AddIngredientsRelease(void) {
 
 void AddIngredientsStart(void) {
     struct AddIngredientsWork *work;
-    struct Unk020d3328 *scene;
+    struct CookingState *scene;
     s32 item;
     struct Task *task;
     u16 limit;
@@ -46,8 +46,8 @@ void AddIngredientsStart(void) {
     s32 saved;
 
     work = GetCurrentTask();
-    scene = func_020197fc();
-    func_02019b4c(gAddIngredientsFontFiles);
+    scene = GetCooking();
+    PrintStepTitle(gAddIngredientsFontFiles);
     CreateCaption(gAddIngredientsBKsp00Files, gAddIngredientsMainFontFiles);
     AddIngredientsShowBowlName();
     AddIngredientsCreateBowl();
@@ -75,8 +75,8 @@ void AddIngredientsStart(void) {
         work->mOrder[0] = held;
     }
     AddTask(func_02038288, 0x15);
-    if (scene->mUnk_16 == 4) {
-        saved = scene->mUnk_30.mUnk_00 * 0x3c;
+    if (scene->mCookMode == 4) {
+        saved = scene->mStage.mStageIndex * 0x3c;
         func_02038394((s16) (gAddIngredientsCount * (0xb4 - saved / 4)));
     } else {
         func_02038394((s16) (gAddIngredientsCount * 0xb4));
@@ -130,39 +130,39 @@ void AddIngredientsPlay(void) {
 
 void AddIngredientsWaitEnd(void) {
     struct AddIngredientsWork *work;
-    struct Unk020d3328 *scene;
+    struct CookingState *scene;
     s32 added;
     s32 total;
 
     work = GetCurrentTask();
-    scene = func_020197fc();
+    scene = GetCooking();
     if (work->mStateFrames == 0) {
-        if (scene->mUnk_16 == 4) {
-            scene->mUnk_30.mUnk_02 = scene->mUnk_30.mUnk_00;
+        if (scene->mCookMode == 4) {
+            scene->mStage.mPoints = scene->mStage.mStageIndex;
             if (work->mAddedCount == gAddIngredientsCount) {
-                if (scene->mUnk_30.mUnk_00 == scene->mUnk_30.mUnk_01 - 1) {
-                    scene->mUnk_30.mUnk_04 = 2;
+                if (scene->mStage.mStageIndex == scene->mStage.mStageCount - 1) {
+                    scene->mStage.mOutcome = 2;
                 }
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
-                scene->mUnk_30.mUnk_04 = 1;
-                func_02019818(2);
+                scene->mStage.mOutcome = 1;
+                RecordStepResult(2);
             }
         } else {
             added = work->mAddedCount;
             total = gAddIngredientsCount;
             if (added == total && work->mMissCount == 0) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (added == total) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (func_02019808() == 3) {
-        gAddIngredientsNextScene = func_02019c34;
+    if (GetStepStatus() == 3) {
+        gAddIngredientsNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
 }

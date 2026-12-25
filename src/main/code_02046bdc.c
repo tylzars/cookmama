@@ -35,7 +35,7 @@ struct PictureFiles data_0210f21c;
 struct PictureFiles data_0210f284;
 struct PictureFiles data_0210f2ec;
 
-struct Unk020d3328 *data_0210f354;
+struct CookingState *data_0210f354;
 
 static inline u16 func_02047768_inline(u16 a0) {
     struct RandomState *v1;
@@ -284,7 +284,7 @@ void func_02047148(void) {
     FreePictureAndClearPointer(&data_0210f358.mUnk_2c);
     func_0206ce88();
     v1->mUnk_34 = v1->mUnk_34 + 1;
-    if (v1->mUnk_34 >= 3 && data_0210f354->mUnk_16 != 4) {
+    if (v1->mUnk_34 >= 3 && data_0210f354->mCookMode != 4) {
         v1->mUnk_00 = func_020470e0;
         return;
     }
@@ -295,15 +295,15 @@ void func_020470e0(void) {
     struct Unk020474f0Z *v1;
     s32 v2;
     s32 v3;
-    struct Unk020d3328 *v4;
+    struct CookingState *v4;
 
     v1 = GetCurrentTask();
     v2 = v1->mUnk_34;
     v3 = v2 >= 3 ? 0 : v2 >= 1 ? 1 : 2;
     v4 = data_0210f354;
-    if (v4->mUnk_16 == 4) {
-        v4->mUnk_30.mUnk_02 = v2;
-        data_0210f354->mUnk_30.mUnk_04 = 1;
+    if (v4->mCookMode == 4) {
+        v4->mStage.mPoints = v2;
+        data_0210f354->mStage.mOutcome = 1;
     }
     func_0203773c(v3);
     func_02038384(0);
@@ -315,10 +315,10 @@ void func_020470ac(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -427,7 +427,7 @@ void func_02046e3c(void) {
 }
 
 s32 func_02046e28(void) {
-    return func_02019b4c(&data_0210f2ec);
+    return PrintStepTitle(&data_0210f2ec);
 }
 
 void func_02046bdc(void) {

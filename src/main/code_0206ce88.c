@@ -235,9 +235,9 @@ void func_0206d4c8(void) {
 void func_0206d3c4(s32 a0) {
     struct PictureFileNames b4[2] = {{{2, "data/yama/obj/MG000_ic00.NCGR", 0, "data/yama/obj/MG000_ic00.NCER"}},
                                      {{2, "data/yama/obj/MG002_ic00.NCGR", 0, "data/yama/obj/MG002_ic00.NCER"}}};
-    struct Unk020d3328 *v3;
+    struct CookingState *v3;
 
-    v3 = func_020197fc();
+    v3 = GetCooking();
     if (a0 != 0) {
         OS_SPrintf((char *) (b4[0].mSource.mCharsName + 0x11), data_020bee5c, a0, v3->mUnk_14);
         OS_SPrintf((char *) (b4[0].mSource.mCellsName + 0x11), data_020bee70, a0, v3->mUnk_14);
@@ -273,7 +273,7 @@ void func_0206d0c0(void) {
     v1->mX = 0x80;
     v1->mY = 0x60;
     v1->mPriority = 1;
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         v1 = CreatePicture(4, &data_0211379c, 0, -1, 0);
         v1->mX = 0x28;
         v1->mY = 0x8c;
@@ -323,7 +323,7 @@ void func_0206ce88(void) {
     if (data_02113798->mUnk_74 == 2) {
         return;
     }
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         if (data_02113798->mUnk_70 < 0x63) {
             data_02113798->mUnk_70++;
         }

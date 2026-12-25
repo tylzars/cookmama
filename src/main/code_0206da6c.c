@@ -205,16 +205,17 @@ void StageMessageStart(void) {
 
 void StageMessageCreatePictures(void) {
     struct Unk0206e0b4Y *work;
-    struct Unk020d3328 *scene;
+    struct CookingState *scene;
 
     work = GetCurrentTask();
-    scene = func_020197fc();
+    scene = GetCooking();
     work->mUnk_1c = CreatePicture(1, &gStageMessageFiles, 0, -1, 1);
     work->mUnk_1c->mUnk_06 = 0x80;
     work->mUnk_1c->mUnk_08 = 0x60;
     work->mUnk_1c->mUnk_0c = 0;
     work->mUnk_1c->mUnk_0e = 0;
-    work->mUnk_20 = CreatePicture(1, &gStageMessageFiles, scene->mUnk_30.mUnk_01 + 2 - scene->mUnk_30.mUnk_00, -1, 1);
+    work->mUnk_20 =
+        CreatePicture(1, &gStageMessageFiles, scene->mStage.mStageCount + 2 - scene->mStage.mStageIndex, -1, 1);
     work->mUnk_20->mUnk_06 = 0x80;
     work->mUnk_20->mUnk_08 = 0x60;
     work->mUnk_20->mUnk_0c = 0;
@@ -268,7 +269,7 @@ void StageMessagePopIn(void) {
     if (work->mStateFrames != 0x3c) {
         return;
     }
-    gStageMessageNextScene = func_020197fc()->mUnk_28->mUnk_08;
+    gStageMessageNextScene = GetCooking()->mStepInfo->mSceneFunc;
     work->mRemoveRequested = TRUE;
 }
 

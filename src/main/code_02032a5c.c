@@ -19,7 +19,7 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk0210b878B *gStewStage;
+struct StageProgress *gStewStage;
 struct StewNote *gStewNoteList;
 s16 gStewNoteStates[20];
 
@@ -227,7 +227,7 @@ void StewPlay(void) {
     s32 isMissed;
     s32 prevLevel;
     s32 offsetY;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 level;
     s32 i;
     s32 baseCell;
@@ -254,7 +254,7 @@ void StewPlay(void) {
     struct Unk0210bc6c *firstPicture;
     s32 pictureY;
     struct Unk0210bc6c *secondPicture;
-    struct Unk0210b878B *progress;
+    struct StageProgress *progress;
     s32 blowFlags;
     s32 tapFlags;
 
@@ -266,7 +266,7 @@ void StewPlay(void) {
     isMissed = 0;
     prevLevel = work->mHeatLevel;
     offsetY = gStewRecipe->mKind != 2 ? 0 : 0x10;
-    cooking = func_020197fc();
+    cooking = GetCooking();
     if ((work->mFlags & STEW_FLAG_STARTED) == 0) {
         work->mSpawnedCount = 0;
         work->mFlags = STEW_FLAG_STARTED;
@@ -319,7 +319,7 @@ void StewPlay(void) {
     next = work->mSpawnedCount;
     if (next < work->mNoteCount) {
         notes = gStewNoteList;
-        if (work->mNoteFrames >= notes[(s16) next].mDelay / gStewStage->mUnk_00) {
+        if (work->mNoteFrames >= notes[(s16) next].mDelay / gStewStage->mStageIndex) {
             gStewPictures[work->mSpawnedCount + 2] =
                 CreatePicture(4, &gStewUp00Files, gStewNoteCells[notes[(s16) next].mKind], -1, 0);
             PlacePicture(gStewPictures[work->mSpawnedCount + 2], 0xfa, 0xb4, 1);
@@ -446,8 +446,8 @@ void StewPlay(void) {
                 SetPictureAnim(gStewPictures[0], 2);
                 PlaySoundEffect(0xa);
                 missedKind = gStewNoteList[note].mKind;
-                if (missedKind == 4 || IsStewAddNote(missedKind) == TRUE || cooking->mUnk_16 == 4) {
-                    gStewStage->mUnk_04 = 1;
+                if (missedKind == 4 || IsStewAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
+                    gStewStage->mOutcome = 1;
                     func_0203773c(2);
                     if (gStewNoteList[note].mKind == 4) {
                         PlaySoundEffect(0x2f);
@@ -472,12 +472,12 @@ void StewPlay(void) {
                 if (work->mFirstNoteIndex >= work->mNoteCount) {
                     if ((work->mFlags & STEW_FLAG_MISTAKE) == 0) {
                         progress = gStewStage;
-                        if (progress->mUnk_01 - 1 <= progress->mUnk_00) {
-                            progress->mUnk_04 = 2;
+                        if (progress->mStageCount - 1 <= progress->mStageIndex) {
+                            progress->mOutcome = 2;
                         }
                         cellOrResult = 0;
                     } else {
-                        gStewStage->mUnk_04 = 1;
+                        gStewStage->mOutcome = 1;
                         cellOrResult = 1;
                     }
                     func_0203773c(cellOrResult);
@@ -502,8 +502,8 @@ void StewPlay(void) {
             PlaySoundEffect(0xa);
         }
         gStewPictures[0x52]->mX = 0xb4;
-        if (cooking->mUnk_16 == 4) {
-            gStewStage->mUnk_04 = 1;
+        if (cooking->mCookMode == 4) {
+            gStewStage->mOutcome = 1;
             func_0203773c(2);
             work->mUpdateCallback = StewWaitEnd;
             return;

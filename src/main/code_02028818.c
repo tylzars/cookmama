@@ -12,9 +12,9 @@
 u8 gInfoMenuPromptFontFiles[104];
 
 void PrintInfoMenuPrompt(void) {
-    struct Unk020d3328 *cooking = func_020197fc();
+    struct CookingState *cooking = GetCooking();
     s32 stepIndex;
-    struct Unk02019544 *singleStep;
+    struct SingleStep *singleStep;
     struct TextParams *params;
     struct Unk02028818X *records = &((struct Unk02028818Y *) GetSaveData())->mUnk_ae;
     char *digits[11] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " "};
@@ -24,13 +24,13 @@ void PrintInfoMenuPrompt(void) {
         if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
             SetupTextParams(0x2f);
             CreateTextFromTable(0x2f, gInfoMenuPromptFontFiles);
-            stepIndex = GetInfoMenuSingleStepIndex(cooking->mUnk_10);
-            singleStep = func_0201955c(stepIndex);
-            SetupTextParams(singleStep->mUnk_00 + 0x30);
-            CreateTextFromTable(singleStep->mUnk_00 + 0x30, gInfoMenuPromptFontFiles);
+            stepIndex = GetInfoMenuSingleStepIndex(cooking->mStepId);
+            singleStep = GetSingleStep(stepIndex);
+            SetupTextParams(singleStep->mRecordKind + 0x30);
+            CreateTextFromTable(singleStep->mRecordKind + 0x30, gInfoMenuPromptFontFiles);
             params = SetupTextParams(0x32);
             func_02053794(params->mString + 1, digits[10], 1);
-            if (singleStep->mUnk_00 != 0) {
+            if (singleStep->mRecordKind != 0) {
                 params->mX = 0x2c;
             } else {
                 params->mX = 0x58;

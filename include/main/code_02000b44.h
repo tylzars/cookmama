@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02019480Y;
+struct SaveData;
 struct Unk0202e6ac;
 struct Task;
 struct Unk0210bc6c;
@@ -48,7 +48,7 @@ struct Unk0206c5e8W {
 };
 
 extern u8 gSavedSaveData[];
-extern struct Unk02019480Y gSaveData;
+extern struct SaveData gSaveData;
 
-s32 func_02000b44(s32 a0);
-s32 func_02000b48(s32 a0);
+s32 OSi_ReferSymbol(s32 symbol);
+s32 NitroStartUp(s32 value);

@@ -317,10 +317,10 @@ void func_0204bd50(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -369,7 +369,7 @@ void func_0204bb48(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 2) {
         v2 = 1;
     }

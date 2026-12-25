@@ -191,7 +191,7 @@ void InitPicture(s32 kind, struct Unk0210bc6c *picture, void *files, s32 cell, s
     picture->mAlpha = 0x1f;
     SetPictureColor(picture, 0x1f, 0x1f, 0x1f);
     SetPictureFlags(picture, flags);
-    if (func_020197fc()->mUnk_1a != 1) {
+    if (GetCooking()->mStepStatus != 1) {
         return;
     }
     if (picture->mKind != 4) {

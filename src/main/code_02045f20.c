@@ -126,21 +126,21 @@ void func_02046818(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
 void func_02046750(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     s32 v4;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     for (v3 = 0; v3 < 0x1d; v3++) {
         data_0210ef60.mUnk_00[v3] = 0;
     }
@@ -166,12 +166,12 @@ void func_020466c0(void) {
     s32 v3;
     struct PictureFiles *v4;
     s32 v5;
-    struct Unk020d3328 *v1;
+    struct CookingState *v1;
     struct PictureFiles *v2;
 
-    v1 = func_020197fc();
+    v1 = GetCooking();
     DeleteAllTexts();
-    if (v1->mUnk_16 == 1) {
+    if (v1->mCookMode == 1) {
         FreePicturesOfKind(4);
         FreePicturesWithoutFlags(0x2000);
         v2 = &data_0210efd4;
@@ -183,7 +183,7 @@ void func_020466c0(void) {
             v3++;
             v2++;
         } while (v3 < 4);
-        v1->mUnk_17c = func_020453e0;
+        v1->mExitCallback = func_020453e0;
         return;
     }
     FreeAllPictures();
@@ -272,7 +272,7 @@ void func_02046440(void) {
 }
 
 s32 func_0204642c(void) {
-    return func_02019b4c(&data_0210f10c);
+    return PrintStepTitle(&data_0210f10c);
 }
 
 void func_0204624c(void) {

@@ -29,10 +29,10 @@ u8 gResultSteamFiles[208];
 s32 gIntroPlaying;
 
 void AdvanceIntroWait(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     void (**task)();
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     task = GetCurrentTask();
     if (cooking->mUnk_1c != 0) {
         return;
@@ -42,7 +42,7 @@ void AdvanceIntroWait(void) {
 }
 
 void AdvanceIntro(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct IntroWork *work;
     struct Unk0210bc6c *flat;
     s32 frames;
@@ -61,7 +61,7 @@ void AdvanceIntro(void) {
     struct RandomState *random;
 
     GetPressedTouch();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
@@ -150,7 +150,7 @@ void AdvanceIntro(void) {
             SetPictureAnimsPaused(4, 0);
             SetPictureAnimsPaused(1, 0);
             SetTasksPaused(0);
-            if (cooking->mUnk_16 == 4) {
+            if (cooking->mCookMode == 4) {
                 PlayMusic(2);
             } else {
                 random = GetRandomState();
@@ -182,7 +182,7 @@ void ResultInit(void) {
     ResultInitDisplay();
     ResultLoadBg();
     ResultLoad();
-    if (func_020197fc()->mUnk_16 == 3) {
+    if (GetCooking()->mCookMode == 3) {
         ResultLoadFood();
     }
     AddTask(AdvanceFadeIn, 0xff01);
@@ -212,13 +212,13 @@ void ResultExit(void) {
     s32 fileIndex;
     struct PictureFiles *files;
     void (*exitCallback)();
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
 
-    cooking = func_020197fc();
-    exitCallback = cooking->mUnk_17c;
+    cooking = GetCooking();
+    exitCallback = cooking->mExitCallback;
     if (exitCallback != NULL) {
         exitCallback();
-        cooking->mUnk_17c = NULL;
+        cooking->mExitCallback = NULL;
     }
     DeleteAllTexts();
     FreeAllPictures();
@@ -236,7 +236,7 @@ void ResultExit(void) {
 s32 ResultInitDisplay(void) {
     s32 power;
 
-    if (func_020197fc()->mUnk_17c == NULL) {
+    if (GetCooking()->mExitCallback == NULL) {
         ResetDisplayAndVramPools();
         InitDisplayAndVramPools();
     }
@@ -266,11 +266,11 @@ void ResultLoadBg(void) {
          1},
     };
 
-    if (func_020197fc()->mUnk_16 == 1) {
-        func_02019338(&backgrounds[0]);
+    if (GetCooking()->mCookMode == 1) {
+        SetRecipeBgFileNumber(&backgrounds[0]);
         LoadBackground(&backgrounds[0], NULL);
     } else {
-        SetBgFileNumberOfRecipe((struct Unk0202274c *) &backgrounds[1], func_020197fc()->mUnk_04);
+        SetBgFileNumberOfRecipe((struct Unk0202274c *) &backgrounds[1], GetCooking()->mMixRecipeId);
         LoadBackground(&backgrounds[1], NULL);
     }
     *(vu16 *) HW_BG_PLTT = 0x7fdc;
@@ -309,7 +309,7 @@ void ResultLoadFood(void) {
           "data/is/food/obj/menu_120c.NCLR"}},
     };
 
-    if (SetPictureFileNumberOfRecipe(&fileNames[0], func_020197fc()->mUnk_00) != 0) {
+    if (SetPictureFileNumberOfRecipe(&fileNames[0], GetCooking()->mRecipeId) != 0) {
         LoadPictureFiles(&fileNames[0], &gResultFoodFiles);
         return;
     }
@@ -318,7 +318,7 @@ void ResultLoadFood(void) {
 
 void AdvanceResult(void) {
     struct TouchPoint *touch;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 pictureIndex;
     struct ResultWork *work;
     s32 restartIndex;
@@ -327,19 +327,19 @@ void AdvanceResult(void) {
 
     touch = GetPressedTouch();
     work = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     switch (work->mState) {
         case 0:
-            if (cooking->mUnk_17c != NULL && (func_020195ac(cooking->mUnk_10)->mUnk_04 == 0x38 ||
-                                              func_020195ac(cooking->mUnk_10)->mUnk_04 == 0x43)) {
+            if (cooking->mExitCallback != NULL && (GetStepInfo(cooking->mStepId)->mGameKind == 0x38 ||
+                                                   GetStepInfo(cooking->mStepId)->mGameKind == 0x43)) {
                 ShiftPictures(0x2000, 0, 0x10);
             }
             CreateResultPictures(work);
-            if (cooking->mUnk_24->mUnk_14 != 5) {
+            if (cooking->mRecipe->mUnk_14 != 5) {
                 StartSteam(gResultSteamFiles);
             }
             PrintResultRecipeName();
-            work->mScore = func_02019290();
+            work->mScore = ComputeRecipeScore();
             work->mState = work->mState - 1;
             break;
         case -1:

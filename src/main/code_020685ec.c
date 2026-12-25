@@ -420,7 +420,7 @@ void func_020688c4(void) {
 
     v1 = GetCurrentTask();
     data_02112eec = 0;
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     data_02112ef0 = v2;
     if (v2 >= 0xc) {
         data_02112ef0 = 0;
@@ -532,7 +532,7 @@ void func_020685ec(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    func_02019b4c(data_02113030);
+    PrintStepTitle(data_02113030);
     CreateCaption(&data_02112ef8, data_02113098);
     AddTask(func_02038288, 0x15);
     func_02038394(0x708);

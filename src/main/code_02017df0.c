@@ -11,104 +11,104 @@
 #include "main/code_020166d8.h"
 #include "main/code_0202dfd8.h"
 
-void *data_020c8184;
+void *gMultiBootFileBuffer;
 
-void *func_0201803c(void) {
-    void *v1;
+void *FreeMultiBootFileBuffer(void) {
+    void *buffer;
 
-    v1 = data_020c8184;
-    if (!v1) {
-        return v1;
+    buffer = gMultiBootFileBuffer;
+    if (!buffer) {
+        return buffer;
     }
-    FreeMemory(v1);
-    data_020c8184 = 0;
-    return &data_020c8184;
+    FreeMemory(buffer);
+    gMultiBootFileBuffer = NULL;
+    return &gMultiBootFileBuffer;
 }
 
-u16 data_020c6284[4];
-u16 data_020c6294[6];
+u16 gScannedParentUsed[4];
+u16 gAidDataSizes[6];
 
-s32 data_020c6278;
+s32 gSavedInterrupts;
 u16 data_020c627c[4];
 u16 data_020c628c[4];
-struct Unk020c6274B data_020c62a0;
-u8 data_020c7280[3840];
+struct WirelessWork gWirelessStorage;
+u8 gWmSystemBuffer[3840];
 
-void func_0201801c(void) {
-    data_020c6278 = OS_DisableInterrupts();
+void SaveAndDisableInterrupts(void) {
+    gSavedInterrupts = OS_DisableInterrupts();
 }
 
-void func_02018004(void) {
-    OS_RestoreInterrupts(data_020c6278);
+void RestoreSavedInterrupts(void) {
+    OS_RestoreInterrupts(gSavedInterrupts);
 }
 
-void func_02017fec(void *a0, u8 *a1, s32 a2) {
-    MI_CpuCopy8(a1, a0, a2);
+void CopyBytes(void *dest, u8 *source, s32 size) {
+    MI_CpuCopy8(source, dest, size);
 }
 
-s32 func_02017fa4(u8 *a0, u8 *a1, s32 a2) {
-    u32 v1;
-    u32 v2;
+s32 CompareBytes(u8 *first, u8 *second, s32 size) {
+    u32 secondByte;
+    u32 firstByte;
 
-    while (a2 != 0) {
-        v1 = *a1;
-        v2 = *a0;
-        if (v2 > v1) {
+    while (size != 0) {
+        secondByte = *second;
+        firstByte = *first;
+        if (firstByte > secondByte) {
             return 1;
         }
-        if (v2 < v1) {
+        if (firstByte < secondByte) {
             return -1;
         }
-        a2 = (u16) (a2 - 1);
-        a0++;
-        a1++;
+        size = (u16) (size - 1);
+        first++;
+        second++;
     }
     return 0;
 }
 
-void func_02017e64(void) {
+void InitWirelessWork(void) {
     u16 i;
 
-    data_020c6274 = &data_020c62a0;
-    MI_CpuFill8(&data_020c62a0, 0, 0x1c);
-    MI_CpuFill8(data_020c6320, 0, 0xa0);
-    data_020c6274->mUnk_00 = 0;
-    data_020c6274->mUnk_08 = 0;
-    data_020c6274->mUnk_18 = 0xffff;
-    data_020c6274->mUnk_0c = 0;
-    data_020c6274->mUnk_10 = 0xe0;
-    data_020c6274->mUnk_14 = 0x240;
+    gWireless = &gWirelessStorage;
+    MI_CpuFill8(&gWirelessStorage, 0, 0x1c);
+    MI_CpuFill8(gScannedParents, 0, 0xa0);
+    gWireless->mState = 0;
+    gWireless->mUnk_08 = 0;
+    gWireless->mChosenParentIndex = 0xffff;
+    gWireless->mMpStarted = FALSE;
+    gWireless->mSendBufferSize = 0xe0;
+    gWireless->mReceiveBufferSize = 0x240;
     for (i = 0; i < 4; i++) {
-        data_020c6284[i] = 0;
+        gScannedParentUsed[i] = FALSE;
     }
     for (i = 0; i < 5; i++) {
-        data_020c6294[i] = 0;
+        gAidDataSizes[i] = 0;
     }
     for (i = 0; i < 4; i++) {
         data_020c628c[i] = 0;
         data_020c627c[i] = 0;
     }
-    data_020c6274->mUnk_0a = 0;
+    gWireless->mAidBits = 0;
     if (MI_IsDmaBusy(2) != 0) {
         OS_Terminate();
     }
-    WM_Init(data_020c7280, 2);
+    WM_Init(gWmSystemBuffer, 2);
 }
 
-void func_02017df0(void) {
-    s32 v1;
+void FinishWireless(void) {
+    s32 state;
 
-    if (!data_020c6274) {
+    if (!gWireless) {
         return;
     }
     WM_SetPortCallback(0xc, 0, 0);
-    v1 = data_020c6274->mUnk_00;
-    switch (v1) {
+    state = gWireless->mState;
+    switch (state) {
         case 1:
         case 4:
             switch (WM_Finish()) {
                 case 0:
-                    data_020c6274 = 0;
+                    gWireless = NULL;
                     return;
             }
             return;

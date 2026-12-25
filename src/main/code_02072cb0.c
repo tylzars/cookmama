@@ -192,14 +192,14 @@ void EndSleep(void) {
 
 void AddIngredientsInit(void) {
     struct Unk02008cf8B *task = GetCurrentTask();
-    struct Unk020d3328 *scene = func_020197fc();
+    struct CookingState *scene = GetCooking();
     s32 recipe = scene->mUnk_14;
     s32 stageRecipes[5] = {37, 29, 10, 28, 26};
 
     gAddIngredientsNextScene = NULL;
-    if (scene->mUnk_16 == 4) {
-        scene->mUnk_30.mUnk_01 = 5;
-        recipe = stageRecipes[scene->mUnk_30.mUnk_00];
+    if (scene->mCookMode == 4) {
+        scene->mStage.mStageCount = 5;
+        recipe = stageRecipes[scene->mStage.mStageIndex];
     } else {
         if (recipe >= 0x30) {
             recipe = 0;

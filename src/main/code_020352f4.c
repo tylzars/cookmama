@@ -109,7 +109,7 @@ void PanFryPlay(void) {
     s32 sawHeatNote;
     s32 isMissed;
     s32 prevLevel;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 bubbleCount;
     s32 i;
     s32 slot;
@@ -138,7 +138,7 @@ void PanFryPlay(void) {
     struct Unk02035084W *dropWork;
     s32 missedKind;
     s32 result;
-    struct Unk0210b878B *progress;
+    struct StageProgress *progress;
     s32 addFlags;
     s32 pressFlags;
 
@@ -149,7 +149,7 @@ void PanFryPlay(void) {
     sawHeatNote = 0;
     isMissed = 0;
     prevLevel = work->mHeatLevel;
-    cooking = func_020197fc();
+    cooking = GetCooking();
     bubbleCount = IsPictureDown(gPanFryPictures.mFoodPicture, 0) != 0 ? 6 : 2;
     for (i = 0; i < bubbleCount; i++) {
         slot = i + 0x30;
@@ -207,7 +207,7 @@ void PanFryPlay(void) {
     work->mNoteFrames = work->mNoteFrames + 1;
     if (gPanFryRecipe->mCookStageMax > 0 && (work->mFlags & PANFRY_FLAG_HAS_FOOD) != 0) {
         work->mCookFrames = work->mCookFrames + 1;
-        interval = 0x190 / gPanFryStage->mUnk_00;
+        interval = 0x190 / gPanFryStage->mStageIndex;
         frames = work->mCookFrames;
         stage = frames / interval;
         if (frames % interval == 0 && stage <= gPanFryRecipe->mCookStageMax) {
@@ -216,7 +216,7 @@ void PanFryPlay(void) {
         }
     }
     next = work->mSpawnedCount;
-    if (next < work->mNoteCount && work->mNoteFrames >= gPanFryNoteDelays[gPanFryStage->mUnk_00]) {
+    if (next < work->mNoteCount && work->mNoteFrames >= gPanFryNoteDelays[gPanFryStage->mStageIndex]) {
         ((struct Unk0210bc6c **) &gPanFryPictures)[work->mSpawnedCount + 6] =
             CreatePicture(4, &gPanFryUp00Files, gPanFryNoteCells[gPanFryNoteList->mNotes[(s16) next].mKind], -1, 0);
         PlacePicture(((struct Unk0210bc6c **) &gPanFryPictures)[work->mSpawnedCount + 6], 0xfa, 0xb4, 1);
@@ -387,15 +387,15 @@ void PanFryPlay(void) {
                 PlaySoundEffect(0xa);
                 missedKind = gPanFryNoteList->mNotes[note].mKind;
                 if (missedKind == 4) {
-                    gPanFryStage->mUnk_04 = 1;
+                    gPanFryStage->mOutcome = 1;
                     func_0203773c(2);
                     SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 6);
                     SetPictureAnim(gPanFryPictures.mUnk_0c, 1);
                     work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
-                if (IsPanFryAddNote(missedKind) == TRUE || cooking->mUnk_16 == 4) {
-                    gPanFryStage->mUnk_04 = 1;
+                if (IsPanFryAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
+                    gPanFryStage->mOutcome = 1;
                     if (gPanFryNoteList->mNotes[note].mKind == 9) {
                         SetPictureCell(gPanFryPictures.mFoodPicture, 9);
                     }
@@ -412,12 +412,12 @@ void PanFryPlay(void) {
                     if ((work->mFlags & PANFRY_FLAG_MISTAKE) == 0) {
                         result = 0;
                         progress = gPanFryStage;
-                        if (progress->mUnk_01 - 1 <= progress->mUnk_00) {
-                            progress->mUnk_04 = 2;
+                        if (progress->mStageCount - 1 <= progress->mStageIndex) {
+                            progress->mOutcome = 2;
                         }
                     } else {
                         result = 1;
-                        gPanFryStage->mUnk_04 = result;
+                        gPanFryStage->mOutcome = result;
                     }
                     func_0203773c(result);
                     work->mFlags |= PANFRY_FLAG_FINISHED;
@@ -437,8 +437,8 @@ void PanFryPlay(void) {
             PlaySoundEffect(0xa);
         }
         gPanFryPictures.mWrongHeatPicture->mX = 0xb4;
-        if (cooking->mUnk_16 == 4) {
-            gPanFryStage->mUnk_04 = 1;
+        if (cooking->mCookMode == 4) {
+            gPanFryStage->mOutcome = 1;
             func_0203773c(2);
             work->mUpdateCallback = PanFryWaitEnd;
             return;

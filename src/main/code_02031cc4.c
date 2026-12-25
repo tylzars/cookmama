@@ -29,7 +29,7 @@ struct Unk0210bc6c *gStewPictures[0x53];
 
 struct TenderizeGoal gTenderizeGoals[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
 struct TenderizeVariantInfo gTenderizeVariants[3] = {{10, 0, 1}, {11, 1, 0}, {12, 1, 0}};
-struct Unk020d3328 *gTenderizeCooking;
+struct CookingState *gTenderizeCooking;
 struct PictureFiles gTenderizeFiles[5];
 
 s32 gTenderizeVariant;
@@ -172,10 +172,10 @@ void StewWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     work->mUnk_10 = 1;
 }
 
@@ -189,18 +189,18 @@ BOOL IsStewAddNote(s32 kind) {
 
 void TenderizeInit(void) {
     struct Unk02008cf8B *task;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 variant;
 
     task = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     gTenderizeCooking = cooking;
     variant = cooking->mUnk_14;
     if (variant >= 3) {
         variant = 2;
     }
     gTenderizeVariant = variant;
-    cooking->mUnk_30.mUnk_01 = 5;
+    cooking->mStage.mStageCount = 5;
     TenderizeLoadScreen();
     TenderizeLoad();
     AddTask(AdvanceFadeIn, 0xff01);
@@ -288,7 +288,7 @@ void TenderizeStart(void) {
     struct Unk02032068Z *work;
     s32 zero;
     s32 i;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
 
     work = GetCurrentTask();
     zero = 0;
@@ -302,12 +302,12 @@ void TenderizeStart(void) {
     AddTask(func_02038288, 0x15);
     func_02038384(0);
     cooking = gTenderizeCooking;
-    if (cooking->mUnk_16 != 4) {
+    if (cooking->mCookMode != 4) {
         work->mGoal = 0x1f4;
         func_02038394(0x1f4);
     } else {
-        work->mGoal = gTenderizeGoals[cooking->mUnk_30.mUnk_00].mGoal;
-        func_02038394(gTenderizeGoals[gTenderizeCooking->mUnk_30.mUnk_00].mClockFrameCount);
+        work->mGoal = gTenderizeGoals[cooking->mStage.mStageIndex].mGoal;
+        func_02038394(gTenderizeGoals[gTenderizeCooking->mStage.mStageIndex].mClockFrameCount);
     }
     TenderizePrintTitle();
     TenderizeCreatePictures();
@@ -327,7 +327,7 @@ void TenderizeWaitStart(void) {
 }
 
 s32 TenderizePrintTitle(void) {
-    return func_02019b4c(&gTenderizeFiles[4]);
+    return PrintStepTitle(&gTenderizeFiles[4]);
 }
 
 void TenderizeCreatePictures(void) {
@@ -353,7 +353,7 @@ void TenderizePlay(void) {
     struct Unk02031cc4Y *touch;
     s32 i;
     struct Task *task;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 stageIndex;
     s32 lastStage;
 
@@ -363,7 +363,7 @@ void TenderizePlay(void) {
         if (work->mDropCount > 0) {
             return;
         }
-        gTenderizeCooking->mUnk_30.mUnk_04 = 1;
+        gTenderizeCooking->mStage.mOutcome = 1;
         func_0203773c(2);
         work->mUpdateCallback = func_02031a8c;
         return;
@@ -401,10 +401,10 @@ void TenderizePlay(void) {
         return;
     }
     cooking = gTenderizeCooking;
-    stageIndex = cooking->mUnk_30.mUnk_00;
-    lastStage = cooking->mUnk_30.mUnk_01 - 1;
+    stageIndex = cooking->mStage.mStageIndex;
+    lastStage = cooking->mStage.mStageCount - 1;
     if (lastStage <= stageIndex) {
-        cooking->mUnk_30.mUnk_04 = 2;
+        cooking->mStage.mOutcome = 2;
     }
     func_0203773c(0);
     work->mUpdateCallback = func_02031a8c;

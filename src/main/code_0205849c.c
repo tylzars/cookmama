@@ -111,7 +111,7 @@ void func_02058e5c(void) {
     s32 v3;
     s8 v5;
 
-    v3 = func_020197fc()->mUnk_14;
+    v3 = GetCooking()->mUnk_14;
     if (v3 >= 8) {
         v3 = 0;
     }
@@ -144,7 +144,7 @@ void func_02058d94(void) {
     struct RandomState *v2;
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_02111a50);
+    PrintStepTitle(&data_02111a50);
     func_0206ce78(&v1->mUnk_68, 0xa);
     AddTask(func_02038288, 0x15);
     func_02038394(0x384);
@@ -256,16 +256,16 @@ void func_0205891c(void) {
     if (v1->mUnk_80 == 0) {
         v2 = v1->mUnk_68;
         if (v2 == 0xa) {
-            func_02019818(0);
+            RecordStepResult(0);
         } else if (v2 >= 8) {
-            func_02019818(1);
+            RecordStepResult(1);
         } else {
-            func_02019818(2);
+            RecordStepResult(2);
         }
     }
     v1->mUnk_80 = v1->mUnk_80 + 1;
-    if (func_02019808() == 3) {
-        data_02111914 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02111914 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
@@ -340,7 +340,7 @@ s32 func_0205849c(void) {
         v1->mUnk_1c[1]->mY = v9 / 0x1000 + 0x60;
         do {
             v10 = v4 * 0x10000 / 8;
-            if (func_020197fc()->mUnk_14 == 2) {
+            if (GetCooking()->mUnk_14 == 2) {
                 v11 = v4 + 3;
                 v12 = data_0207c53c->mUnk_00[(v10 >> 4 << 1) + 1] << 4;
                 v1->mUnk_1c[v11]->mX = v12 / 0x1000 + 0x80;

@@ -10,120 +10,121 @@
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 
-struct PictureFiles data_020d3594;
+struct PictureFiles gStepSelectMainFontFiles;
 
-void func_0201aac4(void) {
-    s32 v4;
-    s32 v26;
-    struct Unk020d3328 *v1;
-    struct Unk0201aac4_109 *v2;
-    s32 v5;
-    s32 v3;
-    struct Unk0210bc6c *v6;
-    struct Unk0210bc6c *v14;
-    s32 v24;
-    s32 v25;
-    struct TextParams *v27;
-    struct TextParams *v28;
-    s32 v29;
-    struct Unk0210bc6c *v30;
-    struct Unk0210bc6c *v31;
-    struct Unk0210bc6c *v32;
-    struct Unk0210bc6c *v33;
-    struct Unk0210bc6c *v34;
-    s32 v43;
-    s32 v44;
-    s32 v45;
-    struct Unk0210bc6c *v46;
-    struct Unk0210bc6c *v47;
-    struct Unk0210bc6c *v48;
-    struct Unk0210bc6c *v49;
-    struct Unk0210bc6c *v50;
+void AdvanceRecipeChangeMenu(void) {
+    s32 count;
+    s32 textId;
+    struct CookingState *cooking;
+    struct RecipeChangeMenuWork *work;
+    s32 i;
+    s32 state;
+    struct Unk0210bc6c *headingPicture;
+    struct Unk0210bc6c *optionPicture;
+    s32 startFrame;
+    s32 frames;
+    struct TextParams *params;
+    struct TextParams *paramsCopy;
+    s32 popFrame;
+    struct Unk0210bc6c *settlingPicture;
+    struct Unk0210bc6c *settlingPictureCopy;
+    struct Unk0210bc6c *restingPicture;
+    struct Unk0210bc6c *growingPicture;
+    struct Unk0210bc6c *growingPictureCopy;
+    s32 leaveStart;
+    s32 leaveFrames;
+    s32 shrinkFrame;
+    struct Unk0210bc6c *shrinkingPicture;
+    struct Unk0210bc6c *shrinkingPictureCopy;
+    struct Unk0210bc6c *hiddenPicture;
+    struct Unk0210bc6c *swellingPicture;
+    struct Unk0210bc6c *swellingPictureCopy;
 
-    v1 = func_020197fc();
-    v2 = GetCurrentTask();
-    v1->mUnk_2c = func_02019598(v1->mUnk_1e);
-    v3 = v2->mUnk_20;
-    v4 = v1->mUnk_2c->mUnk_00;
-    switch (v3) {
+    cooking = GetCooking();
+    work = GetCurrentTask();
+    cooking->mRecipeChange = GetRecipeChange(cooking->mRecipeChangeIndex);
+    state = work->mState;
+    count = cooking->mRecipeChange->mCount;
+    switch (state) {
         case 0:
-            data_020d34a8 = -1;
-            v2->mUnk_50[v4] = CreatePicture(1, &data_020d34c4, 2, -1, 1);
-            PlacePicture(v2->mUnk_50[v4], 0x80, 0x20, 6);
-            v2->mUnk_50[v4]->mScaleY = 0;
-            v6 = v2->mUnk_50[v4];
-            v6->mScaleX = v6->mScaleY;
-            for (v5 = 0; v5 < v1->mUnk_2c->mUnk_00; v5++) {
-                v2->mUnk_50[v5] = CreatePicture(1, &data_020d34c4, -1, 2, 1);
-                PlacePicture(v2->mUnk_50[v5], 0x80, (s16) (v5 * 0x1e + 0x4e), 5);
-                RandomizePictureAnimTime(v2->mUnk_50[v5]);
-                v2->mUnk_28[v5] = v5 * 2 + 2;
-                v2->mUnk_50[v5]->mScaleY = 0;
-                v14 = v2->mUnk_50[v5];
-                v14->mScaleX = v14->mScaleY;
+            gRecipeChangePick = -1;
+            work->mPictures[count] = CreatePicture(1, &gStepSelectFiles, 2, -1, 1);
+            PlacePicture(work->mPictures[count], 0x80, 0x20, 6);
+            work->mPictures[count]->mScaleY = 0;
+            headingPicture = work->mPictures[count];
+            headingPicture->mScaleX = headingPicture->mScaleY;
+            for (i = 0; i < cooking->mRecipeChange->mCount; i++) {
+                work->mPictures[i] = CreatePicture(1, &gStepSelectFiles, -1, 2, 1);
+                PlacePicture(work->mPictures[i], 0x80, (s16) (i * 0x1e + 0x4e), 5);
+                RandomizePictureAnimTime(work->mPictures[i]);
+                work->mPopStarts[i] = i * 2 + 2;
+                work->mPictures[i]->mScaleY = 0;
+                optionPicture = work->mPictures[i];
+                optionPicture->mScaleX = optionPicture->mScaleY;
             }
-            v2->mUnk_1c = 0;
+            work->mStateFrames = 0;
             SetTextsVisible(3, 0);
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mState = work->mState + 1;
             break;
         case 1:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            for (v5 = 0; v5 < v1->mUnk_2c->mUnk_00 + 1; v5++) {
-                v24 = v2->mUnk_28[v5];
-                v25 = v2->mUnk_1c;
-                if (v25 >= v24) {
-                    if (v25 - v24 == 8) {
-                        if (v5 != v4) {
-                            v26 = 2;
-                            if (((struct Unk02019480Y *) GetSaveData())
-                                    ->mUnk_0c[v1->mUnk_2c->mUnk_08[v5].mUnk_00]
-                                    .mUnk_00 != 0) {
-                                v26 = 1;
+            work->mStateFrames = work->mStateFrames + 1;
+            for (i = 0; i < cooking->mRecipeChange->mCount + 1; i++) {
+                startFrame = work->mPopStarts[i];
+                frames = work->mStateFrames;
+                if (frames >= startFrame) {
+                    if (frames - startFrame == 8) {
+                        if (i != count) {
+                            textId = 2;
+                            if (((struct SaveData *) GetSaveData())
+                                    ->mRecipes[cooking->mRecipeChange->mOptions[i].mRecipeId]
+                                    .mUnlockOrder != 0) {
+                                textId = 1;
                             }
-                            v27 = SetupTextParams(v26 + 8);
-                            v28 = v27;
-                            v27->mX = 0x80;
-                            v27->mY = v5 * 0x1e + 0x4e;
-                            func_020537ac(v28->mString + 1, v1->mUnk_2c->mUnk_08[v5].mUnk_04[GetLanguage()]);
-                            v2->mUnk_3c[v5] = CreateTextFromTable(v26 + 8, &data_020d3594);
+                            params = SetupTextParams(textId + 8);
+                            paramsCopy = params;
+                            params->mX = 0x80;
+                            params->mY = i * 0x1e + 0x4e;
+                            func_020537ac(paramsCopy->mString + 1,
+                                          cooking->mRecipeChange->mOptions[i].mNames[GetLanguage()]);
+                            work->mTextSlots[i] = CreateTextFromTable(textId + 8, &gStepSelectMainFontFiles);
                         } else {
                             PlaySoundEffect(0x15);
                             SetupTextParams(8);
-                            v2->mUnk_3c[v5] = CreateTextFromTable(8, &data_020d3594);
+                            work->mTextSlots[i] = CreateTextFromTable(8, &gStepSelectMainFontFiles);
                         }
                     }
-                    v29 = v2->mUnk_1c - v2->mUnk_28[v5];
-                    if (v29 <= 9) {
-                        v33 = v2->mUnk_50[v5];
-                        v33->mScaleX = v33->mScaleX + 0x200;
-                        v34 = v2->mUnk_50[v5];
-                        v34->mScaleY = v34->mScaleX;
-                    } else if (v29 <= 0xb) {
-                        v30 = v2->mUnk_50[v5];
-                        v30->mScaleX = v30->mScaleX - 0x100;
-                        v31 = v2->mUnk_50[v5];
-                        v31->mScaleY = v31->mScaleX;
+                    popFrame = work->mStateFrames - work->mPopStarts[i];
+                    if (popFrame <= 9) {
+                        growingPicture = work->mPictures[i];
+                        growingPicture->mScaleX = growingPicture->mScaleX + 0x200;
+                        growingPictureCopy = work->mPictures[i];
+                        growingPictureCopy->mScaleY = growingPictureCopy->mScaleX;
+                    } else if (popFrame <= 0xb) {
+                        settlingPicture = work->mPictures[i];
+                        settlingPicture->mScaleX = settlingPicture->mScaleX - 0x100;
+                        settlingPictureCopy = work->mPictures[i];
+                        settlingPictureCopy->mScaleY = settlingPictureCopy->mScaleX;
                     } else {
-                        (v2->mUnk_50[v5])->mScaleY = 0x1000;
-                        v32 = v2->mUnk_50[v5];
-                        v32->mScaleX = v32->mScaleY;
-                        if (v5 == v1->mUnk_2c->mUnk_00 - 1) {
-                            v2->mUnk_1c = 0;
-                            v2->mUnk_20 = 3;
+                        (work->mPictures[i])->mScaleY = 0x1000;
+                        restingPicture = work->mPictures[i];
+                        restingPicture->mScaleX = restingPicture->mScaleY;
+                        if (i == cooking->mRecipeChange->mCount - 1) {
+                            work->mStateFrames = 0;
+                            work->mState = 3;
                         }
                     }
                 }
             }
             break;
         case 3:
-            for (v5 = 0; v5 < v1->mUnk_2c->mUnk_00; v5++) {
-                if (IsPicturePressed(v2->mUnk_50[v5], 0) != 0) {
-                    v2->mUnk_24 = v5;
-                    FreePictureAnim(v2->mUnk_50[v5]);
-                    SetPictureCell(v2->mUnk_50[v5], 5);
-                    v2->mUnk_1c = 0;
-                    v2->mUnk_20 = v2->mUnk_20 + 1;
-                    if (v5 == v1->mUnk_2c->mUnk_00 - 1) {
+            for (i = 0; i < cooking->mRecipeChange->mCount; i++) {
+                if (IsPicturePressed(work->mPictures[i], 0) != 0) {
+                    work->mPickedIndex = i;
+                    FreePictureAnim(work->mPictures[i]);
+                    SetPictureCell(work->mPictures[i], 5);
+                    work->mStateFrames = 0;
+                    work->mState = work->mState + 1;
+                    if (i == cooking->mRecipeChange->mCount - 1) {
                         PlaySoundEffect(3);
                     } else {
                         PlaySoundEffect(7);
@@ -132,61 +133,61 @@ void func_0201aac4(void) {
             }
             break;
         case 4:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            if (v2->mUnk_1c <= 4) {
+            work->mStateFrames = work->mStateFrames + 1;
+            if (work->mStateFrames <= 4) {
                 return;
             }
-            for (v5 = v1->mUnk_2c->mUnk_00; v5 > 0; v5--) {
-                v2->mUnk_28[v5] = v5 * 2 + 2;
+            for (i = cooking->mRecipeChange->mCount; i > 0; i--) {
+                work->mPopStarts[i] = i * 2 + 2;
             }
-            v2->mUnk_1c = 0;
-            v2->mUnk_20 = v2->mUnk_20 + 1;
+            work->mStateFrames = 0;
+            work->mState = work->mState + 1;
             break;
         case 5:
-            v2->mUnk_1c = v2->mUnk_1c + 1;
-            for (v5 = 0; v5 < v1->mUnk_2c->mUnk_00 + 1; v5++) {
-                v43 = v2->mUnk_28[v5];
-                v44 = v2->mUnk_1c;
-                if (v44 >= v43) {
-                    if (v44 - v43 == 4) {
-                        if (v5 != v4) {
-                            DeleteText(SetupTextParams(9)->mPictureKind, v2->mUnk_3c[v5]);
+            work->mStateFrames = work->mStateFrames + 1;
+            for (i = 0; i < cooking->mRecipeChange->mCount + 1; i++) {
+                leaveStart = work->mPopStarts[i];
+                leaveFrames = work->mStateFrames;
+                if (leaveFrames >= leaveStart) {
+                    if (leaveFrames - leaveStart == 4) {
+                        if (i != count) {
+                            DeleteText(SetupTextParams(9)->mPictureKind, work->mTextSlots[i]);
                         } else {
-                            DeleteText(SetupTextParams(8)->mPictureKind, v2->mUnk_3c[v5]);
-                            data_020d34a8 = v2->mUnk_24;
+                            DeleteText(SetupTextParams(8)->mPictureKind, work->mTextSlots[i]);
+                            gRecipeChangePick = work->mPickedIndex;
                             PlaySoundEffect(0x16);
                         }
                     }
-                    v45 = v2->mUnk_1c - v2->mUnk_28[v5];
-                    if (v45 <= 2) {
-                        v49 = v2->mUnk_50[v5];
-                        v49->mScaleX = v49->mScaleX + 0x100;
-                        v50 = v2->mUnk_50[v5];
-                        v50->mScaleY = v50->mScaleX;
-                    } else if (v45 <= 9) {
-                        v46 = v2->mUnk_50[v5];
-                        v46->mScaleX = v46->mScaleX - 0x200;
-                        v47 = v2->mUnk_50[v5];
-                        v47->mScaleY = v47->mScaleX;
+                    shrinkFrame = work->mStateFrames - work->mPopStarts[i];
+                    if (shrinkFrame <= 2) {
+                        swellingPicture = work->mPictures[i];
+                        swellingPicture->mScaleX = swellingPicture->mScaleX + 0x100;
+                        swellingPictureCopy = work->mPictures[i];
+                        swellingPictureCopy->mScaleY = swellingPictureCopy->mScaleX;
+                    } else if (shrinkFrame <= 9) {
+                        shrinkingPicture = work->mPictures[i];
+                        shrinkingPicture->mScaleX = shrinkingPicture->mScaleX - 0x200;
+                        shrinkingPictureCopy = work->mPictures[i];
+                        shrinkingPictureCopy->mScaleY = shrinkingPictureCopy->mScaleX;
                     } else {
-                        (v2->mUnk_50[v5])->mScaleY = 0;
-                        v48 = v2->mUnk_50[v5];
-                        v48->mScaleX = v48->mScaleY;
-                        if (v5 == v1->mUnk_2c->mUnk_00) {
-                            v2->mUnk_1c = 0;
-                            v2->mUnk_20 = 0x63;
+                        (work->mPictures[i])->mScaleY = 0;
+                        hiddenPicture = work->mPictures[i];
+                        hiddenPicture->mScaleX = hiddenPicture->mScaleY;
+                        if (i == cooking->mRecipeChange->mCount) {
+                            work->mStateFrames = 0;
+                            work->mState = 0x63;
                         }
                     }
                 }
             }
             break;
         case 0x63:
-            for (v5 = 0; v5 < 5; v5++) {
-                FreePictureAndClearPointer(&v2->mUnk_50[v5]);
+            for (i = 0; i < 5; i++) {
+                FreePictureAndClearPointer(&work->mPictures[i]);
             }
             SetTextsVisible(3, 1);
-            v2->mUnk_20 = v2->mUnk_20 + 1;
-            v2->mUnk_10 = 1;
+            work->mState = work->mState + 1;
+            work->mRemoveRequested = TRUE;
             break;
     }
 }

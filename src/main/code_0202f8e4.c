@@ -55,36 +55,36 @@ void UpdateDownloadHost(void) {
     s32 v1;
     s32 v2;
 
-    v1 = func_020166bc();
+    v1 = GetWirelessState();
     switch (v1) {
         case 0:
-            if (func_020184b4(1) == 1) {
+            if (StartDownloadWireless(TRUE) == 1) {
                 return;
             }
             gDownloadState = 1;
             data_0210b19c = 0;
             break;
         case 1:
-            if (func_02016734((u8 *) &gDownloadRegistry) != 0) {
+            if (StartMultiBootParent((u8 *) &gDownloadRegistry) != 0) {
                 return;
             }
-            func_02018230();
+            StartMultiBootDownloads();
             break;
         case 9:
             gDownloadState = 2;
-            v2 = func_02018074(4);
+            v2 = GetMultiBootChildMask(4);
             if (v2 == 0) {
                 return;
             }
-            func_020180a0(func_020185bc(v2), 0);
+            BootMultiBootChild(GetLowestSetBit(v2), FALSE);
             break;
     }
 }
 
 void StopDownloadHost(void) {
     gDownloadState = 3;
-    func_0201678c(0);
-    func_02018088();
+    SetWirelessState(0);
+    StopDownloadWireless();
 }
 
 s32 GetDownloadState(void) {
@@ -107,10 +107,10 @@ void UpdateLinkLevelIcon(void) {
             v1->mUnk_20 = v1->mUnk_20 + 1;
             break;
         case 1:
-            if ((u16) func_020166bc() != 0) {
+            if ((u16) GetWirelessState() != 0) {
                 SetPictureAlpha(v1->mUnk_30, 0x1f);
-                if (func_02016684() < 4u) {
-                    SetPictureCell(v1->mUnk_30, func_02016684());
+                if (GetWirelessLinkLevel() < 4u) {
+                    SetPictureCell(v1->mUnk_30, GetWirelessLinkLevel());
                 }
             } else {
                 SetPictureAlpha(v1->mUnk_30, 0);
@@ -129,10 +129,10 @@ void UpdateLinkLevelIcon(void) {
 void InitInfoPages(void) {
     struct Unk02008cf8B *v1;
 
-    func_0201955c(0);
+    GetSingleStep(0);
     GetSaveData();
     v1 = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     StopMusic();
     gInfoPagesNextScene = NULL;
     gInfoPagesAdvance = 0;
@@ -249,7 +249,7 @@ void UpdateInfoPagesSequence(void) {
 
     v1 = GetPressedTouch();
     v2 = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     switch (v2->mState) {
         case 0:
             PlayMusic(0);

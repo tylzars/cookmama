@@ -15,27 +15,27 @@
 
 void AdvanceStepSelect(void) {
     struct StepSelectWork *work;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 pick;
-    struct Unk0201aac4 *recipeChange;
+    struct RecipeChange *recipeChange;
     s32 clearIndex;
     s32 added;
     s32 stepPos;
     s32 stepId;
-    struct Unk020a7358 *recipe;
+    struct Recipe *recipe;
     struct Unk0210bc6c *picture;
 
     GetPressedTouch();
     work = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     switch (work->mState) {
         case 0:
-            cooking->mUnk_1a = 0;
+            cooking->mStepStatus = 0;
             CreateStepSelectPictures(work);
-            func_0201b96c(0);
-            data_020d34ac = 1;
-            AddTask(func_0201a7bc, 0x10);
-            AddTask(func_0201a50c, 0x10);
+            CreateStepCards(0);
+            gStepCheerRequest = 1;
+            AddTask(AdvanceBackButton, 0x10);
+            AddTask(AdvanceCheerBubble, 0x10);
             work->mState++;
             break;
         case 1:
@@ -47,11 +47,11 @@ void AdvanceStepSelect(void) {
             }
             SetPictureAnimSpeed(work->mUnk_48, 0x3000);
             work->mUnk_48->mAlpha = 0x1f;
-            func_0201b174();
+            PrintRecipeName();
             work->mState++;
             break;
         case 2:
-            if (cooking->mUnk_24->mUnk_18[cooking->mUnk_20] < 0x129) {
+            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] < 0x129) {
                 SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
                 SetPictureAnimSpeed(work->mUnk_30, 0x2000);
                 PlaySoundEffect(5);
@@ -59,12 +59,12 @@ void AdvanceStepSelect(void) {
             work->mState++;
             break;
         case 3:
-            if (cooking->mUnk_16 == 1) {
-                if (cooking->mUnk_24->mUnk_18[cooking->mUnk_20] <= 0x129) {
+            if (cooking->mCookMode == 1) {
+                if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] <= 0x129) {
                     work->mState = 4;
                     return;
                 }
-                AddTask(func_0201aac4, 0x10);
+                AddTask(AdvanceRecipeChangeMenu, 0x10);
                 work->mState = 5;
                 return;
             }
@@ -74,48 +74,48 @@ void AdvanceStepSelect(void) {
             if (GetPictureAnimFrame(work->mUnk_2c) < 3) {
                 return;
             }
-            func_0201b118();
-            if (cooking->mUnk_16 == 2) {
-                func_0201bdf0();
+            PrintStepInfo();
+            if (cooking->mCookMode == 2) {
+                CreateStepArrows();
             }
-            data_020d34b0 = 0;
+            gStepSelectState = STEP_SELECT_READY;
             work->mState = 0xa;
             break;
         case 5:
-            pick = data_020d34a8;
+            pick = gRecipeChangePick;
             if (pick == -1) {
                 return;
             }
-            recipeChange = cooking->mUnk_2c;
-            if (pick != recipeChange->mUnk_00 - 1) {
-                cooking->mUnk_00 = recipeChange->mUnk_08[pick].mUnk_00;
-                cooking->mUnk_24 = func_02019758(cooking->mUnk_00);
-                cooking->mUnk_20 = cooking->mUnk_2c->mUnk_08[data_020d34a8].mUnk_01;
-                for (clearIndex = cooking->mUnk_38; clearIndex < 0x28; clearIndex++) {
-                    cooking->mUnk_3c[clearIndex].mUnk_00 = 0;
+            recipeChange = cooking->mRecipeChange;
+            if (pick != recipeChange->mCount - 1) {
+                cooking->mRecipeId = recipeChange->mOptions[pick].mRecipeId;
+                cooking->mRecipe = GetRecipe(cooking->mRecipeId);
+                cooking->mRecipeStepIndex = cooking->mRecipeChange->mOptions[gRecipeChangePick].mRecipeStepIndex;
+                for (clearIndex = cooking->mStepIndex; clearIndex < 0x28; clearIndex++) {
+                    cooking->mSteps[clearIndex].mStepId = 0;
                 }
                 added = 0;
-                cooking->mUnk_3a = cooking->mUnk_38;
-                for (stepPos = cooking->mUnk_20; (stepId = (recipe = cooking->mUnk_24)->mUnk_18[stepPos]) != 0;
-                     stepPos++) {
+                cooking->mStepCount = cooking->mStepIndex;
+                for (stepPos = cooking->mRecipeStepIndex;
+                     (stepId = (recipe = cooking->mRecipe)->mStepIds[stepPos]) != 0; stepPos++) {
                     if (stepId < 0x128) {
-                        cooking->mUnk_3c[cooking->mUnk_38 + added].mUnk_00 = recipe->mUnk_18[stepPos];
+                        cooking->mSteps[cooking->mStepIndex + added].mStepId = recipe->mStepIds[stepPos];
                         added++;
-                        cooking->mUnk_3a++;
+                        cooking->mStepCount++;
                     }
                 }
-                func_02019bc8();
-                data_020d34bc = 1;
+                RefreshCurrentStep();
+                gRebuildStepCards = TRUE;
                 work->mState = 0x58;
                 work->mStateFrames = 0;
-                data_020d34ac = 2;
+                gStepCheerRequest = 2;
             } else {
-                cooking->mUnk_20 = cooking->mUnk_20 + 1;
+                cooking->mRecipeStepIndex = cooking->mRecipeStepIndex + 1;
                 work->mStateFrames = 0xa;
                 work->mState = 0x42;
-                data_020d34ac = 3;
+                gStepCheerRequest = 3;
             }
-            data_020d34a8 = 0;
+            gRecipeChangePick = 0;
             break;
         case 0x42:
             work->mStateFrames--;
@@ -132,7 +132,7 @@ void AdvanceStepSelect(void) {
                 PlaySoundEffect(0x15);
             }
             work->mStateFrames++;
-            if (data_020d34b0 != 1) {
+            if (gStepSelectState != STEP_SELECT_PICKED) {
                 return;
             }
             RestartPictureAnim(3, work->mUnk_2c);
@@ -140,13 +140,13 @@ void AdvanceStepSelect(void) {
             SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
             PlaySoundEffect(0x16);
-            data_020d34ac = 0;
+            gStepCheerRequest = 0;
             work->mStateFrames = 0;
             work->mState = 0x63;
             break;
         case 0x58:
-            func_0201b96c(cooking->mUnk_38);
-            data_020d34bc = 0;
+            CreateStepCards(cooking->mStepIndex);
+            gRebuildStepCards = FALSE;
             RestartPictureAnim(3, work->mUnk_3c);
             SetPictureAnimSpeed(work->mUnk_3c, 0x4000);
             DeleteTextsOfKind(4);
@@ -165,7 +165,7 @@ void AdvanceStepSelect(void) {
             if (IsPictureAnimFinished(work->mUnk_3c) != 1) {
                 return;
             }
-            func_0201b174();
+            PrintRecipeName();
             PlaySoundEffect(5);
             SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
@@ -177,11 +177,11 @@ void AdvanceStepSelect(void) {
                 work->mStateFrames = 1;
             }
             if (IsPictureAnimFinished(work->mUnk_2c) == 1) {
-                data_020d34b0 = 2;
+                gStepSelectState = STEP_SELECT_LEAVING;
                 if (work->mNextSceneFunc != NULL) {
                     work->mStateFrames++;
                     if (work->mStateFrames > 0x18) {
-                        data_020d34b8 = work->mNextSceneFunc;
+                        gStepSelectNextScene = work->mNextSceneFunc;
                         work->mNextSceneFunc = NULL;
                     }
                 }

@@ -304,7 +304,7 @@ s32 func_0205a134(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    v2 = func_020197fc()->mUnk_14 >= 4;
+    v2 = GetCooking()->mUnk_14 >= 4;
     v3 = v2 + 0x30;
     b0.mSource.mCharsName[0x17] = v3;
     b0.mSource.mPaletteName[0x17] = v3;
@@ -345,10 +345,10 @@ void func_0205a034(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_02111c80);
+    PrintStepTitle(&data_02111c80);
     AddTask(func_02038288, 0x15);
     func_02038394(0x12c);
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 > 6) {
         v2 = 0;
     }

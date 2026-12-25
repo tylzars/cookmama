@@ -67,16 +67,16 @@ void func_0205ca88(void) {
     if (v1->mUnk_64 == 0) {
         v2 = v1->mUnk_4c;
         if (v2 == 0xa) {
-            func_02019818(0);
+            RecordStepResult(0);
         } else if (v2 >= 8) {
-            func_02019818(1);
+            RecordStepResult(1);
         } else {
-            func_02019818(2);
+            RecordStepResult(2);
         }
     }
     v1->mUnk_64 = v1->mUnk_64 + 1;
-    if (func_02019808() == 3) {
-        data_02111e2c = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02111e2c = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }

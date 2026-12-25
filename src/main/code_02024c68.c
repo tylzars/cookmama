@@ -43,7 +43,7 @@ void AdvanceMixPicture(void) {
     switch (state) {
         case 0:
             LoadRecipeFoodFiles();
-            if (func_02019758(gSelectedRecipe)->mUnk_14 != 5) {
+            if (GetRecipe(gSelectedRecipe)->mUnk_14 != 5) {
                 StartSteam(gRecipeSteamFiles);
             }
             work->mRecipePicture = CreatePicture(1, gRecipeFoodFiles, 0, -1, 0);
@@ -120,18 +120,18 @@ void AddRecipeIcons(s32 page) {
     s32 total;
     s32 recipeIndex;
     struct Task *iconTask;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     count = 0xa;
     if (page == gRecipePageCount - 1) {
         total = gRecipeCount;
         remainder = total % 0xa;
-        cookMode = cooking->mUnk_16;
+        cookMode = cooking->mCookMode;
         if (remainder != 0) {
             count = remainder;
         }
-        if ((cookMode == 1 || (cookMode == 3 && gFirstMixRecipe == 0)) && func_020194b8() == 0x4c) {
+        if ((cookMode == 1 || (cookMode == 3 && gFirstMixRecipe == 0)) && GetUnlockedRecipeCount() == 0x4c) {
             AddTask(AdvanceFillerIcons, 0x21);
         }
     }
@@ -150,7 +150,7 @@ void AddRecipeIcons(s32 page) {
 }
 
 void AdvanceFillerIcons(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 placed;
     s32 usedMask;
     s32 state;
@@ -161,7 +161,7 @@ void AdvanceFillerIcons(void) {
     struct Unk0210bc6c *first;
     s32 i;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     if (gRecipeSelectState == 4) {
         work->mState = 0x63;
@@ -196,7 +196,7 @@ void AdvanceFillerIcons(void) {
                 }
                 break;
             }
-            if (cooking->mUnk_16 == 3) {
+            if (cooking->mCookMode == 3) {
                 work->mPictures[0]->mScaleY = 0;
                 first = work->mPictures[0];
                 first->mScaleX = first->mScaleY;

@@ -23,7 +23,7 @@ u8 gRecipeRankFiles[104];
 void AdvanceRecipeIcon(void) {
     struct RecipeIconWork *work;
     s32 ignoreTouch;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 recipeIndex;
     s16 posX;
     s16 posY;
@@ -71,7 +71,7 @@ void AdvanceRecipeIcon(void) {
 
     ignoreTouch = 0;
     GetPressedTouch();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     if (gRecipeSelectState == 4) {
         work->mState = 0x63;
@@ -82,7 +82,7 @@ void AdvanceRecipeIcon(void) {
             recipeIndex = work->mRecipeId - 1;
             work->mPicture = CreatePicture(1, &gRecipeSelectFiles[recipeIndex / 0x10 + 1], recipeIndex % 0x10, -1, 1);
             PlaceRecipeIcon(work);
-            if (func_020197fc()->mUnk_16 != 3) {
+            if (GetCooking()->mCookMode != 3) {
                 work->mRankPicture = CreatePicture(1, gRecipeRankFiles, -1, GetScoreRank(0, work->mRecipeId), 1);
                 RandomizePictureAnimTime(work->mRankPicture);
                 picture = work->mPicture;
@@ -265,7 +265,7 @@ void AdvanceRecipeIcon(void) {
             if (frames == 0 && (startState = gRecipeSelectState) != 0 && startState == 2) {
                 SetPictureColor(work->mPicture, 0x14, 0x14, 0x14);
             }
-            if (gRecipeSelectState >= 3 && cooking->mUnk_00 != 0) {
+            if (gRecipeSelectState >= 3 && cooking->mRecipeId != 0) {
                 return;
             }
             shrinkStep = work->mScaleAxis;

@@ -32,7 +32,7 @@ struct PictureFiles data_0210e924;
 struct PictureFiles data_0210e98c;
 
 s32 func_02044794(void) {
-    return func_02019b4c(&data_0210ea5c);
+    return PrintStepTitle(&data_0210ea5c);
 }
 
 void func_020446ac(void) {
@@ -371,10 +371,10 @@ void func_02043ba4(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -383,7 +383,7 @@ void func_02043afc(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 3) {
         v2 = 2;
     }

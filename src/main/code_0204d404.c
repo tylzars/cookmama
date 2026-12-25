@@ -34,7 +34,7 @@ struct Unk021102ccB data_021102cc;
 struct Unk0211031c data_0211031c;
 
 u8 data_020ba508[32] = "data/com/bg/MG_bg00_a01b.NCLR";
-struct Unk0210b878B *data_021100cc;
+struct StageProgress *data_021100cc;
 struct PictureFiles data_02110128;
 struct PictureFiles data_021101f8;
 struct PictureFiles data_02110260;
@@ -152,33 +152,33 @@ void func_0204d9e8(void) {
     if (v1->mUnk_30 == 0) {
         func_0204da2c();
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
 void func_0204d90c(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
-    struct Unk0210b878B *v4;
+    struct StageProgress *v4;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_021100c8 = v2;
     v3 = v2->mUnk_14;
     if (v3 >= 6) {
         v3 = 5;
     }
     data_021100d0 = v3;
-    if (v2->mUnk_16 == 4) {
+    if (v2->mCookMode == 4) {
         data_021100d0 = 3;
     }
-    v4 = &v2->mUnk_30;
+    v4 = &v2->mStage;
     data_021100cc = v4;
-    v4->mUnk_01 = 7;
+    v4->mStageCount = 7;
     func_0204d828();
     func_0204d77c();
     AddTask(AdvanceFadeIn, 0xff01);
@@ -262,10 +262,10 @@ void func_0204d630(void) {
     struct Unk0204cec4W *v5;
     struct Unk0204d630Z *v1;
     s32 v3;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     func_0204d5ec();
     func_0204d404();
     v3 = data_020ba4cc[data_021100d0].mUnk_00;
@@ -287,7 +287,7 @@ void func_0204d630(void) {
     v1->mUnk_30 = 0;
     AddTask(func_02038288, 0x15);
     func_02038384(0);
-    if (v2->mUnk_16 != 4) {
+    if (v2->mCookMode != 4) {
         func_02038394(data_020ba4cc[data_021100d0].mUnk_08);
     } else {
         func_02038394(0x1324);
@@ -308,7 +308,7 @@ void func_0204d600(void) {
 }
 
 s32 func_0204d5ec(void) {
-    return func_02019b4c(&data_02110260);
+    return PrintStepTitle(&data_02110260);
 }
 
 void func_0204d404(void) {

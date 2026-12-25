@@ -52,15 +52,15 @@ void func_02038668(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
 void func_02038554(void) {
-    struct Unk020d3328 *v3;
+    struct CookingState *v3;
     s32 v4;
     struct BackgroundFileNames b0[5] = {
         {{7, "data/com/bg/cook_U_BG00.NCGR", 0, "data/com/bg/cook_U_BG00.NSCR"}, 0, 0, 2},
@@ -70,10 +70,10 @@ void func_02038554(void) {
         {{5, "data/com/bg/cook_U_BG00.NCGR", "data/com/bg/cook_U_BG00.NCLR", "data/com/bg/cook_U_BG04.NSCR"}, 0, 8, 10},
     };
 
-    v3 = func_020197fc();
+    v3 = GetCooking();
     LoadBackground(&b0[0], 0);
     LoadBackground(&b0[1], 0);
-    v4 = v3->mUnk_28->mUnk_04;
+    v4 = v3->mStepInfo->mGameKind;
     if (v4 == 0 || v4 == 1 || v4 == 4 || v4 == 5 || v4 == 0xc || v4 == 0x13 || v4 == 0x15 || v4 == 0x17 || v4 == 0x1c ||
         v4 == 0x25 || v4 == 0x2b || v4 == 0x3c || v4 == 0x46) {
         LoadBackground(&b0[2], 0);

@@ -30,7 +30,7 @@ void AdvanceNoSingleStepsMessage(void) {
     struct NoSingleStepsWork *work;
     s32 state;
 
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -56,7 +56,7 @@ void AdvanceNoSingleStepsMessage(void) {
 }
 
 void AdvanceInfoMenuEntry(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct Unk0202907cY *records;
     struct TitlePictureWork *work;
     s32 state;
@@ -72,7 +72,7 @@ void AdvanceInfoMenuEntry(void) {
     s32 waited;
 
     GetPressedTouch();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     records = &((struct Unk0202907cU *) GetSaveData())->mUnk_ae;
     work = GetCurrentTask();
     state = work->mState;
@@ -86,7 +86,7 @@ void AdvanceInfoMenuEntry(void) {
                     work->mUnk_60 = CreatePicture(1, gInfoMenuEntryFiles, -1, 0, 0);
                     RandomizePictureAnimTime(work->mUnk_60);
                 } else {
-                    singleStep = func_0201955c(stepIndex);
+                    singleStep = GetSingleStep(stepIndex);
                     record = records[stepIndex].mUnk_02;
                     goal = singleStep->mUnk_08;
                     if ((record >= goal && singleStep->mUnk_00 == 0) || (record >= goal && singleStep->mUnk_00 == 1)) {
@@ -127,8 +127,8 @@ void AdvanceInfoMenuEntry(void) {
                     } else {
                         PlaySoundEffect(2);
                         func_020537c4(cooking, 0, 0x180);
-                        cooking->mUnk_16 = 4;
-                        cooking->mUnk_10 = gSingleStepTable[work->mRow + (gSingleStepPage << 2)];
+                        cooking->mCookMode = 4;
+                        cooking->mStepId = gSingleStepTable[work->mRow + (gSingleStepPage << 2)];
                         gInfoMenuPick = INFO_MENU_PICK_SINGLE_STEP;
                         gInfoMenuCloseRequested = TRUE;
                         work->mState = 0xc7;
@@ -199,7 +199,7 @@ void AdvanceInfoMenuEntry(void) {
 void PlaceInfoMenuEntry(struct TitlePictureWork *work, s32 centered) {
     s16 y;
 
-    func_020197fc();
+    GetCooking();
     if (centered == 0) {
         y = work->mRow * 0x24 + 0x28;
         PlacePicture(work->mPicture, 0x80, y, 0x28);

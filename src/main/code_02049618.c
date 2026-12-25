@@ -179,10 +179,10 @@ void func_02049e3c(void) {
             v7->mY = v8 + 2;
         }
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -211,12 +211,12 @@ void func_02049d00(void) {
     s32 v3;
     struct PictureFiles *v4;
     s32 v5;
-    struct Unk020d3328 *v1;
+    struct CookingState *v1;
     struct PictureFiles *v2;
 
-    v1 = func_020197fc();
+    v1 = GetCooking();
     DeleteAllTexts();
-    if (v1->mUnk_16 == 1) {
+    if (v1->mCookMode == 1) {
         FreePicturesOfKind(4);
         FreePicturesWithoutFlags(0x2000);
         v2 = &data_0210f900;
@@ -228,7 +228,7 @@ void func_02049d00(void) {
             v3++;
             v2++;
         } while (v3 < 4);
-        v1->mUnk_17c = func_0204953c;
+        v1->mExitCallback = func_0204953c;
         return;
     }
     FreeAllPictures();
@@ -317,7 +317,7 @@ void func_02049b30(void) {
 }
 
 s32 func_02049b1c(void) {
-    return func_02019b4c((u8 *) &data_0210fa38);
+    return PrintStepTitle((u8 *) &data_0210fa38);
 }
 
 void func_02049a00(void) {

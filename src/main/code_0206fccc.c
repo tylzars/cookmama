@@ -367,17 +367,17 @@ void SautePuffBurst(void) {
 
 void CutInit(void) {
     struct Unk0202f834Z *task;
-    struct Unk020d3328 *scene;
+    struct CookingState *scene;
     s32 kind;
 
     task = GetCurrentTask();
-    scene = func_020197fc();
+    scene = GetCooking();
     gCutNextScene = NULL;
     scene->mUnk_1c = 1;
-    if (scene->mUnk_16 == 4) {
-        scene->mUnk_30.mUnk_01 = 5;
-        gCutKind = gCutStageKinds[scene->mUnk_30.mUnk_00];
-        gCutParams = &gCutStageParams[scene->mUnk_30.mUnk_00];
+    if (scene->mCookMode == 4) {
+        scene->mStage.mStageCount = 5;
+        gCutKind = gCutStageKinds[scene->mStage.mStageIndex];
+        gCutParams = &gCutStageParams[scene->mStage.mStageIndex];
     } else {
         kind = scene->mUnk_14;
         if (kind < 9) {

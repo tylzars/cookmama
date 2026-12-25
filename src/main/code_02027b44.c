@@ -32,12 +32,12 @@ u8 gTopD01Bg02PalettePath[36] = "data/is/title/bg/top_D01_bg02.NCLR";
 u8 gLevelIconFiles[104];
 
 s32 GetEntrySingleStepIndex(struct TitlePictureWork *work) {
-    struct Unk02019544 *singleSteps;
+    struct SingleStep *singleSteps;
     s32 i;
 
-    singleSteps = func_0201955c(0);
-    for (i = 0; singleSteps[i].mUnk_00 != -1; i++) {
-        if (singleSteps[i].mUnk_04 == gSingleStepTable[work->mRow + (gSingleStepPage << 2)]) {
+    singleSteps = GetSingleStep(0);
+    for (i = 0; singleSteps[i].mRecordKind != -1; i++) {
+        if (singleSteps[i].mStepId == gSingleStepTable[work->mRow + (gSingleStepPage << 2)]) {
             return i;
         }
     }
@@ -45,18 +45,18 @@ s32 GetEntrySingleStepIndex(struct TitlePictureWork *work) {
 }
 
 s32 GetInfoMenuSingleStepIndex(s32 stepId) {
-    struct Unk02019544 *singleSteps;
+    struct SingleStep *singleSteps;
     s32 i;
 
-    singleSteps = func_0201955c(0);
+    singleSteps = GetSingleStep(0);
     i = 0;
-    if (singleSteps[0].mUnk_00 != -1) {
+    if (singleSteps[0].mRecordKind != -1) {
         do {
-            if (stepId == singleSteps[i].mUnk_04) {
+            if (stepId == singleSteps[i].mStepId) {
                 return i;
             }
             i++;
-        } while (singleSteps[i].mUnk_00 != -1);
+        } while (singleSteps[i].mRecordKind != -1);
     }
     return 0;
 }
@@ -71,10 +71,10 @@ s32 BuildSingleStepTable(void) {
     s32 pages;
     s32 remainder;
 
-    unlockedCount = func_0201943c();
-    func_02019758(0);
+    unlockedCount = GetUnlockedSingleStepCount();
+    GetRecipe(0);
     GetSaveData();
-    singleSteps = func_0201955c(0);
+    singleSteps = GetSingleStep(0);
     menuMode = gInfoMenuMode;
     if (menuMode != 0) {
         return menuMode;
@@ -84,7 +84,7 @@ s32 BuildSingleStepTable(void) {
     gSingleStepTableCount = i;
     if (unlockedCount > 0) {
         do {
-            singleStep = &singleSteps[func_020193bc(i + 1)];
+            singleStep = &singleSteps[GetSingleStepIndexByOrder(i + 1)];
             ((u16 *) gSingleStepTable)[gSingleStepTableCount] = singleStep->mUnk_04;
             gSingleStepTableCount++;
             i++;

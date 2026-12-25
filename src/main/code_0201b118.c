@@ -7,31 +7,31 @@
 #include "main/code_0202d308.h"
 #include "main/code_02053080.h"
 
-char data_020a9834[4] = {0x25, 0, 0, 0};
+char gPercentText[4] = {0x25, 0, 0, 0};
 
-void func_0201b174(void) {
-    struct Unk020d3328 *v1;
-    struct TextParams *v2;
+void PrintRecipeName(void) {
+    struct CookingState *cooking;
+    struct TextParams *params;
 
-    v1 = func_020197fc();
-    if (v1->mUnk_16 == 3) {
-        v2 = SetupTextParams(7);
-        func_020537ac(v2->mString, data_020a9834);
-        func_020537b8(v2->mString, func_02019684(v1->mUnk_04, v1->mUnk_08));
-        CreateTextFromTable(7, data_020d3734);
+    cooking = GetCooking();
+    if (cooking->mCookMode == 3) {
+        params = SetupTextParams(7);
+        func_020537ac(params->mString, gPercentText);
+        func_020537b8(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
+        CreateTextFromTable(7, gStepSelectSubFontFiles);
         return;
     }
-    SetupTextParams(4)->mString = v1->mUnk_24->mUnk_04;
-    CreateTextFromTable(4, data_020d3734);
+    SetupTextParams(4)->mString = cooking->mRecipe->mName;
+    CreateTextFromTable(4, gStepSelectSubFontFiles);
 }
 
-void func_0201b118(void) {
-    struct Unk020d3328 *v1;
+void PrintStepInfo(void) {
+    struct CookingState *cooking;
 
-    v1 = func_020197fc();
+    cooking = GetCooking();
     DeleteTextsOfKind(3);
-    SetupTextParams(5)->mString = v1->mUnk_28->mUnk_10;
-    CreateTextFromTable(5, &data_020d3594);
-    SetupTextParams(6)->mString = v1->mUnk_28->mUnk_14;
-    CreateTextFromTable(6, &data_020d3594);
+    SetupTextParams(5)->mString = cooking->mStepInfo->mTitle;
+    CreateTextFromTable(5, &gStepSelectMainFontFiles);
+    SetupTextParams(6)->mString = cooking->mStepInfo->mInstructions;
+    CreateTextFromTable(6, &gStepSelectMainFontFiles);
 }

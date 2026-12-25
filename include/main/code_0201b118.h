@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern char data_020a9834[];
+extern char gPercentText[];
 
-void func_0201b118(void);
-void func_0201b174(void);
+void PrintStepInfo(void);
+void PrintRecipeName(void);

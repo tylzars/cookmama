@@ -19,188 +19,188 @@
 #include "multiboot_parent_callback_and_block_info.h"
 #include "registers.h"
 
-s32 data_02089748[3] = {0xb, 0x38, -1};
-struct Unk020c8198 data_020c8198[4];
-s32 data_020d3310;
-s32 data_020d3314;
+s32 gMixSkippedGameKinds[3] = {0xb, 0x38, -1};
+struct MultiBootChildRecord gMultiBootChildren[4];
+s32 gErrorMessageIndex;
+s32 gNewRecipeId;
 
-s32 func_02019480(s32 a0) {
-    struct Unk02019480Y *v1;
-    s32 v2;
+s32 GetRecipeIdByOrder(s32 order) {
+    struct SaveData *save;
+    s32 recipe;
 
-    v1 = (struct Unk02019480Y *) GetSaveData();
-    for (v2 = 0; v2 < 0x51; v2++) {
-        if (a0 == v1->mUnk_0c[v2].mUnk_00) {
-            return v2;
+    save = (struct SaveData *) GetSaveData();
+    for (recipe = 0; recipe < 0x51; recipe++) {
+        if (order == save->mRecipes[recipe].mUnlockOrder) {
+            return recipe;
         }
     }
     return 0;
 }
 
-s32 func_0201943c(void) {
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    struct Unk02019480Y *v2;
-    s32 v1;
+s32 GetUnlockedSingleStepCount(void) {
+    s32 order;
+    s32 i;
+    s32 highest;
+    struct SaveData *save;
+    s32 count;
 
-    v1 = func_020193f4();
-    v2 = (struct Unk02019480Y *) GetSaveData();
-    v3 = 0;
-    v4 = 0;
-    if (v1 > 0) {
+    count = GetSingleStepCount();
+    save = (struct SaveData *) GetSaveData();
+    highest = 0;
+    i = 0;
+    if (count > 0) {
         do {
-            v5 = v2->mUnk_ae[v4].mUnk_00;
-            v4++;
-            if (v5 > v3) {
-                v3 = v5;
+            order = save->mSingleSteps[i].mUnlockOrder;
+            i++;
+            if (order > highest) {
+                highest = order;
             }
-        } while (v4 < v1);
+        } while (i < count);
     }
-    return v3;
+    return highest;
 }
 
-s32 func_020193f4(void) {
-    struct Unk02019544 *v1;
-    s32 v2;
-    s32 v3;
+s32 GetSingleStepCount(void) {
+    struct SingleStep *steps;
+    s32 i;
+    s32 count;
 
-    v1 = func_0201955c(0);
-    v2 = 0;
-    v3 = 0;
-    if (v1[0].mUnk_00 != -1) {
+    steps = GetSingleStep(0);
+    i = 0;
+    count = 0;
+    if (steps[0].mRecordKind != -1) {
         do {
-            v2++;
-            v3++;
-        } while (v1[v2].mUnk_00 != -1);
+            i++;
+            count++;
+        } while (steps[i].mRecordKind != -1);
     }
-    return v3;
+    return count;
 }
 
-s32 func_020193bc(s32 a0) {
-    struct Unk02019480Y *v1;
-    s32 v2;
+s32 GetSingleStepIndexByOrder(s32 order) {
+    struct SaveData *save;
+    s32 i;
 
-    v1 = (struct Unk02019480Y *) GetSaveData();
-    v2 = 0;
+    save = (struct SaveData *) GetSaveData();
+    i = 0;
     do {
-        if (a0 == v1->mUnk_ae[v2].mUnk_00) {
-            return v2;
+        if (order == save->mSingleSteps[i].mUnlockOrder) {
+            return i;
         }
-        v2++;
-    } while (v2 < 0x1e);
+        i++;
+    } while (i < 0x1e);
     return 0;
 }
 
-s32 func_02019338(struct BackgroundFileNames *a0) {
-    struct Unk020a7358 *v1;
-    char *v2;
-    char *v3;
-    char *v4;
+BOOL SetRecipeBgFileNumber(struct BackgroundFileNames *background) {
+    struct Recipe *recipe;
+    char *charsName;
+    char *paletteName;
+    char *screenMapName;
 
-    v1 = func_020197fc()->mUnk_24;
-    if (!v1) {
-        return 0;
+    recipe = GetCooking()->mRecipe;
+    if (!recipe) {
+        return FALSE;
     }
-    v2 = a0->mSource.mCharsName;
-    func_020537dc(v2 + (func_020537a0(v2) - 9), v1->mUnk_00, 3);
-    v3 = a0->mSource.mPaletteName;
-    func_020537dc(v3 + (func_020537a0(v3) - 9), v1->mUnk_00, 3);
-    v4 = a0->mSource.mScreenMapName;
-    func_020537dc(v4 + (func_020537a0(v4) - 9), v1->mUnk_00, 3);
-    return 1;
+    charsName = background->mSource.mCharsName;
+    func_020537dc(charsName + (func_020537a0(charsName) - 9), recipe->mNumber, 3);
+    paletteName = background->mSource.mPaletteName;
+    func_020537dc(paletteName + (func_020537a0(paletteName) - 9), recipe->mNumber, 3);
+    screenMapName = background->mSource.mScreenMapName;
+    func_020537dc(screenMapName + (func_020537a0(screenMapName) - 9), recipe->mNumber, 3);
+    return TRUE;
 }
 
-s32 func_020192e8(s32 a0) {
-    struct Unk020d3328 *v1;
-    struct Unk02019480Y *v2;
-    s32 v3;
+s32 RecordRecipeScore(s32 score) {
+    struct CookingState *cooking;
+    struct SaveData *save;
+    s32 mode;
 
-    v1 = func_020197fc();
-    v2 = (struct Unk02019480Y *) GetSaveData();
-    v3 = v1->mUnk_16;
-    if (v3 == 1) {
-        if (v2->mUnk_0c[v1->mUnk_00].mUnk_01 < a0) {
-            v2->mUnk_0c[v1->mUnk_00].mUnk_01 = a0;
+    cooking = GetCooking();
+    save = (struct SaveData *) GetSaveData();
+    mode = cooking->mCookMode;
+    if (mode == 1) {
+        if (save->mRecipes[cooking->mRecipeId].mBestScore < score) {
+            save->mRecipes[cooking->mRecipeId].mBestScore = score;
         }
-    } else if (v3 == 3) {
-        v1->mUnk_0c = a0;
+    } else if (mode == 3) {
+        cooking->mMixScore = score;
     }
     return 0;
 }
 
-s32 func_02019290(void) {
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    struct Unk020d3328 *v1;
+s32 ComputeRecipeScore(void) {
+    s32 doublePercent;
+    s32 result;
+    s32 i;
+    s32 points;
+    s32 count;
+    struct CookingState *cooking;
 
-    v1 = func_020197fc();
-    v2 = v1->mUnk_3a;
-    v3 = 0;
-    v4 = 0;
-    if (v2 > 0) {
+    cooking = GetCooking();
+    count = cooking->mStepCount;
+    points = 0;
+    i = 0;
+    if (count > 0) {
         do {
-            v5 = v1->mUnk_3c[v4].mUnk_04;
-            v4++;
-            v3 += 2 - v5;
-        } while (v4 < v2);
+            result = cooking->mSteps[i].mResult;
+            i++;
+            points += 2 - result;
+        } while (i < count);
     }
-    v6 = v3 * 0x64 / v2;
-    return v6 / 2;
+    doublePercent = points * 0x64 / count;
+    return doublePercent / 2;
 }
 
-void func_020191f0(void) {
-    s32 v1;
-    struct Unk020d3328 *v2;
-    struct Unk02019480Y *v3;
-    s32 v4;
+void UnlockRecipes(void) {
+    s32 order;
+    struct CookingState *cooking;
+    struct SaveData *save;
+    s32 unlockId;
 
-    v1 = func_020194b8() + 1;
-    v2 = func_020197fc();
-    v3 = GetSaveData();
-    if (v2->mUnk_16 != 1) {
+    order = GetUnlockedRecipeCount() + 1;
+    cooking = GetCooking();
+    save = GetSaveData();
+    if (cooking->mCookMode != 1) {
         return;
     }
-    if (v3->mUnk_0c[v2->mUnk_00].mUnk_00 == 0) {
-        v3->mUnk_0c[v2->mUnk_00].mUnk_00 = v1;
-        v3->mUnk_0c[v2->mUnk_00].mUnk_01 = -1;
+    if (save->mRecipes[cooking->mRecipeId].mUnlockOrder == 0) {
+        save->mRecipes[cooking->mRecipeId].mUnlockOrder = order;
+        save->mRecipes[cooking->mRecipeId].mBestScore = -1;
     }
-    v1 = func_020194b8() + 1;
-    v4 = v2->mUnk_24->mUnk_10;
-    if (v4 == 0) {
+    order = GetUnlockedRecipeCount() + 1;
+    unlockId = cooking->mRecipe->mUnlockRecipeId;
+    if (unlockId == 0) {
         return;
     }
-    if (v3->mUnk_0c[v4].mUnk_00 != 0) {
+    if (save->mRecipes[unlockId].mUnlockOrder != 0) {
         return;
     }
-    func_02018efc(v4);
-    v3->mUnk_0c[v2->mUnk_24->mUnk_10].mUnk_00 = v1;
-    v3->mUnk_0c[v2->mUnk_24->mUnk_10].mUnk_01 = -1;
+    SetNewRecipeId(unlockId);
+    save->mRecipes[cooking->mRecipe->mUnlockRecipeId].mUnlockOrder = order;
+    save->mRecipes[cooking->mRecipe->mUnlockRecipeId].mBestScore = -1;
 }
 
-void func_02019118(void) {
-    s32 v4;
-    s32 v5;
-    struct Unk020d3328 *v1;
-    struct Unk02019480Y *v2;
-    struct Unk02019544 *v3;
-    struct Unk020a5780 *v6;
+void UnlockSingleSteps(void) {
+    s32 i;
+    s32 j;
+    struct CookingState *cooking;
+    struct SaveData *save;
+    struct SingleStep *singleSteps;
+    struct StepInfo *info;
 
-    v1 = func_020197fc();
-    v2 = GetSaveData();
-    v3 = func_0201955c(0);
-    if (v1->mUnk_16 != 1) {
+    cooking = GetCooking();
+    save = GetSaveData();
+    singleSteps = GetSingleStep(0);
+    if (cooking->mCookMode != 1) {
         return;
     }
-    for (v4 = 0; v4 < v1->mUnk_3a; v4++) {
-        v6 = func_020195ac(v1->mUnk_3c[v4].mUnk_00);
-        for (v5 = 0; v3[v5].mUnk_00 != -1; v5++) {
-            if (v6->mUnk_04 == func_020195ac(v3[v5].mUnk_04)->mUnk_04) {
-                if (v2->mUnk_ae[v5].mUnk_00 == 0) {
-                    v2->mUnk_ae[v5].mUnk_00 = func_0201943c() + 1;
+    for (i = 0; i < cooking->mStepCount; i++) {
+        info = GetStepInfo(cooking->mSteps[i].mStepId);
+        for (j = 0; singleSteps[j].mRecordKind != -1; j++) {
+            if (info->mGameKind == GetStepInfo(singleSteps[j].mStepId)->mGameKind) {
+                if (save->mSingleSteps[j].mUnlockOrder == 0) {
+                    save->mSingleSteps[j].mUnlockOrder = GetUnlockedSingleStepCount() + 1;
                 }
                 break;
             }
@@ -208,84 +208,86 @@ void func_02019118(void) {
     }
 }
 
-s32 func_0201906c(s32 a0, s32 a1) {
-    s32 v1;
-    struct Unk020d3328 *v2;
-    struct Unk020a5780 *v3;
-    s32 v4;
+// FALSE for a step a mixed dish skips. Without a step id, only the last step (position a0) is checked.
+BOOL IsStepKeptInMix(s32 position, s32 stepId) {
+    BOOL kept;
+    struct CookingState *cooking;
+    struct StepInfo *info;
+    s32 i;
 
-    v1 = 1;
-    v2 = func_020197fc();
-    v3 = func_020195ac(v2->mUnk_24->mUnk_18[a0]);
-    if (a1 == 0) {
-        if (v2->mUnk_24->mUnk_18[a0 + 1] != 0) {
-            return v1;
+    kept = TRUE;
+    cooking = GetCooking();
+    info = GetStepInfo(cooking->mRecipe->mStepIds[position]);
+    if (stepId == 0) {
+        if (cooking->mRecipe->mStepIds[position + 1] != 0) {
+            return kept;
         }
     } else {
-        v3 = func_020195ac(a1);
+        info = GetStepInfo(stepId);
     }
-    for (v4 = 0; data_02089748[v4] != -1; v4++) {
-        if (v3->mUnk_04 == data_02089748[v4]) {
-            v1 = 0;
+    for (i = 0; gMixSkippedGameKinds[i] != -1; i++) {
+        if (info->mGameKind == gMixSkippedGameKinds[i]) {
+            kept = FALSE;
             break;
         }
     }
-    return v1;
+    return kept;
 }
 
-static inline u16 func_02018f1c_rand(u16 a0) {
-    struct RandomState *v1;
+static inline u16 SaveDataRandom(u16 limit) {
+    struct RandomState *random;
 
-    v1 = GetRandomState();
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (a0 == 0) {
-        return v1->mValue >> 0x10;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    if (limit == 0) {
+        return random->mValue >> 0x10;
     }
-    return ((v1->mValue >> 0x10) * a0) >> 0x10;
+    return ((random->mValue >> 0x10) * limit) >> 0x10;
 }
 
-void func_02018f1c(void) {
-    u16 v1;
-    s32 v5;
-    s32 *v2;
-    struct Unk02019480Y *v3;
-    struct Unk02019544 *v4;
-    s32 v6;
-    s32 v7;
+// Clears the save and gives the starter recipes unlock orders in random order.
+void ResetSaveData(void) {
+    u16 usedOrders;
+    s32 starterCount;
+    s32 *starters;
+    struct SaveData *save;
+    struct SingleStep *singleSteps;
+    s32 i;
+    s32 order;
 
-    v1 = 0;
-    v2 = func_02019674(0);
-    v3 = (struct Unk02019480Y *) GetSaveData();
-    v4 = func_0201955c(0);
-    func_020537c4(v3, 0, SAVE_DATA_SIZE);
+    usedOrders = 0;
+    starters = GetStarterRecipeIds(0);
+    save = (struct SaveData *) GetSaveData();
+    singleSteps = GetSingleStep(0);
+    func_020537c4(save, 0, SAVE_DATA_SIZE);
     SetSaveDataMagic();
-    for (v6 = 0; v2[v6] != 0; v6++) {
+    for (i = 0; starters[i] != 0; i++) {
     }
-    v5 = v6;
-    v6 = 0;
-    while (v2[v6] != 0) {
+    starterCount = i;
+    i = 0;
+    while (starters[i] != 0) {
         do {
-            v7 = func_02018f1c_rand(v5) + 1;
-        } while ((v1 & (1 << v7)) != 0);
-        v1 |= 1 << v7;
-        v3->mUnk_0c[v2[v6]].mUnk_00 = v7;
-        v3->mUnk_0c[v2[v6]].mUnk_01 = -1;
-        v6++;
+            order = SaveDataRandom(starterCount) + 1;
+        } while ((usedOrders & (1 << order)) != 0);
+        usedOrders |= 1 << order;
+        save->mRecipes[starters[i]].mUnlockOrder = order;
+        save->mRecipes[starters[i]].mBestScore = -1;
+        i++;
     }
-    for (v6 = 0; v4[v6].mUnk_00 != -1; v6++) {
-        v3->mUnk_ae[v6].mUnk_02 = 0;
+    for (i = 0; singleSteps[i].mRecordKind != -1; i++) {
+        save->mSingleSteps[i].mRecord = 0;
     }
 }
 
-s32 func_02018f0c(void) {
-    return data_020d3314;
+s32 GetNewRecipeId(void) {
+    return gNewRecipeId;
 }
 
-void func_02018efc(s32 a0) {
-    data_020d3314 = a0;
+void SetNewRecipeId(s32 a0) {
+    gNewRecipeId = a0;
 }
 
-s32 func_02018ea0(void) {
+s32 InitErrorScreenDisplay(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
@@ -295,8 +297,8 @@ s32 func_02018ea0(void) {
     return 0x5000400;
 }
 
-void func_02018e44(void) {
-    struct BackgroundFileNames b0[2] = {
+void LoadErrorMessageBg(void) {
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/is/err/bg/errormes_D_bg00*.NCGR", "data/is/err/bg/errormes_D_bg00.NCLR",
           "data/is/err/bg/errormes_D_bg00.NSCR"},
          0,
@@ -309,202 +311,202 @@ void func_02018e44(void) {
          1},
     };
 
-    LoadBackground(&b0[data_020d3310], 0);
+    LoadBackground(&backgrounds[gErrorMessageIndex], NULL);
 }
 
-void func_02018e40(void) {}
+void NopErrorScreenLoad(void) {}
 
-void func_02018e28(void) {
-    func_02018e44();
-    func_02018e40();
+void LoadErrorScreen(void) {
+    LoadErrorMessageBg();
+    NopErrorScreenLoad();
 }
 
-void func_02018e24(void) {}
+void NopErrorScreenExit(void) {}
 
-void func_02018dc0(void) {
-    struct Unk02008cf8B *v1;
+void SetupSaveReadErrorScreen(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_020d3310 = 0;
-    func_02018ea0();
-    func_02018e28();
+    task = GetCurrentTask();
+    gErrorMessageIndex = 0;
+    InitErrorScreenDisplay();
+    LoadErrorScreen();
     AddTask(AdvanceFadeIn, 0xff01);
     AddCommonTasks(0);
-    v1->mUnk_00 = func_02018d50;
-    v1->mUnk_14 = func_02018e24;
+    task->mUnk_00 = NopErrorScreenUpdate;
+    task->mUnk_14 = NopErrorScreenExit;
     SetDisplaysOn(1);
 }
 
-void func_02018d5c(void) {
-    struct Unk02008cf8B *v1;
+void SetupSaveWriteErrorScreen(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_020d3310 = 1;
-    func_02018ea0();
-    func_02018e28();
+    task = GetCurrentTask();
+    gErrorMessageIndex = 1;
+    InitErrorScreenDisplay();
+    LoadErrorScreen();
     AddTask(AdvanceFadeIn, 0xff01);
     AddCommonTasks(0);
-    v1->mUnk_00 = func_02018d50;
-    v1->mUnk_14 = func_02018e24;
+    task->mUnk_00 = NopErrorScreenUpdate;
+    task->mUnk_14 = NopErrorScreenExit;
     SetDisplaysOn(1);
 }
 
-void func_02018d50(void) {
+void NopErrorScreenUpdate(void) {
     GetCurrentTask();
 }
 
-void func_02018cc8(s32 a0) {
-    u16 v1;
+void AcceptMultiBootChildRequest(s32 aid) {
+    u16 keepMask;
 
-    if (MB_CommResponseRequest(a0, 1) != 0) {
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_ACCEPT) != 0) {
         return;
     }
-    v1 = ~(1 << a0);
-    func_0201801c();
-    data_020c8188.mUnk_02 &= v1;
-    data_020c8188.mUnk_04 &= v1;
-    data_020c8188.mUnk_06 &= v1;
-    data_020c8188.mUnk_08 &= v1;
-    data_020c8188.mUnk_0a &= v1;
-    data_020c8188.mUnk_0c &= v1;
-    func_02018004();
-    MB_DisconnectChild(a0);
+    keepMask = ~(1 << aid);
+    SaveAndDisableInterrupts();
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    RestoreSavedInterrupts();
+    MB_DisconnectChild(aid);
 }
 
-s32 func_02018c0c(s32 a0) {
-    u16 v1;
-    struct Unk02018c0cZ b0;
+s32 GetMultiBootChildState(s32 aid) {
+    u16 aidBit;
+    struct MultiBootHeaderCopy header;
 
-    func_0201801c();
-    v1 = 1 << a0;
-    if ((data_020c8188.mUnk_02 & v1) == 0) {
-        func_02018004();
+    SaveAndDisableInterrupts();
+    aidBit = 1 << aid;
+    if ((gMultiBootHeader.mMask & aidBit) == 0) {
+        RestoreSavedInterrupts();
         return 0;
     }
-    MI_CpuCopy8(&data_020c8188, &b0, 0xe);
-    func_02018004();
-    if ((b0.mUnk_04 & v1) != 0) {
+    MI_CpuCopy8(&gMultiBootHeader, &header, 0xe);
+    RestoreSavedInterrupts();
+    if ((header.mUnk_04 & aidBit) != 0) {
         return 2;
     }
-    if ((b0.mUnk_06 & v1) != 0) {
+    if ((header.mUnk_06 & aidBit) != 0) {
         return 3;
     }
-    if ((b0.mUnk_08 & v1) != 0) {
+    if ((header.mUnk_08 & aidBit) != 0) {
         return 4;
     }
-    if ((b0.mUnk_0a & v1) != 0) {
+    if ((header.mUnk_0a & aidBit) != 0) {
         return 5;
     }
-    return (b0.mUnk_0c & v1) != 0 ? 6 : 1;
+    return (header.mUnk_0c & aidBit) != 0 ? 6 : 1;
 }
 
-void func_020187d8(s32 a0, s32 a1, struct Unk020187d8 *a2) {
-    u16 v1;
-    u8 *v2;
-    u16 v5;
+void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent *event) {
+    u16 keepMask;
+    u8 *childUser;
+    u16 errorKeepMask;
 
-    switch (a1) {
+    switch (code) {
         case 2:
-            if (func_020166bc() != 9) {
+            if (GetWirelessState() != 9) {
                 return;
             }
-            data_020c8188.mUnk_02 = data_020c8188.mUnk_02 | (1 << a0);
-            data_020c8198[a0 - 1].mUnk_16[0] = a2->mUnk_0a;
-            data_020c8198[a0 - 1].mUnk_16[1] = a2->mUnk_0b;
-            data_020c8198[a0 - 1].mUnk_16[2] = a2->mUnk_0c;
-            data_020c8198[a0 - 1].mUnk_16[3] = a2->mUnk_0d;
-            data_020c8198[a0 - 1].mUnk_16[4] = a2->mUnk_0e;
-            data_020c8198[a0 - 1].mUnk_16[5] = a2->mUnk_0f;
-            data_020c8198[a0 - 1].mUnk_1c = a0;
+            gMultiBootHeader.mMask = gMultiBootHeader.mMask | (1 << aid);
+            gMultiBootChildren[aid - 1].mMacAddress[0] = event->mUnk_0a;
+            gMultiBootChildren[aid - 1].mMacAddress[1] = event->mUnk_0b;
+            gMultiBootChildren[aid - 1].mMacAddress[2] = event->mUnk_0c;
+            gMultiBootChildren[aid - 1].mMacAddress[3] = event->mUnk_0d;
+            gMultiBootChildren[aid - 1].mMacAddress[4] = event->mUnk_0e;
+            gMultiBootChildren[aid - 1].mMacAddress[5] = event->mUnk_0f;
+            gMultiBootChildren[aid - 1].mAid = aid;
             return;
         case 3:
-            if (func_02018c0c(a0) == 6) {
+            if (GetMultiBootChildState(aid) == 6) {
                 return;
             }
-            v1 = ~(1 << a0);
-            func_0201801c();
-            data_020c8188.mUnk_02 &= v1;
-            data_020c8188.mUnk_04 &= v1;
-            data_020c8188.mUnk_06 &= v1;
-            data_020c8188.mUnk_08 &= v1;
-            data_020c8188.mUnk_0a &= v1;
-            data_020c8188.mUnk_0c &= v1;
-            func_02018004();
+            keepMask = ~(1 << aid);
+            SaveAndDisableInterrupts();
+            gMultiBootHeader.mMask &= keepMask;
+            gMultiBootHeader.mRequestedMask &= keepMask;
+            gMultiBootHeader.mDownloadPendingMask &= keepMask;
+            gMultiBootHeader.mDownloadStartedMask &= keepMask;
+            gMultiBootHeader.mSendCompleteMask &= keepMask;
+            gMultiBootHeader.mBootedMask &= keepMask;
+            RestoreSavedInterrupts();
             return;
         case 0xa:
-            if (func_020166bc() != 9 && func_020166bc() != 0xa) {
-                func_020184d4(a0);
+            if (GetWirelessState() != 9 && GetWirelessState() != 0xa) {
+                RefuseMultiBootChild(aid);
                 return;
             }
-            data_020c8188.mUnk_02 = data_020c8188.mUnk_02 & ~(1 << a0);
-            data_020c8188.mUnk_04 = data_020c8188.mUnk_04 | (1 << a0);
-            func_02018cc8(a0);
-            v2 = MB_CommGetChildUser(a0);
-            if (v2 == 0) {
+            gMultiBootHeader.mMask = gMultiBootHeader.mMask & ~(1 << aid);
+            gMultiBootHeader.mRequestedMask = gMultiBootHeader.mRequestedMask | (1 << aid);
+            AcceptMultiBootChildRequest(aid);
+            childUser = MB_CommGetChildUser(aid);
+            if (childUser == NULL) {
                 return;
             }
-            MI_CpuCopy8(v2, &data_020c8198[a0 - 1], 0x16);
+            MI_CpuCopy8(childUser, &gMultiBootChildren[aid - 1], 0x16);
             return;
         case 0xe:
-            data_020c8188.mUnk_04 = data_020c8188.mUnk_04 & ~(1 << a0);
-            data_020c8188.mUnk_06 = data_020c8188.mUnk_06 | (1 << a0);
-            if (data_020c8180 != 0) {
-                func_02018398(a0);
+            gMultiBootHeader.mRequestedMask = gMultiBootHeader.mRequestedMask & ~(1 << aid);
+            gMultiBootHeader.mDownloadPendingMask = gMultiBootHeader.mDownloadPendingMask | (1 << aid);
+            if (gMultiBootAutoDownload != FALSE) {
+                StartMultiBootChildDownload(aid);
                 return;
             }
-            if (func_020166bc() != 0xa) {
+            if (GetWirelessState() != 0xa) {
                 return;
             }
-            func_02018398(a0);
+            StartMultiBootChildDownload(aid);
             return;
         case 6:
-            data_020c8188.mUnk_06 = data_020c8188.mUnk_06 & ~(1 << a0);
-            data_020c8188.mUnk_08 = data_020c8188.mUnk_08 | (1 << a0);
+            gMultiBootHeader.mDownloadPendingMask = gMultiBootHeader.mDownloadPendingMask & ~(1 << aid);
+            gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask | (1 << aid);
             return;
         case 7:
-            data_020c8188.mUnk_08 = data_020c8188.mUnk_08 & ~(1 << a0);
-            data_020c8188.mUnk_0a = data_020c8188.mUnk_0a | (1 << a0);
-            func_0201678c(9);
+            gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask & ~(1 << aid);
+            gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask | (1 << aid);
+            SetWirelessState(9);
             return;
         case 9:
-            data_020c8188.mUnk_0a = data_020c8188.mUnk_0a & ~(1 << a0);
-            data_020c8188.mUnk_0c = data_020c8188.mUnk_0c | (1 << a0);
-            if (data_020c8188.mUnk_0a != 0) {
+            gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask & ~(1 << aid);
+            gMultiBootHeader.mBootedMask = gMultiBootHeader.mBootedMask | (1 << aid);
+            if (gMultiBootHeader.mSendCompleteMask != 0) {
                 return;
             }
-            if (func_020166bc() != 0xb) {
+            if (GetWirelessState() != 0xb) {
                 return;
             }
             MB_EndToIdle();
             return;
         case 0xc:
-            func_0201803c();
-            if (func_020166bc() == 0xb) {
-                func_0201678c(0xc);
+            FreeMultiBootFileBuffer();
+            if (GetWirelessState() == 0xb) {
+                SetWirelessState(0xc);
                 return;
             }
-            func_0201678c(0);
+            SetWirelessState(0);
             return;
         case 0xd:
-            switch (a2->mUnk_00) {
+            switch (event->mUnk_00) {
                 case 8:
-                    if (func_020166bc() == 0xa) {
-                        func_0201678c(9);
+                    if (GetWirelessState() == 0xa) {
+                        SetWirelessState(9);
                     }
-                    v5 = ~(1 << a0);
-                    func_0201801c();
-                    data_020c8188.mUnk_02 &= v5;
-                    data_020c8188.mUnk_04 &= v5;
-                    data_020c8188.mUnk_06 &= v5;
-                    data_020c8188.mUnk_08 &= v5;
-                    data_020c8188.mUnk_0a &= v5;
-                    data_020c8188.mUnk_0c &= v5;
-                    func_02018004();
+                    errorKeepMask = ~(1 << aid);
+                    SaveAndDisableInterrupts();
+                    gMultiBootHeader.mMask &= errorKeepMask;
+                    gMultiBootHeader.mRequestedMask &= errorKeepMask;
+                    gMultiBootHeader.mDownloadPendingMask &= errorKeepMask;
+                    gMultiBootHeader.mDownloadStartedMask &= errorKeepMask;
+                    gMultiBootHeader.mSendCompleteMask &= errorKeepMask;
+                    gMultiBootHeader.mBootedMask &= errorKeepMask;
+                    RestoreSavedInterrupts();
                     break;
                 case 1:
                 case 2:
                 case 9:
-                    func_0201678c(4);
+                    SetWirelessState(4);
                     break;
             }
             return;

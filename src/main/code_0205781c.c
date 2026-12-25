@@ -97,7 +97,7 @@ s32 func_02057fd8(void) {
         v1->mUnk_20->mY = v10 / 0x1000 + 0x60;
         for (v4 = 0; v4 < 8; v4++) {
             v11 = v4 * 0x10000 / 8;
-            if (func_020197fc()->mUnk_14 == 2) {
+            if (GetCooking()->mUnk_14 == 2) {
                 v13 = data_0207c53c->mUnk_00[(v11 >> 4 << 1) + 1] << 4;
                 v1->mUnk_1c[v4 + 3]->mUnk_06 = v13 / 0x1000 + 0x80;
                 v14 = -data_0207c53c->mUnk_00[v11 >> 4 << 1] << 4;
@@ -210,7 +210,7 @@ s32 func_02057b18(void) {
         v1->mUnk_20->mY = v10 / 0x1000 + 0x60;
         for (v4 = 0; v4 < 8; v4++) {
             v11 = v4 * 0x10000 / 8;
-            if (func_020197fc()->mUnk_14 == 2) {
+            if (GetCooking()->mUnk_14 == 2) {
                 v13 = data_0207c53c->mUnk_00[(v11 >> 4 << 1) + 1] << 4;
                 v1->mUnk_1c[v4 + 3]->mUnk_06 = v13 / 0x1000 + 0x80;
                 v14 = -data_0207c53c->mUnk_00[v11 >> 4 << 1] << 4;
@@ -293,17 +293,17 @@ void func_020579f4(void) {
 }
 
 void func_0205799c(void) {
-    struct Unk020d3328 *v1;
+    struct CookingState *v1;
 
-    v1 = func_020197fc();
+    v1 = GetCooking();
     FreeMemoryAndClearPointer((s32 *) (&data_02111840));
     DeleteAllTexts();
-    if (v1->mUnk_16 == 1 && v1->mUnk_14 != 3) {
+    if (v1->mCookMode == 1 && v1->mUnk_14 != 3) {
         FreePicturesWithoutFlags(0x2000);
     } else {
         FreeAllPictures();
         func_02056f88();
-        v1->mUnk_17c = 0;
+        v1->mExitCallback = 0;
     }
     func_02057860();
 }
@@ -327,12 +327,12 @@ s32 func_020578d4(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    if (func_020197fc()->mUnk_14 == 3) {
+    if (GetCooking()->mUnk_14 == 3) {
         LoadBackground(&b0[2], 0);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     } else {
-        func_02019338(&b0[0]);
-        func_02019338(&b0[1]);
+        SetRecipeBgFileNumber(&b0[0]);
+        SetRecipeBgFileNumber(&b0[1]);
         LoadBackground(&b0[0], 0);
         LoadBackground(&b0[1], 0);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
@@ -366,7 +366,7 @@ void func_0205781c(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_021118ac);
+    PrintStepTitle(&data_021118ac);
     AddTask(func_02038288, 0x15);
     func_02038394(0xe10);
     func_02057754();

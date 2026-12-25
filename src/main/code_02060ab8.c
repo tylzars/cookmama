@@ -370,14 +370,14 @@ void func_02060d28(void) {
 
 void func_02060ccc(void) {
     void (**v1)();
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 5;
+    v2 = GetCooking();
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 5;
     }
-    func_02019b4c(data_02112530);
+    PrintStepTitle(data_02112530);
     AddTask(func_02038288, 0x15);
     func_02038394(0x708);
     func_02060ab8();

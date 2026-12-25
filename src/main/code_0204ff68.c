@@ -28,7 +28,7 @@
 struct Unk0204ff68W data_020bab28[4] = {
     {0x88, 0x27, 0xb8, 0x97}, {0x24, 0x83, 0x94, 0xb3}, {8, 0x27, 0x38, 0x97}, {0x24, 0xf, 0x94, 0x3f}};
 struct Unk0204faf0S data_021105ec;
-struct Unk0210b878B *data_021108b8;
+struct StageProgress *data_021108b8;
 
 u8 data_020babc8[32] = "data/com/bg/MG_bg03_a00b.NCLR";
 s32 data_021105e8;
@@ -67,7 +67,7 @@ void func_0205094c(void) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk0210b878B *v5;
+    struct StageProgress *v5;
     s32 v6;
     struct Unk021108c4 *v7;
 
@@ -76,16 +76,16 @@ void func_0205094c(void) {
     v3 = v1->mUnk_30;
     if (v3 == v2) {
         v5 = data_021108b8;
-        if (v5->mUnk_01 - 1 <= v5->mUnk_00) {
-            v5->mUnk_04 = 2;
+        if (v5->mStageCount - 1 <= v5->mStageIndex) {
+            v5->mOutcome = 2;
         }
         v4 = 0;
     } else if (v3 >= v2 / 2) {
         v4 = 1;
-        data_021108b8->mUnk_04 = v4;
+        data_021108b8->mOutcome = v4;
     } else {
         v4 = 2;
-        data_021108b8->mUnk_04 = 1;
+        data_021108b8->mOutcome = 1;
     }
     func_0203773c(v4);
     v6 = 0;
@@ -108,10 +108,10 @@ void func_02050918(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -120,7 +120,7 @@ void func_02050870(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 2) {
         v2 = 1;
     }
@@ -252,7 +252,7 @@ void func_02050560(void) {
 }
 
 s32 func_0205054c(void) {
-    return func_02019b4c(&data_02110850);
+    return PrintStepTitle(&data_02110850);
 }
 
 void func_02050234(void) {

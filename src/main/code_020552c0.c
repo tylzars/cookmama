@@ -59,7 +59,7 @@ void func_02055ddc(void) {
 
 void func_02055a6c(void) {
     struct Unk0205596cZ *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     struct TouchState *v4;
     s32 v5;
@@ -79,7 +79,7 @@ void func_02055a6c(void) {
     s32 v20;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     v4 = GetTouch();
     v3 = v1->mUnk_30;
     if (v3 == 0) {
@@ -104,8 +104,8 @@ void func_02055a6c(void) {
         v7->mX = v5;
         v9 = v5 - v8;
         if (v1->mUnk_38 != 0x200) {
-            if (v2->mUnk_16 == 4) {
-                v10 = v2->mUnk_30.mUnk_00;
+            if (v2->mCookMode == 4) {
+                v10 = v2->mStage.mStageIndex;
                 v11 = (v9 < 0 ? -v9 : v9) / (v10 + 4);
                 v1->mUnk_38 = v11 * (v10 + 1) + v1->mUnk_38;
             } else {
@@ -164,43 +164,43 @@ void func_02055a6c(void) {
 
 void func_0205596c(void) {
     struct Unk0205596cZ *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_34 == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v2->mUnk_30.mUnk_00;
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v2->mStage.mStageIndex;
             if (v1->mUnk_2c >= v1->mUnk_40) {
-                if (v2->mUnk_30.mUnk_00 == v2->mUnk_30.mUnk_01 - 1) {
-                    v2->mUnk_30.mUnk_04 = 2;
+                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
+                    v2->mStage.mOutcome = 2;
                 }
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
-                v2->mUnk_30.mUnk_04 = 1;
-                func_02019818(2);
+                v2->mStage.mOutcome = 1;
+                RecordStepResult(2);
             }
         } else {
             v3 = v1->mUnk_40;
             v4 = v1->mUnk_2c;
             if (v4 == v3) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
                 v5 = v3 << 3;
                 if (v4 >= v5 / 0xa) {
-                    func_02019818(1);
+                    RecordStepResult(1);
                 } else {
-                    func_02019818(2);
+                    RecordStepResult(2);
                 }
             }
         }
     }
     v1->mUnk_34 = v1->mUnk_34 + 1;
-    if (func_02019808() == 3) {
-        data_021115c4 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_021115c4 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
@@ -368,7 +368,7 @@ void func_02055474(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_021114f0);
+    PrintStepTitle(&data_021114f0);
     AddTask(func_02038288, 0x15);
     func_02038394(0x4b0);
     func_020553c0();

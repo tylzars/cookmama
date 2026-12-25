@@ -51,7 +51,7 @@ void AdvanceOpeningButton(void) {
     struct Unk0210bc6c *pulseShrinkX;
     struct Unk0210bc6c *pulseShrinkY;
 
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -167,7 +167,7 @@ void AdvanceOpeningFade(void) {
     struct OpeningFadeWork *work;
     s32 state;
 
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -216,16 +216,16 @@ s32 GetCompletionFlags(void) {
     s32 unlockedCount;
 
     flags = 0;
-    func_020193f4();
-    func_02019758(flags);
+    GetSingleStepCount();
+    GetRecipe(flags);
     GetSaveData();
     GetSaveData();
-    func_0201955c(flags);
-    if (func_020194b8() == 0x4c) {
+    GetSingleStep(flags);
+    if (GetUnlockedRecipeCount() == 0x4c) {
         flags = 1;
     }
-    unlockedCount = func_0201943c();
-    if (unlockedCount == func_020193f4()) {
+    unlockedCount = GetUnlockedSingleStepCount();
+    if (unlockedCount == GetSingleStepCount()) {
         flags += 2;
     }
     return flags;
@@ -233,24 +233,24 @@ s32 GetCompletionFlags(void) {
 
 void RecipeSelectInit(void) {
     struct Unk02008cf8B *task;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
 
     task = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     gRecipeSelectNextScene = NULL;
     gConfirmingMix = FALSE;
     gSelectedRecipe = 0;
     gNewRecipeShowing = FALSE;
     gRecipeCloseRequested = FALSE;
     gRecipeSelectState = 0;
-    if (cooking->mUnk_16 == 3) {
+    if (cooking->mCookMode == 3) {
         if (gFirstMixRecipe != 0) {
             BuildRecipeTable(RECIPE_TABLE_MIX_WITH);
         } else {
             BuildRecipeTable(RECIPE_TABLE_MIX_BASE);
         }
     } else {
-        cooking->mUnk_16 = 1;
+        cooking->mCookMode = 1;
         BuildRecipeTable(RECIPE_TABLE_ALL);
     }
     RecipeSelectInitDisplay();
@@ -324,7 +324,7 @@ void RecipeSelectLoadBg(s32 layout) {
 
     switch (layout) {
         case 0:
-            if (func_020197fc()->mUnk_16 == 3) {
+            if (GetCooking()->mCookMode == 3) {
                 LoadBackground(&backgrounds[0], 0);
             } else {
                 LoadBackground(&backgrounds[1], 0);
@@ -335,7 +335,7 @@ void RecipeSelectLoadBg(s32 layout) {
             break;
         case 1:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            if (func_020197fc()->mUnk_16 == 3) {
+            if (GetCooking()->mCookMode == 3) {
                 LoadBackground(&backgrounds[0], 0);
             } else {
                 LoadBackground(&backgrounds[1], 0);

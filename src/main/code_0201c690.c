@@ -30,12 +30,12 @@ void *StartSteam(u8 *files) {
     s32 puffIndex;
     struct SteamPuffWorkView *puffWork;
     s32 puffCount;
-    struct Unk020d3328 *cooking;
-    struct Unk020a7358 *recipe;
+    struct CookingState *cooking;
+    struct Recipe *recipe;
 
-    cooking = func_020197fc();
-    if (func_020197fc()->mUnk_16 == 1) {
-        recipe = cooking->mUnk_24;
+    cooking = GetCooking();
+    if (GetCooking()->mCookMode == 1) {
+        recipe = cooking->mRecipe;
         kind = recipe->mUnk_14;
         if (kind == 5) {
             return recipe;
@@ -48,11 +48,11 @@ void *StartSteam(u8 *files) {
     puffIndex = 0;
     if (puffCount > 0) {
         do {
-            if (func_020197fc()->mUnk_16 == 3) {
+            if (GetCooking()->mCookMode == 3) {
                 puffWork = (struct SteamPuffWorkView *) AddTask(AdvanceSteamGrowPuff, 0x10);
             } else {
                 puffWork = (struct SteamPuffWorkView *) AddTask(AdvanceSteamPuff, 0x10);
-                puffWork->mAreaIndex = cooking->mUnk_24->mUnk_14;
+                puffWork->mAreaIndex = cooking->mRecipe->mUnk_14;
             }
             puffIndex++;
             puffWork->mFiles = files;
@@ -229,8 +229,8 @@ void StepSelectInit(void) {
     struct Unk02008cf8B *task;
 
     task = GetCurrentTask();
-    data_020d34b8 = NULL;
-    data_020d34b0 = -1;
+    gStepSelectNextScene = NULL;
+    gStepSelectState = STEP_SELECT_LOADING;
     StepSelectInitDisplay();
     StepSelectLoadBg();
     StepSelectLoad();
@@ -251,7 +251,7 @@ void StepSelectUpdate(void) {
     void (*nextScene)();
 
     task = GetCurrentTask();
-    nextScene = data_020d34b8;
+    nextScene = gStepSelectNextScene;
     if (nextScene != NULL) {
         task->mUnk_1c = nextScene;
         task->mUnk_00 = FadeOutToNextScene;
@@ -265,7 +265,7 @@ void StepSelectExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    files = &data_020d34c4;
+    files = &gStepSelectFiles;
     fileIndex = 0;
     do {
         ReleasePictureFiles(files);
@@ -329,7 +329,7 @@ void StepSelectLoad(void) {
     };
 
     for (fileIndex = 0; fileIndex < 7; fileIndex++) {
-        LoadPictureFiles(&fileNames[fileIndex], &(&data_020d34c4)[fileIndex]);
+        LoadPictureFiles(&fileNames[fileIndex], &(&gStepSelectFiles)[fileIndex]);
     }
     LoadPaletteRange(1, 2, 5, 3, gCookUOj00NclrName);
     LoadPaletteRange(1, 2, 3, 1, gInfoU03Oj000NclrName);

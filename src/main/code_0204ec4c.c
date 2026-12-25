@@ -26,13 +26,13 @@ static inline u16 func_0204ec4c_inline(u16 a0) {
 
 void func_0204ec4c(void) {
     struct Unk0204de70S *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     s16 v4;
     s16 v5;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     for (v3 = 0; v3 < 3; v3++) {
         data_0211031c.mUnk_00[v3] = CreatePicture(1, &data_021103e0, v3, -1, 0xa);
         PlacePicture(data_0211031c.mUnk_00[v3], 0x80, 0x60, (s16) (v3 * 2 + 0x14));

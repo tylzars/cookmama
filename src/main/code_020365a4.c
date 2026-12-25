@@ -127,10 +127,10 @@ void MeltButterWaitEnd(void) {
             shrunk->mScaleY = shrunk->mScaleX;
         }
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     work->mUnk_10 = 1;
 }
 
@@ -195,16 +195,16 @@ void MeltButterAddTrailSprite(void) {
 
 void PanFryInit(void) {
     struct Unk02008cf8B *task;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 variant;
     struct RandomState *random;
     u16 index;
     s32 recipeIndex;
 
     task = GetCurrentTask();
-    cooking = func_020197fc();
-    gPanFryStage = &cooking->mUnk_30;
-    if (cooking->mUnk_16 != 4) {
+    cooking = GetCooking();
+    gPanFryStage = &cooking->mStage;
+    if (cooking->mCookMode != 4) {
         variant = cooking->mUnk_14;
         if (variant >= 0xc) {
             variant = 0xb;
@@ -216,9 +216,9 @@ void PanFryInit(void) {
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
             index = (u32) ((random->mValue >> 0x10) * 0xc) >> 0x10;
             gPanFryRecipeIndex = index;
-        } while (index == 3 || index == 9 || (gPanFryStage->mUnk_00 != 0 && gPanFryRecipes[index].mNoteCount <= 8));
+        } while (index == 3 || index == 9 || (gPanFryStage->mStageIndex != 0 && gPanFryRecipes[index].mNoteCount <= 8));
     }
-    cooking->mUnk_30.mUnk_01 = 3;
+    cooking->mStage.mStageCount = 3;
     recipeIndex = gPanFryRecipeIndex;
     gPanFryRecipe = &gPanFryRecipes[recipeIndex];
     gPanFryNoteList = &gPanFryNotes[recipeIndex];
@@ -338,7 +338,7 @@ void PanFryStart(void) {
     work->mButtonCount = 0;
     work->mIngredientIndex = 0;
     work->mPressTimer = 0;
-    work->mSpeed = gPanFryStage->mUnk_00 + 1;
+    work->mSpeed = gPanFryStage->mStageIndex + 1;
     for (i = 0; i < 0x14; i++) {
         gPanFryNoteStates[i] = 0;
     }
@@ -366,7 +366,7 @@ void PanFryCreateNotePictures(void) {
     struct Unk0210bc6c *judge;
 
     files = func_020383b0();
-    func_02019b4c(&gPanFryFontFiles);
+    PrintStepTitle(&gPanFryFontFiles);
     back = CreatePicture(4, &gPanFryUp00Files, 0, -1, 0);
     gPanFryPictures.mUnk_b8 = back;
     PlacePicture(back, 0x80, 0x60, 2);

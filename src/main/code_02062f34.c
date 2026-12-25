@@ -214,7 +214,7 @@ void func_0206365c(void) {
         }
     }
     v1->mUnk_60 = v1->mUnk_60 + 1;
-    if (v1->mUnk_60 < 5 || func_020197fc()->mUnk_16 == 4) {
+    if (v1->mUnk_60 < 5 || GetCooking()->mCookMode == 4) {
         v1->mUnk_64 = 0;
         return;
     }
@@ -227,13 +227,13 @@ void func_02063650(void) {
 
 void func_020635a8(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_02112780 = 0;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 5;
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 5;
     }
     func_020634c8();
     func_0206343c();
@@ -319,14 +319,14 @@ void func_02063408(void) {
 
 void func_0206335c(void) {
     struct Unk0206335cY *v1 = GetCurrentTask();
-    struct Unk020d3328 *v2 = func_020197fc();
+    struct CookingState *v2 = GetCooking();
     s32 b0[5] = {40, 30, 25, 20, 15};
 
-    func_02019b4c(&data_02112924);
+    PrintStepTitle(&data_02112924);
     AddTask(func_02038288, 0x15);
     func_02038394(0x4b0);
-    if (v2->mUnk_16 == 4) {
-        data_0211277c = b0[v2->mUnk_30.mUnk_00];
+    if (v2->mCookMode == 4) {
+        data_0211277c = b0[v2->mStage.mStageIndex];
     } else {
         data_0211277c = 0x28;
     }
@@ -408,7 +408,7 @@ void func_02063010(void) {
         return;
     }
     if (func_02038374() != 2 && v1->mUnk_60 + v1->mUnk_64 != 4) {
-        if (func_020197fc()->mUnk_16 != 4) {
+        if (GetCooking()->mCookMode != 4) {
             return;
         }
         if (v1->mUnk_64 == 0) {
@@ -422,37 +422,37 @@ void func_02063010(void) {
 
 void func_02062f34(void) {
     struct Unk02062f34Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_6c == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v2->mUnk_30.mUnk_00;
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v2->mStage.mStageIndex;
             if (v1->mUnk_60 == 4) {
-                if (v2->mUnk_30.mUnk_00 == v2->mUnk_30.mUnk_01 - 1) {
-                    v2->mUnk_30.mUnk_04 = 2;
+                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
+                    v2->mStage.mOutcome = 2;
                 }
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
-                v2->mUnk_30.mUnk_04 = 1;
-                func_02019818(2);
+                v2->mStage.mOutcome = 1;
+                RecordStepResult(2);
             }
         } else {
             v3 = v1->mUnk_60;
             if (v3 == 4) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (v3 == 3) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         }
     }
     v1->mUnk_6c = v1->mUnk_6c + 1;
-    if (func_02019808() == 3) {
-        data_02112780 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02112780 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }

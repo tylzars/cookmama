@@ -18,207 +18,209 @@
 #include "main/code_0202dfd8.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
-s32 data_020c8180;
-struct Unk020c8188 data_020c8188;
+s32 gMultiBootAutoDownload;
+struct MultiBootParentHeader gMultiBootHeader;
 
-const u8 data_02080acc[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 data_020c8210[45312];
+const u8 gZeroBytes[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 gMultiBootWork[45312];
 
-static inline void clearChildBit(s32 a0) {
-    u16 v1 = ~a0;
+static inline void clearChildBit(s32 aidBit) {
+    u16 keepMask = ~aidBit;
 
-    func_0201801c();
-    data_020c8188.mUnk_02 &= v1;
-    data_020c8188.mUnk_04 &= v1;
-    data_020c8188.mUnk_06 &= v1;
-    data_020c8188.mUnk_08 &= v1;
-    data_020c8188.mUnk_0a &= v1;
-    data_020c8188.mUnk_0c &= v1;
-    func_02018004();
+    SaveAndDisableInterrupts();
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    RestoreSavedInterrupts();
 }
 
-static inline void dropChild(s32 a0, s32 a1) {
-    clearChildBit(a1);
-    MB_DisconnectChild(a0);
+static inline void dropChild(s32 aid, s32 aidBit) {
+    clearChildBit(aidBit);
+    MB_DisconnectChild(aid);
 }
 
-s32 func_02018708(struct Unk0201790cY *a0, s32 a1, s32 a2) {
-    s32 v1;
-    MBUserInfo v2;
+s32 InitMultiBootParentComm(struct OwnerNickName *nickName, s32 nameLength, s32 favoriteColor) {
+    s32 tgid;
+    MBUserInfo userInfo;
 
-    MI_CpuCopy8(a0, v2.mName, a1 << 1);
-    v2.mUnk_00 = (u8) a2;
-    v2.mNameLength = a1;
-    v2.mUnk_00b = 0;
-    MI_CpuCopy8(data_02080acc, &data_020c8188, 0xe);
-    v1 = func_02016808();
-    MI_CpuFill8(data_020c8210, 0, 0xb100);
-    if (MB_Init((u32) data_020c8210, &v2, 0x218, v1, 2) != 0) {
+    MI_CpuCopy8(nickName, userInfo.mName, nameLength << 1);
+    userInfo.mUnk_00 = (u8) favoriteColor;
+    userInfo.mNameLength = nameLength;
+    userInfo.mUnk_00b = 0;
+    MI_CpuCopy8(gZeroBytes, &gMultiBootHeader, 0xe);
+    tgid = GetNextTgid();
+    MI_CpuFill8(gMultiBootWork, 0, 0xb100);
+    if (MB_Init((u32) gMultiBootWork, &userInfo, 0x218, tgid, 2) != 0) {
         return -1;
     }
     MB_SetParentCommParam(0x100, 4);
-    MB_CommSetParentStateCallback((void (*)()) func_020187d8);
-    func_0201678c(1);
+    MB_CommSetParentStateCallback((void (*)()) MultiBootParentStateCallback);
+    SetWirelessState(1);
     return 0;
 }
 
-s32 func_020185f4(u8 *a0) {
-    s32 v1;
-    u8 *v2;
-    FSFile b0;
+BOOL RegisterMultiBootFile(u8 *registry) {
+    s32 size;
+    u8 *buffer;
+    FSFile file;
 
-    func_0201678c(9);
-    if (*(s32 *) (a0) == 0) {
-        func_0201678c(4);
-        return 0;
+    SetWirelessState(9);
+    if (*(s32 *) (registry) == 0) {
+        SetWirelessState(4);
+        return FALSE;
     }
-    FS_InitFile(&b0);
-    if (FS_OpenFile(&b0, *(char **) a0) == 0) {
-        func_0201678c(4);
-        return 0;
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, *(char **) registry) == 0) {
+        SetWirelessState(4);
+        return FALSE;
     }
-    v1 = MB_GetSegmentLength(&b0);
-    if (v1 == 0) {
-        func_0201678c(4);
-        return 0;
+    size = MB_GetSegmentLength(&file);
+    if (size == 0) {
+        SetWirelessState(4);
+        return FALSE;
     }
-    v2 = AllocMemory(v1, 0, 0x10);
-    data_020c8184 = v2;
-    if (v2 == 0) {
-        return 0;
+    buffer = AllocMemory(size, 0, 0x10);
+    gMultiBootFileBuffer = buffer;
+    if (buffer == NULL) {
+        return FALSE;
     }
-    if (MB_ReadSegment(&b0, v2, v1) == 0) {
-        FS_CloseFile(&b0);
+    if (MB_ReadSegment(&file, buffer, size) == 0) {
+        FS_CloseFile(&file);
     }
-    if (MB_RegisterFile(a0, (SegmentBuffer *) data_020c8184) == 0) {
-        FS_CloseFile(&b0);
-        func_0201678c(4);
-        return 0;
+    if (MB_RegisterFile(registry, (SegmentBuffer *) gMultiBootFileBuffer) == 0) {
+        FS_CloseFile(&file);
+        SetWirelessState(4);
+        return FALSE;
     }
-    FS_CloseFile(&b0);
-    return 1;
+    FS_CloseFile(&file);
+    return TRUE;
 }
 
-s32 func_020185bc(s32 a0) {
-    u16 v1;
+s32 GetLowestSetBit(s32 mask) {
+    u16 bit;
 
-    for (v1 = 0; v1 < 0x10; v1++) {
-        if ((a0 & (1 << v1)) != 0) {
-            return (u16) (s32) v1;
+    for (bit = 0; bit < 0x10; bit++) {
+        if ((mask & (1 << bit)) != 0) {
+            return (u16) (s32) bit;
         }
     }
     return 0;
 }
 
-void func_020184d4(s32 a0) {
-    s32 v1;
+void RefuseMultiBootChild(s32 aid) {
+    s32 keepMask;
 
-    if (MB_CommResponseRequest(a0, 0) == 0) {
-        dropChild(a0, 1 << a0);
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_REFUSE) == 0) {
+        dropChild(aid, 1 << aid);
         return;
     }
-    func_0201801c();
-    v1 = ~(1 << a0);
-    data_020c8188.mUnk_02 &= v1;
-    data_020c8188.mUnk_06 &= v1;
-    data_020c8188.mUnk_04 &= v1;
-    data_020c8188.mUnk_08 &= v1;
-    data_020c8188.mUnk_0a &= v1;
-    data_020c8188.mUnk_0c &= v1;
-    func_02018004();
+    SaveAndDisableInterrupts();
+    keepMask = ~(1 << aid);
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    RestoreSavedInterrupts();
 }
 
-s32 func_020184b4(s32 a0) {
-    data_020c8180 = a0;
-    return func_020167a4(0xf, 7);
+s32 StartDownloadWireless(s32 autoDownload) {
+    gMultiBootAutoDownload = autoDownload;
+    return StartWireless(0xf, 7);
 }
 
-void func_02018398(s32 a0) {
-    u16 v2;
-    s32 v4;
+void StartMultiBootChildDownload(s32 aid) {
+    u16 aidBit;
+    s32 keepMask;
 
-    v2 = 1 << a0;
-    if ((data_020c8188.mUnk_06 & v2) == 0) {
+    aidBit = 1 << aid;
+    if ((gMultiBootHeader.mDownloadPendingMask & aidBit) == 0) {
         return;
     }
-    if (MB_CommResponseRequest(a0, 2) == 0) {
-        dropChild(a0, 1 << a0);
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_SEND) == 0) {
+        dropChild(aid, 1 << aid);
         return;
     }
-    func_0201801c();
-    v4 = ~v2;
-    data_020c8188.mUnk_02 &= v4;
-    data_020c8188.mUnk_04 &= v4;
-    data_020c8188.mUnk_0a &= v4;
-    data_020c8188.mUnk_0c &= v4;
-    data_020c8188.mUnk_06 &= v4;
-    data_020c8188.mUnk_08 &= v4;
-    data_020c8188.mUnk_08 |= v2;
-    func_02018004();
+    SaveAndDisableInterrupts();
+    keepMask = ~aidBit;
+    gMultiBootHeader.mMask &= keepMask;
+    gMultiBootHeader.mRequestedMask &= keepMask;
+    gMultiBootHeader.mSendCompleteMask &= keepMask;
+    gMultiBootHeader.mBootedMask &= keepMask;
+    gMultiBootHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootHeader.mDownloadStartedMask |= aidBit;
+    RestoreSavedInterrupts();
 }
 
-void func_02018230(void) {
-    u16 v2;
-    s32 v1;
-    s32 v3;
-    s32 v4;
+void StartMultiBootDownloads(void) {
+    u16 aid;
+    s32 started;
+    s32 aidBit;
+    s32 pending;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0x10; v2++) {
-        v3 = 1 << v2;
-        v4 = data_020c8188.mUnk_06 & v3;
-        if (v4 != 0) {
-            if (data_020c8180 != 0) {
-                if (func_02018c0c(v2) == 1) {
-                    dropChild(v2, v3);
+    started = 0;
+    for (aid = 0; aid < 0x10; aid++) {
+        aidBit = 1 << aid;
+        pending = gMultiBootHeader.mDownloadPendingMask & aidBit;
+        if (pending != 0) {
+            if (gMultiBootAutoDownload != FALSE) {
+                if (GetMultiBootChildState(aid) == 1) {
+                    dropChild(aid, aidBit);
                 }
-            } else if ((data_020c8188.mUnk_04 & v3) == 0) {
-                if (v4 == 0) {
-                    dropChild(v2, v3);
+            } else if ((gMultiBootHeader.mRequestedMask & aidBit) == 0) {
+                if (pending == 0) {
+                    dropChild(aid, aidBit);
                 } else {
-                    func_02018398(v2);
-                    v1 = 1;
+                    StartMultiBootChildDownload(aid);
+                    started = 1;
                 }
             }
         }
     }
-    if (v1 == 0) {
+    if (started == 0) {
         return;
     }
-    func_0201678c(0xa);
+    SetWirelessState(0xa);
 }
 
-void func_020180a0(s32 a0, s32 a1) {
-    u16 v1;
-    s32 v2;
-    s32 v9;
+// Boots the child if its send is complete; dropOthers first disconnects the other children.
+void BootMultiBootChild(s32 aid, s32 dropOthers) {
+    u16 other;
+    s32 otherBit;
+    s32 aidBit;
 
-    if (a1 != 0) {
-        for (v1 = 0; v1 < 0x10; v1++) {
-            if (v1 != a0) {
-                v2 = 1 << v1;
-                if ((data_020c8188.mUnk_02 & v2) != 0 || (data_020c8188.mUnk_04 & v2) != 0 ||
-                    (data_020c8188.mUnk_06 & v2) != 0 || (data_020c8188.mUnk_08 & v2) != 0 ||
-                    (data_020c8188.mUnk_0a & v2) != 0) {
-                    dropChild(v1, v2);
+    if (dropOthers != FALSE) {
+        for (other = 0; other < 0x10; other++) {
+            if (other != aid) {
+                otherBit = 1 << other;
+                if ((gMultiBootHeader.mMask & otherBit) != 0 || (gMultiBootHeader.mRequestedMask & otherBit) != 0 ||
+                    (gMultiBootHeader.mDownloadPendingMask & otherBit) != 0 ||
+                    (gMultiBootHeader.mDownloadStartedMask & otherBit) != 0 ||
+                    (gMultiBootHeader.mSendCompleteMask & otherBit) != 0) {
+                    dropChild(other, otherBit);
                 }
             }
         }
     }
-    v9 = 1 << a0;
-    if ((data_020c8188.mUnk_0a & v9) == 0) {
+    aidBit = 1 << aid;
+    if ((gMultiBootHeader.mSendCompleteMask & aidBit) == 0) {
         return;
     }
-    if (MB_CommResponseRequest(a0, 3) == 0) {
-        dropChild(a0, v9);
+    if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_BOOT) == 0) {
+        dropChild(aid, aidBit);
     }
-    if (a1 == 0) {
+    if (dropOthers == FALSE) {
         return;
     }
-    func_0201678c(0xb);
+    SetWirelessState(0xb);
 }
 
-void func_02018088(void) {
-    func_0201803c();
-    func_020166d8();
+void StopDownloadWireless(void) {
+    FreeMultiBootFileBuffer();
+    StopWireless();
 }

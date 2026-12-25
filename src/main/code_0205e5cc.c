@@ -52,7 +52,7 @@ void func_0205f1b0(void) {
     v1 = GetCurrentTask();
     GetTouch();
     v2 = 0;
-    if (func_020197fc()->mUnk_16 != 4 && v1->mUnk_3c == v1->mUnk_40) {
+    if (GetCooking()->mCookMode != 4 && v1->mUnk_3c == v1->mUnk_40) {
         v2 = 1;
     }
     if (func_02038374() != 2 && v2 != 1) {
@@ -64,47 +64,47 @@ void func_0205f1b0(void) {
 
 void func_0205f0e4(void) {
     struct Unk0205f0e4Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_34 == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v1->mUnk_30;
-            v2->mUnk_30.mUnk_04 = 2;
-            func_02019818(0);
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v1->mUnk_30;
+            v2->mStage.mOutcome = 2;
+            RecordStepResult(0);
         } else {
             v3 = v1->mUnk_40;
             v4 = v1->mUnk_30;
             if (v4 == v3) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else {
                 v5 = v3 << 3;
                 if (v4 >= v5 / 0xa) {
-                    func_02019818(1);
+                    RecordStepResult(1);
                 } else {
-                    func_02019818(2);
+                    RecordStepResult(2);
                 }
             }
         }
     }
     v1->mUnk_34 = v1->mUnk_34 + 1;
-    if (func_02019808() == 3) {
-        data_02112250 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02112250 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
 
 void func_0205f000(void) {
     void *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     v3 = 0;
     *(s32 *) ((u8 *) &data_02112110) = v3;
     if (*(s16 *) ((u8 *) v2 + 0x16) == 4) {
@@ -184,7 +184,7 @@ void func_0205ee58(void) {
     };
     s8 v2;
 
-    v2 = (func_020197fc()->mUnk_14 == 0 ? 0 : 2) + 0x30;
+    v2 = (GetCooking()->mUnk_14 == 0 ? 0 : 2) + 0x30;
     ((s8 *) v1[1].mSource.mNcbrName)[0x16] = v2;
     ((s8 *) v1[1].mSource.mCellsName)[0x16] = v2;
     ((s8 *) v1[1].mSource.mCellAnimsName)[0x16] = v2;
@@ -213,11 +213,11 @@ void func_0205edb0(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_021121e4);
+    PrintStepTitle(&data_021121e4);
     AddTask(func_02038288, 0x15);
     func_02038394(0xe10);
     CreateFirstYaji(&data_02112114);
-    v2 = func_020197fc()->mUnk_14 == 0 ? 3 : 5;
+    v2 = GetCooking()->mUnk_14 == 0 ? 3 : 5;
     v1->mUnk_60 = v2;
     func_0206d550(0x1a, v1->mUnk_60);
     func_0205ec20();
@@ -434,7 +434,7 @@ void func_0205e5cc(void) {
     v1->mUnk_5c = 0;
     func_0206ce88();
     v1->mUnk_58 = v1->mUnk_58 + 1;
-    if (v1->mUnk_58 < v1->mUnk_60 || func_020197fc()->mUnk_16 == 4) {
+    if (v1->mUnk_58 < v1->mUnk_60 || GetCooking()->mCookMode == 4) {
         v1->mUnk_00 = func_0205e4d8;
         return;
     }

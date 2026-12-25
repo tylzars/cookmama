@@ -26,15 +26,15 @@ u8 gRecipeSelectCookObjFiles[104];
 
 void AdvanceRecipeSelect(void) {
     struct RecipeSelectWork *work;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 confirming;
 
     GetPressedTouch();
     work = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     switch (work->mState) {
         case 0:
-            cooking->mUnk_1a = 0;
+            cooking->mStepStatus = 0;
             gRecipeSelectState = 1;
             CreateRecipeSelectPictures(work);
             AddRecipeIcons(gRecipePage);
@@ -51,7 +51,7 @@ void AdvanceRecipeSelect(void) {
             }
             SetPictureAnimSpeed(work->mUnk_44, 0x1000);
             SetPictureAnimSpeed(work->mUnk_4c, 0x1000);
-            if (func_02018f0c() != 0) {
+            if (GetNewRecipeId() != 0) {
                 gNewRecipeShowing = TRUE;
                 work->mState = 0x58;
                 return;
@@ -103,7 +103,7 @@ void AdvanceRecipeSelect(void) {
                 gRecipeCloseRequested = FALSE;
                 gRecipeSelectState = 5;
                 if (confirming == 0) {
-                    if (cooking->mUnk_16 == 3) {
+                    if (cooking->mCookMode == 3) {
                         if (gFirstMixRecipe != 0) {
                             BuildRecipeTable(RECIPE_TABLE_MIX_WITH);
                         } else {
@@ -138,7 +138,7 @@ void AdvanceRecipeSelect(void) {
             if (gRecipeSelectState != 3) {
                 return;
             }
-            func_02018efc(0);
+            SetNewRecipeId(0);
             work->mStateFrames = 0;
             work->mState = 1;
             gNewRecipeShowing = FALSE;
@@ -159,7 +159,7 @@ void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
     PlacePicture(work->mUnk_30, 0x80, 0x60, 0x28);
     work->mUnk_34 = CreatePicture(1, gRecipeSelectFiles, 0xe, -1, 0);
     PlacePicture(work->mUnk_34, 0x80, 0x60, 0x3c);
-    if (func_020197fc()->mUnk_16 == 3) {
+    if (GetCooking()->mCookMode == 3) {
         work->mUnk_44 = CreatePicture(4, gRecipeBubbleFiles, -1, 2, 0);
     } else {
         work->mUnk_44 = CreatePicture(4, gRecipeBubbleFiles, -1, 1, 0);
@@ -177,7 +177,7 @@ void RefreshRecipeListPictures(struct Unk020257d8Z *work) {
     s32 i;
     s32 alpha;
 
-    func_020197fc();
+    GetCooking();
     i = 3;
     alpha = gConfirmingMix != FALSE ? 0 : 0x1f;
     do {

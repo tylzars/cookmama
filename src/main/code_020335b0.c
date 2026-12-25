@@ -107,7 +107,7 @@ void StewStart(void) {
     s32 i;
 
     work = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     work->mFlags = 0;
     work->mNoteFrames = 0;
     work->mUnk_2c = 0;
@@ -120,7 +120,7 @@ void StewStart(void) {
     work->mFirstNoteIndex = 0;
     work->mBoilStage = 0;
     work->mNextBoilStage = 0;
-    work->mSpeed = gStewStage->mUnk_00 + 1;
+    work->mSpeed = gStewStage->mStageIndex + 1;
     work->mNextButtonIndex = gStewRecipe->mFirstIngredient;
     work->mIngredientIndex = gStewRecipe->mFirstIngredient;
     for (i = 0; i < 0x14; i++) {
@@ -152,7 +152,7 @@ void StewCreateNotePictures(void) {
     struct Unk0210bc6c *judge;
 
     files = func_020383b0();
-    func_02019b4c(&gStewFontFiles);
+    PrintStepTitle(&gStewFontFiles);
     back = CreatePicture(4, &gStewUp00Files, 0, -1, 0);
     (*(struct Unk02033b1cZ *) gStewPictures).mUnk_a8 = back;
     PlacePicture(back, 0x80, 0x60, 2);

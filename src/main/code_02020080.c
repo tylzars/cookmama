@@ -41,7 +41,7 @@ void AdvancePourPotControl(void) {
     struct PourPotControlWork *work;
 
     touch = GetTouch();
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:

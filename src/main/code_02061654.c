@@ -37,13 +37,13 @@ struct PictureFiles data_02112714[1];
 
 void func_020621dc(void) {
     struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_02112598 = 0;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 3;
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 3;
     }
     func_020620fc();
     func_02062070();
@@ -126,7 +126,7 @@ void func_0206203c(void) {
 
 void func_02061eac(void) {
     struct Unk0206191cZ *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     struct RandomState *v3;
     struct RandomState *v4;
     struct RandomState *v5;
@@ -134,8 +134,8 @@ void func_02061eac(void) {
     struct Unk02061590W *v7;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    func_02019b4c(data_02112714);
+    v2 = GetCooking();
+    PrintStepTitle(data_02112714);
     AddTask(func_02038288, 0x15);
     func_02038394(0x708);
     v1->mUnk_38 = 0x12c;
@@ -151,8 +151,8 @@ void func_02061eac(void) {
         v1->mUnk_38 = (u16) (((v5->mValue >> 0x10) * 5) >> 0x10) * 0xa + v1->mUnk_38;
     }
     v1->mUnk_3c = 0x258;
-    if (v2->mUnk_16 == 4) {
-        v1->mUnk_40 = 5 - (v2->mUnk_30.mUnk_00 << 1);
+    if (v2->mCookMode == 4) {
+        v1->mUnk_40 = 5 - (v2->mStage.mStageIndex << 1);
     } else {
         v1->mUnk_40 = 5;
     }
@@ -348,31 +348,31 @@ void func_0206191c(void) {
 
 void func_02061814(void) {
     struct Unk0206191cZ *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
     s32 v4;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_34 == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v2->mUnk_30.mUnk_00;
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v2->mStage.mStageIndex;
             v3 = v1->mUnk_38 - v1->mUnk_3c;
             if (v3 < 0) {
                 v3 = -v3;
             }
             if (v3 <= 0x14) {
-                if (v2->mUnk_30.mUnk_00 == v2->mUnk_30.mUnk_01 - 1) {
-                    v2->mUnk_30.mUnk_04 = 2;
+                if (v2->mStage.mStageIndex == v2->mStage.mStageCount - 1) {
+                    v2->mStage.mOutcome = 2;
                 }
                 if (v3 == 0) {
-                    func_02019818(0);
+                    RecordStepResult(0);
                 } else {
-                    func_02019818(1);
+                    RecordStepResult(1);
                 }
             } else {
-                v2->mUnk_30.mUnk_04 = 1;
-                func_02019818(2);
+                v2->mStage.mOutcome = 1;
+                RecordStepResult(2);
             }
         } else {
             v4 = v1->mUnk_38 - v1->mUnk_3c;
@@ -380,17 +380,17 @@ void func_02061814(void) {
                 v4 = -v4;
             }
             if (v4 == 0) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (v4 <= 0x14) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         }
     }
     v1->mUnk_34 = v1->mUnk_34 + 1;
-    if (func_02019808() == 3) {
-        data_02112598 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02112598 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
@@ -410,7 +410,7 @@ void func_02061654(void) {
     v2 = GetRandomState();
     v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
     v3 = ((v2->mValue >> 0x10) * 6) >> 0x10;
-    v4 = func_020197fc()->mUnk_14 == 0 ? 0 : 0xc;
+    v4 = GetCooking()->mUnk_14 == 0 ? 0 : 0xc;
     v1->mUnk_1c = CreatePicture(1, data_02112644, v4 + v3, -1, 0);
     v1->mUnk_20 = CreatePicture(1, data_02112644, v4 + 6 + v3, -1, 0);
     v5 = v1->mUnk_28;

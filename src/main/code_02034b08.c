@@ -17,7 +17,7 @@
 
 struct PanFryPictureSet gPanFryPictures;
 
-struct Unk0210b878B *gPanFryStage;
+struct StageProgress *gPanFryStage;
 s32 gPanFryRecipeIndex;
 
 s32 gPanFryTossTopY;
@@ -72,7 +72,7 @@ void PanFryCheckToss(void) {
     }
     y = touch->mY;
     if (y <= gPanFryTossGrabY - 0x96 && (work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
-        gPanFryStage->mUnk_04 = 1;
+        gPanFryStage->mOutcome = 1;
         func_0203773c(2);
         FreePictureAndClearPointer(&gPanFryPictures.mUnk_0c);
         work->mUpdateCallback = PanFryThrowPan;
@@ -281,9 +281,9 @@ void PanFryWaitEnd(void) {
             }
         }
     }
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     work->mRemoveRequested = 1;
 }

@@ -8,7 +8,7 @@
 
 struct NNSSndHeap;
 struct NNSSndSeqPlayer;
-struct Unk02019480Y;
+struct SaveData;
 struct Unk0202f208Z;
 struct Task;
 struct Unk0202f7f8Z;
@@ -97,11 +97,11 @@ struct Task *AddTask(void (*callback)(), u32 priority);
 struct Task **InitTaskList(void);
 s32 GetLanguage(void);
 BOOL WriteChangedSaveData(void);
-void CopySaveData(struct Unk02019480Y *source, u8 *dest);
+void CopySaveData(struct SaveData *source, u8 *dest);
 s32 GetSaveDataSize(void);
 BOOL IsSaveDataValid(void);
 void SetSaveDataMagic(void);
-struct Unk02019480Y *GetSaveData(void);
+struct SaveData *GetSaveData(void);
 u16 *GetSaveDataBuffer(void);
 void StartNextScene(void);
 void FadeOutToNextScene(void);

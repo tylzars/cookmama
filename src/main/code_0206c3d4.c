@@ -231,7 +231,7 @@ void func_0206c8d4(void) {
     struct Unk0206c8d4Z *v1;
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_021136c4);
+    PrintStepTitle(&data_021136c4);
     AddTask(func_02038288, 0x15);
     func_02038394(0x708);
     func_0206d550(0x45, 6);

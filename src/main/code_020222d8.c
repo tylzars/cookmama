@@ -43,7 +43,7 @@ void AdvanceRecipeMarker(void) {
             PlacePicture(work->mTailPicture, work->mX, work->mY, 0x2b);
             work->mTailPicture->mAngle = work->mTrailPicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mTailPicture, 0);
-            if (func_020197fc()->mUnk_16 == 1 && GetRecipeChangeStatus(gSelectedRecipe) == 2) {
+            if (GetCooking()->mCookMode == 1 && GetRecipeChangeStatus(gSelectedRecipe) == 2) {
                 SetPictureColor(work->mPicture, 0x1a, 0x1b, 0x1e);
                 SetPictureColor(work->mTrailPicture, 0x18, 0x19, 0x1c);
                 SetPictureColor(work->mTailPicture, 0x18, 0x19, 0x1c);
@@ -114,7 +114,7 @@ void AdvanceRecipeMarker(void) {
 
 s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
     s32 rank;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct Unk020227c4X *save;
     s32 cookMode;
     s32 mixBest;
@@ -122,10 +122,10 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
     s32 current;
 
     rank = 3;
-    cooking = func_020197fc();
+    cooking = GetCooking();
     save = (struct Unk020227c4X *) GetSaveData();
     if (useCurrent == 0) {
-        cookMode = cooking->mUnk_16;
+        cookMode = cooking->mCookMode;
         if ((u16) (s16) (cookMode - 1) <= 1) {
             best = save->mUnk_0c[recipeId].mUnk_01;
             if (best == 0x64) {
@@ -148,7 +148,7 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
             }
         }
     } else {
-        current = func_02019290();
+        current = ComputeRecipeScore();
         if (current == 0x64) {
             rank = 0;
         } else if (current >= 0x50) {
@@ -162,56 +162,56 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
 
 void SetBgFileNumberOfRecipe(struct Unk0202274c *fileNames, s32 recipeId) {
     s32 chars;
-    struct Unk020a7358 *recipe;
+    struct Recipe *recipe;
     s32 palette;
     s32 screenMap;
 
-    recipe = func_02019758(recipeId);
+    recipe = GetRecipe(recipeId);
     chars = fileNames->mUnk_00.mUnk_04;
-    func_020537dc((void *) (chars + (func_020537a0((char *) chars) - 9)), recipe->mUnk_00, 3);
+    func_020537dc((void *) (chars + (func_020537a0((char *) chars) - 9)), recipe->mNumber, 3);
     palette = fileNames->mUnk_00.mUnk_08;
-    func_020537dc((void *) (palette + (func_020537a0((char *) palette) - 9)), recipe->mUnk_00, 3);
+    func_020537dc((void *) (palette + (func_020537a0((char *) palette) - 9)), recipe->mNumber, 3);
     screenMap = fileNames->mUnk_00.mUnk_0c;
-    func_020537dc((void *) (screenMap + (func_020537a0((char *) screenMap) - 9)), recipe->mUnk_00, 3);
+    func_020537dc((void *) (screenMap + (func_020537a0((char *) screenMap) - 9)), recipe->mNumber, 3);
 }
 
 BOOL SetPictureFileNumberOfRecipe(struct PictureFileNames *fileNames, s32 recipeId) {
     char *chars;
-    struct Unk020a7358 *recipe;
+    struct Recipe *recipe;
     char *palette;
     char *cells;
 
-    recipe = func_02019758(recipeId);
+    recipe = GetRecipe(recipeId);
     chars = fileNames->mSource.mNcbrName;
-    func_020537dc(chars + (func_020537a0(chars) - 9), recipe->mUnk_00, 3);
+    func_020537dc(chars + (func_020537a0(chars) - 9), recipe->mNumber, 3);
     palette = fileNames->mSource.mPaletteName;
-    func_020537dc(palette + (func_020537a0(palette) - 9), recipe->mUnk_00, 3);
+    func_020537dc(palette + (func_020537a0(palette) - 9), recipe->mNumber, 3);
     cells = fileNames->mSource.mCellsName;
-    func_020537dc(cells + (func_020537a0(cells) - 9), recipe->mUnk_00, 3);
+    func_020537dc(cells + (func_020537a0(cells) - 9), recipe->mNumber, 3);
     return TRUE;
 }
 
 s32 GetRecipeChangeStatus(s32 recipeId) {
     s32 i;
     s32 status;
-    struct Unk020a7358 *recipe;
-    struct Unk02019480Y *save;
+    struct Recipe *recipe;
+    struct SaveData *save;
     s32 stepId;
     struct RecipeChangeView *recipeChange;
     s32 j;
     s32 count;
 
     status = 0;
-    recipe = func_02019758(recipeId);
-    save = (struct Unk02019480Y *) GetSaveData();
-    for (i = 0; recipe->mUnk_18[i] != 0; i++) {
-        stepId = recipe->mUnk_18[i];
+    recipe = GetRecipe(recipeId);
+    save = (struct SaveData *) GetSaveData();
+    for (i = 0; recipe->mStepIds[i] != 0; i++) {
+        stepId = recipe->mStepIds[i];
         if (stepId > 0x128) {
             status = 1;
-            recipeChange = func_02019598(stepId - 0x129);
+            recipeChange = GetRecipeChange(stepId - 0x129);
             count = recipeChange->mCount;
             for (j = 0; j < count; j++, recipeChange++) {
-                if (save->mUnk_0c[recipeChange->mRecipeId].mUnk_00 == 0) {
+                if (save->mRecipes[recipeChange->mRecipeId].mUnlockOrder == 0) {
                     return 2;
                 }
             }
@@ -222,14 +222,14 @@ s32 GetRecipeChangeStatus(s32 recipeId) {
 
 void AdvancePauseWait(void) {
     struct PauseWaitWork *work;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
 
     work = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     if (GetKeys(1) != 8) {
         return;
     }
-    if (cooking->mUnk_1a != 1) {
+    if (cooking->mStepStatus != 1) {
         return;
     }
     if (IsIntroPlaying() != 0) {
@@ -246,7 +246,7 @@ void AdvancePause(void) {
     struct PauseWork *work;
 
     GetPressedTouch();
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
@@ -276,7 +276,7 @@ void AdvancePause(void) {
             SetSubPicturesHidden(1);
             work->mStateFrames = 0;
             work->mState = 1;
-            func_02019a14();
+            ShowPauseTexts();
             work->mPausePicture = CreatePicture(4, func_020383b0(), 4, -1, 0x800);
             PlacePicture(work->mPausePicture, 0x80, 0x60, 1);
             SetMasterVolume(0);
@@ -290,7 +290,7 @@ void AdvancePause(void) {
             }
             work->mState = work->mState + 1;
             work->mStateFrames = 0;
-            func_020199d0();
+            HidePauseTexts();
             SetSubPicturesHidden(0);
             FreePictureAndClearPointer((&work->mPausePicture));
             break;

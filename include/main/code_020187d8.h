@@ -3,24 +3,24 @@
 #include "code_02012770.h"
 #include "types.h"
 
-struct Unk020187d8;
-struct Unk02018c0cZ;
-struct Unk02019290;
+struct MultiBootChildEvent;
+struct MultiBootHeaderCopy;
+struct CookingStep;
 struct BackgroundFileNames;
-struct Unk020193bc;
-struct Unk02019480Y;
-struct Unk02019480Z;
-struct Unk0201aac4;
-struct Unk0201aac4B;
+struct SingleStepRecord;
+struct SaveData;
+struct RecipeRecord;
+struct RecipeChange;
+struct RecipeChangeOption;
 struct BackgroundSource;
 struct TextParams;
-struct Unk020a5780;
-struct Unk020a7358;
-struct Unk020c8198;
-struct Unk020d3328;
-struct Unk0210b878B;
+struct StepInfo;
+struct Recipe;
+struct MultiBootChildRecord;
+struct CookingState;
+struct StageProgress;
 
-struct Unk02018c0cZ {
+struct MultiBootHeaderCopy {
     /* 0 */ s32 pad_00[1];
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
@@ -30,9 +30,9 @@ struct Unk02018c0cZ {
     /* e */ u8 pad_0e[0x2];
 };
 
-struct Unk02019290 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct CookingStep {
+    /* 0 */ s32 mStepId;
+    /* 4 */ s32 mResult;
 };
 
 struct BackgroundSource {
@@ -49,37 +49,37 @@ struct BackgroundFileNames {
     /* 18 */ s32 mCharBase;
 };
 
-struct Unk02019480Z {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
+struct RecipeRecord {
+    /* 0 */ u8 mUnlockOrder;
+    /* 1 */ s8 mBestScore;
 };
 
-struct Unk020193bc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ s8 mUnk_02;
+struct SingleStepRecord {
+    /* 0 */ u8 mUnlockOrder;
+    /* 1 */ u8 mPlayed;
+    /* 2 */ s8 mRecord;
 };
-struct Unk02019480Y {
-    /* 000 */ u16 mUnk_00;
+struct SaveData {
+    /* 000 */ u16 mCrc;
     /* 002 */ u8 mUnk_02[0x2];
-    /* 004 */ s32 mUnk_04;
+    /* 004 */ s32 mMagic;
     /* 008 */ s32 pad_08[1];
-    /* 00c */ struct Unk02019480Z mUnk_0c[0x51];
-    /* 0ae */ struct Unk020193bc mUnk_ae[0x1e];
+    /* 00c */ struct RecipeRecord mRecipes[0x51];
+    /* 0ae */ struct SingleStepRecord mSingleSteps[0x1e];
 };
 
-struct Unk0201aac4B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct RecipeChangeOption {
+    /* 0 */ u8 mRecipeId;
+    /* 1 */ u8 mRecipeStepIndex;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ char *mUnk_04[5];
+    /* 4 */ char *mNames[5];
 };
 
-struct Unk0201aac4 {
-    /* 0 */ u8 mUnk_00;
+struct RecipeChange {
+    /* 0 */ u8 mCount;
     /* 1 */ u8 pad_01[0x3];
     /* 4 */ char *mUnk_04;
-    /* 8 */ struct Unk0201aac4B mUnk_08[4];
+    /* 8 */ struct RecipeChangeOption mOptions[4];
 };
 
 struct TextParams {
@@ -95,82 +95,83 @@ struct TextParams {
     /* 18 */ char *mString;
 };
 
-struct Unk020a5780 {
+struct StepInfo {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void (*mUnk_08)();
+    /* 04 */ s32 mGameKind;
+    /* 08 */ void (*mSceneFunc)();
     /* 0c */ s16 mUnk_0c;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ char *mUnk_10;
-    /* 14 */ char *mUnk_14;
+    /* 10 */ char *mTitle;
+    /* 14 */ char *mInstructions;
 };
 
-struct Unk020c8198 {
-    /* 00 */ MBUserInfo mUnk_00;
-    /* 16 */ u8 mUnk_16[6];
-    /* 1c */ u16 mUnk_1c;
+struct MultiBootChildRecord {
+    /* 00 */ MBUserInfo mUser;
+    /* 16 */ u8 mMacAddress[6];
+    /* 1c */ u16 mAid;
 };
 
-struct Unk0210b878B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+struct StageProgress {
+    /* 0 */ u8 mStageIndex;
+    /* 1 */ u8 mStageCount;
+    /* 2 */ u8 mPoints;
     /* 3 */ u8 pad_03[0x1];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mOutcome;
 };
 
-struct Unk020d3328 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 mUnk_0c;
+// The cooking in progress: recipe, mode (1 recipe, 2 practice, 3 mix, 4 single step), step list and results.
+struct CookingState {
+    /* 000 */ s32 mRecipeId;
+    /* 004 */ s32 mMixRecipeId;
+    /* 008 */ s32 mBaseRecipeId;
+    /* 00c */ u8 mMixScore;
     /* 00d */ u8 pad_0d[0x3];
-    /* 010 */ s32 mUnk_10;
+    /* 010 */ s32 mStepId;
     /* 014 */ s16 mUnk_14;
-    /* 016 */ s16 mUnk_16;
-    /* 018 */ s16 mUnk_18;
-    /* 01a */ s16 mUnk_1a;
+    /* 016 */ s16 mCookMode;
+    /* 018 */ s16 mStarted;
+    /* 01a */ s16 mStepStatus;
     /* 01c */ s16 mUnk_1c;
-    /* 01e */ u16 mUnk_1e;
-    /* 020 */ s16 mUnk_20;
-    /* 022 */ s16 mUnk_22;
-    /* 024 */ struct Unk020a7358 *mUnk_24;
-    /* 028 */ struct Unk020a5780 *mUnk_28;
-    /* 02c */ struct Unk0201aac4 *mUnk_2c;
-    /* 030 */ struct Unk0210b878B mUnk_30;
-    /* 036 */ u16 mUnk_36;
-    /* 038 */ s16 mUnk_38;
-    /* 03a */ s16 mUnk_3a;
-    /* 03c */ struct Unk02019290 mUnk_3c[0x28];
-    /* 17c */ void (*mUnk_17c)();
+    /* 01e */ u16 mRecipeChangeIndex;
+    /* 020 */ s16 mRecipeStepIndex;
+    /* 022 */ s16 mRecipeStepCount;
+    /* 024 */ struct Recipe *mRecipe;
+    /* 028 */ struct StepInfo *mStepInfo;
+    /* 02c */ struct RecipeChange *mRecipeChange;
+    /* 030 */ struct StageProgress mStage;
+    /* 036 */ u16 mGoalWithoutRecord;
+    /* 038 */ s16 mStepIndex;
+    /* 03a */ s16 mStepCount;
+    /* 03c */ struct CookingStep mSteps[0x28];
+    /* 17c */ void (*mExitCallback)();
 };
 
-extern s32 data_02089748[];
-extern struct Unk020c8198 data_020c8198[];
-extern s32 data_020d3310;
-extern s32 data_020d3314;
+extern s32 gMixSkippedGameKinds[];
+extern struct MultiBootChildRecord gMultiBootChildren[];
+extern s32 gErrorMessageIndex;
+extern s32 gNewRecipeId;
 
-void func_020187d8(s32 a0, s32 a1, struct Unk020187d8 *a2);
-s32 func_02018c0c(s32 a0);
-void func_02018cc8(s32 a0);
-void func_02018d50(void);
-void func_02018d5c(void);
-void func_02018dc0(void);
-void func_02018e24(void);
-void func_02018e28(void);
-void func_02018e40(void);
-void func_02018e44(void);
-s32 func_02018ea0(void);
-void func_02018efc(s32 a0);
-s32 func_02018f0c(void);
-void func_02018f1c(void);
-s32 func_0201906c(s32 a0, s32 a1);
-void func_02019118(void);
-void func_020191f0(void);
-s32 func_02019290(void);
-s32 func_020192e8(s32 a0);
-s32 func_02019338(struct BackgroundFileNames *a0);
-s32 func_020193bc(s32 a0);
-s32 func_020193f4(void);
-s32 func_0201943c(void);
-s32 func_02019480(s32 a0);
+void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent *event);
+s32 GetMultiBootChildState(s32 aid);
+void AcceptMultiBootChildRequest(s32 aid);
+void NopErrorScreenUpdate(void);
+void SetupSaveWriteErrorScreen(void);
+void SetupSaveReadErrorScreen(void);
+void NopErrorScreenExit(void);
+void LoadErrorScreen(void);
+void NopErrorScreenLoad(void);
+void LoadErrorMessageBg(void);
+s32 InitErrorScreenDisplay(void);
+void SetNewRecipeId(s32 a0);
+s32 GetNewRecipeId(void);
+void ResetSaveData(void);
+BOOL IsStepKeptInMix(s32 position, s32 stepId);
+void UnlockSingleSteps(void);
+void UnlockRecipes(void);
+s32 ComputeRecipeScore(void);
+s32 RecordRecipeScore(s32 score);
+BOOL SetRecipeBgFileNumber(struct BackgroundFileNames *background);
+s32 GetSingleStepIndexByOrder(s32 order);
+s32 GetSingleStepCount(void);
+s32 GetUnlockedSingleStepCount(void);
+s32 GetRecipeIdByOrder(s32 order);

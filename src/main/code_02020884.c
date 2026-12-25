@@ -95,7 +95,7 @@ void PourPotLoad(void) {
     };
 
     func_020383bc(0);
-    variant = func_020197fc()->mUnk_14;
+    variant = GetCooking()->mUnk_14;
     if (variant < 0 || variant > 3) {
         variant = 0;
     }
@@ -125,12 +125,12 @@ void AdvancePourPot(void) {
 
     GetPressedTouch();
     work = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     state = work->mState;
     switch (state) {
         case 0:
             CreatePourPotPictures(work);
-            func_02019b4c(gPourPotFontFiles);
+            PrintStepTitle(gPourPotFontFiles);
             StartPourPotControl();
             AddTask(func_02038288, 0x15);
             func_02038394(0x384);
@@ -157,12 +157,12 @@ void AdvancePourPot(void) {
             } else if (count < 5) {
                 grade = 1;
             }
-            func_02019818(grade);
+            RecordStepResult(grade);
             work->mState = work->mState + 1;
             break;
         case 4:
-            if (func_02019808() == 3) {
-                gPourPotNextScene = func_02019c34;
+            if (GetStepStatus() == 3) {
+                gPourPotNextScene = AdvanceCooking;
                 work->mState = 0x63;
             }
             break;
@@ -179,6 +179,6 @@ void CreatePourPotPictures(struct PourWork *work) {
 }
 
 void StartPourPotControl(void) {
-    func_020197fc();
+    GetCooking();
     AddTask(AdvancePourPotControl, 0x10);
 }

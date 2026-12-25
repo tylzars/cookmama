@@ -62,7 +62,7 @@ void func_02069c8c(void) {
 
     v1 = GetCurrentTask();
     data_02113100 = 0;
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     data_02113104 = v2;
     if (v2 >= 3) {
         data_02113104 = 0;
@@ -166,7 +166,7 @@ void func_02069a00(void) {
     struct Unk02068ae4X *v3;
 
     v1 = GetCurrentTask();
-    func_02019b4c(data_02113240);
+    PrintStepTitle(data_02113240);
     AddTask(func_02038288, 0x15);
     func_02038394(0xe10);
     func_0206d550(0x39, 5);
@@ -265,16 +265,16 @@ void func_02069640(void) {
     if (v1->mUnk_54 == 0) {
         v2 = v1->mUnk_50;
         if (v2 == 0xa) {
-            func_02019818(0);
+            RecordStepResult(0);
         } else if (v2 >= 5) {
-            func_02019818(1);
+            RecordStepResult(1);
         } else {
-            func_02019818(2);
+            RecordStepResult(2);
         }
     }
     v1->mUnk_54 = v1->mUnk_54 + 1;
-    if (func_02019808() == 3) {
-        data_02113100 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02113100 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }

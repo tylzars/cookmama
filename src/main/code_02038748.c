@@ -152,10 +152,10 @@ void func_02038fa8(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
@@ -202,7 +202,7 @@ void func_02038db8(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 3) {
         v2 = 2;
     }
@@ -311,7 +311,7 @@ void func_02038b5c(void) {
 }
 
 s32 func_02038b48(void) {
-    return func_02019b4c(&data_0210cbb8);
+    return PrintStepTitle(&data_0210cbb8);
 }
 
 void func_020389a0(void) {

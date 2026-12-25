@@ -114,22 +114,22 @@ void func_02041620(void) {
 
     v1 = GetCurrentTask();
     GetPressedTouch();
-    if (func_02019808() != 3) {
+    if (GetStepStatus() != 3) {
         return;
     }
-    func_020380f0(func_02019c34);
+    func_020380f0(AdvanceCooking);
     v1->mUnk_10 = 1;
 }
 
 void func_02041548(void) {
     struct Unk02008cf8B *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    data_0210e05c = &v2->mUnk_30;
-    if (v2->mUnk_16 != 4) {
+    v2 = GetCooking();
+    data_0210e05c = &v2->mStage;
+    if (v2->mCookMode != 4) {
         v3 = v2->mUnk_14;
         if (v3 >= 2) {
             v3 = 1;
@@ -242,8 +242,8 @@ void func_02041190(void) {
     s32 v4;
 
     v1 = GetCurrentTask();
-    func_020197fc();
-    data_0210e05c->mUnk_01 = 3;
+    GetCooking();
+    data_0210e05c->mStageCount = 3;
     v1->mUnk_38 = 3;
     if (data_0210e058 == 0) {
         v3 = (s16) (v1->mUnk_38 + func_02041190_inline(0xa - v1->mUnk_38));
@@ -296,7 +296,7 @@ void func_020410b4(void) {
 
 s32 func_02041094(void) {
     GetCurrentTask();
-    return func_02019b4c(&data_0210e33c);
+    return PrintStepTitle(&data_0210e33c);
 }
 
 void func_02040d64(void) {

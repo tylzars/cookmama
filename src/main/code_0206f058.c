@@ -101,7 +101,7 @@ void CutStart(void) {
     void (**handler)();
 
     handler = GetCurrentTask();
-    func_02019b4c(gCutFontFiles);
+    PrintStepTitle(gCutFontFiles);
     func_0206ce78(handler + 18, gCutParams->mCutLimit);
     AddTask(func_02038288, 0x15);
     func_02038394(gCutParams->mClockFrameCount);
@@ -188,14 +188,14 @@ void CutWaitStart(void) {
         work->mGripPicture->mAlpha = alpha / 0x1e;
         return;
     }
-    func_020197fc()->mUnk_1c = 0;
+    GetCooking()->mUnk_1c = 0;
     if (IsIntroPlaying() != 0) {
         return;
     }
     work->mStateFrames = 0;
     func_02038384(1);
     work->mDistanceLimit = gCutParams->mDistancePerCut;
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         if (gCutParams->mUseRandomDistance != 0) {
             stageRandom = GetRandomState();
             stageRandom->mValue = stageRandom->mMultiplier * stageRandom->mValue + stageRandom->mIncrement;
@@ -283,7 +283,7 @@ void CutPlay(void) {
                 if (work->mDragDistance >= work->mDistanceLimit) {
                     work->mDragDistance = 0;
                     work->mDistanceLimit = gCutParams->mDistancePerCut;
-                    if (func_020197fc()->mUnk_16 == 4) {
+                    if (GetCooking()->mCookMode == 4) {
                         if (gCutParams->mUseRandomDistance != 0) {
                             stageRandom = GetRandomState();
                             stageRandom->mValue =

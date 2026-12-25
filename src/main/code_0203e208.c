@@ -71,7 +71,7 @@ void func_0203ec70(void) {
     s32 v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc()->mUnk_14;
+    v2 = GetCooking()->mUnk_14;
     if (v2 >= 9) {
         v2 = 8;
     }
@@ -196,7 +196,7 @@ void func_0203e984(void) {
 void func_0203e904(void) {
     s32 v1;
 
-    func_02019b4c(&data_0210dba8[4]);
+    PrintStepTitle(&data_0210dba8[4]);
     for (v1 = 0; v1 < 8; v1++) {
         ((s32 *) &data_0210db6c)[v1] = (s32) CreatePicture(4, &data_0210dba8[2], 4, -1, 0);
         PlacePicture((struct Unk0210bc6c *) ((s32 *) &data_0210db6c)[v1], -0x32, -0x50, 0);

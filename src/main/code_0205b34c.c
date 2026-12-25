@@ -262,17 +262,17 @@ void func_0205b9fc(struct Unk0205ba0cY *a0) {
 
 void func_0205b8d4(void) {
     struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_02111ce8 = 0;
     v2->mUnk_1c = 1;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 5;
-        data_02111cec = data_020bc244[v2->mUnk_30.mUnk_00];
-        data_02111cf0 = &data_020bc3f8[v2->mUnk_30.mUnk_00];
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 5;
+        data_02111cec = data_020bc244[v2->mStage.mStageIndex];
+        data_02111cf0 = &data_020bc3f8[v2->mStage.mStageIndex];
     } else {
         v3 = v2->mUnk_14;
         data_02111cec = v3;
@@ -376,7 +376,7 @@ void func_0205b630(void) {
     struct Unk0205b010V *v1;
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_02111dc4);
+    PrintStepTitle(&data_02111dc4);
     func_0206ce20(&v1->mUnk_30, data_02111cf0->mUnk_10, 1);
     AddTask(func_02038288, 0x15);
     func_02038394(data_02111cf0->mUnk_00);

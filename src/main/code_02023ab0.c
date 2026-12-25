@@ -19,43 +19,43 @@ u8 gPromptFontFiles[104];
 void PrintMixName(void) {
     struct TextParams *params;
 
-    func_020197fc();
+    GetCooking();
     DeleteTextsOfKind(3);
     params = SetupTextParams(0x23);
     func_020537ac(params->mString, data_020aed70);
-    func_020537b8(params->mString, func_02019684(gFirstMixRecipe, gSelectedRecipe));
+    func_020537b8(params->mString, GetMixName(gFirstMixRecipe, gSelectedRecipe));
     CreateTextFromTable(0x23, gPopupFontFiles);
 }
 
 void PrintNewRecipeText(void) {
     struct TextParams *params;
 
-    func_020197fc();
+    GetCooking();
     DeleteTextsOfKind(3);
     SetupTextParams(0x35);
     CreateTextFromTable(0x35, gPopupFontFiles);
     SetupTextParams(0x37);
     CreateTextFromTable(0x37, gPopupFontFiles);
     params = SetupTextParams(0x36);
-    func_020537ac(params->mString, func_02019758(func_02018f0c())->mUnk_04);
+    func_020537ac(params->mString, GetRecipe(GetNewRecipeId())->mName);
     CreateTextFromTable(0x36, gPopupFontFiles);
 }
 
 void PrintRecipePrompt(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 selected;
     s32 firstMix;
-    struct Unk020a7358 *firstRecipe;
+    struct Recipe *firstRecipe;
     struct TextParams *partnerParams;
-    struct Unk020a7358 *recipe;
+    struct Recipe *recipe;
     struct TextParams *pairParams;
     struct TextParams *mixParams;
     struct TextParams *singleParams;
 
-    cooking = func_020197fc();
+    cooking = GetCooking();
     DeleteTextsOfKind(4);
-    if (func_02018f0c() != 0) {
-        if (func_020194b8() == 0x4c) {
+    if (GetNewRecipeId() != 0) {
+        if (GetUnlockedRecipeCount() == 0x4c) {
             PlaySoundEffect(0x14);
             SetupTextParams(0x38);
             CreateTextFromTable(0x38, gPromptFontFiles);
@@ -67,10 +67,10 @@ void PrintRecipePrompt(void) {
     }
     selected = gSelectedRecipe;
     if (selected == 0) {
-        if (cooking->mUnk_16 == 3) {
+        if (cooking->mCookMode == 3) {
             firstMix = gFirstMixRecipe;
             if (firstMix != 0) {
-                firstRecipe = func_02019758(firstMix);
+                firstRecipe = GetRecipe(firstMix);
                 partnerParams = SetupTextParams(0x1d);
                 partnerParams->mString = firstRecipe->mUnk_08;
                 CreateTextFromTable(0x1d, gPromptFontFiles);
@@ -96,8 +96,8 @@ void PrintRecipePrompt(void) {
         CreateTextFromTable(0x24, gPromptFontFiles);
         return;
     }
-    recipe = func_02019758(selected);
-    if (cooking->mUnk_16 == 3) {
+    recipe = GetRecipe(selected);
+    if (cooking->mCookMode == 3) {
         if (gFirstMixRecipe != 0) {
             pairParams = SetupTextParams(0x20);
             pairParams->mString = recipe->mUnk_08;

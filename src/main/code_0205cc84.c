@@ -338,7 +338,7 @@ void func_0205d184(void) {
     SetPictureCell(v1->mUnk_38, 4);
     v1->mUnk_38->mAlpha = 0;
     v1->mUnk_40 = v1->mUnk_40 + 1;
-    if (v1->mUnk_40 < 5 || func_020197fc()->mUnk_16 == 4) {
+    if (v1->mUnk_40 < 5 || GetCooking()->mCookMode == 4) {
         v1->mUnk_44 = 0;
         return;
     }
@@ -526,7 +526,7 @@ void func_0205cc84(void) {
     void (**v1)();
 
     v1 = GetCurrentTask();
-    func_02019b4c(&data_02111f00);
+    PrintStepTitle(&data_02111f00);
     AddTask(func_02038288, 0x15);
     func_02038394(0x258);
     func_0205cba8();

@@ -1,10 +1,10 @@
 #include "main/code_020166bc.h"
 
-extern s32 *data_020c6274;
+extern s32 *gWireless;
 
-s32 func_020166bc(void) {
-    if (data_020c6274 == 0) {
+s32 GetWirelessState(void) {
+    if (gWireless == NULL) {
         return 0;
     }
-    return *data_020c6274;
+    return *gWireless;
 }

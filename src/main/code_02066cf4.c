@@ -71,13 +71,13 @@ void func_02067848(void) {
 
 void func_020677a0(void) {
     struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     data_02112d48 = 0;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 0x14;
+    if (v2->mCookMode == 4) {
+        v2->mStage.mStageCount = 0x14;
     }
     func_020676c0();
     func_0206763c();
@@ -163,9 +163,9 @@ void func_02067560(void) {
     struct Unk02066decV *v3;
 
     v1 = GetCurrentTask();
-    func_02019b4c(data_02112e84);
+    PrintStepTitle(data_02112e84);
     AddTask(func_02038288, 0x15);
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         func_02038394(0xe10);
     } else {
         func_02038394(0x708);
@@ -218,7 +218,7 @@ void func_020673d8(void) {
     v1 = GetCurrentTask();
     data_020bd994[v1->mUnk_24]();
     if (func_02038374() != 2 || v1->mUnk_24 != 0) {
-        if (func_020197fc()->mUnk_16 == 4) {
+        if (GetCooking()->mCookMode == 4) {
             return;
         }
         if (v1->mUnk_38 != 0xa) {
@@ -231,30 +231,30 @@ void func_020673d8(void) {
 
 void func_0206732c(void) {
     struct Unk02067134Y *v1;
-    struct Unk020d3328 *v2;
+    struct CookingState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    v2 = GetCooking();
     if (v1->mUnk_3c == 0) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v1->mUnk_38;
-            v2->mUnk_30.mUnk_04 = 2;
-            func_02019818(0);
+        if (v2->mCookMode == 4) {
+            v2->mStage.mPoints = v1->mUnk_38;
+            v2->mStage.mOutcome = 2;
+            RecordStepResult(0);
         } else {
             v3 = v1->mUnk_38;
             if (v3 == 0xa) {
-                func_02019818(0);
+                RecordStepResult(0);
             } else if (v3 >= 8) {
-                func_02019818(1);
+                RecordStepResult(1);
             } else {
-                func_02019818(2);
+                RecordStepResult(2);
             }
         }
     }
     v1->mUnk_3c = v1->mUnk_3c + 1;
-    if (func_02019808() == 3) {
-        data_02112d48 = func_02019c34;
+    if (GetStepStatus() == 3) {
+        data_02112d48 = AdvanceCooking;
         v1->mUnk_10 = 1;
     }
 }
@@ -366,7 +366,7 @@ void func_02066ff8(void) {
     v1->mUnk_24 = 0;
     v1->mUnk_3c = v1->mUnk_24;
     v1->mUnk_28 = v1->mUnk_3c;
-    if (func_020197fc()->mUnk_16 != 4 && v1->mUnk_38 >= 0xa) {
+    if (GetCooking()->mCookMode != 4 && v1->mUnk_38 >= 0xa) {
         return;
     }
     ShowYajiAnim0(0xb8, 0x60);
@@ -425,7 +425,7 @@ void func_02066dec(void) {
     v1->mUnk_24->mUnk_28 = v1->mUnk_28 + 1;
     ShowYaji(0x40, 0x68, 4, -1);
     v1->mUnk_24->mUnk_20->mAlpha = 0x1f;
-    if (func_020197fc()->mUnk_16 == 4) {
+    if (GetCooking()->mCookMode == 4) {
         return;
     }
     v1->mUnk_1c->mAlpha = 0;

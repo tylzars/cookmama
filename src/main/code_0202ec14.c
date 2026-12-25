@@ -46,7 +46,7 @@
 #define MUSIC_NONE 0x3e7
 #define SAVE_DATA_MAGIC 0x218
 u8 gSavedSaveData[272];
-struct Unk02019480Y gSaveData;
+struct SaveData gSaveData;
 
 u16 gCurrentMusic = MUSIC_NONE;
 u8 *gSoundArchivePath = (u8 *) "/Data/sound/sound_data.sdat";
@@ -118,7 +118,7 @@ void FadeOutToNextScene(void) {
     task = AddTask(StartNextScene, 0xff02);
     task->mUnk_20 = (struct Unk0206c5e8W *) work->mNextSceneFunc;
     if (WriteChangedSaveData() != 0) {
-        task->mUnk_20 = (struct Unk0206c5e8W *) func_02018d5c;
+        task->mUnk_20 = (struct Unk0206c5e8W *) SetupSaveWriteErrorScreen;
     }
 }
 
@@ -137,25 +137,25 @@ void StartNextScene(void) {
 }
 
 u16 *GetSaveDataBuffer(void) {
-    return &gSaveData.mUnk_00;
+    return &gSaveData.mCrc;
 }
 
-struct Unk02019480Y *GetSaveData(void) {
+struct SaveData *GetSaveData(void) {
     return &gSaveData;
 }
 
 void SetSaveDataMagic(void) {
-    GetSaveData()->mUnk_04 = SAVE_DATA_MAGIC;
+    GetSaveData()->mMagic = SAVE_DATA_MAGIC;
 }
 
 BOOL IsSaveDataValid(void) {
-    struct Unk02019480Y *save;
+    struct SaveData *save;
     s32 crc;
 
     save = GetSaveData();
     crc = GetCRC16(0, save->mUnk_02, GetSaveDataSize() - 2);
-    if (GetSaveData()->mUnk_04 == SAVE_DATA_MAGIC) {
-        return crc == GetSaveData()->mUnk_00;
+    if (GetSaveData()->mMagic == SAVE_DATA_MAGIC) {
+        return crc == GetSaveData()->mCrc;
     }
     return FALSE;
 }
@@ -164,7 +164,7 @@ s32 GetSaveDataSize(void) {
     return SAVE_DATA_SIZE;
 }
 
-void CopySaveData(struct Unk02019480Y *source, u8 *dest) {
+void CopySaveData(struct SaveData *source, u8 *dest) {
     func_020537dc(dest, source, SAVE_DATA_SIZE);
 }
 
@@ -172,8 +172,8 @@ BOOL WriteChangedSaveData(void) {
     s32 error;
 
     error = 0;
-    if (func_020537d0(&gSaveData.mUnk_00, gSavedSaveData, SAVE_DATA_SIZE) != 0) {
-        gSaveData.mUnk_00 = GetCRC16(error, ((struct Unk02019480Y *) &gSaveData)->mUnk_02, 0x106);
+    if (func_020537d0(&gSaveData.mCrc, gSavedSaveData, SAVE_DATA_SIZE) != 0) {
+        gSaveData.mCrc = GetCRC16(error, ((struct SaveData *) &gSaveData)->mUnk_02, 0x106);
         error = WriteSaveData();
         CopySaveData(&gSaveData, gSavedSaveData);
     }
@@ -353,7 +353,7 @@ void AddCommonTasks(s32 withPauseTasks) {
     if (withPauseTasks == 0) {
         return;
     }
-    if (func_020197fc()->mUnk_1a != 1) {
+    if (GetCooking()->mStepStatus != 1) {
         return;
     }
     AddTask(AdvancePauseWait, 0x40);

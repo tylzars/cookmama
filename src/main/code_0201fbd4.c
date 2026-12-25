@@ -134,13 +134,13 @@ void AdvanceSeparateStock(void) {
 
     GetPressedTouch();
     work = GetCurrentTask();
-    func_020197fc();
+    GetCooking();
     state = work->mState;
     switch (state) {
         case 0:
             func_020537c4(gSeparateStockPictureShown, 0, 0x28);
             CreateSeparateStockPictures(work);
-            func_02019b4c(gSeparateStockFontFiles);
+            PrintStepTitle(gSeparateStockFontFiles);
             StartSeparateStockControl();
             AddTask(func_02038288, 0x15);
             func_02038394(0x474);
@@ -167,12 +167,12 @@ void AdvanceSeparateStock(void) {
             } else if (score < 9500.0) {
                 grade = 1;
             }
-            func_02019818(grade);
+            RecordStepResult(grade);
             work->mState = work->mState + 1;
             break;
         case 4:
-            if (func_02019808() == 3) {
-                gSeparateStockNextScene = func_02019c34;
+            if (GetStepStatus() == 3) {
+                gSeparateStockNextScene = AdvanceCooking;
                 work->mState = 0x63;
             }
             break;
@@ -189,6 +189,6 @@ void CreateSeparateStockPictures(struct PourWork *work) {
 }
 
 void StartSeparateStockControl(void) {
-    func_020197fc();
+    GetCooking();
     AddTask(AdvanceSeparateStockControl, 0x10);
 }

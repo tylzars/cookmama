@@ -37,16 +37,16 @@ u8 gTitleTopU01Files[208];
 
 void AdvanceTitleMenu(void) {
     struct TitleMenuWork *work;
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     s32 state;
 
     GetPressedTouch();
     work = GetCurrentTask();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     state = work->mState;
     switch (state) {
         case 0:
-            cooking->mUnk_1a = 0;
+            cooking->mStepStatus = 0;
             data_020d3ae8 = 1;
             AddTask(AdvanceTitleTopPictures, 0x10);
             StartTitleButtons(gTitleButtonSet);
@@ -122,7 +122,7 @@ void StartTitleButtons(s32 buttonSet) {
     struct Task *rightWork;
     struct RandomState *rightRandom;
 
-    func_020197fc();
+    GetCooking();
     PlaySoundEffect(8);
     for (row = 0; row < 4; row++) {
         buttonWork = AddTask(AdvanceTitleButton, 0x20);
@@ -147,7 +147,7 @@ void StartTitleButtons(s32 buttonSet) {
 }
 
 void AdvanceTitleButton(void) {
-    struct Unk020d3328 *cooking;
+    struct CookingState *cooking;
     struct TitlePictureWork *work;
     s32 frames;
     struct Unk0210bc6c *growX;
@@ -157,7 +157,7 @@ void AdvanceTitleButton(void) {
     struct Unk0210bc6c *full;
 
     GetPressedTouch();
-    cooking = func_020197fc();
+    cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
@@ -206,7 +206,7 @@ void AdvanceTitleButton(void) {
             work->mState = 1;
             break;
         case 1:
-            if (IsPicturePressed(work->mPicture, cooking->mUnk_16) != 0) {
+            if (IsPicturePressed(work->mPicture, cooking->mCookMode) != 0) {
                 FreePictureAnim(work->mPicture);
                 SetPictureCell(work->mPicture, work->mRow + 8);
                 PlaySoundEffect(2);
@@ -214,7 +214,7 @@ void AdvanceTitleButton(void) {
                     work->mState = 0x63;
                     gTitleMenuNextScene = (s32) gTitleButtons[gTitleButtonSet][work->mRow].mNextSceneFunc;
                     func_020537c4(cooking, 0, 0x180);
-                    cooking->mUnk_16 = gTitleButtons[gTitleButtonSet][work->mRow].mCookMode;
+                    cooking->mCookMode = gTitleButtons[gTitleButtonSet][work->mRow].mCookMode;
                 }
             }
             UpdateTitleWobble(work);
@@ -238,7 +238,7 @@ void AdvanceTitleSidePicture(void) {
     struct Unk0210bc6c *full;
 
     GetPressedTouch();
-    func_020197fc();
+    GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
@@ -297,7 +297,7 @@ void AdvanceTitleSidePicture(void) {
 }
 
 void PlaceTitlePicture(struct TitlePictureWork *work, s32 side) {
-    func_020197fc();
+    GetCooking();
     if (side == TITLE_SIDE_BUTTON) {
         PlacePicture(work->mPicture, 0x80, work->mRow * 0x26 + 0x38, 0x28);
     } else {
