@@ -142,7 +142,7 @@ void func_02067608(void) {
 }
 
 void func_02067560(void) {
-    s32 (**v1)();
+    void (**v1)();
     s32 v2;
     struct Unk02056c6cZ *v3;
 
@@ -161,7 +161,7 @@ void func_02067560(void) {
         v3->mUnk_24 = v1;
         v3->mUnk_28 = v2;
     }
-    *v1 = (s32(*)()) func_02067444;
+    *v1 = func_02067444;
 }
 
 void func_02067480(void) {

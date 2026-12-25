@@ -118,5 +118,5 @@ void func_0206cd50(void);
 void func_0206cd7c(void);
 void func_0206cd90(void);
 void func_0206cdf8(void);
-void func_0206ce20(s32 (**a0)(), s32 a1, s32 a2);
+void func_0206ce20(s32 *a0, s32 a1, s32 a2);
 void func_0206ce78(void *a0, s32 a1);

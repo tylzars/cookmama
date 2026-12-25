@@ -198,7 +198,7 @@ void func_020380f0(void (*a0)()) {
     data_0210c8f8 = (s32(*)()) a0;
 }
 
-void func_02037fd8(u8 *a0) {
+void func_02037fd8(void *a0) {
     struct Unk020226d0 *v1;
     struct Unk0210bc6c *v2;
     struct Unk0210bc6c *v3;

@@ -169,14 +169,14 @@ void func_020668f4(void) {
 }
 
 void func_02066880(void) {
-    struct Unk0205df50Y *v1;
+    struct Unk0205df24Y *v1;
 
     v1 = func_0202f368();
     v1->mUnk_1c = func_0202b024(1, &data_02112c10, 0, -1, 0);
     v1->mUnk_1c->mUnk_06 = (v1->mUnk_20 << 1) + 0xc0;
     v1->mUnk_1c->mUnk_08 = 0x30;
     v1->mUnk_1c->mUnk_0a = v1->mUnk_20 + 0x1e;
-    v1->mUnk_00 = (s32(*)()) func_02066854;
+    v1->mUnk_00 = func_02066854;
 }
 
 void func_02066854(void) {

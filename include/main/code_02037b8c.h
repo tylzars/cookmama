@@ -102,7 +102,7 @@ void func_02037cf4(u8 *a0);
 void func_02037d78(void);
 void func_02037f40(void);
 void func_02037f5c(u8 *a0);
-void func_02037fd8(u8 *a0);
+void func_02037fd8(void *a0);
 void func_020380f0(void (*a0)());
 void func_02038100(void);
 void func_0203813c(void);

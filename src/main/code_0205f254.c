@@ -14,12 +14,13 @@
 #include "main/code_02037b8c.h"
 #include "main/code_02038748.h"
 #include "main/code_020552c0.h"
+#include "main/code_0205febc.h"
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
 struct Unk0202f35c *func_0205fde8(void) {
     void *v1;
-    struct Unk020553c0Y *v2;
+    struct Unk0210bc6c *v2;
     s32 v3;
     s32 v4;
     struct Unk0202f35c *v5;
@@ -49,10 +50,10 @@ struct Unk0202f35c *func_0205fde8(void) {
 }
 
 void func_0205fd40(void) {
-    struct Unk0205fd40Y *v1;
+    struct Unk0205fba4X *v1;
 
     v1 = func_0202f368();
-    v1->mUnk_20 = func_0202b024(1, data_021122bc, 6, -1, 0);
+    v1->mUnk_20 = func_0202b024(1, &data_021122bc, 6, -1, 0);
     if (data_0211224c == 1) {
         v1->mUnk_20->mUnk_06 = (v1->mUnk_28 << 7) + 0x48;
     } else {
@@ -61,16 +62,16 @@ void func_0205fd40(void) {
     v1->mUnk_20->mUnk_08 = 0x90;
     v1->mUnk_20->mUnk_0a = 5;
     v1->mUnk_20->mUnk_1a = 0x10;
-    v1->mUnk_00 = (s32(*)()) func_0205fc00;
+    v1->mUnk_00 = func_0205fc00;
 }
 
 void func_0205fc00(void) {
-    struct Unk0205fc00X *v1;
+    struct Unk0205fba4X *v1;
     struct Unk021139ac *v2;
     s32 v3;
-    struct Unk0205fc00Z *v4;
+    struct Unk0205febcZ *v4;
     s32 *v5;
-    struct Unk0205fc00Z *v6;
+    struct Unk0205febcZ *v6;
     struct Unk0210bc6c *v7;
     s32 v8;
     s32 v9;
@@ -124,7 +125,7 @@ void func_0205fc00(void) {
     func_0202bfe4(v1->mUnk_20, 0);
     func_0202ec14(0x3d);
     v1->mUnk_20->mUnk_1a = 0x1f;
-    v1->mUnk_00 = (s32(*)()) func_0205fba4;
+    v1->mUnk_00 = func_0205fba4;
 }
 
 void func_0205fba4(void) {
@@ -139,36 +140,36 @@ void func_0205fba4(void) {
     }
     v1->mUnk_1c->mUnk_2c = 0;
     v1->mUnk_20->mUnk_1a = 0x10;
-    v1->mUnk_00 = (s32(*)()) func_0205fc00;
+    v1->mUnk_00 = func_0205fc00;
 }
 
 void func_0205fa38(void) {
-    struct Unk0205fa38X *v1;
-    struct Unk0205fa38Z *v2;
+    struct Unk0205f59cW *v1;
+    struct Unk0205febcZ *v2;
 
     v1 = func_0202f368();
     if (data_0211224c == 1) {
-        v1->mUnk_24 = func_0202b024(1, data_02112324, v1->mUnk_28 * 6, -1, 0);
+        v1->mUnk_24 = func_0202b024(1, &data_02112324, v1->mUnk_28 * 6, -1, 0);
         v1->mUnk_24->mUnk_06 = v1->mUnk_28 * 0x66 + 0x4c;
         v1->mUnk_24->mUnk_08 = 0x30;
         v1->mUnk_24->mUnk_0a = 0xa;
     } else {
-        v1->mUnk_20 = func_0202b024(1, data_02112324, data_020bcdf0[v1->mUnk_28], -1, 0);
+        v1->mUnk_20 = func_0202b024(1, &data_02112324, data_020bcdf0[v1->mUnk_28], -1, 0);
         v1->mUnk_20->mUnk_06 = (v1->mUnk_28 + 1) * 0x33;
         v1->mUnk_20->mUnk_08 = 0x30;
         v1->mUnk_20->mUnk_0a = 0xb;
-        v1->mUnk_24 = func_0202b024(1, data_02112324, data_020bce00[v1->mUnk_28] * 6 + 4, -1, 0);
+        v1->mUnk_24 = func_0202b024(1, &data_02112324, data_020bce00[v1->mUnk_28] * 6 + 4, -1, 0);
         v1->mUnk_24->mUnk_06 = (v1->mUnk_28 + 1) * 0x33;
         v1->mUnk_24->mUnk_08 = 0x30;
         v1->mUnk_24->mUnk_0a = 0xa;
     }
     v2 = v1->mUnk_1c;
     v2->mUnk_38 = v2->mUnk_38 + 1;
-    v1->mUnk_00 = (s32(*)()) func_0205f8dc;
+    v1->mUnk_00 = func_0205f8dc;
 }
 
 void func_0205f8dc(void) {
-    struct Unk0205f8dcX *v1;
+    struct Unk0205f59cW *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -211,23 +212,23 @@ void func_0205f8dc(void) {
     }
     func_0205f774(v4);
     if (func_0202ac30(v1->mUnk_24, 0) != 0) {
-        v1->mUnk_00 = (s32(*)()) func_0205f59c;
+        v1->mUnk_00 = func_0205f59c;
     }
 }
 
 void func_0205f774(s32 a0) {
-    struct Unk0205f774Y *v1;
+    struct Unk0205f59cW *v1;
     struct Unk021139dc *v2;
     s32 v3;
-    struct Unk020553c0Y *v4;
+    struct Unk0210bc6c *v4;
     s32 v5;
     struct Unk021139dc *v6;
     u16 v7;
-    struct Unk0205f774Z *v8;
+    struct Unk0210bc6c *v8;
     s32 v9;
     struct Unk021139dc *v10;
     u16 v11;
-    struct Unk0205f774Z *v12;
+    struct Unk0210bc6c *v12;
     s32 v13;
     s32 v14;
 
@@ -246,7 +247,7 @@ void func_0205f774(s32 a0) {
     } else {
         v3 = 1;
     }
-    v4 = func_0202b024(1, data_021122bc, 0, v3, 0x40);
+    v4 = func_0202b024(1, &data_021122bc, 0, v3, 0x40);
     v5 = v1->mUnk_24->mUnk_14;
     v6 = func_0206eab8();
     v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
@@ -280,15 +281,15 @@ void func_0205f59c(void) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unk0205f59cZ *v8;
-    struct Unk0205f59cZ *v9;
-    struct Unk0205f59cZ *v10;
+    struct Unk0205febcZ *v8;
+    struct Unk0205febcZ *v9;
+    struct Unk0205febcZ *v10;
     s32 v11;
 
     v1 = func_0202f368();
     v1->mUnk_30 = v1->mUnk_30 + 1;
     v2 = v1->mUnk_30;
-    v3 = (s16) ((struct Unk0205f59cV *) data_0207c53c)[(v2 << 0xf) / 0x3c >> 4].mUnk_00 * 0x70;
+    v3 = data_0207c53c[(v2 << 0xf) / 0x3c >> 4].mUnk_00[0] * 0x70;
     v1->mUnk_24->mUnk_08 = 0x30 - v3 / 0x1000;
     if (data_0211224c != 1) {
         v1->mUnk_20->mUnk_08 = v1->mUnk_24->mUnk_08;
@@ -335,14 +336,14 @@ void func_0205f59c(void) {
     if (v4 == 0x3c) {
         v1->mUnk_30 = 0;
         v1->mUnk_2c = 0;
-        v1->mUnk_00 = (s32(*)()) func_0205f8dc;
+        v1->mUnk_00 = func_0205f8dc;
     }
 }
 
-struct Unk020553c0Y *func_0205f4f0(s32 a0) {
+struct Unk0210bc6c *func_0205f4f0(s32 a0) {
     struct Unk02038e60Z *v1;
     s32 v2;
-    struct Unk020553c0Y *v3;
+    struct Unk0210bc6c *v3;
 
     v1 = func_0202f368();
     if (a0 == 0) {
@@ -364,7 +365,7 @@ struct Unk020553c0Y *func_0205f4f0(s32 a0) {
 }
 
 void func_0205f3fc(void) {
-    struct Unk0205f3fcY *v1;
+    struct Unk0205f254X *v1;
     s32 v2;
 
     v1 = func_0202f368();
@@ -373,11 +374,11 @@ void func_0205f3fc(void) {
     v1->mUnk_20->mUnk_06 = v1->mUnk_28 * 0x38 + 0x2c;
     v1->mUnk_20->mUnk_08 = 0x60;
     v1->mUnk_20->mUnk_0a = 0xf;
-    v1->mUnk_24 = func_0202b024(1, data_021122bc, 0, 3, 0);
+    v1->mUnk_24 = func_0202b024(1, &data_021122bc, 0, 3, 0);
     v1->mUnk_24->mUnk_06 = (v1->mUnk_28 + 1) * 0x33;
     v1->mUnk_24->mUnk_08 = 0x30;
     v1->mUnk_24->mUnk_0a = 0xe;
-    v1->mUnk_00 = (s32(*)()) func_0205f254;
+    v1->mUnk_00 = func_0205f254;
 }
 
 void func_0205f254(void) {
@@ -387,7 +388,7 @@ void func_0205f254(void) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0205f254Y *v7;
+    struct Unk0205febcZ *v7;
     struct Unk0205f254Z b0;
 
     v1 = func_0202f368();

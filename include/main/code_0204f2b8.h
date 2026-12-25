@@ -25,8 +25,8 @@ struct Unk0204f3d4Z {
     /* 48 */ s32 mUnk_48;
 };
 
-extern u8 data_021104b0[];
-extern u8 data_02110580[];
+extern struct Unk020d34c4 data_021104b0;
+extern struct Unk020d34c4 data_02110580;
 
 struct Unk0210bc6c *func_0204f2b8(void);
 void func_0204f3a4(void);

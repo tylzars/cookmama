@@ -249,6 +249,6 @@ s32 func_02019808(void);
 void func_02019818(s32 a0);
 void func_020199d0(void);
 void func_02019a14(void);
-s32 func_02019b4c(u8 *a0);
+s32 func_02019b4c(void *a0);
 s32 func_02019bc8(void);
 void func_02019c34(void);

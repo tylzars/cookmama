@@ -2,32 +2,37 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
 struct Unk020552c0Z;
-struct Unk020553c0Y;
 struct Unk02056b40Y;
 struct Unk02056c6cZ;
+struct Unk02056d48Z;
 struct Unk02056e00X;
 struct Unk02056e00Y;
 struct Unk02056e00Z;
-struct Unk020570a8Z;
+struct Unk02057280X;
 struct Unk02057754Y;
 struct Unk020d34c4;
+struct Unk0210bc6c;
 struct Unk02111840B;
-struct Unk02057280X;
 
 struct Unk02056b40Y {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk020553c0Y *mUnk_1c;
-    /* 20 */ struct Unk020553c0Y *mUnk_20;
-    /* 24 */ struct Unk020553c0Y *mUnk_24;
-    /* 28 */ struct Unk020553c0Y *mUnk_28;
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 24 */ struct Unk0210bc6c *mUnk_24;
+    /* 28 */ struct Unk0210bc6c *mUnk_28;
 };
 
 struct Unk02056c6cZ {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 (**mUnk_24)();
+    /* 24 */ void (**mUnk_24)();
     /* 28 */ s32 mUnk_28;
+};
+
+struct Unk02056d48Z {
+    /* 00 */ struct Unk020226d0 mUnk_00[3];
 };
 
 struct Unk02056e00Z {
@@ -43,14 +48,6 @@ struct Unk02056e00Y {
     /* 1c */ s32 pad_1c[1];
 };
 
-struct Unk020570a8Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[6];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-};
-
 struct Unk02057754Y {
     /* 00 */ s32 pad_00[7];
     /* 1c */ struct Unk020552c0Z *mUnk_1c;
@@ -58,15 +55,17 @@ struct Unk02057754Y {
 };
 
 struct Unk02057280X {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 pad_04[6];
+    /* 00 */ void (*mUnk_00)();
+    /* 04 */ s32 pad_04[3];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 pad_14[2];
     /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ struct Unk0210bc6c *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u16 mUnk_28;
     /* 2a */ u16 mUnk_2a;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 pad_30;
+    /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
 };
 
@@ -76,11 +75,11 @@ struct Unk02111840B {
 };
 
 extern struct Unk02056e00X data_02083cb0;
-extern u8 data_02083ccc[];
+extern struct Unk02056d48Z data_02083ccc;
 extern struct Unk020d34c4 data_0211169c;
-extern u8 data_0211176c[];
-extern u8 data_021117d4[];
-extern s32 (*data_0211183c)();
+extern struct Unk020d34c4 data_0211176c;
+extern struct Unk020d34c4 data_021117d4;
+extern void (*data_0211183c)();
 extern struct Unk02111840B *data_02111840;
 extern struct Unk020d34c4 data_02111844;
 

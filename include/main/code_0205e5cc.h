@@ -98,10 +98,10 @@ extern struct Unk0205ec20T *data_0211210c;
 extern struct Unk020d34c4 data_02112114;
 extern struct Unk020d34c4 data_0211217c;
 extern u8 data_021121e4[];
-extern s32 (*data_02112250)();
+extern void (*data_02112250)();
 
 void func_0205e5cc(void);
-s32 func_0205e6f4(void);
+void func_0205e6f4(void);
 void func_0205ebdc(void);
 void func_0205ec20(void);
 void func_0205edb0(void);

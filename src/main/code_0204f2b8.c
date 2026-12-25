@@ -67,17 +67,17 @@ struct Unk0210bc6c *func_0204f2b8(void) {
     void *v3;
     struct Unk0210bc6c *v4;
 
-    func_02019b4c(data_02110580);
-    v1 = func_0202b024(4, data_021104b0, 0, -1, 0);
+    func_02019b4c(&data_02110580);
+    v1 = func_0202b024(4, &data_021104b0, 0, -1, 0);
     data_0211031c.mUnk_44 = v1;
     func_0202b014(v1, 0x80, 0x60, 2);
-    v2 = func_0202b024(4, data_021104b0, 1, -1, 0);
+    v2 = func_0202b024(4, &data_021104b0, 1, -1, 0);
     data_0211031c.mUnk_70 = v2;
     func_0202b014(v2, 0x80, 0x78, 1);
-    v3 = func_0202b024(4, data_021104b0, -1, 0, 0);
+    v3 = func_0202b024(4, &data_021104b0, -1, 0, 0);
     data_0211031c.mUnk_74 = v3;
     func_0202b014(v3, 0x10, 0xb4, 0);
-    v4 = func_0202b024(4, data_021104b0, 0x1c, -1, 0);
+    v4 = func_0202b024(4, &data_021104b0, 0x1c, -1, 0);
     data_0211031c.mUnk_90 = v4;
     return func_0202b014(v4, 0x80, 0x60, 1);
 }

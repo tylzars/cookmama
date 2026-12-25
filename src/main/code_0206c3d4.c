@@ -24,13 +24,13 @@ void func_0206ce78(void *a0, s32 a1) {
     func_0206ce20(a0, a1, 0);
 }
 
-void func_0206ce20(s32 (**a0)(), s32 a1, s32 a2) {
+void func_0206ce20(s32 *a0, s32 a1, s32 a2) {
     struct Unk0211372cB *v1;
 
     func_0206cd90();
     v1 = (struct Unk0211372cB *) func_0202f564((s32(*)()) func_0206cd50, 0x10);
     data_0211372c = v1;
-    v1->mUnk_28 = (s32 *) a0;
+    v1->mUnk_28 = a0;
     data_0211372c->mUnk_30 = a1;
     data_0211372c->mUnk_34 = a2;
     data_0211372c->mUnk_14 = (s32(*)()) func_0206cdf8;

@@ -269,7 +269,7 @@ void func_02065958(void) {
     v1->mUnk_5c = v2;
     func_0206d550(0x28, v1->mUnk_5c);
     func_02065864();
-    v1->mUnk_00 = (s32(*)()) func_02065820;
+    v1->mUnk_00 = func_02065820;
 }
 
 void func_02065864(void) {

@@ -345,7 +345,7 @@ void func_0206bc10(void) {
 }
 
 void func_0206bb90(void) {
-    struct Unk0205d0fcY *v1;
+    struct Unk0205ba0cY *v1;
 
     v1 = func_0202f368();
     v1->mUnk_1c = func_0202b024(1, &data_021135f4, 1, -1, 0);
@@ -353,8 +353,8 @@ void func_0206bb90(void) {
     v1->mUnk_1c->mUnk_08 = 0x48;
     v1->mUnk_1c->mUnk_1a = 0;
     v1->mUnk_20 = 2;
-    v1->mUnk_14 = (s32(*)()) func_0206ba5c;
-    v1->mUnk_00 = (s32(*)()) func_0206ba6c;
+    v1->mUnk_14 = func_0206ba5c;
+    v1->mUnk_00 = func_0206ba6c;
 }
 
 void func_0206ba6c(void) {

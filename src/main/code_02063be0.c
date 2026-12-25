@@ -185,15 +185,15 @@ void func_020643b8(void) {
 }
 
 void func_02064344(void) {
-    struct Unk0205bba8Y *v1;
+    struct Unk0205ba0cY *v1;
 
     v1 = func_0202f368();
     v1->mUnk_1c = func_0202b024(1, &data_02112994, 8, -1, 0);
     v1->mUnk_1c->mUnk_06 = 0x80;
     v1->mUnk_1c->mUnk_08 = 0x80;
     v1->mUnk_1c->mUnk_1a = 0;
-    v1->mUnk_14 = (s32(*)()) func_0206424c;
-    v1->mUnk_00 = (s32(*)()) func_0206425c;
+    v1->mUnk_14 = func_0206424c;
+    v1->mUnk_00 = func_0206425c;
 }
 
 void func_0206425c(void) {

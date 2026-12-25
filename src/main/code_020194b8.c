@@ -191,7 +191,7 @@ s32 func_02019bc8(void) {
     return v3;
 }
 
-s32 func_02019b4c(u8 *a0) {
+s32 func_02019b4c(void *a0) {
     struct Unk020d3328 *v1;
     struct Unk0202d4f8 *v2;
     s32 v3;

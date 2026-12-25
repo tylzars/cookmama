@@ -83,8 +83,8 @@ struct Unk020564bcZ {
 extern struct Unk02056130X data_02083c6c;
 extern struct Unk020560c4X data_02083c88;
 extern u8 data_02111630[];
-extern s32 (*data_02111698)();
-extern u8 data_02111704[];
+extern void (*data_02111698)();
+extern struct Unk020d34c4 data_02111704;
 
 void func_02055e74(void);
 void func_0205602c(void);

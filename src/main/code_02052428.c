@@ -341,7 +341,7 @@ void func_020524ec(void) {
     func_0202f564((s32(*)()) func_0206e77c, 5);
     func_0202f564((s32(*)()) func_0206e494, 5);
     func_0202f224(1);
-    func_0206df1c(data_02110c04);
+    func_0206df1c(&data_02110c04);
     func_020380f0(0);
     func_0202f564((s32(*)()) func_020522fc, 0x10);
     v1->mUnk_00 = (s32(*)()) func_02038100;

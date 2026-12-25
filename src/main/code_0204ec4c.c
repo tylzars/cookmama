@@ -61,9 +61,9 @@ void func_0204ec4c(void) {
         if (v2->mUnk_14 == 0) {
             data_0211031c.mUnk_c0 = func_0202b024(1, &data_021103e0, 4, -1, 0);
         } else if (v2->mUnk_14 == 0xb) {
-            data_0211031c.mUnk_c0 = func_0202b024(1, data_02110448, 2, -1, 0);
+            data_0211031c.mUnk_c0 = func_0202b024(1, &data_02110448, 2, -1, 0);
         } else {
-            data_0211031c.mUnk_c0 = func_0202b024(1, data_02110448, 0, -1, 0);
+            data_0211031c.mUnk_c0 = func_0202b024(1, &data_02110448, 0, -1, 0);
         }
         func_0202b014(data_0211031c.mUnk_c0, 0x80, 0x60, (s16) (data_0211031c.mUnk_08->mUnk_0a + 1));
     }
