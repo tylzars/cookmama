@@ -14,18 +14,18 @@
 #include "sprite_animation_control.h"
 
 struct ImageQuad **gFreeImageQuadTop = gFreeImageQuads;
-struct Unk0207754c **gFreeCellAnimTop = gFreeCellAnims;
+NNSG2dCellAnimation **gFreeCellAnimTop = gFreeCellAnims;
 struct Picture gPictures[512];
 
 s32 gObjPictureCount;
 void *gPicturesEnd;
 struct Picture *gPicturesStart;
 void *gLastPicture;
-struct Unk0207754c *gFreeCellAnims[255];
-struct Unk0207754c *gFreeCellAnimsEnd[1];
+NNSG2dCellAnimation *gFreeCellAnims[255];
+NNSG2dCellAnimation *gFreeCellAnimsEnd[1];
 struct ImageQuad *gFreeImageQuads[511];
 struct ImageQuad *gFreeImageQuadsEnd[1];
-struct Unk0207754c gCellAnimPool[256];
+NNSG2dCellAnimation gCellAnimPool[256];
 struct ImageQuad gImageQuadPool[512];
 
 void SetPictureAnimsPaused(s32 kind, s32 paused) {
@@ -139,7 +139,7 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
     struct Picture *mainPicture;
     struct Picture *subPicture;
     struct Picture *animPicture;
-    struct Unk0207754c *cellAnim;
+    NNSG2dCellAnimation *cellAnim;
     struct Picture *pausePicture;
     s32 animFlags;
     struct Picture *cellPicture;
@@ -202,7 +202,7 @@ void DrawPicture(s32 kind, u8 *surface, struct Picture *picture) {
                     if (kind == PICTURE_KIND_SUB && (animFlags & PICTURE_SUB_OBJ_MODE) != 0) {
                         SetPictureObjMode(pausePicture, 1);
                     }
-                    NNS_G2dTickCellAnimation((NNSG2dCellAnimation *) picture->mCellAnim, 0x1000);
+                    NNS_G2dTickCellAnimation(picture->mCellAnim, 0x1000);
                 }
                 ApplyPicturePriority(picture);
             } else {
@@ -274,7 +274,7 @@ void InitImagePicture(struct Picture *picture) {
     picture->mQuad->mColor = 0x7fff;
     picture->mQuad->mFlipX = 0;
     picture->mQuad->mFlipY = 0;
-    picture->mQuad->mImage = &picture->mFiles->mCharsVram.mSizeS;
+    picture->mQuad->mImage = &picture->mFiles->mCharsVram.mTexInfo;
     picture->mQuad->mImageAddress = picture->mFiles->mCharsVram.mAddresses[0];
     picture->mQuad->mPaletteAddress = picture->mFiles->mPaletteVram.mAddresses[0];
     picture->mQuad->mPaletteNumber = 0;
@@ -324,9 +324,9 @@ void InitCellAnimPool(void) {
     }
 }
 
-struct Unk0207754c *AllocCellAnim(void) {
-    struct Unk0207754c **top;
-    struct Unk0207754c *cellAnim;
+NNSG2dCellAnimation *AllocCellAnim(void) {
+    NNSG2dCellAnimation **top;
+    NNSG2dCellAnimation *cellAnim;
 
     if (gFreeCellAnimTop == gFreeCellAnimsEnd) {
         OS_Terminate();
@@ -337,7 +337,7 @@ struct Unk0207754c *AllocCellAnim(void) {
     return cellAnim;
 }
 
-void FreeCellAnimAndClearPointer(struct Unk0207754c **cellAnim) {
+void FreeCellAnimAndClearPointer(NNSG2dCellAnimation **cellAnim) {
     *--gFreeCellAnimTop = *cellAnim;
     *cellAnim = NULL;
 }

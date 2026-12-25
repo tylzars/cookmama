@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "cell_data_unpack.h"
 
 struct CellRenderer;
 struct CellTransferStateView;
@@ -12,7 +13,6 @@ struct Unk0207af10B;
 struct Unk0207b398;
 struct PaletteSlotTable;
 struct BgSizeEntry;
-struct Unk0207bd88X;
 struct BgModeTable;
 
 struct CellTransferStateView {
@@ -78,6 +78,6 @@ void UploadBgExtPltt(s32 bgIndex, struct Unk0207b398 *pltt, struct PaletteSlotTa
 void SetSubBgModeForType(const struct BgModeTable *table);
 void SetMainBgModeForType(const struct BgModeTable *table);
 struct BgSizeEntry *FindBgSize(const struct BgSizeEntry *table, s32 width, s32 height);
-void DrawCellWithTransfer(struct Unk0207bd88X *cell, s32 transfer);
-void DrawCell(struct Unk0207bd88X *cell);
+void DrawCellWithTransfer(NNSG2dCellDataWithBR *cell, s32 transfer);
+void DrawCell(NNSG2dCellDataWithBR *cell);
 void EndCellRender(void);

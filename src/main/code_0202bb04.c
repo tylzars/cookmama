@@ -217,26 +217,25 @@ void SetPictureAnim(struct Picture *picture, s32 sequence) {
     }
     picture->mCellAnim = AllocCellAnim();
     files = picture->mFiles;
-    NNS_G2dInitCellAnimation((NNSG2dCellAnimation *) picture->mCellAnim, files->mCellAnims->mPSequenceArrayHead,
-                             files->mCells);
+    NNS_G2dInitCellAnimation(picture->mCellAnim, files->mCellAnims->mPSequenceArrayHead, files->mCells);
     SetPictureAnimSequence(picture, sequence);
 }
 
 void SetPictureAnimSequence(struct Picture *picture, s32 sequence) {
     s16 *bounds;
 
-    NNS_G2dSetCellAnimationSequence((NNSG2dCellAnimation *) (picture->mCellAnim),
+    NNS_G2dSetCellAnimationSequence(picture->mCellAnim,
                                     NNS_G2dGetAnimSequenceByIdx(picture->mFiles->mCellAnims, (u16) sequence));
     NNS_G2dSetCellAnimationCurrentFrame(picture->mCellAnim, 0);
-    picture->mCellAnim->mUnk_08 = 1;
+    picture->mCellAnim->mActive = 1;
     picture->mImageIndex = sequence & 0xff;
-    bounds = &picture->mCellAnim->mUnk_2c->mMaxX;
+    bounds = &picture->mCellAnim->mPCurrentCell->mMaxX;
     picture->mWidth = ((bounds[0] < 0 ? -bounds[0] : bounds[0]) + (bounds[2] < 0 ? -bounds[2] : bounds[2])) & 0xff;
     picture->mHeight = ((bounds[1] < 0 ? -bounds[1] : bounds[1]) + (bounds[3] < 0 ? -bounds[3] : bounds[3])) & 0xff;
 }
 
 void RandomizePictureAnimTime(struct Picture *picture) {
-    struct Unk0207754c *cellAnim;
+    NNSG2dCellAnimation *cellAnim;
     s32 range;
     struct RandomState *random;
     u16 frames;
@@ -245,7 +244,7 @@ void RandomizePictureAnimTime(struct Picture *picture) {
     if (!cellAnim) {
         return;
     }
-    range = cellAnim->mUnk_18->mUnk_0c->mUnk_04;
+    range = cellAnim->mPAnimSequence->mPAnmFrameArray->mFrames;
     random = GetRandomState();
     random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     if (range == 0) {
@@ -253,35 +252,35 @@ void RandomizePictureAnimTime(struct Picture *picture) {
     } else {
         frames = (u32) ((random->mValue >> 0x10) * range) >> 0x10;
     }
-    NNS_G2dTickAnimCtrl((NNSG2dCellAnimation *) picture->mCellAnim, frames << 0xc);
+    NNS_G2dTickAnimCtrl(picture->mCellAnim, frames << 0xc);
 }
 
 void SetPictureAnimSpeed(struct Picture *picture, s32 speed) {
-    picture->mCellAnim->mUnk_10 = speed;
+    picture->mCellAnim->mSpeed = speed;
 }
 
 void RestartPictureAnim(s32 playMode, struct Picture *picture) {
     s32 speed;
 
-    speed = picture->mCellAnim->mUnk_10;
+    speed = picture->mCellAnim->mSpeed;
     if (playMode == 1) {
         if (speed < 0) {
             SetPictureAnimSpeed(picture, -speed);
         }
-        picture->mCellAnim->mUnk_04 = 0;
-        picture->mCellAnim->mUnk_14 = 0;
+        picture->mCellAnim->mReverse = 0;
+        picture->mCellAnim->mOverriddenPlayMode = 0;
     } else {
         if (speed > 0) {
             SetPictureAnimSpeed(picture, -speed);
         }
-        picture->mCellAnim->mUnk_14 = playMode;
+        picture->mCellAnim->mOverriddenPlayMode = playMode;
     }
-    NNS_G2dResetAnimCtrlState((NNSG2dCellAnimation *) picture->mCellAnim);
-    picture->mCellAnim->mUnk_08 = 1;
+    NNS_G2dResetAnimCtrlState(picture->mCellAnim);
+    picture->mCellAnim->mActive = 1;
 }
 
 BOOL IsPictureAnimFinished(struct Picture *picture) {
-    struct Unk0207754c *cellAnim;
+    NNSG2dCellAnimation *cellAnim;
     s32 finished;
 
     if (!picture) {
@@ -291,7 +290,7 @@ BOOL IsPictureAnimFinished(struct Picture *picture) {
     if (!cellAnim) {
         return TRUE;
     }
-    if (cellAnim->mUnk_08 == 0) {
+    if (cellAnim->mActive == 0) {
         finished = TRUE;
     } else {
         finished = FALSE;
@@ -300,13 +299,13 @@ BOOL IsPictureAnimFinished(struct Picture *picture) {
 }
 
 s32 GetPictureAnimFrame(struct Picture *picture) {
-    struct Unk0207754c *cellAnim;
+    NNSG2dCellAnimation *cellAnim;
 
     cellAnim = picture->mCellAnim;
     if (!cellAnim) {
         return 0;
     }
-    return NNS_G2dGetAnimCtrlCurrentFrame((NNSG2dCellAnimation *) cellAnim);
+    return NNS_G2dGetAnimCtrlCurrentFrame(cellAnim);
 }
 
 void FreePictureAnim(struct Picture *picture) {
@@ -390,7 +389,7 @@ void ApplyPicturePriority(struct Picture *picture) {
         return;
     }
     ClampS16(&picture->mPriority, 0, 3);
-    cell = picture->mCellAnim != NULL ? picture->mCellAnim->mUnk_2c
+    cell = picture->mCellAnim != NULL ? picture->mCellAnim->mPCurrentCell
                                       : NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex);
     oam = cell->mPOamAttrArray;
     for (i = 0; i < cell->mNumOAMAttrs; i++, oam++) {
@@ -406,7 +405,7 @@ void SetPictureObjMode(struct Picture *picture, s32 mode) {
     if ((picture->mFlags & PICTURE_KEEP_LOOK) != 0) {
         return;
     }
-    cell = picture->mCellAnim != NULL ? picture->mCellAnim->mUnk_2c
+    cell = picture->mCellAnim != NULL ? picture->mCellAnim->mPCurrentCell
                                       : NNS_G2dGetCellDataByIdx(picture->mFiles->mCells, picture->mImageIndex);
     oam = cell->mPOamAttrArray;
     for (i = 0; i < cell->mNumOAMAttrs; i++) {

@@ -73,7 +73,7 @@ void EndCellRender(void) {
     gCurrentCellRenderer = NULL;
 }
 
-void DrawCell(struct Unk0207bd88X *cell) {
+void DrawCell(NNSG2dCellDataWithBR *cell) {
     struct CellRenderer *renderer;
     struct RendererSurface *surface;
     void (*before)();
@@ -111,7 +111,7 @@ void DrawCell(struct Unk0207bd88X *cell) {
     after(gCurrentCellRenderer, cell);
 }
 
-void DrawCellWithTransfer(struct Unk0207bd88X *cell, s32 transfer) {
+void DrawCellWithTransfer(NNSG2dCellDataWithBR *cell, s32 transfer) {
     struct CellRenderer *renderer;
     struct RendererSurface *surface;
     void (*before)();

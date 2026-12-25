@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "sprite_animation_control.h"
 #include "cell_data_unpack.h"
 
 struct Shape;
-struct Unk0207754c;
 struct Picture;
 
 struct Shape {

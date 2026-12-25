@@ -22,12 +22,20 @@ struct PackedOam {
     /* 4 */ s32 mAttr2;
 };
 
+enum QuadTexFormat {
+    UNK020771B8D_08_0,
+    UNK020771B8D_08_1,
+    UNK020771B8D_08_2,
+    UNK020771B8D_08_3,
+    UNK020771B8D_08_4,
+};
+
 struct TexImageInfo {
     /* 00 */ s32 mSizeS;
     /* 04 */ s32 mSizeT;
-    /* 08 */ s32 mTexFormat;
+    /* 08 */ enum QuadTexFormat mTexFormat;
     /* 0c */ s32 mExtendedPltt;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mColor0Transparent;
     /* 14 */ s32 mMapping;
 };
 

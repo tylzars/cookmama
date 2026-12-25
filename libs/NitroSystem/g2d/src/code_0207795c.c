@@ -1,4 +1,5 @@
 #include "code_0207795c.h"
+#include "main/code_0207b7cc.h"
 #include "code_020010ac.h"
 #include "vram_load_2d_graphics.h"
 #include "vram_load_3d_graphics.h"
@@ -18,16 +19,16 @@ void (*gOamCopyFuncs[5])(void *, s32, s32) = {
 u16 gNextOamOwnerId;
 struct OamBuffers gOamBuffers[3];
 
-void UploadPaletteProxy(struct Unk020780bc *palette, s32 address, s32 target, struct PaletteProxy *proxy) {
+void UploadPaletteProxy(NNSG2dPaletteData *palette, s32 address, s32 target, struct PaletteProxy *proxy) {
     void *data;
     s32 size;
 
-    data = palette->mUnk_0c;
-    size = palette->mUnk_08;
+    data = palette->mRawData;
+    size = palette->mSzByte;
     DC_FlushRange(data, size);
     switch (target) {
         case PICTURE_TARGET_MAIN:
-            if (palette->mUnk_04 != 0) {
+            if (palette->mExtendedPlt != 0) {
                 GX_BeginLoadOBJExtPltt();
                 GX_LoadOBJExtPltt(data, address, size);
                 GX_EndLoadOBJExtPltt();
@@ -36,7 +37,7 @@ void UploadPaletteProxy(struct Unk020780bc *palette, s32 address, s32 target, st
             }
             break;
         case PICTURE_TARGET_SUB:
-            if (palette->mUnk_04 != 0) {
+            if (palette->mExtendedPlt != 0) {
                 GXS_BeginLoadOBJExtPltt();
                 GXS_LoadOBJExtPltt(data, address, size);
                 GXS_EndLoadOBJExtPltt();
@@ -50,8 +51,8 @@ void UploadPaletteProxy(struct Unk020780bc *palette, s32 address, s32 target, st
             GX_EndLoadTexPltt();
             break;
     }
-    proxy->mFormat = palette->mUnk_00;
-    proxy->mExtendedPltt = palette->mUnk_04;
+    proxy->mFormat = palette->mFmt;
+    proxy->mExtendedPltt = palette->mExtendedPlt;
     SetPaletteProxyAddress(proxy, target, address);
 }
 
@@ -177,17 +178,17 @@ BOOL AddOamEntry(struct OamManager *manager, struct OamEntry *source, s32 affine
     return FALSE;
 }
 
-s32 AddOamAffine(struct OamManager *manager, struct Unk02077c9cY *mtx) {
+s32 AddOamAffine(struct OamManager *manager, struct MtxFx22 *mtx) {
     struct OamAffineSlot *affine;
     u16 index;
 
     if (HasEnoughSlots(GetSlotsRemaining(&manager->mAffineRange), 1)) {
         index = manager->mAffineRange.mNext;
         affine = &((struct OamAffineView *) GetOamBuffers(manager->mScreen))->mAffines[index];
-        affine->mPA = mtx->mUnk_00 >> 4;
-        affine->mPB = mtx->mUnk_04 >> 4;
-        affine->mPC = mtx->mUnk_08 >> 4;
-        affine->mPD = mtx->mUnk_0c >> 4;
+        affine->mPA = mtx->mXx >> 4;
+        affine->mPB = mtx->mXy >> 4;
+        affine->mPC = mtx->mYx >> 4;
+        affine->mPD = mtx->mYy >> 4;
         manager->mAffineRange.mNext++;
         return index;
     }

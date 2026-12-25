@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "cell_data_unpack.h"
 #include "main/code_0202dfd8.h"
 
 struct CellRenderer;
@@ -12,7 +13,6 @@ struct ImageProxy;
 struct Unk0207bd88S;
 struct Unk0207bd88T;
 struct Unk0207bd88W;
-struct Unk0207bd88X;
 struct Vec2Fx;
 struct MtxFx22;
 struct Unk0207bd88_111;
@@ -60,7 +60,7 @@ void SetRendererMtx(struct Unk0207bd88T *affine);
 void SetRendererOamCallbacks(struct CellRenderer *renderer, s32 (*registerOam)(), s32 (*registerAffine)());
 void SetRendererProxies(struct RendererProxyView *renderer, struct ImageProxy *image, struct PaletteProxy *pltt);
 void InitCellRenderer(struct CellRenderer *renderer);
-void DrawCellQuads(struct RendererSurface *surface, struct Unk0207bd88X *cell);
+void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell);
 void DrawFlippedOamQuad(s32 *oam);
-void DrawCellOam(struct RendererSurface *surface, struct Unk0207bd88X *cell);
+void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell);
 void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct Vec2Fx *origin);

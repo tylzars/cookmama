@@ -138,20 +138,20 @@ static inline void DrawCellWithHandle(void *cell, s32 handle) {
     }
 }
 
-void DrawCellAnimFrame(struct Unk0207754c *cellAnim) {
+void DrawCellAnimFrame(NNSG2dCellAnimation *cellAnim) {
     void *cell;
     s32 moveY;
     s32 moveX;
 
-    cell = cellAnim->mUnk_2c;
-    if (cellAnim->mUnk_38.mUnk_12 == 0) {
-        DrawCellWithHandle(cell, cellAnim->mUnk_34);
+    cell = cellAnim->mPCurrentCell;
+    if (cellAnim->mSrtCtrl.mSRTEnableFlag == 0) {
+        DrawCellWithHandle(cell, cellAnim->mCellTransferStateHandle);
         return;
     }
     PushMtxStack();
-    if ((cellAnim->mUnk_38.mUnk_12 & 8) != 0) {
-        moveY = cellAnim->mUnk_38.mUnk_0e;
-        moveX = cellAnim->mUnk_38.mUnk_0c;
+    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & 8) != 0) {
+        moveY = cellAnim->mSrtCtrl.mTransY;
+        moveX = cellAnim->mSrtCtrl.mTransX;
         if (IsRendererFlipH(gCurrentRenderer) != 0) {
             moveX = -moveX;
         }
@@ -160,13 +160,13 @@ void DrawCellAnimFrame(struct Unk0207754c *cellAnim) {
         }
         TranslateMtxStack(moveX << 0xc, moveY << 0xc, 0);
     }
-    if ((cellAnim->mUnk_38.mUnk_12 & 4) != 0) {
-        RotateMtxStack(FX_SinIdx(cellAnim->mUnk_38.mUnk_10), FX_CosIdx(cellAnim->mUnk_38.mUnk_10));
+    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & 4) != 0) {
+        RotateMtxStack(FX_SinIdx(cellAnim->mSrtCtrl.mRotZ), FX_CosIdx(cellAnim->mSrtCtrl.mRotZ));
     }
-    if ((cellAnim->mUnk_38.mUnk_12 & 2) != 0) {
-        ScaleMtxStack(cellAnim->mUnk_38.mUnk_04, cellAnim->mUnk_38.mUnk_08, 0x1000);
+    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & 2) != 0) {
+        ScaleMtxStack(cellAnim->mSrtCtrl.mScaleX, cellAnim->mSrtCtrl.mScaleY, 0x1000);
     }
-    DrawCellWithHandle(cell, cellAnim->mUnk_34);
+    DrawCellWithHandle(cell, cellAnim->mCellTransferStateHandle);
     PopMtxStack(1);
 }
 
@@ -278,7 +278,7 @@ void DrawCellWithDepth(NNSG2dCellDataWithBR *cell) {
     DrawCellOnSurfaces(cell);
 }
 
-void DrawCellAnimWithDepth(struct Unk0207754c *cellAnim) {
+void DrawCellAnimWithDepth(NNSG2dCellAnimation *cellAnim) {
     s32 step;
 
     if (gCurrentRenderer->mQuadDepthStep != 0) {

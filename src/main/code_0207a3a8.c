@@ -125,7 +125,8 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
     mapping = image->mMapping;
     if (mapping == 0) {
         *(volatile s32 *) 0x40004a8 = (charAddr >> 3) | (image->mTexFormat << 0x1a) | 0x40000000 |
-                                      (image->mSizeS << 0x14) | (image->mSizeT << 0x17) | (image->mUnk_10 << 0x1d);
+                                      (image->mSizeS << 0x14) | (image->mSizeT << 0x17) |
+                                      (image->mColor0Transparent << 0x1d);
         if (image->mTexFormat == 4) {
             character = (u16) (character >> 1);
         }
@@ -134,10 +135,10 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
     } else {
         shapeRow = shape;
         sizeColumn = size;
-        *(volatile s32 *) 0x40004a8 = (image->mTexFormat << 0x1a) |
-                                      (u32) (charAddr + (character << ((mapping & 0x700000) >> 0x14) + 5)) >> 3 |
-                                      0x40000000 | (gOamTexSizeS[shapeRow].mSizes[sizeColumn] << 0x14) |
-                                      (gOamTexSizeT[shapeRow].mSizes[sizeColumn] << 0x17) | (image->mUnk_10 << 0x1d);
+        *(volatile s32 *) 0x40004a8 =
+            (image->mTexFormat << 0x1a) | (u32) (charAddr + (character << ((mapping & 0x700000) >> 0x14) + 5)) >> 3 |
+            0x40000000 | (gOamTexSizeS[shapeRow].mSizes[sizeColumn] << 0x14) |
+            (gOamTexSizeT[shapeRow].mSizes[sizeColumn] << 0x17) | (image->mColor0Transparent << 0x1d);
         rect->mLeft = 0;
         rect->mTop = 0;
     }

@@ -151,10 +151,10 @@ void MakeShapePlay(void) {
     }
     work->mStateFrames = 0;
     if (IsPictureAnimFinished(work->mLeftHandPicture) == 0) {
-        work->mLeftHandPicture->mCellAnim->mUnk_08 = 0;
+        work->mLeftHandPicture->mCellAnim->mActive = 0;
     }
     if (IsPictureAnimFinished(work->mRightHandPicture) == 0) {
-        work->mRightHandPicture->mCellAnim->mUnk_08 = 0;
+        work->mRightHandPicture->mCellAnim->mActive = 0;
     }
     SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = MakeShapeWaitEnd;

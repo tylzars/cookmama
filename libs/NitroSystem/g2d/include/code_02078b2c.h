@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "sprite_animation_control.h"
 #include "main/code_0202dfd8.h"
 #include "cell_data_unpack.h"
 // Value of gAffineStartLevel when no stack level has a scale or rotation.
@@ -15,7 +16,6 @@
 
 struct CellRenderer;
 struct RendererSurface;
-struct Unk0207754c;
 struct PaletteProxy;
 struct ImageProxy;
 struct RendererOamView;
@@ -23,8 +23,6 @@ struct RendererOam;
 struct RendererFlipView;
 struct RendererProxyView;
 struct Unk0207bd88T;
-struct Unk0207bd88X;
-struct Unk0207bd88Y;
 struct StackAffineState;
 struct Unk02116cd4;
 struct AffineEntryTable;
@@ -53,18 +51,6 @@ struct RendererOam {
 struct RendererOamView {
     /* 00 */ u8 pad_00[0x38];
     /* 38 */ struct RendererOam mOam;
-};
-
-struct Unk0207bd88X {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unk0207bd88Y *mUnk_04;
-};
-
-struct Unk0207bd88Y {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
 };
 
 struct AffineEntryTable {
@@ -98,12 +84,12 @@ void ScaleMtxStack();
 void TranslateMtxStack(s32 x, s32 y, s32 z);
 void PopMtxStack();
 void PushMtxStack(void);
-void DrawCellAnimWithDepth(struct Unk0207754c *cellAnim);
+void DrawCellAnimWithDepth(NNSG2dCellAnimation *cellAnim);
 void DrawCellWithDepth(NNSG2dCellDataWithBR *cell);
 void StopRendererDraw(void);
 void StartRendererDraw(struct CellRenderer *renderer);
 void InitRendererSurface(struct RendererSurface *surface);
 void AddRendererSurface(struct CellRenderer *renderer, struct RendererSurface *surface);
 void InitRenderer(struct CellRenderer *renderer);
-void DrawCellAnimFrame(struct Unk0207754c *cellAnim);
+void DrawCellAnimFrame(NNSG2dCellAnimation *cellAnim);
 void DrawCellOnSurfaces(void *cell);

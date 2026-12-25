@@ -9,22 +9,22 @@
 #include "multiboot_communication.h"
 
 void MBi_ReloadCache(DataRangeLoadJob *a0) {
-    struct Unk0200fe88C *v1;
-    struct Unk0200fe88B *v2;
+    MBiCacheList *v1;
+    MBiCacheInfo *v2;
     s32 v3;
     FSFile b4;
 
-    v1 = ((struct Unk0200fe88 *) a0)->mUnk_14;
-    v2 = ((struct Unk0200fe88 *) a0)->mUnk_10;
+    v1 = a0->mDataRangeTable;
+    v2 = a0->mDataRange;
     FS_InitFile(&b4);
-    v3 = v2->mUnk_00;
-    if (FS_OpenFileDirect(&b4, FS_FindArchive((char *) v1->mUnk_10, v1->mUnk_14), v3, v3 + v2->mUnk_04, -1) != 0) {
-        if (v2->mUnk_04 == FS_ReadFile(&b4, v2->mUnk_08, v2->mUnk_04)) {
-            v2->mUnk_0c = 2;
+    v3 = v2->mSrc;
+    if (FS_OpenFileDirect(&b4, FS_FindArchive((char *) v1->mUnk_10, v1->mUnk_14), v3, v3 + v2->mLen, -1) != 0) {
+        if (v2->mLen == FS_ReadFile(&b4, v2->mPtr, v2->mLen)) {
+            v2->mState = 2;
         }
         FS_CloseFile(&b4);
     }
-    if (v2->mUnk_0c == 2) {
+    if (v2->mState == 2) {
         return;
     }
     OS_Terminate();

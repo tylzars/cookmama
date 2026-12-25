@@ -6,11 +6,11 @@
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
 #include "main/code_020187d8.h"
+#include "main/code_0207a3a8.h"
 
 struct Unk02008cf8B;
 struct SingleStep;
 struct VramBlock;
-struct Unk020780bc;
 struct Unk0207a9cc;
 struct PaletteProxy;
 struct CharsData;
@@ -41,13 +41,6 @@ struct VramBlock {
     /* 10 */ s32 mUsed;
 };
 
-struct Unk020780bc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ void *mUnk_0c;
-};
-
 struct PaletteProxy {
     /* 0 */ s32 mFormat;
     /* 4 */ s32 mExtendedPltt;
@@ -66,12 +59,7 @@ struct CharsData {
 
 struct ImageProxy {
     /* 00 */ s32 mAddresses[3];
-    /* 0c */ s32 mSizeS;
-    /* 10 */ s32 mSizeT;
-    /* 14 */ s32 mTexFormat;
-    /* 18 */ s32 mExtendedPltt;
-    /* 1c */ s32 mColor0Transparent;
-    /* 20 */ s32 mMapping;
+    /* 0c */ struct TexImageInfo mTexInfo;
 };
 
 struct Unk0209ff90 {
@@ -123,7 +111,7 @@ struct PictureFiles {
     /* 0c */ NNSG2dBinaryFileHeader *mCellsFile;
     /* 10 */ NNSG2dBinaryFileHeader *mCellAnimsFile;
     /* 14 */ struct Unk0207a9cc *mScreenMap;
-    /* 18 */ struct Unk020780bc *mPalette;
+    /* 18 */ NNSG2dPaletteData *mPalette;
     /* 1c */ struct CharsData *mChars;
     /* 20 */ NNSG2dCellDataBank *mCells;
     /* 24 */ AnimBank *mCellAnims;

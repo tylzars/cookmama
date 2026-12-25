@@ -1,25 +1,26 @@
 #pragma once
 
 #include "types.h"
+#include "sprite_animation_control.h"
 #include "main/code_0201a04c.h"
 
 struct Rect;
 struct ImageQuad;
+struct TexImageInfo;
 struct FlipFlags;
-struct Unk0207754c;
 struct RendererFlipView;
 struct RendererProxyView;
 struct Picture;
 
 struct ImageQuad {
-    /* 00 */ u16 mX;
-    /* 02 */ u16 mY;
-    /* 04 */ u16 mWidth;
-    /* 06 */ u16 mHeight;
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ s16 mWidth;
+    /* 06 */ s16 mHeight;
     /* 08 */ u16 mAngle;
     /* 0a */ u8 mDepth;
     /* 0b */ u8 mAlpha;
-    /* 0c */ s32 *mImage;
+    /* 0c */ struct TexImageInfo *mImage;
     /* 10 */ s32 mImageAddress;
     /* 14 */ s32 mPaletteAddress;
     /* 18 */ u16 mPaletteNumber;
@@ -51,16 +52,16 @@ struct RendererProxyView {
 };
 
 extern struct ImageQuad **gFreeImageQuadTop;
-extern struct Unk0207754c **gFreeCellAnimTop;
+extern NNSG2dCellAnimation **gFreeCellAnimTop;
 extern s32 gObjPictureCount;
 extern void *gPicturesEnd;
 extern struct Picture *gPicturesStart;
 extern void *gLastPicture;
-extern struct Unk0207754c *gFreeCellAnims[];
-extern struct Unk0207754c *gFreeCellAnimsEnd[];
+extern NNSG2dCellAnimation *gFreeCellAnims[];
+extern NNSG2dCellAnimation *gFreeCellAnimsEnd[];
 extern struct ImageQuad *gFreeImageQuads[];
 extern struct ImageQuad *gFreeImageQuadsEnd[];
-extern struct Unk0207754c gCellAnimPool[];
+extern NNSG2dCellAnimation gCellAnimPool[];
 extern struct Picture gPictures[];
 extern struct ImageQuad gImageQuadPool[];
 extern u8 gRendererSub[];
@@ -78,8 +79,8 @@ struct Picture *FreePictureAndClearPointer(struct Picture **pictureSlot);
 void FreePicturesWithoutFlags(s32 mask);
 void FreePicturesWithFlags(s32 mask);
 void InitPictures(void);
-void FreeCellAnimAndClearPointer(struct Unk0207754c **cellAnim);
-struct Unk0207754c *AllocCellAnim(void);
+void FreeCellAnimAndClearPointer(NNSG2dCellAnimation **cellAnim);
+NNSG2dCellAnimation *AllocCellAnim(void);
 void InitCellAnimPool(void);
 void FreeImageQuadAndClearPointer(struct ImageQuad **quad);
 struct ImageQuad *AllocImageQuad(void);

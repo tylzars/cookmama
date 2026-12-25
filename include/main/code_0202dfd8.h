@@ -20,7 +20,6 @@ struct Unk0202ea34;
 struct Unk0202ea34B;
 struct Unk0202ea34C;
 struct VramBlock;
-struct Unk02077c9cY;
 struct OamEntry;
 struct OamManager;
 struct ImageProxyView;
@@ -164,13 +163,6 @@ struct Unk0202ea34C {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk02077c9cY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 enum Unk02077e54C { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
 
 struct OamSlotRange {
@@ -275,8 +267,9 @@ void *AllocMemory(s32 size, s32 fill, s32 alignment);
 void *FreeMemoryAndClearPointer(s32 *blockPtr);
 BOOL InitMainHeap(void);
 void InitRenderers(void);
-s32 AddAffineSub(struct Unk02077c9cY *mtx);
-s32 AddAffineMain(struct Unk02077c9cY *mtx);
+struct MtxFx22;
+s32 AddAffineSub(struct MtxFx22 *mtx);
+s32 AddAffineMain(struct MtxFx22 *mtx);
 BOOL AddOamSub(struct OamEntry *oam, s32 affineIndex);
 BOOL AddOamMain(struct OamEntry *oam, s32 affineIndex);
 void InitRenderers2d(void *mainRenderer, struct RendererSurface *mainSurface, struct RendererSurface *subSurface);

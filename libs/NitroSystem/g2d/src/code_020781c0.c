@@ -11,11 +11,9 @@
 #include "main/code_0201c690.h"
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
-    struct Unk020788f8 *srt;
-    srt = (struct Unk020788f8 *) pCtrl;
-    MIi_CpuClear16(0, &srt->mUnk_04, 0x18);
-    srt->mUnk_04 = 0x1000;
-    srt->mUnk_08 = 0x1000;
+    MIi_CpuClear16(0, &pCtrl->mScaleX, 0x18);
+    pCtrl->mScaleX = 0x1000;
+    pCtrl->mScaleY = 0x1000;
 }
 
 void InitImageProxy(struct ImageProxy *proxy) {
@@ -50,12 +48,12 @@ void SetPaletteProxyAddress(struct PaletteProxy *proxy, s32 target, s32 address)
     proxy->mAddresses[target] = address;
 }
 
-s32 GetPaletteProxyAddress(struct Unk02078850 *proxy, s32 target) {
-    return proxy->mUnk_08[target];
+s32 GetPaletteProxyAddress(struct PaletteProxy *proxy, s32 target) {
+    return proxy->mAddresses[target];
 }
 
-BOOL HasPaletteProxyAddress(struct Unk02078834 *proxy, s32 target) {
-    return proxy->mUnk_08[target] != -1;
+BOOL HasPaletteProxyAddress(struct PaletteProxy *proxy, s32 target) {
+    return proxy->mAddresses[target] != -1;
 }
 
 static inline s32 GetTexSizeCode(s32 tileCount) {
@@ -106,16 +104,16 @@ void UploadImageProxyAtBlock(struct CharsData *chars, s32 address, s32 target, s
             break;
     }
     if (chars->mMapping == 0) {
-        proxy->mSizeS = GetTexSizeCode(chars->mWidth);
-        proxy->mSizeT = GetTexSizeCode(chars->mHeight);
+        proxy->mTexInfo.mSizeS = GetTexSizeCode(chars->mWidth);
+        proxy->mTexInfo.mSizeT = GetTexSizeCode(chars->mHeight);
     } else {
-        proxy->mSizeS = chars->mWidth;
-        proxy->mSizeT = chars->mHeight;
+        proxy->mTexInfo.mSizeS = chars->mWidth;
+        proxy->mTexInfo.mSizeT = chars->mHeight;
     }
-    proxy->mTexFormat = chars->mTexFormat;
-    proxy->mExtendedPltt = 0;
-    proxy->mColor0Transparent = 1;
-    proxy->mMapping = chars->mMapping;
+    proxy->mTexInfo.mTexFormat = chars->mTexFormat;
+    proxy->mTexInfo.mExtendedPltt = 0;
+    proxy->mTexInfo.mColor0Transparent = 1;
+    proxy->mTexInfo.mMapping = chars->mMapping;
     SetImageProxyAddress(proxy, target, address);
 }
 
@@ -148,16 +146,16 @@ void UploadImageProxyAtFixedAddress(struct CharsData *chars, s32 address, s32 ta
             break;
     }
     if (chars->mMapping == 0) {
-        proxy->mSizeS = GetTexSizeCode(chars->mWidth);
-        proxy->mSizeT = GetTexSizeCode(chars->mHeight);
+        proxy->mTexInfo.mSizeS = GetTexSizeCode(chars->mWidth);
+        proxy->mTexInfo.mSizeT = GetTexSizeCode(chars->mHeight);
     } else {
-        proxy->mSizeS = chars->mWidth;
-        proxy->mSizeT = chars->mHeight;
+        proxy->mTexInfo.mSizeS = chars->mWidth;
+        proxy->mTexInfo.mSizeT = chars->mHeight;
     }
-    proxy->mTexFormat = chars->mTexFormat;
-    proxy->mExtendedPltt = 0;
-    proxy->mColor0Transparent = 1;
-    proxy->mMapping = chars->mMapping;
+    proxy->mTexInfo.mTexFormat = chars->mTexFormat;
+    proxy->mTexInfo.mExtendedPltt = 0;
+    proxy->mTexInfo.mColor0Transparent = 1;
+    proxy->mTexInfo.mMapping = chars->mMapping;
     SetImageProxyAddress(proxy, target, address);
 }
 
@@ -177,15 +175,15 @@ void SetupImageProxy(struct CharsData *chars, s32 address, s32 target, struct Im
             break;
     }
     if (chars->mMapping == 0) {
-        proxy->mSizeS = GetTexSizeCode(chars->mWidth);
-        proxy->mSizeT = GetTexSizeCode(chars->mHeight);
+        proxy->mTexInfo.mSizeS = GetTexSizeCode(chars->mWidth);
+        proxy->mTexInfo.mSizeT = GetTexSizeCode(chars->mHeight);
     } else {
-        proxy->mSizeS = chars->mWidth;
-        proxy->mSizeT = chars->mHeight;
+        proxy->mTexInfo.mSizeS = chars->mWidth;
+        proxy->mTexInfo.mSizeT = chars->mHeight;
     }
-    proxy->mTexFormat = chars->mTexFormat;
-    proxy->mExtendedPltt = 0;
-    proxy->mColor0Transparent = 1;
-    proxy->mMapping = chars->mMapping;
+    proxy->mTexInfo.mTexFormat = chars->mTexFormat;
+    proxy->mTexInfo.mExtendedPltt = 0;
+    proxy->mTexInfo.mColor0Transparent = 1;
+    proxy->mTexInfo.mMapping = chars->mMapping;
     SetImageProxyAddress(proxy, target, address);
 }

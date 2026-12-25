@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02076fc8.h"
 // Owner id of a free OAM or affine slot.
 #define OAM_OWNER_FREE 0xffff
 // Fill value of a cleared OAM entry.
@@ -9,10 +10,9 @@
 struct OamEntry;
 struct OamAffineView;
 struct OamAffineSlot;
-struct Unk02077c9cY;
+struct MtxFx22;
 struct OamAffineBits;
 struct OamManager;
-struct Unk020780bc;
 struct PaletteProxy;
 struct OamBuffers;
 
@@ -60,11 +60,11 @@ extern struct OamBuffers gOamBuffers[3];
 void UploadAndResetOamManager(struct OamManager *manager);
 void ResetOamManager(struct OamManager *manager);
 void UploadOamManager(struct OamManager *manager);
-s32 AddOamAffine(struct OamManager *manager, struct Unk02077c9cY *mtx);
+s32 AddOamAffine(struct OamManager *manager, struct MtxFx22 *mtx);
 BOOL AddOamEntry(struct OamManager *manager, struct OamEntry *source, s32 affineIndex);
 BOOL ReserveOamRange(struct OamManager *manager, u16 first, u16 count, s32 screen);
 void InitOamBuffers(void);
 void CopyToMainOam(void *source, s32 offset, s32 size);
 void CopyToSubOam(void *source, s32 offset, s32 size);
 s32 LookupPaletteNumber(u16 *table, s32 index);
-void UploadPaletteProxy(struct Unk020780bc *palette, s32 address, s32 target, struct PaletteProxy *proxy);
+void UploadPaletteProxy(NNSG2dPaletteData *palette, s32 address, s32 target, struct PaletteProxy *proxy);

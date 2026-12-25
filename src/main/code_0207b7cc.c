@@ -106,7 +106,7 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct Unk0207bd88S *oam, struct 
     oam->mUnk_00 = (oam->mUnk_00 & 0xfe00ff00) | (pos.mY >> 0xc) & 0xff | (0x1ff & (pos.mX >> 0xc)) << 0x10;
 }
 
-void DrawCellOam(struct RendererSurface *surface, struct Unk0207bd88X *cell) {
+void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     struct CellRenderer *renderer;
     struct Unk0207bd88T *affine;
     s32 originX;
@@ -117,8 +117,8 @@ void DrawCellOam(struct RendererSurface *surface, struct Unk0207bd88X *cell) {
     s32 useAffine;
     u16 index;
     struct Unk0207bd88S *oam;
-    struct Unk0207bd88Y *attrs;
-    struct Unk0207bd88Y *attr;
+    NNSG2dCellOAMAttrData *attrs;
+    NNSG2dCellOAMAttrData *attr;
     void (*before)();
     s32 attr2;
     s32 transform;
@@ -152,13 +152,13 @@ void DrawCellOam(struct RendererSurface *surface, struct Unk0207bd88X *cell) {
     charName = current->mCharNameBase;
     useAffine = flip == 0 && current->mAffineEntry;
     oam = &renderer->mOam;
-    for (index = 0; index < cell->mUnk_00; index++) {
+    for (index = 0; index < cell->mNumOAMAttrs; index++) {
         gCurrentCellRenderer->mVisible = 1;
-        attrs = cell->mUnk_04;
+        attrs = cell->mPOamAttrArray;
         attr = &attrs[index];
-        *(u16 *) &oam->mUnk_00 = attrs[index].mUnk_00;
-        *(u16 *) ((u8 *) oam + 2) = attr->mUnk_02;
-        *(u16 *) &oam->mUnk_04 = attr->mUnk_04;
+        *(u16 *) &oam->mUnk_00 = attrs[index].mAttr0;
+        *(u16 *) ((u8 *) oam + 2) = attr->mAttr1;
+        *(u16 *) &oam->mUnk_04 = attr->mAttr2;
         before = surface->mBeforeOamCallback;
         if (before != NULL) {
             before(gCurrentCellRenderer, cell, index);
@@ -298,18 +298,18 @@ void DrawFlippedOamQuad(s32 *oam) {
     }
 }
 
-void DrawCellQuads(struct RendererSurface *surface, struct Unk0207bd88X *cell) {
+void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
     u16 index;
     struct Unk0207bd88S *oam;
-    struct Unk0207bd88Y *source;
+    NNSG2dCellOAMAttrData *source;
 
     oam = &gCurrentCellRenderer->mOam;
-    for (index = 0; index < cell->mUnk_00; index++) {
+    for (index = 0; index < cell->mNumOAMAttrs; index++) {
         gCurrentCellRenderer->mVisible = 1;
-        source = &cell->mUnk_04[index];
-        *(u16 *) &oam->mUnk_00 = source->mUnk_00;
-        *(u16 *) ((u8 *) oam + 2) = source->mUnk_02;
-        *(u16 *) &oam->mUnk_04 = source->mUnk_04;
+        source = &cell->mPOamAttrArray[index];
+        *(u16 *) &oam->mUnk_00 = source->mAttr0;
+        *(u16 *) ((u8 *) oam + 2) = source->mAttr1;
+        *(u16 *) &oam->mUnk_04 = source->mAttr2;
         if (surface->mBeforeOamCallback != NULL) {
             surface->mBeforeOamCallback(gCurrentCellRenderer, cell, index);
         }

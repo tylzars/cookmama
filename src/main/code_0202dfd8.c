@@ -207,11 +207,11 @@ BOOL AddOamSub(struct OamEntry *oam, s32 affineIndex) {
     return AddOamEntry(&gOamManagerSub, oam, affineIndex);
 }
 
-s32 AddAffineMain(struct Unk02077c9cY *mtx) {
+s32 AddAffineMain(struct MtxFx22 *mtx) {
     return AddOamAffine(&gOamManagerMain, mtx);
 }
 
-s32 AddAffineSub(struct Unk02077c9cY *mtx) {
+s32 AddAffineSub(struct MtxFx22 *mtx) {
     return AddOamAffine(&gOamManagerSub, mtx);
 }
 
@@ -341,7 +341,7 @@ void LoadPaletteRange(s32 isObj, s32 screen, s32 firstRow, s32 rowCount, void *p
 
     files.mPaletteFile = LoadPaletteFile(path, &files.mPalette, 1);
     size = rowCount << 5;
-    source = (u8 *) files.mPalette->mUnk_0c + (firstRow << 5);
+    source = (u8 *) files.mPalette->mRawData + (firstRow << 5);
     offset = firstRow << 5;
     DC_FlushRange(source, size);
     if (screen == 1) {
@@ -363,7 +363,7 @@ void LoadFontPalette(s32 screens) {
     struct PictureFiles files;
 
     files.mPaletteFile = LoadPaletteFile(gFontBase00NclrName, &files.mPalette, 1);
-    palette = files.mPalette->mUnk_0c;
+    palette = files.mPalette->mRawData;
     DC_FlushRange(palette + 0x1a0, 0x60);
     if ((screens & 1) != 0) {
         GX_LoadOBJPltt(palette + 0x1a0, 0x1a0, 0x60);
@@ -376,9 +376,9 @@ void LoadFontPalette(s32 screens) {
 
 void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
     char *v1;
-    struct Unk020780bc *v2;
+    NNSG2dPaletteData *v2;
     s32 v3;
-    struct Unk020780bc *v4;
+    NNSG2dPaletteData *v4;
     char *v5;
     struct CharsData *v6;
     struct CharsData *v7;
@@ -397,14 +397,14 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
     if (v1 != NULL) {
         a1->mPaletteFile = LoadPaletteFile(v1, &a1->mPalette, 1);
         v2 = a1->mPalette;
-        DC_FlushRange(v2->mUnk_0c, v2->mUnk_08);
+        DC_FlushRange(v2->mRawData, v2->mSzByte);
         v3 = a0->mSource.mTarget;
         if (v3 == PICTURE_TARGET_3D) {
             a1->mPaletteBlock = AllocVramBlock(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
             UploadPaletteProxy(a1->mPalette, a1->mPaletteBlock->mOffset, a0->mSource.mTarget, &a1->mPaletteVram);
         } else if (v3 == PICTURE_TARGET_SUB) {
             v4 = a1->mPalette;
-            GXS_LoadOBJPltt(v4->mUnk_0c, 0, v4->mUnk_08 - 0x60);
+            GXS_LoadOBJPltt(v4->mRawData, 0, v4->mSzByte - 0x60);
         } else {
             UploadPaletteProxy(a1->mPalette, a0->mSource.mPaletteAddress, v3, &a1->mPaletteVram);
         }

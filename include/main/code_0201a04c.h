@@ -3,6 +3,7 @@
 #include "types.h"
 #include "animation_data_unpack.h"
 #include "cell_data_unpack.h"
+#include "sprite_animation_control.h"
 #include "main/code_020194b8.h"
 
 #define PICTURE_SCALED 1
@@ -26,11 +27,6 @@ struct StepPickEffectWork;
 struct CheerBubbleWork;
 struct BackButtonWork;
 struct ImageQuad;
-struct Unk0202beb4;
-struct Unk0207754c;
-struct Unk020775bc;
-struct Unk02077834;
-struct Unk020788f8;
 struct PictureFiles;
 struct Picture;
 
@@ -68,53 +64,6 @@ struct BackButtonWork {
     /* 30 */ struct Picture *mPicture;
 };
 
-struct Unk0202beb4 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
-};
-
-struct Unk020775bc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ void (*mUnk_08)();
-    /* c */ u16 mUnk_0c;
-    /* e */ u8 pad_0e[0x2];
-};
-
-struct Unk020788f8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 pad_14[0x8];
-};
-
-struct Unk0207754c {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02077834 *mUnk_18;
-    /* 1c */ struct Unk020775bc mUnk_1c;
-    /* 2c */ NNSG2dCellDataWithBR *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk020788f8 mUnk_38;
-};
-
-struct Unk02077834 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-    /* c */ struct Unk0202beb4 *mUnk_0c;
-};
-
 struct Picture {
     /* 00 */ s32 mKind;
     /* 04 */ u16 mFlags;
@@ -133,7 +82,7 @@ struct Picture {
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ struct PictureFiles *mFiles;
     /* 24 */ struct ImageQuad *mQuad;
-    /* 28 */ struct Unk0207754c *mCellAnim;
+    /* 28 */ NNSG2dCellAnimation *mCellAnim;
 };
 
 extern s32 gRecipeChangePick;
