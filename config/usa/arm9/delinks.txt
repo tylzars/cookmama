@@ -290,6 +290,11 @@ libs/NitroSDK/pxi/src/code_02007f70.c:
     .text       start:0x02007f70 end:0x020082e8
 
 // provisional: file name and boundaries
+libs/NitroSDK/cp/src/coprocessor_context_save_and_restore.c:
+    complete
+    .text       start:0x02009fc0 end:0x0200a0a0
+
+// provisional: file name and boundaries
 libs/msl/src/code_0200ac70.c:
     complete
     .text       start:0x0200ac70 end:0x0200ade0
