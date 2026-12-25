@@ -125,6 +125,11 @@ void func_020184d4(s32 a0) {
     func_02018004();
 }
 
+s32 func_020184b4(s32 a0) {
+    data_020c8180 = a0;
+    return func_020167a4(0xf, 7);
+}
+
 void func_02018398(s32 a0) {
     u16 v2;
     s32 v4;

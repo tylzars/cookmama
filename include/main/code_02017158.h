@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unk02017360;
+struct Unk02017434;
 struct Unk020175e4;
 struct Unk020177bc;
 struct Unk0201790c;
@@ -11,6 +13,18 @@ struct Unk02017b00;
 struct Unk02017b34Z;
 struct Unk020c62e0;
 struct Unk020c6880;
+
+struct Unk02017360 {
+    /* 0 */ u8 pad_00[0x2];
+    /* 2 */ u16 mUnk_02;
+};
+
+struct Unk02017434 {
+    /* 0 */ u8 pad_00[0x2];
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u8 pad_04[0x4];
+    /* 8 */ u16 mUnk_08;
+};
 
 struct Unk020175e4 {
     /* 00 */ u8 pad_00[0x2];
@@ -80,12 +94,15 @@ extern u32 data_020c6270;
 extern struct Unk020c62e0 data_020c62e0;
 extern u8 data_020c63c4[];
 extern u8 data_020c6410[];
+extern u8 data_020c6480[];
+extern u8 data_020c6680[];
 extern struct Unk020c6880 data_020c6880[];
 
 s32 func_02017158(void);
 void func_02017294(void);
 s32 func_02017334(void);
-void func_02017360(s32 a0);
+void func_02017360(struct Unk02017360 *a0);
+void func_02017434(struct Unk02017434 *a0);
 void func_020175e4(struct Unk020175e4 *a0);
 void func_02017648(u32 a0, s32 a1, s32 a2);
 void func_020177bc(struct Unk020177bc *a0);

@@ -12,6 +12,7 @@
 #include "main/code_020194b8.h"
 #include "main/code_0202bb04.h"
 #include "main/code_0202c648.h"
+#include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
 #include "main/code_02053080.h"
 #include "main/code_0206e6a4.h"
@@ -146,6 +147,62 @@ s32 func_02019290(void) {
     return v6 / 2;
 }
 
+void func_020191f0(void) {
+    s32 v1;
+    struct Unk020d3328 *v2;
+    struct Unk02019480Y *v3;
+    s32 v4;
+
+    v1 = func_020194b8() + 1;
+    v2 = func_020197fc();
+    v3 = func_0202f7e0();
+    if (v2->mUnk_16 != 1) {
+        return;
+    }
+    if (v3->mUnk_0c[v2->mUnk_00].mUnk_00 == 0) {
+        v3->mUnk_0c[v2->mUnk_00].mUnk_00 = v1;
+        v3->mUnk_0c[v2->mUnk_00].mUnk_01 = -1;
+    }
+    v1 = func_020194b8() + 1;
+    v4 = v2->mUnk_24->mUnk_10;
+    if (v4 == 0) {
+        return;
+    }
+    if (v3->mUnk_0c[v4].mUnk_00 != 0) {
+        return;
+    }
+    func_02018efc(v4);
+    v3->mUnk_0c[v2->mUnk_24->mUnk_10].mUnk_00 = v1;
+    v3->mUnk_0c[v2->mUnk_24->mUnk_10].mUnk_01 = -1;
+}
+
+void func_02019118(void) {
+    s32 v4;
+    s32 v5;
+    struct Unk020d3328 *v1;
+    struct Unk02019480Y *v2;
+    struct Unk02019544 *v3;
+    struct Unk020a5780 *v6;
+
+    v1 = func_020197fc();
+    v2 = func_0202f7e0();
+    v3 = func_0201955c(0);
+    if (v1->mUnk_16 != 1) {
+        return;
+    }
+    for (v4 = 0; v4 < v1->mUnk_3a; v4++) {
+        v6 = func_020195ac(v1->mUnk_3c[v4].mUnk_00);
+        for (v5 = 0; v3[v5].mUnk_00 != -1; v5++) {
+            if (v6->mUnk_04 == func_020195ac(v3[v5].mUnk_04)->mUnk_04) {
+                if (v2->mUnk_ae[v5].mUnk_00 == 0) {
+                    v2->mUnk_ae[v5].mUnk_00 = func_0201943c() + 1;
+                }
+                break;
+            }
+        }
+    }
+}
+
 s32 func_0201906c(s32 a0, s32 a1) {
     s32 v1;
     struct Unk020d3328 *v2;
@@ -231,6 +288,13 @@ s32 func_02018ea0(void) {
     ((vu16 *) HW_BG_PLTT)[0] = 0xffff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0xffff;
     return 0x5000400;
+}
+
+void func_02018e44(void) {
+    struct Unk02080adc b0;
+
+    b0 = data_02080adc;
+    func_0202e4c4(&b0.mUnk_00[data_020d3310], 0);
 }
 
 void func_02018e40(void) {}

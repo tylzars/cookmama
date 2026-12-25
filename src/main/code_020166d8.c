@@ -4,14 +4,72 @@
 #include "code_0200e64c.h"
 #include "code_0200ebf8.h"
 #include "code_0200efa4.h"
+#include "code_0200ca98.h"
 #include "code_02012a8c.h"
+#include "code_0200eacc.h"
+#include "code_0200eddc.h"
+#include "code_0200ee24.h"
+#include "code_0200f4ac.h"
 #include "main/code_0201662c.h"
+#include "main/code_02017158.h"
 #include "main/code_02017df0.h"
 #include "main/code_02018088.h"
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
 u16 data_020c626c;
+
+void func_02016fa8(struct Unk02016fa8 *a0) {
+    s32 v1;
+
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_04 = 1;
+        data_020c6274->mUnk_00 = 5;
+        if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+            data_020c6274->mUnk_00 = 4;
+        }
+        return;
+    }
+    if (data_020c6274->mUnk_04 != 0xe) {
+        return;
+    }
+    switch (a0->mUnk_08) {
+        case 5:
+            DC_InvalidateRange(&data_020c63c0, 0xc0);
+            if (func_02017334() != 0) {
+                v1 = func_02017158();
+                if (data_020c6274->mUnk_18 == v1) {
+                    data_020c6274->mUnk_18 = 0xffff;
+                    if (WM_EndScan((WirelessMessageCallback) func_02016898) == 2) {
+                        return;
+                    }
+                    data_020c6274->mUnk_04 = 1;
+                    if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                        data_020c6274->mUnk_00 = 4;
+                    }
+                    return;
+                }
+            }
+        case 4:
+            func_02017294();
+            if (WM_StartScan((WirelessMessageCallback) func_02016fa8, (ScanParam *) (&data_020c62c0)) == 2) {
+                return;
+            }
+            data_020c6274->mUnk_04 = 1;
+            data_020c6274->mUnk_00 = 5;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+        default:
+            data_020c6274->mUnk_00 = 5;
+            data_020c6274->mUnk_04 = 1;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+    }
+}
 
 void func_02016f28(struct Unk02016f28 *a0, s32 a1) {
     s32 v1;
@@ -54,6 +112,49 @@ void func_02016e8c(void) {
     data_020c62c0.mUnk_0d = 0xff;
 }
 
+void func_02016cf8(struct Unk02016cf8 *a0) {
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_00 = 4;
+        return;
+    }
+    switch (data_020c6274->mUnk_04) {
+        case 0xd:
+        case 0xf:
+            func_02017b34();
+            break;
+        case 0xe:
+            if (WM_SetIndCallback((void (*)(void *)) func_02017b00) != 0) {
+                data_020c6274->mUnk_00 = 4;
+                return;
+            }
+            func_02016e8c();
+            if (WM_StartScan((WirelessMessageCallback) func_02016fa8, (ScanParam *) (&data_020c62c0)) == 2) {
+                data_020c6274->mUnk_00 = 6;
+                return;
+            }
+            data_020c6274->mUnk_04 = 1;
+            data_020c6274->mUnk_00 = 5;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+        case 0x10:
+            if (WM_SetIndCallback((void (*)(void *)) func_02017b00) != 0) {
+                data_020c6274->mUnk_00 = 4;
+                return;
+            }
+            if (func_0200ed00(func_02016978, (u16 *) (&data_020c63c0), 0, 1, 0) == 2) {
+                return;
+            }
+            data_020c6274->mUnk_04 = 1;
+            data_020c6274->mUnk_00 = 5;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+    }
+}
+
 void func_02016ca4(struct Unk02016ca4 *a0, s32 a1) {
     if (a0->mUnk_02 != 0) {
         data_020c6274->mUnk_00 = 4;
@@ -89,6 +190,75 @@ void func_02016bd8(void) {
         v2++;
         v1++;
     } while (v2 < 4);
+}
+
+void func_02016978(struct Unk02016978 *a0) {
+    struct Unk020c6274B *v1;
+    s32 v2;
+
+    if (a0->mUnk_02 != 0) {
+        data_020c6274->mUnk_04 = 1;
+        data_020c6274->mUnk_00 = 5;
+        if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+            data_020c6274->mUnk_00 = 4;
+        }
+        return;
+    }
+    v1 = data_020c6274;
+    if (v1->mUnk_04 != 0xe && v1->mUnk_04 != 0x10) {
+        return;
+    }
+    switch (a0->mUnk_08) {
+        case 7:
+            v1->mUnk_08 = a0->mUnk_0a;
+            v2 = data_020c6274->mUnk_00;
+            if (v2 == 0xe) {
+                return;
+            }
+            if (v2 == 0x10) {
+                return;
+            }
+            if (func_0200eacc(0xc, (void (*)()) func_020175e4, 0) != 0) {
+                data_020c6274->mUnk_04 = 1;
+                data_020c6274->mUnk_00 = 5;
+                if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                    data_020c6274->mUnk_00 = 4;
+                }
+                return;
+            }
+            if (StartMpWithDefaultOptions((WirelessMessageCallback) func_020177bc, data_020c6680,
+                                          data_020c6274->mUnk_14, (u32) data_020c6480, data_020c6274->mUnk_10,
+                                          1) == 2) {
+                func_02016bd8();
+                return;
+            }
+            data_020c6274->mUnk_04 = 1;
+            data_020c6274->mUnk_00 = 5;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+        case 9:
+            v1->mUnk_04 = 1;
+            if (data_020c6274->mUnk_00 == 5) {
+                return;
+            }
+            data_020c6274->mUnk_00 = 5;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+        case 6:
+        case 8:
+            break;
+        default:
+            data_020c6274->mUnk_00 = 5;
+            data_020c6274->mUnk_04 = 1;
+            if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
+                data_020c6274->mUnk_00 = 4;
+            }
+            break;
+    }
 }
 
 void func_02016898(struct Unk02016898 *a0) {

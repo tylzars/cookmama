@@ -17,6 +17,8 @@ struct Unk020c6274B {
 
 extern struct Unk020c6274B *data_020c6274;
 extern u16 data_020c6294[];
+extern void (*__sinit__[])(void);
 
+void func_0201662c(void);
 void func_0201665c(s32 a0);
 s32 func_02016684(void);

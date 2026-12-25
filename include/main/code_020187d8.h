@@ -11,7 +11,9 @@ struct Unk02019480Y;
 struct Unk02019480Z;
 struct Unk0201aac4;
 struct Unk0201aac4B;
+struct Unk02080adc;
 struct Unk02080cd0B;
+struct Unk0202d4f8;
 struct Unk020a5780;
 struct Unk020a7358;
 struct Unk020c8198;
@@ -84,6 +86,23 @@ struct Unk0201aac4 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x7];
     /* 8 */ struct Unk0201aac4B mUnk_08[4];
+};
+
+struct Unk0202d4f8 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ char *mUnk_18;
+};
+
+struct Unk02080adc {
+    /* 0 */ struct Unk0202d4f8 mUnk_00[2];
 };
 
 struct Unk020a5780 {
@@ -169,6 +188,7 @@ struct Unk020d3328 {
     /* 17c */ s32 (*mUnk_17c)();
 };
 
+extern struct Unk02080adc data_02080adc;
 extern s32 data_02089748[];
 extern struct Unk020c8198 data_020c8198[];
 extern struct Unk020c81ae data_020c81ae[];
@@ -190,14 +210,14 @@ void func_02018dc0(void);
 void func_02018e24(void);
 void func_02018e28(void);
 void func_02018e40(void);
-s32 func_02018e44(void);
+void func_02018e44(void);
 s32 func_02018ea0(void);
 void func_02018efc(s32 a0);
 s32 func_02018f0c(void);
 void func_02018f1c(void);
 s32 func_0201906c(s32 a0, s32 a1);
-s32 func_02019118(void);
-s32 func_020191f0(void);
+void func_02019118(void);
+void func_020191f0(void);
 s32 func_02019290(void);
 s32 func_020192e8(s32 a0);
 s32 func_02019338(struct Unk02019338 *a0);
