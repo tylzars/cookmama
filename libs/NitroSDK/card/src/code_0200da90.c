@@ -4,20 +4,20 @@
 #include "console_type_detection.h"
 
 void CARDi_CheckPulledOutCore(u32 id) {
-    volatile u32 b;
-    u32 c;
-    u32 *d;
+    volatile u32 cur;
+    u32 savedInterrupts;
+    u32 *idPtr;
 
     if (SYSTEM_WORK_PTR->mUnk_010 == 0) {
-        d = (u32 *) 0x027ff800;
+        idPtr = (u32 *) 0x027ff800;
     } else {
-        d = (u32 *) SYSTEM_WORK_PTR;
+        idPtr = (u32 *) SYSTEM_WORK_PTR;
     }
-    b = *d;
-    if (id == b) {
+    cur = *idPtr;
+    if (id == cur) {
         return;
     }
-    c = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     CARDi_PulledOutCallback(14, 17, 0);
-    OS_RestoreInterrupts(c);
+    OS_RestoreInterrupts(savedInterrupts);
 }

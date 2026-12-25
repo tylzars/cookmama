@@ -17,7 +17,7 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
     u16 halfData;
     SPITpData touchData;
     SPITpData bufferedData;
-    TPData *i;
+    TPData *sample;
 
     halfData = data;
     command = (u32) ((halfData & 0x7f00) << 8) >> 16;
@@ -34,12 +34,12 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
             gTouchPanelState.mAutoSampleIndex = 0;
         }
         touchData.halfs[0] = SYSTEM_WORK_PTR->mTouchPanel[0];
-        i = &gTouchPanelState.mAutoSampleBuffer[gTouchPanelState.mAutoSampleIndex];
+        sample = &gTouchPanelState.mAutoSampleBuffer[gTouchPanelState.mAutoSampleIndex];
         touchData.halfs[1] = SYSTEM_WORK_PTR->mTouchPanel[1];
-        i->mX = touchData.e.mX;
-        i->mY = touchData.e.mY;
-        i->mTouch = (u8) touchData.e.mTouch;
-        i->mValidity = (u8) touchData.e.mValidity;
+        sample->mX = touchData.e.mX;
+        sample->mY = touchData.e.mY;
+        sample->mTouch = (u8) touchData.e.mTouch;
+        sample->mValidity = (u8) touchData.e.mValidity;
         if (gTouchPanelState.mCallback != 0) {
             gTouchPanelState.mCallback(command, 0, (u8) gTouchPanelState.mAutoSampleIndex);
         }

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0200d794Z;
+struct CARDRomStat;
 
-s32 CARDi_ReadFromCache(struct Unk0200d794Z *romStat);
+s32 CARDi_ReadFromCache(struct CARDRomStat *romStat);

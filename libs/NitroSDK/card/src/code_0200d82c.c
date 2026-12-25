@@ -12,33 +12,33 @@ void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err) {
     if (err == 0) {
         return;
     }
-    (*(struct Unk0200d9dcZ *) &gAccessState).mUnk_114 = (*(struct Unk0200d9dcZ *) &gAccessState).mUnk_114 & ~0x20;
+    (*(struct Unk0200d9dcZ *) &gAccessState).mFlag = (*(struct Unk0200d9dcZ *) &gAccessState).mFlag & ~0x20;
     OS_WakeupThreadDirect(gAccessState.mCurTh);
 }
 
 void CARDi_TaskThread(void) {
-    CARDiCommon *v2;
-    s32 v1;
+    CARDiCommon *common;
+    s32 enabled;
 
-    v2 = &gAccessState;
+    common = &gAccessState;
     while (TRUE) {
-        v1 = OS_DisableInterrupts();
-        while ((v2->mFlag & 8) == 0) {
-            v2->mCurTh = &v2->mThread;
-            OS_SleepThread(0);
+        enabled = OS_DisableInterrupts();
+        while ((common->mFlag & 8) == 0) {
+            common->mCurTh = &common->mThread;
+            OS_SleepThread(NULL);
         }
-        OS_RestoreInterrupts(v1);
-        v2->mTaskFunc(v2);
+        OS_RestoreInterrupts(enabled);
+        common->mTaskFunc(common);
     }
 }
 
 s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount) {
-    s32 v1;
-    CardCommandArg *v2;
-    s32 v3;
-    s32 v4;
+    s32 triesLeft;
+    CardCommandArg *cmd;
+    s32 enabled;
+    s32 result;
 
-    v1 = retryCount;
+    triesLeft = retryCount;
     if ((common->mFlag & 2) == 0) {
         common->mFlag = common->mFlag | 2;
         while (PXI_IsCallbackReady(0xb, 1) == 0) {
@@ -54,21 +54,21 @@ s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount) {
         while (PXI_SendWordByFifo(0xb, reqType, 1) < 0) {
         }
         if (reqType == 0) {
-            v2 = common->mCmd;
-            while (PXI_SendWordByFifo(0xb, (u32) v2, 1) < 0) {
+            cmd = common->mCmd;
+            while (PXI_SendWordByFifo(0xb, (u32) cmd, 1) < 0) {
             }
         }
-        v3 = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
         while ((common->mFlag & 0x20) != 0) {
-            OS_SleepThread(0);
+            OS_SleepThread(NULL);
         }
-        OS_RestoreInterrupts(v3);
+        OS_RestoreInterrupts(enabled);
         DC_InvalidateRange(common->mCmd, 0x60);
-        v4 = common->mCmd->mResult;
-        if (v4 != 4) {
+        result = common->mCmd->mResult;
+        if (result != 4) {
             break;
         }
-        v1--;
-    } while (v1 > 0);
-    return v4 == 0;
+        triesLeft--;
+    } while (triesLeft > 0);
+    return result == 0;
 }

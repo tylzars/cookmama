@@ -47,7 +47,7 @@ typedef struct CARDiCommon {
     /* 034 */ u32 mReqMode;
     /* 038 */ void (*mCallback)(void *a);
     /* 03c */ void *mCallbackArg;
-    /* 040 */ void (*mTaskFunc)(void *a);
+    /* 040 */ void (*mTaskFunc)(void *common);
     /* 044 */ OSThread mThread;
     /* 104 */ OSThread *mCurTh;
     /* 108 */ s32 mPriority;

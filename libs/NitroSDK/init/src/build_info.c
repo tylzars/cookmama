@@ -4,7 +4,7 @@
                                        ".bss" abs32 RWX
 #pragma section BUILD_INFO_TEXT begin
 
-Unk02000b4c BuildInfo = {
+BuildInfoLayout BuildInfo = {
     ARM9_BSS_START + 0x380,
     ARM9_BSS_START + 0x398,
     ARM9_BSS_START,

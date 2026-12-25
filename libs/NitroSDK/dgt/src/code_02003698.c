@@ -7,20 +7,20 @@ u32 OS_RestoreInterrupts(u32 a);
 void OS_SleepThread(OSThreadQueue *queue);
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {
-    u32 v1 = OS_DisableInterrupts();
-    struct Unk02003698 *v3;
-    u32 *v2;
+    u32 enabled = OS_DisableInterrupts();
+    struct IrqCheckView *dtcm;
+    u32 *pendingFlags;
 
     if (clear != 0) {
-        ((struct Unk02003698 *) HW_DTCM)->mUnk_3ff8 &= ~irqFlags;
+        ((struct IrqCheckView *) HW_DTCM)->mCheckFlags &= ~irqFlags;
     }
-    OS_RestoreInterrupts(v1);
-    v3 = (struct Unk02003698 *) HW_DTCM;
-    if ((irqFlags & v3->mUnk_3ff8) != 0) {
+    OS_RestoreInterrupts(enabled);
+    dtcm = (struct IrqCheckView *) HW_DTCM;
+    if ((irqFlags & dtcm->mCheckFlags) != 0) {
         return;
     }
-    v2 = &v3->mUnk_3ff8;
+    pendingFlags = &dtcm->mCheckFlags;
     do {
         OS_SleepThread(&OSi_IrqThreadQueue);
-    } while ((irqFlags & *v2) == 0);
+    } while ((irqFlags & *pendingFlags) == 0);
 }

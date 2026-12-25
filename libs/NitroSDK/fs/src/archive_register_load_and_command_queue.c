@@ -2,11 +2,11 @@
 #include "code_020093ec.h"
 #include "code_020098f8.h"
 
-FSFile *FSi_NextCommand(FSArchive *a0);
+FSFile *FSi_NextCommand(FSArchive *archive);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 void OS_WakeupThread(OSThreadQueue *queue);
-s32 FSi_TranslateCommand(FSFile *a0, u32 a1);
+s32 FSi_TranslateCommand(FSFile *file, u32 command);
 
 // Runs the given command and then the following queued ones, until one continues in the background or one has a thread
 // waiting for it (that thread is woken).
@@ -15,7 +15,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
     u32 savedInterrupts;
 
     archive = file->mArc;
-    if (file == 0) {
+    if (file == NULL) {
         return;
     }
     do {
@@ -32,5 +32,5 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
             return;
         }
         file = FSi_NextCommand(archive);
-    } while (file != 0);
+    } while (file != NULL);
 }

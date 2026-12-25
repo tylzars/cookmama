@@ -12,8 +12,8 @@ typedef struct {
     /* 18 */ u32 mUnk_18;
     /* 1c */ u32 mUnk_1c;
     /* 20 */ u32 mUnk_20;
-    /* 24 */ char mUnk_24[0x18];
-} Unk02000b4c;
+    /* 24 */ char mBackup[0x18];
+} BuildInfoLayout;
 
-extern Unk02000b4c BuildInfo;
+extern BuildInfoLayout BuildInfo;
 extern u8 ARM9_BSS_START[];

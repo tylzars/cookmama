@@ -1,7 +1,7 @@
 #include "code_02009ecc.h"
 
 void CARD_LockRom(u16 lockId);
-void CARD_UnlockRom(u16 a0);
+void CARD_UnlockRom(u16 lockId);
 extern u32 fsi_card_lock_id;
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {

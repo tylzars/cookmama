@@ -9,25 +9,25 @@ u32 GXi_DmaId = 3;
 u16 gVramLockId;
 
 s32 GX_Init(void) {
-    s32 v1;
-    s32 v2;
+    s32 newLockId;
+    s32 dmaId;
 
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     reg_GX_POWCNT = reg_GX_POWCNT | 1;
     GX_InitGXState();
     while (gVramLockId == 0) {
-        v1 = OS_GetLockID();
-        if (v1 == -3) {
+        newLockId = OS_GetLockID();
+        if (newLockId == -3) {
             OS_Terminate();
         }
-        gVramLockId = v1;
+        gVramLockId = newLockId;
     }
     reg_GX_DISPSTAT = 0;
     reg_GX_DISPCNT = 0;
-    v2 = GXi_DmaId;
-    if (v2 != -1) {
-        MI_DmaFill32(v2, (void *) 0x4000008, 0, 0x60);
+    dmaId = GXi_DmaId;
+    if (dmaId != -1) {
+        MI_DmaFill32(dmaId, (void *) 0x4000008, 0, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
         MI_DmaFill32(GXi_DmaId, (void *) 0x4001000, 0, 0x70);
     } else {

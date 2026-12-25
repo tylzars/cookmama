@@ -3,20 +3,20 @@
 #include "types.h"
 #include "code_020091a8.h"
 
-struct Unk02008c60Z;
+struct FSArchiveFNT;
 
 typedef struct FSiSyncReadParam {
     /* 0 */ FSArchive *mArc;
     /* 4 */ s32 mPos;
 } FSiSyncReadParam;
 
-struct Unk02008c60Z {
+struct FSArchiveFNT {
     /* 0 */ s32 mStart;
     /* 4 */ u16 mIndex;
     /* 6 */ u16 mParent;
 };
 
-s32 FSi_FindPathCommand(FSFile *a0);
+s32 FSi_FindPathCommand(FSFile *dir);
 s32 FSi_ReadDirCommand(FSFile *dir);
 s32 FSi_SeekDirCommand(FSFile *dir);
 void FSi_WriteFileCommand(FSFile *file);

@@ -7,172 +7,172 @@
 u8 data_02084e9c[4] = ":/";
 
 s32 FSi_GetPathCommand(FSFile *file) {
-    FSArchive *v1;
-    struct FSDirEntry e;
-    FSFile f;
-    u32 b;
-    u8 *p;
-    u32 g;
-    u32 h;
-    u32 c;
-    u32 i;
-    FileCommandData *q;
-    u32 j;
-    u32 v2;
+    FSArchive *archive;
+    struct FSDirEntry entry;
+    FSFile searchFile;
+    u32 dirId;
+    u8 *buf;
+    u32 dirIndex;
+    u32 dirCount;
+    u32 fileIdOrByteCount;
+    u32 len;
+    FileCommandData *arg;
+    u32 parent;
+    u32 isDirectory;
 
-    v1 = file->mArc;
-    q = &file->mArg;
-    FS_InitFile(&f);
-    f.mArc = file->mArc;
-    v2 = (file->mStat & 0x20) != 0;
-    if (v2 != 0) {
-        b = file->mProp.h.mOwnId;
-        c = 0x10000;
-    } else if (c = file->mProp.w.mUnk_00, q->b.mTotalLen != 0) {
-        b = q->b.mDirId;
+    archive = file->mArc;
+    arg = &file->mArg;
+    FS_InitFile(&searchFile);
+    searchFile.mArc = file->mArc;
+    isDirectory = (file->mStat & 0x20) != 0;
+    if (isDirectory != 0) {
+        dirId = file->mProp.h.mOwnId;
+        fileIdOrByteCount = 0x10000;
+    } else if (fileIdOrByteCount = file->mProp.w.mUnk_00, arg->b.mTotalLen != 0) {
+        dirId = arg->b.mDirId;
     } else {
-        g = 0;
-        h = 0;
-        b = 0x10000;
+        dirIndex = 0;
+        dirCount = 0;
+        dirId = 0x10000;
         do {
-            FSi_SeekDirDirect(&f, g);
-            if (g == 0) {
-                h = f.mParentId;
+            FSi_SeekDirDirect(&searchFile, dirIndex);
+            if (dirIndex == 0) {
+                dirCount = searchFile.mParentId;
             }
-            f.mArg.e.mEntry = &e;
-            f.mArg.e.mSkipString = 1;
-            if (FSi_TranslateCommand(&f, 3) == 0) {
+            searchFile.mArg.e.mEntry = &entry;
+            searchFile.mArg.e.mSkipString = TRUE;
+            if (FSi_TranslateCommand(&searchFile, 3) == 0) {
                 do {
-                    if (e.mUnk_0c == 0 && e.mUnk_00.d.mId.mFileId == c) {
-                        b = f.mProp.h.mOwnId;
+                    if (entry.mIsDirectory == 0 && entry.mUnk_00.d.mId.mFileId == fileIdOrByteCount) {
+                        dirId = searchFile.mProp.h.mOwnId;
                         break;
                     }
-                } while (FSi_TranslateCommand(&f, 3) == 0);
+                } while (FSi_TranslateCommand(&searchFile, 3) == 0);
             }
-            if (b != 0x10000) {
+            if (dirId != 0x10000) {
                 break;
             }
-            g++;
-        } while (g < h);
+            dirIndex++;
+        } while (dirIndex < dirCount);
     }
-    if (b == 0x10000) {
-        q->b.mTotalLen = 0;
+    if (dirId == 0x10000) {
+        arg->b.mTotalLen = 0;
         return 1;
     }
-    if (q->b.mTotalLen == 0) {
-        u32 n = 0;
-        if (v1->mName <= 0xff) {
-            n = n + 1;
-        } else if (v1->mName <= 0xff00) {
-            n = n + 2;
+    if (arg->b.mTotalLen == 0) {
+        u32 totalLen = 0;
+        if (archive->mName <= 0xff) {
+            totalLen = totalLen + 1;
+        } else if (archive->mName <= 0xff00) {
+            totalLen = totalLen + 2;
         } else {
-            n = n + 3;
+            totalLen = totalLen + 3;
         }
-        n = n + 2;
-        if (c != 0x10000) {
-            n = n + e.mUnk_10;
+        totalLen = totalLen + 2;
+        if (fileIdOrByteCount != 0x10000) {
+            totalLen = totalLen + entry.mNameLength;
         }
-        j = b;
-        if (b != 0) {
-            FSi_SeekDirDirect(&f, b);
+        parent = dirId;
+        if (dirId != 0) {
+            FSi_SeekDirDirect(&searchFile, dirId);
             do {
-                FSi_SeekDirDirect(&f, f.mParentId);
-                f.mArg.e.mEntry = &e;
-                f.mArg.e.mSkipString = 1;
-                if (FSi_TranslateCommand(&f, 3) == 0) {
+                FSi_SeekDirDirect(&searchFile, searchFile.mParentId);
+                searchFile.mArg.e.mEntry = &entry;
+                searchFile.mArg.e.mSkipString = TRUE;
+                if (FSi_TranslateCommand(&searchFile, 3) == 0) {
                     do {
-                        if (e.mUnk_0c != 0 && e.mUnk_00.h.mOwnId == j) {
-                            n = n + (e.mUnk_10 + 1);
+                        if (entry.mIsDirectory != 0 && entry.mUnk_00.h.mOwnId == parent) {
+                            totalLen = totalLen + (entry.mNameLength + 1);
                             break;
                         }
-                    } while (FSi_TranslateCommand(&f, 3) == 0);
+                    } while (FSi_TranslateCommand(&searchFile, 3) == 0);
                 }
-                j = f.mProp.h.mOwnId;
-            } while (j != 0);
+                parent = searchFile.mProp.h.mOwnId;
+            } while (parent != 0);
         }
-        q->b.mTotalLen = n + 1;
-        q->b.mDirId = b;
+        arg->b.mTotalLen = totalLen + 1;
+        arg->b.mDirId = dirId;
     }
-    p = q->b.mBuf;
-    if (p == 0) {
+    buf = arg->b.mBuf;
+    if (buf == NULL) {
         return 0;
     }
-    i = q->b.mTotalLen;
-    if (q->b.mBufLen < i) {
+    len = arg->b.mTotalLen;
+    if (arg->b.mBufLen < len) {
         return 1;
     }
     {
-        u32 n = 0;
-        u32 m;
-        if (v1->mName <= 0xff) {
-            m = 1;
-        } else if (v1->mName <= 0xff00) {
-            m = 2;
+        u32 off = 0;
+        u32 byteCount;
+        if (archive->mName <= 0xff) {
+            byteCount = 1;
+        } else if (archive->mName <= 0xff00) {
+            byteCount = 2;
         } else {
-            m = 3;
+            byteCount = 3;
         }
-        MI_CpuCopy8(&v1->mName, p + n, m);
-        n += m;
-        MI_CpuCopy8(data_02084e9c, p + n, 2);
+        MI_CpuCopy8(&archive->mName, buf + off, byteCount);
+        off += byteCount;
+        MI_CpuCopy8(data_02084e9c, buf + off, 2);
     }
-    FSi_SeekDirDirect(&f, b);
-    if (c != 0x10000) {
-        f.mArg.e.mEntry = &e;
-        f.mArg.e.mSkipString = 0;
-        if (FSi_TranslateCommand(&f, 3) == 0) {
+    FSi_SeekDirDirect(&searchFile, dirId);
+    if (fileIdOrByteCount != 0x10000) {
+        searchFile.mArg.e.mEntry = &entry;
+        searchFile.mArg.e.mSkipString = FALSE;
+        if (FSi_TranslateCommand(&searchFile, 3) == 0) {
             do {
-                if (e.mUnk_0c == 0 && e.mUnk_00.d.mId.mFileId == c) {
+                if (entry.mIsDirectory == 0 && entry.mUnk_00.d.mId.mFileId == fileIdOrByteCount) {
                     break;
                 }
-            } while (FSi_TranslateCommand(&f, 3) == 0);
+            } while (FSi_TranslateCommand(&searchFile, 3) == 0);
         }
-        c = e.mUnk_10 + 1;
-        MI_CpuCopy8(e.mUnk_14, p + i - c, c);
-        i = i - c;
+        fileIdOrByteCount = entry.mNameLength + 1;
+        MI_CpuCopy8(entry.mName, buf + len - fileIdOrByteCount, fileIdOrByteCount);
+        len = len - fileIdOrByteCount;
     } else {
-        (p - 1)[i] = 0;
-        i = i - 1;
+        (buf - 1)[len] = 0;
+        len = len - 1;
     }
-    if (b != 0) {
+    if (dirId != 0) {
         do {
-            FSi_SeekDirDirect(&f, f.mParentId);
-            f.mArg.e.mEntry = &e;
-            f.mArg.e.mSkipString = 0;
-            *(p + i - 1) = 0x2f;
-            i = i - 1;
-            if (FSi_TranslateCommand(&f, 3) == 0) {
+            FSi_SeekDirDirect(&searchFile, searchFile.mParentId);
+            searchFile.mArg.e.mEntry = &entry;
+            searchFile.mArg.e.mSkipString = FALSE;
+            *(buf + len - 1) = 0x2f;
+            len = len - 1;
+            if (FSi_TranslateCommand(&searchFile, 3) == 0) {
                 do {
-                    if (e.mUnk_0c != 0 && e.mUnk_00.h.mOwnId == b) {
-                        u32 k = e.mUnk_10;
-                        MI_CpuCopy8(e.mUnk_14, p + i - k, k);
-                        i = i - k;
+                    if (entry.mIsDirectory != 0 && entry.mUnk_00.h.mOwnId == dirId) {
+                        u32 nameLength = entry.mNameLength;
+                        MI_CpuCopy8(entry.mName, buf + len - nameLength, nameLength);
+                        len = len - nameLength;
                         break;
                     }
-                } while (FSi_TranslateCommand(&f, 3) == 0);
+                } while (FSi_TranslateCommand(&searchFile, 3) == 0);
             }
-            b = f.mProp.h.mOwnId;
-        } while (b != 0);
+            dirId = searchFile.mProp.h.mOwnId;
+        } while (dirId != 0);
     }
     return 0;
 }
 
 s32 FSi_OpenFileFastCommand(FSFile *file) {
-    FSArchive *v1;
-    s32 v2;
-    struct Unk020084f8Z b0;
-    FSiSyncReadParam b8;
+    FSArchive *archive;
+    s32 index;
+    struct FSArchiveFAT range;
+    FSiSyncReadParam readParam;
 
-    v1 = file->mArc;
-    v2 = file->mArg.d.mId.mFileId;
-    if ((v2 << 3) >= v1->mFatSize) {
+    archive = file->mArc;
+    index = file->mArg.d.mId.mFileId;
+    if ((index << 3) >= archive->mFatSize) {
         return 1;
     }
-    b8.mArc = v1;
-    b8.mPos = v1->mFat + (v2 << 3);
-    FSi_ReadTable(&b8, &b0, 8);
-    file->mArg.w.mUnk_00 = b0.mTop;
-    file->mArg.w.mUnk_04 = b0.mBottom;
-    file->mArg.w.mUnk_08 = v2;
+    readParam.mArc = archive;
+    readParam.mPos = archive->mFat + (index << 3);
+    FSi_ReadTable(&readParam, &range, 8);
+    file->mArg.w.mUnk_00 = range.mTop;
+    file->mArg.w.mUnk_04 = range.mBottom;
+    file->mArg.w.mUnk_08 = index;
     return FSi_TranslateCommand(file, 7);
 }
 

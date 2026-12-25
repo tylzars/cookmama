@@ -6,22 +6,22 @@ struct Unk0200a600;
 struct Unk020c4bb4;
 
 struct Unk0200a600 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+    /* 4 */ u16 mTouch;
+    /* 6 */ u16 mValidity;
 };
 
 struct Unk020c4bb4 {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ s32 (*mCallback)();
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ struct Unk0200a600 *mUnk_10;
-    /* 14 */ u16 mUnk_14;
+    /* 0c */ u16 mAutoSampleIndex;
+    /* 0e */ u16 mFrequence;
+    /* 10 */ struct Unk0200a600 *mAutoSampleBuffer;
+    /* 14 */ u16 mAutoSampleBufferCount;
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -29,10 +29,10 @@ struct Unk020c4bb4 {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
+    /* 30 */ u16 mCalibrated;
+    /* 32 */ u16 mState;
+    /* 34 */ u16 mErrorFlags;
+    /* 36 */ u16 mBusyFlags;
 };
 
 extern struct Unk020c4bb4 gTouchPanelState;

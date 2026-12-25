@@ -3,5 +3,5 @@
 #include "types.h"
 #include "code_020091a8.h"
 
-s32 FS_SeekFile(FSFile *file, s32 offset, s32 origin);
+BOOL FS_SeekFile(FSFile *file, s32 offset, s32 origin);
 s32 FS_ReadFile(void *file, void *dst, s32 len);

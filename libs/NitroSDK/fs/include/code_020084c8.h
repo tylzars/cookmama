@@ -3,9 +3,9 @@
 #include "types.h"
 #include "code_020091a8.h"
 
-struct Unk020084f8Z;
+struct FSArchiveFAT;
 
-struct Unk020084f8Z {
+struct FSArchiveFAT {
     /* 0 */ u32 mTop;
     /* 4 */ u32 mBottom;
 };

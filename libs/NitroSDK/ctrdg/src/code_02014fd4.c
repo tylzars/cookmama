@@ -14,7 +14,7 @@ s32 (*data_020c6180)(s32);
 s32 data_020c617c;
 CartridgeHeaderBuffer gCartridgeHeaderBuffer __attribute__((aligned(32)));
 
-void WaitByLoop(s32 a);
+void WaitByLoop(s32 count);
 extern u16 CTRDGi_Work[2];
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
@@ -50,7 +50,7 @@ void InitModuleInfo(void) {
     if (gCartridgeInfoLoaded != 0) {
         return;
     }
-    gCartridgeInfoLoaded = 1;
+    gCartridgeInfoLoaded = TRUE;
     if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
@@ -74,7 +74,7 @@ void InitModuleInfo(void) {
     }
     moduleInfo->mMakerCode = headerBuffer->mMakerCode;
     moduleInfo->mIdWord = headerBuffer->mIdWord;
-    MIi_CpuCopy32((void *) 0xffff0020, gCartridgeHeaderBuffer.mUnk_04, 0x9c);
+    MIi_CpuCopy32((void *) 0xffff0020, gCartridgeHeaderBuffer.mBiosBytes, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((((u32) &gCartridgeHeaderBuffer - 0x02000000) >> 5 << 6) | 1);
     while (CTRDGi_Work[0] != 1) {
@@ -94,14 +94,14 @@ void CTRDGi_CallbackForInitModuleInfo(u32 tag, u32 data) {
 }
 
 void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
-    s32 v1;
+    s32 terminateNow;
 
     if ((data & 0x3f) == 0x11) {
-        v1 = 0;
+        terminateNow = 0;
         if (data_020c6180 != 0) {
-            v1 = data_020c6180(v1);
+            terminateNow = data_020c6180(terminateNow);
         }
-        if (v1 != 0) {
+        if (terminateNow != 0) {
             CTRDG_TerminateForPulledOut();
         }
     } else {

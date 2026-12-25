@@ -12,11 +12,11 @@ struct Unk0200c768Z {
 };
 
 struct Unk0200c768Y {
-    /* 000 */ s32 *mUnk_00;
+    /* 000 */ s32 *mCmd;
     /* 004 */ s32 pad_04[66];
-    /* 10c */ struct Unk0200c768Z mUnk_10c;
+    /* 10c */ struct Unk0200c768Z mBusyQ;
     /* 110 */ s32 pad_110[1];
-    /* 114 */ s32 mUnk_114;
+    /* 114 */ s32 mFlag;
 };
 
 extern s32 data_020c4c9c;

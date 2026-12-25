@@ -3,10 +3,10 @@
 #include "types.h"
 #include "code_0200c754.h"
 
-struct Unk0200d794Z;
+struct CARDRomStat;
 
-struct Unk0200d794Z {
-    /* 00 */ void (*mReadFunc)(struct Unk0200d794Z *a0);
+struct CARDRomStat {
+    /* 00 */ void (*mReadFunc)(struct CARDRomStat *romStat);
     /* 04 */ s32 mCtrl;
     /* 08 */ s32 mCachePage;
     /* 0c */ s32 pad_0c[5];
@@ -22,45 +22,45 @@ struct Unk0200cddcZ {
 };
 
 struct Unk0200cddcY {
-    /* 000 */ s32 *mUnk_00;
+    /* 000 */ s32 *mCmd;
     /* 004 */ s32 pad_04[6];
-    /* 01c */ u16 *mUnk_1c;
-    /* 020 */ u16 *mUnk_20;
-    /* 024 */ s32 mUnk_24;
+    /* 01c */ u16 *mSrc;
+    /* 020 */ u16 *mDst;
+    /* 024 */ s32 mLen;
     /* 028 */ s32 pad_28[1];
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ s32 mUnk_3c;
+    /* 02c */ s32 mReqType;
+    /* 030 */ s32 mReqRetry;
+    /* 034 */ s32 mReqMode;
+    /* 038 */ s32 mCallback;
+    /* 03c */ s32 mCallbackArg;
     /* 040 */ s32 pad_40[49];
-    /* 104 */ s32 mUnk_104;
+    /* 104 */ s32 mCurTh;
     /* 108 */ s32 pad_108[1];
-    /* 10c */ struct Unk0200cddcZ mUnk_10c;
+    /* 10c */ struct Unk0200cddcZ mBusyQ;
     /* 110 */ s32 pad_110[1];
-    /* 114 */ s32 mUnk_114;
+    /* 114 */ s32 mFlag;
 };
 
 struct Unk0200d250Z {
-    /* 000 */ s32 *mUnk_00;
+    /* 000 */ s32 *mCmd;
     /* 004 */ s32 pad_04[13];
-    /* 038 */ s32 (*mUnk_38)();
-    /* 03c */ s32 mUnk_3c;
+    /* 038 */ s32 (*mCallback)();
+    /* 03c */ s32 mCallbackArg;
     /* 040 */ s32 pad_40[1];
-    /* 044 */ u8 mUnk_44[0xc8];
-    /* 10c */ u8 mUnk_10c[0x8];
-    /* 114 */ s32 mUnk_114;
+    /* 044 */ u8 mThread[0xc8];
+    /* 10c */ u8 mBusyQ[0x8];
+    /* 114 */ s32 mFlag;
 };
 
-extern struct Unk0200d794Z data_020c5340;
+extern struct CARDRomStat data_020c5340;
 void DC_InvalidateRange(void *, u32);
 void DC_WaitWriteBufferEmpty(void);
 
 void CARDi_IdentifyBackupCore(s32 type);
 s32 CARD_WaitBackupAsync(void);
 s32 CARD_IdentifyBackup(s32 type);
-s32 CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 callbackArg, s32 isAsync, s32 reqType,
-                               s32 reqRetry, s32 reqMode);
+BOOL CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 callbackArg, s32 isAsync, s32 reqType,
+                                s32 reqRetry, s32 reqMode);
 void CARDi_RequestStreamCommandCore(CARDiCommon *common);
 s32 CARDi_GetRomAccessor(void);
 void CARD_WaitRomAsync(void);

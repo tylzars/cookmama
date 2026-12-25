@@ -42,10 +42,10 @@ void PMi_CallCallbackAndUnlock(u32 result) {
     if (lock != 0) {
         (&PMi_Work)->mLock = 0;
     }
-    if (cb == 0) {
+    if (cb == NULL) {
         return;
     }
-    (&PMi_Work)->mCallback = 0;
+    (&PMi_Work)->mCallback = NULL;
     cb(result, arg);
 }
 
@@ -60,73 +60,73 @@ volatile s32 PMi_SyncFlag;
 PMSleepCallbackInfo *PMi_PostSleepCallbackList;
 
 void PM_Init(void) {
-    s32 v1;
+    s32 slotIndex;
 
     if (data_020c4c0c != 0) {
         return;
     }
-    data_020c4c0c = 1;
+    data_020c4c0c = TRUE;
     PMi_Work.mLock = 0;
-    PMi_Work.mCallback = 0;
+    PMi_Work.mCallback = NULL;
     PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
-    for (v1 = 0; v1 < 5; v1++) {
-        PMi_RegisterBuffer[v1].mFlag = 0;
+    for (slotIndex = 0; slotIndex < 5; slotIndex++) {
+        PMi_RegisterBuffer[slotIndex].mFlag = 0;
     }
     OS_InitMutex(&data_020c4c34);
     PMi_LCDCount = *PM_SHARED_FRAME_COUNT;
 }
 
-void PMi_CommonCallback(s32 tag, s32 data, s32 err, s32 a3) {
-    u16 v1;
-    u16 v2;
-    u32 *v3;
-    s32 v4;
-    u16 *v5;
-    u16 v6;
+void PMi_CommonCallback(s32 tag, s32 data, s32 err, s32 unused) {
+    u16 pxiCommand;
+    u16 reply;
+    u32 *work;
+    s32 slotIndex;
+    u16 *buffer;
+    u16 value;
 
     if (err != 0) {
         PMi_CallCallbackAndUnlock(2);
         return;
     }
-    v1 = (data & 0x7f00) >> 8;
-    v2 = data & 0xff;
-    if (v1 >= 0x70 && v1 <= 0x74) {
-        v4 = v1 - 0x70;
-        v5 = PMi_RegisterBuffer[v4].mBuffer;
-        v6 = v2 & 0xff;
-        if (v5) {
-            *v5 = v6;
+    pxiCommand = (data & 0x7f00) >> 8;
+    reply = data & 0xff;
+    if (pxiCommand >= 0x70 && pxiCommand <= 0x74) {
+        slotIndex = pxiCommand - 0x70;
+        buffer = PMi_RegisterBuffer[slotIndex].mBuffer;
+        value = reply & 0xff;
+        if (buffer) {
+            *buffer = value;
         }
-        PMi_RegisterBuffer[v4].mFlag = 1;
-        v2 = 0;
-    } else if (v1 == 0x60) {
-        PMi_SyncFlag = 1;
-    } else if (v1 == 0x62) {
-        PMi_SleepEndFlag = 1;
-    } else if (v1 == 0x67) {
-        v3 = PMi_Work.mWork;
-        if (v3) {
-            *v3 = v2;
+        PMi_RegisterBuffer[slotIndex].mFlag = 1;
+        reply = 0;
+    } else if (pxiCommand == 0x60) {
+        PMi_SyncFlag = TRUE;
+    } else if (pxiCommand == 0x62) {
+        PMi_SleepEndFlag = TRUE;
+    } else if (pxiCommand == 0x67) {
+        work = PMi_Work.mWork;
+        if (work) {
+            *work = reply;
         }
-        v2 = 0;
+        reply = 0;
     }
-    PMi_CallCallbackAndUnlock(v2);
+    PMi_CallCallbackAndUnlock(reply);
 }
 
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
     if (PMi_Lock() == 0) {
         return 1;
     }
-    PMi_SyncFlag = 0;
+    PMi_SyncFlag = FALSE;
     PMi_SendPxiData(0x03006000);
     while (PMi_SyncFlag == 0) {
     }
-    PMi_SyncFlag = 0;
-    PMi_SleepEndFlag = 0;
-    PMi_SetLCDPower(0, 2, 0, 0);
+    PMi_SyncFlag = FALSE;
+    PMi_SleepEndFlag = FALSE;
+    PMi_SetLCDPower(0, 2, FALSE, FALSE);
     PMi_SendPxiData((trigger & 0xff) | 0x02006100);
     PMi_SendPxiData((keyIntrData & 0xffff) | 0x01010000);
     return 0;
@@ -156,15 +156,15 @@ u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, vo
 }
 
 u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer) {
-    s32 v1;
-    s32 b0;
+    s32 sendStatus;
+    s32 replyCode;
 
-    v1 = PMi_ReadRegisterAsync(registerAddr, buffer, (PMCallback) PMi_DummyCallback, &b0);
-    if (v1 != 0) {
-        return v1;
+    sendStatus = PMi_ReadRegisterAsync(registerAddr, buffer, (PMCallback) PMi_DummyCallback, &replyCode);
+    if (sendStatus != 0) {
+        return sendStatus;
     }
     PMi_WaitBusy();
-    return b0;
+    return replyCode;
 }
 
 u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void *arg) {
@@ -179,15 +179,15 @@ u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void
 }
 
 u32 PMi_WriteRegister(u16 registerAddr, u16 data) {
-    s32 v1;
-    s32 b0;
+    s32 sendStatus;
+    s32 replyCode;
 
-    v1 = PMi_WriteRegisterAsync(registerAddr, data, (PMCallback) PMi_DummyCallback, &b0);
-    if (v1 != 0) {
-        return v1;
+    sendStatus = PMi_WriteRegisterAsync(registerAddr, data, (PMCallback) PMi_DummyCallback, &replyCode);
+    if (sendStatus != 0) {
+        return sendStatus;
     }
     PMi_WaitBusy();
-    return b0;
+    return replyCode;
 }
 
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg) {
@@ -258,15 +258,15 @@ u32 PM_SetBackLightAsync(u32 target, u32 sw, PMCallback callback, void *arg) {
 }
 
 u32 PM_SetBackLight(u32 target, u32 powerSwitch) {
-    s32 v1;
-    s32 b0;
+    s32 sendStatus;
+    s32 replyCode;
 
-    v1 = PM_SetBackLightAsync(target, powerSwitch, (PMCallback) PMi_DummyCallback, &b0);
-    if (v1 != 0) {
-        return v1;
+    sendStatus = PM_SetBackLightAsync(target, powerSwitch, (PMCallback) PMi_DummyCallback, &replyCode);
+    if (sendStatus != 0) {
+        return sendStatus;
     }
     PMi_WaitBusy();
-    return b0;
+    return replyCode;
 }
 
 u32 PM_ForceToPowerOffAsync(PMCallback callback, void *arg) {
@@ -305,10 +305,10 @@ u32 PM_GetBackLight(u32 *top, u32 *bottom) {
     if (result != 0) {
         return result;
     }
-    if (top != 0) {
+    if (top != NULL) {
         *top = (registerValue & 8) != 0 ? 1 : 0;
     }
-    if (bottom != 0) {
+    if (bottom != NULL) {
         *bottom = (registerValue & 4) != 0 ? 1 : 0;
     }
     return result;
@@ -381,7 +381,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     }
     if (forceOff == 0) {
         if (lcd == 1) {
-            PMi_SetLCDPower(1, 1, 1, 0);
+            PMi_SetLCDPower(1, 1, TRUE, FALSE);
         } else {
             PMi_SetLED(1);
         }
@@ -411,7 +411,7 @@ BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
                 if (isSync != 0) {
                     PMi_SetLED(led);
                 } else {
-                    PMi_SetLEDAsync(led, 0, 0);
+                    PMi_SetLEDAsync(led, NULL, NULL);
                 }
             }
             reg_GX_POWCNT |= 1;
@@ -423,7 +423,7 @@ BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
                 if (isSync != 0) {
                     PMi_SetLED(led);
                 } else {
-                    PMi_SetLEDAsync(led, 0, 0);
+                    PMi_SetLEDAsync(led, NULL, NULL);
                 }
             }
             break;
@@ -438,7 +438,7 @@ BOOL PM_GetLCDPower(void) {
 
 // Puts info first in *listp.
 void PMi_PrependList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
-    if (listp != 0) {
+    if (listp != NULL) {
         info->mNext = *listp;
         *listp = info;
     }
@@ -449,17 +449,17 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     PMSleepCallbackInfo *last;
     PMSleepCallbackInfo *next;
 
-    if (listp == 0) {
+    if (listp == NULL) {
         return;
     }
     last = *listp;
-    if (last == 0) {
-        info->mNext = 0;
+    if (last == NULL) {
+        info->mNext = NULL;
         *listp = info;
         return;
     }
     next = last->mNext;
-    while (next != 0) {
+    while (next != NULL) {
         last = next;
         next = next->mNext;
     }
@@ -472,12 +472,12 @@ void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     PMSleepCallbackInfo *current;
     PMSleepCallbackInfo *previous;
 
-    if (listp == 0) {
+    if (listp == NULL) {
         return;
     }
     current = *listp;
     previous = current;
-    while (current != 0) {
+    while (current != NULL) {
         if (current == info) {
             if (current == previous) {
                 *listp = current->mNext;
@@ -493,7 +493,7 @@ void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
 
 // Calls PMSleepCallbackInfo.mCallback with mArg for each entry of the list.
 void PMi_ExecuteList(PMSleepCallbackInfo *list) {
-    for (; list != 0; list = list->mNext) {
+    for (; list != NULL; list = list->mNext) {
         list->mCallback(list->mArg);
     }
 }

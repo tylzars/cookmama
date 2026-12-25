@@ -3,10 +3,10 @@
 #include "code_02009990.h"
 
 s32 FS_ReadFile(void *file, void *dst, s32 len) {
-    return FSi_ReadFileCore(file, dst, len, 0);
+    return FSi_ReadFileCore(file, dst, len, FALSE);
 }
 
-s32 FS_SeekFile(FSFile *file, s32 offset, s32 origin) {
+BOOL FS_SeekFile(FSFile *file, s32 offset, s32 origin) {
     switch (origin) {
         case 0:
             offset += file->mProp.p.mUnk_04;
@@ -18,7 +18,7 @@ s32 FS_SeekFile(FSFile *file, s32 offset, s32 origin) {
             offset += file->mProp.p.mUnk_08;
             break;
         default:
-            return 0;
+            return FALSE;
     }
     if (offset < file->mProp.p.mUnk_04) {
         offset = file->mProp.p.mUnk_04;
@@ -27,5 +27,5 @@ s32 FS_SeekFile(FSFile *file, s32 offset, s32 origin) {
         offset = file->mProp.p.mUnk_08;
     }
     file->mPosition = offset;
-    return 1;
+    return TRUE;
 }

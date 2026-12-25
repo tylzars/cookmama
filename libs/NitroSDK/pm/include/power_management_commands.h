@@ -135,7 +135,7 @@ u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer);
 u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, void *arg);
 u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
-void PMi_CommonCallback(s32 tag, s32 data, s32 err, s32 a3);
+void PMi_CommonCallback(s32 tag, s32 data, s32 err, s32 unused);
 void PM_Init(void);
 void PMi_CallCallbackAndUnlock(u32 result);
 void PMi_DummyCallback(u32 result, void *arg);

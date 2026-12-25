@@ -6,37 +6,37 @@
 u16 CTRDGi_Work[2];
 
 s32 OS_GetLockID(void);
-void CpuSet(void *a, void *b, u32 c);
+void CpuSet(void *src, void *dest, u32 control);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void WaitByLoop(s32 a);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 OS_TryLockCartridge(u16 a0);
+s32 OS_TryLockCartridge(u16 lockID);
 s32 OS_UnLockCartridge(u16 a);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
 void CTRDGi_InitCommon(void) {
-    u32 z;
+    u32 zero;
 
-    z = 0;
-    CpuSet(&z, CTRDGi_Work, 0x05000001);
+    zero = 0;
+    CpuSet(&zero, CTRDGi_Work, 0x05000001);
     CTRDGi_Work[1] = OS_GetLockID();
 }
 
-s32 CTRDG_IsExisting(void) {
+BOOL CTRDG_IsExisting(void) {
     CTRDGLockByProc lock;
     CTRDGLockByProc savedCycle;
     s32 result;
     CartridgeHeaderBuffer *cartridge;
     CTRDGModuleInfo *moduleInfo;
 
-    result = 1;
+    result = TRUE;
     moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
     if (moduleInfo->mIdHalfword == 0xffff) {
-        return 0;
+        return FALSE;
     }
     if (moduleInfo->mDetectPullOut == 1) {
-        return 0;
+        return FALSE;
     }
     CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
@@ -44,7 +44,7 @@ s32 CTRDG_IsExisting(void) {
     if ((cartridge->mUnk_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mIdHalfword) ||
         (cartridge->mUnk_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) (HW_CTRDG_ROM + 0x1fffe)) ||
         (moduleInfo->mIdWord != cartridge->mIdWord && moduleInfo->mIsAgbCartridge != 0)) {
-        result = 0;
+        result = FALSE;
         moduleInfo->mDetectPullOut = 1;
     }
     CTRDGi_RestoreAccessCycle(&savedCycle);

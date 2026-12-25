@@ -7,9 +7,9 @@ struct Unk0200d9dcZ;
 
 struct Unk0200d9dcZ {
     /* 000 */ s32 pad_00[65];
-    /* 104 */ s32 mUnk_104;
+    /* 104 */ s32 mCurTh;
     /* 108 */ s32 pad_108[3];
-    /* 114 */ s32 mUnk_114;
+    /* 114 */ s32 mFlag;
 };
 
 void OS_SpinWait(u32);

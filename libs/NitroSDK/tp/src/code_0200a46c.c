@@ -9,40 +9,40 @@ void GetLatestRawTouchSample(struct Unk0200a600 *sample) {
     s32 pos;
     struct Unk0200a600 *entry;
 
-    sample->mUnk_06 = 3;
-    latest = gTouchPanelState.mUnk_0c;
-    if (gTouchPanelState.mUnk_0e == 1 || gTouchPanelState.mUnk_14 == 1) {
-        *sample = gTouchPanelState.mUnk_10[latest];
+    sample->mValidity = 3;
+    latest = gTouchPanelState.mAutoSampleIndex;
+    if (gTouchPanelState.mFrequence == 1 || gTouchPanelState.mAutoSampleBufferCount == 1) {
+        *sample = gTouchPanelState.mAutoSampleBuffer[latest];
         return;
     }
-    for (i = 0; i < gTouchPanelState.mUnk_0e && i < gTouchPanelState.mUnk_14 - 1; i++) {
+    for (i = 0; i < gTouchPanelState.mFrequence && i < gTouchPanelState.mAutoSampleBufferCount - 1; i++) {
         pos = latest - i;
         if (pos < 0) {
-            pos += gTouchPanelState.mUnk_14;
+            pos += gTouchPanelState.mAutoSampleBufferCount;
         }
-        entry = &gTouchPanelState.mUnk_10[pos];
-        if (entry->mUnk_04 == 0) {
+        entry = &gTouchPanelState.mAutoSampleBuffer[pos];
+        if (entry->mTouch == 0) {
             *sample = *entry;
             return;
         }
-        if ((sample->mUnk_06 & 1) != 0 && (entry->mUnk_06 & 1) == 0) {
-            sample->mUnk_00 = entry->mUnk_00;
+        if ((sample->mValidity & 1) != 0 && (entry->mValidity & 1) == 0) {
+            sample->mX = entry->mX;
             if (i != 0) {
-                sample->mUnk_06 &= ~1;
+                sample->mValidity &= ~1;
             }
         }
-        if ((sample->mUnk_06 & 2) != 0 && (entry->mUnk_06 & 2) == 0) {
-            sample->mUnk_02 = entry->mUnk_02;
+        if ((sample->mValidity & 2) != 0 && (entry->mValidity & 2) == 0) {
+            sample->mY = entry->mY;
             if (i != 0) {
-                sample->mUnk_06 &= ~2;
+                sample->mValidity &= ~2;
             }
         }
-        if (sample->mUnk_06 == 0) {
-            sample->mUnk_04 = 1;
+        if (sample->mValidity == 0) {
+            sample->mTouch = 1;
             return;
         }
     }
-    sample->mUnk_04 = 1;
+    sample->mTouch = 1;
 }
 
 void GetLatestTouchSample(void *sample) {

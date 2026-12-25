@@ -233,35 +233,35 @@ BOOL SND_IsFinishedCommandTag(u32 tag) {
 }
 
 s32 SND_CountFreeCommand(void) {
-    s32 v1;
-    s32 v2;
-    SNDCommand *v3;
+    s32 enabled;
+    s32 count;
+    SNDCommand *entry;
 
-    v1 = OS_DisableInterrupts();
-    v2 = 0;
-    v3 = sFreeList;
-    while (v3) {
-        v3 = v3->mNext;
-        v2++;
+    enabled = OS_DisableInterrupts();
+    count = 0;
+    entry = sFreeList;
+    while (entry) {
+        entry = entry->mNext;
+        count++;
     }
-    OS_RestoreInterrupts(v1);
-    return v2;
+    OS_RestoreInterrupts(enabled);
+    return count;
 }
 
 s32 SND_CountReservedCommand(void) {
-    s32 v1;
-    s32 v2;
-    SNDCommand *v3;
+    s32 enabled;
+    s32 count;
+    SNDCommand *entry;
 
-    v1 = OS_DisableInterrupts();
-    v2 = 0;
-    v3 = sReserveList;
-    while (v3) {
-        v3 = v3->mNext;
-        v2++;
+    enabled = OS_DisableInterrupts();
+    count = 0;
+    entry = sReserveList;
+    while (entry) {
+        entry = entry->mNext;
+        count++;
     }
-    OS_RestoreInterrupts(v1);
-    return v2;
+    OS_RestoreInterrupts(enabled);
+    return count;
 }
 
 // Counts the records that were sent and not yet taken back.

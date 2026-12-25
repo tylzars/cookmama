@@ -4,25 +4,25 @@
 #include "code_0200c768.h"
 #include "code_0200ca98.h"
 
-s32 CARDi_ReadFromCache(struct Unk0200d794Z *romStat) {
-    CARDiCommon *const v1 = &gAccessState;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
+s32 CARDi_ReadFromCache(struct CARDRomStat *romStat) {
+    CARDiCommon *const common = &gAccessState;
+    u32 curPage;
+    u32 offset;
+    u32 remaining;
+    u32 len;
 
-    v2 = v1->mSrc & ~0x1ff;
-    if (v2 == romStat->mCachePage) {
-        v3 = gAccessState.mSrc - v2;
-        v4 = v1->mLen;
-        v5 = 0x200 - v3;
-        if (v5 > v4) {
-            v5 = v4;
+    curPage = common->mSrc & ~0x1ff;
+    if (curPage == romStat->mCachePage) {
+        offset = gAccessState.mSrc - curPage;
+        remaining = common->mLen;
+        len = 0x200 - offset;
+        if (len > remaining) {
+            len = remaining;
         }
-        MI_CpuCopy8((u8 *) romStat->mCacheBuf + v3, v1->mDst, v5);
-        v1->mSrc += v5;
-        v1->mDst += v5;
-        v1->mLen -= v5;
+        MI_CpuCopy8((u8 *) romStat->mCacheBuf + offset, common->mDst, len);
+        common->mSrc += len;
+        common->mDst += len;
+        common->mLen -= len;
     }
-    return v1->mLen != 0;
+    return common->mLen != 0;
 }

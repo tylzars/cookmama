@@ -16,63 +16,63 @@
 #include "main/code_02000b44.h"
 
 s32 data_020c5320;
-struct Unk0200d794Z data_020c5340 __attribute__((aligned(32)));
+struct CARDRomStat data_020c5340 __attribute__((aligned(32)));
 
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
-    struct Unk0200d794Z *v1;
-    struct Unk0200d250Z *v2;
-    s32 (*v3)();
-    s32 v4;
-    s32 v5;
+    struct CARDRomStat *romStat;
+    struct Unk0200d250Z *common;
+    s32 (*callback)();
+    s32 callbackArg;
+    s32 savedInterrupts;
 
-    v1 = &data_020c5340;
-    if (CARDi_ReadFromCache(v1) != 0) {
-        v1->mReadFunc(v1);
+    romStat = &data_020c5340;
+    if (CARDi_ReadFromCache(romStat) != 0) {
+        romStat->mReadFunc(romStat);
     }
-    v2 = (struct Unk0200d250Z *) (&gAccessState);
+    common = (struct Unk0200d250Z *) (&gAccessState);
     CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
-    *v2->mUnk_00 = 0;
-    v3 = v2->mUnk_38;
-    v4 = v2->mUnk_3c;
-    v5 = OS_DisableInterrupts();
-    v2->mUnk_114 = v2->mUnk_114 & ~0x4c;
-    OS_WakeupThread((OSThreadQueue *) v2->mUnk_10c);
-    if ((v2->mUnk_114 & 0x10) != 0) {
-        OS_WakeupThreadDirect((OSThread *) v2->mUnk_44);
+    *common->mCmd = 0;
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    savedInterrupts = OS_DisableInterrupts();
+    common->mFlag = common->mFlag & ~0x4c;
+    OS_WakeupThread((OSThreadQueue *) common->mBusyQ);
+    if ((common->mFlag & 0x10) != 0) {
+        OS_WakeupThreadDirect((OSThread *) common->mThread);
     }
-    OS_RestoreInterrupts(v5);
-    if (v3 == 0) {
+    OS_RestoreInterrupts(savedInterrupts);
+    if (callback == NULL) {
         return;
     }
-    v3(v4);
+    callback(callbackArg);
 }
 
 void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
-    CARDiCommon *const v1 = &gAccessState;
-    struct Unk0200d794Z *const v2 = &data_020c5340;
-    s32 v3;
-    OSThreadQueue *v4;
+    CARDiCommon *const common = &gAccessState;
+    struct CARDRomStat *const romStat = &data_020c5340;
+    s32 savedInterrupts;
+    OSThreadQueue *busyQ;
 
     CARD_CheckEnabled();
-    v3 = OS_DisableInterrupts();
-    if ((v1->mFlag & 4) != 0) {
-        v4 = &v1->mBusyQ;
+    savedInterrupts = OS_DisableInterrupts();
+    if ((common->mFlag & 4) != 0) {
+        busyQ = &common->mBusyQ;
         do {
-            OS_SleepThread(v4);
-        } while ((v1->mFlag & 4) != 0);
+            OS_SleepThread(busyQ);
+        } while ((common->mFlag & 4) != 0);
     }
-    v1->mFlag |= 4;
-    v1->mCallback = callback;
-    v1->mCallbackArg = callbackArg;
-    OS_RestoreInterrupts(v3);
-    v1->mDma = dma;
-    v1->mSrc = src + data_020c5320;
-    v1->mDst = dst;
-    v1->mLen = len;
+    common->mFlag |= 4;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
+    OS_RestoreInterrupts(savedInterrupts);
+    common->mDma = dma;
+    common->mSrc = src + data_020c5320;
+    common->mDst = dst;
+    common->mLen = len;
     if (dma <= 3) {
         MI_StopDma(dma);
     }
-    if (CARDi_TryReadCardDma(v2) != 0) {
+    if (CARDi_TryReadCardDma(romStat) != 0) {
         if (isAsync != 0) {
             return;
         }
@@ -83,27 +83,27 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
-    v1->mCurTh = (OSThread *) OSi_ThreadInfo.mUnk_04;
-    CARDi_ReadRomSyncCore(v1);
+    common->mCurTh = (OSThread *) OSi_ThreadInfo.mUnk_04;
+    CARDi_ReadRomSyncCore(common);
 }
 
 void CARD_Init(void) {
-    CARDiCommon *v1;
+    CARDiCommon *common;
 
-    v1 = &gAccessState;
-    if (v1->mFlag != 0) {
+    common = &gAccessState;
+    if (common->mFlag != 0) {
         return;
     }
-    v1->mFlag = 1;
-    v1->mLen = 0;
-    v1->mDst = (u8 *) v1->mLen;
-    v1->mSrc = (u32) v1->mDst;
-    v1->mDma = -1;
-    v1->mCallback = 0;
-    v1->mCallbackArg = 0;
+    common->mFlag = 1;
+    common->mLen = 0;
+    common->mDst = (u8 *) common->mLen;
+    common->mSrc = (u32) common->mDst;
+    common->mDma = -1;
+    common->mCallback = NULL;
+    common->mCallbackArg = NULL;
     data_020c5320 = 0;
     CARDi_InitCommon();
-    data_020c5340.mReadFunc = (void (*)(struct Unk0200d794Z *)) CARDi_GetRomAccessor();
+    data_020c5340.mReadFunc = (void (*)(struct CARDRomStat *)) CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }
 
@@ -116,157 +116,157 @@ s32 CARDi_GetRomAccessor(void) {
 }
 
 void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u32 v6;
-    u8 *v4;
-    s32 v5;
-    CardCommandArg *v7;
-    void (*v8)(void *);
-    void *v9;
-    s32 v10;
+    s32 reqType;
+    s32 reqMode;
+    s32 retryCount;
+    u32 len;
+    u8 *pageBuf;
+    s32 secondRetryCount;
+    CardCommandArg *commandArg;
+    void (*callback)(void *);
+    void *callbackArg;
+    s32 savedInterrupts;
 
-    v1 = common->mReqType;
-    v2 = common->mReqMode;
-    v3 = common->mReqRetry;
+    reqType = common->mReqType;
+    reqMode = common->mReqMode;
+    retryCount = common->mReqRetry;
     OSi_ReferSymbol(0x2000b70);
-    v4 = common->mBackupCachePageBuf;
-    v5 = 1;
+    pageBuf = common->mBackupCachePageBuf;
+    secondRetryCount = 1;
     do {
-        v6 = common->mLen;
-        v7 = common->mCmd;
-        if (v6 > 0x100) {
-            v6 = 0x100;
+        len = common->mLen;
+        commandArg = common->mCmd;
+        if (len > 0x100) {
+            len = 0x100;
         }
-        v7->mLength = v6;
+        commandArg->mLength = len;
         if ((common->mFlag & 0x40) != 0) {
             common->mFlag = common->mFlag & ~0x40;
             common->mCmd->mResult = 7;
             break;
         }
-        if (v2 == 0) {
-            DC_InvalidateRange(common->mBackupCachePageBuf, v6);
+        if (reqMode == 0) {
+            DC_InvalidateRange(common->mBackupCachePageBuf, len);
             common->mCmd->mUnk_0c = (u8 *) common->mSrc;
-            common->mCmd->mUnk_10 = v4;
+            common->mCmd->mUnk_10 = pageBuf;
         } else {
-            u8 *v11 = common->mBackupCachePageBuf;
+            u8 *writeBuf = common->mBackupCachePageBuf;
 
-            MI_CpuCopy8((void *) common->mSrc, v11, v6);
-            DC_FlushRange(common->mBackupCachePageBuf, v6);
+            MI_CpuCopy8((void *) common->mSrc, writeBuf, len);
+            DC_FlushRange(common->mBackupCachePageBuf, len);
             DC_WaitWriteBufferEmpty();
-            common->mCmd->mUnk_0c = v11;
+            common->mCmd->mUnk_0c = writeBuf;
             common->mCmd->mUnk_10 = common->mDst;
         }
-        if (CARDi_Request(common, v1, v3) != 0) {
-            if (v2 == 2) {
-                if (CARDi_Request(common, 9, v5) == 0) {
+        if (CARDi_Request(common, reqType, retryCount) != 0) {
+            if (reqMode == 2) {
+                if (CARDi_Request(common, 9, secondRetryCount) == 0) {
                     break;
                 }
-            } else if (v2 == 0) {
-                MI_CpuCopy8(common->mBackupCachePageBuf, common->mDst, v6);
+            } else if (reqMode == 0) {
+                MI_CpuCopy8(common->mBackupCachePageBuf, common->mDst, len);
             }
         } else {
             break;
         }
-        common->mSrc = common->mSrc + v6;
-        common->mDst = common->mDst + v6;
-        common->mLen = common->mLen - v6;
+        common->mSrc = common->mSrc + len;
+        common->mDst = common->mDst + len;
+        common->mLen = common->mLen - len;
     } while (common->mLen != 0);
-    v8 = common->mCallback;
-    v9 = common->mCallbackArg;
-    v10 = OS_DisableInterrupts();
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    savedInterrupts = OS_DisableInterrupts();
     common->mFlag = common->mFlag & ~0x4c;
     OS_WakeupThread(&common->mBusyQ);
     if ((common->mFlag & 0x10) != 0) {
         OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(v10);
-    if (v8 == 0) {
+    OS_RestoreInterrupts(savedInterrupts);
+    if (callback == NULL) {
         return;
     }
-    v8(v9);
+    callback(callbackArg);
 }
 
-s32 CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 callbackArg, s32 isAsync, s32 reqType,
-                               s32 reqRetry, s32 reqMode) {
-    struct Unk0200cddcY *v1;
-    s32 v2;
-    struct Unk0200cddcZ *v3;
+BOOL CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 callbackArg, s32 isAsync, s32 reqType,
+                                s32 reqRetry, s32 reqMode) {
+    struct Unk0200cddcY *common;
+    s32 enabled;
+    struct Unk0200cddcZ *busyQ;
 
-    v1 = (struct Unk0200cddcY *) (&gAccessState);
+    common = (struct Unk0200cddcY *) (&gAccessState);
     OSi_ReferSymbol(0x2000b70);
-    v2 = OS_DisableInterrupts();
-    if ((v1->mUnk_114 & 4) != 0) {
-        v3 = &v1->mUnk_10c;
+    enabled = OS_DisableInterrupts();
+    if ((common->mFlag & 4) != 0) {
+        busyQ = &common->mBusyQ;
         do {
-            OS_SleepThread((OSThreadQueue *) v3);
-        } while ((v1->mUnk_114 & 4) != 0);
+            OS_SleepThread((OSThreadQueue *) busyQ);
+        } while ((common->mFlag & 4) != 0);
     }
-    v1->mUnk_114 = v1->mUnk_114 | 4;
-    v1->mUnk_38 = callback;
-    v1->mUnk_3c = callbackArg;
-    OS_RestoreInterrupts(v2);
-    v1->mUnk_1c = src;
-    v1->mUnk_20 = dst;
-    v1->mUnk_24 = len;
-    v1->mUnk_2c = reqType;
-    v1->mUnk_30 = reqRetry;
-    v1->mUnk_34 = reqMode;
+    common->mFlag = common->mFlag | 4;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
+    OS_RestoreInterrupts(enabled);
+    common->mSrc = src;
+    common->mDst = dst;
+    common->mLen = len;
+    common->mReqType = reqType;
+    common->mReqRetry = reqRetry;
+    common->mReqMode = reqMode;
     if (isAsync != 0) {
         CARDi_SetTask(CARDi_RequestStreamCommandCore);
-        return 1;
+        return TRUE;
     }
     gAccessState.mCurTh = OSi_ThreadInfo.mUnk_04;
-    CARDi_RequestStreamCommandCore((CARDiCommon *) v1);
-    return *v1->mUnk_00 == 0;
+    CARDi_RequestStreamCommandCore((CARDiCommon *) common);
+    return *common->mCmd == 0;
 }
 
 s32 CARD_IdentifyBackup(s32 type) {
-    CARDiCommon *v1;
-    s32 v2;
-    OSThreadQueue *v3;
-    void (*v4)(void *);
-    void *v5;
-    s32 v6;
+    CARDiCommon *common;
+    s32 savedInterrupts;
+    OSThreadQueue *busyQ;
+    void (*callback)(void *);
+    void *callbackArg;
+    s32 enabledAfter;
 
-    v1 = &gAccessState;
+    common = &gAccessState;
     OSi_ReferSymbol(0x2000b70);
     if (type == 0) {
         OS_Terminate();
     }
     CARD_CheckEnabled();
-    v2 = OS_DisableInterrupts();
-    if ((v1->mFlag & 4) != 0) {
-        v3 = &v1->mBusyQ;
+    savedInterrupts = OS_DisableInterrupts();
+    if ((common->mFlag & 4) != 0) {
+        busyQ = &common->mBusyQ;
         do {
-            OS_SleepThread(v3);
-        } while ((v1->mFlag & 4) != 0);
+            OS_SleepThread(busyQ);
+        } while ((common->mFlag & 4) != 0);
     }
-    v1->mFlag = v1->mFlag | 4;
-    v1->mCallback = 0;
-    v1->mCallbackArg = 0;
-    OS_RestoreInterrupts(v2);
+    common->mFlag = common->mFlag | 4;
+    common->mCallback = NULL;
+    common->mCallbackArg = NULL;
+    OS_RestoreInterrupts(savedInterrupts);
     CARDi_IdentifyBackupCore(type);
     gAccessState.mCurTh = OSi_ThreadInfo.mUnk_04;
-    CARDi_Request(v1, 2, 1);
-    v1->mCmd->mUnk_0c = 0;
-    v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;
-    v1->mCmd->mLength = 1;
-    CARDi_Request(v1, 6, 1);
-    v4 = v1->mCallback;
-    v5 = v1->mCallbackArg;
-    v6 = OS_DisableInterrupts();
-    v1->mFlag = v1->mFlag & ~0x4c;
-    OS_WakeupThread(&v1->mBusyQ);
-    if ((v1->mFlag & 0x10) != 0) {
-        OS_WakeupThreadDirect(&v1->mThread);
+    CARDi_Request(common, 2, 1);
+    common->mCmd->mUnk_0c = 0;
+    common->mCmd->mUnk_10 = common->mBackupCachePageBuf;
+    common->mCmd->mLength = 1;
+    CARDi_Request(common, 6, 1);
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    enabledAfter = OS_DisableInterrupts();
+    common->mFlag = common->mFlag & ~0x4c;
+    OS_WakeupThread(&common->mBusyQ);
+    if ((common->mFlag & 0x10) != 0) {
+        OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(v6);
-    if (v4 != 0) {
-        v4(v5);
+    OS_RestoreInterrupts(enabledAfter);
+    if (callback != NULL) {
+        callback(callbackArg);
     }
-    return v1->mCmd->mResult == 0;
+    return common->mCmd->mResult == 0;
 }
 
 s32 CARD_WaitBackupAsync(void) {
@@ -274,77 +274,77 @@ s32 CARD_WaitBackupAsync(void) {
 }
 
 void CARDi_IdentifyBackupCore(s32 type) {
-    CardCommandArg *v1;
-    s32 v2;
-    s32 v3;
+    CardCommandArg *commandArg;
+    s32 size;
+    s32 typeLow;
 
-    v1 = gAccessState.mCmd;
-    MI_CpuFill8(&v1->mTotalSize, 0, 0x48);
-    v1->mType = type;
+    commandArg = gAccessState.mCmd;
+    MI_CpuFill8(&commandArg->mTotalSize, 0, 0x48);
+    commandArg->mType = type;
     if (type != 0) {
-        v2 = 1 << ((type >> 8) & 0xff);
-        v3 = type & 0xff;
-        v1->mTotalSize = v2;
-        v1->mUnk_40 = 0xff;
-        if (v3 == 1) {
-            switch (v2) {
+        size = 1 << ((type >> 8) & 0xff);
+        typeLow = type & 0xff;
+        commandArg->mTotalSize = size;
+        commandArg->mUnk_40 = 0xff;
+        if (typeLow == 1) {
+            switch (size) {
                 case 0x200:
-                    v1->mPageSize = 0x10;
-                    v1->mAddrWidth = 1;
-                    v1->mUnk_28 = 5;
-                    v1->mUnk_40 = 0xf0;
+                    commandArg->mPageSize = 0x10;
+                    commandArg->mAddrWidth = 1;
+                    commandArg->mUnk_28 = 5;
+                    commandArg->mUnk_40 = 0xf0;
                     break;
                 case 0x2000:
-                    v1->mPageSize = 0x20;
-                    v1->mAddrWidth = 2;
-                    v1->mUnk_28 = 5;
-                    v1->mUnk_40 = 0;
+                    commandArg->mPageSize = 0x20;
+                    commandArg->mAddrWidth = 2;
+                    commandArg->mUnk_28 = 5;
+                    commandArg->mUnk_40 = 0;
                     break;
                 case 0x10000:
-                    v1->mPageSize = 0x80;
-                    v1->mAddrWidth = 2;
-                    v1->mUnk_28 = 0xa;
-                    v1->mUnk_40 = 0;
+                    commandArg->mPageSize = 0x80;
+                    commandArg->mAddrWidth = 2;
+                    commandArg->mUnk_28 = 0xa;
+                    commandArg->mUnk_40 = 0;
                     break;
                 default:
                     goto fail;
             }
-            v1->mSectSize = v1->mPageSize;
+            commandArg->mSectSize = commandArg->mPageSize;
             return;
-        } else if (v3 == 2) {
-            switch (v2) {
+        } else if (typeLow == 2) {
+            switch (size) {
                 case 0x40000:
-                    v1->mUnk_2c = 0x19;
-                    v1->mUnk_30 = 0x12c;
-                    v1->mUnk_3c = 0x12c;
-                    v1->mUnk_38 = 0x1388;
-                    v1->mUnk_34 = 0x1388;
+                    commandArg->mUnk_2c = 0x19;
+                    commandArg->mUnk_30 = 0x12c;
+                    commandArg->mUnk_3c = 0x12c;
+                    commandArg->mUnk_38 = 0x1388;
+                    commandArg->mUnk_34 = 0x1388;
                     break;
                 case 0x80000:
                 case 0x100000:
-                    v1->mUnk_2c = 0x19;
-                    v1->mUnk_30 = 0x12c;
-                    v1->mUnk_3c = 0x12c;
-                    v1->mUnk_38 = 0x1388;
+                    commandArg->mUnk_2c = 0x19;
+                    commandArg->mUnk_30 = 0x12c;
+                    commandArg->mUnk_3c = 0x12c;
+                    commandArg->mUnk_38 = 0x1388;
                     break;
                 default:
                     goto fail;
             }
-            v1->mSectSize = 0x10000;
-            v1->mPageSize = 0x100;
-            v1->mAddrWidth = 3;
-            v1->mUnk_28 = 5;
+            commandArg->mSectSize = 0x10000;
+            commandArg->mPageSize = 0x100;
+            commandArg->mAddrWidth = 3;
+            commandArg->mUnk_28 = 5;
             return;
-        } else if (v3 == 3 && (v2 == 0x2000 || v2 == 0x8000)) {
-            v1->mPageSize = v2;
-            v1->mSectSize = v2;
-            v1->mAddrWidth = 2;
-            v1->mUnk_40 = 0;
+        } else if (typeLow == 3 && (size == 0x2000 || size == 0x8000)) {
+            commandArg->mPageSize = size;
+            commandArg->mSectSize = size;
+            commandArg->mAddrWidth = 2;
+            commandArg->mUnk_40 = 0;
             return;
         }
     fail:
-        v1->mType = 0;
-        v1->mTotalSize = 0;
+        commandArg->mType = 0;
+        commandArg->mTotalSize = 0;
         gAccessState.mCmd->mResult = 3;
         return;
     }

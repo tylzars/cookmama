@@ -12,85 +12,85 @@ CARDiCommon gAccessState __attribute__((aligned(32)));
 u8 data_020c4ca0[96] __attribute__((aligned(32)));
 
 void CARDi_SetTask(void (*task)()) {
-    CARDiCommon *const v1 = &gAccessState;
+    CARDiCommon *const common = &gAccessState;
 
-    OS_SetThreadPriority(&v1->mThread, v1->mPriority);
-    v1->mCurTh = &v1->mThread;
-    v1->mTaskFunc = task;
-    v1->mFlag |= 8;
-    OS_WakeupThreadDirect(&v1->mThread);
+    OS_SetThreadPriority(&common->mThread, common->mPriority);
+    common->mCurTh = &common->mThread;
+    common->mTaskFunc = task;
+    common->mFlag |= 8;
+    OS_WakeupThreadDirect(&common->mThread);
 }
 
 void CARDi_LockResource(u32 owner, u32 target) {
-    CARDiCommon *const p = &gAccessState;
-    u32 v1 = OS_DisableInterrupts();
+    CARDiCommon *const common = &gAccessState;
+    u32 savedInterrupts = OS_DisableInterrupts();
 
-    if (p->mLockOwner == owner) {
-        if (p->mLockTarget != target) {
+    if (common->mLockOwner == owner) {
+        if (common->mLockTarget != target) {
             OS_Terminate();
         }
     } else {
-        while (p->mLockOwner != -3) {
-            OS_SleepThread(&p->mLockQueue);
+        while (common->mLockOwner != -3) {
+            OS_SleepThread(&common->mLockQueue);
         }
-        p->mLockOwner = owner;
-        p->mLockTarget = target;
+        common->mLockOwner = owner;
+        common->mLockTarget = target;
     }
-    p->mLockRef++;
-    p->mCmd->mResult = 0;
-    OS_RestoreInterrupts(v1);
+    common->mLockRef++;
+    common->mCmd->mResult = 0;
+    OS_RestoreInterrupts(savedInterrupts);
 }
 
 void CARDi_UnlockResource(u32 owner, u32 target) {
-    CARDiCommon *p = &gAccessState;
-    u32 v1 = OS_DisableInterrupts();
+    CARDiCommon *common = &gAccessState;
+    u32 savedInterrupts = OS_DisableInterrupts();
 
-    if (p->mLockOwner != owner || p->mLockRef == 0) {
+    if (common->mLockOwner != owner || common->mLockRef == 0) {
         OS_Terminate();
     } else {
-        if (p->mLockTarget != target) {
+        if (common->mLockTarget != target) {
             OS_Terminate();
         }
-        p->mLockRef--;
-        if (p->mLockRef == 0) {
-            p->mLockOwner = -3;
-            p->mLockTarget = 0;
-            OS_WakeupThread(&p->mLockQueue);
+        common->mLockRef--;
+        if (common->mLockRef == 0) {
+            common->mLockOwner = -3;
+            common->mLockTarget = 0;
+            OS_WakeupThread(&common->mLockQueue);
         }
     }
-    p->mCmd->mResult = 0;
-    OS_RestoreInterrupts(v1);
+    common->mCmd->mResult = 0;
+    OS_RestoreInterrupts(savedInterrupts);
 }
 
 void CARDi_InitCommon(void) {
-    CARDiCommon *v1;
-    void *v2;
-    s32 v3;
+    CARDiCommon *common;
+    void *commandArg;
+    s32 bootType;
 
-    v1 = &gAccessState;
-    v2 = data_020c4ca0;
-    v1->mLockOwner = -3;
-    v1->mLockRef = 0;
-    v1->mLockTarget = 0;
-    v1->mCmd = (CardCommandArg *) v2;
-    MIi_CpuClearFast(0, v2, 0x60);
+    common = &gAccessState;
+    commandArg = data_020c4ca0;
+    common->mLockOwner = -3;
+    common->mLockRef = 0;
+    common->mLockTarget = 0;
+    common->mCmd = (CardCommandArg *) commandArg;
+    MIi_CpuClearFast(0, commandArg, 0x60);
     DC_FlushRange(data_020c4ca0, 0x60);
     if (*(vu16 *) 0x27ffc40 != 2) {
         MI_CpuCopy8((void *) 0x27ffe00, (void *) 0x27ffa80, 0x160);
     }
-    v1->mLockQueue.mTail = 0;
-    v1->mLockQueue.mHead = v1->mLockQueue.mTail;
-    v1->mBusyQ.mTail = 0;
-    v1->mBusyQ.mHead = v1->mBusyQ.mTail;
-    v1->mPriority = 4;
-    OS_CreateThread(&v1->mThread, CARDi_TaskThread, 0, &data_020c5320, 0x400, v1->mPriority);
-    OS_WakeupThreadDirect(&v1->mThread);
+    common->mLockQueue.mTail = NULL;
+    common->mLockQueue.mHead = common->mLockQueue.mTail;
+    common->mBusyQ.mTail = NULL;
+    common->mBusyQ.mHead = common->mBusyQ.mTail;
+    common->mPriority = 4;
+    OS_CreateThread(&common->mThread, CARDi_TaskThread, NULL, &data_020c5320, 0x400, common->mPriority);
+    OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) CARDi_OnFifoRecv);
-    v3 = *(vu16 *) 0x27ffc40;
-    if (v3 == 2) {
+    bootType = *(vu16 *) 0x27ffc40;
+    if (bootType == 2) {
         return;
     }
-    CARD_Enable(1);
+    CARD_Enable(TRUE);
 }
 
 s32 CARD_IsEnabled(void) {

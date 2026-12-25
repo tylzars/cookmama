@@ -13,7 +13,7 @@ typedef struct CTRDGLockByProc {
 typedef union CartridgeHeaderBuffer {
     struct {
         /* 00 */ u8 mUnk_00[4];
-        /* 04 */ u8 mUnk_04[0x9c];
+        /* 04 */ u8 mBiosBytes[0x9c];
     };
     struct {
         /* 00 */ u8 mUnk_00_b[0x80];
@@ -34,7 +34,7 @@ void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle);
 void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle);
-s32 CTRDG_IsExisting(void);
+BOOL CTRDG_IsExisting(void);
 void CTRDGi_InitCommon(void);
 void CTRDG_TerminateForPulledOut(void);
 void CTRDGi_PulledOutCallback(s32 tag, s32 data);
