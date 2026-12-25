@@ -5,6 +5,16 @@
     .bss        start:0x020c2b40 end:0x02117500 kind:bss align:32
 
 // provisional: file name and boundaries
+src/main/backward_decompress_and_autoload.s:
+    complete
+    .text       start:0x02000934 end:0x02000a58
+
+// provisional: file name and boundaries
+src/main/cp15_init.s:
+    complete
+    .text       start:0x02000a5c end:0x02000b44
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/fixed_divide_and_square_root.c:
     complete
     .text       start:0x02000c44 end:0x02000d1c
