@@ -34,7 +34,6 @@ void func_0204cec4(void) {
     s32 v16;
     s32 v17;
     s32 v18;
-    s32 v19;
     s32 v20;
     s32 v21;
     s32 v22;
@@ -49,7 +48,7 @@ void func_0204cec4(void) {
     if (v1->mUnk_2e >= data_020ba4ce[data_021100d0].mUnk_00 && data_021100c8->mUnk_16 != 4) {
         func_0203773c(0);
         func_02038384(0);
-        v1->mUnk_00 = (s32(*)()) func_0204c9b8;
+        v1->mUnk_00 = func_0204c9b8;
         return;
     }
     if (v1->mUnk_30 == 0 && func_02038374() == 2) {
@@ -67,7 +66,7 @@ void func_0204cec4(void) {
             }
         }
         func_02038384(0);
-        v1->mUnk_00 = (s32(*)()) func_0204c9b8;
+        v1->mUnk_00 = func_0204c9b8;
         return;
     }
     for (v5 = 0; v5 < data_020ba4cc[data_021100d0].mUnk_00; v5++) {
@@ -80,9 +79,9 @@ void func_0204cec4(void) {
             func_0202ec14(0x77);
             v1->mUnk_28 = v2->mUnk_00;
             v1->mUnk_24 = v1->mUnk_24 | 1;
-            v6->mUnk_0c[v6->mUnk_0a ^ 1] = (s16) v6->mUnk_0c[v6->mUnk_0a ^ 1] + 2;
+            v6->mUnk_0c[v6->mUnk_0a ^ 1] = v6->mUnk_0c[v6->mUnk_0a ^ 1] + 2;
             v12 = data_020ba4cc[data_021100d0].mUnk_06 << 1;
-            if ((s16) v6->mUnk_0c[v6->mUnk_0a ^ 1] > v12) {
+            if (v6->mUnk_0c[v6->mUnk_0a ^ 1] > v12) {
                 v6->mUnk_0c[data_021100d4[(s16) v1->mUnk_2c].mUnk_0a ^ 1] = v12;
             }
             for (v13 = 0; v13 < 2; v13++) {
@@ -113,8 +112,7 @@ void func_0204cec4(void) {
     }
     func_0202ec14(0x34);
     v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
-    v19 = (s16) v1->mUnk_2c * 0x14;
-    *(s32 *) ((u8 *) data_021100d4 + v19) |= 8;
+    data_021100d4[(s16) v1->mUnk_2c].mUnk_00 |= 8;
     v20 = v2->mUnk_00;
     v21 = v1->mUnk_28 + 0xa;
     if (v21 < v20) {
@@ -158,11 +156,11 @@ void func_0204cc40(void) {
     s32 v3;
 
     v1 = func_0202f368();
-    ((struct Unk0204c9ecU *) data_021100d8)[(s16) v1->mUnk_24].mUnk_00++;
+    data_021100d8[(s16) v1->mUnk_24].mUnk_00++;
     data_021100fc[v1->mUnk_24 + 8]->mUnk_06 += data_021100dc[(s16) v1->mUnk_24].mUnk_00 == 4 ? 2 : -2;
     data_021100fc[v1->mUnk_24]->mUnk_06 = data_021100fc[v1->mUnk_24 + 8]->mUnk_06;
     v2 = v1->mUnk_24;
-    if (((struct Unk0204c9ecU *) data_021100d8)[v2].mUnk_00 == 0xc) {
+    if (data_021100d8[v2].mUnk_00 == 0xc) {
         func_0202bfe4(
             data_021100fc[v2],
             data_021100dc[v2].mUnk_00 == 2
@@ -173,18 +171,18 @@ void func_0204cc40(void) {
                    << 2) +
                       5);
     }
-    if (((struct Unk0204c9ecU *) data_021100d8)[(s16) v1->mUnk_24].mUnk_00 <= 0x1e) {
+    if (data_021100d8[(s16) v1->mUnk_24].mUnk_00 <= 0x1e) {
         return;
     }
-    ((struct Unk0204c9ecU *) data_021100d8)[(s16) v1->mUnk_24].mUnk_00 = 0;
+    data_021100d8[(s16) v1->mUnk_24].mUnk_00 = 0;
     data_021100de[(s16) v1->mUnk_24].mUnk_00 ^= 1;
     data_021100e0[(s16) v1->mUnk_24].mUnk_00[data_021100de[(s16) v1->mUnk_24].mUnk_00 ^ 1]++;
     v3 = data_020ba4d2[data_021100d0].mUnk_00 * 2;
     if (data_021100e0[(s16) v1->mUnk_24].mUnk_00[data_021100de[(s16) v1->mUnk_24].mUnk_00 ^ 1] > v3) {
         data_021100e0[(s16) v1->mUnk_24].mUnk_00[data_021100de[(s16) v1->mUnk_24].mUnk_00 ^ 1] = v3;
     }
-    if (data_021100e0[(s16) v1->mUnk_24].mUnk_00[0] >= v3 && (s16) data_021100e2[(s16) v1->mUnk_24].mUnk_00 >= v3) {
-        v1->mUnk_00 = (s32(*)()) func_0204c9ec;
+    if (data_021100e0[(s16) v1->mUnk_24].mUnk_00[0] >= v3 && data_021100e2[(s16) v1->mUnk_24].mUnk_00 >= v3) {
+        v1->mUnk_00 = func_0204c9ec;
         return;
     }
     *v1->mUnk_28 = *v1->mUnk_28 - 1;
@@ -195,8 +193,8 @@ void func_0204cc40(void) {
 void func_0204c9ec(void) {
     struct Unk0204c9ecZ *v1;
     s32 v2;
-    struct Unk0206dd7c *v3;
-    struct Unk0206dd7c *v4;
+    struct Unk0210bc6c *v3;
+    struct Unk0210bc6c *v4;
     s16 v5;
     s32 v6;
     s16 *v7;
@@ -205,35 +203,33 @@ void func_0204c9ec(void) {
     s16 *v10;
 
     v1 = func_0202f368();
-    v2 = ((struct Unk0204c9ecX *) data_020ba4cc)[data_021100d0].mUnk_00 - 1;
-    v3 = ((struct Unk0206dd7c **) data_021100fc)[v1->mUnk_24 + 8];
+    v2 = data_020ba4cc[data_021100d0].mUnk_00 - 1;
+    v3 = data_021100fc[v1->mUnk_24 + 8];
     v3->mUnk_08 = v3->mUnk_08 - 5;
-    v4 = ((struct Unk0206dd7c **) data_021100fc)[v1->mUnk_24];
+    v4 = data_021100fc[v1->mUnk_24];
     v4->mUnk_08 = v4->mUnk_08 - 5;
     v5 = 0x60 - v2 * 0x19;
     v6 = v1->mUnk_24 + 8;
-    if (((struct Unk0206dd7c **) data_021100fc)[v6]->mUnk_08 >= -0x32) {
+    if (data_021100fc[v6]->mUnk_08 >= -0x32) {
         return;
     }
-    func_0202b1a0(&((struct Unk0206dd7c **) data_021100fc)[v6]);
-    func_0202b1a0(&((struct Unk0206dd7c **) data_021100fc)[v1->mUnk_24]);
+    func_0202b1a0((struct Unk0206dd7c **) &data_021100fc[v6]);
+    func_0202b1a0((struct Unk0206dd7c **) &data_021100fc[v1->mUnk_24]);
     v7 = v1->mUnk_20;
     *v7 = *v7 + 1;
-    if (*v1->mUnk_20 < ((struct Unk0204c9ecW *) data_020ba4ce)[data_021100d0].mUnk_00 || data_021100c8->mUnk_16 == 4) {
-        ((struct Unk0206dd7c **) data_021100fc)[v1->mUnk_24 + 8] = func_0202b024(1, &data_02110190, 0, -1, 0);
+    if (*v1->mUnk_20 < data_020ba4ce[data_021100d0].mUnk_00 || data_021100c8->mUnk_16 == 4) {
+        data_021100fc[v1->mUnk_24 + 8] = func_0202b024(1, &data_02110190, 0, -1, 0);
         v8 = v1->mUnk_24;
-        func_0202b014((struct Unk0210bc6c *) ((struct Unk0206dd7c **) data_021100fc)[v8 + 8], 0x80,
-                      (s16) (v5 + v8 * 0x28), (s16) (0x14 - (v8 << 1)));
-        ((struct Unk0206dd7c **) data_021100fc)[v1->mUnk_24] = func_0202b024(1, &data_02110190, 0x10, -1, 0);
+        func_0202b014(data_021100fc[v8 + 8], 0x80, (s16) (v5 + v8 * 0x28), (s16) (0x14 - (v8 << 1)));
+        data_021100fc[v1->mUnk_24] = func_0202b024(1, &data_02110190, 0x10, -1, 0);
         v9 = v1->mUnk_24;
-        func_0202b014((struct Unk0210bc6c *) ((struct Unk0206dd7c **) data_021100fc)[v9], 0x80, (s16) (v5 + v9 * 0x28),
-                      (s16) (0x13 - (v9 << 1)));
+        func_0202b014(data_021100fc[v9], 0x80, (s16) (v5 + v9 * 0x28), (s16) (0x13 - (v9 << 1)));
     }
-    ((struct Unk0204c9ecS *) data_021100e0)[(s16) v1->mUnk_24].mUnk_00 = 0;
+    data_021100e0[(s16) v1->mUnk_24].mUnk_00[0] = 0;
     data_021100e2[(s16) v1->mUnk_24].mUnk_00 = 0;
     data_021100e4[(s16) v1->mUnk_24].mUnk_00 = 0;
-    ((struct Unk0204c9ecT *) data_021100de)[(s16) v1->mUnk_24].mUnk_00 = 0;
-    ((struct Unk0204c9ecU *) data_021100d4)[(s16) v1->mUnk_24].mUnk_00 = 0;
+    data_021100de[(s16) v1->mUnk_24].mUnk_00 = 0;
+    data_021100d4[(s16) v1->mUnk_24].mUnk_00 = 0;
     func_0206ce88();
     v10 = v1->mUnk_28;
     *v10 = *v10 - 1;
@@ -272,8 +268,8 @@ void func_0204c8dc(void) {
     func_02038394(0x190);
     func_020380f0(0);
     func_0202f564((s32(*)()) func_0204c70c, 0x10);
-    v1->mUnk_00 = (s32(*)()) func_02038100;
-    v1->mUnk_14 = (s32(*)()) func_0204c8a0;
+    v1->mUnk_00 = func_02038100;
+    v1->mUnk_14 = func_0204c8a0;
     func_0202c1a0(1);
 }
 
@@ -283,24 +279,23 @@ void func_0204c8a0(void) {
     func_0202dd48();
     func_0202b0f0();
     for (v1 = 0; v1 < 0x16; v1++) {
-        (*(struct Unk0210fed0 *) data_0210fed0).mUnk_00[v1] = 0;
+        data_0210fed0[v1] = 0;
     }
     func_0204c744();
 }
 
 s32 func_0204c7f8(void) {
     s32 v1;
-    u8 b4[28];
-    u8 b32[28];
+    struct Unk0204c7f8Z b4;
 
-    *(struct Unk0204c7f8Z *) ((u8 *) b4) = *(struct Unk0204c7f8Z *) ((u8 *) data_020833e0);
+    b4 = data_020833e0;
     func_0202c490();
     func_0202c3c4();
     func_02038554();
-    func_0202e4c4((void *) ((s32) b4), 0);
-    func_0202e4c4((void *) ((s32) b32), 0);
-    func_0202e404(0, 1, 5, 8, (void *) ((s32) data_020ba28c));
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+    func_0202e4c4(&b4.mUnk_00[0], 0);
+    func_0202e4c4(&b4.mUnk_00[1], 0);
+    func_0202e404(0, 1, 5, 8, data_020ba28c);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     v1 = reg_GX_POWCNT & ~0x8000;
     reg_GX_POWCNT = v1;
     return v1;
