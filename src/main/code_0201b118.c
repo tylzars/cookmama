@@ -17,7 +17,7 @@ void func_0201b174(void) {
     if (v1->mUnk_16 == 3) {
         v2 = func_0201f4a0(7);
         func_020537ac(v2->mUnk_18, data_020a9834);
-        func_020537b8(v2->mUnk_18, (char *) func_02019684(v1->mUnk_04, v1->mUnk_08));
+        func_020537b8(v2->mUnk_18, func_02019684(v1->mUnk_04, v1->mUnk_08));
         func_0201f4ec(7, data_020d3734);
         return;
     }

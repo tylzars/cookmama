@@ -176,7 +176,7 @@ struct Unk020d3328 {
     /* 01c */ s16 mUnk_1c;
     /* 01e */ u16 mUnk_1e;
     /* 020 */ s16 mUnk_20;
-    /* 022 */ u16 mUnk_22;
+    /* 022 */ s16 mUnk_22;
     /* 024 */ struct Unk020a7358 *mUnk_24;
     /* 028 */ struct Unk020a5780 *mUnk_28;
     /* 02c */ struct Unk0201aac4 *mUnk_2c;

@@ -45,7 +45,7 @@ s32 func_0201d674(void) {
     func_0202dd68(4);
     if (v1->mUnk_16 == 3) {
         v2 = func_0201f4a0(0x18);
-        func_020537ac(v2->mUnk_18, (char *) func_02019684(v1->mUnk_04, v1->mUnk_08));
+        func_020537ac(v2->mUnk_18, func_02019684(v1->mUnk_04, v1->mUnk_08));
         return func_0201f4ec(0x18, data_020d3a7c);
     }
     func_0201f4a0(0x17)->mUnk_18 = v1->mUnk_24->mUnk_04 + 1;

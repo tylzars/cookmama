@@ -23,7 +23,7 @@ void func_02023e1c(void) {
     func_0202dd68(3);
     v1 = func_0201f4a0(0x23);
     func_020537ac(v1->mUnk_18, data_020aed70);
-    func_020537b8(v1->mUnk_18, (char *) func_02019684(data_020d457c, data_020d45a4));
+    func_020537b8(v1->mUnk_18, func_02019684(data_020d457c, data_020d45a4));
     func_0201f4ec(0x23, data_020d4ac4);
 }
 
