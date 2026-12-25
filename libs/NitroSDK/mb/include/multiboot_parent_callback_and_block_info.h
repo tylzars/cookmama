@@ -1,0 +1,23 @@
+#pragma once
+
+#include "types.h"
+#include "code_02012770.h"
+
+typedef struct Unk0200fbc4B {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u8 mUnk_0c;
+} Unk0200fbc4B;
+
+static inline u32 GetChildUser_inline(Unk0200ff24 *g) {
+    return g->mChunkSize;
+}
+
+u8 *MB_CommGetChildUser(s32 child);
+void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32));
+s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size);
+s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size);
+s32 MBi_get_blockinfo(Unk0200fbc4B *a, Unk0200fbc4C *b, u32 c, Unk0200fbc4D *d);
+s32 MBi_MakeBlockInfoTable(Unk0200fbc4C *a, Unk0200fbc4D *b);
+void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress);
