@@ -26,45 +26,47 @@ void CoatFoodsMovePiece(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    data_0210e3a8[work->mPieceIndex + 6]->mX += work->mXPerFrame;
-    data_0210e3a8[work->mPieceIndex + 6]->mY += work->mYPerFrame;
-    data_0210e3a8[work->mPieceIndex + 6]->mAngle += work->mAnglePerFrame;
+    gCoatFoodsPictures[work->mPieceIndex + 6]->mX += work->mXPerFrame;
+    gCoatFoodsPictures[work->mPieceIndex + 6]->mY += work->mYPerFrame;
+    gCoatFoodsPictures[work->mPieceIndex + 6]->mAngle += work->mAnglePerFrame;
     work->mStateFrames = work->mStateFrames + 1;
     if (work->mStateFrames >= 0xf) {
-        data_0210e3a8[work->mPieceIndex + 6]->mX = work->mTargetX;
-        data_0210e3a8[work->mPieceIndex + 6]->mY = work->mTargetY;
-        if ((u16) (s16) (work->mState - 1) <= 2) {
+        gCoatFoodsPictures[work->mPieceIndex + 6]->mX = work->mTargetX;
+        gCoatFoodsPictures[work->mPieceIndex + 6]->mY = work->mTargetY;
+        if ((u16) (s16) (work->mState - COAT_FOODS_STATE_SHOW_SWIPE) <=
+            COAT_FOODS_STATE_PICK_SWIPED - COAT_FOODS_STATE_SHOW_SWIPE) {
             for (i = 0; i < 3; i++) {
-                SetPictureAnim(data_0210e3a8[i + 0xf], 0);
+                SetPictureAnim(gCoatFoodsPictures[i + 0xf], 0);
                 random = GetRandomState();
                 random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
                 xOffset = ((random->mValue >> 0x10) * 0x14) >> 0x10;
                 random2 = GetRandomState();
                 random2->mValue = random2->mMultiplier * random2->mValue + random2->mIncrement;
                 yOffset = ((random2->mValue >> 0x10) * 0x14) >> 0x10;
-                PlacePicture(data_0210e3a8[i + 0xf], data_0210e3a8[work->mPieceIndex + 6]->mX - 0xa + xOffset,
-                             data_0210e3a8[work->mPieceIndex + 6]->mY - 0xa + yOffset, 1);
+                PlacePicture(gCoatFoodsPictures[i + 0xf], gCoatFoodsPictures[work->mPieceIndex + 6]->mX - 0xa + xOffset,
+                             gCoatFoodsPictures[work->mPieceIndex + 6]->mY - 0xa + yOffset, 1);
             }
-            if (work->mState == 3) {
-                FreePictureAndClearPointer((&data_0210e3a8[work->mPieceIndex + 6]));
-                data_0210e3a8[work->mPieceIndex + 6] = CreatePicture(1, &data_0210e480, 5, -1, 0x82);
-                PlacePicture(data_0210e3a8[work->mPieceIndex + 6], 0x3c, 0x37, 1);
+            if (work->mState == COAT_FOODS_STATE_PICK_SWIPED) {
+                FreePictureAndClearPointer((&gCoatFoodsPictures[work->mPieceIndex + 6]));
+                gCoatFoodsPictures[work->mPieceIndex + 6] = CreatePicture(1, &gCoatFoodsSp10Files, 5, -1, 0x82);
+                PlacePicture(gCoatFoodsPictures[work->mPieceIndex + 6], 0x3c, 0x37, 1);
             } else if (touch->mTouch != 1) {
                 SetYajiState(1);
             }
         }
-        if (work->mState == 4) {
+        if (work->mState == COAT_FOODS_STATE_SHOW_CIRCLE) {
             PlaySoundEffect(0x32);
         }
-        if (work->mState == 0) {
-            data_0210e3a8[work->mPieceIndex + 0xb] = CreatePicture(1, &data_0210e418, 3, -1, 1);
-            PlacePicture(data_0210e3a8[work->mPieceIndex + 0xb], data_0210e3a8[work->mPieceIndex + 6]->mX - 0xa,
-                         data_0210e3a8[work->mPieceIndex + 6]->mY, 0xc);
-            data_0210e3a8[work->mPieceIndex + 0xb]->mScaleX = 0x190;
-            data_0210e3a8[work->mPieceIndex + 0xb]->mScaleY = 0x190;
+        if (work->mState == COAT_FOODS_STATE_PICK) {
+            gCoatFoodsPictures[work->mPieceIndex + 0xb] = CreatePicture(1, &gCoatFoodsSp00Files, 3, -1, 1);
+            PlacePicture(gCoatFoodsPictures[work->mPieceIndex + 0xb],
+                         gCoatFoodsPictures[work->mPieceIndex + 6]->mX - 0xa,
+                         gCoatFoodsPictures[work->mPieceIndex + 6]->mY, 0xc);
+            gCoatFoodsPictures[work->mPieceIndex + 0xb]->mScaleX = 0x190;
+            gCoatFoodsPictures[work->mPieceIndex + 0xb]->mScaleY = 0x190;
             ((struct Unk02041fbcY *) AddTask(CoatFoodsGrowPicture, 0x15))->mPieceIndex = work->mPieceIndex;
         }
-        work->mUpdateCallback = func_020422b4;
+        work->mUpdateCallback = CoatFoodsPlay;
     }
     CoatFoodsUpdateSpin();
 }
@@ -75,10 +77,10 @@ void CoatFoodsPlaySwipe(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (data_0210e3a8[work->mPieceIndex + 6]->mY != 0x37) {
+    if (gCoatFoodsPictures[work->mPieceIndex + 6]->mY != 0x37) {
         return;
     }
-    if (IsPictureDown(data_0210e3a8[work->mPieceIndex + 6], 0) != 0 && (work->mFlags & COAT_FOODS_DRAGGING) == 0) {
+    if (IsPictureDown(gCoatFoodsPictures[work->mPieceIndex + 6], 0) != 0 && (work->mFlags & COAT_FOODS_DRAGGING) == 0) {
         work->mStateFrames = 0;
         work->mTargetX = touch->mX;
         work->mFlags |= COAT_FOODS_DRAGGING;
@@ -100,23 +102,23 @@ void CoatFoodsPlaySwipe(void) {
     work->mFlags &= 0xfffd;
     PlaySoundEffect(0x34);
     if (work->mRollDirection == 1) {
-        SetPictureAnim(data_0210e3a8[work->mPieceIndex + 6], (work->mFlags << 1) + 1);
+        SetPictureAnim(gCoatFoodsPictures[work->mPieceIndex + 6], (work->mFlags << 1) + 1);
     } else {
-        SetPictureAnim(data_0210e3a8[work->mPieceIndex + 6], work->mFlags << 1);
+        SetPictureAnim(gCoatFoodsPictures[work->mPieceIndex + 6], work->mFlags << 1);
     }
     SetYajiState(2);
     work->mXPerFrame = work->mRollDirection == 1 ? -2 : 2;
     work->mYPerFrame = 0;
-    work->mTargetX = data_0210e3a8[work->mPieceIndex + 6]->mX + work->mXPerFrame * 0xf;
-    work->mTargetY = data_0210e3a8[work->mPieceIndex + 6]->mY;
+    work->mTargetX = gCoatFoodsPictures[work->mPieceIndex + 6]->mX + work->mXPerFrame * 0xf;
+    work->mTargetY = gCoatFoodsPictures[work->mPieceIndex + 6]->mY;
     work->mRollDirection = work->mRollDirection == 1 ? 0 : 1;
     work->mRollCount = work->mRollCount + 1;
     if (work->mRollCount >= 4) {
         work->mRollCount = 0;
-        work->mState = 3;
+        work->mState = COAT_FOODS_STATE_PICK_SWIPED;
         SetYajiState(2);
-        SetPictureCell(data_0210e3a8[0x12], 7);
-        PlacePicture(data_0210e3a8[0x12], 0x64, 0x5f, 1);
+        SetPictureCell(gCoatFoodsPictures[0x12], 7);
+        PlacePicture(gCoatFoodsPictures[0x12], 0x64, 0x5f, 1);
     }
     work->mFlags = 1;
     work->mUpdateCallback = CoatFoodsMovePiece;
@@ -147,7 +149,7 @@ void CoatFoodsPlayCircle(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (IsPicturePressed(data_0210e3a8[0xa], 0) != 0) {
+    if (IsPicturePressed(gCoatFoodsPictures[0xa], 0) != 0) {
         angle = FX_Atan2Idx(touch->mX - 0xbe, touch->mY - 0xbe);
         for (k = 0; k < 0x20; k++) {
             if (k * 0xffff / 0x20 <= angle && angle <= (k + 1) * 0xffff / 0x20) {
@@ -210,14 +212,14 @@ void CoatFoodsPlayCircle(void) {
                 work->mRollCount = work->mRollCount + 1;
                 turns = work->mRollCount;
                 if (turns % 2 == 0) {
-                    SetPictureCell(data_0210e3a8[work->mPieceIndex + 6], turns / 2 + 1);
+                    SetPictureCell(gCoatFoodsPictures[work->mPieceIndex + 6], turns / 2 + 1);
                 }
                 if (work->mRollCount >= 6) {
                     work->mRollCount = 0;
-                    work->mState = 6;
+                    work->mState = COAT_FOODS_STATE_PICK_CIRCLED;
                     SetYajiState(2);
-                    SetPictureCell(data_0210e3a8[0x12], 8);
-                    PlacePicture(data_0210e3a8[0x12], 0xbe, 0x50, 1);
+                    SetPictureCell(gCoatFoodsPictures[0x12], 8);
+                    PlacePicture(gCoatFoodsPictures[0x12], 0xbe, 0x50, 1);
                 }
                 temp = 0;
                 work->mWrapped = temp;
@@ -248,14 +250,14 @@ void CoatFoodsPlayCircle(void) {
             work->mRollCount = work->mRollCount + 1;
             count = work->mRollCount;
             if (count % 2 == 0) {
-                SetPictureCell(data_0210e3a8[work->mPieceIndex + 6], count / 2 + 1);
+                SetPictureCell(gCoatFoodsPictures[work->mPieceIndex + 6], count / 2 + 1);
             }
             if (work->mRollCount >= 6) {
                 work->mRollCount = 0;
-                work->mState = 6;
+                work->mState = COAT_FOODS_STATE_PICK_CIRCLED;
                 SetYajiState(2);
-                SetPictureCell(data_0210e3a8[0x12], 8);
-                PlacePicture(data_0210e3a8[0x12], 0xbe, 0x50, 1);
+                SetPictureCell(gCoatFoodsPictures[0x12], 8);
+                PlacePicture(gCoatFoodsPictures[0x12], 0xbe, 0x50, 1);
             }
             temp = 0;
             work->mWrapped = temp;

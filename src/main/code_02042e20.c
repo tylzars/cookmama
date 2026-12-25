@@ -19,25 +19,25 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-u8 data_020b84d8[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
-struct PictureFiles data_0210e69c;
-struct PictureFiles data_0210e704;
-struct PictureFiles data_0210e76c;
+u8 gRollDoughBgPaletteName[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
+struct PictureFiles gRollDoughSp10Files;
+struct PictureFiles gRollDoughMainFontFiles;
+struct PictureFiles gRollDoughFontFiles;
 
-void func_02043ac0(void) {
-    s32 v1;
+void RollDoughExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 4; v1++) {
-        (&data_0210e68c.mUnk_00)[v1] = 0;
+    for (i = 0; i < 4; i++) {
+        (&gRollDoughPictures.mDoughPicture)[i] = NULL;
     }
-    func_02043928();
+    RollDoughRelease();
 }
 
-s32 func_020439f0(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 RollDoughLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -48,375 +48,379 @@ s32 func_020439f0(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, data_020b84d8);
-    if (data_0210e688 != 2) {
+    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, gRollDoughBgPaletteName);
+    if (gRollDoughVariant != 2) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     } else {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     }
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0204395c(void) {
-    struct PictureFileNames b0[3] = {
+void RollDoughLoad(void) {
+    struct PictureFileNames pictureNames[3] = {
         {{0, 0, "data/tonaki/obj/MG052_sp10.NCBR", "data/tonaki/obj/MG052_sp10.NCER", "data/tonaki/obj/MG052_sp10.NANR",
           "data/tonaki/obj/MG052_sp10.NCLR"}},
         {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[0], 0x18, data_0210e688 + 0xa);
-    LoadPictureFiles(&b0[0], &data_0210e69c);
-    LoadPictureFiles(&b0[1], &data_0210e704);
-    LoadPictureFiles(&b0[2], &data_0210e76c);
+    func_020379c8(&pictureNames[0], 0x18, gRollDoughVariant + 0xa);
+    LoadPictureFiles(&pictureNames[0], &gRollDoughSp10Files);
+    LoadPictureFiles(&pictureNames[1], &gRollDoughMainFontFiles);
+    LoadPictureFiles(&pictureNames[2], &gRollDoughFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_02043928(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void RollDoughRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210e69c;
-    v2 = 0;
+    files = &gRollDoughSp10Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_020438c4(void) {
-    struct Unk020434f0Z *v1;
+void RollDoughStart(void) {
+    struct RollDoughWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_30 = 0;
-    v1->mUnk_32 = 0;
-    v1->mUnk_34 = 0;
-    v1->mUnk_36 = 0;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mUnk_28 = 0;
+    work->mWidthLevel = 0;
+    work->mHeightLevel = 0;
+    work->mSidewaysCellToggle = 0;
+    work->mUpDownCellToggle = 0;
     AddTask(func_02038288, 0x15);
     func_02038384(0);
     func_02038394(0x2ee);
-    func_02043880();
-    func_02043758();
-    v1->mUnk_00 = func_02043894;
+    RollDoughPrintTitle();
+    RollDoughCreatePictures();
+    work->mUpdateCallback = RollDoughWaitStart;
 }
 
-void func_02043894(void) {
-    void (**v1)();
+void RollDoughWaitStart(void) {
+    void (**work)();
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);
-    *v1 = func_020434f0;
+    *work = RollDoughPlay;
 }
 
-s32 func_02043880(void) {
-    return PrintStepTitle(&data_0210e76c);
+s32 RollDoughPrintTitle(void) {
+    return PrintStepTitle(&gRollDoughFontFiles);
 }
 
-void func_02043758(void) {
-    data_0210e68c.mUnk_00 = CreatePicture(1, &data_0210e69c, 2, -1, 1);
-    PlacePicture(data_0210e68c.mUnk_00, 0x80, 0x60, 5);
-    data_0210e68c.mUnk_00->mScaleX = data_020b849c[data_0210e688].mUnk_04;
-    data_0210e68c.mUnk_00->mScaleY = data_020b849c[data_0210e688].mUnk_06;
-    data_0210e68c.mUnk_08 = CreatePicture(1, &data_0210e69c, 5, -1, 0);
-    PlacePicture(data_0210e68c.mUnk_08, 0x80, 0x60, 4);
-    data_0210e68c.mUnk_0c = CreatePicture(1, &data_0210e69c, 0, -1, 0);
-    PlacePicture(data_0210e68c.mUnk_0c, 0x80, 0x60, 4);
-    data_0210e68c.mUnk_04 = CreatePicture(1, &data_0210e69c, 0x14, -1, 0);
-    PlacePicture(data_0210e68c.mUnk_04, -0xc8, 0x60, 3);
+void RollDoughCreatePictures(void) {
+    gRollDoughPictures.mDoughPicture = CreatePicture(1, &gRollDoughSp10Files, 2, -1, 1);
+    PlacePicture(gRollDoughPictures.mDoughPicture, 0x80, 0x60, 5);
+    gRollDoughPictures.mDoughPicture->mScaleX = gRollDoughLayouts[gRollDoughVariant].mStartScaleX;
+    gRollDoughPictures.mDoughPicture->mScaleY = gRollDoughLayouts[gRollDoughVariant].mStartScaleY;
+    gRollDoughPictures.mFramePicture = CreatePicture(1, &gRollDoughSp10Files, 5, -1, 0);
+    PlacePicture(gRollDoughPictures.mFramePicture, 0x80, 0x60, 4);
+    gRollDoughPictures.mUnk_0c = CreatePicture(1, &gRollDoughSp10Files, 0, -1, 0);
+    PlacePicture(gRollDoughPictures.mUnk_0c, 0x80, 0x60, 4);
+    gRollDoughPictures.mPinPicture = CreatePicture(1, &gRollDoughSp10Files, 0x14, -1, 0);
+    PlacePicture(gRollDoughPictures.mPinPicture, -0xc8, 0x60, 3);
 }
 
-void func_020434f0(void) {
-    struct Unk020434f0Z *v1;
-    struct Unk0210bc6c *v2;
-    s32 v4;
-    struct TouchState *v5;
-    u16 v6;
-    s32 v7;
-    u16 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+void RollDoughPlay(void) {
+    struct RollDoughWork *work;
+    struct Unk0210bc6c *dough;
+    s32 scaledWidth;
+    struct TouchState *touch;
+    u16 halfWidth;
+    s32 scaledHeight;
+    u16 halfHeight;
+    s32 widthLevelCount;
+    s32 heightLevelCount;
+    s32 maxHalfWidth;
+    s32 maxHalfHeight;
+    s32 flags;
+    s32 grabY;
+    s32 touchY;
+    s32 heightLevel;
+    s32 grabX;
+    s32 touchX;
+    s32 widthLevel;
 
-    v1 = GetCurrentTask();
-    v5 = GetTouch();
-    v2 = data_0210e68c.mUnk_00;
-    v4 = v2->mScaleX * data_020b849c[data_0210e688].mUnk_00;
-    v6 = v4 / 0x1000;
-    v7 = v2->mScaleY * data_020b849c[data_0210e688].mUnk_02;
-    v8 = v7 / 0x1000;
-    v9 = data_020b849c[data_0210e688].mUnk_08;
-    v10 = data_020b849c[data_0210e688].mUnk_0a;
-    v11 = data_020b849c[data_0210e688].mUnk_10;
-    v12 = data_020b849c[data_0210e688].mUnk_12;
-    if (func_02038374() == 2 || v6 + v8 >= v11 + v12) {
-        func_02042cfc();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dough = gRollDoughPictures.mDoughPicture;
+    scaledWidth = dough->mScaleX * gRollDoughLayouts[gRollDoughVariant].mHalfWidth;
+    halfWidth = scaledWidth / 0x1000;
+    scaledHeight = dough->mScaleY * gRollDoughLayouts[gRollDoughVariant].mHalfHeight;
+    halfHeight = scaledHeight / 0x1000;
+    widthLevelCount = gRollDoughLayouts[gRollDoughVariant].mWidthLevelCount;
+    heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
+    maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
+    maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
+    if (func_02038374() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+        RollDoughSetResult();
         return;
     }
-    if (IsPicturePressed(data_0210e68c.mUnk_00, 0) != 0) {
-        v1->mUnk_2c = v5->mX;
-        v1->mUnk_2e = v5->mY;
-        v1->mUnk_24 = v1->mUnk_24 | 1;
+    if (IsPicturePressed(gRollDoughPictures.mDoughPicture, FALSE) != FALSE) {
+        work->mLastX = touch->mX;
+        work->mLastY = touch->mY;
+        work->mFlags = work->mFlags | ROLL_DOUGH_FLAG_GRABBED;
     }
-    if (v5->mTouch != 1 || (v1->mUnk_24 & 1) == 0) {
-        v13 = v1->mUnk_24;
-        if ((v13 & 1) != 0) {
-            v1->mUnk_24 = v13 & 0xfffe;
+    if (touch->mTouch != 1 || (work->mFlags & ROLL_DOUGH_FLAG_GRABBED) == 0) {
+        flags = work->mFlags;
+        if ((flags & ROLL_DOUGH_FLAG_GRABBED) != 0) {
+            work->mFlags = flags & (0xffff & ~ROLL_DOUGH_FLAG_GRABBED);
         }
         return;
     }
-    v14 = v1->mUnk_2e;
-    v15 = v5->mY;
-    if (v15 <= v14 - 8 || v14 + 8 <= v15) {
-        v16 = v1->mUnk_32;
-        if (v16 >= v10) {
-            data_0210e68c.mUnk_08->mX = -0xc8;
+    grabY = work->mLastY;
+    touchY = touch->mY;
+    if (touchY <= grabY - 8 || grabY + 8 <= touchY) {
+        heightLevel = work->mHeightLevel;
+        if (heightLevel >= heightLevelCount) {
+            gRollDoughPictures.mFramePicture->mX = -0xc8;
         } else {
-            SetPictureCell(data_0210e68c.mUnk_08, v16 + 6);
+            SetPictureCell(gRollDoughPictures.mFramePicture, heightLevel + 6);
         }
-        SetPictureCell(data_0210e68c.mUnk_04, v1->mUnk_36 + 0x14);
-        data_0210e68c.mUnk_04->mX = 0x80;
-        data_0210e68c.mUnk_04->mY = v5->mY;
-        v1->mUnk_00 = func_02042e20;
+        SetPictureCell(gRollDoughPictures.mPinPicture, work->mUpDownCellToggle + 0x14);
+        gRollDoughPictures.mPinPicture->mX = 0x80;
+        gRollDoughPictures.mPinPicture->mY = touch->mY;
+        work->mUpdateCallback = RollDoughRollUpDown;
         return;
     }
-    v17 = v1->mUnk_2c;
-    v18 = v5->mX;
-    if (v18 > v17 - 5 && v17 + 5 > v18) {
+    grabX = work->mLastX;
+    touchX = touch->mX;
+    if (touchX > grabX - 5 && grabX + 5 > touchX) {
         return;
     }
-    v19 = v1->mUnk_30;
-    if (v19 >= v9) {
-        data_0210e68c.mUnk_08->mX = -0xc8;
+    widthLevel = work->mWidthLevel;
+    if (widthLevel >= widthLevelCount) {
+        gRollDoughPictures.mFramePicture->mX = -0xc8;
     } else {
-        SetPictureCell(data_0210e68c.mUnk_08, v19 + 0xb);
+        SetPictureCell(gRollDoughPictures.mFramePicture, widthLevel + 0xb);
     }
-    SetPictureCell(data_0210e68c.mUnk_04, v1->mUnk_34 + 0x12);
-    data_0210e68c.mUnk_04->mX = v5->mX;
-    data_0210e68c.mUnk_04->mY = 0x60;
-    v1->mUnk_00 = func_02043188;
+    SetPictureCell(gRollDoughPictures.mPinPicture, work->mSidewaysCellToggle + 0x12);
+    gRollDoughPictures.mPinPicture->mX = touch->mX;
+    gRollDoughPictures.mPinPicture->mY = 0x60;
+    work->mUpdateCallback = RollDoughRollSideways;
 }
 
-void func_02043188(void) {
-    struct Unk020434f0Z *v1;
-    struct Unk0210bc6c *v2;
-    s32 v4;
-    struct TouchState *v5;
-    u16 v6;
-    s32 v7;
-    u16 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    struct Unk0210bc6c *v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
+void RollDoughRollSideways(void) {
+    struct RollDoughWork *work;
+    struct Unk0210bc6c *dough;
+    s32 scaledWidth;
+    struct TouchState *touch;
+    u16 halfWidth;
+    s32 scaledHeight;
+    u16 halfHeight;
+    s32 widthLevelCount;
+    s32 heightLevelCount;
+    s32 maxHalfWidth;
+    s32 maxHalfHeight;
+    s32 widthLevel;
+    s32 flags;
+    s32 rereadFlags;
+    s32 endFlags;
+    struct Unk0210bc6c *grownDough;
+    s32 level;
+    s32 doubledWidth;
+    s32 nextLevel;
+    s32 lastX;
+    s32 pinX;
 
-    v1 = GetCurrentTask();
-    v5 = GetTouch();
-    v2 = data_0210e68c.mUnk_00;
-    v4 = v2->mScaleX * data_020b849c[data_0210e688].mUnk_00;
-    v6 = v4 / 0x1000;
-    v7 = v2->mScaleY * data_020b849c[data_0210e688].mUnk_02;
-    v8 = v7 / 0x1000;
-    v9 = data_020b849c[data_0210e688].mUnk_08;
-    v10 = data_020b849c[data_0210e688].mUnk_0a;
-    v11 = data_020b849c[data_0210e688].mUnk_10;
-    v12 = data_020b849c[data_0210e688].mUnk_12;
-    if (func_02038374() == 2 || v6 + v8 >= v11 + v12) {
-        func_02042cfc();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dough = gRollDoughPictures.mDoughPicture;
+    scaledWidth = dough->mScaleX * gRollDoughLayouts[gRollDoughVariant].mHalfWidth;
+    halfWidth = scaledWidth / 0x1000;
+    scaledHeight = dough->mScaleY * gRollDoughLayouts[gRollDoughVariant].mHalfHeight;
+    halfHeight = scaledHeight / 0x1000;
+    widthLevelCount = gRollDoughLayouts[gRollDoughVariant].mWidthLevelCount;
+    heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
+    maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
+    maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
+    if (func_02038374() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+        RollDoughSetResult();
         return;
     }
-    if (v5->mTouch != 1) {
-        data_0210e68c.mUnk_04->mX = -0xc8;
-        v13 = v1->mUnk_30;
-        if (v13 < v9 && v1->mUnk_32 < v10) {
-            SetPictureCell(data_0210e68c.mUnk_08, 5);
-        } else if (v1->mUnk_32 < v10) {
-            SetPictureCell(data_0210e68c.mUnk_08, 6);
-        } else if (v13 < v9) {
-            SetPictureCell(data_0210e68c.mUnk_08, 0xb);
+    if (touch->mTouch != 1) {
+        gRollDoughPictures.mPinPicture->mX = -0xc8;
+        widthLevel = work->mWidthLevel;
+        if (widthLevel < widthLevelCount && work->mHeightLevel < heightLevelCount) {
+            SetPictureCell(gRollDoughPictures.mFramePicture, 5);
+        } else if (work->mHeightLevel < heightLevelCount) {
+            SetPictureCell(gRollDoughPictures.mFramePicture, 6);
+        } else if (widthLevel < widthLevelCount) {
+            SetPictureCell(gRollDoughPictures.mFramePicture, 0xb);
         }
-        if (v1->mUnk_30 < v9 || v1->mUnk_32 < v10) {
-            data_0210e68c.mUnk_08->mX = 0x80;
+        if (work->mWidthLevel < widthLevelCount || work->mHeightLevel < heightLevelCount) {
+            gRollDoughPictures.mFramePicture->mX = 0x80;
         } else {
-            data_0210e68c.mUnk_08->mX = -0xc8;
+            gRollDoughPictures.mFramePicture->mX = -0xc8;
         }
-        v14 = v1->mUnk_24;
-        if ((v14 & 2) != 0) {
-            v1->mUnk_24 = v14 & 0xfffd;
+        flags = work->mFlags;
+        if ((flags & ROLL_DOUGH_FLAG_MIN_END) != 0) {
+            work->mFlags = flags & (0xffff & ~ROLL_DOUGH_FLAG_MIN_END);
         }
-        v15 = v1->mUnk_24;
-        if ((v15 & 4) != 0) {
-            v1->mUnk_24 = v15 & 0xfffb;
+        rereadFlags = work->mFlags;
+        if ((rereadFlags & ROLL_DOUGH_FLAG_MAX_END) != 0) {
+            work->mFlags = rereadFlags & (0xffff & ~ROLL_DOUGH_FLAG_MAX_END);
         }
-        v1->mUnk_00 = func_020434f0;
+        work->mUpdateCallback = RollDoughPlay;
         return;
     }
-    data_0210e68c.mUnk_04->mX = v5->mX;
-    if (data_0210e68c.mUnk_04->mX <= data_0210e68c.mUnk_00->mX - v6) {
-        data_0210e68c.mUnk_04->mX = data_0210e68c.mUnk_00->mX - v6;
-        v1->mUnk_24 |= 2;
-    } else if (data_0210e68c.mUnk_04->mX >= data_0210e68c.mUnk_00->mX + v6) {
-        data_0210e68c.mUnk_04->mX = data_0210e68c.mUnk_00->mX + v6;
-        v1->mUnk_24 |= 4;
+    gRollDoughPictures.mPinPicture->mX = touch->mX;
+    if (gRollDoughPictures.mPinPicture->mX <= gRollDoughPictures.mDoughPicture->mX - halfWidth) {
+        gRollDoughPictures.mPinPicture->mX = gRollDoughPictures.mDoughPicture->mX - halfWidth;
+        work->mFlags |= ROLL_DOUGH_FLAG_MIN_END;
+    } else if (gRollDoughPictures.mPinPicture->mX >= gRollDoughPictures.mDoughPicture->mX + halfWidth) {
+        gRollDoughPictures.mPinPicture->mX = gRollDoughPictures.mDoughPicture->mX + halfWidth;
+        work->mFlags |= ROLL_DOUGH_FLAG_MAX_END;
     }
-    v16 = v1->mUnk_24;
-    if ((v16 & 2) != 0 && (v16 & 4) != 0 && v6 < v11) {
-        v1->mUnk_24 = v16 & 0xfffd;
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffb;
+    endFlags = work->mFlags;
+    if ((endFlags & ROLL_DOUGH_FLAG_MIN_END) != 0 && (endFlags & ROLL_DOUGH_FLAG_MAX_END) != 0 &&
+        halfWidth < maxHalfWidth) {
+        work->mFlags = endFlags & (0xffff & ~ROLL_DOUGH_FLAG_MIN_END);
+        work->mFlags = work->mFlags & (0xffff & ~ROLL_DOUGH_FLAG_MAX_END);
         PlaySoundEffect(0x1e);
-        v17 = data_0210e68c.mUnk_00;
-        v17->mScaleX = v17->mScaleX + 0x199;
-        v18 = v1->mUnk_30;
-        if (v18 < v9) {
-            v19 = data_0210e68c.mUnk_00->mScaleX * (data_020b849c[data_0210e688].mUnk_00 << 1);
-            if ((u16) (v19 / 0x1000) >= data_0210e68c.mUnk_08->mWidth) {
-                v1->mUnk_30 = v18 + 1;
-                v20 = v1->mUnk_30;
-                if (v20 >= v9) {
-                    data_0210e68c.mUnk_08->mX = -0xc8;
+        grownDough = gRollDoughPictures.mDoughPicture;
+        grownDough->mScaleX = grownDough->mScaleX + 0x199;
+        level = work->mWidthLevel;
+        if (level < widthLevelCount) {
+            doubledWidth =
+                gRollDoughPictures.mDoughPicture->mScaleX * (gRollDoughLayouts[gRollDoughVariant].mHalfWidth << 1);
+            if ((u16) (doubledWidth / 0x1000) >= gRollDoughPictures.mFramePicture->mWidth) {
+                work->mWidthLevel = level + 1;
+                nextLevel = work->mWidthLevel;
+                if (nextLevel >= widthLevelCount) {
+                    gRollDoughPictures.mFramePicture->mX = -0xc8;
                 } else {
-                    SetPictureCell(data_0210e68c.mUnk_08, v20 + 0xb);
+                    SetPictureCell(gRollDoughPictures.mFramePicture, nextLevel + 0xb);
                 }
             }
         }
     }
-    v21 = v1->mUnk_2c;
-    v22 = data_0210e68c.mUnk_04->mX;
-    if (v22 > v21 - 3 && v21 + 3 > v22) {
+    lastX = work->mLastX;
+    pinX = gRollDoughPictures.mPinPicture->mX;
+    if (pinX > lastX - 3 && lastX + 3 > pinX) {
         return;
     }
-    v1->mUnk_34 = v1->mUnk_34 ^ 1;
-    SetPictureCell(data_0210e68c.mUnk_04, v1->mUnk_34 + 0x12);
-    v1->mUnk_2c = data_0210e68c.mUnk_04->mX;
+    work->mSidewaysCellToggle = work->mSidewaysCellToggle ^ 1;
+    SetPictureCell(gRollDoughPictures.mPinPicture, work->mSidewaysCellToggle + 0x12);
+    work->mLastX = gRollDoughPictures.mPinPicture->mX;
 }
 
-void func_02042e20(void) {
-    struct Unk020434f0Z *v1;
-    struct Unk0210bc6c *v2;
-    s32 v4;
-    struct TouchState *v5;
-    s32 v6;
-    u16 v7;
-    u16 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    struct Unk0210bc6c *v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
+void RollDoughRollUpDown(void) {
+    struct RollDoughWork *work;
+    struct Unk0210bc6c *dough;
+    s32 scaledWidth;
+    struct TouchState *touch;
+    s32 scaledHeight;
+    u16 halfWidth;
+    u16 halfHeight;
+    s32 widthLevelCount;
+    s32 heightLevelCount;
+    s32 maxHalfWidth;
+    s32 maxHalfHeight;
+    s32 widthLevel;
+    s32 flags;
+    s32 rereadFlags;
+    s32 endFlags;
+    struct Unk0210bc6c *grownDough;
+    s32 level;
+    s32 doubledHeight;
+    s32 nextLevel;
+    s32 lastY;
+    s32 pinY;
 
-    v1 = GetCurrentTask();
-    v5 = GetTouch();
-    v2 = data_0210e68c.mUnk_00;
-    v4 = v2->mScaleX * data_020b849c[data_0210e688].mUnk_00;
-    v7 = v4 / 0x1000;
-    v6 = v2->mScaleY * data_020b849c[data_0210e688].mUnk_02;
-    v8 = v6 / 0x1000;
-    v9 = data_020b849c[data_0210e688].mUnk_08;
-    v10 = data_020b849c[data_0210e688].mUnk_0a;
-    v11 = data_020b849c[data_0210e688].mUnk_10;
-    v12 = data_020b849c[data_0210e688].mUnk_12;
-    if (func_02038374() == 2 || v7 + v8 >= v11 + v12) {
-        func_02042cfc();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    dough = gRollDoughPictures.mDoughPicture;
+    scaledWidth = dough->mScaleX * gRollDoughLayouts[gRollDoughVariant].mHalfWidth;
+    halfWidth = scaledWidth / 0x1000;
+    scaledHeight = dough->mScaleY * gRollDoughLayouts[gRollDoughVariant].mHalfHeight;
+    halfHeight = scaledHeight / 0x1000;
+    widthLevelCount = gRollDoughLayouts[gRollDoughVariant].mWidthLevelCount;
+    heightLevelCount = gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
+    maxHalfWidth = gRollDoughLayouts[gRollDoughVariant].mMaxHalfWidth;
+    maxHalfHeight = gRollDoughLayouts[gRollDoughVariant].mMaxHalfHeight;
+    if (func_02038374() == 2 || halfWidth + halfHeight >= maxHalfWidth + maxHalfHeight) {
+        RollDoughSetResult();
         return;
     }
-    if (v5->mTouch != 1) {
-        data_0210e68c.mUnk_04->mX = -0xc8;
-        v13 = v1->mUnk_30;
-        if (v13 < v9 && v1->mUnk_32 < v10) {
-            SetPictureCell(data_0210e68c.mUnk_08, 5);
-        } else if (v1->mUnk_32 < v10) {
-            SetPictureCell(data_0210e68c.mUnk_08, 6);
-        } else if (v13 < v9) {
-            SetPictureCell(data_0210e68c.mUnk_08, 0xb);
+    if (touch->mTouch != 1) {
+        gRollDoughPictures.mPinPicture->mX = -0xc8;
+        widthLevel = work->mWidthLevel;
+        if (widthLevel < widthLevelCount && work->mHeightLevel < heightLevelCount) {
+            SetPictureCell(gRollDoughPictures.mFramePicture, 5);
+        } else if (work->mHeightLevel < heightLevelCount) {
+            SetPictureCell(gRollDoughPictures.mFramePicture, 6);
+        } else if (widthLevel < widthLevelCount) {
+            SetPictureCell(gRollDoughPictures.mFramePicture, 0xb);
         }
-        if (v1->mUnk_30 < v9 || v1->mUnk_32 < v10) {
-            data_0210e68c.mUnk_08->mX = 0x80;
+        if (work->mWidthLevel < widthLevelCount || work->mHeightLevel < heightLevelCount) {
+            gRollDoughPictures.mFramePicture->mX = 0x80;
         } else {
-            data_0210e68c.mUnk_08->mX = -0xc8;
+            gRollDoughPictures.mFramePicture->mX = -0xc8;
         }
-        v14 = v1->mUnk_24;
-        if ((v14 & 2) != 0) {
-            v1->mUnk_24 = v14 & 0xfffd;
+        flags = work->mFlags;
+        if ((flags & ROLL_DOUGH_FLAG_MIN_END) != 0) {
+            work->mFlags = flags & (0xffff & ~ROLL_DOUGH_FLAG_MIN_END);
         }
-        v15 = v1->mUnk_24;
-        if ((v15 & 4) != 0) {
-            v1->mUnk_24 = v15 & 0xfffb;
+        rereadFlags = work->mFlags;
+        if ((rereadFlags & ROLL_DOUGH_FLAG_MAX_END) != 0) {
+            work->mFlags = rereadFlags & (0xffff & ~ROLL_DOUGH_FLAG_MAX_END);
         }
-        v1->mUnk_00 = func_020434f0;
+        work->mUpdateCallback = RollDoughPlay;
         return;
     }
-    data_0210e68c.mUnk_04->mY = v5->mY;
-    if (data_0210e68c.mUnk_04->mY <= data_0210e68c.mUnk_00->mY - v8) {
-        data_0210e68c.mUnk_04->mY = data_0210e68c.mUnk_00->mY - v8;
-        v1->mUnk_24 |= 2;
-    } else if (data_0210e68c.mUnk_04->mY >= data_0210e68c.mUnk_00->mY + v8) {
-        data_0210e68c.mUnk_04->mY = data_0210e68c.mUnk_00->mY + v8;
-        v1->mUnk_24 |= 4;
+    gRollDoughPictures.mPinPicture->mY = touch->mY;
+    if (gRollDoughPictures.mPinPicture->mY <= gRollDoughPictures.mDoughPicture->mY - halfHeight) {
+        gRollDoughPictures.mPinPicture->mY = gRollDoughPictures.mDoughPicture->mY - halfHeight;
+        work->mFlags |= ROLL_DOUGH_FLAG_MIN_END;
+    } else if (gRollDoughPictures.mPinPicture->mY >= gRollDoughPictures.mDoughPicture->mY + halfHeight) {
+        gRollDoughPictures.mPinPicture->mY = gRollDoughPictures.mDoughPicture->mY + halfHeight;
+        work->mFlags |= ROLL_DOUGH_FLAG_MAX_END;
     }
-    v16 = v1->mUnk_24;
-    if ((v16 & 2) != 0 && (v16 & 4) != 0 && v8 < v12) {
-        v1->mUnk_24 = v16 & 0xfffd;
-        v1->mUnk_24 = v1->mUnk_24 & 0xfffb;
+    endFlags = work->mFlags;
+    if ((endFlags & ROLL_DOUGH_FLAG_MIN_END) != 0 && (endFlags & ROLL_DOUGH_FLAG_MAX_END) != 0 &&
+        halfHeight < maxHalfHeight) {
+        work->mFlags = endFlags & (0xffff & ~ROLL_DOUGH_FLAG_MIN_END);
+        work->mFlags = work->mFlags & (0xffff & ~ROLL_DOUGH_FLAG_MAX_END);
         PlaySoundEffect(0x1e);
-        v17 = data_0210e68c.mUnk_00;
-        v17->mScaleY = v17->mScaleY + 0x199;
-        v18 = v1->mUnk_32;
-        if (v18 < v10) {
-            v19 = data_0210e68c.mUnk_00->mScaleY * (data_020b849c[data_0210e688].mUnk_02 << 1);
-            if ((u16) (v19 / 0x1000) >= data_0210e68c.mUnk_08->mHeight) {
-                v1->mUnk_32 = v18 + 1;
-                v20 = v1->mUnk_32;
-                if (v20 >= v10) {
-                    data_0210e68c.mUnk_08->mX = -0xc8;
+        grownDough = gRollDoughPictures.mDoughPicture;
+        grownDough->mScaleY = grownDough->mScaleY + 0x199;
+        level = work->mHeightLevel;
+        if (level < heightLevelCount) {
+            doubledHeight =
+                gRollDoughPictures.mDoughPicture->mScaleY * (gRollDoughLayouts[gRollDoughVariant].mHalfHeight << 1);
+            if ((u16) (doubledHeight / 0x1000) >= gRollDoughPictures.mFramePicture->mHeight) {
+                work->mHeightLevel = level + 1;
+                nextLevel = work->mHeightLevel;
+                if (nextLevel >= heightLevelCount) {
+                    gRollDoughPictures.mFramePicture->mX = -0xc8;
                 } else {
-                    SetPictureCell(data_0210e68c.mUnk_08, v20 + 6);
+                    SetPictureCell(gRollDoughPictures.mFramePicture, nextLevel + 6);
                 }
             }
         }
     }
-    v21 = v1->mUnk_2e;
-    v22 = data_0210e68c.mUnk_04->mY;
-    if (v22 > v21 - 3 && v21 + 3 > v22) {
+    lastY = work->mLastY;
+    pinY = gRollDoughPictures.mPinPicture->mY;
+    if (pinY > lastY - 3 && lastY + 3 > pinY) {
         return;
     }
-    v1->mUnk_36 = v1->mUnk_36 ^ 1;
-    SetPictureCell(data_0210e68c.mUnk_04, v1->mUnk_36 + 0x14);
-    v1->mUnk_2e = data_0210e68c.mUnk_04->mY;
+    work->mUpDownCellToggle = work->mUpDownCellToggle ^ 1;
+    SetPictureCell(gRollDoughPictures.mPinPicture, work->mUpDownCellToggle + 0x14);
+    work->mLastY = gRollDoughPictures.mPinPicture->mY;
 }

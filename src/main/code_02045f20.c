@@ -27,178 +27,180 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_0210f03c;
-struct Unk020468ccT data_0210f174;
+struct PictureFiles gArrangePlateSp10Files;
+struct PourHotWaterPictures gPourHotWaterPictures;
 
-s16 data_020b8c10[8] = {0xc, 0x1a, 0x29, 0x35, 0x3c, 0x43, 0x45, 0};
-struct PictureFiles data_0210efd4;
-struct PictureFiles data_0210f0a4;
-struct PictureFiles data_0210f10c;
+s16 gPourHotWaterHeights[8] = {0xc, 0x1a, 0x29, 0x35, 0x3c, 0x43, 0x45, 0};
+struct PictureFiles gArrangePlateKsp02Files;
+struct PictureFiles gArrangePlateMainFontFiles;
+struct PictureFiles gArrangePlateFontFiles;
 
-void func_020468cc(void) {
-    struct Unk020468ccZ *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void PourHotWaterPlay(void) {
+    struct PourHotWaterWork *work;
+    s32 level;
+    s32 rise;
+    s32 streamY;
+    s32 frames;
+    s32 scale;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
     if (func_02038374() == 2) {
-        func_0204684c();
+        PourHotWaterSetResult();
         return;
     }
-    if ((v1->mUnk_20 & 1) == 0) {
-        if (func_0203781c(data_0210f174.mUnk_3c, 0x10, 0x10) == 0) {
+    if ((work->mFlags & POUR_HOT_WATER_FLAG_POURING) == 0) {
+        if (func_0203781c(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == 0) {
             return;
         }
-        if (v1->mUnk_1c < 0xd2) {
+        if (work->mPourFrames < 0xd2) {
             PlaySoundEffect(0x40);
         } else {
             PlaySoundEffect(0x41);
         }
-        SetPictureCell(data_0210f174.mUnk_3c, 0x10);
-        v2 = v1->mUnk_26;
-        v3 = v2 == 0 ? 0 : data_020b8c10[v2 - 1];
-        v4 = 0xa0 - v3;
-        PlacePicture(data_0210f174.mUnk_28, 0x70, (s16) v4, 9);
-        PlacePicture(data_0210f174.mUnk_2c, 0x70, (s16) v4, 4);
-        if (v1->mUnk_1c >= 0xd2) {
-            PlacePicture(data_0210f174.mUnk_30, 0x70, 0x54, 7);
+        SetPictureCell(gPourHotWaterPictures.mPotPicture, 0x10);
+        level = work->mLevel;
+        rise = level == 0 ? 0 : gPourHotWaterHeights[level - 1];
+        streamY = 0xa0 - rise;
+        PlacePicture(gPourHotWaterPictures.mStreamPicture, 0x70, (s16) streamY, 9);
+        PlacePicture(gPourHotWaterPictures.mSurfacePicture, 0x70, (s16) streamY, 4);
+        if (work->mPourFrames >= 0xd2) {
+            PlacePicture(gPourHotWaterPictures.mOverflowPicture, 0x70, 0x54, 7);
         }
-        data_0210f174.mUnk_38->mX = -0x32;
-        v1->mUnk_20 = v1->mUnk_20 | 1;
+        gPourHotWaterPictures.mUnk_38->mX = -0x32;
+        work->mFlags = work->mFlags | POUR_HOT_WATER_FLAG_POURING;
         return;
     }
-    v1->mUnk_1c = v1->mUnk_1c + 1;
-    v5 = v1->mUnk_1c;
-    if (v5 % 0x1e == 0 && v5 <= 0xd2) {
-        data_0210f174.mUnk_00[v1->mUnk_26 + 3]->mAlpha = 0x10;
-        v1->mUnk_26 = v1->mUnk_26 + 1;
-        v6 = 0x65 - data_020b8c10[v1->mUnk_26 - 1] << 0xc;
-        data_0210f174.mUnk_28->mScaleY = v6 / 0x65;
-        PlacePicture(data_0210f174.mUnk_28, 0x70, (s16) (0xa0 - data_020b8c10[v1->mUnk_26 - 1]), 4);
-        PlacePicture(data_0210f174.mUnk_2c, 0x70, (s16) (0xa0 - data_020b8c10[v1->mUnk_26 - 1]), 4);
-        if (v1->mUnk_1c >= 0xd2) {
+    work->mPourFrames = work->mPourFrames + 1;
+    frames = work->mPourFrames;
+    if (frames % 0x1e == 0 && frames <= 0xd2) {
+        gPourHotWaterPictures.mPictures[work->mLevel + 3]->mAlpha = 0x10;
+        work->mLevel = work->mLevel + 1;
+        scale = 0x65 - gPourHotWaterHeights[work->mLevel - 1] << 0xc;
+        gPourHotWaterPictures.mStreamPicture->mScaleY = scale / 0x65;
+        PlacePicture(gPourHotWaterPictures.mStreamPicture, 0x70, (s16) (0xa0 - gPourHotWaterHeights[work->mLevel - 1]),
+                     4);
+        PlacePicture(gPourHotWaterPictures.mSurfacePicture, 0x70, (s16) (0xa0 - gPourHotWaterHeights[work->mLevel - 1]),
+                     4);
+        if (work->mPourFrames >= 0xd2) {
             StopSound(0x40);
             PlaySoundEffect(0x41);
-            PlacePicture(data_0210f174.mUnk_30, 0x70, 0x54, 7);
+            PlacePicture(gPourHotWaterPictures.mOverflowPicture, 0x70, 0x54, 7);
         }
     }
-    if (func_0203781c(data_0210f174.mUnk_3c, 0x10, 0x10) == 0) {
+    if (func_0203781c(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == 0) {
         return;
     }
-    if (v1->mUnk_1c < 0xd2) {
+    if (work->mPourFrames < 0xd2) {
         StopSound(0x40);
     } else {
         StopSound(0x41);
     }
-    data_0210f174.mUnk_28->mX = -0x32;
-    SetPictureCell(data_0210f174.mUnk_3c, 0xf);
-    data_0210f174.mUnk_2c->mX = -0x64;
-    data_0210f174.mUnk_30->mX = -0x64;
-    PlacePicture(data_0210f174.mUnk_38, 0x62, 0x19, 6);
-    v1->mUnk_20 = v1->mUnk_20 & 0xfffe;
+    gPourHotWaterPictures.mStreamPicture->mX = -0x32;
+    SetPictureCell(gPourHotWaterPictures.mPotPicture, 0xf);
+    gPourHotWaterPictures.mSurfacePicture->mX = -0x64;
+    gPourHotWaterPictures.mOverflowPicture->mX = -0x64;
+    PlacePicture(gPourHotWaterPictures.mUnk_38, 0x62, 0x19, 6);
+    work->mFlags = work->mFlags & (0xffff & ~POUR_HOT_WATER_FLAG_POURING);
 }
 
-void func_0204684c(void) {
-    struct Unk0204684cZ *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void PourHotWaterSetResult(void) {
+    struct Unk0204684cZ *work;
+    s32 level;
+    s32 result;
+    s32 goal;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_26;
-    if (v2 >= 7) {
-        v3 = 2;
+    work = GetCurrentTask();
+    level = work->mLevel;
+    if (level >= 7) {
+        result = 2;
     } else {
-        v4 = v1->mUnk_24;
-        v3 = v2 <= v4 - 4 || v4 + 4 <= v2 ? 2 : v2 <= v4 - 1 || v4 + 1 <= v2;
+        goal = work->mGoalLevel;
+        result = level <= goal - 4 || goal + 4 <= level ? 2 : level <= goal - 1 || goal + 1 <= level;
     }
-    func_0203773c(v3);
+    func_0203773c(result);
     func_02038384(0);
-    v1->mUnk_00 = func_02046818;
+    work->mUpdateCallback = PourHotWaterWaitEnd;
 }
 
-void func_02046818(void) {
-    struct Unk02031a8cZ *v1;
+void PourHotWaterWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-void func_02046750(void) {
-    struct Unk02008cf8B *v1;
-    struct CookingState *v2;
-    s32 v3;
-    s32 v4;
+void ArrangePlateInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
+    s32 i;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking();
-    for (v3 = 0; v3 < 0x1d; v3++) {
-        data_0210ef60.mUnk_00[v3] = 0;
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    for (i = 0; i < 0x1d; i++) {
+        gArrangePlatePictures.mFoodPictures[i] = NULL;
     }
-    v4 = v2->mUnk_14;
-    if (v4 >= 9) {
-        v4 = 8;
+    variant = cooking->mUnk_14;
+    if (variant >= 9) {
+        variant = 8;
     }
-    data_0210ef28 = v4;
-    func_02046654();
-    func_020465b8();
+    gArrangePlateVariant = variant;
+    ArrangePlateLoadScreen();
+    ArrangePlateLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_0204654c, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_020466c0;
+    func_020380f0(NULL);
+    AddTask(ArrangePlateStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = ArrangePlateExit;
     SetDisplaysOn(1);
 }
 
-void func_020466c0(void) {
-    s32 v3;
-    struct PictureFiles *v4;
-    s32 v5;
-    struct CookingState *v1;
-    struct PictureFiles *v2;
+void ArrangePlateExit(void) {
+    s32 fileIndex;
+    struct PictureFiles *allFiles;
+    s32 j;
+    struct CookingState *cooking;
+    struct PictureFiles *files;
 
-    v1 = GetCooking();
+    cooking = GetCooking();
     DeleteAllTexts();
-    if (v1->mCookMode == 1) {
+    if (cooking->mCookMode == 1) {
         FreePicturesOfKind(4);
         FreePicturesWithoutFlags(0x2000);
-        v2 = &data_0210efd4;
-        v3 = 0;
+        files = &gArrangePlateKsp02Files;
+        fileIndex = 0;
         do {
-            if (v3 != 1) {
-                ReleasePictureFiles(v2);
+            if (fileIndex != 1) {
+                ReleasePictureFiles(files);
             }
-            v3++;
-            v2++;
-        } while (v3 < 4);
-        v1->mExitCallback = func_020453e0;
+            fileIndex++;
+            files++;
+        } while (fileIndex < 4);
+        cooking->mExitCallback = ArrangePlateReleaseFood;
         return;
     }
     FreeAllPictures();
-    v4 = &data_0210efd4;
-    v5 = 0;
+    allFiles = &gArrangePlateKsp02Files;
+    j = 0;
     do {
-        ReleasePictureFiles(v4);
-        v5++;
-        v4++;
-    } while (v5 < 4);
+        ReleasePictureFiles(allFiles);
+        j++;
+        allFiles++;
+    } while (j < 4);
 }
 
-s32 func_02046654(void) {
-    s32 v1;
-    struct BackgroundFileNames b0[1] = {
+s32 ArrangePlateLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[1] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
@@ -207,16 +209,16 @@ s32 func_02046654(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b0[0], 0);
+    LoadBackground(&backgrounds[0], 0);
     func_02038554();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_020465b8(void) {
-    struct PictureFileNames b0[4] = {
+void ArrangePlateLoad(void) {
+    struct PictureFileNames pictureNames[4] = {
         {{0, 0, "data/com/obj/MG_b_ksp02.NCBR", "data/com/obj/MG_b_ksp02.NCER", 0, "data/com/obj/MG_b_ksp02.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG056_sp10*.NCBR", "data/tonaki/obj/MG056_sp10.NCER",
           "data/tonaki/obj/MG056_sp10.NANR", "data/tonaki/obj/MG056_sp10.NCLR"}},
@@ -224,172 +226,172 @@ void func_020465b8(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[1], 0x18, data_0210ef28 + 0xa);
-    LoadPictureFiles(&b0[0], &data_0210efd4);
-    LoadPictureFiles(&b0[1], &data_0210f03c);
-    LoadPictureFiles(&b0[2], &data_0210f0a4);
-    LoadPictureFiles(&b0[3], &data_0210f10c);
+    func_020379c8(&pictureNames[1], 0x18, gArrangePlateVariant + 0xa);
+    LoadPictureFiles(&pictureNames[0], &gArrangePlateKsp02Files);
+    LoadPictureFiles(&pictureNames[1], &gArrangePlateSp10Files);
+    LoadPictureFiles(&pictureNames[2], &gArrangePlateMainFontFiles);
+    LoadPictureFiles(&pictureNames[3], &gArrangePlateFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_0204654c(void) {
-    struct Unk0204654cY *v1;
-    s32 v2;
+void ArrangePlateStart(void) {
+    struct Unk0204654cY *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_30 = 0;
-    v1->mUnk_32 = 0;
-    func_0204642c();
-    func_0204624c();
-    for (v2 = 0; v2 < 0x14; v2++) {
-        data_0210ef38[v2] = -1;
-        v1->mUnk_38[v2] = 0;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mToggleTimer = 0;
+    work->mButtonTimer = 0;
+    work->mFoodCount = 0;
+    work->mStandingCount = 0;
+    ArrangePlatePrintTitle();
+    ArrangePlateCreatePictures();
+    for (i = 0; i < 0x14; i++) {
+        gArrangePlateFoodOrder[i] = -1;
+        work->mFoodUsed[i] = FALSE;
     }
-    *(void (**)()) v1 = func_02046440;
+    *(void (**)()) work = ArrangePlateWaitStart;
 }
 
-void func_02046440(void) {
-    s32 v2;
-    void (**v1)();
+void ArrangePlateWaitStart(void) {
+    s32 i;
+    void (**work)();
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
-    for (v2 = 0; v2 < 6; v2++) {
-        func_0206d8e0(v2, &data_0210f03c, 0xf0 - (v2 / 6 << 5), 0xb0 - (v2 % 6 << 5), v2 + 3);
+    for (i = 0; i < 6; i++) {
+        func_0206d8e0(i, &gArrangePlateSp10Files, 0xf0 - (i / 6 << 5), 0xb0 - (i % 6 << 5), i + 3);
     }
-    func_0206d8e0(7, &data_0210f03c, 0xd0, 0x10, 0);
-    if (data_020b8bec[data_0210ef28] == 1) {
-        func_0206d8e0(6, &data_0210f03c, 0xd0, 0x30, 9);
+    func_0206d8e0(7, &gArrangePlateSp10Files, 0xd0, 0x10, 0);
+    if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
+        func_0206d8e0(6, &gArrangePlateSp10Files, 0xd0, 0x30, 9);
     }
-    func_0206d8e0(8, &data_0210f03c, 0x10, 0x10, 0xa);
-    *v1 = func_02045f20;
+    func_0206d8e0(8, &gArrangePlateSp10Files, 0x10, 0x10, 0xa);
+    *work = ArrangePlatePlay;
 }
 
-s32 func_0204642c(void) {
-    return PrintStepTitle(&data_0210f10c);
+s32 ArrangePlatePrintTitle(void) {
+    return PrintStepTitle(&gArrangePlateFontFiles);
 }
 
-void func_0204624c(void) {
-    struct Unk0210bc6c *v1;
-    struct Unk0210bc6c *v2;
-    s32 v3;
-    struct Unk0210bc6c *v7;
-    void *v8;
+void ArrangePlateCreatePictures(void) {
+    struct Unk0210bc6c *backPicture;
+    struct Unk0210bc6c *singlePiece;
+    s32 i;
+    struct Unk0210bc6c *finishPicture;
+    void *removeModePicture;
 
     GetCurrentTask();
-    v1 = CreatePicture(1, &data_0210efd4, 0, -1, 0x1000);
-    data_0210ef60.mUnk_68 = v1;
-    PlacePicture(v1, 0x80, 0x60, 0x32);
-    v2 = CreatePicture(1, &data_0210f03c, 0xb, -1, 0x2000);
-    data_0210ef60.mUnk_50 = v2;
-    PlacePicture(v2, -0x64, 0xb0, 0x30);
-    for (v3 = 0; v3 < 0x14; v3++) {
-        data_0210ef60.mUnk_00[v3] = CreatePicture(1, &data_0210f03c, 0xe, -1, 0x2000);
-        PlacePicture(data_0210ef60.mUnk_00[v3], -0x64, 0xb0, 0x30);
+    backPicture = CreatePicture(1, &gArrangePlateKsp02Files, 0, -1, 0x1000);
+    gArrangePlatePictures.mUnk_68 = backPicture;
+    PlacePicture(backPicture, 0x80, 0x60, 0x32);
+    singlePiece = CreatePicture(1, &gArrangePlateSp10Files, 0xb, -1, 0x2000);
+    gArrangePlatePictures.mSinglePiecePicture = singlePiece;
+    PlacePicture(singlePiece, -0x64, 0xb0, 0x30);
+    for (i = 0; i < 0x14; i++) {
+        gArrangePlatePictures.mFoodPictures[i] = CreatePicture(1, &gArrangePlateSp10Files, 0xe, -1, 0x2000);
+        PlacePicture(gArrangePlatePictures.mFoodPictures[i], -0x64, 0xb0, 0x30);
     }
-    if (data_020b8bec[data_0210ef28] == 1) {
-        for (v3 = 0; v3 < 5; v3++) {
-            data_0210ef60.mUnk_00[v3 + 0x15] = CreatePicture(1, &data_0210f03c, 0x14, -1, 0x2000);
-            PlacePicture(data_0210ef60.mUnk_00[v3 + 0x15], -0x64, 0xb0, 0x30);
+    if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
+        for (i = 0; i < 5; i++) {
+            gArrangePlatePictures.mFoodPictures[i + 0x15] = CreatePicture(1, &gArrangePlateSp10Files, 0x14, -1, 0x2000);
+            PlacePicture(gArrangePlatePictures.mFoodPictures[i + 0x15], -0x64, 0xb0, 0x30);
         }
     }
-    v7 = CreatePicture(1, &data_0210f03c, 0x15, -1, 0x1000);
-    data_0210ef60.mUnk_6c = v7;
-    PlacePicture(v7, 0x1e, 0xa0, 0x30);
-    v8 = CreatePicture(1, &data_0210f03c, 0x17, -1, 0);
-    data_0210ef60.mUnk_70 = v8;
-    PlacePicture(v8, 0x80, 0x83, 2);
+    finishPicture = CreatePicture(1, &gArrangePlateSp10Files, 0x15, -1, 0x1000);
+    gArrangePlatePictures.mFinishPicture = finishPicture;
+    PlacePicture(finishPicture, 0x1e, 0xa0, 0x30);
+    removeModePicture = CreatePicture(1, &gArrangePlateSp10Files, 0x17, -1, 0);
+    gArrangePlatePictures.mRemoveModePicture = removeModePicture;
+    PlacePicture(removeModePicture, 0x80, 0x83, 2);
 }
 
-void func_02045f20(void) {
-    struct Unk02045f20Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void ArrangePlatePlay(void) {
+    struct Unk02045f20Z *work;
+    s32 result;
+    s32 toggleTimer;
+    s32 buttonTimer;
+    s32 button;
+    s32 flags;
+    s32 i;
+    s32 j;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
     GetPressedTouch();
-    if (IsPicturePressed(data_0210ef60.mUnk_6c, 0) != 0) {
+    if (IsPicturePressed(gArrangePlatePictures.mFinishPicture, FALSE) != FALSE) {
         PlaySoundEffect(1);
-        SetPictureCell(data_0210ef60.mUnk_6c, 0x16);
-        v2 = (v1->mUnk_24 & 1) != 0 ? 0 : 2;
-        func_0203773c(v2);
-        v1->mUnk_00 = func_02045644;
+        SetPictureCell(gArrangePlatePictures.mFinishPicture, 0x16);
+        result = (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) != 0 ? 0 : 2;
+        func_0203773c(result);
+        work->mUpdateCallback = ArrangePlateWaitEnd;
         return;
     }
-    v3 = v1->mUnk_28;
-    if (v3 > 0) {
-        v1->mUnk_28 = v3 - 1;
+    toggleTimer = work->mToggleTimer;
+    if (toggleTimer > 0) {
+        work->mToggleTimer = toggleTimer - 1;
     }
-    v4 = v1->mUnk_2c;
-    if (v4 > 0) {
-        v1->mUnk_2c = v4 - 1;
+    buttonTimer = work->mButtonTimer;
+    if (buttonTimer > 0) {
+        work->mButtonTimer = buttonTimer - 1;
     }
-    if (v1->mUnk_2c == 1) {
-        if ((v1->mUnk_24 & 0x20) != 0) {
-            func_0206d8e0(8, &data_0210f03c, 0x10, 0x10, 0x18);
+    if (work->mButtonTimer == 1) {
+        if ((work->mFlags & ARRANGE_PLATE_FLAG_REMOVE_MODE) != 0) {
+            func_0206d8e0(8, &gArrangePlateSp10Files, 0x10, 0x10, 0x18);
         } else {
-            func_0206d8e0(8, &data_0210f03c, 0x10, 0x10, 0xa);
+            func_0206d8e0(8, &gArrangePlateSp10Files, 0x10, 0x10, 0xa);
         }
     }
-    v5 = func_0206d7c8();
-    if (v5 == 8 && v1->mUnk_2c == 0) {
-        v6 = v1->mUnk_24;
-        if ((v6 & 0x20) == 0) {
-            if (v1->mUnk_32 + v1->mUnk_30 <= 0 && (v6 & 1) == 0) {
+    button = func_0206d7c8();
+    if (button == 8 && work->mButtonTimer == 0) {
+        flags = work->mFlags;
+        if ((flags & ARRANGE_PLATE_FLAG_REMOVE_MODE) == 0) {
+            if (work->mStandingCount + work->mFoodCount <= 0 && (flags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
                 PlaySoundEffect(4);
             } else {
                 func_0206d788(8);
-                v1->mUnk_2c = 0x24;
-                v1->mUnk_28 = 0x23;
+                work->mButtonTimer = 0x24;
+                work->mToggleTimer = 0x23;
                 PlaySoundEffect(0x15);
-                data_0210ef60.mUnk_70->mY = 0x60;
-                v1->mUnk_24 = v1->mUnk_24 | 0x20;
-                if ((v1->mUnk_24 & 1) == 0) {
+                gArrangePlatePictures.mRemoveModePicture->mY = 0x60;
+                work->mFlags = work->mFlags | ARRANGE_PLATE_FLAG_REMOVE_MODE;
+                if ((work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
                     func_0206d788(7);
                 }
-                if ((v1->mUnk_24 & 2) == 0) {
-                    for (v8 = 0; v8 < 6; v8++) {
-                        func_0206d788(v8);
+                if ((work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) == 0) {
+                    for (j = 0; j < 6; j++) {
+                        func_0206d788(j);
                     }
                 }
-                if (v1->mUnk_32 < 5 && data_020b8bec[data_0210ef28] == 1) {
+                if (work->mStandingCount < 5 && gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
                     func_0206d788(6);
                 }
             }
-        } else if (v1->mUnk_28 == 0) {
+        } else if (work->mToggleTimer == 0) {
             func_0206d788(8);
-            data_0210ef60.mUnk_70->mY = 0x83;
+            gArrangePlatePictures.mRemoveModePicture->mY = 0x83;
             PlaySoundEffect(0x15);
-            v1->mUnk_2c = 0x24;
-            v1->mUnk_24 = v1->mUnk_24 & 0xffdf;
-            if ((v1->mUnk_24 & 2) == 0) {
-                for (v7 = 0; v7 < 6; v7++) {
-                    func_0206d8e0(v7, &data_0210f03c, 0xf0 - (v7 / 6 << 5), 0xb0 - (v7 % 6 << 5), v7 + 3);
+            work->mButtonTimer = 0x24;
+            work->mFlags = work->mFlags & (0xffff & ~ARRANGE_PLATE_FLAG_REMOVE_MODE);
+            if ((work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) == 0) {
+                for (i = 0; i < 6; i++) {
+                    func_0206d8e0(i, &gArrangePlateSp10Files, 0xf0 - (i / 6 << 5), 0xb0 - (i % 6 << 5), i + 3);
                 }
             }
-            if ((v1->mUnk_24 & 1) == 0) {
-                func_0206d8e0(7, &data_0210f03c, 0xd0, 0x10, 0);
+            if ((work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
+                func_0206d8e0(7, &gArrangePlateSp10Files, 0xd0, 0x10, 0);
             }
-            if (v1->mUnk_32 < 5 && data_020b8bec[data_0210ef28] == 1) {
-                func_0206d8e0(6, &data_0210f03c, 0xd0, 0x30, 9);
+            if (work->mStandingCount < 5 && gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
+                func_0206d8e0(6, &gArrangePlateSp10Files, 0xd0, 0x30, 9);
             }
         }
     }
-    if ((v1->mUnk_24 & 0x20) == 0) {
-        func_02045a80(v5);
+    if ((work->mFlags & ARRANGE_PLATE_FLAG_REMOVE_MODE) == 0) {
+        ArrangePlatePlayAdd(button);
         return;
     }
-    func_02045844();
+    ArrangePlatePlayRemove();
 }

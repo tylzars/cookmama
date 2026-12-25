@@ -37,8 +37,8 @@ struct Unk02041fbcY {
     /* 1c */ s16 mPieceIndex;
 };
 
-extern struct PictureFiles data_0210e418;
-extern struct PictureFiles data_0210e480;
+extern struct PictureFiles gCoatFoodsSp00Files;
+extern struct PictureFiles gCoatFoodsSp10Files;
 
 void CoatFoodsPlayCircle(void);
 void CoatFoodsPlaySwipe(void);

@@ -345,7 +345,7 @@ void func_02046fe4(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (v1 = 0; v1 < 0x10; v1++) {
-        data_0210f174.mUnk_00[v1] = 0;
+        gPourHotWaterPictures.mPictures[v1] = 0;
     }
     func_02046ec4();
 }
@@ -423,7 +423,7 @@ void func_02046e3c(void) {
         return;
     }
     func_02038384(1);
-    *v1 = func_020468cc;
+    *v1 = PourHotWaterPlay;
 }
 
 s32 func_02046e28(void) {
@@ -446,39 +446,39 @@ void func_02046bdc(void) {
 
     GetCurrentTask();
     v1 = CreatePicture(1, &data_0210f1b4, 0, -1, 0);
-    data_0210f174.mUnk_34 = v1;
+    gPourHotWaterPictures.mUnk_34 = v1;
     PlacePicture(v1, 0xbc, 0x59, 0xc);
     v2 = CreatePicture(1, &data_0210f1b4, 2, -1, 0);
-    data_0210f174.mUnk_00[0] = v2;
+    gPourHotWaterPictures.mPictures[0] = v2;
     PlacePicture(v2, 0x70, 0x78, 0xb);
     v3 = CreatePicture(1, &data_0210f1b4, 1, -1, 0);
-    data_0210f174.mUnk_00[1] = v3;
+    gPourHotWaterPictures.mPictures[1] = v3;
     PlacePicture(v3, 0x70, 0x78, 0xa);
     v4 = CreatePicture(1, &data_0210f1b4, 3, -1, 0);
-    data_0210f174.mUnk_00[2] = v4;
+    gPourHotWaterPictures.mPictures[2] = v4;
     PlacePicture(v4, 0x70, 0x78, 8);
     v5 = CreatePicture(1, &data_0210f1b4, -1, 0, 0);
-    data_0210f174.mUnk_38 = v5;
+    gPourHotWaterPictures.mUnk_38 = v5;
     PlacePicture(v5, 0x62, 0x19, 6);
     v6 = CreatePicture(1, &data_0210f1b4, 0xf, -1, 0x80);
-    data_0210f174.mUnk_3c = v6;
+    gPourHotWaterPictures.mPotPicture = v6;
     PlacePicture(v6, 0xbc, 0x59, 5);
     v7 = CreatePicture(1, &data_0210f21c, 7, -1, 1);
-    data_0210f174.mUnk_28 = v7;
+    gPourHotWaterPictures.mStreamPicture = v7;
     PlacePicture(v7, 0x70, 0x190, 9);
     v8 = 0;
     v9 = 0x78;
     do {
         v10 = v8 + 3;
-        data_0210f174.mUnk_00[v10] = CreatePicture(1, &data_0210f21c, v8, -1, 8);
-        PlacePicture(data_0210f174.mUnk_00[v10], 0x70, v9, 8);
+        gPourHotWaterPictures.mPictures[v10] = CreatePicture(1, &data_0210f21c, v8, -1, 8);
+        PlacePicture(gPourHotWaterPictures.mPictures[v10], 0x70, v9, 8);
         v8++;
-        data_0210f174.mUnk_00[v10]->mAlpha = 0;
+        gPourHotWaterPictures.mPictures[v10]->mAlpha = 0;
     } while (v8 < 7);
     v11 = CreatePicture(1, &data_0210f21c, -1, 0, 0);
-    data_0210f174.mUnk_2c = v11;
+    gPourHotWaterPictures.mSurfacePicture = v11;
     PlacePicture(v11, 0x70, 0x190, 8);
     v12 = CreatePicture(1, &data_0210f21c, -1, 1, 0);
-    data_0210f174.mUnk_30 = v12;
+    gPourHotWaterPictures.mOverflowPicture = v12;
     PlacePicture(v12, 0x70, 0x190, 7);
 }

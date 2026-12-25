@@ -26,58 +26,59 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct Unk020b8788 data_020b8788 = {{0x64, 0x61, 0x74, 0x61, 0x2f, 0x74, 0x6f, 0x6e, 0x61, 0x6b, 0x69, 0x2f, 0x62,
-                                     0x67, 0x2f, 0x4d, 0x47, 0x5f, 0x62, 0x67, 0x35, 0x33, 0x5f, 0x61, 0x30},
-                                    {0x30, 0x2e, 0x4e, 0x43}};
-struct PictureFiles data_0210ea5c;
+struct AddToppingsPalettePath gAddToppingsBgPalettePath = {{0x64, 0x61, 0x74, 0x61, 0x2f, 0x74, 0x6f, 0x6e, 0x61,
+                                                            0x6b, 0x69, 0x2f, 0x62, 0x67, 0x2f, 0x4d, 0x47, 0x5f,
+                                                            0x62, 0x67, 0x35, 0x33, 0x5f, 0x61, 0x30},
+                                                           {0x30, 0x2e, 0x4e, 0x43}};
+struct PictureFiles gAddToppingsFontFiles;
 
-u8 data_020b87a8[8] = "%d.NCGR";
-u8 data_020b87b0[8] = "%d.NSCR";
-u8 data_020b87b8[8] = "%d.NCLR";
-u8 data_020b87c0[36] = "data/tonaki/bg/MG_bg53_a00a.NCLR";
-u8 data_020b8a04[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
-struct PictureFiles data_0210e9f4;
-struct PictureFiles data_0210eac4;
-struct PictureFiles data_0210eb2c;
-struct PictureFiles data_0210eb94;
-struct Unk02044df4W data_0210ebfc;
+u8 gAddToppingsNcgrFormat[8] = "%d.NCGR";
+u8 gAddToppingsNscrFormat[8] = "%d.NSCR";
+u8 gAddToppingsNclrFormat[8] = "%d.NCLR";
+u8 gAddToppingsBgPaletteName[36] = "data/tonaki/bg/MG_bg53_a00a.NCLR";
+u8 gCutShapeBgPaletteName[36] = "data/tonaki/bg/MG_bg54_a00b.NCLR";
+struct PictureFiles gAddToppingsMainFontFiles;
+struct PictureFiles gCutShapeSp10Files;
+struct PictureFiles gCutShapeOj00Files;
+struct PictureFiles gCutShapeFontFiles;
+struct CutShapePictures gCutShapePictures;
 
-void func_020453e0(void) {
+void ArrangePlateReleaseFood(void) {
     FreePicturesWithFlags(0x2000);
-    ReleasePictureFiles(&data_0210f03c);
+    ReleasePictureFiles(&gArrangePlateSp10Files);
 }
 
-void func_02045354(void) {
-    struct Unk02008cf8B *v1;
+void CutShapeInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    func_02045270();
-    func_020451f0();
+    task = GetCurrentTask();
+    CutShapeLoadScreen();
+    CutShapeLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_02045158, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_02045318;
+    func_020380f0(NULL);
+    AddTask(CutShapeStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = CutShapeExit;
     SetDisplaysOn(1);
 }
 
-void func_02045318(void) {
-    s32 v1;
+void CutShapeExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0xcb; v1++) {
-        ((s32 *) &data_0210ebfc)[v1] = 0;
+    for (i = 0; i < 0xcb; i++) {
+        ((s32 *) &gCutShapePictures)[i] = 0;
     }
-    func_020451bc();
+    CutShapeRelease();
 }
 
-s32 func_02045270(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 CutShapeLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -88,17 +89,17 @@ s32 func_02045270(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) data_020b8a04));
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[1], 0);
+    LoadPaletteRange(0, 1, 5, 8, (void *) ((s32) gCutShapeBgPaletteName));
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_020451f0(void) {
-    struct PictureFileNames b0[3] = {
+void CutShapeLoad(void) {
+    struct PictureFileNames pictureNames[3] = {
         {{0, 0, "data/tonaki/obj/MG054_sp10.NCBR", "data/tonaki/obj/MG054_sp10.NCER", 0,
           "data/tonaki/obj/MG054_sp10.NCLR"}},
         {{1, "data/tonaki/obj/MG054_oj00.NCGR", 0, "data/tonaki/obj/MG054_oj00.NCER", 0,
@@ -106,220 +107,222 @@ void func_020451f0(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    LoadPictureFiles(&b0[0], &data_0210eac4);
-    LoadPictureFiles(&b0[1], &data_0210eb2c);
-    LoadPictureFiles(&b0[2], &data_0210eb94);
+    LoadPictureFiles(&pictureNames[0], &gCutShapeSp10Files);
+    LoadPictureFiles(&pictureNames[1], &gCutShapeOj00Files);
+    LoadPictureFiles(&pictureNames[2], &gCutShapeFontFiles);
     func_020383bc(0);
-    func_02037fd8(&data_0210eb94);
+    func_02037fd8(&gCutShapeFontFiles);
     LoadFontPalette(3);
 }
 
-void func_020451bc(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void CutShapeRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
 
-    v1 = &data_0210eac4;
-    v2 = 0;
+    files = &gCutShapeSp10Files;
+    i = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 3);
 }
 
-void func_02045158(void) {
-    struct Unk02045158Z *v1;
+void CutShapeStart(void) {
+    struct CutShapeWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_2e = 0;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mUnk_28 = 0;
+    work->mCutCount = 0;
+    work->mCleanCount = 0;
     AddTask(func_02038288, 0x15);
     func_02038384(0);
     func_02038394(0x258);
     func_0206d550(0x36, 0xf);
-    func_020450dc();
-    func_02044fd8();
-    v1->mUnk_00 = func_020450f0;
+    CutShapePrintTitle();
+    CutShapeCreatePictures();
+    work->mUpdateCallback = CutShapeWaitStart;
 }
 
-void func_020450f0(void) {
-    void *v1;
-    char *b0[5] = {"How many $can you take?", "How many $can you take?", "How many $can you take?",
-                   "How many $can you take?", "How many $can you take?"};
+void CutShapeWaitStart(void) {
+    void *work;
+    char *bubbleTexts[5] = {"How many $can you take?", "How many $can you take?", "How many $can you take?",
+                            "How many $can you take?", "How many $can you take?"};
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
     func_02038384(1);
-    *(s32 *) ((u8 *) v1) = (s32) func_02044df4;
-    func_02037f5c(b0[GetLanguage()]);
+    *(s32 *) ((u8 *) work) = (s32) CutShapePlay;
+    func_02037f5c(bubbleTexts[GetLanguage()]);
 }
 
-s32 func_020450dc(void) {
-    return PrintStepTitle(&data_0210eb94);
+s32 CutShapePrintTitle(void) {
+    return PrintStepTitle(&gCutShapeFontFiles);
 }
 
-void func_02044fd8(void) {
-    u32 v1;
+void CutShapeCreatePictures(void) {
+    u32 windowBits;
 
-    data_0210ebfc.mUnk_00[0] = CreatePicture(3, &data_0210eb2c, 0, -1, 0x80);
-    PlacePicture(data_0210ebfc.mUnk_00[0], 0x80, 0x60, 2);
-    data_0210ebfc.mUnk_00[1] = CreatePicture(3, &data_0210eb2c, 1, -1, 0);
-    PlacePicture(data_0210ebfc.mUnk_00[1], 0x80, 0x60, 0);
-    SetPictureWindowMode(data_0210ebfc.mUnk_00[1]);
-    data_0210ebfc.mUnk_328 = CreatePicture(3, &data_0210eb2c, 3, -1, 0);
-    PlacePicture(data_0210ebfc.mUnk_328, -0x32, 0x60, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
-    v1 = (reg_G2_WINOUT & ~0x3f00) | 0x1f00;
-    reg_G2_WINOUT = v1 | 0x2000;
-    v1 = (reg_G2_WINOUT & ~0x3f) | 0x1e;
-    reg_G2_WINOUT = v1 | 0x20;
+    gCutShapePictures.mPictures[0] = CreatePicture(3, &gCutShapeOj00Files, 0, -1, 0x80);
+    PlacePicture(gCutShapePictures.mPictures[0], 0x80, 0x60, 2);
+    gCutShapePictures.mPictures[1] = CreatePicture(3, &gCutShapeOj00Files, 1, -1, 0);
+    PlacePicture(gCutShapePictures.mPictures[1], 0x80, 0x60, 0);
+    SetPictureWindowMode(gCutShapePictures.mPictures[1]);
+    gCutShapePictures.mCutterPicture = CreatePicture(3, &gCutShapeOj00Files, 3, -1, 0);
+    PlacePicture(gCutShapePictures.mCutterPicture, -0x32, 0x60, 0);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    windowBits = (reg_G2_WINOUT & ~0x3f00) | 0x1f00;
+    reg_G2_WINOUT = windowBits | 0x2000;
+    windowBits = (reg_G2_WINOUT & ~0x3f) | 0x1e;
+    reg_G2_WINOUT = windowBits | 0x20;
 }
 
-void func_02044df4(void) {
-    struct Unk02044df4Z *v1;
-    struct TouchState *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
+void CutShapePlay(void) {
+    struct Unk02044df4Z *work;
+    struct TouchState *touch;
+    struct Unk0210bc6c *cutter;
+    struct Unk0210bc6c *cutterAgain;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (func_02038374() == 2 || v1->mUnk_2c >= 0x64 || v1->mUnk_2e >= 0xf) {
-        func_02044db0();
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (func_02038374() == 2 || work->mCutCount >= 0x64 || work->mCleanCount >= 0xf) {
+        CutShapeSetResult();
         return;
     }
-    if (IsPicturePressed(data_0210ebfc.mUnk_00[0], 0) != 0) {
-        if ((v1->mUnk_24 & 2) == 0) {
+    if (IsPicturePressed(gCutShapePictures.mPictures[0], FALSE) != FALSE) {
+        if ((work->mFlags & CUT_SHAPE_FLAG_BUBBLE_HIDDEN) == 0) {
             func_02037f40();
-            v1->mUnk_24 = v1->mUnk_24 | 2;
+            work->mFlags = work->mFlags | CUT_SHAPE_FLAG_BUBBLE_HIDDEN;
         }
-        data_0210ebfc.mUnk_328->mX = v2->mX;
-        data_0210ebfc.mUnk_328->mY = v2->mY;
-        if (func_02044ca0(8) == 0) {
-            data_0210ebfc.mUnk_328->mX = -0x32;
+        gCutShapePictures.mCutterPicture->mX = touch->mX;
+        gCutShapePictures.mCutterPicture->mY = touch->mY;
+        if (CutShapeFits(8) == 0) {
+            gCutShapePictures.mCutterPicture->mX = -0x32;
         } else {
             PlaySoundEffect(0x79);
-            data_0210ebfc.mUnk_00[v1->mUnk_2c + 2] = CreatePicture(1, &data_0210eac4, 0, -1, 0);
-            v3 = data_0210ebfc.mUnk_328;
-            PlacePicture(data_0210ebfc.mUnk_00[v1->mUnk_2c + 2], v3->mX, v3->mY, 9);
-            data_0210ebfc.mUnk_00[v1->mUnk_2c + 0x66] = CreatePicture(1, &data_0210eac4, 1, -1, 0);
-            v4 = data_0210ebfc.mUnk_328;
-            PlacePicture(data_0210ebfc.mUnk_00[v1->mUnk_2c + 0x66], v4->mX, v4->mY, 0xa);
-            if (func_02044ca0(0xe) != 0) {
+            gCutShapePictures.mPictures[work->mCutCount + 2] = CreatePicture(1, &gCutShapeSp10Files, 0, -1, 0);
+            cutter = gCutShapePictures.mCutterPicture;
+            PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 2], cutter->mX, cutter->mY, 9);
+            gCutShapePictures.mPictures[work->mCutCount + 0x66] = CreatePicture(1, &gCutShapeSp10Files, 1, -1, 0);
+            cutterAgain = gCutShapePictures.mCutterPicture;
+            PlacePicture(gCutShapePictures.mPictures[work->mCutCount + 0x66], cutterAgain->mX, cutterAgain->mY, 0xa);
+            if (CutShapeFits(0xe) != 0) {
                 func_0206ce88();
-                v1->mUnk_2e = v1->mUnk_2e + 1;
+                work->mCleanCount = work->mCleanCount + 1;
             }
-            v1->mUnk_2c = v1->mUnk_2c + 1;
+            work->mCutCount = work->mCutCount + 1;
         }
-        v1->mUnk_24 = v1->mUnk_24 | 1;
+        work->mFlags = work->mFlags | CUT_SHAPE_FLAG_CUT_STARTED;
     }
-    if ((v1->mUnk_24 & 1) == 0) {
+    if ((work->mFlags & CUT_SHAPE_FLAG_CUT_STARTED) == 0) {
         return;
     }
-    if (IsPictureDown(data_0210ebfc.mUnk_328, 0) != 0 && v2->mTouch == 1) {
+    if (IsPictureDown(gCutShapePictures.mCutterPicture, FALSE) != FALSE && touch->mTouch == 1) {
         return;
     }
-    data_0210ebfc.mUnk_328->mX = -0x32;
+    gCutShapePictures.mCutterPicture->mX = -0x32;
 }
 
-void func_02044db0(void) {
-    struct Unk02044db0Z *v1;
-    s32 v2;
-    s32 v3;
+void CutShapeSetResult(void) {
+    struct Unk02044db0Z *work;
+    s32 cleanCount;
+    s32 result;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2e;
-    v3 = v2 >= 6 ? 0 : v2 >= 3 ? 1 : 2;
-    func_0203773c(v3);
+    work = GetCurrentTask();
+    cleanCount = work->mCleanCount;
+    result = cleanCount >= 6 ? 0 : cleanCount >= 3 ? 1 : 2;
+    func_0203773c(result);
     func_02038384(0);
-    v1->mUnk_00 = func_02044d7c;
+    work->mUpdateCallback = CutShapeWaitEnd;
 }
 
-void func_02044d7c(void) {
-    struct Unk02031a8cZ *v1;
+void CutShapeWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-s32 func_02044ca0(s32 a0) {
-    struct Unk02044ca0Z *v1;
-    s32 v4;
+// TRUE when a square of this radius at the cutter is on the dough and no earlier cut is within twice the radius.
+BOOL CutShapeFits(s32 radius) {
+    struct Unk02044ca0Z *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    if (data_0210ebfc.mUnk_328->mX - a0 < data_0210ebfc.mUnk_00[0]->mX - 0x60 ||
-        data_0210ebfc.mUnk_00[0]->mX + 0x60 < data_0210ebfc.mUnk_328->mX + a0 ||
-        data_0210ebfc.mUnk_328->mY - a0 < data_0210ebfc.mUnk_00[0]->mY - 0x30 ||
-        data_0210ebfc.mUnk_00[0]->mY + 0x30 < data_0210ebfc.mUnk_328->mY + a0) {
-        return 0;
+    work = GetCurrentTask();
+    if (gCutShapePictures.mCutterPicture->mX - radius < gCutShapePictures.mPictures[0]->mX - 0x60 ||
+        gCutShapePictures.mPictures[0]->mX + 0x60 < gCutShapePictures.mCutterPicture->mX + radius ||
+        gCutShapePictures.mCutterPicture->mY - radius < gCutShapePictures.mPictures[0]->mY - 0x30 ||
+        gCutShapePictures.mPictures[0]->mY + 0x30 < gCutShapePictures.mCutterPicture->mY + radius) {
+        return FALSE;
     }
-    for (v4 = 0; v4 < v1->mUnk_2c; v4++) {
-        if (v4 != v1->mUnk_2c && func_02044c4c(data_0210ebfc.mUnk_00[v4 + 0x66], data_0210ebfc.mUnk_328, a0, a0) != 0) {
-            return 0;
+    for (i = 0; i < work->mCutCount; i++) {
+        if (i != work->mCutCount && CutShapeIsOverlapping(gCutShapePictures.mPictures[i + 0x66],
+                                                          gCutShapePictures.mCutterPicture, radius, radius) != 0) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_02044c4c(struct Unk0210bc6c *a0, struct Unk0210bc6c *a1, s32 a2, s32 a3) {
-    s16 v1;
-    s16 v2;
-    s32 v3;
+BOOL CutShapeIsOverlapping(struct Unk0210bc6c *first, struct Unk0210bc6c *second, s32 firstRadius, s32 secondRadius) {
+    s16 offsetY;
+    s16 offsetX;
+    s32 reach;
 
-    v1 = a0->mY - a1->mY;
-    v2 = a0->mX - a1->mX;
-    v3 = a2 + a3;
-    return v2 * v2 + v1 * v1 <= v3 * v3;
+    offsetY = first->mY - second->mY;
+    offsetX = first->mX - second->mX;
+    reach = firstRadius + secondRadius;
+    return offsetX * offsetX + offsetY * offsetY <= reach * reach;
 }
 
-void func_02044ba4(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void AddToppingsInit(void) {
+    struct Unk02008cf8B *task;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    if (v2 >= 3) {
-        v2 = 2;
+    task = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 3) {
+        variant = 2;
     }
-    data_0210e7d4 = v2;
-    func_020449c0();
-    func_02044914();
+    gAddToppingsVariant = variant;
+    AddToppingsLoadScreen();
+    AddToppingsLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_020448a8, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_02044b4c;
+    func_020380f0(NULL);
+    AddTask(AddToppingsStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = AddToppingsExit;
     SetDisplaysOn(1);
 }
 
-void func_02044b4c(void) {
-    s32 v1;
+void AddToppingsExit(void) {
+    s32 i;
 
     DeleteAllTexts();
     FreeAllPictures();
-    for (v1 = 0; v1 < 0x21; v1++) {
-        ((s32 *) data_0210e8a0)[v1] = 0;
+    for (i = 0; i < 0x21; i++) {
+        gAddToppingsPictures[i] = NULL;
     }
-    for (v1 = 0; v1 < 4; v1++) {
-        ReleasePictureFiles(&(&data_0210e924)[v1]);
+    for (i = 0; i < 4; i++) {
+        ReleasePictureFiles(&(&gAddToppingsSp10Files)[i]);
     }
 }
 
-s32 func_020449c0(void) {
-    s32 v1 = (s32) &data_020b8788;
-    s32 v6;
-    struct BackgroundFileNames b4[3] = {
+s32 AddToppingsLoadScreen(void) {
+    s32 palettePath = (s32) &gAddToppingsBgPalettePath;
+    s32 power;
+    struct BackgroundFileNames backgrounds[3] = {
         {{3, "data/com/bg/MG_bg00_a00a.NCGR", "data/com/bg/MG_bg00_a00a.NCLR", "data/com/bg/MG_bg00_a00a.NSCR"},
          0,
          0,
@@ -328,33 +331,34 @@ s32 func_020449c0(void) {
         {{1, "data/tonaki/bg/MG_bg53_a00.NCGR", 0, "data/tonaki/bg/MG_bg53_a00.NSCR"}, 0, 3, 6},
     };
 
-    OS_SPrintf((char *) (b4[2].mSource.mCharsName + 0x19), (char *) data_020b87a8,
-               data_020b855c[data_0210e7d4].mUnk_00);
-    OS_SPrintf((char *) (b4[2].mSource.mScreenMapName + 0x19), (char *) data_020b87b0,
-               data_020b855c[data_0210e7d4].mUnk_00);
+    OS_SPrintf((char *) (backgrounds[2].mSource.mCharsName + 0x19), (char *) gAddToppingsNcgrFormat,
+               gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
+    OS_SPrintf((char *) (backgrounds[2].mSource.mScreenMapName + 0x19), (char *) gAddToppingsNscrFormat,
+               gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadBackground(&b4[2], 0);
-    OS_SPrintf((char *) (v1 + 0x19), (char *) data_020b87b8, data_020b855c[data_0210e7d4].mUnk_00);
-    LoadPaletteRange(0, 1, 5, 8, (void *) v1);
-    if (data_0210e7d4 == 0) {
-        LoadPaletteRange(0, 1, 9, 4, data_020b87c0);
+    LoadBackground(&backgrounds[0], 0);
+    LoadBackground(&backgrounds[1], 0);
+    LoadBackground(&backgrounds[2], 0);
+    OS_SPrintf((char *) (palettePath + 0x19), (char *) gAddToppingsNclrFormat,
+               gAddToppingsLayouts[gAddToppingsVariant].mBgNumber);
+    LoadPaletteRange(0, 1, 5, 8, (void *) palettePath);
+    if (gAddToppingsVariant == 0) {
+        LoadPaletteRange(0, 1, 9, 4, gAddToppingsBgPaletteName);
     }
     func_02038554();
-    if (data_0210e7d4 == 0) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+    if (gAddToppingsVariant == 0) {
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
     } else {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1b00;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1b00;
     }
-    v6 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v6;
-    return v6;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02044914(void) {
-    struct PictureFileNames b0[4] = {
+void AddToppingsLoad(void) {
+    struct PictureFileNames pictureNames[4] = {
         {{0, 0, "data/tonaki/obj/MG053_sp10*.NCBR", "data/tonaki/obj/MG053_sp10.NCER",
           "data/tonaki/obj/MG053_sp10.NANR", "data/tonaki/obj/MG053_sp10.NCLR"}},
         {{0, 0, "data/tonaki/obj/MG053_sp13.NCBR", "data/tonaki/obj/MG053_sp13.NCER", "data/tonaki/obj/MG053_sp13.NANR",
@@ -363,58 +367,58 @@ void func_02044914(void) {
         {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
     };
 
-    func_020379c8(&b0[0], 0x18, data_020b855c[data_0210e7d4].mUnk_02);
-    LoadPictureFiles(&b0[0], &data_0210e924);
-    LoadPictureFiles(&b0[1], &data_0210e98c);
-    LoadPictureFiles(&b0[2], &data_0210e9f4);
-    LoadPictureFiles(&b0[3], &data_0210ea5c);
+    func_020379c8(&pictureNames[0], 0x18, gAddToppingsLayouts[gAddToppingsVariant].mUnk_02);
+    LoadPictureFiles(&pictureNames[0], &gAddToppingsSp10Files);
+    LoadPictureFiles(&pictureNames[1], &gAddToppingsSp13Files);
+    LoadPictureFiles(&pictureNames[2], &gAddToppingsMainFontFiles);
+    LoadPictureFiles(&pictureNames[3], &gAddToppingsFontFiles);
     func_020383bc(0);
     LoadFontPalette(3);
 }
 
-void func_020448a8(void) {
-    struct Unk020448a8Z *v1;
-    s32 v2;
+void AddToppingsStart(void) {
+    struct Unk020448a8Z *work;
+    s32 i;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_30 = 0;
-    func_02044794();
-    func_020446ac();
-    for (v2 = 0; v2 < 0x1e; v2++) {
-        ((s16 *) data_0210e7d8)[v2] = -1;
-        data_0210e828[v2] = 0;
+    work = GetCurrentTask();
+    work->mFlags = 0;
+    work->mToggleTimer = 0;
+    work->mButtonTimer = 0;
+    work->mPlacedCount = 0;
+    AddToppingsPrintTitle();
+    AddToppingsCreatePictures();
+    for (i = 0; i < 0x1e; i++) {
+        gAddToppingsOrder[i] = -1;
+        gAddToppingsPieceUsed[i] = FALSE;
     }
-    v1->mUnk_00 = func_020447a8;
+    work->mUpdateCallback = AddToppingsWaitStart;
 }
 
-void func_020447a8(void) {
-    void (**v1)();
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void AddToppingsWaitStart(void) {
+    void (**work)();
+    s32 variant;
+    s32 i;
+    s32 buttonY;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     if (IsIntroPlaying() != 0) {
         return;
     }
-    v2 = data_0210e7d4;
-    if (v2 != 2) {
-        v3 = 0;
-        if (data_020b855c[v2].mUnk_04 > 0) {
-            v4 = 0x10;
+    variant = gAddToppingsVariant;
+    if (variant != 2) {
+        i = 0;
+        if (gAddToppingsLayouts[variant].mKindCount > 0) {
+            buttonY = 0x10;
             do {
-                func_0206d8e0(v3, &data_0210e924, 0xf0, v4, v3 + 2);
-                v3++;
-                v4 += 0x20;
-            } while (v3 < data_020b855c[data_0210e7d4].mUnk_04);
+                func_0206d8e0(i, &gAddToppingsSp10Files, 0xf0, buttonY, i + 2);
+                i++;
+                buttonY += 0x20;
+            } while (i < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
         }
-        func_0206d8e0(0xa, &data_0210e924, 0x10, 0x10, 0x10);
-        *v1 = func_02044204;
+        func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
+        *work = AddToppingsPlay;
         return;
     }
-    func_0206d914(0, &data_0210e98c, 0xf0, 0x10, 0);
-    *v1 = func_020445d8;
+    func_0206d914(0, &gAddToppingsSp13Files, 0xf0, 0x10, 0);
+    *work = AddToppingsWaitCenterPicture;
 }

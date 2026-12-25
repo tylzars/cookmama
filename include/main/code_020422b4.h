@@ -5,22 +5,29 @@
 #include "main/code_0201c690.h"
 
 struct PictureFileNames;
-struct Unk020422b4W;
+struct CoatFoodsPictures;
 struct Unk020422b4Y;
 struct Unk020422b4Z;
 struct Unk0204270cZ;
 struct Unk020429d8Y;
 struct Unk02042b48Z;
-struct Unk020b849c;
+struct RollDoughLayout;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0210e68c;
+struct RollDoughPictures;
+#define COAT_FOODS_STATE_PICK 0
+#define COAT_FOODS_STATE_SHOW_SWIPE 1
+#define COAT_FOODS_STATE_SWIPE 2
+#define COAT_FOODS_STATE_PICK_SWIPED 3
+#define COAT_FOODS_STATE_SHOW_CIRCLE 4
+#define COAT_FOODS_STATE_CIRCLE 5
+#define COAT_FOODS_STATE_PICK_CIRCLED 6
 
-struct Unk020422b4W {
-    /* 00 */ struct Unk020422b4Y *mUnk_00[10];
-    /* 28 */ void *mUnk_28;
+struct CoatFoodsPictures {
+    /* 00 */ struct Unk020422b4Y *mPictures[10];
+    /* 28 */ void *mCirclePicture;
     /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Unk0210bc6c *mUnk_48;
+    /* 48 */ struct Unk0210bc6c *mGuidePicture;
 };
 
 struct Unk020422b4Y {
@@ -33,93 +40,93 @@ struct Unk020422b4Y {
 };
 
 struct Unk020422b4Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s16 mUnk_30[4];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
+    /* 1c */ s32 mFlags;
+    /* 20 */ s32 mStateFrames;
+    /* 24 */ s32 mDoneCount;
+    /* 28 */ u16 mRollCount;
+    /* 2a */ s16 mPieceIndex;
+    /* 2c */ s16 mState;
+    /* 2e */ u16 mRollDirection;
+    /* 30 */ s16 mPieceDone[4];
+    /* 38 */ u16 mTargetX;
+    /* 3a */ u16 mTargetY;
+    /* 3c */ u16 mXPerFrame;
+    /* 3e */ u16 mYPerFrame;
+    /* 40 */ u16 mAnglePerFrame;
 };
 
 struct Unk0204270cZ {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[1];
+    /* 00 */ struct Unk0210bc6c *mPictures[1];
     /* 04 */ struct Unk0210bc6c *mUnk_04;
     /* 08 */ struct Unk0210bc6c *mUnk_08;
     /* 0c */ struct Unk0210bc6c *mUnk_0c;
     /* 10 */ struct Unk0210bc6c *mUnk_10;
     /* 14 */ struct Unk0210bc6c *mUnk_14;
     /* 18 */ s32 pad_18[4];
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
+    /* 28 */ struct Unk0210bc6c *mCirclePicture;
     /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Unk0210bc6c *mUnk_48;
+    /* 48 */ struct Unk0210bc6c *mGuidePicture;
 };
 
 struct Unk020429d8Y {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mFlags;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mDoneCount;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ u16 mUnk_2c;
+    /* 2c */ u16 mState;
     /* 2e */ u8 pad_2e[0x2];
     /* 30 */ s16 mUnk_30[4];
     /* 38 */ u8 pad_38[0x14];
-    /* 4c */ u16 mUnk_4c;
+    /* 4c */ u16 mSpinFrames;
 };
 
 struct Unk02042b48Z {
     /* 0 */ s32 pad_00[7];
 };
 
-struct Unk020b849c {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
+struct RollDoughLayout {
+    /* 00 */ s16 mHalfWidth;
+    /* 02 */ s16 mHalfHeight;
+    /* 04 */ s16 mStartScaleX;
+    /* 06 */ s16 mStartScaleY;
+    /* 08 */ s16 mWidthLevelCount;
+    /* 0a */ s16 mHeightLevelCount;
+    /* 0c */ s16 mFrameHalfWidth;
+    /* 0e */ s16 mFrameHalfHeight;
+    /* 10 */ s16 mMaxHalfWidth;
+    /* 12 */ s16 mMaxHalfHeight;
 };
 
-struct Unk0210e68c {
-    /* 0 */ struct Unk0210bc6c *mUnk_00;
-    /* 4 */ struct Unk0210bc6c *mUnk_04;
-    /* 8 */ struct Unk0210bc6c *mUnk_08;
+struct RollDoughPictures {
+    /* 0 */ struct Unk0210bc6c *mDoughPicture;
+    /* 4 */ struct Unk0210bc6c *mPinPicture;
+    /* 8 */ struct Unk0210bc6c *mFramePicture;
     /* c */ struct Unk0210bc6c *mUnk_0c;
 };
 
-extern u8 data_020b82d4[];
-extern struct Unk020b849c data_020b849c[];
-extern s32 data_0210e3a4;
-extern struct PictureFiles data_0210e4e8;
-extern struct PictureFiles data_0210e550;
-extern struct PictureFiles data_0210e5b8;
-extern struct PictureFiles data_0210e620;
-extern s16 data_0210e688;
-extern struct Unk0210e68c data_0210e68c;
+extern u8 gCoatFoodsBgPaletteName[];
+extern struct RollDoughLayout gRollDoughLayouts[];
+extern s32 gCoatFoodsVariant;
+extern struct PictureFiles gCoatFoodsAKsp01Files;
+extern struct PictureFiles gCoatFoodsAKsp02Files;
+extern struct PictureFiles gCoatFoodsMainFontFiles;
+extern struct PictureFiles gCoatFoodsFontFiles;
+extern s16 gRollDoughVariant;
+extern struct RollDoughPictures gRollDoughPictures;
 
-void func_020422b4(void);
-void func_0204270c(void);
-s32 func_02042994(void);
-void func_020429a8(void);
-void func_020429d8(void);
-void func_02042a58(void);
-void func_02042a8c(void);
-s32 func_02042b48(void);
-void func_02042bd4(void);
-void func_02042c10(void);
-void func_02042cc8(void);
-void func_02042cfc(void);
+void CoatFoodsPlay(void);
+void CoatFoodsCreatePictures(void);
+s32 CoatFoodsPrintTitle(void);
+void CoatFoodsWaitStart(void);
+void CoatFoodsStart(void);
+void CoatFoodsRelease(void);
+void CoatFoodsLoad(void);
+s32 CoatFoodsLoadScreen(void);
+void CoatFoodsExit(void);
+void CoatFoodsInit(void);
+void RollDoughWaitEnd(void);
+void RollDoughSetResult(void);

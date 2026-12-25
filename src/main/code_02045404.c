@@ -17,288 +17,302 @@
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 
-s32 data_020b8bec[9] = {1, 0, 0, 0, 0, 0, 1, 0, 1};
-s32 data_0210ef28;
-s16 data_0210ef38[0x14];
-struct Unk0210ef60 data_0210ef60;
+s32 gArrangePlateHasStandingFood[9] = {1, 0, 0, 0, 0, 0, 1, 0, 1};
+s32 gArrangePlateVariant;
+s16 gArrangePlateFoodOrder[0x14];
+struct ArrangePlatePictures gArrangePlatePictures;
 
-s16 data_0210ef2c[6];
+s16 gArrangePlateStandingOrder[6];
 
-void func_02045a80(s32 a0) {
-    struct Unk02045a80Z *v1;
-    struct TouchPoint *v3;
-    struct RandomState *r;
+void ArrangePlatePlayAdd(s32 button) {
+    struct ArrangePlateWork *work;
+    struct TouchPoint *pressed;
+    struct RandomState *random;
     s32 j;
     s32 i;
     s32 k;
-    struct TouchState *v2;
+    struct TouchState *touch;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    if (a0 == 7 && (v1->mUnk_24 & 1) == 0) {
-        PlacePicture(data_0210ef60.mUnk_50, 0x80, 0x60, 0x31);
-        v1->mUnk_24 |= 1;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    if (button == 7 && (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) == 0) {
+        PlacePicture(gArrangePlatePictures.mSinglePiecePicture, 0x80, 0x60, 0x31);
+        work->mFlags |= ARRANGE_PLATE_FLAG_SINGLE_PLACED;
         func_0206d788(7);
         PlaySoundEffect(0xc);
     }
-    if (v1->mUnk_32 < 5 && a0 == 6) {
+    if (work->mStandingCount < 5 && button == 6) {
         do {
-            r = GetRandomState();
-            r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
-            data_0210ef60.mUnk_00[v1->mUnk_32 + 0x15]->mX = (u16) ((r->mValue >> 0x10) * 0xa0 >> 0x10) + 0x30;
-            r = GetRandomState();
-            r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
-            data_0210ef60.mUnk_00[v1->mUnk_32 + 0x15]->mY = (u16) ((r->mValue >> 0x10) * 0x78 >> 0x10) + 0x24;
-        } while (func_02045404(data_0210ef60.mUnk_00[v1->mUnk_32 + 0x15]->mX,
-                               data_0210ef60.mUnk_00[v1->mUnk_32 + 0x15]->mY) == 0);
-        data_0210ef60.mUnk_00[v1->mUnk_32 + 0x15]->mPriority = v1->mUnk_32 + 0xb;
-        data_0210ef2c[v1->mUnk_32] = v1->mUnk_32;
-        v1->mUnk_32++;
-        func_020454a0();
-        if (v1->mUnk_32 >= 5) {
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            gArrangePlatePictures.mFoodPictures[work->mStandingCount + 0x15]->mX =
+                (u16) ((random->mValue >> 0x10) * 0xa0 >> 0x10) + 0x30;
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            gArrangePlatePictures.mFoodPictures[work->mStandingCount + 0x15]->mY =
+                (u16) ((random->mValue >> 0x10) * 0x78 >> 0x10) + 0x24;
+        } while (ArrangePlateIsOnPlate(gArrangePlatePictures.mFoodPictures[work->mStandingCount + 0x15]->mX,
+                                       gArrangePlatePictures.mFoodPictures[work->mStandingCount + 0x15]->mY) == 0);
+        gArrangePlatePictures.mFoodPictures[work->mStandingCount + 0x15]->mPriority = work->mStandingCount + 0xb;
+        gArrangePlateStandingOrder[work->mStandingCount] = work->mStandingCount;
+        work->mStandingCount++;
+        ArrangePlateSortStandingFood();
+        if (work->mStandingCount >= 5) {
             func_0206d788(6);
         }
         PlaySoundEffect(0xc);
     }
-    if (v1->mUnk_30 < 0x14) {
+    if (work->mFoodCount < 0x14) {
         for (i = 0; i < 6; i++) {
-            if (a0 == i) {
+            if (button == i) {
                 for (j = 0; j < 0x14; j++) {
-                    if (v1->mUnk_38[j] == 0) {
+                    if (work->mFoodUsed[j] == 0) {
                         k = j;
-                        v1->mUnk_38[j] = 1;
+                        work->mFoodUsed[j] = TRUE;
                         break;
                     }
                 }
                 if (k == -1) {
                     break;
                 }
-                SetPictureCell(data_0210ef60.mUnk_00[k], i + 0xe);
+                SetPictureCell(gArrangePlatePictures.mFoodPictures[k], i + 0xe);
                 do {
-                    r = GetRandomState();
-                    r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
-                    data_0210ef60.mUnk_00[k]->mX = (u16) ((r->mValue >> 0x10) * 0xa0 >> 0x10) + 0x30;
-                    r = GetRandomState();
-                    r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
-                    data_0210ef60.mUnk_00[k]->mY = (u16) ((r->mValue >> 0x10) * 0x78 >> 0x10) + 0x24;
-                } while (func_02045404(data_0210ef60.mUnk_00[k]->mX, data_0210ef60.mUnk_00[k]->mY) == 0);
-                data_0210ef38[v1->mUnk_30] = k;
-                data_0210ef60.mUnk_00[k]->mPriority = 0x30 - v1->mUnk_30;
+                    random = GetRandomState();
+                    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                    gArrangePlatePictures.mFoodPictures[k]->mX = (u16) ((random->mValue >> 0x10) * 0xa0 >> 0x10) + 0x30;
+                    random = GetRandomState();
+                    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                    gArrangePlatePictures.mFoodPictures[k]->mY = (u16) ((random->mValue >> 0x10) * 0x78 >> 0x10) + 0x24;
+                } while (ArrangePlateIsOnPlate(gArrangePlatePictures.mFoodPictures[k]->mX,
+                                               gArrangePlatePictures.mFoodPictures[k]->mY) == 0);
+                gArrangePlateFoodOrder[work->mFoodCount] = k;
+                gArrangePlatePictures.mFoodPictures[k]->mPriority = 0x30 - work->mFoodCount;
                 PlaySoundEffect(0xc);
-                v1->mUnk_30++;
+                work->mFoodCount++;
             }
         }
     }
-    if (v1->mUnk_30 == 0x14 && (v1->mUnk_24 & 2) == 0) {
+    if (work->mFoodCount == 0x14 && (work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) == 0) {
         for (i = 0; i < 6; i++) {
             func_0206d788(i);
         }
-        v1->mUnk_24 |= 2;
+        work->mFlags |= ARRANGE_PLATE_FLAG_FOOD_FULL;
     }
-    if (data_020b8bec[data_0210ef28] == 1) {
-        for (i = 0; i < v1->mUnk_32; i++) {
-            if (data_0210ef60.mUnk_00[(s16) (data_0210ef2c[i] + 0x15)]->mX - 0x18 <= v2->mX &&
-                v2->mX <= data_0210ef60.mUnk_00[(s16) (data_0210ef2c[i] + 0x15)]->mX + 0x18 &&
-                data_0210ef60.mUnk_00[(s16) (data_0210ef2c[i] + 0x15)]->mY - 0x20 <= v2->mY &&
-                v2->mY <= data_0210ef60.mUnk_00[(s16) (data_0210ef2c[i] + 0x15)]->mY - 8 && v3->mPressed == 1) {
-                v1->mUnk_24 |= 0x10;
-                v1->mUnk_36 = data_0210ef2c[i] + 0x15;
-                data_0210ef60.mUnk_00[data_0210ef2c[i] + 0x15]->mPriority = 0;
+    if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
+        for (i = 0; i < work->mStandingCount; i++) {
+            if (gArrangePlatePictures.mFoodPictures[(s16) (gArrangePlateStandingOrder[i] + 0x15)]->mX - 0x18 <=
+                    touch->mX &&
+                touch->mX <=
+                    gArrangePlatePictures.mFoodPictures[(s16) (gArrangePlateStandingOrder[i] + 0x15)]->mX + 0x18 &&
+                gArrangePlatePictures.mFoodPictures[(s16) (gArrangePlateStandingOrder[i] + 0x15)]->mY - 0x20 <=
+                    touch->mY &&
+                touch->mY <=
+                    gArrangePlatePictures.mFoodPictures[(s16) (gArrangePlateStandingOrder[i] + 0x15)]->mY - 8 &&
+                pressed->mPressed == 1) {
+                work->mFlags |= ARRANGE_PLATE_FLAG_DRAG_STANDING;
+                work->mDragIndex = gArrangePlateStandingOrder[i] + 0x15;
+                gArrangePlatePictures.mFoodPictures[gArrangePlateStandingOrder[i] + 0x15]->mPriority = 0;
                 PlaySoundEffect(0xb);
-                v1->mUnk_00 = func_02045678;
+                work->mUpdateCallback = ArrangePlateDrag;
                 return;
             }
         }
     }
-    i = func_0204556c();
+    i = ArrangePlatePickFood();
     if (i != -1) {
-        v1->mUnk_34 = i;
-        v1->mUnk_36 = (u16) i;
-        data_0210ef60.mUnk_00[i]->mPriority = 6;
-        v1->mUnk_24 |= 8;
+        work->mPickedFood = i;
+        work->mDragIndex = (u16) i;
+        gArrangePlatePictures.mFoodPictures[i]->mPriority = 6;
+        work->mFlags |= ARRANGE_PLATE_FLAG_DRAG_FOOD;
         PlaySoundEffect(0xb);
-        v1->mUnk_00 = func_02045678;
+        work->mUpdateCallback = ArrangePlateDrag;
         return;
     }
-    if (IsPicturePressed(data_0210ef60.mUnk_50, 0) != 0) {
-        v1->mUnk_24 |= 4;
-        v1->mUnk_36 = 0x14;
+    if (IsPicturePressed(gArrangePlatePictures.mSinglePiecePicture, FALSE) != FALSE) {
+        work->mFlags |= ARRANGE_PLATE_FLAG_DRAG_SINGLE;
+        work->mDragIndex = 0x14;
         PlaySoundEffect(0xb);
-        v1->mUnk_00 = func_02045678;
+        work->mUpdateCallback = ArrangePlateDrag;
     }
 }
 
-void func_02045844(void) {
-    struct Unk02045a80Z *v1;
-    struct TouchPoint *v3;
+void ArrangePlatePlayRemove(void) {
+    struct ArrangePlateWork *work;
+    struct TouchPoint *pressed;
     s32 i;
-    struct TouchState *v2;
+    struct TouchState *touch;
     s32 j;
     s32 k;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = GetPressedTouch();
-    if (data_020b8bec[data_0210ef28] == 1) {
-        for (i = 0; i < v1->mUnk_32; i++) {
-            j = data_0210ef2c[i];
-            if (data_0210ef60.mUnk_00[(s16) (j + 0x15)]->mX - 0x18 <= v2->mX &&
-                v2->mX <= data_0210ef60.mUnk_00[(s16) (j + 0x15)]->mX + 0x18 &&
-                data_0210ef60.mUnk_00[(s16) (j + 0x15)]->mY - 0x20 <= v2->mY &&
-                v2->mY <= data_0210ef60.mUnk_00[(s16) (j + 0x15)]->mY - 8 && v3->mPressed == 1) {
-                for (; j < v1->mUnk_32 - 1; j++) {
-                    data_0210ef60.mUnk_00[j + 0x15]->mX = data_0210ef60.mUnk_00[j + 0x16]->mX;
-                    data_0210ef60.mUnk_00[j + 0x15]->mY = data_0210ef60.mUnk_00[j + 0x16]->mY;
-                    data_0210ef60.mUnk_00[j + 0x15]->mPriority = data_0210ef60.mUnk_00[j + 0x16]->mPriority;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    pressed = GetPressedTouch();
+    if (gArrangePlateHasStandingFood[gArrangePlateVariant] == 1) {
+        for (i = 0; i < work->mStandingCount; i++) {
+            j = gArrangePlateStandingOrder[i];
+            if (gArrangePlatePictures.mFoodPictures[(s16) (j + 0x15)]->mX - 0x18 <= touch->mX &&
+                touch->mX <= gArrangePlatePictures.mFoodPictures[(s16) (j + 0x15)]->mX + 0x18 &&
+                gArrangePlatePictures.mFoodPictures[(s16) (j + 0x15)]->mY - 0x20 <= touch->mY &&
+                touch->mY <= gArrangePlatePictures.mFoodPictures[(s16) (j + 0x15)]->mY - 8 && pressed->mPressed == 1) {
+                for (; j < work->mStandingCount - 1; j++) {
+                    gArrangePlatePictures.mFoodPictures[j + 0x15]->mX =
+                        gArrangePlatePictures.mFoodPictures[j + 0x16]->mX;
+                    gArrangePlatePictures.mFoodPictures[j + 0x15]->mY =
+                        gArrangePlatePictures.mFoodPictures[j + 0x16]->mY;
+                    gArrangePlatePictures.mFoodPictures[j + 0x15]->mPriority =
+                        gArrangePlatePictures.mFoodPictures[j + 0x16]->mPriority;
                 }
-                data_0210ef60.mUnk_00[v1->mUnk_32 + 0x14]->mX = -0x64;
-                v1->mUnk_32--;
-                for (k = 0; k < v1->mUnk_32; k++) {
-                    data_0210ef2c[k] = k;
+                gArrangePlatePictures.mFoodPictures[work->mStandingCount + 0x14]->mX = -0x64;
+                work->mStandingCount--;
+                for (k = 0; k < work->mStandingCount; k++) {
+                    gArrangePlateStandingOrder[k] = k;
                 }
                 PlaySoundEffect(0x16);
-                func_020454a0();
+                ArrangePlateSortStandingFood();
                 return;
             }
         }
     }
-    i = func_0204556c();
+    i = ArrangePlatePickFood();
     if (i != -1) {
-        data_0210ef60.mUnk_00[i]->mX = -0x32;
-        v1->mUnk_38[i] = 0;
-        v1->mUnk_30--;
+        gArrangePlatePictures.mFoodPictures[i]->mX = -0x32;
+        work->mFoodUsed[i] = FALSE;
+        work->mFoodCount--;
         PlaySoundEffect(0x16);
-        if (v1->mUnk_24 & 2) {
-            v1->mUnk_24 &= 0xfffd;
+        if (work->mFlags & ARRANGE_PLATE_FLAG_FOOD_FULL) {
+            work->mFlags &= (0xffff & ~ARRANGE_PLATE_FLAG_FOOD_FULL);
         }
         return;
     }
-    if (IsPicturePressed(data_0210ef60.mUnk_50, 0) != 0) {
-        data_0210ef60.mUnk_50->mY = -0x50;
-        if (v1->mUnk_24 & 1) {
-            v1->mUnk_24 &= 0xfffe;
+    if (IsPicturePressed(gArrangePlatePictures.mSinglePiecePicture, FALSE) != FALSE) {
+        gArrangePlatePictures.mSinglePiecePicture->mY = -0x50;
+        if (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) {
+            work->mFlags &= (0xffff & ~ARRANGE_PLATE_FLAG_SINGLE_PLACED);
         }
         PlaySoundEffect(0x16);
     }
 }
 
-void func_02045678(void) {
-    struct Unk02045a80Z *v1;
-    struct TouchState *v2;
-    u16 v3;
+void ArrangePlateDrag(void) {
+    struct ArrangePlateWork *work;
+    struct TouchState *touch;
+    u16 touchY;
     s32 x;
     s32 y;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    v3 = v2->mY;
-    if (v2->mTouch != 1) {
-        if (v1->mUnk_24 & 8) {
-            data_0210ef38[v1->mUnk_30 - 1] = v1->mUnk_34;
-            data_0210ef60.mUnk_00[v1->mUnk_34]->mPriority = 0x30 - (v1->mUnk_30 - 1);
+    work = GetCurrentTask();
+    touch = GetTouch();
+    touchY = touch->mY;
+    if (touch->mTouch != 1) {
+        if (work->mFlags & ARRANGE_PLATE_FLAG_DRAG_FOOD) {
+            gArrangePlateFoodOrder[work->mFoodCount - 1] = work->mPickedFood;
+            gArrangePlatePictures.mFoodPictures[work->mPickedFood]->mPriority = 0x30 - (work->mFoodCount - 1);
         }
-        if (v1->mUnk_24 & 0x10) {
-            func_020454a0();
+        if (work->mFlags & ARRANGE_PLATE_FLAG_DRAG_STANDING) {
+            ArrangePlateSortStandingFood();
         }
-        if (v1->mUnk_24 & 4) {
-            v1->mUnk_24 &= 0xfffb;
+        if (work->mFlags & ARRANGE_PLATE_FLAG_DRAG_SINGLE) {
+            work->mFlags &= (0xffff & ~ARRANGE_PLATE_FLAG_DRAG_SINGLE);
         }
-        if (v1->mUnk_24 & 8) {
-            v1->mUnk_24 &= 0xfff7;
+        if (work->mFlags & ARRANGE_PLATE_FLAG_DRAG_FOOD) {
+            work->mFlags &= (0xffff & ~ARRANGE_PLATE_FLAG_DRAG_FOOD);
         }
-        if (v1->mUnk_24 & 0x10) {
-            v1->mUnk_24 &= 0xffef;
+        if (work->mFlags & ARRANGE_PLATE_FLAG_DRAG_STANDING) {
+            work->mFlags &= (0xffff & ~ARRANGE_PLATE_FLAG_DRAG_STANDING);
         }
-        v1->mUnk_00 = func_02045f20;
+        work->mUpdateCallback = ArrangePlatePlay;
         return;
     }
-    if (v1->mUnk_36 >= 0x15 && v1->mUnk_36 <= 0x1a) {
-        v3 += 0x10;
+    if (work->mDragIndex >= 0x15 && work->mDragIndex <= 0x1a) {
+        touchY += 0x10;
     }
-    if (func_02045404(v2->mX, v3) != 0) {
-        data_0210ef60.mUnk_00[v1->mUnk_36]->mX = v2->mX;
-        data_0210ef60.mUnk_00[v1->mUnk_36]->mY = v3;
+    if (ArrangePlateIsOnPlate(touch->mX, touchY) != 0) {
+        gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mX = touch->mX;
+        gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mY = touchY;
         return;
     }
-    x = v2->mX - 0x80;
-    y = v3 - 0x60;
-    data_0210ef60.mUnk_00[v1->mUnk_36]->mX =
+    x = touch->mX - 0x80;
+    y = touchY - 0x60;
+    gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mX =
         data_0207c53c->mUnk_00[(FX_Atan2Idx(y, x) >> 4) * 2 + 1] * 0x50 / 0x1000 + 0x80;
-    data_0210ef60.mUnk_00[v1->mUnk_36]->mY =
+    gArrangePlatePictures.mFoodPictures[work->mDragIndex]->mY =
         data_0207c53c->mUnk_00[(FX_Atan2Idx(y, x) >> 4) * 2] * 0x3c / 0x1000 + 0x60;
 }
 
-void func_02045644(void) {
-    struct Unk02031a8cZ *v1;
+void ArrangePlateWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-s32 func_0204556c(void) {
-    struct Unk02045a80Z *v1;
-    s32 v3;
-    s32 v2;
-    s32 v4;
+// Takes the topmost pressed food out of the draw order and returns it, or -1.
+s32 ArrangePlatePickFood(void) {
+    struct ArrangePlateWork *work;
+    s32 orderIndex;
+    s32 found;
+    s32 food;
 
-    v1 = GetCurrentTask();
-    v2 = -1;
-    for (v3 = v1->mUnk_30 - 1; v3 >= 0; v3--) {
-        if (IsPicturePressed(data_0210ef60.mUnk_00[data_0210ef38[v3]], 0) != 0) {
-            v2 = v3;
-            v4 = data_0210ef38[v3];
+    work = GetCurrentTask();
+    found = -1;
+    for (orderIndex = work->mFoodCount - 1; orderIndex >= 0; orderIndex--) {
+        if (IsPicturePressed(gArrangePlatePictures.mFoodPictures[gArrangePlateFoodOrder[orderIndex]], FALSE) != FALSE) {
+            found = orderIndex;
+            food = gArrangePlateFoodOrder[orderIndex];
             break;
         }
     }
-    if (v2 == -1) {
+    if (found == -1) {
         return -1;
     }
-    for (; v2 < v1->mUnk_30 - 1; v2++) {
-        data_0210ef38[v2] = data_0210ef38[v2 + 1];
-        data_0210ef60.mUnk_00[data_0210ef38[v2]]->mPriority = 0x30 - v2;
+    for (; found < work->mFoodCount - 1; found++) {
+        gArrangePlateFoodOrder[found] = gArrangePlateFoodOrder[found + 1];
+        gArrangePlatePictures.mFoodPictures[gArrangePlateFoodOrder[found]]->mPriority = 0x30 - found;
     }
-    data_0210ef38[v1->mUnk_30 - 1] = -1;
-    return v4;
+    gArrangePlateFoodOrder[work->mFoodCount - 1] = -1;
+    return food;
 }
 
-void func_020454a0(void) {
-    struct Unk02045a80Z *v1;
+void ArrangePlateSortStandingFood(void) {
+    struct ArrangePlateWork *work;
     s32 i;
     s32 j;
-    s16 a;
-    s16 b;
+    s16 first;
+    s16 second;
 
-    v1 = GetCurrentTask();
-    for (i = 0; i < v1->mUnk_32 - 1; i++) {
-        for (j = i + 1; j < v1->mUnk_32; j++) {
-            b = data_0210ef2c[j];
-            a = data_0210ef2c[i];
-            if (data_0210ef60.mUnk_00[a + 0x15]->mY < data_0210ef60.mUnk_00[b + 0x15]->mY) {
-                data_0210ef2c[i] = b;
-                data_0210ef2c[j] = a;
+    work = GetCurrentTask();
+    for (i = 0; i < work->mStandingCount - 1; i++) {
+        for (j = i + 1; j < work->mStandingCount; j++) {
+            second = gArrangePlateStandingOrder[j];
+            first = gArrangePlateStandingOrder[i];
+            if (gArrangePlatePictures.mFoodPictures[first + 0x15]->mY <
+                gArrangePlatePictures.mFoodPictures[second + 0x15]->mY) {
+                gArrangePlateStandingOrder[i] = second;
+                gArrangePlateStandingOrder[j] = first;
             }
         }
     }
-    for (i = 0; i < v1->mUnk_32; i++) {
-        data_0210ef60.mUnk_00[data_0210ef2c[i] + 0x15]->mPriority = i + 0xa;
+    for (i = 0; i < work->mStandingCount; i++) {
+        gArrangePlatePictures.mFoodPictures[gArrangePlateStandingOrder[i] + 0x15]->mPriority = i + 0xa;
     }
 }
 
-s32 func_02045404(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v6;
-    s32 v2;
-    s32 v5;
+// TRUE when the point is nearer the screen centre than the 0x50 by 0x3c ellipse point at its angle.
+BOOL ArrangePlateIsOnPlate(s32 pointX, s32 pointY) {
+    s32 offsetX;
+    s32 edgeX;
+    s32 offsetY;
+    s32 edgeY;
 
-    v1 = a0 - 0x80;
-    v6 = data_0207c53c->mUnk_00[(FX_Atan2Idx(a1 - 0x60, v1) >> 4) * 2 + 1] * 0x50 / 0x1000;
-    v2 = a1 - 0x60;
-    v5 = data_0207c53c->mUnk_00[(FX_Atan2Idx(v2, v1) >> 4) * 2] * 0x3c / 0x1000;
-    return v1 * v1 + v2 * v2 < v6 * v6 + v5 * v5;
+    offsetX = pointX - 0x80;
+    edgeX = data_0207c53c->mUnk_00[(FX_Atan2Idx(pointY - 0x60, offsetX) >> 4) * 2 + 1] * 0x50 / 0x1000;
+    offsetY = pointY - 0x60;
+    edgeY = data_0207c53c->mUnk_00[(FX_Atan2Idx(offsetY, offsetX) >> 4) * 2] * 0x3c / 0x1000;
+    return offsetX * offsetX + offsetY * offsetY < edgeX * edgeX + edgeY * edgeY;
 }

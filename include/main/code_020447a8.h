@@ -8,91 +8,93 @@
 struct Unk020448a8Z;
 struct Unk02044ca0Z;
 struct Unk02044db0Z;
-struct Unk02044df4W;
+struct CutShapePictures;
 struct Unk02044df4Z;
-struct Unk02045158Z;
-struct Unk020b8788;
+struct CutShapeWork;
+struct AddToppingsPalettePath;
 struct PictureFiles;
 struct Unk0210bc6c;
+#define CUT_SHAPE_FLAG_CUT_STARTED 1
+#define CUT_SHAPE_FLAG_BUBBLE_HIDDEN 2
 
 struct Unk020448a8Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mToggleTimer;
+    /* 2c */ s32 mButtonTimer;
+    /* 30 */ u16 mPlacedCount;
 };
 
 struct Unk02044ca0Z {
     /* 00 */ s32 pad_00[11];
-    /* 2c */ s16 mUnk_2c;
+    /* 2c */ s16 mCutCount;
 };
 
 struct Unk02044db0Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ u8 pad_04[0x2a];
-    /* 2e */ s16 mUnk_2e;
+    /* 2e */ s16 mCleanCount;
 };
 
-struct Unk02044df4W {
-    /* 000 */ struct Unk0210bc6c *mUnk_00[202];
-    /* 328 */ struct Unk0210bc6c *mUnk_328;
+struct CutShapePictures {
+    /* 000 */ struct Unk0210bc6c *mPictures[202];
+    /* 328 */ struct Unk0210bc6c *mCutterPicture;
 };
 
 struct Unk02044df4Z {
     /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ s32 pad_28[1];
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
+    /* 2c */ s16 mCutCount;
+    /* 2e */ s16 mCleanCount;
 };
 
-struct Unk02045158Z {
-    /* 00 */ void (*mUnk_00)();
+struct CutShapeWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mFlags;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
+    /* 2c */ u16 mCutCount;
+    /* 2e */ u16 mCleanCount;
 };
 
-struct Unk020b8788 {
+struct AddToppingsPalettePath {
     /* 00 */ u8 pad_00[0x19];
-    /* 19 */ u8 mUnk_19[0x4];
+    /* 19 */ u8 mSuffix[0x4];
 };
 
-extern struct Unk020b8788 data_020b8788;
-extern u8 data_020b87a8[];
-extern u8 data_020b87b0[];
-extern u8 data_020b87b8[];
-extern u8 data_020b87c0[];
-extern u8 data_020b8a04[];
-extern struct PictureFiles data_0210e9f4;
-extern struct PictureFiles data_0210eac4;
-extern struct PictureFiles data_0210eb2c;
-extern struct PictureFiles data_0210eb94;
-extern struct Unk02044df4W data_0210ebfc;
-extern struct PictureFiles data_0210f03c;
+extern struct AddToppingsPalettePath gAddToppingsBgPalettePath;
+extern u8 gAddToppingsNcgrFormat[];
+extern u8 gAddToppingsNscrFormat[];
+extern u8 gAddToppingsNclrFormat[];
+extern u8 gAddToppingsBgPaletteName[];
+extern u8 gCutShapeBgPaletteName[];
+extern struct PictureFiles gAddToppingsMainFontFiles;
+extern struct PictureFiles gCutShapeSp10Files;
+extern struct PictureFiles gCutShapeOj00Files;
+extern struct PictureFiles gCutShapeFontFiles;
+extern struct CutShapePictures gCutShapePictures;
+extern struct PictureFiles gArrangePlateSp10Files;
 
-void func_020447a8(void);
-void func_020448a8(void);
-void func_02044914(void);
-s32 func_020449c0(void);
-void func_02044b4c(void);
-void func_02044ba4(void);
-s32 func_02044c4c(struct Unk0210bc6c *a0, struct Unk0210bc6c *a1, s32 a2, s32 a3);
-s32 func_02044ca0(s32 a0);
-void func_02044d7c(void);
-void func_02044db0(void);
-void func_02044df4(void);
-void func_02044fd8(void);
-s32 func_020450dc(void);
-void func_020450f0(void);
-void func_02045158(void);
-void func_020451bc(void);
-void func_020451f0(void);
-s32 func_02045270(void);
-void func_02045318(void);
-void func_02045354(void);
-void func_020453e0(void);
+void AddToppingsWaitStart(void);
+void AddToppingsStart(void);
+void AddToppingsLoad(void);
+s32 AddToppingsLoadScreen(void);
+void AddToppingsExit(void);
+void AddToppingsInit(void);
+BOOL CutShapeIsOverlapping(struct Unk0210bc6c *first, struct Unk0210bc6c *second, s32 firstRadius, s32 secondRadius);
+BOOL CutShapeFits(s32 radius);
+void CutShapeWaitEnd(void);
+void CutShapeSetResult(void);
+void CutShapePlay(void);
+void CutShapeCreatePictures(void);
+s32 CutShapePrintTitle(void);
+void CutShapeWaitStart(void);
+void CutShapeStart(void);
+void CutShapeRelease(void);
+void CutShapeLoad(void);
+s32 CutShapeLoadScreen(void);
+void CutShapeExit(void);
+void CutShapeInit(void);
+void ArrangePlateReleaseFood(void);

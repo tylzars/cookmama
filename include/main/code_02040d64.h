@@ -77,7 +77,7 @@ extern u8 gCookAmountBgPaletteName[];
 extern char gCookAmountMamaText[];
 extern struct PictureFiles gCookAmountSp10Files;
 extern struct PictureFiles gCookAmountFontFiles;
-extern struct Unk0210bc6c *data_0210e3a8[0x1c];
+extern struct Unk0210bc6c *gCoatFoodsPictures[0x1c];
 
 void CookAmountCreatePictures(void);
 s32 CookAmountPrintTitle(void);

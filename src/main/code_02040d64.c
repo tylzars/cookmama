@@ -62,18 +62,18 @@ void CoatFoodsUpdateSpin(void) {
     if (CoatFoodsAbs(work->mSpinSpeed) > 0) {
         amount = (CoatFoodsAbs(work->mSpinSpeed) + 1) * 0x64;
         if (work->mAngleIncreasing == 0) {
-            picture = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_28;
+            picture = (*(struct Unk020416dcW *) gCoatFoodsPictures).mUnk_28;
             picture->mUnk_10 = CoatFoodsSubAngle(picture->mUnk_10, amount);
             amount = (CoatFoodsAbs(work->mSpinSpeed) + 1) * 0xc8;
-            piece = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_00[index];
+            piece = (*(struct Unk020416dcW *) gCoatFoodsPictures).mUnk_00[index];
             if (piece->mUnk_06 == 0xbe && piece->mUnk_08 == 0x87) {
                 piece->mUnk_10 = CoatFoodsSubAngle(piece->mUnk_10, amount);
             }
         } else {
-            picture = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_28;
+            picture = (*(struct Unk020416dcW *) gCoatFoodsPictures).mUnk_28;
             picture->mUnk_10 = CoatFoodsAddAngle(picture->mUnk_10, amount);
             amount = (CoatFoodsAbs(work->mSpinSpeed) + 1) * 0xc8;
-            piece = (*(struct Unk020416dcW *) data_0210e3a8).mUnk_00[index];
+            piece = (*(struct Unk020416dcW *) gCoatFoodsPictures).mUnk_00[index];
             if (piece->mUnk_06 == 0xbe && piece->mUnk_08 == 0x87) {
                 piece->mUnk_10 = CoatFoodsAddAngle(amount, piece->mUnk_10);
             }
@@ -96,16 +96,16 @@ void CoatFoodsGrowPicture(void) {
     struct Unk02041654Y *third;
 
     work = GetCurrentTask();
-    picture = ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb];
+    picture = ((struct Unk02041654Y **) gCoatFoodsPictures)[work->mStirFrames + 0xb];
     picture->mUnk_0c = picture->mUnk_0c + 0xc8;
-    second = ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb];
+    second = ((struct Unk02041654Y **) gCoatFoodsPictures)[work->mStirFrames + 0xb];
     second->mUnk_0e = second->mUnk_0e + 0xc8;
-    third = ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb];
+    third = ((struct Unk02041654Y **) gCoatFoodsPictures)[work->mStirFrames + 0xb];
     if (third->mUnk_0c < 0x1000) {
         return;
     }
     third->mUnk_0c = 0x1000;
-    ((struct Unk02041654Y **) data_0210e3a8)[work->mStirFrames + 0xb]->mUnk_0e = 0x1000;
+    ((struct Unk02041654Y **) gCoatFoodsPictures)[work->mStirFrames + 0xb]->mUnk_0e = 0x1000;
     work->mRemoveRequested = TRUE;
 }
 

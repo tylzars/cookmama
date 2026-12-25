@@ -9,19 +9,20 @@ struct Unk02045f20Z;
 struct Unk0204654cY;
 struct Unk0204654cZ;
 struct Unk0204684cZ;
-struct Unk020468ccT;
-struct Unk020468ccZ;
+struct PourHotWaterPictures;
+struct PourHotWaterWork;
 struct PictureFiles;
 struct Unk0210bc6c;
+#define POUR_HOT_WATER_FLAG_POURING 1
 
 struct Unk02045f20Z {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mToggleTimer;
+    /* 2c */ s32 mButtonTimer;
+    /* 30 */ s16 mFoodCount;
+    /* 32 */ s16 mStandingCount;
 };
 
 struct Unk0204654cZ {
@@ -30,55 +31,55 @@ struct Unk0204654cZ {
 
 struct Unk0204654cY {
     /* 00 */ struct Unk0204654cZ mUnk_00[18];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mToggleTimer;
+    /* 2c */ s32 mButtonTimer;
+    /* 30 */ u16 mFoodCount;
+    /* 32 */ u16 mStandingCount;
     /* 34 */ u8 pad_34[0x4];
-    /* 38 */ u16 mUnk_38[0x14];
+    /* 38 */ u16 mFoodUsed[0x14];
 };
 
 struct Unk0204684cZ {
-    /* 00 */ void (*mUnk_00)();
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[8];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
+    /* 24 */ s16 mGoalLevel;
+    /* 26 */ s16 mLevel;
 };
 
-struct Unk020468ccT {
-    /* 00 */ struct Unk0210bc6c *mUnk_00[10];
-    /* 28 */ struct Unk0210bc6c *mUnk_28;
-    /* 2c */ struct Unk0210bc6c *mUnk_2c;
-    /* 30 */ struct Unk0210bc6c *mUnk_30;
+struct PourHotWaterPictures {
+    /* 00 */ struct Unk0210bc6c *mPictures[10];
+    /* 28 */ struct Unk0210bc6c *mStreamPicture;
+    /* 2c */ struct Unk0210bc6c *mSurfacePicture;
+    /* 30 */ struct Unk0210bc6c *mOverflowPicture;
     /* 34 */ struct Unk0210bc6c *mUnk_34;
     /* 38 */ struct Unk0210bc6c *mUnk_38;
-    /* 3c */ struct Unk0210bc6c *mUnk_3c;
+    /* 3c */ struct Unk0210bc6c *mPotPicture;
 };
 
-struct Unk020468ccZ {
+struct PourHotWaterWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mPourFrames;
+    /* 20 */ s32 mFlags;
     /* 24 */ u8 pad_24[0x2];
-    /* 26 */ s16 mUnk_26;
+    /* 26 */ s16 mLevel;
 };
 
-extern s16 data_020b8c10[];
-extern struct PictureFiles data_0210efd4;
-extern struct PictureFiles data_0210f0a4;
-extern struct PictureFiles data_0210f10c;
-extern struct Unk020468ccT data_0210f174;
+extern s16 gPourHotWaterHeights[];
+extern struct PictureFiles gArrangePlateKsp02Files;
+extern struct PictureFiles gArrangePlateMainFontFiles;
+extern struct PictureFiles gArrangePlateFontFiles;
+extern struct PourHotWaterPictures gPourHotWaterPictures;
 
-void func_02045f20(void);
-void func_0204624c(void);
-s32 func_0204642c(void);
-void func_02046440(void);
-void func_0204654c(void);
-void func_020465b8(void);
-s32 func_02046654(void);
-void func_020466c0(void);
-void func_02046750(void);
-void func_02046818(void);
-void func_0204684c(void);
-void func_020468cc(void);
+void ArrangePlatePlay(void);
+void ArrangePlateCreatePictures(void);
+s32 ArrangePlatePrintTitle(void);
+void ArrangePlateWaitStart(void);
+void ArrangePlateStart(void);
+void ArrangePlateLoad(void);
+s32 ArrangePlateLoadScreen(void);
+void ArrangePlateExit(void);
+void ArrangePlateInit(void);
+void PourHotWaterWaitEnd(void);
+void PourHotWaterSetResult(void);
+void PourHotWaterPlay(void);

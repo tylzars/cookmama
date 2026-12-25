@@ -22,381 +22,383 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk020b855c data_020b855c[3] = {{0, 10, 6, 128, 96}, {1, 11, 5, 128, 96}, {2, 12, 3, 128, 96}};
+struct AddToppingsLayout gAddToppingsLayouts[3] = {{0, 10, 6, 128, 96}, {1, 11, 5, 128, 96}, {2, 12, 3, 128, 96}};
 
-s32 data_0210e7d4;
-s16 data_0210e7d8[40];
-s32 data_0210e828[30];
-struct Unk0210bc6c *data_0210e8a0[0x21];
-struct PictureFiles data_0210e924;
-struct PictureFiles data_0210e98c;
+s32 gAddToppingsVariant;
+s16 gAddToppingsOrder[40];
+s32 gAddToppingsPieceUsed[30];
+struct Unk0210bc6c *gAddToppingsPictures[0x21];
+struct PictureFiles gAddToppingsSp10Files;
+struct PictureFiles gAddToppingsSp13Files;
 
-s32 func_02044794(void) {
-    return PrintStepTitle(&data_0210ea5c);
+s32 AddToppingsPrintTitle(void) {
+    return PrintStepTitle(&gAddToppingsFontFiles);
 }
 
-void func_020446ac(void) {
-    s32 v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
+void AddToppingsCreatePictures(void) {
+    s32 i;
+    struct Unk0210bc6c *finishPicture;
+    struct Unk0210bc6c *removeModePicture;
 
     GetCurrentTask();
-    for (v1 = 0; v1 < 0x1e; v1++) {
-        data_0210e8a0[v1] = CreatePicture(1, &data_0210e924, 9, -1, 0);
-        PlacePicture(data_0210e8a0[v1], -0x64, 0x10, 0x21);
+    for (i = 0; i < 0x1e; i++) {
+        gAddToppingsPictures[i] = CreatePicture(1, &gAddToppingsSp10Files, 9, -1, 0);
+        PlacePicture(gAddToppingsPictures[i], -0x64, 0x10, 0x21);
     }
-    v2 = CreatePicture(1, &data_0210e924, 0xe, -1, 0);
-    data_0210e8a0[0x1e] = v2;
-    PlacePicture(v2, 0x1e, 0xa0, 0x21);
-    v3 = CreatePicture(1, &data_0210e924, 0x11, -1, 0);
-    data_0210e8a0[0x20] = v3;
-    PlacePicture(v3, 0x80, 0x83, 2);
+    finishPicture = CreatePicture(1, &gAddToppingsSp10Files, 0xe, -1, 0);
+    gAddToppingsPictures[0x1e] = finishPicture;
+    PlacePicture(finishPicture, 0x1e, 0xa0, 0x21);
+    removeModePicture = CreatePicture(1, &gAddToppingsSp10Files, 0x11, -1, 0);
+    gAddToppingsPictures[0x20] = removeModePicture;
+    PlacePicture(removeModePicture, 0x80, 0x83, 2);
 }
 
-void func_020445d8(void) {
-    void (**v1)();
-    struct Unk0210bc6c *v2;
-    s32 v4;
-    s32 v5;
+void AddToppingsWaitCenterPicture(void) {
+    void (**work)();
+    struct Unk0210bc6c *centerPicture;
+    s32 x;
+    s32 y;
 
-    v1 = GetCurrentTask();
-    if (IsPicturePressed(data_0210e8a0[0x1e], 0) != 0) {
-        SetPictureCell(data_0210e8a0[0x1e], 0xf);
+    work = GetCurrentTask();
+    if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
+        SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
         func_0203773c(2);
-        *v1 = func_02043ba4;
+        *work = AddToppingsWaitEnd;
         return;
     }
     if (func_0206d7c8() != 0) {
         return;
     }
-    v2 = CreatePicture(1, &data_0210e98c, -1, 0, 0);
-    v4 = data_020b855c[data_0210e7d4].mUnk_06;
-    v5 = data_020b855c[data_0210e7d4].mUnk_08;
-    data_0210e8a0[0x1f] = v2;
-    PlacePicture(v2, v4, v5, 0x22);
-    *v1 = func_020444b8;
+    centerPicture = CreatePicture(1, &gAddToppingsSp13Files, -1, 0, 0);
+    x = gAddToppingsLayouts[gAddToppingsVariant].mCenterX;
+    y = gAddToppingsLayouts[gAddToppingsVariant].mCenterY;
+    gAddToppingsPictures[0x1f] = centerPicture;
+    PlacePicture(centerPicture, x, y, 0x22);
+    *work = AddToppingsShowButtons;
 }
 
-void func_020444b8(void) {
-    struct Unk02044204Z *v1;
-    s32 v2;
-    s32 v3;
+void AddToppingsShowButtons(void) {
+    struct AddToppingsWork *work;
+    s32 i;
+    s32 y;
 
-    v1 = GetCurrentTask();
-    if (IsPicturePressed(data_0210e8a0[0x1e], 0) != 0) {
-        SetPictureCell(data_0210e8a0[0x1e], 0xf);
+    work = GetCurrentTask();
+    if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
+        SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
         func_0203773c(2);
-        v1->mUnk_00 = func_02043ba4;
+        work->mUpdateCallback = AddToppingsWaitEnd;
         return;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (v1->mUnk_28 < 0x23) {
+    work->mToggleTimer = work->mToggleTimer + 1;
+    if (work->mToggleTimer < 0x23) {
         return;
     }
-    v2 = 0;
-    v1->mUnk_28 = v2;
-    if (data_020b855c[data_0210e7d4].mUnk_04 > 0) {
-        v3 = 0x10;
+    i = 0;
+    work->mToggleTimer = i;
+    if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
+        y = 0x10;
         do {
-            func_0206d8e0(v2, &data_0210e924, 0xf0, v3, v2 + 2);
-            v2++;
-            v3 += 0x20;
-        } while (v2 < data_020b855c[data_0210e7d4].mUnk_04);
+            func_0206d8e0(i, &gAddToppingsSp10Files, 0xf0, y, i + 2);
+            i++;
+            y += 0x20;
+        } while (i < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
     }
-    func_0206d8e0(0xa, &data_0210e924, 0x10, 0x10, 0x10);
-    v1->mUnk_00 = func_02044204;
+    func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
+    work->mUpdateCallback = AddToppingsPlay;
 }
 
-void func_02044204(void) {
-    s32 v4;
-    s32 v2;
-    struct Unk02044204Z *v1;
-    s32 v7;
-    s32 v5;
-    s32 v6;
-    s32 v3;
-    s32 v8;
+void AddToppingsPlay(void) {
+    s32 buttonTimer;
+    s32 result;
+    struct AddToppingsWork *work;
+    s32 y;
+    s32 button;
+    s32 i;
+    s32 toggleTimer;
+    s32 kind;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetTouch();
     GetPressedTouch();
-    if (IsPicturePressed(data_0210e8a0[0x1e], 0) != 0) {
+    if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
         PlaySoundEffect(1);
-        SetPictureCell(data_0210e8a0[0x1e], 0xf);
-        v2 = v1->mUnk_30 > 0 ? 0 : 2;
-        func_0203773c(v2);
-        v1->mUnk_00 = func_02043ba4;
+        SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
+        result = work->mPlacedCount > 0 ? 0 : 2;
+        func_0203773c(result);
+        work->mUpdateCallback = AddToppingsWaitEnd;
         return;
     }
-    v3 = v1->mUnk_28;
-    if (v3 > 0) {
-        v1->mUnk_28 = v3 - 1;
+    toggleTimer = work->mToggleTimer;
+    if (toggleTimer > 0) {
+        work->mToggleTimer = toggleTimer - 1;
     }
-    v4 = v1->mUnk_2c;
-    if (v4 > 0) {
-        v1->mUnk_2c = v4 - 1;
+    buttonTimer = work->mButtonTimer;
+    if (buttonTimer > 0) {
+        work->mButtonTimer = buttonTimer - 1;
     }
-    if (v1->mUnk_2c == 1) {
-        if ((v1->mUnk_24 & 2) != 0) {
-            func_0206d8e0(0xa, &data_0210e924, 0x10, 0x10, 0x12);
+    if (work->mButtonTimer == 1) {
+        if ((work->mFlags & ADD_TOPPINGS_FLAG_REMOVE_MODE) != 0) {
+            func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x12);
         } else {
-            func_0206d8e0(0xa, &data_0210e924, 0x10, 0x10, 0x10);
+            func_0206d8e0(0xa, &gAddToppingsSp10Files, 0x10, 0x10, 0x10);
         }
     }
-    v5 = func_0206d7c8();
-    if (v5 == 0xa && v1->mUnk_2c == 0) {
-        if ((v1->mUnk_24 & 2) == 0) {
-            if (v1->mUnk_30 == 0) {
+    button = func_0206d7c8();
+    if (button == 0xa && work->mButtonTimer == 0) {
+        if ((work->mFlags & ADD_TOPPINGS_FLAG_REMOVE_MODE) == 0) {
+            if (work->mPlacedCount == 0) {
                 PlaySoundEffect(4);
             } else {
                 func_0206d788(0xa);
-                v1->mUnk_28 = 0x23;
-                v1->mUnk_2c = 0x24;
+                work->mToggleTimer = 0x23;
+                work->mButtonTimer = 0x24;
                 PlaySoundEffect(0x15);
-                data_0210e8a0[0x20]->mY = 0x60;
-                v1->mUnk_24 = v1->mUnk_24 | 2;
-                if ((v1->mUnk_24 & 1) == 0) {
-                    v8 = 0;
-                    if (data_020b855c[data_0210e7d4].mUnk_04 > 0) {
+                gAddToppingsPictures[0x20]->mY = 0x60;
+                work->mFlags = work->mFlags | ADD_TOPPINGS_FLAG_REMOVE_MODE;
+                if ((work->mFlags & ADD_TOPPINGS_FLAG_FULL) == 0) {
+                    kind = 0;
+                    if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
                         do {
-                            func_0206d788(v8);
-                            v8++;
-                        } while (v8 < data_020b855c[data_0210e7d4].mUnk_04);
+                            func_0206d788(kind);
+                            kind++;
+                        } while (kind < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
                     }
                 }
             }
-        } else if (v1->mUnk_28 == 0) {
+        } else if (work->mToggleTimer == 0) {
             func_0206d788(0xa);
-            v1->mUnk_2c = 0x24;
-            data_0210e8a0[0x20]->mY = 0x83;
+            work->mButtonTimer = 0x24;
+            gAddToppingsPictures[0x20]->mY = 0x83;
             PlaySoundEffect(0x15);
-            v1->mUnk_24 = v1->mUnk_24 & 0xfffd;
-            if ((v1->mUnk_24 & 1) == 0) {
-                v6 = 0;
-                if (data_020b855c[data_0210e7d4].mUnk_04 > 0) {
-                    v7 = 0x10;
+            work->mFlags = work->mFlags & (0xffff & ~ADD_TOPPINGS_FLAG_REMOVE_MODE);
+            if ((work->mFlags & ADD_TOPPINGS_FLAG_FULL) == 0) {
+                i = 0;
+                if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
+                    y = 0x10;
                     do {
-                        func_0206d8e0(v6, &data_0210e924, 0xf0, v7, v6 + 2);
-                        v6++;
-                        v7 += 0x20;
-                    } while (v6 < data_020b855c[data_0210e7d4].mUnk_04);
+                        func_0206d8e0(i, &gAddToppingsSp10Files, 0xf0, y, i + 2);
+                        i++;
+                        y += 0x20;
+                    } while (i < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
                 }
             }
         }
     }
-    if ((v1->mUnk_24 & 2) == 0) {
-        func_02043f44(v5);
+    if ((work->mFlags & ADD_TOPPINGS_FLAG_REMOVE_MODE) == 0) {
+        AddToppingsPlayAdd(button);
         return;
     }
-    func_02043e8c();
+    AddToppingsPlayRemove();
 }
 
-static inline u16 func_02043f44_inline(struct RandomState *v1, u16 v2) {
-    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
-    if (v2 == 0) {
-        return v1->mValue >> 0x10;
+static inline u16 AddToppingsRandom(struct RandomState *state, u16 limit) {
+    state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
+    if (limit == 0) {
+        return state->mValue >> 0x10;
     }
-    return (u32) ((v1->mValue >> 0x10) * v2) >> 0x10;
+    return (u32) ((state->mValue >> 0x10) * limit) >> 0x10;
 }
 
-void func_02043f44(s32 a0) {
-    s32 v1;
-    struct Unk02044204Z *v2;
-    s32 v4;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0210bc6c *v11;
-    s32 v13;
-    s32 v14;
+void AddToppingsPlayAdd(s32 button) {
+    s32 pressedButton;
+    struct AddToppingsWork *work;
+    s32 kind;
+    s32 slot;
+    s32 unused1;
+    s32 unused2;
+    s32 i;
+    struct Unk0210bc6c *picture;
+    s32 closeIndex;
+    s32 picked;
 
-    v1 = a0;
-    v2 = GetCurrentTask();
+    pressedButton = button;
+    work = GetCurrentTask();
     GetTouch();
-    v3 = -1;
-    if (v2->mUnk_30 < 0x1e) {
-        v4 = 0;
-        if (data_020b855c[data_0210e7d4].mUnk_04 > 0) {
-            v5 = 0;
-            v6 = 0xc;
+    slot = -1;
+    if (work->mPlacedCount < 0x1e) {
+        kind = 0;
+        if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
+            unused1 = 0;
+            unused2 = 0xc;
             do {
-                if (v1 == v4) {
-                    for (v7 = 0; v7 < 0x1e; v7++) {
-                        if (data_0210e828[v7] == 0) {
-                            v3 = v7;
-                            data_0210e828[v7] = 1;
+                if (pressedButton == kind) {
+                    for (i = 0; i < 0x1e; i++) {
+                        if (gAddToppingsPieceUsed[i] == 0) {
+                            slot = i;
+                            gAddToppingsPieceUsed[i] = TRUE;
                             break;
                         }
                     }
-                    if (v3 != -1) {
-                        if (v4 != 0) {
-                            SetPictureCell(data_0210e8a0[v3], v4 + 8);
+                    if (slot != -1) {
+                        if (kind != 0) {
+                            SetPictureCell(gAddToppingsPictures[slot], kind + 8);
                         } else {
-                            SetPictureAnim(data_0210e8a0[v3], func_02043f44_inline(GetRandomState(), 2));
+                            SetPictureAnim(gAddToppingsPictures[slot], AddToppingsRandom(GetRandomState(), 2));
                         }
                         do {
-                            data_0210e8a0[v3]->mX = data_020b855c[data_0210e7d4].mUnk_06 - 0x40 +
-                                                    func_02043f44_inline(GetRandomState(), 0x80);
-                            data_0210e8a0[v3]->mY = data_020b855c[data_0210e7d4].mUnk_08 - 0x40 +
-                                                    func_02043f44_inline(GetRandomState(), 0x80);
-                            v11 = data_0210e8a0[v3];
-                        } while (func_02043bd8(v11->mX, v11->mY) == 0);
-                        data_0210e7d8[v2->mUnk_30] = v3;
-                        data_0210e8a0[v3]->mPriority = 0x21 - v2->mUnk_30;
-                        v2->mUnk_30 = v2->mUnk_30 + 1;
+                            gAddToppingsPictures[slot]->mX = gAddToppingsLayouts[gAddToppingsVariant].mCenterX - 0x40 +
+                                                             AddToppingsRandom(GetRandomState(), 0x80);
+                            gAddToppingsPictures[slot]->mY = gAddToppingsLayouts[gAddToppingsVariant].mCenterY - 0x40 +
+                                                             AddToppingsRandom(GetRandomState(), 0x80);
+                            picture = gAddToppingsPictures[slot];
+                        } while (AddToppingsIsOnArea(picture->mX, picture->mY) == 0);
+                        gAddToppingsOrder[work->mPlacedCount] = slot;
+                        gAddToppingsPictures[slot]->mPriority = 0x21 - work->mPlacedCount;
+                        work->mPlacedCount = work->mPlacedCount + 1;
                         PlaySoundEffect(0xc);
                     } else {
                         break;
                     }
                 }
-                v4++;
-            } while (v4 < data_020b855c[data_0210e7d4].mUnk_04);
+                kind++;
+            } while (kind < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
         }
     }
-    if (v2->mUnk_30 == 0x1e && (v2->mUnk_24 & 1) == 0) {
-        v13 = 0;
-        if (data_020b855c[data_0210e7d4].mUnk_04 > 0) {
+    if (work->mPlacedCount == 0x1e && (work->mFlags & ADD_TOPPINGS_FLAG_FULL) == 0) {
+        closeIndex = 0;
+        if (gAddToppingsLayouts[gAddToppingsVariant].mKindCount > 0) {
             do {
-                func_0206d788(v13);
-                v13++;
-            } while (v13 < data_020b855c[data_0210e7d4].mUnk_04);
+                func_0206d788(closeIndex);
+                closeIndex++;
+            } while (closeIndex < gAddToppingsLayouts[gAddToppingsVariant].mKindCount);
         }
-        v2->mUnk_24 = v2->mUnk_24 | 1;
+        work->mFlags = work->mFlags | ADD_TOPPINGS_FLAG_FULL;
     }
-    v14 = func_02043db4();
-    if (v14 == -1) {
+    picked = AddToppingsPickPiece();
+    if (picked == -1) {
         return;
     }
-    data_0210e8a0[v14]->mPriority = 1;
-    v2->mUnk_32 = v14;
+    gAddToppingsPictures[picked]->mPriority = 1;
+    work->mDragIndex = picked;
     PlaySoundEffect(0xb);
-    v2->mUnk_00 = func_02043c30;
+    work->mUpdateCallback = AddToppingsDrag;
 }
 
-void func_02043e8c(void) {
-    struct Unk02044204Z *v1;
-    s32 v2;
-    s32 v3;
+void AddToppingsPlayRemove(void) {
+    struct AddToppingsWork *work;
+    s32 picked;
+    s32 flags;
 
-    v1 = GetCurrentTask();
-    v2 = func_02043db4();
-    if (v2 == -1) {
+    work = GetCurrentTask();
+    picked = AddToppingsPickPiece();
+    if (picked == -1) {
         return;
     }
-    FreePictureAndClearPointer(&data_0210e8a0[v2]);
-    data_0210e8a0[v2] = CreatePicture(1, &data_0210e924, 9, -1, 0);
-    PlacePicture(data_0210e8a0[v2], -0x64, 0x10, 0x21);
-    data_0210e828[v2] = 0;
-    v1->mUnk_30 = v1->mUnk_30 - 1;
+    FreePictureAndClearPointer(&gAddToppingsPictures[picked]);
+    gAddToppingsPictures[picked] = CreatePicture(1, &gAddToppingsSp10Files, 9, -1, 0);
+    PlacePicture(gAddToppingsPictures[picked], -0x64, 0x10, 0x21);
+    gAddToppingsPieceUsed[picked] = FALSE;
+    work->mPlacedCount = work->mPlacedCount - 1;
     PlaySoundEffect(0x16);
-    v3 = v1->mUnk_24;
-    if ((v3 & 1) != 0) {
-        v1->mUnk_24 = v3 & 0xfffe;
+    flags = work->mFlags;
+    if ((flags & ADD_TOPPINGS_FLAG_FULL) != 0) {
+        work->mFlags = flags & (0xffff & ~ADD_TOPPINGS_FLAG_FULL);
     }
 }
 
-s32 func_02043db4(void) {
-    struct Unk02044204Z *v1;
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+// Takes the topmost pressed topping out of the draw order and returns it, or -1.
+s32 AddToppingsPickPiece(void) {
+    struct AddToppingsWork *work;
+    s32 orderIndex;
+    s32 found;
+    s32 picked;
+    s32 last;
+    s32 next;
+    s32 priority;
 
-    v1 = GetCurrentTask();
-    v2 = -1;
-    for (v3 = v1->mUnk_30 - 1; v3 >= 0; v3--) {
-        if (IsPicturePressed(data_0210e8a0[data_0210e7d8[v3]], 0) != 0) {
-            v2 = v3;
-            v4 = data_0210e7d8[v3];
+    work = GetCurrentTask();
+    found = -1;
+    for (orderIndex = work->mPlacedCount - 1; orderIndex >= 0; orderIndex--) {
+        if (IsPicturePressed(gAddToppingsPictures[gAddToppingsOrder[orderIndex]], FALSE) != FALSE) {
+            found = orderIndex;
+            picked = gAddToppingsOrder[orderIndex];
             break;
         }
     }
-    if (v2 == -1) {
+    if (found == -1) {
         return -1;
     }
-    v5 = v1->mUnk_30 - 1;
-    if (v2 < v5) {
+    last = work->mPlacedCount - 1;
+    if (found < last) {
         do {
-            v6 = v2 + 1;
-            data_0210e7d8[v2] = data_0210e7d8[v6];
-            v7 = 0x21 - v2;
-            data_0210e8a0[data_0210e7d8[v2]]->mPriority = v7;
-            v2 = v6;
-            v5 = v1->mUnk_30 - 1;
-        } while (v6 < v5);
+            next = found + 1;
+            gAddToppingsOrder[found] = gAddToppingsOrder[next];
+            priority = 0x21 - found;
+            gAddToppingsPictures[gAddToppingsOrder[found]]->mPriority = priority;
+            found = next;
+            last = work->mPlacedCount - 1;
+        } while (next < last);
     }
-    data_0210e7d8[v5] = -1;
-    return v4;
+    gAddToppingsOrder[last] = -1;
+    return picked;
 }
 
-void func_02043c30(void) {
-    struct Unk02044204Z *v1;
-    struct TouchState *v2;
-    s32 v6;
+void AddToppingsDrag(void) {
+    struct AddToppingsWork *work;
+    struct TouchState *touch;
+    s32 sineIndex;
 
-    v1 = GetCurrentTask();
-    v2 = GetTouch();
-    if (v2->mTouch != 1) {
-        data_0210e7d8[v1->mUnk_30 - 1] = v1->mUnk_32;
-        data_0210e8a0[v1->mUnk_32]->mPriority = 0x21 - (v1->mUnk_30 - 1);
-        v1->mUnk_00 = func_02044204;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (touch->mTouch != 1) {
+        gAddToppingsOrder[work->mPlacedCount - 1] = work->mDragIndex;
+        gAddToppingsPictures[work->mDragIndex]->mPriority = 0x21 - (work->mPlacedCount - 1);
+        work->mUpdateCallback = AddToppingsPlay;
         return;
     }
-    if (func_02043bd8(v2->mX, v2->mY) != 0) {
-        data_0210e8a0[v1->mUnk_32]->mX = v2->mX;
-        data_0210e8a0[v1->mUnk_32]->mY = v2->mY;
+    if (AddToppingsIsOnArea(touch->mX, touch->mY) != 0) {
+        gAddToppingsPictures[work->mDragIndex]->mX = touch->mX;
+        gAddToppingsPictures[work->mDragIndex]->mY = touch->mY;
         return;
     }
-    v6 = FX_Atan2Idx((s16) (v2->mY - data_020b855c[data_0210e7d4].mUnk_08),
-                     (s16) (v2->mX - data_020b855c[data_0210e7d4].mUnk_06)) >>
-         4 << 1;
-    data_0210e8a0[v1->mUnk_32]->mX =
-        data_020b855c[data_0210e7d4].mUnk_06 + (data_0207c53c->mUnk_00[v6 + 1] << 6) / 0x1000;
-    data_0210e8a0[v1->mUnk_32]->mY = data_020b855c[data_0210e7d4].mUnk_08 + (data_0207c53c->mUnk_00[v6] << 6) / 0x1000;
+    sineIndex = FX_Atan2Idx((s16) (touch->mY - gAddToppingsLayouts[gAddToppingsVariant].mCenterY),
+                            (s16) (touch->mX - gAddToppingsLayouts[gAddToppingsVariant].mCenterX)) >>
+                4 << 1;
+    gAddToppingsPictures[work->mDragIndex]->mX =
+        gAddToppingsLayouts[gAddToppingsVariant].mCenterX + (data_0207c53c->mUnk_00[sineIndex + 1] << 6) / 0x1000;
+    gAddToppingsPictures[work->mDragIndex]->mY =
+        gAddToppingsLayouts[gAddToppingsVariant].mCenterY + (data_0207c53c->mUnk_00[sineIndex] << 6) / 0x1000;
 }
-s32 func_02043bd8(s32 a0, s32 a1) {
-    s32 v2;
-    s32 v3;
+BOOL AddToppingsIsOnArea(s32 x, s32 y) {
+    s32 offsetX;
+    s32 offsetY;
 
-    v2 = a0 - data_020b855c[data_0210e7d4].mUnk_06;
-    v3 = a1 - data_020b855c[data_0210e7d4].mUnk_08;
-    return v2 * v2 + v3 * v3 < 0x1000;
+    offsetX = x - gAddToppingsLayouts[gAddToppingsVariant].mCenterX;
+    offsetY = y - gAddToppingsLayouts[gAddToppingsVariant].mCenterY;
+    return offsetX * offsetX + offsetY * offsetY < 0x1000;
 }
 
-void func_02043ba4(void) {
-    struct Unk02031a8cZ *v1;
+void AddToppingsWaitEnd(void) {
+    struct Unk02031a8cZ *work;
 
-    v1 = GetCurrentTask();
+    work = GetCurrentTask();
     GetPressedTouch();
     if (GetStepStatus() != 3) {
         return;
     }
     func_020380f0(AdvanceCooking);
-    v1->mUnk_10 = 1;
+    work->mUnk_10 = TRUE;
 }
 
-void func_02043afc(void) {
-    struct Unk02008cf8B *v1;
-    s32 v2;
+void RollDoughInit(void) {
+    struct Unk02008cf8B *task;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = GetCooking()->mUnk_14;
-    if (v2 >= 3) {
-        v2 = 2;
+    task = GetCurrentTask();
+    variant = GetCooking()->mUnk_14;
+    if (variant >= 3) {
+        variant = 2;
     }
-    data_0210e688 = v2;
-    func_020439f0();
-    func_0204395c();
+    gRollDoughVariant = variant;
+    RollDoughLoadScreen();
+    RollDoughLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
     AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_020380f0(0);
-    AddTask(func_020438c4, 0x10);
-    v1->mUnk_00 = func_02038100;
-    v1->mUnk_14 = func_02043ac0;
+    func_020380f0(NULL);
+    AddTask(RollDoughStart, 0x10);
+    task->mUnk_00 = func_02038100;
+    task->mUnk_14 = RollDoughExit;
     SetDisplaysOn(1);
 }
