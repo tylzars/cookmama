@@ -74,6 +74,18 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
+    # Library code in the main module's folder, below and above the game code (docs/compiler.md).
+    "src/main/code_0200": "1.2/base",
+    "src/main/code_02073": "1.2/base",
+    "src/main/code_02074": "1.2/base",
+    "src/main/code_02075": "1.2/base",
+    "src/main/code_02076": "1.2/base",
+    "src/main/code_02077": "1.2/base",
+    "src/main/code_02078": "1.2/base",
+    "src/main/code_02079": "1.2/base",
+    "src/main/code_0207a": "1.2/base",
+    "src/main/code_0207b": "1.2/base",
+    "src/main/code_0207c": "1.2/base",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
