@@ -57,31 +57,21 @@ void OS_SleepThread(OSThreadQueue *a0) {
     OS_RestoreInterrupts(v1);
 }
 
-// non-matching: regs, order: 3 words differ (first +0xc)
 void OS_WakeupThread(OSThreadQueue *a0) {
     s32 v1;
-    s32 v2;
-    struct Unk020050c4 *v3;
+    struct Unk020050c4 *v2;
 
-    v1 = (s32) a0->mHead;
-    v2 = OS_DisableInterrupts();
-    if (v1 != 0) {
-        switch (v1) {
-            case 0:
-                break;
-            default:
-                do {
-                    v3 = func_020050c4(((struct Unk020054b8 *) a0));
-                    v3->mUnk_64 = 1;
-                    v3->mUnk_78 = 0;
-                    v3->mUnk_80 = 0;
-                    v3->mUnk_7c = v3->mUnk_80;
-                } while (a0->mHead != 0);
-                break;
+    v1 = OS_DisableInterrupts();
+    if (a0->mHead != 0) {
+        while (a0->mHead != 0) {
+            v2 = func_020050c4(((struct Unk020054b8 *) a0));
+            v2->mUnk_64 = 1;
+            v2->mUnk_78 = 0;
+            v2->mUnk_7c = v2->mUnk_80 = 0;
         }
         a0->mTail = 0;
         a0->mHead = a0->mTail;
         OSi_RescheduleThread();
     }
-    OS_RestoreInterrupts(v2);
+    OS_RestoreInterrupts(v1);
 }

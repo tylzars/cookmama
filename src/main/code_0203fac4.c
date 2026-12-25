@@ -36,22 +36,18 @@ void func_02040258(void) {
     v1->mUnk_10 = 1;
 }
 
-// non-matching: frame, regs, order: 43 words differ (first +0x0)
 s32 func_0204017c(s32 a0, s32 a1) {
-    s32 v1;
     s32 v2;
+    s32 v1;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
 
-    v1 = *(s32 *) ((u8 *) &data_0210e058) == 0 ? 0x30 : 0x24;
-    v2 = a0 - *(s16 *) ((u8 *) *(s32 *) ((u8 *) data_0210e0b4 + 0x48) + 6);
-    v3 = a1 - 0x3b;
-    v4 = v1 * *(s16 *) ((u8 *) data_0207c53c + ((FX_Atan2Idx((a1 - 0x3b) * (v1 / 0x18), v2) >> 4 << 1) + 1 << 1));
-    v5 = (s16) * (s16 *) ((u8 *) data_0207c53c + (FX_Atan2Idx(v3, v2) >> 4 << 2)) * 0x18 / 0x1000;
-    v6 = v4 / 0x1000;
-    return v2 * v2 + v3 * v3 < v6 * v6 + v5 * v5;
+    v1 = data_0210e058 == 0 ? 0x30 : 0x24;
+    v2 = a0 - data_0210e0b4[18]->mUnk_06;
+    v1 = v1 * ((s16 *) data_0207c53c)[(FX_Atan2Idx((a1 - 0x3b) * (v1 / 0x18), v2) >> 4) * 2 + 1] / 0x1000;
+    v4 = a1 - 0x3b;
+    v3 = ((s16 *) data_0207c53c)[(FX_Atan2Idx(v4, v2) >> 4) * 2] * 0x18 / 0x1000;
+    return v2 * v2 + v4 * v4 < v1 * v1 + v3 * v3;
 }
 
 void func_020400ec(void) {

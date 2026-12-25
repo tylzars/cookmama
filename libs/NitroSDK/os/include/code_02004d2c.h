@@ -36,7 +36,7 @@ struct Unk020c6160 {
     /* 00 */ u8 pad_00[0x70];
     /* 70 */ s32 mUnk_70;
     /* 74 */ u8 pad_74[0x4c];
-    /* c0 */ struct Unk0201478c *mUnk_c0;
+    /* c0 */ struct Unk0201478c *volatile mUnk_c0;
     /* c4 */ struct Unk0201478c mUnk_c4;
 };
 

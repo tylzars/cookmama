@@ -11,6 +11,7 @@ struct Unk0202d4f8;
 struct Unk0206eaec;
 struct Unk0206eaecB;
 struct Unk020780bc;
+struct Unk0207a9cc;
 struct Unk020780bcB;
 struct Unk020781c0;
 struct Unk020781c0B;
@@ -196,7 +197,7 @@ struct Unk020d34c4 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ NNSG2dBinaryFileHeader *mUnk_0c;
     /* 10 */ NNSG2dBinaryFileHeader *mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
+    /* 14 */ struct Unk0207a9cc *mUnk_14;
     /* 18 */ struct Unk020780bc *mUnk_18;
     /* 1c */ struct Unk020781c0 *mUnk_1c;
     /* 20 */ u8 mUnk_20[0x4];

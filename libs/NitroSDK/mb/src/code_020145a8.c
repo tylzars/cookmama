@@ -6,7 +6,6 @@
 #include "code_0201478c.h"
 #include "thread_scheduler_2.h"
 
-// non-matching: size: 8 bytes smaller (0x188 vs 0x190); 18 words differ (first +0xc4)
 void MBi_SetTask(Unk0200fbc4F *a0, void *a1, void (*a2)(void), u32 a3) {
     u32 v1;
     struct Unk020c6160 *v2;
@@ -14,7 +13,6 @@ void MBi_SetTask(Unk0200fbc4F *a0, void *a1, void (*a2)(void), u32 a3) {
     s32 v4;
     struct Unk0201478c *v5;
     struct Unk0201478c *v6;
-    struct Unk0201478c *v7;
 
     v1 = a3;
     v2 = mbi_task_work;
@@ -58,8 +56,8 @@ void MBi_SetTask(Unk0200fbc4F *a0, void *a1, void (*a2)(void), u32 a3) {
     } else {
         v5 = v2->mUnk_c0;
         if (((struct Unk0201478c *) a0) == &v2->mUnk_c4) {
-            for (v7 = v5->mUnk_00; v7; v7 = v7->mUnk_00) {
-                v5 = v7;
+            while (v5->mUnk_00 != 0) {
+                v5 = v5->mUnk_00;
             }
             v5->mUnk_00 = ((struct Unk0201478c *) a0);
             mbi_task_work = 0;
@@ -67,13 +65,8 @@ void MBi_SetTask(Unk0200fbc4F *a0, void *a1, void (*a2)(void), u32 a3) {
             v2->mUnk_c0 = ((struct Unk0201478c *) a0);
             ((struct Unk0201478c *) a0)->mUnk_00 = v5;
         } else {
-            while (TRUE) {
-                v6 = v5->mUnk_00;
-                if (v6 && (u32) (v6->mUnk_04 >> 1) <= v1) {
-                    v5 = v6;
-                    continue;
-                }
-                break;
+            while ((v6 = v5->mUnk_00) != 0 && v6->mUnk_04 >> 1 <= v1) {
+                v5 = v6;
             }
             ((struct Unk0201478c *) a0)->mUnk_00 = v6;
             v5->mUnk_00 = ((struct Unk0201478c *) a0);

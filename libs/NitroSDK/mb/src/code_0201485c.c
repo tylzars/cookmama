@@ -5,9 +5,7 @@
 #include "code_02004d2c.h"
 #include "thread_scheduler_2.h"
 
-// non-matching: size: 20 bytes smaller (0x104 vs 0x118); 45 words differ (first +0x8)
 void func_0201485c(struct Unk020c6160 *a0) {
-    struct Unk0201478c *v1;
     s32 v2;
     struct Unk0201478c *v3;
     s32 (*v4)();
@@ -16,7 +14,6 @@ void func_0201485c(struct Unk020c6160 *a0) {
     u32 v7;
     s32 v8;
 
-    v1 = &a0->mUnk_c4;
     while (TRUE) {
         v2 = OS_DisableInterrupts();
         while (!a0->mUnk_c0) {
@@ -43,7 +40,7 @@ void func_0201485c(struct Unk020c6160 *a0) {
         if (v6 != 0) {
             v6(v3);
         }
-        if (v3 != v1) {
+        if (v3 != &a0->mUnk_c4) {
             OS_RestoreInterrupts(v5);
             continue;
         }

@@ -77,12 +77,13 @@ static inline s32 func_020781c0_inline(s32 a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x240 vs 0x244); 10 words differ (first +0xc)
 void func_020785f0(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *a3) {
     s32 v1;
 
     v1 = a0->mUnk_08;
     switch (a2) {
+        case 0:
+            break;
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v1;
             break;
@@ -118,12 +119,13 @@ void func_020785f0(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *
     func_020788a8(a3, a2, a1);
 }
 
-// non-matching: size: 4 bytes smaller (0x240 vs 0x244); 10 words differ (first +0xc)
 void func_020783ac(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *a3) {
     s32 v1;
 
     v1 = a0->mUnk_08;
     switch (a2) {
+        case 0:
+            break;
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v1;
             break;
@@ -159,13 +161,14 @@ void func_020783ac(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *
     func_020788a8(a3, a2, a1);
 }
 
-// non-matching: size: 8 bytes smaller (0x1e4 vs 0x1ec); 5 words differ (first +0x24)
 void func_020781c0(struct Unk020781c0 *a0, s32 a1, s32 a2, struct Unk020781c0B *a3) {
     s32 v1;
 
     DC_FlushRange(a0->mUnk_14, a0->mUnk_10);
     v1 = a0->mUnk_08;
     switch (a2) {
+        case 0:
+            break;
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | v1;
             break;

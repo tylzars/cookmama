@@ -149,7 +149,7 @@ extern struct Unk020b6648 *data_0210cc24;
 extern s32 data_0210cc28;
 extern struct Unk0210cc2c data_0210cc2c;
 extern struct Unk0210cc34 data_0210cc34;
-extern struct Unk0210bc6c *data_0210cc3c[];
+extern struct Unk0210bc6c *data_0210cc3c[0x1b];
 extern struct Unk020d34c4 data_0210ce48;
 
 void func_02038748(void);

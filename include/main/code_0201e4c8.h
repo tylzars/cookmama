@@ -98,6 +98,6 @@ void func_0201e78c(struct Unk0201e4c8 *a0);
 void func_0201e948(struct Unk0201e4c8 *a0, s32 a1);
 void func_0201e9e8(void);
 void func_0201ec00(void);
-void func_0201ee7c(void);
+void func_0201ee7c(s32 a0);
 void func_0201efb8(void);
 void func_0201f118(void);

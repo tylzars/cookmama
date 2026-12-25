@@ -9,45 +9,40 @@
 #include "sound_archive_stream_player.h"
 #include "sound_fader.h"
 
-// non-matching: regs: 28 words differ (first +0x8)
 void func_02075cd0(void) {
-    struct Unk02114fa4 *v1;
+    s32 v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    u32 v3;
+    struct Unk02114fa4 *v4 = &data_02114fa4;
 
-    v1 = &data_02114fa4;
-    v2 = 0;
-    do {
-        v3 = v1->mUnk_110;
-        if (v3 << 0x1f >> 0x1f != 0) {
-            if (v1->mUnk_114 == 0) {
-                func_02075bf0(v1);
-            } else {
-                if (v3 << 0x1d >> 0x1f != 0 && v1->mUnk_118 != 0) {
-                    NNS_SndStrmStart((NNSSndStrm *) v1);
-                    v1->mUnk_110 = v1->mUnk_110 | 2;
-                    v1->mUnk_110 = v1->mUnk_110 & ~4;
-                }
-                if (v1->mUnk_110 << 0x1e >> 0x1f != 0) {
-                    NNSi_SndFaderUpdate((NNSSndFader *) (&v1->mUnk_e8));
-                    v4 = gVolumeDecibelTable[v1->mUnk_154];
-                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet((NNSSndFader *) (&v1->mUnk_e8)) >> 8] + v4;
-                    if (v5 != v1->mUnk_158) {
-                        NNS_SndStrmSetVolume((NNSSndStrm *) v1, v5);
-                        v1->mUnk_158 = v5;
-                    }
-                    if (v1->mUnk_110 << 0x1c >> 0x1f != 0 &&
-                        NNSi_SndFaderIsFinished((NNSSndFader *) (&v1->mUnk_e8)) != 0) {
-                        func_02075bf0(v1);
-                    }
-                }
-            }
+    for (v1 = 0; v1 < 4; v1++, v4++) {
+        if (v4->mUnk_110 << 0x1f >> 0x1f == 0) {
+            continue;
         }
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        if (v4->mUnk_114 == 0) {
+            func_02075bf0(v4);
+            continue;
+        }
+        if (v4->mUnk_110 << 0x1d >> 0x1f != 0 && v4->mUnk_118 != 0) {
+            NNS_SndStrmStart((NNSSndStrm *) v4);
+            v4->mUnk_110 = v4->mUnk_110 | 2;
+            v4->mUnk_110 = v4->mUnk_110 & ~4;
+        }
+        if (v4->mUnk_110 << 0x1e >> 0x1f == 0) {
+            continue;
+        }
+        NNSi_SndFaderUpdate((NNSSndFader *) (&v4->mUnk_e8));
+        v2 = gVolumeDecibelTable[v4->mUnk_154];
+        v3 = gVolumeDecibelTable[NNSi_SndFaderGet((NNSSndFader *) (&v4->mUnk_e8)) >> 8];
+        v2 = v3 + v2;
+        if (v2 != v4->mUnk_158) {
+            NNS_SndStrmSetVolume((NNSSndStrm *) v4, v2);
+            v4->mUnk_158 = v2;
+        }
+        if (v4->mUnk_110 << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished((NNSSndFader *) (&v4->mUnk_e8)) != 0) {
+            func_02075bf0(v4);
+        }
+    }
 }
 
 void func_02075c94(struct Unk02114fa4 *a0) {

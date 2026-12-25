@@ -40,10 +40,18 @@ struct Unk020771b8C {
     /* 3a */ u16 mUnk_3a;
 };
 
+enum Unk020771b8D_08 {
+    UNK020771B8D_08_0,
+    UNK020771B8D_08_1,
+    UNK020771B8D_08_2,
+    UNK020771B8D_08_3,
+    UNK020771B8D_08_4,
+};
+
 struct Unk020771b8D {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ enum Unk020771b8D_08 mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mUnk_10;
 };

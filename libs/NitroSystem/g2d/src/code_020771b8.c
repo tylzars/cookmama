@@ -4,118 +4,105 @@
 #include "main/code_0202ae20.h"
 #include "registers.h"
 
-// non-matching: regs, order: 44 words differ (first +0x10)
-void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk020771b8C *a2) {
-    s32 v20;
-    u16 v23;
-    s32 v3;
-    s32 v2;
-    s32 v13;
-    s32 v11;
-    s32 v8;
-    s32 v19;
-    u16 v24;
-    s32 v5;
-    u16 v21;
-    s32 v7;
-    s32 v16;
-    s32 v1;
-    s32 v15;
-    s32 v4;
-    s32 v9;
-    struct Unk020771b8D *v18;
-    s32 v6;
-    u16 v22;
-    struct Unk0207c53c *v12;
-    struct Unk0207c53c *v10;
-    struct Unk0207c53c *v14;
-    s32 v17;
+static inline void SendTranslation(s32 a0, s32 a1, s32 a2) {
+    reg_G3_MTX_TRANS = a0;
+    reg_G3_MTX_TRANS = a1;
+    reg_G3_MTX_TRANS = a2;
+}
 
-    v1 = 0;
-    v2 = 0;
-    v3 = a0->mUnk_04 << 0xc;
-    v4 = a0->mUnk_06 << 0xc;
+static inline void SendScale(s32 a0, s32 a1, s32 a2) {
+    reg_G3_MTX_SCALE = a0;
+    reg_G3_MTX_SCALE = a1;
+    reg_G3_MTX_SCALE = a2;
+}
+
+static inline void SendTextureParam(enum Unk020771b8D_08 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5) {
+    reg_G3_TEXIMAGE_PARAM = (a5 >> 3) | (a0 << 0x1a) | (a1 << 0x1e) | (a2 << 0x14) | (a3 << 0x17) | (a4 << 0x1d);
+}
+
+static inline void SendPaletteBase(u32 a0, enum Unk020771b8D_08 a1) {
+    reg_G3_TEXPLTT_BASE = a0 >> (4 - (a1 == UNK020771B8D_08_2));
+}
+
+static inline void SendTexCoord(u16 a0, u16 a1) {
+    reg_G3_TEXCOORD = a0 | (a1 << 0x10);
+}
+
+static inline void SendVertex(u32 a0) {
+    reg_G3_VTX_10 = a0;
+}
+
+static inline void DrawQuad(s16 a0, s16 a1, s16 a2, s16 a3) {
+    reg_G3_BEGIN_VTXS = 1;
+    SendTexCoord(a0, a3);
+    SendVertex(0x83e0);
+    SendTexCoord(a2, a3);
+    SendVertex(0x8020);
+    SendTexCoord(a2, a1);
+    SendVertex(0xf8020);
+    SendTexCoord(a0, a1);
+    SendVertex(0xf83e0);
+    reg_G3_END_VTXS = 0;
+}
+
+void func_020771b8(struct Unk020771b8 *a0, struct Unk020771b8B *a1, struct Unk020771b8C *a2) {
+    s32 v1 = 0;
+    s32 v2 = a0->mUnk_04 << 0xc;
+    s32 v3 = 0;
+    s32 v4 = a0->mUnk_06 << 0xc;
+
     if (func_02077118(8) != 0) {
         v1 = a2->mUnk_1c;
-        v3 = a2->mUnk_24;
-        v2 = a2->mUnk_20;
+        v2 = a2->mUnk_24;
+        v3 = a2->mUnk_20;
         v4 = a2->mUnk_28;
     }
     if (func_02077118(0x10) != 0) {
         if (a2->mUnk_2c != 0) {
-            v5 = v1;
-            v1 = v3;
-            v3 = v5;
+            s32 v5 = v1;
+            v1 = v2;
+            v2 = v5;
         }
         if (a2->mUnk_30 != 0) {
-            v6 = v2;
-            v2 = v4;
+            s32 v6 = v3;
+            v3 = v4;
             v4 = v6;
         }
     }
-    v7 = a0->mUnk_0a;
-    v8 = a0->mUnk_02 + (a0->mUnk_06 >> 1);
-    reg_G3_MTX_TRANS = a0->mUnk_00 + (a0->mUnk_04 >> 1) << 0xc;
-    reg_G3_MTX_TRANS = v8 << 0xc;
-    reg_G3_MTX_TRANS = v7 << 0xc;
+    SendTranslation(a0->mUnk_00 + (a0->mUnk_04 >> 1) << 0xc, a0->mUnk_02 + (a0->mUnk_06 >> 1) << 0xc,
+                    a0->mUnk_0a << 0xc);
     if (func_02077118(0x20) != 0) {
-        v9 = a2->mUnk_36;
-        reg_G3_MTX_TRANS = a2->mUnk_34 << 0xc;
-        reg_G3_MTX_TRANS = v9 << 0xc;
-        reg_G3_MTX_TRANS = 0;
+        SendTranslation(a2->mUnk_34 << 0xc, a2->mUnk_36 << 0xc, 0);
     }
     if (func_02077118(0x40) != 0) {
-        v10 = data_0207c53c;
-        v11 = a2->mUnk_38 >> 4 << 1;
-        MultRotationX(v10->mUnk_00[v11], v10->mUnk_00[v11 + 1]);
-        v12 = data_0207c53c;
-        v13 = a2->mUnk_3a >> 4 << 1;
-        MultRotationY(v12->mUnk_00[v13], v12->mUnk_00[v13 + 1]);
+        MultRotationX(data_0207c53c->mUnk_00[(a2->mUnk_38 >> 4) * 2],
+                      data_0207c53c->mUnk_00[(a2->mUnk_38 >> 4) * 2 + 1]);
+        MultRotationY(data_0207c53c->mUnk_00[(a2->mUnk_3a >> 4) * 2],
+                      data_0207c53c->mUnk_00[(a2->mUnk_3a >> 4) * 2 + 1]);
     }
-    v14 = data_0207c53c;
-    v15 = a0->mUnk_08 >> 4 << 1;
-    G3_RotZ(v14->mUnk_00[v15], v14->mUnk_00[v15 + 1]);
+    G3_RotZ(data_0207c53c->mUnk_00[(a0->mUnk_08 >> 4) * 2], data_0207c53c->mUnk_00[(a0->mUnk_08 >> 4) * 2 + 1]);
     if (func_02077118(0x20) != 0) {
-        v16 = -a2->mUnk_36;
-        reg_G3_MTX_TRANS = -a2->mUnk_34 << 0xc;
-        reg_G3_MTX_TRANS = v16 << 0xc;
-        reg_G3_MTX_TRANS = 0;
+        SendTranslation(-a2->mUnk_34 << 0xc, -a2->mUnk_36 << 0xc, 0);
     }
-    v17 = a0->mUnk_06;
-    reg_G3_MTX_SCALE = a0->mUnk_04 << 0xc;
-    reg_G3_MTX_SCALE = v17 << 0xc;
-    reg_G3_MTX_SCALE = 0x1000;
-    if (func_02077118(2) != 0 && (v18 = a1->mUnk_0c)) {
-        reg_G3_TEXIMAGE_PARAM = (a1->mUnk_10 >> 3) | (v18->mUnk_08 << 0x1a) | 0x40000000 | (v18->mUnk_00 << 0x14) |
-                                (v18->mUnk_04 << 0x17) | (v18->mUnk_10 << 0x1d);
-        v19 = v18->mUnk_08;
-        if ((u32) (v19 - 2) <= 2) {
-            v19 = v19 == 2;
-            reg_G3_TEXPLTT_BASE = (u32) (a1->mUnk_14 + (a1->mUnk_18 << 5)) >> 4 - v19;
+    SendScale(a0->mUnk_04 << 0xc, a0->mUnk_06 << 0xc, 0x1000);
+    if (func_02077118(2) != 0) {
+        struct Unk020771b8D *v7 = a1->mUnk_0c;
+
+        if (v7 != 0) {
+            SendTextureParam(v7->mUnk_08, 1, v7->mUnk_00, v7->mUnk_04, v7->mUnk_10, a1->mUnk_10);
+            if ((u32) (v7->mUnk_08 - 2) <= 2) {
+                SendPaletteBase(a1->mUnk_14 + (a1->mUnk_18 << 5), v7->mUnk_08);
+            }
         }
     }
     if (func_02077118(1) != 0) {
-        v20 = a0->mUnk_0b;
-        if (v20 == 0) {
+        if (a0->mUnk_0b == 0) {
             return;
         }
-        reg_G3_POLYGON_ATTR = (data_02115574 << 0x18) | 0xc0 | (v20 << 0x10);
+        reg_G3_POLYGON_ATTR = (data_02115574 << 0x18) | 0xc0 | (a0->mUnk_0b << 0x10);
     }
     if (func_02077118(4) != 0) {
         reg_G3_COLOR = a1->mUnk_1a;
     }
-    v21 = v4 << 8 >> 0x10;
-    v22 = v1 << 8 >> 0x10;
-    v23 = v3 << 8 >> 0x10;
-    v24 = v2 << 8 >> 0x10;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = v22 | (v21 << 0x10);
-    reg_G3_VTX_10 = 0x83e0;
-    reg_G3_TEXCOORD = v23 | (v21 << 0x10);
-    reg_G3_VTX_10 = 0x8020;
-    reg_G3_TEXCOORD = v23 | (v24 << 0x10);
-    reg_G3_VTX_10 = 0xf8020;
-    reg_G3_TEXCOORD = v22 | (v24 << 0x10);
-    reg_G3_VTX_10 = 0xf83e0;
-    reg_G3_END_VTXS = 0;
+    DrawQuad(v1 >> 8, v3 >> 8, v2 >> 8, v4 >> 8);
 }

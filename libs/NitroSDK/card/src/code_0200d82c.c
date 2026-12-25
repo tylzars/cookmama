@@ -19,18 +19,19 @@ void func_0200d9dc(s32 a0, s32 a1, s32 a2) {
     OS_WakeupThreadDirect(gAccessState.mCurTh);
 }
 
-// non-matching: size: 4 bytes larger (0x60 vs 0x5c); 5 words differ (first +0x8)
 void func_0200d980(void) {
+    CARDiCommon *v2;
     s32 v1;
 
+    v2 = &gAccessState;
     while (TRUE) {
         v1 = OS_DisableInterrupts();
-        while ((gAccessState.mFlag & 8) == 0) {
-            gAccessState.mCurTh = &gAccessState.mThread;
+        while ((v2->mFlag & 8) == 0) {
+            v2->mCurTh = &v2->mThread;
             OS_SleepThread(0);
         }
         OS_RestoreInterrupts(v1);
-        gAccessState.mTaskFunc(&gAccessState);
+        v2->mTaskFunc(v2);
     }
 }
 

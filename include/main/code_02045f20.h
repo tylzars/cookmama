@@ -39,6 +39,8 @@ struct Unk0204654cY {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ u16 mUnk_32;
+    /* 34 */ u8 pad_34[0x4];
+    /* 38 */ u16 mUnk_38[0x14];
 };
 
 struct Unk020465b8X {

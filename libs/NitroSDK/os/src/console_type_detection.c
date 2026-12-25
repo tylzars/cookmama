@@ -1,13 +1,12 @@
 #include "console_type_detection.h"
+#include "code_02003b98.h"
 
 u32 func_020053fc(void);
 extern u32 OSi_ConsoleTypeCache;
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-void func_02003bb8(s32 lockID);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-s32 func_02003b98(u16 a0);
 
 u32 OS_GetConsoleType(void) {
     u32 deviceType;

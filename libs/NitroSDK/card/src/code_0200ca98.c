@@ -75,14 +75,13 @@ s32 func_0200d08c(void) {
     return (s32) func_0200d360;
 }
 
-// non-matching: regs, order: 17 words differ (first +0x20)
 void func_0200ced0(CARDiCommon *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
+    u32 v6;
     u8 *v4;
     s32 v5;
-    u32 v6;
     CardCommandArg *v7;
     void (*v8)(void *);
     void *v9;
@@ -111,10 +110,12 @@ void func_0200ced0(CARDiCommon *a0) {
             a0->mCmd->mUnk_0c = (u8 *) a0->mSrc;
             a0->mCmd->mUnk_10 = v4;
         } else {
-            MI_CpuCopy8((void *) a0->mSrc, v4, v6);
+            u8 *v11 = a0->mBackupCachePageBuf;
+
+            MI_CpuCopy8((void *) a0->mSrc, v11, v6);
             DC_FlushRange(a0->mBackupCachePageBuf, v6);
             DC_WaitWriteBufferEmpty();
-            a0->mCmd->mUnk_0c = v4;
+            a0->mCmd->mUnk_0c = v11;
             a0->mCmd->mUnk_10 = a0->mDst;
         }
         if (func_0200d82c(a0, v1, v3) != 0) {
@@ -231,7 +232,6 @@ s32 func_0200cc88(void) {
     return func_0200c768();
 }
 
-// non-matching: size: 88 bytes larger (0x248 vs 0x1f0); 28 words differ (first +0xe0)
 void func_0200ca98(s32 a0) {
     CardCommandArg *v1;
     s32 v2;
@@ -240,78 +240,71 @@ void func_0200ca98(s32 a0) {
     v1 = gAccessState.mCmd;
     MI_CpuFill8(&v1->mTotalSize, 0, 0x48);
     v1->mType = a0;
-    if (a0 == 0) {
-        return;
-    }
-    v2 = 1 << ((a0 >> 8) & 0xff);
-    v3 = a0 & 0xff;
-    v1->mTotalSize = v2;
-    v1->mUnk_40 = 0xff;
-    if (v3 == 1) {
-        switch (v2) {
-            case 0x200:
-                v1->mPageSize = 0x10;
-                v1->mAddrWidth = 1;
-                v1->mUnk_28 = 5;
-                v1->mUnk_40 = 0xf0;
-                break;
-            case 0x2000:
-                v1->mPageSize = 0x20;
-                v1->mAddrWidth = 2;
-                v1->mUnk_28 = 5;
-                v1->mUnk_40 = 0;
-                break;
-            case 0x10000:
-                v1->mPageSize = 0x80;
-                v1->mAddrWidth = 2;
-                v1->mUnk_28 = 0xa;
-                v1->mUnk_40 = 0;
-                break;
-            default:
-                v1->mType = 0;
-                v1->mTotalSize = 0;
-                gAccessState.mCmd->mResult = 3;
-                return;
+    if (a0 != 0) {
+        v2 = 1 << ((a0 >> 8) & 0xff);
+        v3 = a0 & 0xff;
+        v1->mTotalSize = v2;
+        v1->mUnk_40 = 0xff;
+        if (v3 == 1) {
+            switch (v2) {
+                case 0x200:
+                    v1->mPageSize = 0x10;
+                    v1->mAddrWidth = 1;
+                    v1->mUnk_28 = 5;
+                    v1->mUnk_40 = 0xf0;
+                    break;
+                case 0x2000:
+                    v1->mPageSize = 0x20;
+                    v1->mAddrWidth = 2;
+                    v1->mUnk_28 = 5;
+                    v1->mUnk_40 = 0;
+                    break;
+                case 0x10000:
+                    v1->mPageSize = 0x80;
+                    v1->mAddrWidth = 2;
+                    v1->mUnk_28 = 0xa;
+                    v1->mUnk_40 = 0;
+                    break;
+                default:
+                    goto fail;
+            }
+            v1->mSectSize = v1->mPageSize;
+            return;
+        } else if (v3 == 2) {
+            switch (v2) {
+                case 0x40000:
+                    v1->mUnk_2c = 0x19;
+                    v1->mUnk_30 = 0x12c;
+                    v1->mUnk_3c = 0x12c;
+                    v1->mUnk_38 = 0x1388;
+                    v1->mUnk_34 = 0x1388;
+                    break;
+                case 0x80000:
+                case 0x100000:
+                    v1->mUnk_2c = 0x19;
+                    v1->mUnk_30 = 0x12c;
+                    v1->mUnk_3c = 0x12c;
+                    v1->mUnk_38 = 0x1388;
+                    break;
+                default:
+                    goto fail;
+            }
+            v1->mSectSize = 0x10000;
+            v1->mPageSize = 0x100;
+            v1->mAddrWidth = 3;
+            v1->mUnk_28 = 5;
+            return;
+        } else if (v3 == 3 && (v2 == 0x2000 || v2 == 0x8000)) {
+            v1->mPageSize = v2;
+            v1->mSectSize = v2;
+            v1->mAddrWidth = 2;
+            v1->mUnk_40 = 0;
+            return;
         }
-        v1->mSectSize = v1->mPageSize;
+    fail:
+        v1->mType = 0;
+        v1->mTotalSize = 0;
+        gAccessState.mCmd->mResult = 3;
         return;
     }
-    if (v3 == 2) {
-        switch (v2) {
-            case 0x40000:
-                v1->mUnk_2c = 0x19;
-                v1->mUnk_30 = 0x12c;
-                v1->mUnk_3c = 0x12c;
-                v1->mUnk_38 = 0x1388;
-                v1->mUnk_34 = 0x1388;
-                break;
-            case 0x80000:
-            case 0x100000:
-                v1->mUnk_2c = 0x19;
-                v1->mUnk_30 = 0x12c;
-                v1->mUnk_3c = 0x12c;
-                v1->mUnk_38 = 0x1388;
-                break;
-            default:
-                v1->mType = 0;
-                v1->mTotalSize = 0;
-                gAccessState.mCmd->mResult = 3;
-                return;
-        }
-        v1->mSectSize = 0x10000;
-        v1->mPageSize = 0x100;
-        v1->mAddrWidth = 3;
-        v1->mUnk_28 = 5;
-        return;
-    }
-    if (v3 == 3 && (v2 == 0x2000 || v2 == 0x8000)) {
-        v1->mPageSize = v2;
-        v1->mSectSize = v2;
-        v1->mAddrWidth = 2;
-        v1->mUnk_40 = 0;
-        return;
-    }
-    v1->mType = 0;
-    v1->mTotalSize = 0;
-    gAccessState.mCmd->mResult = 3;
 }

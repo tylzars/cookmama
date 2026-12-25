@@ -20,22 +20,15 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-// non-matching: regs: 1 word differs (first +0x48)
 s32 func_02027f38(struct Unk0201e4c8 *a0) {
     struct Unk02019544 *v1;
     s32 v2;
-    s32 v3;
 
     v1 = func_0201955c(0);
-    v2 = 0;
-    if (v1[0].mUnk_00 != -1) {
-        v3 = data_020d4f14[a0->mUnk_24 + (data_020d4f08 << 2)];
-        do {
-            if (v1[v2].mUnk_04 == v3) {
-                return v2;
-            }
-            v2++;
-        } while (v1[v2].mUnk_00 != -1);
+    for (v2 = 0; v1[v2].mUnk_00 != -1; v2++) {
+        if (v1[v2].mUnk_04 == data_020d4f14[a0->mUnk_24 + (data_020d4f08 << 2)]) {
+            return v2;
+        }
     }
     return 0;
 }
@@ -57,13 +50,11 @@ s32 func_02027ee8(s32 a0) {
     return 0;
 }
 
-// non-matching: size, frame: 12 bytes larger (0xdc vs 0xd0); 33 words differ (first +0x0)
 s32 func_02027e18(void) {
+    s32 v4;
     s32 v1;
     struct Unk02027e18Z *v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
     struct Unk02027e18Z *v6;
     s32 v7;
     s32 v8;
@@ -82,11 +73,10 @@ s32 func_02027e18(void) {
     data_020d4ef0 = v4;
     if (v1 > 0) {
         do {
-            v5 = data_020d4ef0;
             v6 = &v2[func_020193bc(v4 + 1)];
+            ((u16 *) data_020d4f14)[data_020d4ef0] = v6->mUnk_04;
+            data_020d4ef0++;
             v4++;
-            ((u16 *) data_020d4f14)[v5] = v6->mUnk_04;
-            data_020d4ef0 = v5 + 1;
         } while (v4 < v1);
     }
     v7 = data_020d4ef0;
@@ -183,11 +173,10 @@ void func_02027bac(s32 a0) {
     func_0202e404(0, 1, 1, 8, data_020af388);
 }
 
-// non-matching: regs: 6 words differ (first +0x24)
 void func_02027b44(void) {
     s32 v5;
-    struct Unk020226d0 *v4;
     struct Unk020d34c4 *v3;
+    struct Unk020226d0 *v4;
     struct Unk02081684 b0;
 
     b0 = data_02081684;

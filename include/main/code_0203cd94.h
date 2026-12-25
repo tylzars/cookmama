@@ -15,7 +15,7 @@ struct Unk0203cd94X {
     /* 2a */ s16 mUnk_2a;
     /* 2c */ s16 mUnk_2c;
     /* 2e */ s16 mUnk_2e;
-    /* 30 */ u8 pad_30[0x2];
+    /* 30 */ s16 mUnk_30;
     /* 32 */ s16 mUnk_32[3][4];
     /* 4a */ s16 mUnk_4a[3][4];
     /* 62 */ s16 mUnk_62[3];

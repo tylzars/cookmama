@@ -75,301 +75,217 @@ void func_02077fbc(void) {
     MIi_CpuClear16(0xffff, data_02116500, 0x40);
 }
 
-// non-matching: size, frame: 28 bytes larger (0x184 vs 0x168); 67 words differ (first +0x0)
-s32 func_02077e54(struct Unk02077e54 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v13;
-    u16 *v12;
-    u16 *v11;
-    u16 v10;
-    u16 *v9;
-    s32 v8;
-    u32 v7;
-    s32 v6;
-    s32 v5;
-    u16 *v4;
-    u16 *v3;
-    u16 v2;
-    struct Unk02115580 *v1;
+static inline BOOL func_0207795c_isFree(const u16 *a0, u16 a1, u16 a2, u16 a3) {
+    const u16 *v1;
+    const u16 *v2;
 
-    v1 = &data_02115580[a3];
-    v2 = a1 + (a2 - 1);
-    v3 = &v1->mUnk_00[a1];
-    v4 = &v1->mUnk_00[v2];
-    if (v3 <= v4) {
-        while (TRUE) {
-            if (*v3 != 0xffff) {
-                v5 = 0;
-                break;
-            }
-            v3++;
-            if (v3 <= v4) {
-                continue;
-            }
-            v5 = 1;
-            break;
+    v1 = &a0[a1];
+    v2 = &a0[a2];
+    for (; v1 <= v2; v1++) {
+        if (*v1 != a3) {
+            return FALSE;
         }
-    } else {
-        v5 = 1;
     }
-    if (v5 != 0) {
-        v6 = data_0211557c;
-        data_0211557c = v6 + 1;
-        a0->mUnk_10 = v6;
-        a0->mUnk_04 = a1;
-        a0->mUnk_06 = v2;
-        a0->mUnk_08 = a1;
-        MIi_CpuClear16(a0->mUnk_10, &v1->mUnk_00[a1], v2 - a1 << 1);
-        v7 = a1 << 0xe;
-        v8 = v7 >> 0x10;
-        v9 = v1->mUnk_500;
-        v10 = (u16) (a2 >> 2) - 1 + (v7 >> 0x10);
-        v11 = &v9[v8];
-        v12 = &v9[v10];
-        if (v11 <= v12) {
-            while (TRUE) {
-                if (*v11 != 0xffff) {
-                    v13 = 0;
-                    break;
-                }
-                v11++;
-                if (v11 <= v12) {
-                    continue;
-                }
-                v13 = 1;
-                break;
-            }
-        } else {
-            v13 = 1;
-        }
-        if (v13 != 0) {
-            a0->mUnk_0a = v8;
-            a0->mUnk_0c = v10;
-            a0->mUnk_0e = v8;
-            MIi_CpuClear16(a0->mUnk_10, &v9[v8], v10 - v8 << 1);
-            a0->mUnk_14 = 1;
-            a0->mUnk_00 = a3;
-            return 1;
-        }
-        return 0;
-    }
-    return 0;
+    return TRUE;
 }
 
-// non-matching: size: 16 bytes smaller (0xd4 vs 0xe4); 30 words differ (first +0x4)
-s32 func_02077d70(struct Unk02077e54 *a0, struct Unk02077978B *a1, s32 a2) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
-    u16 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk02077978B *v7;
-    struct Unk02077978B *v8;
-    s32 v9;
+static inline BOOL func_0207795c_isValid(const struct Unk02077e54B *a0) {
+    BOOL v1;
 
-    v1 = a0->mUnk_06;
-    v2 = a0->mUnk_08;
-    v3 = 0;
-    if (v2 <= v1 + 1 && a0->mUnk_04 <= v1) {
-        v3 = 1;
+    v1 = FALSE;
+    if (a0->mUnk_04 <= a0->mUnk_02 + 1 && a0->mUnk_00 <= a0->mUnk_02) {
+        v1 = TRUE;
     }
-    v4 = v3 != 0 ? v1 - v2 + 1 : 0;
-    v5 = v4 >= 1;
-    if (v5 != 0) {
-        v6 = a0->mUnk_08;
-        v7 = data_02115580[a0->mUnk_00].mUnk_100;
-        v8 = &v7[v6];
-        v7[v6].mUnk_00 = a1->mUnk_00;
-        v8->mUnk_02 = a1->mUnk_02;
-        v8->mUnk_04 = a1->mUnk_04;
+    return v1;
+}
+
+static inline u16 func_0207795c_getLeft(const struct Unk02077e54B *a0) {
+    return func_0207795c_isValid(a0) ? (u16) (-a0->mUnk_04 + a0->mUnk_02 + 1) : (u16) 0;
+}
+
+static inline BOOL func_0207795c_hasLeft(u16 a0, u32 a1) {
+    u32 v1;
+
+    v1 = a0 >= a1;
+    return v1;
+}
+
+static inline struct Unk02115580 *func_0207795c_getTable(enum Unk02077e54C a0) {
+    return &data_02115580[a0];
+}
+
+static inline u16 *func_0207795c_getAffine(s32 a0) {
+    return data_02115580[a0].mUnk_500;
+}
+
+static inline u16 *func_0207795c_getOam(s32 a0) {
+    return data_02115580[a0].mUnk_00;
+}
+
+s32 func_02077e54(struct Unk02077e54 *a0, u16 a1, u16 a2, s32 a3) {
+    u16 v2;
+    u16 v3;
+    u16 *v5;
+
+    v2 = a1 + (a2 - 1);
+    if (func_0207795c_isFree(func_0207795c_getOam(a3), a1, v2, 0xffff)) {
+        a0->mUnk_10 = data_0211557c++;
+        a0->mUnk_04.mUnk_00 = a1;
+        a0->mUnk_04.mUnk_02 = v2;
+        a0->mUnk_04.mUnk_04 = a1;
+        MIi_CpuClear16(a0->mUnk_10, &func_0207795c_getOam(a3)[a1], (v2 - a1) * 2);
+    } else {
+        return 0;
+    }
+    v2 = a1 >> 2;
+    v3 = a2 >> 2;
+    v3 = (u16) (a1 >> 2) + (v3 - 1);
+    v5 = func_0207795c_getAffine(a3);
+    if (func_0207795c_isFree(v5, v2, v3, 0xffff)) {
+        a0->mUnk_0a.mUnk_00 = v2;
+        a0->mUnk_0a.mUnk_02 = v3;
+        a0->mUnk_0a.mUnk_04 = v2;
+        MIi_CpuClear16(a0->mUnk_10, &v5[v2], (v3 - v2) * 2);
+    } else {
+        return 0;
+    }
+    a0->mUnk_14 = 1;
+    a0->mUnk_00 = a3;
+    return 1;
+}
+
+s32 func_02077d70(struct Unk02077e54 *a0, struct Unk02077978B *a1, s32 a2) {
+    struct Unk02077978B *v1;
+
+    if (func_0207795c_hasLeft(func_0207795c_getLeft(&a0->mUnk_04), 1)) {
+        v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_04];
+        v1->mUnk_00 = a1->mUnk_00;
+        v1->mUnk_02 = a1->mUnk_02;
+        v1->mUnk_04 = a1->mUnk_04;
         if (a2 != 0xfffe) {
-            v9 = *(s32 *) v8;
-            if (((u32) (v9 << 0x16) >> 0x1e & 1) != 0) {
-                *(s32 *) v8 = (v9 & ~0x3e000000) | (a2 & 0x1f) << 0x19;
+            if ((((struct Unk02077d70 *) v1)->mUnk_00_8 & 1) != 0) {
+                ((struct Unk02077d70 *) v1)->mUnk_00_25 = a2;
             }
         }
-        a0->mUnk_08++;
+        a0->mUnk_04.mUnk_04++;
         return 1;
     }
     return 0;
 }
 
-// non-matching: size: 16 bytes smaller (0xc4 vs 0xd4); 26 words differ (first +0xc)
 s32 func_02077c9c(struct Unk02077e54 *a0, struct Unk02077c9cY *a1) {
-    struct Unk02077c9cX *v7;
-    s32 v6;
-    s32 v5;
-    u16 v4;
-    s32 v3;
-    s32 v2;
-    u32 v1;
+    struct Unk02077c9cX *v1;
+    u16 v2;
 
-    v1 = a0->mUnk_0c;
-    v2 = a0->mUnk_0e;
-    v3 = 0;
-    if (v2 <= v1 + 1 && a0->mUnk_0a <= v1) {
-        v3 = 1;
+    if (func_0207795c_hasLeft(func_0207795c_getLeft(&a0->mUnk_0a), 1)) {
+        v2 = a0->mUnk_0a.mUnk_04;
+        v1 = &((struct Unk02077c9cW *) func_0207795c_getTable(a0->mUnk_00))->mUnk_100[v2];
+        v1->mUnk_06 = a1->mUnk_00 >> 4;
+        v1->mUnk_0e = a1->mUnk_04 >> 4;
+        v1->mUnk_16 = a1->mUnk_08 >> 4;
+        v1->mUnk_1e = a1->mUnk_0c >> 4;
+        a0->mUnk_0a.mUnk_04++;
+        return v2;
     }
-    if (v3 != 0) {
-        v4 = v1 - v2 + 1;
-    } else {
-        v4 = 0;
-    }
-    if (v4 >= 1) {
-        v5 = 1;
-    } else {
-        v5 = 0;
-    }
-    if (v5 == 0) {
-        return 0xfffe;
-    }
-    v6 = a0->mUnk_0e;
-    v7 = &((struct Unk02077c9cW *) data_02115580)[a0->mUnk_00].mUnk_100[v6];
-    v7->mUnk_06 = a1->mUnk_00 >> 4;
-    v7->mUnk_0e = a1->mUnk_04 >> 4;
-    v7->mUnk_16 = a1->mUnk_08 >> 4;
-    v7->mUnk_1e = a1->mUnk_0c >> 4;
-    a0->mUnk_0e = a0->mUnk_0e + 1;
-    return v6;
+    return 0xfffe;
 }
 
-// non-matching: regs, order: 55 words differ (first +0x40)
-void func_02077a88(struct Unk02077e54 *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk02077978B *v3;
+static inline void func_0207795c_loadOam(struct Unk02077e54 *a0) {
+    enum Unk02077e54C v1;
+    struct Unk02077978B *v2;
     u16 v4;
+    u16 v3;
+
+    v1 = a0->mUnk_00;
+    v2 = &func_0207795c_getTable(v1)->mUnk_100[a0->mUnk_04.mUnk_00];
+    v3 = (a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1) * 8;
+    v4 = a0->mUnk_04.mUnk_00 * 8;
+    DC_FlushRange(v2, v3);
+    switch (v1) {
+        case 0:
+            GX_LoadOAM(v2, v4, v3);
+            break;
+        case 1:
+            GXS_LoadOAM(v2, v4, v3);
+            break;
+    }
+}
+
+static inline void func_0207795c_copyOam(struct Unk02077e54 *a0) {
+    struct Unk02077978B *v1;
+    u16 v2;
+    u16 v3;
     u16 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk02077978B *v8;
-    u16 v9;
-    u16 v10;
-    s32 (*v11)();
-    u16 v12;
-    u32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    struct Unk02077c9cX *v19;
-    s32 (*v20)();
-    u16 v21;
-    u16 v22;
-    u16 v23;
+    s32 (*v4)();
 
-    if (a0->mUnk_14 != 0) {
-        v1 = a0->mUnk_00;
-        v2 = a0->mUnk_04;
-        v3 = &data_02115580[v1].mUnk_100[v2];
-        v4 = a0->mUnk_06 - v2 + 1 << 3;
-        v5 = v2 << 3;
-        DC_FlushRange(v3, v4);
-        switch (v1) {
-            case 0:
-                GX_LoadOAM(v3, v5, v4);
-                break;
-            case 1:
-                GXS_LoadOAM(v3, v5, v4);
-                break;
-        }
-    } else {
-        v6 = a0->mUnk_00;
-        v7 = a0->mUnk_04;
-        v8 = &data_02115580[v6].mUnk_100[v7];
-        v9 = a0->mUnk_06 - v7 + 1;
-        v10 = v7 << 3;
-        v11 = data_020c2afc[v6];
-        v12 = 0;
-        switch (v9) {
-            case 0:
-                break;
-            default:
-                do {
-                    v11(v8, v10, 6);
-                    v12++;
-                    v10 += 8;
-                    v8++;
-                } while (v12 < v9);
-                break;
-        }
-        v13 = a0->mUnk_0c;
-        v14 = 0;
-        v15 = v13 + 1;
-        v16 = a0->mUnk_0e;
-        if (v16 <= v15 && a0->mUnk_0a <= v13) {
-            v14 = 1;
-        }
-        if (v14 == 0) {
-            return;
-        }
-        v17 = a0->mUnk_00;
-        v18 = a0->mUnk_0a;
-        v19 = &((struct Unk02077c9cW *) data_02115580)[v17].mUnk_100[v18];
-        v20 = data_020c2afc[v17];
-        v21 = a0->mUnk_0c - v18 + 1;
-        v22 = v18 << 5;
-        v23 = 0;
-        if (v21 == 0) {
-            return;
-        }
-        do {
-            v20(&v19->mUnk_06, v22 + 6, 2);
-            v20(&v19->mUnk_0e, v22 + 0xe, 2);
-            v20(&v19->mUnk_16, v22 + 0x16, 2);
-            v20(&v19->mUnk_1e, v22 + 0x1e, 2);
-            v22 += 0x20;
-            v19++;
-            v23++;
-        } while (v23 < v21);
+    v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
+    v2 = a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1;
+    v3 = a0->mUnk_04.mUnk_00 * 8;
+    v4 = data_020c2afc[a0->mUnk_00];
+    for (v5 = 0; v5 < v2; v5++) {
+        v4(v1, v3, 6);
+        v3 += 8;
+        v1++;
     }
 }
 
-// non-matching: regs, order: 29 words differ (first +0x1c)
-void func_02077978(struct Unk02077e54 *a0) {
-    u16 v10;
-    u16 v9;
-    struct Unk02077978B *v8;
-    s32 v7;
-    struct Unk02077978B *v6;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    u32 v1;
+static inline void func_0207795c_copyAffine(struct Unk02077e54 *a0) {
+    struct Unk02077c9cX *v1;
+    u16 v2;
+    u16 v3;
+    u16 v5;
+    s32 (*v4)();
 
+    v1 = &((struct Unk02077c9cW *) func_0207795c_getTable(a0->mUnk_00))->mUnk_100[a0->mUnk_0a.mUnk_00];
+    v2 = a0->mUnk_0a.mUnk_02 - a0->mUnk_0a.mUnk_00 + 1;
+    v3 = a0->mUnk_0a.mUnk_00 * 0x20;
+    v4 = data_020c2afc[a0->mUnk_00];
+    for (v5 = 0; v5 < v2; v5++) {
+        v4(&v1->mUnk_06, v3 + 6, 2);
+        v4(&v1->mUnk_0e, v3 + 0xe, 2);
+        v4(&v1->mUnk_16, v3 + 0x16, 2);
+        v4(&v1->mUnk_1e, v3 + 0x1e, 2);
+        v3 += 0x20;
+        v1++;
+    }
+}
+
+void func_02077a88(struct Unk02077e54 *a0) {
     if (a0->mUnk_14 != 0) {
-        v1 = a0->mUnk_06;
-        v2 = 0;
-        v3 = v1 + 1;
-        v4 = a0->mUnk_08;
-        if (v4 <= v3 && a0->mUnk_04 <= v1) {
-            v2 = 1;
-        }
-        v5 = v2 == 0 ? 0 : (u16) (v1 - a0->mUnk_04 + 1) << 3;
-        v6 = &data_02115580[a0->mUnk_00].mUnk_100[a0->mUnk_04];
-        DC_InvalidateRange(v6, v5);
-        MI_DmaFill32(GXi_DmaId, v6, 0xc0, v5);
+        func_0207795c_loadOam(a0);
     } else {
-        v7 = a0->mUnk_04;
-        v8 = &data_02115580[a0->mUnk_00].mUnk_100[v7];
-        v9 = a0->mUnk_06 - v7 + 1;
-        v10 = 0;
-        switch (v9) {
-            case 0:
-                break;
-            default:
-                do {
-                    v10++;
-                    v8->mUnk_00 = 0xc0;
-                    v8++;
-                } while (v10 < v9);
-                break;
+        func_0207795c_copyOam(a0);
+        if (func_0207795c_isValid(&a0->mUnk_0a)) {
+            func_0207795c_copyAffine(a0);
         }
     }
-    a0->mUnk_08 = a0->mUnk_04;
-    a0->mUnk_0e = a0->mUnk_0a;
+}
+
+static inline u32 func_0207795c_getSize(const struct Unk02077e54B *a0) {
+    return func_0207795c_isValid(a0) ? (u16) (a0->mUnk_02 - a0->mUnk_00 + 1) * 8 : 0;
+}
+
+void func_02077978(struct Unk02077e54 *a0) {
+    struct Unk02077978B *v1;
+    s32 v2;
+    u16 v3;
+    u16 v4;
+
+    if (a0->mUnk_14 != 0) {
+        v2 = func_0207795c_getSize(&a0->mUnk_04);
+        v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
+        DC_InvalidateRange(v1, v2);
+        MI_DmaFill32(GXi_DmaId, v1, 0xc0, v2);
+    } else {
+        v1 = &func_0207795c_getTable(a0->mUnk_00)->mUnk_100[a0->mUnk_04.mUnk_00];
+        v3 = a0->mUnk_04.mUnk_02 - a0->mUnk_04.mUnk_00 + 1;
+        for (v4 = 0; v4 < v3; v4++) {
+            v1->mUnk_00 = 0xc0;
+            v1++;
+        }
+    }
+    a0->mUnk_04.mUnk_04 = a0->mUnk_04.mUnk_00;
+    a0->mUnk_0a.mUnk_04 = a0->mUnk_0a.mUnk_00;
 }
 
 void func_0207795c(struct Unk02077e54 *a0) {

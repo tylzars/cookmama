@@ -5,13 +5,10 @@
 #include "code_02076fc8.h"
 
 struct Unk020226d0;
-struct Unk0202e38cZ;
-struct Unk0202e404Z;
 struct Unk0202e6ac;
 struct Unk0202e848;
 struct Unk0202e848B;
 struct Unk0202e848V;
-struct Unk0202e848W;
 struct Unk0202e848Y;
 struct Unk0202e9ac;
 struct Unk0202e9acB;
@@ -38,16 +35,6 @@ struct Unk020afadb;
 struct Unk020d34c4;
 struct Unk021008c8B;
 struct Unk02116cd4;
-
-struct Unk0202e38cZ {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk0202e404Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
-};
 
 struct Unk0207bd88S {
     /* 0 */ s32 mUnk_00;
@@ -135,11 +122,6 @@ struct Unk0202e848V {
     /* 0 */ struct Unk0202e848Y mUnk_00;
 };
 
-struct Unk0202e848W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0202e9acD {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -198,14 +180,18 @@ struct Unk02077c9cZ {
     /* e */ u16 mUnk_0e;
 };
 
+enum Unk02077e54C { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
+
+struct Unk02077e54B {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+};
+
 struct Unk02077e54 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 00 */ enum Unk02077e54C mUnk_00;
+    /* 04 */ struct Unk02077e54B mUnk_04;
+    /* 0a */ struct Unk02077e54B mUnk_0a;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mUnk_14;
