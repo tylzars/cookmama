@@ -2,16 +2,8 @@
 
 #include "types.h"
 
-struct Unk0200a48c;
 struct Unk0200a600;
 struct Unk020c4bb4;
-
-struct Unk0200a48c {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
 
 struct Unk0200a600 {
     /* 0 */ u16 mUnk_00;
@@ -46,4 +38,4 @@ struct Unk020c4bb4 {
 extern struct Unk020c4bb4 gTouchPanelState;
 
 void func_0200a46c(void *a0);
-void func_0200a48c(struct Unk0200a48c *a0);
+void func_0200a48c(struct Unk0200a600 *a0);

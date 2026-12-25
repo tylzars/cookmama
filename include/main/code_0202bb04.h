@@ -58,7 +58,7 @@ void func_0202bda4(struct Unk0210bc6c *a0);
 s32 func_0202bdcc(struct Unk0210bc6c *a0);
 s32 func_0202bdf4(struct Unk0210bc6c *a0);
 void func_0202be24(s32 a0, struct Unk0210bc6c *a1);
-struct Unk0207754c *func_0202bea8(struct Unk0210bc6c *a0, s32 a1);
+void func_0202bea8(struct Unk0210bc6c *a0, s32 a1);
 void func_0202beb4(struct Unk0210bc6c *a0);
 void func_0202bf38(struct Unk0210bc6c *a0, s32 a1);
 void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1);

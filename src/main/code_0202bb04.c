@@ -306,12 +306,8 @@ void func_0202beb4(struct Unk0210bc6c *a0) {
     NNS_G2dTickAnimCtrl((NNSG2dCellAnimation *) a0->mUnk_28, v4 << 0xc);
 }
 
-struct Unk0207754c *func_0202bea8(struct Unk0210bc6c *a0, s32 a1) {
-    struct Unk0207754c *v1;
-
-    v1 = a0->mUnk_28;
-    v1->mUnk_10 = a1;
-    return v1;
+void func_0202bea8(struct Unk0210bc6c *a0, s32 a1) {
+    a0->mUnk_28->mUnk_10 = a1;
 }
 
 void func_0202be24(s32 a0, struct Unk0210bc6c *a1) {

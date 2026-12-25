@@ -19,7 +19,6 @@ struct Unk020050c4 *func_020050c4(struct Unk020054b8 *a0) {
     return v1;
 }
 
-// non-matching: size: 24 bytes larger (0x6c vs 0x54); 8 words differ (first +0x24)
 struct Unk0200563c *func_02005070(struct Unk02005070 *a0, struct Unk0200563c *a1) {
     struct Unk0200563c *v1;
     struct Unk0200563c *v2;
@@ -28,30 +27,23 @@ struct Unk0200563c *func_02005070(struct Unk02005070 *a0, struct Unk0200563c *a1
 
     v1 = a0->mUnk_00;
     v2 = v1;
-    if (v1) {
-        do {
-            v3 = v2->mUnk_80;
-            if (v2 == a1) {
-                v4 = v2->mUnk_7c;
-                if (v1 == v2) {
-                    a0->mUnk_00 = v3;
-                    if (a0->mUnk_04 == v2) {
-                        a0->mUnk_04 = v4;
-                        break;
-                    }
-                    v3->mUnk_7c = v4;
-                    break;
-                }
+    while (v2) {
+        v3 = v2->mUnk_80;
+        if (v2 == a1) {
+            v4 = v2->mUnk_7c;
+            if (v1 == v2) {
+                a0->mUnk_00 = v3;
+            } else {
                 v4->mUnk_80 = v3;
-                if (a0->mUnk_04 == v2) {
-                    a0->mUnk_04 = v4;
-                    break;
-                }
-                v3->mUnk_7c = v4;
-                break;
             }
-            v2 = v3;
-        } while (v3);
+            if (a0->mUnk_04 == v2) {
+                a0->mUnk_04 = v4;
+            } else {
+                v3->mUnk_7c = v4;
+            }
+            break;
+        }
+        v2 = v3;
     }
     return v2;
 }

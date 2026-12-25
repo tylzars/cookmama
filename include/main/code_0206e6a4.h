@@ -8,11 +8,9 @@
 #include "main/code_02020c84.h"
 
 struct Unk02025f2cZ;
-struct Unk0206e77cZ;
 struct Unk0206e94cZ;
 struct Unk0206eaec;
 struct Unk0206eb90;
-struct Unk0206eb90B;
 struct Unk0206ed08Z;
 struct Unk0206ed6cZ;
 struct Unk0206ef28Z;
@@ -23,15 +21,7 @@ struct Unk0210c0bc;
 struct Unk0211399c;
 struct Unk021139ac;
 struct Unk021139dc;
-struct Unk02113a08B;
-
-struct Unk0206e77cZ {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 pad_08[1];
-};
+struct Unk02113a08;
 
 struct Unk0206e94cZ {
     /* 00 */ u8 *mUnk_00[10];
@@ -40,11 +30,6 @@ struct Unk0206e94cZ {
 
 struct Unk0206eb90 {
     /* 0 */ u8 pad_00[0x14];
-};
-
-struct Unk0206eb90B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x10];
 };
 
 struct Unk0206ed08Z {
@@ -92,9 +77,8 @@ struct Unk020bf1b4 {
     /* 1e */ u16 mUnk_1e;
 };
 
-struct Unk02113a08B {
-    /* 00 */ struct Unk0206eb90 mUnk_00[1];
-    /* 14 */ struct Unk0206eb90B mUnk_14;
+struct Unk02113a08 {
+    /* 0 */ struct Unk0206ed08Z *mUnk_00[4];
 };
 
 extern struct Unk02084a9c data_02084a9c;
@@ -107,7 +91,7 @@ extern u8 data_021139b4[];
 extern struct Unk021139dc data_021139dc;
 extern u8 data_021139e8[];
 extern s32 data_021139f8[];
-extern struct Unk0206ed08Z *data_02113a08[];
+extern struct Unk02113a08 data_02113a08;
 extern s32 (*data_02113a18)();
 extern s32 data_02113a1c;
 extern struct Unk020bf1b4 *data_02113a20;

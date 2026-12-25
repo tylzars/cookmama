@@ -22,4 +22,4 @@ extern s32 data_020d45a0;
 extern s16 data_020d45a8[];
 
 void func_02022cdc(void);
-void *func_0202304c(s32 a0);
+void func_0202304c(s32 a0);

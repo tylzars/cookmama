@@ -12,6 +12,7 @@ struct Unk02003838Z {
 };
 
 extern struct Unk02003838Z OSi_IrqThreadQueue;
+extern char SDK_IRQ_STACKSIZE[];
 
 void func_02003834(void);
 void func_02003838(void);

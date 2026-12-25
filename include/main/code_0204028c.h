@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020194b8.h"
 
+struct Unk0204028cY;
 struct Unk0204028cZ;
 struct Unk0204054cV;
 struct Unk0204054cX;
@@ -17,13 +18,22 @@ struct Unk02040810Y;
 struct Unk020408f4V;
 struct Unk020408f4W;
 struct Unk020408f4Z;
+struct Unk02040c0cX;
+struct Unk02040c0cY;
 struct Unk02040c0cZ;
 struct Unk020d34c4;
 struct Unk0210b878B;
 struct Unk0210bc6c;
 
+struct Unk0204028cY {
+    /* 00 */ u8 *mUnk_00[5];
+};
+
 struct Unk0204028cZ {
-    /* 0 */ s32 mUnk_00[4];
+    /* 00 */ s32 (*mUnk_00)();
+    /* 04 */ u8 pad_04[0x26];
+    /* 2a */ s16 mUnk_2a[7];
+    /* 38 */ s16 mUnk_38;
 };
 
 struct Unk0204054cV {
@@ -96,7 +106,8 @@ struct Unk020408f4V {
 };
 
 struct Unk020408f4W {
-    /* 0 */ u8 pad_00[0xa];
+    /* 0 */ u8 pad_00[0x8];
+    /* 8 */ s16 mUnk_08;
     /* a */ u16 mUnk_0a;
 };
 
@@ -109,14 +120,28 @@ struct Unk020408f4Z {
     /* 36 */ s16 mUnk_36;
 };
 
-struct Unk02040c0cZ {
-    /* 0 */ s32 mUnk_00[4];
+struct Unk02040c0cX {
+    /* 00 */ u8 *mUnk_00[5][5];
 };
 
-extern u8 data_02082908[];
-extern u8 data_0208291c[];
-extern u8 data_02082944[];
-extern u8 data_02082990[];
+struct Unk02040c0cY {
+    /* 00 */ u8 *mUnk_00[5];
+};
+
+struct Unk02040c0cZ {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 *mUnk_1c;
+    /* 20 */ s16 mUnk_20;
+    /* 22 */ s16 mUnk_22[5];
+    /* 2c */ s16 mUnk_2c;
+};
+
+extern struct Unk0204028cY data_02082908;
+extern struct Unk0204028cY data_0208291c;
+extern struct Unk02040c0cY data_02082944;
+extern struct Unk02040c0cX data_02082990;
 extern s32 data_020b7b40[];
 extern u8 data_020b7fc4[];
 extern u8 data_020b7fcc[];
