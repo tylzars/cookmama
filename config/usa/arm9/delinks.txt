@@ -300,6 +300,71 @@ libs/NitroSDK/pxi/src/code_02007f70.c:
     .text       start:0x02007f70 end:0x020082e8
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_command_handlers.c:
+    complete
+    .text       start:0x02008464 end:0x020084c8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_02008e40.c:
+    complete
+    .text       start:0x02008e40 end:0x02008ea4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020091a8.c:
+    complete
+    .text       start:0x020091a8 end:0x020091f8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020093ec.c:
+    complete
+    .text       start:0x020093ec end:0x02009434
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/archive_register_load_and_command_queue.c:
+    complete
+    .text       start:0x02009434 end:0x020094d8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020096d0.c:
+    complete
+    .text       start:0x020096d0 end:0x020096f4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_02009748.c:
+    complete
+    .text       start:0x02009748 end:0x020097ac
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_open_read_and_seek.c:
+    complete
+    .text       start:0x02009828 end:0x020098f8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_020098f8.c:
+    complete
+    .text       start:0x020098f8 end:0x02009990
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_02009cc0.c:
+    complete
+    .text       start:0x02009cc0 end:0x02009cfc
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/rom_archive_init_and_callbacks.c:
+    complete
+    .text       start:0x02009d1c end:0x02009ec4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_02009ecc.c:
+    complete
+    .text       start:0x02009ecc end:0x02009f5c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_02009f64.c:
+    complete
+    .text       start:0x02009f64 end:0x02009fb0
+
+// provisional: file name and boundaries
 libs/NitroSDK/cp/src/coprocessor_context_save_and_restore.c:
     complete
     .text       start:0x02009fc0 end:0x0200a0a0
@@ -518,3 +583,8 @@ libs/msl/src/integer_multiply_and_divide.s:
 libs/msl/src/constant_return_stub.c:
     complete
     .text       start:0x02016624 end:0x0201662c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_archive_access.c:
+    complete
+    .text       start:0x02018074 end:0x02018088

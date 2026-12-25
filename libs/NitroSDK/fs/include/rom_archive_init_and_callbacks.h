@@ -1,0 +1,23 @@
+#pragma once
+
+#include "types.h"
+#include "code_020091a8.h"
+#include "console_type_detection.h"
+
+#define ARCHIVE_RESULT_UNSUPPORTED 4
+
+typedef struct OverlayTableImage {
+    /* 00 */ u32 mData;
+    /* 04 */ u32 mSize;
+} OverlayTableImage;
+
+static inline const CARDRomRegion *GetNameTableRegion(void) {
+    return (const CARDRomRegion *) 0x027ffe40;
+}
+
+static inline const CARDRomRegion *GetFileTableRegion(void) {
+    return (const CARDRomRegion *) 0x027ffe48;
+}
+
+void FSi_InitRom(u32 dmaNo);
+FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command);
