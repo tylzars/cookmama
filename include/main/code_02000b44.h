@@ -40,7 +40,6 @@ struct Task {
 };
 
 extern u8 gSavedSaveData[];
-extern struct SaveData gSaveData;
 
 s32 OSi_ReferSymbol(s32 symbol);
 s32 NitroStartUp(s32 value);

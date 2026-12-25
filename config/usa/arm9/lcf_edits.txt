@@ -27,3 +27,10 @@ alias data_021144ec sPlayer 8
 alias data_021144fc sPlayer 24
 alias data_02114500 sPlayer 28
 alias gStepResultOj01Files gStepResultFiles 104
+alias data_020e8fde gTextTables 2
+alias data_020e8fe0 gTextTables 4
+alias data_020e8fe4 gTextTables 8
+alias data_020e8fe6 gTextTables 10
+alias data_020afad9 gSoundEffectTable 1
+alias data_020afadb gSoundEffectTable 3
+alias data_020c4bcc gTouchPanelState 24

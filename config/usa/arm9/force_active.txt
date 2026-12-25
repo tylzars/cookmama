@@ -19,3 +19,4 @@ CompareDoublesOrderedNoNanCheck
 CompareDoublesZeroAddNoNanCheck
 DoublesAreUnordered
 DoublesAreOrdered
+NopAlwaysZeroUncalled

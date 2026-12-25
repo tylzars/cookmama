@@ -1,6 +1,5 @@
 #include "arena_cache_init_2.h"
-#include "code_02005be0.h"
-#include "code_02005c60.h"
+#include "code_0200599c.h"
 #include "code_02005fd0.h"
 #include "code_02006110.h"
 #include "code_02005fec.h"

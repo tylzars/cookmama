@@ -12,6 +12,9 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
+#include "main/code_0202f74c.h"
+#include "main/code_0202f6d0.h"
+#include "main/code_0202f000.h"
 #include "main/code_0203773c.h"
 
 // ButtonWork.mStatus while the picture shrinks away

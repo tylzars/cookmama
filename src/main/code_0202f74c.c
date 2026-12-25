@@ -1,0 +1,90 @@
+#include "main/code_0202f74c.h"
+#include "main/code_02018efc.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202c950.h"
+#include "main/code_0202ec14.h"
+#include "main/code_0202f000.h"
+#include "main/code_0202f6d0.h"
+#include "main/code_02053788.h"
+
+struct SaveData gSaveData;
+
+#define SAVE_DATA_MAGIC 0x218
+
+void InitGame(void) {
+    gLanguagePlusOne = 1;
+    InitTaskList();
+    InitSound();
+    InitPictures();
+    InitShapePointers();
+}
+
+void FadeOutToNextScene(void) {
+    struct SceneTask *work;
+    struct Task *task;
+
+    work = GetCurrentTask();
+    if (IsFadingIn() != 0) {
+        return;
+    }
+    if (work->mSkipFadeOut == FALSE && AdvanceFadeOut() != 0x10) {
+        return;
+    }
+    SetBrightness(0x10);
+    RequestRemoveAllTasks();
+    if (work->mNextSceneFunc == NULL) {
+        return;
+    }
+    task = AddTask(StartNextScene, 0xff02);
+    task->mUnk_20 = work->mNextSceneFunc;
+    if (WriteChangedSaveData() != 0) {
+        task->mUnk_20 = SetupSaveWriteErrorScreen;
+    }
+}
+
+void StartNextScene(void) {
+    struct NextSceneTask *work;
+    s32 frames;
+
+    work = GetCurrentTask();
+    frames = work->mWaitFrames;
+    work->mWaitFrames = frames + 1;
+    if (frames == 0) {
+        return;
+    }
+    AddTask(work->mNextSceneFunc, 0xff02);
+    work->mRemoveRequested = TRUE;
+}
+
+u16 *GetSaveDataBuffer(void) {
+    return &gSaveData.mCrc;
+}
+
+struct SaveData *GetSaveData(void) {
+    return &gSaveData;
+}
+
+void SetSaveDataMagic(void) {
+    GetSaveData()->mMagic = SAVE_DATA_MAGIC;
+}
+
+BOOL IsSaveDataValid(void) {
+    struct SaveData *save;
+    s32 crc;
+
+    save = GetSaveData();
+    crc = GetCRC16(0, save->mUnk_02, GetSaveDataSize() - 2);
+    if (GetSaveData()->mMagic == SAVE_DATA_MAGIC) {
+        return crc == GetSaveData()->mCrc;
+    }
+    return FALSE;
+}
+
+s32 GetSaveDataSize(void) {
+    return SAVE_DATA_SIZE;
+}
+
+void CopySaveData(struct SaveData *source, u8 *dest) {
+    MemcpyWrapper(dest, source, SAVE_DATA_SIZE);
+}

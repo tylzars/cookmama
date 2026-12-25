@@ -1,7 +1,6 @@
 #include "main/code_0207aba8.h"
 #include "cell_transfer_state.h"
 #include "code_02000f2c.h"
-#include "code_020010ac.h"
 #include "code_02001230.h"
 #include "vram_load_2d_graphics.h"
 #include "code_020066a0.h"

@@ -8,6 +8,7 @@
 #include "main/code_0207a3a8.h"
 #include "main/code_0207aba8.h"
 #include "registers.h"
+#include "main/data_02084cf4.h"
 
 const struct AffineTransform gIdentityAffine = {0x1000, 0, 0, 0x1000, 0, 0};
 

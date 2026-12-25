@@ -8,8 +8,8 @@
 #define TP_FIFO_FLAG_REPLY 0x1000000
 
 typedef struct TPData {
-    /* 00 */ s16 mX;
-    /* 02 */ s16 mY;
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
     /* 04 */ u16 mTouch;
     /* 06 */ u16 mValidity;
 } TPData;

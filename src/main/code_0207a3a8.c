@@ -3,22 +3,20 @@
 #include "code_020084c8.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0207aba8.h"
+#include "main/data_02084cf4.h"
 
 #define SCREEN_FORMAT_TEXT 0
 #define SCREEN_FORMAT_AFFINE 1
 #define SCREEN_FORMAT_AFFINE_EXT 2
-
-const struct OamSizeRow gOamHeights[3] = {{{8, 0x10, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}, {{0x10, 0x20, 0x20, 0x40}}};
-const struct OamSizeRow gOamWidths[3] = {{{8, 0x10, 0x20, 0x40}}, {{0x10, 0x20, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}};
 
 const s32 gTexFormatByColorMode[2] = {3, 4};
 const s32 gPowersOfTwo[8] = {1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80};
 const struct OamTexSizeRow gOamTexSizeS[3] = {{{0, 1, 2, 3}}, {{1, 2, 2, 3}}, {{0, 0, 1, 2}}};
 const struct OamTexSizeRow gOamTexSizeT[3] = {{{0, 1, 2, 3}}, {{0, 0, 1, 2}}, {{1, 2, 2, 3}}};
 s32 gQuadDepthStep = -0x1000;
-s32 gQuadDepthEnabled;
 void (*gOamTexCoordCallback)();
 s32 gQuadDepth;
+s32 gQuadDepthEnabled;
 
 void CopyScreenRect8(s32 dest, s32 screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth, s32 width,
                      s32 height) {

@@ -1,41 +1,42 @@
 #pragma once
 
+#include "touch_panel_calibration_and_sampling.h"
 #include "types.h"
+#include "console_type_detection.h"
 
-struct Unk0200a600;
-struct Unk020c4bb4;
-
-struct Unk0200a600 {
-    /* 0 */ u16 mX;
-    /* 2 */ u16 mY;
-    /* 4 */ u16 mTouch;
-    /* 6 */ u16 mValidity;
-};
-
-struct Unk020c4bb4 {
-    /* 00 */ s32 (*mCallback)();
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mAutoSampleIndex;
-    /* 0e */ u16 mFrequence;
-    /* 10 */ struct Unk0200a600 *mAutoSampleBuffer;
-    /* 14 */ u16 mAutoSampleBufferCount;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mCalibrated;
-    /* 32 */ u16 mState;
-    /* 34 */ u16 mErrorFlags;
-    /* 36 */ u16 mBusyFlags;
-};
-
-extern struct Unk020c4bb4 gTouchPanelState;
+extern TouchPanelState gTouchPanelState;
 
 void GetLatestTouchSample(void *sample);
-void GetLatestRawTouchSample(struct Unk0200a600 *sample);
+void GetLatestRawTouchSample(TPData *sample);
+
+void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplingBufs, u32 bufSize);
+
+void TP_SetCalibrateParam(const TPCalibrateParam *param);
+
+#define TOUCH_VALIDITY_INVALID 3
+#define TOUCH_FLAG_AUTO_ON (1 << TP_REQUEST_COMMAND_AUTO_ON)
+#define TOUCH_FLAG_AUTO_OFF (1 << TP_REQUEST_COMMAND_AUTO_OFF)
+#define TOUCH_SCREEN_MAX_X 0xff
+#define TOUCH_SCREEN_MAX_Y 0xbf
+#define MICROPHONE_BUFFER_ALIGNMENT_MASK 0x1f
+#define MICROPHONE_MIN_SAMPLING_RATE 0x400
+#define POWER_SWITCH_OFF 0
+#define POWER_SWITCH_ON 1
+
+#define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
+
+BOOL TP_GetUserInfo(TPCalibrateParam *calibrate);
+
+typedef union SPITpData {
+    u16 halfs[2];
+    struct {
+        /* 00 */ u32 mX : 12;
+        /* 00 */ u32 mY : 12;
+        /* 00 */ u32 mTouch : 1;
+        /* 00 */ u32 mValidity : 2;
+        /* 00 */ u32 : 5;
+    } e;
+} SPITpData;
+
+void TP_Init(void);
+void TPi_TpCallback(u32 tag, u32 data, BOOL err);

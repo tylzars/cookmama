@@ -7,6 +7,9 @@
 #include "code_020740f4.h"
 #include "code_02074470.h"
 #include "main/code_0202ec14.h"
+#include "main/code_0202f74c.h"
+#include "main/code_0202f6d0.h"
+#include "main/code_0202f000.h"
 
 void NNS_SndArcInit(NNSSndArc *arc, u8 *filePath, struct NNSSndHeap *heap, s32 symbolLoadFlag) {
     arc->mInfo = 0;

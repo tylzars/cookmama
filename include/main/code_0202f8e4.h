@@ -40,15 +40,9 @@ struct LinkLevelIconWork {
 };
 
 extern const MBGameRegistry gDownloadRegistry;
-extern u8 gInfoU01Oj02NclrName[];
-extern u8 gInfoU02Oj00NclrName[];
 extern s32 gInfoPagesAdvance;
 extern void (*gInfoPagesNextScene)();
-extern struct PictureFiles gInfoPagesPictures;
-extern struct PictureFiles gInfoPagesCldAndFontFiles[2];
-extern struct PictureFiles gInfoPagesU03Files;
-extern struct PictureFiles gInfoPagesU01Files;
-extern struct PictureFiles gInfoPagesU02AndFontFiles[2];
+extern struct PictureFiles gInfoPagesPictures[7];
 extern s16 gDownloadState;
 extern s32 data_0210b19c;
 
@@ -64,8 +58,3 @@ s32 InitInfoPagesDisplay(void);
 void ExitInfoPages(void);
 void UpdateInfoPages(void);
 void InitInfoPages(void);
-void UpdateLinkLevelIcon(void);
-s32 GetDownloadState(void);
-void StopDownloadHost(void);
-void UpdateDownloadHost(void);
-s16 *ResetDownloadState(void);

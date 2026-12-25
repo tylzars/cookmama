@@ -8,6 +8,9 @@
 #include "code_02074d70.h"
 #include "code_020751ac.h"
 #include "main/code_0202ec14.h"
+#include "main/code_0202f74c.h"
+#include "main/code_0202f6d0.h"
+#include "main/code_0202f000.h"
 #include "sound_archive_data_loading.h"
 
 NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {

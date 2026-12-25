@@ -14,18 +14,16 @@
 #include "main/code_02053788.h"
 #include "sprite_animation_control.h"
 
-struct ImageQuad **gFreeImageQuadTop = gFreeImageQuads;
 NNSG2dCellAnimation **gFreeCellAnimTop = gFreeCellAnims;
+struct ImageQuad **gFreeImageQuadTop = gFreeImageQuads;
 struct Picture gPictures[512];
 
 s32 gObjPictureCount;
-void *gPicturesEnd;
-struct Picture *gPicturesStart;
 void *gLastPicture;
-NNSG2dCellAnimation *gFreeCellAnims[255];
-NNSG2dCellAnimation *gFreeCellAnimsEnd[1];
-struct ImageQuad *gFreeImageQuads[511];
-struct ImageQuad *gFreeImageQuadsEnd[1];
+struct Picture *gPicturesStart;
+void *gPicturesEnd;
+NNSG2dCellAnimation *gFreeCellAnims[256];
+struct ImageQuad *gFreeImageQuads[512];
 NNSG2dCellAnimation gCellAnimPool[256];
 struct ImageQuad gImageQuadPool[512];
 
@@ -303,7 +301,7 @@ struct ImageQuad *AllocImageQuad(void) {
     struct ImageQuad **top;
     struct ImageQuad *quad;
 
-    if (gFreeImageQuadTop == gFreeImageQuadsEnd) {
+    if (gFreeImageQuadTop == &gFreeImageQuads[511]) {
         OS_Terminate();
     }
     top = gFreeImageQuadTop;
@@ -329,7 +327,7 @@ NNSG2dCellAnimation *AllocCellAnim(void) {
     NNSG2dCellAnimation **top;
     NNSG2dCellAnimation *cellAnim;
 
-    if (gFreeCellAnimTop == gFreeCellAnimsEnd) {
+    if (gFreeCellAnimTop == &gFreeCellAnims[255]) {
         OS_Terminate();
     }
     top = gFreeCellAnimTop;

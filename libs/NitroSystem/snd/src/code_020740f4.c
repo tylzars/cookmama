@@ -6,6 +6,9 @@
 #include "code_020751ac.h"
 #include "code_02075720.h"
 #include "main/code_0202ec14.h"
+#include "main/code_0202f74c.h"
+#include "main/code_0202f6d0.h"
+#include "main/code_0202f000.h"
 
 NNSSndArc *sCurrent;
 

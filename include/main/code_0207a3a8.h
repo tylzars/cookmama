@@ -61,8 +61,6 @@ struct OamTexSizeRow {
     /* 0 */ s32 mSizes[4];
 };
 
-extern const struct OamSizeRow gOamHeights[];
-extern const struct OamSizeRow gOamWidths[];
 extern const s32 gTexFormatByColorMode[];
 extern const s32 gPowersOfTwo[];
 extern const struct OamTexSizeRow gOamTexSizeS[];

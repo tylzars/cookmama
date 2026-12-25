@@ -2565,8 +2565,7 @@ gZeroBytes kind:data(any) addr:0x02080acc
 @874 kind:data(any) addr:0x02080cd0 local
 @906 kind:data(any) addr:0x02080d24 local
 @867 kind:data(any) addr:0x02080e3c local
-@904 kind:data(any) addr:0x02080e90
-data_02080fdf kind:data(any) addr:0x02080fdf
+@904 kind:data(any) addr:0x02080e90 local
 @859 kind:data(any) addr:0x02081020 local
 @883 kind:data(any) addr:0x0208103c local
 @821 kind:data(any) addr:0x02081104 local
@@ -2584,11 +2583,11 @@ data_02081774 kind:data(any) addr:0x02081774
 data_020817a0 kind:data(any) addr:0x020817a0
 data_020817f0 kind:data(any) addr:0x020817f0
 data_0208187c kind:data(any) addr:0x0208187c
-data_02081994 kind:data(any) addr:0x02081994
-data_02081998 kind:data(any) addr:0x02081998
+@635 kind:data(any) addr:0x02081994 local
+@746 kind:data(any) addr:0x02081998 local
 gSubSurfaceOrigin kind:data(any) addr:0x020819c0
-data_020819c8 kind:data(any) addr:0x020819c8
-data_02081a00 kind:data(any) addr:0x02081a00
+@775 kind:data(any) addr:0x020819c8 local
+@802 kind:data(any) addr:0x02081a00 local
 gDownloadRegistry kind:data(any) addr:0x02081b18
 data_02081b54 kind:data(any) addr:0x02081b54
 data_02081b68 kind:data(any) addr:0x02081b68
@@ -7070,7 +7069,6 @@ data_0208efb8 kind:data(any) addr:0x0208efb8
 data_0208efd8 kind:data(any) addr:0x0208efd8
 data_0208eff8 kind:data(any) addr:0x0208eff8
 data_0208f018 kind:data(any) addr:0x0208f018
-data_0208f021 kind:data(any) addr:0x0208f021
 data_0208f038 kind:data(any) addr:0x0208f038
 data_0208f058 kind:data(any) addr:0x0208f058
 data_0208f078 kind:data(any) addr:0x0208f078
@@ -8219,8 +8217,6 @@ gSteamAreas kind:data(any) addr:0x020a9db4
 @877 kind:data(any) addr:0x020aa39c local
 @878 kind:data(any) addr:0x020aa3c4 local
 gTitleButtons kind:data(any) addr:0x020aa3ec
-data_020aa3ee kind:data(any) addr:0x020aa3ee
-data_020aa3f0 kind:data(any) addr:0x020aa3f0
 @1427 kind:data(any) addr:0x020aa42c local
 @1024 kind:data(any) addr:0x020aa450 local
 @1025 kind:data(any) addr:0x020aa454 local
@@ -8874,61 +8870,60 @@ gInfoD04Bg00NclrName kind:data(any) addr:0x020afa20
 gFreeImageQuadTop kind:data(any) addr:0x020afa44
 gFreeCellAnimTop kind:data(any) addr:0x020afa48
 gLanguageMark kind:data(any) addr:0x020afa4c
-data_020afa50 kind:data(any) addr:0x020afa50
-data_020afa54 kind:data(any) addr:0x020afa54
-data_020afa58 kind:data(any) addr:0x020afa58
-data_020afa5c kind:data(any) addr:0x020afa5c
-data_020afa60 kind:data(any) addr:0x020afa60
-data_020afa64 kind:data(any) addr:0x020afa64
-data_020afa68 kind:data(any) addr:0x020afa68
-data_020afa6c kind:data(any) addr:0x020afa6c
-data_020afa70 kind:data(any) addr:0x020afa70
-data_020afa74 kind:data(any) addr:0x020afa74
+@742 kind:data(any) addr:0x020afa50 local
+@736 kind:data(any) addr:0x020afa54 local
+@744 kind:data(any) addr:0x020afa58 local
+@743 kind:data(any) addr:0x020afa5c local
+@745 kind:data(any) addr:0x020afa60 local
+@741 kind:data(any) addr:0x020afa64 local
+@740 kind:data(any) addr:0x020afa68 local
+@739 kind:data(any) addr:0x020afa6c local
+@738 kind:data(any) addr:0x020afa70 local
+@737 kind:data(any) addr:0x020afa74 local
 gNumberString kind:data(any) addr:0x020afa78
 gFontName kind:data(any) addr:0x020afa88
 gFontBase00NclrName kind:data(any) addr:0x020afa94
 gCurrentMusic kind:data(any) addr:0x020afab4
 gSoundArchivePath kind:data(any) addr:0x020afab8
-data_020afabc kind:data(any) addr:0x020afabc
+@489 kind:data(any) addr:0x020afabc local
 gSoundEffectTable kind:data(any) addr:0x020afad8
 data_020afad9 kind:data(any) addr:0x020afad9
 data_020afadb kind:data(any) addr:0x020afadb
-data_020afadc kind:data(any) addr:0x020afadc
 gFreeTaskTop kind:data(any) addr:0x020afd50
-data_020afd54 kind:data(any) addr:0x020afd54
-data_020afd74 kind:data(any) addr:0x020afd74
-data_020afd94 kind:data(any) addr:0x020afd94
-data_020afdb4 kind:data(any) addr:0x020afdb4
-data_020afdd4 kind:data(any) addr:0x020afdd4
-data_020afdf4 kind:data(any) addr:0x020afdf4
-data_020afe14 kind:data(any) addr:0x020afe14
-data_020afe34 kind:data(any) addr:0x020afe34
-data_020afe58 kind:data(any) addr:0x020afe58
-data_020afe7c kind:data(any) addr:0x020afe7c
-data_020afea0 kind:data(any) addr:0x020afea0
-data_020afec4 kind:data(any) addr:0x020afec4
-data_020afee8 kind:data(any) addr:0x020afee8
-data_020aff0c kind:data(any) addr:0x020aff0c
-data_020aff30 kind:data(any) addr:0x020aff30
-data_020aff54 kind:data(any) addr:0x020aff54
-data_020aff78 kind:data(any) addr:0x020aff78
-data_020affa0 kind:data(any) addr:0x020affa0
-data_020affc8 kind:data(any) addr:0x020affc8
-data_020afff0 kind:data(any) addr:0x020afff0
-data_020b0018 kind:data(any) addr:0x020b0018
-data_020b0040 kind:data(any) addr:0x020b0040
-data_020b0068 kind:data(any) addr:0x020b0068
-data_020b0090 kind:data(any) addr:0x020b0090
-data_020b00b8 kind:data(any) addr:0x020b00b8
-data_020b00e0 kind:data(any) addr:0x020b00e0
-data_020b0108 kind:data(any) addr:0x020b0108
-gInfoU01Oj02NclrName kind:data(any) addr:0x020b0130
-gInfoU02Oj00NclrName kind:data(any) addr:0x020b0154
-data_020b0178 kind:data(any) addr:0x020b0178
-data_020b0190 kind:data(any) addr:0x020b0190
-data_020b01ac kind:data(any) addr:0x020b01ac
-data_020b01c8 kind:data(any) addr:0x020b01c8
-data_020b01e4 kind:data(any) addr:0x020b01e4
+@774 kind:data(any) addr:0x020afd54 local
+@772 kind:data(any) addr:0x020afd74 local
+@773 kind:data(any) addr:0x020afd94 local
+@801 kind:data(any) addr:0x020afdb4 local
+@789 kind:data(any) addr:0x020afdd4 local
+@788 kind:data(any) addr:0x020afdf4 local
+@800 kind:data(any) addr:0x020afe14 local
+@770 kind:data(any) addr:0x020afe34 local
+@769 kind:data(any) addr:0x020afe58 local
+@771 kind:data(any) addr:0x020afe7c local
+@799 kind:data(any) addr:0x020afea0 local
+@794 kind:data(any) addr:0x020afec4 local
+@795 kind:data(any) addr:0x020afee8 local
+@796 kind:data(any) addr:0x020aff0c local
+@797 kind:data(any) addr:0x020aff30 local
+@798 kind:data(any) addr:0x020aff54 local
+@791 kind:data(any) addr:0x020aff78 local
+@792 kind:data(any) addr:0x020affa0 local
+@793 kind:data(any) addr:0x020affc8 local
+@781 kind:data(any) addr:0x020afff0 local
+@782 kind:data(any) addr:0x020b0018 local
+@783 kind:data(any) addr:0x020b0040 local
+@784 kind:data(any) addr:0x020b0068 local
+@785 kind:data(any) addr:0x020b0090 local
+@786 kind:data(any) addr:0x020b00b8 local
+@787 kind:data(any) addr:0x020b00e0 local
+@790 kind:data(any) addr:0x020b0108 local
+@1007 kind:data(any) addr:0x020b0130 local
+@1008 kind:data(any) addr:0x020b0154 local
+@494 kind:data(any) addr:0x020b0178 local
+@495 kind:data(any) addr:0x020b0190 local
+@497 kind:data(any) addr:0x020b01ac local
+@498 kind:data(any) addr:0x020b01c8 local
+@496 kind:data(any) addr:0x020b01e4 local
 data_020b0218 kind:data(any) addr:0x020b0218
 data_020b021c kind:data(any) addr:0x020b021c
 data_020b0220 kind:data(any) addr:0x020b0220
@@ -12215,7 +12210,6 @@ data_020d3ae8 kind:bss addr:0x020d3ae8
 gTitleMenuNextScene kind:bss addr:0x020d3aec
 gTitleButtonSet kind:bss addr:0x020d3af0
 gTitleFiles kind:bss addr:0x020d3af4
-gTitleTopU01Files kind:bss addr:0x020d3e34
 gSeparateStockRunning kind:bss addr:0x020d3f04
 gSeparateStockNextScene kind:bss addr:0x020d3f08
 gSeparateStockRemaining kind:bss addr:0x020d3f0c
@@ -12287,13 +12281,10 @@ gPicturesEnd kind:bss addr:0x020d5294
 gPicturesStart kind:bss addr:0x020d5298
 gLastPicture kind:bss addr:0x020d529c
 gFreeCellAnims kind:bss addr:0x020d52a0
-gFreeCellAnimsEnd kind:bss addr:0x020d569c
 gFreeImageQuads kind:bss addr:0x020d56a0
-gFreeImageQuadsEnd kind:bss addr:0x020d5e9c
 gCellAnimPool kind:bss addr:0x020d5ea0
 gPictures kind:bss addr:0x020db2a0
 gImageQuadPool kind:bss addr:0x020e0aa0
-data_020e0fde kind:bss addr:0x020e0fde
 gShapesStart kind:bss addr:0x020e82a0
 data_020e82a4 kind:bss addr:0x020e82a4
 data_020e82a8 kind:bss addr:0x020e82a8
@@ -12303,16 +12294,11 @@ gSubBrightness kind:bss addr:0x020e8350
 gFadingIn kind:bss addr:0x020e8354
 gFileTable kind:bss addr:0x020e8358
 gFileSlots kind:bss addr:0x020e835c
-data_020e8360 kind:bss addr:0x020e8360
-data_020e8370 kind:bss addr:0x020e8370
-data_020e8388 kind:bss addr:0x020e8388
-data_020e838c kind:bss addr:0x020e838c
 gTextTables kind:bss addr:0x020e8fdc
 data_020e8fde kind:bss addr:0x020e8fde
 data_020e8fe0 kind:bss addr:0x020e8fe0
 data_020e8fe4 kind:bss addr:0x020e8fe4
 data_020e8fe6 kind:bss addr:0x020e8fe6
-data_020ef022 kind:bss addr:0x020ef022
 gFontFiles kind:bss addr:0x021008bc
 gMainHeap kind:bss addr:0x021008c8
 gOamManagerSub kind:bss addr:0x021008cc
@@ -12332,19 +12318,13 @@ gSoundArchive kind:bss addr:0x02100c04
 gCardLockId kind:bss addr:0x02100c94
 gCurrentTask kind:bss addr:0x02100c98
 gFreeTaskStack kind:bss addr:0x02100c9c
-data_02101098 kind:bss addr:0x02101098
 gTaskPool kind:bss addr:0x0210109c
-data_02101138 kind:bss addr:0x02101138
 gLanguagePlusOne kind:bss addr:0x0210ac9c
 gSavedSaveData kind:bss addr:0x0210aca0
 gSaveData kind:bss addr:0x0210adb0
 gInfoPagesAdvance kind:bss addr:0x0210aeb8
 gInfoPagesNextScene kind:bss addr:0x0210aebc
 gInfoPagesPictures kind:bss addr:0x0210aec0
-gInfoPagesCldAndFontFiles kind:bss addr:0x0210af28
-gInfoPagesU03Files kind:bss addr:0x0210aff8
-gInfoPagesU01Files kind:bss addr:0x0210b060
-gInfoPagesU02AndFontFiles kind:bss addr:0x0210b0c8
 gDownloadState kind:bss addr:0x0210b198
 data_0210b19c kind:bss addr:0x0210b19c
 gPanFryRollEggDragFrames kind:bss addr:0x0210b1a0

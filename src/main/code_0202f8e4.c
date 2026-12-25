@@ -1,133 +1,19 @@
 #include "main/code_0202f8e4.h"
 #include "code_020015b0.h"
-#include "code_020084c8.h"
-#include "main/code_02000b44.h"
-#include "main/code_0201662c.h"
-#include "main/code_020166bc.h"
-#include "main/code_020166d8.h"
-#include "main/code_0201803c.h"
-#include "main/code_02018efc.h"
-#include "main/code_02018d50.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
-#include "main/code_020263d4.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202ae20.h"
-#include "main/code_0202bb04.h"
-#include "main/code_0202c648.h"
+#include "main/code_0202c950.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_0206da04.h"
-#include "main/code_0206e510.h"
+#include "main/code_0202f000.h"
+#include "main/code_0202f74c.h"
 #include "main/code_0206e37c.h"
-#include "main/code_0206df94.h"
-#include "main/code_0206e6a4.h"
 #include "main/code_0206ed6c.h"
-#include "main/code_0206e94c.h"
-#include "main/code_0206eaec.h"
-#include "registers.h"
 
-const MBGameRegistry gDownloadRegistry = {
-    "data/is/dl/Child_0.srl",
-    L"Cooking Mama",
-    L"Cooking Mama Demo Recipe",
-    (const u8 *) "data/is/dl/game_icon.nbfc",
-    (const u8 *) "data/is/dl/game_icon.nbfp",
-    0x218,
-    5,
-};
-u8 gInfoU01Oj02NclrName[36] = "data/is/menu/obj/info_U01_oj02.NCLR";
-u8 gInfoU02Oj00NclrName[36] = "data/is/menu/obj/info_U02_oj00.NCLR";
 s32 gInfoPagesAdvance;
 void (*gInfoPagesNextScene)();
-struct PictureFiles gInfoPagesPictures;
-struct PictureFiles gInfoPagesCldAndFontFiles[2];
-struct PictureFiles gInfoPagesU03Files;
-struct PictureFiles gInfoPagesU01Files;
-struct PictureFiles gInfoPagesU02AndFontFiles[2];
-s16 gDownloadState;
-s32 data_0210b19c;
-
-s16 *ResetDownloadState(void) {
-    gDownloadState = 0;
-    return &gDownloadState;
-}
-
-void UpdateDownloadHost(void) {
-    s32 state;
-    s32 childMask;
-
-    state = GetWirelessState();
-    switch (state) {
-        case 0:
-            if (StartDownloadWireless(TRUE) == 1) {
-                return;
-            }
-            gDownloadState = 1;
-            data_0210b19c = 0;
-            break;
-        case 1:
-            if (StartMultiBootParent((u8 *) &gDownloadRegistry) != 0) {
-                return;
-            }
-            StartMultiBootDownloads();
-            break;
-        case 9:
-            gDownloadState = 2;
-            childMask = GetMultiBootChildMask(4);
-            if (childMask == 0) {
-                return;
-            }
-            BootMultiBootChild(GetLowestSetBit(childMask), FALSE);
-            break;
-    }
-}
-
-void StopDownloadHost(void) {
-    gDownloadState = 3;
-    SetWirelessState(0);
-    StopDownloadWireless();
-}
-
-s32 GetDownloadState(void) {
-    return gDownloadState;
-}
-
-void UpdateLinkLevelIcon(void) {
-    struct LinkLevelIconWork *work;
-    s32 state;
-
-    work = GetCurrentTask();
-    state = work->mState;
-    switch (state) {
-        case 0:
-            if (gDownloadState == 0) {
-                return;
-            }
-            work->mPicture = CreatePicture(PICTURE_KIND_SUB, GetLevelIconFiles(), 0, -1, 0);
-            PlacePicture(work->mPicture, 0xf6, 0xb6, 0);
-            work->mState = work->mState + 1;
-            break;
-        case 1:
-            if ((u16) GetWirelessState() != 0) {
-                SetPictureAlpha(work->mPicture, 0x1f);
-                if (GetWirelessLinkLevel() < 4u) {
-                    SetPictureCell(work->mPicture, GetWirelessLinkLevel());
-                }
-            } else {
-                SetPictureAlpha(work->mPicture, 0);
-            }
-            if (gDownloadState == 3) {
-                work->mState = work->mState + 1;
-            }
-            break;
-        case 2:
-            FreePictureAndClearPointer((&work->mPicture));
-            work->mRemoveRequested = TRUE;
-            break;
-    }
-}
+struct PictureFiles gInfoPagesPictures[7];
 
 void InitInfoPages(void) {
     struct SceneTask *task;
@@ -172,7 +58,7 @@ void ExitInfoPages(void) {
     DeleteAllTexts();
     FreeAllPictures();
     FreeAllShapes();
-    files = &gInfoPagesPictures;
+    files = gInfoPagesPictures;
     i = 0;
     do {
         ReleasePictureFiles(files);
@@ -228,10 +114,10 @@ void LoadInfoPagesSprites(void) {
     };
 
     for (i = 0; i < 7; i++) {
-        LoadPictureFiles(&names[i], &(&gInfoPagesPictures)[i]);
+        LoadPictureFiles(&names[i], &gInfoPagesPictures[i]);
     }
-    LoadPaletteRange(1, 2, 6, 3, gInfoU01Oj02NclrName);
-    LoadPaletteRange(1, 2, 4, 1, gInfoU02Oj00NclrName);
+    LoadPaletteRange(1, 2, 6, 3, "data/is/menu/obj/info_U01_oj02.NCLR");
+    LoadPaletteRange(1, 2, 4, 1, "data/is/menu/obj/info_U02_oj00.NCLR");
     LoadFontPalette(3);
 }
 
@@ -343,22 +229,22 @@ void UpdateInfoPagesSequence(void) {
 }
 
 void CreateInfoPagesSprites(struct InfoPagesWork *work) {
-    work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, 4, -1, 0);
+    work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesPictures, 4, -1, 0);
     PlacePicture(work->mUnk_28, 0x80, 0x60, 0x1d);
-    work->mTurnPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 0, 0);
+    work->mTurnPicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesPictures, -1, 0, 0);
     PlacePicture(work->mTurnPicture, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mTurnPicture, 0);
-    work->mTurnPicture2 = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures, -1, 1, 0);
+    work->mTurnPicture2 = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesPictures, -1, 1, 0);
     PlacePicture(work->mTurnPicture2, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mTurnPicture2, 0);
     work->mPageIndex = 0;
-    work->mPagePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesCldAndFontFiles, work->mPageIndex, -1, 0);
+    work->mPagePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures[1], work->mPageIndex, -1, 0);
     PlacePicture(work->mPagePicture, 0x80, 0x60, 0x28);
-    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesU03Files, -1, 5, 0);
+    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[3], -1, 5, 0);
     PlacePicture(work->mUnk_48, 0x80, 0x60, 2);
-    work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesU01Files, -1, 1, 0);
+    work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[4], -1, 1, 0);
     PlacePicture(work->mUnk_4c, 0x40, 0x60, 0);
-    work->mUnk_50 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesU03Files, -1, 0, 0);
+    work->mUnk_50 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[3], -1, 0, 0);
     PlacePicture(work->mUnk_50, 0x80, 0x60, 3);
     SetPictureAnimSpeed(work->mUnk_48, 0);
     SetPictureAnimSpeed(work->mUnk_50, 0);
@@ -409,7 +295,7 @@ void UpdateColumnSprite(void) {
             if (work->mTimer >= 0) {
                 return;
             }
-            work->mPictures[work->mIndex] = CreatePicture(PICTURE_KIND_SUB, gInfoPagesU02AndFontFiles, -1, 0xb, 0);
+            work->mPictures[work->mIndex] = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[5], -1, 0xb, 0);
             PlacePicture(work->mPictures[work->mIndex], (s16) GetColumnSpriteX(work), 0x60, 1);
             RandomizePictureAnimTime(work->mPictures[work->mIndex]);
             work->mState = work->mState + 1;

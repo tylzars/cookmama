@@ -1,5 +1,5 @@
 #include "code_020058ec.h"
-#include "code_02005bb8.h"
+#include "code_0200599c.h"
 #include "memory_arena_bounds_and_init.h"
 
 void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align) {
