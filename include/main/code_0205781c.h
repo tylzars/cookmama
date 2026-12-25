@@ -9,7 +9,6 @@ struct Unk02057874X;
 struct Unk02057ae0Z;
 struct Unk02057b18X;
 struct Unk02057b18Z;
-struct Unk02080cd0B;
 struct Unk02083d6c;
 struct Unk0210bc6c;
 
@@ -49,7 +48,7 @@ struct Unk02057b18Z {
 };
 
 struct Unk02083d6c {
-    /* 0 */ struct Unk02080cd0B mUnk_00;
+    /* 0 */ struct Unk02019338 mUnk_00[3];
 };
 
 extern struct Unk02057874X data_02083d44;

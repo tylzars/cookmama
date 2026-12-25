@@ -159,7 +159,6 @@ void func_02052b00(void) {
     v1->mUnk_00 = (s32(*)()) func_0205267c;
 }
 
-// non-matching: size, frame: 16 bytes larger (0x494 vs 0x484); 58 words differ (first +0x0)
 void func_0205267c(void) {
     struct Unk0205267cZ *v1;
     s32 v2;
@@ -172,10 +171,6 @@ void func_0205267c(void) {
     struct Unk0205267cX *v9;
     struct Unk0210bc6c *v10;
     s32 v11;
-    struct Unk0202ae20 *v12;
-    struct Unk0210bc6c *v13;
-    s32 v14;
-    s32 v15;
     s32 v16;
     s32 v17;
     struct Unk0210bc6c *v18;
@@ -220,14 +215,11 @@ void func_0205267c(void) {
     v10->mUnk_08 = v10->mUnk_08 + 5;
     v11 = v1->mUnk_20;
     if ((v11 & 4) == 0) {
-        v12 = data_02110db0.mUnk_00;
-        if (data_02110db0.mUnk_14->mUnk_08 < v12->mUnk_08) {
-            v13 = data_02110db0.mUnk_10;
-            if (v13->mUnk_08 > data_02110db0.mUnk_0c->mUnk_08 - 0x20) {
-                v14 = v12->mUnk_06;
-                v15 = v13->mUnk_06;
+        if (data_02110db0.mUnk_14->mUnk_08 < data_02110db0.mUnk_00->mUnk_08) {
+            if (data_02110db0.mUnk_10->mUnk_08 > data_02110db0.mUnk_0c->mUnk_08 - 0x20) {
                 v16 = data_020bb25e[data_02110da8].mUnk_00;
-                if (v14 - v16 < v15 && v15 < v14 + v16) {
+                if (data_02110db0.mUnk_00->mUnk_06 - v16 < data_02110db0.mUnk_10->mUnk_06 &&
+                    data_02110db0.mUnk_10->mUnk_06 < data_02110db0.mUnk_00->mUnk_06 + v16) {
                     v1->mUnk_20 = v11 | 4;
                     data_02110db0.mUnk_18->mUnk_06 = data_02110db0.mUnk_10->mUnk_06;
                     data_02110db0.mUnk_18->mUnk_08 = data_02110db0.mUnk_0c->mUnk_08 - 4;
@@ -242,17 +234,13 @@ void func_0205267c(void) {
         }
     }
     v17 = v1->mUnk_20 & 4;
-    if (v17 != 0) {
-        if (data_02110db0.mUnk_10->mUnk_08 < 0x9c || v1->mUnk_1c <= v2) {
-            if (v17 != 0) {
-                return;
-            }
-            if (data_02110db0.mUnk_10->mUnk_08 < 0xfc) {
-                return;
-            }
+    if (!(v17 != 0 && data_02110db0.mUnk_10->mUnk_08 >= 0x9c && v1->mUnk_1c > v2)) {
+        if (v17 != 0) {
+            return;
         }
-    } else if (data_02110db0.mUnk_10->mUnk_08 < 0xfc) {
-        return;
+        if (data_02110db0.mUnk_10->mUnk_08 < 0xfc) {
+            return;
+        }
     }
     if (v17 == 0) {
         v1->mUnk_20 = v1->mUnk_20 | 0x80;
