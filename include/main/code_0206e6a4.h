@@ -92,7 +92,7 @@ struct Unk021139dc *func_0206eab8(void);
 s32 func_0206eac4(s32 a0);
 void func_0206eaec(struct Unk0206eaec *a0);
 struct Unk0206eaec *func_0206eb90(s32 a0);
-struct Unk0206eaec *func_0206ebf8(s32 a0, s32 a1);
+struct Unk0206eaec *func_0206ebf8(s32 a0, u32 a1);
 void func_0206ecb8(void);
 void func_0206ecd8(s32 a0);
 void func_0206ed08(s32 a0, s32 a1, s32 a2);

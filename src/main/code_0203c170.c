@@ -318,7 +318,7 @@ void func_0203c4b4(void) {
 
 void func_0203c170(void) {
     s32 v3;
-    s32 v7;
+    u16 v7;
     struct Unk0203c170Z *v1;
     s32 v9;
     s16 v10;

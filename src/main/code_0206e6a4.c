@@ -148,6 +148,44 @@ void func_0206ecb8(void) {
     }
 }
 
+struct Unk0206eaec *func_0206ebf8(s32 a0, u32 a1) {
+    struct Unk0206eaec *v1;
+    struct Unk0206eaec *v2;
+
+    v1 = data_02113a08.mUnk_00[a0];
+    if (v1 == 0) {
+        func_02006440();
+    }
+    while (TRUE) {
+        if (v1->mUnk_10 == 0) {
+            if (v1->mUnk_0c == a1) {
+                v1->mUnk_10 = 1;
+                break;
+            }
+            if (v1->mUnk_0c > a1) {
+                v2 = func_0206eb90(a0);
+                v2->mUnk_00 = v1;
+                v2->mUnk_04 = v1->mUnk_04;
+                v2->mUnk_08 = v1->mUnk_08 + a1;
+                v2->mUnk_0c = v1->mUnk_0c - a1;
+                v2->mUnk_10 = 0;
+                if (v1->mUnk_04 != 0) {
+                    v1->mUnk_04->mUnk_00 = v2;
+                }
+                v1->mUnk_04 = v2;
+                v1->mUnk_0c = a1;
+                v1->mUnk_10 = 1;
+                break;
+            }
+        }
+        if (v1->mUnk_04 == 0) {
+            func_02006440();
+        }
+        v1 = v1->mUnk_04;
+    }
+    return v1;
+}
+
 struct Unk0206eaec *func_0206eb90(s32 a0) {
     struct Unk0206eaec *p;
     s32 i;
@@ -163,10 +201,10 @@ struct Unk0206eaec *func_0206eb90(s32 a0) {
 }
 
 void func_0206eaec(struct Unk0206eaec *a0) {
-    struct Unk0206eaecB *v1;
-    struct Unk0206eaecB *v2;
+    struct Unk0206eaec *v1;
+    struct Unk0206eaec *v2;
     struct Unk0206eaec *v3;
-    struct Unk0206eaecB *v4;
+    struct Unk0206eaec *v4;
 
     a0->mUnk_10 = 0;
     v1 = a0->mUnk_04;

@@ -100,7 +100,7 @@ void func_0202ae20(struct Unk0202ae20 *a0, struct Unk0202add4 *a1);
 void func_0202afa0(s32 a0, s32 a1, s32 a2);
 struct Unk0210bc6c *func_0202b004(struct Unk0210bc6c *a0, s32 a1, s32 a2, s32 a3);
 void func_0202b014(struct Unk0210bc6c *a0, s16 a1, s16 a2, s16 a3);
-void *func_0202b024();
+void *func_0202b024(s32 a0, void *a1, s32 a2, s32 a3, u16 a4);
 void func_0202b0f0(void);
 void func_0202b148(s32 a0);
 struct Unk0206dd7c *func_0202b1a0(struct Unk0206dd7c **a0);

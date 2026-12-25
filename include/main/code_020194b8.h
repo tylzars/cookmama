@@ -8,7 +8,6 @@
 struct Unk02008cf8B;
 struct Unk02019544;
 struct Unk0206eaec;
-struct Unk0206eaecB;
 struct Unk020780bc;
 struct Unk0207a9cc;
 struct Unk020780bcB;
@@ -44,16 +43,8 @@ struct Unk02019544 {
 
 struct Unk0206eaec {
     /* 00 */ struct Unk0206eaec *mUnk_00;
-    /* 04 */ struct Unk0206eaecB *mUnk_04;
+    /* 04 */ struct Unk0206eaec *mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk0206eaecB {
-    /* 00 */ struct Unk0206eaec *mUnk_00;
-    /* 04 */ struct Unk0206eaecB *mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };

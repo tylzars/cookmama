@@ -119,6 +119,6 @@ void func_0203a624(void);
 void func_0203a678(void);
 void func_0203a6f4(void);
 void func_0203aa48(void);
-s32 func_0203ab9c();
+void func_0203ab9c(void);
 void func_0203aba0(void);
 void func_0203abe4(void);

@@ -4,6 +4,7 @@
 #include "code_02000f2c.h"
 #include "code_020010ac.h"
 #include "code_02003834.h"
+#include "code_0200386c.h"
 #include "code_02005fd0.h"
 #include "code_02006440.h"
 #include "code_02008ea4.h"
@@ -377,6 +378,14 @@ s32 func_0202f040(void) {
     v1 = reg_GXS_DB_DISPCNT & ~0x10000;
     reg_GXS_DB_DISPCNT = v1;
     return v1;
+}
+
+void func_0202f000(void) {
+    OS_SetIrqFunction(1, (void (*)(u32)) func_0202f208);
+    OS_SetIrqMask(1);
+    reg_OS_IME;
+    reg_OS_IME = 1;
+    GX_VBlankIntr(1);
 }
 
 void func_0202ef24(void) {

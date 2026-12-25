@@ -1,5 +1,7 @@
 #include "main/code_0202dfd8.h"
 #include "code_02002d9c.h"
+#include "code_020058ec.h"
+#include "code_02005bb8.h"
 #include "code_0200c800.h"
 #include "code_020730b0.h"
 #include "code_020730bc.h"
@@ -213,6 +215,16 @@ void func_0202e770(void) {
     func_0202e944((struct Unk0202e848 *) data_02100b0c, &data_02100994);
     func_0202e848(data_02100a74, &data_02100904, &data_0210094c);
     func_0207713c();
+}
+
+s32 func_0202e710(void) {
+    u32 v1;
+    u32 v2;
+
+    v1 = (u32) OS_GetArenaLo(0);
+    v2 = ((u32) OS_GetArenaHi(0) & ~0xf) - ((v1 + 0xf) & ~0xf);
+    data_021008c8 = (struct Unk021008c8B *) NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, v2, 0x10), v2, 0);
+    return data_021008c8 != 0;
 }
 
 void *func_0202e6ec(s32 *a0) {

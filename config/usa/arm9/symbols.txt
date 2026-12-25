@@ -2721,9 +2721,9 @@ data_02084594 kind:data(any) addr:0x02084594
 data_020845b0 kind:data(any) addr:0x020845b0
 data_02084600 kind:data(any) addr:0x02084600
 data_0208461c kind:data(any) addr:0x0208461c
-@329 kind:data(any) addr:0x02084694 local
-@327 kind:data(any) addr:0x0208469c local
-@331 kind:data(any) addr:0x020846a4 local
+@334 kind:data(any) addr:0x02084694 local
+@332 kind:data(any) addr:0x0208469c local
+@336 kind:data(any) addr:0x020846a4 local
 data_020846b0 kind:data(any) addr:0x020846b0
 data_020846e8 kind:data(any) addr:0x020846e8
 data_02084760 kind:data(any) addr:0x02084760

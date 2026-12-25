@@ -424,6 +424,31 @@ void func_0202b0f0(void) {
     data_020d5290 = 0;
 }
 
+void *func_0202b024(s32 a0, void *a1, s32 a2, s32 a3, u16 a4) {
+    struct Unk0206dd7c *v2;
+
+    v2 = (struct Unk0206dd7c *) data_020d529c + 1;
+    while (v2 != data_020d529c) {
+        if (data_020d5298 != v2) {
+            if (v2 >= (struct Unk0206dd7c *) data_020d5294) {
+                v2 = data_020d5298 - 1;
+            } else if (v2->mUnk_00 == 0) {
+                break;
+            }
+        }
+        v2++;
+    }
+    if (v2 == data_020d529c) {
+        return 0;
+    }
+    data_020d529c = v2;
+    if ((u32) (a0 - 3) <= 1) {
+        data_020d5290 = data_020d5290 + 1;
+    }
+    func_0202c0ac(a0, (struct Unk0210bc6c *) v2, a1, a2, a3, a4);
+    return v2;
+}
+
 void func_0202b014(struct Unk0210bc6c *a0, s16 a1, s16 a2, s16 a3) {
     a0->mUnk_06 = a1;
     a0->mUnk_08 = a2;
