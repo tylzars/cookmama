@@ -11,5 +11,5 @@ extern s32 data_020c2c10;
 extern OSThread data_020c2ce4;
 void ThreadInitContext(OSThread *, void (*)(u32), u8 *);
 
-void func_02004d2c(OSThread *a0, void (*a1)(), void *a2, void *a3, u32 a4, u32 a5);
-void func_02004e34(void);
+void OS_CreateThread(OSThread *thread, void (*func)(), void *arg, void *stack, u32 stackSize, u32 prio);
+void OS_InitThread(void);

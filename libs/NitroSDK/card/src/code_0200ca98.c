@@ -235,7 +235,7 @@ s32 func_0200cc94(s32 a0) {
     v1 = &gAccessState;
     func_02000b44(0x2000b70);
     if (a0 == 0) {
-        func_02006440();
+        OS_Terminate();
     }
     CARD_CheckEnabled();
     v2 = OS_DisableInterrupts();

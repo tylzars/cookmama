@@ -8,26 +8,26 @@
 #include "vram_lock_init_and_release.h"
 
 void OS_InitLock(void);
-void func_02004e34(void);
+void OS_InitThread(void);
 void CARD_Init(void);
 void PM_Init(void);
 void OS_InitIrqTable(void);
 void OS_InitException(void);
-void func_02007f64(void);
-void func_02003838(void);
+void PXI_Init(void);
+void OS_SetIrqStackChecker(void);
 
 void OS_Init(void) {
     OS_InitArena();
-    func_02007f64();
+    PXI_Init();
     OS_InitLock();
     OS_InitArenaEx();
     OS_InitIrqTable();
-    func_02003838();
+    OS_SetIrqStackChecker();
     OS_InitException();
     MI_Init();
     OS_InitVAlarm();
     OSi_InitVramExclusive();
-    func_02004e34();
+    OS_InitThread();
     OS_InitReset();
     CTRDG_Init();
     CARD_Init();

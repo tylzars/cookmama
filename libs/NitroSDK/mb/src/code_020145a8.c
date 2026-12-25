@@ -19,10 +19,10 @@ void MBi_SetTask(Unk0200fbc4F *a0, void (*a1)(), void (*a2)(), u32 a3) {
     v1 = a3;
     v2 = mbi_task_work;
     if (MBi_IsTaskAvailable() == 0) {
-        func_02006440();
+        OS_Terminate();
     }
     if (a0->mUnk_04a != 0) {
-        func_02006440();
+        OS_Terminate();
     }
     if (v1 > 0x1f) {
         v3 = OS_GetThreadPriority(&v2->mUnk_00);

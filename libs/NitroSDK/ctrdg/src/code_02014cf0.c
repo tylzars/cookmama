@@ -3,7 +3,7 @@
 #include "lock_word_and_bus_ownership.h"
 #include "thread_scheduler_2.h"
 
-void func_02006440(void);
+void OS_Terminate(void);
 extern u16 CTRDGi_Work[2];
 s32 OS_GetLockID(void);
 void CpuSet(void *a, void *b, u32 c);
@@ -11,7 +11,7 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void WaitByLoop(s32 a);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 func_02003b98(u16 a0);
+s32 OS_TryLockCartridge(u16 a0);
 s32 OS_UnLockCartridge(u16 a);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
@@ -20,7 +20,7 @@ void CTRDGi_CallbackForInitModuleInfo(u32 tag, u32 data) {
         CTRDGi_Work[0] = 1;
         return;
     }
-    func_02006440();
+    OS_Terminate();
 }
 
 void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
@@ -35,13 +35,13 @@ void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
             CTRDG_TerminateForPulledOut();
         }
     } else {
-        func_02006440();
+        OS_Terminate();
     }
 }
 
 void CTRDG_TerminateForPulledOut(void) {
     CTRDGi_SendtoPxi(2);
-    func_02006440();
+    OS_Terminate();
 }
 
 void CTRDGi_InitCommon(void) {
@@ -100,7 +100,7 @@ void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
         if (info->mUnk_00 != 0) {
             return;
         }
-        if (func_02003b98(lockID) == 0) {
+        if (OS_TryLockCartridge(lockID) == 0) {
             return;
         }
         OS_RestoreInterrupts(info->mUnk_04);

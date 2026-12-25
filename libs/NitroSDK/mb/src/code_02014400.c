@@ -2,7 +2,7 @@
 #include "wireless_link_level_and_channels.h"
 
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
-void func_02006440(void);
+void OS_Terminate(void);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
@@ -21,7 +21,7 @@ void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, 
     h = table->mList + 4;
     for (;; g++) {
         if (g >= h) {
-            func_02006440();
+            OS_Terminate();
         }
         if (g->mUnk_0c == 0) {
             g->mUnk_00 = offset;

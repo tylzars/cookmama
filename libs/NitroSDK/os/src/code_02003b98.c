@@ -4,10 +4,10 @@
 #include "code_02003c68.h"
 #include "lock_word_and_bus_ownership.h"
 
-void func_02003bb8(u16 a0) {
-    OSi_DoUnlockByWord(a0, (OSLockWord *) 0x27fffe8, OSi_FreeCartridgeBus, 1);
+void OS_UnlockCartridge(u16 lockID) {
+    OSi_DoUnlockByWord(lockID, (OSLockWord *) 0x27fffe8, OSi_FreeCartridgeBus, 1);
 }
 
-s32 func_02003b98(u16 a0) {
-    return OSi_DoTryLockByWord(a0, (OSLockWord *) 0x27fffe8, OSi_AllocateCartridgeBus, 1);
+s32 OS_TryLockCartridge(u16 lockID) {
+    return OSi_DoTryLockByWord(lockID, (OSLockWord *) 0x27fffe8, OSi_AllocateCartridgeBus, 1);
 }

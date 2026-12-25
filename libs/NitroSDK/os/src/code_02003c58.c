@@ -2,6 +2,6 @@
 #include "code_02003c68.h"
 #include "lock_word_and_bus_ownership.h"
 
-s32 func_02003c58(u16 a0, OSLockWord *a1, void (*a2)(void)) {
-    return OSi_DoUnlockByWord(a0, a1, ((void (*)()) a2), 0);
+s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
+    return OSi_DoUnlockByWord(lockID, lockp, ((void (*)()) ctrlFuncp), 0);
 }

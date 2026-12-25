@@ -73,10 +73,10 @@ void func_02078c70(s32 a0, s32 a1) {
     v7 = data_02116550;
     v1 = &data_021166d4[v7];
     func_0207a240(&b0, v1, v1);
-    b0.mUnk_00 = func_02000d1c(a0);
+    b0.mUnk_00 = FX_Inv(a0);
     b0.mUnk_04 = 0;
     b0.mUnk_08 = 0;
-    b0.mUnk_0c = func_02000d1c(a1);
+    b0.mUnk_0c = FX_Inv(a1);
     b0.mUnk_10 = 0;
     b0.mUnk_14 = 0;
     v2 = &data_021169d4[data_02116550];

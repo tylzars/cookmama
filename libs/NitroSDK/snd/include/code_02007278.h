@@ -30,5 +30,5 @@ struct Unk020c4aa0B {
 extern struct Unk020c4a28 sFreeList;
 extern struct Unk020c2f6c *sReserveList;
 
-s32 func_02007278(void);
-s32 func_020072b8(void);
+s32 SND_CountReservedCommand(void);
+s32 SND_CountFreeCommand(void);

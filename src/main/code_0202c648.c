@@ -159,7 +159,7 @@ NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
     }
     v2 = func_0202cc6c();
     if (v2 == -1) {
-        func_02006440();
+        OS_Terminate();
     }
     func_020537c4(&data_020e835c[v2], 0, 0x50);
     func_02009c90((FSFile *) &data_020e835c[v2].mUnk_08);

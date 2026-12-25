@@ -3,7 +3,7 @@
 #include "code_020015b0.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
-void func_02002b08(void) {
+void GXS_EndLoadOBJExtPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;

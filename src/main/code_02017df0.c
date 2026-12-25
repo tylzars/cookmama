@@ -88,7 +88,7 @@ void func_02017e64(void) {
     }
     data_020c6274->mUnk_0a = 0;
     if (MI_IsDmaBusy(2) != 0) {
-        func_02006440();
+        OS_Terminate();
     }
     WM_Init(data_020c7280, 2);
 }

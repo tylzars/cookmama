@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-s32 func_020014f0(void);
-s32 func_02001518(void);
-u32 func_02001540(void);
-u32 func_02001554(void);
-u32 func_02001568(void);
-u32 func_0200158c(void);
+s32 GX_ResetBankForSubOBJExtPltt(void);
+s32 GX_ResetBankForSubBGExtPltt(void);
+u32 GX_ResetBankForTexPltt(void);
+u32 GX_ResetBankForTex(void);
+u32 GX_ResetBankForOBJExtPltt(void);
+u32 GX_ResetBankForBGExtPltt(void);

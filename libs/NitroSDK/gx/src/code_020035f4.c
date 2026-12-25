@@ -5,10 +5,10 @@ extern u32 sTexLCDCBlk2;
 extern Unk020035f4 gTextureBlockTable[16];
 extern u32 sTex;
 extern u32 gTextureLoadBankMask;
-u32 func_02001554(void);
+u32 GX_ResetBankForTex(void);
 
 void GX_BeginLoadTex(void) {
-    s32 r = func_02001554();
+    s32 r = GX_ResetBankForTex();
 
     gTextureLoadBankMask = r;
     sTexLCDCBlk1 = gTextureBlockTable[r].mUnk_00 << 12;

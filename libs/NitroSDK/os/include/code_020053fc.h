@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u32 func_020053fc(void);
+u32 OS_IsRunOnEmulator(void);

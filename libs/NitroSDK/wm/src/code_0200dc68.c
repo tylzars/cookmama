@@ -40,7 +40,7 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
     if (d >= 0x2c) {
         if (d == 0x80) {
             if (v2->mResultCode == 0x13) {
-                func_02006440();
+                OS_Terminate();
             }
             e = p->mUnk_c8;
             if (e != 0) {

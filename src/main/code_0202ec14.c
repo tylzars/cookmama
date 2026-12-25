@@ -210,7 +210,7 @@ struct Unk0202f35c *func_0202f564(void (*a0)(), u32 a1) {
 
     v1 = func_0202f35c();
     if (data_020afd50 == (struct Unk020afd50B *) &data_02100c9c[255]) {
-        func_02006440();
+        OS_Terminate();
     }
     data_020afd50->mUnk_00->mUnk_00 = a0;
     data_020afd50->mUnk_00->mUnk_18 = a1;
@@ -235,7 +235,7 @@ struct Unk0202f35c *func_0202f488(void (*a0)(), u32 a1, struct Unk020e8fdcB *a2)
 
     v1 = func_0202f35c();
     if (data_020afd50 == (struct Unk020afd50B *) &data_02100c9c[255]) {
-        func_02006440();
+        OS_Terminate();
     }
     data_020afd50->mUnk_00->mUnk_00 = a0;
     data_020afd50->mUnk_00->mUnk_18 = a1;
@@ -417,7 +417,7 @@ s32 func_0202f040(void) {
 
     OS_Init();
     func_02000f28();
-    func_020010ac();
+    GX_Init();
     OS_InitTick();
     CARD_Init();
     GX_DispOff();

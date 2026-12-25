@@ -3,30 +3,30 @@
 #include "code_020015b0.h"
 #include "registers.h"
 
-u32 func_0200158c(void) {
+u32 GX_ResetBankForBGExtPltt(void) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
     return resetBankForX_(&data_020c2b56);
 }
 
-u32 func_02001568(void) {
+u32 GX_ResetBankForOBJExtPltt(void) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
     return resetBankForX_(&data_020c2b58);
 }
 
-u32 func_02001554(void) {
+u32 GX_ResetBankForTex(void) {
     return resetBankForX_(&data_020c2b50);
 }
 
-u32 func_02001540(void) {
+u32 GX_ResetBankForTexPltt(void) {
     return resetBankForX_(&data_020c2b52);
 }
 
-s32 func_02001518(void) {
+s32 GX_ResetBankForSubBGExtPltt(void) {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
     return resetBankForX_(&data_020c2b5e);
 }
 
-s32 func_020014f0(void) {
+s32 GX_ResetBankForSubOBJExtPltt(void) {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
     return resetBankForX_(&data_020c2b60);
 }

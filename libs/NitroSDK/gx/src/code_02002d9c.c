@@ -8,11 +8,11 @@ void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 extern u32 gBgExtPaletteLoadBaseOffset;
 extern u32 sBGExtPltt;
 extern u32 gBgExtPaletteLoadBase;
-u32 func_0200158c(void);
+u32 GX_ResetBankForBGExtPltt(void);
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg);
 void MI_WaitDma(u32 dmaNo);
 void GX_SetBankForBGExtPltt(s32 bgExtPltt);
-u32 func_02001568(void);
+u32 GX_ResetBankForOBJExtPltt(void);
 extern u32 sOBJExtPltt;
 extern u32 gObjExtPaletteLoadBase;
 
@@ -85,7 +85,7 @@ void GXS_LoadOBJ(const void *src, u32 offset, u32 size) {
 }
 
 void GX_BeginLoadBGExtPltt(void) {
-    s32 bankMask = func_0200158c();
+    s32 bankMask = GX_ResetBankForBGExtPltt();
 
     sBGExtPltt = bankMask;
     switch (bankMask) {
@@ -128,7 +128,7 @@ void GX_EndLoadBGExtPltt(void) {
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 bankMask = func_02001568();
+    s32 bankMask = GX_ResetBankForOBJExtPltt();
 
     sOBJExtPltt = bankMask;
     if (bankMask == 0) {

@@ -5,8 +5,8 @@ void string_put_char(dst_string *str, char character);
 void string_fill_char(dst_string *str, char character, int len);
 void string_put_string(dst_string *str, const char *src, int len);
 void WaitByLoop(s32 a);
-s32 func_02003cf8(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-s32 func_02003c58(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
+s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
+s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
 void func_020069d8(u32 data, void *destp, u32 size);
 extern u32 gLockInitialized;
 
@@ -369,7 +369,7 @@ void OS_InitLock(void) {
     }
     gLockInitialized = 1;
     ((OSSystemWork *) 0x027ffc00)->mLockInit.mLockFlag = 0;
-    func_02003cf8(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_LockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
     p = &((OSSystemWork *) 0x027ffc00)->mLockInit;
     if (p->mExtension != 0) {
         do {
@@ -381,8 +381,8 @@ void OS_InitLock(void) {
     func_020069d8(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
-    func_02003c58(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
-    func_02003cf8(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_UnlockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_LockByWord(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
 }
 
 s32 OSi_DoLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {

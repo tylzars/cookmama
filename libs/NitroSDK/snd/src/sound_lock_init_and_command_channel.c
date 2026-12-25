@@ -4,7 +4,7 @@
 
 extern u32 sSndInitialized;
 void SND_CommandInit(void);
-void func_020057c8(OSMutex *mutex);
+void OS_InitMutex(OSMutex *mutex);
 extern OSMutex sSndMutex;
 void SND_AlarmInit(void);
 
@@ -13,7 +13,7 @@ void SND_Init(void) {
         return;
     }
     sSndInitialized = 1;
-    func_020057c8(&sSndMutex);
+    OS_InitMutex(&sSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
 }

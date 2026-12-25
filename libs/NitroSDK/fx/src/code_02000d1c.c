@@ -1,12 +1,12 @@
 #include "code_02000d1c.h"
 #include "fixed_divide_and_square_root.h"
 
-s32 func_02000d38(s32 a0, s32 a1) {
-    FX_DivAsync(a0, a1);
+s32 FX_Div(s32 numer, s32 denom) {
+    FX_DivAsync(numer, denom);
     return FX_GetDivResult();
 }
 
-s32 func_02000d1c(s32 a0) {
-    FX_InvAsync(a0);
+s32 FX_Inv(s32 denom) {
+    FX_InvAsync(denom);
     return FX_GetDivResult();
 }

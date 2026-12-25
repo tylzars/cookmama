@@ -56,14 +56,14 @@ void func_0206e5d4(void) {
     if (MIC_StartAutoSampling((MICAutoParam *) (&data_02113978)) == 0) {
         return;
     }
-    func_02006440();
+    OS_Terminate();
 }
 
 void func_0206e5b0(void) {
     if (MIC_StopAutoSampling() == 0) {
         return;
     }
-    func_02006440();
+    OS_Terminate();
 }
 
 void func_0206e54c(void) {
@@ -291,7 +291,7 @@ void func_0206df04(s32 a0) {
 
 void func_0206de84(void *a0, s32 a1) {
     if (a1 >= 0xa) {
-        func_02006440();
+        OS_Terminate();
     }
     if (((struct Unk0206de84Z **) data_02113844)[a1]) {
         return;
@@ -312,7 +312,7 @@ void func_0206dd7c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
     v2 = 0;
     if (a4 >= 0xa) {
-        func_02006440();
+        OS_Terminate();
     }
     if (!data_02113844[a4]) {
         return;
@@ -348,7 +348,7 @@ void func_0206dd34(s32 a0, s32 a1, s32 a2) {
 
 void func_0206dc88(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a3 >= 0xa) {
-        func_02006440();
+        OS_Terminate();
     }
     if (!data_02113844[a3]) {
         return;
@@ -374,7 +374,7 @@ void func_0206dbb0(s32 a0, s32 a1) {
     s32 v6;
 
     if (a1 >= 0xa) {
-        func_02006440();
+        OS_Terminate();
     }
     v1 = ((struct Unk0206dbb0Z **) data_02113844)[a1];
     if (!v1) {

@@ -5,14 +5,14 @@
 #include "code_02005040.h"
 #include "thread_scheduler_2.h"
 
-void func_020057c8(OSMutex *a0) {
-    a0->mQueue.mTail = 0;
-    a0->mQueue.mHead = a0->mQueue.mTail;
-    a0->mHolder = 0;
-    a0->mLockCount = 0;
+void OS_InitMutex(OSMutex *mutex) {
+    mutex->mQueue.mTail = 0;
+    mutex->mQueue.mHead = mutex->mQueue.mTail;
+    mutex->mHolder = 0;
+    mutex->mLockCount = 0;
 }
 
-void func_0200573c(OSMutex *a0) {
+void OS_LockMutex(OSMutex *mutex) {
     s32 v1;
     OSThread *v2;
     OSThread *v3;
@@ -20,81 +20,81 @@ void func_0200573c(OSMutex *a0) {
     v1 = OS_DisableInterrupts();
     v2 = OSi_ThreadInfo.mUnk_04;
     while (TRUE) {
-        v3 = a0->mHolder;
+        v3 = mutex->mHolder;
         if (!v3) {
-            a0->mHolder = v2;
-            a0->mLockCount = a0->mLockCount + 1;
-            func_02005660(v2, a0);
+            mutex->mHolder = v2;
+            mutex->mLockCount = mutex->mLockCount + 1;
+            OSi_EnqueueTail(v2, mutex);
             break;
         }
         if (v3 == v2) {
-            a0->mLockCount = a0->mLockCount + 1;
+            mutex->mLockCount = mutex->mLockCount + 1;
             break;
         }
-        v2->mMutex = a0;
-        OS_SleepThread(&a0->mQueue);
+        v2->mMutex = mutex;
+        OS_SleepThread(&mutex->mQueue);
         v2->mMutex = 0;
     }
     OS_RestoreInterrupts(v1);
 }
 
-void func_020056cc(OSMutex *a0) {
+void OS_UnlockMutex(OSMutex *mutex) {
     s32 v1;
     OSThread *v2;
 
     v1 = OS_DisableInterrupts();
     v2 = OSi_ThreadInfo.mUnk_04;
-    if (a0->mHolder == v2 && (a0->mLockCount = a0->mLockCount - 1) == 0) {
-        func_0200563c(v2, a0);
-        a0->mHolder = 0;
-        OS_WakeupThread(&a0->mQueue);
+    if (mutex->mHolder == v2 && (mutex->mLockCount = mutex->mLockCount - 1) == 0) {
+        OSi_DequeueItem(v2, mutex);
+        mutex->mHolder = 0;
+        OS_WakeupThread(&mutex->mQueue);
     }
     OS_RestoreInterrupts(v1);
 }
 
-void func_02005684(OSThread *a0) {
+void OSi_UnlockAllMutex(OSThread *thread) {
     OSMutexQueue *v1;
     OSMutex *v2;
 
-    if (!a0->mMutexQueue.mHead) {
+    if (!thread->mMutexQueue.mHead) {
         return;
     }
-    v1 = &a0->mMutexQueue;
+    v1 = &thread->mMutexQueue;
     do {
-        v2 = func_02005040(v1);
+        v2 = OSi_RemoveMutexLinkFromQueue(v1);
         v2->mLockCount = 0;
         v2->mHolder = 0;
         OS_WakeupThread(&v2->mQueue);
-    } while (a0->mMutexQueue.mHead);
+    } while (thread->mMutexQueue.mHead);
 }
 
-void func_02005660(OSThread *a0, OSMutex *a1) {
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
     OSMutex *v1;
 
-    v1 = a0->mMutexQueue.mTail;
+    v1 = thread->mMutexQueue.mTail;
     if (!v1) {
-        a0->mMutexQueue.mHead = a1;
+        thread->mMutexQueue.mHead = mutex;
     } else {
-        v1->mNext = a1;
+        v1->mNext = mutex;
     }
-    a1->mPrev = v1;
-    a1->mNext = 0;
-    a0->mMutexQueue.mTail = a1;
+    mutex->mPrev = v1;
+    mutex->mNext = 0;
+    thread->mMutexQueue.mTail = mutex;
 }
 
-void func_0200563c(OSThread *a0, OSMutex *a1) {
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
     OSMutex *v1;
     OSMutex *v2;
 
-    v1 = a1->mNext;
-    v2 = a1->mPrev;
+    v1 = mutex->mNext;
+    v2 = mutex->mPrev;
     if (!v1) {
-        a0->mMutexQueue.mTail = v2;
+        thread->mMutexQueue.mTail = v2;
     } else {
         v1->mPrev = v2;
     }
     if (!v2) {
-        a0->mMutexQueue.mHead = v1;
+        thread->mMutexQueue.mHead = v1;
     } else {
         v2->mNext = v1;
     }

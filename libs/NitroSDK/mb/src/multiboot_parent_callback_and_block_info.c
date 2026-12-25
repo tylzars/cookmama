@@ -1,6 +1,6 @@
 #include "multiboot_parent_callback_and_block_info.h"
 
-void func_02006440(void);
+void OS_Terminate(void);
 extern Unk0200ff24 *mbc;
 s32 _u32_div_f(s32 a, s32 b);
 extern u32 MBi_defaultLoadSegList[];
@@ -27,7 +27,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
                 range->mUnk_0c = 0;
                 return;
             }
-            func_02006440();
+            OS_Terminate();
             return;
         case 1:
             q = source->mSubRamRange;
@@ -54,7 +54,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
                 f1 = 1;
             }
             if (f1 == 1) {
-                func_02006440();
+                OS_Terminate();
             }
             range->mUnk_08 = q[1];
             range->mUnk_04 = q[0];

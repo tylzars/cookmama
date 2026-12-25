@@ -72,7 +72,7 @@ void func_0202c570(void) {
 void func_0202c4f8(void) {
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_02001338();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *) HW_OAM, 0x400);
     MIi_CpuClearFast(0, (void *) HW_BG_PLTT, 0x400);
     MIi_CpuClearFast(0xc0, (void *) HW_DB_OAM, 0x400);
@@ -80,19 +80,19 @@ void func_0202c4f8(void) {
 }
 
 void func_0202c490(void) {
-    func_0200134c();
-    func_020013f8();
-    func_020013c0();
-    func_02001360();
-    func_02001338();
-    func_020013e4();
-    func_0200139c();
-    func_02001324();
-    func_020012e8();
-    func_02001310();
-    func_020012c0();
-    func_02001388();
-    func_02001374();
+    GX_DisableBankForARM7();
+    GX_DisableBankForBG();
+    GX_DisableBankForBGExtPltt();
+    GX_DisableBankForClearImage();
+    GX_DisableBankForLCDC();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForOBJExtPltt();
+    GX_DisableBankForSubBG();
+    GX_DisableBankForSubBGExtPltt();
+    GX_DisableBankForSubOBJ();
+    GX_DisableBankForSubOBJExtPltt();
+    GX_DisableBankForTex();
+    GX_DisableBankForTexPltt();
     func_0202c4f8();
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;

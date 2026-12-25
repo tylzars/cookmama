@@ -27,5 +27,5 @@ void MBi_ReloadCache(Unk0200fbc4 *a0) {
     if (v2->mUnk_0c == 2) {
         return;
     }
-    func_02006440();
+    OS_Terminate();
 }

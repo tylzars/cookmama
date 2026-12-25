@@ -16,58 +16,58 @@ u16 data_020c2b54;
 u16 data_020c2b5a;
 u16 data_020c2b5c;
 
-s32 func_020013f8(void) {
+s32 GX_DisableBankForBG(void) {
     return disableBankForX_(&data_020c2b4a);
 }
 
-s32 func_020013e4(void) {
+s32 GX_DisableBankForOBJ(void) {
     return disableBankForX_(&data_020c2b4c);
 }
 
-s32 func_020013c0(void) {
+s32 GX_DisableBankForBGExtPltt(void) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
     return disableBankForX_(&data_020c2b56);
 }
 
-s32 func_0200139c(void) {
+s32 GX_DisableBankForOBJExtPltt(void) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
     return disableBankForX_(&data_020c2b58);
 }
 
-s32 func_02001388(void) {
+s32 GX_DisableBankForTex(void) {
     return disableBankForX_(&data_020c2b50);
 }
 
-s32 func_02001374(void) {
+s32 GX_DisableBankForTexPltt(void) {
     return disableBankForX_(&data_020c2b52);
 }
 
-s32 func_02001360(void) {
+s32 GX_DisableBankForClearImage(void) {
     return disableBankForX_(&data_020c2b54);
 }
 
-s32 func_0200134c(void) {
+s32 GX_DisableBankForARM7(void) {
     return disableBankForX_(&data_020c2b4e);
 }
 
-s32 func_02001338(void) {
+s32 GX_DisableBankForLCDC(void) {
     return disableBankForX_(&gVramBankMasks.mLcdc);
 }
 
-s32 func_02001324(void) {
+s32 GX_DisableBankForSubBG(void) {
     return disableBankForX_(&data_020c2b5a);
 }
 
-s32 func_02001310(void) {
+s32 GX_DisableBankForSubOBJ(void) {
     return disableBankForX_(&data_020c2b5c);
 }
 
-s32 func_020012e8(void) {
+s32 GX_DisableBankForSubBGExtPltt(void) {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
     return disableBankForX_(&data_020c2b5e);
 }
 
-s32 func_020012c0(void) {
+s32 GX_DisableBankForSubOBJExtPltt(void) {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
     return disableBankForX_(&data_020c2b60);
 }

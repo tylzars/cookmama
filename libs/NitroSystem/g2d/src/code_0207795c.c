@@ -33,25 +33,25 @@ void func_020780bc(struct Unk020780bc *a0, s32 a1, s32 a2, struct Unk020780bcB *
         case 1:
             if (a0->mUnk_04 != 0) {
                 GX_BeginLoadOBJExtPltt();
-                func_02002d28(v1, a1, v2);
-                func_02002cd0();
+                GX_LoadOBJExtPltt(v1, a1, v2);
+                GX_EndLoadOBJExtPltt();
             } else {
                 GX_LoadOBJPltt(v1, a1, v2);
             }
             break;
         case 2:
             if (a0->mUnk_04 != 0) {
-                func_02002bc8();
+                GXS_BeginLoadOBJExtPltt();
                 GXS_LoadOBJExtPltt(v1, a1, v2);
-                func_02002b08();
+                GXS_EndLoadOBJExtPltt();
             } else {
                 GXS_LoadOBJPltt(v1, a1, v2);
             }
             break;
         case 0:
             GX_BeginLoadTexPltt();
-            func_02003364(v1, a1, v2);
-            func_0200330c();
+            GX_LoadTexPltt(v1, a1, v2);
+            GX_EndLoadTexPltt();
             break;
     }
     a3->mUnk_00 = a0->mUnk_00;

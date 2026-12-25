@@ -32,7 +32,7 @@ void func_0200c9b4(u32 a0, u32 a1) {
 
     if (p->mLockOwner == a0) {
         if (p->mLockTarget != a1) {
-            func_02006440();
+            OS_Terminate();
         }
     } else {
         while (p->mLockOwner != -3) {
@@ -51,10 +51,10 @@ void func_0200c910(u32 a0, u32 a1) {
     u32 v1 = OS_DisableInterrupts();
 
     if (p->mLockOwner != a0 || p->mLockRef == 0) {
-        func_02006440();
+        OS_Terminate();
     } else {
         if (p->mLockTarget != a1) {
-            func_02006440();
+            OS_Terminate();
         }
         p->mLockRef--;
         if (p->mLockRef == 0) {
@@ -88,7 +88,7 @@ void func_0200c810(void) {
     v1->mBusyQ.mTail = 0;
     v1->mBusyQ.mHead = v1->mBusyQ.mTail;
     v1->mPriority = 4;
-    func_02004d2c(&v1->mThread, func_0200d980, 0, &data_020c5320, 0x400, v1->mPriority);
+    OS_CreateThread(&v1->mThread, func_0200d980, 0, &data_020c5320, 0x400, v1->mPriority);
     OS_WakeupThreadDirect(&v1->mThread);
     PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) func_0200d9dc);
     v3 = *(vu16 *) 0x27ffc40;

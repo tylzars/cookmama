@@ -183,7 +183,7 @@ void MBi_ParentCallback(WirelessMessage *a0) {
                     p_mbi_param->mCallback(0x21, a0);
                     return;
                 case 0x16:
-                    func_02006440();
+                    OS_Terminate();
                     return;
                 case 0x17:
                     break;

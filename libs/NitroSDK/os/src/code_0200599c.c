@@ -5,8 +5,8 @@
 
 s32 OSi_MainExArenaEnabled;
 
-void *func_02005a88(s32 a0) {
-    switch (a0) {
+void *OS_GetInitArenaHi(s32 arenaId) {
+    switch (arenaId) {
         case 0:
             return (void *) 0x23e0000;
         case 2:
@@ -41,8 +41,8 @@ void *func_02005a88(s32 a0) {
     return (void *) 0;
 }
 
-void *func_0200599c(u32 a0) {
-    switch (a0) {
+void *OS_GetInitArenaLo(u32 id) {
+    switch (id) {
         case 0:
             return (void *) 0x2117500;
         case 2:

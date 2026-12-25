@@ -307,7 +307,7 @@ struct Unk0202b4b8X *func_0202b3f8(void) {
     struct Unk0202b4b8X *v2;
 
     if (data_020afa44 == data_020d5e9c) {
-        func_02006440();
+        OS_Terminate();
     }
     v1 = data_020afa44;
     v2 = *v1;
@@ -333,7 +333,7 @@ struct Unk0207754c *func_0202b364(void) {
     struct Unk0207754c *v2;
 
     if (data_020afa48 == data_020d569c) {
-        func_02006440();
+        OS_Terminate();
     }
     v1 = data_020afa48;
     v2 = *v1;

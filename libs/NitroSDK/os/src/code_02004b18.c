@@ -20,26 +20,26 @@ void OSi_ExitThread(u32 a0) {
         v2(a0, 0);
         OS_DisableInterrupts();
     }
-    func_02004bec();
+    OSi_ExitThread_Destroy();
 }
 
-void func_02004bec(void) {
+void OSi_ExitThread_Destroy(void) {
     OSThread *v1;
     OSThreadQueue *v2;
 
     v1 = *data_020c2c0c;
     OS_DisableScheduler();
-    func_02005684(v1);
+    OSi_UnlockAllMutex(v1);
     v2 = v1->mQueue;
     if (v2 != 0) {
-        func_02005070(v2, v1);
+        OSi_RemoveSpecifiedLinkFromQueue(v2, v1);
     }
     OSi_RemoveThreadFromList(v1);
     v1->mState = 2;
     OS_WakeupThread(&v1->mExitQueue);
     OS_EnableScheduler();
     OSi_RescheduleThread();
-    func_02006440();
+    OS_Terminate();
 }
 
 void OS_SleepThread(OSThreadQueue *a0) {
@@ -50,7 +50,7 @@ void OS_SleepThread(OSThreadQueue *a0) {
     v2 = *data_020c2c0c;
     if (a0 != 0) {
         v2->mQueue = a0;
-        func_020050f8(a0, v2);
+        OSi_InsertLinkToQueue(a0, v2);
     }
     v2->mState = 0;
     OSi_RescheduleThread();
@@ -64,7 +64,7 @@ void OS_WakeupThread(OSThreadQueue *a0) {
     v1 = OS_DisableInterrupts();
     if (a0->mHead != 0) {
         while (a0->mHead != 0) {
-            v2 = func_020050c4(a0);
+            v2 = OSi_RemoveLinkFromQueue(a0);
             v2->mState = 1;
             v2->mQueue = 0;
             v2->mLinkPrev = v2->mLinkNext = 0;

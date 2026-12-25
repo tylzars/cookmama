@@ -218,7 +218,7 @@ void func_02013138(WirelessMessage *a0) {
         case 0x80:
             switch (a0->mState) {
                 case 0x16:
-                    func_02006440();
+                    OS_Terminate();
                     break;
                 case 0x17:
                     break;

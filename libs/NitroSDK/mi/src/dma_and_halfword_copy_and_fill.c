@@ -2,7 +2,7 @@
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-void func_02006440(void);
+void OS_Terminate(void);
 
 void MI_WaitDma(u32 dmaNo) {
     u32 enabled;
@@ -69,7 +69,7 @@ void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
         }
         if (timing == 0x18000000 || timing == 0x20000000 || timing == 0x28000000 || timing == 0x30000000 ||
             timing == 0x38000000 || timing == 0x8000000 || timing == 0x10000000) {
-            func_02006440();
+            OS_Terminate();
         }
     }
 }
@@ -92,7 +92,7 @@ void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     }
     if (srcTop == 0x4000000 || srcTop >= 0x8000000 || (end & 0xff000000) == 0x4000000 ||
         (end & 0xff000000) >= 0x8000000) {
-        func_02006440();
+        OS_Terminate();
     }
 }
 

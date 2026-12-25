@@ -4,4 +4,4 @@
 
 extern s32 data_020c2b7c;
 
-void func_02002b08(void);
+void GXS_EndLoadOBJExtPltt(void);

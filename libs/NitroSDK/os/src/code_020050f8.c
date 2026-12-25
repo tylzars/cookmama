@@ -2,35 +2,35 @@
 #include "code_02004850.h"
 #include "code_02004b18.h"
 
-void func_020050f8(OSThreadQueue *a0, OSThread *a1) {
+void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
     OSThread *v1;
     OSThread *v2;
     OSThread *v3;
 
-    for (v1 = a0->mHead; v1 && v1->mPriority <= a1->mPriority; v1 = v1->mLinkNext) {
-        if (v1 == a1) {
+    for (v1 = queue->mHead; v1 && v1->mPriority <= thread->mPriority; v1 = v1->mLinkNext) {
+        if (v1 == thread) {
             return;
         }
     }
     if (!v1) {
-        v2 = a0->mTail;
+        v2 = queue->mTail;
         if (!v2) {
-            a0->mHead = a1;
+            queue->mHead = thread;
         } else {
-            v2->mLinkNext = a1;
+            v2->mLinkNext = thread;
         }
-        a1->mLinkPrev = v2;
-        a1->mLinkNext = 0;
-        a0->mTail = a1;
+        thread->mLinkPrev = v2;
+        thread->mLinkNext = 0;
+        queue->mTail = thread;
         return;
     }
     v3 = v1->mLinkPrev;
     if (!v3) {
-        a0->mHead = a1;
+        queue->mHead = thread;
     } else {
-        v3->mLinkNext = a1;
+        v3->mLinkNext = thread;
     }
-    a1->mLinkPrev = v3;
-    a1->mLinkNext = v1;
-    v1->mLinkPrev = a1;
+    thread->mLinkPrev = v3;
+    thread->mLinkNext = v1;
+    v1->mLinkPrev = thread;
 }

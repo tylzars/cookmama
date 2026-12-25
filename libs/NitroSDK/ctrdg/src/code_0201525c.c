@@ -12,7 +12,7 @@ void CTRDG_Init(void) {
     }
     data_020c617c = 1;
     CTRDGi_InitCommon();
-    func_02007f64();
+    PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
     PXI_SetFifoRecvCallback(13, CTRDGi_CallbackForInitModuleInfo);

@@ -2,10 +2,10 @@
 #include "code_02004850.h"
 #include "code_0200563c.h"
 
-void func_02007088(void) {
-    func_0200573c(&sSndMutex);
+void SNDi_LockMutex(void) {
+    OS_LockMutex(&sSndMutex);
 }
 
-void func_02007074(void) {
-    func_020056cc(&sSndMutex);
+void SNDi_UnlockMutex(void) {
+    OS_UnlockMutex(&sSndMutex);
 }

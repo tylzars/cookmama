@@ -9,20 +9,20 @@
 s32 gObjExtPaletteLoadBase;
 s32 sOBJExtPltt;
 
-void func_02002d28(void *a0, s32 a1, s32 a2) {
+void GX_LoadOBJExtPltt(void *src, s32 offset, s32 size) {
     s32 v1;
     void *v2;
 
-    v2 = (void *) (gObjExtPaletteLoadBase + a1);
+    v2 = (void *) (gObjExtPaletteLoadBase + offset);
     v1 = GXi_DmaId;
     if (v1 != -1) {
-        MI_DmaCopy32Async(v1, a0, v2, a2, 0, 0);
+        MI_DmaCopy32Async(v1, src, v2, size, 0, 0);
         return;
     }
-    MIi_CpuCopy32(a0, v2, a2);
+    MIi_CpuCopy32(src, v2, size);
 }
 
-void func_02002cd0(void) {
+void GX_EndLoadOBJExtPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -34,6 +34,6 @@ void func_02002cd0(void) {
     gObjExtPaletteLoadBase = 0;
 }
 
-void func_02002cac(void) {
-    data_020c2b64 = func_02001518();
+void GXS_BeginLoadBGExtPltt(void) {
+    data_020c2b64 = GX_ResetBankForSubBGExtPltt();
 }

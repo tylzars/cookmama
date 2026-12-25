@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02007f64(void);
+void PXI_Init(void);

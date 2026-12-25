@@ -4,12 +4,12 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
-void func_02007f64(void);
+void PXI_Init(void);
 extern u16 OSi_IsInitReset;
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern vu16 OSi_IsResetOccurred;
-void func_02006440(void);
+void OS_Terminate(void);
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {
@@ -36,7 +36,7 @@ void OS_InitReset(void) {
         return;
     }
     OSi_IsInitReset = 1;
-    func_02007f64();
+    PXI_Init();
     while (PXI_IsCallbackReady(12, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(12, OSi_CommonCallback);
@@ -47,5 +47,5 @@ void OSi_CommonCallback(u32 tag, u32 data) {
         OSi_IsResetOccurred = 1;
         return;
     }
-    func_02006440();
+    OS_Terminate();
 }

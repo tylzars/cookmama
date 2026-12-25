@@ -1,7 +1,7 @@
 #include "console_type_detection.h"
 #include "code_02003b98.h"
 
-u32 func_020053fc(void);
+u32 OS_IsRunOnEmulator(void);
 extern u32 OSi_ConsoleTypeCache;
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
@@ -14,7 +14,7 @@ u32 OS_GetConsoleType(void) {
 
     if (OSi_ConsoleTypeCache == -1) {
         deviceType = OSi_GetDeviceType();
-        if (func_020053fc() != 0) {
+        if (OS_IsRunOnEmulator() != 0) {
             consoleType = deviceType | 0x10000000;
         } else if (OSi_IsRunOnDebugger() != 0) {
             consoleType = deviceType | 0x40000000;
@@ -28,8 +28,8 @@ u32 OS_GetConsoleType(void) {
     return OSi_ConsoleTypeCache;
 }
 
-// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until func_02003bb8 has been called
-// (it is when func_02003b98 returns 0). The result has bit 24 set when two words at fixed addresses are
+// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until OS_UnlockCartridge has been called
+// (it is when OS_TryLockCartridge returns 0). The result has bit 24 set when two words at fixed addresses are
 // 0x544e494e and 0x4f444e45, else bit 25.
 u32 OSi_GetDeviceType(void) {
     u32 deviceType;
@@ -45,14 +45,14 @@ u32 OSi_GetDeviceType(void) {
         lockResult = -1;
         savedInterrupts = OS_DisableInterrupts();
         if ((OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40) != 0 ||
-            (lockResult = func_02003b98(cartLockId)) == 0) {
+            (lockResult = OS_TryLockCartridge(cartLockId)) == 0) {
             if (*(u32 *) 0x8000000 == 0x544e494e && *(u32 *) 0x8000004 == 0x4f444e45) {
                 deviceType = 0x1000000;
             } else {
                 deviceType = 0x2000000;
             }
             if (lockResult == 0) {
-                func_02003bb8(cartLockId);
+                OS_UnlockCartridge(cartLockId);
                 isDone = 1;
             }
         }

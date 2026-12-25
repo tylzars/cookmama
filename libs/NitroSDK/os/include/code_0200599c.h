@@ -4,5 +4,5 @@
 
 extern s32 OSi_MainExArenaEnabled;
 
-void *func_0200599c(u32 a0);
-void *func_02005a88(s32 a0);
+void *OS_GetInitArenaLo(u32 id);
+void *OS_GetInitArenaHi(s32 arenaId);

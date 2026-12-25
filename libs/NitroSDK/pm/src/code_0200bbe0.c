@@ -23,14 +23,14 @@ void PM_Init(void) {
     data_020c4c0c = 1;
     PMi_Work.mLock = 0;
     PMi_Work.mCallback = 0;
-    func_02007f64();
+    PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(8, func_0200bbe0);
     for (v1 = 0; v1 < 5; v1++) {
         PMi_RegisterBuffer[v1].mFlag = 0;
     }
-    func_020057c8(&data_020c4c34);
+    OS_InitMutex(&data_020c4c34);
     PMi_LCDCount = *PM_SHARED_FRAME_COUNT;
 }
 

@@ -3,4 +3,4 @@
 #include "types.h"
 #include "lock_word_and_bus_ownership.h"
 
-s32 func_02003c58(u16 a0, OSLockWord *a1, void (*a2)(void));
+s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));

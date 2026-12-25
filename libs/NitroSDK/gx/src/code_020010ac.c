@@ -8,7 +8,7 @@
 s32 GXi_DmaId = 3;
 u16 gVramLockId;
 
-s32 func_020010ac(void) {
+s32 GX_Init(void) {
     s32 v1;
     s32 v2;
 
@@ -19,7 +19,7 @@ s32 func_020010ac(void) {
     while (gVramLockId == 0) {
         v1 = OS_GetLockID();
         if (v1 == -3) {
-            func_02006440();
+            OS_Terminate();
         }
         gVramLockId = v1;
     }

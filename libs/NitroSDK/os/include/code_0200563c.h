@@ -3,9 +3,9 @@
 #include "types.h"
 #include "thread_scheduler_2.h"
 
-void func_0200563c(OSThread *a0, OSMutex *a1);
-void func_02005660(OSThread *a0, OSMutex *a1);
-void func_02005684(OSThread *a0);
-void func_020056cc(OSMutex *a0);
-void func_0200573c(OSMutex *a0);
-void func_020057c8(OSMutex *a0);
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
+void OSi_UnlockAllMutex(OSThread *thread);
+void OS_UnlockMutex(OSMutex *mutex);
+void OS_LockMutex(OSMutex *mutex);
+void OS_InitMutex(OSMutex *mutex);

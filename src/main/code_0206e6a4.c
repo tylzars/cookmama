@@ -158,7 +158,7 @@ struct Unk0206eaec *func_0206ebf8(s32 a0, u32 a1) {
 
     v1 = data_02113a08.mUnk_00[a0];
     if (v1 == 0) {
-        func_02006440();
+        OS_Terminate();
     }
     while (TRUE) {
         if (v1->mUnk_10 == 0) {
@@ -183,7 +183,7 @@ struct Unk0206eaec *func_0206ebf8(s32 a0, u32 a1) {
             }
         }
         if (v1->mUnk_04 == 0) {
-            func_02006440();
+            OS_Terminate();
         }
         v1 = v1->mUnk_04;
     }
@@ -200,7 +200,7 @@ struct Unk0206eaec *func_0206eb90(s32 a0) {
             return &p[i];
         }
     }
-    func_02006440();
+    OS_Terminate();
     return 0;
 }
 
@@ -301,7 +301,7 @@ u8 *func_0206e908(void) {
 
     TP_Init();
     if (TP_GetUserInfo(&b0) == 0) {
-        func_02006440();
+        OS_Terminate();
     } else {
         TP_SetCalibrateParam(&b0);
     }
@@ -313,7 +313,7 @@ u8 *func_0206e8b4(void) {
     TP_RequestAutoSamplingStartAsync(0, 4, data_021139b4, 5);
     TP_WaitBusy(2);
     if (TP_CheckError(2) != 0) {
-        func_02006440();
+        OS_Terminate();
     }
     data_02113994 = 1;
     return &data_02113994;

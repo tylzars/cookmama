@@ -505,7 +505,7 @@ void func_020187d8(s32 a0, s32 a1, struct Unk020187d8 *a2) {
         case 0xb:
             break;
         default:
-            func_02006440();
+            OS_Terminate();
             break;
     }
 }

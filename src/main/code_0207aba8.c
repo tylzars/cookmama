@@ -208,8 +208,8 @@ void func_0207b398(s32 a0, struct Unk0207b398 *a1, struct Unk0207b398B *a2) {
         v3 = GX_EndLoadBGExtPltt;
         v4 = GX_LoadBGExtPltt;
     } else {
-        v2 = func_02002cac;
-        v3 = func_02002bec;
+        v2 = GXS_BeginLoadBGExtPltt;
+        v3 = GXS_EndLoadBGExtPltt;
         v4 = GXS_LoadBGExtPltt;
         v1 -= 0x8000;
     }

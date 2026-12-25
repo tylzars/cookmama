@@ -3,7 +3,7 @@
 
 struct Unk020c2f6c *sReserveList;
 
-s32 func_020072b8(void) {
+s32 SND_CountFreeCommand(void) {
     s32 v1;
     s32 v2;
     struct Unk020c4a28 *v3;
@@ -19,7 +19,7 @@ s32 func_020072b8(void) {
     return v2;
 }
 
-s32 func_02007278(void) {
+s32 SND_CountReservedCommand(void) {
     s32 v1;
     s32 v2;
     struct Unk020c2f6c *v3;

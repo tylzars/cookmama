@@ -5,8 +5,8 @@
 #include "touch_panel_calibration_and_sampling.h"
 
 extern TouchPanelState gTouchPanelState;
-void func_02006440(void);
-void func_02007f64(void);
+void OS_Terminate(void);
+void PXI_Init(void);
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 gTouchPanelInitialized;
@@ -88,7 +88,7 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
             }
             break;
         default:
-            func_02006440();
+            OS_Terminate();
             break;
     }
 }
@@ -98,7 +98,7 @@ void TP_Init(void) {
         return;
     }
     gTouchPanelInitialized = 1;
-    func_02007f64();
+    PXI_Init();
     gTouchPanelState.mState = 0;
     gTouchPanelState.mBusyFlags = 0;
     gTouchPanelState.mAutoSampleIndex = 0;

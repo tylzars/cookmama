@@ -6,7 +6,7 @@
 #include "code_0200ac70.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
-void func_02007f64(void);
+void PXI_Init(void);
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 micInitialized;
@@ -25,7 +25,7 @@ void MIC_Init(void) {
     micInitialized = 1;
     micWork.mLock = 0;
     micWork.mCallback = 0;
-    func_02007f64();
+    PXI_Init();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     SYSTEM_WORK_PTR->mMicLastAddress = 0;

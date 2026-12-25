@@ -8,7 +8,7 @@
 #include "multiboot_request_data_pieces.h"
 
 void MBi_ReloadCache(Unk0200fbc4 *job);
-void func_02006440(void);
+void OS_Terminate(void);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
 s32 MBi_get_blockinfo(Unk0200fbc4B *a, Unk0200fbc4C *b, u32 c, Unk0200fbc4D *d);
 extern Unk0200ff24 *mbc;
@@ -72,7 +72,7 @@ s32 MBi_CommParentSendBlock(void) {
                     }
                 }
                 if (best == 0) {
-                    func_02006440();
+                    OS_Terminate();
                 }
                 q->mUnk_00 = 2;
                 best->mState = 1;

@@ -20,7 +20,7 @@ s32 data_020c2c10;
 OSThread data_020c2ce4;
 u32 data_020c2da4[0x32];
 
-void func_02004e34(void) {
+void OS_InitThread(void) {
     u8 *v1;
 
     if (data_020c2c10 != 0) {
@@ -51,43 +51,43 @@ void func_02004e34(void) {
     OSi_ThreadInfo.mUnk_02 = 0;
     SYSTEM_WORK_PTR->mUnk_3a0 = (struct ThreadSystem *) &OSi_ThreadInfo;
     OS_SetSwitchThreadCallback(0);
-    func_02004d2c(&OSi_IdleThread, func_020048c8, 0, data_020c2da4 + 0x32, 0xc8, 0x1f);
+    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, 0, data_020c2da4 + 0x32, 0xc8, 0x1f);
     OSi_IdleThread.mPriority = 0x20;
     OSi_IdleThread.mState = 1;
 }
 
-void func_02004d2c(OSThread *a0, void (*a1)(), void *a2, void *a3, u32 a4, u32 a5) {
+void OS_CreateThread(OSThread *thread, void (*func)(), void *arg, void *stack, u32 stackSize, u32 prio) {
     s32 v1;
     s32 v2;
     u8 *v3;
 
     v1 = OS_DisableInterrupts();
     v2 = OSi_GetUnusedThreadId();
-    a0->mPriority = a5;
-    a0->mId = v2;
-    a0->mState = 0;
-    a0->mProfiler = 0;
-    OSi_InsertThreadToList(a0);
-    a0->mStackBottom = a3;
-    v3 = (u8 *) a3 - a4;
-    a0->mStackTop = v3;
-    a0->mStackWarningOffset = 0;
-    *(u32 *) (a0->mStackBottom - 4) = 0xfddb597d;
-    *(u32 *) a0->mStackTop = 0x7bf9dd5b;
-    a0->mExitQueue.mTail = 0;
-    a0->mExitQueue.mHead = a0->mExitQueue.mTail;
-    ThreadInitContext(a0, a1, (u8 *) a3 - 4);
-    a0->mR0 = (u32) a2;
-    a0->mLr = OS_ExitThread;
-    func_020069d8(0, v3 + 4, a4 - 8);
-    a0->mMutex = 0;
-    a0->mMutexQueue.mHead = 0;
-    a0->mMutexQueue.mTail = 0;
-    func_02004850(a0, 0);
-    a0->mQueue = 0;
-    a0->mLinkNext = 0;
-    a0->mLinkPrev = a0->mLinkNext;
-    func_020069d8(0, a0->mSpecific, sizeof(a0->mSpecific));
-    a0->mAlarmForSleep = 0;
+    thread->mPriority = prio;
+    thread->mId = v2;
+    thread->mState = 0;
+    thread->mProfiler = 0;
+    OSi_InsertThreadToList(thread);
+    thread->mStackBottom = stack;
+    v3 = (u8 *) stack - stackSize;
+    thread->mStackTop = v3;
+    thread->mStackWarningOffset = 0;
+    *(u32 *) (thread->mStackBottom - 4) = 0xfddb597d;
+    *(u32 *) thread->mStackTop = 0x7bf9dd5b;
+    thread->mExitQueue.mTail = 0;
+    thread->mExitQueue.mHead = thread->mExitQueue.mTail;
+    ThreadInitContext(thread, func, (u8 *) stack - 4);
+    thread->mR0 = (u32) arg;
+    thread->mLr = OS_ExitThread;
+    func_020069d8(0, v3 + 4, stackSize - 8);
+    thread->mMutex = 0;
+    thread->mMutexQueue.mHead = 0;
+    thread->mMutexQueue.mTail = 0;
+    OS_SetThreadDestructor(thread, 0);
+    thread->mQueue = 0;
+    thread->mLinkNext = 0;
+    thread->mLinkPrev = thread->mLinkNext;
+    func_020069d8(0, thread->mSpecific, sizeof(thread->mSpecific));
+    thread->mAlarmForSleep = 0;
     OS_RestoreInterrupts(v1);
 }

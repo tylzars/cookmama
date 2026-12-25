@@ -7,7 +7,7 @@
 
 s32 data_020c2b64;
 
-void func_02002bec(void) {
+void GXS_EndLoadBGExtPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -18,6 +18,6 @@ void func_02002bec(void) {
     data_020c2b64 = 0;
 }
 
-void func_02002bc8(void) {
-    data_020c2b7c = func_020014f0();
+void GXS_BeginLoadOBJExtPltt(void) {
+    data_020c2b7c = GX_ResetBankForSubOBJExtPltt();
 }

@@ -8,20 +8,20 @@
 s32 sTexPltt;
 s32 gTexturePaletteLoadBankMask;
 
-void func_02003364(void *a0, s32 a1, s32 a2) {
+void GX_LoadTexPltt(void *src, s32 offset, s32 size) {
     s32 v1;
     void *v2;
 
-    v2 = (void *) (sTexPltt + a1);
+    v2 = (void *) (sTexPltt + offset);
     v1 = GXi_DmaId;
     if (v1 != -1) {
-        MI_DmaCopy32Async(v1, a0, v2, a2, 0, 0);
+        MI_DmaCopy32Async(v1, src, v2, size, 0, 0);
         return;
     }
-    MIi_CpuCopy32(a0, v2, a2);
+    MIi_CpuCopy32(src, v2, size);
 }
 
-void func_0200330c(void) {
+void GX_EndLoadTexPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;

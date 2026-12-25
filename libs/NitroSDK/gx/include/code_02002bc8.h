@@ -4,5 +4,5 @@
 
 extern s32 data_020c2b64;
 
-void func_02002bc8(void);
-void func_02002bec(void);
+void GXS_BeginLoadOBJExtPltt(void);
+void GXS_EndLoadBGExtPltt(void);

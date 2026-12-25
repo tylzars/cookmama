@@ -4,7 +4,7 @@
 #include "real_time_clock_requests.h"
 
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
-void func_02007f64(void);
+void PXI_Init(void);
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 gRtcInitialized;
@@ -30,7 +30,7 @@ void RTC_Init(void) {
     rtcWork.mInterrupt = 0;
     rtcWork.mBuffer[0] = 0;
     rtcWork.mBuffer[1] = 0;
-    func_02007f64();
+    PXI_Init();
     while (PXI_IsCallbackReady(5, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(5, RtcCommonCallback);

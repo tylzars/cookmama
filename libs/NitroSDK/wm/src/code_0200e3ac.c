@@ -43,7 +43,7 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
         wmInitialized = 0;
         return 6;
     }
-    func_02007f64();
+    PXI_Init();
     if (PXI_IsCallbackReady(0xa, 1) == 0) {
         wmInitialized = 0;
         return 4;

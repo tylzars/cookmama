@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-s32 func_02003b98(u16 a0);
-void func_02003bb8(u16 a0);
+s32 OS_TryLockCartridge(u16 lockID);
+void OS_UnlockCartridge(u16 lockID);

@@ -216,7 +216,7 @@ void func_0206d4f0(s32 a0, s32 a1, s32 a2) {
     struct Unk0206ce88X *v1;
 
     if (a1 > 0x14) {
-        func_02006440();
+        OS_Terminate();
     }
     func_0206d3c4(a0);
     v1 = (struct Unk0206ce88X *) func_0202f564(func_0206d384, 0x10);
