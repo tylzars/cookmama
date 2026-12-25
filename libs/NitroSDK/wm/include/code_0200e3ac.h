@@ -14,4 +14,4 @@ extern u8 bufMsgQ[];
 extern u8 data_020c5590[];
 extern struct Unk0200e3acU data_020c5600[10];
 
-s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2);
+s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize);

@@ -150,7 +150,7 @@ void MBi_ParentCallback(WirelessMessage *a0) {
                 MBi_CheckWmErrcode(2, WM_End(MBi_ParentCallback));
                 return;
             }
-            func_0200eacc(1, NULL, 0);
+            WM_SetPortCallback(1, NULL, 0);
             WM_SetIndCallback(NULL);
         case 2:
             if (a0->mResultCode != 0) {

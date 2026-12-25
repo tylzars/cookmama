@@ -7,4 +7,4 @@ struct Unk0202e6ac;
 
 extern FSArchive fsi_arc_rom;
 
-s32 func_02009cfc(struct Unk0202e6ac *a0, s32 a1);
+s32 FS_TryLoadTable(struct Unk0202e6ac *mem, s32 size);

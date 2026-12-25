@@ -11,7 +11,7 @@ s32 WMi_StartParentEx(WirelessMessageCallback a, u32 b) {
     if (r != 0) {
         return r;
     }
-    w = func_0200e16c();
+    w = WMi_GetSystemWork();
     w->mUnk_150 = 0;
     w->mUnk_14c = 0;
     WMi_SetCallbackTable(8, a);

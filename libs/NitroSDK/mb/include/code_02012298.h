@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02012298(void);
+void MB_InitSendGameInfoStatus(void);

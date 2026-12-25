@@ -22,5 +22,5 @@ struct Unk0200c768Y {
 extern s32 data_020c4c9c;
 extern CARDiCommon gAccessState;
 
-s32 func_0200c768(void);
-void func_0200c7c4(s32 a0);
+s32 CARDi_WaitAsync(void);
+void CARD_Enable(s32 enable);

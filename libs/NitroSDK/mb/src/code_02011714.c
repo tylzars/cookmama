@@ -22,7 +22,7 @@ const struct Unk02011714Y data_02080ab4[3] = {
 const struct Unk02011714Y *data_02084eac = data_02080ab4;
 char data_02084eb0[4] = "rom";
 
-s32 func_02011b80(FSFile *a0) {
+s32 MB_GetSegmentLength(FSFile *file) {
     RomHeaderStart *v1;
     s32 v2;
     s32 v3;
@@ -30,12 +30,12 @@ s32 func_02011b80(FSFile *a0) {
 
     v1 = 0;
     v2 = 0;
-    if (a0) {
-        v3 = a0->mPosition - a0->mProp.p.mUnk_04;
-        if (func_02009818(a0, &b0, sizeof(b0)) >= sizeof(b0)) {
+    if (file) {
+        v3 = file->mPosition - file->mProp.p.mUnk_04;
+        if (FS_ReadFile(file, &b0, sizeof(b0)) >= sizeof(b0)) {
             v1 = &b0;
         }
-        func_020097ac(a0, v3, 0);
+        FS_SeekFile(file, v3, 0);
     } else {
         v1 = &SYSTEM_WORK_PTR->mRomHeader.mHead;
     }
@@ -45,7 +45,7 @@ s32 func_02011b80(FSFile *a0) {
     return v2;
 }
 
-s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
+s32 MB_ReadSegment(FSFile *a0, void *a1, u32 a2) {
     CARDRomHeader *v1 = a1;
     s32 v2 = 0;
     u32 v4;
@@ -74,7 +74,7 @@ s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
         v4 -= 0x160;
         if (a0) {
             v8 = a0->mPosition - a0->mProp.p.mUnk_04;
-            if (func_02009818(a0, v1, 0x160) < 0x160) {
+            if (FS_ReadFile(a0, v1, 0x160) < 0x160) {
                 v4 = 0;
             }
             v9 = v1->mRomSize;
@@ -88,8 +88,8 @@ s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
                 v9 = 0x1000000;
             }
             v7 = 1;
-            func_02009c90((FSFile *) &b32);
-            func_02009a0c((FSFile *) &b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
+            FS_InitFile((FSFile *) &b32);
+            FS_OpenFileDirect((FSFile *) &b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
             a0 = &b32;
             v8 = b32.mPosition - b32.mProp.w.mUnk_04;
             MI_CpuCopy8(v14, v1, 0x160);
@@ -98,8 +98,8 @@ s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
         if (v4 < 0x88) {
             v4 = 0;
         } else {
-            func_020097ac(a0, v8 + v9, 0);
-            func_02009818(a0, v3, 0x88);
+            FS_SeekFile(a0, v8 + v9, 0);
+            FS_ReadFile(a0, v3, 0x88);
             v3 += 0x88;
             v4 -= 0x88;
         }
@@ -129,29 +129,29 @@ s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
         }
         if (v4 >= (u32) (v1->mHead.mMainSize + v1->mHead.mSubSize)) {
             v10 = a0->mProp.p.mUnk_04;
-            func_020097ac(a0, v6->mUnk_04 - v10, 0);
-            func_02009818(a0, v3, v1->mHead.mMainSize);
+            FS_SeekFile(a0, v6->mUnk_04 - v10, 0);
+            FS_ReadFile(a0, v3, v1->mHead.mMainSize);
             MBi_AttachCacheBuffer(v5, v6->mUnk_04, v1->mHead.mMainSize, v3, 3);
             v3 += v1->mHead.mMainSize;
-            func_020097ac(a0, v6->mUnk_08 - v10, 0);
-            func_02009818(a0, v3, v1->mHead.mSubSize);
+            FS_SeekFile(a0, v6->mUnk_08 - v10, 0);
+            FS_ReadFile(a0, v3, v1->mHead.mSubSize);
             MBi_AttachCacheBuffer(v5, v6->mUnk_08, v1->mHead.mSubSize, v3, 3);
             v2 = 1;
         } else if (v4 >= 0xcc00) {
             v10 = a0->mProp.p.mUnk_04;
             v11 = v6->mUnk_04;
-            func_020097ac(a0, v11 - v10, 0);
-            func_02009818(a0, v3, 0x4400);
+            FS_SeekFile(a0, v11 - v10, 0);
+            FS_ReadFile(a0, v3, 0x4400);
             MBi_AttachCacheBuffer(v5, v11, 0x4400, v3, 3);
-            func_020097ac(a0, v11 + 0x4400 - v10, 0);
-            func_02009818(a0, v3 + 0x4400, 0x4400);
+            FS_SeekFile(a0, v11 + 0x4400 - v10, 0);
+            FS_ReadFile(a0, v3 + 0x4400, 0x4400);
             MBi_AttachCacheBuffer(v5, v11 + 0x4400, 0x4400, v3 + 0x4400, 2);
-            func_020097ac(a0, v11 + 0x8800 - v10, 0);
-            func_02009818(a0, v3 + 0x8800, 0x4400);
+            FS_SeekFile(a0, v11 + 0x8800 - v10, 0);
+            FS_ReadFile(a0, v3 + 0x8800, 0x4400);
             MBi_AttachCacheBuffer(v5, v11 + 0x8800, 0x4400, v3 + 0x8800, 2);
             v2 = 1;
         }
-        func_020097ac(a0, v8, 0);
+        FS_SeekFile(a0, v8, 0);
         if (v7 != 0) {
             FS_CloseFile(&b32);
             if (v2 != 0) {

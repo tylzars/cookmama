@@ -15,7 +15,7 @@ s32 StartMpFromParameterBlock(WirelessMessageCallback a0, void *a1, s32 a2, u32 
     Unk0200f5bc c;
     s32 r;
 
-    w = func_0200e16c();
+    w = WMi_GetSystemWork();
     s = w->mStatusArea;
     r = WMi_CheckStateEx(2, 7, 8);
     if (r != 0) {
@@ -40,7 +40,7 @@ s32 StartMpFromParameterBlock(WirelessMessageCallback a0, void *a1, s32 a2, u32 
     }
     DC_InvalidateRange(&s->mUnk_9c, 2);
     if (s->mUnk_9c == 0) {
-        if (a2 < func_0200e96c()) {
+        if (a2 < WM_GetMPReceiveBufferSize()) {
             return 6;
         }
         if (a4 < WM_GetMPSendBufferSize()) {

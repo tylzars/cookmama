@@ -9,14 +9,14 @@ struct Unk020084f8Z;
 struct Unk02008d9c;
 
 struct Unk020084f8Y {
-    /* 0 */ FSArchive *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ FSArchive *mArc;
+    /* 4 */ s32 mPos;
     /* 8 */ s32 pad_08[1];
 };
 
 struct Unk020084f8Z {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
+    /* 0 */ u32 mTop;
+    /* 4 */ u32 mBottom;
 };
 
 struct Unk02008cf8B {
@@ -33,14 +33,14 @@ struct Unk02008cf8B {
 };
 
 struct Unk02008d9c {
-    /* 0 */ FSArchive *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ FSArchive *mArc;
+    /* 4 */ s32 mPos;
 };
 
 extern u8 data_02084e9c[];
 void MI_CpuCopy8(const void *, void *, u32);
 
-s32 func_020084c8(void);
-s32 func_020084d0(FSFile *a0);
-s32 func_020084f8(FSFile *a0);
-s32 func_02008574(FSFile *a0);
+s32 FSi_CloseFileCommand(void);
+s32 FSi_OpenFileDirectCommand(FSFile *file);
+s32 FSi_OpenFileFastCommand(FSFile *file);
+s32 FSi_GetPathCommand(FSFile *file);

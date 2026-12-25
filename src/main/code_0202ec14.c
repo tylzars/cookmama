@@ -365,9 +365,9 @@ void func_0202f208(void) {
 
 void func_0202f1c8(s32 a0) {
     data_02100c94 = OS_GetLockID();
-    func_0200c704(data_02100c94);
-    func_0200cc94(0x901);
-    func_0200c6f4(data_02100c94);
+    CARD_LockBackup(data_02100c94);
+    CARD_IdentifyBackup(0x901);
+    CARD_UnlockBackup(data_02100c94);
 }
 
 s32 func_0202f144(void) {
@@ -375,14 +375,14 @@ s32 func_0202f144(void) {
     s32 v2;
 
     v1 = 0;
-    func_0200c704(data_02100c94);
+    CARD_LockBackup(data_02100c94);
     v2 = func_0202f768();
-    func_0200cddc(func_0202f7ec(), 0, v2, 0, 0, 1, 8, 0xa, 2);
-    func_0200cc88();
+    CARDi_RequestStreamCommand(func_0202f7ec(), 0, v2, 0, 0, 1, 8, 0xa, 2);
+    CARD_WaitBackupAsync();
     if (CARD_GetResultCode() != 0) {
         v1 = 1;
     }
-    func_0200c6f4(data_02100c94);
+    CARD_UnlockBackup(data_02100c94);
     return v1;
 }
 
@@ -391,13 +391,13 @@ s32 func_0202f0c4(void) {
     s32 v2;
 
     v1 = 0;
-    func_0200c704(data_02100c94);
+    CARD_LockBackup(data_02100c94);
     v2 = func_0202f768();
-    if (func_0200cddc(0, func_0202f7ec(), v2, 0, 0, 0, 6, 1, 0) == 0) {
+    if (CARDi_RequestStreamCommand(0, func_0202f7ec(), v2, 0, 0, 0, 6, 1, 0) == 0) {
         CARD_GetResultCode();
         v1 = 1;
     }
-    func_0200c6f4(data_02100c94);
+    CARD_UnlockBackup(data_02100c94);
     return v1;
 }
 

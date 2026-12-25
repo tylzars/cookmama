@@ -16,18 +16,18 @@ s32 WM_SetMPDataToPortEx(void (*a0)(void *), void *a1, void *a2, s32 a3, u16 a4,
     struct Unk0200f330 *v2;
 
     v1 = 1;
-    v2 = ((struct Unk0200e16c *) ((void *) func_0200e16c()))->mUnk_04;
+    v2 = ((struct Unk0200e16c *) ((void *) WMi_GetSystemWork()))->mStatusArea;
     v3 = WMi_CheckStateEx(2, 9, 0xa);
     if (v3 != 0) {
         return v3;
     }
     DC_InvalidateRange(&v2->mUnk_3c, 2);
     v4 = v2->mUnk_3c;
-    DC_InvalidateRange(&v2->mUnk_188, 2);
-    v5 = v2->mUnk_188 == 0;
+    DC_InvalidateRange(&v2->mOwnMemberIndex, 2);
+    v5 = v2->mOwnMemberIndex == 0;
     if (v5 == 1) {
-        DC_InvalidateRange(&v2->mUnk_182, 2);
-        v1 = v2->mUnk_182;
+        DC_InvalidateRange(&v2->mConnectedChildren, 2);
+        v1 = v2->mConnectedChildren;
         DC_InvalidateRange(v2->mUnk_86, 2);
     }
     if (a2 == 0) {

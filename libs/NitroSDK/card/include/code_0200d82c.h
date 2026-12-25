@@ -14,6 +14,6 @@ struct Unk0200d9dcZ {
 
 void OS_SpinWait(u32);
 
-s32 func_0200d82c(CARDiCommon *a0, s32 a1, s32 a2);
-void func_0200d980(void);
-void func_0200d9dc(s32 a0, s32 a1, s32 a2);
+s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount);
+void CARDi_TaskThread(void);
+void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err);

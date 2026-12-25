@@ -39,7 +39,7 @@ void func_0206e644(void) {
     data_02113964 = func_0202e6ac(0x80, 0, 0x20);
     data_0211396c.mCallback = (PMSleepCallback) func_0206e630;
     data_0211396c.mArg = 0;
-    func_0200b254(&data_0211396c);
+    PM_AppendPostSleepCallback(&data_0211396c);
 }
 
 void func_0206e630(void) {
@@ -76,7 +76,7 @@ void func_0206e54c(void) {
         data_02113960 = 0;
         return;
     }
-    v2 = func_0200af20();
+    v2 = MIC_GetLastSamplingAddress();
     if (!v2) {
         data_02113960 = 0;
     } else {

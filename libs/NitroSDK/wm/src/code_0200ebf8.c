@@ -8,7 +8,7 @@
 #include "code_0200e320.h"
 #include "wireless_init_and_command_send.h"
 
-s32 func_0200ed00(void (*a0)(), u16 *a1, void *a2, s32 a3, u16 a4) {
+s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
     s32 v1;
     struct Unk0200ed00Z *v2;
     s32 v3;
@@ -19,23 +19,23 @@ s32 func_0200ed00(void (*a0)(), u16 *a1, void *a2, s32 a3, u16 a4) {
     if (v1 != 0) {
         return v1;
     }
-    if (!a1) {
+    if (!pInfo) {
         return 6;
     }
-    DC_StoreRange(a1, *a1 << 1);
-    v2 = ((void *) func_0200e16c());
+    DC_StoreRange(pInfo, *pInfo << 1);
+    v2 = ((void *) WMi_GetSystemWork());
     v2->mUnk_150 = 0;
     v2->mUnk_14c = 0;
-    WMi_SetCallbackTable(0xc, (WirelessMessageCallback) a0);
+    WMi_SetCallbackTable(0xc, (WirelessMessageCallback) callback);
     b0.mUnk_00 = 0xc;
-    b0.mUnk_04 = a1;
-    if (a2 != 0) {
-        MI_CpuCopy8(a2, &b8, 0x18);
+    b0.mUnk_04 = pInfo;
+    if (ssid != 0) {
+        MI_CpuCopy8(ssid, &b8, 0x18);
     } else {
         MI_CpuFill8(&b8, 0, 0x18);
     }
-    b8.mUnk_18 = a3;
-    b8.mUnk_1e = a4;
+    b8.mUnk_18 = powerSave;
+    b8.mUnk_1e = authMode;
     v3 = WMi_SendCommandDirect(&b0, 0x28);
     if (v3 == 0) {
         v3 = 2;
@@ -48,7 +48,7 @@ s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1) {
     WMStatus *v2;
     s32 v3;
 
-    v1 = func_0200e16c();
+    v1 = WMi_GetSystemWork();
     v3 = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
     if (v3 != 0) {
         return v3;

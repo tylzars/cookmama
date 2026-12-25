@@ -3,9 +3,9 @@
 #include "thread_scheduler_2.h"
 
 extern struct MB_CommPWork *mbc;
-s32 func_02012ab0(u16 channel);
+s32 MBi_StartParentCore(u16 channel);
 
 s32 MB_StartParentFromIdle(u16 channel) {
     mbc->mIsStartedEx = 1;
-    return func_02012ab0(channel);
+    return MBi_StartParentCore(channel);
 }

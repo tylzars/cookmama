@@ -6,7 +6,7 @@
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 extern u8 tmpUserGameInfoBuf[128];
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-WMArm9Buf *func_0200e16c(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_SendCommandDirect(void *data, u32 length);
 
 s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid, u8 attr) {
@@ -71,7 +71,7 @@ s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e) {
     Unk0200f740 m;
     s32 r;
 
-    func_0200e16c();
+    WMi_GetSystemWork();
     r = WMi_CheckStateEx(1, 2);
     if (r != 0) {
         return r;

@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_0200c6f4(s32 a0);
-void func_0200c704(s32 a0);
+void CARD_UnlockBackup(s32 lockId);
+void CARD_LockBackup(s32 lockId);

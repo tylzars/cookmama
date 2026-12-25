@@ -6,11 +6,11 @@
 struct Unk0200d794Z;
 
 struct Unk0200d794Z {
-    /* 00 */ void (*mUnk_00)(struct Unk0200d794Z *a0);
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ void (*mReadFunc)(struct Unk0200d794Z *a0);
+    /* 04 */ s32 mCtrl;
+    /* 08 */ s32 mCachePage;
     /* 0c */ s32 pad_0c[5];
-    /* 20 */ u32 mUnk_20[128];
+    /* 20 */ u32 mCacheBuf[128];
 };
 
 struct Unk0200cddcZ;
@@ -56,13 +56,14 @@ extern struct Unk0200d794Z data_020c5340;
 void DC_InvalidateRange(void *, u32);
 void DC_WaitWriteBufferEmpty(void);
 
-void func_0200ca98(s32 a0);
-s32 func_0200cc88(void);
-s32 func_0200cc94(s32 a0);
-s32 func_0200cddc(u16 *a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-void func_0200ced0(CARDiCommon *a0);
-s32 func_0200d08c(void);
-void func_0200d098(void);
+void CARDi_IdentifyBackupCore(s32 type);
+s32 CARD_WaitBackupAsync(void);
+s32 CARD_IdentifyBackup(s32 type);
+s32 CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 callbackArg, s32 isAsync, s32 reqType,
+                               s32 reqRetry, s32 reqMode);
+void CARDi_RequestStreamCommandCore(CARDiCommon *common);
+s32 CARDi_GetRomAccessor(void);
+void CARD_WaitRomAsync(void);
 void CARD_Init(void);
-void func_0200d128(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6);
-void func_0200d250(CARDiCommon *a0);
+void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync);
+void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon);

@@ -77,12 +77,12 @@ void MBi_SetTask(Unk0200fbc4F *a0, void (*a1)(), void (*a2)(), u32 a3) {
     OS_RestoreInterrupts(v4);
 }
 
-void func_020145a8(void (*a0)()) {
+void MBi_EndTaskThread(void (*done)()) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
     if (MBi_IsTaskAvailable() != 0) {
-        MBi_SetTask(&mbi_task_work->mUnk_c4, 0, a0, 0);
+        MBi_SetTask(&mbi_task_work->mUnk_c4, 0, done, 0);
     }
     OS_RestoreInterrupts(v1);
 }

@@ -2,12 +2,12 @@
 #include "code_0200e04c.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-WMArm9Buf *func_0200e16c(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 
 s32 WM_GetMPSendBufferSize(void) {
     WMArm9Buf *w;
 
-    w = func_0200e16c();
+    w = WMi_GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }

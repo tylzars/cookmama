@@ -6,7 +6,7 @@
 extern s32 PMi_PostSleepCallbackList;
 extern s32 PMi_PreSleepCallbackList;
 
-void func_0200b224(PMSleepCallbackInfo *a0);
-void func_0200b23c(PMSleepCallbackInfo *a0);
-void func_0200b254(PMSleepCallbackInfo *a0);
-void func_0200b26c(PMSleepCallbackInfo *a0);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);

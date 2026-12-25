@@ -5,7 +5,7 @@
 #include "code_0200e794.h"
 #include "code_020100d4.h"
 
-s32 func_0200e96c(void) {
+s32 WM_GetMPReceiveBufferSize(void) {
     struct Unk0200e16c *v1;
     struct Unk0200f330 *v2;
     struct Unk0200f330 *v3;
@@ -13,30 +13,30 @@ s32 func_0200e96c(void) {
     struct Unk0200f330 *v5;
     s32 v6;
 
-    v1 = ((void *) func_0200e16c());
+    v1 = ((void *) WMi_GetSystemWork());
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&v1->mUnk_04->mUnk_0c, 4);
-    v2 = v1->mUnk_04;
-    if (v2->mUnk_0c == 1) {
+    DC_InvalidateRange(&v1->mStatusArea->mMpFlag, 4);
+    v2 = v1->mStatusArea;
+    if (v2->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&v2->mUnk_188, 2);
-    v3 = v1->mUnk_04;
-    if (v3->mUnk_188 == 0) {
+    DC_InvalidateRange(&v2->mOwnMemberIndex, 2);
+    v3 = v1->mStatusArea;
+    if (v3->mOwnMemberIndex == 0) {
         v4 = 1;
     } else {
         v4 = 0;
     }
-    DC_InvalidateRange(&v3->mUnk_3e, 2);
-    v5 = v1->mUnk_04;
-    v6 = v5->mUnk_3e;
+    DC_InvalidateRange(&v3->mMpRecvBufSize, 2);
+    v5 = v1->mStatusArea;
+    v6 = v5->mMpRecvBufSize;
     if (v4 != 1) {
         return ((v6 + 0x51) & ~0x1f) << 1;
     }
-    DC_InvalidateRange(&v5->mUnk_f8, 2);
-    return ((v6 + 0xc) * v1->mUnk_04->mUnk_f8 + 0x29 & ~0x1f) << 1;
+    DC_InvalidateRange(&v5->mMaxEntry, 2);
+    return ((v6 + 0xc) * v1->mStatusArea->mMaxEntry + 0x29 & ~0x1f) << 1;
 }
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
@@ -46,15 +46,15 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     struct Unk0200e868 *va0;
     va0 = (struct Unk0200e868 *) a0;
 
-    v1 = ((void *) func_0200e16c());
+    v1 = ((void *) WMi_GetSystemWork());
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
     if (a1 < 1 || a1 > 0xf) {
         return 0;
     }
-    DC_InvalidateRange(&v1->mUnk_04->mUnk_182, 2);
-    if ((v1->mUnk_04->mUnk_182 & (1 << a1)) == 0) {
+    DC_InvalidateRange(&v1->mStatusArea->mConnectedChildren, 2);
+    if ((v1->mStatusArea->mConnectedChildren & (1 << a1)) == 0) {
         return 0;
     }
     if (va0->mUnk_04 == 0) {

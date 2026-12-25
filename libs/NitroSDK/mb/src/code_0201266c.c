@@ -33,7 +33,7 @@ int MBi_SendMP(void *data, u32 size, u32 childMask) {
             }
             return result;
         case MULTIBOOT_MODE_CHILD:
-            result = MBi_SetMPData(func_02013138, (u32) data, sizeHalfword, 0, childMaskHalfword);
+            result = MBi_SetMPData(MBi_ChildCallback, (u32) data, sizeHalfword, 0, childMaskHalfword);
             if (result == 2) {
                 p_mbi_param->mDataQueued = 1;
             }

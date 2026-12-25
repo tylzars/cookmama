@@ -21,4 +21,4 @@ struct Unk0200e868 {
 };
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1);
-s32 func_0200e96c(void);
+s32 WM_GetMPReceiveBufferSize(void);

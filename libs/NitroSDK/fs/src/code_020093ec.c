@@ -1,7 +1,7 @@
 #include "code_020093ec.h"
 
-s32 func_020082e8(FSFile *a0, u32 a1);
-FSFile *func_020094d8(FSArchive *a0);
+s32 FSi_TranslateCommand(FSFile *a0, u32 a1);
+FSFile *FSi_NextCommand(FSArchive *a0);
 void FSi_ExecuteAsyncCommand(FSFile *a0);
 void FSi_ReleaseCommand(FSFile *a0, FSResult a1);
 
@@ -10,8 +10,8 @@ void FSi_ReleaseCommand(FSFile *a0, FSResult a1);
 BOOL FSi_ExecuteSyncCommand(FSFile *file) {
     FSFile *next;
 
-    FSi_ReleaseCommand(file, func_020082e8(file, file->mCommand));
-    next = func_020094d8(file->mArc);
+    FSi_ReleaseCommand(file, FSi_TranslateCommand(file, file->mCommand));
+    next = FSi_NextCommand(file->mArc);
     if (next != 0) {
         FSi_ExecuteAsyncCommand(next);
     }

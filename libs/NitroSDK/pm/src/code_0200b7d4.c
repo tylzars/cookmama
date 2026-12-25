@@ -3,11 +3,11 @@
 #include "code_0200b810.h"
 #include "power_request_lock_and_callback.h"
 
-u32 func_0200b7d4(u32 a0, u32 a1) {
+u32 PM_SetBackLight(u32 target, u32 powerSwitch) {
     s32 v1;
     s32 b0;
 
-    v1 = PM_SetBackLightAsync(a0, a1, (PMCallback) PMi_DummyCallback, &b0);
+    v1 = PM_SetBackLightAsync(target, powerSwitch, (PMCallback) PMi_DummyCallback, &b0);
     if (v1 != 0) {
         return v1;
     }

@@ -12,10 +12,10 @@
 s32 NNS_SndArcSetup(struct Unk02100c04 *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     s32 v1;
 
-    if (func_020097ac(&arc->mUnk_34, 0, 0) == 0) {
+    if (FS_SeekFile(&arc->mUnk_34, 0, 0) == 0) {
         return 0;
     }
-    if (func_02009818(&arc->mUnk_34, arc, 0x30) != 0x30) {
+    if (FS_ReadFile(&arc->mUnk_34, arc, 0x30) != 0x30) {
         return 0;
     }
     if (heap != 0) {
@@ -23,10 +23,10 @@ s32 NNS_SndArcSetup(struct Unk02100c04 *arc, NNSSndHeap *heap, s32 symbolLoadFla
         if (arc->mUnk_8c == 0) {
             return 0;
         }
-        if (func_020097ac(&arc->mUnk_34, arc->mUnk_18, 0) == 0) {
+        if (FS_SeekFile(&arc->mUnk_34, arc->mUnk_18, 0) == 0) {
             return 0;
         }
-        v1 = func_02009818(&arc->mUnk_34, arc->mUnk_8c, arc->mUnk_1c);
+        v1 = FS_ReadFile(&arc->mUnk_34, arc->mUnk_8c, arc->mUnk_1c);
         if (v1 != arc->mUnk_1c) {
             return 0;
         }
@@ -34,10 +34,10 @@ s32 NNS_SndArcSetup(struct Unk02100c04 *arc, NNSSndHeap *heap, s32 symbolLoadFla
         if (arc->mUnk_84 == 0) {
             return 0;
         }
-        if (func_020097ac(&arc->mUnk_34, arc->mUnk_20, 0) == 0) {
+        if (FS_SeekFile(&arc->mUnk_34, arc->mUnk_20, 0) == 0) {
             return 0;
         }
-        v1 = func_02009818(&arc->mUnk_34, arc->mUnk_84, arc->mUnk_24);
+        v1 = FS_ReadFile(&arc->mUnk_34, arc->mUnk_84, arc->mUnk_24);
         if (v1 != arc->mUnk_24) {
             return 0;
         }
@@ -47,10 +47,10 @@ s32 NNS_SndArcSetup(struct Unk02100c04 *arc, NNSSndHeap *heap, s32 symbolLoadFla
             if (arc->mUnk_88 == 0) {
                 return 0;
             }
-            if (func_020097ac(&arc->mUnk_34, arc->mUnk_10, 0) == 0) {
+            if (FS_SeekFile(&arc->mUnk_34, arc->mUnk_10, 0) == 0) {
                 return 0;
             }
-            v1 = func_02009818(&arc->mUnk_34, arc->mUnk_88, arc->mUnk_14);
+            v1 = FS_ReadFile(&arc->mUnk_34, arc->mUnk_88, arc->mUnk_14);
             if (v1 != arc->mUnk_14) {
                 return 0;
             }

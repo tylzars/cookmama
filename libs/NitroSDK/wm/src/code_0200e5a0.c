@@ -4,7 +4,7 @@
 
 extern u32 tgid_bak;
 s32 RTC_GetTime(void *time);
-s32 func_0200e3ac(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
+s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
 extern WMArm9Buf *wm9buf;
 
 u16 WM_GetNextTgid(void) {
@@ -26,7 +26,7 @@ u16 WM_GetNextTgid(void) {
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 result;
 
-    result = func_0200e3ac(wmSysBuf, dmaNo, 0xf00);
+    result = WmInitCore(wmSysBuf, dmaNo, 0xf00);
     if (result == 0) {
         wm9buf->mScanOnlyFlag = 0;
     }

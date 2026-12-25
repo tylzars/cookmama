@@ -25,5 +25,5 @@ struct Unk0200eaccZ {
     /* 12 */ u16 mUnk_12;
 };
 
-s32 func_0200eacc(s32 a0, void (*a1)(), s32 a2);
+s32 WM_SetPortCallback(s32 port, void (*callback)(), s32 arg);
 s32 WM_SetIndCallback(void (*a0)(void *));

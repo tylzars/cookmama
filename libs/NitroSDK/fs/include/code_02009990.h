@@ -4,9 +4,9 @@
 #include "code_02008ea4.h"
 #include "code_020091a8.h"
 
-u32 func_02009990(FSFile *a0, FSFileID a1);
-s32 func_02009a0c(FSFile *a0, FSArchive *a1, s32 a2, s32 a3, s32 a4);
-u32 func_02009a64(FSFileID *a0, const char *a1);
-s32 func_02009aa8(FSFile *a0, void *a1, s32 a2, u32 a3);
-u32 func_02009b30(FSFile *a0, const u8 *a1, FileCommandData *a2, FileCommandData *a3);
-void func_02009c90(FSFile *a0);
+u32 FS_OpenFileFast(FSFile *file, FSFileID fileID);
+s32 FS_OpenFileDirect(FSFile *file, FSArchive *archive, s32 imageTop, s32 imageBottom, s32 fileIndex);
+u32 FS_ConvertPathToFileID(FSFileID *fileID, const char *path);
+s32 FSi_ReadFileCore(FSFile *a0, void *a1, s32 a2, u32 a3);
+u32 FSi_FindPath(FSFile *a0, const u8 *a1, FileCommandData *a2, FileCommandData *a3);
+void FS_InitFile(FSFile *file);

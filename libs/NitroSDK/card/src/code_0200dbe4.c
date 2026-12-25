@@ -3,7 +3,7 @@
 
 struct Unk020c556cB *wm9buf;
 
-s32 func_0200dc18(void) {
+s32 WM_GetAID(void) {
     s32 v1;
     struct Unk020c556cB *v2;
     s32 v3;
@@ -15,7 +15,7 @@ s32 func_0200dc18(void) {
     return v3;
 }
 
-s32 func_0200dbe4(void) {
+s32 WM_GetConnectedAIDs(void) {
     s32 v1;
     struct Unk020c556cB *v2;
     s32 v3;

@@ -4,11 +4,11 @@
 
 s32 data_020c4c9c;
 
-void func_0200c7c4(s32 a0) {
-    data_020c4c9c = a0;
+void CARD_Enable(s32 enable) {
+    data_020c4c9c = enable;
 }
 
-s32 func_0200c768(void) {
+s32 CARDi_WaitAsync(void) {
     struct Unk0200c768Y *v1;
     s32 v2;
     struct Unk0200c768Z *v3;

@@ -12,7 +12,7 @@
 
 struct Unk0200dc68Z data_020c55b8;
 
-void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
+void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
     u32 l;
     struct Unk020c556cB *p = wm9buf;
     u32 i;
@@ -26,84 +26,84 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
     u32 h;
     struct Unk0200dc68Z *n;
 
-    if (v3 != 0) {
+    if (err != 0) {
         return;
     }
-    DC_InvalidateRange(p->mUnk_10, 0x100);
+    DC_InvalidateRange(p->mMessageArea, 0x100);
     if (p->mUnk_16 == 0) {
-        DC_InvalidateRange(p->mUnk_04, 0x800);
+        DC_InvalidateRange(p->mStatusArea, 0x800);
     }
-    if (v2 != p->mUnk_10) {
-        DC_InvalidateRange(v2, 0x100);
+    if (message != p->mMessageArea) {
+        DC_InvalidateRange(message, 0x100);
     }
-    d = v2->mCommand;
+    d = message->mCommand;
     if (d >= 0x2c) {
         if (d == 0x80) {
-            if (v2->mResultCode == 0x13) {
+            if (message->mResultCode == 0x13) {
                 OS_Terminate();
             }
-            e = p->mUnk_c8;
+            e = p->mIndicationCallback;
             if (e != 0) {
-                e(v2);
+                e(message);
             }
         } else if (d == 0x82) {
-            if (p->mUnk_cc[v2->mPort] != 0) {
-                v2->mArg = p->mUnk_10c[v2->mPort];
-                v2->mUnk_22 = p->mUnk_14c;
-                DC_InvalidateRange(v2->mRecvBuf, p->mUnk_04->mUnk_72);
-                p->mUnk_cc[v2->mPort](v2);
+            if (p->mPortCallbacks[message->mPort] != 0) {
+                message->mArg = p->mPortCallbackArgs[message->mPort];
+                message->mUnk_22 = p->mUnk_14c;
+                DC_InvalidateRange(message->mRecvBuf, p->mStatusArea->mUnk_72);
+                p->mPortCallbacks[message->mPort](message);
             }
         } else if (d == 0x81) {
-            v2->mCommand = 0xf;
-            if (v2->mArg != 0) {
-                ((void (*)(void *)) v2->mArg)(v2);
+            message->mCommand = 0xf;
+            if (message->mArg != 0) {
+                ((void (*)(void *)) message->mArg)(message);
             }
         }
     } else {
         if (d == 14) {
-            if ((u16) (v2->mState + 0xfff5) <= 1) {
-                if (v2->mResultCode == 0) {
-                    DC_InvalidateRange(v2->mRecvBuf, p->mUnk_04->mUnk_72);
+            if ((u16) (message->mState + 0xfff5) <= 1) {
+                if (message->mResultCode == 0) {
+                    DC_InvalidateRange(message->mRecvBuf, p->mStatusArea->mUnk_72);
                 }
             }
         }
-        d = v2->mCommand;
-        if (d == 2 && v2->mResultCode == 0) {
+        d = message->mCommand;
+        if (d == 2 && message->mResultCode == 0) {
             e = p->mUnk_18[d];
             WM_Finish();
             if (e == 0) {
                 return;
             }
-            e(v2);
+            e(message);
             return;
         }
         e = p->mUnk_18[d];
         if (e != 0) {
-            e(v2);
+            e(message);
             if (wmInitialized == 0) {
                 return;
             }
         }
-        d = v2->mCommand;
+        d = message->mCommand;
         if (d == 8 || d == 12) {
             if (d == 8) {
-                g = v2->mMacAddress;
-                f = v2->mPeerBytes;
-                i = v2->mReplyState;
-                j = v2->mLength;
-                k = v2->mAid;
-                h = v2->mUnk_2c;
-                l = v2->mUnk_2e;
+                g = message->mMacAddress;
+                f = message->mPeerBytes;
+                i = message->mReplyState;
+                j = message->mLength;
+                k = message->mAid;
+                h = message->mUnk_2c;
+                l = message->mUnk_2e;
                 m = 0;
             } else if (d == 12) {
-                h = v2->mUnk_16;
+                h = message->mUnk_16;
                 j = 0;
-                i = v2->mReplyState;
-                m = v2->mBusyRatio;
-                k = v2->mUnk_0c;
-                l = v2->mUnk_18;
+                i = message->mReplyState;
+                m = message->mBusyRatio;
+                k = message->mUnk_0c;
+                l = message->mUnk_18;
                 f = 0;
-                g = (u8 *) &v2->mLength;
+                g = (u8 *) &message->mLength;
             }
             if (i == 7 || i == 9 || i == 0x1a) {
                 if (i == 7) {
@@ -135,19 +135,19 @@ void func_0200dc68(u32 v1, WirelessMessage *v2, s32 v3) {
                 n = &data_020c55b8;
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;
-                    if (p->mUnk_cc[d] != 0) {
-                        n->mUnk_1c = p->mUnk_10c[d];
-                        p->mUnk_cc[d](&data_020c55b8);
+                    if (p->mPortCallbacks[d] != 0) {
+                        n->mUnk_1c = p->mPortCallbackArgs[d];
+                        p->mPortCallbacks[d](&data_020c55b8);
                     }
                 }
             }
         }
     }
-    DC_InvalidateRange(p->mUnk_10, 0x100);
+    DC_InvalidateRange(p->mMessageArea, 0x100);
     WmClearFifoRecvFlag();
-    if (v2 == p->mUnk_10) {
+    if (message == p->mMessageArea) {
         return;
     }
-    v2->mCommand |= 0x8000;
-    DC_StoreRange(v2, 0x100);
+    message->mCommand |= 0x8000;
+    DC_StoreRange(message, 0x100);
 }

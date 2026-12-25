@@ -13,14 +13,14 @@
 #include "dma_and_halfword_copy_and_fill.h"
 #include "thread_scheduler_2.h"
 
-void func_0200d69c(void) {
+void CARDi_SetCardDma(void) {
     CARDiCommon *const d = &gAccessState;
     u32 v1;
 
     MIi_CardDmaCopy32(d->mDma, (void *) 0x4100010, d->mDst, 0x200);
     v1 = d->mSrc;
     CARDi_SetRomOp((v1 >> 8) | 0xb7000000, v1 << 0x18);
-    *(volatile s32 *) 0x40001a4 = data_020c5340.mUnk_04;
+    *(volatile s32 *) 0x40001a4 = data_020c5340.mCtrl;
 }
 
 static inline void card_end_request(void) {
@@ -29,7 +29,7 @@ static inline void card_end_request(void) {
     void *v6;
     s32 v7;
 
-    func_0200da90(CARDi_ReadRomIDCore());
+    CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
     d->mCmd->mResult = 0;
     v5 = d->mCallback;
     v6 = d->mCallbackArg;
@@ -45,7 +45,7 @@ static inline void card_end_request(void) {
     }
 }
 
-void func_0200d5bc(void) {
+void CARDi_OnReadCard(void) {
     MI_StopDma(gAccessState.mDma);
     gAccessState.mSrc += 0x200;
     gAccessState.mDst += 0x200;
@@ -56,10 +56,10 @@ void func_0200d5bc(void) {
         card_end_request();
         return;
     }
-    func_0200d69c();
+    CARDi_SetCardDma();
 }
 
-s32 func_0200d460(struct Unk0200d794Z *a0) {
+s32 CARDi_TryReadCardDma(struct Unk0200d794Z *romStat) {
     CARDiCommon *const d = &gAccessState;
     u32 v1 = (u32) d->mDst;
     u32 v2 = d->mLen;
@@ -96,7 +96,7 @@ s32 func_0200d460(struct Unk0200d794Z *a0) {
     if (v4 != 0 && v2 != 0) {
         v3 = 1;
     }
-    a0->mUnk_04 = (*(volatile s32 *) 0x27ffe60 & ~0x7000000) | 0xa1000000;
+    romStat->mCtrl = (*(volatile s32 *) 0x27ffe60 & ~0x7000000) | 0xa1000000;
     if (v3 != 0) {
         v8 = OS_DisableInterrupts();
         IC_InvalidateRange(v1, v2);
@@ -108,34 +108,34 @@ s32 func_0200d460(struct Unk0200d794Z *a0) {
         }
         DC_InvalidateRange((void *) v1, v2);
         DC_WaitWriteBufferEmpty();
-        OS_SetIrqFunction(0x80000, (void (*)(u32)) func_0200d5bc);
+        OS_SetIrqFunction(0x80000, (void (*)(u32)) CARDi_OnReadCard);
         OS_ResetRequestIrqMask(0x80000);
         OS_EnableIrqMask(0x80000);
         OS_RestoreInterrupts(v8);
-        func_0200d69c();
+        CARDi_SetCardDma();
     }
     return v3;
 }
 
-void func_0200d360(struct Unk0200d794Z *a0) {
+void CARDi_ReadCard(struct Unk0200d794Z *romStat) {
     u32 v5;
     u32 v6;
     u32 v3;
     u32 v2;
     CARDiCommon *const d = &gAccessState;
     u32 *v4;
-    u32 *v1 = a0->mUnk_20;
+    u32 *v1 = romStat->mCacheBuf;
 
     while (TRUE) {
         v2 = d->mSrc;
         v3 = v2 & ~0x1ff;
         if (v3 != v2 || ((u32) (v4 = (u32 *) d->mDst) & 3) != 0 || d->mLen < 0x200) {
             v4 = v1;
-            a0->mUnk_08 = v3;
+            romStat->mCachePage = v3;
         }
         CARDi_SetRomOp((v3 >> 8) | 0xb7000000, v3 << 0x18);
         v5 = 0;
-        *(volatile u32 *) 0x40001a4 = a0->mUnk_04;
+        *(volatile u32 *) 0x40001a4 = romStat->mCtrl;
         for (;;) {
             v6 = *(volatile u32 *) 0x40001a4;
             if (v6 & 0x800000) {
@@ -156,7 +156,7 @@ void func_0200d360(struct Unk0200d794Z *a0) {
             if (gAccessState.mLen == 0) {
                 return;
             }
-        } else if (func_0200d794(a0) == 0) {
+        } else if (CARDi_ReadFromCache(romStat) == 0) {
             return;
         }
     }

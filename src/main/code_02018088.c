@@ -53,7 +53,7 @@ s32 func_02018708(struct Unk0201790cY *a0, s32 a1, s32 a2) {
     MI_CpuCopy8(data_02080acc, &data_020c8188, 0xe);
     v1 = func_02016808();
     MI_CpuFill8(data_020c8210, 0, 0xb100);
-    if (func_02012ed8((u32) data_020c8210, &v2, 0x218, v1, 2) != 0) {
+    if (MB_Init((u32) data_020c8210, &v2, 0x218, v1, 2) != 0) {
         return -1;
     }
     MB_SetParentCommParam(0x100, 4);
@@ -72,12 +72,12 @@ s32 func_020185f4(u8 *a0) {
         func_0201678c(4);
         return 0;
     }
-    func_02009c90(&b0);
+    FS_InitFile(&b0);
     if (FS_OpenFile(&b0, *(char **) a0) == 0) {
         func_0201678c(4);
         return 0;
     }
-    v1 = func_02011b80(&b0);
+    v1 = MB_GetSegmentLength(&b0);
     if (v1 == 0) {
         func_0201678c(4);
         return 0;
@@ -87,7 +87,7 @@ s32 func_020185f4(u8 *a0) {
     if (v2 == 0) {
         return 0;
     }
-    if (func_02011714(&b0, v2, v1) == 0) {
+    if (MB_ReadSegment(&b0, v2, v1) == 0) {
         FS_CloseFile(&b0);
     }
     if (MB_RegisterFile(a0, (SegmentBuffer *) data_020c8184.mUnk_00) == 0) {

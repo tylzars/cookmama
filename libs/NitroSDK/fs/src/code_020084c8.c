@@ -6,7 +6,7 @@
 
 u8 data_02084e9c[4] = ":/";
 
-s32 func_02008574(FSFile *a0) {
+s32 FSi_GetPathCommand(FSFile *file) {
     FSArchive *v1;
     struct FSDirEntry e;
     FSFile f;
@@ -20,34 +20,34 @@ s32 func_02008574(FSFile *a0) {
     u32 j;
     u32 v2;
 
-    v1 = a0->mArc;
-    q = &a0->mArg;
-    func_02009c90(&f);
-    f.mArc = a0->mArc;
-    v2 = (a0->mStat & 0x20) != 0;
+    v1 = file->mArc;
+    q = &file->mArg;
+    FS_InitFile(&f);
+    f.mArc = file->mArc;
+    v2 = (file->mStat & 0x20) != 0;
     if (v2 != 0) {
-        b = a0->mProp.h.mOwnId;
+        b = file->mProp.h.mOwnId;
         c = 0x10000;
-    } else if (c = a0->mProp.w.mUnk_00, q->b.mTotalLen != 0) {
+    } else if (c = file->mProp.w.mUnk_00, q->b.mTotalLen != 0) {
         b = q->b.mDirId;
     } else {
         g = 0;
         h = 0;
         b = 0x10000;
         do {
-            func_02008d68(&f, g);
+            FSi_SeekDirDirect(&f, g);
             if (g == 0) {
                 h = f.mParentId;
             }
             f.mArg.e.mEntry = &e;
             f.mArg.e.mSkipString = 1;
-            if (func_020082e8(&f, 3) == 0) {
+            if (FSi_TranslateCommand(&f, 3) == 0) {
                 do {
                     if (e.mUnk_0c == 0 && e.mUnk_00.d.mId.mFileId == c) {
                         b = f.mProp.h.mOwnId;
                         break;
                     }
-                } while (func_020082e8(&f, 3) == 0);
+                } while (FSi_TranslateCommand(&f, 3) == 0);
             }
             if (b != 0x10000) {
                 break;
@@ -74,18 +74,18 @@ s32 func_02008574(FSFile *a0) {
         }
         j = b;
         if (b != 0) {
-            func_02008d68(&f, b);
+            FSi_SeekDirDirect(&f, b);
             do {
-                func_02008d68(&f, f.mParentId);
+                FSi_SeekDirDirect(&f, f.mParentId);
                 f.mArg.e.mEntry = &e;
                 f.mArg.e.mSkipString = 1;
-                if (func_020082e8(&f, 3) == 0) {
+                if (FSi_TranslateCommand(&f, 3) == 0) {
                     do {
                         if (e.mUnk_0c != 0 && e.mUnk_00.h.mOwnId == j) {
                             n = n + (e.mUnk_10 + 1);
                             break;
                         }
-                    } while (func_020082e8(&f, 3) == 0);
+                    } while (FSi_TranslateCommand(&f, 3) == 0);
                 }
                 j = f.mProp.h.mOwnId;
             } while (j != 0);
@@ -115,16 +115,16 @@ s32 func_02008574(FSFile *a0) {
         n += m;
         MI_CpuCopy8(data_02084e9c, p + n, 2);
     }
-    func_02008d68(&f, b);
+    FSi_SeekDirDirect(&f, b);
     if (c != 0x10000) {
         f.mArg.e.mEntry = &e;
         f.mArg.e.mSkipString = 0;
-        if (func_020082e8(&f, 3) == 0) {
+        if (FSi_TranslateCommand(&f, 3) == 0) {
             do {
                 if (e.mUnk_0c == 0 && e.mUnk_00.d.mId.mFileId == c) {
                     break;
                 }
-            } while (func_020082e8(&f, 3) == 0);
+            } while (FSi_TranslateCommand(&f, 3) == 0);
         }
         c = e.mUnk_10 + 1;
         MI_CpuCopy8(e.mUnk_14, p + i - c, c);
@@ -135,12 +135,12 @@ s32 func_02008574(FSFile *a0) {
     }
     if (b != 0) {
         do {
-            func_02008d68(&f, f.mParentId);
+            FSi_SeekDirDirect(&f, f.mParentId);
             f.mArg.e.mEntry = &e;
             f.mArg.e.mSkipString = 0;
             *(p + i - 1) = 0x2f;
             i = i - 1;
-            if (func_020082e8(&f, 3) == 0) {
+            if (FSi_TranslateCommand(&f, 3) == 0) {
                 do {
                     if (e.mUnk_0c != 0 && e.mUnk_00.h.mOwnId == b) {
                         u32 k = e.mUnk_10;
@@ -148,7 +148,7 @@ s32 func_02008574(FSFile *a0) {
                         i = i - k;
                         break;
                     }
-                } while (func_020082e8(&f, 3) == 0);
+                } while (FSi_TranslateCommand(&f, 3) == 0);
             }
             b = f.mProp.h.mOwnId;
         } while (b != 0);
@@ -156,34 +156,34 @@ s32 func_02008574(FSFile *a0) {
     return 0;
 }
 
-s32 func_020084f8(FSFile *a0) {
+s32 FSi_OpenFileFastCommand(FSFile *file) {
     FSArchive *v1;
     s32 v2;
     struct Unk020084f8Z b0;
     struct Unk020084f8Y b8;
 
-    v1 = a0->mArc;
-    v2 = a0->mArg.d.mId.mFileId;
+    v1 = file->mArc;
+    v2 = file->mArg.d.mId.mFileId;
     if ((v2 << 3) >= v1->mFatSize) {
         return 1;
     }
-    b8.mUnk_00 = v1;
-    b8.mUnk_04 = v1->mFat + (v2 << 3);
-    func_02008d9c((struct Unk02008d9c *) (&b8), &b0, 8);
-    a0->mArg.w.mUnk_00 = b0.mUnk_00;
-    a0->mArg.w.mUnk_04 = b0.mUnk_04;
-    a0->mArg.w.mUnk_08 = v2;
-    return func_020082e8(a0, 7);
+    b8.mArc = v1;
+    b8.mPos = v1->mFat + (v2 << 3);
+    FSi_ReadTable((struct Unk02008d9c *) (&b8), &b0, 8);
+    file->mArg.w.mUnk_00 = b0.mTop;
+    file->mArg.w.mUnk_04 = b0.mBottom;
+    file->mArg.w.mUnk_08 = v2;
+    return FSi_TranslateCommand(file, 7);
 }
 
-s32 func_020084d0(FSFile *a0) {
-    a0->mProp.w.mUnk_04 = a0->mArg.w.mUnk_00;
-    a0->mPosition = a0->mArg.w.mUnk_00;
-    a0->mProp.w.mUnk_08 = a0->mArg.w.mUnk_04;
-    a0->mProp.w.mUnk_00 = a0->mArg.w.mUnk_08;
+s32 FSi_OpenFileDirectCommand(FSFile *file) {
+    file->mProp.w.mUnk_04 = file->mArg.w.mUnk_00;
+    file->mPosition = file->mArg.w.mUnk_00;
+    file->mProp.w.mUnk_08 = file->mArg.w.mUnk_04;
+    file->mProp.w.mUnk_00 = file->mArg.w.mUnk_08;
     return 0;
 }
 
-s32 func_020084c8(void) {
+s32 FSi_CloseFileCommand(void) {
     return 0;
 }

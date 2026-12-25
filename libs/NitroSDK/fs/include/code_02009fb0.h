@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02009fb0(void *a0);
+void FSi_OnRomReadDone(void *a0);

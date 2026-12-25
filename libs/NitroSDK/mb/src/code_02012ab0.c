@@ -21,7 +21,7 @@ struct Unk020c613cB *mbc;
 
 void *data_020c6134;
 
-s32 func_02012cc4(void) {
+s32 MBi_StartCommon(void) {
     s32 v1;
 
     p_mbi_param->mMPStarted = 0;
@@ -46,14 +46,14 @@ s32 func_02012cc4(void) {
     return 0;
 }
 
-s32 func_02012ab0(u16 a0) {
+s32 MBi_StartParentCore(u16 channel) {
     s32 v1;
     void (*v3)(s32, s32, s32);
     s32 v10;
     s32 i;
 
     v1 = OS_DisableInterrupts();
-    p_mbi_param->mChannel = a0;
+    p_mbi_param->mChannel = channel;
     data_020c6134 = (void *) (((u32) mbc + 0x7d1f) & ~0x1f);
     v3 = mbc->mUnk_14e4;
     MIi_CpuClear16(0, mbc->mUnk_1340, 0x69c0);
@@ -75,8 +75,8 @@ s32 func_02012ab0(u16 a0) {
     p_mbi_param->mSendBufferSize = (p_mbi_param->mParentMaxSize + 0x23) & ~0x1f;
     p_mbi_param->mChildMaxSize = p_mbi_param->mReceiveDataSize;
     p_mbi_param->mReceiveBufferSize = ((p_mbi_param->mChildMaxSize + 0xe) * 0xf + 0x29 & ~0x1f) << 1;
-    func_02012298();
-    v10 = func_02012cc4();
+    MB_InitSendGameInfoStatus();
+    v10 = MBi_StartCommon();
     OS_RestoreInterrupts(v1);
     mbc->mUnk_74c8 = PXI_IsCallbackReady(0xf, 1);
     return v10;

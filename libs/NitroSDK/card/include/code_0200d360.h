@@ -9,7 +9,7 @@ s32 OS_GetDTCMAddress(void);
 s32 OS_IrqHandler(s32 a0);
 void DC_StoreRange(const void *, u32);
 
-void func_0200d360(struct Unk0200d794Z *a0);
-s32 func_0200d460(struct Unk0200d794Z *a0);
-void func_0200d5bc(void);
-void func_0200d69c(void);
+void CARDi_ReadCard(struct Unk0200d794Z *romStat);
+s32 CARDi_TryReadCardDma(struct Unk0200d794Z *romStat);
+void CARDi_OnReadCard(void);
+void CARDi_SetCardDma(void);

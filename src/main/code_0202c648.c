@@ -126,10 +126,10 @@ s32 func_0202cf28(void) {
 
     OS_EnableIrqMask(0x40000);
     FS_Init(3);
-    v1 = func_02009cfc(0, 0);
+    v1 = FS_TryLoadTable(0, 0);
     v2 = func_0202e6ac(v1, 0, 0x10);
     data_020e8358 = v2;
-    return func_02009cfc(v2, v1);
+    return FS_TryLoadTable(v2, v1);
 }
 
 NNSG2dBinaryFileHeader *func_0202cefc(char *a0, s32 a1) {
@@ -162,7 +162,7 @@ NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
         OS_Terminate();
     }
     func_020537c4(&data_020e835c[v2], 0, 0x50);
-    func_02009c90((FSFile *) &data_020e835c[v2].mUnk_08);
+    FS_InitFile((FSFile *) &data_020e835c[v2].mUnk_08);
     if (FS_OpenFile((FSFile *) &data_020e835c[v2].mUnk_08, (char *) b0) != 0) {
         v4 = data_020e835c[v2].mUnk_08.mProp.p.mUnk_08 - data_020e835c[v2].mUnk_08.mProp.p.mUnk_04;
         if (a1 == 0) {
@@ -170,7 +170,7 @@ NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
         } else {
             data_020e835c[v2].mUnk_04 = func_0202e6ac(v4, 0, -0x10);
         }
-        func_02009818(&data_020e835c[v2].mUnk_08, data_020e835c[v2].mUnk_04, v4);
+        FS_ReadFile(&data_020e835c[v2].mUnk_08, data_020e835c[v2].mUnk_04, v4);
         data_020e835c[v2].mUnk_00 = 1;
     }
     return data_020e835c[v2].mUnk_04;

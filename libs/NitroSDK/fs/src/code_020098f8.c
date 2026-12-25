@@ -1,13 +1,13 @@
 #include "code_020098f8.h"
 #include "code_02009990.h"
 
-u32 func_02009230(FSFile *a0, u32 a1);
+u32 FSi_SendCommand(FSFile *a0, u32 a1);
 
 BOOL FS_OpenFile(FSFile *file, const char *path) {
     FSFileID fileID;
 
-    if (func_02009a64(&fileID, path) != 0) {
-        if (func_02009990(file, fileID) != 0) {
+    if (FS_ConvertPathToFileID(&fileID, path) != 0) {
+        if (FS_OpenFileFast(file, fileID) != 0) {
             return TRUE;
         }
     }
@@ -15,7 +15,7 @@ BOOL FS_OpenFile(FSFile *file, const char *path) {
 }
 
 BOOL FS_CloseFile(FSFile *file) {
-    if (func_02009230(file, 8) == 0) {
+    if (FSi_SendCommand(file, 8) == 0) {
         return FALSE;
     }
     file->mArc = 0;

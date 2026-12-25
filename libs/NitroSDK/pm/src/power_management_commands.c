@@ -7,7 +7,7 @@
 #include "code_02014cf0.h"
 
 void OS_SpinWait(u32 a);
-u32 func_0200b7d4(u32 target, u32 powerSwitch);
+u32 PM_SetBackLight(u32 target, u32 powerSwitch);
 u32 OS_RestoreInterrupts(u32 a);
 void OS_Halt(void);
 u32 OS_DisableInterrupts(void);
@@ -50,7 +50,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     subDispCnt = reg_GXS_DB_DISPCNT;
     lcd = PM_GetLCDPower();
     PM_GetBackLight(&top, &bottom);
-    func_0200b7d4(2, 0);
+    PM_SetBackLight(2, 0);
     vblankCount = SYSTEM_WORK_PTR->mVblankCount;
     while (vblankCount == ReadVblankCount()) {
     }

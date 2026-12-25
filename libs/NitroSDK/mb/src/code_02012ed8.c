@@ -14,7 +14,7 @@ extern u16 data_020c6130;
 
 u16 *data_02084ec4 = (u16 *) L"multiboot";
 
-s32 func_02012ed8(u32 v1, MBUserInfo *v2, u32 v3, u32 v4, u32 v5) {
+s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     MBiParam *v6;
     MB_CommPWork *v7;
     u32 v8;
@@ -25,20 +25,20 @@ s32 func_02012ed8(u32 v1, MBUserInfo *v2, u32 v3, u32 v4, u32 v5) {
     if (mbc != 0 && mbc->mIsMbInitialized != 0) {
         return 2;
     }
-    v6 = (MBiParam *) (v1 + 31 & ~31);
+    v6 = (MBiParam *) (buffer + 31 & ~31);
     v7 = (MB_CommPWork *) ((u32) v6 + 0x1e1f & ~31);
-    if (v4 == 0x10000) {
-        v4 = WM_GetNextTgid();
+    if (tgid == 0x10000) {
+        tgid = WM_GetNextTgid();
     }
     v8 = OS_DisableInterrupts();
-    data_020c6130 = v5;
+    data_020c6130 = dmaNo;
     p_mbi_param = v6;
     mbc = v7;
     func_020069d8(0, v6, 0x1e00);
     MIi_CpuClear16(0, v7, 0x1340);
     v10 = v6->mUname;
-    for (i = 0; i < v2->mNameLength; i++) {
-        *(v10++) = v2->mName[i];
+    for (i = 0; i < user->mNameLength; i++) {
+        *(v10++) = user->mName[i];
     }
 
     v9 = v6->mGname;
@@ -49,9 +49,9 @@ s32 func_02012ed8(u32 v1, MBUserInfo *v2, u32 v3, u32 v4, u32 v5) {
         *(v9++) = *(data_02084ec4++);
     }
 
-    MI_CpuCopy8(v2, &v7->mUser, 22);
-    if (v2->mNameLength < 10) {
-        v7->mUser.mName[v2->mNameLength] = 0;
+    MI_CpuCopy8(user, &v7->mUser, 22);
+    if (user->mNameLength < 10) {
+        v7->mUser.mName[user->mNameLength] = 0;
     }
     v6->mSendDataSize = 0x100;
     v6->mReceiveDataSize = 8;
@@ -63,8 +63,8 @@ s32 func_02012ed8(u32 v1, MBUserInfo *v2, u32 v3, u32 v4, u32 v5) {
     v6->mMultiBootFlag = 0;
     v6->mCsFlag = 1;
     v6->mKsFlag = 0;
-    v6->mGgid = v3;
-    v6->mTgid = v4;
+    v6->mGgid = ggid;
+    v6->mTgid = tgid;
     v6->mBeaconPeriod = MBi_GetBeaconPeriodDispersion() + 200;
     v6->mMaxChildren = 15;
     v6->mDataQueued = 0;

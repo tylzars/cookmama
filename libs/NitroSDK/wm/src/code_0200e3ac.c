@@ -17,7 +17,7 @@ u16 wmInitialized;
 u8 data_020c5590[40];
 struct Unk0200e3acU data_020c5600[10];
 
-s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
+s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
     s32 v6;
     struct Unk0200e3acU *v5;
     s32 v4;
@@ -25,7 +25,7 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
     struct Unk020c556cB *v2;
     struct Unk020c556cB *v1;
     struct Unk020c556cB *v7;
-    v7 = (struct Unk020c556cB *) a0;
+    v7 = (struct Unk020c556cB *) wmSysBuf;
 
     if (wmInitialized != 0) {
         return 3;
@@ -35,7 +35,7 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
         wmInitialized = 0;
         return 6;
     }
-    if (a1 > 3) {
+    if (dmaNo > 3) {
         wmInitialized = 0;
         return 6;
     }
@@ -48,23 +48,23 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
         wmInitialized = 0;
         return 4;
     }
-    DC_InvalidateRange(v7, a2);
-    MI_DmaFill32(a1, v7, 0, a2);
+    DC_InvalidateRange(v7, bufSize);
+    MI_DmaFill32(dmaNo, v7, 0, bufSize);
     wm9buf = v7;
     v7->mUnk_00 = &v7->mUnk_200;
     v1 = wm9buf;
-    v1->mUnk_04 = &v1->mUnk_00->mUnk_300;
+    v1->mStatusArea = &v1->mUnk_00->mUnk_300;
     v2 = wm9buf;
-    v2->mUnk_0c = &v2->mUnk_04->mUnk_800;
+    v2->mUnk_0c = &v2->mStatusArea->mUnk_800;
     v3 = wm9buf;
-    v3->mUnk_10 = (WirelessMessage *) (&v3->mUnk_0c->mUnk_100);
+    v3->mMessageArea = (WirelessMessage *) (&v3->mUnk_0c->mUnk_100);
     WmClearFifoRecvFlag();
     v4 = 0;
-    wm9buf->mUnk_14 = a1;
+    wm9buf->mUnk_14 = dmaNo;
     wm9buf->mUnk_14c = v4;
     wm9buf->mUnk_150 = v4;
     do {
-        func_0200eacc((u16) v4, 0, 0);
+        WM_SetPortCallback((u16) v4, 0, 0);
         v4++;
     } while (v4 < 0x10);
     OS_InitMessageQueue((OSMessageQueue *) bufMsgQ, (OSMessage *) data_020c5590, 0xa);
@@ -77,6 +77,6 @@ s32 func_0200e3ac(WMArm9Buf *a0, u16 a1, u32 a2) {
         v6++;
         v5++;
     } while (v6 < 0xa);
-    PXI_SetFifoRecvCallback(0xa, (PXIFifoCallback) func_0200dc68);
+    PXI_SetFifoRecvCallback(0xa, (PXIFifoCallback) WmReceiveFifo);
     return 0;
 }

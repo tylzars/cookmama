@@ -6,7 +6,7 @@ s32 func_02016684(void) {
     if (!data_020c6274) {
         return 0;
     }
-    return (u16) func_0200e794();
+    return (u16) WM_GetLinkLevel();
 }
 
 void func_0201665c(s32 a0) {

@@ -254,10 +254,10 @@ s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
     if (v1 > v5) {
         v1 = v5;
     }
-    if (func_020097ac(&v2->mUnk_34, v4->mUnk_00 + offset, 0) == 0) {
+    if (FS_SeekFile(&v2->mUnk_34, v4->mUnk_00 + offset, 0) == 0) {
         return -1;
     }
-    return func_02009818(&v2->mUnk_34, buffer, v1);
+    return FS_ReadFile(&v2->mUnk_34, buffer, v1);
 }
 
 void *NNS_SndArcGetFileAddress(u32 fileId) {

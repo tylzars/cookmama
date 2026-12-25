@@ -7,15 +7,15 @@ struct Unk02008c60Z;
 struct Unk02008d9c;
 
 struct Unk02008c60Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+    /* 0 */ s32 mStart;
+    /* 4 */ u16 mIndex;
+    /* 6 */ u16 mParent;
 };
 
-s32 func_02008934(FSFile *a0);
-s32 func_02008b50(FSFile *a0);
-s32 func_02008c60(FSFile *a0);
-void func_02008cf8(FSFile *a0);
-void func_02008d30(FSFile *a0);
-void func_02008d68(FSFile *a0, s32 a1);
-void func_02008d9c(struct Unk02008d9c *a0, void *a1, s32 a2);
+s32 FSi_FindPathCommand(FSFile *a0);
+s32 FSi_ReadDirCommand(FSFile *dir);
+s32 FSi_SeekDirCommand(FSFile *dir);
+void FSi_WriteFileCommand(FSFile *file);
+void FSi_ReadFileCommand(FSFile *file);
+void FSi_SeekDirDirect(FSFile *dir, s32 id);
+void FSi_ReadTable(struct Unk02008d9c *param, void *dst, s32 len);

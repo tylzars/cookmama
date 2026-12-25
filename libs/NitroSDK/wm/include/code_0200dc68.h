@@ -30,4 +30,4 @@ struct Unk0200dc68Z {
 extern struct Unk0200dc68Z data_020c55b8;
 extern u16 wmInitialized;
 
-void func_0200dc68(u32 a0, struct WirelessMessage *a1, s32 a2);
+void WmReceiveFifo(u32 a0, struct WirelessMessage *a1, s32 a2);

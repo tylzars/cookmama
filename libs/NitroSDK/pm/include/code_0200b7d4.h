@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u32 func_0200b7d4(u32 a0, u32 a1);
+u32 PM_SetBackLight(u32 target, u32 powerSwitch);

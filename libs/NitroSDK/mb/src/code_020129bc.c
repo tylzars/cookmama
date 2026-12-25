@@ -6,7 +6,7 @@
 #include "code_0201478c.h"
 #include "multiboot_communication.h"
 
-s32 func_02012a50(void) {
+s32 MBi_CallReset(void) {
     s32 v1;
 
     v1 = WM_Reset(p_mbi_param->mCommandCallback);
@@ -17,11 +17,11 @@ s32 func_02012a50(void) {
     return v1;
 }
 
-void func_02012a44(void) {
-    func_02012a50();
+void MBi_OnReset(void) {
+    MBi_CallReset();
 }
 
-u32 func_020129bc(void) {
+u32 MBi_CommEnd(void) {
     s32 v1;
     s32 v2;
     MBiParam *v3;
@@ -33,10 +33,10 @@ u32 func_020129bc(void) {
         v3->mRepeatScan = 0;
         p_mbi_param->mResetting = v1;
         if (MBi_IsTaskAvailable() != 0) {
-            func_020145a8(func_02012a44);
+            MBi_EndTaskThread(MBi_OnReset);
             v1 = 0;
         } else {
-            v1 = func_02012a50();
+            v1 = MBi_CallReset();
         }
     }
     OS_RestoreInterrupts(v2);

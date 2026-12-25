@@ -13,5 +13,5 @@ extern PMiWork PMi_Work;
 extern u16 data_020c4c0c;
 extern OSMutex data_020c4c34;
 
-void func_0200bbe0(s32 a0, s32 a1, s32 a2, s32 a3);
+void PMi_CommonCallback(s32 tag, s32 data, s32 err, s32 a3);
 void PM_Init(void);

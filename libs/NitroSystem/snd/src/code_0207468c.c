@@ -12,11 +12,11 @@ void NNS_SndArcInit(struct Unk02100c04 *arc, u8 *filePath, struct NNSSndHeap *he
     arc->mUnk_8c = 0;
     arc->mUnk_84 = 0;
     arc->mUnk_88 = 0;
-    if (func_02009a64(&arc->mUnk_7c, (const char *) filePath) == 0) {
+    if (FS_ConvertPathToFileID(&arc->mUnk_7c, (const char *) filePath) == 0) {
         return;
     }
-    func_02009c90(&arc->mUnk_34);
-    if (func_02009990(&arc->mUnk_34, arc->mUnk_7c) == 0) {
+    FS_InitFile(&arc->mUnk_34);
+    if (FS_OpenFileFast(&arc->mUnk_34, arc->mUnk_7c) == 0) {
         return;
     }
     arc->mUnk_30 = 1;

@@ -3,7 +3,7 @@
 #include "code_0200db00.h"
 #include "console_type_detection.h"
 
-void func_0200da90(u32 a0) {
+void CARDi_CheckPulledOutCore(u32 id) {
     volatile u32 b;
     u32 c;
     u32 *d;
@@ -14,7 +14,7 @@ void func_0200da90(u32 a0) {
         d = (u32 *) SYSTEM_WORK_PTR;
     }
     b = *d;
-    if (a0 == b) {
+    if (id == b) {
         return;
     }
     c = OS_DisableInterrupts();

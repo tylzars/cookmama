@@ -10,4 +10,4 @@ struct Unk020139d4 {
     /* 4 */ u16 mUnk_04;
 };
 
-void func_020139d4(struct Unk020139d4 *a0);
+void MBi_ChildPortCallback(struct Unk020139d4 *portMessage);

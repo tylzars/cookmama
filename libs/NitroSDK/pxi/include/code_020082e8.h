@@ -5,4 +5,4 @@
 
 extern s32 (*const data_02080a84[9])();
 
-s32 func_020082e8(FSFile *a0, u32 a1);
+s32 FSi_TranslateCommand(FSFile *file, u32 command);

@@ -28,4 +28,4 @@ struct Unk0200ed00Z {
 };
 
 s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1);
-s32 func_0200ed00(void (*a0)(), u16 *a1, void *a2, s32 a3, u16 a4);
+s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode);

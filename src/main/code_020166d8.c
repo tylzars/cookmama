@@ -143,7 +143,7 @@ void func_02016cf8(struct Unk02016cf8 *a0) {
                 data_020c6274->mUnk_00 = 4;
                 return;
             }
-            if (func_0200ed00(func_02016978, (u16 *) (&data_020c63c0), 0, 1, 0) == 2) {
+            if (WM_StartConnectEx(func_02016978, (u16 *) (&data_020c63c0), 0, 1, 0) == 2) {
                 return;
             }
             data_020c6274->mUnk_04 = 1;
@@ -218,7 +218,7 @@ void func_02016978(struct Unk02016978 *a0) {
             if (v2 == 0x10) {
                 return;
             }
-            if (func_0200eacc(0xc, (void (*)()) func_020175e4, 0) != 0) {
+            if (WM_SetPortCallback(0xc, (void (*)()) func_020175e4, 0) != 0) {
                 data_020c6274->mUnk_04 = 1;
                 data_020c6274->mUnk_00 = 5;
                 if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
@@ -273,7 +273,7 @@ void func_02016898(struct Unk02016898 *a0) {
     if (data_020c6274->mUnk_04 != 0xe) {
         return;
     }
-    if (func_0200ed00(func_02016978, (u16 *) (&data_020c63c0), 0, 1, 0) == 2) {
+    if (WM_StartConnectEx(func_02016978, (u16 *) (&data_020c63c0), 0, 1, 0) == 2) {
         return;
     }
     data_020c6274->mUnk_04 = 1;

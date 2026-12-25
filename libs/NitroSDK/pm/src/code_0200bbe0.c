@@ -26,7 +26,7 @@ void PM_Init(void) {
     PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(8, func_0200bbe0);
+    PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
     for (v1 = 0; v1 < 5; v1++) {
         PMi_RegisterBuffer[v1].mFlag = 0;
     }
@@ -34,7 +34,7 @@ void PM_Init(void) {
     PMi_LCDCount = *PM_SHARED_FRAME_COUNT;
 }
 
-void func_0200bbe0(s32 a0, s32 a1, s32 a2, s32 a3) {
+void PMi_CommonCallback(s32 tag, s32 data, s32 err, s32 a3) {
     u16 v1;
     u16 v2;
     u32 *v3;
@@ -42,12 +42,12 @@ void func_0200bbe0(s32 a0, s32 a1, s32 a2, s32 a3) {
     u16 *v5;
     u16 v6;
 
-    if (a2 != 0) {
+    if (err != 0) {
         PMi_CallCallbackAndUnlock(2);
         return;
     }
-    v1 = (a1 & 0x7f00) >> 8;
-    v2 = a1 & 0xff;
+    v1 = (data & 0x7f00) >> 8;
+    v2 = data & 0xff;
     if (v1 >= 0x70 && v1 <= 0x74) {
         v4 = v1 - 0x70;
         v5 = PMi_RegisterBuffer[v4].mBuffer;

@@ -99,7 +99,7 @@ void func_02017df0(void) {
     if (!data_020c6274) {
         return;
     }
-    func_0200eacc(0xc, 0, 0);
+    WM_SetPortCallback(0xc, 0, 0);
     v1 = data_020c6274->mUnk_00;
     switch (v1) {
         case 1:

@@ -330,7 +330,7 @@ void func_02017434(struct Unk02017434 *a0) {
             if (data_020c6274->mUnk_04 != 0xd && data_020c6274->mUnk_04 != 0xf) {
                 return;
             }
-            if (func_0200eacc(0xc, (void (*)()) func_020175e4, 0) != 0) {
+            if (WM_SetPortCallback(0xc, (void (*)()) func_020175e4, 0) != 0) {
                 data_020c6274->mUnk_04 = 1;
                 if (WM_Reset((WirelessMessageCallback) func_02016c40) != 2) {
                     data_020c6274->mUnk_00 = 4;

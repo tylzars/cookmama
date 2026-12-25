@@ -57,5 +57,5 @@ extern u16 data_020c6130;
 extern void *data_020c6134;
 extern struct Unk020c613cB *mbc;
 
-s32 func_02012ab0(u16 a0);
-s32 func_02012cc4(void);
+s32 MBi_StartParentCore(u16 channel);
+s32 MBi_StartCommon(void);

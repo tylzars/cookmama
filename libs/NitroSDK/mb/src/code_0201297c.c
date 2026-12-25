@@ -4,7 +4,7 @@ extern struct MB_CommPWork *mbc;
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void OS_Terminate(void);
-u32 func_020129bc(void);
+u32 MBi_CommEnd(void);
 
 void MB_EndToIdle(void) {
     u32 savedInterrupts;
@@ -12,6 +12,6 @@ void MB_EndToIdle(void) {
     if (mbc->mIsStartedEx == 0) {
         OS_Terminate();
     }
-    func_020129bc();
+    MBi_CommEnd();
     OS_RestoreInterrupts(savedInterrupts);
 }

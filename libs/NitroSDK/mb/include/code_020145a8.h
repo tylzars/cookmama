@@ -5,5 +5,5 @@
 
 extern Unk02011324D *mbi_task_work;
 
-void func_020145a8(void (*a0)());
+void MBi_EndTaskThread(void (*done)());
 void MBi_SetTask(Unk0200fbc4F *a0, void (*a1)(), void (*a2)(), u32 a3);

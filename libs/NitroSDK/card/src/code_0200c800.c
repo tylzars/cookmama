@@ -16,44 +16,44 @@ CARDiCommon gAccessState;
 
 u8 data_020c4ca0[96];
 
-void func_0200ca50(void (*a0)()) {
+void CARDi_SetTask(void (*task)()) {
     CARDiCommon *const v1 = &gAccessState;
 
     OS_SetThreadPriority(&v1->mThread, v1->mPriority);
     v1->mCurTh = &v1->mThread;
-    v1->mTaskFunc = a0;
+    v1->mTaskFunc = task;
     v1->mFlag |= 8;
     OS_WakeupThreadDirect(&v1->mThread);
 }
 
-void func_0200c9b4(u32 a0, u32 a1) {
+void CARDi_LockResource(u32 owner, u32 target) {
     CARDiCommon *const p = &gAccessState;
     u32 v1 = OS_DisableInterrupts();
 
-    if (p->mLockOwner == a0) {
-        if (p->mLockTarget != a1) {
+    if (p->mLockOwner == owner) {
+        if (p->mLockTarget != target) {
             OS_Terminate();
         }
     } else {
         while (p->mLockOwner != -3) {
             OS_SleepThread(&p->mLockQueue);
         }
-        p->mLockOwner = a0;
-        p->mLockTarget = a1;
+        p->mLockOwner = owner;
+        p->mLockTarget = target;
     }
     p->mLockRef++;
     p->mCmd->mResult = 0;
     OS_RestoreInterrupts(v1);
 }
 
-void func_0200c910(u32 a0, u32 a1) {
+void CARDi_UnlockResource(u32 owner, u32 target) {
     CARDiCommon *p = &gAccessState;
     u32 v1 = OS_DisableInterrupts();
 
-    if (p->mLockOwner != a0 || p->mLockRef == 0) {
+    if (p->mLockOwner != owner || p->mLockRef == 0) {
         OS_Terminate();
     } else {
-        if (p->mLockTarget != a1) {
+        if (p->mLockTarget != target) {
             OS_Terminate();
         }
         p->mLockRef--;
@@ -67,7 +67,7 @@ void func_0200c910(u32 a0, u32 a1) {
     OS_RestoreInterrupts(v1);
 }
 
-void func_0200c810(void) {
+void CARDi_InitCommon(void) {
     CARDiCommon *v1;
     void *v2;
     s32 v3;
@@ -88,16 +88,16 @@ void func_0200c810(void) {
     v1->mBusyQ.mTail = 0;
     v1->mBusyQ.mHead = v1->mBusyQ.mTail;
     v1->mPriority = 4;
-    OS_CreateThread(&v1->mThread, func_0200d980, 0, &data_020c5320, 0x400, v1->mPriority);
+    OS_CreateThread(&v1->mThread, CARDi_TaskThread, 0, &data_020c5320, 0x400, v1->mPriority);
     OS_WakeupThreadDirect(&v1->mThread);
-    PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) func_0200d9dc);
+    PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) CARDi_OnFifoRecv);
     v3 = *(vu16 *) 0x27ffc40;
     if (v3 == 2) {
         return;
     }
-    func_0200c7c4(1);
+    CARD_Enable(1);
 }
 
-s32 func_0200c800(void) {
+s32 CARD_IsEnabled(void) {
     return data_020c4c9c;
 }
