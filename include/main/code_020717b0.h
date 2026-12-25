@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_0206fccc.h"
 
-struct Unk0202bc6cY;
 struct Unk02071984X;
 struct Unk02071984Y;
 struct Unk02071af4X;
@@ -29,7 +28,7 @@ struct Unk02071984X {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0202bc6cY *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ s32 pad_20[1];
     /* 24 */ struct Unk02071984Y *mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -47,7 +46,7 @@ struct Unk02071984Y {
 struct Unk02071af4X {
     /* 00 */ s32 (*mUnk_00)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0202bc6cY *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mUnk_1c;
     /* 20 */ s32 pad_20[1];
     /* 24 */ struct Unk02071af4Y *mUnk_24;
 };

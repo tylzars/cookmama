@@ -36,10 +36,10 @@ s32 func_0202c610(struct Unk0202c610 *a0) {
     return 1;
 }
 
-void func_0202c5e4(s32 *a0) {
-    void *v1;
+void func_0202c5e4(struct Unk0202c610 **a0) {
+    struct Unk0202c610 *v1;
 
-    v1 = (void *) (*a0);
+    v1 = *a0;
     if (v1 == 0) {
         return;
     }
@@ -57,7 +57,7 @@ void func_0202c59c(void) {
     v2 = &b0;
     do {
         b0 = &data_020e82a0[v1];
-        func_0202c5e4((s32 *) v2);
+        func_0202c5e4(v2);
         v1++;
     } while (v1 < 4);
 }
@@ -180,21 +180,21 @@ s32 func_0202c15c(void) {
     return v1;
 }
 
-void func_0202c0ac(s32 a0, struct Unk0202b4b8W *a1, void *a2, s32 a3, s32 a4, u16 a5) {
+void func_0202c0ac(s32 a0, struct Unk0210bc6c *a1, void *a2, s32 a3, s32 a4, u16 a5) {
     a1->mUnk_00 = a0;
     a1->mUnk_20 = a2;
     if (a1->mUnk_00 == 2) {
         func_0202b4b8(a1);
     } else if (a4 != -1) {
-        func_0202bfe4((struct Unk0210bc6c *) a1, a4);
+        func_0202bfe4(a1, a4);
     } else {
-        func_0202c03c((struct Unk0210bc6c *) a1, a3);
+        func_0202c03c(a1, a3);
     }
     a1->mUnk_0e = 0x1000;
     a1->mUnk_0c = a1->mUnk_0e;
     a1->mUnk_1a = 0x1f;
-    func_0202b004((struct Unk0210bc6c *) a1, 0x1f, 0x1f, 0x1f);
-    func_0202bc44((struct Unk0210bc6c *) a1, a5);
+    func_0202b004(a1, 0x1f, 0x1f, 0x1f);
+    func_0202bc44(a1, a5);
     if (func_020197fc()->mUnk_1a != 1) {
         return;
     }
@@ -330,7 +330,7 @@ void func_0202be24(s32 a0, struct Unk0210bc6c *a1) {
         }
         a1->mUnk_28->mUnk_14 = a0;
     }
-    func_0207755c((NNSG2dCellAnimation *) ((struct Unk0207755cY *) a1->mUnk_28));
+    func_0207755c((NNSG2dCellAnimation *) a1->mUnk_28);
     a1->mUnk_28->mUnk_08 = 1;
 }
 
@@ -370,11 +370,11 @@ void func_0202bda4(struct Unk0210bc6c *a0) {
     func_0202b33c(&a0->mUnk_28);
 }
 
-void func_0202bd2c(struct Unk0202bd2cY *a0) {
+void func_0202bd2c(struct Unk0210bc6c *a0) {
     s32 v4;
     s32 v3;
-    struct Unk0202bd2cX *v2;
-    struct Unk0202bd2cW *v1;
+    struct Unk0202bb50 *v2;
+    struct Unk02076e58 *v1;
 
     if (a0->mUnk_00 == 1) {
         return;
@@ -382,7 +382,7 @@ void func_0202bd2c(struct Unk0202bd2cY *a0) {
     if (a0->mUnk_28 != 0) {
         return;
     }
-    v1 = (struct Unk0202bd2cW *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v1 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v2 = v1->mUnk_04;
     v3 = 0;
     v4 = v1->mUnk_00;
@@ -397,12 +397,12 @@ void func_0202bd2c(struct Unk0202bd2cY *a0) {
 }
 
 // non-matching: regs: 22 words differ (first +0x8)
-void func_0202bc6c(struct Unk0202bc6cY *a0, s32 a1, s32 a2) {
+void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2) {
     s32 v6;
     s32 v5;
     s32 v4;
-    struct Unk0202bc6cX *v3;
-    struct Unk0202bc6cW *v2;
+    struct Unk0202bb50 *v3;
+    struct Unk02076e58 *v2;
     s32 v1;
 
     v1 = 1;
@@ -415,7 +415,7 @@ void func_0202bc6c(struct Unk0202bc6cY *a0, s32 a1, s32 a2) {
     if (a1 == 0 && a2 == 0) {
         v1 = 0;
     }
-    v2 = (struct Unk0202bc6cW *) NNS_G2dGetCellDataByIdx(a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v2 = (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
     v3 = v2->mUnk_04;
     v4 = 0;
     v5 = v2->mUnk_00;
@@ -447,65 +447,63 @@ struct Unk0210bc6c *func_0202bc44(struct Unk0210bc6c *a0, s32 a1) {
 // non-matching: regs: 7 words differ (first +0x48)
 NNSG2dCellDataWithBR *func_0202bbc0(struct Unk0210bc6c *a0) {
     s32 v1;
-    s32 v2;
-    NNSG2dCellDataWithBR *v3;
-    s32 v4;
+    struct Unk0207754c *v2;
+    struct Unk02076e58 *v3;
+    struct Unk0202bb50 *v4;
     s32 v5;
     s32 v6;
 
-    v1 = *(s32 *) ((u8 *) a0);
+    v1 = a0->mUnk_00;
     if (v1 == 1) {
         return (NNSG2dCellDataWithBR *) v1;
     }
-    func_0202ad9c((s16 *) ((s32) a0 + 0xa), 0, 3);
-    v2 = *(s32 *) ((u8 *) a0 + 0x28);
+    func_0202ad9c(&a0->mUnk_0a, 0, 3);
+    v2 = a0->mUnk_28;
     v3 = v2 != 0
-             ? *(s32 *) ((u8 *) v2 + 0x2c)
-             : NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + 0x20)),
-                                       *(u16 *) ((u8 *) a0 + 0x18));
-    v4 = *(s32 *) ((u8 *) v3 + 4);
+             ? v2->mUnk_2c
+             : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v4 = v3->mUnk_04;
     v5 = 0;
-    v6 = *(u16 *) ((u8 *) v3);
+    v6 = v3->mUnk_00;
     if (v6 <= 0) {
-        return v3;
+        return (NNSG2dCellDataWithBR *) v3;
     }
     do {
         v5++;
-        *(u16 *) ((u8 *) v4 + 4) = (*(u16 *) ((u8 *) v4 + 4) & ~0xc00) | (*(s16 *) ((u8 *) a0 + 0xa) << 0xa);
-        v4 += 6;
-    } while (v5 < *(u16 *) ((u8 *) v3));
-    return v3;
+        v4->mUnk_04 = (v4->mUnk_04 & ~0xc00) | (a0->mUnk_0a << 0xa);
+        v4++;
+    } while (v5 < v3->mUnk_00);
+    return (NNSG2dCellDataWithBR *) v3;
 }
 
 // non-matching: regs: 6 words differ (first +0x38)
-void func_0202bb50(void *a0, s32 a1) {
-    s32 v1;
-    NNSG2dCellDataWithBR *v2;
-    s32 v3;
+void func_0202bb50(struct Unk0210bc6c *a0, s32 a1) {
+    struct Unk0207754c *v1;
+    struct Unk02076e58 *v2;
+    struct Unk0202bb50 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    if ((*(u16 *) ((u8 *) a0 + 4) & 0x800) != 0) {
+    if ((a0->mUnk_04 & 0x800) != 0) {
         return;
     }
-    v1 = *(s32 *) ((u8 *) a0 + 0x28);
+    v1 = a0->mUnk_28;
     v2 = v1 != 0
-             ? *(s32 *) ((u8 *) v1 + 0x2c)
-             : NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + 0x20)),
-                                       *(u16 *) ((u8 *) a0 + 0x18));
-    v3 = *(s32 *) ((u8 *) v2 + 4);
+             ? v1->mUnk_2c
+             : (struct Unk02076e58 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) a0->mUnk_20->mUnk_20, a0->mUnk_18);
+    v3 = v2->mUnk_04;
     v4 = 0;
-    v5 = *(u16 *) ((u8 *) v2);
+    v5 = v2->mUnk_00;
     if (v5 <= 0) {
         return;
     }
     v6 = a1 << 0xa;
     do {
         v4++;
-        *(u16 *) ((u8 *) v3) = (*(u16 *) ((u8 *) v3) & ~0xc00) | v6;
-        v3 += 6;
-    } while (v4 < *(u16 *) ((u8 *) v2));
+        v3->mUnk_00 = (v3->mUnk_00 & ~0xc00) | v6;
+        v3++;
+    } while (v4 < v2->mUnk_00);
 }
 
 // non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 7 words differ (first +0x14)

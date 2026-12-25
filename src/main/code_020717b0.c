@@ -190,7 +190,7 @@ void func_02071984(void) {
             v1->mUnk_10 = 1;
         } else {
             func_0202c03c(
-                (struct Unk0210bc6c *) v1->mUnk_1c,
+                v1->mUnk_1c,
                 ((struct Unk02113de4B *) data_02113de4)->mUnk_00[data_02113de8->mUnk_04[v2->mUnk_24[v5]]].mUnk_00);
         }
         v1->mUnk_24->mUnk_54 = 0;

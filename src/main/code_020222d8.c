@@ -183,18 +183,18 @@ void func_0202274c(struct Unk0202274c *a0, s32 a1) {
 
 // non-matching: order: 2 words differ (first +0x8)
 s32 func_020226d0(struct Unk020226d0 *a0, s32 a1) {
-    s32 v1;
+    u8 *v1;
     struct Unk020a7358 *v2;
-    s32 v3;
-    s32 v4;
+    u8 *v3;
+    u8 *v4;
 
-    v1 = (s32) a0->mUnk_00.mUnk_08;
+    v1 = a0->mUnk_00.mUnk_08;
     v2 = func_02019758(a1);
-    func_020537dc((void *) (v1 + (func_020537a0((char *) v1) - 9)), v2->mUnk_00, 3);
-    v3 = (s32) a0->mUnk_00.mUnk_14;
-    func_020537dc((void *) (v3 + (func_020537a0((char *) v3) - 9)), v2->mUnk_00, 3);
-    v4 = (s32) a0->mUnk_00.mUnk_0c;
-    func_020537dc((void *) (v4 + (func_020537a0((char *) v4) - 9)), v2->mUnk_00, 3);
+    func_020537dc(v1 + (func_020537a0((char *) v1) - 9), v2->mUnk_00, 3);
+    v3 = a0->mUnk_00.mUnk_14;
+    func_020537dc(v3 + (func_020537a0((char *) v3) - 9), v2->mUnk_00, 3);
+    v4 = a0->mUnk_00.mUnk_0c;
+    func_020537dc(v4 + (func_020537a0((char *) v4) - 9), v2->mUnk_00, 3);
     return 1;
 }
 

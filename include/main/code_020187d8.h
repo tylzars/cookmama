@@ -173,7 +173,7 @@ struct Unk020d3328 {
     /* 028 */ struct Unk02019a14 *mUnk_28;
     /* 02c */ struct Unk0201aac4 *mUnk_2c;
     /* 030 */ struct Unk0210b878B mUnk_30;
-    /* 036 */ u8 pad_36[0x2];
+    /* 036 */ u16 mUnk_36;
     /* 038 */ s16 mUnk_38;
     /* 03a */ s16 mUnk_3a;
     /* 03c */ s32 pad_3c[1];

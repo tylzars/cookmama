@@ -3,17 +3,10 @@
 #include "types.h"
 
 struct Unk02026d38V;
-struct Unk02026d38W;
-struct Unk02026d38X;
-struct Unk02026d38Y;
 struct Unk0210bc6c;
 
-struct Unk02026d38W {
-    /* 0 */ s32 pad_00[1];
-};
-
 struct Unk02026d38V {
-    /* 00 */ struct Unk02026d38W mUnk_00[4];
+    /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 pad_14[2];
     /* 1c */ s32 mUnk_1c;
@@ -30,16 +23,6 @@ struct Unk02026d38V {
     /* 48 */ s32 pad_48[8];
     /* 68 */ struct Unk0210bc6c *mUnk_68;
     /* 6c */ struct Unk0210bc6c *mUnk_6c;
-};
-
-struct Unk02026d38X {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
-};
-
-struct Unk02026d38Y {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
 };
 
 extern u8 data_020d4d48[];

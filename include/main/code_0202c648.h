@@ -58,7 +58,6 @@ extern struct Unk020e8360 data_020e8360[];
 extern u8 data_020e8370[];
 extern u8 data_020e8388[];
 extern u8 data_020e838c[];
-extern u8 data_020e8fdc[];
 extern struct Unk020e8fe6 data_020e8fe6[];
 
 void func_0202c648(struct Unk0202c610 *a0);

@@ -13,7 +13,7 @@
 #include "main/code_0202ec14.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: size: 28 bytes larger (0x8c4 vs 0x8a8); 212 words differ (first +0x8)
+// non-matching: size: 32 bytes larger (0x8c8 vs 0x8a8); 210 words differ (first +0x8)
 void func_020243c0(void) {
     s32 v1;
     struct Unk020d3328 *v2;
@@ -84,7 +84,7 @@ void func_020243c0(void) {
             switch (v4) {
                 case 0:
                     v23 = v3->mUnk_28 - 1;
-                    v3->mUnk_50 = func_0202b024(1, &((u8 *) &data_020d471c)[v23 / 0x10 + 1], v23 % 0x10, -1, 1);
+                    v3->mUnk_50 = func_0202b024(1, &(&data_020d471c)[v23 / 0x10 + 1], v23 % 0x10, -1, 1);
                     func_02024340(v3);
                     if (func_020197fc()->mUnk_16 != 3) {
                         v3->mUnk_54 = func_0202b024(1, data_020d498c, -1, func_020227c4(0, v3->mUnk_28), 1);

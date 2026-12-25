@@ -308,7 +308,7 @@ void func_02050d6c(void) {
     v3 = func_0202b024(3, data_02110a34, 1, -1, 0);
     data_021108bc.mUnk_04 = v3;
     func_0202b014(v3, 0x80, 0x60, 0);
-    func_0202bd2c((struct Unk0202bd2cY *) data_021108bc.mUnk_04);
+    func_0202bd2c((struct Unk0210bc6c *) data_021108bc.mUnk_04);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
     v4 = 0;
     *(vu16 *) 0x400004a = (*(vu16 *) 0x400004a & ~0x3f00) | 0x1700 | 0x2000;

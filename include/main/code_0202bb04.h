@@ -3,76 +3,11 @@
 #include "types.h"
 #include "cell_data_unpack.h"
 
-struct Unk0202b4b8W;
-struct Unk0202bc6cW;
-struct Unk0202bc6cX;
-struct Unk0202bc6cY;
-struct Unk0202bc6cZ;
-struct Unk0202bd2cW;
-struct Unk0202bd2cX;
-struct Unk0202bd2cY;
-struct Unk0202bd2cZ;
 struct Unk0202c610;
 struct Unk0207754c;
 struct Unk0207755cY;
 struct Unk0207755cZ;
 struct Unk0210bc6c;
-
-struct Unk0202bc6cW {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unk0202bc6cX *mUnk_04;
-};
-
-struct Unk0202bc6cX {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
-};
-
-struct Unk0202bc6cY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[3];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x6];
-    /* 20 */ struct Unk0202bc6cZ *mUnk_20;
-    /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
-};
-
-struct Unk0202bc6cZ {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ NNSG2dCellDataBank *mUnk_20;
-};
-
-struct Unk0202bd2cW {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unk0202bd2cX *mUnk_04;
-};
-
-struct Unk0202bd2cX {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
-};
-
-struct Unk0202bd2cY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[5];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x6];
-    /* 20 */ struct Unk0202bd2cZ *mUnk_20;
-    /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
-};
-
-struct Unk0202bd2cZ {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ NNSG2dCellDataBank *mUnk_20;
-};
 
 struct Unk0202c610 {
     /* 00 */ s32 mUnk_00;
@@ -113,12 +48,12 @@ struct Unk0207755cZ {
 extern struct Unk0202c610 *data_020e82a0;
 
 s32 func_0202bb04(s32 a0);
-void func_0202bb50(void *a0, s32 a1);
+void func_0202bb50(struct Unk0210bc6c *a0, s32 a1);
 NNSG2dCellDataWithBR *func_0202bbc0(struct Unk0210bc6c *a0);
 struct Unk0210bc6c *func_0202bc44(struct Unk0210bc6c *a0, s32 a1);
 void func_0202bc4c(struct Unk0210bc6c *a0, s32 a1);
-void func_0202bc6c(struct Unk0202bc6cY *a0, s32 a1, s32 a2);
-void func_0202bd2c(struct Unk0202bd2cY *a0);
+void func_0202bc6c(struct Unk0210bc6c *a0, s32 a1, s32 a2);
+void func_0202bd2c(struct Unk0210bc6c *a0);
 void func_0202bda4(struct Unk0210bc6c *a0);
 s32 func_0202bdcc(struct Unk0210bc6c *a0);
 s32 func_0202bdf4(struct Unk0210bc6c *a0);
@@ -128,7 +63,7 @@ void func_0202beb4(struct Unk0210bc6c *a0);
 void func_0202bf38(struct Unk0210bc6c *a0, s32 a1);
 void func_0202bfe4(struct Unk0210bc6c *a0, s32 a1);
 s32 func_0202c03c(struct Unk0210bc6c *a0, s32 a1);
-void func_0202c0ac(s32 a0, struct Unk0202b4b8W *a1, void *a2, s32 a3, s32 a4, u16 a5);
+void func_0202c0ac(s32 a0, struct Unk0210bc6c *a1, void *a2, s32 a3, s32 a4, u16 a5);
 s32 func_0202c15c(void);
 s32 func_0202c1a0(s32 a0);
 void func_0202c1e8(void);
@@ -138,5 +73,5 @@ void func_0202c490(void);
 void func_0202c4f8(void);
 void func_0202c570(void);
 void func_0202c59c(void);
-void func_0202c5e4(s32 *a0);
+void func_0202c5e4(struct Unk0202c610 **a0);
 s32 func_0202c610(struct Unk0202c610 *a0);

@@ -158,7 +158,7 @@ void func_02044fd8(void) {
     v2 = func_0202b024(3, (void *) ((s32) data_0210eb2c), 1, -1, 0);
     *(s32 *) ((u8 *) &data_0210ebfc + 4) = (s32) v2;
     func_0202b014(v2, 0x80, 0x60, 0);
-    func_0202bd2c((struct Unk0202bd2cY *) (*(s32 *) ((u8 *) &data_0210ebfc + 4)));
+    func_0202bd2c((struct Unk0210bc6c *) (*(s32 *) ((u8 *) &data_0210ebfc + 4)));
     v3 = func_0202b024(3, (void *) ((s32) data_0210eb2c), 3, -1, 0);
     *(s32 *) ((u8 *) &data_0210ebfc + 0x328) = (s32) v3;
     func_0202b014(v3, -0x32, 0x60, 0);
