@@ -78,7 +78,8 @@ struct Unk0201aac4B {
 
 struct Unk0201aac4 {
     /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x7];
+    /* 1 */ u8 pad_01[0x3];
+    /* 4 */ char *mUnk_04;
     /* 8 */ struct Unk0201aac4B mUnk_08[4];
 };
 
@@ -100,7 +101,7 @@ struct Unk02080adc {
 };
 
 struct Unk020a5780 {
-    /* 00 */ s32 pad_00[1];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void (*mUnk_08)();
     /* 0c */ s16 mUnk_0c;
