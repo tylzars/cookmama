@@ -10,9 +10,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02033f08.h"
-#include "main/code_02036f34.h"
-#include "main/code_02037b8c.h"
 #include "main/code_0206ce88.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
@@ -26,6 +23,13 @@
 #include "main/code_0206e510.h"
 #include "main/code_0206e37c.h"
 #include "main/code_0206df94.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "main/code_02036b74.h"
+#include "main/code_0203773c.h"
+#include "main/code_0203468c.h"
+#include "main/code_020340d0.h"
+#include "main/code_02038668.h"
 
 struct PanFryEggNoteList gPanFryEggNotes[2] = {
     {{{3, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {0, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {2, 0xc8, 0x1000},

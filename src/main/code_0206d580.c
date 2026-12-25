@@ -12,8 +12,7 @@
 #include "main/code_0202bb04.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
-#include "main/code_02043afc.h"
+#include "main/code_0203773c.h"
 
 // ButtonWork.mStatus while the picture shrinks away
 #define BUTTON_CLOSING 1

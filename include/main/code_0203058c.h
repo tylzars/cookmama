@@ -1,11 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
 
-struct PanFryRollEggWork;
-struct PanFryRollEggGrabRect;
-struct PanFryRollEggPictures;
 struct Picture;
+struct PictureFiles;
+
 // Bits of PanFryRollEggWork.mFlags.
 #define PAN_FRY_ROLL_EGG_FLAG_FINISHED 1
 #define PAN_FRY_ROLL_EGG_FLAG_MISTAKE 2
@@ -56,9 +58,50 @@ struct PanFryRollEggGrabRect {
     /* 6 */ s16 mBottom;
 };
 
+struct PanFryRollEggNote {
+    /* 0 */ s16 mKind;
+    /* 2 */ s16 mDelay;
+    /* 4 */ u16 mLength;
+};
+
+struct PanFryRollEggStartWork {
+    /* 00 */ void (*mUpdateCallback)();
+    /* 04 */ s32 pad_04[8];
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 pad_28[1];
+    /* 2c */ u16 mNoteFrames;
+    /* 2e */ u8 pad_2e[0x2];
+    /* 30 */ s16 mHeatLevel;
+    /* 32 */ u16 mTargetHeatLevel;
+    /* 34 */ u16 mSpawnedCount;
+    /* 36 */ u16 mNoteCount;
+    /* 38 */ u16 mFirstNoteIndex;
+    /* 3a */ u16 mSpeed;
+};
+
+struct Unk02031a8cZ {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ s32 mRemoveRequested;
+};
+
 extern struct PanFryRollEggGrabRect gPanFryRollEggGrabRect;
 extern s32 gPanFryRollEggDragFrames;
 extern struct PanFryRollEggPictures gPanFryRollEggPictures;
+extern s16 gPanFryRollEggGrabOffsets[];
+extern s16 gPanFryRollEggNoteCells[];
+extern struct PanFryRollEggNote gPanFryRollEggNotes[20];
+extern s16 gPanFryRollEggNoteStates[];
+extern struct PictureFiles gPanFryRollEggFiles[6];
 
 void PanFryRollEggWaitEnd(void);
 void PanFryRollEggCheckDrag(void);
+void PanFryRollEggPlay(void);
+void PanFryRollEggCreatePictures(void);
+void PanFryRollEggPrintTitleAndPictures(void);
+void PanFryRollEggWaitStart(void);
+void PanFryRollEggStart(void);
+void PanFryRollEggRelease(void);
+void PanFryRollEggLoad(void);
+s32 PanFryRollEggLoadScreen(void);
+void PanFryRollEggExit(void);
+void PanFryRollEggInit(void);

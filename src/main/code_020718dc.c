@@ -10,8 +10,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02033f08.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_0206da04.h"
 #include "main/code_0206e510.h"
 #include "main/code_0206e37c.h"
@@ -24,7 +23,7 @@
 #include "registers.h"
 #include "fixed_arctangent.h"
 #include "main/code_020166d8.h"
-#include "main/code_020312f0.h"
+#include "main/code_0203058c.h"
 #include "main/code_02059084.h"
 #include "main/code_02059b8c.h"
 #include "main/code_0201a04c.h"
@@ -36,6 +35,11 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "main/code_0203468c.h"
+#include "main/code_020340d0.h"
 
 struct AddIngredientsRecipe gAddIngredientsRecipes[48] = {
     {0xe, {2, 1, 0, -1, -1, -1, -1, -1}},     {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},

@@ -10,7 +10,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_02067848.h"
 #include "main/code_020689c4.h"
 #include "main/code_0206ba5c.h"
@@ -34,6 +34,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
 
 #define POUND_RICE_HAND_WAIT 0
 #define POUND_RICE_HAND_REACH 1

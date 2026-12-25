@@ -10,7 +10,7 @@
 #include "main/code_0202c648.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_0206da04.h"
 #include "main/code_0206e510.h"
 #include "main/code_0206e37c.h"
@@ -39,6 +39,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
 
 #define PUFF_BURST_STEP_START 0
 #define PUFF_BURST_STEP_DELAY 1

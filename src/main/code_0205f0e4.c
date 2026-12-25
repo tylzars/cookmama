@@ -12,7 +12,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_02059084.h"
 #include "main/code_02059b8c.h"
 #include "main/code_0205e40c.h"
@@ -27,7 +27,7 @@
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
 #include "registers.h"
-#include "main/code_02038748.h"
+#include "main/code_02038e60.h"
 #include "main/code_0205cf14.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0201803c.h"
@@ -35,6 +35,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
 
 // The picture files of this step:
 // 0: Sp00
@@ -505,7 +506,7 @@ void AdvanceCharcoalGrillLift(void) {
 }
 
 struct Picture *CharcoalGrillShowJudge(s32 isMiss) {
-    struct Unk02038e60Z *work;
+    struct CharcoalGrillFoodWork *work;
     s32 anim;
     struct Picture *picture;
 
@@ -519,9 +520,9 @@ struct Picture *CharcoalGrillShowJudge(s32 isMiss) {
     }
     picture = CreatePicture(PICTURE_KIND_3D_CELL, &gCharcoalGrillFiles[0], 0, anim, PICTURE_FREE_AT_END);
     if (gCharcoalGrillVariant == 1) {
-        picture->mX = work->mCutCount * 0x66 + 0x4c;
+        picture->mX = work->mSlotIndex * 0x66 + 0x4c;
     } else {
-        picture->mX = (work->mCutCount + 1) * 0x33;
+        picture->mX = (work->mSlotIndex + 1) * 0x33;
     }
     picture->mY = 0x30;
     picture->mPriority = 0;

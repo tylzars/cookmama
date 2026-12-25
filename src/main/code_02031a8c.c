@@ -1,0 +1,337 @@
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "code_020084c8.h"
+#include "main/code_02000b44.h"
+#include "main/code_020166d8.h"
+#include "main/code_0201a04c.h"
+#include "main/code_02020d60.h"
+#include "main/code_02027e0c.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202dfd8.h"
+#include "main/code_0202ec14.h"
+#include "main/code_0203058c.h"
+#include "main/code_02036b74.h"
+#include "main/code_0203773c.h"
+#include "main/code_02038668.h"
+#include "main/code_0206e6a4.h"
+#include "registers.h"
+#include "main/code_0203468c.h"
+#include "main/code_020340d0.h"
+#include "main/code_02020080.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "main/code_0201c9a8.h"
+#include "main/code_0201e130.h"
+#include "main/code_0206ba5c.h"
+#include "main/code_0206cb6c.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+
+struct TenderizePictures gTenderizePictures;
+struct TenderizeGoal gTenderizeGoals[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
+struct TenderizeVariantInfo gTenderizeVariants[3] = {{10, 0, 1}, {11, 1, 0}, {12, 1, 0}};
+struct CookingState *gTenderizeCooking;
+struct PictureFiles gTenderizeFiles[5];
+s32 gTenderizeVariant;
+s16 gTenderizeTimers[26];
+
+void TenderizeInit(void) {
+    struct Unk02008cf8B *task;
+    struct CookingState *cooking;
+    s32 variant;
+
+    task = GetCurrentTask();
+    cooking = GetCooking();
+    gTenderizeCooking = cooking;
+    variant = cooking->mUnk_14;
+    if (variant >= 3) {
+        variant = 2;
+    }
+    gTenderizeVariant = variant;
+    cooking->mStage.mStageCount = 5;
+    TenderizeLoadScreen();
+    TenderizeLoad();
+    AddTask(AdvanceFadeIn, 0xff01);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
+    AddCommonTasks(1);
+    LoadYaji();
+    RequestNextScene(NULL);
+    AddTask(TenderizeStart, 0x10);
+    task->mUnk_00 = UpdateSceneRequest;
+    task->mUnk_14 = TenderizeExit;
+    SetDisplaysOn(1);
+}
+
+void TenderizeExit(void) {
+    s32 i;
+
+    DeleteAllTexts();
+    FreeAllPictures();
+    for (i = 0; i < 0x3a; i++) {
+        gTenderizePictures.mPictures[i] = NULL;
+    }
+    TenderizeRelease();
+}
+
+s32 TenderizeLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
+        {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
+         0,
+         0,
+         1},
+        {{2, "data/com/bg/MG_bg01_b00b.NCGR", 0, "data/com/bg/MG_bg01_b00b.NSCR"}, 0, 1, 4},
+    };
+
+    ResetDisplayAndVramPools();
+    InitDisplayAndVramPools();
+    LoadCookUBackgrounds();
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_b00b.NCLR");
+    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
+}
+
+void TenderizeLoad(void) {
+    struct PictureFileNames names[5] = {
+        {{0, 0, "data/tonaki/obj/MG043_sp00*.NCBR", "data/tonaki/obj/MG043_sp00.NCER",
+          "data/tonaki/obj/MG043_sp00.NANR", "data/tonaki/obj/MG043_sp00.NCLR"}},
+        {{0, 0, "data/tonaki/obj/MG043_sp10.NCBR", "data/tonaki/obj/MG043_sp10.NCER", 0,
+          "data/tonaki/obj/MG043_sp10.NCLR"}},
+        {{2, "data/com/obj/MG012_up00.NCGR", 0, "data/com/obj/MG012_up00.NCER", "data/com/obj/MG012_up00.NANR",
+          "data/com/obj/MG012_up00.NCLR"}},
+        {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+        {{2, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}},
+    };
+
+    SetPictureFileNumber(&names[0], 0x18, gTenderizeVariants[gTenderizeVariant].mSp00Number);
+    SetPictureFileNumber(&names[1], 0x18, gTenderizeVariants[gTenderizeVariant].mSp10Number);
+    LoadPictureFiles(&names[0], &gTenderizeFiles[0]);
+    LoadPictureFiles(&names[1], &gTenderizeFiles[1]);
+    LoadPictureFiles(&names[2], &gTenderizeFiles[2]);
+    LoadPictureFiles(&names[3], &gTenderizeFiles[3]);
+    LoadPictureFiles(&names[4], &gTenderizeFiles[4]);
+    CreateCookUPictures(0);
+    LoadFontPalette(3);
+}
+
+void TenderizeRelease(void) {
+    s32 i;
+    struct PictureFiles *files;
+
+    files = gTenderizeFiles;
+    i = 0;
+    do {
+        ReleasePictureFiles(files);
+        i++;
+        files++;
+    } while (i < 5);
+}
+
+void TenderizeStart(void) {
+    struct TenderizeStartWork *work;
+    s32 zero;
+    s32 i;
+    struct CookingState *cooking;
+
+    work = GetCurrentTask();
+    zero = 0;
+    work->mFlags = zero;
+    work->mUnk_28 = zero;
+    work->mProgress = zero;
+    work->mDropIndex = zero;
+    for (i = 0; i < 0x1a; i++) {
+        gTenderizeTimers[i] = 0;
+    }
+    AddTask(InitClock, 0x15);
+    SetClockState(CLOCK_STOPPED);
+    cooking = gTenderizeCooking;
+    if (cooking->mCookMode != 4) {
+        work->mGoal = 0x1f4;
+        SetClockFrameCount(0x1f4);
+    } else {
+        work->mGoal = gTenderizeGoals[cooking->mStage.mStageIndex].mGoal;
+        SetClockFrameCount(gTenderizeGoals[gTenderizeCooking->mStage.mStageIndex].mClockFrameCount);
+    }
+    TenderizePrintTitle();
+    TenderizeCreatePictures();
+    ShowMeter(&work->mProgress, work->mGoal);
+    work->mUpdateCallback = TenderizeWaitStart;
+}
+
+void TenderizeWaitStart(void) {
+    void (**updateCallback)();
+
+    updateCallback = GetCurrentTask();
+    if (IsIntroPlaying() != 0) {
+        return;
+    }
+    SetClockState(CLOCK_RUNNING);
+    *updateCallback = TenderizePlay;
+}
+
+s32 TenderizePrintTitle(void) {
+    return PrintStepTitle(&gTenderizeFiles[4]);
+}
+
+void TenderizeCreatePictures(void) {
+    s32 i;
+    struct SpotOffset offsets[26] = {
+        {-44, -27}, {-25, -27}, {-14, -27}, {-8, -27}, {16, 19},  {4, 13},   {-20, 13}, {-56, 12}, {-62, 6},
+        {-62, -6},  {-16, -13}, {-44, -7},  {-38, 5},  {-26, -7}, {-8, -5},  {10, 7},   {4, -11},  {22, -11},
+        {28, 7},    {34, -5},   {52, -5},   {46, 7},   {58, 1},   {16, -24}, {24, -20}, {44, -18},
+    };
+
+    gTenderizePictures.mMeatPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[1], 0, -1, PICTURE_SCALED);
+    PlacePicture(gTenderizePictures.mMeatPicture, 0x80, 0x60, 0xc);
+    for (i = 0; i < 0x1a; i++) {
+        gTenderizePictures.mPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], 3, -1, 9);
+        PlacePicture(gTenderizePictures.mPictures[i], (s16) (offsets[i].mX + 0x80), (s16) (offsets[i].mY + 0x60), 0xa);
+        gTenderizePictures.mPictures[i]->mAlpha = 0;
+    }
+    ShowYajiAnim0(0x80, 0x60);
+}
+
+void TenderizePlay(void) {
+    struct TenderizeWork *work;
+    struct TouchState *touch;
+    s32 i;
+    struct Task *task;
+    struct CookingState *cooking;
+    s32 stageIndex;
+    s32 lastStage;
+
+    work = GetCurrentTask();
+    touch = GetTouch();
+    if (GetClockState() == CLOCK_TIME_UP) {
+        if (work->mDropCount > 0) {
+            return;
+        }
+        gTenderizeCooking->mStage.mOutcome = 1;
+        RecordStepResultWrapper(2);
+        work->mUpdateCallback = TenderizeWaitEnd;
+        return;
+    }
+    for (i = 0; i < 0x1a; i++) {
+        if (IsPicturePressed(gTenderizePictures.mPictures[i], 0) != 0 && work->mDropCount < 6) {
+            if ((work->mFlags & 2) == 0) {
+                SetYajiState(YAJI_STATE_HIDE2);
+                work->mFlags = work->mFlags | 2;
+            }
+            gTenderizePictures.mPictures[work->mDropIndex + 0x32] =
+                CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], -1, 0, 0);
+            if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
+                PlacePicture(gTenderizePictures.mPictures[work->mDropIndex + 0x32], touch->mX, (s16) (touch->mY + 0x34),
+                             (s16) (work->mDropIndex + 1));
+                PlaySoundEffect(0x76);
+            } else {
+                PlacePicture(gTenderizePictures.mPictures[work->mDropIndex + 0x32], (s16) ((u16) touch->mX + 0xa),
+                             (s16) (touch->mY - 0x28), (s16) (work->mDropIndex + 1));
+                PlaySoundEffect(0x33);
+            }
+            task = AddTask(AdvanceTenderizeHit, 0x15);
+            task->mUnk_24 = 0;
+            task->mUnk_28 = 0;
+            task->mUnk_30 = work->mDropIndex;
+            task->mUnk_2c = &work->mProgress;
+            task->mUnk_32 = i;
+            task->mUnk_34 = &work->mDropCount;
+            task->mUnk_38 = work->mGoal;
+            work->mDropIndex = (work->mDropIndex + 1) % 6;
+            work->mDropCount = work->mDropCount + 1;
+            break;
+        }
+    }
+    if (work->mProgress != work->mGoal) {
+        return;
+    }
+    cooking = gTenderizeCooking;
+    stageIndex = cooking->mStage.mStageIndex;
+    lastStage = cooking->mStage.mStageCount - 1;
+    if (lastStage <= stageIndex) {
+        cooking->mStage.mOutcome = 2;
+    }
+    RecordStepResultWrapper(0);
+    work->mUpdateCallback = TenderizeWaitEnd;
+}
+
+void AdvanceTenderizeHit(void) {
+    struct TenderizeHitWork *work;
+    s32 frames;
+    s32 dropSlot;
+    s32 i;
+
+    work = GetCurrentTask();
+    dropSlot = work->mDropIndex + 0x32;
+    work->mHitFrames = work->mHitFrames + 1;
+    frames = work->mHitFrames;
+    if (frames <= 8) {
+        return;
+    }
+    if (gTenderizeVariants[gTenderizeVariant].mSquashes == 1) {
+        if (frames < 0xd) {
+            gTenderizePictures.mMeatPicture->mScaleX += 0x64;
+            gTenderizePictures.mMeatPicture->mScaleY += 0x64;
+            for (i = 0; i < 0x1a; i++) {
+                gTenderizePictures.mPictures[i]->mScaleX += 0x190;
+                gTenderizePictures.mPictures[i]->mScaleY += 0x190;
+            }
+        } else if (frames < 0x11) {
+            gTenderizePictures.mMeatPicture->mScaleX -= 0x64;
+            gTenderizePictures.mMeatPicture->mScaleY -= 0x64;
+            for (i = 0; i < 0x1a; i++) {
+                gTenderizePictures.mPictures[i]->mScaleX -= 0x190;
+                gTenderizePictures.mPictures[i]->mScaleY -= 0x190;
+            }
+        }
+    }
+    if (work->mHitFrames < 0x11) {
+        return;
+    }
+    if (gTenderizePictures.mPictures[work->mSpotIndex]->mAlpha == 0) {
+        *work->mProgress += 0x19;
+    } else {
+        *work->mProgress += 1;
+    }
+    gTenderizePictures.mPictures[work->mSpotIndex]->mAlpha = 0x14;
+    gTenderizeTimers[work->mSpotIndex] = 0x10;
+    for (i = 0; i < 0x1a; i++) {
+        if (gTenderizeTimers[i] > 0) {
+            gTenderizeTimers[i]--;
+            if (gTenderizeTimers[i] == 0) {
+                gTenderizePictures.mPictures[i]->mAlpha = 0;
+            }
+        }
+    }
+    if (*work->mProgress > work->mGoal) {
+        *work->mProgress = work->mGoal;
+    }
+    FreePictureAndClearPointer(&gTenderizePictures.mPictures[dropSlot]);
+    *work->mDropCount -= 1;
+    work->mRemoveRequested = TRUE;
+}
+
+void TenderizeWaitEnd(void) {
+    struct Unk02031a8cZ *work;
+
+    work = GetCurrentTask();
+    GetPressedTouch();
+    if (GetStepStatus() != 3) {
+        return;
+    }
+    RequestNextScene(AdvanceCooking);
+    work->mRemoveRequested = TRUE;
+}

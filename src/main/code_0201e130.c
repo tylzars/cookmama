@@ -22,7 +22,7 @@
 #include "main/code_020166d8.h"
 #include "main/code_02027e0c.h"
 #include "main/code_020222d8.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_02053788.h"
 #include "main/code_0206ed6c.h"
 #include "main/code_0206e94c.h"

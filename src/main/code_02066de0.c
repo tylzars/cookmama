@@ -13,7 +13,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_020562d8.h"
 #include "main/code_02056f88.h"
 #include "main/code_0206ce88.h"
@@ -35,6 +35,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
 
 void (*gRollMeatballStateFuncs[2])() = {AdvanceRollMeatballRoll, AdvanceRollMeatballSlideOut};
 void (*gRollMeatballNextScene)();

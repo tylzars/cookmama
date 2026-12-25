@@ -13,7 +13,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_0206ba5c.h"
 #include "main/code_0206cb6c.h"
 #include "main/code_0206da04.h"
@@ -33,6 +33,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
 
 #define KNEAD_DRAG_IDLE 0
 #define KNEAD_DRAG_ACTIVE 1

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02018efc.h"
-#include "main/code_02031cc4.h"
+#include "main/code_02031a8c.h"
 
 struct Picture;
 struct MeasureRiceSp00Entry;

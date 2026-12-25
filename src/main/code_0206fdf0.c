@@ -9,7 +9,7 @@
 #include "main/code_0202c648.h"
 #include "main/code_0202d308.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_02059084.h"
 #include "main/code_02059b8c.h"
 #include "main/code_0206da04.h"
@@ -24,8 +24,7 @@
 #include "main/code_0202dfd8.h"
 #include "registers.h"
 #include "main/code_020166d8.h"
-#include "main/code_020312f0.h"
-#include "main/code_02033f08.h"
+#include "main/code_0203058c.h"
 #include "main/code_02060260.h"
 #include "main/code_02060f74.h"
 #include "main/code_0206ce88.h"
@@ -38,6 +37,11 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "main/code_0203468c.h"
+#include "main/code_020340d0.h"
 
 s32 gSauteRecipeIndex = 1;
 struct SauteRecipe gSauteRecipes[24] = {

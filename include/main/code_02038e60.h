@@ -1,0 +1,105 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02027e0c.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "main/code_02038668.h"
+#include "main/code_02018efc.h"
+#include "main/code_0201a04c.h"
+#include "main/code_0201c9a8.h"
+
+struct PictureSource;
+struct PictureFiles;
+struct Picture;
+
+struct SliceUpWork {
+    /* 00 */ void (*mUpdateCallback)();
+    /* 04 */ s32 pad_04[8];
+    /* 24 */ s32 mFlags;
+    /* 28 */ s32 mCutCount;
+    /* 2c */ s32 mStateFrames;
+    /* 30 */ s32 mPatternIndex;
+    /* 34 */ s16 mPieceIndex;
+    /* 36 */ s16 mPrevTouchX;
+    /* 38 */ s16 mPrevTouchY;
+    /* 3a */ s16 mChoiceIndex;
+    /* 3c */ s16 mDoneCount;
+};
+
+struct SliceUpItem {
+    /* 00 */ s16 mClockFrameCount;
+    /* 02 */ s16 mPatternCount;
+    /* 04 */ s16 mPatterns[2];
+    /* 08 */ s16 mCells[2];
+    /* 0c */ s16 mPieceCounts[2];
+    /* 10 */ s16 mHalfSpacing;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ s32 mSoundEffect;
+};
+
+struct SliceUpGuideOffset {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+};
+
+struct SliceUpPattern {
+    /* 00 */ s32 mCutCount;
+    /* 04 */ s32 mGuideKinds[1];
+    /* 08 */ u8 pad_08[0x24];
+    /* 2c */ struct SliceUpGuideOffset mGuideOffsets[1];
+    /* 30 */ u8 pad_30[0x24];
+};
+
+struct SliceUpGuideWork {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ s32 pad_14[2];
+    /* 1c */ s32 *mWorkCutCount;
+    /* 20 */ s32 mCutCount;
+    /* 24 */ s32 mStateFrames;
+};
+
+struct SliceUpChoiceSet {
+    /* 00 */ s16 mCount;
+    /* 02 */ s16 mItemIndices[3];
+};
+
+struct SliceUpPosition {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+};
+
+extern struct SliceUpPattern gSliceUpPatterns[];
+extern struct PictureFiles gSliceUpFiles[5];
+extern struct SliceUpItem *gSliceUpItem;
+extern struct SliceUpPattern *gSliceUpPattern;
+extern s32 gSliceUpVariant;
+extern struct SliceUpChoiceSet gSliceUpChoices;
+extern struct Rect gSliceUpBox;
+extern struct Picture *gSliceUpSprites[0x1b];
+extern struct SliceUpPosition gSliceUpButtonPositions[];
+extern struct SliceUpChoiceSet gSliceUpChoiceTable[];
+extern struct SliceUpItem gSliceUpItems[];
+
+void SliceUpWaitTouch(void);
+void SliceUpAdvancePiece(void);
+void SliceUpFreeSprites(void);
+void SliceUpWaitEnd(void);
+void SliceUpTimeUp(void);
+void SliceUpShowGuideAndSetBox(s32 guideKind);
+void SliceUpFinishPiece(void);
+void SliceUpRecreateGuide(void);
+void SliceUpPlay(void);
+void SliceUpCreatePieces(void);
+s32 NopSliceUpPattern();
+void SliceUpCreateGuides(void);
+void SliceUpStartPattern(void);
+void SliceUpLoadItem(void);
+void SliceUpWaitChoice(void);
+void SliceUpRelease(void);
+void SliceUpLoad(void);
+s32 SliceUpLoadScreen(void);
+void SliceUpExit(void);
+void SliceUpWaitStart(void);
+void SliceUpInit(void);

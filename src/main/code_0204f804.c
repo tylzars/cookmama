@@ -8,8 +8,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02036f34.h"
-#include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
@@ -25,6 +23,11 @@
 #include "main/code_0206ed6c.h"
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "main/code_02036b74.h"
+#include "main/code_0203773c.h"
+#include "main/code_02038668.h"
 
 struct SteamRect gSteamFlapRects[4] = {
     {0x88, 0x27, 0xb8, 0x97}, {0x24, 0x83, 0x94, 0xb3}, {8, 0x27, 0x38, 0x97}, {0x24, 0xf, 0x94, 0x3f}};

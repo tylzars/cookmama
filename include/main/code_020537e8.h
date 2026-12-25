@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "main/code_02018efc.h"
-#include "main/code_02031cc4.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
 
 struct Rect;
 struct PictureFiles;

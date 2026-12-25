@@ -9,8 +9,6 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02036f34.h"
-#include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
@@ -26,6 +24,14 @@
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
 #include "main/code_0206d580.h"
+#include "main/code_02031a8c.h"
+#include "main/code_020323fc.h"
+#include "main/code_0203468c.h"
+#include "main/code_020340d0.h"
+#include "main/code_02036b74.h"
+#include "main/code_0203773c.h"
+#include "main/code_02038668.h"
+#include "main/code_02038e60.h"
 
 struct SliceOnionLayout gSliceOnionLayoutData[21] = {
     {2, {1}, {{0, -20}, {0, 25}}},

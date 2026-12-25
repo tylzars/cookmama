@@ -15,7 +15,7 @@
 #include "main/code_0202c648.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_0206ce88.h"
 #include "main/code_0206d580.h"
 #include "main/code_0206e6a4.h"
@@ -24,13 +24,13 @@
 #include "main/code_0206eaec.h"
 #include "registers.h"
 #include "code_02003d08.h"
-#include "main/code_02043afc.h"
 #include "main/code_0201803c.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
 #include "main/code_0201f48c.h"
+#include "main/code_02038668.h"
 
 // Yaji: the MG_yaji00 pictures, up to ten shown in numbered slots.
 void LoadYaji(void) {

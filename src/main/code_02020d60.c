@@ -4,7 +4,6 @@
 #include "main/code_0202ae20.h"
 #include "main/code_0202c648.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
 #include "main/code_0206e6a4.h"
 #include "code_020015b0.h"
 #include "fixed_arctangent.h"
@@ -22,6 +21,8 @@
 #include "main/code_0206ed6c.h"
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
+#include "main/code_0203773c.h"
+#include "main/code_02038668.h"
 
 // The files of each element:
 // 0: MG041_sp00

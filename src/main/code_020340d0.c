@@ -1,0 +1,218 @@
+#include "main/code_020340d0.h"
+#include "main/code_020323fc.h"
+#include "main/code_0203468c.h"
+#include "main/code_02000b44.h"
+#include "main/code_020166d8.h"
+#include "main/code_0201a04c.h"
+#include "main/code_02020d60.h"
+#include "main/code_0202ae20.h"
+#include "main/code_0202bb04.h"
+#include "main/code_0202c648.h"
+#include "main/code_0202d308.h"
+#include "main/code_0202ec14.h"
+#include "main/code_0203058c.h"
+#include "main/code_02031a8c.h"
+#include "main/code_0203773c.h"
+#include "main/code_02038668.h"
+#include "main/code_0206e6a4.h"
+#include "main/code_02020080.h"
+#include "main/code_0201803c.h"
+#include "main/code_02018efc.h"
+#include "main/code_02018d50.h"
+#include "main/code_0206da04.h"
+#include "main/code_0206e510.h"
+#include "main/code_0206e37c.h"
+#include "main/code_0206df94.h"
+#include "main/code_0206ed6c.h"
+#include "main/code_0206e94c.h"
+#include "main/code_0206eaec.h"
+
+#define CAPTION_SHOWING 1
+#define CAPTION_CLOSED 2
+
+s32 gCaptionText;
+struct CaptionTask *gCaptionTask;
+struct Picture *gCaptionPicture;
+
+BOOL UpdateHeatKnob(struct Picture **pictures, s16 *level, s32 prevLevel, s32 heatFirst, s32 trackIndex,
+                    s32 knobIndex) {
+    struct TouchState *touch;
+    s32 trackX;
+    s32 knobX;
+
+    touch = GetTouch();
+    if (touch->mTouch == 1) {
+        if (pictures[knobIndex]->mX - 0x14 <= touch->mX && touch->mX <= pictures[knobIndex]->mX + 0x14) {
+            if (pictures[knobIndex]->mY - 0x14 <= touch->mY && touch->mY <= pictures[knobIndex]->mY + 0x14 &&
+                touch->mY >= pictures[knobIndex]->mY - 0xa) {
+                pictures[knobIndex]->mX = touch->mX;
+                if (pictures[knobIndex]->mX < pictures[trackIndex]->mX - 0x1c) {
+                    pictures[knobIndex]->mX = pictures[trackIndex]->mX - 0x1c;
+                }
+                if (pictures[knobIndex]->mX > pictures[trackIndex]->mX + 0x1c) {
+                    pictures[knobIndex]->mX = pictures[trackIndex]->mX + 0x1c;
+                }
+                trackX = pictures[trackIndex]->mX;
+                knobX = pictures[knobIndex]->mX;
+                if (knobX < trackX - 0xa) {
+                    *level = 2;
+                    if (prevLevel != *level) {
+                        SetPictureAnim(pictures[heatFirst], 8);
+                        SetPictureAnim(pictures[heatFirst + 1], 8);
+                        SetPictureAnim(pictures[heatFirst + 2], 0xb);
+                        SetPictureAnim(pictures[heatFirst + 3], 0xb);
+                        SetPictureAnim(pictures[heatFirst + 4], 8);
+                        SetPictureAnim(pictures[heatFirst + 5], 0xb);
+                        return TRUE;
+                    }
+                } else if (knobX < trackX + 0xc) {
+                    *level = 1;
+                    if (prevLevel != *level) {
+                        SetPictureAnim(pictures[heatFirst], 9);
+                        SetPictureAnim(pictures[heatFirst + 1], 9);
+                        SetPictureAnim(pictures[heatFirst + 2], 0xc);
+                        SetPictureAnim(pictures[heatFirst + 3], 0xc);
+                        SetPictureAnim(pictures[heatFirst + 4], 9);
+                        SetPictureAnim(pictures[heatFirst + 5], 0xc);
+                        return TRUE;
+                    }
+                } else {
+                    *level = 0;
+                    if (prevLevel != *level) {
+                        SetPictureAnim(pictures[heatFirst], 0xa);
+                        SetPictureAnim(pictures[heatFirst + 1], 0xa);
+                        SetPictureAnim(pictures[heatFirst + 2], 0xd);
+                        SetPictureAnim(pictures[heatFirst + 3], 0xd);
+                        SetPictureAnim(pictures[heatFirst + 4], 0xa);
+                        SetPictureAnim(pictures[heatFirst + 5], 0xd);
+                        return TRUE;
+                    }
+                }
+            }
+        }
+    }
+    return FALSE;
+}
+
+struct CaptionTask *CreateCaption(void *files, void *fontFiles) {
+    struct Picture *picture;
+    struct Picture *popup;
+    struct CaptionTask *task;
+    struct CaptionTask *result;
+
+    picture = CreatePicture(PICTURE_KIND_3D_CELL, files, 7, -1, PICTURE_SCALED);
+    gCaptionPicture = picture;
+    PlacePicture(picture, 0x80, 0x60, 1);
+    gCaptionPicture->mScaleY = 0;
+    popup = gCaptionPicture;
+    popup->mScaleX = popup->mScaleY;
+    gCaptionText = -1;
+    task = (struct CaptionTask *) AddTask(AdvanceCaption, 0x15);
+    gCaptionTask = task;
+    task->mFontFiles = fontFiles;
+    result = gCaptionTask;
+    result->mStatus = CAPTION_CLOSED;
+    return result;
+}
+
+void ShowCaption(u8 *text) {
+    ShowCaptionAt(text, 0x60);
+}
+
+void ShowCaptionAt(u8 *text, s16 y) {
+    s32 handle;
+    struct Picture *picture;
+    struct Picture *popup;
+
+    handle = gCaptionText;
+    if (handle != -1) {
+        DeleteText(PICTURE_KIND_MAIN, handle);
+    }
+    picture = gCaptionPicture;
+    gCaptionText = -1;
+    picture->mScaleY = 0;
+    popup = gCaptionPicture;
+    popup->mScaleX = popup->mScaleY;
+    gCaptionPicture->mY = y;
+    gCaptionTask->mShownFrames = 0;
+    gCaptionTask->mText = text;
+    gCaptionTask->mStatus = CAPTION_SHOWING;
+    gCaptionTask->mY = y;
+}
+
+void AdvanceCaption(void) {
+    struct CaptionTask *task;
+    s32 frames;
+    s32 scale;
+    struct Picture *picture;
+    struct CaptionTask *printer;
+    struct Picture *closing;
+
+    task = gCaptionTask;
+    if (task->mStatus != CAPTION_SHOWING) {
+        return;
+    }
+    task->mShownFrames = task->mShownFrames + 1;
+    frames = gCaptionTask->mShownFrames;
+    if (frames <= 5) {
+        scale = frames << 0xc;
+        gCaptionPicture->mScaleY = scale / 5;
+        picture = gCaptionPicture;
+        picture->mScaleX = picture->mScaleY;
+    }
+    printer = gCaptionTask;
+    if (printer->mShownFrames == 5) {
+        gCaptionText =
+            CreateText(PICTURE_KIND_MAIN, 0x80, printer->mY, 0, printer->mFontFiles, printer->mText, -1, 0x10, 1);
+    }
+    if (gCaptionTask->mShownFrames < 0x64) {
+        return;
+    }
+    DeleteText(PICTURE_KIND_MAIN, gCaptionText);
+    gCaptionPicture->mScaleY = 0;
+    closing = gCaptionPicture;
+    closing->mScaleX = closing->mScaleY;
+    gCaptionTask->mStatus = CAPTION_CLOSED;
+}
+
+void ReleaseCaption(void) {
+    s32 handle;
+
+    handle = gCaptionText;
+    if (handle != -1) {
+        DeleteText(PICTURE_KIND_MAIN, handle);
+        gCaptionText = -1;
+    }
+    FreePictureAndClearPointer((&gCaptionPicture));
+}
+
+s32 GetNoteScrollCount(s32 speed, s32 frame) {
+    s16 count;
+    s32 rest;
+
+    if (speed > 5) {
+        speed = 5;
+    }
+    count = 0;
+    if (speed == 2) {
+        return 1;
+    }
+    if (speed == 5) {
+        return 2;
+    }
+    if (speed >= 2) {
+        count = 1;
+    }
+    rest = speed % 3;
+    if (rest == 0) {
+        if (frame % 3 == 0) {
+            count++;
+        }
+    }
+    if (rest == 1) {
+        if (frame % 3 != 0) {
+            count++;
+        }
+    }
+    return count;
+}

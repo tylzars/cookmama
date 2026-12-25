@@ -11,7 +11,7 @@
 #include "main/code_0202d308.h"
 #include "main/code_0202dfd8.h"
 #include "main/code_0202ec14.h"
-#include "main/code_02037b8c.h"
+#include "main/code_0203773c.h"
 #include "main/code_0205f0e4.h"
 #include "main/code_0206da04.h"
 #include "main/code_0206e510.h"
@@ -35,6 +35,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
+#include "main/code_02038668.h"
 
 // The picture files of this step:
 // 0: Sp00

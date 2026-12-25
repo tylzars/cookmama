@@ -1294,139 +1294,94 @@ src/main/code_0202f8e4.c:
 
 // provisional: file name and boundaries
 src/main/code_0203058c.c:
-    .text       start:0x0203058c end:0x0203089c
+    .text       start:0x0203058c end:0x02031a8c
 
 // provisional: file name and boundaries
-src/main/code_0203089c.c:
-    .text       start:0x0203089c end:0x020312f0
+src/main/code_02031a8c.c:
+    .text       start:0x02031a8c end:0x020323fc
 
 // provisional: file name and boundaries
-src/main/code_020312f0.c:
-    .text       start:0x020312f0 end:0x02031cc4
+src/main/code_020323fc.c:
+    .text       start:0x020323fc end:0x020340d0
 
 // provisional: file name and boundaries
-src/main/code_02031cc4.c:
-    .text       start:0x02031cc4 end:0x0203285c
+src/main/code_020340d0.c:
+    .text       start:0x020340d0 end:0x0203468c
+    .bss        start:0x0210bc68 end:0x0210bc74
 
 // provisional: file name and boundaries
-src/main/code_0203285c.c:
-    .text       start:0x0203285c end:0x02032a5c
+src/main/code_0203468c.c:
+    .text       start:0x0203468c end:0x02036b74
 
 // provisional: file name and boundaries
-src/main/code_02032a5c.c:
-    .text       start:0x02032a5c end:0x020335b0
+src/main/code_02036b74.c:
+    .text       start:0x02036b74 end:0x0203773c
 
 // provisional: file name and boundaries
-src/main/code_020335b0.c:
-    .text       start:0x020335b0 end:0x02033f08
+src/main/code_0203773c.c:
+    .text       start:0x0203773c end:0x02038668
+    .rodata     start:0x02082148 end:0x0208224c
+    .data       start:0x020b5b60 end:0x020b5eac
+    .bss        start:0x0210c8e4 end:0x0210ca50
 
 // provisional: file name and boundaries
-src/main/code_02033f08.c:
-    .text       start:0x02033f08 end:0x02034b08
+src/main/code_02038668.c:
+    .text       start:0x02038668 end:0x02038e60
 
 // provisional: file name and boundaries
-src/main/code_02034b08.c:
-    .text       start:0x02034b08 end:0x020352f4
+src/main/code_02038e60.c:
+    .text       start:0x02038e60 end:0x0203a474
 
 // provisional: file name and boundaries
-src/main/code_020352f4.c:
-    .text       start:0x020352f4 end:0x0203611c
+src/main/code_0203a474.c:
+    .text       start:0x0203a474 end:0x0203af04
+    .rodata     start:0x02082424 end:0x020824b8
+    .data       start:0x020b6d4c end:0x020b6f40
+    .bss        start:0x0210ceb0 end:0x0210d0f4
 
 // provisional: file name and boundaries
-src/main/code_0203611c.c:
-    .text       start:0x0203611c end:0x020365a4
+src/main/code_0203af04.c:
+    .text       start:0x0203af04 end:0x0203be8c
 
 // provisional: file name and boundaries
-src/main/code_020365a4.c:
-    .text       start:0x020365a4 end:0x02036f34
+src/main/code_0203be8c.c:
+    .text       start:0x0203be8c end:0x0203ca80
 
 // provisional: file name and boundaries
-src/main/code_02036f34.c:
-    .text       start:0x02036f34 end:0x02037b8c
+src/main/code_0203ca80.c:
+    .text       start:0x0203ca80 end:0x0203e040
+    .rodata     start:0x02082630 end:0x02082708
+    .data       start:0x020b730c end:0x020b7510
+    .bss        start:0x0210d514 end:0x0210db50
 
 // provisional: file name and boundaries
-src/main/code_02037b8c.c:
-    .text       start:0x02037b8c end:0x02038748
+src/main/code_0203e040.c:
+    .text       start:0x0203e040 end:0x0203ed34
+    .rodata     start:0x02082708 end:0x02082808
+    .data       start:0x020b7510 end:0x020b7808
+    .bss        start:0x0210db50 end:0x0210ddb0
 
 // provisional: file name and boundaries
-src/main/code_02038748.c:
-    .text       start:0x02038748 end:0x02039334
+src/main/code_0203ed34.c:
+    .text       start:0x0203ed34 end:0x0204017c
 
 // provisional: file name and boundaries
-src/main/code_02039334.c:
-    .text       start:0x02039334 end:0x02039f88
+src/main/code_0204017c.c:
+    .text       start:0x0204017c end:0x02041620
 
 // provisional: file name and boundaries
-src/main/code_02039f88.c:
-    .text       start:0x02039f88 end:0x0203ac18
+src/main/code_02041620.c:
+    .text       start:0x02041620 end:0x02042cc8
+    .rodata     start:0x02082ae4 end:0x02082bf0
+    .data       start:0x020b7ff4 end:0x020b82f4
+    .bss        start:0x0210e3a4 end:0x0210e688
 
 // provisional: file name and boundaries
-src/main/code_0203ac18.c:
-    .text       start:0x0203ac18 end:0x0203b054
-
-// provisional: file name and boundaries
-src/main/code_0203b054.c:
-    .text       start:0x0203b054 end:0x0203b950
-
-// provisional: file name and boundaries
-src/main/code_0203b950.c:
-    .text       start:0x0203b950 end:0x0203c170
-
-// provisional: file name and boundaries
-src/main/code_0203c170.c:
-    .text       start:0x0203c170 end:0x0203cd94
-
-// provisional: file name and boundaries
-src/main/code_0203cd94.c:
-    .text       start:0x0203cd94 end:0x0203cf70
-
-// provisional: file name and boundaries
-src/main/code_0203cf70.c:
-    .text       start:0x0203cf70 end:0x0203d760
-
-// provisional: file name and boundaries
-src/main/code_0203d760.c:
-    .text       start:0x0203d760 end:0x0203e208
-
-// provisional: file name and boundaries
-src/main/code_0203e208.c:
-    .text       start:0x0203e208 end:0x0203eebc
-
-// provisional: file name and boundaries
-src/main/code_0203eebc.c:
-    .text       start:0x0203eebc end:0x0203f31c
-
-// provisional: file name and boundaries
-src/main/code_0203f31c.c:
-    .text       start:0x0203f31c end:0x0203fac4
-
-// provisional: file name and boundaries
-src/main/code_0203fac4.c:
-    .text       start:0x0203fac4 end:0x0204028c
-
-// provisional: file name and boundaries
-src/main/code_0204028c.c:
-    .text       start:0x0204028c end:0x02040d64
-
-// provisional: file name and boundaries
-src/main/code_02040d64.c:
-    .text       start:0x02040d64 end:0x020418e0
-
-// provisional: file name and boundaries
-src/main/code_020418e0.c:
-    .text       start:0x020418e0 end:0x020422b4
-
-// provisional: file name and boundaries
-src/main/code_020422b4.c:
-    .text       start:0x020422b4 end:0x02042e20
-
-// provisional: file name and boundaries
-src/main/code_02042e20.c:
-    .text       start:0x02042e20 end:0x02043afc
-
-// provisional: file name and boundaries
-src/main/code_02043afc.c:
-    .text       start:0x02043afc end:0x02043ba4
+src/main/code_02042cc8.c:
+    .text       start:0x02042cc8 end:0x02043ba4
+    .rodata     start:0x02082bf0 end:0x02082ca0
+    .data       start:0x020b82f4 end:0x020b84fc
+    .bss        start:0x0210e688 end:0x0210e7d4
 
 // provisional: file name and boundaries
 src/main/code_02043ba4.c:
