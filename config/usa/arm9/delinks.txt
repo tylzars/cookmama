@@ -555,6 +555,11 @@ libs/NitroSDK/tp/src/code_0200a714.c:
     .text       start:0x0200a714 end:0x0200a85c
 
 // provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0200a85c.c:
+    complete
+    .text       start:0x0200a85c end:0x0200a908
+
+// provisional: file name and boundaries
 libs/NitroSDK/tp/src/code_0200a908.c:
     complete
     .text       start:0x0200a908 end:0x0200ac58
