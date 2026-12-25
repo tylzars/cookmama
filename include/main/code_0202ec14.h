@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02008ea4.h"
 #include "code_02009990.h"
+#include "code_020740bc.h"
 #include "main/code_02000b44.h"
 
 struct NNSSndHeap;
@@ -12,15 +13,9 @@ struct Unk0202f208Z;
 struct Task;
 struct Unk0202f7f8Z;
 struct Unk0202f834Z;
-struct Unk02074144Y;
-struct Unk020741f0B;
-struct Unk02074e88;
-struct Unk02074e88B;
-struct Unk02075e58;
 struct SoundEffectEntry;
 struct Unk020afd50B;
 struct TextEntry;
-struct Unk02100c04;
 
 #define SAVE_DATA_SIZE 0x108
 struct Unk0202f208Z {
@@ -47,37 +42,6 @@ struct Unk0202f834Z {
     /* 24 */ s32 mSkipFadeOut;
 };
 
-struct Unk020741f0B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk02074e88B {
-    /* 0 */ u8 pad_00[0x4];
-};
-
-struct Unk02074e88 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x24];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk02074e88B mUnk_3c;
-};
-
-struct Unk02075e58 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct SoundEffectEntry {
     /* 0 */ u8 mGroupNo;
     /* 1 */ u8 mSeqArcNo;
@@ -90,23 +54,6 @@ struct Unk020afd50B {
     /* 0 */ struct Task *mTask;
 };
 
-struct Unk02100c04 {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 pad_28[2];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ FSFile mUnk_34;
-    /* 7c */ FSFileID mUnk_7c;
-    /* 84 */ struct Unk02074144Y *mUnk_84;
-    /* 88 */ void *mUnk_88;
-    /* 8c */ struct Unk020741f0B *mUnk_8c;
-};
-
 s32 GetCRC16();
 extern u16 gCurrentMusic;
 extern u8 *gSoundArchivePath;
@@ -114,7 +61,7 @@ extern struct SoundEffectEntry gSoundEffectTable[126];
 extern struct Unk020afd50B *gFreeTaskTop;
 extern struct NNSSndSeqPlayer *gSoundEffectHandle;
 extern struct NNSSndHeap *gSoundHeap;
-extern struct Unk02100c04 gSoundArchive;
+extern NNSSndArc gSoundArchive;
 extern u16 gCardLockId;
 extern struct Task *gCurrentTask;
 extern struct Task *gFreeTaskStack[256];

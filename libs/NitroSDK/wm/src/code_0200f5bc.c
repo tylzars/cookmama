@@ -21,9 +21,9 @@ s32 StartMpFromParameterBlock(WirelessMessageCallback a0, void *a1, s32 a2, u32 
     if (r != 0) {
         return r;
     }
-    DC_InvalidateRange(&s->mUnk_188, 2);
+    DC_InvalidateRange(&s->mOwnMemberIndex, 2);
     DC_InvalidateRange(&s->mUnk_c6, 2);
-    if (s->mUnk_188 != 0) {
+    if (s->mOwnMemberIndex != 0) {
         if (s->mUnk_c6 != 1) {
             return 3;
         }

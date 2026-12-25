@@ -13,10 +13,10 @@ s32 WM_SetMPDataToPortEx(void (*a0)(void *), void *a1, void *a2, s32 a3, u16 a4,
     s32 v3;
     s32 v1;
     s32 v5;
-    struct Unk0200f330 *v2;
+    WMStatus *v2;
 
     v1 = 1;
-    v2 = ((struct Unk0200e16c *) ((void *) WMi_GetSystemWork()))->mStatusArea;
+    v2 = WMi_GetSystemWork()->mStatusArea;
     v3 = WMi_CheckStateEx(2, 9, 0xa);
     if (v3 != 0) {
         return v3;
@@ -28,7 +28,7 @@ s32 WM_SetMPDataToPortEx(void (*a0)(void *), void *a1, void *a2, s32 a3, u16 a4,
     if (v5 == 1) {
         DC_InvalidateRange(&v2->mConnectedChildren, 2);
         v1 = v2->mConnectedChildren;
-        DC_InvalidateRange(v2->mUnk_86, 2);
+        DC_InvalidateRange(&v2->mMpReadyBitmap, 2);
     }
     if (a2 == 0) {
         return 6;

@@ -10,7 +10,7 @@
 
 s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
     s32 v1;
-    struct Unk0200ed00Z *v2;
+    WMArm9Buf *v2;
     s32 v3;
     struct Unk0200ed00Y b0;
     struct Unk0200ed00X b8;
@@ -23,7 +23,7 @@ s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave,
         return 6;
     }
     DC_StoreRange(pInfo, *pInfo << 1);
-    v2 = ((void *) WMi_GetSystemWork());
+    v2 = WMi_GetSystemWork();
     v2->mUnk_150 = 0;
     v2->mUnk_14c = 0;
     WMi_SetCallbackTable(0xc, (WirelessMessageCallback) callback);
@@ -58,8 +58,8 @@ s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1) {
         if (a1 < 1 || a1 > 15) {
             return 6;
         }
-        DC_InvalidateRange(&v2->mUnk_182, 2);
-        if ((v1->mStatusArea->mUnk_182 & (1 << a1)) == 0) {
+        DC_InvalidateRange(&v2->mConnectedChildren, 2);
+        if ((v1->mStatusArea->mConnectedChildren & (1 << a1)) == 0) {
             return 7;
         }
     } else {

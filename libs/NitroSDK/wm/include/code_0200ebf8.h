@@ -5,7 +5,6 @@
 
 struct Unk0200ed00X;
 struct Unk0200ed00Y;
-struct Unk0200ed00Z;
 
 struct Unk0200ed00X {
     /* 00 */ s32 pad_00[6];
@@ -19,12 +18,6 @@ struct Unk0200ed00Y {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ u16 *mUnk_04;
-};
-
-struct Unk0200ed00Z {
-    /* 000 */ s32 pad_00[83];
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ u16 mUnk_150;
 };
 
 s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1);

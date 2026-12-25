@@ -12,58 +12,58 @@
 struct Unk02114aa8 *data_02114aa8;
 struct OSMutex data_02114f80;
 u8 data_02114f98[12];
-struct Unk02114fa4 data_02114fa4[4];
+NNSSndStrmPlayer data_02114fa4[4];
 
 void NNSi_SndArcStrmMain(void) {
     s32 v1;
     s32 v2;
     u32 v3;
-    struct Unk02114fa4 *v4 = data_02114fa4;
+    NNSSndStrmPlayer *v4 = data_02114fa4;
 
     for (v1 = 0; v1 < 4; v1++, v4++) {
-        if (v4->mUnk_110 << 0x1f >> 0x1f == 0) {
+        if (v4->mActiveFlag == 0) {
             continue;
         }
-        if (v4->mUnk_114 == 0) {
+        if (v4->mFinishCounter == 0) {
             ForceStopStream(v4);
             continue;
         }
-        if (v4->mUnk_110 << 0x1d >> 0x1f != 0 && v4->mUnk_118 != 0) {
-            NNS_SndStrmStart((NNSSndStrm *) v4);
-            v4->mUnk_110 = v4->mUnk_110 | 2;
-            v4->mUnk_110 = v4->mUnk_110 & ~4;
+        if (v4->mStartFlag != 0 && v4->mPrepareFlag != 0) {
+            NNS_SndStrmStart(&v4->mStream);
+            v4->mPlayFlag = 1;
+            v4->mStartFlag = 0;
         }
-        if (v4->mUnk_110 << 0x1e >> 0x1f == 0) {
+        if (v4->mPlayFlag == 0) {
             continue;
         }
-        NNSi_SndFaderUpdate((NNSSndFader *) (&v4->mUnk_e8));
-        v2 = gVolumeDecibelTable[v4->mUnk_154];
-        v3 = gVolumeDecibelTable[NNSi_SndFaderGet((NNSSndFader *) (&v4->mUnk_e8)) >> 8];
+        NNSi_SndFaderUpdate(&v4->mFader);
+        v2 = gVolumeDecibelTable[v4->mInitVolume];
+        v3 = gVolumeDecibelTable[NNSi_SndFaderGet(&v4->mFader) >> 8];
         v2 = v3 + v2;
-        if (v2 != v4->mUnk_158) {
-            NNS_SndStrmSetVolume((NNSSndStrm *) v4, v2);
-            v4->mUnk_158 = v2;
+        if (v2 != v4->mVolume) {
+            NNS_SndStrmSetVolume(&v4->mStream, v2);
+            v4->mVolume = v2;
         }
-        if (v4->mUnk_110 << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished((NNSSndFader *) (&v4->mUnk_e8)) != 0) {
+        if (v4->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&v4->mFader) != 0) {
             ForceStopStream(v4);
         }
     }
 }
 
-void FreePlayer(struct Unk02114fa4 *player) {
-    s32 *v1;
+void FreePlayer(NNSSndStrmPlayer *player) {
+    NNSSndStrmPlayer **v1;
 
-    v1 = player->mUnk_14c;
+    v1 = player->mHandle;
     if (v1) {
         *v1 = 0;
-        player->mUnk_14c = 0;
+        player->mHandle = 0;
     }
-    player->mUnk_110 = player->mUnk_110 & ~1;
-    player->mUnk_110 = player->mUnk_110 & ~4;
-    player->mUnk_110 = player->mUnk_110 & ~2;
+    player->mActiveFlag = 0;
+    player->mStartFlag = 0;
+    player->mPlayFlag = 0;
 }
 
-void ForceStopStream(struct Unk02114fa4 *player) {
+void ForceStopStream(NNSSndStrmPlayer *player) {
     struct Unk02114aa8 *v1;
     struct Unk02114aa8 *v2;
 
@@ -72,10 +72,10 @@ void ForceStopStream(struct Unk02114fa4 *player) {
     if (v1 != 0) {
         OS_LockMutex(&v1->mUnk_4c8);
     }
-    if (player->mUnk_110 << 0x1e >> 0x1f != 0) {
-        NNS_SndStrmStop((NNSSndStrm *) player);
+    if (player->mPlayFlag != 0) {
+        NNS_SndStrmStop(&player->mStream);
     }
-    if (player->mUnk_110 << 0x1f >> 0x1f != 0) {
+    if (player->mActiveFlag != 0) {
         player->mUnk_16c(player);
     }
     ReleaseStreamPlayer(player);
@@ -87,32 +87,32 @@ void ForceStopStream(struct Unk02114fa4 *player) {
     OS_UnlockMutex(&v2->mUnk_4c8);
 }
 
-void ReleaseStreamPlayer(struct Unk02114fa4 *player) {
+void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
     struct Unk02114aa8 *v1;
 
-    if (player->mUnk_110 << 0x1f >> 0x1f == 0) {
+    if (player->mActiveFlag == 0) {
         return;
     }
     FreeChannel(player);
     player->mUnk_164(player);
-    RemoveCommandByPlayer((NNSFndList *) data_02114f98, (NNSSndStrmPlayer *) player);
+    RemoveCommandByPlayer((NNSFndList *) data_02114f98, player);
     v1 = data_02114aa8;
     if (v1 != 0) {
-        RemoveCommandByPlayer(&v1->mUnk_4e0, (NNSSndStrmPlayer *) player);
+        RemoveCommandByPlayer(&v1->mUnk_4e0, player);
     }
     FreePlayer(player);
 }
 
-void FreeChannel(struct Unk02114fa4 *player) {
+void FreeChannel(NNSSndStrmPlayer *player) {
     s32 v1;
 
-    v1 = player->mUnk_120;
+    v1 = player->mAllocChannelCount;
     if (v1 == 0) {
         return;
     }
-    player->mUnk_120 = v1 - 1;
-    if (player->mUnk_120 != 0) {
+    player->mAllocChannelCount = v1 - 1;
+    if (player->mAllocChannelCount != 0) {
         return;
     }
-    NNS_SndStrmFreeChannel((NNSSndStrm *) player);
+    NNS_SndStrmFreeChannel(&player->mStream);
 }

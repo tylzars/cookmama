@@ -4,11 +4,11 @@
 #include "code_0200e16c.h"
 
 s32 WM_GetLinkLevel(void) {
-    struct Unk0200e16c *v1;
-    struct Unk0200f330 *v2;
+    WMArm9Buf *v1;
+    WMStatus *v2;
     s32 v3;
 
-    v1 = ((void *) WMi_GetSystemWork());
+    v1 = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }

@@ -23,11 +23,11 @@ s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
     s32 v6;
     struct Unk0200e3acU *v5;
     s32 v4;
-    struct Unk020c556cB *v3;
-    struct Unk020c556cB *v2;
-    struct Unk020c556cB *v1;
-    struct Unk020c556cB *v7;
-    v7 = (struct Unk020c556cB *) wmSysBuf;
+    WMArm9Buf *v3;
+    WMArm9Buf *v2;
+    WMArm9Buf *v1;
+    WMArm9Buf *v7;
+    v7 = wmSysBuf;
 
     if (wmInitialized != 0) {
         return 3;
@@ -53,16 +53,16 @@ s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
     DC_InvalidateRange(v7, bufSize);
     MI_DmaFill32(dmaNo, v7, 0, bufSize);
     wm9buf = v7;
-    v7->mUnk_00 = &v7->mUnk_200;
+    v7->mWM7 = &v7->mArm7Buffer;
     v1 = wm9buf;
-    v1->mStatusArea = &v1->mUnk_00->mUnk_300;
+    v1->mStatusArea = &v1->mWM7->mStatus;
     v2 = wm9buf;
-    v2->mUnk_0c = &v2->mStatusArea->mUnk_800;
+    v2->mRequestArea = &v2->mStatusArea->mUnk_800;
     v3 = wm9buf;
-    v3->mMessageArea = (WirelessMessage *) (&v3->mUnk_0c->mUnk_100);
+    v3->mMessageArea = (WirelessMessage *) (&v3->mRequestArea->mUnk_100);
     WmClearFifoRecvFlag();
     v4 = 0;
-    wm9buf->mUnk_14 = dmaNo;
+    wm9buf->mDmaNo = dmaNo;
     wm9buf->mUnk_14c = v4;
     wm9buf->mUnk_150 = v4;
     do {

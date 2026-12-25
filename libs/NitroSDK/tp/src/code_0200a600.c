@@ -2,7 +2,7 @@
 #include "code_02007f70.h"
 #include "code_020091a8.h"
 
-extern TouchPanelSamplingState gTouchPanelState;
+extern TouchPanelState gTouchPanelState;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
@@ -11,12 +11,12 @@ void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplin
     u32 isSent;
     u32 index;
 
-    gTouchPanelState.mSamplingBuffer = samplingBufs;
-    gTouchPanelState.mSampleIndex = 0;
+    gTouchPanelState.mAutoSampleBuffer = samplingBufs;
+    gTouchPanelState.mAutoSampleIndex = 0;
     gTouchPanelState.mFrequence = frequence;
-    gTouchPanelState.mBufferSize = bufSize;
+    gTouchPanelState.mAutoSampleBufferCount = bufSize;
     for (index = 0; index < bufSize; index++) {
-        gTouchPanelState.mSamplingBuffer[index].mTouch = 0;
+        gTouchPanelState.mAutoSampleBuffer[index].mTouch = 0;
     }
     enabled = OS_DisableInterrupts();
     if (PXI_SendWordByFifo(6, (frequence & 0xff) | 0x02000100, 0) < 0) {

@@ -1,11 +1,11 @@
 #include "code_0200dbe4.h"
 #include "code_02004b18.h"
 
-struct Unk020c556cB *wm9buf;
+WMArm9Buf *wm9buf;
 
 s32 WM_GetAID(void) {
     s32 v1;
-    struct Unk020c556cB *v2;
+    WMArm9Buf *v2;
     s32 v3;
 
     v1 = OS_DisableInterrupts();
@@ -17,7 +17,7 @@ s32 WM_GetAID(void) {
 
 s32 WM_GetConnectedAIDs(void) {
     s32 v1;
-    struct Unk020c556cB *v2;
+    WMArm9Buf *v2;
     s32 v3;
 
     v1 = OS_DisableInterrupts();

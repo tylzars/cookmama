@@ -17,15 +17,15 @@ s32 WM_SetIndCallback(void (*a0)(void *)) {
         OS_RestoreInterrupts(v1);
         return v2;
     }
-    ((struct Unk0200e16c *) ((void *) WMi_GetSystemWork()))->mIndicationCallback = a0;
+    WMi_GetSystemWork()->mIndicationCallback = a0;
     OS_RestoreInterrupts(v1);
     return 0;
 }
 
-s32 WM_SetPortCallback(s32 port, void (*callback)(), s32 arg) {
+s32 WM_SetPortCallback(s32 port, void (*callback)(), void *arg) {
     s32 v1;
     s32 v2;
-    struct Unk0200e16c *v3;
+    WMArm9Buf *v3;
     struct Unk0200eaccZ b0;
     struct Unk0200eaccY b20;
 
@@ -49,7 +49,7 @@ s32 WM_SetPortCallback(s32 port, void (*callback)(), s32 arg) {
         OS_RestoreInterrupts(v1);
         return v2;
     }
-    v3 = ((void *) WMi_GetSystemWork());
+    v3 = WMi_GetSystemWork();
     v3->mPortCallbacks[port] = callback;
     v3->mPortCallbackArgs[port] = arg;
     if (callback != 0) {

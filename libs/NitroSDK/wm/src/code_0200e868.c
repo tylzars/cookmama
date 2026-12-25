@@ -6,14 +6,14 @@
 #include "code_020100d4.h"
 
 s32 WM_GetMPReceiveBufferSize(void) {
-    struct Unk0200e16c *v1;
-    struct Unk0200f330 *v2;
-    struct Unk0200f330 *v3;
+    WMArm9Buf *v1;
+    WMStatus *v2;
+    WMStatus *v3;
     s32 v4;
-    struct Unk0200f330 *v5;
+    WMStatus *v5;
     s32 v6;
 
-    v1 = ((void *) WMi_GetSystemWork());
+    v1 = WMi_GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
@@ -40,13 +40,13 @@ s32 WM_GetMPReceiveBufferSize(void) {
 }
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
-    struct Unk0200e16c *v1;
+    WMArm9Buf *v1;
     s32 v2;
     struct Unk0200e868B *b0[16];
     struct Unk0200e868 *va0;
     va0 = (struct Unk0200e868 *) a0;
 
-    v1 = ((void *) WMi_GetSystemWork());
+    v1 = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }

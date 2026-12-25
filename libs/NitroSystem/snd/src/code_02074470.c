@@ -9,49 +9,51 @@
 #include "main/code_0202ec14.h"
 #include "sound_heap_allocation_and_levels.h"
 
-s32 NNS_SndArcSetup(struct Unk02100c04 *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
+s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     s32 v1;
 
-    if (FS_SeekFile(&arc->mUnk_34, 0, 0) == 0) {
+    if (FS_SeekFile(&arc->mFile, 0, 0) == 0) {
         return 0;
     }
-    if (FS_ReadFile(&arc->mUnk_34, arc, 0x30) != 0x30) {
+    if (FS_ReadFile(&arc->mFile, arc, 0x30) != 0x30) {
         return 0;
     }
     if (heap != 0) {
-        arc->mUnk_8c = NNS_SndHeapAlloc(heap, arc->mUnk_1c, (NNSSndHeapDisposeCallback) InfoDisposeCallback, arc, 0);
-        if (arc->mUnk_8c == 0) {
+        arc->mInfo =
+            NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, (NNSSndHeapDisposeCallback) InfoDisposeCallback, arc, 0);
+        if (arc->mInfo == 0) {
             return 0;
         }
-        if (FS_SeekFile(&arc->mUnk_34, arc->mUnk_18, 0) == 0) {
+        if (FS_SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0) == 0) {
             return 0;
         }
-        v1 = FS_ReadFile(&arc->mUnk_34, arc->mUnk_8c, arc->mUnk_1c);
-        if (v1 != arc->mUnk_1c) {
+        v1 = FS_ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
+        if (v1 != arc->mHeader.mInfoSize) {
             return 0;
         }
-        arc->mUnk_84 = NNS_SndHeapAlloc(heap, arc->mUnk_24, (NNSSndHeapDisposeCallback) FatDisposeCallback, arc, 0);
-        if (arc->mUnk_84 == 0) {
+        arc->mFat =
+            NNS_SndHeapAlloc(heap, arc->mHeader.mFatSize, (NNSSndHeapDisposeCallback) FatDisposeCallback, arc, 0);
+        if (arc->mFat == 0) {
             return 0;
         }
-        if (FS_SeekFile(&arc->mUnk_34, arc->mUnk_20, 0) == 0) {
+        if (FS_SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0) == 0) {
             return 0;
         }
-        v1 = FS_ReadFile(&arc->mUnk_34, arc->mUnk_84, arc->mUnk_24);
-        if (v1 != arc->mUnk_24) {
+        v1 = FS_ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
+        if (v1 != arc->mHeader.mFatSize) {
             return 0;
         }
-        if (symbolLoadFlag != 0 && arc->mUnk_14 != 0) {
-            arc->mUnk_88 =
-                NNS_SndHeapAlloc(heap, arc->mUnk_14, (NNSSndHeapDisposeCallback) SymbolDisposeCallback, arc, 0);
-            if (arc->mUnk_88 == 0) {
+        if (symbolLoadFlag != 0 && arc->mHeader.mSymbolDataSize != 0) {
+            arc->mSymbol = NNS_SndHeapAlloc(heap, arc->mHeader.mSymbolDataSize,
+                                            (NNSSndHeapDisposeCallback) SymbolDisposeCallback, arc, 0);
+            if (arc->mSymbol == 0) {
                 return 0;
             }
-            if (FS_SeekFile(&arc->mUnk_34, arc->mUnk_10, 0) == 0) {
+            if (FS_SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0) == 0) {
                 return 0;
             }
-            v1 = FS_ReadFile(&arc->mUnk_34, arc->mUnk_88, arc->mUnk_14);
-            if (v1 != arc->mUnk_14) {
+            v1 = FS_ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);
+            if (v1 != arc->mHeader.mSymbolDataSize) {
                 return 0;
             }
         }

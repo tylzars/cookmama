@@ -8,7 +8,7 @@ struct Unk0200eaccZ;
 struct Unk0200eaccY {
     /* 00 */ u8 pad_00[0x6];
     /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ void *mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ s32 pad_10[9];
@@ -25,5 +25,5 @@ struct Unk0200eaccZ {
     /* 12 */ u16 mUnk_12;
 };
 
-s32 WM_SetPortCallback(s32 port, void (*callback)(), s32 arg);
+s32 WM_SetPortCallback(s32 port, void (*callback)(), void *arg);
 s32 WM_SetIndCallback(void (*a0)(void *));

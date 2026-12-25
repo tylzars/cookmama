@@ -7,6 +7,11 @@ typedef struct WirelessMessage WirelessMessage;
 
 typedef void (*WirelessMessageCallback)(WirelessMessage *);
 
+typedef struct WirelessRequestArea {
+    /* 000 */ u8 mUnk_000[0x100];
+    /* 100 */ u8 mUnk_100[4];
+} WirelessRequestArea;
+
 typedef struct WMStatus {
     /* 00 */ u16 mState;
     /* 02 */ u16 mUnk_02;
@@ -29,55 +34,48 @@ typedef struct WMStatus {
     /* 98 */ u16 mUnk_98;
     /* 9a */ u8 mUnk_9a[0x2];
     /* 9c */ u16 mUnk_9c;
-    /* 9e */ u8 pad_9e[0x1a];
-    /* b8 */ u16 mLinkLevel;
-    /* ba */ u8 mUnk_ba[0x4];
-    /* be */ u8 mUnk_be[0x4];
-    /* c2 */ u16 mUnk_c2;
-    /* c4 */ u8 mUnk_c4[0x2];
-    /* c6 */ u16 mUnk_c6;
-    /* c8 */ u8 pad_c8[0x2c];
-    /* f4 */ u16 mMaxEntry;
-    /* f6 */ u8 mUnk_f6[0x4];
-    /* fa */ u8 mUnk_fa[0x84];
+    /* 09e */ u8 pad_9e[0x1e];
+    /* 0bc */ u16 mLinkLevel;
+    /* 0be */ u8 mUnk_be[0x8];
+    /* 0c6 */ u16 mUnk_c6;
+    /* 0c8 */ u8 pad_c8[0x30];
+    /* 0f8 */ u16 mMaxEntry;
+    /* 0fa */ u8 mUnk_fa[0x88];
     // Bit n is set while child n is connected.
-    /* 17e */ u16 mConnectedChildren;
-    /* 180 */ u8 mUnk_180[0x2];
-    /* 182 */ u16 mUnk_182;
+    /* 182 */ u16 mConnectedChildren;
+    /* 184 */ u8 mUnk_184[0x4];
     // This station's number: 0 for the parent.
-    /* 184 */ u16 mOwnMemberIndex;
-    /* 186 */ u8 mUnk_186[0x2];
-    /* 188 */ u16 mUnk_188;
-    /* 18a */ u8 mUnk_18a[0x4];
-    /* 18e */ u16 mMpSendSize;
-    /* 190 */ u16 mMpRecvSize;
-    /* 192 */ u8 mUnk_192[0x626];
+    /* 188 */ u16 mOwnMemberIndex;
+    /* 18a */ u8 mUnk_18a[0x676];
+    /* 800 */ WirelessRequestArea mUnk_800;
 } WMStatus;
+
+typedef struct WirelessArm7Buffer {
+    /* 000 */ u8 mUnk_000[0x300];
+    /* 300 */ WMStatus mStatus;
+} WirelessArm7Buffer;
 
 // Called with the message of the port; each user reads it through its own view of it (for example data sharing, ROM
 // archive, MP link, multiboot).
 typedef void (*WirelessPortCallback)(void *portMessage);
 
 typedef struct WMArm9Buf {
-    /* 000 */ u8 *mWM7;
+    /* 000 */ WirelessArm7Buffer *mWM7;
     /* 004 */ WMStatus *mStatusArea;
     /* 008 */ u32 mIndBuf;
     // Set once at initialization, after mStatusArea; only used to place mMessageArea.
-    /* 00c */ void *mRequestArea;
+    /* 00c */ WirelessRequestArea *mRequestArea;
     /* 010 */ WirelessMessage *mMessageArea;
     /* 014 */ u16 mDmaNo;
     /* 016 */ u16 mScanOnlyFlag;
-    /* 018 */ WirelessMessageCallback mCommandCallbacks[0x29];
-    /* 0bc */ void (*mIndicationCallback)(void *a);
-    /* 0c0 */ WirelessPortCallback mPortCallbacks[16];
-    /* 100 */ void *mPortCallbackArgs[16];
-    /* 140 */ u32 mUnk_140;
-    /* 144 */ u16 mUnk_144;
-    /* 146 */ u8 mUnk_146[0x6];
+    /* 018 */ WirelessMessageCallback mCommandCallbacks[0x2c];
+    /* 0c8 */ void (*mIndicationCallback)(void *a);
+    /* 0cc */ WirelessPortCallback mPortCallbacks[16];
+    /* 10c */ void *mPortCallbackArgs[16];
     /* 14c */ u32 mUnk_14c;
     /* 150 */ u16 mUnk_150;
-    /* 152 */ u8 pad_152[0xa];
-    /* 15c */ s32 mUnk_15c;
+    /* 152 */ u8 pad_152[0xae];
+    /* 200 */ WirelessArm7Buffer mArm7Buffer;
 } WMArm9Buf;
 
 // The name part of UserGameDetails: mName.

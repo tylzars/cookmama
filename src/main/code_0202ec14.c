@@ -84,7 +84,7 @@ struct NNSSndHeap *gSoundHeap;
 struct NNSSndSeqPlayer *gMusicHandle;
 struct Unk0202e6ac *gSoundHeapBuffer;
 s32 gFrameSoundEffects[20];
-struct Unk02100c04 gSoundArchive;
+NNSSndArc gSoundArchive;
 u16 gCardLockId;
 struct Task *gCurrentTask;
 struct Task *gFreeTaskStack[256];

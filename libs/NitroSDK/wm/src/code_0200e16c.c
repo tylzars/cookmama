@@ -3,5 +3,5 @@
 #include "code_0200e04c.h"
 
 WMArm9Buf *WMi_GetSystemWork(void) {
-    return (WMArm9Buf *) wm9buf;
+    return wm9buf;
 }

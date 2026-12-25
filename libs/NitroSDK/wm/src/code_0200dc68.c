@@ -14,13 +14,13 @@ struct Unk0200dc68Z data_020c55b8;
 
 void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
     u32 l;
-    struct Unk020c556cB *p = wm9buf;
+    WMArm9Buf *p = wm9buf;
     u32 i;
     u32 j;
     u32 m;
     u32 k;
     u16 d;
-    s32 (*e)();
+    void (*e)();
     u8 *g;
     u8 *f;
     u32 h;
@@ -30,7 +30,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
         return;
     }
     DC_InvalidateRange(p->mMessageArea, 0x100);
-    if (p->mUnk_16 == 0) {
+    if (p->mScanOnlyFlag == 0) {
         DC_InvalidateRange(p->mStatusArea, 0x800);
     }
     if (message != p->mMessageArea) {
@@ -69,7 +69,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
         }
         d = message->mCommand;
         if (d == 2 && message->mResultCode == 0) {
-            e = p->mUnk_18[d];
+            e = p->mCommandCallbacks[d];
             WM_Finish();
             if (e == 0) {
                 return;
@@ -77,7 +77,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
             e(message);
             return;
         }
-        e = p->mUnk_18[d];
+        e = p->mCommandCallbacks[d];
         if (e != 0) {
             e(message);
             if (wmInitialized == 0) {
