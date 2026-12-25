@@ -234,11 +234,11 @@ void ClearTextChars(struct TextClearTask *task) {
 
 void SetupCharBounce(struct TextEntry *text, s32 index) {
     struct TextChar *textChar;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     u16 roll;
-    struct Unk021139dc *delayRandom;
-    struct Unk021139dc *intervalRandom;
-    struct Unk021139dc *coinRandom;
+    struct RandomState *delayRandom;
+    struct RandomState *intervalRandom;
+    struct RandomState *coinRandom;
     s32 leadDelay;
 
     textChar = &text->mChars[index];
@@ -251,22 +251,22 @@ void SetupCharBounce(struct TextEntry *text, s32 index) {
     if (textChar->mBounceLegs != 0) {
         if (index == 0) {
             if (text->mChars[text->mCharCount - 1].mBounceLegs == 4) {
-                random = func_0206eab8();
-                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
-                roll = (u32) ((random->mUnk_00 >> 0x10) * 0xa) >> 0x10;
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                roll = (u32) ((random->mValue >> 0x10) * 0xa) >> 0x10;
                 if (roll % 3 == 0) {
-                    delayRandom = func_0206eab8();
-                    delayRandom->mUnk_00 = delayRandom->mUnk_04 * delayRandom->mUnk_00 + delayRandom->mUnk_08;
-                    textChar->mDelay = (u16) ((u32) ((delayRandom->mUnk_00 >> 0x10) * 0x3c) >> 0x10) + 0x10;
-                    intervalRandom = func_0206eab8();
-                    intervalRandom->mUnk_00 =
-                        intervalRandom->mUnk_04 * intervalRandom->mUnk_00 + intervalRandom->mUnk_08;
-                    if ((u16) ((u32) ((intervalRandom->mUnk_00 >> 0x10) * 3) >> 0x10) != 0) {
+                    delayRandom = GetRandomState();
+                    delayRandom->mValue = delayRandom->mMultiplier * delayRandom->mValue + delayRandom->mIncrement;
+                    textChar->mDelay = (u16) ((u32) ((delayRandom->mValue >> 0x10) * 0x3c) >> 0x10) + 0x10;
+                    intervalRandom = GetRandomState();
+                    intervalRandom->mValue =
+                        intervalRandom->mMultiplier * intervalRandom->mValue + intervalRandom->mIncrement;
+                    if ((u16) ((u32) ((intervalRandom->mValue >> 0x10) * 3) >> 0x10) != 0) {
                         textChar->mMoveInterval = 2;
                     } else {
-                        coinRandom = func_0206eab8();
-                        coinRandom->mUnk_00 = coinRandom->mUnk_04 * coinRandom->mUnk_00 + coinRandom->mUnk_08;
-                        textChar->mMoveInterval = (u16) ((u32) ((coinRandom->mUnk_00 >> 0x10) * 2) >> 0x10) + 1;
+                        coinRandom = GetRandomState();
+                        coinRandom->mValue = coinRandom->mMultiplier * coinRandom->mValue + coinRandom->mIncrement;
+                        textChar->mMoveInterval = (u16) ((u32) ((coinRandom->mValue >> 0x10) * 2) >> 0x10) + 1;
                     }
                     textChar->mDelayFrames = 0;
                     textChar->mBounceLegs = 0;

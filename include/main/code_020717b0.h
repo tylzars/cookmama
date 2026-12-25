@@ -4,51 +4,51 @@
 #include "main/code_020194b8.h"
 #include "main/code_0206fccc.h"
 
-struct Unk02071984X;
-struct Unk02071e7c;
-struct Unk020722b8S;
-struct Unk020bfaf8;
+struct AddIngredientsPromptWork;
+struct AddIngredientsEntry;
+struct AddIngredientsRecipe;
+struct SauteRecipe;
 struct Unk0210bc6c;
 
-struct Unk02071984X {
-    /* 00 */ void (*mUnk_00)();
+struct AddIngredientsPromptWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mPicture;
     /* 20 */ s32 pad_20[1];
-    /* 24 */ struct Unk02072ac8Z *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 24 */ struct AddIngredientsWork *mAddIngredientsWork;
+    /* 28 */ s32 mRevealFrames;
+    /* 2c */ s32 mChangeFrames;
 };
 
-struct Unk02071e7c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ char *mUnk_08[5];
+struct AddIngredientsEntry {
+    /* 0 */ s32 mCellIndex;
+    /* 4 */ s32 mKind;
+    /* 8 */ char *mNames[5];
 };
 
-struct Unk020722b8S {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04[8];
+struct AddIngredientsRecipe {
+    /* 0 */ s32 mFileNumber;
+    /* 4 */ s32 mOrder[8];
 };
 
-extern struct Unk020bfaf8 data_020bfaf8[];
-extern char *data_020c1fb4[][5];
-extern s32 data_02113ddc;
-extern struct Unk02071e7c *data_02113de4;
-extern struct Unk020722b8S *data_02113de8;
-extern struct PictureFiles data_02113e54[];
-extern struct PictureFiles data_02113ebc[];
-extern struct PictureFiles data_02113f24[];
-extern struct PictureFiles data_02113ff4[];
+extern struct SauteRecipe gSauteRecipes[];
+extern char *gAddIngredientsBowlNames[][5];
+extern s32 gAddIngredientsCount;
+extern struct AddIngredientsEntry *gAddIngredientsTable;
+extern struct AddIngredientsRecipe *gAddIngredientsRecipe;
+extern struct PictureFiles gAddIngredientsSp10Files[];
+extern struct PictureFiles gAddIngredientsUp10Files[];
+extern struct PictureFiles gAddIngredientsBKsp00Files[];
+extern struct PictureFiles gAddIngredientsMainFontFiles[];
 
-void func_020717b0(void);
-void func_020717ec(void);
-void *func_020718dc(void);
-void func_02071984(void);
-void func_02071af4(void);
-void func_02071ba8(void);
-void func_02071cb8(void);
-void func_02071e7c(void);
-void func_02072024(void);
+void SauteUpdate(void);
+void SauteInit(void);
+void *AddIngredientsShowBowlName(void);
+void AddIngredientsPromptUpdate(void);
+void AddIngredientsPromptInit(void);
+void AddIngredientsItemReturn(void);
+void AddIngredientsItemRefuse(void);
+void AddIngredientsItemAnimate(void);
+void AddIngredientsItemFadeOut(void);

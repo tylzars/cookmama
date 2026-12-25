@@ -82,8 +82,8 @@ void func_020677a0(void) {
     func_020676c0();
     func_0206763c();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_02067560, 0x10);
     v1->mUpdateCallback = func_02067764;
@@ -140,8 +140,8 @@ void func_0206763c(void) {
     LoadPictureFiles(&b0[1], data_02112db4);
     LoadPictureFiles(&b0[2], data_02112e1c);
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, data_02112e84);
+    LoadYaji();
+    LoadFontFiles(2, data_02112e84);
 }
 
 void func_02067608(void) {
@@ -208,7 +208,7 @@ void func_02067444(void) {
         return;
     }
     func_02038384(1);
-    func_0206dd6c(0xb8, 0x60);
+    ShowYajiAnim0(0xb8, 0x60);
     *v1 = func_020673d8;
 }
 
@@ -261,7 +261,7 @@ void func_0206732c(void) {
 
 void func_02067134(void) {
     struct Unk02067134Y *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v4;
     s32 v3;
     s32 v5;
@@ -275,12 +275,12 @@ void func_02067134(void) {
     if (v1->mUnk_28 == 0) {
         return;
     }
-    v2 = func_0206e770();
-    if (v2->mUnk_04 == 1) {
-        v4 = 0x40 - v2->mUnk_00;
-        v3 = 0x68 - v2->mUnk_02;
+    v2 = GetTouch();
+    if (v2->mTouch == 1) {
+        v4 = 0x40 - v2->mX;
+        v3 = 0x68 - v2->mY;
         if (v4 * v4 + v3 * v3 <= 0x1000) {
-            func_0206dc78(2);
+            SetYajiState(2);
             v6 = FX_Atan2Idx(v3, v4);
             v5 = v1->mUnk_30;
             if (v5 != 0) {
@@ -330,7 +330,7 @@ void func_02067134(void) {
         v1->mUnk_30 = 0;
         return;
     }
-    func_0206dc78(-1);
+    SetYajiState(-1);
     v1->mUnk_30 = 0;
 }
 
@@ -369,7 +369,7 @@ void func_02066ff8(void) {
     if (func_020197fc()->mUnk_16 != 4 && v1->mUnk_38 >= 0xa) {
         return;
     }
-    func_0206dd6c(0xb8, 0x60);
+    ShowYajiAnim0(0xb8, 0x60);
 }
 
 void func_02066e98(void) {
@@ -378,7 +378,7 @@ void func_02066e98(void) {
     s32 v4;
     s32 v3;
     s32 v5;
-    struct Unk021139dc *v6;
+    struct RandomState *v6;
     s32 v7;
     s32 v8;
 
@@ -393,9 +393,9 @@ void func_02066e98(void) {
     } else {
         v3 = v2 - 1;
         v5 = 9;
-        v6 = func_0206eab8();
-        v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-        v4 = (u16) (((v6->mUnk_00 >> 0x10) * 8) >> 0x10) + 0x10;
+        v6 = GetRandomState();
+        v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
+        v4 = (u16) (((v6->mValue >> 0x10) * 8) >> 0x10) + 0x10;
     }
     v7 = v4 * ((s16 *) data_0207c53c)[(u16) ((v3 << 0x10) / v5) >> 4 << 1];
     v1->mUnk_1c->mX = v7 / 0x1000 + 0xb8;
@@ -423,7 +423,7 @@ void func_02066dec(void) {
     }
     PlaySoundEffect(0xb);
     v1->mUnk_24->mUnk_28 = v1->mUnk_28 + 1;
-    func_0206de68(0x40, 0x68, 4, -1);
+    ShowYaji(0x40, 0x68, 4, -1);
     v1->mUnk_24->mUnk_20->mAlpha = 0x1f;
     if (func_020197fc()->mUnk_16 == 4) {
         return;
@@ -445,8 +445,8 @@ void func_02066d4c(void) {
     func_02066c6c();
     func_02066c00();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_02066b78, 0x10);
     v1->mUpdateCallback = func_02066d10;

@@ -50,7 +50,7 @@ void func_02063b84(void) {
 void func_020639b0(void) {
     struct Unk020639b0W *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     u32 v4;
     u32 v5;
     u32 v6;
@@ -58,20 +58,20 @@ void func_020639b0(void) {
     s32 v8;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_68;
     if (v2 == 0) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             return;
         }
-        v4 = v3->mUnk_00;
+        v4 = v3->mX;
         if (v4 < 0x68) {
             return;
         }
         if (v4 > 0x98) {
             return;
         }
-        v5 = v3->mUnk_02;
+        v5 = v3->mY;
         if (v5 < 0x90) {
             return;
         }
@@ -80,22 +80,22 @@ void func_020639b0(void) {
         }
         v1->mUnk_30->mUnk_20 = 1;
         v1->mUnk_68 = 1;
-        v1->mUnk_6e = v3->mUnk_02;
+        v1->mUnk_6e = v3->mY;
         return;
     }
     if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             v1->mUnk_68 = 0;
             v1->mUnk_30->mUnk_20 = 3;
             return;
         }
-        v6 = v3->mUnk_02;
+        v6 = v3->mY;
         if (v6 > v1->mUnk_6e) {
             v1->mUnk_68 = 0;
             v1->mUnk_30->mUnk_20 = 3;
             return;
         }
-        v7 = v3->mUnk_00;
+        v7 = v3->mX;
         if (v7 >= 0x68 && v7 <= 0x98) {
             if (v6 <= 0x68) {
                 PlaySoundEffect(0x21);
@@ -103,7 +103,7 @@ void func_020639b0(void) {
                 SetPictureCell(v1->mUnk_54, 2);
                 v1->mUnk_68 = 2;
             }
-            v1->mUnk_6e = v3->mUnk_02;
+            v1->mUnk_6e = v3->mY;
             return;
         }
         v1->mUnk_68 = 0;
@@ -238,8 +238,8 @@ void func_020635a8(void) {
     func_020634c8();
     func_0206343c();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0206335c, 0x10);
     v1->mUnk_00 = func_0206356c;
@@ -300,8 +300,8 @@ void func_0206343c(void) {
     LoadPictureFiles(&b0[2], (struct PictureFiles *) (&data_02112854));
     LoadPictureFiles(&b0[3], &data_021128bc);
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, &data_02112924);
+    LoadYaji();
+    LoadFontFiles(2, &data_02112924);
 }
 
 void func_02063408(void) {
@@ -379,7 +379,7 @@ void func_020630f8(void) {
         return;
     }
     func_02038384(1);
-    func_0206de68(0x88, 0x60, 0, 4);
+    ShowYaji(0x88, 0x60, 0, 4);
     *v1 = func_02063010;
 }
 

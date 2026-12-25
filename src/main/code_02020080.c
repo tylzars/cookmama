@@ -30,7 +30,7 @@ static inline s32 ComputePourPotTangent(s32 angle) {
 }
 
 void AdvancePourPotControl(void) {
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
     s32 pieceIndex;
     s32 dragAngle;
     s32 angle;
@@ -40,7 +40,7 @@ void AdvancePourPotControl(void) {
     s32 square;
     struct PourPotControlWork *work;
 
-    touch = func_0206e770();
+    touch = GetTouch();
     func_020197fc();
     work = GetCurrentTask();
     switch (work->mState) {
@@ -65,8 +65,8 @@ void AdvancePourPotControl(void) {
             break;
         case 3:
             if (IsPicturePressed(work->mPictures[0], 0) != 0) {
-                work->mTouchStartX = touch->mUnk_00;
-                work->mTouchStartY = touch->mUnk_02;
+                work->mTouchStartX = touch->mX;
+                work->mTouchStartY = touch->mY;
                 work->mFlowFrames = 0;
                 work->mState++;
             } else if (func_02038374() == 2) {
@@ -74,8 +74,8 @@ void AdvancePourPotControl(void) {
             }
             break;
         case 4:
-            if (touch->mUnk_04 == 1 && touch->mUnk_02 < 0x93) {
-                dragAngle = (touch->mUnk_02 - work->mTouchStartY) * 0xb6;
+            if (touch->mTouch == 1 && touch->mY < 0x93) {
+                dragAngle = (touch->mY - work->mTouchStartY) * 0xb6;
                 if (dragAngle < -0x42d4) {
                     dragAngle = -0x42d4;
                 }

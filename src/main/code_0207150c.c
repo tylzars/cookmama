@@ -11,18 +11,18 @@
 #include "main/code_02070850.h"
 #include "registers.h"
 
-char data_020bfeb8[12] = "%02d.NCBR";
-char data_020bfec4[12] = "%02d.NCER";
-char data_020bfed0[12] = "%02d.NANR";
-char data_020bfedc[12] = "%02d.NCLR";
-char data_020bfee8[12] = "%02d.NCGR";
-char data_020bfef4[12] = "%02d.NCER";
-char data_020bff00[12] = "%02d.NCLR";
-u8 data_020bff0c[32] = "data/com/bg/MG_bg02_a00b.NCLR";
+char gSauteSpNcbrFormat[12] = "%02d.NCBR";
+char gSauteSpNcerFormat[12] = "%02d.NCER";
+char gSauteSpNanrFormat[12] = "%02d.NANR";
+char gSauteSpNclrFormat[12] = "%02d.NCLR";
+char gSauteUpNcgrFormat[12] = "%02d.NCGR";
+char gSauteUpNcerFormat[12] = "%02d.NCER";
+char gSauteUpNclrFormat[12] = "%02d.NCLR";
+u8 gSauteBgPaletteName[32] = "data/com/bg/MG_bg02_a00b.NCLR";
 
-s32 func_020716e8(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 SauteLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg02_a00a.NCGR", "data/com/bg/MG_bg02_a00a.NCLR", "data/com/bg/MG_bg02_a00a.NSCR"},
          0,
          0,
@@ -31,18 +31,18 @@ s32 func_020716e8(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
     func_02038554();
-    LoadPaletteRange(0, 1, 5, 4, data_020bff0c);
+    LoadPaletteRange(0, 1, 5, 4, gSauteBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0207150c(void) {
-    struct PictureFileNames b0[4] = {
+void SauteLoad(void) {
+    struct PictureFileNames names[4] = {
         {{0, 0, "data/com/obj/MG_a_ksp00*.NCBR", "data/com/obj/MG_a_ksp00.NCER", "data/com/obj/MG_a_ksp00.NANR",
           "data/com/obj/MG_a_ksp00.NCLR"}},
         {{0, 0, "data/yama/sp/MG003_sp10.NCBR", "data/yama/sp/MG003_sp10.NCER", "data/yama/sp/MG003_sp10.NANR",
@@ -50,29 +50,29 @@ void func_0207150c(void) {
         {{2, "data/yama/obj/MG003_up10.NCGR", 0, "data/yama/obj/MG003_up10.NCER", 0, "data/yama/obj/MG003_up10.NCLR"}},
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", 0, "data/com/obj/MG_b_ksp00.NCLR"}}};
 
-    if (data_02113b5c->mUnk_00 == 1) {
-        b0[0].mSource.mNcbrName[0x16] = 0x34;
-        b0[0].mSource.mCellsName[0x16] = 0x34;
-        b0[0].mSource.mCellAnimsName[0x16] = 0x34;
-        b0[0].mSource.mPaletteName[0x16] = 0x34;
+    if (gSauteRecipe->mPanKind == 1) {
+        names[0].mSource.mNcbrName[0x16] = 0x34;
+        names[0].mSource.mCellsName[0x16] = 0x34;
+        names[0].mSource.mCellAnimsName[0x16] = 0x34;
+        names[0].mSource.mPaletteName[0x16] = 0x34;
     } else {
-        b0[0].mSource.mNcbrName[0x16] = 0x30;
-        b0[0].mSource.mCellsName[0x16] = 0x30;
-        b0[0].mSource.mCellAnimsName[0x16] = 0x30;
-        b0[0].mSource.mPaletteName[0x16] = 0x30;
+        names[0].mSource.mNcbrName[0x16] = 0x30;
+        names[0].mSource.mCellsName[0x16] = 0x30;
+        names[0].mSource.mCellAnimsName[0x16] = 0x30;
+        names[0].mSource.mPaletteName[0x16] = 0x30;
     }
-    OS_SPrintf((char *) (b0[1].mSource.mNcbrName + 0x15), data_020bfeb8, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[1].mSource.mCellsName + 0x15), data_020bfec4, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[1].mSource.mCellAnimsName + 0x15), data_020bfed0, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[1].mSource.mPaletteName + 0x15), data_020bfedc, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[2].mSource.mCharsName + 0x16), data_020bfee8, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[2].mSource.mCellsName + 0x16), data_020bfef4, data_02113b5c->mUnk_04);
-    OS_SPrintf((char *) (b0[2].mSource.mPaletteName + 0x16), data_020bff00, data_02113b5c->mUnk_04);
-    LoadPictureFiles(&b0[0], &data_02113b6c);
-    LoadPictureFiles(&b0[1], &data_02113bd4);
-    LoadPictureFiles(&b0[2], &data_02113c3c);
-    LoadPictureFiles(&b0[3], &data_02113d0c);
+    OS_SPrintf((char *) (names[1].mSource.mNcbrName + 0x15), gSauteSpNcbrFormat, gSauteRecipe->mFileNumber);
+    OS_SPrintf((char *) (names[1].mSource.mCellsName + 0x15), gSauteSpNcerFormat, gSauteRecipe->mFileNumber);
+    OS_SPrintf((char *) (names[1].mSource.mCellAnimsName + 0x15), gSauteSpNanrFormat, gSauteRecipe->mFileNumber);
+    OS_SPrintf((char *) (names[1].mSource.mPaletteName + 0x15), gSauteSpNclrFormat, gSauteRecipe->mFileNumber);
+    OS_SPrintf((char *) (names[2].mSource.mCharsName + 0x16), gSauteUpNcgrFormat, gSauteRecipe->mFileNumber);
+    OS_SPrintf((char *) (names[2].mSource.mCellsName + 0x16), gSauteUpNcerFormat, gSauteRecipe->mFileNumber);
+    OS_SPrintf((char *) (names[2].mSource.mPaletteName + 0x16), gSauteUpNclrFormat, gSauteRecipe->mFileNumber);
+    LoadPictureFiles(&names[0], &gSauteAKsp00Files);
+    LoadPictureFiles(&names[1], &gSauteSp10Files);
+    LoadPictureFiles(&names[2], &gSauteUp10Files);
+    LoadPictureFiles(&names[3], &gSauteBKsp00Files);
     func_020383bc(0);
-    func_0206ea34(2, &data_02113ca4);
-    func_0206ea34(1, &data_02113d74);
+    LoadFontFiles(2, &gSauteFontFiles);
+    LoadFontFiles(1, &gSauteMainFontFiles);
 }

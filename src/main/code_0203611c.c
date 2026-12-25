@@ -14,7 +14,7 @@ struct PictureFiles gPanFrySp00Files;
 void PanFryCreatePictures(void) {
     s32 i;
     s32 slot;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     struct Unk0210bc6c *guide;
 
     gPanFryPictures.mFoodPicture = CreatePicture(1, &gPanFrySp10Files, 1, -1, 0);
@@ -36,10 +36,10 @@ void PanFryCreatePictures(void) {
     for (i = 0; i < 6; i++) {
         slot = i + 0x30;
         ((struct Unk0210bc6c **) &gPanFryPictures)[slot] = CreatePicture(1, &gPanFryKsp00Files, -1, 6, 0);
-        random = func_0206eab8();
-        random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         PlacePicture(((struct Unk0210bc6c **) &gPanFryPictures)[slot],
-                     (u16) (((random->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x59, 0x47, 0xb);
+                     (u16) (((random->mValue >> 0x10) * 0x50) >> 0x10) + 0x59, 0x47, 0xb);
     }
     gPanFryPictures.mUnk_04 = CreatePicture(1, &gPanFrySp10Files, -1, 9, 0);
     PlacePicture(gPanFryPictures.mUnk_04, 0x81, 0x3d, 0xc);

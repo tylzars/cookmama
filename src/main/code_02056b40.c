@@ -95,23 +95,23 @@ static inline void Unk02057280Frame(struct Unk02057280X *v1) {
 
 void func_02057280(void) {
     struct Unk02057280X *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     v3 = 0;
     if (IsPicturePressed(v1->mUnk_20, v3) != 0) {
         PlaySoundEffect(1);
         SetPictureCell(v1->mUnk_20, 0xa);
         v3 = 1;
-    } else if (v2->mUnk_04 == 1) {
-        v1->mUnk_1c->mX = v2->mUnk_00;
-        v1->mUnk_1c->mY = v2->mUnk_02;
+    } else if (v2->mTouch == 1) {
+        v1->mUnk_1c->mX = v2->mX;
+        v1->mUnk_1c->mY = v2->mY;
         if (v1->mUnk_24 == 0) {
             v1->mUnk_1c->mAlpha = 0x1f;
-            v1->mUnk_28 = v2->mUnk_00;
-            v1->mUnk_2a = v2->mUnk_02;
+            v1->mUnk_28 = v2->mX;
+            v1->mUnk_2a = v2->mY;
             if (func_02057128(v1->mUnk_28, v1->mUnk_2a) == 0) {
                 v1->mUnk_24 = 1;
                 func_02056fac(v1->mUnk_28, v1->mUnk_2a);
@@ -126,11 +126,11 @@ void func_02057280(void) {
                 v1->mUnk_34 = 1;
             }
         } else {
-            if (!(v1->mUnk_2a < v2->mUnk_02 + 4 && v1->mUnk_2a > v2->mUnk_02 - 4 && v1->mUnk_28 < v2->mUnk_00 + 4 &&
-                  v1->mUnk_28 > v2->mUnk_00 - 4)) {
+            if (!(v1->mUnk_2a < v2->mY + 4 && v1->mUnk_2a > v2->mY - 4 && v1->mUnk_28 < v2->mX + 4 &&
+                  v1->mUnk_28 > v2->mX - 4)) {
                 s32 t;
-                s32 v4 = v2->mUnk_02 - v1->mUnk_2a;
-                s32 v5 = v2->mUnk_00 - v1->mUnk_28;
+                s32 v4 = v2->mY - v1->mUnk_2a;
+                s32 v5 = v2->mX - v1->mUnk_28;
                 s32 v6 = v5 * v5 + v4 * v4;
                 s32 v7 = FX_Atan2Idx(v4, v5);
                 u16 x;
@@ -165,8 +165,8 @@ void func_02057280(void) {
                         t += 4;
                     } while (v6 > t * t);
                 }
-                v1->mUnk_28 = v2->mUnk_00;
-                v1->mUnk_2a = v2->mUnk_02;
+                v1->mUnk_28 = v2->mX;
+                v1->mUnk_2a = v2->mY;
             } else {
                 v1->mUnk_34++;
                 if (v1->mUnk_34 > 0x10) {
@@ -307,8 +307,8 @@ void func_02056ee0(void) {
     func_02056e00();
     func_02056d48();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_02056c6c, 0x10);
     v1->mUpdateCallback = func_02056ea4;
@@ -376,8 +376,8 @@ void func_02056d48(void) {
     LoadPictureFiles(&b0[1], &data_02111704);
     LoadPictureFiles(&b0[2], &data_0211176c);
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, &data_021117d4);
+    LoadYaji();
+    LoadFontFiles(2, &data_021117d4);
 }
 
 void func_02056d14(void) {

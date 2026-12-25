@@ -17,19 +17,19 @@
 struct PictureFiles data_021103e0;
 
 static inline u16 func_0204de70_inline(u16 a0) {
-    struct Unk021139dc *v1;
+    struct RandomState *v1;
 
-    v1 = func_0206eab8();
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
+    v1 = GetRandomState();
+    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
     if (a0 == 0) {
-        return v1->mUnk_00 >> 0x10;
+        return v1->mValue >> 0x10;
     }
-    return ((v1->mUnk_00 >> 0x10) * a0) >> 0x10;
+    return ((v1->mValue >> 0x10) * a0) >> 0x10;
 }
 
 void func_0204de70(void) {
     struct Unk0204de70S *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     s16 v5;
@@ -44,7 +44,7 @@ void func_0204de70(void) {
     s16 v14;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (func_02038374() == 2) {
         v3 = data_0211031c.mUnk_74->mX;
         if (v3 >= 0xc8 && v3 <= 0xe0) {
@@ -66,7 +66,7 @@ void func_0204de70(void) {
         func_0204da2c();
     }
     if (IsPicturePressed(data_0211031c.mUnk_00[0], 0) != 0) {
-        v3 = FX_Atan2Idx(v2->mUnk_00 - 0x80, v2->mUnk_02 - 0x60);
+        v3 = FX_Atan2Idx(v2->mX - 0x80, v2->mY - 0x60);
         for (v5 = 0; v5 < 0x20; v5++) {
             if (v5 * 0xffff / 0x20 <= v3 && v3 <= (v5 + 1) * 0xffff / 0x20) {
                 v1->mUnk_24 = v5;
@@ -74,32 +74,31 @@ void func_0204de70(void) {
                 break;
             }
         }
-        v1->mUnk_38 = v2->mUnk_00;
-        v1->mUnk_3a = v2->mUnk_02;
-        func_0206dc78(2);
+        v1->mUnk_38 = v2->mX;
+        v1->mUnk_3a = v2->mY;
+        SetYajiState(2);
         v1->mUnk_44 = 1;
     }
-    if (v2->mUnk_04 == 1 && v1->mUnk_44 == 1) {
+    if (v2->mTouch == 1 && v1->mUnk_44 == 1) {
         if (v1->mUnk_30 == 0) {
-            if ((v1->mUnk_36 & 4) == 0 && (v1->mUnk_38 != v2->mUnk_00 || v1->mUnk_3a != v2->mUnk_02)) {
+            if ((v1->mUnk_36 & 4) == 0 && (v1->mUnk_38 != v2->mX || v1->mUnk_3a != v2->mY)) {
                 v1->mUnk_36 |= 4;
                 data_0211031c.mUnk_18 = CreatePicture(1, &data_021103e0, 1, -1, 2);
                 PlacePicture(data_0211031c.mUnk_18, 0x80, 0x60, 1);
             }
-            if ((v1->mUnk_36 & 4) != 0 && v1->mUnk_38 == v2->mUnk_00 && v1->mUnk_3a == v2->mUnk_02) {
+            if ((v1->mUnk_36 & 4) != 0 && v1->mUnk_38 == v2->mX && v1->mUnk_3a == v2->mY) {
                 FreePictureAndClearPointer(&data_0211031c.mUnk_18);
                 v1->mUnk_36 &= 0xfffb;
             }
             if ((v1->mUnk_36 & 4) != 0) {
-                data_0211031c.mUnk_18->mX = v2->mUnk_00;
-                data_0211031c.mUnk_18->mY = v2->mUnk_02;
-                data_0211031c.mUnk_18->mAngle =
-                    0xffff - FX_Atan2Idx(v1->mUnk_38 - v2->mUnk_00, v1->mUnk_3a - v2->mUnk_02);
-                v1->mUnk_38 = v2->mUnk_00;
-                v1->mUnk_3a = v2->mUnk_02;
+                data_0211031c.mUnk_18->mX = v2->mX;
+                data_0211031c.mUnk_18->mY = v2->mY;
+                data_0211031c.mUnk_18->mAngle = 0xffff - FX_Atan2Idx(v1->mUnk_38 - v2->mX, v1->mUnk_3a - v2->mY);
+                v1->mUnk_38 = v2->mX;
+                v1->mUnk_3a = v2->mY;
             }
         }
-        v3 = FX_Atan2Idx(v2->mUnk_00 - 0x80, v2->mUnk_02 - 0x60);
+        v3 = FX_Atan2Idx(v2->mX - 0x80, v2->mY - 0x60);
         for (v5 = 0; v5 < 0x20; v5++) {
             if (v5 * 0xffff / 0x20 <= v3 && v3 <= (v5 + 1) * 0xffff / 0x20) {
                 v6 = v5;
@@ -156,7 +155,7 @@ void func_0204de70(void) {
         v1->mUnk_24 = v6;
     } else {
         if (v1->mUnk_44 == 1) {
-            func_0206dc78(1);
+            SetYajiState(1);
         }
         v1->mUnk_28 = -1;
         v1->mUnk_44 = 0;
@@ -314,7 +313,7 @@ void func_0204de70(void) {
     } else {
         v1->mUnk_36 &= 0xfff7;
     }
-    if (v1->mUnk_3e == 0 && v1->mUnk_3c == 0 && v2->mUnk_04 != 1) {
+    if (v1->mUnk_3e == 0 && v1->mUnk_3c == 0 && v2->mTouch != 1) {
         v1->mUnk_44 = 0;
     }
     v1->mUnk_3e = v1->mUnk_3c;

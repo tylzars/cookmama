@@ -65,9 +65,9 @@ static inline struct Unk02116cd4 *func_02079674_inline5(void) {
 
 static inline void func_02079674_inline6(void *a0) {
     if (func_02079674_inline(data_020c2b14)) {
-        func_0207b59c(a0, data_020c2b14);
+        DrawCellWithTransfer(a0, data_020c2b14);
     } else {
-        func_0207b690(a0);
+        DrawCell(a0);
     }
 }
 
@@ -75,13 +75,13 @@ static inline void func_02079674_inline7(void *a0) {
     struct Unk02116cd4 *v1;
 
     v1 = func_02079674_inline5();
-    func_0207b974(func_02079674_inline3(), v1);
+    SetRendererAffine(func_02079674_inline3(), v1);
     func_02079674_inline6(a0);
 }
 
 static inline void func_02079674_inline8(struct Unk0202e848 *a0, void *a1) {
-    func_0207b96c(a0, data_02116554[data_02116550]);
-    func_0207b98c(func_02079674_inline3());
+    SetRendererDepth(a0, data_02116554[data_02116550]);
+    SetRendererMtx(func_02079674_inline3());
     func_02079674_inline6(a1);
 }
 
@@ -105,20 +105,20 @@ void func_02079674(void *a0) {
             if (v2->mUnk_14 != 0) {
                 v3 = data_0211654c;
                 v3->mUnk_74 = v2;
-                func_0207b964(v3, v2);
-                func_0207b9f4(v3, v2->mUnk_28, v2->mUnk_2c);
-                func_0207b7cc(v3);
+                SetRendererSurface(v3, v2);
+                SetRendererOamCallbacks(v3, v2->mUnk_28, v2->mUnk_2c);
+                BeginCellRender(v3);
                 func_02079674_inline7(a0);
                 data_0211654c->mUnk_74 = NULL;
-                func_0207b760();
+                EndCellRender();
             } else {
                 v3 = data_0211654c;
                 v3->mUnk_74 = v2;
-                func_0207b964(v3, v2);
-                func_0207b7cc(v3);
+                SetRendererSurface(v3, v2);
+                BeginCellRender(v3);
                 func_02079674_inline8(v1, a0);
                 data_0211654c->mUnk_74 = NULL;
-                func_0207b760();
+                EndCellRender();
             }
         }
     }
@@ -150,10 +150,10 @@ void func_020794fc(struct Unk0207754c *a0) {
     if ((a0->mUnk_38.mUnk_12 & 8) != 0) {
         v2 = a0->mUnk_38.mUnk_0e;
         v3 = a0->mUnk_38.mUnk_0c;
-        if (func_0207b950(data_0211654c) != 0) {
+        if (IsRendererFlipH(data_0211654c) != 0) {
             v3 = -v3;
         }
-        if (func_0207b93c(data_0211654c) != 0) {
+        if (IsRendererFlipV(data_0211654c) != 0) {
             v2 = -v2;
         }
         func_02078dc8(v3 << 0xc, v2 << 0xc, 0);
@@ -174,7 +174,7 @@ void func_02079424(struct Unk0202e848 *a0) {
     s32 v1;
     struct Unk02116cd4 *v2;
 
-    func_0207ba0c(a0);
+    InitCellRenderer(a0);
     v1 = 0;
     a0->mUnk_70 = (struct Unk0202e848B *) v1;
     a0->mUnk_74 = (struct Unk0202e848B *) v1;
@@ -255,7 +255,7 @@ void func_02079268(void) {
         }
         if ((v2 & 2) != 0) {
             v1->mUnk_74 = 0;
-            func_0207b760();
+            EndCellRender();
         }
         data_0211654c->mUnk_7c = 0;
     }
@@ -266,13 +266,13 @@ void func_020791ec(NNSG2dCellDataWithBR *a0) {
     s32 v1;
 
     if (data_0211654c->mUnk_80 != 0) {
-        v1 = func_0207a644();
-        func_0207a678(1);
-        func_0207a654(data_0211654c->mUnk_80);
+        v1 = GetQuadDepthStep();
+        SetQuadDepthEnabled(1);
+        SetQuadDepthStep(data_0211654c->mUnk_80);
         func_02079674(a0);
-        func_0207a678(0);
-        func_0207a654(v1);
-        func_0207a664();
+        SetQuadDepthEnabled(0);
+        SetQuadDepthStep(v1);
+        ResetQuadDepth();
         return;
     }
     func_02079674(a0);
@@ -282,13 +282,13 @@ void func_02079170(struct Unk0207754c *a0) {
     s32 v1;
 
     if (data_0211654c->mUnk_80 != 0) {
-        v1 = func_0207a644();
-        func_0207a678(1);
-        func_0207a654(data_0211654c->mUnk_80);
+        v1 = GetQuadDepthStep();
+        SetQuadDepthEnabled(1);
+        SetQuadDepthStep(data_0211654c->mUnk_80);
         func_020794fc(a0);
-        func_0207a678(0);
-        func_0207a654(v1);
-        func_0207a664();
+        SetQuadDepthEnabled(0);
+        SetQuadDepthStep(v1);
+        ResetQuadDepth();
         return;
     }
     func_020794fc(a0);

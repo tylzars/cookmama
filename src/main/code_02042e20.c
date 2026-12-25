@@ -140,7 +140,7 @@ void func_020434f0(void) {
     struct Unk020434f0Z *v1;
     struct Unk0210bc6c *v2;
     s32 v4;
-    struct Unk0211399c *v5;
+    struct TouchState *v5;
     u16 v6;
     s32 v7;
     u16 v8;
@@ -157,7 +157,7 @@ void func_020434f0(void) {
     s32 v19;
 
     v1 = GetCurrentTask();
-    v5 = func_0206e770();
+    v5 = GetTouch();
     v2 = data_0210e68c.mUnk_00;
     v4 = v2->mScaleX * data_020b849c[data_0210e688].mUnk_00;
     v6 = v4 / 0x1000;
@@ -172,11 +172,11 @@ void func_020434f0(void) {
         return;
     }
     if (IsPicturePressed(data_0210e68c.mUnk_00, 0) != 0) {
-        v1->mUnk_2c = v5->mUnk_00;
-        v1->mUnk_2e = v5->mUnk_02;
+        v1->mUnk_2c = v5->mX;
+        v1->mUnk_2e = v5->mY;
         v1->mUnk_24 = v1->mUnk_24 | 1;
     }
-    if (v5->mUnk_04 != 1 || (v1->mUnk_24 & 1) == 0) {
+    if (v5->mTouch != 1 || (v1->mUnk_24 & 1) == 0) {
         v13 = v1->mUnk_24;
         if ((v13 & 1) != 0) {
             v1->mUnk_24 = v13 & 0xfffe;
@@ -184,7 +184,7 @@ void func_020434f0(void) {
         return;
     }
     v14 = v1->mUnk_2e;
-    v15 = v5->mUnk_02;
+    v15 = v5->mY;
     if (v15 <= v14 - 8 || v14 + 8 <= v15) {
         v16 = v1->mUnk_32;
         if (v16 >= v10) {
@@ -194,12 +194,12 @@ void func_020434f0(void) {
         }
         SetPictureCell(data_0210e68c.mUnk_04, v1->mUnk_36 + 0x14);
         data_0210e68c.mUnk_04->mX = 0x80;
-        data_0210e68c.mUnk_04->mY = v5->mUnk_02;
+        data_0210e68c.mUnk_04->mY = v5->mY;
         v1->mUnk_00 = func_02042e20;
         return;
     }
     v17 = v1->mUnk_2c;
-    v18 = v5->mUnk_00;
+    v18 = v5->mX;
     if (v18 > v17 - 5 && v17 + 5 > v18) {
         return;
     }
@@ -210,7 +210,7 @@ void func_020434f0(void) {
         SetPictureCell(data_0210e68c.mUnk_08, v19 + 0xb);
     }
     SetPictureCell(data_0210e68c.mUnk_04, v1->mUnk_34 + 0x12);
-    data_0210e68c.mUnk_04->mX = v5->mUnk_00;
+    data_0210e68c.mUnk_04->mX = v5->mX;
     data_0210e68c.mUnk_04->mY = 0x60;
     v1->mUnk_00 = func_02043188;
 }
@@ -219,7 +219,7 @@ void func_02043188(void) {
     struct Unk020434f0Z *v1;
     struct Unk0210bc6c *v2;
     s32 v4;
-    struct Unk0211399c *v5;
+    struct TouchState *v5;
     u16 v6;
     s32 v7;
     u16 v8;
@@ -239,7 +239,7 @@ void func_02043188(void) {
     s32 v22;
 
     v1 = GetCurrentTask();
-    v5 = func_0206e770();
+    v5 = GetTouch();
     v2 = data_0210e68c.mUnk_00;
     v4 = v2->mScaleX * data_020b849c[data_0210e688].mUnk_00;
     v6 = v4 / 0x1000;
@@ -253,7 +253,7 @@ void func_02043188(void) {
         func_02042cfc();
         return;
     }
-    if (v5->mUnk_04 != 1) {
+    if (v5->mTouch != 1) {
         data_0210e68c.mUnk_04->mX = -0xc8;
         v13 = v1->mUnk_30;
         if (v13 < v9 && v1->mUnk_32 < v10) {
@@ -279,7 +279,7 @@ void func_02043188(void) {
         v1->mUnk_00 = func_020434f0;
         return;
     }
-    data_0210e68c.mUnk_04->mX = v5->mUnk_00;
+    data_0210e68c.mUnk_04->mX = v5->mX;
     if (data_0210e68c.mUnk_04->mX <= data_0210e68c.mUnk_00->mX - v6) {
         data_0210e68c.mUnk_04->mX = data_0210e68c.mUnk_00->mX - v6;
         v1->mUnk_24 |= 2;
@@ -322,7 +322,7 @@ void func_02042e20(void) {
     struct Unk020434f0Z *v1;
     struct Unk0210bc6c *v2;
     s32 v4;
-    struct Unk0211399c *v5;
+    struct TouchState *v5;
     s32 v6;
     u16 v7;
     u16 v8;
@@ -342,7 +342,7 @@ void func_02042e20(void) {
     s32 v22;
 
     v1 = GetCurrentTask();
-    v5 = func_0206e770();
+    v5 = GetTouch();
     v2 = data_0210e68c.mUnk_00;
     v4 = v2->mScaleX * data_020b849c[data_0210e688].mUnk_00;
     v7 = v4 / 0x1000;
@@ -356,7 +356,7 @@ void func_02042e20(void) {
         func_02042cfc();
         return;
     }
-    if (v5->mUnk_04 != 1) {
+    if (v5->mTouch != 1) {
         data_0210e68c.mUnk_04->mX = -0xc8;
         v13 = v1->mUnk_30;
         if (v13 < v9 && v1->mUnk_32 < v10) {
@@ -382,7 +382,7 @@ void func_02042e20(void) {
         v1->mUnk_00 = func_020434f0;
         return;
     }
-    data_0210e68c.mUnk_04->mY = v5->mUnk_02;
+    data_0210e68c.mUnk_04->mY = v5->mY;
     if (data_0210e68c.mUnk_04->mY <= data_0210e68c.mUnk_00->mY - v8) {
         data_0210e68c.mUnk_04->mY = data_0210e68c.mUnk_00->mY - v8;
         v1->mUnk_24 |= 2;

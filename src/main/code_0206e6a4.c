@@ -19,52 +19,52 @@
 #include "main/code_0206c3d4.h"
 #include "touch_panel_calibration_and_sampling.h"
 
-struct Unk0206e94cZ data_020befd4 = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
-void (*data_02113a18)();
-s32 data_02113a1c;
-struct Unk020bf1b4 *data_02113a20;
+struct NumberChars gNumberChars = {{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, " "};
+void (*gCutNextScene)();
+s32 gCutKind;
+struct CutParams *gCutParams;
 
-u8 data_02113994;
-u8 data_02113998;
-struct Unk0211399c data_0211399c;
-TPData data_021139b4[5];
-struct Unk021139dc data_021139dc;
-char data_021139e8[16];
-s32 data_021139f8[4];
-struct Unk02113a08 data_02113a08;
+u8 gTouchSampling;
+u8 gTouchMoveBits;
+struct TouchState gTouch;
+TPData gTouchSampleBuffer[5];
+struct RandomState gRandomState;
+char gPaddedNumberText[16];
+s32 gVramPoolBlockCounts[4];
+struct VramPoolTable gVramPools;
 
-void func_0206ef28(void) {
-    struct Unk0206ef28Z *v1;
-    struct Unk020d3328 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CutWaitEnd(void) {
+    struct Unk0206ef28Z *work;
+    struct Unk020d3328 *scene;
+    s32 cuts;
+    s32 limit;
+    s32 tenfold;
 
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
+    work = GetCurrentTask();
+    scene = func_020197fc();
     if (func_0206cb6c() == 0) {
         return;
     }
-    if (v1->mUnk_4c == 0xa) {
-        if (v2->mUnk_16 == 4) {
-            v2->mUnk_30.mUnk_02 = v2->mUnk_30.mUnk_00;
-            if (v1->mUnk_48 == data_02113a20->mUnk_1c) {
-                if (v2->mUnk_30.mUnk_00 == v2->mUnk_30.mUnk_01 - 1) {
-                    v2->mUnk_30.mUnk_04 = 2;
+    if (work->mUnk_4c == 0xa) {
+        if (scene->mUnk_16 == 4) {
+            scene->mUnk_30.mUnk_02 = scene->mUnk_30.mUnk_00;
+            if (work->mUnk_48 == gCutParams->mCutLimit) {
+                if (scene->mUnk_30.mUnk_00 == scene->mUnk_30.mUnk_01 - 1) {
+                    scene->mUnk_30.mUnk_04 = 2;
                 }
                 func_02019818(0);
             } else {
-                v2->mUnk_30.mUnk_04 = 1;
+                scene->mUnk_30.mUnk_04 = 1;
                 func_02019818(2);
             }
         } else {
-            v3 = v1->mUnk_48;
-            v4 = data_02113a20->mUnk_1c;
-            if (v3 == v4) {
+            cuts = work->mUnk_48;
+            limit = gCutParams->mCutLimit;
+            if (cuts == limit) {
                 func_02019818(0);
             } else {
-                v5 = v4 << 3;
-                if (v3 >= v5 / 0xa) {
+                tenfold = limit << 3;
+                if (cuts >= tenfold / 0xa) {
                     func_02019818(1);
                 } else {
                     func_02019818(2);
@@ -72,334 +72,337 @@ void func_0206ef28(void) {
             }
         }
     }
-    v1->mUnk_4c = v1->mUnk_4c + 1;
+    work->mUnk_4c = work->mUnk_4c + 1;
     if (func_02019808() == 3) {
-        data_02113a18 = func_02019c34;
-        v1->mUnk_10 = 1;
+        gCutNextScene = func_02019c34;
+        work->mRemoveRequested = TRUE;
     }
 }
 
-void func_0206ed6c(void) {
-    struct Unk0206ed6cZ *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    struct Unk020bf1b4 *v5;
-    struct Unk020bf1b4 *v6;
-    struct Unk020bf1b4 *v7;
-    s32 v8;
+void CutSlice(void) {
+    struct Unk0206ed6cZ *work;
+    s32 kind;
+    s32 anim;
+    struct Unk0210bc6c *piece;
+    struct CutParams *params;
+    struct CutParams *first;
+    struct CutParams *second;
+    s32 width;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_48 = v1->mUnk_48 + 1;
-    v2 = data_02113a1c;
-    if (v2 == 3) {
-        v3 = v1->mUnk_48 - 1;
+    work = GetCurrentTask();
+    work->mUnk_48 = work->mUnk_48 + 1;
+    kind = gCutKind;
+    if (kind == 3) {
+        anim = work->mUnk_48 - 1;
         PlaySoundEffect(0x45);
-    } else if (v2 == 4 || v2 == 1) {
-        v3 = v1->mUnk_48 - 1;
+    } else if (kind == 4 || kind == 1) {
+        anim = work->mUnk_48 - 1;
         PlaySoundEffect(0x44);
-    } else if (v2 == 5) {
-        v3 = v1->mUnk_48 <= 5 ? v1->mUnk_48 - 1 : 0xa - v1->mUnk_48;
+    } else if (kind == 5) {
+        anim = work->mUnk_48 <= 5 ? work->mUnk_48 - 1 : 0xa - work->mUnk_48;
         PlaySoundEffect(0x44);
-    } else if (v2 == 7 || v2 == 8) {
-        v3 = v1->mUnk_48 <= 3 ? v1->mUnk_48 - 1 : 3;
+    } else if (kind == 7 || kind == 8) {
+        anim = work->mUnk_48 <= 3 ? work->mUnk_48 - 1 : 3;
         PlaySoundEffect(0x44);
     } else {
-        v3 = v1->mUnk_48 != 1;
+        anim = work->mUnk_48 != 1;
         PlaySoundEffect(0x44);
     }
-    v4 = CreatePicture(1, &data_02113a8c, 0, v3, 0);
-    v5 = data_02113a20;
-    v4->mX = v5->mUnk_06 / 2 + 0x68 - v5->mUnk_14 * (v1->mUnk_48 - 1);
-    v4->mY = data_02113a20->mUnk_1e + 0x54;
-    v4->mPriority = 0x3e - v1->mUnk_48;
-    v6 = data_02113a20;
-    SetImagePictureRect(v1->mUnk_1c, v6->mUnk_02, v6->mUnk_04, (u16) (v6->mUnk_06 - v6->mUnk_14 * v1->mUnk_48),
-                        v6->mUnk_08);
-    v7 = data_02113a20;
-    v8 = v7->mUnk_0e;
-    if (v8 == 0) {
+    piece = CreatePicture(1, &gCutSp10Files, 0, anim, 0);
+    params = gCutParams;
+    piece->mX = params->mWidth / 2 + 0x68 - params->mSliceWidth * (work->mUnk_48 - 1);
+    piece->mY = gCutParams->mPieceOffsetY + 0x54;
+    piece->mPriority = 0x3e - work->mUnk_48;
+    first = gCutParams;
+    SetImagePictureRect(work->mUnk_1c, first->mX, first->mY, (u16) (first->mWidth - first->mSliceWidth * work->mUnk_48),
+                        first->mHeight);
+    second = gCutParams;
+    width = second->mSecondWidth;
+    if (width == 0) {
         return;
     }
-    SetImagePictureRect(v1->mUnk_20, v7->mUnk_0a, v7->mUnk_0c, (u16) (v8 - v7->mUnk_14 * v1->mUnk_48), v7->mUnk_10);
+    SetImagePictureRect(work->mUnk_20, second->mSecondX, second->mSecondY,
+                        (u16) (width - second->mSliceWidth * work->mUnk_48), second->mSecondHeight);
 }
 
-void func_0206ed08(s32 a0, s32 a1, s32 a2) {
-    if (data_02113a08.mUnk_00[a0]) {
+void InitVramPool(s32 pool, s32 count, s32 size) {
+    if (gVramPools.mPools[pool]) {
         return;
     }
-    data_02113a08.mUnk_00[a0] = AllocMemory(a1 * 0x14, 0, 0x10);
-    data_02113a08.mUnk_00[a0]->mUnk_08 = 0;
-    data_02113a08.mUnk_00[a0]->mUnk_0c = a2;
-    data_021139f8[a0] = a1;
+    gVramPools.mPools[pool] = AllocMemory(count * 0x14, 0, 0x10);
+    gVramPools.mPools[pool]->mOffset = 0;
+    gVramPools.mPools[pool]->mSize = size;
+    gVramPoolBlockCounts[pool] = count;
 }
 
-void func_0206ecd8(s32 a0) {
-    struct Unk0206eaec *v1;
+void FreeVramPool(s32 pool) {
+    struct VramBlock *blocks;
 
-    v1 = data_02113a08.mUnk_00[a0];
-    if (!v1) {
+    blocks = gVramPools.mPools[pool];
+    if (!blocks) {
         return;
     }
-    FreeMemory(v1);
-    data_02113a08.mUnk_00[a0] = 0;
+    FreeMemory(blocks);
+    gVramPools.mPools[pool] = NULL;
 }
 
-void func_0206ecb8(void) {
-    s32 v1;
+void FreeAllVramPools(void) {
+    s32 pool;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        func_0206ecd8(v1);
+    for (pool = 0; pool < 4; pool++) {
+        FreeVramPool(pool);
     }
 }
 
-struct Unk0206eaec *func_0206ebf8(s32 a0, u32 a1) {
-    struct Unk0206eaec *v1;
-    struct Unk0206eaec *v2;
+struct VramBlock *AllocVramBlock(s32 pool, u32 size) {
+    struct VramBlock *block;
+    struct VramBlock *rest;
 
-    v1 = data_02113a08.mUnk_00[a0];
-    if (v1 == 0) {
+    block = gVramPools.mPools[pool];
+    if (block == NULL) {
         OS_Terminate();
     }
     while (TRUE) {
-        if (v1->mUnk_10 == 0) {
-            if (v1->mUnk_0c == a1) {
-                v1->mUnk_10 = 1;
+        if (block->mUsed == FALSE) {
+            if (block->mSize == size) {
+                block->mUsed = TRUE;
                 break;
             }
-            if (v1->mUnk_0c > a1) {
-                v2 = func_0206eb90(a0);
-                v2->mUnk_00 = v1;
-                v2->mUnk_04 = v1->mUnk_04;
-                v2->mUnk_08 = v1->mUnk_08 + a1;
-                v2->mUnk_0c = v1->mUnk_0c - a1;
-                v2->mUnk_10 = 0;
-                if (v1->mUnk_04 != 0) {
-                    v1->mUnk_04->mUnk_00 = v2;
+            if (block->mSize > size) {
+                rest = FindUnusedVramBlock(pool);
+                rest->mPrev = block;
+                rest->mNext = block->mNext;
+                rest->mOffset = block->mOffset + size;
+                rest->mSize = block->mSize - size;
+                rest->mUsed = FALSE;
+                if (block->mNext != NULL) {
+                    block->mNext->mPrev = rest;
                 }
-                v1->mUnk_04 = v2;
-                v1->mUnk_0c = a1;
-                v1->mUnk_10 = 1;
+                block->mNext = rest;
+                block->mSize = size;
+                block->mUsed = TRUE;
                 break;
             }
         }
-        if (v1->mUnk_04 == 0) {
+        if (block->mNext == NULL) {
             OS_Terminate();
         }
-        v1 = v1->mUnk_04;
+        block = block->mNext;
     }
-    return v1;
+    return block;
 }
 
-struct Unk0206eaec *func_0206eb90(s32 a0) {
-    struct Unk0206eaec *p;
-    s32 i;
+struct VramBlock *FindUnusedVramBlock(s32 pool) {
+    struct VramBlock *blocks;
+    s32 index;
 
-    p = data_02113a08.mUnk_00[a0];
-    for (i = 1; i < data_021139f8[a0]; i++) {
-        if (!p[i].mUnk_00) {
-            return &p[i];
+    blocks = gVramPools.mPools[pool];
+    for (index = 1; index < gVramPoolBlockCounts[pool]; index++) {
+        if (!blocks[index].mPrev) {
+            return &blocks[index];
         }
     }
     OS_Terminate();
-    return 0;
+    return NULL;
 }
 
-void func_0206eaec(struct Unk0206eaec *a0) {
-    struct Unk0206eaec *v1;
-    struct Unk0206eaec *v2;
-    struct Unk0206eaec *v3;
-    struct Unk0206eaec *v4;
+void FreeVramBlock(struct VramBlock *block) {
+    struct VramBlock *next;
+    struct VramBlock *after;
+    struct VramBlock *prev;
+    struct VramBlock *follow;
 
-    a0->mUnk_10 = 0;
-    v1 = a0->mUnk_04;
-    if (v1 && v1->mUnk_10 == 0) {
-        v1->mUnk_00 = 0;
-        a0->mUnk_0c = a0->mUnk_0c + a0->mUnk_04->mUnk_0c;
-        a0->mUnk_10 = 0;
-        a0->mUnk_04 = a0->mUnk_04->mUnk_04;
-        v2 = a0->mUnk_04;
-        if (v2) {
-            v2->mUnk_00 = a0;
+    block->mUsed = FALSE;
+    next = block->mNext;
+    if (next && next->mUsed == FALSE) {
+        next->mPrev = NULL;
+        block->mSize = block->mSize + block->mNext->mSize;
+        block->mUsed = FALSE;
+        block->mNext = block->mNext->mNext;
+        after = block->mNext;
+        if (after) {
+            after->mPrev = block;
         }
     }
-    v3 = a0->mUnk_00;
-    if (!v3) {
+    prev = block->mPrev;
+    if (!prev) {
         return;
     }
-    if (v3->mUnk_10 != 0) {
+    if (prev->mUsed != FALSE) {
         return;
     }
-    v3->mUnk_0c = v3->mUnk_0c + a0->mUnk_0c;
-    a0->mUnk_00->mUnk_04 = a0->mUnk_04;
-    v4 = a0->mUnk_04;
-    if (v4) {
-        v4->mUnk_00 = a0->mUnk_00;
+    prev->mSize = prev->mSize + block->mSize;
+    block->mPrev->mNext = block->mNext;
+    follow = block->mNext;
+    if (follow) {
+        follow->mPrev = block->mPrev;
     }
-    a0->mUnk_00 = 0;
+    block->mPrev = NULL;
 }
 
-s32 func_0206eac4(s32 a0) {
-    data_021139dc.mUnk_00 = a0;
-    data_021139dc.mUnk_04 = 0x5d588b65;
-    data_021139dc.mUnk_08 = 0x269ec3;
-    return a0;
+s32 SeedRandom(s32 seed) {
+    gRandomState.mValue = seed;
+    gRandomState.mMultiplier = 0x5d588b65;
+    gRandomState.mIncrement = 0x269ec3;
+    return seed;
 }
 
-struct Unk021139dc *func_0206eab8(void) {
-    return &data_021139dc;
+struct RandomState *GetRandomState(void) {
+    return &gRandomState;
 }
 
-void func_0206ea34(s32 a0, struct PictureFiles *a1) {
-    struct PictureFileNames b0 = {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}};
+void LoadFontFiles(s32 screens, struct PictureFiles *files) {
+    struct PictureFileNames names = {{1, "data/font/obj/font_base00.NCGR", 0, "data/font/obj/font_base00.NCER"}};
 
-    if ((a0 & 1) != 0) {
-        b0.mSource.mTarget = 1;
-        LoadPictureFiles(&b0, a1);
-    } else if ((a0 & 2) != 0) {
-        b0.mSource.mTarget = 2;
-        LoadPictureFiles(&b0, a1);
+    if ((screens & 1) != 0) {
+        names.mSource.mTarget = 1;
+        LoadPictureFiles(&names, files);
+    } else if ((screens & 2) != 0) {
+        names.mSource.mTarget = 2;
+        LoadPictureFiles(&names, files);
     }
-    LoadFontPalette(a0);
+    LoadFontPalette(screens);
 }
 
-void *func_0206e94c(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
+// Writes a number below 100000 as decimal text; padding 1 adds leading zeros, 2 leading spaces.
+void *FormatPaddedNumber(s32 number, s32 padding) {
+    s32 rest;
+    s32 divisor;
+    s32 started;
+    s32 digit;
+    s32 previous;
 
-    v1 = a0;
-    v2 = 0;
-    v3 = 0x2710;
-    func_020537c4(data_021139e8, v2, 0x10);
+    rest = number;
+    started = 0;
+    divisor = 0x2710;
+    func_020537c4(gPaddedNumberText, started, 0x10);
     while (TRUE) {
-        v4 = v1 / v3;
-        if (v4 == 0) {
-            if (v3 == 1 || a1 == 1 || v2 == 1) {
-                func_020537b8(data_021139e8, data_020befd4.mUnk_00[0]);
-            } else if (a1 == 2) {
-                func_020537b8(data_021139e8, data_020befd4.mUnk_28);
+        digit = rest / divisor;
+        if (digit == 0) {
+            if (divisor == 1 || padding == 1 || started == 1) {
+                func_020537b8(gPaddedNumberText, gNumberChars.mDigits[0]);
+            } else if (padding == 2) {
+                func_020537b8(gPaddedNumberText, gNumberChars.mSpace);
             }
         } else {
-            func_020537b8(data_021139e8, data_020befd4.mUnk_00[v4]);
-            v2 = 1;
+            func_020537b8(gPaddedNumberText, gNumberChars.mDigits[digit]);
+            started = 1;
         }
-        v1 = v1 % v3;
-        if (v3 != 1) {
-            v5 = v3;
-            v3 = v5 / 0xa;
+        rest = rest % divisor;
+        if (divisor != 1) {
+            previous = divisor;
+            divisor = previous / 0xa;
             continue;
         }
         break;
     }
-    return data_021139e8;
+    return gPaddedNumberText;
 }
 
-u8 *func_0206e908(void) {
-    TPCalibrateParam b0;
+u8 *InitTouchPanel(void) {
+    TPCalibrateParam calibration;
 
     TP_Init();
-    if (TP_GetUserInfo(&b0) == 0) {
+    if (TP_GetUserInfo(&calibration) == 0) {
         OS_Terminate();
     } else {
-        TP_SetCalibrateParam(&b0);
+        TP_SetCalibrateParam(&calibration);
     }
-    data_02113994 = 0;
-    return &data_02113994;
+    gTouchSampling = FALSE;
+    return &gTouchSampling;
 }
 
-u8 *func_0206e8b4(void) {
-    TP_RequestAutoSamplingStartAsync(0, 4, data_021139b4, 5);
+u8 *StartTouchSampling(void) {
+    TP_RequestAutoSamplingStartAsync(0, 4, gTouchSampleBuffer, 5);
     TP_WaitBusy(2);
     if (TP_CheckError(2) != 0) {
         OS_Terminate();
     }
-    data_02113994 = 1;
-    return &data_02113994;
+    gTouchSampling = TRUE;
+    return &gTouchSampling;
 }
 
-void func_0206e77c(void) {
-    TPData b0;
+void UpdateTouch(void) {
+    TPData sample;
 
-    data_0211399c.mUnk_08 = data_0211399c.mUnk_00;
-    data_0211399c.mUnk_0a = data_0211399c.mUnk_02;
-    data_0211399c.mUnk_0c = data_0211399c.mUnk_04;
-    data_0211399c.mUnk_0e = data_0211399c.mUnk_06;
-    if (data_02113994 == 0) {
-        data_0211399c.mUnk_06 = 0;
-        data_0211399c.mUnk_04 = data_0211399c.mUnk_06;
-        data_0211399c.mUnk_02 = data_0211399c.mUnk_04;
-        data_0211399c.mUnk_00 = data_0211399c.mUnk_02;
+    gTouch.mPrevX = gTouch.mX;
+    gTouch.mPrevY = gTouch.mY;
+    gTouch.mPrevTouch = gTouch.mTouch;
+    gTouch.mPrevValidity = gTouch.mValidity;
+    if (gTouchSampling == FALSE) {
+        gTouch.mValidity = 0;
+        gTouch.mTouch = gTouch.mValidity;
+        gTouch.mY = gTouch.mTouch;
+        gTouch.mX = gTouch.mY;
         return;
     }
-    func_0200a46c(&b0);
-    if (b0.mTouch == 0) {
-        data_0211399c.mUnk_06 = 0;
-        data_0211399c.mUnk_04 = data_0211399c.mUnk_06;
-        data_0211399c.mUnk_02 = data_0211399c.mUnk_04;
-        data_0211399c.mUnk_00 = data_0211399c.mUnk_02;
+    func_0200a46c(&sample);
+    if (sample.mTouch == 0) {
+        gTouch.mValidity = 0;
+        gTouch.mTouch = gTouch.mValidity;
+        gTouch.mY = gTouch.mTouch;
+        gTouch.mX = gTouch.mY;
     } else {
-        if (b0.mValidity != 0) {
-            data_0211399c.mUnk_06 = 0;
-            data_0211399c.mUnk_04 = data_0211399c.mUnk_06;
-            data_0211399c.mUnk_02 = data_0211399c.mUnk_04;
-            data_0211399c.mUnk_00 = data_0211399c.mUnk_02;
+        if (sample.mValidity != 0) {
+            gTouch.mValidity = 0;
+            gTouch.mTouch = gTouch.mValidity;
+            gTouch.mY = gTouch.mTouch;
+            gTouch.mX = gTouch.mY;
         } else {
-            *(TPData *) &data_0211399c = b0;
+            *(TPData *) &gTouch = sample;
         }
     }
-    *(TPData *) &data_0211399c.mUnk_10 = *(TPData *) &data_0211399c;
-    if (data_0211399c.mUnk_0c == 1) {
-        data_0211399c.mUnk_14 = 0;
+    *(TPData *) &gTouch.mPressedX = *(TPData *) &gTouch;
+    if (gTouch.mPrevTouch == 1) {
+        gTouch.mPressed = 0;
     }
-    func_0206e6a4();
+    UpdateTouchMoveBits();
 }
 
-struct Unk0211399c *func_0206e770(void) {
-    return &data_0211399c;
+struct TouchState *GetTouch(void) {
+    return &gTouch;
 }
 
-struct Unk021139ac *func_0206e764(void) {
-    return (struct Unk021139ac *) &data_0211399c.mUnk_10;
+// The touch record whose touch flag is set only on the first frame of a touch.
+struct TouchPoint *GetPressedTouch(void) {
+    return (struct TouchPoint *) &gTouch.mPressedX;
 }
 
-void func_0206e6a4(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void UpdateTouchMoveBits(void) {
+    s32 touched;
+    s32 prevX;
+    s32 curX;
+    s32 prevY;
+    s32 curY;
 
-    v1 = data_0211399c.mUnk_04;
-    data_02113998 = 0;
-    if (v1 == 0) {
+    touched = gTouch.mTouch;
+    gTouchMoveBits = 0;
+    if (touched == 0) {
         return;
     }
-    if (data_0211399c.mUnk_0c == 0) {
+    if (gTouch.mPrevTouch == 0) {
         return;
     }
-    if (data_0211399c.mUnk_06 != 0) {
+    if (gTouch.mValidity != 0) {
         return;
     }
-    if (data_0211399c.mUnk_0e != 0) {
+    if (gTouch.mPrevValidity != 0) {
         return;
     }
-    v2 = data_0211399c.mUnk_08;
-    v3 = data_0211399c.mUnk_00;
-    if (v3 > v2 + 1) {
-        data_02113998 |= 8;
-    } else if (v3 < v2 - 1) {
-        data_02113998 |= 4;
+    prevX = gTouch.mPrevX;
+    curX = gTouch.mX;
+    if (curX > prevX + 1) {
+        gTouchMoveBits |= 8;
+    } else if (curX < prevX - 1) {
+        gTouchMoveBits |= 4;
     }
-    v4 = data_0211399c.mUnk_0a;
-    v5 = data_0211399c.mUnk_02;
-    if (v5 > v4 + 1) {
-        data_02113998 |= 2;
+    prevY = gTouch.mPrevY;
+    curY = gTouch.mY;
+    if (curY > prevY + 1) {
+        gTouchMoveBits |= 2;
         return;
     }
-    if (v5 < v4 - 1) {
-        data_02113998 |= 1;
+    if (curY < prevY - 1) {
+        gTouchMoveBits |= 1;
     }
 }

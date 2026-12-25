@@ -118,8 +118,8 @@ void func_02044204(void) {
     s32 v8;
 
     v1 = GetCurrentTask();
-    func_0206e770();
-    func_0206e764();
+    GetTouch();
+    GetPressedTouch();
     if (IsPicturePressed(data_0210e8a0[0x1e], 0) != 0) {
         PlaySoundEffect(1);
         SetPictureCell(data_0210e8a0[0x1e], 0xf);
@@ -191,12 +191,12 @@ void func_02044204(void) {
     func_02043e8c();
 }
 
-static inline u16 func_02043f44_inline(struct Unk021139dc *v1, u16 v2) {
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
+static inline u16 func_02043f44_inline(struct RandomState *v1, u16 v2) {
+    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
     if (v2 == 0) {
-        return v1->mUnk_00 >> 0x10;
+        return v1->mValue >> 0x10;
     }
-    return (u32) ((v1->mUnk_00 >> 0x10) * v2) >> 0x10;
+    return (u32) ((v1->mValue >> 0x10) * v2) >> 0x10;
 }
 
 void func_02043f44(s32 a0) {
@@ -213,7 +213,7 @@ void func_02043f44(s32 a0) {
 
     v1 = a0;
     v2 = GetCurrentTask();
-    func_0206e770();
+    GetTouch();
     v3 = -1;
     if (v2->mUnk_30 < 0x1e) {
         v4 = 0;
@@ -233,13 +233,13 @@ void func_02043f44(s32 a0) {
                         if (v4 != 0) {
                             SetPictureCell(data_0210e8a0[v3], v4 + 8);
                         } else {
-                            SetPictureAnim(data_0210e8a0[v3], func_02043f44_inline(func_0206eab8(), 2));
+                            SetPictureAnim(data_0210e8a0[v3], func_02043f44_inline(GetRandomState(), 2));
                         }
                         do {
                             data_0210e8a0[v3]->mX = data_020b855c[data_0210e7d4].mUnk_06 - 0x40 +
-                                                    func_02043f44_inline(func_0206eab8(), 0x80);
+                                                    func_02043f44_inline(GetRandomState(), 0x80);
                             data_0210e8a0[v3]->mY = data_020b855c[data_0210e7d4].mUnk_08 - 0x40 +
-                                                    func_02043f44_inline(func_0206eab8(), 0x80);
+                                                    func_02043f44_inline(GetRandomState(), 0x80);
                             v11 = data_0210e8a0[v3];
                         } while (func_02043bd8(v11->mX, v11->mY) == 0);
                         data_0210e7d8[v2->mUnk_30] = v3;
@@ -334,24 +334,24 @@ s32 func_02043db4(void) {
 
 void func_02043c30(void) {
     struct Unk02044204Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v6;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    if (v2->mUnk_04 != 1) {
+    v2 = GetTouch();
+    if (v2->mTouch != 1) {
         data_0210e7d8[v1->mUnk_30 - 1] = v1->mUnk_32;
         data_0210e8a0[v1->mUnk_32]->mPriority = 0x21 - (v1->mUnk_30 - 1);
         v1->mUnk_00 = func_02044204;
         return;
     }
-    if (func_02043bd8(v2->mUnk_00, v2->mUnk_02) != 0) {
-        data_0210e8a0[v1->mUnk_32]->mX = v2->mUnk_00;
-        data_0210e8a0[v1->mUnk_32]->mY = v2->mUnk_02;
+    if (func_02043bd8(v2->mX, v2->mY) != 0) {
+        data_0210e8a0[v1->mUnk_32]->mX = v2->mX;
+        data_0210e8a0[v1->mUnk_32]->mY = v2->mY;
         return;
     }
-    v6 = FX_Atan2Idx((s16) (v2->mUnk_02 - data_020b855c[data_0210e7d4].mUnk_08),
-                     (s16) (v2->mUnk_00 - data_020b855c[data_0210e7d4].mUnk_06)) >>
+    v6 = FX_Atan2Idx((s16) (v2->mY - data_020b855c[data_0210e7d4].mUnk_08),
+                     (s16) (v2->mX - data_020b855c[data_0210e7d4].mUnk_06)) >>
          4 << 1;
     data_0210e8a0[v1->mUnk_32]->mX =
         data_020b855c[data_0210e7d4].mUnk_06 + (data_0207c53c->mUnk_00[v6 + 1] << 6) / 0x1000;
@@ -370,7 +370,7 @@ void func_02043ba4(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -391,8 +391,8 @@ void func_02043afc(void) {
     func_020439f0();
     func_0204395c();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_020438c4, 0x10);

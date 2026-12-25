@@ -55,9 +55,9 @@ void AdvanceSeparateStockControl(void) {
     struct Unk020d3328 *cooking;
     struct SeparateStockControlWork *work;
     s32 value;
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
 
-    touch = func_0206e770();
+    touch = GetTouch();
     cooking = func_020197fc();
     work = GetCurrentTask();
     switch (work->mState) {
@@ -77,8 +77,8 @@ void AdvanceSeparateStockControl(void) {
             break;
         case 3:
             if (IsPicturePressed(work->mPictures[0], 0) != 0) {
-                work->mTouchStartX = touch->mUnk_00;
-                work->mTouchStartY = touch->mUnk_02;
+                work->mTouchStartX = touch->mX;
+                work->mTouchStartY = touch->mY;
                 work->mLevelFrames = 0;
                 work->mState++;
                 return;
@@ -88,8 +88,8 @@ void AdvanceSeparateStockControl(void) {
             }
             break;
         case 4:
-            if (touch->mUnk_04 == 1 && touch->mUnk_02 < 0x93) {
-                value = (touch->mUnk_02 - work->mTouchStartY) * 0xb6;
+            if (touch->mTouch == 1 && touch->mY < 0x93) {
+                value = (touch->mY - work->mTouchStartY) * 0xb6;
                 if (value < -0x42d4) {
                     value = -0x42d4;
                 }

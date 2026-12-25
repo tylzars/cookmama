@@ -112,22 +112,22 @@ void func_0206c1fc(void) {
 
 void func_0206c124(void) {
     struct Unk0206c030V *v1;
-    struct Unk021139ac *v2;
+    struct TouchPoint *v2;
     struct Rect b0;
     struct Rect b8;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e764();
+    v2 = GetPressedTouch();
     if (v1->mUnk_56 == 0) {
         v1->mUnk_38->mX = 0x30;
         v1->mUnk_38->mY = 0x60;
         v1->mUnk_56 = 1;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mPressed != 1) {
         return;
     }
-    b0.mLeft = b0.mRight = v2->mUnk_00;
-    b0.mTop = b0.mBottom = v2->mUnk_02;
+    b0.mLeft = b0.mRight = v2->mX;
+    b0.mTop = b0.mBottom = v2->mY;
     b8.mLeft = -0x10;
     b8.mRight = 0x70;
     b8.mTop = 0x20;
@@ -145,7 +145,7 @@ void func_0206c030(void) {
     struct Unk0206c030V *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (v1->mUnk_56 == 0) {
         v1->mUnk_48 = 2;
         v1->mUnk_38->mX = 0xe0;
@@ -177,27 +177,27 @@ void func_0206c030(void) {
 void func_0206be8c(void) {
     struct Unk0206c030V *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     u32 v4;
     u32 v5;
     u32 v6;
     u32 v7;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_50;
     if (v2 == 0) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             return;
         }
-        v4 = v3->mUnk_00;
+        v4 = v3->mX;
         if (v4 > 0x50) {
             return;
         }
         if (v4 < 0x40) {
             return;
         }
-        v5 = v3->mUnk_02;
+        v5 = v3->mY;
         if (v5 < 0x30) {
             return;
         }
@@ -206,22 +206,22 @@ void func_0206be8c(void) {
         }
         v1->mUnk_1c->mUnk_20 = 1;
         v1->mUnk_50 = 1;
-        v1->mUnk_52 = v3->mUnk_00;
+        v1->mUnk_52 = v3->mX;
         return;
     }
     if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             v1->mUnk_50 = 0;
             v1->mUnk_1c->mUnk_20 = 3;
             return;
         }
-        v6 = v3->mUnk_00;
+        v6 = v3->mX;
         if (v6 < v1->mUnk_52) {
             v1->mUnk_50 = 0;
             v1->mUnk_1c->mUnk_20 = 3;
             return;
         }
-        v7 = v3->mUnk_02;
+        v7 = v3->mY;
         if (v7 >= 0x30 && v7 <= 0x60) {
             if (v6 >= 0x78) {
                 SetPictureAnim(v1->mUnk_20[0], 0);
@@ -230,7 +230,7 @@ void func_0206be8c(void) {
                 v1->mUnk_20[0]->mAlpha = 0x1f;
                 v1->mUnk_50 = 2;
             }
-            v1->mUnk_52 = v3->mUnk_00;
+            v1->mUnk_52 = v3->mX;
             return;
         }
         v1->mUnk_50 = 0;
@@ -249,27 +249,27 @@ void func_0206be8c(void) {
 void func_0206bcf4(void) {
     struct Unk0206c030V *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     u32 v4;
     u32 v5;
     u32 v6;
     u32 v7;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_50;
     if (v2 == 0) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             return;
         }
-        v4 = v3->mUnk_00;
+        v4 = v3->mX;
         if (v4 < 0xb0) {
             return;
         }
         if (v4 > 0xc0) {
             return;
         }
-        v5 = v3->mUnk_02;
+        v5 = v3->mY;
         if (v5 < 0x30) {
             return;
         }
@@ -278,22 +278,22 @@ void func_0206bcf4(void) {
         }
         v1->mUnk_1c->mUnk_20 = 1;
         v1->mUnk_50 = 1;
-        v1->mUnk_52 = v3->mUnk_00;
+        v1->mUnk_52 = v3->mX;
         return;
     }
     if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             v1->mUnk_50 = 0;
             v1->mUnk_1c->mUnk_20 = 3;
             return;
         }
-        v6 = v3->mUnk_00;
+        v6 = v3->mX;
         if (v6 > v1->mUnk_52) {
             v1->mUnk_50 = 0;
             v1->mUnk_1c->mUnk_20 = 3;
             return;
         }
-        v7 = v3->mUnk_02;
+        v7 = v3->mY;
         if (v7 >= 0x30 && v7 <= 0x60) {
             if (v6 <= 0x88) {
                 SetPictureAnim(v1->mUnk_20[1], 2);
@@ -302,7 +302,7 @@ void func_0206bcf4(void) {
                 v1->mUnk_20[1]->mAlpha = 0x1f;
                 v1->mUnk_50 = 2;
             }
-            v1->mUnk_52 = v3->mUnk_00;
+            v1->mUnk_52 = v3->mX;
             return;
         }
         v1->mUnk_50 = 0;
@@ -425,8 +425,8 @@ void func_0206b9b4(void) {
     func_0206b8d4();
     func_0206b854();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0206b714, 0x10);
     v1->mUpdateCallback = func_0206b978;
@@ -483,7 +483,7 @@ void func_0206b854(void) {
     LoadPictureFiles(&b0[1], data_021133e8);
     LoadPictureFiles(&b0[2], data_02113450);
     func_020383bc(0);
-    func_0206ea34(2, data_021134b8);
+    LoadFontFiles(2, data_021134b8);
 }
 
 void func_0206b820(void) {
@@ -520,6 +520,6 @@ void func_0206b714(void) {
         v4->mUnk_28 = v3;
     }
     v1->mUnk_24 = (struct Unk0206ac78Y *) AddTask(func_0206ad64, 0x10);
-    AddTask(func_0206e510, 0x15);
+    AddTask(StartMicTask, 0x15);
     v1->mUnk_00 = func_0206b5f4;
 }

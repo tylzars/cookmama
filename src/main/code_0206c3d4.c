@@ -150,8 +150,8 @@ void func_0206cad8(void) {
     func_0206c9f8();
     func_0206c970();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0206c8d4, 0x10);
     v1->mUnk_00 = func_0206ca9c;
@@ -211,7 +211,7 @@ void func_0206c970(void) {
     LoadPictureFiles(&v1[2], &data_021135f4);
     LoadPictureFiles(&v1[3], &data_0211365c);
     func_020383bc(0);
-    func_0206ea34(2, &data_021136c4);
+    LoadFontFiles(2, &data_021136c4);
 }
 
 void func_0206c93c(void) {

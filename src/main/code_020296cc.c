@@ -212,7 +212,7 @@ void AdvanceInitializeConfirm(void) {
     s32 state;
     struct InitializeConfirmWork *work;
 
-    func_0206e764();
+    GetPressedTouch();
     func_020197fc();
     work = GetCurrentTask();
     state = work->mState;
@@ -275,7 +275,7 @@ void AdvanceSendDemo(void) {
     s32 secondIndex;
     s32 waited;
 
-    func_0206e764();
+    GetPressedTouch();
     func_020197fc();
     work = GetCurrentTask();
     state = work->mState;

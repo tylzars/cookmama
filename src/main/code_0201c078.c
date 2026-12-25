@@ -25,7 +25,7 @@ void AdvanceStepSelect(void) {
     struct Unk020a7358 *recipe;
     struct Unk0210bc6c *picture;
 
-    func_0206e764();
+    GetPressedTouch();
     work = GetCurrentTask();
     cooking = func_020197fc();
     switch (work->mState) {

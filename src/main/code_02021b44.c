@@ -19,7 +19,7 @@
 u8 gStepResultOj01Files[104];
 
 void AdvanceStepResult(void) {
-    struct Unk021139ac *touch;
+    struct TouchPoint *touch;
     struct Unk020d3328 *cooking;
     struct StepResultWork *work;
     s32 state;
@@ -39,7 +39,7 @@ void AdvanceStepResult(void) {
     struct Unk0210bc6c *bigPicture;
     s32 cookMode;
 
-    touch = func_0206e764();
+    touch = GetPressedTouch();
     cooking = func_020197fc();
     work = GetCurrentTask();
     state = work->mState;
@@ -232,7 +232,7 @@ void AdvanceStepResult(void) {
             if (work->mStateFrames >= 0x12c) {
                 cooking->mUnk_1a = 3;
             }
-            if (touch->mUnk_04 == 1 && work->mStateFrames >= 0x3c) {
+            if (touch->mPressed == 1 && work->mStateFrames >= 0x3c) {
                 cooking->mUnk_1a = 3;
             }
             if (cooking->mUnk_1a != 3) {

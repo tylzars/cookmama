@@ -11,7 +11,7 @@ struct Unk0206da6cX;
 struct Unk0206da6cY;
 struct Unk0206dbb0Z;
 struct Unk0206de84Z;
-struct Unk0206df94W;
+struct StageMessageWork;
 struct Unk0206df94X;
 struct Unk0206df94Y;
 struct Unk0206df94Z;
@@ -19,7 +19,7 @@ struct Unk0206e0b4Y;
 struct Unk0206e0b4Z;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk02113940;
+struct KeyState;
 struct Unk02113978;
 
 struct Unk0206da6cX {
@@ -51,14 +51,14 @@ struct Unk0206de84Z {
     /* 2c */ s32 mUnk_2c;
 };
 
-struct Unk0206df94W {
+struct StageMessageWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0206df94Z *mUnk_1c;
-    /* 20 */ struct Unk0206df94Y *mUnk_20;
-    /* 24 */ struct Unk0206df94X *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct Unk0206df94Z *mCell0Picture;
+    /* 20 */ struct Unk0206df94Y *mRemainingPicture;
+    /* 24 */ struct Unk0206df94X *mCell1Picture;
+    /* 28 */ s32 mStateFrames;
 };
 
 struct Unk0206df94X {
@@ -95,11 +95,11 @@ struct Unk0206e0b4Z {
     /* e */ u16 mUnk_0e;
 };
 
-struct Unk02113940 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct KeyState {
+    /* 0 */ u16 mDown;
+    /* 2 */ u16 mPressed;
+    /* 4 */ u16 mRepeat;
+    /* 6 */ u16 mPressedOrRepeat;
 };
 
 struct Unk02113978 {
@@ -112,47 +112,47 @@ struct Unk02113978 {
     /* 18 */ s32 mUnk_18;
 };
 
-extern void (*data_021138d4)();
-extern struct PictureFiles data_021138d8;
-extern struct Unk02113940 data_02113940;
-extern u16 data_02113948[];
-extern s8 data_02113960;
-extern struct Unk0202e6ac *data_02113964;
-extern s32 data_02113968;
-extern PMSleepCallbackInfo data_0211396c;
-extern struct Unk02113978 data_02113978;
+extern void (*gStageMessageNextScene)();
+extern struct PictureFiles gStageMessageFiles;
+extern struct KeyState gKeys;
+extern u16 gKeyHeldFrames[];
+extern s8 gMicSample;
+extern struct Unk0202e6ac *gMicSampleBuffer;
+extern s32 gMicWaitFrames;
+extern PMSleepCallbackInfo gMicSleepCallbackInfo;
+extern struct Unk02113978 gMicAutoParam;
 
-void func_0206da6c(void);
-void func_0206dbb0(s32 a0, s32 a1);
-void func_0206dc78(s32 a0);
-void func_0206dc88(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_0206dd34(s32 a0, s32 a1, s32 a2);
-void func_0206dd48(s32 a0, s32 a1);
-void func_0206dd58(s32 a0, s32 a1, s32 a2);
-void func_0206dd6c(s32 a0, s32 a1);
-void func_0206dd7c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_0206de68(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_0206de84(void *a0, s32 a1);
-void func_0206df04(s32 a0);
-void func_0206df1c(void *a0);
-void func_0206df2c(void);
-void func_0206df94(void);
-void func_0206e090(void);
-void func_0206e0b4(void);
-void func_0206e1bc(void);
-void func_0206e1dc(void);
-void func_0206e1f0(void);
-s32 func_0206e238(void);
-void func_0206e294(void);
-void func_0206e2ac(void);
-void func_0206e2e8(void);
-s32 func_0206e37c(s32 a0);
-void func_0206e390(void);
-void func_0206e494(void);
-void func_0206e510(void);
-s32 func_0206e53c(void);
-void func_0206e54c(void);
-void func_0206e5b0(void);
-void func_0206e5d4(void);
-void func_0206e630(void);
-void func_0206e644(void);
+void UpdateYaji(void);
+void SetYajiStateEx(s32 state, s32 slot);
+void SetYajiState(s32 state);
+void ShowYajiAnimEx(s32 x, s32 y, s32 anim, s32 slot);
+void ShowYajiAnim8Ex(s32 x, s32 y, s32 slot);
+void ShowYajiAnim8(s32 x, s32 y);
+void ShowYajiAnim0Ex(s32 x, s32 y, s32 slot);
+void ShowYajiAnim0(s32 x, s32 y);
+void ShowYajiEx(s32 x, s32 y, s32 cell, s32 anim, s32 slot);
+void ShowYaji(s32 x, s32 y, s32 cell, s32 anim);
+void CreateYaji(void *files, s32 slot);
+void CreateSharedYaji(s32 slot);
+void CreateFirstYaji(void *files);
+void LoadYaji(void);
+void StageMessagePopIn(void);
+void StageMessageWaitFadeIn(void);
+void StageMessageCreatePictures(void);
+void StageMessageStart(void);
+void StageMessageRelease(void);
+void StageMessageLoad(void);
+s32 StageMessageInitDisplay(void);
+void StageMessageExit(void);
+void StageMessageUpdate(void);
+void StageMessageInit(void);
+s32 GetKeys(s32 index);
+void UpdateKeyPressAndRepeat(void);
+void UpdateKeys(void);
+void StartMicTask(void);
+s32 GetMicSample(void);
+void UpdateMicSample(void);
+void StopMicSampling(void);
+void StartMicSampling(void);
+void ResetMicWaitFrames(void);
+void InitMic(void);

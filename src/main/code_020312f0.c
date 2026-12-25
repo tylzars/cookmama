@@ -90,7 +90,7 @@ void func_02031a8c(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -105,8 +105,8 @@ void func_02031a00(void) {
     func_02031918();
     func_02031878();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(NULL);
     AddTask(func_020317b8, 0x10);

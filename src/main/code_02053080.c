@@ -62,7 +62,7 @@ void func_020537e8(void) {
     struct Unk0210bc6c *v18;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if ((v1->mUnk_3c & 0x100) != 0) {
         v2 = data_02110ffc.mUnk_a8;
         v2->mScaleX = v2->mScaleX + 0x50;
@@ -174,8 +174,8 @@ void func_020536b0(void) {
     func_02053608();
     func_02053524();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_02053408, 0x10);
@@ -251,8 +251,8 @@ void func_020534f0(void) {
 void func_02053408(void) {
     struct Unk02053408Z *v1;
     s32 v2;
-    struct Unk021139dc *v3;
-    struct Unk021139dc *v4;
+    struct RandomState *v3;
+    struct RandomState *v4;
 
     v1 = GetCurrentTask();
     v1->mUnk_20 = 0;
@@ -260,13 +260,13 @@ void func_02053408(void) {
     v1->mUnk_28 = 0;
     v2 = data_02110da8;
     if (v2 == 0 || v2 == 3) {
-        v3 = func_0206eab8();
-        v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-        v1->mUnk_26 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 4) >> 0x10) + 7;
+        v3 = GetRandomState();
+        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
+        v1->mUnk_26 = (u16) ((u32) ((v3->mValue >> 0x10) * 4) >> 0x10) + 7;
     } else {
-        v4 = func_0206eab8();
-        v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-        v1->mUnk_26 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0xe) >> 0x10) + 0xa;
+        v4 = GetRandomState();
+        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
+        v1->mUnk_26 = (u16) ((u32) ((v4->mValue >> 0x10) * 0xe) >> 0x10) + 0xa;
     }
     func_020533b8();
     func_02053080();

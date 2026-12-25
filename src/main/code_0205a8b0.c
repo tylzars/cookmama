@@ -195,16 +195,16 @@ void func_0205a8b0(void) {
     s32 v1;
     s32 v5;
     s32 v10;
-    struct Unk021139dc *v11;
+    struct RandomState *v11;
     u16 v12;
     s32 v13;
     s16 v14;
     s16 v15;
     s16 v16;
     s32 v17;
-    struct Unk021139dc *v18;
+    struct RandomState *v18;
     s32 v19;
-    struct Unk021139dc *v20;
+    struct RandomState *v20;
     struct Unk0210bc6c *v21;
     struct Unk0210bc6c *v22;
     s32 v23;
@@ -214,9 +214,9 @@ void func_0205a8b0(void) {
     struct Unk0210bc6c *v27;
     struct Unk0210bc6c *v28;
     struct Unk0210bc6c *v29;
-    struct Unk021139dc *v30;
+    struct RandomState *v30;
     s32 v31;
-    struct Unk021139dc *v32;
+    struct RandomState *v32;
     struct Unk0210bc6c *v33;
     struct Unk0210bc6c *v34;
     s32 v35;
@@ -244,9 +244,9 @@ void func_0205a8b0(void) {
         } else if (v2->mUnk_34 >= 0x10 && v1 == 1) {
             continue;
         }
-        v11 = func_0206eab8();
-        v11->mUnk_00 = v11->mUnk_04 * v11->mUnk_00 + v11->mUnk_08;
-        v12 = (u16) ((u32) ((v11->mUnk_00 >> 0x10) * 4) >> 0x10);
+        v11 = GetRandomState();
+        v11->mValue = v11->mMultiplier * v11->mValue + v11->mIncrement;
+        v12 = (u16) ((u32) ((v11->mValue >> 0x10) * 4) >> 0x10);
         v2->mUnk_1c = CreatePicture(1, &data_02111d5c, 0, v12, 1);
         v2->mUnk_20 = CreatePicture(1, &data_02111d5c, 0, v12 + 4, 1);
         v2->mUnk_1c->mX = v2->mUnk_24 - 4;
@@ -293,12 +293,12 @@ void func_0205a8b0(void) {
                 v46->mScaleX = v46->mScaleY;
             }
         } else if (v17 == 0xa || v17 == 0xd) {
-            v30 = func_0206eab8();
-            v30->mUnk_00 = v30->mUnk_04 * v30->mUnk_00 + v30->mUnk_08;
-            v31 = (u16) ((u32) ((v30->mUnk_00 >> 0x10) * 3) >> 0x10) << 1;
-            v32 = func_0206eab8();
-            v32->mUnk_00 = v32->mUnk_04 * v32->mUnk_00 + v32->mUnk_08;
-            if ((u16) ((u32) ((v32->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
+            v30 = GetRandomState();
+            v30->mValue = v30->mMultiplier * v30->mValue + v30->mIncrement;
+            v31 = (u16) ((u32) ((v30->mValue >> 0x10) * 3) >> 0x10) << 1;
+            v32 = GetRandomState();
+            v32->mValue = v32->mMultiplier * v32->mValue + v32->mIncrement;
+            if ((u16) ((u32) ((v32->mValue >> 0x10) * 2) >> 0x10) != 0) {
                 v31 *= -1;
             }
             v33 = v2->mUnk_1c;
@@ -329,12 +329,12 @@ void func_0205a8b0(void) {
                 v39->mScaleX = v39->mScaleY;
             }
         } else {
-            v18 = func_0206eab8();
-            v18->mUnk_00 = v18->mUnk_04 * v18->mUnk_00 + v18->mUnk_08;
-            v19 = (u16) ((u32) ((v18->mUnk_00 >> 0x10) * 3) >> 0x10) << 2;
-            v20 = func_0206eab8();
-            v20->mUnk_00 = v20->mUnk_04 * v20->mUnk_00 + v20->mUnk_08;
-            if ((u16) ((u32) ((v20->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
+            v18 = GetRandomState();
+            v18->mValue = v18->mMultiplier * v18->mValue + v18->mIncrement;
+            v19 = (u16) ((u32) ((v18->mValue >> 0x10) * 3) >> 0x10) << 2;
+            v20 = GetRandomState();
+            v20->mValue = v20->mMultiplier * v20->mValue + v20->mIncrement;
+            if ((u16) ((u32) ((v20->mValue >> 0x10) * 2) >> 0x10) != 0) {
                 v19 *= -1;
             }
             v21 = v2->mUnk_1c;

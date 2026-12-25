@@ -145,7 +145,7 @@ void func_02078b4c(s32 a0, s32 a1) {
 }
 
 void func_02078b40(struct Unk0207b900 *a0, s32 a1, s32 a2) {
-    func_0207b900(a0, a1, a2);
+    SetRendererFlip(a0, a1, a2);
 }
 
 u16 *func_02078b38(struct Unk0202e848 *a0) {
@@ -153,5 +153,5 @@ u16 *func_02078b38(struct Unk0202e848 *a0) {
 }
 
 void func_02078b2c(struct Unk0207ba00 *a0, struct Unk020781c0B *a1, struct Unk020780bcB *a2) {
-    func_0207ba00(a0, a1, a2);
+    SetRendererProxies(a0, a1, a2);
 }

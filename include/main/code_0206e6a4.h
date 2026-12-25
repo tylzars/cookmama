@@ -9,21 +9,21 @@
 #include "main/code_02020c84.h"
 
 struct PictureSource;
-struct Unk0206e94cZ;
-struct Unk0206eaec;
+struct NumberChars;
+struct VramBlock;
 struct Unk0206ed6cZ;
 struct Unk0206ef28Z;
-struct Unk020bf1b4;
+struct CutParams;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0211399c;
-struct Unk021139ac;
-struct Unk021139dc;
-struct Unk02113a08;
+struct TouchState;
+struct TouchPoint;
+struct RandomState;
+struct VramPoolTable;
 
-struct Unk0206e94cZ {
-    /* 00 */ char *mUnk_00[10];
-    /* 28 */ char *mUnk_28;
+struct NumberChars {
+    /* 00 */ char *mDigits[10];
+    /* 28 */ char *mSpace;
 };
 
 struct Unk0206ed6cZ {
@@ -36,64 +36,64 @@ struct Unk0206ed6cZ {
 
 struct Unk0206ef28Z {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[13];
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
 };
 
-struct Unk020bf1b4 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+struct CutParams {
+    /* 00 */ s16 mClockFrameCount;
+    /* 02 */ s16 mX;
+    /* 04 */ s16 mY;
+    /* 06 */ u16 mWidth;
+    /* 08 */ u16 mHeight;
+    /* 0a */ s16 mSecondX;
+    /* 0c */ s16 mSecondY;
+    /* 0e */ u16 mSecondWidth;
+    /* 10 */ u16 mSecondHeight;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
+    /* 14 */ u16 mSliceWidth;
     /* 16 */ u8 pad_16[0x2];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
+    /* 18 */ u16 mDistancePerCut;
+    /* 1a */ u16 mUseRandomDistance;
+    /* 1c */ u16 mCutLimit;
+    /* 1e */ u16 mPieceOffsetY;
 };
 
-struct Unk02113a08 {
-    /* 0 */ struct Unk0206eaec *mUnk_00[4];
+struct VramPoolTable {
+    /* 0 */ struct VramBlock *mPools[4];
 };
 
-extern struct Unk0206e94cZ data_020befd4;
-extern u8 data_02113994;
-extern u8 data_02113998;
-extern struct Unk0211399c data_0211399c;
-extern TPData data_021139b4[];
-extern struct Unk021139dc data_021139dc;
-extern char data_021139e8[];
-extern s32 data_021139f8[];
-extern struct Unk02113a08 data_02113a08;
-extern void (*data_02113a18)();
-extern s32 data_02113a1c;
-extern struct Unk020bf1b4 *data_02113a20;
-extern struct PictureFiles data_02113a8c;
+extern struct NumberChars gNumberChars;
+extern u8 gTouchSampling;
+extern u8 gTouchMoveBits;
+extern struct TouchState gTouch;
+extern TPData gTouchSampleBuffer[];
+extern struct RandomState gRandomState;
+extern char gPaddedNumberText[];
+extern s32 gVramPoolBlockCounts[];
+extern struct VramPoolTable gVramPools;
+extern void (*gCutNextScene)();
+extern s32 gCutKind;
+extern struct CutParams *gCutParams;
+extern struct PictureFiles gCutSp10Files;
 
-void func_0206e6a4(void);
-struct Unk021139ac *func_0206e764(void);
-struct Unk0211399c *func_0206e770(void);
-void func_0206e77c(void);
-u8 *func_0206e8b4(void);
-u8 *func_0206e908(void);
-void *func_0206e94c(s32 a0, s32 a1);
-void func_0206ea34(s32 a0, struct PictureFiles *a1);
-struct Unk021139dc *func_0206eab8(void);
-s32 func_0206eac4(s32 a0);
-void func_0206eaec(struct Unk0206eaec *a0);
-struct Unk0206eaec *func_0206eb90(s32 a0);
-struct Unk0206eaec *func_0206ebf8(s32 a0, u32 a1);
-void func_0206ecb8(void);
-void func_0206ecd8(s32 a0);
-void func_0206ed08(s32 a0, s32 a1, s32 a2);
-void func_0206ed6c(void);
-void func_0206ef28(void);
+void UpdateTouchMoveBits(void);
+struct TouchPoint *GetPressedTouch(void);
+struct TouchState *GetTouch(void);
+void UpdateTouch(void);
+u8 *StartTouchSampling(void);
+u8 *InitTouchPanel(void);
+void *FormatPaddedNumber(s32 number, s32 padding);
+void LoadFontFiles(s32 screens, struct PictureFiles *files);
+struct RandomState *GetRandomState(void);
+s32 SeedRandom(s32 seed);
+void FreeVramBlock(struct VramBlock *block);
+struct VramBlock *FindUnusedVramBlock(s32 pool);
+struct VramBlock *AllocVramBlock(s32 pool, u32 size);
+void FreeAllVramPools(void);
+void FreeVramPool(s32 pool);
+void InitVramPool(s32 pool, s32 count, s32 size);
+void CutSlice(void);
+void CutWaitEnd(void);

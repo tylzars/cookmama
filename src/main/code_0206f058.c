@@ -21,34 +21,34 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-struct PictureFiles data_02113a8c;
+struct PictureFiles gCutSp10Files;
 
-u8 data_020bf374[32] = "data/com/bg/MG_bg01_b00b.NCLR";
-struct PictureFiles data_02113a24;
-struct PictureFiles data_02113af4[1];
+u8 gCutBgPaletteName[32] = "data/com/bg/MG_bg01_b00b.NCLR";
+struct PictureFiles gCutSp00Files;
+struct PictureFiles gCutFontFiles[1];
 
-void func_0206fc90(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void CutUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*next)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02113a18;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02113a18 = 0;
+    task = GetCurrentTask();
+    next = gCutNextScene;
+    if (next != NULL) {
+        task->mNextSceneFunc = next;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gCutNextScene = NULL;
     }
 }
 
-void func_0206fc74(void) {
+void CutExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
-    func_0206facc();
+    CutRelease();
 }
 
-s32 func_0206fbb0(void) {
-    s32 v1;
-    struct BackgroundFileNames b4[2] = {
+s32 CutLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames backgrounds[2] = {
         {{3, "data/com/bg/MG_bg01_b00a.NCGR", "data/com/bg/MG_bg01_b00a.NCLR", "data/com/bg/MG_bg01_b00a.NSCR"},
          0,
          0,
@@ -58,316 +58,321 @@ s32 func_0206fbb0(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4[0], 0);
-    LoadBackground(&b4[1], 0);
-    LoadPaletteRange(0, 1, 5, 5, data_020bf374);
+    LoadBackground(&backgrounds[0], NULL);
+    LoadBackground(&backgrounds[1], NULL);
+    LoadPaletteRange(0, 1, 5, 5, gCutBgPaletteName);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0xc, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_0206fb00(void) {
-    struct PictureFileNames b0[2] = {{{0, 0, "data/yama/sp/MG000_sp00.NCBR", "data/yama/sp/MG000_sp00.NCER",
-                                       "data/yama/sp/MG000_sp00.NANR", "data/yama/sp/MG000_sp00.NCLR"}},
-                                     {{0, 0, "data/yama/sp/MG000_sp10.NCBR", "data/yama/sp/MG000_sp10.NCER",
-                                       "data/yama/sp/MG000_sp10.NANR", "data/yama/sp/MG000_sp10.NCLR", 0, 97280}}};
+void CutLoad(void) {
+    struct PictureFileNames names[2] = {{{0, 0, "data/yama/sp/MG000_sp00.NCBR", "data/yama/sp/MG000_sp00.NCER",
+                                          "data/yama/sp/MG000_sp00.NANR", "data/yama/sp/MG000_sp00.NCLR"}},
+                                        {{0, 0, "data/yama/sp/MG000_sp10.NCBR", "data/yama/sp/MG000_sp10.NCER",
+                                          "data/yama/sp/MG000_sp10.NANR", "data/yama/sp/MG000_sp10.NCLR", 0, 97280}}};
 
-    b0[1].mSource.mNcbrName[0x16] = data_02113a1c + 0x30;
-    b0[1].mSource.mCellsName[0x16] = data_02113a1c + 0x30;
-    b0[1].mSource.mCellAnimsName[0x16] = data_02113a1c + 0x30;
-    b0[1].mSource.mPaletteName[0x16] = data_02113a1c + 0x30;
-    LoadPictureFiles(&b0[0], &data_02113a24);
-    LoadPictureFiles(&b0[1], &data_02113a8c);
+    names[1].mSource.mNcbrName[0x16] = gCutKind + 0x30;
+    names[1].mSource.mCellsName[0x16] = gCutKind + 0x30;
+    names[1].mSource.mCellAnimsName[0x16] = gCutKind + 0x30;
+    names[1].mSource.mPaletteName[0x16] = gCutKind + 0x30;
+    LoadPictureFiles(&names[0], &gCutSp00Files);
+    LoadPictureFiles(&names[1], &gCutSp10Files);
     func_020383bc(0);
-    func_0206ea34(2, data_02113af4);
+    LoadFontFiles(2, gCutFontFiles);
 }
 
-void func_0206facc(void) {
-    s32 v2;
-    struct PictureFiles *v1;
+void CutRelease(void) {
+    s32 index;
+    struct PictureFiles *files;
 
-    v1 = &data_02113a24;
-    v2 = 0;
+    files = &gCutSp00Files;
+    index = 0;
     do {
-        ReleasePictureFiles(v1);
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        ReleasePictureFiles(files);
+        index++;
+        files++;
+    } while (index < 3);
 }
 
-void func_0206fa5c(void) {
-    void (**v1)();
+void CutStart(void) {
+    void (**handler)();
 
-    v1 = GetCurrentTask();
-    func_02019b4c(data_02113af4);
-    func_0206ce78(v1 + 18, data_02113a20->mUnk_1c);
+    handler = GetCurrentTask();
+    func_02019b4c(gCutFontFiles);
+    func_0206ce78(handler + 18, gCutParams->mCutLimit);
     AddTask(func_02038288, 0x15);
-    func_02038394(data_02113a20->mUnk_00);
-    func_0206df1c(&data_02113a24);
-    func_0206f7c4();
-    *v1 = func_0206f56c;
+    func_02038394(gCutParams->mClockFrameCount);
+    CreateFirstYaji(&gCutSp00Files);
+    CutCreatePictures();
+    *handler = CutWaitStart;
 }
 
-void func_0206f7c4(void) {
-    struct Unk0205b34cX *v1;
-    struct Unk020bf1b4 *v2;
-    s32 v3;
-    struct Unk020bf1b4 *v4;
-    struct Unk020bf1b4 *v5;
-    struct Unk020bf1b4 *v6;
+void CutCreatePictures(void) {
+    struct Unk0205b34cX *work;
+    struct CutParams *first;
+    s32 kind;
+    struct CutParams *second;
+    struct CutParams *cutter;
+    struct CutParams *grip;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(2, &data_02113a8c, 0, -1, 0);
-    v1->mUnk_1c->mX = 0x68 - data_02113a20->mUnk_06 / 2;
-    v1->mUnk_1c->mY = 0x54 - data_02113a20->mUnk_08 / 2;
-    v1->mUnk_1c->mPriority = 0x14;
-    v2 = data_02113a20;
-    SetImagePictureRect(v1->mUnk_1c, v2->mUnk_02, v2->mUnk_04, v2->mUnk_06, v2->mUnk_08);
-    v1->mUnk_1c->mQuad->mPaletteNumber = data_02113a20->mUnk_12;
-    if (data_02113a20->mUnk_0e != 0) {
-        v1->mUnk_20 = CreatePicture(2, &data_02113a8c, 0, -1, 0);
-        v1->mUnk_20->mX = v1->mUnk_1c->mX;
-        v3 = data_02113a1c;
-        if (v3 == 1 || v3 == 8) {
-            v1->mUnk_20->mY = 0x56;
+    work = GetCurrentTask();
+    work->mUnk_1c = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
+    work->mUnk_1c->mX = 0x68 - gCutParams->mWidth / 2;
+    work->mUnk_1c->mY = 0x54 - gCutParams->mHeight / 2;
+    work->mUnk_1c->mPriority = 0x14;
+    first = gCutParams;
+    SetImagePictureRect(work->mUnk_1c, first->mX, first->mY, first->mWidth, first->mHeight);
+    work->mUnk_1c->mQuad->mPaletteNumber = gCutParams->mUnk_12;
+    if (gCutParams->mSecondWidth != 0) {
+        work->mUnk_20 = CreatePicture(2, &gCutSp10Files, 0, -1, 0);
+        work->mUnk_20->mX = work->mUnk_1c->mX;
+        kind = gCutKind;
+        if (kind == 1 || kind == 8) {
+            work->mUnk_20->mY = 0x56;
         } else {
-            v1->mUnk_20->mY = data_02113a20->mUnk_08 / 2 + 0x54;
+            work->mUnk_20->mY = gCutParams->mHeight / 2 + 0x54;
         }
-        v1->mUnk_20->mPriority = 0x19;
-        v4 = data_02113a20;
-        SetImagePictureRect(v1->mUnk_20, v4->mUnk_0a, v4->mUnk_0c, v4->mUnk_0e, v4->mUnk_10);
-        v1->mUnk_20->mQuad->mPaletteNumber = data_02113a20->mUnk_12;
+        work->mUnk_20->mPriority = 0x19;
+        second = gCutParams;
+        SetImagePictureRect(work->mUnk_20, second->mSecondX, second->mSecondY, second->mSecondWidth,
+                            second->mSecondHeight);
+        work->mUnk_20->mQuad->mPaletteNumber = gCutParams->mUnk_12;
     }
-    v1->mUnk_24 = CreatePicture(1, &data_02113a24, 0, -1, 0);
-    v5 = data_02113a20;
-    v1->mUnk_24->mX = v5->mUnk_06 / 2 + 0x4c - v5->mUnk_14;
-    v1->mUnk_24->mY = 0x4c;
-    v1->mUnk_24->mPriority = 0xb;
-    v1->mUnk_28 = CreatePicture(1, &data_02113a24, 1, -1, 0);
-    v1->mUnk_28->mX = v1->mUnk_24->mX + 4;
-    v1->mUnk_28->mY = v1->mUnk_24->mY + 4;
-    v1->mUnk_28->mPriority = 0xc;
-    v1->mUnk_28->mAlpha = 8;
-    v1->mUnk_2c = CreatePicture(1, &data_02113a24, 2, -1, 0);
-    v6 = data_02113a20;
-    v1->mUnk_2c->mX = v6->mUnk_06 / 2 + 0x68 - v6->mUnk_14;
-    v1->mUnk_2c->mY = 0x80;
-    v1->mUnk_2c->mPriority = 0xb;
+    work->mUnk_24 = CreatePicture(1, &gCutSp00Files, 0, -1, 0);
+    cutter = gCutParams;
+    work->mUnk_24->mX = cutter->mWidth / 2 + 0x4c - cutter->mSliceWidth;
+    work->mUnk_24->mY = 0x4c;
+    work->mUnk_24->mPriority = 0xb;
+    work->mUnk_28 = CreatePicture(1, &gCutSp00Files, 1, -1, 0);
+    work->mUnk_28->mX = work->mUnk_24->mX + 4;
+    work->mUnk_28->mY = work->mUnk_24->mY + 4;
+    work->mUnk_28->mPriority = 0xc;
+    work->mUnk_28->mAlpha = 8;
+    work->mUnk_2c = CreatePicture(1, &gCutSp00Files, 2, -1, 0);
+    grip = gCutParams;
+    work->mUnk_2c->mX = grip->mWidth / 2 + 0x68 - grip->mSliceWidth;
+    work->mUnk_2c->mY = 0x80;
+    work->mUnk_2c->mPriority = 0xb;
 }
 
-void func_0206f56c(void) {
-    struct Unk0206f058U *v1;
-    s32 v2;
-    struct Unk020bf1b4 *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk021139dc *v8;
-    s32 v9;
-    struct Unk021139dc *v10;
-    s32 v11;
+void CutWaitStart(void) {
+    struct CutWork *work;
+    s32 frame;
+    struct CutParams *params;
+    struct Unk0210bc6c *cutter;
+    s32 remaining;
+    s32 dropY;
+    s32 alpha;
+    struct RandomState *random;
+    s32 extra;
+    struct RandomState *stageRandom;
+    s32 stageExtra;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_4c;
-    if (v2 < 0x1e) {
-        v1->mUnk_4c = v2 + 1;
-        v3 = data_02113a20;
-        v1->mUnk_24->mX = v3->mUnk_06 / 2 + 0x4c - v3->mUnk_14;
-        v4 = v1->mUnk_24;
-        v5 = 0x1e - v1->mUnk_4c;
-        v4->mX = v4->mX - (v5 << 7) / 0x1e;
-        v6 = (0x1e - v1->mUnk_4c) * 0x94;
-        v1->mUnk_24->mY = v6 / 0x1e + 0x4c;
-        v1->mUnk_28->mX = v1->mUnk_24->mX + 4;
-        v1->mUnk_28->mY = v1->mUnk_24->mY + 4;
-        v7 = v1->mUnk_4c * 0x1f;
-        v1->mUnk_2c->mAlpha = v7 / 0x1e;
+    work = GetCurrentTask();
+    frame = work->mStateFrames;
+    if (frame < 0x1e) {
+        work->mStateFrames = frame + 1;
+        params = gCutParams;
+        work->mCutterPicture->mX = params->mWidth / 2 + 0x4c - params->mSliceWidth;
+        cutter = work->mCutterPicture;
+        remaining = 0x1e - work->mStateFrames;
+        cutter->mX = cutter->mX - (remaining << 7) / 0x1e;
+        dropY = (0x1e - work->mStateFrames) * 0x94;
+        work->mCutterPicture->mY = dropY / 0x1e + 0x4c;
+        work->mCutterShadowPicture->mX = work->mCutterPicture->mX + 4;
+        work->mCutterShadowPicture->mY = work->mCutterPicture->mY + 4;
+        alpha = work->mStateFrames * 0x1f;
+        work->mGripPicture->mAlpha = alpha / 0x1e;
         return;
     }
     func_020197fc()->mUnk_1c = 0;
     if (IsIntroPlaying() != 0) {
         return;
     }
-    v1->mUnk_4c = 0;
+    work->mStateFrames = 0;
     func_02038384(1);
-    v1->mUnk_34 = data_02113a20->mUnk_18;
+    work->mDistanceLimit = gCutParams->mDistancePerCut;
     if (func_020197fc()->mUnk_16 == 4) {
-        if (data_02113a20->mUnk_1a != 0) {
-            v10 = func_0206eab8();
-            v10->mUnk_00 = v10->mUnk_04 * v10->mUnk_00 + v10->mUnk_08;
-            v11 = data_02113a20->mUnk_18 * ((u16) (((v10->mUnk_00 >> 0x10) * 2) >> 0x10) + 1);
-            v1->mUnk_34 = v1->mUnk_34 + v11 / 2;
+        if (gCutParams->mUseRandomDistance != 0) {
+            stageRandom = GetRandomState();
+            stageRandom->mValue = stageRandom->mMultiplier * stageRandom->mValue + stageRandom->mIncrement;
+            stageExtra = gCutParams->mDistancePerCut * ((u16) (((stageRandom->mValue >> 0x10) * 2) >> 0x10) + 1);
+            work->mDistanceLimit = work->mDistanceLimit + stageExtra / 2;
         }
-    } else if (data_02113a20->mUnk_1a != 0) {
-        v8 = func_0206eab8();
-        v8->mUnk_00 = v8->mUnk_04 * v8->mUnk_00 + v8->mUnk_08;
-        v9 = data_02113a20->mUnk_18 * (u16) (((v8->mUnk_00 >> 0x10) * 3) >> 0x10);
-        v1->mUnk_34 = v1->mUnk_34 + v9 / 2;
+    } else if (gCutParams->mUseRandomDistance != 0) {
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+        extra = gCutParams->mDistancePerCut * (u16) (((random->mValue >> 0x10) * 3) >> 0x10);
+        work->mDistanceLimit = work->mDistanceLimit + extra / 2;
     }
-    func_0206de68(v1->mUnk_2c->mX, 0x80, 0, 0);
-    v1->mUnk_00 = func_0206f058;
+    ShowYaji(work->mGripPicture->mX, 0x80, 0, 0);
+    work->mUpdateCallback = CutPlay;
 }
 
-void func_0206f058(void) {
-    struct Unk0206f058U *v1;
-    struct Unk0211399c *v2;
-    s32 v3;
-    s32 v4;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    struct Unk021139dc *v12;
-    s32 v13;
-    struct Unk021139dc *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    struct Unk020bf1b4 *v18;
-    struct Unk020bf1b4 *v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    struct Unk020bf1b4 *v26;
-    s32 v27;
-    struct Unk020bf1b4 *v28;
-    s32 v29;
-    s32 v30;
+void CutPlay(void) {
+    struct CutWork *work;
+    struct TouchState *touch;
+    s32 finished;
+    s32 moved;
+    s32 drag;
+    s32 touchY;
+    s32 lastY;
+    struct RandomState *random;
+    s32 extra;
+    struct RandomState *stageRandom;
+    s32 stageExtra;
+    s32 limit;
+    s32 cuts;
+    struct CutParams *params;
+    struct CutParams *grip;
+    s32 nudge;
+    s32 eased;
+    s32 state;
+    s32 settle;
+    s32 settled;
+    s32 offset;
+    struct CutParams *picture;
+    s32 kind;
+    struct CutParams *second;
+    s32 push;
+    s32 shade;
 
-    v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = 0;
-    v4 = 0;
-    if (v2->mUnk_04 == 1) {
-        if (v2->mUnk_00 >= v1->mUnk_2c->mX - 0x20 && v2->mUnk_00 <= v1->mUnk_2c->mX + 0x20 && (v7 = v1->mUnk_40) <= 1) {
-            if (v7 == 0) {
-                func_0206dc78(2);
-                v1->mUnk_44 = v2->mUnk_02;
-                v1->mUnk_38 = 0;
-                v1->mUnk_40 = 1;
-                v1->mUnk_3c = v2->mUnk_02 - 0x80;
-                v1->mUnk_50 = 0;
+    work = GetCurrentTask();
+    touch = GetTouch();
+    finished = 0;
+    moved = 0;
+    if (touch->mTouch == 1) {
+        if (touch->mX >= work->mGripPicture->mX - 0x20 && touch->mX <= work->mGripPicture->mX + 0x20 &&
+            (drag = work->mDragState) <= 1) {
+            if (drag == 0) {
+                SetYajiState(2);
+                work->mPrevTouchY = touch->mY;
+                work->mNudgeY = 0;
+                work->mDragState = 1;
+                work->mGripOffsetY = touch->mY - 0x80;
+                work->mCutSoundDirection = 0;
             } else {
-                v8 = v2->mUnk_02;
-                v9 = v1->mUnk_44;
-                if (v9 != v8) {
-                    v1->mUnk_3c = v1->mUnk_3c + (v8 - v9);
-                    v1->mUnk_38 = v1->mUnk_38 + (v2->mUnk_02 - v1->mUnk_44);
-                    if (v1->mUnk_38 > 4) {
-                        v1->mUnk_38 = 4;
+                touchY = touch->mY;
+                lastY = work->mPrevTouchY;
+                if (lastY != touchY) {
+                    work->mGripOffsetY = work->mGripOffsetY + (touchY - lastY);
+                    work->mNudgeY = work->mNudgeY + (touch->mY - work->mPrevTouchY);
+                    if (work->mNudgeY > 4) {
+                        work->mNudgeY = 4;
                     }
-                    if (v1->mUnk_38 < -4) {
-                        v1->mUnk_38 = -4;
+                    if (work->mNudgeY < -4) {
+                        work->mNudgeY = -4;
                     }
-                    if (v1->mUnk_44 < v2->mUnk_02 && v1->mUnk_3c < 0x10) {
-                        v4 = v2->mUnk_02 - v1->mUnk_44;
-                        if (v4 >= 4 && v1->mUnk_50 != 1) {
+                    if (work->mPrevTouchY < touch->mY && work->mGripOffsetY < 0x10) {
+                        moved = touch->mY - work->mPrevTouchY;
+                        if (moved >= 4 && work->mCutSoundDirection != 1) {
                             PlaySoundEffect(0x43);
-                            v1->mUnk_50 = 1;
+                            work->mCutSoundDirection = 1;
                         }
-                    } else if (v1->mUnk_44 > v2->mUnk_02 && v1->mUnk_3c > -0x10 &&
-                               (v4 = v1->mUnk_44 - v2->mUnk_02) >= 4 && v1->mUnk_50 != 2) {
+                    } else if (work->mPrevTouchY > touch->mY && work->mGripOffsetY > -0x10 &&
+                               (moved = work->mPrevTouchY - touch->mY) >= 4 && work->mCutSoundDirection != 2) {
                         PlaySoundEffect(0x43);
-                        v1->mUnk_50 = 2;
+                        work->mCutSoundDirection = 2;
                     }
-                    v1->mUnk_30 = v1->mUnk_30 + v4;
-                    v1->mUnk_44 = v2->mUnk_02;
+                    work->mDragDistance = work->mDragDistance + moved;
+                    work->mPrevTouchY = touch->mY;
                 }
-                if (v1->mUnk_30 >= v1->mUnk_34) {
-                    v1->mUnk_30 = 0;
-                    v1->mUnk_34 = data_02113a20->mUnk_18;
+                if (work->mDragDistance >= work->mDistanceLimit) {
+                    work->mDragDistance = 0;
+                    work->mDistanceLimit = gCutParams->mDistancePerCut;
                     if (func_020197fc()->mUnk_16 == 4) {
-                        if (data_02113a20->mUnk_1a != 0) {
-                            v14 = func_0206eab8();
-                            v14->mUnk_00 = v14->mUnk_04 * v14->mUnk_00 + v14->mUnk_08;
-                            v15 = data_02113a20->mUnk_18 * ((u16) (((v14->mUnk_00 >> 0x10) * 2) >> 0x10) + 1);
-                            v1->mUnk_34 = v1->mUnk_34 + v15 / 2;
+                        if (gCutParams->mUseRandomDistance != 0) {
+                            stageRandom = GetRandomState();
+                            stageRandom->mValue =
+                                stageRandom->mMultiplier * stageRandom->mValue + stageRandom->mIncrement;
+                            stageExtra =
+                                gCutParams->mDistancePerCut * ((u16) (((stageRandom->mValue >> 0x10) * 2) >> 0x10) + 1);
+                            work->mDistanceLimit = work->mDistanceLimit + stageExtra / 2;
                         }
-                    } else if (data_02113a20->mUnk_1a != 0) {
-                        v12 = func_0206eab8();
-                        v12->mUnk_00 = v12->mUnk_04 * v12->mUnk_00 + v12->mUnk_08;
-                        v13 = data_02113a20->mUnk_18 * (u16) (((v12->mUnk_00 >> 0x10) * 3) >> 0x10);
-                        v1->mUnk_34 = v1->mUnk_34 + v13 / 2;
+                    } else if (gCutParams->mUseRandomDistance != 0) {
+                        random = GetRandomState();
+                        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                        extra = gCutParams->mDistancePerCut * (u16) (((random->mValue >> 0x10) * 3) >> 0x10);
+                        work->mDistanceLimit = work->mDistanceLimit + extra / 2;
                     }
-                    func_0206ed6c();
-                    v16 = data_02113a20->mUnk_1c;
-                    v17 = v1->mUnk_48;
-                    if (v17 >= v16) {
-                        v3 = 1;
+                    CutSlice();
+                    limit = gCutParams->mCutLimit;
+                    cuts = work->mCutCount;
+                    if (cuts >= limit) {
+                        finished = 1;
                     } else {
-                        v1->mUnk_40 = 2;
-                        v18 = data_02113a20;
-                        v1->mUnk_24->mX = v18->mUnk_06 / 2 + 0x4c - v18->mUnk_14 * (v1->mUnk_48 + 1);
-                        v1->mUnk_28->mX = v1->mUnk_24->mX + 4;
-                        v19 = data_02113a20;
-                        v1->mUnk_2c->mX = v19->mUnk_06 / 2 + 0x68 - v19->mUnk_14 * (v1->mUnk_48 + 1);
+                        work->mDragState = 2;
+                        params = gCutParams;
+                        work->mCutterPicture->mX =
+                            params->mWidth / 2 + 0x4c - params->mSliceWidth * (work->mCutCount + 1);
+                        work->mCutterShadowPicture->mX = work->mCutterPicture->mX + 4;
+                        grip = gCutParams;
+                        work->mGripPicture->mX = grip->mWidth / 2 + 0x68 - grip->mSliceWidth * (work->mCutCount + 1);
                     }
                 }
             }
-            if (v1->mUnk_3c > 0x10) {
-                v1->mUnk_3c = 0x10;
+            if (work->mGripOffsetY > 0x10) {
+                work->mGripOffsetY = 0x10;
             }
-            if (v1->mUnk_3c < -0x10) {
-                v1->mUnk_3c = -0x10;
+            if (work->mGripOffsetY < -0x10) {
+                work->mGripOffsetY = -0x10;
             }
         } else {
-            v20 = v1->mUnk_38;
-            if (v20 < 0) {
-                v1->mUnk_38 = v20 + 1;
+            nudge = work->mNudgeY;
+            if (nudge < 0) {
+                work->mNudgeY = nudge + 1;
             }
-            v21 = v1->mUnk_38;
-            if (v21 > 0) {
-                v1->mUnk_38 = v21 - 1;
+            eased = work->mNudgeY;
+            if (eased > 0) {
+                work->mNudgeY = eased - 1;
             }
         }
     } else {
-        v22 = v1->mUnk_40;
-        if (v22 == 2) {
-            func_0206de68(v1->mUnk_2c->mX, 0x80, v3, v3);
-        } else if (v22 == 1) {
-            func_0206dc78(-1);
+        state = work->mDragState;
+        if (state == 2) {
+            ShowYaji(work->mGripPicture->mX, 0x80, finished, finished);
+        } else if (state == 1) {
+            SetYajiState(-1);
         }
-        v1->mUnk_40 = 0;
-        v23 = v1->mUnk_38;
-        if (v23 < 0) {
-            v1->mUnk_38 = v23 + 1;
+        work->mDragState = 0;
+        settle = work->mNudgeY;
+        if (settle < 0) {
+            work->mNudgeY = settle + 1;
         }
-        v24 = v1->mUnk_38;
-        if (v24 > 0) {
-            v1->mUnk_38 = v24 - 1;
+        settled = work->mNudgeY;
+        if (settled > 0) {
+            work->mNudgeY = settled - 1;
         }
     }
-    v1->mUnk_2c->mY = v1->mUnk_3c + 0x80;
-    v25 = v1->mUnk_38;
-    v1->mUnk_24->mY = v25 / 2 + 0x4c;
-    v1->mUnk_28->mY = v1->mUnk_24->mY + 4;
-    v1->mUnk_1c->mY = 0x54 - data_02113a20->mUnk_08 / 2 + v1->mUnk_38;
-    v26 = data_02113a20;
-    if (v26->mUnk_0e != 0) {
-        v27 = data_02113a1c;
-        if (v27 == 1 || v27 == 8) {
-            v1->mUnk_20->mY = v1->mUnk_38 + 0x56;
+    work->mGripPicture->mY = work->mGripOffsetY + 0x80;
+    offset = work->mNudgeY;
+    work->mCutterPicture->mY = offset / 2 + 0x4c;
+    work->mCutterShadowPicture->mY = work->mCutterPicture->mY + 4;
+    work->mFoodPicture->mY = 0x54 - gCutParams->mHeight / 2 + work->mNudgeY;
+    picture = gCutParams;
+    if (picture->mSecondWidth != 0) {
+        kind = gCutKind;
+        if (kind == 1 || kind == 8) {
+            work->mSecondFoodPicture->mY = work->mNudgeY + 0x56;
         } else {
-            v1->mUnk_20->mY = v26->mUnk_08 / 2 + 0x54 + v1->mUnk_38;
+            work->mSecondFoodPicture->mY = picture->mHeight / 2 + 0x54 + work->mNudgeY;
         }
     }
-    v28 = data_02113a20;
-    if (v28->mUnk_0e != 0) {
-        v1->mUnk_20->mHeight = v28->mUnk_10 - v1->mUnk_38;
-        v29 = v1->mUnk_38;
-        if (v29 >= 0) {
-            v30 = (0x1f - v29) & 0xff;
-            SetPictureColor(v1->mUnk_20, v30, v30, v30);
+    second = gCutParams;
+    if (second->mSecondWidth != 0) {
+        work->mSecondFoodPicture->mHeight = second->mSecondHeight - work->mNudgeY;
+        push = work->mNudgeY;
+        if (push >= 0) {
+            shade = (0x1f - push) & 0xff;
+            SetPictureColor(work->mSecondFoodPicture, shade, shade, shade);
         }
     }
-    if (v3 != 1 && func_02038374() != 2) {
+    if (finished != 1 && func_02038374() != 2) {
         return;
     }
     func_02038384(0);
-    v1->mUnk_00 = func_0206ef28;
+    work->mUpdateCallback = CutWaitEnd;
 }

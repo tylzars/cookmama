@@ -114,8 +114,8 @@ void OpeningInit(void) {
     StopMusic();
     OpeningInitDisplay();
     OpeningLoad();
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceOpening, 0x10);
     task->mUnk_00 = OpeningUpdate;

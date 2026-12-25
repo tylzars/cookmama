@@ -35,7 +35,7 @@ static inline void func_0203b054_inline3(s16 a0) {
 
 void func_0203b054(void) {
     struct Unk0203bc00Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -46,7 +46,7 @@ void func_0203b054(void) {
     s16 v10;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     v4 = 0;
     v5 = 0;
     if (func_02038374() == 2 || (v1->mUnk_2e >= 0x1f && v1->mUnk_30 == 0) || v1->mUnk_30 >= 0x28) {
@@ -66,7 +66,7 @@ void func_0203b054(void) {
         return;
     }
     if (IsPicturePressed(data_0210d114[0x2a], 0) != 0) {
-        v7 = FX_Atan2Idx(v2->mUnk_00 - 0x82, v2->mUnk_02 - 0x50);
+        v7 = FX_Atan2Idx(v2->mX - 0x82, v2->mY - 0x50);
         for (v8 = 0; v8 < 0x20; v8++) {
             if (v8 * 0xffff / 0x20 <= v7 && v7 <= (v8 + 1) * 0xffff / 0x20) {
                 v1->mUnk_24 = v8;
@@ -74,19 +74,19 @@ void func_0203b054(void) {
                 break;
             }
         }
-        v1->mUnk_36 = v2->mUnk_00;
-        v1->mUnk_38 = v2->mUnk_02;
+        v1->mUnk_36 = v2->mX;
+        v1->mUnk_38 = v2->mY;
         v1->mUnk_34 |= 1;
-        func_0206dc78(2);
+        SetYajiState(2);
     }
     if ((v1->mUnk_34 & 1) != 0) {
-        if (v2->mUnk_04 != 1) {
-            func_0206dc78(1);
+        if (v2->mTouch != 1) {
+            SetYajiState(1);
             v1->mUnk_34 &= 0xfffe;
             v1->mUnk_28 = -1;
             return;
         }
-        v7 = FX_Atan2Idx(v2->mUnk_00 - 0x82, v2->mUnk_02 - 0x50);
+        v7 = FX_Atan2Idx(v2->mX - 0x82, v2->mY - 0x50);
         for (v8 = 0; v8 < 0x20; v8++) {
             if (v8 * 0xffff / 0x20 <= v7 && v7 <= (v8 + 1) * 0xffff / 0x20) {
                 v3 = v8;

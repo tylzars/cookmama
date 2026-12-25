@@ -52,7 +52,7 @@ void func_02049560(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -72,8 +72,8 @@ void func_020494b0(void) {
     func_02049408();
     func_02049388();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_020492e4, 0x10);
@@ -181,22 +181,22 @@ s32 func_02049288(void) {
 
 void func_02048c94(void) {
     s32 v1;
-    struct Unk021139dc *v2;
+    struct RandomState *v2;
     u16 v3;
-    struct Unk021139dc *v4;
+    struct RandomState *v4;
 
     GetCurrentTask();
     data_0210f608[0] = CreatePicture(1, &data_0210f708, 0, -1, 0);
     PlacePicture(data_0210f608[0], 0x80, 0x60, 0x14);
     for (v1 = 0; v1 < 6; v1++) {
         data_0210f608[v1 + 0x3a] = CreatePicture(1, &data_0210f708, -1, 1, 0);
-        v2 = func_0206eab8();
-        v2->mUnk_00 = v2->mUnk_04 * v2->mUnk_00 + v2->mUnk_08;
-        v3 = (u32) ((v2->mUnk_00 >> 0x10) * 0xa0) >> 0x10;
-        v4 = func_0206eab8();
-        v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
+        v2 = GetRandomState();
+        v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
+        v3 = (u32) ((v2->mValue >> 0x10) * 0xa0) >> 0x10;
+        v4 = GetRandomState();
+        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
         PlacePicture(data_0210f608[v1 + 0x3a], (s16) (v3 + 0x30),
-                     (s16) ((u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x28) >> 0x10) + 0x4c), 0xa);
+                     (s16) ((u16) ((u32) ((v4->mValue >> 0x10) * 0x28) >> 0x10) + 0x4c), 0xa);
     }
     for (v1 = 0; v1 < 3; v1++) {
         data_0210f608[v1 + 0x2b] = CreatePicture(1, &data_0210f770, 1, -1, 0);

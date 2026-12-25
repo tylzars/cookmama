@@ -488,16 +488,16 @@ BOOL IsPanFryAddNote(s32 kind) {
 
 BOOL UpdateHeatKnob(struct Unk0210bc6c **pictures, s16 *level, s32 prevLevel, s32 heatFirst, s32 trackIndex,
                     s32 knobIndex) {
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
     s32 trackX;
     s32 knobX;
 
-    touch = func_0206e770();
-    if (touch->mUnk_04 == 1) {
-        if (pictures[knobIndex]->mX - 0x14 <= touch->mUnk_00 && touch->mUnk_00 <= pictures[knobIndex]->mX + 0x14) {
-            if (pictures[knobIndex]->mY - 0x14 <= touch->mUnk_02 && touch->mUnk_02 <= pictures[knobIndex]->mY + 0x14 &&
-                touch->mUnk_02 >= pictures[knobIndex]->mY - 0xa) {
-                pictures[knobIndex]->mX = touch->mUnk_00;
+    touch = GetTouch();
+    if (touch->mTouch == 1) {
+        if (pictures[knobIndex]->mX - 0x14 <= touch->mX && touch->mX <= pictures[knobIndex]->mX + 0x14) {
+            if (pictures[knobIndex]->mY - 0x14 <= touch->mY && touch->mY <= pictures[knobIndex]->mY + 0x14 &&
+                touch->mY >= pictures[knobIndex]->mY - 0xa) {
+                pictures[knobIndex]->mX = touch->mX;
                 if (pictures[knobIndex]->mX < pictures[trackIndex]->mX - 0x1c) {
                     pictures[knobIndex]->mX = pictures[trackIndex]->mX - 0x1c;
                 }
@@ -672,7 +672,7 @@ void StewInit(void) {
     void *task;
     s32 cooking;
     s32 variant;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     s32 index;
     s32 recipeIndex;
 
@@ -687,7 +687,7 @@ void StewInit(void) {
         *(u16 *) ((u8 *) &gStewRecipeIndex) = variant;
     } else {
         do {
-            random = func_0206eab8();
+            random = GetRandomState();
             *(s32 *) ((u8 *) random) =
                 *(s32 *) ((u8 *) random + 4) * *(s32 *) ((u8 *) random) + *(s32 *) ((u8 *) random + 8);
             *(u16 *) ((u8 *) &gStewRecipeIndex) = (u32) (((u32) * (s32 *) ((u8 *) random) >> 0x10) * 0x24) >> 0x10;
@@ -703,10 +703,10 @@ void StewInit(void) {
     *(s32 *) ((u8 *) &gStewRecipe) = recipeIndex * 0x24 + (s32) gStewRecipes;
     StewLoadScreen();
     StewLoad();
-    func_0206df2c();
+    LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(NULL);
     AddTask(StewStart, 0x10);

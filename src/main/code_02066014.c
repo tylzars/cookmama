@@ -58,8 +58,8 @@ void func_02066c00(void) {
     LoadPictureFiles(&v1[0], &data_02112c10);
     LoadPictureFiles(&v1[1], &data_02112c78);
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, &data_02112ce0);
+    LoadYaji();
+    LoadFontFiles(2, &data_02112ce0);
 }
 
 void func_02066bcc(void) {
@@ -208,7 +208,7 @@ void func_020667c8(void) {
 
     v1 = GetCurrentTask();
     if (v1->mUnk_46 == 0) {
-        func_0206dd6c(0xc0, 0x30);
+        ShowYajiAnim0(0xc0, 0x30);
         v1->mUnk_46 = 1;
     }
     if (IsPicturePressed(v1->mUnk_1c[v1->mUnk_38]->mUnk_1c, 0) == 0) {
@@ -223,23 +223,23 @@ void func_020667c8(void) {
 
 void func_020666f8(void) {
     struct Unk020666f8Y *v1;
-    struct Unk021139ac *v2;
+    struct TouchPoint *v2;
     s32 v3;
     struct Rect b0;
     struct Unk020666f8W b8;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e764();
+    v2 = GetPressedTouch();
     if (v1->mUnk_46 == 0) {
-        func_0206dd6c(0x40, 0x30);
+        ShowYajiAnim0(0x40, 0x30);
         v1->mUnk_46 = 1;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mPressed != 1) {
         return;
     }
-    b0.mRight = v2->mUnk_00;
+    b0.mRight = v2->mX;
     b0.mLeft = b0.mRight;
-    b0.mBottom = v2->mUnk_02;
+    b0.mBottom = v2->mY;
     v3 = b0.mBottom;
     b8.mUnk_00 = 0x18;
     b8.mUnk_04 = 0x68;
@@ -257,7 +257,7 @@ void func_020666f8(void) {
 
 void func_02066550(void) {
     struct Unk02066550Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     u32 v4;
     u32 v5;
@@ -265,48 +265,48 @@ void func_02066550(void) {
     u32 v7;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_46 == 0) {
-        func_0206de68(0xa0, 0x88, 2, -1);
+        ShowYaji(0xa0, 0x88, 2, -1);
         v1->mUnk_46 = 1;
     }
     v3 = v1->mUnk_40;
     if (v3 == 0) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             return;
         }
-        v4 = v2->mUnk_00;
+        v4 = v2->mX;
         if (v4 < 0xb0) {
             return;
         }
         if (v4 > 0xc0) {
             return;
         }
-        v5 = v2->mUnk_02;
+        v5 = v2->mY;
         if (v5 < 0x70) {
             return;
         }
         if (v5 > 0xa0) {
             return;
         }
-        func_0206dc78(2);
+        SetYajiState(2);
         v1->mUnk_40 = 1;
-        v1->mUnk_42 = v2->mUnk_00;
+        v1->mUnk_42 = v2->mX;
         return;
     }
     if (v3 == 1) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
             return;
         }
-        v6 = v2->mUnk_00;
+        v6 = v2->mX;
         if (v6 > v1->mUnk_42) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
             return;
         }
-        v7 = v2->mUnk_02;
+        v7 = v2->mY;
         if (v7 >= 0x70 && v7 <= 0xa0) {
             if (v6 <= 0x88) {
                 SetPictureAnim(v1->mUnk_30, 0);
@@ -314,11 +314,11 @@ void func_02066550(void) {
                 PlaySoundEffect(0x21);
                 v1->mUnk_40 = 2;
             }
-            v1->mUnk_42 = v2->mUnk_00;
+            v1->mUnk_42 = v2->mX;
             return;
         }
         v1->mUnk_40 = 0;
-        func_0206dc78(1);
+        SetYajiState(1);
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
@@ -331,7 +331,7 @@ void func_02066550(void) {
 
 void func_020663b4(void) {
     struct Unk02066218Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     u32 v4;
     u32 v5;
@@ -339,59 +339,59 @@ void func_020663b4(void) {
     u32 v7;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_46 == 0) {
-        func_0206de68(0x84, 0x70, 1, -1);
+        ShowYaji(0x84, 0x70, 1, -1);
         v1->mUnk_46 = 1;
     }
     v3 = v1->mUnk_40;
     if (v3 == 0) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             return;
         }
-        v4 = v2->mUnk_00;
+        v4 = v2->mX;
         if (v4 < 0x6c) {
             return;
         }
         if (v4 > 0x9c) {
             return;
         }
-        v5 = v2->mUnk_02;
+        v5 = v2->mY;
         if (v5 > 0x60) {
             return;
         }
         if (v5 < 0x50) {
             return;
         }
-        func_0206dc78(2);
+        SetYajiState(2);
         v1->mUnk_40 = 1;
-        v1->mUnk_44 = v2->mUnk_02;
+        v1->mUnk_44 = v2->mY;
         return;
     }
     if (v3 == 1) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
             return;
         }
-        v6 = v2->mUnk_02;
+        v6 = v2->mY;
         if (v6 < v1->mUnk_44) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
             return;
         }
-        v7 = v2->mUnk_00;
+        v7 = v2->mX;
         if (v7 >= 0x6c && v7 <= 0x9c) {
             if (v6 >= 0x88) {
                 SetPictureAnim(v1->mUnk_30, 2);
                 PlaySoundEffect(0x21);
                 v1->mUnk_40 = 2;
             }
-            v1->mUnk_44 = v2->mUnk_02;
+            v1->mUnk_44 = v2->mY;
             return;
         }
         v1->mUnk_40 = 0;
-        func_0206dc78(1);
+        SetYajiState(1);
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
@@ -404,7 +404,7 @@ void func_020663b4(void) {
 
 void func_02066218(void) {
     struct Unk02066218Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     u32 v4;
     u32 v5;
@@ -412,59 +412,59 @@ void func_02066218(void) {
     u32 v7;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_46 == 0) {
-        func_0206de68(0x84, 0xa0, 0, -1);
+        ShowYaji(0x84, 0xa0, 0, -1);
         v1->mUnk_46 = 1;
     }
     v3 = v1->mUnk_40;
     if (v3 == 0) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             return;
         }
-        v4 = v2->mUnk_00;
+        v4 = v2->mX;
         if (v4 < 0x6c) {
             return;
         }
         if (v4 > 0x9c) {
             return;
         }
-        v5 = v2->mUnk_02;
+        v5 = v2->mY;
         if (v5 < 0xb0) {
             return;
         }
         if (v5 > 0xc0) {
             return;
         }
-        func_0206dc78(2);
+        SetYajiState(2);
         v1->mUnk_40 = 1;
-        v1->mUnk_44 = v2->mUnk_02;
+        v1->mUnk_44 = v2->mY;
         return;
     }
     if (v3 == 1) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
             return;
         }
-        v6 = v2->mUnk_02;
+        v6 = v2->mY;
         if (v6 > v1->mUnk_44) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
             return;
         }
-        v7 = v2->mUnk_00;
+        v7 = v2->mX;
         if (v7 >= 0x6c && v7 <= 0x9c) {
             if (v6 <= 0x88) {
                 SetPictureAnim(v1->mUnk_30, 3);
                 PlaySoundEffect(0x21);
                 v1->mUnk_40 = 2;
             }
-            v1->mUnk_44 = v2->mUnk_02;
+            v1->mUnk_44 = v2->mY;
             return;
         }
         v1->mUnk_40 = 0;
-        func_0206dc78(1);
+        SetYajiState(1);
         return;
     }
     if (IsPictureAnimFinished(v1->mUnk_30) == 0) {
@@ -477,7 +477,7 @@ void func_02066218(void) {
 
 void func_02066014(void) {
     struct Unk02066014Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     u32 v4;
     u32 v5;
@@ -488,24 +488,24 @@ void func_02066014(void) {
     struct Unk02066014X *v10;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_46 == 0) {
-        func_0206de68(0x70, 0x88, 1, -1);
+        ShowYaji(0x70, 0x88, 1, -1);
         v1->mUnk_46 = 1;
     }
     v3 = v1->mUnk_40;
     if (v3 == 0) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             return;
         }
-        v4 = v2->mUnk_00;
+        v4 = v2->mX;
         if (v4 < 0x58) {
             return;
         }
         if (v4 > 0x88) {
             return;
         }
-        v5 = v2->mUnk_02;
+        v5 = v2->mY;
         if (v5 < 0x68) {
             return;
         }
@@ -515,44 +515,44 @@ void func_02066014(void) {
         PlaySoundEffect(0x1c);
         v6 = (struct Unk02066014X *) AddTask(func_02065cfc, 0x10);
         v6->mUnk_28 = 0x70;
-        v6->mUnk_2a = v2->mUnk_02 + 8;
-        func_0206dc78(2);
+        v6->mUnk_2a = v2->mY + 8;
+        SetYajiState(2);
         v1->mUnk_40 = 1;
-        v1->mUnk_44 = v2->mUnk_02;
+        v1->mUnk_44 = v2->mY;
         return;
     }
     if (v3 == 1) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             v1->mUnk_40 = 0;
-            func_0206dc78(1);
+            SetYajiState(1);
         } else {
-            v7 = v2->mUnk_02;
+            v7 = v2->mY;
             if (v7 < v1->mUnk_44) {
                 v1->mUnk_40 = 0;
-                func_0206dc78(1);
+                SetYajiState(1);
             } else {
-                v8 = v2->mUnk_00;
+                v8 = v2->mX;
                 if (v8 >= 0x58 && v8 <= 0x88) {
                     if (v7 >= 0xa0) {
                         v1->mUnk_40 = 2;
                     }
-                    if (v2->mUnk_02 - v1->mUnk_44 >= 1) {
+                    if (v2->mY - v1->mUnk_44 >= 1) {
                         for (v9 = 0;; v9 += 2) {
-                            if (v2->mUnk_02 - v9 <= v1->mUnk_44) {
+                            if (v2->mY - v9 <= v1->mUnk_44) {
                                 break;
                             }
                             v10 = (struct Unk02066014X *) AddTask(func_02065cfc, 0x10);
                             v10->mUnk_28 = 0x70;
-                            v10->mUnk_2a = v2->mUnk_02 - v9 + 8;
+                            v10->mUnk_2a = v2->mY - v9 + 8;
                             if (v10->mUnk_2a > 0xa0) {
                                 v10->mUnk_2a = 0xa0;
                             }
                         }
                     }
-                    v1->mUnk_44 = v2->mUnk_02;
+                    v1->mUnk_44 = v2->mY;
                 } else {
                     v1->mUnk_40 = 0;
-                    func_0206dc78(1);
+                    SetYajiState(1);
                 }
             }
         }

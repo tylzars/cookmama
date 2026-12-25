@@ -54,8 +54,8 @@ void func_02045354(void) {
     func_02045270();
     func_020451f0();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_02045158, 0x10);
@@ -181,12 +181,12 @@ void func_02044fd8(void) {
 
 void func_02044df4(void) {
     struct Unk02044df4Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     struct Unk0210bc6c *v3;
     struct Unk0210bc6c *v4;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (func_02038374() == 2 || v1->mUnk_2c >= 0x64 || v1->mUnk_2e >= 0xf) {
         func_02044db0();
         return;
@@ -196,8 +196,8 @@ void func_02044df4(void) {
             func_02037f40();
             v1->mUnk_24 = v1->mUnk_24 | 2;
         }
-        data_0210ebfc.mUnk_328->mX = v2->mUnk_00;
-        data_0210ebfc.mUnk_328->mY = v2->mUnk_02;
+        data_0210ebfc.mUnk_328->mX = v2->mX;
+        data_0210ebfc.mUnk_328->mY = v2->mY;
         if (func_02044ca0(8) == 0) {
             data_0210ebfc.mUnk_328->mX = -0x32;
         } else {
@@ -219,7 +219,7 @@ void func_02044df4(void) {
     if ((v1->mUnk_24 & 1) == 0) {
         return;
     }
-    if (IsPictureDown(data_0210ebfc.mUnk_328, 0) != 0 && v2->mUnk_04 == 1) {
+    if (IsPictureDown(data_0210ebfc.mUnk_328, 0) != 0 && v2->mTouch == 1) {
         return;
     }
     data_0210ebfc.mUnk_328->mX = -0x32;
@@ -242,7 +242,7 @@ void func_02044d7c(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -293,8 +293,8 @@ void func_02044ba4(void) {
     func_020449c0();
     func_02044914();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_020448a8, 0x10);

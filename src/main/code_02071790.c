@@ -3,11 +3,11 @@
 void ReleaseCaption(void);
 void DeleteAllTexts(void);
 void FreeAllPictures(void);
-void func_020714d8(void);
+void SauteRelease(void);
 
-void func_02071790(void) {
+void SauteExit(void) {
     ReleaseCaption();
     DeleteAllTexts();
     FreeAllPictures();
-    func_020714d8();
+    SauteRelease();
 }

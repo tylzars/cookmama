@@ -13,14 +13,14 @@
 
 void func_0203cf70(void) {
     struct Unk0203cd94X *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v5;
     s16 v6;
     s16 v7;
     s16 v8;
     s32 v3;
     s32 v9;
-    struct Unk021139dc *v10;
+    struct RandomState *v10;
     s16 v11;
     s32 v12;
     s16 v13;
@@ -28,7 +28,7 @@ void func_0203cf70(void) {
     s32 v15;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     v3 = 0;
     if (func_02038374() == 2) {
         v1->mUnk_00 = func_0203cae8;
@@ -62,13 +62,13 @@ void func_0203cf70(void) {
         return;
     }
     v5 = v1->mUnk_28 + 0xc;
-    if (v2->mUnk_04 != 1) {
+    if (v2->mTouch != 1) {
         v1->mUnk_24 &= 0xfffe;
         data_0210d540.mUnk_00[v5]->mPriority = 2;
         return;
     }
     v6 = data_0210d540.mUnk_00[v5]->mY;
-    data_0210d540.mUnk_00[v5]->mY = v2->mUnk_02;
+    data_0210d540.mUnk_00[v5]->mY = v2->mY;
     if (data_0210d540.mUnk_00[v5]->mY < 0x34) {
         data_0210d7f0[v1->mUnk_28].mUnk_00 = -1;
     }
@@ -110,9 +110,9 @@ void func_0203cf70(void) {
             data_0210d7f0[v1->mUnk_28].mUnk_02 = v1->mUnk_62[v7];
             if (data_0210d7f0[v1->mUnk_28].mUnk_08 == 0 && v1->mUnk_2e < 0x18) {
                 do {
-                    v10 = func_0206eab8();
-                    v10->mUnk_00 = v10->mUnk_04 * v10->mUnk_00 + v10->mUnk_08;
-                    v11 = (u16) ((u32) ((v10->mUnk_00 >> 0x10) * 0xc) >> 0x10);
+                    v10 = GetRandomState();
+                    v10->mValue = v10->mMultiplier * v10->mValue + v10->mIncrement;
+                    v11 = (u16) ((u32) ((v10->mValue >> 0x10) * 0xc) >> 0x10);
                 } while (data_0210d51c[v11] == 1);
                 data_0210d51c[v11] = 1;
                 data_0210d7f0[v1->mUnk_2e + 0xc].mUnk_06 = v11;
@@ -144,7 +144,7 @@ void func_0203cf70(void) {
             data_0210d540.mUnk_00[v7 + 0x3c]->mX - 2 > data_0210d540.mUnk_00[v5]->mX + 0x10 ||
             data_0210d540.mUnk_00[v5]->mY - 8 > data_0210d540.mUnk_00[v7 + 0x3c]->mY + 0x30 ||
             data_0210d540.mUnk_00[v7 + 0x3c]->mY - 0x30 > data_0210d540.mUnk_00[v5]->mY + 8) {
-            data_0210d540.mUnk_00[v5]->mX = v2->mUnk_00;
+            data_0210d540.mUnk_00[v5]->mX = v2->mX;
             if (data_0210d540.mUnk_00[v5]->mX - 0x10 <= data_0210d540.mUnk_00[v7 + 0x3c]->mX + 2 &&
                 data_0210d540.mUnk_00[v7 + 0x3c]->mX - 2 <= data_0210d540.mUnk_00[v5]->mX + 0x10 &&
                 data_0210d540.mUnk_00[v5]->mY - 8 <= data_0210d540.mUnk_00[v7 + 0x3c]->mY + 0x30 &&
@@ -160,7 +160,7 @@ void func_0203cf70(void) {
     }
     data_0210d540.mUnk_00[v5]->mX = v13;
     if (v14 == 1 || data_0210d540.mUnk_00[v5]->mY < 0x3e) {
-        data_0210d540.mUnk_00[v5]->mX = v2->mUnk_00;
+        data_0210d540.mUnk_00[v5]->mX = v2->mX;
         return;
     }
     if (data_0210d540.mUnk_00[v5]->mX < data_0210d540.mUnk_00[v15 + 0x3c]->mX) {

@@ -116,13 +116,13 @@ void func_0205209c(void) {
     data_02110b74[0] = data_02110b7c.mUnk_00[0]->mX + 0x28;
     data_02110b74[1] = data_02110b7c.mUnk_00[0]->mY - 0x14;
     data_02110b74[3] = data_02110b7c.mUnk_00[0]->mY + 0x14;
-    func_0206de68(0x8a, 0x56, 0, 2);
+    ShowYaji(0x8a, 0x56, 0, 2);
 }
 
 void func_02051e14(void) {
     struct Unk02051e14Z *v1;
-    struct Unk0211399c *v2;
-    struct Unk021139ac *v3;
+    struct TouchState *v2;
+    struct TouchPoint *v3;
     s32 v4;
     s32 v5;
     struct Unk0210bc6c *v6;
@@ -134,19 +134,19 @@ void func_02051e14(void) {
     struct Unk0210bc6c *v12;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = func_0206e764();
+    v2 = GetTouch();
+    v3 = GetPressedTouch();
     v4 = 0;
     if (func_02038374() == 2 && (v1->mUnk_24 & 2) == 0) {
         func_02051618();
         return;
     }
-    v5 = v2->mUnk_00;
-    if ((v5 - 0x10 > 0x6a || v2->mUnk_02 < 0x6b) && v2->mUnk_04 == 1) {
+    v5 = v2->mX;
+    if ((v5 - 0x10 > 0x6a || v2->mY < 0x6b) && v2->mTouch == 1) {
         v6 = data_02110b7c.mUnk_10;
         v7 = v6->mX;
         if (v7 - 0x20 <= v5 && v5 <= v7 + 0x30) {
-            v8 = v2->mUnk_02;
+            v8 = v2->mY;
             v9 = v6->mY;
             if (v9 - 0x20 <= v8 && v8 <= v9 + 0x20) {
                 v4 = 1;
@@ -155,10 +155,10 @@ void func_02051e14(void) {
     }
     if (v4 == 1) {
         v1->mUnk_24 = v1->mUnk_24 | 1;
-        func_0206dc78(2);
-        if (v3->mUnk_04 == 1) {
-            data_02110b7c.mUnk_10->mX = v2->mUnk_00 - 0x10;
-            data_02110b7c.mUnk_10->mY = v2->mUnk_02;
+        SetYajiState(2);
+        if (v3->mPressed == 1) {
+            data_02110b7c.mUnk_10->mX = v2->mX - 0x10;
+            data_02110b7c.mUnk_10->mY = v2->mY;
             v1->mUnk_32 = data_02110b7c.mUnk_10->mX;
             v1->mUnk_34 = data_02110b7c.mUnk_10->mY;
         }
@@ -195,7 +195,7 @@ void func_02051e14(void) {
 
 void func_02051cb8(void) {
     struct Unk02051cb8Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     struct Unk0210bc6c *v5;
@@ -203,33 +203,32 @@ void func_02051cb8(void) {
     s32 v7;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    func_0206e764();
+    v2 = GetTouch();
+    GetPressedTouch();
     v3 = v1->mUnk_24;
     if ((v3 & 1) == 0) {
         return;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mTouch != 1) {
         v1->mUnk_24 = v3 & 0xfffe;
         return;
     }
-    if (v2->mUnk_00 > 0x80 && (v3 & 0x20) != 0) {
+    if (v2->mX > 0x80 && (v3 & 0x20) != 0) {
         v1->mUnk_24 = v3 & 0xffdf;
     }
     v4 = v1->mUnk_24;
     if ((v4 & 2) == 0) {
         v5 = data_02110b7c.mUnk_10;
-        if (v5->mX > 0x56 && v5->mY < 0x75 && v2->mUnk_00 - 0x20 <= 0x6a && v2->mUnk_02 + 0x14 >= 0x6b &&
-            (v4 & 0x20) == 0) {
+        if (v5->mX > 0x56 && v5->mY < 0x75 && v2->mX - 0x20 <= 0x6a && v2->mY + 0x14 >= 0x6b && (v4 & 0x20) == 0) {
             v1->mUnk_24 = v4 | 0x20;
             func_02051b80();
         }
     }
-    if (v2->mUnk_00 - 0x10 > 0x6a || v2->mUnk_02 < 0x6b) {
+    if (v2->mX - 0x10 > 0x6a || v2->mY < 0x6b) {
         v1->mUnk_32 = data_02110b7c.mUnk_10->mX;
         v1->mUnk_34 = data_02110b7c.mUnk_10->mY;
-        data_02110b7c.mUnk_10->mX = v2->mUnk_00 - 0x10;
-        data_02110b7c.mUnk_10->mY = v2->mUnk_02;
+        data_02110b7c.mUnk_10->mX = v2->mX - 0x10;
+        data_02110b7c.mUnk_10->mY = v2->mY;
         v6 = data_02110b7c.mUnk_10;
         if (v6->mY < 0x3c) {
             v6->mY = 0x3c;
@@ -244,7 +243,7 @@ void func_02051cb8(void) {
 
 void func_02051b80(void) {
     struct Unk02051b04Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     struct Unk0210bc6c *v3;
     struct Unk0210bc6c *v4;
     s16 v5;
@@ -252,7 +251,7 @@ void func_02051b80(void) {
     u16 v7;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_32 >= 0x80 && v1->mUnk_34 <= 0x60) {
         data_02110b7c.mUnk_10->mX = 0x6a;
         data_02110b7c.mUnk_10->mY = 0x6b;
@@ -262,8 +261,8 @@ void func_02051b80(void) {
         PlacePicture(data_02110b7c.mUnk_1c, (s16) (v4->mX + 0x58), (s16) (v4->mY + 0x60),
                      (s16) (data_02110b7c.mUnk_00[0]->mPriority - 1));
     }
-    v5 = v2->mUnk_02 - v1->mUnk_34;
-    v6 = v2->mUnk_00 - 0x10 - v1->mUnk_32;
+    v5 = v2->mY - v1->mUnk_34;
+    v6 = v2->mX - 0x10 - v1->mUnk_32;
     v7 = v6 * v6 + v5 * v5;
     if (v7 >= 0x190) {
         func_020519cc(v7);
@@ -277,15 +276,15 @@ void func_02051b80(void) {
 
 void func_02051b04(void) {
     struct Unk02051b04Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s16 v3;
     s16 v4;
     u16 v5;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = v2->mUnk_02 - v1->mUnk_34;
-    v4 = v2->mUnk_00 - 0x10 - v1->mUnk_32;
+    v2 = GetTouch();
+    v3 = v2->mY - v1->mUnk_34;
+    v4 = v2->mX - 0x10 - v1->mUnk_32;
     v5 = v4 * v4 + v3 * v3;
     if (v1->mUnk_36 < v5) {
         v1->mUnk_36 = v5;
@@ -354,7 +353,7 @@ void func_020517bc(void) {
     if (v1->mUnk_28 == 0x14) {
         PlaySoundEffect(0x25);
         data_02110b7c.mUnk_14->mAlpha = 0;
-        func_0206dc78(1);
+        SetYajiState(1);
         v1->mUnk_24 |= 0x40;
         FreePictureAndClearPointer(&data_02110b7c.mUnk_10);
         data_02110b7c.mUnk_10 = CreatePicture(1, &data_02110c04, 1, -1, 0);

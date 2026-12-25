@@ -140,8 +140,8 @@ void InitInfoPages(void) {
     LoadInfoPagesBackgrounds();
     LoadInfoPagesSprites();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(UpdateInfoPagesSequence, 0x10);
     AddTask(ScrollInfoPagesBg, 0x10);
@@ -243,11 +243,11 @@ void ScrollInfoPagesBg(void) {
 }
 
 void UpdateInfoPagesSequence(void) {
-    struct Unk021139ac *v1;
+    struct TouchPoint *v1;
     struct Unk0202fb94Z *v2;
     s32 v5;
 
-    v1 = func_0206e764();
+    v1 = GetPressedTouch();
     v2 = GetCurrentTask();
     func_020197fc();
     switch (v2->mState) {
@@ -286,7 +286,7 @@ void UpdateInfoPagesSequence(void) {
             if (v2->mStateFrames >= 0x78) {
                 gInfoPagesAdvance = 1;
             }
-            if (v1->mUnk_04 == 1) {
+            if (v1->mPressed == 1) {
                 PlaySoundEffect(2);
                 v2->mUnk_24 = 0x3e7;
                 gInfoPagesAdvance = 1;
@@ -378,27 +378,27 @@ void UpdateColumnSprite(void) {
     struct ResultEffectWork *v1;
     s32 v2;
     u16 v3;
-    struct Unk021139dc *v4;
+    struct RandomState *v4;
     u16 v5;
-    struct Unk021139dc *v6;
-    struct Unk021139dc *v7;
+    struct RandomState *v6;
+    struct RandomState *v7;
 
     v1 = GetCurrentTask();
     v2 = v1->mState;
     switch (v2) {
         case 0:
             v3 = v1->mCount * 0x1e;
-            v4 = func_0206eab8();
-            v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
+            v4 = GetRandomState();
+            v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
             if (v3 == 0) {
-                v5 = v4->mUnk_00 >> 0x10;
+                v5 = v4->mValue >> 0x10;
             } else {
-                v5 = (u32) ((v4->mUnk_00 >> 0x10) * v3) >> 0x10;
+                v5 = (u32) ((v4->mValue >> 0x10) * v3) >> 0x10;
             }
             v1->mTimer = v5;
-            v6 = func_0206eab8();
-            v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-            v1->mTimer = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 0xf0) >> 0x10);
+            v6 = GetRandomState();
+            v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
+            v1->mTimer = (u16) ((u32) ((v6->mValue >> 0x10) * 0xf0) >> 0x10);
             v1->mState = v1->mState + 1;
             break;
         case 1:
@@ -415,9 +415,9 @@ void UpdateColumnSprite(void) {
             if (IsPictureAnimFinished(v1->mPictures[v1->mIndex]) != 1) {
                 return;
             }
-            v7 = func_0206eab8();
-            v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-            v1->mTimer = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 0xf0) >> 0x10);
+            v7 = GetRandomState();
+            v7->mValue = v7->mMultiplier * v7->mValue + v7->mIncrement;
+            v1->mTimer = (u16) ((u32) ((v7->mValue >> 0x10) * 0xf0) >> 0x10);
             v1->mState = v1->mState + 1;
             break;
         case 3:

@@ -14,14 +14,14 @@
 struct PictureFiles data_02110448;
 
 static inline u16 func_0204ec4c_inline(u16 a0) {
-    struct Unk021139dc *v1;
+    struct RandomState *v1;
 
-    v1 = func_0206eab8();
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
+    v1 = GetRandomState();
+    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
     if (a0 == 0) {
-        return v1->mUnk_00 >> 0x10;
+        return v1->mValue >> 0x10;
     }
-    return ((v1->mUnk_00 >> 0x10) * a0) >> 0x10;
+    return ((v1->mValue >> 0x10) * a0) >> 0x10;
 }
 
 void func_0204ec4c(void) {
@@ -98,5 +98,5 @@ void func_0204ec4c(void) {
             data_0211031c.mUnk_00[v3 + 0x1e]->mPriority = 0xf;
         }
     }
-    func_0206de68(0x80, 0x60, 5, -1);
+    ShowYaji(0x80, 0x60, 5, -1);
 }

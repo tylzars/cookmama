@@ -40,8 +40,8 @@ void func_0206a9e4(void) {
     func_0206a904();
     func_0206a8a0();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0206a7b8, 0x10);
     v1->mUnk_00 = func_0206a9a8;
@@ -93,8 +93,8 @@ void func_0206a8a0(void) {
 
     LoadPictureFiles(&b0, &data_021132ac);
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, &data_02113314);
+    LoadYaji();
+    LoadFontFiles(2, &data_02113314);
 }
 
 void func_0206a86c(void) {
@@ -158,7 +158,7 @@ void func_0206a668(void) {
         return;
     }
     func_02038384(1);
-    func_0206dd6c(0x80, 0x60);
+    ShowYajiAnim0(0x80, 0x60);
     v1->mUnk_00 = func_0206a518;
 }
 
@@ -367,7 +367,7 @@ void func_02069df8(void) {
             if (IsPicturePressed(v1->mUnk_1c, 0) == 0) {
                 return;
             }
-            func_0206dc78(4);
+            SetYajiState(4);
             v3 = v1->mUnk_38;
             if (v3 == 3) {
                 v4 = v1->mUnk_2c;

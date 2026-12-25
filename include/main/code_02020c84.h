@@ -8,7 +8,7 @@ struct SeparateSproutsItemWork;
 struct SeparateSproutsHintWork;
 struct PictureFiles;
 struct Unk0210bc6c;
-struct Unk0211399c;
+struct TouchState;
 
 struct SeparateSproutsItemWork {
     /* 00 */ s32 pad_00[7];
@@ -45,18 +45,18 @@ struct SeparateSproutsHintWork {
     /* 58 */ struct Unk0210bc6c *mBlinkPicture;
 };
 
-struct Unk0211399c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+struct TouchState {
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
+    /* 04 */ u16 mTouch;
+    /* 06 */ u16 mValidity;
+    /* 08 */ u16 mPrevX;
+    /* 0a */ u16 mPrevY;
+    /* 0c */ u16 mPrevTouch;
+    /* 0e */ u16 mPrevValidity;
+    /* 10 */ u16 mPressedX;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
+    /* 14 */ u16 mPressed;
     /* 16 */ u16 mUnk_16;
 };
 

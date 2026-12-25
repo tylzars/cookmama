@@ -74,7 +74,7 @@ void func_020614ec(void) {
 
 void func_020613f4(void) {
     struct Unk02061590W *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     struct Unk0210bc6c *v3;
     s32 v4;
     s32 v5;
@@ -83,15 +83,15 @@ void func_020613f4(void) {
     s32 v8;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_24->mUnk_2c == 0) {
         v1->mUnk_34 = 0;
         v1->mUnk_2c = 0;
         return;
     }
     v3 = v1->mUnk_1c;
-    v4 = v3->mX - v2->mUnk_00;
-    v5 = v3->mY - v2->mUnk_02;
+    v4 = v3->mX - v2->mX;
+    v5 = v3->mY - v2->mY;
     if (v4 * v4 + v5 * v5 > 0x10) {
         v6 = FX_Atan2Idx(v5, v4);
         if (v1->mUnk_34 == 0) {
@@ -288,8 +288,8 @@ void func_02060ee0(void) {
     func_02060de0();
     func_02060d5c();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_02060ccc, 0x10);
     v1->mUpdateCallback = func_02060ea4;
@@ -351,8 +351,8 @@ void func_02060d5c(void) {
     LoadPictureFiles(&b0[1], data_02112460);
     LoadPictureFiles(&b0[2], data_021124c8);
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, data_02112530);
+    LoadYaji();
+    LoadFontFiles(2, data_02112530);
 }
 
 void func_02060d28(void) {
@@ -388,11 +388,11 @@ void func_02060ab8(void) {
     struct Unk02060ab8Y *v1;
     struct Unk0210bc6c *v2;
     s32 v3;
-    struct Unk021139dc *v4;
+    struct RandomState *v4;
     struct Unk0210bc6c *v5;
-    struct Unk021139dc *v6;
+    struct RandomState *v6;
     u16 v7;
-    struct Unk021139dc *v8;
+    struct RandomState *v8;
     s32 v9;
     s32 v10;
     s32 v11;
@@ -403,24 +403,24 @@ void func_02060ab8(void) {
     v2->mX = 0x80;
     v2->mY = 0x60;
     v2->mPriority = 0x16;
-    v1->mUnk_20 = CreatePicture(1, data_02112460, 0, -1, 2);
-    v1->mUnk_20->mX = 0x80;
-    v1->mUnk_20->mY = 0x60;
-    v1->mUnk_20->mPriority = 0x15;
-    v1->mUnk_1c = CreatePicture(1, &data_021123f8, 1, -1, 0);
-    v1->mUnk_1c->mX = 0x80;
-    v1->mUnk_1c->mY = 0x60;
-    v1->mUnk_1c->mPriority = 0x14;
+    v1->mFinishPicture = CreatePicture(1, data_02112460, 0, -1, 2);
+    v1->mFinishPicture->mX = 0x80;
+    v1->mFinishPicture->mY = 0x60;
+    v1->mFinishPicture->mPriority = 0x15;
+    v1->mPanPicture = CreatePicture(1, &data_021123f8, 1, -1, 0);
+    v1->mPanPicture->mX = 0x80;
+    v1->mPanPicture->mY = 0x60;
+    v1->mPanPicture->mPriority = 0x14;
     for (v3 = 0; v3 < 0x10; v3++) {
-        v4 = func_0206eab8();
-        v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-        v5 = CreatePicture(1, data_02112460, 0, (u16) (((v4->mUnk_00 >> 0x10) * 3) >> 0x10), 0);
-        v6 = func_0206eab8();
-        v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-        v7 = ((v6->mUnk_00 >> 0x10) * 0xffff) >> 0x10;
-        v8 = func_0206eab8();
-        v8->mUnk_00 = v8->mUnk_04 * v8->mUnk_00 + v8->mUnk_08;
-        v9 = (u16) (((v8->mUnk_00 >> 0x10) * 0x28) >> 0x10) + 0x10;
+        v4 = GetRandomState();
+        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
+        v5 = CreatePicture(1, data_02112460, 0, (u16) (((v4->mValue >> 0x10) * 3) >> 0x10), 0);
+        v6 = GetRandomState();
+        v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
+        v7 = ((v6->mValue >> 0x10) * 0xffff) >> 0x10;
+        v8 = GetRandomState();
+        v8->mValue = v8->mMultiplier * v8->mValue + v8->mIncrement;
+        v9 = (u16) (((v8->mValue >> 0x10) * 0x28) >> 0x10) + 0x10;
         v10 = v9 * ((s16 *) data_0207c53c)[v7 >> 4 << 1];
         v5->mX = v10 / 0x1000 + 0x80;
         v11 = v9 * ((s16 *) data_0207c53c)[(v7 >> 4 << 1) + 1];

@@ -58,7 +58,7 @@ struct Unk0204cec4W data_021100d4[2];
 
 void func_0204cec4(void) {
     struct Unk0204cec4Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     struct Unk020d3328 *v3;
     s32 v4;
     s32 v5;
@@ -78,7 +78,7 @@ void func_0204cec4(void) {
     struct Unk0204cec4U *v27;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_2e >= data_020ba4cc[data_021100d0].mUnk_02 && data_021100c8->mUnk_16 != 4) {
         func_0203773c(0);
         func_02038384(0);
@@ -111,7 +111,7 @@ void func_0204cec4(void) {
         if (IsPicturePressed(data_021100fc[v5 + 8], 0) != 0) {
             v1->mUnk_2c = v5;
             PlaySoundEffect(0x77);
-            v1->mUnk_28 = v2->mUnk_00;
+            v1->mUnk_28 = v2->mX;
             v1->mUnk_24 = v1->mUnk_24 | 1;
             v6->mUnk_0c[v6->mUnk_0a ^ 1] = v6->mUnk_0c[v6->mUnk_0a ^ 1] + 2;
             v12 = data_020ba4cc[data_021100d0].mUnk_06 << 1;
@@ -130,12 +130,12 @@ void func_0204cec4(void) {
     if ((v16 & 1) == 0) {
         return;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mTouch != 1) {
         v1->mUnk_24 = v16 & 0xfffe;
         return;
     }
     v17 = v1->mUnk_28;
-    v18 = v2->mUnk_00;
+    v18 = v2->mX;
     if (v17 + 0xa >= v18 || data_021100fc[v1->mUnk_2c + 8]->mX > 0x80) {
         if (v18 >= v17 - 0xa) {
             return;
@@ -147,7 +147,7 @@ void func_0204cec4(void) {
     PlaySoundEffect(0x34);
     v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
     data_021100d4[(s16) v1->mUnk_2c].mUnk_00 |= 8;
-    v20 = v2->mUnk_00;
+    v20 = v2->mX;
     v21 = v1->mUnk_28 + 0xa;
     if (v21 < v20) {
         data_021100d4[(s16) v1->mUnk_2c].mUnk_08 = 4;
@@ -274,7 +274,7 @@ void func_0204c9b8(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -289,8 +289,8 @@ void func_0204c8dc(void) {
     func_0204c7f8();
     func_0204c778();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_02019b4c(&data_02110060);
     v1->mUnk_30 = 0;

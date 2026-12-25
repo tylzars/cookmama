@@ -152,7 +152,7 @@ void func_02064454(void) {
 
     v1 = GetCurrentTask();
     if (v1->mUnk_70 == 0) {
-        func_0206dd6c(0xc0, 0x30);
+        ShowYajiAnim0(0xc0, 0x30);
         v1->mUnk_70 = 1;
     }
     if (IsPicturePressed(v1->mUnk_1c[0]->mUnk_1c, 0) == 0) {
@@ -172,7 +172,7 @@ void func_020643b8(void) {
 
     v1 = GetCurrentTask();
     if (v1->mUnk_70 == 0) {
-        func_0206dd6c(0x40, 0x30);
+        ShowYajiAnim0(0x40, 0x30);
         v1->mUnk_70 = 1;
     }
     if (IsPicturePressed(v1->mUnk_5c, 0) == 0) {
@@ -180,7 +180,7 @@ void func_020643b8(void) {
     }
     PlaySoundEffect(0xb);
     v1->mUnk_70 = 0;
-    func_0206dc78(4);
+    SetYajiState(4);
     v1->mUnk_58->mAlpha = 0x1f;
     v1->mUnk_30 = (struct Unk0205ba0cY *) AddTask(func_02064344, 0x10);
     if (data_02112990 != 2) {
@@ -247,7 +247,7 @@ void func_0206424c(struct Unk0205ba0cY *a0) {
 void func_02063f5c(void) {
     struct Unk02064454X *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -274,14 +274,14 @@ void func_02063f5c(void) {
     struct Task *v28;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_68;
     if (v2 == 0) {
-        if (func_0206e764()->mUnk_04 != 1) {
+        if (GetPressedTouch()->mPressed != 1) {
             return;
         }
-        v5 = v3->mUnk_00 - 0x80;
-        v4 = v3->mUnk_02 - 0x80;
+        v5 = v3->mX - 0x80;
+        v4 = v3->mY - 0x80;
         v6 = v5 * v5 + v4 * v4;
         if (v6 > 0xe10) {
             return;
@@ -295,22 +295,22 @@ void func_02063f5c(void) {
         }
         PlaySoundEffect(0x1c);
         v8 = AddTask(func_02063be0, 0x10);
-        v8->mUnk_28 = v3->mUnk_00;
-        v8->mUnk_2c = (s32 *) v3->mUnk_02;
+        v8->mUnk_28 = v3->mX;
+        v8->mUnk_2c = (s32 *) v3->mY;
         v1->mUnk_68 = 1;
         v1->mUnk_6a = v7;
-        v1->mUnk_6c = v3->mUnk_00;
-        v1->mUnk_6e = v3->mUnk_02;
+        v1->mUnk_6c = v3->mX;
+        v1->mUnk_6e = v3->mY;
         v1->mUnk_30->mUnk_20 = 1;
         return;
     }
     if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             v1->mUnk_68 = 0;
             v1->mUnk_30->mUnk_20 = 3;
         } else {
-            v10 = v3->mUnk_00 - 0x80;
-            v9 = v3->mUnk_02 - 0x80;
+            v10 = v3->mX - 0x80;
+            v9 = v3->mY - 0x80;
             v11 = v10 * v10 + v9 * v9;
             if (v11 <= 0xe10 && v11 >= 0x400) {
                 v13 = FX_Atan2Idx(v9, v10) + 0x8000;
@@ -322,8 +322,8 @@ void func_02063f5c(void) {
                         v1->mUnk_68 = 2;
                     }
                     v1->mUnk_6a = v13;
-                    v14 = v3->mUnk_00 - v1->mUnk_6c;
-                    v15 = v3->mUnk_02 - v1->mUnk_6e;
+                    v14 = v3->mX - v1->mUnk_6c;
+                    v15 = v3->mY - v1->mUnk_6e;
                     v16 = v14 * v14 + v15 * v15;
                     v17 = FX_Atan2Idx(v15, v14);
                     v18 = 0;
@@ -348,8 +348,8 @@ void func_02063f5c(void) {
                             } while (v16 > v18 * v18);
                         }
                     }
-                    v1->mUnk_6c = v3->mUnk_00;
-                    v1->mUnk_6e = v3->mUnk_02;
+                    v1->mUnk_6c = v3->mX;
+                    v1->mUnk_6e = v3->mY;
                 }
             } else {
                 v1->mUnk_68 = 0;
@@ -375,7 +375,7 @@ void func_02063f5c(void) {
 void func_02063c4c(void) {
     struct Unk02064454X *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -406,14 +406,14 @@ void func_02063c4c(void) {
     struct Task *v33;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_68;
     if (v2 == 0) {
-        if (func_0206e764()->mUnk_04 != 1) {
+        if (GetPressedTouch()->mPressed != 1) {
             return;
         }
-        v5 = v3->mUnk_00 - 0x80;
-        v6 = v3->mUnk_02 - 0x80;
+        v5 = v3->mX - 0x80;
+        v6 = v3->mY - 0x80;
         v7 = v5 < 0 ? -v5 : v5;
         v8 = v7 - 0x40;
         if (v6 > 0) {
@@ -431,28 +431,28 @@ void func_02063c4c(void) {
         }
         PlaySoundEffect(0x1c);
         v10 = AddTask(func_02063be0, 0x10);
-        v10->mUnk_28 = v3->mUnk_00;
-        v10->mUnk_2c = (s32 *) v3->mUnk_02;
+        v10->mUnk_28 = v3->mX;
+        v10->mUnk_2c = (s32 *) v3->mY;
         v1->mUnk_68 = 1;
         v1->mUnk_6a = v9;
-        v1->mUnk_6c = v3->mUnk_00;
-        v1->mUnk_6e = v3->mUnk_02;
+        v1->mUnk_6c = v3->mX;
+        v1->mUnk_6e = v3->mY;
         v1->mUnk_30->mUnk_20 = 1;
         return;
     }
     if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             v1->mUnk_68 = 0;
             v1->mUnk_30->mUnk_20 = 3;
         } else {
-            v12 = v3->mUnk_00 - 0x80;
-            v14 = v3->mUnk_02 - 0x80;
+            v12 = v3->mX - 0x80;
+            v14 = v3->mY - 0x80;
             v13 = v12 < 0 ? -v12 : v12;
             v15 = v13 - 0x40;
             if (v14 <= 0 && v14 > v15 && v12 * v12 + v14 * v14 >= 0x240) {
                 v16 = FX_Atan2Idx(v14, v12) + 0x8000;
                 v17 = v1->mUnk_6c - 2;
-                v18 = v3->mUnk_00;
+                v18 = v3->mX;
                 if (v18 < v17) {
                     v1->mUnk_68 = 0;
                     v1->mUnk_30->mUnk_20 = 3;
@@ -461,8 +461,8 @@ void func_02063c4c(void) {
                         v1->mUnk_68 = 2;
                     }
                     v1->mUnk_6a = v16;
-                    v20 = v3->mUnk_00 - v1->mUnk_6c;
-                    v19 = v3->mUnk_02 - v1->mUnk_6e;
+                    v20 = v3->mX - v1->mUnk_6c;
+                    v19 = v3->mY - v1->mUnk_6e;
                     v21 = v20 * v20 + v19 * v19;
                     v22 = FX_Atan2Idx(v19, v20);
                     v23 = 0;
@@ -487,8 +487,8 @@ void func_02063c4c(void) {
                             } while (v21 > v23 * v23);
                         }
                     }
-                    v1->mUnk_6c = v3->mUnk_00;
-                    v1->mUnk_6e = v3->mUnk_02;
+                    v1->mUnk_6c = v3->mX;
+                    v1->mUnk_6e = v3->mY;
                 }
             } else {
                 v1->mUnk_68 = 0;

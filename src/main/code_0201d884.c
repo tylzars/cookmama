@@ -58,9 +58,9 @@ void AdvanceIntro(void) {
     struct Unk0210bc6c *shrinkY;
     struct Unk0210bc6c *gone;
     s32 image;
-    struct Unk021139dc *random;
+    struct RandomState *random;
 
-    func_0206e764();
+    GetPressedTouch();
     cooking = func_020197fc();
     work = GetCurrentTask();
     switch (work->mState) {
@@ -153,9 +153,9 @@ void AdvanceIntro(void) {
             if (cooking->mUnk_16 == 4) {
                 PlayMusic(2);
             } else {
-                random = func_0206eab8();
-                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
-                PlayMusic((u16) ((u16) ((u32) ((random->mUnk_00 >> 0x10) * 4) >> 0x10) + 3));
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                PlayMusic((u16) ((u16) ((u32) ((random->mValue >> 0x10) * 4) >> 0x10) + 3));
             }
             work->mRemoveRequested = TRUE;
             work->mState = 0x63;
@@ -186,8 +186,8 @@ void ResultInit(void) {
         ResultLoadFood();
     }
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceResult, 0x10);
     task->mUnk_00 = ResultUpdate;
@@ -317,7 +317,7 @@ void ResultLoadFood(void) {
 }
 
 void AdvanceResult(void) {
-    struct Unk021139ac *touch;
+    struct TouchPoint *touch;
     struct Unk020d3328 *cooking;
     s32 pictureIndex;
     struct ResultWork *work;
@@ -325,7 +325,7 @@ void AdvanceResult(void) {
     s32 score;
     s32 tens;
 
-    touch = func_0206e764();
+    touch = GetPressedTouch();
     work = GetCurrentTask();
     cooking = func_020197fc();
     switch (work->mState) {
@@ -425,7 +425,7 @@ void AdvanceResult(void) {
                 work->mNextSceneFunc = RecipeSelectInit;
                 work->mState = 0x63;
             }
-            if (touch->mUnk_04 != 1) {
+            if (touch->mPressed != 1) {
                 return;
             }
             PlaySoundEffect(2);

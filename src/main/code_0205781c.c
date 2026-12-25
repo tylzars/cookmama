@@ -25,7 +25,7 @@ struct PictureFiles data_021118ac;
 s32 func_02057fd8(void) {
     struct Unk02057b18X *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     s32 v5;
     u16 v6;
     s32 v8;
@@ -39,9 +39,9 @@ s32 func_02057fd8(void) {
     s32 v16;
     s32 v18;
     s32 v21;
-    struct Unk021139dc *v22;
+    struct RandomState *v22;
     s32 v23;
-    struct Unk021139dc *v24;
+    struct RandomState *v24;
     s32 v25;
     u16 v26;
     s32 v27;
@@ -49,35 +49,35 @@ s32 func_02057fd8(void) {
     u32 v29;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_6c;
     if (v2 == 0) {
-        if (v3->mUnk_04 == 1 &&
-            (u32) (v29 = (u16) (0x10000 - (FX_Atan2Idx(v3->mUnk_02 - 0x60, v3->mUnk_00 - 0x80) + 0x4000))) >= 0x1000 &&
+        if (v3->mTouch == 1 &&
+            (u32) (v29 = (u16) (0x10000 - (FX_Atan2Idx(v3->mY - 0x60, v3->mX - 0x80) + 0x4000))) >= 0x1000 &&
             v29 <= 0x3000) {
             v1->mUnk_6c = 1;
-            v1->mUnk_70 = v3->mUnk_00;
+            v1->mUnk_70 = v3->mX;
             v1->mUnk_78 = v1->mUnk_70;
-            v1->mUnk_74 = v3->mUnk_02;
+            v1->mUnk_74 = v3->mY;
             v1->mUnk_7c = v1->mUnk_74;
-            func_0206dc78(2);
+            SetYajiState(2);
         }
     } else if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
-            func_0206dc78(1);
+        if (v3->mTouch != 1) {
+            SetYajiState(1);
             v1->mUnk_6c = 0;
         } else {
-            v26 = FX_Atan2Idx(v3->mUnk_02 - (v1->mUnk_74 - 2), v3->mUnk_00 - (v1->mUnk_70 - 2)) + 0x4000;
+            v26 = FX_Atan2Idx(v3->mY - (v1->mUnk_74 - 2), v3->mX - (v1->mUnk_70 - 2)) + 0x4000;
             if (v26 >= 0x5000 && v26 <= 0x7000) {
-                v1->mUnk_70 = v3->mUnk_00;
-                v1->mUnk_74 = v3->mUnk_02;
-                v27 = v3->mUnk_02 - v1->mUnk_7c;
-                v28 = v3->mUnk_00 - v1->mUnk_78;
+                v1->mUnk_70 = v3->mX;
+                v1->mUnk_74 = v3->mY;
+                v27 = v3->mY - v1->mUnk_7c;
+                v28 = v3->mX - v1->mUnk_78;
                 if (v28 * v28 + v27 * v27 >= 0x1e40) {
                     v1->mUnk_6c = 2;
                 }
             } else {
-                func_0206dc78(1);
+                SetYajiState(1);
                 v1->mUnk_6c = 0;
             }
         }
@@ -115,13 +115,13 @@ s32 func_02057fd8(void) {
             v1->mUnk_1c[v4 + 0xb]->mUnk_06 = v1->mUnk_1c[v4 + 3]->mUnk_06;
             v1->mUnk_1c[v4 + 0xb]->mUnk_08 = v1->mUnk_1c[v4 + 3]->mUnk_08;
             if (v1->mUnk_80 == 0xb) {
-                v22 = func_0206eab8();
-                v22->mUnk_00 = v22->mUnk_04 * v22->mUnk_00 + v22->mUnk_08;
-                v23 = (u16) ((u32) ((v22->mUnk_00 >> 0x10) * 3) >> 0x10) * 0x418;
+                v22 = GetRandomState();
+                v22->mValue = v22->mMultiplier * v22->mValue + v22->mIncrement;
+                v23 = (u16) ((u32) ((v22->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 v1->mUnk_1c[v4 + 3]->mUnk_0c = 0x1000 - v23 / 2;
-                v24 = func_0206eab8();
-                v24->mUnk_00 = v24->mUnk_04 * v24->mUnk_00 + v24->mUnk_08;
-                v25 = (u16) ((u32) ((v24->mUnk_00 >> 0x10) * 3) >> 0x10) * 0x418;
+                v24 = GetRandomState();
+                v24->mValue = v24->mMultiplier * v24->mValue + v24->mIncrement;
+                v25 = (u16) ((u32) ((v24->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 v1->mUnk_1c[v4 + 3]->mUnk_0e = 0x1000 - v25 / 2;
                 v1->mUnk_1c[v4 + 0xb]->mUnk_0c = v1->mUnk_1c[v4 + 3]->mUnk_0c;
                 v1->mUnk_1c[v4 + 0xb]->mUnk_0e = v1->mUnk_1c[v4 + 3]->mUnk_0e;
@@ -139,7 +139,7 @@ s32 func_02057fd8(void) {
 s32 func_02057b18(void) {
     struct Unk02057b18X *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     s32 v5;
     u16 v6;
     s32 v8;
@@ -153,9 +153,9 @@ s32 func_02057b18(void) {
     s32 v16;
     s32 v18;
     s32 v21;
-    struct Unk021139dc *v22;
+    struct RandomState *v22;
     s32 v23;
-    struct Unk021139dc *v24;
+    struct RandomState *v24;
     s32 v25;
     u16 v26;
     s32 v27;
@@ -163,35 +163,34 @@ s32 func_02057b18(void) {
     u32 v29;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_6c;
     if (v2 == 0) {
-        if (v3->mUnk_04 == 1 &&
-            (u32) (v29 = (u16) (FX_Atan2Idx(v3->mUnk_02 - 0x60, v3->mUnk_00 - 0x80) + 0x4000)) >= 0x1000 &&
+        if (v3->mTouch == 1 && (u32) (v29 = (u16) (FX_Atan2Idx(v3->mY - 0x60, v3->mX - 0x80) + 0x4000)) >= 0x1000 &&
             v29 <= 0x3000) {
             v1->mUnk_6c = 1;
-            v1->mUnk_70 = v3->mUnk_00;
+            v1->mUnk_70 = v3->mX;
             v1->mUnk_78 = v1->mUnk_70;
-            v1->mUnk_74 = v3->mUnk_02;
+            v1->mUnk_74 = v3->mY;
             v1->mUnk_7c = v1->mUnk_74;
-            func_0206dc78(2);
+            SetYajiState(2);
         }
     } else if (v2 == 1) {
-        if (v3->mUnk_04 != 1) {
-            func_0206dc78(1);
+        if (v3->mTouch != 1) {
+            SetYajiState(1);
             v1->mUnk_6c = 0;
         } else {
-            v26 = FX_Atan2Idx(v3->mUnk_02 - (v1->mUnk_74 - 2), v3->mUnk_00 - (v1->mUnk_70 + 2)) + 0x4000;
+            v26 = FX_Atan2Idx(v3->mY - (v1->mUnk_74 - 2), v3->mX - (v1->mUnk_70 + 2)) + 0x4000;
             if (v26 >= 0x9000 && v26 <= 0xb000) {
-                v1->mUnk_70 = v3->mUnk_00;
-                v1->mUnk_74 = v3->mUnk_02;
-                v27 = v3->mUnk_02 - v1->mUnk_7c;
-                v28 = v3->mUnk_00 - v1->mUnk_78;
+                v1->mUnk_70 = v3->mX;
+                v1->mUnk_74 = v3->mY;
+                v27 = v3->mY - v1->mUnk_7c;
+                v28 = v3->mX - v1->mUnk_78;
                 if (v28 * v28 + v27 * v27 >= 0x1e40) {
                     v1->mUnk_6c = 2;
                 }
             } else {
-                func_0206dc78(1);
+                SetYajiState(1);
                 v1->mUnk_6c = 0;
             }
         }
@@ -229,13 +228,13 @@ s32 func_02057b18(void) {
             v1->mUnk_1c[v4 + 0xb]->mUnk_06 = v1->mUnk_1c[v4 + 3]->mUnk_06;
             v1->mUnk_1c[v4 + 0xb]->mUnk_08 = v1->mUnk_1c[v4 + 3]->mUnk_08;
             if (v1->mUnk_80 == 0xb) {
-                v22 = func_0206eab8();
-                v22->mUnk_00 = v22->mUnk_04 * v22->mUnk_00 + v22->mUnk_08;
-                v23 = (u16) ((u32) ((v22->mUnk_00 >> 0x10) * 3) >> 0x10) * 0x418;
+                v22 = GetRandomState();
+                v22->mValue = v22->mMultiplier * v22->mValue + v22->mIncrement;
+                v23 = (u16) ((u32) ((v22->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 v1->mUnk_1c[v4 + 3]->mUnk_0c = 0x1000 - v23 / 2;
-                v24 = func_0206eab8();
-                v24->mUnk_00 = v24->mUnk_04 * v24->mUnk_00 + v24->mUnk_08;
-                v25 = (u16) ((u32) ((v24->mUnk_00 >> 0x10) * 3) >> 0x10) * 0x418;
+                v24 = GetRandomState();
+                v24->mValue = v24->mMultiplier * v24->mValue + v24->mIncrement;
+                v25 = (u16) ((u32) ((v24->mValue >> 0x10) * 3) >> 0x10) * 0x418;
                 v1->mUnk_1c[v4 + 3]->mUnk_0e = 0x1000 - v25 / 2;
                 v1->mUnk_1c[v4 + 0xb]->mUnk_0c = v1->mUnk_1c[v4 + 3]->mUnk_0c;
                 v1->mUnk_1c[v4 + 0xb]->mUnk_0e = v1->mUnk_1c[v4 + 3]->mUnk_0e;
@@ -270,8 +269,8 @@ void func_02057a30(void) {
     func_020578d4();
     func_02057874();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0205781c, 0x10);
     v1->mUnk_00 = func_020579f4;
@@ -356,7 +355,7 @@ void func_02057874(void) {
 
     LoadPictureFiles(&b0, &data_02111844);
     func_020383bc(0);
-    func_0206ea34(2, &data_021118ac);
+    LoadFontFiles(2, &data_021118ac);
 }
 
 void func_02057860(void) {

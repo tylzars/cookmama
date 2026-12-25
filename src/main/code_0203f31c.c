@@ -20,7 +20,7 @@ s16 data_0210ddb0[10];
 void func_0203f31c(void) {
     struct Unk0203f31cV *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     struct Unk0210bc6c *v4;
     struct Unk0210bc6c *v5;
     struct Unk0210bc6c *v6;
@@ -31,12 +31,12 @@ void func_0203f31c(void) {
     s32 v11;
     s32 v12;
     s32 v15;
-    struct Unk021139dc *v17;
-    struct Unk021139dc *v19;
-    struct Unk021139dc *v21;
-    struct Unk021139dc *v23;
+    struct RandomState *v17;
+    struct RandomState *v19;
+    struct RandomState *v21;
+    struct RandomState *v23;
     s16 v24;
-    struct Unk021139dc *v25;
+    struct RandomState *v25;
     s16 v26;
     s32 v27;
     struct Unk0210bc6c *v28;
@@ -46,7 +46,7 @@ void func_0203f31c(void) {
     s32 v36;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_24;
     if ((v2 & 1) == 0) {
         if (IsPicturePressed(data_0210ddc4.mUnk_54, 0) == 0) {
@@ -56,7 +56,7 @@ void func_0203f31c(void) {
         SetPictureAnim(data_0210ddc4.mUnk_5c, 0);
         SetPictureAnim(data_0210ddc4.mUnk_54, 1);
         v1->mUnk_24 = v1->mUnk_24 | 1;
-        func_0206dc78(2);
+        SetYajiState(2);
         return;
     }
     if ((v2 & 2) == 0) {
@@ -79,7 +79,7 @@ void func_0203f31c(void) {
         data_0210ddc4.mUnk_58->mScaleY = 0x1000;
         v1->mUnk_28 = 0;
         SetPictureCell(data_0210ddc4.mUnk_60, 2);
-        func_0206de68(0xf3, 0x4c, 7, -1);
+        ShowYaji(0xf3, 0x4c, 7, -1);
         v1->mUnk_24 = v1->mUnk_24 | 2;
         return;
     }
@@ -91,18 +91,18 @@ void func_0203f31c(void) {
             v7->mY = v8 - 5;
         }
         if (IsPicturePressed(data_0210ddc4.mUnk_28, 0) != 0) {
-            func_0206dc78(2);
+            SetYajiState(2);
             v1->mUnk_24 = v1->mUnk_24 | 0x2000;
         }
         v9 = v1->mUnk_24;
         if ((v9 & 0x2000) != 0) {
-            if (v3->mUnk_04 != 1) {
+            if (v3->mTouch != 1) {
                 v1->mUnk_24 = v9 & 0xdfff;
-                func_0206dc78(1);
+                SetYajiState(1);
             } else {
-                data_0210ddc4.mUnk_60->mY = v3->mUnk_02;
-                data_0210ddc4.mUnk_28->mY = v3->mUnk_02;
-                data_0210ddc4.mUnk_58->mY = v3->mUnk_02;
+                data_0210ddc4.mUnk_60->mY = v3->mY;
+                data_0210ddc4.mUnk_28->mY = v3->mY;
+                data_0210ddc4.mUnk_58->mY = v3->mY;
                 v10 = data_0210ddc4.mUnk_60;
                 v11 = v10->mY;
                 if (v11 <= 0x47) {
@@ -132,23 +132,23 @@ void func_0203f31c(void) {
         if (v1->mUnk_2a == 0) {
             v1->mUnk_2c = v1->mUnk_2c + 1;
             for (v12 = 0; v12 < v1->mUnk_2c; v12++) {
-                v17 = func_0206eab8();
-                v17->mUnk_00 = v17->mUnk_04 * v17->mUnk_00 + v17->mUnk_08;
+                v17 = GetRandomState();
+                v17->mValue = v17->mMultiplier * v17->mValue + v17->mIncrement;
                 PlacePicture(
                     data_0210ddc4.mUnk_00[v12 + 0xb],
-                    (s16) (data_0210ddc4.mUnk_28->mX - 0x14 + (u16) ((u32) ((v17->mUnk_00 >> 0x10) * 0x28) >> 0x10)),
+                    (s16) (data_0210ddc4.mUnk_28->mX - 0x14 + (u16) ((u32) ((v17->mValue >> 0x10) * 0x28) >> 0x10)),
                     0x4c, 1);
                 SetPictureAnim(data_0210ddc4.mUnk_00[v12 + 0xb], 7);
             }
         } else {
-            v19 = func_0206eab8();
-            v19->mUnk_00 = v19->mUnk_04 * v19->mUnk_00 + v19->mUnk_08;
+            v19 = GetRandomState();
+            v19->mValue = v19->mMultiplier * v19->mValue + v19->mIncrement;
             for (v12 = 0; v12 < 0xa; v12++) {
-                v21 = func_0206eab8();
-                v21->mUnk_00 = v21->mUnk_04 * v21->mUnk_00 + v21->mUnk_08;
+                v21 = GetRandomState();
+                v21->mValue = v21->mMultiplier * v21->mValue + v21->mIncrement;
                 PlacePicture(
                     data_0210ddc4.mUnk_00[v12 + 0xb],
-                    (s16) (data_0210ddc4.mUnk_28->mX - 0x14 + (u16) ((u32) ((v21->mUnk_00 >> 0x10) * 0x28) >> 0x10)),
+                    (s16) (data_0210ddc4.mUnk_28->mX - 0x14 + (u16) ((u32) ((v21->mValue >> 0x10) * 0x28) >> 0x10)),
                     0x4c, 1);
                 SetPictureAnim(data_0210ddc4.mUnk_00[v12 + 0xb], 6);
             }
@@ -156,12 +156,12 @@ void func_0203f31c(void) {
         PlaySoundEffect(0x1f);
         if (v1->mUnk_2e < 0xa) {
             do {
-                v23 = func_0206eab8();
-                v23->mUnk_00 = v23->mUnk_04 * v23->mUnk_00 + v23->mUnk_08;
-                v24 = data_0210ddc4.mUnk_28->mX - 0x30 + (u16) ((u32) ((v23->mUnk_00 >> 0x10) * 0x60) >> 0x10);
-                v25 = func_0206eab8();
-                v25->mUnk_00 = v25->mUnk_04 * v25->mUnk_00 + v25->mUnk_08;
-                v26 = data_0210ddc4.mUnk_28->mY - 0x18 + (u16) ((u32) ((v25->mUnk_00 >> 0x10) * 0x30) >> 0x10);
+                v23 = GetRandomState();
+                v23->mValue = v23->mMultiplier * v23->mValue + v23->mIncrement;
+                v24 = data_0210ddc4.mUnk_28->mX - 0x30 + (u16) ((u32) ((v23->mValue >> 0x10) * 0x60) >> 0x10);
+                v25 = GetRandomState();
+                v25->mValue = v25->mMultiplier * v25->mValue + v25->mIncrement;
+                v26 = data_0210ddc4.mUnk_28->mY - 0x18 + (u16) ((u32) ((v25->mValue >> 0x10) * 0x30) >> 0x10);
             } while (func_0203ed34(v24, v26) == 0);
             data_0210ddc4.mUnk_00[v1->mUnk_2e] = CreatePicture(1, &data_0210deb8, -1, 2, 0);
             PlacePicture(data_0210ddc4.mUnk_00[v1->mUnk_2e], v24, v26, 2);
@@ -194,20 +194,20 @@ void func_0203f31c(void) {
             FreePictureAndClearPointer((&data_0210ddc4.mUnk_00[v12 + 0x19]));
         }
         StopSound(0x2c);
-        func_0206de68(0xc1, 0x4c, 0, 4);
+        ShowYaji(0xc1, 0x4c, 0, 4);
         return;
     }
     if ((v2 & 8) != 0) {
         return;
     }
     if (IsPicturePressed(data_0210ddc4.mUnk_28, 0) != 0) {
-        func_0206dc78(2);
+        SetYajiState(2);
         v1->mUnk_24 = v1->mUnk_24 | 0x2000;
     }
     if ((v1->mUnk_24 & 0x2000) == 0) {
         return;
     }
-    if (v3->mUnk_04 != 1) {
+    if (v3->mTouch != 1) {
         PlaySoundEffect(0x19);
         v1->mUnk_24 = v1->mUnk_24 & 0xdfff;
         v34 = data_0210ddc4.mUnk_28->mX;
@@ -228,6 +228,6 @@ void func_0203f31c(void) {
         v1->mUnk_00 = func_0203f090;
         return;
     }
-    data_0210ddc4.mUnk_60->mX = v3->mUnk_00;
-    data_0210ddc4.mUnk_28->mX = v3->mUnk_00;
+    data_0210ddc4.mUnk_60->mX = v3->mX;
+    data_0210ddc4.mUnk_28->mX = v3->mX;
 }

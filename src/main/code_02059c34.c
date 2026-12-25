@@ -177,7 +177,7 @@ void func_0205a448(void) {
     struct Unk0210bc6c *v4;
     s32 v5;
     struct Unk0210bc6c *v6;
-    struct Unk021139dc *v7;
+    struct RandomState *v7;
     s32 v8;
     struct Unk0210bc6c *v9;
 
@@ -197,9 +197,9 @@ void func_0205a448(void) {
         v6->mScaleX = v6->mScaleY;
         return;
     }
-    v7 = func_0206eab8();
-    v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-    v8 = (u16) ((u32) ((v7->mUnk_00 >> 0x10) * 2) >> 0x10) << 0xc;
+    v7 = GetRandomState();
+    v7->mValue = v7->mMultiplier * v7->mValue + v7->mIncrement;
+    v8 = (u16) ((u32) ((v7->mValue >> 0x10) * 2) >> 0x10) << 0xc;
     v1->mUnk_1c->mScaleY = 0x1000 - v8 / 0x14;
     v9 = v1->mUnk_1c;
     v9->mScaleX = v9->mScaleY;
@@ -264,8 +264,8 @@ void func_0205a230(void) {
     func_0205a134();
     func_0205a0cc();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0205a034, 0x10);
     v1->mUpdateCallback = func_0205a1f4;
@@ -323,7 +323,7 @@ void func_0205a0cc(void) {
 
     LoadPictureFiles(&b0, &data_02111c18);
     func_020383bc(0);
-    func_0206ea34(2, &data_02111c80);
+    LoadFontFiles(2, &data_02111c80);
     func_02037fd8(&data_02111c80);
 }
 
@@ -391,7 +391,7 @@ void func_02059e0c(void) {
     }
     func_02038384(1);
     v2 = GetLanguage();
-    OS_SPrintf(data_02111bf8, b0[v2], func_0206e94c(v1->mUnk_5c, 0));
+    OS_SPrintf(data_02111bf8, b0[v2], FormatPaddedNumber(v1->mUnk_5c, 0));
     func_02037f5c(data_02111bf8);
     v1->mUnk_00 = func_02059c34;
 }

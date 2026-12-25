@@ -57,7 +57,7 @@ struct PictureFiles data_02111dc4;
 void func_0205bc78(void) {
     struct Unk0205bfd4W *v1;
     s32 v2;
-    struct Unk0211399c *v3;
+    struct TouchState *v3;
     struct Unk0210bc6c *v4;
     s32 v5;
     s32 v6;
@@ -76,15 +76,15 @@ void func_0205bc78(void) {
     s32 v19;
 
     v1 = GetCurrentTask();
-    v3 = func_0206e770();
+    v3 = GetTouch();
     v2 = v1->mUnk_54;
     if (v2 == 0) {
-        if (v3->mUnk_04 != 1) {
+        if (v3->mTouch != 1) {
             return;
         }
         v4 = v1->mUnk_48->mUnk_1c;
-        v6 = v3->mUnk_00 - v4->mX;
-        v5 = v3->mUnk_02 - v4->mY;
+        v6 = v3->mX - v4->mX;
+        v5 = v3->mY - v4->mY;
         v7 = v6 * v6 + v5 * v5;
         if (v7 < 0x240) {
             return;
@@ -101,21 +101,21 @@ void func_0205bc78(void) {
         if (v1->mUnk_54 == 0) {
             return;
         }
-        v1->mUnk_5a = v3->mUnk_00;
+        v1->mUnk_5a = v3->mX;
         v1->mUnk_56 = v1->mUnk_5a;
-        v1->mUnk_5c = v3->mUnk_02;
+        v1->mUnk_5c = v3->mY;
         v1->mUnk_58 = v1->mUnk_5c;
         v1->mUnk_48->mUnk_20 = 1;
         return;
     }
     if (v2 == 1) {
-        if (v3->mUnk_04 == 1) {
-            v9 = FX_Atan2Idx(v3->mUnk_02 - (v1->mUnk_58 - 2), v3->mUnk_00 - v1->mUnk_56);
+        if (v3->mTouch == 1) {
+            v9 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 - 2), v3->mX - v1->mUnk_56);
             if (v9 >= 0x3000 && v9 <= 0x5000) {
-                v1->mUnk_56 = v3->mUnk_00;
-                v1->mUnk_58 = v3->mUnk_02;
-                v11 = v3->mUnk_00 - v1->mUnk_5a;
-                v10 = v3->mUnk_02 - v1->mUnk_5c;
+                v1->mUnk_56 = v3->mX;
+                v1->mUnk_58 = v3->mY;
+                v11 = v3->mX - v1->mUnk_5a;
+                v10 = v3->mY - v1->mUnk_5c;
                 if (v11 * v11 + v10 * v10 < 0x900) {
                     return;
                 }
@@ -135,13 +135,13 @@ void func_0205bc78(void) {
         return;
     }
     if (v2 == 3) {
-        if (v3->mUnk_04 == 1) {
-            v13 = FX_Atan2Idx(v3->mUnk_02 - (v1->mUnk_58 + 2), v3->mUnk_00 - v1->mUnk_56);
+        if (v3->mTouch == 1) {
+            v13 = FX_Atan2Idx(v3->mY - (v1->mUnk_58 + 2), v3->mX - v1->mUnk_56);
             if (v13 >= 0xb000 && v13 <= 0xd000) {
-                v1->mUnk_56 = v3->mUnk_00;
-                v1->mUnk_58 = v3->mUnk_02;
-                v15 = v3->mUnk_00 - v1->mUnk_5a;
-                v14 = v3->mUnk_02 - v1->mUnk_5c;
+                v1->mUnk_56 = v3->mX;
+                v1->mUnk_58 = v3->mY;
+                v15 = v3->mX - v1->mUnk_5a;
+                v14 = v3->mY - v1->mUnk_5c;
                 if (v15 * v15 + v14 * v14 < 0x900) {
                     return;
                 }
@@ -284,8 +284,8 @@ void func_0205b8d4(void) {
     func_0205b7b8();
     func_0205b6cc();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_0205b630, 0x10);
     v1->mUpdateCallback = func_0205b898;
@@ -356,7 +356,7 @@ void func_0205b6cc(void) {
     LoadPictureFiles(&b0[0], &data_02111cf4);
     LoadPictureFiles(&b0[1], &data_02111d5c);
     func_020383bc(0);
-    func_0206ea34(2, &data_02111dc4);
+    LoadFontFiles(2, &data_02111dc4);
 }
 
 void func_0205b698(void) {

@@ -18,377 +18,383 @@
 #include "main/code_0206e6a4.h"
 #include "main/code_0206f058.h"
 
-s32 data_020bf708[4] = {0x2d0, 0x258, 0x1e0, 0x168};
-struct Unk020bfaf8 *data_02113b5c;
+s32 gSauteCookFrameCounts[4] = {0x2d0, 0x258, 0x1e0, 0x168};
+struct SauteRecipe *gSauteRecipe;
 
-s32 data_020bf000[5] = {0, 3, 1, 2, 7};
-struct Unk020bf1b4 data_020bf1b4[5] = {{0x258, 0, 0, 0x70, 0x38, 0, 0x38, 0x70, 0x10, 0, 8, {0, 0}, 0x40, 0, 0xd, 0xa},
+s32 gCutStageKinds[5] = {0, 3, 1, 2, 7};
+struct CutParams gCutStageParams[5] = {{0x258, 0, 0, 0x70, 0x38, 0, 0x38, 0x70, 0x10, 0, 8, {0, 0}, 0x40, 0, 0xd, 0xa},
                                        {0x384, 0, 0, 0x90, 0x40, 0, 0x40, 0x90, 0x10, 0, 0x10, {0, 0}, 0xd0, 1, 8, 8},
                                        {0x4b0, 0, 0, 0xa0, 0x40, 0, 0x40, 0xa0, 0x28, 0, 0x10, {0, 0}, 0x140, 1, 9, 6},
                                        {0x4b0, 0, 0, 0x78, 0x28, 0, 0x28, 0x78, 0x18, 0, 8, {0, 0}, 0xb0, 1, 0xe, 0xc},
                                        {0x5dc, 0, 0, 0x80, 0x20, 0, 0, 0, 0, 0, 4, {0, 0}, 0xc0, 0, 0x1c, 0}};
-struct Unk020bf1b4 data_020bf254[9] = {{0x258, 0, 0, 0x70, 0x38, 0, 0x38, 0x70, 0x10, 0, 8, {0, 0}, 0x40, 0, 0xd, 0xa},
-                                       {0x4b0, 0, 0, 0xa0, 0x40, 0, 0x40, 0xa0, 0x28, 0, 0x10, {0, 0}, 0x100, 1, 9, 6},
-                                       {0x4b0, 0, 0, 0x78, 0x28, 0, 0x28, 0x78, 0x18, 0, 8, {0, 0}, 0x90, 1, 0xe, 0xc},
-                                       {0x384, 0, 0, 0x90, 0x40, 0, 0x40, 0x90, 0x10, 0, 0x10, {0, 0}, 0xc0, 1, 8, 8},
-                                       {0x12c, 0, 0, 0x40, 0x38, 0, 0, 0, 0, 0, 8, {0, 0}, 0x40, 0, 7, 0},
-                                       {0x258, 0, 0, 0x50, 0x50, 0, 0, 0, 0, 0, 8, {0, 0}, 0x80, 0, 9, 0},
-                                       {0x4b0, 0, 0, 0x78, 0x38, 0, 0x38, 0x78, 8, 0, 8, {0, 0}, 0x90, 1, 0xe, 4},
-                                       {0x834, 0, 0, 0x80, 0x20, 0, 0, 0, 0, 0, 4, {0, 0}, 0xc0, 0, 0x1c, 0},
-                                       {0x834, 0, 0, 0xa0, 0x40, 0, 0x40, 0xa0, 0x28, 0, 8, {0, 0}, 0xe0, 1, 0x11, 6}};
+struct CutParams gCutKindParams[9] = {{0x258, 0, 0, 0x70, 0x38, 0, 0x38, 0x70, 0x10, 0, 8, {0, 0}, 0x40, 0, 0xd, 0xa},
+                                      {0x4b0, 0, 0, 0xa0, 0x40, 0, 0x40, 0xa0, 0x28, 0, 0x10, {0, 0}, 0x100, 1, 9, 6},
+                                      {0x4b0, 0, 0, 0x78, 0x28, 0, 0x28, 0x78, 0x18, 0, 8, {0, 0}, 0x90, 1, 0xe, 0xc},
+                                      {0x384, 0, 0, 0x90, 0x40, 0, 0x40, 0x90, 0x10, 0, 0x10, {0, 0}, 0xc0, 1, 8, 8},
+                                      {0x12c, 0, 0, 0x40, 0x38, 0, 0, 0, 0, 0, 8, {0, 0}, 0x40, 0, 7, 0},
+                                      {0x258, 0, 0, 0x50, 0x50, 0, 0, 0, 0, 0, 8, {0, 0}, 0x80, 0, 9, 0},
+                                      {0x4b0, 0, 0, 0x78, 0x38, 0, 0x38, 0x78, 8, 0, 8, {0, 0}, 0x90, 1, 0xe, 4},
+                                      {0x834, 0, 0, 0x80, 0x20, 0, 0, 0, 0, 0, 4, {0, 0}, 0xc0, 0, 0x1c, 0},
+                                      {0x834, 0, 0, 0xa0, 0x40, 0, 0x40, 0xa0, 0x28, 0, 8, {0, 0}, 0xe0, 1, 0x11, 6}};
 
-void func_020706b4(void) {
-    struct Unk020701fcV *v1;
-    s32 v2;
-    struct Unk020701fcW *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    struct Unk020701fcW *v7;
-    s32 v8;
+void SautePieceAppear(void) {
+    struct SautePieceWork *work;
+    s32 frames;
+    struct SauteWork *waiting;
+    s32 alpha;
+    s32 age;
+    struct Unk0210bc6c *piece;
+    struct SauteWork *parent;
+    s32 variant;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_34;
-    if (v2 == 0) {
-        v3 = v1->mUnk_24;
-        if (v3->mUnk_58 - 1 != v1->mUnk_2c) {
+    work = GetCurrentTask();
+    frames = work->mStateFrames;
+    if (frames == 0) {
+        waiting = work->mSauteWork;
+        if (waiting->mLastAddedHandle - 1 != work->mIngredientIndex) {
             return;
         }
-        if (v3->mUnk_5c == 1) {
+        if (waiting->mAddStep == 1) {
             PlaySoundEffect(0x19);
-            v1->mUnk_24->mUnk_5c = 2;
+            work->mSauteWork->mAddStep = 2;
         }
-        v1->mUnk_34 = v1->mUnk_34 + 1;
+        work->mStateFrames = work->mStateFrames + 1;
         return;
     }
-    v4 = v2 * 0x1f;
-    v1->mUnk_1c->mAlpha = v4 / 0x1e;
-    v5 = v1->mUnk_34;
-    v1->mUnk_1c->mScaleY = 0x2000 - (v5 << 0xc) / 0x1e;
-    v6 = v1->mUnk_1c;
-    v6->mScaleX = v6->mScaleY;
-    v1->mUnk_34 = v1->mUnk_34 + 1;
-    if (v1->mUnk_34 <= 0x1e) {
+    alpha = frames * 0x1f;
+    work->mPicture->mAlpha = alpha / 0x1e;
+    age = work->mStateFrames;
+    work->mPicture->mScaleY = 0x2000 - (age << 0xc) / 0x1e;
+    piece = work->mPicture;
+    piece->mScaleX = piece->mScaleY;
+    work->mStateFrames = work->mStateFrames + 1;
+    if (work->mStateFrames <= 0x1e) {
         return;
     }
-    v7 = v1->mUnk_24;
-    if (v7->mUnk_5c != 0) {
-        if (v7->mUnk_5a == 1) {
+    parent = work->mSauteWork;
+    if (parent->mAddStep != 0) {
+        if (parent->mAddedCount == 1) {
             StopSound(0x35);
             PlaySoundEffect(0x27);
         }
         PlaySoundEffect(0x29);
-        v1->mUnk_24->mUnk_5c = 0;
+        work->mSauteWork->mAddStep = 0;
     }
-    v8 = data_02113b5c->mUnk_02;
-    if (v8 == 0xa || (v8 == 0x13 && v1->mUnk_2c == 0)) {
-        SetPictureCell(v1->mUnk_1c, v1->mUnk_30 * 5 + 8);
+    variant = gSauteRecipe->mVariant;
+    if (variant == 0xa || (variant == 0x13 && work->mIngredientIndex == 0)) {
+        SetPictureCell(work->mPicture, work->mIngredient * 5 + 8);
     }
-    v1->mUnk_34 = 0;
-    v1->mUnk_1c->mFlags = 2;
-    v1->mUnk_1c->mPriority = v1->mUnk_28 + 0x14;
-    v1->mUnk_20->mAlpha = 0x10;
-    v1->mUnk_00 = func_020701fc;
+    work->mStateFrames = 0;
+    work->mPicture->mFlags = 2;
+    work->mPicture->mPriority = work->mPieceIndex + 0x14;
+    work->mShadowPicture->mAlpha = 0x10;
+    work->mUpdateCallback = SautePieceCook;
 }
 
-void func_020701fc(void) {
-    struct Unk020701fcV *v1;
-    struct Unk0211399c *v2;
-    s32 v3;
-    struct Unk020701fcW *v4;
-    struct Unk020701fcW *v5;
-    struct Unk021139dc *v6;
-    struct Unk0210bc6c *v7;
-    s32 v8;
-    s32 v11;
-    s32 v10;
-    s32 v12;
-    s32 v9;
-    struct Unk021139dc *v13;
-    s32 v14;
-    struct Unk021139dc *v15;
-    const struct Unk0207c53c *v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    struct Unk0210bc6c *v20;
-    s32 v21;
-    struct Unk021139dc *v22;
-    struct Unk021139dc *v23;
-    s32 v24;
-    struct Unk0210bc6c *v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    const struct Unk0207c53c *v29;
-    s32 v30;
-    s32 v31;
-    s32 v34;
-    s32 v35;
+void SautePieceCook(void) {
+    struct SautePieceWork *work;
+    struct TouchState *touch;
+    s32 cookLevel;
+    struct SauteWork *overdone;
+    struct SauteWork *done;
+    struct RandomState *drift;
+    struct Unk0210bc6c *drifter;
+    s32 driftStep;
+    s32 touchDx;
+    s32 touchDy;
+    s32 touchAngle;
+    s32 spread;
+    struct RandomState *sideRandom;
+    s32 side;
+    struct RandomState *spreadRandom;
+    const struct Unk0207c53c *sinTable;
+    s32 sinIndex;
+    s32 cosX;
+    s32 sinY;
+    struct Unk0210bc6c *piece;
+    s32 spin;
+    struct RandomState *soundRandom;
+    struct RandomState *turnRandom;
+    s32 turn;
+    struct Unk0210bc6c *picture;
+    s32 panDx;
+    s32 panDy;
+    s32 edgeIndex;
+    const struct Unk0207c53c *edgeTable;
+    s32 edgeX;
+    s32 edgeY;
+    s32 cooked;
+    s32 levelFrames;
 
-    v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    work = GetCurrentTask();
+    touch = GetTouch();
     if (func_02038374() == 0) {
-        v3 = v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]];
-        if (v3 == 2) {
-            v5 = v1->mUnk_24;
-            v5->mUnk_40 = v5->mUnk_40 + 1;
-        } else if (v3 == 3) {
-            v4 = v1->mUnk_24;
-            v4->mUnk_42 = v4->mUnk_42 + 1;
+        cookLevel = work->mStateFrames / gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]];
+        if (cookLevel == 2) {
+            done = work->mSauteWork;
+            done->mDoneCount = done->mDoneCount + 1;
+        } else if (cookLevel == 3) {
+            overdone = work->mSauteWork;
+            overdone->mOverdoneCount = overdone->mOverdoneCount + 1;
         }
-        v1->mUnk_34 = 0;
-        v1->mUnk_00 = func_020701b0;
+        work->mStateFrames = 0;
+        work->mUpdateCallback = SautePieceRest;
         return;
     }
-    v6 = func_0206eab8();
-    v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-    v7 = v1->mUnk_1c;
-    v8 = v1->mUnk_24->mUnk_6c * ((u16) (((v6->mUnk_00 >> 0x10) * 3) >> 0x10) + 1);
-    v7->mY = v7->mY + v8 / 3;
-    if (v2->mUnk_04 == 1 && v1->mUnk_24->mUnk_5e > 3) {
-        v11 = v1->mUnk_1c->mX - v2->mUnk_00;
-        v10 = v1->mUnk_1c->mY - v2->mUnk_02;
-        if (v11 * v11 + v10 * v10 <= 0x400) {
-            SetPictureAnim(v1->mUnk_1c,
-                           v1->mUnk_30 * 6 + v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]]);
-            v12 = FX_Atan2Idx(v10, v11);
-            v13 = func_0206eab8();
-            v13->mUnk_00 = v13->mUnk_04 * v13->mUnk_00 + v13->mUnk_08;
-            v14 = (u16) (((v13->mUnk_00 >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
-            v15 = func_0206eab8();
-            v16 = data_0207c53c;
-            v15->mUnk_00 = v15->mUnk_04 * v15->mUnk_00 + v15->mUnk_08;
-            v9 = (u16) (((v15->mUnk_00 >> 0x10) * 0x400) >> 0x10);
-            v17 = (u16) (v12 + v9 * v14) >> 4 << 1;
-            v18 = v16->mUnk_00[v17 + 1] << 5;
-            v1->mUnk_1c->mX = v2->mUnk_00 + v18 / 0x1000;
-            v19 = v16->mUnk_00[v17] << 5;
-            v1->mUnk_1c->mY = v2->mUnk_02 + v19 / 0x1000;
-            v20 = v1->mUnk_1c;
-            v20->mAngle = v20->mAngle + (v1->mUnk_38 << 9);
-            v21 = v1->mUnk_1c->mAngle;
-            if (v21 % 0x2000 == 0) {
-                v22 = func_0206eab8();
-                v22->mUnk_00 = v22->mUnk_04 * v22->mUnk_00 + v22->mUnk_08;
-                if ((u16) (((v22->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
+    drift = GetRandomState();
+    drift->mValue = drift->mMultiplier * drift->mValue + drift->mIncrement;
+    drifter = work->mPicture;
+    driftStep = work->mSauteWork->mPanMoveY * ((u16) (((drift->mValue >> 0x10) * 3) >> 0x10) + 1);
+    drifter->mY = drifter->mY + driftStep / 3;
+    if (touch->mTouch == 1 && work->mSauteWork->mTouchSpeedSquared > 3) {
+        touchDx = work->mPicture->mX - touch->mX;
+        touchDy = work->mPicture->mY - touch->mY;
+        if (touchDx * touchDx + touchDy * touchDy <= 0x400) {
+            SetPictureAnim(work->mPicture,
+                           work->mIngredient * 6 +
+                               work->mStateFrames /
+                                   gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]]);
+            touchAngle = FX_Atan2Idx(touchDy, touchDx);
+            sideRandom = GetRandomState();
+            sideRandom->mValue = sideRandom->mMultiplier * sideRandom->mValue + sideRandom->mIncrement;
+            side = (u16) (((sideRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
+            spreadRandom = GetRandomState();
+            sinTable = data_0207c53c;
+            spreadRandom->mValue = spreadRandom->mMultiplier * spreadRandom->mValue + spreadRandom->mIncrement;
+            spread = (u16) (((spreadRandom->mValue >> 0x10) * 0x400) >> 0x10);
+            sinIndex = (u16) (touchAngle + spread * side) >> 4 << 1;
+            cosX = sinTable->mUnk_00[sinIndex + 1] << 5;
+            work->mPicture->mX = touch->mX + cosX / 0x1000;
+            sinY = sinTable->mUnk_00[sinIndex] << 5;
+            work->mPicture->mY = touch->mY + sinY / 0x1000;
+            piece = work->mPicture;
+            piece->mAngle = piece->mAngle + (work->mSpinDirection << 9);
+            spin = work->mPicture->mAngle;
+            if (spin % 0x2000 == 0) {
+                soundRandom = GetRandomState();
+                soundRandom->mValue = soundRandom->mMultiplier * soundRandom->mValue + soundRandom->mIncrement;
+                if ((u16) (((soundRandom->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
                     PlaySoundEffect(0x2a);
                 }
-                v23 = func_0206eab8();
-                v23->mUnk_00 = v23->mUnk_04 * v23->mUnk_00 + v23->mUnk_08;
-                v24 = (u16) (((v23->mUnk_00 >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
-                v1->mUnk_38 = v24;
+                turnRandom = GetRandomState();
+                turnRandom->mValue = turnRandom->mMultiplier * turnRandom->mValue + turnRandom->mIncrement;
+                turn = (u16) (((turnRandom->mValue >> 0x10) * 2) >> 0x10) == 0 ? 1 : -1;
+                work->mSpinDirection = turn;
             }
-            v1->mUnk_24->mUnk_54[v1->mUnk_2c] = 2;
-            if (v1->mUnk_34 % data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]] > 2) {
-                v1->mUnk_34 = v1->mUnk_34 - 2;
+            work->mSauteWork->mIngredientStates[work->mIngredientIndex] = 2;
+            if (work->mStateFrames % gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]] >
+                2) {
+                work->mStateFrames = work->mStateFrames - 2;
             }
         }
     }
-    v25 = v1->mUnk_1c;
-    v26 = v25->mX - 0x80;
-    v27 = v25->mY - v1->mUnk_24->mUnk_1c->mY;
-    if (v26 * v26 + v27 * v27 > 0x900) {
-        v28 = FX_Atan2Idx(v27, v26) >> 4 << 1;
-        v29 = data_0207c53c;
-        v30 = v29->mUnk_00[v28 + 1] * 0x30;
-        v1->mUnk_1c->mX = v30 / 0x1000 + 0x80;
-        v31 = v29->mUnk_00[v28] * 0x30;
-        v1->mUnk_1c->mY = v1->mUnk_24->mUnk_1c->mY + v31 / 0x1000;
+    picture = work->mPicture;
+    panDx = picture->mX - 0x80;
+    panDy = picture->mY - work->mSauteWork->mPanPicture->mY;
+    if (panDx * panDx + panDy * panDy > 0x900) {
+        edgeIndex = FX_Atan2Idx(panDy, panDx) >> 4 << 1;
+        edgeTable = data_0207c53c;
+        edgeX = edgeTable->mUnk_00[edgeIndex + 1] * 0x30;
+        work->mPicture->mX = edgeX / 0x1000 + 0x80;
+        edgeY = edgeTable->mUnk_00[edgeIndex] * 0x30;
+        work->mPicture->mY = work->mSauteWork->mPanPicture->mY + edgeY / 0x1000;
     }
-    v1->mUnk_20->mX = v1->mUnk_1c->mX;
-    v1->mUnk_20->mY = v1->mUnk_1c->mY;
-    v1->mUnk_20->mAngle = v1->mUnk_1c->mAngle;
-    if (v1->mUnk_24->mUnk_54[v1->mUnk_2c] != 1) {
+    work->mShadowPicture->mX = work->mPicture->mX;
+    work->mShadowPicture->mY = work->mPicture->mY;
+    work->mShadowPicture->mAngle = work->mPicture->mAngle;
+    if (work->mSauteWork->mIngredientStates[work->mIngredientIndex] != 1) {
         return;
     }
-    v1->mUnk_34 = v1->mUnk_24->mUnk_44[v1->mUnk_2c];
-    func_0206fff8();
-    v34 = v1->mUnk_34;
-    v35 = data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]];
-    if (v34 > v35 << 2) {
+    work->mStateFrames = work->mSauteWork->mCookFrames[work->mIngredientIndex];
+    SauteEmitPuff();
+    cooked = work->mStateFrames;
+    levelFrames = gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]];
+    if (cooked > levelFrames << 2) {
         return;
     }
-    if (v34 % v35 != 0) {
+    if (cooked % levelFrames != 0) {
         return;
     }
-    FreePictureAnim(v1->mUnk_1c);
-    SetPictureCell(v1->mUnk_1c, v1->mUnk_30 * 5 + 8 + v1->mUnk_34 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]]);
+    FreePictureAnim(work->mPicture);
+    SetPictureCell(work->mPicture,
+                   work->mIngredient * 5 + 8 +
+                       work->mStateFrames /
+                           gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]]);
 }
 
-void func_020701b0(void) {
-    struct Unk020701fcV *v1;
-    s32 v2;
+void SautePieceRest(void) {
+    struct SautePieceWork *work;
+    s32 frames;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_34 + 1;
-    v1->mUnk_34 = v2 % 0x14;
-    func_0206fff8();
+    work = GetCurrentTask();
+    frames = work->mStateFrames + 1;
+    work->mStateFrames = frames % 0x14;
+    SauteEmitPuff();
 }
 
-void func_0206fff8(void) {
-    struct Unk020701fcV *v1;
-    s32 v2;
-    u16 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk021139dc *v6;
-    struct Unk021139dc *v7;
-    struct Unk021139dc *v8;
-    struct Unk021139dc *v9;
-    struct Unk0206ff90Y *v10;
+void SauteEmitPuff(void) {
+    struct SautePieceWork *work;
+    s32 frames;
+    u16 skip;
+    s32 anim;
+    s32 cookLevel;
+    struct RandomState *random1;
+    struct RandomState *random2;
+    struct RandomState *random3;
+    struct RandomState *random4;
+    struct SautePuffWork *puff;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_34;
-    v3 = 0;
-    v4 = 0;
-    if (v2 % 0x14 != 0) {
+    work = GetCurrentTask();
+    frames = work->mStateFrames;
+    skip = 0;
+    anim = 0;
+    if (frames % 0x14 != 0) {
         return;
     }
-    v5 = v2 / data_020bf708[data_02113b5c->mUnk_0e[v1->mUnk_2c]];
-    switch (v5) {
+    cookLevel = frames / gSauteCookFrameCounts[gSauteRecipe->mCookTimeIndices[work->mIngredientIndex]];
+    switch (cookLevel) {
         case 0:
-            v3 = 1;
+            skip = 1;
             break;
         case 1:
-            v6 = func_0206eab8();
-            v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-            v4 = 0;
-            v3 = ((v6->mUnk_00 >> 0x10) * 0x64) >> 0x10;
+            random1 = GetRandomState();
+            random1->mValue = random1->mMultiplier * random1->mValue + random1->mIncrement;
+            anim = 0;
+            skip = ((random1->mValue >> 0x10) * 0x64) >> 0x10;
             break;
         case 2:
-            v7 = func_0206eab8();
-            v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-            v4 = 0;
-            v3 = ((v7->mUnk_00 >> 0x10) * 0x3c) >> 0x10;
+            random2 = GetRandomState();
+            random2->mValue = random2->mMultiplier * random2->mValue + random2->mIncrement;
+            anim = 0;
+            skip = ((random2->mValue >> 0x10) * 0x3c) >> 0x10;
             break;
         case 3:
-            v8 = func_0206eab8();
-            v8->mUnk_00 = v8->mUnk_04 * v8->mUnk_00 + v8->mUnk_08;
-            v4 = 1;
-            v3 = ((v8->mUnk_00 >> 0x10) * 0x1e) >> 0x10;
+            random3 = GetRandomState();
+            random3->mValue = random3->mMultiplier * random3->mValue + random3->mIncrement;
+            anim = 1;
+            skip = ((random3->mValue >> 0x10) * 0x1e) >> 0x10;
             break;
         case 4:
-            v9 = func_0206eab8();
-            v9->mUnk_00 = v9->mUnk_04 * v9->mUnk_00 + v9->mUnk_08;
-            v4 = 2;
-            v3 = ((v9->mUnk_00 >> 0x10) * 0x1e) >> 0x10;
+            random4 = GetRandomState();
+            random4->mValue = random4->mMultiplier * random4->mValue + random4->mIncrement;
+            anim = 2;
+            skip = ((random4->mValue >> 0x10) * 0x1e) >> 0x10;
             break;
     }
-    if (v3 != 0) {
+    if (skip != 0) {
         return;
     }
-    v10 = (struct Unk0206ff90Y *) AddTask(func_0206ff90, 0x11);
-    v10->mUnk_24 = v4;
-    v10->mUnk_20 = v1->mUnk_1c->mX;
-    v10->mUnk_22 = v1->mUnk_1c->mY;
+    puff = (struct SautePuffWork *) AddTask(SautePuffInit, 0x11);
+    puff->mAnimIndex = anim;
+    puff->mX = work->mPicture->mX;
+    puff->mY = work->mPicture->mY;
 }
 
-void func_0206ff90(void) {
-    struct Unk0206ff90Y *v1;
+void SautePuffInit(void) {
+    struct SautePuffWork *work;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_1c = CreatePicture(1, &data_02113b6c, 0, v1->mUnk_24, 0);
-    v1->mUnk_1c->mX = v1->mUnk_20;
-    v1->mUnk_1c->mY = v1->mUnk_22;
-    v1->mUnk_1c->mPriority = 0xe;
-    v1->mUnk_00 = func_0206ff18;
+    work = GetCurrentTask();
+    work->mPicture = CreatePicture(1, &gSauteAKsp00Files, 0, work->mAnimIndex, 0);
+    work->mPicture->mX = work->mX;
+    work->mPicture->mY = work->mY;
+    work->mPicture->mPriority = 0xe;
+    work->mUpdateCallback = SautePuffUpdate;
 }
 
-void func_0206ff18(void) {
-    struct Unk0206ff90Y *v1;
-    s32 v2;
-    s32 v3;
+void SautePuffUpdate(void) {
+    struct SautePuffWork *work;
+    s32 frames;
+    s32 alpha;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_28;
-    if (v2 < 0x1c) {
-        v1->mUnk_28 = v2 + 1;
-        v3 = v1->mUnk_28 * 0x1f;
-        v1->mUnk_1c->mAlpha = 0x1f - v3 / 0x1c;
+    work = GetCurrentTask();
+    frames = work->mFadeFrames;
+    if (frames < 0x1c) {
+        work->mFadeFrames = frames + 1;
+        alpha = work->mFadeFrames * 0x1f;
+        work->mPicture->mAlpha = 0x1f - alpha / 0x1c;
     }
-    if (IsPictureAnimFinished(v1->mUnk_1c) != 1) {
+    if (IsPictureAnimFinished(work->mPicture) != 1) {
         return;
     }
-    FreePictureAndClearPointer((&v1->mUnk_1c));
-    v1->mUnk_10 = 1;
+    FreePictureAndClearPointer((&work->mPicture));
+    work->mRemoveRequested = TRUE;
 }
 
-void func_0206fdf0(void) {
-    struct Unk0206fdf0Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk0206ff90Y *v5;
-    struct Unk021139dc *v6;
-    struct Unk021139dc *v7;
+void SautePuffBurst(void) {
+    struct SautePuffBurstWork *work;
+    s32 step;
+    s32 frames;
+    s32 count;
+    struct SautePuffWork *puff;
+    struct RandomState *randomX;
+    struct RandomState *randomY;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    if (v2 == 1) {
-        v3 = v1->mUnk_28;
-        if (v3 < 0xe) {
-            v1->mUnk_28 = v3 + 1;
+    work = GetCurrentTask();
+    step = work->mStep;
+    if (step == 1) {
+        frames = work->mStepFrames;
+        if (frames < 0xe) {
+            work->mStepFrames = frames + 1;
         } else {
-            v1->mUnk_28 = 0;
-            v1->mUnk_24 = 0;
+            work->mStepFrames = 0;
+            work->mStep = 0;
         }
         return;
     }
-    if (v2 == 0) {
+    if (step == 0) {
         PlaySoundEffect(0x29);
-        v1->mUnk_24 = 2;
+        work->mStep = 2;
         return;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    if (v1->mUnk_28 < 0x3c) {
-        v4 = 0;
+    work->mStepFrames = work->mStepFrames + 1;
+    if (work->mStepFrames < 0x3c) {
+        count = 0;
         do {
-            v5 = (struct Unk0206ff90Y *) AddTask(func_0206ff90, 0x11);
-            v5->mUnk_24 = 0;
-            v6 = func_0206eab8();
-            v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-            v5->mUnk_20 = (u16) (((v6->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
-            v7 = func_0206eab8();
-            v4++;
-            v7->mUnk_00 = v7->mUnk_04 * v7->mUnk_00 + v7->mUnk_08;
-            v5->mUnk_22 = (u16) (((v7->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x30;
-        } while (v4 < 2);
+            puff = (struct SautePuffWork *) AddTask(SautePuffInit, 0x11);
+            puff->mAnimIndex = 0;
+            randomX = GetRandomState();
+            randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+            puff->mX = (u16) (((randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
+            randomY = GetRandomState();
+            count++;
+            randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
+            puff->mY = (u16) (((randomY->mValue >> 0x10) * 0x60) >> 0x10) + 0x30;
+        } while (count < 2);
         return;
     }
-    v1->mUnk_10 = 1;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_0206fccc(void) {
-    struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
-    s32 v3;
+void CutInit(void) {
+    struct Unk0202f834Z *task;
+    struct Unk020d3328 *scene;
+    s32 kind;
 
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    data_02113a18 = 0;
-    v2->mUnk_1c = 1;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 5;
-        data_02113a1c = data_020bf000[v2->mUnk_30.mUnk_00];
-        data_02113a20 = &data_020bf1b4[v2->mUnk_30.mUnk_00];
+    task = GetCurrentTask();
+    scene = func_020197fc();
+    gCutNextScene = NULL;
+    scene->mUnk_1c = 1;
+    if (scene->mUnk_16 == 4) {
+        scene->mUnk_30.mUnk_01 = 5;
+        gCutKind = gCutStageKinds[scene->mUnk_30.mUnk_00];
+        gCutParams = &gCutStageParams[scene->mUnk_30.mUnk_00];
     } else {
-        v3 = v2->mUnk_14;
-        if (v3 < 9) {
-            data_02113a1c = v3;
+        kind = scene->mUnk_14;
+        if (kind < 9) {
+            gCutKind = kind;
         } else {
-            data_02113a1c = 0;
+            gCutKind = 0;
         }
-        data_02113a20 = &data_020bf254[data_02113a1c];
+        gCutParams = &gCutKindParams[gCutKind];
     }
-    func_0206fbb0();
-    func_0206fb00();
+    CutLoadScreen();
+    CutLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_0206fa5c, 0x10);
-    v1->mUpdateCallback = func_0206fc90;
-    v1->mExitCallback = func_0206fc74;
+    AddTask(CutStart, 0x10);
+    task->mUpdateCallback = CutUpdate;
+    task->mExitCallback = CutExit;
     SetDisplaysOn(1);
 }

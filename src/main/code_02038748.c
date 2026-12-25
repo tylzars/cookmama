@@ -45,17 +45,17 @@ struct PictureFiles data_0210cbb8;
 
 void func_02039284(void) {
     struct Unk020390acZ *v1;
-    struct Unk021139ac *v2;
+    struct TouchPoint *v2;
     s32 v3;
     struct Unk020b6438 *v4;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e764();
+    v2 = GetPressedTouch();
     v3 = v1->mUnk_30;
     v4 = data_0210cc20;
     if (v1->mUnk_28 < data_0210cc24->mUnk_00 * v4->mUnk_0c[v3] || v4->mUnk_02 - 1 <= v3) {
         v1->mUnk_2c = v1->mUnk_2c + 1;
-        if (v1->mUnk_2c != 0x64 && v2->mUnk_04 != 1) {
+        if (v1->mUnk_2c != 0x64 && v2->mPressed != 1) {
             return;
         }
         v1->mUnk_2c = 0;
@@ -76,7 +76,7 @@ void func_020390ac(void) {
     u32 v6;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     v2 = (v1->mUnk_28 - 1) / data_0210cc24->mUnk_00;
     v3 = 0;
     if (data_0210cc28 != 0xe) {
@@ -151,7 +151,7 @@ void func_02038fa8(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -210,8 +210,8 @@ void func_02038db8(void) {
     func_02038cd4();
     func_02038c38();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_02038b8c, 0x10);
@@ -347,7 +347,7 @@ void func_020389a0(void) {
 
 void func_02038748(void) {
     struct Unk02038748Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -360,23 +360,23 @@ void func_02038748(void) {
     s32 v13;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (func_02038374() == 2) {
         func_0203773c(2);
         func_02038384(0);
         v1->mUnk_00 = func_02038668;
         return;
     }
-    if (v2->mUnk_04 == 1) {
-        v3 = v2->mUnk_00;
+    if (v2->mTouch == 1) {
+        v3 = v2->mX;
         if (data_0210ca54.mUnk_00 <= v3 && v3 <= data_0210ca54.mUnk_04) {
             v4 = data_0210ca54.mUnk_02 + 0xa;
-            v5 = v2->mUnk_02;
+            v5 = v2->mY;
             if (v5 < v4) {
                 v1->mUnk_1c = v1->mUnk_1c | 4;
             }
             v6 = data_0210ca54.mUnk_06 - 0xa;
-            v7 = v2->mUnk_02;
+            v7 = v2->mY;
             if (v7 > v6) {
                 v1->mUnk_1c = v1->mUnk_1c | 8;
             }

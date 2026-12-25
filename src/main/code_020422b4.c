@@ -77,7 +77,7 @@ void func_02042cc8(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -100,10 +100,10 @@ void func_02042c10(void) {
     }
     func_02042b48();
     func_02042a8c();
-    func_0206df2c();
+    LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_020429d8, 0x10);
@@ -288,7 +288,7 @@ void func_020422b4(void) {
     s32 v17;
 
     v1 = GetCurrentTask();
-    func_0206e770();
+    GetTouch();
     if (v1->mUnk_24 == 4 || func_02038374() == 2) {
         v2 = v1->mUnk_24;
         v3 = v2 == 4 ? 0 : v2 > 1 ? 1 : 2;
@@ -331,7 +331,7 @@ void func_020422b4(void) {
             } while (v5 < 4);
             break;
         case 1:
-            func_0206de68(0x46, 0x23, 6, -1);
+            ShowYaji(0x46, 0x23, 6, -1);
             v1->mUnk_2c = 2;
         case 2:
             func_02041d78();
@@ -354,7 +354,7 @@ void func_020422b4(void) {
             }
             break;
         case 4:
-            func_0206de68(0xbe, 0x87, 4, -1);
+            ShowYaji(0xbe, 0x87, 4, -1);
             v1->mUnk_2c = 5;
         case 5:
             func_020418e0();

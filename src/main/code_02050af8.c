@@ -52,7 +52,7 @@ void func_0205168c(void) {
     if (v1->mUnk_28 < 0x14) {
         return;
     }
-    func_0206dc78(1);
+    SetYajiState(1);
     FreePictureAndClearPointer(&data_02110b7c.mUnk_10);
     v2 = CreatePicture(1, &data_02110c04, 1, -1, 0);
     data_02110b7c.mUnk_10 = v2;
@@ -92,7 +92,7 @@ void func_020515d4(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -110,8 +110,8 @@ void func_02051534(void) {
     func_02051450();
     func_02051374();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     v2->mUnk_1c = 1;
     AddCommonTasks(1);
     func_020380f0(0);
@@ -199,7 +199,7 @@ void func_02051340(void) {
 void func_020511f4(void) {
     struct Unk02050af8Z *v1 = GetCurrentTask();
     struct Unk020d3328 *v2;
-    struct Unk021139dc *v4;
+    struct RandomState *v4;
     s32 v5;
     char *b0[5] = {"Remember!", "Remember!", "Remember!", "Remember!", "Remember!"};
 
@@ -208,9 +208,9 @@ void func_020511f4(void) {
     data_021108b8->mUnk_01 = 3;
     if (v2->mUnk_16 != 4) {
         v1->mUnk_44 = 0x12c;
-        v4 = func_0206eab8();
-        v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-        v1->mUnk_2c = (s16) ((u16) (((v4->mUnk_00 >> 0x10) * 2) >> 0x10) + 2);
+        v4 = GetRandomState();
+        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
+        v1->mUnk_2c = (s16) ((u16) (((v4->mValue >> 0x10) * 2) >> 0x10) + 2);
     } else {
         v1->mUnk_44 = data_020bac24[data_021108b8->mUnk_00].mUnk_00;
         v1->mUnk_2c = data_020bac24[data_021108b8->mUnk_00].mUnk_04;
@@ -231,15 +231,15 @@ void func_020511f4(void) {
 
 void func_020510d8(void) {
     struct Unk02050af8Z *v1;
-    struct Unk021139ac *v2;
+    struct TouchPoint *v2;
     struct Unk020d3328 *v3;
     s32 v5;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e764();
+    v2 = GetPressedTouch();
     v3 = func_020197fc();
     v1->mUnk_28 = v1->mUnk_28 + 1;
-    if ((v2->mUnk_04 != 1 || v1->mUnk_28 < 6) && v1->mUnk_28 < v1->mUnk_44) {
+    if ((v2->mPressed != 1 || v1->mUnk_28 < 6) && v1->mUnk_28 < v1->mUnk_44) {
         return;
     }
     StopSound(0xe);
@@ -277,11 +277,11 @@ s32 func_02051090(void) {
 }
 
 static inline u16 func_02050d6c_inline(u16 a0) {
-    struct Unk021139dc *v1;
+    struct RandomState *v1;
 
-    v1 = func_0206eab8();
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
-    return ((v1->mUnk_00 >> 0x10) * a0) >> 0x10;
+    v1 = GetRandomState();
+    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
+    return ((v1->mValue >> 0x10) * a0) >> 0x10;
 }
 
 void func_02050d6c(void) {
@@ -330,21 +330,20 @@ void func_02050d6c(void) {
 
 void func_02050af8(void) {
     struct Unk02050af8Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v4;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if ((v1->mUnk_24 & 2) == 0) {
         for (v4 = 0; v4 < v1->mUnk_2c; v4++) {
             if ((data_021108c4[v4].mUnk_10 & 1) == 0) {
                 if (data_021108c4[v4].mUnk_0c == 0) {
-                    if (v2->mUnk_04 == 1 && data_021108c4[v4].mUnk_04 <= v2->mUnk_00 &&
-                        v2->mUnk_00 <= data_021108c4[v4].mUnk_08) {
-                        if (v2->mUnk_02 < data_021108c4[v4].mUnk_06 + 0xa) {
+                    if (v2->mTouch == 1 && data_021108c4[v4].mUnk_04 <= v2->mX && v2->mX <= data_021108c4[v4].mUnk_08) {
+                        if (v2->mY < data_021108c4[v4].mUnk_06 + 0xa) {
                             data_021108c4[v4].mUnk_10 |= 4;
                         }
-                        if (v2->mUnk_02 > data_021108c4[v4].mUnk_0a - 0xa) {
+                        if (v2->mY > data_021108c4[v4].mUnk_0a - 0xa) {
                             data_021108c4[v4].mUnk_10 |= 8;
                         }
                     } else {
@@ -356,12 +355,11 @@ void func_02050af8(void) {
                         }
                     }
                 } else {
-                    if (v2->mUnk_04 == 1 && data_021108c4[v4].mUnk_06 <= v2->mUnk_02 &&
-                        v2->mUnk_02 <= data_021108c4[v4].mUnk_0a) {
-                        if (v2->mUnk_00 < data_021108c4[v4].mUnk_04 + 0xa) {
+                    if (v2->mTouch == 1 && data_021108c4[v4].mUnk_06 <= v2->mY && v2->mY <= data_021108c4[v4].mUnk_0a) {
+                        if (v2->mX < data_021108c4[v4].mUnk_04 + 0xa) {
                             data_021108c4[v4].mUnk_10 |= 4;
                         }
-                        if (v2->mUnk_00 > data_021108c4[v4].mUnk_08 - 0xa) {
+                        if (v2->mX > data_021108c4[v4].mUnk_08 - 0xa) {
                             data_021108c4[v4].mUnk_10 |= 8;
                         }
                     } else {
@@ -389,7 +387,7 @@ void func_02050af8(void) {
                 }
             }
         }
-    } else if (v2->mUnk_04 != 1) {
+    } else if (v2->mTouch != 1) {
         v1->mUnk_24 &= 0xfffd;
     }
     if (v1->mUnk_30 != v1->mUnk_2c && func_02038374() != 2) {

@@ -261,9 +261,9 @@ void FreeMemory(void *block) {
     NNS_FndFreeToExpHeap((NNSFndHeapHandle) gMainHeap, block);
 }
 
-struct Unk0206eaec *ReleasePictureFiles(struct PictureFiles *files) {
-    struct Unk0206eaec *paletteBlock;
-    struct Unk0206eaec *charsBlock;
+struct VramBlock *ReleasePictureFiles(struct PictureFiles *files) {
+    struct VramBlock *paletteBlock;
+    struct VramBlock *charsBlock;
 
     if (files->mCharsFile != NULL) {
         FreeFileAndClearPointer((s32 *) (&files->mCharsFile));
@@ -282,14 +282,14 @@ struct Unk0206eaec *ReleasePictureFiles(struct PictureFiles *files) {
     }
     paletteBlock = files->mPaletteBlock;
     if (paletteBlock) {
-        func_0206eaec(paletteBlock);
+        FreeVramBlock(paletteBlock);
         files->mPaletteBlock = NULL;
     }
     charsBlock = files->mCharsBlock;
     if (!charsBlock) {
         return charsBlock;
     }
-    func_0206eaec(charsBlock);
+    FreeVramBlock(charsBlock);
     files->mCharsBlock = NULL;
     return NULL;
 }
@@ -320,9 +320,9 @@ void LoadBackground(void *names, void *keepOut) {
             return;
         }
     }
-    func_0207a9cc(record->mSource.mTarget, files.mScreenMap, (struct Unk0207ae64 *) files.mChars,
-                  (struct Unk0207b398 *) files.mPalette, NULL, NULL, (s32) record->mSource.mPaletteName,
-                  record->mSource.pad_18[0]);
+    SetupBg(record->mSource.mTarget, files.mScreenMap, (struct Unk0207ae64 *) files.mChars,
+            (struct Unk0207b398 *) files.mPalette, NULL, NULL, (s32) record->mSource.mPaletteName,
+            record->mSource.pad_18[0]);
     if (record->mSource.mCellAnimsName == NULL || keepOut == NULL) {
         ReleasePictureFiles(&files);
         return;
@@ -400,8 +400,8 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
         DC_FlushRange(v2->mUnk_0c, v2->mUnk_08);
         v3 = a0->mSource.mTarget;
         if (v3 == 0) {
-            a1->mPaletteBlock = func_0206ebf8(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
-            func_020780bc(a1->mPalette, a1->mPaletteBlock->mUnk_08, a0->mSource.mTarget, &a1->mPaletteVram);
+            a1->mPaletteBlock = AllocVramBlock(1, (NNS_FndGetSizeForMBlockExpHeap(a1->mPaletteFile) + 0x3ff) & ~0x3ff);
+            func_020780bc(a1->mPalette, a1->mPaletteBlock->mOffset, a0->mSource.mTarget, &a1->mPaletteVram);
         } else if (v3 == 2) {
             v4 = a1->mPalette;
             GXS_LoadOBJPltt(v4->mUnk_0c, 0, v4->mUnk_08 - 0x60);
@@ -421,11 +421,11 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
         } else {
             v8 = NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile);
             if (a0->mSource.mTarget == 1) {
-                a1->mCharsBlock = func_0206ebf8(2, (v8 + 0x3ff) & ~0x3ff);
+                a1->mCharsBlock = AllocVramBlock(2, (v8 + 0x3ff) & ~0x3ff);
             } else {
-                a1->mCharsBlock = func_0206ebf8(3, (v8 + 0x3ff) & ~0x3ff);
+                a1->mCharsBlock = AllocVramBlock(3, (v8 + 0x3ff) & ~0x3ff);
             }
-            func_020785f0(a1->mChars, a1->mCharsBlock->mUnk_08, a0->mSource.mTarget, &a1->mCharsVram);
+            func_020785f0(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
         }
         FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
         if (func_02053788(a0->mSource.mCharsName, gFontName)) {
@@ -444,8 +444,8 @@ void LoadPictureFiles(struct PictureFileNames *a0, struct PictureFiles *a1) {
             if (v11->mUnk_08 == 0) {
                 func_020783ac(v11, a0->mSource.mCharsAddress, a0->mSource.mTarget, &a1->mCharsVram);
             } else {
-                a1->mCharsBlock = func_0206ebf8(0, (NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile) + 0x3ff) & ~0x3ff);
-                func_020785f0(a1->mChars, a1->mCharsBlock->mUnk_08, a0->mSource.mTarget, &a1->mCharsVram);
+                a1->mCharsBlock = AllocVramBlock(0, (NNS_FndGetSizeForMBlockExpHeap(a1->mCharsFile) + 0x3ff) & ~0x3ff);
+                func_020785f0(a1->mChars, a1->mCharsBlock->mOffset, a0->mSource.mTarget, &a1->mCharsVram);
             }
             FreeFileAndClearPointer((s32 *) (&a1->mCharsFile));
         }

@@ -123,7 +123,7 @@ void AdvancePourPot(void) {
     s32 grade;
     s32 count;
 
-    func_0206e764();
+    GetPressedTouch();
     work = GetCurrentTask();
     func_020197fc();
     state = work->mState;

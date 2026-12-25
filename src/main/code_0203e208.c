@@ -34,20 +34,20 @@ struct PictureFiles data_0210dba8[5];
 void func_0203edf4(void) {
     s32 v1;
     s32 v2;
-    struct Unk021139dc *v3;
-    struct Unk021139dc *v4;
+    struct RandomState *v3;
+    struct RandomState *v4;
 
     GetCurrentTask();
     for (v1 = 0; v1 < 0xa; v1++) {
         v2 = v1 + 0xb;
         if (IsPictureAnimFinished(data_0210ddc4.mUnk_00[v2]) != 0) {
-            v3 = func_0206eab8();
-            v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-            if ((u16) ((u32) ((v3->mUnk_00 >> 0x10) * 0x1e) >> 0x10) == 0) {
+            v3 = GetRandomState();
+            v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
+            if ((u16) ((u32) ((v3->mValue >> 0x10) * 0x1e) >> 0x10) == 0) {
                 SetPictureAnim(data_0210ddc4.mUnk_00[v2], 6);
-                v4 = func_0206eab8();
-                v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-                data_0210ddc4.mUnk_00[v2]->mX = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x26;
+                v4 = GetRandomState();
+                v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
+                data_0210ddc4.mUnk_00[v2]->mX = (u16) ((u32) ((v4->mValue >> 0x10) * 0x50) >> 0x10) + 0x26;
             }
         }
     }
@@ -82,8 +82,8 @@ void func_0203ec70(void) {
     func_0203eb8c();
     func_0203eaa0();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_0203e9b4, 0x10);
@@ -249,7 +249,7 @@ void func_0203e768(void) {
 
 void func_0203e42c(void) {
     struct Unk0203e42cY *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v4;
     s16 v5;
     s16 n;
@@ -259,7 +259,7 @@ void func_0203e42c(void) {
     struct Unk0203e42cU *v21;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_24 == v1->mUnk_2c || func_02038374() == 2) {
         if (v1->mUnk_2e != 0) {
             return;
@@ -280,7 +280,7 @@ void func_0203e42c(void) {
         if (IsPictureDown(data_0210db54[v5].mUnk_00, 0) != 0 && (v1->mUnk_1c & 4) == 0 &&
             data_0210db54[v5].mUnk_08 == 0) {
             v1->mUnk_20 = 0;
-            v1->mUnk_2a = v2->mUnk_00;
+            v1->mUnk_2a = v2->mX;
             v1->mUnk_1c |= 4;
             v1->mUnk_28 = v5;
         }
@@ -288,15 +288,15 @@ void func_0203e42c(void) {
     if ((v1->mUnk_1c & 4) == 0) {
         return;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mTouch != 1) {
         v1->mUnk_1c &= 0xfffb;
         return;
     }
     if ((s16) data_0210db54[v1->mUnk_28].mUnk_08 != 0) {
         return;
     }
-    if (v2->mUnk_00 > v1->mUnk_2a - 5 || data_0210db54[v1->mUnk_28].mUnk_00->mX < 0x80) {
-        if (v1->mUnk_2a + 5 > v2->mUnk_00) {
+    if (v2->mX > v1->mUnk_2a - 5 || data_0210db54[v1->mUnk_28].mUnk_00->mX < 0x80) {
+        if (v1->mUnk_2a + 5 > v2->mX) {
             return;
         }
         if (data_0210db54[v1->mUnk_28].mUnk_00->mX > 0x80) {
@@ -304,14 +304,14 @@ void func_0203e42c(void) {
         }
     }
     v1->mUnk_1c &= 0xfffb;
-    data_0210db54[v1->mUnk_28].mUnk_06 = v2->mUnk_00 <= v1->mUnk_2a - 5 ? 1 : 0;
+    data_0210db54[v1->mUnk_28].mUnk_06 = v2->mX <= v1->mUnk_2a - 5 ? 1 : 0;
     n = (s16) v1->mUnk_28;
     v6 = n == 0 ? 0 : 8;
     v3 = data_0210db54[n].mUnk_00;
     if (v3->mX <= 0x76) {
         v7 = v6 + (data_0210db54[n].mUnk_04 + 4);
     } else if (v3->mX <= 0x8a) {
-        if (v2->mUnk_00 <= v1->mUnk_2a - 5) {
+        if (v2->mX <= v1->mUnk_2a - 5) {
             v7 = v6 + (data_0210db54[n].mUnk_04 + 4);
         } else {
             v7 = v6 + data_0210db54[n].mUnk_04;
@@ -331,9 +331,9 @@ void func_0203e42c(void) {
     v21->mUnk_2c = &v1->mUnk_2e;
 }
 
-static inline u16 Unk0203e208Rand(struct Unk021139dc *ctx, u32 max) {
-    ctx->mUnk_00 = ctx->mUnk_04 * ctx->mUnk_00 + ctx->mUnk_08;
-    return (u16) (((ctx->mUnk_00 >> 0x10) * max) >> 0x10);
+static inline u16 Unk0203e208Rand(struct RandomState *ctx, u32 max) {
+    ctx->mValue = ctx->mMultiplier * ctx->mValue + ctx->mIncrement;
+    return (u16) (((ctx->mValue >> 0x10) * max) >> 0x10);
 }
 
 void func_0203e208(void) {
@@ -358,9 +358,9 @@ void func_0203e208(void) {
         for (v13 = v2 * 6 / 2; v13 < (v2 + 1) * 6 / 2; v13++) {
             v15 = v13 + 8;
             SetPictureAnim(data_0210db6c.mUnk_00[v15], 0);
-            v17 = Unk0203e208Rand(func_0206eab8(), 0x20);
+            v17 = Unk0203e208Rand(GetRandomState(), 0x20);
             PlacePicture(data_0210db6c.mUnk_00[v15], (s16) (data_0210db54[v2].mUnk_00->mX - 0x10 + v17),
-                         (s16) (data_0210db54[v2].mUnk_00->mY - 0x10 + Unk0203e208Rand(func_0206eab8(), 0x20)), 2);
+                         (s16) (data_0210db54[v2].mUnk_00->mY - 0x10 + Unk0203e208Rand(GetRandomState(), 0x20)), 2);
         }
         data_0210db54[v2].mUnk_08 = 0;
         v1->mUnk_10 = 1;

@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk021139ac;
+struct TouchPoint;
 
-struct Unk021139ac {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct TouchPoint {
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+    /* 4 */ u16 mPressed;
     /* 6 */ u8 pad_06[0x2];
 };
 

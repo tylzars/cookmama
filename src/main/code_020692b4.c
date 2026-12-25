@@ -70,8 +70,8 @@ void func_02069c8c(void) {
     func_02069bac();
     func_02069abc();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(func_02069a00, 0x10);
     v1->mUpdateCallback = func_02069c50;
@@ -143,8 +143,8 @@ void func_02069abc(void) {
         LoadPictureFiles(&b0[3], &data_021131d8);
     }
     func_020383bc(0);
-    func_0206df2c();
-    func_0206ea34(2, data_02113240);
+    LoadYaji();
+    LoadFontFiles(2, data_02113240);
 }
 
 void func_02069a88(void) {
@@ -282,8 +282,8 @@ void func_02069640(void) {
 void func_020693dc(void) {
     struct Unk020693dcZ *v1;
     s32 v2;
-    struct Unk021139ac *v3;
-    struct Unk0211399c *v4;
+    struct TouchPoint *v3;
+    struct TouchState *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -303,7 +303,7 @@ void func_020693dc(void) {
 
     v1 = GetCurrentTask();
     if (v1->mUnk_58 == 0) {
-        func_0206dd48(0xb8, 0x60);
+        ShowYajiAnim8(0xb8, 0x60);
         v1->mUnk_58 = 1;
     }
     v2 = v1->mUnk_38;
@@ -314,18 +314,18 @@ void func_020693dc(void) {
             v1->mUnk_48 = 1;
             return;
         }
-        v3 = func_0206e764();
-        if (func_0206e764()->mUnk_04 == 1) {
+        v3 = GetPressedTouch();
+        if (GetPressedTouch()->mPressed == 1) {
             v1->mUnk_54 = 0;
             if (v1->mUnk_3c != 0) {
                 v1->mUnk_3c = 0;
                 FreePicturesWithFlags(0x1000);
             }
-            v1->mUnk_34 = v3->mUnk_00;
-            v1->mUnk_36 = v3->mUnk_02;
+            v1->mUnk_34 = v3->mX;
+            v1->mUnk_36 = v3->mY;
             func_02068d80();
             PlaySoundEffect(0x1c);
-            func_0206dc78(6);
+            SetYajiState(6);
             v1->mUnk_38 = 1;
             return;
         }
@@ -337,7 +337,7 @@ void func_020693dc(void) {
             return;
         }
         FreePicturesWithFlags(0x1000);
-        func_0206dc78(-5);
+        SetYajiState(-5);
         v1->mUnk_3c = 0;
         v1->mUnk_54 = 0;
         return;
@@ -345,12 +345,12 @@ void func_020693dc(void) {
     if (v2 != 1) {
         return;
     }
-    v4 = func_0206e770();
-    if (v4->mUnk_04 == 1) {
-        v5 = v4->mUnk_02;
+    v4 = GetTouch();
+    if (v4->mTouch == 1) {
+        v5 = v4->mY;
         v6 = v1->mUnk_36;
         if (v6 < v5 + 2 && v6 > v5 - 2) {
-            v7 = v4->mUnk_00;
+            v7 = v4->mX;
             v8 = v1->mUnk_34;
             if (v8 >= v7 + 2 || v8 <= v7 - 2) {
                 goto l100;
@@ -358,7 +358,7 @@ void func_020693dc(void) {
         } else {
         l100:;
             v9 = v5 - v6;
-            v10 = v4->mUnk_00 - v1->mUnk_34;
+            v10 = v4->mX - v1->mUnk_34;
             v11 = v10 * v10 + v9 * v9;
             v12 = FX_Atan2Idx(v9, v10);
             v13 = v1->mUnk_34;
@@ -381,8 +381,8 @@ void func_020693dc(void) {
                     v15 += 4;
                 } while (v11 > v15 * v15);
             }
-            v1->mUnk_34 = v4->mUnk_00;
-            v1->mUnk_36 = v4->mUnk_02;
+            v1->mUnk_34 = v4->mX;
+            v1->mUnk_36 = v4->mY;
         }
     } else {
         v1->mUnk_38 = 0;

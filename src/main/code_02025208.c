@@ -29,7 +29,7 @@ void AdvanceRecipeSelect(void) {
     struct Unk020d3328 *cooking;
     s32 confirming;
 
-    func_0206e764();
+    GetPressedTouch();
     work = GetCurrentTask();
     cooking = func_020197fc();
     switch (work->mState) {

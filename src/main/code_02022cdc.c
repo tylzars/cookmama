@@ -64,11 +64,11 @@ void BuildRecipeTable(s32 filter) {
 }
 
 void AdvanceNewRecipePopup(void) {
-    struct Unk021139ac *touch;
+    struct TouchPoint *touch;
     struct NewRecipeWork *work;
     s32 recipeIndex;
 
-    touch = func_0206e764();
+    touch = GetPressedTouch();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
@@ -132,7 +132,7 @@ void AdvanceNewRecipePopup(void) {
             if (work->mStateFrames > 0xf0) {
                 work->mStateFrames = 0;
                 work->mState = 2;
-            } else if (work->mStateFrames > 0x78 && touch->mUnk_04 == 1) {
+            } else if (work->mStateFrames > 0x78 && touch->mPressed == 1) {
                 work->mStateFrames = 0;
                 work->mState = 2;
             }

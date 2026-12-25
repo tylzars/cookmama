@@ -113,8 +113,8 @@ void PanFryPlay(void) {
     s32 bubbleCount;
     s32 i;
     s32 slot;
-    struct Unk021139dc *random;
-    struct Unk021139dc *randomX;
+    struct RandomState *random;
+    struct RandomState *randomX;
     s32 level;
     s32 flags;
     s32 pressTimer;
@@ -143,8 +143,8 @@ void PanFryPlay(void) {
     s32 pressFlags;
 
     work = GetCurrentTask();
-    func_0206e770();
-    func_0206e764();
+    GetTouch();
+    GetPressedTouch();
     isHit = 0;
     sawHeatNote = 0;
     isMissed = 0;
@@ -154,14 +154,14 @@ void PanFryPlay(void) {
     for (i = 0; i < bubbleCount; i++) {
         slot = i + 0x30;
         if (IsPictureAnimFinished(((struct Unk0210bc6c **) &gPanFryPictures)[slot]) != 0) {
-            random = func_0206eab8();
-            random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
-            if ((u16) ((u32) (((u32) random->mUnk_00 >> 0x10) * 0xa) >> 0x10) == 0) {
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            if ((u16) ((u32) (((u32) random->mValue >> 0x10) * 0xa) >> 0x10) == 0) {
                 SetPictureAnim(((struct Unk0210bc6c **) &gPanFryPictures)[slot], 6);
-                randomX = func_0206eab8();
-                randomX->mUnk_00 = randomX->mUnk_04 * randomX->mUnk_00 + randomX->mUnk_08;
+                randomX = GetRandomState();
+                randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
                 ((struct Unk0210bc6c **) &gPanFryPictures)[slot]->mX =
-                    (u16) ((u32) (((u32) randomX->mUnk_00 >> 0x10) * 0x50) >> 0x10) + 0x58;
+                    (u16) ((u32) (((u32) randomX->mValue >> 0x10) * 0x50) >> 0x10) + 0x58;
             }
         }
     }
@@ -260,7 +260,7 @@ void PanFryPlay(void) {
                     PlacePicture(gPanFryPictures.mTossGuidePicture, 0x94, 0x8f, 1);
                 }
                 if (gPanFryNoteList->mNotes[note].mKind == 3) {
-                    func_0206dd6c(0x81, 0x3d);
+                    ShowYajiAnim0(0x81, 0x3d);
                 }
             }
             if (gPanFryNoteStates[note] == 0) {
@@ -269,7 +269,7 @@ void PanFryPlay(void) {
                     switch (gPanFryNoteList->mNotes[note].mKind) {
                         case 3:
                             if ((work->mFlags & PANFRY_FLAG_PRESSED) != 0) {
-                                func_0206dc78(2);
+                                SetYajiState(2);
                                 isHit = 1;
                             }
                             break;
@@ -374,7 +374,7 @@ void PanFryPlay(void) {
             if (halfLength + ((struct Unk0210bc6c **) &gPanFryPictures)[barSlot]->mX == 0x28) {
                 SetPictureCell(((struct Unk0210bc6c **) &gPanFryPictures)[barSlot], 9);
                 if (gPanFryNoteList->mNotes[note].mKind == 3) {
-                    func_0206dc78(2);
+                    SetYajiState(2);
                 }
             }
             if (gPanFryNoteStates[note] == 0 &&

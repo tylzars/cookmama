@@ -129,7 +129,7 @@ void StewStart(void) {
     StewCreateNotePictures();
     StewCreatePictures();
     CreateCaption(&gStewKsp00Files, &gStewFontFiles);
-    AddTask(func_0206e510, 0x15);
+    AddTask(StartMicTask, 0x15);
     work->mUpdateCallback = StewWaitStart;
 }
 
@@ -167,12 +167,12 @@ void StewCreateNotePictures(void) {
     PlacePicture(judge, 0x14, 0xa8, 0);
 }
 
-static inline u16 StewRandomBelow(struct Unk021139dc *state, u16 range) {
-    state->mUnk_00 = state->mUnk_04 * state->mUnk_00 + state->mUnk_08;
+static inline u16 StewRandomBelow(struct RandomState *state, u16 range) {
+    state->mValue = state->mMultiplier * state->mValue + state->mIncrement;
     if (range == 0) {
-        return state->mUnk_00 >> 0x10;
+        return state->mValue >> 0x10;
     }
-    return ((state->mUnk_00 >> 0x10) * range) >> 0x10;
+    return ((state->mValue >> 0x10) * range) >> 0x10;
 }
 
 void StewCreatePictures(void) {
@@ -259,7 +259,7 @@ void StewCreatePictures(void) {
     recipeIndex = gStewRecipeIndex;
     if (recipeIndex != 1 && recipeIndex != 0x16) {
         for (i = 0; i < 6; i++) {
-            u16 random = StewRandomBelow(func_0206eab8(), 3);
+            u16 random = StewRandomBelow(GetRandomState(), 3);
             baseSlot = i + 0x39;
             (*(struct Unk020335b0W *) gStewPictures).mPictures[baseSlot] =
                 CreatePicture(1, &gStewSp10Files, -1, random + 4, 0);

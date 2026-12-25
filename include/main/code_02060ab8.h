@@ -12,8 +12,8 @@ struct Unk0210bc6c;
 
 struct Unk02060ab8Y {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
+    /* 1c */ struct Unk0210bc6c *mPanPicture;
+    /* 20 */ struct Unk0210bc6c *mFinishPicture;
 };
 
 struct Unk02060fd0V {

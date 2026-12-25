@@ -34,7 +34,7 @@ struct PictureFiles data_02110e50;
 
 void func_02052b00(void) {
     struct Unk02052b00Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     struct Unk0210bc6c *v5;
@@ -45,7 +45,7 @@ void func_02052b00(void) {
     s32 v10;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (func_02038374() == 2) {
         func_02052614();
         return;
@@ -141,17 +141,17 @@ void func_02052b00(void) {
     if ((v1->mUnk_20 & 0x40) == 0) {
         return;
     }
-    if (v2->mUnk_04 == 1) {
+    if (v2->mTouch == 1) {
         v8 = data_02110db0.mUnk_14;
         v9 = v8->mX;
         v10 = v8->mY;
-        v8->mX = v2->mUnk_00;
-        data_02110db0.mUnk_14->mY = v2->mUnk_02;
+        v8->mX = v2->mX;
+        data_02110db0.mUnk_14->mY = v2->mY;
         if (func_020525ac(data_02110db0.mUnk_14, data_02110db0.mUnk_00) == 0) {
-            data_02110db0.mUnk_28->mX = v2->mUnk_00;
-            data_02110db0.mUnk_28->mY = v2->mUnk_02;
-            data_02110db0.mUnk_2c->mX = v2->mUnk_00;
-            data_02110db0.mUnk_2c->mY = v2->mUnk_02 + 0xe - (s16) v1->mUnk_24 * 6;
+            data_02110db0.mUnk_28->mX = v2->mX;
+            data_02110db0.mUnk_28->mY = v2->mY;
+            data_02110db0.mUnk_2c->mX = v2->mX;
+            data_02110db0.mUnk_2c->mY = v2->mY + 0xe - (s16) v1->mUnk_24 * 6;
             return;
         }
         data_02110db0.mUnk_14->mX = v9;
@@ -304,7 +304,7 @@ void func_020525e0(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -336,10 +336,10 @@ void func_020524ec(void) {
         v2->mUnk_30.mUnk_01 = 4;
     }
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_0206df1c(&data_02110c04);
+    CreateFirstYaji(&data_02110c04);
     func_020380f0(0);
     AddTask(func_020522fc, 0x10);
     v1->mUnk_00 = func_02038100;

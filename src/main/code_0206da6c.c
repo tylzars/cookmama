@@ -22,159 +22,159 @@
 #include "main/code_0206e6a4.h"
 #include "registers.h"
 
-void (*data_021138d4)();
-struct PictureFiles data_021138d8;
-struct Unk02113940 data_02113940;
-u16 data_02113948[12];
-s8 data_02113960;
-struct Unk0202e6ac *data_02113964;
-s32 data_02113968;
-PMSleepCallbackInfo data_0211396c;
-struct Unk02113978 data_02113978;
+void (*gStageMessageNextScene)();
+struct PictureFiles gStageMessageFiles;
+struct KeyState gKeys;
+u16 gKeyHeldFrames[12];
+s8 gMicSample;
+struct Unk0202e6ac *gMicSampleBuffer;
+s32 gMicWaitFrames;
+PMSleepCallbackInfo gMicSleepCallbackInfo;
+struct Unk02113978 gMicAutoParam;
 
-void func_0206e644(void) {
+void InitMic(void) {
     MIC_Init();
     PM_SetAmp(1);
     PM_SetAmpGain(2);
-    data_02113964 = AllocMemory(0x80, 0, 0x20);
-    data_0211396c.mCallback = (PMSleepCallback) func_0206e630;
-    data_0211396c.mArg = 0;
-    PM_AppendPostSleepCallback(&data_0211396c);
+    gMicSampleBuffer = AllocMemory(0x80, 0, 0x20);
+    gMicSleepCallbackInfo.mCallback = (PMSleepCallback) ResetMicWaitFrames;
+    gMicSleepCallbackInfo.mArg = NULL;
+    PM_AppendPostSleepCallback(&gMicSleepCallbackInfo);
 }
 
-void func_0206e630(void) {
-    data_02113968 = 0;
+void ResetMicWaitFrames(void) {
+    gMicWaitFrames = 0;
 }
 
-void func_0206e5d4(void) {
-    data_02113978.mUnk_00 = 2;
-    data_02113978.mUnk_04 = data_02113964;
-    data_02113978.mUnk_08 = 0x80;
-    data_02113978.mUnk_0c = 0x105d;
-    data_02113978.mUnk_10 = 1;
-    data_02113978.mUnk_14 = 0;
-    if (MIC_StartAutoSampling((MICAutoParam *) (&data_02113978)) == 0) {
+void StartMicSampling(void) {
+    gMicAutoParam.mUnk_00 = 2;
+    gMicAutoParam.mUnk_04 = gMicSampleBuffer;
+    gMicAutoParam.mUnk_08 = 0x80;
+    gMicAutoParam.mUnk_0c = 0x105d;
+    gMicAutoParam.mUnk_10 = TRUE;
+    gMicAutoParam.mUnk_14 = 0;
+    if (MIC_StartAutoSampling((MICAutoParam *) (&gMicAutoParam)) == 0) {
         return;
     }
     OS_Terminate();
 }
 
-void func_0206e5b0(void) {
+void StopMicSampling(void) {
     if (MIC_StopAutoSampling() == 0) {
         return;
     }
     OS_Terminate();
 }
 
-void func_0206e54c(void) {
-    s32 v1;
-    s8 *v2;
+void UpdateMicSample(void) {
+    s32 frames;
+    s8 *sample;
 
-    v1 = data_02113968;
-    if (v1 < 0x1e) {
-        data_02113968 = v1 + 1;
-        data_02113960 = 0;
+    frames = gMicWaitFrames;
+    if (frames < 0x1e) {
+        gMicWaitFrames = frames + 1;
+        gMicSample = 0;
         return;
     }
-    v2 = MIC_GetLastSamplingAddress();
-    if (!v2) {
-        data_02113960 = 0;
+    sample = MIC_GetLastSamplingAddress();
+    if (!sample) {
+        gMicSample = 0;
     } else {
-        data_02113960 = *v2;
+        gMicSample = *sample;
     }
 }
 
-s32 func_0206e53c(void) {
-    return data_02113960;
+s32 GetMicSample(void) {
+    return gMicSample;
 }
 
-void func_0206e510(void) {
-    struct Unk02008cf8B *v1;
+void StartMicTask(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    func_0206e5d4();
-    v1->mUnk_00 = func_0206e54c;
-    v1->mUnk_14 = func_0206e5b0;
+    task = GetCurrentTask();
+    StartMicSampling();
+    task->mUnk_00 = UpdateMicSample;
+    task->mUnk_14 = StopMicSampling;
 }
 
-void func_0206e494(void) {
-    data_02113940.mUnk_00 = ((*(vu16 *) 0x4000130 | *(vu16 *) 0x27fffa8) ^ 0x2fff) & 0x2fff;
-    func_0206e390();
-    data_02113940.mUnk_06 = data_02113940.mUnk_04 & 0xf0;
-    data_02113940.mUnk_06 = data_02113940.mUnk_06 | (u16) (data_02113940.mUnk_02 & 0x2f0f);
+void UpdateKeys(void) {
+    gKeys.mDown = ((*(vu16 *) 0x4000130 | *(vu16 *) 0x27fffa8) ^ 0x2fff) & 0x2fff;
+    UpdateKeyPressAndRepeat();
+    gKeys.mPressedOrRepeat = gKeys.mRepeat & 0xf0;
+    gKeys.mPressedOrRepeat = gKeys.mPressedOrRepeat | (u16) (gKeys.mPressed & 0x2f0f);
 }
 
-void func_0206e390(void) {
-    s32 v2;
-    s32 v1;
+void UpdateKeyPressAndRepeat(void) {
+    s32 bit;
+    s32 mask;
 
-    v1 = 1;
-    for (v2 = 0; v2 < 0xc; v2++) {
-        if ((data_02113940.mUnk_00 & v1) != 0) {
-            data_02113948[v2]++;
-            if (data_02113948[v2] == 1) {
-                data_02113940.mUnk_02 |= v1;
-                data_02113940.mUnk_04 |= v1;
+    mask = 1;
+    for (bit = 0; bit < 0xc; bit++) {
+        if ((gKeys.mDown & mask) != 0) {
+            gKeyHeldFrames[bit]++;
+            if (gKeyHeldFrames[bit] == 1) {
+                gKeys.mPressed |= mask;
+                gKeys.mRepeat |= mask;
             } else {
-                data_02113940.mUnk_02 &= ~v1;
-                if (data_02113948[v2] == 0x1e || data_02113948[v2] == 0x32 || data_02113948[v2] == 0x3c) {
-                    data_02113940.mUnk_04 |= v1;
-                } else if (data_02113948[v2] == 0x41) {
-                    data_02113940.mUnk_04 |= v1;
-                    data_02113948[v2] = 0x3c;
+                gKeys.mPressed &= ~mask;
+                if (gKeyHeldFrames[bit] == 0x1e || gKeyHeldFrames[bit] == 0x32 || gKeyHeldFrames[bit] == 0x3c) {
+                    gKeys.mRepeat |= mask;
+                } else if (gKeyHeldFrames[bit] == 0x41) {
+                    gKeys.mRepeat |= mask;
+                    gKeyHeldFrames[bit] = 0x3c;
                 } else {
-                    data_02113940.mUnk_04 &= ~v1;
+                    gKeys.mRepeat &= ~mask;
                 }
             }
         } else {
-            data_02113940.mUnk_02 &= ~v1;
-            data_02113940.mUnk_04 &= ~v1;
-            data_02113948[v2] = 0;
+            gKeys.mPressed &= ~mask;
+            gKeys.mRepeat &= ~mask;
+            gKeyHeldFrames[bit] = 0;
         }
-        v1 <<= 1;
+        mask <<= 1;
     }
 }
 
-s32 func_0206e37c(s32 a0) {
-    return ((u16 *) &data_02113940)[a0];
+s32 GetKeys(s32 index) {
+    return ((u16 *) &gKeys)[index];
 }
 
-void func_0206e2e8(void) {
-    struct Unk02008cf8B *v1;
+void StageMessageInit(void) {
+    struct Unk02008cf8B *task;
 
-    v1 = GetCurrentTask();
-    data_021138d4 = 0;
-    func_0206e238();
-    func_0206e1f0();
+    task = GetCurrentTask();
+    gStageMessageNextScene = NULL;
+    StageMessageInitDisplay();
+    StageMessageLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
-    AddTask(func_0206e1bc, 0x10);
-    v1->mUnk_00 = func_0206e2ac;
-    v1->mUnk_14 = func_0206e294;
+    AddTask(StageMessageStart, 0x10);
+    task->mUnk_00 = StageMessageUpdate;
+    task->mUnk_14 = StageMessageExit;
     SetDisplaysOn(1);
 }
 
-void func_0206e2ac(void) {
-    struct Unk02008cf8B *v1;
-    void (*v2)();
+void StageMessageUpdate(void) {
+    struct Unk02008cf8B *task;
+    void (*next)();
 
-    v1 = GetCurrentTask();
-    v2 = data_021138d4;
-    if (v2 != 0) {
-        v1->mUnk_1c = v2;
-        v1->mUnk_00 = FadeOutToNextScene;
-        data_021138d4 = 0;
+    task = GetCurrentTask();
+    next = gStageMessageNextScene;
+    if (next != NULL) {
+        task->mUnk_1c = next;
+        task->mUnk_00 = FadeOutToNextScene;
+        gStageMessageNextScene = NULL;
     }
 }
 
-void func_0206e294(void) {
+void StageMessageExit(void) {
     FreeAllPictures();
-    func_0206e1dc();
+    StageMessageRelease();
 }
 
-s32 func_0206e238(void) {
+s32 StageMessageInitDisplay(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1100;
@@ -184,260 +184,262 @@ s32 func_0206e238(void) {
     return 0x5000400;
 }
 
-void func_0206e1f0(void) {
-    struct PictureFileNames b0 = {
+void StageMessageLoad(void) {
+    struct PictureFileNames names = {
         {0, 0, "data/yama/sp/MG_mess00*.NCBR", "data/yama/sp/MG_mess000.NCER", 0, "data/yama/sp/MG_mess000.NCLR"}};
 
-    LoadPictureFiles(&b0, &data_021138d8);
+    LoadPictureFiles(&names, &gStageMessageFiles);
 }
 
-void func_0206e1dc(void) {
-    ReleasePictureFiles(&data_021138d8);
+void StageMessageRelease(void) {
+    ReleasePictureFiles(&gStageMessageFiles);
 }
 
-void func_0206e1bc(void) {
-    void (**v1)();
+void StageMessageStart(void) {
+    void (**handler)();
 
-    v1 = GetCurrentTask();
-    func_0206e0b4();
-    *v1 = func_0206e090;
+    handler = GetCurrentTask();
+    StageMessageCreatePictures();
+    *handler = StageMessageWaitFadeIn;
 }
 
-void func_0206e0b4(void) {
-    struct Unk0206e0b4Y *v1;
-    struct Unk020d3328 *v2;
+void StageMessageCreatePictures(void) {
+    struct Unk0206e0b4Y *work;
+    struct Unk020d3328 *scene;
 
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    v1->mUnk_1c = CreatePicture(1, &data_021138d8, 0, -1, 1);
-    v1->mUnk_1c->mUnk_06 = 0x80;
-    v1->mUnk_1c->mUnk_08 = 0x60;
-    v1->mUnk_1c->mUnk_0c = 0;
-    v1->mUnk_1c->mUnk_0e = 0;
-    v1->mUnk_20 = CreatePicture(1, &data_021138d8, v2->mUnk_30.mUnk_01 + 2 - v2->mUnk_30.mUnk_00, -1, 1);
-    v1->mUnk_20->mUnk_06 = 0x80;
-    v1->mUnk_20->mUnk_08 = 0x60;
-    v1->mUnk_20->mUnk_0c = 0;
-    v1->mUnk_20->mUnk_0e = 0;
-    v1->mUnk_24 = CreatePicture(1, &data_021138d8, 1, -1, 1);
-    v1->mUnk_24->mUnk_06 = 0x80;
-    v1->mUnk_24->mUnk_08 = 0x60;
-    v1->mUnk_24->mUnk_0c = 0;
-    v1->mUnk_24->mUnk_0e = 0;
+    work = GetCurrentTask();
+    scene = func_020197fc();
+    work->mUnk_1c = CreatePicture(1, &gStageMessageFiles, 0, -1, 1);
+    work->mUnk_1c->mUnk_06 = 0x80;
+    work->mUnk_1c->mUnk_08 = 0x60;
+    work->mUnk_1c->mUnk_0c = 0;
+    work->mUnk_1c->mUnk_0e = 0;
+    work->mUnk_20 = CreatePicture(1, &gStageMessageFiles, scene->mUnk_30.mUnk_01 + 2 - scene->mUnk_30.mUnk_00, -1, 1);
+    work->mUnk_20->mUnk_06 = 0x80;
+    work->mUnk_20->mUnk_08 = 0x60;
+    work->mUnk_20->mUnk_0c = 0;
+    work->mUnk_20->mUnk_0e = 0;
+    work->mUnk_24 = CreatePicture(1, &gStageMessageFiles, 1, -1, 1);
+    work->mUnk_24->mUnk_06 = 0x80;
+    work->mUnk_24->mUnk_08 = 0x60;
+    work->mUnk_24->mUnk_0c = 0;
+    work->mUnk_24->mUnk_0e = 0;
 }
 
-void func_0206e090(void) {
-    void (**v1)();
+void StageMessageWaitFadeIn(void) {
+    void (**handler)();
 
-    v1 = GetCurrentTask();
+    handler = GetCurrentTask();
     if (IsFadingIn() == 0) {
-        *v1 = func_0206df94;
+        *handler = StageMessagePopIn;
     }
 }
 
-void func_0206df94(void) {
-    struct Unk0206df94W *v1;
-    u16 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0206df94X *v6;
-    struct Unk0206df94Y *v7;
-    struct Unk0206df94Z *v8;
+void StageMessagePopIn(void) {
+    struct StageMessageWork *work;
+    u16 scale;
+    s32 frame;
+    s32 shrink;
+    s32 grow;
+    struct Unk0206df94X *cell1;
+    struct Unk0206df94Y *remaining;
+    struct Unk0206df94Z *cell0;
 
-    v1 = GetCurrentTask();
-    v2 = 0x1000;
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    v3 = v1->mUnk_28;
-    if (v3 <= 9) {
-        v5 = v3 * 0x1800;
-        v2 = v5 / 9;
-    } else if (v3 <= 0xc) {
-        v4 = v3 - 9 << 0xb;
-        v2 = 0x1800 - v4 / 3;
+    work = GetCurrentTask();
+    scale = 0x1000;
+    work->mStateFrames = work->mStateFrames + 1;
+    frame = work->mStateFrames;
+    if (frame <= 9) {
+        grow = frame * 0x1800;
+        scale = grow / 9;
+    } else if (frame <= 0xc) {
+        shrink = frame - 9 << 0xb;
+        scale = 0x1800 - shrink / 3;
     }
-    v1->mUnk_24->mUnk_0e = v2;
-    v6 = v1->mUnk_24;
-    v6->mUnk_0c = v6->mUnk_0e;
-    v1->mUnk_20->mUnk_0e = v1->mUnk_24->mUnk_0c;
-    v7 = v1->mUnk_20;
-    v7->mUnk_0c = v7->mUnk_0e;
-    v1->mUnk_1c->mUnk_0e = v1->mUnk_20->mUnk_0c;
-    v8 = v1->mUnk_1c;
-    v8->mUnk_0c = v8->mUnk_0e;
-    if (v1->mUnk_28 != 0x3c) {
+    work->mCell1Picture->mUnk_0e = scale;
+    cell1 = work->mCell1Picture;
+    cell1->mUnk_0c = cell1->mUnk_0e;
+    work->mRemainingPicture->mUnk_0e = work->mCell1Picture->mUnk_0c;
+    remaining = work->mRemainingPicture;
+    remaining->mUnk_0c = remaining->mUnk_0e;
+    work->mCell0Picture->mUnk_0e = work->mRemainingPicture->mUnk_0c;
+    cell0 = work->mCell0Picture;
+    cell0->mUnk_0c = cell0->mUnk_0e;
+    if (work->mStateFrames != 0x3c) {
         return;
     }
-    data_021138d4 = func_020197fc()->mUnk_28->mUnk_08;
-    v1->mUnk_10 = 1;
+    gStageMessageNextScene = func_020197fc()->mUnk_28->mUnk_08;
+    work->mRemoveRequested = TRUE;
 }
 
-void func_0206df2c(void) {
-    struct PictureFileNames b0 = {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER",
-                                   "data/com/obj/MG_yaji00.NANR", "data/com/obj/MG_yaji00.NCLR"}};
+// Yaji: the MG_yaji00 pictures, up to ten shown in numbered slots.
+void LoadYaji(void) {
+    struct PictureFileNames names = {{0, 0, "data/com/obj/MG_yaji00.NCBR", "data/com/obj/MG_yaji00.NCER",
+                                      "data/com/obj/MG_yaji00.NANR", "data/com/obj/MG_yaji00.NCLR"}};
 
-    LoadPictureFiles(&b0, data_0211386c);
-    func_0206df1c(data_0211386c);
+    LoadPictureFiles(&names, data_0211386c);
+    CreateFirstYaji(data_0211386c);
     data_02113844[0]->mUnk_14 = func_0206da04;
 }
 
-void func_0206df1c(void *a0) {
-    func_0206de84(a0, 0);
+void CreateFirstYaji(void *files) {
+    CreateYaji(files, 0);
 }
 
-void func_0206df04(s32 a0) {
-    func_0206de84(data_0211386c, a0);
+void CreateSharedYaji(s32 slot) {
+    CreateYaji(data_0211386c, slot);
 }
 
-void func_0206de84(void *a0, s32 a1) {
-    if (a1 >= 0xa) {
+void CreateYaji(void *files, s32 slot) {
+    if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (((struct Unk0206de84Z **) data_02113844)[a1]) {
+    if (((struct Unk0206de84Z **) data_02113844)[slot]) {
         return;
     }
-    ((struct Unk0206de84Z **) data_02113844)[a1] = (struct Unk0206de84Z *) AddTask(func_0206da6c, 0x12);
-    ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_1c = a0;
-    ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_24 = 0;
-    ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_2c = a1;
-    ((struct Unk0206de84Z **) data_02113844)[a1]->mUnk_14 = func_0206da44;
+    ((struct Unk0206de84Z **) data_02113844)[slot] = (struct Unk0206de84Z *) AddTask(UpdateYaji, 0x12);
+    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_1c = files;
+    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_24 = 0;
+    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_2c = slot;
+    ((struct Unk0206de84Z **) data_02113844)[slot]->mUnk_14 = func_0206da44;
 }
 
-void func_0206de68(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_0206dd7c(a0, a1, a2, a3, 0);
+void ShowYaji(s32 x, s32 y, s32 cell, s32 anim) {
+    ShowYajiEx(x, y, cell, anim, 0);
 }
 
-void func_0206dd7c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v2;
+// A negative cell shows the yaji and starts its blinking later.
+void ShowYajiEx(s32 x, s32 y, s32 cell, s32 anim, s32 slot) {
+    s32 delayed;
 
-    v2 = 0;
-    if (a4 >= 0xa) {
+    delayed = 0;
+    if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (!data_02113844[a4]) {
+    if (!data_02113844[slot]) {
         return;
     }
-    FreePictureAndClearPointer(&data_02113844[a4]->mUnk_20);
-    if (a2 < 0) {
-        a2 *= -1;
-        v2 = 1;
+    FreePictureAndClearPointer(&data_02113844[slot]->mUnk_20);
+    if (cell < 0) {
+        cell *= -1;
+        delayed = 1;
     }
-    data_02113844[a4]->mUnk_20 = CreatePicture(1, data_02113844[a4]->mUnk_1c, a2, a3, 0);
-    data_02113844[a4]->mUnk_20->mX = a0;
-    data_02113844[a4]->mUnk_20->mY = a1;
-    data_02113844[a4]->mUnk_20->mPriority = 0xa;
-    data_02113844[a4]->mUnk_20->mAlpha = 0;
-    data_02113844[a4]->mUnk_24 = v2 == 1 ? -1 : 1;
+    data_02113844[slot]->mUnk_20 = CreatePicture(1, data_02113844[slot]->mUnk_1c, cell, anim, 0);
+    data_02113844[slot]->mUnk_20->mX = x;
+    data_02113844[slot]->mUnk_20->mY = y;
+    data_02113844[slot]->mUnk_20->mPriority = 0xa;
+    data_02113844[slot]->mUnk_20->mAlpha = 0;
+    data_02113844[slot]->mUnk_24 = delayed == 1 ? -1 : 1;
 }
 
-void func_0206dd6c(s32 a0, s32 a1) {
-    func_0206dd58(a0, a1, 0);
+void ShowYajiAnim0(s32 x, s32 y) {
+    ShowYajiAnim0Ex(x, y, 0);
 }
 
-void func_0206dd58(s32 a0, s32 a1, s32 a2) {
-    func_0206dc88(a0, a1, 0, a2);
+void ShowYajiAnim0Ex(s32 x, s32 y, s32 slot) {
+    ShowYajiAnimEx(x, y, 0, slot);
 }
 
-void func_0206dd48(s32 a0, s32 a1) {
-    func_0206dd34(a0, a1, 0);
+void ShowYajiAnim8(s32 x, s32 y) {
+    ShowYajiAnim8Ex(x, y, 0);
 }
 
-void func_0206dd34(s32 a0, s32 a1, s32 a2) {
-    func_0206dc88(a0, a1, 8, a2);
+void ShowYajiAnim8Ex(s32 x, s32 y, s32 slot) {
+    ShowYajiAnimEx(x, y, 8, slot);
 }
 
-void func_0206dc88(s32 a0, s32 a1, s32 a2, s32 a3) {
-    if (a3 >= 0xa) {
+void ShowYajiAnimEx(s32 x, s32 y, s32 anim, s32 slot) {
+    if (slot >= 0xa) {
         OS_Terminate();
     }
-    if (!data_02113844[a3]) {
+    if (!data_02113844[slot]) {
         return;
     }
-    FreePictureAndClearPointer(&data_02113844[a3]->mUnk_20);
-    data_02113844[a3]->mUnk_20 = CreatePicture(1, data_02113844[a3]->mUnk_1c, 0, a2, 0);
-    data_02113844[a3]->mUnk_20->mX = a0;
-    data_02113844[a3]->mUnk_20->mY = a1;
-    data_02113844[a3]->mUnk_20->mPriority = 0xa;
-    data_02113844[a3]->mUnk_24 = 8;
+    FreePictureAndClearPointer(&data_02113844[slot]->mUnk_20);
+    data_02113844[slot]->mUnk_20 = CreatePicture(1, data_02113844[slot]->mUnk_1c, 0, anim, 0);
+    data_02113844[slot]->mUnk_20->mX = x;
+    data_02113844[slot]->mUnk_20->mY = y;
+    data_02113844[slot]->mUnk_20->mPriority = 0xa;
+    data_02113844[slot]->mUnk_24 = 8;
 }
 
-void func_0206dc78(s32 a0) {
-    func_0206dbb0(a0, 0);
+void SetYajiState(s32 state) {
+    SetYajiStateEx(state, 0);
 }
 
-void func_0206dbb0(s32 a0, s32 a1) {
-    struct Unk0206dbb0Z *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void SetYajiStateEx(s32 state, s32 slot) {
+    struct Unk0206dbb0Z *yaji;
+    s32 current;
+    s32 size1;
+    s32 size3;
+    s32 size5;
+    s32 size;
 
-    if (a1 >= 0xa) {
+    if (slot >= 0xa) {
         OS_Terminate();
     }
-    v1 = ((struct Unk0206dbb0Z **) data_02113844)[a1];
-    if (!v1) {
+    yaji = ((struct Unk0206dbb0Z **) data_02113844)[slot];
+    if (!yaji) {
         return;
     }
-    v2 = v1->mUnk_24;
-    if (v2 == 0) {
+    current = yaji->mUnk_24;
+    if (current == 0) {
         return;
     }
-    if (v2 == 7 || v2 < 0) {
-        v3 = a0 < 0 ? -a0 : a0;
-        if (v3 == 1) {
+    if (current == 7 || current < 0) {
+        size1 = state < 0 ? -state : state;
+        if (size1 == 1) {
             return;
         }
-        v4 = a0 < 0 ? -a0 : a0;
-        if (v4 == 3) {
+        size3 = state < 0 ? -state : state;
+        if (size3 == 3) {
             return;
         }
-        v5 = a0 < 0 ? -a0 : a0;
-        if (v5 == 5) {
+        size5 = state < 0 ? -state : state;
+        if (size5 == 5) {
             return;
         }
     }
-    v6 = a0 < 0 ? -a0 : a0;
-    if (v2 != v6) {
-        v1->mUnk_28 = 0;
-        ((struct Unk0206dbb0Z **) data_02113844)[a1]->mUnk_24 = a0;
+    size = state < 0 ? -state : state;
+    if (current != size) {
+        yaji->mUnk_28 = 0;
+        ((struct Unk0206dbb0Z **) data_02113844)[slot]->mUnk_24 = state;
     }
 }
 
-void func_0206da6c(void) {
-    struct Unk0206da6cY *v1;
+void UpdateYaji(void) {
+    struct Unk0206da6cY *work;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_24 != 7) {
-        if (v1->mUnk_24 == 2 || v1->mUnk_24 == 4 || v1->mUnk_24 == 6) {
-            v1->mUnk_20->mAlpha = 0;
-            v1->mUnk_24 = 9;
-        } else if (v1->mUnk_24 == 1) {
-            v1->mUnk_24 = 7;
-        } else if (v1->mUnk_24 == 3) {
-            v1->mUnk_20->mAlpha = 0x1f;
-            v1->mUnk_24 = 8;
-        } else if (v1->mUnk_24 == 5) {
-            SetPictureAnim(v1->mUnk_20, 8);
-            v1->mUnk_20->mAlpha = 0x1f;
-            v1->mUnk_24 = 8;
-        } else if (v1->mUnk_24 < 0) {
+    work = GetCurrentTask();
+    if (work->mUnk_24 != 7) {
+        if (work->mUnk_24 == 2 || work->mUnk_24 == 4 || work->mUnk_24 == 6) {
+            work->mUnk_20->mAlpha = 0;
+            work->mUnk_24 = 9;
+        } else if (work->mUnk_24 == 1) {
+            work->mUnk_24 = 7;
+        } else if (work->mUnk_24 == 3) {
+            work->mUnk_20->mAlpha = 0x1f;
+            work->mUnk_24 = 8;
+        } else if (work->mUnk_24 == 5) {
+            SetPictureAnim(work->mUnk_20, 8);
+            work->mUnk_20->mAlpha = 0x1f;
+            work->mUnk_24 = 8;
+        } else if (work->mUnk_24 < 0) {
             if (func_02038374() != 0) {
-                v1->mUnk_28++;
-                if (v1->mUnk_28 >= 0xb4) {
-                    v1->mUnk_28 = 0;
-                    v1->mUnk_24 = -v1->mUnk_24;
+                work->mUnk_28++;
+                if (work->mUnk_28 >= 0xb4) {
+                    work->mUnk_28 = 0;
+                    work->mUnk_24 = -work->mUnk_24;
                 }
                 return;
             }
         }
     } else {
-        v1->mUnk_28++;
-        if (v1->mUnk_28 >= 0x20) {
-            v1->mUnk_28 = 0;
+        work->mUnk_28++;
+        if (work->mUnk_28 >= 0x20) {
+            work->mUnk_28 = 0;
         }
-        v1->mUnk_20->mAlpha =
-            ((struct Unk0206da6cX *) data_0207c53c)[(v1->mUnk_28 << 0xf) / 32 >> 4].mUnk_00 * 0x1f / 0x1000;
+        work->mUnk_20->mAlpha =
+            ((struct Unk0206da6cX *) data_0207c53c)[(work->mUnk_28 << 0xf) / 32 >> 4].mUnk_00 * 0x1f / 0x1000;
     }
 }

@@ -71,7 +71,7 @@ void AdvanceInfoMenuEntry(void) {
     struct Unk0210bc6c *anchorCopy;
     s32 waited;
 
-    func_0206e764();
+    GetPressedTouch();
     cooking = func_020197fc();
     records = &((struct Unk0202907cU *) GetSaveData())->mUnk_ae;
     work = GetCurrentTask();
@@ -213,30 +213,30 @@ void PlaceInfoMenuEntry(struct TitlePictureWork *work, s32 centered) {
 }
 
 void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered) {
-    struct Unk021139dc *scaleRandom;
-    struct Unk021139dc *shrinkRandom;
-    struct Unk021139dc *axisRandom;
-    struct Unk021139dc *backRandom;
-    struct Unk021139dc *pickRandom;
-    struct Unk021139dc *swayRandom;
-    struct Unk021139dc *centerRandom;
+    struct RandomState *scaleRandom;
+    struct RandomState *shrinkRandom;
+    struct RandomState *axisRandom;
+    struct RandomState *backRandom;
+    struct RandomState *pickRandom;
+    struct RandomState *swayRandom;
+    struct RandomState *centerRandom;
 
-    scaleRandom = func_0206eab8();
-    scaleRandom->mUnk_00 = scaleRandom->mUnk_04 * scaleRandom->mUnk_00 + scaleRandom->mUnk_08;
-    work->mScaleAxis = (u16) ((u32) ((scaleRandom->mUnk_00 >> 0x10) * 3) >> 0x10);
+    scaleRandom = GetRandomState();
+    scaleRandom->mValue = scaleRandom->mMultiplier * scaleRandom->mValue + scaleRandom->mIncrement;
+    work->mScaleAxis = (u16) ((u32) ((scaleRandom->mValue >> 0x10) * 3) >> 0x10);
     work->mScaleAxis = 0;
-    shrinkRandom = func_0206eab8();
-    shrinkRandom->mUnk_00 = shrinkRandom->mUnk_04 * shrinkRandom->mUnk_00 + shrinkRandom->mUnk_08;
-    work->mShrinking = (u16) ((u32) ((shrinkRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
-    axisRandom = func_0206eab8();
-    axisRandom->mUnk_00 = axisRandom->mUnk_04 * axisRandom->mUnk_00 + axisRandom->mUnk_08;
-    work->mSwayAxis = (u16) ((u32) ((axisRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
-    backRandom = func_0206eab8();
-    backRandom->mUnk_00 = backRandom->mUnk_04 * backRandom->mUnk_00 + backRandom->mUnk_08;
-    work->mSwayBackward = (u16) ((u32) ((backRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
-    pickRandom = func_0206eab8();
-    pickRandom->mUnk_00 = pickRandom->mUnk_04 * pickRandom->mUnk_00 + pickRandom->mUnk_08;
-    if ((u16) ((u32) ((pickRandom->mUnk_00 >> 0x10) * 2) >> 0x10) != 0) {
+    shrinkRandom = GetRandomState();
+    shrinkRandom->mValue = shrinkRandom->mMultiplier * shrinkRandom->mValue + shrinkRandom->mIncrement;
+    work->mShrinking = (u16) ((u32) ((shrinkRandom->mValue >> 0x10) * 2) >> 0x10);
+    axisRandom = GetRandomState();
+    axisRandom->mValue = axisRandom->mMultiplier * axisRandom->mValue + axisRandom->mIncrement;
+    work->mSwayAxis = (u16) ((u32) ((axisRandom->mValue >> 0x10) * 2) >> 0x10);
+    backRandom = GetRandomState();
+    backRandom->mValue = backRandom->mMultiplier * backRandom->mValue + backRandom->mIncrement;
+    work->mSwayBackward = (u16) ((u32) ((backRandom->mValue >> 0x10) * 2) >> 0x10);
+    pickRandom = GetRandomState();
+    pickRandom->mValue = pickRandom->mMultiplier * pickRandom->mValue + pickRandom->mIncrement;
+    if ((u16) ((u32) ((pickRandom->mValue >> 0x10) * 2) >> 0x10) != 0) {
         work->mSwayAxis = -1;
     } else {
         work->mScaleAxis = -1;
@@ -247,16 +247,16 @@ void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered) {
             work->mSwayExtent = 1;
             if (work->mScaleAxis != -1) {
                 work->mScaleAxis = -1;
-                swayRandom = func_0206eab8();
-                swayRandom->mUnk_00 = swayRandom->mUnk_04 * swayRandom->mUnk_00 + swayRandom->mUnk_08;
-                work->mSwayAxis = (u16) ((u32) ((swayRandom->mUnk_00 >> 0x10) * 2) >> 0x10);
+                swayRandom = GetRandomState();
+                swayRandom->mValue = swayRandom->mMultiplier * swayRandom->mValue + swayRandom->mIncrement;
+                work->mSwayAxis = (u16) ((u32) ((swayRandom->mValue >> 0x10) * 2) >> 0x10);
             }
         }
     } else {
         work->mSwayAxis = -1;
-        centerRandom = func_0206eab8();
-        centerRandom->mUnk_00 = centerRandom->mUnk_04 * centerRandom->mUnk_00 + centerRandom->mUnk_08;
-        work->mScaleAxis = (u16) ((u32) ((centerRandom->mUnk_00 >> 0x10) * 3) >> 0x10);
+        centerRandom = GetRandomState();
+        centerRandom->mValue = centerRandom->mMultiplier * centerRandom->mValue + centerRandom->mIncrement;
+        work->mScaleAxis = (u16) ((u32) ((centerRandom->mValue >> 0x10) * 3) >> 0x10);
     }
     work->mUnk_38 = 0;
     work->mScaleTurnCount = work->mUnk_38;

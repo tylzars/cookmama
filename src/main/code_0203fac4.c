@@ -37,7 +37,7 @@ void func_02040258(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -65,10 +65,10 @@ void func_020400ec(void) {
     v1 = GetCurrentTask();
     func_0203fff4();
     func_0203ff3c();
-    func_0206df2c();
+    LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_0203fecc, 0x10);
@@ -253,5 +253,5 @@ void func_0203fac4(void) {
     v18 = data_0210ddc4.mUnk_28;
     data_0210ddc4.mUnk_60 = v17;
     PlacePicture(v17, v18->mX, v18->mY, (s16) (v18->mPriority - 1));
-    func_0206dd6c(0xc1, 0x14);
+    ShowYajiAnim0(0xc1, 0x14);
 }

@@ -151,7 +151,7 @@ void func_020682a8(void) {
     }
     func_02038384(1);
     PlaySoundEffect(0x27);
-    func_0206de68(0x80, 0x88, 0, 0);
+    ShowYaji(0x80, 0x88, 0, 0);
     v2 = 0;
     v3 = 0x20;
     do {
@@ -167,7 +167,7 @@ void func_020682a8(void) {
 
 void func_02067e54(void) {
     struct Unk02067e54V *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     u32 v3;
     s32 v4;
     u32 v5;
@@ -189,19 +189,19 @@ void func_02067e54(void) {
     s32 v21;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    if (v2->mUnk_04 == 1) {
-        v3 = v2->mUnk_00;
+    v2 = GetTouch();
+    if (v2->mTouch == 1) {
+        v3 = v2->mX;
         if (v3 >= 0x60 && v3 <= 0xa0) {
             v4 = v1->mUnk_44;
             if (v4 == 0) {
-                v5 = v2->mUnk_02;
+                v5 = v2->mY;
                 if (v5 >= 0x60 && v5 <= 0xb8) {
-                    func_0206dc78(2);
+                    SetYajiState(2);
                     v1->mUnk_44 = 1;
                 }
             } else {
-                v6 = v2->mUnk_02 - v1->mUnk_48;
+                v6 = v2->mY - v1->mUnk_48;
                 if (v4 == 1) {
                     if (v6 <= -2) {
                         v1->mUnk_44 = 2;
@@ -218,10 +218,10 @@ void func_02067e54(void) {
                     PlaySoundEffect(0x2b);
                 }
             }
-            v1->mUnk_48 = v2->mUnk_02;
+            v1->mUnk_48 = v2->mY;
         }
     } else if ((u32) (v1->mUnk_44 - 1) <= 1) {
-        func_0206dc78(-1);
+        SetYajiState(-1);
         v1->mUnk_44 = 0;
     }
     v9 = v1->mUnk_44;
@@ -230,7 +230,7 @@ void func_02067e54(void) {
             v10 = v1->mUnk_4c;
             func_02067bcc(-(v10 / 0xf0));
             PlaySoundEffect(0x29);
-            func_0206dc78(-1);
+            SetYajiState(-1);
             v1->mUnk_44 = 0;
             v1->mUnk_54 = 0;
             return;
@@ -254,7 +254,7 @@ void func_02067e54(void) {
     v14 = func_0206d7c8();
     if (v14 != -1) {
         ShowCaptionAt((u8 *) data_020be46c[GetLanguage()][data_02112ef0][v14], 0x80);
-        func_0206dc78(2);
+        SetYajiState(2);
         v15 = (struct Unk02067940X *) AddTask(func_02067af4, 0x11);
         v15->mUnk_20 = v1;
         v15->mUnk_24 = v14;
@@ -271,7 +271,7 @@ void func_02067e54(void) {
                 func_0206d788(1);
                 v18 = v1->mUnk_4c;
                 func_02067bcc(-(v18 / 0xf0));
-                func_0206dc78(2);
+                SetYajiState(2);
             }
             v19 = v1->mUnk_4c;
             if (v19 % 0xf0 == 0) {
@@ -328,12 +328,12 @@ void func_02067d80(void) {
     }
 }
 
-static inline u16 func_02067bcc_inline(struct Unk021139dc *v1, u16 v2) {
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
+static inline u16 func_02067bcc_inline(struct RandomState *v1, u16 v2) {
+    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
     if (v2 == 0) {
-        return v1->mUnk_00 >> 0x10;
+        return v1->mValue >> 0x10;
     }
-    return (u32) ((v1->mUnk_00 >> 0x10) * v2) >> 0x10;
+    return (u32) ((v1->mValue >> 0x10) * v2) >> 0x10;
 }
 
 void func_02067bcc(s32 a0) {
@@ -352,7 +352,7 @@ void func_02067bcc(s32 a0) {
         return;
     }
     if (v1 > 0) {
-        if (func_02067bcc_inline(func_0206eab8(), 0x14) != 0) {
+        if (func_02067bcc_inline(GetRandomState(), 0x14) != 0) {
             return;
         }
         v4 = 1;
@@ -374,9 +374,9 @@ void func_02067bcc(s32 a0) {
     do {
         v9 = CreatePicture(1, &data_02112ef8, v8, v5, 0x40);
         v9->mX = v2->mUnk_1c[3]->mX - ((u32) v2->mUnk_1c[3]->mWidth >> 1) +
-                 func_02067bcc_inline(func_0206eab8(), v2->mUnk_1c[3]->mWidth);
+                 func_02067bcc_inline(GetRandomState(), v2->mUnk_1c[3]->mWidth);
         v9->mY = v2->mUnk_1c[3]->mY - ((u32) v2->mUnk_1c[3]->mHeight >> 1) +
-                 func_02067bcc_inline(func_0206eab8(), v2->mUnk_1c[3]->mHeight);
+                 func_02067bcc_inline(GetRandomState(), v2->mUnk_1c[3]->mHeight);
         v6++;
         v9->mPriority = v7;
     } while (v6 < v4);

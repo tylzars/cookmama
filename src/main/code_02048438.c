@@ -22,7 +22,7 @@ void func_02048bd4(void) {
     struct Unk0210bc6c *v3;
 
     v1 = GetCurrentTask();
-    func_0206e770();
+    GetTouch();
     if ((v1->mUnk_24 & 1) == 0 && func_02038374() == 2) {
         v1->mUnk_00 = func_02048194;
         return;
@@ -46,8 +46,8 @@ void func_02048bd4(void) {
 
 void func_020489c8(void) {
     struct Unk02048438Y *v1;
-    struct Unk0211399c *v2;
-    struct Unk021139ac *v3;
+    struct TouchState *v2;
+    struct TouchPoint *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -56,8 +56,8 @@ void func_020489c8(void) {
     s32 v9;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = func_0206e764();
+    v2 = GetTouch();
+    v3 = GetPressedTouch();
     if (func_02038374() == 2) {
         v1->mUnk_00 = func_02048194;
         return;
@@ -66,7 +66,7 @@ void func_020489c8(void) {
     if (v4 > 0) {
         v1->mUnk_2c = v4 - 1;
     }
-    if (v3->mUnk_04 == 1 && IsPictureDown(data_0210f608[0x39], 0) != 0) {
+    if (v3->mPressed == 1 && IsPictureDown(data_0210f608[0x39], 0) != 0) {
         data_0210f608[1]->mX = -0x32;
         SetPictureCell(data_0210f608[0x39], 9);
         v1->mUnk_24 = v1->mUnk_24 | 1;
@@ -75,7 +75,7 @@ void func_020489c8(void) {
             v1->mUnk_2c = 0x78;
         }
     }
-    if (v2->mUnk_04 == 1 && (v1->mUnk_24 & 1) != 0) {
+    if (v2->mTouch == 1 && (v1->mUnk_24 & 1) != 0) {
         v1->mUnk_28 = v1->mUnk_28 + 1;
         v5 = v1->mUnk_28;
         if (v5 % 0xa != 0) {
@@ -178,7 +178,7 @@ void func_02048730(void) {
 
 void func_02048438(void) {
     struct Unk02048438Y *v1;
-    struct Unk021139dc *r;
+    struct RandomState *r;
     s32 i;
     s32 k;
     s32 j;
@@ -192,17 +192,17 @@ void func_02048438(void) {
     }
     v1->mUnk_28 = v1->mUnk_28 + 1;
     if (v1->mUnk_28 % 0x64 == 0 && v1->mUnk_32 < 0xe) {
-        r = func_0206eab8();
-        r->mUnk_00 = r->mUnk_04 * r->mUnk_00 + r->mUnk_08;
-        k = (u16) (((r->mUnk_00 >> 0x10) * 2) >> 0x10) + 1;
+        r = GetRandomState();
+        r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
+        k = (u16) (((r->mValue >> 0x10) * 2) >> 0x10) + 1;
         if (k + v1->mUnk_32 > 0xe) {
             k = 0xe - v1->mUnk_32;
         }
         for (i = 0; i < k; i++) {
             do {
-                r = func_0206eab8();
-                r->mUnk_00 = r->mUnk_04 * r->mUnk_00 + r->mUnk_08;
-                j = (u16) (((r->mUnk_00 >> 0x10) * 0xe) >> 0x10);
+                r = GetRandomState();
+                r->mValue = r->mMultiplier * r->mValue + r->mIncrement;
+                j = (u16) (((r->mValue >> 0x10) * 0xe) >> 0x10);
             } while (v1->mUnk_34[j] != 1);
             data_0210f608[j + 1] = CreatePicture(1, &data_0210f708, -1, 0, 0);
             PlacePicture(data_0210f608[j + 1], data_0210f608[j + 0x2b]->mX, data_0210f608[j + 0x2b]->mY - 0x14,

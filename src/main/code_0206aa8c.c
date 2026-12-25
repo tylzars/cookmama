@@ -150,7 +150,7 @@ void func_0206b364(void) {
     struct Unk0206b12cW *v1;
 
     v1 = GetCurrentTask();
-    if (func_0206e53c() < 0xa) {
+    if (GetMicSample() < 0xa) {
         return;
     }
     v1->mUnk_38 = 0;
@@ -163,7 +163,7 @@ void func_0206b364(void) {
 
 void func_0206b12c(void) {
     struct Unk0206b12cW *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -173,25 +173,25 @@ void func_0206b12c(void) {
     s32 v9;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     if (v1->mUnk_34 == 0) {
         v1->mUnk_24->mUnk_20 = v1->mUnk_2c + 4;
     }
     v1->mUnk_34 = v1->mUnk_34 + 1;
     v3 = v1->mUnk_3c;
     if (v3 == 0) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             return;
         }
         v5 = (v1->mUnk_2c << 4) + 0x60;
-        v4 = v2->mUnk_00;
+        v4 = v2->mX;
         if (v4 < v5 - 0x18) {
             return;
         }
         if (v4 > v5 + 0x18) {
             return;
         }
-        v6 = v2->mUnk_02;
+        v6 = v2->mY;
         if (v6 > 0x30) {
             return;
         }
@@ -200,30 +200,30 @@ void func_0206b12c(void) {
         }
         v1->mUnk_24->mUnk_20 = 1;
         v1->mUnk_3c = 1;
-        v1->mUnk_42 = v2->mUnk_02;
+        v1->mUnk_42 = v2->mY;
         return;
     }
     if (v3 == 1) {
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             v1->mUnk_3c = 0;
             v1->mUnk_24->mUnk_20 = 3;
             return;
         }
         v8 = (v1->mUnk_2c << 4) + 0x60;
-        v7 = v2->mUnk_02;
+        v7 = v2->mY;
         if (v7 < v1->mUnk_42) {
             v1->mUnk_3c = 0;
             v1->mUnk_24->mUnk_20 = 3;
             return;
         }
-        v9 = v2->mUnk_00;
+        v9 = v2->mX;
         if (v9 >= v8 - 0x18 && v9 <= v8 + 0x18) {
             if ((u32) v7 >= 0x98) {
                 PlaySoundEffect(0x7d);
                 v1->mUnk_3c = 2;
                 v1->mUnk_38 = 1;
             }
-            v1->mUnk_42 = v2->mUnk_02;
+            v1->mUnk_42 = v2->mY;
             return;
         }
         v1->mUnk_3c = 0;

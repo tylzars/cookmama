@@ -65,12 +65,12 @@ void *StartSteam(u8 *files) {
 void AdvanceSteamPuff(void) {
     struct SteamPuffWork *work;
     s32 state;
-    struct Unk021139dc *waitRandom;
+    struct RandomState *waitRandom;
     u16 xRange;
-    struct Unk021139dc *xRandom;
+    struct RandomState *xRandom;
     u16 xOffset;
-    struct Unk021139dc *yRandom;
-    struct Unk021139dc *endRandom;
+    struct RandomState *yRandom;
+    struct RandomState *endRandom;
     s32 minX;
 
     work = GetCurrentTask();
@@ -80,9 +80,9 @@ void AdvanceSteamPuff(void) {
             work->mPicture = CreatePicture(1, work->mFiles, -1, 0, 1);
             work->mPicture->mPriority = 0xa;
             work->mPicture->mAlpha = 0x14;
-            waitRandom = func_0206eab8();
-            waitRandom->mUnk_00 = waitRandom->mUnk_04 * waitRandom->mUnk_00 + waitRandom->mUnk_08;
-            work->mWaitFrameCount = (u16) ((u32) ((waitRandom->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
+            waitRandom = GetRandomState();
+            waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;
+            work->mWaitFrameCount = (u16) ((u32) ((waitRandom->mValue >> 0x10) * 0x10e) >> 0x10);
             work->mState = -2;
             break;
         case -2:
@@ -95,19 +95,19 @@ void AdvanceSteamPuff(void) {
         case -1:
             SetPictureAnimSpeed(work->mPicture, 0x800);
             xRange = gSteamAreas[work->mAreaIndex].mWidth;
-            xRandom = func_0206eab8();
-            xRandom->mUnk_00 = xRandom->mUnk_04 * xRandom->mUnk_00 + xRandom->mUnk_08;
+            xRandom = GetRandomState();
+            xRandom->mValue = xRandom->mMultiplier * xRandom->mValue + xRandom->mIncrement;
             if (xRange == 0) {
-                xOffset = xRandom->mUnk_00 >> 0x10;
+                xOffset = xRandom->mValue >> 0x10;
             } else {
-                xOffset = (u32) ((xRandom->mUnk_00 >> 0x10) * xRange) >> 0x10;
+                xOffset = (u32) ((xRandom->mValue >> 0x10) * xRange) >> 0x10;
             }
             minX = gSteamAreas[work->mAreaIndex].mX;
             work->mPicture->mX = minX + xOffset;
-            yRandom = func_0206eab8();
-            yRandom->mUnk_00 = yRandom->mUnk_04 * yRandom->mUnk_00 + yRandom->mUnk_08;
+            yRandom = GetRandomState();
+            yRandom->mValue = yRandom->mMultiplier * yRandom->mValue + yRandom->mIncrement;
             work->mPicture->mY =
-                gSteamAreas[work->mAreaIndex].mY - (u16) ((u32) ((yRandom->mUnk_00 >> 0x10) * 0x14) >> 0x10);
+                gSteamAreas[work->mAreaIndex].mY - (u16) ((u32) ((yRandom->mValue >> 0x10) * 0x14) >> 0x10);
             work->mState = 1;
             work->mStateFrames = 0;
             break;
@@ -116,9 +116,9 @@ void AdvanceSteamPuff(void) {
             if (IsPictureAnimFinished(work->mPicture) != 1) {
                 return;
             }
-            endRandom = func_0206eab8();
-            endRandom->mUnk_00 = endRandom->mUnk_04 * endRandom->mUnk_00 + endRandom->mUnk_08;
-            work->mWaitFrameCount = (u16) ((u32) ((endRandom->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
+            endRandom = GetRandomState();
+            endRandom->mValue = endRandom->mMultiplier * endRandom->mValue + endRandom->mIncrement;
+            work->mWaitFrameCount = (u16) ((u32) ((endRandom->mValue >> 0x10) * 0x10e) >> 0x10);
             work->mStateFrames = 0;
             work->mState = 9;
             break;
@@ -140,15 +140,15 @@ void AdvanceSteamPuff(void) {
 void AdvanceSteamGrowPuff(void) {
     struct SteamPuffWork *work;
     s32 state;
-    struct Unk021139dc *waitRandom;
-    struct Unk021139dc *xRandom;
-    struct Unk021139dc *yRandom;
+    struct RandomState *waitRandom;
+    struct RandomState *xRandom;
+    struct RandomState *yRandom;
     s32 frames;
     s32 scaled;
     struct Unk0210bc6c *growingPicture;
     s32 fadeFrames;
     struct Unk0210bc6c *hiddenPicture;
-    struct Unk021139dc *endRandom;
+    struct RandomState *endRandom;
 
     work = GetCurrentTask();
     if (gSteamGrowPuffsEnabled == FALSE) {
@@ -159,9 +159,9 @@ void AdvanceSteamGrowPuff(void) {
         case 0:
             work->mPicture = CreatePicture(1, work->mFiles, 0, -1, 1);
             work->mPicture->mPriority = 0x28;
-            waitRandom = func_0206eab8();
-            waitRandom->mUnk_00 = waitRandom->mUnk_04 * waitRandom->mUnk_00 + waitRandom->mUnk_08;
-            work->mWaitFrameCount = (u16) ((u32) ((waitRandom->mUnk_00 >> 0x10) * 0x168) >> 0x10);
+            waitRandom = GetRandomState();
+            waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;
+            work->mWaitFrameCount = (u16) ((u32) ((waitRandom->mValue >> 0x10) * 0x168) >> 0x10);
             work->mPicture->mAlpha = 0;
             work->mState = -2;
             break;
@@ -175,12 +175,12 @@ void AdvanceSteamGrowPuff(void) {
         case -1:
             work->mPicture->mScaleX = 0;
             work->mPicture->mScaleY = 0;
-            xRandom = func_0206eab8();
-            xRandom->mUnk_00 = xRandom->mUnk_04 * xRandom->mUnk_00 + xRandom->mUnk_08;
-            work->mPicture->mX = (u16) ((u32) ((xRandom->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x50;
-            yRandom = func_0206eab8();
-            yRandom->mUnk_00 = yRandom->mUnk_04 * yRandom->mUnk_00 + yRandom->mUnk_08;
-            work->mPicture->mY = (u16) ((u32) ((yRandom->mUnk_00 >> 0x10) * 0x60) >> 0x10) + 0x30;
+            xRandom = GetRandomState();
+            xRandom->mValue = xRandom->mMultiplier * xRandom->mValue + xRandom->mIncrement;
+            work->mPicture->mX = (u16) ((u32) ((xRandom->mValue >> 0x10) * 0x60) >> 0x10) + 0x50;
+            yRandom = GetRandomState();
+            yRandom->mValue = yRandom->mMultiplier * yRandom->mValue + yRandom->mIncrement;
+            work->mPicture->mY = (u16) ((u32) ((yRandom->mValue >> 0x10) * 0x60) >> 0x10) + 0x30;
             work->mPicture->mAlpha = 0x1f;
             work->mPicture->mAlpha = 0x10;
             work->mState = 1;
@@ -201,9 +201,9 @@ void AdvanceSteamGrowPuff(void) {
             work->mPicture->mScaleY = 0;
             hiddenPicture = work->mPicture;
             hiddenPicture->mScaleX = hiddenPicture->mScaleY;
-            endRandom = func_0206eab8();
-            endRandom->mUnk_00 = endRandom->mUnk_04 * endRandom->mUnk_00 + endRandom->mUnk_08;
-            work->mWaitFrameCount = (u16) ((u32) ((endRandom->mUnk_00 >> 0x10) * 0x10e) >> 0x10);
+            endRandom = GetRandomState();
+            endRandom->mValue = endRandom->mMultiplier * endRandom->mValue + endRandom->mIncrement;
+            work->mWaitFrameCount = (u16) ((u32) ((endRandom->mValue >> 0x10) * 0x10e) >> 0x10);
             work->mStateFrames = 0;
             work->mState = 9;
             break;
@@ -235,8 +235,8 @@ void StepSelectInit(void) {
     StepSelectLoadBg();
     StepSelectLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceStepSelect, 0x10);
     AddTask(ScrollStepSelectBg, 0x10);

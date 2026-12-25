@@ -57,7 +57,7 @@ void AdvanceStewDropSoup(void) {
     struct Unk0203270cY *added;
     s32 recipeIndex;
     s32 i;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     s32 *flags;
 
     work = GetCurrentTask();
@@ -70,10 +70,10 @@ void AdvanceStewDropSoup(void) {
     recipeIndex = gStewRecipeIndex;
     if (recipeIndex != 1 && recipeIndex != 0x16) {
         for (i = 0; i < 6; i++) {
-            random = func_0206eab8();
-            random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
             SetPictureAnim((*(struct Unk0203270cW *) gStewPictures).mPictures[i + 0x39],
-                           (u16) ((u32) ((random->mUnk_00 >> 0x10) * 3) >> 0x10) + 1);
+                           (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10) + 1);
         }
     }
     SetPictureCell((*(struct Unk0203270cW *) gStewPictures).mSurfacePicture, 0);
@@ -125,8 +125,8 @@ void StewScatterPiece(s32 slot) {
     struct StewRecipe *recipe;
     s32 offsetY;
     s16 spread;
-    struct Unk021139dc *randomX;
-    struct Unk021139dc *randomY;
+    struct RandomState *randomX;
+    struct RandomState *randomY;
     u16 spreadU16;
     u16 jitter;
 
@@ -137,16 +137,16 @@ void StewScatterPiece(s32 slot) {
         offsetY = 0x10;
     }
     spread = 0x20 - recipe->mSurfaceOffsetY;
-    randomX = func_0206eab8();
-    randomX->mUnk_00 = randomX->mUnk_04 * randomX->mUnk_00 + randomX->mUnk_08;
-    gStewPictures[slot]->mX = (u16) ((u32) ((randomX->mUnk_00 >> 0x10) * 0x3c) >> 0x10) + 0x63;
-    randomY = func_0206eab8();
-    randomY->mUnk_00 = randomY->mUnk_04 * randomY->mUnk_00 + randomY->mUnk_08;
+    randomX = GetRandomState();
+    randomX->mValue = randomX->mMultiplier * randomX->mValue + randomX->mIncrement;
+    gStewPictures[slot]->mX = (u16) ((u32) ((randomX->mValue >> 0x10) * 0x3c) >> 0x10) + 0x63;
+    randomY = GetRandomState();
+    randomY->mValue = randomY->mMultiplier * randomY->mValue + randomY->mIncrement;
     spreadU16 = spread;
     if (spreadU16 == 0) {
-        jitter = randomY->mUnk_00 >> 0x10;
+        jitter = randomY->mValue >> 0x10;
     } else {
-        jitter = (u32) ((randomY->mUnk_00 >> 0x10) * spreadU16) >> 0x10;
+        jitter = (u32) ((randomY->mValue >> 0x10) * spreadU16) >> 0x10;
     }
     offsetY = offsetY + 0x3f - spread;
     gStewPictures[slot]->mY = offsetY + jitter;
@@ -171,7 +171,7 @@ void StewWaitEnd(void) {
     struct Unk02031a8cZ *work;
 
     work = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -204,10 +204,10 @@ void TenderizeInit(void) {
     TenderizeLoadScreen();
     TenderizeLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_0206df2c();
+    LoadYaji();
     func_020380f0(NULL);
     AddTask(TenderizeStart, 0x10);
     task->mUnk_00 = func_02038100;
@@ -345,7 +345,7 @@ void TenderizeCreatePictures(void) {
         PlacePicture(data_0210b584.mUnk_00[i], (s16) (offsets[i].mX + 0x80), (s16) (offsets[i].mY + 0x60), 0xa);
         data_0210b584.mUnk_00[i]->mAlpha = 0;
     }
-    func_0206dd6c(0x80, 0x60);
+    ShowYajiAnim0(0x80, 0x60);
 }
 
 void TenderizePlay(void) {
@@ -358,7 +358,7 @@ void TenderizePlay(void) {
     s32 lastStage;
 
     work = GetCurrentTask();
-    touch = (struct Unk02031cc4Y *) func_0206e770();
+    touch = (struct Unk02031cc4Y *) GetTouch();
     if (func_02038374() == 2) {
         if (work->mDropCount > 0) {
             return;
@@ -371,7 +371,7 @@ void TenderizePlay(void) {
     for (i = 0; i < 0x1a; i++) {
         if (IsPicturePressed(data_0210b584.mUnk_00[i], 0) != 0 && work->mDropCount < 6) {
             if ((work->mFlags & 2) == 0) {
-                func_0206dc78(2);
+                SetYajiState(2);
                 work->mFlags = work->mFlags | 2;
             }
             data_0210b584.mUnk_00[work->mDropIndex + 0x32] = CreatePicture(1, &gTenderizeFiles[0], -1, 0, 0);

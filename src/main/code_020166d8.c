@@ -285,19 +285,19 @@ void func_02016898(struct Unk02016898 *a0) {
 
 s32 func_02016808(void) {
     s32 v1;
-    struct Unk021139dc *v2;
+    struct RandomState *v2;
     u16 v3;
     u16 v4;
 
     if (data_020c626c == 0) {
         v1 = *HW_VBLANK_COUNT_BUF;
-        v2 = func_0206eab8();
-        v2->mUnk_00 = v2->mUnk_04 * v2->mUnk_00 + v2->mUnk_08;
+        v2 = GetRandomState();
+        v2->mValue = v2->mMultiplier * v2->mValue + v2->mIncrement;
         v3 = v1;
         if (v3 == 0) {
-            v4 = v2->mUnk_00 >> 0x10;
+            v4 = v2->mValue >> 0x10;
         } else {
-            v4 = (u32) ((v2->mUnk_00 >> 0x10) * v3) >> 0x10;
+            v4 = (u32) ((v2->mValue >> 0x10) * v3) >> 0x10;
         }
         data_020c626c = v4;
     }

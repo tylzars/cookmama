@@ -70,7 +70,7 @@ void AdvanceRecipeIcon(void) {
     struct RecipeMarkerWorkView *marker;
 
     ignoreTouch = 0;
-    func_0206e764();
+    GetPressedTouch();
     cooking = func_020197fc();
     work = GetCurrentTask();
     if (gRecipeSelectState == 4) {

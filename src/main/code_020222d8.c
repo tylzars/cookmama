@@ -226,7 +226,7 @@ void AdvancePauseWait(void) {
 
     work = GetCurrentTask();
     cooking = func_020197fc();
-    if (func_0206e37c(1) != 8) {
+    if (GetKeys(1) != 8) {
         return;
     }
     if (cooking->mUnk_1a != 1) {
@@ -245,7 +245,7 @@ void AdvancePauseWait(void) {
 void AdvancePause(void) {
     struct PauseWork *work;
 
-    func_0206e764();
+    GetPressedTouch();
     func_020197fc();
     work = GetCurrentTask();
     switch (work->mState) {
@@ -285,7 +285,7 @@ void AdvancePause(void) {
             work->mState = work->mState + 1;
             break;
         case 2:
-            if (func_0206e37c(1) != 8) {
+            if (GetKeys(1) != 8) {
                 return;
             }
             work->mState = work->mState + 1;

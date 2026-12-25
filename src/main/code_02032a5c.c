@@ -233,7 +233,7 @@ void StewPlay(void) {
     s32 baseCell;
     s32 slot;
     s32 set;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     s32 next;
     struct StewNote *notes;
     s32 index;
@@ -259,8 +259,8 @@ void StewPlay(void) {
     s32 tapFlags;
 
     work = GetCurrentTask();
-    func_0206e770();
-    func_0206e764();
+    GetTouch();
+    GetPressedTouch();
     isHit = 0;
     sawHeatNote = 0;
     isMissed = 0;
@@ -297,10 +297,10 @@ void StewPlay(void) {
                 slot = i + 0x3f;
                 set = i / 3 + gStewRecipe->mFirstIngredient;
                 if (IsPictureAnimFinished(gStewPictures[slot]) != 0) {
-                    random = func_0206eab8();
-                    random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+                    random = GetRandomState();
+                    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
                     SetPictureAnim(gStewPictures[slot],
-                                   set * 3 + 0xb + (u16) ((u32) ((random->mUnk_00 >> 0x10) * 3) >> 0x10));
+                                   set * 3 + 0xb + (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10));
                 }
                 i++;
             } while (i < (s16) work->mShownSetCount * 3);
@@ -309,7 +309,7 @@ void StewPlay(void) {
             work->mFlags &= 0xfeff;
         }
     }
-    if (func_0206e53c() > 0xa) {
+    if (GetMicSample() > 0xa) {
         work->mFlags |= STEW_FLAG_BLOWN;
     }
     if ((work->mFlags & STEW_FLAG_ADD_DUE) != 0 && work->mButtonIds[work->mIngredientIndex] == func_0206d7c8()) {

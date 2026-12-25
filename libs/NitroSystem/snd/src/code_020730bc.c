@@ -17,7 +17,7 @@ void SND_UnlockChannel(u32 chBitMask, u32 flags);
 extern u32 sCaptureLock;
 extern u32 sAlarmLock;
 extern PMSleepCallbackInfo sPreSleepCallback;
-void func_02073068(void);
+void EndSleep(void);
 void InitCaptureState(void);
 extern u32 sDriverInfoFirstFlag;
 void SND_Init(void);
@@ -172,7 +172,7 @@ void NNS_SndInit(void) {
     SND_Init();
     sPreSleepCallback.mCallback = BeginSleep;
     sPreSleepCallback.mArg = 0;
-    sPostSleepCallback.mCallback = (PMSleepCallback) func_02073068;
+    sPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
     sPostSleepCallback.mArg = 0;
     PM_PrependPreSleepCallback(&sPreSleepCallback);
     PM_AppendPostSleepCallback(&sPostSleepCallback);

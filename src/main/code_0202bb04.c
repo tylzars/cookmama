@@ -96,7 +96,7 @@ void ResetDisplayAndVramPools(void) {
     ClearVram();
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
-    func_0206ecb8();
+    FreeAllVramPools();
 }
 
 void InitDisplayAndVramPools(void) {
@@ -111,10 +111,10 @@ void InitDisplayAndVramPools(void) {
     GXS_SetGraphicsMode(0);
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & 0xffcfffef;
     ResetBgRegisters();
-    func_0206ed08(0, 0xb, 0x20000);
-    func_0206ed08(1, 0xb, 0x4000);
-    func_0206ed08(2, 7, 0x14000);
-    func_0206ed08(3, 7, 0x20000);
+    InitVramPool(0, 0xb, 0x20000);
+    InitVramPool(1, 0xb, 0x4000);
+    InitVramPool(2, 7, 0x14000);
+    InitVramPool(3, 7, 0x20000);
 }
 
 void ResetBgRegisters(void) {
@@ -238,7 +238,7 @@ void SetPictureAnimSequence(struct Unk0210bc6c *picture, s32 sequence) {
 void RandomizePictureAnimTime(struct Unk0210bc6c *picture) {
     struct Unk0207754c *cellAnim;
     s32 range;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     u16 frames;
 
     cellAnim = picture->mCellAnim;
@@ -246,12 +246,12 @@ void RandomizePictureAnimTime(struct Unk0210bc6c *picture) {
         return;
     }
     range = cellAnim->mUnk_18->mUnk_0c->mUnk_04;
-    random = func_0206eab8();
-    random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+    random = GetRandomState();
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
     if (range == 0) {
-        frames = random->mUnk_00 >> 0x10;
+        frames = random->mValue >> 0x10;
     } else {
-        frames = (u32) ((random->mUnk_00 >> 0x10) * range) >> 0x10;
+        frames = (u32) ((random->mValue >> 0x10) * range) >> 0x10;
     }
     NNS_G2dTickAnimCtrl((NNSG2dCellAnimation *) picture->mCellAnim, frames << 0xc);
 }

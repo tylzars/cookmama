@@ -408,10 +408,10 @@ void InitSystem(void) {
     InitMainHeap();
     InitGraphics();
     InitFileSystem();
-    func_0206e908();
-    func_0206e8b4();
-    func_0206e644();
-    InitSaveBackup(func_0206eac4((u16) * (volatile s32 *) 0x27ffc3c));
+    InitTouchPanel();
+    StartTouchSampling();
+    InitMic();
+    InitSaveBackup(SeedRandom((u16) * (volatile s32 *) 0x27ffc3c));
 }
 
 s32 InitOs(void) {

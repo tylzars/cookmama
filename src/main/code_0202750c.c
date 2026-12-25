@@ -31,7 +31,7 @@ void AdvanceOpening(void) {
     s32 nextSub;
     s32 outcome;
 
-    func_0206e764();
+    GetPressedTouch();
     work = GetCurrentTask();
     func_020197fc();
     state = work->mState;

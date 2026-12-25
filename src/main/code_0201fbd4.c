@@ -44,8 +44,8 @@ void SeparateStockInit(void) {
     SeparateStockLoadBg();
     SeparateStockLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvanceSeparateStock, 0x10);
     task->mUnk_00 = SeparateStockUpdate;
@@ -132,7 +132,7 @@ void AdvanceSeparateStock(void) {
     s32 grade;
     s32 score;
 
-    func_0206e764();
+    GetPressedTouch();
     work = GetCurrentTask();
     func_020197fc();
     state = work->mState;

@@ -261,7 +261,7 @@ void func_0201a50c(void) {
 void func_0201a3b0(struct Unk0201a3b0 *a0) {
     struct Unk020d3328 *v1;
     s32 v2;
-    struct Unk021139dc *v3;
+    struct RandomState *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -270,9 +270,9 @@ void func_0201a3b0(struct Unk0201a3b0 *a0) {
     DeleteText(4, a0->mUnk_24);
     v2 = v1->mUnk_16;
     if (v2 == 2) {
-        v3 = func_0206eab8();
-        v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-        v4 = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 2) >> 0x10) != 0 ? 0x39 : 0x40;
+        v3 = GetRandomState();
+        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
+        v4 = (u16) ((u32) ((v3->mValue >> 0x10) * 2) >> 0x10) != 0 ? 0x39 : 0x40;
     } else {
         v5 = data_020d34ac;
         if ((u32) (v5 - 2) <= 1) {

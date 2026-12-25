@@ -56,14 +56,14 @@ void func_02040c0c(void) {
         return;
     }
     func_02037f40();
-    func_0206dd6c(0x14, 0x96);
+    ShowYajiAnim0(0x14, 0x96);
     *v1->mUnk_1c |= 8;
     v1->mUnk_10 = 1;
 }
 
 void func_020408f4(void) {
     struct Unk020408f4Z *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -75,7 +75,7 @@ void func_020408f4(void) {
     s32 v11;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     v3 = v1->mUnk_24;
     if ((v3 & 8) == 0) {
         return;
@@ -93,7 +93,7 @@ void func_020408f4(void) {
         }
     } else {
         v6 = v1->mUnk_36 + 1;
-        if (v2->mUnk_04 != 1) {
+        if (v2->mTouch != 1) {
             v1->mUnk_24 = v3 & 0xfffe;
             v7 = data_0210e0b4[v6];
             if (func_0204017c(v7->mX, v7->mY) == 0) {
@@ -109,15 +109,15 @@ void func_020408f4(void) {
             PlaySoundEffect(0x29);
             return;
         }
-        data_0210e0b4[v6]->mX = v2->mUnk_00;
-        data_0210e0b4[v6]->mY = v2->mUnk_02;
+        data_0210e0b4[v6]->mX = v2->mX;
+        data_0210e0b4[v6]->mY = v2->mY;
     }
     if (func_0203781c(data_0210e0b4[0x1b], 0xc, 0xc) == 0) {
         return;
     }
     SetPictureCell(data_0210e0b4[0x1b], 0x14);
     v1->mUnk_24 = v1->mUnk_24 | 4;
-    func_0206dc78(2);
+    SetYajiState(2);
     StopSound(0x26);
     PlaySoundEffect(0x38);
     PlaySoundEffect(0x28);

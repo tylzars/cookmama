@@ -19,7 +19,7 @@
 #include "main/code_02071790.h"
 #include "main/code_02072074.h"
 
-struct Unk020bfaf8 data_020bfaf8[24] = {
+struct SauteRecipe gSauteRecipes[24] = {
     {1, 0, 19, {2, 0, 3, 1}, {0, 0, 0, 1, 0}, {"", "", "", ""}},
     {0, 1, 10, {0, -1, -1, -1}, {3, 2, 2, 2, 0}, {"", "", "", ""}},
     {0, 2, 11, {3, 0, 2, 32}, {1, 2, 3, 2, 0}, {"", "", "", "\x82\xbd\x82\xea"}},
@@ -60,15 +60,15 @@ struct Unk020bfaf8 data_020bfaf8[24] = {
     {0, 27, 12, {2, 5, -1, -1}, {0, 1, 2, 2, 0}, {"", "", "", ""}},
     {0, 28, 25, {0, 1, -1, -1}, {1, 3, 2, 2, 0}, {"", "", "", ""}},
 };
-s32 data_02113ddc;
-struct Unk02071e7c *data_02113de4;
-struct Unk020722b8S *data_02113de8;
-struct PictureFiles data_02113e54[1];
-struct PictureFiles data_02113ebc[1];
-struct PictureFiles data_02113f24[1];
-struct PictureFiles data_02113ff4[1];
+s32 gAddIngredientsCount;
+struct AddIngredientsEntry *gAddIngredientsTable;
+struct AddIngredientsRecipe *gAddIngredientsRecipe;
+struct PictureFiles gAddIngredientsSp10Files[1];
+struct PictureFiles gAddIngredientsUp10Files[1];
+struct PictureFiles gAddIngredientsBKsp00Files[1];
+struct PictureFiles gAddIngredientsMainFontFiles[1];
 
-char *data_020c1fb4[16][5] = {
+char *gAddIngredientsBowlNames[16][5] = {
     {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"},
     {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"},
     {"Flour", "Flour", "Flour", "Flour", "Flour"},
@@ -87,240 +87,242 @@ char *data_020c1fb4[16][5] = {
     {"Broth", "Broth", "Broth", "Broth", "Broth"},
 };
 
-void func_02072024(void) {
-    struct Unk020722b8W *v1;
-    s32 v2;
-    s32 v3;
+void AddIngredientsItemFadeOut(void) {
+    struct AddIngredientsItemWork *work;
+    s32 frames;
+    s32 alpha;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c;
-    if (v2 == 0x10) {
+    work = GetCurrentTask();
+    frames = work->mStateFrames;
+    if (frames == 0x10) {
         return;
     }
-    v1->mUnk_2c = v2 + 1;
-    v3 = v1->mUnk_2c * 0x1f;
-    v1->mUnk_24->mAlpha = 0x1f - v3 / 0x10;
+    work->mStateFrames = frames + 1;
+    alpha = work->mStateFrames * 0x1f;
+    work->mOverlayPicture->mAlpha = 0x1f - alpha / 0x10;
 }
 
-void func_02071e7c(void) {
-    struct Unk020722b8W *v1;
-    s32 v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    const struct Unk0207c53c *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void AddIngredientsItemAnimate(void) {
+    struct AddIngredientsItemWork *work;
+    s32 frames;
+    struct Unk0210bc6c *picture;
+    struct Unk0210bc6c *done;
+    const struct Unk0207c53c *sinTable;
+    s32 sinIndex;
+    s32 cosX;
+    s32 sinY;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_2c;
-    if (v2 == 0) {
-        v3 = v1->mUnk_20;
-        if (v3->mX < 0x80) {
-            v3->mFlags = v3->mFlags | 0x10;
+    work = GetCurrentTask();
+    frames = work->mStateFrames;
+    if (frames == 0) {
+        picture = work->mPicture;
+        if (picture->mX < 0x80) {
+            picture->mFlags = picture->mFlags | 0x10;
         }
-        if (data_02113de4[data_02113de8->mUnk_04[v1->mUnk_28]].mUnk_04 == 2) {
-            SetPictureAnim(v1->mUnk_20, 0);
+        if (gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mKind == 2) {
+            SetPictureAnim(work->mPicture, 0);
         } else {
-            SetPictureAnim(v1->mUnk_20, 1);
+            SetPictureAnim(work->mPicture, 1);
         }
-        v1->mUnk_2c = v1->mUnk_2c + 1;
+        work->mStateFrames = work->mStateFrames + 1;
         return;
     }
-    if (v2 != 1) {
+    if (frames != 1) {
         return;
     }
-    if (IsPictureAnimFinished(v1->mUnk_20) == 0) {
+    if (IsPictureAnimFinished(work->mPicture) == 0) {
         return;
     }
-    FreePictureAnim(v1->mUnk_20);
-    v4 = v1->mUnk_20;
-    v4->mFlags = v4->mFlags & ~0x10;
-    SetPictureCell(v1->mUnk_20, data_02113de4[data_02113de8->mUnk_04[v1->mUnk_28]].mUnk_00);
-    v5 = data_0207c53c;
-    v6 = (u16) (0xc000 / (data_02113ddc + 1) * (v1->mUnk_28 + 1) - 0x2000) >> 4 << 1;
-    v7 = -v5->mUnk_00[v6 + 1] * 0x60;
-    v1->mUnk_20->mX = v7 / 0x1000 + 0x80;
-    v8 = -v5->mUnk_00[v6] * 0x60;
-    v1->mUnk_20->mY = v8 / 0x1000 + 0x88;
-    v1->mUnk_20->mPriority = 0xd;
-    v1->mUnk_2c = v1->mUnk_2c + 1;
+    FreePictureAnim(work->mPicture);
+    done = work->mPicture;
+    done->mFlags = done->mFlags & ~0x10;
+    SetPictureCell(work->mPicture, gAddIngredientsTable[gAddIngredientsRecipe->mOrder[work->mIndex]].mCellIndex);
+    sinTable = data_0207c53c;
+    sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
+    cosX = -sinTable->mUnk_00[sinIndex + 1] * 0x60;
+    work->mPicture->mX = cosX / 0x1000 + 0x80;
+    sinY = -sinTable->mUnk_00[sinIndex] * 0x60;
+    work->mPicture->mY = sinY / 0x1000 + 0x88;
+    work->mPicture->mPriority = 0xd;
+    work->mStateFrames = work->mStateFrames + 1;
 }
 
-void func_02071cb8(void) {
-    struct Unk020722b8W *v1;
-    struct Unk0210bc6c *v2;
-    struct Unk0210bc6c *v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    struct Unk0210bc6c *v6;
-    s32 v7;
+void AddIngredientsItemRefuse(void) {
+    struct AddIngredientsItemWork *work;
+    struct Unk0210bc6c *tilted;
+    struct Unk0210bc6c *overlay;
+    struct Unk0210bc6c *raised;
+    s32 frames;
+    struct Unk0210bc6c *drop;
+    s32 sinIndex;
 
-    v1 = GetCurrentTask();
-    if (v1->mUnk_2c == 0) {
-        v2 = v1->mUnk_20;
-        v2->mAngle = v2->mX < 0x80 ? 0x6000 : 0xa000;
-        v3 = v1->mUnk_24;
-        v3->mX = v3->mX + (v1->mUnk_20->mX < 0x80 ? 8 : -8);
-        v4 = v1->mUnk_24;
-        v4->mY = v4->mY + 0x10;
+    work = GetCurrentTask();
+    if (work->mStateFrames == 0) {
+        tilted = work->mPicture;
+        tilted->mAngle = tilted->mX < 0x80 ? 0x6000 : 0xa000;
+        overlay = work->mOverlayPicture;
+        overlay->mX = overlay->mX + (work->mPicture->mX < 0x80 ? 8 : -8);
+        raised = work->mOverlayPicture;
+        raised->mY = raised->mY + 0x10;
     }
-    v5 = v1->mUnk_2c;
-    if (v5 < 0x20) {
-        v1->mUnk_2c = v5 + 1;
-        v6 = CreatePicture(1, data_02113e54, 1, -1, 4);
-        v6->mX = v1->mUnk_20->mX;
-        v6->mY = v1->mUnk_20->mY;
+    frames = work->mStateFrames;
+    if (frames < 0x20) {
+        work->mStateFrames = frames + 1;
+        drop = CreatePicture(1, gAddIngredientsSp10Files, 1, -1, 4);
+        drop->mX = work->mPicture->mX;
+        drop->mY = work->mPicture->mY;
         return;
     }
-    v1->mUnk_2c = 0;
-    v7 = (u16) (0xc000 / (data_02113ddc + 1) * (v1->mUnk_28 + 1) - 0x2000) >> 4 << 1;
-    v1->mUnk_20->mX = -((s16 *) data_0207c53c)[v7 + 1] * 0x60 / 0x1000 + 0x80;
-    v1->mUnk_20->mY = -((s16 *) data_0207c53c)[v7] * 0x60 / 0x1000 + 0x88;
-    v1->mUnk_20->mPriority = 0xd;
-    v1->mUnk_20->mAngle = 0;
-    v1->mUnk_24->mX = v1->mUnk_20->mX;
-    v1->mUnk_24->mY = v1->mUnk_20->mY;
-    v1->mUnk_24->mPriority = 0xc;
-    v1->mUnk_24->mScaleX = 0x1000;
-    v1->mUnk_30 = 0;
-    v1->mUnk_00 = func_020722b8;
+    work->mStateFrames = 0;
+    sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
+    work->mPicture->mX = -((s16 *) data_0207c53c)[sinIndex + 1] * 0x60 / 0x1000 + 0x80;
+    work->mPicture->mY = -((s16 *) data_0207c53c)[sinIndex] * 0x60 / 0x1000 + 0x88;
+    work->mPicture->mPriority = 0xd;
+    work->mPicture->mAngle = 0;
+    work->mOverlayPicture->mX = work->mPicture->mX;
+    work->mOverlayPicture->mY = work->mPicture->mY;
+    work->mOverlayPicture->mPriority = 0xc;
+    work->mOverlayPicture->mScaleX = 0x1000;
+    work->mDropped = FALSE;
+    work->mUpdateCallback = AddIngredientsItemDrag;
 }
 
-void func_02071ba8(void) {
-    struct Unk020722b8W *v1;
-    const struct Unk0207c53c *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void AddIngredientsItemReturn(void) {
+    struct AddIngredientsItemWork *work;
+    const struct Unk0207c53c *sinTable;
+    s32 sinIndex;
+    s32 cosX;
+    s32 sinY;
 
-    v1 = GetCurrentTask();
-    v1->mUnk_2c = 0;
-    v2 = data_0207c53c;
-    v3 = (u16) (0xc000 / (data_02113ddc + 1) * (v1->mUnk_28 + 1) - 0x2000) >> 4 << 1;
-    v4 = -v2->mUnk_00[v3 + 1] * 0x60;
-    v1->mUnk_20->mX = v4 / 0x1000 + 0x80;
-    v5 = -v2->mUnk_00[v3] * 0x60;
-    v1->mUnk_20->mY = v5 / 0x1000 + 0x88;
-    v1->mUnk_20->mPriority = 0xd;
-    v1->mUnk_20->mAngle = 0;
-    v1->mUnk_24->mX = v1->mUnk_20->mX;
-    v1->mUnk_24->mY = v1->mUnk_20->mY;
-    v1->mUnk_24->mPriority = 0xc;
-    v1->mUnk_24->mScaleX = 0x1000;
-    v1->mUnk_30 = 0;
-    v1->mUnk_00 = func_020722b8;
+    work = GetCurrentTask();
+    work->mStateFrames = 0;
+    sinTable = data_0207c53c;
+    sinIndex = (u16) (0xc000 / (gAddIngredientsCount + 1) * (work->mIndex + 1) - 0x2000) >> 4 << 1;
+    cosX = -sinTable->mUnk_00[sinIndex + 1] * 0x60;
+    work->mPicture->mX = cosX / 0x1000 + 0x80;
+    sinY = -sinTable->mUnk_00[sinIndex] * 0x60;
+    work->mPicture->mY = sinY / 0x1000 + 0x88;
+    work->mPicture->mPriority = 0xd;
+    work->mPicture->mAngle = 0;
+    work->mOverlayPicture->mX = work->mPicture->mX;
+    work->mOverlayPicture->mY = work->mPicture->mY;
+    work->mOverlayPicture->mPriority = 0xc;
+    work->mOverlayPicture->mScaleX = 0x1000;
+    work->mDropped = FALSE;
+    work->mUpdateCallback = AddIngredientsItemDrag;
 }
 
-void func_02071af4(void) {
-    struct Unk02071984X *v1;
-    struct Unk02072ac8Z *v2;
+void AddIngredientsPromptInit(void) {
+    struct AddIngredientsPromptWork *work;
+    struct AddIngredientsWork *parent;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    v1->mUnk_1c =
-        CreatePicture(4, data_02113ebc, data_02113de4[data_02113de8->mUnk_04[v2->mUnk_24[v2->mUnk_44]]].mUnk_00, -1, 0);
-    v1->mUnk_1c->mX = 0x48;
-    v1->mUnk_1c->mY = 0x88;
-    v1->mUnk_1c->mPriority = 1;
-    SetPictureMosaic(v1->mUnk_1c, 0xf, 0xf);
-    v1->mUnk_00 = func_02071984;
+    work = GetCurrentTask();
+    parent = work->mAddIngredientsWork;
+    work->mPicture = CreatePicture(
+        4, gAddIngredientsUp10Files,
+        gAddIngredientsTable[gAddIngredientsRecipe->mOrder[parent->mOrder[parent->mAddedCount]]].mCellIndex, -1, 0);
+    work->mPicture->mX = 0x48;
+    work->mPicture->mY = 0x88;
+    work->mPicture->mPriority = 1;
+    SetPictureMosaic(work->mPicture, 0xf, 0xf);
+    work->mUpdateCallback = AddIngredientsPromptUpdate;
 }
 
-void func_02071984(void) {
-    struct Unk02071984X *v1;
-    struct Unk02072ac8Z *v2;
-    s32 v3;
-    struct Unk0210bc6c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void AddIngredientsPromptUpdate(void) {
+    struct AddIngredientsPromptWork *work;
+    struct AddIngredientsWork *parent;
+    s32 frames;
+    struct Unk0210bc6c *mark;
+    s32 added;
+    s32 scaled;
+    s32 level;
 
-    v1 = GetCurrentTask();
-    v2 = v1->mUnk_24;
-    if (v2->mUnk_54 == 1) {
-        v3 = v1->mUnk_2c;
-        if (v3 < 0x3c) {
-            v1->mUnk_2c = v3 + 1;
-            if (v1->mUnk_2c > 0x14) {
-                v4 = CreatePicture(4, data_02113ebc, 0, -1, 4);
-                v4->mX = v1->mUnk_1c->mX;
-                v4->mY = v1->mUnk_1c->mY;
+    work = GetCurrentTask();
+    parent = work->mAddIngredientsWork;
+    if (parent->mPromptRequested == TRUE) {
+        frames = work->mChangeFrames;
+        if (frames < 0x3c) {
+            work->mChangeFrames = frames + 1;
+            if (work->mChangeFrames > 0x14) {
+                mark = CreatePicture(4, gAddIngredientsUp10Files, 0, -1, 4);
+                mark->mX = work->mPicture->mX;
+                mark->mY = work->mPicture->mY;
             }
-            SetPictureMosaic(v1->mUnk_1c, 0, 0);
+            SetPictureMosaic(work->mPicture, 0, 0);
             return;
         }
-        v5 = v2->mUnk_44;
-        if (v5 == data_02113ddc) {
-            v1->mUnk_10 = 1;
+        added = parent->mAddedCount;
+        if (added == gAddIngredientsCount) {
+            work->mRemoveRequested = TRUE;
         } else {
-            SetPictureCell(v1->mUnk_1c, data_02113de4[data_02113de8->mUnk_04[v2->mUnk_24[v5]]].mUnk_00);
+            SetPictureCell(work->mPicture,
+                           gAddIngredientsTable[gAddIngredientsRecipe->mOrder[parent->mOrder[added]]].mCellIndex);
         }
-        v1->mUnk_24->mUnk_54 = 0;
-        v1->mUnk_28 = 0;
-        v1->mUnk_2c = 0;
+        work->mAddIngredientsWork->mPromptRequested = FALSE;
+        work->mRevealFrames = 0;
+        work->mChangeFrames = 0;
         return;
     }
-    if (v1->mUnk_28 >= 0xb4) {
+    if (work->mRevealFrames >= 0xb4) {
         return;
     }
     if (func_02038374() == 0) {
         return;
     }
-    v1->mUnk_28 = v1->mUnk_28 + 1;
-    v6 = v1->mUnk_28 * 0xf;
-    v7 = 0xf - v6 / 0xb4;
-    SetPictureMosaic(v1->mUnk_1c, v7, v7);
+    work->mRevealFrames = work->mRevealFrames + 1;
+    scaled = work->mRevealFrames * 0xf;
+    level = 0xf - scaled / 0xb4;
+    SetPictureMosaic(work->mPicture, level, level);
 }
 
-void *func_020718dc(void) {
-    struct Unk0210bc6c *v1;
+void *AddIngredientsShowBowlName(void) {
+    struct Unk0210bc6c *label;
 
-    CreateText(3, 0x80, 0xb0, 0, data_02113ff4, (u8 *) data_020c1fb4[data_02113de8->mUnk_00 - 0xa][GetLanguage()], -1,
-               0x10, 1);
-    v1 = CreatePicture(1, data_02113f24, 8, -1, 0);
-    v1->mX = 0x80;
-    v1->mY = 0xb0;
-    return v1;
+    CreateText(3, 0x80, 0xb0, 0, gAddIngredientsMainFontFiles,
+               (u8 *) gAddIngredientsBowlNames[gAddIngredientsRecipe->mFileNumber - 0xa][GetLanguage()], -1, 0x10, 1);
+    label = CreatePicture(1, gAddIngredientsBKsp00Files, 8, -1, 0);
+    label->mX = 0x80;
+    label->mY = 0xb0;
+    return label;
 }
 
-void func_020717ec(void) {
-    struct Unk0202f834Z *v1;
-    struct Unk020d3328 *v2;
-    s32 v3;
+void SauteInit(void) {
+    struct Unk0202f834Z *task;
+    struct Unk020d3328 *scene;
+    s32 row;
 
-    v1 = GetCurrentTask();
-    v2 = func_020197fc();
-    v3 = 0;
-    data_020bf654 = 1;
-    data_02113b60 = 0;
-    for (; v3 < 0x18; v3++) {
-        if (v2->mUnk_14 == data_020bfaf8[v3].mUnk_02) {
-            data_020bf654 = v3;
+    task = GetCurrentTask();
+    scene = func_020197fc();
+    row = 0;
+    gSauteRecipeIndex = 1;
+    gSauteNextScene = NULL;
+    for (; row < 0x18; row++) {
+        if (scene->mUnk_14 == gSauteRecipes[row].mVariant) {
+            gSauteRecipeIndex = row;
         }
     }
-    data_02113b5c = &data_020bfaf8[data_020bf654];
-    func_020716e8();
-    func_0207150c();
+    gSauteRecipe = &gSauteRecipes[gSauteRecipeIndex];
+    SauteLoadScreen();
+    SauteLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_020713c0, 0x10);
-    v1->mUpdateCallback = func_020717b0;
-    v1->mExitCallback = func_02071790;
+    AddTask(SauteStart, 0x10);
+    task->mUpdateCallback = SauteUpdate;
+    task->mExitCallback = SauteExit;
     SetDisplaysOn(1);
 }
 
-void func_020717b0(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void SauteUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*next)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02113b60;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02113b60 = 0;
+    task = GetCurrentTask();
+    next = gSauteNextScene;
+    if (next != NULL) {
+        task->mNextSceneFunc = next;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gSauteNextScene = NULL;
     }
 }

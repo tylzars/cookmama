@@ -78,27 +78,27 @@ void AdvanceResultEffect(void) {
     struct ResultEffectWork *work;
     s32 state;
     u16 waitRange;
-    struct Unk021139dc *waitRandom;
+    struct RandomState *waitRandom;
     u16 wait;
-    struct Unk021139dc *delayRandom;
-    struct Unk021139dc *replayRandom;
+    struct RandomState *delayRandom;
+    struct RandomState *replayRandom;
 
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
         case 0:
             waitRange = work->mCount * 0x1e;
-            waitRandom = func_0206eab8();
-            waitRandom->mUnk_00 = waitRandom->mUnk_04 * waitRandom->mUnk_00 + waitRandom->mUnk_08;
+            waitRandom = GetRandomState();
+            waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;
             if (waitRange == 0) {
-                wait = waitRandom->mUnk_00 >> 0x10;
+                wait = waitRandom->mValue >> 0x10;
             } else {
-                wait = (u32) ((waitRandom->mUnk_00 >> 0x10) * waitRange) >> 0x10;
+                wait = (u32) ((waitRandom->mValue >> 0x10) * waitRange) >> 0x10;
             }
             work->mTimer = wait;
-            delayRandom = func_0206eab8();
-            delayRandom->mUnk_00 = delayRandom->mUnk_04 * delayRandom->mUnk_00 + delayRandom->mUnk_08;
-            work->mTimer = (u16) ((u32) ((delayRandom->mUnk_00 >> 0x10) * 0x78) >> 0x10);
+            delayRandom = GetRandomState();
+            delayRandom->mValue = delayRandom->mMultiplier * delayRandom->mValue + delayRandom->mIncrement;
+            work->mTimer = (u16) ((u32) ((delayRandom->mValue >> 0x10) * 0x78) >> 0x10);
             work->mState = work->mState + 1;
             break;
         case 1:
@@ -115,9 +115,9 @@ void AdvanceResultEffect(void) {
             if (IsPictureAnimFinished(work->mPictures[work->mIndex]) != 1) {
                 return;
             }
-            replayRandom = func_0206eab8();
-            replayRandom->mUnk_00 = replayRandom->mUnk_04 * replayRandom->mUnk_00 + replayRandom->mUnk_08;
-            work->mTimer = (u16) ((u32) ((replayRandom->mUnk_00 >> 0x10) * 0x78) >> 0x10);
+            replayRandom = GetRandomState();
+            replayRandom->mValue = replayRandom->mMultiplier * replayRandom->mValue + replayRandom->mIncrement;
+            work->mTimer = (u16) ((u32) ((replayRandom->mValue >> 0x10) * 0x78) >> 0x10);
             work->mState = work->mState + 1;
             break;
         case 3:

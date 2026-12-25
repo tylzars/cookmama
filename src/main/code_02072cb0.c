@@ -21,56 +21,56 @@
 #include "main/code_02072074.h"
 #include "registers.h"
 
-struct Unk02071e7c data_020c183c[2] = {
+struct AddIngredientsEntry gAddIngredientsTable20[2] = {
     {3, 0, {"Flour", "Flour", "Flour", "Flour", "Flour"}},
     {4, 1, {"Hot water", "Hot water", "Hot water", "Hot water", "Hot water"}},
 };
-struct Unk02071e7c data_020c1874[2] = {
+struct AddIngredientsEntry gAddIngredientsTable16[2] = {
     {3, 0, {"Boiled egg", "Boiled egg", "Boiled egg", "Boiled egg", "Boiled egg"}},
     {4, 0, {"Pickle", "Pickle", "Pickle", "Pickle", "Pickle"}},
 };
-struct Unk02071e7c data_020c18ec[3] = {
+struct AddIngredientsEntry gAddIngredientsTable19[3] = {
     {3, 1, {"Hot water", "Hot water", "Hot water", "Hot water", "Hot water"}},
     {4, 0, {"Dry yeast", "Dry yeast", "Dry yeast", "Dry yeast", "Dry yeast"}},
     {5, 1, {"Olive oil", "Olive oil", "Olive oil", "Olive oil", "Olive oil"}},
 };
-struct Unk02071e7c data_020c1940[3] = {
+struct AddIngredientsEntry gAddIngredientsTable21[3] = {
     {3, 0, {"Ribs", "Ribs", "Ribs", "Ribs", "Ribs"}},
     {4, 0, {"Cabbage", "Cabbage", "Cabbage", "Cabbage", "Cabbage"}},
     {5, 0, {"Shrimp", "Shrimp", "Shrimp", "Shrimp", "Shrimp"}},
 };
-struct Unk02071e7c data_020c1994[4] = {
+struct AddIngredientsEntry gAddIngredientsTable25[4] = {
     {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
     {4, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
     {5, 1, {"Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake"}},
     {6, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
 };
-struct Unk02071e7c data_020c1a04[4] = {
+struct AddIngredientsEntry gAddIngredientsTable23[4] = {
     {3, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
     {4, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
     {5, 0, {"Mustard", "Mustard", "Mustard", "Mustard", "Mustard"}},
     {6, 0, {"Chicken bouillon", "Chicken bouillon", "Chicken bouillon", "Chicken bouillon", "Chicken bouillon"}},
 };
-struct Unk02071e7c data_020c1a74[4] = {
+struct AddIngredientsEntry gAddIngredientsTable17[4] = {
     {3, 0, {"Ginger", "Ginger", "Ginger", "Ginger", "Ginger"}},
     {4, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
     {5, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
     {6, 1, {"Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil"}},
 };
-struct Unk02071e7c data_020c1ae4[4] = {
+struct AddIngredientsEntry gAddIngredientsTable24[4] = {
     {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
     {4, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
     {5, 0, {"Consomm\xe9", "Consomm\xe9", "Consomm\xe9", "Consomm\xe9", "Consomm\xe9"}},
     {6, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
 };
-struct Unk02071e7c data_020c1b54[5] = {
+struct AddIngredientsEntry gAddIngredientsTable14[5] = {
     {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
     {4, 1, {"Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake"}},
     {5, 0, {"Chestnut", "Chestnut", "Chestnut", "Chestnut", "Chestnut"}},
     {6, 0, {"Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot", "Bamboo shoot"}},
     {7, 0, {"Carrot", "Carrot", "Carrot", "Carrot", "Carrot"}},
 };
-struct Unk02071e7c data_020c1be0[6] = {
+struct AddIngredientsEntry gAddIngredientsTable18[6] = {
     {3, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
     {4, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
     {5, 0, {"Mayonnaise", "Mayonnaise", "Mayonnaise", "Mayonnaise", "Mayonnaise"}},
@@ -78,7 +78,7 @@ struct Unk02071e7c data_020c1be0[6] = {
     {7, 0, {"Carrot", "Carrot", "Carrot", "Carrot", "Carrot"}},
     {8, 0, {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"}},
 };
-struct Unk02071e7c data_020c1c88[6] = {
+struct AddIngredientsEntry gAddIngredientsTable12[6] = {
     {3, 0, {"Egg", "Egg", "Egg", "Egg", "Egg"}},
     {4, 0, {"Butter", "Butter", "Butter", "Butter", "Butter"}},
     {5, 1, {"Water", "Water", "Water", "Water", "Water"}},
@@ -86,7 +86,7 @@ struct Unk02071e7c data_020c1c88[6] = {
     {7, 0, {"Carrot", "Carrot", "Carrot", "Carrot", "Carrot"}},
     {8, 0, {"Spotted shrimp", "Spotted shrimp", "Spotted shrimp", "Spotted shrimp", "Spotted shrimp"}},
 };
-struct Unk02071e7c data_020c1d30[6] = {
+struct AddIngredientsEntry gAddIngredientsTable22[6] = {
     {3, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
     {4, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
     {5, 2, {"Salt", "Salt", "Salt", "Salt", "Salt"}},
@@ -94,7 +94,7 @@ struct Unk02071e7c data_020c1d30[6] = {
     {7, 1, {"Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol", "Cooking alcohol"}},
     {8, 0, {"Potato starch", "Potato starch", "Potato starch", "Potato starch", "Potato starch"}},
 };
-struct Unk02071e7c data_020c1dd8[7] = {
+struct AddIngredientsEntry gAddIngredientsTable15[7] = {
     {3, 1, {"Egg white", "Egg white", "Egg white", "Egg white", "Egg white"}},
     {4, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
     {5, 0, {"Ginger", "Ginger", "Ginger", "Ginger", "Ginger"}},
@@ -103,7 +103,7 @@ struct Unk02071e7c data_020c1dd8[7] = {
     {8, 0, {"Minced meat", "Minced meat", "Minced meat", "Minced meat", "Minced meat"}},
     {9, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
 };
-struct Unk02071e7c data_020c1e9c[10] = {
+struct AddIngredientsEntry gAddIngredientsTable13[10] = {
     {3, 0, {"Sugar", "Sugar", "Sugar", "Sugar", "Sugar"}},
     {4, 1, {"Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake", "Cooking sake"}},
     {5, 1, {"Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce", "Soy sauce"}},
@@ -115,7 +115,7 @@ struct Unk02071e7c data_020c1e9c[10] = {
     {11, 0, {"Green peas", "Green peas", "Green peas", "Green peas", "Green peas"}},
     {12, 0, {"Crab", "Crab", "Crab", "Crab", "Crab"}},
 };
-struct Unk02071e7c data_020c20f4[13] = {
+struct AddIngredientsEntry gAddIngredientsTable11[13] = {
     {3, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
     {4, 0, {"Egg", "Egg", "Egg", "Egg", "Egg"}},
     {5, 0, {"Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs"}},
@@ -130,7 +130,7 @@ struct Unk02071e7c data_020c20f4[13] = {
     {14, 3, {"Pepper", "Pepper", "Pepper", "Pepper", "Pepper"}},
     {15, 1, {"Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil"}},
 };
-struct Unk02071e7c data_020c2260[14] = {
+struct AddIngredientsEntry gAddIngredientsTable10[14] = {
     {3, 0, {"Onion", "Onion", "Onion", "Onion", "Onion"}},
     {4, 0, {"Egg", "Egg", "Egg", "Egg", "Egg"}},
     {5, 0, {"Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs", "Bread crumbs"}},
@@ -146,13 +146,14 @@ struct Unk02071e7c data_020c2260[14] = {
     {15, 1, {"Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil", "Sesame oil"}},
     {16, 0, {"Potato starch", "Potato starch", "Potato starch", "Potato starch", "Potato starch"}},
 };
-struct Unk02071e7c *data_020c18ac[16] = {
-    data_020c2260, data_020c20f4, data_020c1c88, data_020c1e9c, data_020c1b54, data_020c1dd8,
-    data_020c1874, data_020c1a74, data_020c1be0, data_020c18ec, data_020c183c, data_020c1940,
-    data_020c1d30, data_020c1a04, data_020c1ae4, data_020c1994,
+struct AddIngredientsEntry *gAddIngredientsTables[16] = {
+    gAddIngredientsTable10, gAddIngredientsTable11, gAddIngredientsTable12, gAddIngredientsTable13,
+    gAddIngredientsTable14, gAddIngredientsTable15, gAddIngredientsTable16, gAddIngredientsTable17,
+    gAddIngredientsTable18, gAddIngredientsTable19, gAddIngredientsTable20, gAddIngredientsTable21,
+    gAddIngredientsTable22, gAddIngredientsTable23, gAddIngredientsTable24, gAddIngredientsTable25,
 };
 
-struct Unk020722b8S data_020c23e8[48] = {
+struct AddIngredientsRecipe gAddIngredientsRecipes[48] = {
     {0xe, {2, 1, 0, -1, -1, -1, -1, -1}},     {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},
     {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},   {0xd, {0, 1, 2, -1, -1, -1, -1, -1}},
     {0xa, {0, 1, 2, 3, -1, -1, -1, -1}},      {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},
@@ -177,74 +178,74 @@ struct Unk020722b8S data_020c23e8[48] = {
     {0x15, {0, 1, 2, -1, -1, -1, -1, -1}},    {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},
     {0x17, {0, 1, 2, 3, -1, -1, -1, -1}},     {0xe, {4, 3, 1, 0, -1, -1, -1, -1}},
     {0x16, {2, 1, 0, -1, -1, -1, -1, -1}},    {0x12, {5, 0, 1, -1, -1, -1, -1, -1}}};
-u8 data_020c2aa8[12] = "%02d.NCBR";
-u8 data_020c2ab4[12] = "%02d.NCER";
-u8 data_020c2ac0[12] = "%02d.NANR";
-u8 data_020c2acc[12] = "%02d.NCLR";
-u8 data_020c2ad8[12] = "%02d.NCGR";
-u8 data_020c2ae4[12] = "%02d.NCER";
-u8 data_020c2af0[12] = "%02d.NCLR";
+u8 gAddIngredientsSpNcbrFormat[12] = "%02d.NCBR";
+u8 gAddIngredientsSpNcerFormat[12] = "%02d.NCER";
+u8 gAddIngredientsSpNanrFormat[12] = "%02d.NANR";
+u8 gAddIngredientsSpNclrFormat[12] = "%02d.NCLR";
+u8 gAddIngredientsUpNcgrFormat[12] = "%02d.NCGR";
+u8 gAddIngredientsUpNcerFormat[12] = "%02d.NCER";
+u8 gAddIngredientsUpNclrFormat[12] = "%02d.NCLR";
 
-void func_02073068(void) {
+void EndSleep(void) {
     NNSi_SndCaptureEndSleep();
 }
 
-void func_02072f10(void) {
-    struct Unk02008cf8B *v1 = GetCurrentTask();
-    struct Unk020d3328 *v2 = func_020197fc();
-    s32 v3 = v2->mUnk_14;
-    s32 v4[5] = {37, 29, 10, 28, 26};
+void AddIngredientsInit(void) {
+    struct Unk02008cf8B *task = GetCurrentTask();
+    struct Unk020d3328 *scene = func_020197fc();
+    s32 recipe = scene->mUnk_14;
+    s32 stageRecipes[5] = {37, 29, 10, 28, 26};
 
-    data_02113de0 = 0;
-    if (v2->mUnk_16 == 4) {
-        v2->mUnk_30.mUnk_01 = 5;
-        v3 = v4[v2->mUnk_30.mUnk_00];
+    gAddIngredientsNextScene = NULL;
+    if (scene->mUnk_16 == 4) {
+        scene->mUnk_30.mUnk_01 = 5;
+        recipe = stageRecipes[scene->mUnk_30.mUnk_00];
     } else {
-        if (v3 >= 0x30) {
-            v3 = 0;
+        if (recipe >= 0x30) {
+            recipe = 0;
         }
-        if (data_020c23e8[v3].mUnk_00 == -1) {
-            v3 = 0;
+        if (gAddIngredientsRecipes[recipe].mFileNumber == -1) {
+            recipe = 0;
         }
     }
-    data_02113de8 = &data_020c23e8[v3];
-    data_02113de4 = data_020c18ac[data_020c23e8[v3].mUnk_00 - 0xa];
-    data_02113ddc = 0;
-    func_02072e2c();
-    func_02072cb0();
+    gAddIngredientsRecipe = &gAddIngredientsRecipes[recipe];
+    gAddIngredientsTable = gAddIngredientsTables[gAddIngredientsRecipes[recipe].mFileNumber - 0xa];
+    gAddIngredientsCount = 0;
+    AddIngredientsLoadScreen();
+    AddIngredientsLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    AddTask(func_02072ac8, 0x10);
-    v1->mUnk_00 = func_02072ed4;
-    v1->mUnk_14 = func_02072eb4;
+    AddTask(AddIngredientsStart, 0x10);
+    task->mUnk_00 = AddIngredientsUpdate;
+    task->mUnk_14 = AddIngredientsExit;
     SetDisplaysOn(1);
 }
 
-void func_02072ed4(void) {
-    struct Unk0202f834Z *v1;
-    void (*v2)();
+void AddIngredientsUpdate(void) {
+    struct Unk0202f834Z *task;
+    void (*next)();
 
-    v1 = GetCurrentTask();
-    v2 = data_02113de0;
-    if (v2 != 0) {
-        v1->mNextSceneFunc = v2;
-        v1->mUpdateCallback = FadeOutToNextScene;
-        data_02113de0 = 0;
+    task = GetCurrentTask();
+    next = gAddIngredientsNextScene;
+    if (next != NULL) {
+        task->mNextSceneFunc = next;
+        task->mUpdateCallback = FadeOutToNextScene;
+        gAddIngredientsNextScene = NULL;
     }
 }
 
-void func_02072eb4(void) {
+void AddIngredientsExit(void) {
     ReleaseCaption();
     DeleteAllTexts();
     FreeAllPictures();
-    func_02072c7c();
+    AddIngredientsRelease();
 }
 
-s32 func_02072e2c(void) {
-    s32 v1;
-    struct BackgroundFileNames b4 = {
+s32 AddIngredientsLoadScreen(void) {
+    s32 power;
+    struct BackgroundFileNames background = {
         {3, "data/com/bg/MG_bg02_b00a.NCGR", "data/com/bg/MG_bg02_b00a.NCLR", "data/com/bg/MG_bg02_b01a.NSCR"},
         0,
         0,
@@ -253,34 +254,41 @@ s32 func_02072e2c(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
     func_02038554();
-    LoadBackground(&b4, 0);
+    LoadBackground(&background, NULL);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    v1 = reg_GX_POWCNT & ~0x8000;
-    reg_GX_POWCNT = v1;
-    return v1;
+    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = power;
+    return power;
 }
 
-void func_02072cb0(void) {
-    struct PictureFileNames v1[4] = {
+void AddIngredientsLoad(void) {
+    struct PictureFileNames names[4] = {
         {{0, 0, "data/com/obj/MG_b_ksp01.NCBR", "data/com/obj/MG_b_ksp01.NCER", 0, "data/com/obj/MG_b_ksp01.NCLR"}},
         {{0, 0, "data/yama/sp/MG006_sp10.NCBR", "data/yama/sp/MG006_sp10.NCER", "data/yama/sp/MG006_sp10.NANR",
           "data/yama/sp/MG006_sp10.NCLR"}},
         {{2, "data/yama/obj/MG006_up10.NCGR", 0, "data/yama/obj/MG006_up10.NCER", 0, "data/yama/obj/MG006_up10.NCLR"}},
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", 0, "data/com/obj/MG_b_ksp00.NCLR"}}};
 
-    OS_SPrintf((char *) &v1[1].mSource.mNcbrName[0x15], (char *) data_020c2aa8, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[1].mSource.mCellsName[0x15], (char *) data_020c2ab4, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[1].mSource.mCellAnimsName[0x15], (char *) data_020c2ac0, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[1].mSource.mPaletteName[0x15], (char *) data_020c2acc, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[2].mSource.mCharsName[0x16], (char *) data_020c2ad8, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[2].mSource.mCellsName[0x16], (char *) data_020c2ae4, data_02113de8->mUnk_00);
-    OS_SPrintf((char *) &v1[2].mSource.mPaletteName[0x16], (char *) data_020c2af0, data_02113de8->mUnk_00);
-    LoadPictureFiles(&v1[0], &data_02113dec);
-    LoadPictureFiles(&v1[1], data_02113e54);
-    LoadPictureFiles(&v1[2], data_02113ebc);
-    LoadPictureFiles(&v1[3], data_02113f24);
+    OS_SPrintf((char *) &names[1].mSource.mNcbrName[0x15], (char *) gAddIngredientsSpNcbrFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    OS_SPrintf((char *) &names[1].mSource.mCellsName[0x15], (char *) gAddIngredientsSpNcerFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    OS_SPrintf((char *) &names[1].mSource.mCellAnimsName[0x15], (char *) gAddIngredientsSpNanrFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    OS_SPrintf((char *) &names[1].mSource.mPaletteName[0x15], (char *) gAddIngredientsSpNclrFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    OS_SPrintf((char *) &names[2].mSource.mCharsName[0x16], (char *) gAddIngredientsUpNcgrFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    OS_SPrintf((char *) &names[2].mSource.mCellsName[0x16], (char *) gAddIngredientsUpNcerFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    OS_SPrintf((char *) &names[2].mSource.mPaletteName[0x16], (char *) gAddIngredientsUpNclrFormat,
+               gAddIngredientsRecipe->mFileNumber);
+    LoadPictureFiles(&names[0], &gAddIngredientsBKsp01Files);
+    LoadPictureFiles(&names[1], gAddIngredientsSp10Files);
+    LoadPictureFiles(&names[2], gAddIngredientsUp10Files);
+    LoadPictureFiles(&names[3], gAddIngredientsBKsp00Files);
     func_020383bc(0);
-    func_0206ea34(2, data_02113f8c);
-    func_0206ea34(1, data_02113ff4);
+    LoadFontFiles(2, gAddIngredientsFontFiles);
+    LoadFontFiles(1, gAddIngredientsMainFontFiles);
 }

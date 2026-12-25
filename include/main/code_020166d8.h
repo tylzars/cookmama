@@ -13,7 +13,7 @@ struct Unk02016f28;
 struct Unk02016fa8;
 struct Unk020c6320;
 struct Unk020c63c0;
-struct Unk021139dc;
+struct RandomState;
 
 struct Unk02016898 {
     /* 0 */ u8 pad_00[0x2];
@@ -82,10 +82,10 @@ struct Unk020c63c0 {
     /* 50 */ u8 mUnk_50[0x70];
 };
 
-struct Unk021139dc {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct RandomState {
+    /* 0 */ u32 mValue;
+    /* 4 */ s32 mMultiplier;
+    /* 8 */ s32 mIncrement;
 };
 
 extern u16 data_020c6264;

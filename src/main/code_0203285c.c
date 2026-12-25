@@ -11,7 +11,7 @@
 
 void StewCheckStir(void) {
     struct Unk0203285cZ *work;
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
     s32 flags;
     s32 held;
     s32 *flagsPtr;
@@ -25,10 +25,10 @@ void StewCheckStir(void) {
     s32 swiped;
     s32 i;
     s32 set;
-    struct Unk021139dc *random;
+    struct RandomState *random;
 
     work = GetCurrentTask();
-    touch = func_0206e770();
+    touch = GetTouch();
     if (IsPictureDown((*(struct Unk0203285cU *) gStewPictures).mStirPicture, 0) != 0) {
         work->mFlags = work->mFlags | STEW_FLAG_STIR_HELD;
     }
@@ -37,7 +37,7 @@ void StewCheckStir(void) {
     if (held == 0) {
         return;
     }
-    if (touch->mUnk_04 != 1) {
+    if (touch->mTouch != 1) {
         flagsPtr = &work->mFlags;
         work->mFlags = flags & 0xffdf;
         if ((work->mFlags & STEW_FLAG_SWIPED) != 0) {
@@ -52,12 +52,12 @@ void StewCheckStir(void) {
         return;
     }
     leftX = (*(struct Unk0203285cU *) gStewPictures).mStirPicture->mX - 3;
-    touchX = touch->mUnk_00;
+    touchX = touch->mX;
     if (touchX <= leftX) {
         work->mFlags = flags | STEW_FLAG_SWIPED;
     }
     rightX = (*(struct Unk0203285cU *) gStewPictures).mStirPicture->mX + 3;
-    rereadTouchX = touch->mUnk_00;
+    rereadTouchX = touch->mX;
     if (rereadTouchX >= rightX) {
         work->mFlags = work->mFlags | STEW_FLAG_SWIPED;
     }
@@ -79,9 +79,9 @@ void StewCheckStir(void) {
     ((struct Unk020327f8Z *) AddTask(AdvanceStewStir, 0x15))->mStirFrames = 0;
     for (i = 0; i < work->mShownSetCount * 3; i++) {
         set = i / 3 + gStewRecipe->mFirstIngredient;
-        random = func_0206eab8();
-        random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
+        random = GetRandomState();
+        random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         SetPictureAnim((*(struct Unk0203285cU *) gStewPictures).mPictures[i + 0x3f],
-                       set * 3 + 0xb + (u16) ((u32) ((random->mUnk_00 >> 0x10) * 3) >> 0x10));
+                       set * 3 + 0xb + (u16) ((u32) ((random->mValue >> 0x10) * 3) >> 0x10));
     }
 }

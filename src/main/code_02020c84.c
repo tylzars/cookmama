@@ -43,8 +43,8 @@ void SeparateSproutsInit(void) {
     SeparateSproutsLoadBg();
     SeparateSproutsLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvanceSeparateSprouts, 0x10);
     task->mUnk_00 = SeparateSproutsUpdate;
@@ -132,7 +132,7 @@ void AdvanceSeparateSprouts(void) {
     s32 result;
     s32 percent;
 
-    func_0206e764();
+    GetPressedTouch();
     work = GetCurrentTask();
     func_020197fc();
     state = work->mState;
@@ -206,13 +206,13 @@ void AddSeparateSproutsTasks(void) {
 }
 
 void AdvanceSeparateSproutsHint(void) {
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
     struct SeparateSproutsHintWork *work;
     s32 state;
     s32 swingUp;
     s32 swingDown;
 
-    touch = func_0206e770();
+    touch = GetTouch();
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
@@ -259,7 +259,7 @@ void AdvanceSeparateSproutsHint(void) {
                     work->mBlinkRising = TRUE;
                 }
             }
-            if (touch->mUnk_04 == 1 && work->mFading == 0) {
+            if (touch->mTouch == 1 && work->mFading == 0) {
                 work->mFadeAlpha = 0x1f;
                 work->mFading = TRUE;
             }
@@ -278,7 +278,7 @@ void AdvanceSeparateSproutsHint(void) {
 }
 
 void AdvanceSeparateSproutsItem(void) {
-    struct Unk021139dc *random;
+    struct RandomState *random;
     u16 roll;
     s32 cell;
     s32 touchX;
@@ -292,17 +292,17 @@ void AdvanceSeparateSproutsItem(void) {
     s32 turn;
     s32 rest;
     s32 sum;
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
     struct SeparateSproutsItemWork *work;
 
-    touch = func_0206e770();
+    touch = GetTouch();
     func_020197fc();
     work = GetCurrentTask();
     switch (work->mState) {
         case 0:
-            random = func_0206eab8();
-            random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
-            roll = (u32) ((random->mUnk_00 >> 0x10) * 0x64) >> 0x10;
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            roll = (u32) ((random->mValue >> 0x10) * 0x64) >> 0x10;
             cell = roll % 2 != 0 ? 3 : 8;
             work->mSproutPicture = CreatePicture(1, gSeparateSproutsSp10Files, (u16) cell, -1, 0);
             PlacePicture(work->mSproutPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
@@ -330,8 +330,8 @@ void AdvanceSeparateSproutsItem(void) {
             if (IsPicturePressed(work->mRootPicture, 0) != 0) {
                 work->mPivotX = work->mRootPicture->mX;
                 work->mPivotY = work->mRootPicture->mY;
-                work->mPrevTouchX = touch->mUnk_00;
-                work->mPrevTouchY = touch->mUnk_02;
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
                 work->mProgressFrames = 0;
                 work->mState = work->mState + 1;
                 return;
@@ -345,8 +345,8 @@ void AdvanceSeparateSproutsItem(void) {
                 work->mState = 0x63;
                 return;
             }
-            if (touch->mUnk_04 == 1) {
-                touchX = touch->mUnk_00;
+            if (touch->mTouch == 1) {
+                touchX = touch->mX;
                 moveX = touchX - work->mPrevTouchX;
                 if (moveX < 0) {
                     moveX = -moveX;
@@ -354,7 +354,7 @@ void AdvanceSeparateSproutsItem(void) {
                 if (moveX >= 0x14) {
                     return;
                 }
-                touchY = touch->mUnk_02;
+                touchY = touch->mY;
                 moveY = touchY - work->mPrevTouchY;
                 if (moveY < 0) {
                     moveY = -moveY;
@@ -364,7 +364,7 @@ void AdvanceSeparateSproutsItem(void) {
                 }
                 oldAngle = work->mRootPicture->mAngle;
                 aimAngle = (u16) (FX_Atan2Idx(touchY - work->mPivotY, touchX - work->mPivotX) - 0x4000);
-                if (touch->mUnk_02 - work->mPrevTouchY > 0xe) {
+                if (touch->mY - work->mPrevTouchY > 0xe) {
                     work->mHardPullCount = work->mHardPullCount + 1;
                 }
                 if (aimAngle <= 0x4000 || aimAngle >= 0xc000) {
@@ -417,8 +417,8 @@ void AdvanceSeparateSproutsItem(void) {
                         PlaySoundEffect(0x24);
                     }
                 }
-                work->mPrevTouchX = touch->mUnk_00;
-                work->mPrevTouchY = touch->mUnk_02;
+                work->mPrevTouchX = touch->mX;
+                work->mPrevTouchY = touch->mY;
                 return;
             }
             work->mStateFrames = 0;
@@ -455,8 +455,8 @@ void PourPotInit(void) {
     PourPotLoadBg();
     PourPotLoad();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     AddTask(AdvancePourPot, 0x10);
     v1->mUnk_00 = PourPotUpdate;

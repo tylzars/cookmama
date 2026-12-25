@@ -75,7 +75,7 @@ void func_0205fd40(void) {
 
 void func_0205fc00(void) {
     struct Unk0205fba4X *v1;
-    struct Unk021139ac *v2;
+    struct TouchPoint *v2;
     s32 v3;
     struct Unk0205febcZ *v4;
     s32 *v5;
@@ -89,7 +89,7 @@ void func_0205fc00(void) {
     s32 *v13;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e764();
+    v2 = GetPressedTouch();
     if (func_02038374() == 0) {
         return;
     }
@@ -103,12 +103,12 @@ void func_0205fc00(void) {
     if (v6->mUnk_2c != 0) {
         return;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mPressed != 1) {
         return;
     }
     v7 = v1->mUnk_20;
     v8 = v7->mX;
-    v9 = v2->mUnk_00;
+    v9 = v2->mX;
     if (v9 < v8 - 0x20) {
         return;
     }
@@ -116,7 +116,7 @@ void func_0205fc00(void) {
         return;
     }
     v10 = v7->mY;
-    v11 = v2->mUnk_02;
+    v11 = v2->mY;
     if (v11 < v10 - 0x30) {
         return;
     }
@@ -226,15 +226,15 @@ void func_0205f8dc(void) {
 
 void func_0205f774(s32 a0) {
     struct Unk0205f59cW *v1;
-    struct Unk021139dc *v2;
+    struct RandomState *v2;
     s32 v3;
     struct Unk0210bc6c *v4;
     s32 v5;
-    struct Unk021139dc *v6;
+    struct RandomState *v6;
     u16 v7;
     struct Unk0210bc6c *v8;
     s32 v9;
-    struct Unk021139dc *v10;
+    struct RandomState *v10;
     u16 v11;
     struct Unk0210bc6c *v12;
     s32 v13;
@@ -244,10 +244,10 @@ void func_0205f774(s32 a0) {
     if (a0 < 2) {
         return;
     }
-    v2 = func_0206eab8();
-    v3 = v2->mUnk_04;
-    v2->mUnk_00 = v3 * v2->mUnk_00 + v2->mUnk_08;
-    if ((u16) ((u32) ((v2->mUnk_00 >> 0x10) * 0x14) >> 0x10) != 0) {
+    v2 = GetRandomState();
+    v3 = v2->mMultiplier;
+    v2->mValue = v3 * v2->mValue + v2->mIncrement;
+    if ((u16) ((u32) ((v2->mValue >> 0x10) * 0x14) >> 0x10) != 0) {
         return;
     }
     if (a0 == 4) {
@@ -257,23 +257,23 @@ void func_0205f774(s32 a0) {
     }
     v4 = CreatePicture(1, &data_021122bc, 0, v3, 0x40);
     v5 = v1->mUnk_24->mWidth;
-    v6 = func_0206eab8();
-    v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
+    v6 = GetRandomState();
+    v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
     if (v5 == 0) {
-        v7 = v6->mUnk_00 >> 0x10;
+        v7 = v6->mValue >> 0x10;
     } else {
-        v7 = (u32) ((v6->mUnk_00 >> 0x10) * v5) >> 0x10;
+        v7 = (u32) ((v6->mValue >> 0x10) * v5) >> 0x10;
     }
     v8 = v1->mUnk_24;
     v13 = v8->mX - v8->mWidth / 2;
     v4->mX = v13 + v7;
     v9 = v1->mUnk_24->mHeight;
-    v10 = func_0206eab8();
-    v10->mUnk_00 = v10->mUnk_04 * v10->mUnk_00 + v10->mUnk_08;
+    v10 = GetRandomState();
+    v10->mValue = v10->mMultiplier * v10->mValue + v10->mIncrement;
     if (v9 == 0) {
-        v11 = v10->mUnk_00 >> 0x10;
+        v11 = v10->mValue >> 0x10;
     } else {
-        v11 = (u32) ((v10->mUnk_00 >> 0x10) * v9) >> 0x10;
+        v11 = (u32) ((v10->mValue >> 0x10) * v9) >> 0x10;
     }
     v12 = v1->mUnk_24;
     v14 = v12->mY - v12->mHeight / 2;

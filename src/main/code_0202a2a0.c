@@ -83,19 +83,19 @@ void ClampU8(u8 *value, u32 low, u32 high) {
 }
 
 BOOL IsPictureDown(void *picture, s32 blocked) {
-    struct Unk0211399c *touch;
+    struct TouchState *touch;
     struct Rect point;
     struct Rect rect;
 
-    touch = func_0206e770();
+    touch = GetTouch();
     if (blocked != 0) {
         return FALSE;
     }
-    if (touch->mUnk_04 == 1 && IsFadingIn() == 0) {
+    if (touch->mTouch == 1 && IsFadingIn() == 0) {
         GetPictureRect(picture, &rect);
-        point.mRight = touch->mUnk_00;
+        point.mRight = touch->mX;
         point.mLeft = point.mRight;
-        point.mBottom = touch->mUnk_02;
+        point.mBottom = touch->mY;
         point.mTop = point.mBottom;
         return DoRectsOverlap(&point, &rect);
     }
@@ -103,19 +103,19 @@ BOOL IsPictureDown(void *picture, s32 blocked) {
 }
 
 BOOL IsPicturePressed(void *picture, s32 blocked) {
-    struct Unk021139ac *touch;
+    struct TouchPoint *touch;
     struct Rect point;
     struct Rect rect;
 
-    touch = func_0206e764();
+    touch = GetPressedTouch();
     if (blocked != 0) {
         return FALSE;
     }
-    if (touch->mUnk_04 == 1 && IsFadingIn() == 0) {
+    if (touch->mPressed == 1 && IsFadingIn() == 0) {
         GetPictureRect(picture, &rect);
-        point.mRight = touch->mUnk_00;
+        point.mRight = touch->mX;
         point.mLeft = point.mRight;
-        point.mBottom = touch->mUnk_02;
+        point.mBottom = touch->mY;
         point.mTop = point.mBottom;
         return DoRectsOverlap(&point, &rect);
     }
@@ -149,8 +149,8 @@ void InitInfoMenu(void) {
     LoadInfoMenuBackgrounds();
     LoadInfoMenuPictures();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(0);
     AddTask(AdvanceInfoMenu, 0x10);
     AddTask(AdvanceInfoMenuScroll, 0x10);
@@ -281,7 +281,7 @@ void AdvanceInfoMenu(void) {
     struct Unk020d3328 *cooking;
     s32 mode;
 
-    func_0206e764();
+    GetPressedTouch();
     task = GetCurrentTask();
     cooking = func_020197fc();
     switch (task->mState) {

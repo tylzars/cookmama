@@ -173,7 +173,7 @@ void func_02039d00(void) {
     u32 v5;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02038374() == 2) {
         func_02038f70();
         return;
@@ -238,8 +238,8 @@ void func_02039ad4(void) {
 
 void func_02039550(void) {
     struct Unk02039550Z *v1;
-    struct Unk0211399c *v2;
-    struct Unk021139ac *v3;
+    struct TouchState *v2;
+    struct TouchPoint *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -247,22 +247,21 @@ void func_02039550(void) {
     struct Task *v8;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = func_0206e764();
+    v2 = GetTouch();
+    v3 = GetPressedTouch();
     v4 = 0;
     v5 = v1->mUnk_28 % data_0210cc24->mUnk_00 + 2;
     if (func_02038374() == 2) {
         func_02038f70();
         return;
     }
-    if ((v1->mUnk_24 & 0x80) == 0 && v2->mUnk_04 == 1 && data_0210cc34.mUnk_02 <= v2->mUnk_02 &&
-        v2->mUnk_02 <= data_0210cc34.mUnk_06 && data_0210cc34.mUnk_00 <= v2->mUnk_00 &&
-        v2->mUnk_00 <= data_0210cc34.mUnk_04) {
+    if ((v1->mUnk_24 & 0x80) == 0 && v2->mTouch == 1 && data_0210cc34.mUnk_02 <= v2->mY &&
+        v2->mY <= data_0210cc34.mUnk_06 && data_0210cc34.mUnk_00 <= v2->mX && v2->mX <= data_0210cc34.mUnk_04) {
         v1->mUnk_24 |= 0x80;
-        v1->mUnk_36 = v3->mUnk_00;
-        v1->mUnk_38 = v3->mUnk_02;
+        v1->mUnk_36 = v3->mX;
+        v1->mUnk_38 = v3->mY;
     }
-    if (v2->mUnk_04 != 1) {
+    if (v2->mTouch != 1) {
         if ((v1->mUnk_24 & 0x80) != 0) {
             v1->mUnk_24 &= 0xff7f;
         }
@@ -275,11 +274,11 @@ void func_02039550(void) {
     } else {
         v6 = data_0210cc24->mUnk_04[v1->mUnk_28 % data_0210cc24->mUnk_00];
         if (v6 == 0) {
-            if (v2->mUnk_04 == 1 && data_0210cc34.mUnk_00 <= v2->mUnk_00 && v2->mUnk_00 <= data_0210cc34.mUnk_04) {
-                if (v2->mUnk_02 < data_0210cc34.mUnk_02 + 0xa) {
+            if (v2->mTouch == 1 && data_0210cc34.mUnk_00 <= v2->mX && v2->mX <= data_0210cc34.mUnk_04) {
+                if (v2->mY < data_0210cc34.mUnk_02 + 0xa) {
                     v1->mUnk_24 |= 4;
                 }
-                if (v2->mUnk_02 > data_0210cc34.mUnk_06 - 0xa) {
+                if (v2->mY > data_0210cc34.mUnk_06 - 0xa) {
                     v1->mUnk_24 |= 8;
                 }
             } else {
@@ -291,11 +290,11 @@ void func_02039550(void) {
                 }
             }
         } else if (v6 == 1 || v6 == 4) {
-            if (v2->mUnk_04 == 1 && data_0210cc34.mUnk_02 <= v2->mUnk_02 && v2->mUnk_02 <= data_0210cc34.mUnk_06) {
-                if (v2->mUnk_00 < data_0210cc34.mUnk_00 + 0xa) {
+            if (v2->mTouch == 1 && data_0210cc34.mUnk_02 <= v2->mY && v2->mY <= data_0210cc34.mUnk_06) {
+                if (v2->mX < data_0210cc34.mUnk_00 + 0xa) {
                     v1->mUnk_24 |= 4;
                 }
-                if (v2->mUnk_00 > data_0210cc34.mUnk_04 - 0xa) {
+                if (v2->mX > data_0210cc34.mUnk_04 - 0xa) {
                     v1->mUnk_24 |= 8;
                 }
             } else {
@@ -307,12 +306,12 @@ void func_02039550(void) {
                 }
             }
         } else {
-            if (v2->mUnk_04 == 1 && data_0210cc34.mUnk_00 <= v2->mUnk_00 && v2->mUnk_00 <= data_0210cc34.mUnk_04) {
-                if (v2->mUnk_00 == v1->mUnk_36 && v2->mUnk_02 == v1->mUnk_38) {
+            if (v2->mTouch == 1 && data_0210cc34.mUnk_00 <= v2->mX && v2->mX <= data_0210cc34.mUnk_04) {
+                if (v2->mX == v1->mUnk_36 && v2->mY == v1->mUnk_38) {
                     v4 = 1;
                 } else {
                     v6 = v6 == 2 ? 0 : 3;
-                    v7 = FX_Atan2Idx((s16) (v2->mUnk_00 - v1->mUnk_36), (s16) (v2->mUnk_02 - v1->mUnk_38));
+                    v7 = FX_Atan2Idx((s16) (v2->mX - v1->mUnk_36), (s16) (v2->mY - v1->mUnk_38));
                     if ((v6 - 1) * 0xffff / 8 <= v7 && v7 <= (v6 + 1) * 0xffff / 8) {
                         v4 = 1;
                     } else {
@@ -322,8 +321,8 @@ void func_02039550(void) {
                         }
                     }
                 }
-                v1->mUnk_36 = v2->mUnk_00;
-                v1->mUnk_38 = v2->mUnk_02;
+                v1->mUnk_36 = v2->mX;
+                v1->mUnk_38 = v2->mY;
             }
             if (v4 == 0) {
                 if ((v1->mUnk_24 & 4) != 0) {
@@ -333,10 +332,10 @@ void func_02039550(void) {
                     v1->mUnk_24 &= 0xfff7;
                 }
             } else {
-                if (v2->mUnk_02 < data_0210cc34.mUnk_02 + 0xa) {
+                if (v2->mY < data_0210cc34.mUnk_02 + 0xa) {
                     v1->mUnk_24 |= 4;
                 }
-                if (v2->mUnk_02 > data_0210cc34.mUnk_06 - 0xa) {
+                if (v2->mY > data_0210cc34.mUnk_06 - 0xa) {
                     v1->mUnk_24 |= 8;
                 }
             }

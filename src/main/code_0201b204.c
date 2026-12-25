@@ -223,7 +223,7 @@ void func_0201b420(void) {
     struct Unk0210bc6c *v16;
     s32 v17;
     struct Unk0210bc6c *v18;
-    struct Unk021139dc *v19;
+    struct RandomState *v19;
     s32 v20;
     s32 v23;
     struct Unk0210bc6c *v24;
@@ -231,7 +231,7 @@ void func_0201b420(void) {
     struct Unk0210bc6c *v26;
     s32 v27;
     struct Unk0210bc6c *v28;
-    struct Unk021139dc *v29;
+    struct RandomState *v29;
 
     v1 = func_020197fc();
     v2 = GetCurrentTask();
@@ -304,9 +304,9 @@ void func_0201b420(void) {
                     v18 = v2->mUnk_54;
                     if (v18->mScaleX == 0x1000 && v18->mScaleY == 0x1000) {
                         v2->mUnk_30 = 0;
-                        v19 = func_0206eab8();
-                        v19->mUnk_00 = v19->mUnk_04 * v19->mUnk_00 + v19->mUnk_08;
-                        v2->mUnk_2c = (u16) ((u32) ((v19->mUnk_00 >> 0x10) * 3) >> 0x10);
+                        v19 = GetRandomState();
+                        v19->mValue = v19->mMultiplier * v19->mValue + v19->mIncrement;
+                        v2->mUnk_2c = (u16) ((u32) ((v19->mValue >> 0x10) * 3) >> 0x10);
                     }
                 }
             }
@@ -357,9 +357,9 @@ void func_0201b420(void) {
                 return;
             }
             v2->mUnk_40 = 0;
-            v29 = func_0206eab8();
-            v29->mUnk_00 = v29->mUnk_04 * v29->mUnk_00 + v29->mUnk_08;
-            v2->mUnk_3c = (u16) ((u32) ((v29->mUnk_00 >> 0x10) * 2) >> 0x10);
+            v29 = GetRandomState();
+            v29->mValue = v29->mMultiplier * v29->mValue + v29->mIncrement;
+            v2->mUnk_3c = (u16) ((u32) ((v29->mValue >> 0x10) * 2) >> 0x10);
             break;
         case 0x63:
             FreePictureAndClearPointer((&v2->mUnk_54));
@@ -383,10 +383,10 @@ void func_0201b420(void) {
 void func_0201b204(struct Unk0201b204 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk021139dc *v3;
-    struct Unk021139dc *v4;
-    struct Unk021139dc *v5;
-    struct Unk021139dc *v6;
+    struct RandomState *v3;
+    struct RandomState *v4;
+    struct RandomState *v5;
+    struct RandomState *v6;
     s16 v7;
     struct Unk0210bc6c *v8;
     struct Unk0210bc6c *v9;
@@ -396,24 +396,24 @@ void func_0201b204(struct Unk0201b204 *a0) {
     v1 = a0->mUnk_24 - func_020197fc()->mUnk_38;
     v2 = v1 < 0 ? -v1 : v1;
     if (v1 == 0) {
-        v3 = func_0206eab8();
-        v3->mUnk_00 = v3->mUnk_04 * v3->mUnk_00 + v3->mUnk_08;
-        a0->mUnk_2c = (u16) ((u32) ((v3->mUnk_00 >> 0x10) * 3) >> 0x10);
-        v4 = func_0206eab8();
-        v4->mUnk_00 = v4->mUnk_04 * v4->mUnk_00 + v4->mUnk_08;
-        a0->mUnk_28 = (u16) ((u32) ((v4->mUnk_00 >> 0x10) * 2) >> 0x10);
+        v3 = GetRandomState();
+        v3->mValue = v3->mMultiplier * v3->mValue + v3->mIncrement;
+        a0->mUnk_2c = (u16) ((u32) ((v3->mValue >> 0x10) * 3) >> 0x10);
+        v4 = GetRandomState();
+        v4->mValue = v4->mMultiplier * v4->mValue + v4->mIncrement;
+        a0->mUnk_28 = (u16) ((u32) ((v4->mValue >> 0x10) * 2) >> 0x10);
         a0->mUnk_3c = -1;
         a0->mUnk_54->mScaleX = 0x1000;
         a0->mUnk_54->mScaleY = 0x1000;
         PlacePicture(a0->mUnk_54, (s16) (v1 * 0x30 + 0x80), 0x96, 0x28);
     } else {
         a0->mUnk_2c = -1;
-        v5 = func_0206eab8();
-        v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-        a0->mUnk_3c = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 2) >> 0x10);
-        v6 = func_0206eab8();
-        v6->mUnk_00 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-        a0->mUnk_38 = (u16) ((u32) ((v6->mUnk_00 >> 0x10) * 2) >> 0x10);
+        v5 = GetRandomState();
+        v5->mValue = v5->mMultiplier * v5->mValue + v5->mIncrement;
+        a0->mUnk_3c = (u16) ((u32) ((v5->mValue >> 0x10) * 2) >> 0x10);
+        v6 = GetRandomState();
+        v6->mValue = v6->mMultiplier * v6->mValue + v6->mIncrement;
+        a0->mUnk_38 = (u16) ((u32) ((v6->mValue >> 0x10) * 2) >> 0x10);
         v7 = v2 > 4 ? (s16) 0x12c : (s16) (v1 * (0x30 - (v2 << 2)) + 0x80);
         PlacePicture(a0->mUnk_54, v7, 0x90, 0x28);
         a0->mUnk_54->mScaleX = 0x1000 - v2 * 0x300;

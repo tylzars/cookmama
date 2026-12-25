@@ -87,11 +87,11 @@ void func_0203bf5c(void) {
     data_0210d364[v2]->mX = v2 * 0x3c + 0x5a;
     v1->mUnk_34 = v1->mUnk_34 ^ 1;
     if (v1->mUnk_34 == 0) {
-        func_0206de68((s16) (data_0210d364[0]->mX - 0x32), 0x7d, 0, 5);
+        ShowYaji((s16) (data_0210d364[0]->mX - 0x32), 0x7d, 0, 5);
     } else {
-        func_0206de68((s16) (data_0210d364[1]->mX + 0x32), 0x7d, 0, 4);
+        ShowYaji((s16) (data_0210d364[1]->mX + 0x32), 0x7d, 0, 4);
     }
-    func_0206dc78(1);
+    SetYajiState(1);
     v1->mUnk_00 = func_0203c4b4;
 }
 
@@ -99,7 +99,7 @@ void func_0203bf28(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -146,10 +146,10 @@ void func_0203bdfc(void) {
     func_0203bd34();
     func_0203bcb0();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
-    func_0206df2c();
+    LoadYaji();
     func_020380f0(0);
     AddTask(func_0203bc00, 0x10);
     v1->mUnk_00 = func_02038100;
@@ -255,14 +255,14 @@ s32 func_0203bbbc(void) {
 }
 
 static inline u16 func_0203b950_inline(u16 a0) {
-    struct Unk021139dc *v1;
+    struct RandomState *v1;
 
-    v1 = func_0206eab8();
-    v1->mUnk_00 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
+    v1 = GetRandomState();
+    v1->mValue = v1->mMultiplier * v1->mValue + v1->mIncrement;
     if (a0 == 0) {
-        return v1->mUnk_00 >> 0x10;
+        return v1->mValue >> 0x10;
     }
-    return ((v1->mUnk_00 >> 0x10) * a0) >> 0x10;
+    return ((v1->mValue >> 0x10) * a0) >> 0x10;
 }
 
 void func_0203b950(void) {
@@ -293,5 +293,5 @@ void func_0203b950(void) {
             data_0210d0f4[v1].mUnk_06 * data_0207c53c->mUnk_00[(data_0210d0f4[v1].mUnk_04 >> 4) * 2] / 0x1000 + 0x50;
         data_0210d0f4[v1].mUnk_00->mPriority = v1 * 5 + 0xf;
     }
-    func_0206de68(0x80, 0x51, 4, -1);
+    ShowYaji(0x80, 0x51, 4, -1);
 }

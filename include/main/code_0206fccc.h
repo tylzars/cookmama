@@ -4,85 +4,85 @@
 #include "main/code_020194b8.h"
 #include "main/code_0206e6a4.h"
 
-struct Unk0206fdf0Z;
-struct Unk0206ff90Y;
-struct Unk020701fcV;
-struct Unk020701fcW;
-struct Unk020bf1b4;
-struct Unk020bfaf8;
+struct SautePuffBurstWork;
+struct SautePuffWork;
+struct SautePieceWork;
+struct SauteWork;
+struct CutParams;
+struct SauteRecipe;
 struct PictureFiles;
 struct Unk0210bc6c;
 
-struct Unk0206fdf0Z {
+struct SautePuffBurstWork {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[4];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 24 */ s32 mStep;
+    /* 28 */ s32 mStepFrames;
 };
 
-struct Unk0206ff90Y {
-    /* 00 */ void (*mUnk_00)();
+struct SautePuffWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mRemoveRequested;
     /* 14 */ s32 pad_14[2];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 20 */ s16 mX;
+    /* 22 */ s16 mY;
+    /* 24 */ s32 mAnimIndex;
+    /* 28 */ s32 mFadeFrames;
 };
 
-struct Unk020701fcV {
-    /* 00 */ void (*mUnk_00)();
+struct SautePieceWork {
+    /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
-    /* 20 */ struct Unk0210bc6c *mUnk_20;
-    /* 24 */ struct Unk020701fcW *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 1c */ struct Unk0210bc6c *mPicture;
+    /* 20 */ struct Unk0210bc6c *mShadowPicture;
+    /* 24 */ struct SauteWork *mSauteWork;
+    /* 28 */ s32 mPieceIndex;
+    /* 2c */ s32 mIngredientIndex;
+    /* 30 */ s32 mIngredient;
+    /* 34 */ s32 mStateFrames;
+    /* 38 */ s32 mSpinDirection;
 };
 
-struct Unk020701fcW {
+struct SauteWork {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0210bc6c *mUnk_1c;
+    /* 1c */ struct Unk0210bc6c *mPanPicture;
     /* 20 */ s32 pad_20[8];
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ s32 mUnk_44[4];
-    /* 54 */ s8 mUnk_54[4];
-    /* 58 */ s16 mUnk_58;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ u16 mUnk_5e;
+    /* 40 */ s16 mDoneCount;
+    /* 42 */ s16 mOverdoneCount;
+    /* 44 */ s32 mCookFrames[4];
+    /* 54 */ s8 mIngredientStates[4];
+    /* 58 */ s16 mLastAddedHandle;
+    /* 5a */ s16 mAddedCount;
+    /* 5c */ s16 mAddStep;
+    /* 5e */ u16 mTouchSpeedSquared;
     /* 60 */ s32 pad_60[3];
-    /* 6c */ s32 mUnk_6c;
+    /* 6c */ s32 mPanMoveY;
 };
 
-struct Unk020bfaf8 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ s16 mUnk_06[4];
-    /* e */ u16 mUnk_0e[5];
+struct SauteRecipe {
+    /* 0 */ u16 mPanKind;
+    /* 2 */ u16 mVariant;
+    /* 4 */ u16 mFileNumber;
+    /* 6 */ s16 mIngredients[4];
+    /* e */ u16 mCookTimeIndices[5];
     /* 18 */ char *mUnk_18[4];
 };
 
-extern s32 data_020bf000[];
-extern struct Unk020bf1b4 data_020bf1b4[];
-extern struct Unk020bf1b4 data_020bf254[];
-extern s32 data_020bf708[];
-extern struct Unk020bfaf8 *data_02113b5c;
-extern struct PictureFiles data_02113b6c;
+extern s32 gCutStageKinds[];
+extern struct CutParams gCutStageParams[];
+extern struct CutParams gCutKindParams[];
+extern s32 gSauteCookFrameCounts[];
+extern struct SauteRecipe *gSauteRecipe;
+extern struct PictureFiles gSauteAKsp00Files;
 
-void func_0206fccc(void);
-void func_0206fdf0(void);
-void func_0206ff18(void);
-void func_0206ff90(void);
-void func_0206fff8(void);
-void func_020701b0(void);
-void func_020701fc(void);
-void func_020706b4(void);
+void CutInit(void);
+void SautePuffBurst(void);
+void SautePuffUpdate(void);
+void SautePuffInit(void);
+void SauteEmitPuff(void);
+void SautePieceRest(void);
+void SautePieceCook(void);
+void SautePieceAppear(void);

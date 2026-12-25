@@ -9,7 +9,7 @@
 
 struct Unk02008cf8B;
 struct Unk02019544;
-struct Unk0206eaec;
+struct VramBlock;
 struct Unk020780bc;
 struct Unk0207a9cc;
 struct Unk020780bcB;
@@ -33,12 +33,12 @@ struct Unk02019544 {
     /* c */ char *mUnk_0c;
 };
 
-struct Unk0206eaec {
-    /* 00 */ struct Unk0206eaec *mUnk_00;
-    /* 04 */ struct Unk0206eaec *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+struct VramBlock {
+    /* 00 */ struct VramBlock *mPrev;
+    /* 04 */ struct VramBlock *mNext;
+    /* 08 */ s32 mOffset;
+    /* 0c */ s32 mSize;
+    /* 10 */ s32 mUsed;
 };
 
 struct Unk020780bc {
@@ -129,8 +129,8 @@ struct PictureFiles {
     /* 28 */ struct Unk020781c0B mCharsVram;
     /* 4c */ struct Unk020780bcB mPaletteVram;
     /* 58 */ u8 pad_58[0x8];
-    /* 60 */ struct Unk0206eaec *mCharsBlock;
-    /* 64 */ struct Unk0206eaec *mPaletteBlock;
+    /* 60 */ struct VramBlock *mCharsBlock;
+    /* 64 */ struct VramBlock *mPaletteBlock;
 };
 
 extern s32 data_0208f338[];

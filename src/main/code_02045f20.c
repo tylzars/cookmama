@@ -44,7 +44,7 @@ void func_020468cc(void) {
     s32 v6;
 
     v1 = GetCurrentTask();
-    func_0206e770();
+    GetTouch();
     if (func_02038374() == 2) {
         func_0204684c();
         return;
@@ -125,7 +125,7 @@ void func_02046818(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -152,8 +152,8 @@ void func_02046750(void) {
     func_02046654();
     func_020465b8();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_0204654c, 0x10);
@@ -318,8 +318,8 @@ void func_02045f20(void) {
     s32 v8;
 
     v1 = GetCurrentTask();
-    func_0206e770();
-    func_0206e764();
+    GetTouch();
+    GetPressedTouch();
     if (IsPicturePressed(data_0210ef60.mUnk_6c, 0) != 0) {
         PlaySoundEffect(1);
         SetPictureCell(data_0210ef60.mUnk_6c, 0x16);

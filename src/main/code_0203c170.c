@@ -36,11 +36,11 @@ struct PictureFiles data_0210d4ac;
 
 void func_0203cb6c(void) {
     struct Unk0203cb6cZ *v1;
-    struct Unk021139ac *v2;
+    struct TouchPoint *v2;
     s32 i;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e764();
+    v2 = GetPressedTouch();
     v1->mUnk_26 = v1->mUnk_26 + 1;
     if (v1->mUnk_26 <= 0x1e) {
         for (i = 0; i < v1->mUnk_2a * 4; i++) {
@@ -48,7 +48,7 @@ void func_0203cb6c(void) {
             data_0210d540.mUnk_00[i]->mAlpha = v1->mUnk_26 * 0x1f / 0x1e;
         }
     }
-    if (v2->mUnk_04 != 1 && v1->mUnk_26 < 0x190) {
+    if (v2->mPressed != 1 && v1->mUnk_26 < 0x190) {
         return;
     }
     v1->mUnk_26 = 0;
@@ -110,7 +110,7 @@ void func_0203cab4(void) {
     struct Unk02031a8cZ *v1;
 
     v1 = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if (func_02019808() != 3) {
         return;
     }
@@ -138,10 +138,10 @@ void func_0203c9d0(void) {
     v2->mUnk_01 = 5;
     func_0203c90c();
     func_0203c88c();
-    func_0206df2c();
+    LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(0);
     AddTask(func_0203c7a8, 0x10);
@@ -261,25 +261,25 @@ void func_0203c6c0(void) {
         v1++;
         v2 += 0x3c;
     } while (v1 < 2);
-    func_0206de68((s16) (data_0210d364[0]->mX - 0x32), 0x7d, 0, 5);
+    ShowYaji((s16) (data_0210d364[0]->mX - 0x32), 0x7d, 0, 5);
 }
 
 void func_0203c4b4(void) {
     struct Unk0203c170Z *v1;
-    struct Unk0211399c *v2;
-    struct Unk021139ac *v3;
+    struct TouchState *v2;
+    struct TouchPoint *v3;
     s32 v4;
     s16 v6;
     s16 v7;
     s16 v12;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
-    v3 = func_0206e764();
+    v2 = GetTouch();
+    v3 = GetPressedTouch();
     v4 = v1->mUnk_34;
     if (func_02038374() == 2 || v1->mUnk_30 >= v1->mUnk_2c) {
         if (v1->mUnk_30 >= v1->mUnk_2c) {
-            func_0206dc78(2);
+            SetYajiState(2);
         }
         func_0203be8c();
         return;
@@ -290,12 +290,11 @@ void func_0203c4b4(void) {
         v6 = data_0210d364[v4]->mX + 0x30;
     }
     v7 = data_0210d364[v4]->mY + 0x20;
-    if (v3->mUnk_04 == 1 && v6 - 0x30 <= v2->mUnk_00 && v2->mUnk_00 <= v6 + 0x30 && v7 - 0x20 <= v2->mUnk_02 &&
-        v2->mUnk_02 <= v7 + 0x20) {
+    if (v3->mPressed == 1 && v6 - 0x30 <= v2->mX && v2->mX <= v6 + 0x30 && v7 - 0x20 <= v2->mY && v2->mY <= v7 + 0x20) {
         v1->mUnk_24 = v1->mUnk_24 | 1;
-        func_0206dc78(2);
+        SetYajiState(2);
     }
-    if (v2->mUnk_04 != 1 && (v1->mUnk_24 & 1) != 0) {
+    if (v2->mTouch != 1 && (v1->mUnk_24 & 1) != 0) {
         v1->mUnk_28 = 0;
         v1->mUnk_24 = v1->mUnk_24 & 0xfffe;
         v1->mUnk_00 = func_0203c170;
@@ -305,12 +304,12 @@ void func_0203c4b4(void) {
     if ((v1->mUnk_24 & 1) == 0) {
         return;
     }
-    if ((v1->mUnk_34 == 0 && v2->mUnk_00 + 0x30 < data_0210d364[1]->mX) ||
-        (v1->mUnk_34 == 1 && v2->mUnk_00 - 0x30 > data_0210d364[0]->mX)) {
+    if ((v1->mUnk_34 == 0 && v2->mX + 0x30 < data_0210d364[1]->mX) ||
+        (v1->mUnk_34 == 1 && v2->mX - 0x30 > data_0210d364[0]->mX)) {
         if (v1->mUnk_34 == 0) {
-            v12 = v2->mUnk_00 + 0x30;
+            v12 = v2->mX + 0x30;
         } else {
-            v12 = v2->mUnk_00 - 0x30;
+            v12 = v2->mX - 0x30;
         }
         data_0210d364[v4]->mX = v12;
     } else {

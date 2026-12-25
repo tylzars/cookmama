@@ -48,7 +48,7 @@ void func_02055278(void) {
         return;
     }
     func_02038384(1);
-    func_0206dd6c(0x80, 0x60);
+    ShowYajiAnim0(0x80, 0x60);
     *v1 = func_02055238;
 }
 
@@ -95,7 +95,7 @@ void func_020550dc(void) {
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 0x10; j++) {
             if (i == v1->mUnk_1c[j]->mUnk_28 && IsPicturePressed(v1->mUnk_1c[j]->mUnk_1c, 0) != 0) {
-                func_0206dc78(4);
+                SetYajiState(4);
                 PlaySoundEffect(0x4b);
                 v1->mUnk_1c[j]->mUnk_28++;
                 v1->mUnk_5c++;
@@ -123,8 +123,8 @@ void func_02055010(void) {
     func_02054f18();
     func_02054e34();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_0206d550(2, data_020bb704[data_02110ff0].mUnk_02);
     func_020380f0(0);
@@ -213,7 +213,7 @@ void func_02054cf0(void) {
     s32 v3;
     struct Unk021110bc *v1;
     s16 v4;
-    struct Unk021139dc *v5;
+    struct RandomState *v5;
 
     v2 = GetCurrentTask();
     v1 = data_021110bc;
@@ -224,9 +224,9 @@ void func_02054cf0(void) {
         if (data_020bb704[data_02110ff0].mUnk_04 != 1) {
             v4 = 0;
         } else {
-            v5 = func_0206eab8();
-            v5->mUnk_00 = v5->mUnk_04 * v5->mUnk_00 + v5->mUnk_08;
-            v4 = (u16) ((u32) ((v5->mUnk_00 >> 0x10) * 2) >> 0x10);
+            v5 = GetRandomState();
+            v5->mValue = v5->mMultiplier * v5->mValue + v5->mIncrement;
+            v4 = (u16) ((u32) ((v5->mValue >> 0x10) * 2) >> 0x10);
         }
         v1->mUnk_0c = v4;
         v1->mUnk_10 = 0;
@@ -285,9 +285,9 @@ void func_020546d8(void) {
     s32 v18;
     struct Unk021110bc *v19;
     s32 v20;
-    struct Unk021139dc *v21;
+    struct RandomState *v21;
     s16 v16;
-    struct Unk021139dc *v23;
+    struct RandomState *v23;
     struct Unk0210bc6c *v24;
     struct Unk0210bc6c *v25;
     struct Unk0210bc6c *v26;
@@ -343,13 +343,13 @@ void func_020546d8(void) {
         v20 = 0xb;
         do {
             v19->mUnk_00 = CreatePicture(1, &data_02111214, (s16) v19->mUnk_0c * 9 + 1, -1, 0);
-            v21 = func_0206eab8();
-            v21->mUnk_00 = v21->mUnk_04 * v21->mUnk_00 + v21->mUnk_08;
-            v22 = (u32) ((v21->mUnk_00 >> 0x10) * 0x14) >> 0x10;
-            v23 = func_0206eab8();
-            v23->mUnk_00 = v23->mUnk_04 * v23->mUnk_00 + v23->mUnk_08;
+            v21 = GetRandomState();
+            v21->mValue = v21->mMultiplier * v21->mValue + v21->mIncrement;
+            v22 = (u32) ((v21->mValue >> 0x10) * 0x14) >> 0x10;
+            v23 = GetRandomState();
+            v23->mValue = v23->mMultiplier * v23->mValue + v23->mIncrement;
             PlacePicture(v19->mUnk_00, (s16) (v22 + 0x28),
-                         (s16) ((u16) ((u32) ((v23->mUnk_00 >> 0x10) * 0x14) >> 0x10) + 0x3c), (s16) (v16 + 0xc));
+                         (s16) ((u16) ((u32) ((v23->mValue >> 0x10) * 0x14) >> 0x10) + 0x3c), (s16) (v16 + 0xc));
             if (data_02110ff0 == 0xc) {
                 v19->mUnk_00->mX = -0x32;
             }

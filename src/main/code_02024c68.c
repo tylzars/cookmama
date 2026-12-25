@@ -155,7 +155,7 @@ void AdvanceFillerIcons(void) {
     s32 usedMask;
     s32 state;
     struct FillerIconWork *work;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     u16 pick;
     s32 bit;
     struct Unk0210bc6c *first;
@@ -172,9 +172,9 @@ void AdvanceFillerIcons(void) {
             usedMask = 0;
             placed = 0;
             while (TRUE) {
-                random = func_0206eab8();
-                random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
-                pick = (u16) ((u32) ((random->mUnk_00 >> 0x10) * 4) >> 0x10);
+                random = GetRandomState();
+                random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+                pick = (u16) ((u32) ((random->mValue >> 0x10) * 4) >> 0x10);
                 bit = 1 << pick;
                 if ((usedMask & bit) != 0) {
                     continue;

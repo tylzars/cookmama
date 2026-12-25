@@ -113,7 +113,7 @@ void MeltButterWaitEnd(void) {
     struct Unk0210bc6c *shrunk;
 
     work = GetCurrentTask();
-    func_0206e764();
+    GetPressedTouch();
     if ((work->mUnk_24 & 2) != 0) {
         picture = data_0210c0b0.mUnk_00;
         scale = picture->mScaleX;
@@ -197,7 +197,7 @@ void PanFryInit(void) {
     struct Unk02008cf8B *task;
     struct Unk020d3328 *cooking;
     s32 variant;
-    struct Unk021139dc *random;
+    struct RandomState *random;
     u16 index;
     s32 recipeIndex;
 
@@ -212,9 +212,9 @@ void PanFryInit(void) {
         gPanFryRecipeIndex = variant;
     } else {
         do {
-            random = func_0206eab8();
-            random->mUnk_00 = random->mUnk_04 * random->mUnk_00 + random->mUnk_08;
-            index = (u32) ((random->mUnk_00 >> 0x10) * 0xc) >> 0x10;
+            random = GetRandomState();
+            random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+            index = (u32) ((random->mValue >> 0x10) * 0xc) >> 0x10;
             gPanFryRecipeIndex = index;
         } while (index == 3 || index == 9 || (gPanFryStage->mUnk_00 != 0 && gPanFryRecipes[index].mNoteCount <= 8));
     }
@@ -224,10 +224,10 @@ void PanFryInit(void) {
     gPanFryNoteList = &gPanFryNotes[recipeIndex];
     PanFryLoadScreen();
     PanFryLoad();
-    func_0206df2c();
+    LoadYaji();
     AddTask(AdvanceFadeIn, 0xff01);
-    AddTask(func_0206e77c, 5);
-    AddTask(func_0206e494, 5);
+    AddTask(UpdateTouch, 5);
+    AddTask(UpdateKeys, 5);
     AddCommonTasks(1);
     func_020380f0(NULL);
     AddTask(PanFryStart, 0x10);

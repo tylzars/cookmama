@@ -17,7 +17,7 @@ struct Unk020546d8U data_02110ff4;
 
 void func_02053a78(void) {
     struct Unk020537e8Y *v1;
-    struct Unk0211399c *v2;
+    struct TouchState *v2;
     s16 v3;
     s32 v4;
     s32 v5;
@@ -27,13 +27,13 @@ void func_02053a78(void) {
     s32 v9;
 
     v1 = GetCurrentTask();
-    v2 = func_0206e770();
+    v2 = GetTouch();
     v7 = 1;
     if (data_02110ff0 == 0xc && v1->mUnk_34 == 0 && IsPictureDown(data_02110ffc.mUnk_b0, 0) != 0 && v1->mUnk_3a < 4) {
         v1->mUnk_34 = 1;
         v1->mUnk_24 = v1->mUnk_3a;
-        data_021110bc[v1->mUnk_3a].mUnk_00->mX = v2->mUnk_00;
-        data_021110bc[v1->mUnk_3a].mUnk_00->mY = v2->mUnk_02;
+        data_021110bc[v1->mUnk_3a].mUnk_00->mX = v2->mX;
+        data_021110bc[v1->mUnk_3a].mUnk_00->mY = v2->mY;
         data_021110bc[v1->mUnk_3a].mUnk_00->mPriority = 0;
         PlaySoundEffect(0xb);
         v1->mUnk_3a++;
@@ -53,9 +53,9 @@ void func_02053a78(void) {
                     PlaySoundEffect(0xb);
                 }
             } else if (v1->mUnk_24 == v3) {
-                if (v2->mUnk_04 == 1) {
-                    data_021110bc[v3].mUnk_00->mX = v2->mUnk_00;
-                    data_021110bc[v3].mUnk_00->mY = v2->mUnk_02;
+                if (v2->mTouch == 1) {
+                    data_021110bc[v3].mUnk_00->mX = v2->mX;
+                    data_021110bc[v3].mUnk_00->mY = v2->mY;
                 } else {
                     v1->mUnk_24 = -1;
                     PlaySoundEffect(0x19);
@@ -173,9 +173,9 @@ void func_02053a78(void) {
                     }
                 }
             } else if (v1->mUnk_24 == v3) {
-                if (v2->mUnk_04 == 1) {
-                    data_021110bc[v3].mUnk_00->mX = v2->mUnk_00;
-                    data_021110bc[v3].mUnk_00->mY = v2->mUnk_02;
+                if (v2->mTouch == 1) {
+                    data_021110bc[v3].mUnk_00->mX = v2->mX;
+                    data_021110bc[v3].mUnk_00->mY = v2->mY;
                 } else {
                     v1->mUnk_24 = -1;
                     v1->mUnk_34 = 0;
