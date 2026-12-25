@@ -4,14 +4,7 @@
 #include "code_02008ea4.h"
 #include "code_020091a8.h"
 
-struct Unk0207468c;
-
-struct Unk0207468c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-u32 func_02009990();
+u32 func_02009990(FSFile *a0, FSFileID a1);
 s32 func_02009a0c(FSFile *a0, FSArchive *a1, s32 a2, s32 a3, s32 a4);
 u32 func_02009a64(FSFileID *a0, const char *a1);
 s32 func_02009aa8(FSFile *a0, void *a1, s32 a2, u32 a3);

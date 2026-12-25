@@ -1,7 +1,6 @@
 #include "code_020098f8.h"
+#include "code_02009990.h"
 
-u32 func_02009990(FSFile *file, FSFileID fileId);
-u32 func_02009a64(FSFileID *fileId, const char *path);
 u32 func_02009230(FSFile *a0, u32 a1);
 
 BOOL FS_OpenFile(FSFile *file, const char *path) {

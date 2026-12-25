@@ -74,7 +74,7 @@ s32 func_020185f4(u8 *a0) {
         func_0201678c(4);
         return 0;
     }
-    v1 = func_02011b80((struct Unk020098f8 *) &b0);
+    v1 = func_02011b80(&b0);
     if (v1 == 0) {
         func_0201678c(4);
         return 0;
@@ -84,7 +84,7 @@ s32 func_020185f4(u8 *a0) {
     if (v2 == 0) {
         return 0;
     }
-    if (func_02011714((struct Unk020098f8 *) &b0, v2, v1) == 0) {
+    if (func_02011714(&b0, v2, v1) == 0) {
         FS_CloseFile(&b0);
     }
     if (MB_RegisterFile(a0, (SegmentBuffer *) data_020c8184.mUnk_00) == 0) {

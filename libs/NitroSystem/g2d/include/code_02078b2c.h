@@ -4,45 +4,12 @@
 #include "main/code_0202dfd8.h"
 
 struct Unk0202e848;
-struct Unk02078b4cZ;
-struct Unk02078c70Z;
-struct Unk02078dc8Z;
 struct Unk0207b900;
 struct Unk0207ba00;
 struct Unk0207bd88T;
 struct Unk021165d4;
 struct Unk021166e4;
 struct Unk021166e8;
-
-struct Unk02078b4cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 pad_18[1];
-};
-
-struct Unk02078c70Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 pad_18[1];
-};
-
-struct Unk02078dc8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 pad_18[1];
-};
 
 struct Unk021165d4 {
     /* 0 */ u16 mUnk_00;

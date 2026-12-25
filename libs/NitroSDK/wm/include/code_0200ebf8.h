@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0200e04c.h"
 
 struct Unk0200ed00X;
 struct Unk0200ed00Y;
@@ -26,4 +27,5 @@ struct Unk0200ed00Z {
     /* 150 */ u16 mUnk_150;
 };
 
+s32 WM_Disconnect(WirelessMessageCallback a0, u32 a1);
 s32 func_0200ed00(void (*a0)(), u16 *a1, void *a2, s32 a3, u16 a4);

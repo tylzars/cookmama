@@ -64,4 +64,5 @@ void func_0200ced0(CARDiCommon *a0);
 s32 func_0200d08c(void);
 void func_0200d098(void);
 void CARD_Init(void);
-void func_0200d250();
+void func_0200d128(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6);
+void func_0200d250(CARDiCommon *a0);

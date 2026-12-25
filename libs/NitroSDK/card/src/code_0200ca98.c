@@ -15,10 +15,11 @@
 #include "code_0200d82c.h"
 #include "code_0200da90.h"
 #include "code_0200db00.h"
+#include "dma_and_halfword_copy_and_fill.h"
 #include "main/code_02000b44.h"
 #include "thread_scheduler_2.h"
 
-void func_0200d250(void) {
+void func_0200d250(CARDiCommon *a0) {
     struct Unk0200d794Z *v1;
     struct Unk0200d250Z *v2;
     s32 (*v3)();
@@ -45,6 +46,46 @@ void func_0200d250(void) {
         return;
     }
     v3(v4);
+}
+
+void func_0200d128(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6) {
+    CARDiCommon *const v1 = &gAccessState;
+    struct Unk0200d794Z *const v2 = &data_020c5340;
+    s32 v3;
+    OSThreadQueue *v4;
+
+    CARD_CheckEnabled();
+    v3 = OS_DisableInterrupts();
+    if ((v1->mFlag & 4) != 0) {
+        v4 = &v1->mBusyQ;
+        do {
+            OS_SleepThread(v4);
+        } while ((v1->mFlag & 4) != 0);
+    }
+    v1->mFlag |= 4;
+    v1->mCallback = a4;
+    v1->mCallbackArg = a5;
+    OS_RestoreInterrupts(v3);
+    v1->mDma = a0;
+    v1->mSrc = a1 + data_020c5320;
+    v1->mDst = a2;
+    v1->mLen = a3;
+    if (a0 <= 3) {
+        MI_StopDma(a0);
+    }
+    if (func_0200d460(v2) != 0) {
+        if (a6 != 0) {
+            return;
+        }
+        func_0200d098();
+        return;
+    }
+    if (a6 != 0) {
+        func_0200ca50(func_0200d250);
+        return;
+    }
+    v1->mCurTh = (OSThread *) OSi_ThreadInfo.mUnk_04;
+    func_0200d250(v1);
 }
 
 void CARD_Init(void) {

@@ -15,7 +15,7 @@
 
 char data_02084eb0[4] = "rom";
 
-s32 func_02011b80(struct Unk020098f8 *a0) {
+s32 func_02011b80(FSFile *a0) {
     RomHeaderStart *v1;
     s32 v2;
     s32 v3;
@@ -24,7 +24,7 @@ s32 func_02011b80(struct Unk020098f8 *a0) {
     v1 = 0;
     v2 = 0;
     if (a0) {
-        v3 = a0->mUnk_2c - a0->mUnk_24;
+        v3 = a0->mPosition - a0->mProp.p.mUnk_04;
         if (func_02009818(a0, &b0, sizeof(b0)) >= sizeof(b0)) {
             v1 = &b0;
         }
@@ -38,7 +38,7 @@ s32 func_02011b80(struct Unk020098f8 *a0) {
     return v2;
 }
 
-s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
+s32 func_02011714(FSFile *a0, void *a1, u32 a2) {
     CARDRomHeader *v1 = a1;
     s32 v2 = 0;
     u32 v4;
@@ -66,7 +66,7 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
         v3 += 0x160;
         v4 -= 0x160;
         if (a0) {
-            v8 = a0->mUnk_2c - a0->mUnk_24;
+            v8 = a0->mPosition - a0->mProp.p.mUnk_04;
             if (func_02009818(a0, v1, 0x160) < 0x160) {
                 v4 = 0;
             }
@@ -83,7 +83,7 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
             v7 = 1;
             func_02009c90((FSFile *) &b32);
             func_02009a0c((FSFile *) &b32, FS_FindArchive(data_02084eb0, 3), 0, v9 + 0x88, -1);
-            a0 = (struct Unk020098f8 *) &b32;
+            a0 = &b32;
             v8 = b32.mPosition - b32.mProp.w.mUnk_04;
             MI_CpuCopy8(v14, v1, 0x160);
             v1->mRomCtrl |= 0x406000;
@@ -102,7 +102,7 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
             v3 += 0x70;
             v4 -= 0x70;
             MBi_AttachCacheBuffer(v5, 0, 0x160, (u8 *) v1, 3);
-            v12 = a0->mUnk_08;
+            v12 = (const s8 *) a0->mArc;
             for (v10 = 0; v10 < 3 && v12[v10] != 0; v10++) {
             }
             MI_CpuCopy8(v12, v5->mUnk_10, v10);
@@ -115,13 +115,13 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
         } else {
             v6 = (struct Unk02011714X *) v3;
             v6->mUnk_00 = 0;
-            v6->mUnk_04 = v1->mHead.mMainRomOffset + (v8 + a0->mUnk_24);
-            v6->mUnk_08 = v1->mHead.mSubRomOffset + (v8 + a0->mUnk_24);
+            v6->mUnk_04 = v1->mHead.mMainRomOffset + (v8 + a0->mProp.p.mUnk_04);
+            v6->mUnk_08 = v1->mHead.mSubRomOffset + (v8 + a0->mProp.p.mUnk_04);
             v3 += 0x10;
             v4 -= 0x10;
         }
         if (v4 >= (u32) (v1->mHead.mMainSize + v1->mHead.mSubSize)) {
-            v10 = a0->mUnk_24;
+            v10 = a0->mProp.p.mUnk_04;
             func_020097ac(a0, v6->mUnk_04 - v10, 0);
             func_02009818(a0, v3, v1->mHead.mMainSize);
             MBi_AttachCacheBuffer(v5, v6->mUnk_04, v1->mHead.mMainSize, v3, 3);
@@ -131,7 +131,7 @@ s32 func_02011714(struct Unk020098f8 *a0, void *a1, u32 a2) {
             MBi_AttachCacheBuffer(v5, v6->mUnk_08, v1->mHead.mSubSize, v3, 3);
             v2 = 1;
         } else if (v4 >= 0xcc00) {
-            v10 = a0->mUnk_24;
+            v10 = a0->mProp.p.mUnk_04;
             v11 = v6->mUnk_04;
             func_020097ac(a0, v11 - v10, 0);
             func_02009818(a0, v3, 0x4400);

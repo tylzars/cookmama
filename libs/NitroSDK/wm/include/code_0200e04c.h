@@ -42,7 +42,8 @@ typedef struct WMStatus {
     /* fa */ u8 mUnk_fa[0x84];
     // Bit n is set while child n is connected.
     /* 17e */ u16 mConnectedChildren;
-    /* 180 */ u8 mUnk_180[4];
+    /* 180 */ u8 mUnk_180[0x2];
+    /* 182 */ u16 mUnk_182;
     // This station's number: 0 for the parent.
     /* 184 */ u16 mOwnMemberIndex;
     /* 186 */ u8 mUnk_186[0x2];

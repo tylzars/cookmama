@@ -1,10 +1,10 @@
 #include "code_02073074.h"
 #include "types.h"
+#include "code_02073e2c.h"
 
 BOOL SND_FlushCommand(u32 flags);
 s32 SND_GetCurrentCommandTag(void);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void func_02073eb0(void);
 void SND_WaitForCommandProc(u32 tag);
 
 // Sleep callback: stops the capture and the sound timers and waits for the sound commands to finish.

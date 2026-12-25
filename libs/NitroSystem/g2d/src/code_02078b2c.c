@@ -24,7 +24,7 @@ void func_02078dc8(s32 a0, s32 a1, s32 a2) {
     struct Unk0207bd88T *v3;
     s32 v4;
     enum { INDEX_0 } v5;
-    struct Unk02078dc8Z b0;
+    struct Unk0207bd88T b0;
 
     if (data_02116548 != 0) {
         v1 = data_02116550;
@@ -56,7 +56,7 @@ void func_02078c70(s32 a0, s32 a1) {
     s32 v5;
     s32 v6;
     enum { INDEX_0 } v7;
-    struct Unk02078c70Z b0;
+    struct Unk0207bd88T b0;
 
     b0.mUnk_00 = a0;
     b0.mUnk_04 = 0;
@@ -103,7 +103,7 @@ void func_02078b4c(s32 a0, s32 a1) {
     s32 v5;
     s32 v6;
     enum { INDEX_0 } v7;
-    struct Unk02078b4cZ b0;
+    struct Unk0207bd88T b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a0;

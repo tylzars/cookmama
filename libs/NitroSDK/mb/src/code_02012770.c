@@ -1,8 +1,8 @@
 #include "code_02012770.h"
+#include "code_0200ebf8.h"
 #include "code_02013aac.h"
 
 void MBi_ClearParentPieceBuffer(s32 child);
-s32 WM_Disconnect(void (*callback)(void *), u32 aid);
 extern Unk0200ff24 *mbc;
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 void MBi_CheckWmErrcode(u16 a, s32 b);
@@ -14,7 +14,7 @@ void MB_DisconnectChild(u32 childIndex) {
     s32 c;
     u16 e;
     u32 f;
-    WM_Disconnect((void (*)(void *))(MBi_ParentCallback), childIndex);
+    WM_Disconnect((WirelessMessageCallback) MBi_ParentCallback, childIndex);
     if (childIndex == 0) {
         return;
     }

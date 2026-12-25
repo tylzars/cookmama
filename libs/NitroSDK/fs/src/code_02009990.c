@@ -119,3 +119,17 @@ s32 func_02009a0c(FSFile *a0, FSArchive *a1, s32 a2, s32 a3, s32 a4) {
     a0->mStat = a0->mStat & ~0x20;
     return 1;
 }
+
+u32 func_02009990(FSFile *a0, FSFileID a1) {
+    if (a1.mArc == 0) {
+        return 0;
+    }
+    a0->mArc = a1.mArc;
+    a0->mArg.d.mId = a1;
+    if (func_02009230(a0, 6) == 0) {
+        return 0;
+    }
+    a0->mStat |= 0x10;
+    a0->mStat &= ~0x20;
+    return 1;
+}

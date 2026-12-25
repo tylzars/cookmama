@@ -26,7 +26,7 @@ static inline void MulVecMtx22_inline(const struct Unk0207bd88_110 *a0, const st
     if (a1 == a2) {
         v1 = &b0;
     }
-    v1->mUnk_00 = ((s64) a0->mUnk_08 * a1->mUnk_04 + 0x1000 + (s64) (s32) a0->mUnk_00 * a1->mUnk_00) >> 12;
+    v1->mUnk_00 = ((s64) a0->mUnk_08 * a1->mUnk_04 + 0x1000 + (s64) a0->mUnk_00 * a1->mUnk_00) >> 12;
     v1->mUnk_04 = ((s64) a0->mUnk_0c * a1->mUnk_04 + 0x1000 + (s64) a0->mUnk_04 * a1->mUnk_00) >> 12;
     if (v1 == &b0) {
         *a2 = b0;
@@ -58,7 +58,7 @@ static inline void AdjustOamOrigin_inline(const struct Unk0207bd88_110 *a0, s32 
     v2 = GetOamSizeY_inline(a1) >> 1;
     v3 = v1 << 0xc;
     v4 = v2 << 0xc;
-    a3->mUnk_00 += -v3 + (s32) a0->mUnk_00 * v1 + a0->mUnk_08 * v2;
+    a3->mUnk_00 += -v3 + a0->mUnk_00 * v1 + a0->mUnk_08 * v2;
     a3->mUnk_04 += -v4 + a0->mUnk_04 * v1 + a0->mUnk_0c * v2;
     if ((u32) (a2 == 0x300) != 0) {
         a3->mUnk_00 -= v3;

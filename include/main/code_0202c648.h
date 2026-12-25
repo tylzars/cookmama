@@ -5,7 +5,6 @@
 #include "code_02076fc8.h"
 #include "main/code_0202bb04.h"
 
-struct Unk020098f8;
 struct Unk0202c610;
 struct Unk0202caf0Z;
 struct Unk0202e6ac;
@@ -26,8 +25,7 @@ struct Unk0202caf0Z {
 struct Unk020e835c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ NNSG2dBinaryFileHeader *mUnk_04;
-    /* 08 */ struct Unk020098f8 mUnk_08;
-    /* 44 */ u8 pad_44[0xc];
+    /* 08 */ FSFile mUnk_08;
 };
 
 struct Unk020e8fe6B {

@@ -17,4 +17,4 @@ void func_02079e24(s32 a0, s32 a1);
 void func_02079ec4(struct Unk0202e848 *a0, s32 a1);
 void func_0207a000(void);
 void func_0207a178(void);
-s32 func_0207a240(void *a0, struct Unk0207bd88T *a1, struct Unk0207bd88T *a2);
+void func_0207a240(const struct Unk0207bd88T *a0, const struct Unk0207bd88T *a1, struct Unk0207bd88T *a2);

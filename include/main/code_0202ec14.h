@@ -8,7 +8,6 @@
 struct NNSSndHeap;
 struct NNSSndSeqPlayer;
 struct Unk02019480Y;
-struct Unk020098f8;
 struct Unk0202f208Z;
 struct Unk0202f35c;
 struct Unk0202f7f8Z;
@@ -20,7 +19,6 @@ struct Unk02074144Y;
 struct Unk0207411cB;
 struct Unk020741f0B;
 struct Unk02074254;
-struct Unk0207468c;
 struct Unk02074e88;
 struct Unk02074e88B;
 struct Unk02075e58;
@@ -139,9 +137,8 @@ struct Unk02100c04 {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 pad_28[2];
     /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk020098f8 mUnk_34;
-    /* 70 */ s32 pad_70[3];
-    /* 7c */ struct Unk0207468c mUnk_7c;
+    /* 34 */ FSFile mUnk_34;
+    /* 7c */ FSFileID mUnk_7c;
     /* 84 */ struct Unk02074144Y *mUnk_84;
     /* 88 */ void *mUnk_88;
     /* 8c */ struct Unk020741f0B *mUnk_8c;

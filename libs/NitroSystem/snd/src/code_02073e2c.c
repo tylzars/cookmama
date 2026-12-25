@@ -1,33 +1,98 @@
 #include "code_02073e2c.h"
+#include "code_02005850.h"
 #include "code_02006db8.h"
+#include "code_020072f8.h"
 #include "code_020730bc.h"
 #include "code_02075e58.h"
-#include "main/code_0202ec14.h"
+#include "frame_heap_alloc_and_archive_files.h"
+#include "sound_command_requests.h"
 #include "sound_fader.h"
+#include "thread_sync_and_console_info_6.h"
 
 void func_0207400c(void) {
-    struct Unk02114a14 *v1;
-    NNSSndFader *v2;
-    s32 v3;
-    s32 v4;
+    CaptureParam *v1;
+    NNSSndFader *v3;
+    s32 v2;
 
     v1 = &sCapParam;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mActiveFlag == 0) {
         return;
     }
-    if (v1->mUnk_04 != 0) {
+    if (v1->mType != 0) {
         return;
     }
-    v2 = (NNSSndFader *) &v1->mUnk_3c;
-    NNSi_SndFaderUpdate(v2);
-    if (v1->mUnk_4c != 0 && (v3 = NNSi_SndFaderIsFinished(v2)) != 0) {
-        func_02073f10(v3);
+    v3 = &v1->mFader;
+    NNSi_SndFaderUpdate(v3);
+    if (v1->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(v3) != 0) {
+        func_02073f10();
         return;
     }
-    v4 = NNSi_SndFaderGet(v2) >> 8;
-    if (v4 == v1->mUnk_50) {
+    v2 = NNSi_SndFaderGet(v3) >> 8;
+    if (v2 == v1->mVolume) {
         return;
     }
-    SND_SetChannelVolume(v1->mUnk_24, v4, 0);
-    v1->mUnk_50 = v4;
+    SND_SetChannelVolume(v1->mPlayChBitMask, v2, 0);
+    v1->mVolume = v2;
+}
+
+void func_02073f10(void) {
+    CaptureParam *v1;
+    s32 v2;
+    u32 v3;
+
+    v1 = &sCapParam;
+    if (v1->mActiveFlag == 0) {
+        return;
+    }
+    v2 = v1->mAlarmNo >= 0;
+    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v2 != 0 ? 1 << v1->mAlarmNo : 0, 0);
+    if (v2 != 0) {
+        v3 = SND_GetCurrentCommandTag();
+        SND_FlushCommand(1);
+        SND_WaitForCommandProc(v3);
+        while (OS_ReceiveMessage(&data_021149f4, 0, 0) != 0) {
+        }
+    }
+    if (v1->mCapBitMask != 0) {
+        NNS_SndUnlockCapture(v1->mCapBitMask);
+    }
+    if (v1->mChBitMask != 0) {
+        NNS_SndUnlockChannel(v1->mChBitMask);
+    }
+    if (v2 != 0) {
+        NNS_SndFreeAlarm(v1->mAlarmNo);
+    }
+    if (v1->mType == 1) {
+        SND_SetOutputSelector(0, 0, 0, 0);
+    }
+    v1->mActiveFlag = 0;
+}
+
+void func_02073eb0(void) {
+    CaptureParam *v1;
+    u32 v2;
+
+    v1 = &sCapParam;
+    if (v1->mActiveFlag == 0) {
+        return;
+    }
+    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
+    v2 = SND_GetCurrentCommandTag();
+    SND_FlushCommand(1);
+    SND_WaitForCommandProc(v2);
+}
+
+void func_02073e2c(void) {
+    CaptureParam *v1;
+
+    v1 = &sCapParam;
+    if (v1->mActiveFlag == 0) {
+        return;
+    }
+    v1->mCurBuffer = 0;
+    func_020069d8(0, v1->mBufferL, v1->mBufLen);
+    func_020069d8(0, v1->mBufferR, v1->mBufLen);
+    DC_FlushRange(v1->mBufferL, v1->mBufLen);
+    DC_FlushRange(v1->mBufferR, v1->mBufLen);
+    SND_StartTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
 }

@@ -162,7 +162,7 @@ NNSG2dBinaryFileHeader *func_0202cdc0(char *a0, s32 a1) {
     func_020537c4(&data_020e835c[v2], 0, 0x50);
     func_02009c90((FSFile *) &data_020e835c[v2].mUnk_08);
     if (FS_OpenFile((FSFile *) &data_020e835c[v2].mUnk_08, (char *) b0) != 0) {
-        v4 = data_020e835c[v2].mUnk_08.mUnk_28 - data_020e835c[v2].mUnk_08.mUnk_24;
+        v4 = data_020e835c[v2].mUnk_08.mProp.p.mUnk_08 - data_020e835c[v2].mUnk_08.mProp.p.mUnk_04;
         if (a1 == 0) {
             data_020e835c[v2].mUnk_04 = func_0202e6ac(v4, 0, 0x10);
         } else {
@@ -180,7 +180,7 @@ NNSG2dBinaryFileHeader *func_0202cd5c(NNSG2dBinaryFileHeader *a0) {
 
     v1 = func_0202cc38(a0);
     if (v1 != -1) {
-        v2 = (data_020e835c[v1].mUnk_08.mUnk_0c & 1) ? 1 : 0;
+        v2 = (data_020e835c[v1].mUnk_08.mStat & 1) ? 1 : 0;
         if (v2 == 0) {
             FS_CloseFile((FSFile *) &data_020e835c[v1].mUnk_08);
             return a0;

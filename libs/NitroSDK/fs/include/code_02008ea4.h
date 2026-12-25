@@ -8,7 +8,6 @@ struct Unk020054b8;
 struct Unk020082e8;
 struct Unk02009230;
 struct Unk02009828;
-struct Unk020098f8;
 
 struct Unk020082e8 {
     /* 0 */ u8 pad_00[0x1];
@@ -31,20 +30,6 @@ struct Unk02009828 {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Unk020054b8 mUnk_18;
-    /* 38 */ s32 mUnk_38;
-};
-
-struct Unk020098f8 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x10];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
 };
 

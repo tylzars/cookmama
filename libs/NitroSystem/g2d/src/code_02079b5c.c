@@ -27,6 +27,25 @@ static inline void func_02079c14_inline3(struct Unk02079c14B *a0, enum Unk0202e8
     a0->mUnk_04.h = (a0->mUnk_04.h & ~0xf000) | (a2 << 0xc);
 }
 
+void func_0207a240(const struct Unk0207bd88T *a0, const struct Unk0207bd88T *a1, struct Unk0207bd88T *a2) {
+    struct Unk0207bd88T b0;
+    struct Unk0207bd88T *v1;
+
+    v1 = a2;
+    if (a2 == a1) {
+        v1 = &b0;
+    }
+    v1->mUnk_00 = ((s64) a0->mUnk_00 * a1->mUnk_00 + (s64) a0->mUnk_04 * a1->mUnk_08) >> 12;
+    v1->mUnk_04 = ((s64) a0->mUnk_00 * a1->mUnk_04 + (s64) a0->mUnk_04 * a1->mUnk_0c) >> 12;
+    v1->mUnk_08 = ((s64) a0->mUnk_08 * a1->mUnk_00 + (s64) a0->mUnk_0c * a1->mUnk_08) >> 12;
+    v1->mUnk_0c = ((s64) a0->mUnk_08 * a1->mUnk_04 + (s64) a0->mUnk_0c * a1->mUnk_0c) >> 12;
+    v1->mUnk_10 = (s32) (((s64) a0->mUnk_10 * a1->mUnk_00 + (s64) a0->mUnk_14 * a1->mUnk_08) >> 12) + a1->mUnk_10;
+    v1->mUnk_14 = (s32) (((s64) a0->mUnk_10 * a1->mUnk_04 + (s64) a0->mUnk_14 * a1->mUnk_0c) >> 12) + a1->mUnk_14;
+    if (v1 == &b0) {
+        *a2 = b0;
+    }
+}
+
 void func_0207a178(void) {
     struct Unk0207bd88T *v1;
 
@@ -35,7 +54,7 @@ void func_0207a178(void) {
         data_021166d4[data_02116550].mUnk_14 = 0;
     } else {
         v1 = &data_021166d4[data_02116550];
-        v1->mUnk_00 = (void *) 0x1000;
+        v1->mUnk_00 = 0x1000;
         v1->mUnk_04 = 0;
         v1->mUnk_08 = 0;
         v1->mUnk_0c = 0x1000;
