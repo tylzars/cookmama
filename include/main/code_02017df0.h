@@ -50,8 +50,8 @@ struct Unk020c8184 {
 };
 
 extern s32 data_020c6278;
-extern u8 data_020c627c[];
-extern u8 data_020c628c[];
+extern u16 data_020c627c[];
+extern u16 data_020c628c[];
 extern struct Unk020c6274B data_020c62a0;
 extern u8 data_020c7280[];
 extern struct Unk020c8184 data_020c8184;

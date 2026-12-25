@@ -17,26 +17,15 @@
 #include "main/code_0206da6c.h"
 #include "main/code_0206e6a4.h"
 
-// non-matching: size, frame: 12 bytes larger (0xa4 vs 0x98); 20 words differ (first +0x8)
 void func_02052390(void) {
-    s32 v1;
-    s32 v2;
-    u8 b0[40];
-    u8 b40[40];
-    u8 b80[40];
-    u8 b120[40];
-    u8 b160[40];
+    struct Unk02052390X b0;
 
-    v1 = (s32) b0;
-    for (v2 = 0xc; v2 != 0; v2--) {
-        *(struct Unk02052390Z *) ((u8 *) v1) = *(struct Unk02052390Z *) ((u8 *) data_02083904);
-    }
-    *(struct Unk02052390Y *) ((u8 *) v1) = *(struct Unk02052390Y *) ((u8 *) data_02083904);
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b0), (struct Unk020d34c4 *) ((s32) &data_02110b9c));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b40), (struct Unk020d34c4 *) ((s32) data_02110c04));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b80), (struct Unk020d34c4 *) ((s32) data_02110c6c));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b120), (struct Unk020d34c4 *) ((s32) data_02110cd4));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b160), (struct Unk020d34c4 *) ((s32) data_02110d3c));
+    b0 = data_02083904;
+    func_0202e0b8(&b0.mUnk_00[0], &data_02110b9c);
+    func_0202e0b8(&b0.mUnk_00[1], (struct Unk020d34c4 *) data_02110c04);
+    func_0202e0b8(&b0.mUnk_00[2], (struct Unk020d34c4 *) data_02110c6c);
+    func_0202e0b8(&b0.mUnk_00[3], (struct Unk020d34c4 *) data_02110cd4);
+    func_0202e0b8(&b0.mUnk_00[4], (struct Unk020d34c4 *) data_02110d3c);
     func_020383bc(0);
     func_0202e38c(3);
 }

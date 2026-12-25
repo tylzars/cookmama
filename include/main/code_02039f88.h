@@ -4,7 +4,7 @@
 #include "main/code_020194b8.h"
 #include "main/code_0201c690.h"
 
-struct Unk02025f2cZ;
+struct Unk020226d0;
 struct Unk02039f88Z;
 struct Unk0203a06cX;
 struct Unk0203a0ecZ;
@@ -33,7 +33,7 @@ struct Unk02039f88Z {
 };
 
 struct Unk0203a06cX {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct Unk020226d0 mUnk_00[4];
 };
 
 struct Unk0203a0ecZ {

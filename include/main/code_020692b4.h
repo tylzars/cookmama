@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "main/code_020194b8.h"
+#include "main/code_0201c690.h"
 
+struct Unk020226d0;
 struct Unk020552c0Z;
 struct Unk020692b4X;
 struct Unk020692b4Y;
@@ -10,13 +12,7 @@ struct Unk020693dcZ;
 struct Unk02069640Z;
 struct Unk020696c0Z;
 struct Unk020697acY;
-struct Unk02069abcT;
-struct Unk02069abcU;
-struct Unk02069abcV;
-struct Unk02069abcW;
 struct Unk02069abcX;
-struct Unk02069abcY;
-struct Unk02069abcZ;
 struct Unk02069bacX;
 struct Unk02069bacY;
 struct Unk02069bacZ;
@@ -89,41 +85,8 @@ struct Unk020697acY {
     /* 30 */ struct Unk020552c0Z *mUnk_30;
 };
 
-struct Unk02069abcZ {
-    /* 0 */ s32 pad_00[4];
-};
-
-struct Unk02069abcT {
-    /* 0 */ struct Unk02069abcZ mUnk_00;
-};
-
-struct Unk02069abcU {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unk02069abcX *mUnk_08;
-    /* 0c */ struct Unk02069abcW *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ struct Unk02069abcV *mUnk_14;
-    /* 18 */ s32 pad_18[4];
-};
-
-struct Unk02069abcV {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk02069abcW {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
 struct Unk02069abcX {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk02069abcY {
-    /* 00 */ struct Unk02069abcZ mUnk_00;
-    /* 10 */ s32 pad_10[6];
+    /* 0 */ struct Unk020226d0 mUnk_00[4];
 };
 
 struct Unk02069bacZ {
@@ -140,7 +103,7 @@ struct Unk02069bacY {
 };
 
 extern struct Unk02069bacX data_02084760;
-extern struct Unk02069abcT data_0208477c;
+extern struct Unk02069abcX data_0208477c;
 extern s32 (*data_020be66c[])();
 extern u8 data_020be864[];
 extern s32 (*data_02113100)();

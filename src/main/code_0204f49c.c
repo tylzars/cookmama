@@ -354,33 +354,22 @@ s32 func_0204f588(void) {
     return v5;
 }
 
-// non-matching: size, frame: 20 bytes larger (0x100 vs 0xec); 37 words differ (first +0x0)
 void func_0204f49c(void) {
-    s32 v1;
-    s32 v2;
-    u8 b0[40];
-    u8 b40[40];
-    u8 b80[40];
-    u8 b120[40];
-    u8 b160[40];
+    struct Unk0204f49cX b0;
 
     func_0202f368();
-    v1 = (s32) b0;
-    for (v2 = 0xc; v2 != 0; v2--) {
-        *(struct Unk0204f49cZ *) ((u8 *) v1) = *(struct Unk0204f49cZ *) ((u8 *) data_020835e4);
-    }
-    *(struct Unk0204f49cY *) ((u8 *) v1) = *(struct Unk0204f49cY *) ((u8 *) data_020835e4);
-    func_020379c8((struct Unk020379c8 *) ((s32) b0), 0x18, *(s32 *) ((u8 *) &data_021102c8) + 0xa);
-    if (*(s32 *) ((u8 *) &data_021102c8) == 0xb) {
-        func_020379c8((struct Unk020379c8 *) ((s32) b40), 0x15, 0);
+    b0 = data_020835e4;
+    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[0], 0x18, data_021102c8 + 0xa);
+    if (data_021102c8 == 0xb) {
+        func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x15, 0);
     } else {
-        func_020379c8((struct Unk020379c8 *) ((s32) b40), 0x15, 1);
+        func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[1], 0x15, 1);
     }
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b0), (struct Unk020d34c4 *) ((s32) &data_021103e0));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b40), (struct Unk020d34c4 *) ((s32) data_02110448));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b120), (struct Unk020d34c4 *) ((s32) data_02110518));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b160), (struct Unk020d34c4 *) ((s32) data_02110580));
-    func_0202e0b8((struct Unk020226d0 *) ((s32) b80), (struct Unk020d34c4 *) ((s32) data_021104b0));
+    func_0202e0b8(&b0.mUnk_00[0], &data_021103e0);
+    func_0202e0b8(&b0.mUnk_00[1], (struct Unk020d34c4 *) data_02110448);
+    func_0202e0b8(&b0.mUnk_00[3], (struct Unk020d34c4 *) data_02110518);
+    func_0202e0b8(&b0.mUnk_00[4], (struct Unk020d34c4 *) data_02110580);
+    func_0202e0b8(&b0.mUnk_00[2], (struct Unk020d34c4 *) data_021104b0);
     func_020383bc(0);
     func_0202e38c(3);
 }

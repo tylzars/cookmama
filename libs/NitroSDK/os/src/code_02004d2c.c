@@ -7,47 +7,44 @@
 #include "code_02004b18.h"
 #include "code_02004d00.h"
 #include "code_02004f90.h"
+#include "console_type_detection.h"
 #include "frame_heap_alloc_and_archive_files.h"
 #include "thread_scheduler_4.h"
 
-// non-matching: size, frame: 56 bytes smaller (0x124 vs 0x15c); 59 words differ (first +0x0)
 void func_02004e34(void) {
-    s32 v1;
+    u8 *v1;
 
-    if (*(s32 *) ((u8 *) data_020c2c10) != 0) {
+    if (data_020c2c10 != 0) {
         return;
     }
-    v1 = 0x10;
-    *(s32 *) ((u8 *) &OSi_ThreadInfo + 8) = (s32) data_020c2ce4;
-    *(s32 *) ((u8 *) &OSi_ThreadInfo + 4) = (s32) data_020c2ce4;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x70) = v1;
-    if (0 <= 0) {
-        v1 = 0x27e0060;
+    data_020c2c10 = 1;
+    data_020c2c0c = (struct Unk0200563c **) data_020c2c18;
+    data_020c2ce4.mPriority = 0x10;
+    data_020c2ce4.mId = 0;
+    data_020c2ce4.mState = 1;
+    data_020c2ce4.mNext = 0;
+    data_020c2ce4.mProfiler = 0;
+    *(OSThread **) &OSi_ThreadInfo.mUnk_08 = &data_020c2ce4;
+    *(OSThread **) &OSi_ThreadInfo.mUnk_04 = &data_020c2ce4;
+    if ((s32) SDK_SYS_STACKSIZE <= 0) {
+        v1 = (u8 *) 0x27e0060 - (s32) SDK_SYS_STACKSIZE;
+    } else {
+        v1 = (u8 *) ((u32) &OSi_IrqThreadQueue + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
     }
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x6c) = 0;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x64) = 1;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x68) = 0;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x74) = 0;
-    if (0 > 0) {
-        v1 = (s32) &OSi_IrqThreadQueue + 0x3b80;
-    }
-    *(s32 *) ((u8 *) &data_020c2c0c) = (s32) data_020c2c18;
-    *(s32 *) ((u8 *) data_020c2c10) = 1;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x94) = (s32) &OSi_IrqThreadQueue + 0x3b80;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x90) = v1;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x98) = 0;
-    *(s32 *) ((u8 *) &OSi_IrqThreadQueue + 0x3b7c) = 0xfddb597d;
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) data_020c2ce4 + 0x90)) = 0x7bf9dd5b;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0xa0) = 0;
-    *(s32 *) ((u8 *) data_020c2ce4 + 0x9c) = 0;
-    *(u16 *) ((u8 *) &OSi_ThreadInfo) = 0;
-    *(u16 *) ((u8 *) &OSi_ThreadInfo + 2) = 0;
-    *(volatile s32 *) 0x27fffa0 = (s32) &OSi_ThreadInfo;
+    data_020c2ce4.mStackBottom = (u8 *) ((u32) &OSi_IrqThreadQueue + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
+    data_020c2ce4.mStackTop = v1;
+    data_020c2ce4.mStackWarningOffset = 0;
+    *(u32 *) (data_020c2ce4.mStackBottom - 4) = 0xfddb597d;
+    *(u32 *) data_020c2ce4.mStackTop = 0x7bf9dd5b;
+    data_020c2ce4.mExitQueue.mTail = 0;
+    data_020c2ce4.mExitQueue.mHead = 0;
+    OSi_ThreadInfo.mUnk_00 = 0;
+    OSi_ThreadInfo.mUnk_02 = 0;
+    ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = (struct ThreadSystem *) &OSi_ThreadInfo;
     OS_SetSwitchThreadCallback(0);
-    func_02004d2c((void *) ((s32) OSi_IdleThread), (void (*)())((s32) func_020048c8), 0, (s32) OSi_Initialized, 0xc8,
-                  0x1f);
-    *(s32 *) ((u8 *) OSi_IdleThread + 0x70) = 0x20;
-    *(s32 *) ((u8 *) OSi_IdleThread + 0x64) = 1;
+    func_02004d2c(&OSi_IdleThread, (void (*)()) func_020048c8, 0, (s32) OSi_Initialized, 0xc8, 0x1f);
+    OSi_IdleThread.mPriority = 0x20;
+    OSi_IdleThread.mState = 1;
 }
 
 void func_02004d2c(void *a0, void (*a1)(), struct Unk020c6160 *a2, s32 a3, s32 a4, s32 a5) {

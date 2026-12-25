@@ -1,9 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201c690.h"
 
-struct Unk0204f49cY;
-struct Unk0204f49cZ;
+struct Unk020226d0;
+struct Unk0204f49cX;
 struct Unk0204f588Z;
 struct Unk0204f73cZ;
 struct Unk0204f804W;
@@ -19,12 +20,8 @@ struct Unk02083590;
 struct Unk02083590B;
 struct Unk0210bc6c;
 
-struct Unk0204f49cY {
-    /* 0 */ s32 mUnk_00[2];
-};
-
-struct Unk0204f49cZ {
-    /* 0 */ s32 mUnk_00[4];
+struct Unk0204f49cX {
+    /* 0 */ struct Unk020226d0 mUnk_00[5];
 };
 
 struct Unk02083590B {
@@ -115,7 +112,7 @@ struct Unk02083590 {
 };
 
 extern struct Unk02083590 data_02083590;
-extern u8 data_020835e4[];
+extern struct Unk0204f49cX data_020835e4;
 extern u8 data_020ba858[];
 extern u8 data_020ba868[];
 extern u8 data_020ba878[];

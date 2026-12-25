@@ -55,43 +55,28 @@ s32 func_02017fa4(u8 *a0, u8 *a1, s32 a2) {
     return 0;
 }
 
-// non-matching: size: 4 bytes larger (0x144 vs 0x140); 50 words differ (first +0x30)
 void func_02017e64(void) {
-    u16 v1;
-    u16 v2;
-    s32 v3;
-    u16 v4;
-    s32 v5;
-    s32 v6;
+    u16 i;
 
     data_020c6274 = &data_020c62a0;
     MI_CpuFill8(&data_020c62a0, 0, 0x1c);
     MI_CpuFill8(data_020c6320, 0, 0xa0);
-    v1 = 0;
-    data_020c6274->mUnk_00 = v1;
-    data_020c6274->mUnk_08 = v1;
+    data_020c6274->mUnk_00 = 0;
+    data_020c6274->mUnk_08 = 0;
     data_020c6274->mUnk_18 = 0xffff;
-    data_020c6274->mUnk_0c = v1;
+    data_020c6274->mUnk_0c = 0;
     data_020c6274->mUnk_10 = 0xe0;
     data_020c6274->mUnk_14 = 0x240;
-    v2 = 0;
-    do {
-        v3 = v1 << 1;
-        v1++;
-        *(u16 *) ((u8 *) data_020c6284 + v3) = v2;
-    } while (v1 < 4);
-    v4 = 0;
-    do {
-        v5 = v2 << 1;
-        v2++;
-        *(u16 *) ((u8 *) data_020c6294 + v5) = v4;
-    } while (v2 < 5);
-    do {
-        v6 = v4 << 1;
-        v4++;
-        *(u16 *) ((u8 *) data_020c628c + v6) = 0;
-        *(u16 *) ((u8 *) data_020c627c + v6) = 0;
-    } while (v4 < 4);
+    for (i = 0; i < 4; i++) {
+        data_020c6284[i] = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        data_020c6294[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        data_020c628c[i] = 0;
+        data_020c627c[i] = 0;
+    }
     data_020c6274->mUnk_0a = 0;
     if (MI_IsDmaBusy(2) != 0) {
         func_02006440();
@@ -99,7 +84,6 @@ void func_02017e64(void) {
     WM_Init(data_020c7280, 2);
 }
 
-// non-matching: size: 8 bytes smaller (0x6c vs 0x74); 9 words differ (first +0x54)
 void func_02017df0(void) {
     s32 v1;
 
@@ -108,11 +92,16 @@ void func_02017df0(void) {
     }
     func_0200eacc(0xc, 0, 0);
     v1 = data_020c6274->mUnk_00;
-    if (v1 != 1 && v1 != 4) {
-        return;
+    switch (v1) {
+        case 1:
+        case 4:
+            switch (WM_Finish()) {
+                case 0:
+                    data_020c6274 = 0;
+                    return;
+            }
+            return;
+        default:
+            return;
     }
-    if (WM_Finish() != 0) {
-        return;
-    }
-    data_020c6274 = 0;
 }

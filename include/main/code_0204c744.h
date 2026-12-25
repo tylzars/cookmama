@@ -5,7 +5,7 @@
 #include "main/code_0201c690.h"
 #include "main/code_0204ba60.h"
 
-struct Unk02025f2cZ;
+struct Unk020226d0;
 struct Unk0204c778X;
 struct Unk0204c7f8Z;
 struct Unk0204c8dcZ;
@@ -32,7 +32,7 @@ struct Unk020d34c4;
 struct Unk0210bc6c;
 
 struct Unk0204c778X {
-    /* 0 */ struct Unk02025f2cZ mUnk_00;
+    /* 0 */ struct Unk020226d0 mUnk_00[4];
 };
 
 struct Unk0204c7f8Z {

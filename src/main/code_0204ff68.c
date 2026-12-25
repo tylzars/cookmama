@@ -154,28 +154,17 @@ s32 func_0205078c(void) {
     return v1;
 }
 
-// non-matching: size, frame: 24 bytes larger (0xd4 vs 0xbc); 26 words differ (first +0x0)
 void func_020506d0(void) {
-    s32 v2;
-    struct Unk020226d0 *v1;
-    struct Unk020226d0 b0;
-    u8 b40[40];
-    u8 b80[40];
-    u8 b120[40];
-    u8 b160[40];
-    u8 b200[40];
+    struct Unk020506d0X b0;
 
-    v1 = &b0;
-    for (v2 = 0xf; v2 != 0; v2--) {
-        v1->mUnk_00 = data_020836e4.mUnk_00;
-    }
-    func_020379c8((struct Unk020379c8 *) b80, 0x18, data_021105e8 + 0xa);
-    func_0202e0b8(&b0, &data_02110648);
-    func_0202e0b8((struct Unk020226d0 *) b40, &data_021106b0);
-    func_0202e0b8((struct Unk020226d0 *) b80, &data_02110718);
-    func_0202e0b8((struct Unk020226d0 *) b120, &data_02110780);
-    func_0202e0b8((struct Unk020226d0 *) b160, &data_021107e8);
-    func_0202e0b8((struct Unk020226d0 *) b200, (struct Unk020d34c4 *) data_02110850);
+    b0 = data_020836e4;
+    func_020379c8((struct Unk020379c8 *) &b0.mUnk_00[2], 0x18, data_021105e8 + 0xa);
+    func_0202e0b8(&b0.mUnk_00[0], &data_02110648);
+    func_0202e0b8(&b0.mUnk_00[1], &data_021106b0);
+    func_0202e0b8(&b0.mUnk_00[2], &data_02110718);
+    func_0202e0b8(&b0.mUnk_00[3], &data_02110780);
+    func_0202e0b8(&b0.mUnk_00[4], &data_021107e8);
+    func_0202e0b8(&b0.mUnk_00[5], (struct Unk020d34c4 *) data_02110850);
     func_020383bc(0);
     func_0202e38c(3);
 }

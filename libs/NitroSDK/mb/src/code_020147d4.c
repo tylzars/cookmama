@@ -7,7 +7,6 @@
 #include "code_0201485c.h"
 #include "thread_scheduler_2.h"
 
-// non-matching: regs, sched: 7 words differ (first +0x38)
 void MBi_InitTaskThread(Unk02011324D *a0, u32 a1) {
     s32 v1;
     s32 v2;
@@ -20,7 +19,7 @@ void MBi_InitTaskThread(Unk02011324D *a0, u32 a1) {
         MBi_InitTaskInfo(&va0->mUnk_c4);
         va0->mUnk_c0 = 0;
         v2 = (a1 - 0xe4) & ~3;
-        func_02004d2c(va0, func_0201485c, va0, (s32) ((u8 *) va0 + (v2 + 0xe4)), v2, 0);
+        func_02004d2c(va0, func_0201485c, va0, (s32) ((u8 *) va0 + 0xe4 + v2), v2, 0);
         OS_WakeupThreadDirect((OSThread *) va0);
     }
     OS_RestoreInterrupts(v1);

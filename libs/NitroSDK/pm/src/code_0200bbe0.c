@@ -6,10 +6,8 @@
 #include "power_request_lock_and_callback.h"
 #include "thread_scheduler_2.h"
 
-// non-matching: size: 4 bytes larger (0xc8 vs 0xc4); 11 words differ (first +0x68)
 void PM_Init(void) {
     s32 v1;
-    s32 v2;
 
     if (data_020c4c0c != 0) {
         return;
@@ -21,12 +19,9 @@ void PM_Init(void) {
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(8, (PXIFifoCallback) func_0200bbe0);
-    v1 = 0;
-    do {
-        v2 = v1 << 3;
-        v1++;
-        *(u16 *) ((u8 *) PMi_RegisterBuffer + v2) = 0;
-    } while (v1 < 5);
+    for (v1 = 0; v1 < 5; v1++) {
+        PMi_RegisterBuffer[v1].mUnk_00 = 0;
+    }
     func_020057c8((OSMutex *) &data_020c4c34);
     PMi_LCDCount = *(volatile s32 *) 0x27ffc3c;
 }

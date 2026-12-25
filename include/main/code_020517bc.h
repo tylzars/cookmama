@@ -1,15 +1,16 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201c690.h"
 
+struct Unk020226d0;
 struct Unk020519ccZ;
 struct Unk02051b04Z;
 struct Unk02051cb8Z;
 struct Unk02051e14Z;
 struct Unk02052234Z;
 struct Unk020522fcZ;
-struct Unk02052390Y;
-struct Unk02052390Z;
+struct Unk02052390X;
 
 struct Unk020519ccZ {
     /* 00 */ s32 (*mUnk_00)();
@@ -65,15 +66,11 @@ struct Unk020522fcZ {
     /* 30 */ u16 mUnk_30;
 };
 
-struct Unk02052390Y {
-    /* 0 */ s32 mUnk_00[2];
+struct Unk02052390X {
+    /* 0 */ struct Unk020226d0 mUnk_00[5];
 };
 
-struct Unk02052390Z {
-    /* 0 */ s32 mUnk_00[4];
-};
-
-extern u8 data_02083904[];
+extern struct Unk02052390X data_02083904;
 extern u8 data_02110b74[];
 extern u8 data_02110c6c[];
 extern u8 data_02110cd4[];

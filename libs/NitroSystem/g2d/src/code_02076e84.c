@@ -5,7 +5,7 @@
 #include "screen_data_unpack.h"
 
 void func_02076ed4(s32 a0) {
-    func_0207705c(a0 + 8);
+    func_0207705c((Unk0207705c *) (a0 + 8));
 }
 
 s32 func_02076e84(NNSG2dBinaryFileHeader *a0, s32 *a1) {

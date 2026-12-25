@@ -19,7 +19,7 @@ extern u8 data_02083254[];
 extern u8 data_02083268[];
 extern u8 data_0208327c[];
 extern u8 data_020b94c4[];
-extern u16 data_0210faa0;
+extern s16 data_0210faa0;
 extern struct Unk020b9878 *data_0210faa4;
 extern u8 data_0210fab0[];
 extern u8 data_0210fd20[];

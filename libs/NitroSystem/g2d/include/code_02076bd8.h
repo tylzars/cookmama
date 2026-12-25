@@ -1,9 +1,28 @@
 #pragma once
 
 #include "types.h"
+#include "animation_data_unpack.h"
 #include "code_02076fc8.h"
 
-void func_02076bd8(s32 a0);
+typedef struct Unk02076bd8 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u32 *mUnk_04;
+    /* 08 */ u32 *mUnk_08;
+} Unk02076bd8;
+
+typedef struct Unk02076bd8B {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ Unk02076bd8 *mUnk_04;
+} Unk02076bd8B;
+
+struct Unk02076bd8C {
+    /* 00 */ u8 mUnk_00[8];
+    /* 08 */ Unk02076bd8B mUnk_08;
+};
+
+void func_02076bd8(AnimBank *a0);
 void func_02076d50(NNSG2dBinaryFileHeader *a0, s32 *a1);
 s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, s32 *a1);
 void func_02076dac(s32 a0);

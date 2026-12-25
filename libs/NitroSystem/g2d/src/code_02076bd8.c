@@ -35,15 +35,15 @@ void func_02076dac(s32 a0) {
 }
 
 s32 func_02076d5c(NNSG2dBinaryFileHeader *a0, s32 *a1) {
-    s32 v1;
+    NNSG2dBinaryBlockHeader *v1;
 
-    v1 = (s32) FindPartByTag(a0, 0x41424e4b);
+    v1 = FindPartByTag(a0, 0x41424e4b);
     if (v1 == 0) {
         *a1 = 0;
         return 0;
     }
-    func_02076bd8(v1 + 8);
-    *a1 = v1 + 8;
+    func_02076bd8((AnimBank *) (v1 + 1));
+    *a1 = (s32) (v1 + 1);
     return 1;
 }
 
@@ -51,67 +51,40 @@ void func_02076d50(NNSG2dBinaryFileHeader *a0, s32 *a1) {
     func_02076d5c(a0, a1);
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x168 vs 0x178); 61 words differ (first +0x0)
-void func_02076bd8(s32 a0) {
-    u16 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u16 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 v10;
-    s32 v11;
-    s32 v12;
-    u32 v13;
-    s32 v14;
-    s32 v15;
+void func_02076bd8(AnimBank *a0) {
+    u16 i;
+    u16 j;
+    NNSG2dAnimSequenceData *s;
+    NNSG2dAnimFrameData *f;
+    NNSG2dAnimDataSRT *c;
+    u32 k;
+    u32 l;
+    Unk02076bd8B *t;
+    Unk02076bd8 *x;
 
-    v1 = 0;
-    *(s32 *) ((u8 *) a0 + 4) += a0;
-    *(s32 *) ((u8 *) a0 + 8) += a0;
-    *(s32 *) ((u8 *) a0 + 0xc) += a0;
-    v2 = *(s32 *) ((u8 *) a0 + 4);
-    v3 = *(s32 *) ((u8 *) a0 + 8);
-    v4 = *(s32 *) ((u8 *) a0 + 0xc);
-    if ((u32) * (u16 *) ((u8 *) a0) > 0) {
-        do {
-            v5 = v2 + (v1 << 4);
-            *(s32 *) ((u8 *) v5 + 0xc) = v3 + *(s32 *) ((u8 *) v5 + 0xc);
-            for (v6 = 0; v6 < (u32) * (u16 *) ((u8 *) v2 + (v1 << 4)); v6++) {
-                v7 = *(s32 *) ((u8 *) v5 + 0xc);
-                *(s32 *) ((u8 *) v7 + (v6 << 3)) = v4 + *(s32 *) ((u8 *) v7 + (v6 << 3));
-            }
-            v1++;
-        } while (v1 < (u32) * (u16 *) ((u8 *) a0));
-    }
-    v8 = *(s32 *) ((u8 *) a0 + 0x14);
-    if (v8 == 0) {
-        return;
-    }
-    *(s32 *) ((u8 *) a0 + 0x14) = v8 + a0;
-    v9 = *(s32 *) ((u8 *) a0 + 0x14);
-    v10 = 0;
-    v11 = v9 + 8;
-    *(s32 *) ((u8 *) v11 + 4) += v11;
-    if ((u32) * (u16 *) ((u8 *) v9 + 8) <= 0) {
-        return;
-    }
-    do {
-        v12 = *(s32 *) ((u8 *) v11 + 4);
-        v13 = 0;
-        v14 = v12 + v10 * 0xc;
-        *(s32 *) ((u8 *) v14 + 4) += v11;
-        *(s32 *) ((u8 *) v14 + 8) += v11;
-        if ((u32) * (u16 *) ((u8 *) v12 + v10 * 0xc) > 0) {
-            do {
-                v15 = *(s32 *) ((u8 *) v14 + 8);
-                v13++;
-                *(s32 *) ((u8 *) v15 + v13 * 4) += v11;
-            } while (v13 < (u32) * (u16 *) ((u8 *) v14));
+    a0->mPSequenceArrayHead = (NNSG2dAnimSequenceData *) ((u8 *) a0->mPSequenceArrayHead + (u32) a0);
+    a0->mPFrameArrayHead = (NNSG2dAnimFrameData *) ((u8 *) a0->mPFrameArrayHead + (u32) a0);
+    a0->mPAnimContents = (NNSG2dAnimDataSRT *) ((u8 *) a0->mPAnimContents + (u32) a0);
+    s = a0->mPSequenceArrayHead;
+    f = a0->mPFrameArrayHead;
+    c = a0->mPAnimContents;
+    for (i = 0; i < a0->mNumSequences; i++) {
+        s[i].mPAnmFrameArray = (NNSG2dAnimFrameData *) ((u8 *) f + (u32) s[i].mPAnmFrameArray);
+        for (j = 0; j < s[i].mNumFrames; j++) {
+            s[i].mPAnmFrameArray[j].mPContent = (u32) ((u8 *) c + s[i].mPAnmFrameArray[j].mPContent);
         }
-        v10++;
-    } while (v10 < (u32) * (u16 *) ((u8 *) v11));
+    }
+    if (a0->mUnk_14 != 0) {
+        a0->mUnk_14 = (Unk02076bd8C *) ((u8 *) a0->mUnk_14 + (u32) a0);
+        t = &a0->mUnk_14->mUnk_08;
+        t->mUnk_04 = (Unk02076bd8 *) ((u8 *) t->mUnk_04 + (u32) t);
+        for (k = 0; k < t->mUnk_00; k++) {
+            x = &t->mUnk_04[k];
+            x->mUnk_04 = (u32 *) ((u8 *) x->mUnk_04 + (u32) t);
+            x->mUnk_08 = (u32 *) ((u8 *) x->mUnk_08 + (u32) t);
+            for (l = 0; l < x->mUnk_00; l++) {
+                *(u32 *) ((u8 *) x->mUnk_08 + l * 4) += (u32) t;
+            }
+        }
+    }
 }
