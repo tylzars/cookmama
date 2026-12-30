@@ -8087,23 +8087,15 @@ gStarterRecipeIds kind:data(any) addr:0x02094364
 @6087 kind:data(any) addr:0x0209fa5c local
 gMixBaseRecipeIds kind:data(any) addr:0x0209fac4
 gSingleSteps kind:data(any) addr:0x0209fb90
-data_0209fb9c kind:data(any) addr:0x0209fb9c
 gSingleStepTexts kind:data(any) addr:0x0209fd60
 gSingleStepTitles kind:data(any) addr:0x0209ff90
 gRecipeChanges kind:data(any) addr:0x020a01c0
 gMixNames kind:data(any) addr:0x020a0b18
 gRecipeTexts kind:data(any) addr:0x020a1608
-data_020a160c kind:data(any) addr:0x020a160c
-data_020a1610 kind:data(any) addr:0x020a1610
 gStepTitles kind:data(any) addr:0x020a2940
 gStepInstructions kind:data(any) addr:0x020a4060
 gStepInfos kind:data(any) addr:0x020a5780
-data_020a5790 kind:data(any) addr:0x020a5790
-data_020a5794 kind:data(any) addr:0x020a5794
 gRecipes kind:data(any) addr:0x020a7358
-data_020a735c kind:data(any) addr:0x020a735c
-data_020a7360 kind:data(any) addr:0x020a7360
-data_020a7364 kind:data(any) addr:0x020a7364
 @838 kind:data(any) addr:0x020a9440 local
 @835 kind:data(any) addr:0x020a9460 local
 @837 kind:data(any) addr:0x020a9480 local
@@ -8887,8 +8879,6 @@ gCurrentMusic kind:data(any) addr:0x020afab4
 gSoundArchivePath kind:data(any) addr:0x020afab8
 @487 kind:data(any) addr:0x020afabc local
 gSoundEffectTable kind:data(any) addr:0x020afad8
-data_020afad9 kind:data(any) addr:0x020afad9
-data_020afadb kind:data(any) addr:0x020afadb
 gFreeTaskTop kind:data(any) addr:0x020afd50
 @772 kind:data(any) addr:0x020afd54 local
 @770 kind:data(any) addr:0x020afd74 local
@@ -8958,14 +8948,9 @@ gPanFryRollEggNoteCells kind:data(any) addr:0x020b023c
 @852 kind:data(any) addr:0x020b0528 local
 @849 kind:data(any) addr:0x020b0548 local
 gPanFryRollEggNotes kind:data(any) addr:0x020b056c
-data_020b056e kind:data(any) addr:0x020b056e
-data_020b0570 kind:data(any) addr:0x020b0570
 @1500 kind:data(any) addr:0x020b05e4 local
 gTenderizeGoals kind:data(any) addr:0x020b0604
-data_020b0606 kind:data(any) addr:0x020b0606
 gTenderizeVariants kind:data(any) addr:0x020b0618
-data_020b061a kind:data(any) addr:0x020b061a
-data_020b061c kind:data(any) addr:0x020b061c
 @832 kind:data(any) addr:0x020b0630 local
 @831 kind:data(any) addr:0x020b0650 local
 @829 kind:data(any) addr:0x020b0670 local
@@ -9978,7 +9963,6 @@ gPanFryIngredientNames kind:data(any) addr:0x020b4ea4
 gPanFryNotes kind:data(any) addr:0x020b5354
 @2093 kind:data(any) addr:0x020b58f4 local
 gMeltButterFileNumbers kind:data(any) addr:0x020b5914
-data_020b5916 kind:data(any) addr:0x020b5916
 @871 kind:data(any) addr:0x020b5920 local
 @872 kind:data(any) addr:0x020b5940 local
 @870 kind:data(any) addr:0x020b5960 local
@@ -10036,9 +10020,6 @@ data_020b5916 kind:data(any) addr:0x020b5916
 @1278 kind:data(any) addr:0x020b5e6c local
 @1320 kind:data(any) addr:0x020b5e8c local
 gSliceLayouts kind:data(any) addr:0x020b5eac
-data_020b5eae kind:data(any) addr:0x020b5eae
-data_020b5eb0 kind:data(any) addr:0x020b5eb0
-data_020b5eb2 kind:data(any) addr:0x020b5eb2
 @793 kind:data(any) addr:0x020b5ec4 local
 @795 kind:data(any) addr:0x020b5ee4 local
 @794 kind:data(any) addr:0x020b5f04 local
@@ -10529,8 +10510,6 @@ gRollCoatingVariants kind:data(any) addr:0x020ba4cc
 @876 kind:data(any) addr:0x020ba7c8 local
 @877 kind:data(any) addr:0x020ba7e8 local
 gWashRiceVariants kind:data(any) addr:0x020ba808
-data_020ba80a kind:data(any) addr:0x020ba80a
-data_020ba80c kind:data(any) addr:0x020ba80c
 @2320 kind:data(any) addr:0x020ba858 local
 @2321 kind:data(any) addr:0x020ba868 local
 @2322 kind:data(any) addr:0x020ba878 local
@@ -12022,18 +12001,6 @@ gQuadDepthStep kind:data(any) addr:0x020c2b30
 gVramLockId kind:bss addr:0x020c2b40
 gSavedDispMode kind:bss addr:0x020c2b44
 gVramBankMasks kind:bss addr:0x020c2b48
-data_020c2b4a kind:bss addr:0x020c2b4a
-data_020c2b4c kind:bss addr:0x020c2b4c
-data_020c2b4e kind:bss addr:0x020c2b4e
-data_020c2b50 kind:bss addr:0x020c2b50
-data_020c2b52 kind:bss addr:0x020c2b52
-data_020c2b54 kind:bss addr:0x020c2b54
-data_020c2b56 kind:bss addr:0x020c2b56
-data_020c2b58 kind:bss addr:0x020c2b58
-data_020c2b5a kind:bss addr:0x020c2b5a
-data_020c2b5c kind:bss addr:0x020c2b5c
-data_020c2b5e kind:bss addr:0x020c2b5e
-data_020c2b60 kind:bss addr:0x020c2b60
 data_020c2b64 kind:bss addr:0x020c2b64
 gObjExtPaletteLoadBase kind:bss addr:0x020c2b68
 sOBJExtPltt kind:bss addr:0x020c2b6c
@@ -12048,11 +12015,6 @@ gTextureLoadBankMask kind:bss addr:0x020c2b8c
 sTex kind:bss addr:0x020c2b90
 sTexLCDCBlk2 kind:bss addr:0x020c2b94
 OSi_IrqCallbackInfo kind:bss addr:0x020c2b98
-data_020c2b9c kind:bss addr:0x020c2b9c
-data_020c2ba0 kind:bss addr:0x020c2ba0
-data_020c2bc8 kind:bss addr:0x020c2bc8
-data_020c2bcc kind:bss addr:0x020c2bcc
-data_020c2bd0 kind:bss addr:0x020c2bd0
 gLockInitialized kind:bss addr:0x020c2bf8
 OSi_StackForDestructor kind:bss addr:0x020c2bfc
 OSi_RescheduleCount kind:bss addr:0x020c2c00
@@ -12070,8 +12032,6 @@ OSi_UserExceptionHandler kind:bss addr:0x020c2e74
 OSi_UserExceptionHandlerArg kind:bss addr:0x020c2e78
 OSi_DebuggerHandler kind:bss addr:0x020c2e7c
 OSi_ExContext kind:bss addr:0x020c2e80
-data_020c2ec0 kind:bss addr:0x020c2ec0
-data_020c2ed8 kind:bss addr:0x020c2ed8
 OSi_TimerReserved kind:bss addr:0x020c2f00
 OSi_UseTick kind:bss addr:0x020c2f04
 OSi_NeedResetTimer kind:bss addr:0x020c2f08
@@ -12112,7 +12072,6 @@ fsi_ovt7 kind:bss addr:0x020c4b4c
 fsi_arc_rom kind:bss addr:0x020c4b54
 gTouchPanelInitialized kind:bss addr:0x020c4bb0
 gTouchPanelState kind:bss addr:0x020c4bb4
-data_020c4bcc kind:bss addr:0x020c4bcc
 micInitialized kind:bss addr:0x020c4bec
 micWork kind:bss addr:0x020c4bf0
 data_020c4c0c kind:bss addr:0x020c4c0c
@@ -12146,8 +12105,6 @@ data_020c6088 kind:bss addr:0x020c6088
 data_020c608c kind:bss addr:0x020c608c
 mbss kind:bss addr:0x020c6090
 gGameInfoBlock kind:bss addr:0x020c60c0
-data_020c60c8 kind:bss addr:0x020c60c8
-data_020c60ce kind:bss addr:0x020c60ce
 data_020c6130 kind:bss addr:0x020c6130
 data_020c6134 kind:bss addr:0x020c6134
 p_mbi_param kind:bss addr:0x020c6138
@@ -12294,10 +12251,6 @@ gFadingIn kind:bss addr:0x020e8354
 gFileTable kind:bss addr:0x020e8358
 gFileSlots kind:bss addr:0x020e835c
 gTextTables kind:bss addr:0x020e8fdc
-data_020e8fde kind:bss addr:0x020e8fde
-data_020e8fe0 kind:bss addr:0x020e8fe0
-data_020e8fe4 kind:bss addr:0x020e8fe4
-data_020e8fe6 kind:bss addr:0x020e8fe6
 gFontFiles kind:bss addr:0x021008bc
 gMainHeap kind:bss addr:0x021008c8
 gOamManagerSub kind:bss addr:0x021008cc
@@ -12329,23 +12282,12 @@ data_0210b19c kind:bss addr:0x0210b19c
 gPanFryRollEggDragFrames kind:bss addr:0x0210b1a0
 gPanFryRollEggNoteStates kind:bss addr:0x0210b1a4
 gPanFryRollEggPictures kind:bss addr:0x0210b1cc
-data_0210b2c0 kind:bss addr:0x0210b2c0
-data_0210b2d0 kind:bss addr:0x0210b2d0
 gPanFryRollEggFiles kind:bss addr:0x0210b2d8
-data_0210b340 kind:bss addr:0x0210b340
-data_0210b3a8 kind:bss addr:0x0210b3a8
-data_0210b410 kind:bss addr:0x0210b410
-data_0210b478 kind:bss addr:0x0210b478
-data_0210b4e0 kind:bss addr:0x0210b4e0
 gTenderizeCooking kind:bss addr:0x0210b548
 gTenderizeVariant kind:bss addr:0x0210b54c
 gTenderizeTimers kind:bss addr:0x0210b550
 gTenderizePictures kind:bss addr:0x0210b584
 gTenderizeFiles kind:bss addr:0x0210b66c
-data_0210b6d4 kind:bss addr:0x0210b6d4
-data_0210b73c kind:bss addr:0x0210b73c
-data_0210b7a4 kind:bss addr:0x0210b7a4
-data_0210b80c kind:bss addr:0x0210b80c
 gStewRecipeIndex kind:bss addr:0x0210b874
 gStewStage kind:bss addr:0x0210b878
 gStewRecipe kind:bss addr:0x0210b87c
@@ -12354,11 +12296,6 @@ gStewNoteStates kind:bss addr:0x0210b884
 gStewPictures kind:bss addr:0x0210b8ac
 gStewAddedPicture kind:bss addr:0x0210b9f0
 gStewFiles kind:bss addr:0x0210b9f8
-data_0210ba60 kind:bss addr:0x0210ba60
-data_0210bac8 kind:bss addr:0x0210bac8
-data_0210bb30 kind:bss addr:0x0210bb30
-data_0210bb98 kind:bss addr:0x0210bb98
-data_0210bc00 kind:bss addr:0x0210bc00
 gCaptionTask kind:bss addr:0x0210bc68
 gCaptionPicture kind:bss addr:0x0210bc6c
 gCaptionText kind:bss addr:0x0210bc70
@@ -12370,23 +12307,13 @@ gPanFryRecipeIndex kind:bss addr:0x0210bc84
 gPanFryNoteList kind:bss addr:0x0210bc88
 gPanFryNoteStates kind:bss addr:0x0210bc8c
 gPanFryPictures kind:bss addr:0x0210bcb4
-data_0210bcc0 kind:bss addr:0x0210bcc0
 gPanFryAddedPicture kind:bss addr:0x0210bdcc
 gPanFryFiles kind:bss addr:0x0210bdd4
-data_0210be3c kind:bss addr:0x0210be3c
-data_0210bea4 kind:bss addr:0x0210bea4
-data_0210bf0c kind:bss addr:0x0210bf0c
-data_0210bf74 kind:bss addr:0x0210bf74
-data_0210bfdc kind:bss addr:0x0210bfdc
-data_0210c044 kind:bss addr:0x0210c044
 gMeltButterVariant kind:bss addr:0x0210c0ac
 gMeltButterSprites kind:bss addr:0x0210c0b0
 gMeltButterMarkSprites kind:bss addr:0x0210c0bc
 gMeltButterCells kind:bss addr:0x0210c104
 gMeltButterFiles kind:bss addr:0x0210c1a4
-data_0210c20c kind:bss addr:0x0210c20c
-data_0210c274 kind:bss addr:0x0210c274
-data_0210c2dc kind:bss addr:0x0210c2dc
 gMeltButterTrailSprites kind:bss addr:0x0210c344
 gClockFrameCount kind:bss addr:0x0210c8e4
 gClockFrames kind:bss addr:0x0210c8e8
@@ -12403,21 +12330,13 @@ gSliceVariant kind:bss addr:0x0210ca50
 gSliceBox kind:bss addr:0x0210ca54
 gSliceSprites kind:bss addr:0x0210ca5c
 gSliceFiles kind:bss addr:0x0210ca80
-data_0210cae8 kind:bss addr:0x0210cae8
-data_0210cb50 kind:bss addr:0x0210cb50
-data_0210cbb8 kind:bss addr:0x0210cbb8
 gSliceUpItem kind:bss addr:0x0210cc20
 gSliceUpPattern kind:bss addr:0x0210cc24
 gSliceUpVariant kind:bss addr:0x0210cc28
 gSliceUpChoices kind:bss addr:0x0210cc2c
-data_0210cc2e kind:bss addr:0x0210cc2e
 gSliceUpBox kind:bss addr:0x0210cc34
 gSliceUpSprites kind:bss addr:0x0210cc3c
 gSliceUpFiles kind:bss addr:0x0210cca8
-data_0210cd10 kind:bss addr:0x0210cd10
-data_0210cd78 kind:bss addr:0x0210cd78
-data_0210cde0 kind:bss addr:0x0210cde0
-data_0210ce48 kind:bss addr:0x0210ce48
 gPeelEggCooking kind:bss addr:0x0210ceb0
 gPeelEggCrumbs kind:bss addr:0x0210ceb4
 gPeelEggSprites kind:bss addr:0x0210cf34
@@ -12425,17 +12344,9 @@ gPeelEggFiles kind:bss addr:0x0210cfbc
 gBeatEggPieces kind:bss addr:0x0210d0f4
 gBeatEggSprites kind:bss addr:0x0210d114
 gBeatEggFiles kind:bss addr:0x0210d1c0
-data_0210d228 kind:bss addr:0x0210d228
-data_0210d290 kind:bss addr:0x0210d290
-data_0210d2f8 kind:bss addr:0x0210d2f8
 gSeparateYolkStage kind:bss addr:0x0210d360
 gSeparateYolkSprites kind:bss addr:0x0210d364
-data_0210d36c kind:bss addr:0x0210d36c
-data_0210d370 kind:bss addr:0x0210d370
 gSeparateYolkFiles kind:bss addr:0x0210d374
-data_0210d3dc kind:bss addr:0x0210d3dc
-data_0210d444 kind:bss addr:0x0210d444
-data_0210d4ac kind:bss addr:0x0210d4ac
 gPlaceOnStickVariant kind:bss addr:0x0210d514
 gPlaceOnStickCooking kind:bss addr:0x0210d518
 gPlaceOnStickTraySpotTaken kind:bss addr:0x0210d51c
@@ -12449,24 +12360,13 @@ gCoatFiles kind:bss addr:0x0210dba8
 gTossPanPieceOffsetY kind:bss addr:0x0210ddb0
 gTossPanPictures kind:bss addr:0x0210ddc4
 gTossPanFiles kind:bss addr:0x0210de50
-data_0210deb8 kind:bss addr:0x0210deb8
-data_0210df20 kind:bss addr:0x0210df20
-data_0210df88 kind:bss addr:0x0210df88
-data_0210dff0 kind:bss addr:0x0210dff0
 gCookAmountVariant kind:bss addr:0x0210e058
 gCookAmountStage kind:bss addr:0x0210e05c
 gCookAmountPieceInPan kind:bss addr:0x0210e060
 gCookAmountMamaText kind:bss addr:0x0210e074
 gCookAmountNextText kind:bss addr:0x0210e094
 gCookAmountPictures kind:bss addr:0x0210e0b4
-data_0210e0e0 kind:bss addr:0x0210e0e0
-data_0210e110 kind:bss addr:0x0210e110
 gCookAmountFiles kind:bss addr:0x0210e134
-data_0210e19c kind:bss addr:0x0210e19c
-data_0210e204 kind:bss addr:0x0210e204
-data_0210e26c kind:bss addr:0x0210e26c
-data_0210e2d4 kind:bss addr:0x0210e2d4
-data_0210e33c kind:bss addr:0x0210e33c
 gCoatFoodsVariant kind:bss addr:0x0210e3a4
 gCoatFoodsPictures kind:bss addr:0x0210e3a8
 gCoatFoodsFiles kind:bss addr:0x0210e418
@@ -12487,9 +12387,6 @@ gArrangePlatePictures kind:bss addr:0x0210ef60
 gArrangePlateFiles kind:bss addr:0x0210efd4
 gPourHotWaterPictures kind:bss addr:0x0210f174
 gPourHotWaterFiles kind:bss addr:0x0210f1b4
-data_0210f21c kind:bss addr:0x0210f21c
-data_0210f284 kind:bss addr:0x0210f284
-data_0210f2ec kind:bss addr:0x0210f2ec
 gRiceBallCooking kind:bss addr:0x0210f354
 gRiceBallPictures kind:bss addr:0x0210f358
 gRiceBallFiles kind:bss addr:0x0210f398
@@ -12504,23 +12401,12 @@ gPanFryEggTossGrabY kind:bss addr:0x0210faac
 gPanFryEggNoteStates kind:bss addr:0x0210fab0
 gPanFryEggPictures kind:bss addr:0x0210fad8
 gPanFryEggTossGuidePicture kind:bss addr:0x0210fbcc
-data_0210fbe0 kind:bss addr:0x0210fbe0
 gPanFryEggFiles kind:bss addr:0x0210fbe8
-data_0210fc50 kind:bss addr:0x0210fc50
-data_0210fcb8 kind:bss addr:0x0210fcb8
-data_0210fd20 kind:bss addr:0x0210fd20
-data_0210fd88 kind:bss addr:0x0210fd88
-data_0210fdf0 kind:bss addr:0x0210fdf0
-data_0210fe58 kind:bss addr:0x0210fe58
 gSliceOnionLayout kind:bss addr:0x0210fec0
 gSliceOnionTextIndex kind:bss addr:0x0210fec4
 gSliceOnionCutBox kind:bss addr:0x0210fec8
 gSliceOnionPictures kind:bss addr:0x0210fed0
-data_0210feec kind:bss addr:0x0210feec
 gSliceOnionFiles kind:bss addr:0x0210ff28
-data_0210ff90 kind:bss addr:0x0210ff90
-data_0210fff8 kind:bss addr:0x0210fff8
-data_02110060 kind:bss addr:0x02110060
 gRollCoatingCooking kind:bss addr:0x021100c8
 gRollCoatingStage kind:bss addr:0x021100cc
 gRollCoatingVariant kind:bss addr:0x021100d0
@@ -12530,20 +12416,10 @@ gRollCoatingFiles kind:bss addr:0x02110128
 gWashRiceVariant kind:bss addr:0x021102c8
 gWashRiceSwirlPieces kind:bss addr:0x021102cc
 gWashRicePictures kind:bss addr:0x0211031c
-data_02110334 kind:bss addr:0x02110334
 gWashRiceFiles kind:bss addr:0x021103e0
-data_02110448 kind:bss addr:0x02110448
-data_021104b0 kind:bss addr:0x021104b0
-data_02110518 kind:bss addr:0x02110518
-data_02110580 kind:bss addr:0x02110580
 gSteamVariant kind:bss addr:0x021105e8
 gSteamPictures kind:bss addr:0x021105ec
 gSteamFiles kind:bss addr:0x02110648
-data_021106b0 kind:bss addr:0x021106b0
-data_02110718 kind:bss addr:0x02110718
-data_02110780 kind:bss addr:0x02110780
-data_021107e8 kind:bss addr:0x021107e8
-data_02110850 kind:bss addr:0x02110850
 gRemoveTendonStage kind:bss addr:0x021108b8
 gRemoveTendonPictures kind:bss addr:0x021108bc
 gRemoveTendonTendons kind:bss addr:0x021108c4
@@ -12562,27 +12438,13 @@ gMeasureRiceCupSlot kind:bss addr:0x02110dc4
 gMeasureRiceHintSlot kind:bss addr:0x02110dd4
 gMeasureRiceCupLevelSlot kind:bss addr:0x02110dd8
 gMeasureRiceFiles kind:bss addr:0x02110de8
-data_02110e50 kind:bss addr:0x02110e50
-data_02110eb8 kind:bss addr:0x02110eb8
-data_02110f20 kind:bss addr:0x02110f20
-data_02110f88 kind:bss addr:0x02110f88
 gDeepFryVariant kind:bss addr:0x02110ff0
 gDeepFryServeRect kind:bss addr:0x02110ff4
 gDeepFryPictures kind:bss addr:0x02110ffc
 gDeepFryUpperFrontSlot kind:bss addr:0x0211109c
 gDeepFryUpperBackSlot kind:bss addr:0x021110ac
-data_021110b8 kind:bss addr:0x021110b8
 gDeepFryPieces kind:bss addr:0x021110bc
-data_021110c4 kind:bss addr:0x021110c4
-data_021110c8 kind:bss addr:0x021110c8
-data_021110d0 kind:bss addr:0x021110d0
 gDeepFryFiles kind:bss addr:0x021111ac
-data_02111214 kind:bss addr:0x02111214
-data_0211127c kind:bss addr:0x0211127c
-data_021112e4 kind:bss addr:0x021112e4
-data_0211134c kind:bss addr:0x0211134c
-data_021113b4 kind:bss addr:0x021113b4
-data_0211141c kind:bss addr:0x0211141c
 gMashPotatoNextScene kind:bss addr:0x02111484
 gMashPotatoFiles kind:bss addr:0x02111488
 gGrateVariant kind:bss addr:0x021115c0
@@ -12696,9 +12558,6 @@ sFreeSeqPlayerList kind:bss addr:0x0211408c
 sPrioList kind:bss addr:0x02114098
 sSeqPlayer kind:bss addr:0x021140a4
 sPlayer kind:bss addr:0x021144e4
-data_021144ec kind:bss addr:0x021144ec
-data_021144fc kind:bss addr:0x021144fc
-data_02114500 kind:bss addr:0x02114500
 sStrmList kind:bss addr:0x02114964
 sStrmChannel kind:bss addr:0x02114970
 sCaptureClearedWord kind:bss addr:0x021149f0
@@ -12724,8 +12583,6 @@ gMtxStackTop kind:bss addr:0x02116550
 gDepthStack kind:bss addr:0x02116554
 gStackAffineStates kind:bss addr:0x021165d4
 gMtxStack kind:bss addr:0x021166d4
-data_021166e4 kind:bss addr:0x021166e4
-data_021166e8 kind:bss addr:0x021166e8
 gAffineMtxStack kind:bss addr:0x021169d4
 gAffineCache kind:bss addr:0x02116cd4
 gAffineEntryTable kind:bss addr:0x021170d4
