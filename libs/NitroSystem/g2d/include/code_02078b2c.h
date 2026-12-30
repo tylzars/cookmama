@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "sprite_animation_control.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 #include "cell_data_unpack.h"
 // Value of gAffineStartLevel when no stack level has a scale or rotation.
 #define AFFINE_LEVEL_NONE 0xfffe

@@ -1,4 +1,4 @@
-#include "main/code_0202f000.h"
+#include "system/task_list_save_and_start_up.h"
 #include "arena_cache_init_2.h"
 #include "code_02000f28.h"
 #include "code_02000f2c.h"
@@ -12,13 +12,13 @@
 #include "main/code_020222d8.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202c648.h"
-#include "main/code_0202c950.h"
-#include "main/code_0202dfd8.h"
-#include "main/code_0202ec14.h"
-#include "main/code_0202f74c.h"
-#include "main/code_0206e510.h"
-#include "main/code_0206e6a4.h"
-#include "main/code_0206e94c.h"
+#include "system/text_lines_files_and_fades.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
+#include "system/sound_playback.h"
+#include "system/game_init_scene_change_and_save_data.h"
+#include "system/microphone.h"
+#include "system/touch.h"
+#include "system/random_font_files_and_number_text.h"
 
 struct TaskSlot *gFreeTaskTop = (struct TaskSlot *) gFreeTaskStack;
 

@@ -1,4 +1,4 @@
-#include "main/code_0202c950.h"
+#include "system/text_lines_files_and_fades.h"
 #include "code_02000f2c.h"
 #include "code_0200386c.h"
 #include "code_02006440.h"
@@ -9,10 +9,10 @@
 #include "main/code_02027e0c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202d308.h"
-#include "main/code_0202dfd8.h"
-#include "main/code_0202f000.h"
-#include "main/code_0202f6d0.h"
-#include "main/code_02053788.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
+#include "system/task_list_save_and_start_up.h"
+#include "system/changed_save_write_and_language.h"
+#include "system/memory_and_string_wrappers.h"
 
 struct TextTable gTextTables[2];
 

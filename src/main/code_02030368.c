@@ -4,7 +4,7 @@
 #include "main/code_02027e0c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"
-#include "main/code_0202f000.h"
+#include "system/task_list_save_and_start_up.h"
 #include "main/code_0202f8e4.h"
 
 const MBGameRegistry gDownloadRegistry = {

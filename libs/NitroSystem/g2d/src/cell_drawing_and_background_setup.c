@@ -7,7 +7,7 @@
 #include "code_0200c800.h"
 #include "code_02078b2c.h"
 #include "main/code_02018efc.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 #include "background_setup_and_oam_quads.h"
 #include "oam_and_renderer.h"
 #include "background_size.h"

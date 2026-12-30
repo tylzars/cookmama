@@ -1,4 +1,4 @@
-#include "main/code_0202ec14.h"
+#include "system/sound_playback.h"
 #include "code_020739e0.h"
 #include "code_02073a78.h"
 #include "code_02073a90.h"
@@ -8,7 +8,7 @@
 #include "code_020747c8.h"
 #include "code_02074808.h"
 #include "code_020756fc.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 #include "sound_heap_allocation_and_levels.h"
 #include "sound_player_control.h"
 

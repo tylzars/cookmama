@@ -11,7 +11,7 @@
 #include "main/code_0201a04c.h"
 #include "main/code_02027e0c.h"
 #include "main/code_0202bb04.h"
-#include "main/code_02053788.h"
+#include "system/memory_and_string_wrappers.h"
 #include "sprite_animation_control.h"
 
 NNSG2dCellAnimation **gFreeCellAnimTop = gFreeCellAnims;

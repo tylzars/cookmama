@@ -8,7 +8,7 @@
 #include "code_0200eacc.h"
 #include "dma_busy_and_transfer_wait.h"
 #include "main/code_0201662c.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 #include "code_0200622c.h"
 #include "code_0200e64c.h"
 #include "code_0200ef24.h"
@@ -22,10 +22,10 @@
 #include "multiboot_communication.h"
 #include "code_0200eddc.h"
 #include "code_0200ee24.h"
-#include "main/code_0206e6a4.h"
+#include "system/touch.h"
 #include "code_0200e5d4.h"
 #include "main/code_0206ed6c.h"
-#include "main/code_0206e94c.h"
+#include "system/random_font_files_and_number_text.h"
 #include "main/code_0206eaec.h"
 
 u16 gLowestBusyChannelMask;

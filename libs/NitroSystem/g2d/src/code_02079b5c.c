@@ -2,7 +2,7 @@
 #include "code_0200c800.h"
 #include "code_0207795c.h"
 #include "code_02078b2c.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 
 static inline struct AffineTransform *GetCallbackMtx(void) {
     if (gTranslateOnly != 0) {

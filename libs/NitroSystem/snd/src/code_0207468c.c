@@ -6,10 +6,10 @@
 #include "code_020730bc.h"
 #include "code_020740f4.h"
 #include "code_02074470.h"
-#include "main/code_0202ec14.h"
-#include "main/code_0202f74c.h"
-#include "main/code_0202f6d0.h"
-#include "main/code_0202f000.h"
+#include "system/sound_playback.h"
+#include "system/game_init_scene_change_and_save_data.h"
+#include "system/changed_save_write_and_language.h"
+#include "system/task_list_save_and_start_up.h"
 
 void NNS_SndArcInit(NNSSndArc *arc, u8 *filePath, struct NNSSndHeap *heap, s32 symbolLoadFlag) {
     arc->mInfo = 0;

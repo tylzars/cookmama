@@ -45,7 +45,7 @@ libs/NitroSDK/init/src/build_info.c:
     .text       start:0x02000b4c end:0x02000b88
 
 // provisional: file name and boundaries
-src/main/code_02000b88.c:
+src/system/main.c:
     complete
     .text       start:0x02000b88 end:0x02000c44
 
@@ -1294,7 +1294,7 @@ src/main/code_0202c648.c:
     .bss        start:0x020e82a4 end:0x020e834c
 
 // provisional: file name and boundaries
-src/main/code_0202c950.c:
+src/system/text_lines_files_and_fades.c:
     complete
     .text       start:0x0202c950 end:0x0202d308
     .data       start:0x020afa4c end:0x020afa50
@@ -1309,7 +1309,7 @@ src/main/code_0202d308.c:
     .bss        start:0x021008bc end:0x021008c8
 
 // provisional: file name and boundaries
-src/main/code_0202dfd8.c:
+src/system/sound_renderers_memory_and_picture_loading.c:
     complete
     .text       start:0x0202dfd8 end:0x0202ec14
     .rodata     start:0x020819c0 end:0x020819c8
@@ -1317,27 +1317,27 @@ src/main/code_0202dfd8.c:
     .bss        start:0x021008c8 end:0x02100ba4
 
 // provisional: file name and boundaries
-src/main/code_0202ec14.c:
+src/system/sound_playback.c:
     complete
     .text       start:0x0202ec14 end:0x0202f000
     .data       start:0x020afab4 end:0x020afd50
     .bss        start:0x02100ba4 end:0x02100c94
 
 // provisional: file name and boundaries
-src/main/code_0202f000.c:
+src/system/task_list_save_and_start_up.c:
     complete
     .text       start:0x0202f000 end:0x0202f6d0
     .data       start:0x020afd50 end:0x020afd54
     .bss        start:0x02100c94 end:0x0210ac9c
 
 // provisional: file name and boundaries
-src/main/code_0202f6d0.c:
+src/system/changed_save_write_and_language.c:
     complete
     .text       start:0x0202f6d0 end:0x0202f74c
     .bss        start:0x0210ac9c end:0x0210adb0
 
 // provisional: file name and boundaries
-src/main/code_0202f74c.c:
+src/system/game_init_scene_change_and_save_data.c:
     complete
     .text       start:0x0202f74c end:0x0202f8e4
     .bss        start:0x0210adb0 end:0x0210aeb8
@@ -1621,7 +1621,7 @@ src/main/code_020525ac.c:
     .bss        start:0x02110da4 end:0x02110ff0
 
 // provisional: file name and boundaries
-src/main/code_02053788.c:
+src/system/memory_and_string_wrappers.c:
     complete
     .text       start:0x02053788 end:0x020537e8
 
@@ -1864,25 +1864,25 @@ src/main/code_0206df94.c:
     .bss        start:0x021138d4 end:0x02113940
 
 // provisional: file name and boundaries
-src/main/code_0206e37c.c:
+src/system/keys.c:
     complete
     .text       start:0x0206e37c end:0x0206e510
     .bss        start:0x02113940 end:0x02113960
 
 // provisional: file name and boundaries
-src/main/code_0206e510.c:
+src/system/microphone.c:
     complete
     .text       start:0x0206e510 end:0x0206e6a4
     .bss        start:0x02113960 end:0x02113994
 
 // provisional: file name and boundaries
-src/main/code_0206e6a4.c:
+src/system/touch.c:
     complete
     .text       start:0x0206e6a4 end:0x0206e94c
     .bss        start:0x02113994 end:0x021139dc
 
 // provisional: file name and boundaries
-src/main/code_0206e94c.c:
+src/system/random_font_files_and_number_text.c:
     complete
     .text       start:0x0206e94c end:0x0206eaec
     .rodata     start:0x02084a9c end:0x02084ac4

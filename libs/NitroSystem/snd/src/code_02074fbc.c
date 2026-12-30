@@ -7,10 +7,10 @@
 #include "code_02074a7c.h"
 #include "code_02074d70.h"
 #include "code_020751ac.h"
-#include "main/code_0202ec14.h"
-#include "main/code_0202f74c.h"
-#include "main/code_0202f6d0.h"
-#include "main/code_0202f000.h"
+#include "system/sound_playback.h"
+#include "system/game_init_scene_change_and_save_data.h"
+#include "system/changed_save_write_and_language.h"
+#include "system/task_list_save_and_start_up.h"
 #include "sound_archive_data_loading.h"
 
 NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {

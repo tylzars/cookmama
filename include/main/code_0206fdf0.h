@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0206e6a4.h"
+#include "system/touch.h"
 #include "main/code_0206ed6c.h"
-#include "main/code_0206e94c.h"
+#include "system/random_font_files_and_number_text.h"
 #include "main/code_0206eaec.h"
 #include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"

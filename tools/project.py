@@ -78,7 +78,7 @@ PATH_COMPILERS = {
     "libs/msl/": "1.2/sp4",
     "libs/msl/src/code_0200ac70.c": "1.2/base",
     # The entry point is built like the library code around it (docs/compiler.md).
-    "src/main/code_02000b88.c": "1.2/base",
+    "src/system/main.c": "1.2/base",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "cell_data_unpack.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 
 struct CellRenderer;
 struct RendererSurface;

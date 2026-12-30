@@ -8,7 +8,7 @@
 #include "code_0200ca98.h"
 #include "code_020781c0.h"
 #include "main/code_02018efc.h"
-#include "main/code_0202dfd8.h"
+#include "system/sound_renderers_memory_and_picture_loading.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
 
