@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201662c.h"
+#include "wireless/wireless_link_level_and_static_init.h"
 
 void *FreeMultiBootFileBuffer(void);
 

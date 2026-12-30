@@ -20,7 +20,7 @@
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
 #include "main/code_02018efc.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018d50.h"
 #include "main/code_0206da04.h"
 #include "main/code_0206d580.h"

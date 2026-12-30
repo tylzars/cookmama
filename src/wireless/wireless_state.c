@@ -1,4 +1,4 @@
-#include "main/code_020166bc.h"
+#include "wireless/wireless_state.h"
 
 extern s32 *gWireless;
 

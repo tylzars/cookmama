@@ -1145,23 +1145,23 @@ libs/msl/src/constant_return_stub.c:
     .text       start:0x02016624 end:0x0201662c
 
 // provisional: file name and boundaries
-src/main/code_0201662c.c:
+src/wireless/wireless_link_level_and_static_init.c:
     complete
     .text       start:0x0201662c end:0x020166bc
 
 // provisional: file name and boundaries
-src/main/code_020166bc.c:
+src/wireless/wireless_state.c:
     complete
     .text       start:0x020166bc end:0x020166d8
 
 // provisional: file name and boundaries
-src/main/code_020166d8.c:
+src/wireless/wireless_session.c:
     complete
     .text       start:0x020166d8 end:0x0201803c
     .bss        start:0x020c6260 end:0x020c8180
 
 // provisional: file name and boundaries
-src/main/code_0201803c.c:
+src/wireless/multiboot.c:
     complete
     .text       start:0x0201803c end:0x02018d50
     .rodata     start:0x02080acc end:0x02080adc
@@ -1351,7 +1351,7 @@ src/main/code_0202f8e4.c:
     .bss        start:0x0210aeb8 end:0x0210b198
 
 // provisional: file name and boundaries
-src/main/code_02030368.c:
+src/wireless/download_host.c:
     complete
     .text       start:0x02030368 end:0x0203058c
     .rodata     start:0x02081b18 end:0x02081b54

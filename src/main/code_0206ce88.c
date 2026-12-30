@@ -5,7 +5,7 @@
 #include "code_02003d08.h"
 #include "code_02006440.h"
 #include "system/task_and_memory_block.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"

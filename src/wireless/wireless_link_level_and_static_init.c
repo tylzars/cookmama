@@ -1,7 +1,7 @@
-#include "main/code_0201662c.h"
+#include "wireless/wireless_link_level_and_static_init.h"
 #include "code_0200e794.h"
-#include "main/code_020166d8.h"
-#include "main/code_0201803c.h"
+#include "wireless/wireless_session.h"
+#include "wireless/multiboot.h"
 
 s32 GetWirelessLinkLevel(void) {
     if (!gWireless) {

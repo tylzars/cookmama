@@ -22,7 +22,7 @@ void SetNewRecipeId(s32 recipeId);
 #include "cell_data_unpack.h"
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018d50.h"
 #include "background_setup_and_oam_quads.h"
 struct ImageProxy;

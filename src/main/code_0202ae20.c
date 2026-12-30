@@ -5,7 +5,7 @@
 #include "code_02077104.h"
 #include "code_02078964.h"
 #include "code_02078b2c.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"

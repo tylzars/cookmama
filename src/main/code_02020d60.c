@@ -15,7 +15,7 @@
 #include "main/code_02027e0c.h"
 #include "main/code_0202d308.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
 #include "main/code_0206da04.h"

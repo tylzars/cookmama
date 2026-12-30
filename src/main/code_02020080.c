@@ -22,7 +22,7 @@
 #include "main/code_0202d308.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "system/memory_and_string_wrappers.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018d50.h"
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"

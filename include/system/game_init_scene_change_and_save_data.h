@@ -5,7 +5,7 @@
 #include "code_02009990.h"
 #include "code_02073e2c.h"
 #include "system/task_and_memory_block.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 
 struct SaveData;
 void InitGame(void);

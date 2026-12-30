@@ -150,7 +150,7 @@ void InitParentParameter(s32 ggid);
 s32 PickRandomChannel(u16 mask);
 s32 MeasureNextChannel(s32 first);
 
-#include "main/code_0201662c.h"
+#include "wireless/wireless_link_level_and_static_init.h"
 #include "main/code_02018efc.h"
 
 struct WirelessWork;

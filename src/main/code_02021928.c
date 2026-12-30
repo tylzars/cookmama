@@ -1,5 +1,5 @@
 #include "main/code_02021928.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"

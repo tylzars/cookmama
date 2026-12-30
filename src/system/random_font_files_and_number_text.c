@@ -4,7 +4,7 @@
 #include "main/code_0206ed6c.h"
 #include "code_02006440.h"
 #include "code_0200a46c.h"
-#include "main/code_020166d8.h"
+#include "wireless/wireless_session.h"
 #include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0202ae20.h"

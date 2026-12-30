@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "touch_panel_calibration_and_sampling.h"
-#include "main/code_020166d8.h"
+#include "wireless/wireless_session.h"
 
 #define NUMBER_PAD_NONE 0
 #define NUMBER_PAD_ZERO 1

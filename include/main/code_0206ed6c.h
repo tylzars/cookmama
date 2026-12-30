@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "touch_panel_calibration_and_sampling.h"
-#include "main/code_020166d8.h"
+#include "wireless/wireless_session.h"
 #include "system/touch.h"
 #include "system/random_font_files_and_number_text.h"
 #include "main/code_0206eaec.h"

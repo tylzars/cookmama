@@ -23,7 +23,7 @@
 #include "registers.h"
 #include "main/code_02027e0c.h"
 #include "main/code_02020080.h"
-#include "main/code_0201803c.h"
+#include "wireless/multiboot.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
