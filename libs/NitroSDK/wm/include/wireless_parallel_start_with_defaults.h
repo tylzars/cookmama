@@ -3,6 +3,11 @@
 #include "types.h"
 #include "wireless_library_init_and_messaging.h"
 
+// Bits of MpParameterBlock.mFlags: which of its members are filled in.
+#define MP_PARAM_SET_FREQUENCIES 0x3
+#define MP_PARAM_SET_FIXED_FREQUENCY 0x4
+#define MP_PARAM_SET_OPTIONS 0x1e00
+
 typedef struct MpParameterBlock {
     /* 00 */ u32 mFlags;
     /* 04 */ u16 mMpFreq;

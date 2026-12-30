@@ -36,9 +36,9 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     callback = (s32(*)()) common->mCallback;
     callbackArg = common->mCallbackArg;
     savedInterrupts = OS_DisableInterrupts();
-    common->mFlag = common->mFlag & ~0x4c;
+    common->mFlag = common->mFlag & ~ACCESS_FLAG_TRANSFER_MASK;
     OS_WakeupThread(&common->mBusyQ);
-    if ((common->mFlag & 0x10) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect((OSThread *) common->mThread);
     }
     OS_RestoreInterrupts(savedInterrupts);
@@ -56,13 +56,13 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
 
     CARD_CheckEnabled();
     savedInterrupts = OS_DisableInterrupts();
-    if ((common->mFlag & 4) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
         busyQ = &common->mBusyQ;
         do {
             OS_SleepThread(busyQ);
-        } while ((common->mFlag & 4) != 0);
+        } while ((common->mFlag & ACCESS_FLAG_BUSY) != 0);
     }
-    common->mFlag |= 4;
+    common->mFlag |= ACCESS_FLAG_BUSY;
     common->mCallback = callback;
     common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(savedInterrupts);
@@ -95,7 +95,7 @@ void CARD_Init(void) {
     if (common->mFlag != 0) {
         return;
     }
-    common->mFlag = 1;
+    common->mFlag = ACCESS_FLAG_INITIALIZED;
     common->mLen = 0;
     common->mDst = (u8 *) common->mLen;
     common->mSrc = (u32) common->mDst;
@@ -141,9 +141,9 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
             len = 0x100;
         }
         commandArg->mLength = len;
-        if ((common->mFlag & 0x40) != 0) {
-            common->mFlag = common->mFlag & ~0x40;
-            common->mCmd->mResult = 7;
+        if ((common->mFlag & ACCESS_FLAG_STOP_REQUESTED) != 0) {
+            common->mFlag = common->mFlag & ~ACCESS_FLAG_STOP_REQUESTED;
+            common->mCmd->mResult = ACCESS_RESULT_STOPPED;
             break;
         }
         if (reqMode == 0) {
@@ -177,9 +177,9 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     callback = common->mCallback;
     callbackArg = common->mCallbackArg;
     savedInterrupts = OS_DisableInterrupts();
-    common->mFlag = common->mFlag & ~0x4c;
+    common->mFlag = common->mFlag & ~ACCESS_FLAG_TRANSFER_MASK;
     OS_WakeupThread(&common->mBusyQ);
-    if ((common->mFlag & 0x10) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect(&common->mThread);
     }
     OS_RestoreInterrupts(savedInterrupts);
@@ -198,13 +198,13 @@ BOOL CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 c
     common = (CardCommonView *) (&gAccessState);
     OSi_ReferSymbol(0x2000b70);
     enabled = OS_DisableInterrupts();
-    if ((common->mFlag & 4) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
         busyQ = &common->mBusyQ;
         do {
             OS_SleepThread(busyQ);
-        } while ((common->mFlag & 4) != 0);
+        } while ((common->mFlag & ACCESS_FLAG_BUSY) != 0);
     }
-    common->mFlag = common->mFlag | 4;
+    common->mFlag = common->mFlag | ACCESS_FLAG_BUSY;
     common->mCallback = callback;
     common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(enabled);
@@ -238,13 +238,13 @@ s32 CARD_IdentifyBackup(s32 type) {
     }
     CARD_CheckEnabled();
     savedInterrupts = OS_DisableInterrupts();
-    if ((common->mFlag & 4) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
         busyQ = &common->mBusyQ;
         do {
             OS_SleepThread(busyQ);
-        } while ((common->mFlag & 4) != 0);
+        } while ((common->mFlag & ACCESS_FLAG_BUSY) != 0);
     }
-    common->mFlag = common->mFlag | 4;
+    common->mFlag = common->mFlag | ACCESS_FLAG_BUSY;
     common->mCallback = NULL;
     common->mCallbackArg = NULL;
     OS_RestoreInterrupts(savedInterrupts);
@@ -258,16 +258,16 @@ s32 CARD_IdentifyBackup(s32 type) {
     callback = common->mCallback;
     callbackArg = common->mCallbackArg;
     enabledAfter = OS_DisableInterrupts();
-    common->mFlag = common->mFlag & ~0x4c;
+    common->mFlag = common->mFlag & ~ACCESS_FLAG_TRANSFER_MASK;
     OS_WakeupThread(&common->mBusyQ);
-    if ((common->mFlag & 0x10) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect(&common->mThread);
     }
     OS_RestoreInterrupts(enabledAfter);
     if (callback != NULL) {
         callback(callbackArg);
     }
-    return common->mCmd->mResult == 0;
+    return common->mCmd->mResult == ACCESS_RESULT_OK;
 }
 
 s32 CARD_WaitBackupAsync(void) {
@@ -289,19 +289,19 @@ void CARDi_IdentifyBackupCore(s32 type) {
         commandArg->mUnk_40 = 0xff;
         if (typeLow == 1) {
             switch (size) {
-                case 0x200:
+                case BACKUP_DEVICE_SIZE_512B:
                     commandArg->mPageSize = 0x10;
                     commandArg->mAddrWidth = 1;
                     commandArg->mUnk_28 = 5;
                     commandArg->mUnk_40 = 0xf0;
                     break;
-                case 0x2000:
+                case BACKUP_DEVICE_SIZE_8KB:
                     commandArg->mPageSize = 0x20;
                     commandArg->mAddrWidth = 2;
                     commandArg->mUnk_28 = 5;
                     commandArg->mUnk_40 = 0;
                     break;
-                case 0x10000:
+                case BACKUP_DEVICE_SIZE_64KB:
                     commandArg->mPageSize = 0x80;
                     commandArg->mAddrWidth = 2;
                     commandArg->mUnk_28 = 0xa;
@@ -314,15 +314,15 @@ void CARDi_IdentifyBackupCore(s32 type) {
             return;
         } else if (typeLow == 2) {
             switch (size) {
-                case 0x40000:
+                case BACKUP_DEVICE_SIZE_256KB:
                     commandArg->mUnk_2c = 0x19;
                     commandArg->mUnk_30 = 0x12c;
                     commandArg->mUnk_3c = 0x12c;
                     commandArg->mUnk_38 = 0x1388;
                     commandArg->mUnk_34 = 0x1388;
                     break;
-                case 0x80000:
-                case 0x100000:
+                case BACKUP_DEVICE_SIZE_512KB:
+                case BACKUP_DEVICE_SIZE_1MB:
                     commandArg->mUnk_2c = 0x19;
                     commandArg->mUnk_30 = 0x12c;
                     commandArg->mUnk_3c = 0x12c;
@@ -346,7 +346,7 @@ void CARDi_IdentifyBackupCore(s32 type) {
     fail:
         commandArg->mType = 0;
         commandArg->mTotalSize = 0;
-        gAccessState.mCmd->mResult = 3;
+        gAccessState.mCmd->mResult = ROM_ACCESS_UNSUPPORTED_TYPE;
         return;
     }
 }

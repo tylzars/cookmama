@@ -18,7 +18,7 @@ void CARDi_SetTask(void (*task)()) {
     OS_SetThreadPriority(&common->mThread, common->mPriority);
     common->mCurTh = &common->mThread;
     common->mTaskFunc = task;
-    common->mFlag |= 8;
+    common->mFlag |= ACCESS_FLAG_TASK_PENDING;
     OS_WakeupThreadDirect(&common->mThread);
 }
 
@@ -38,7 +38,7 @@ void CARDi_LockResource(u32 owner, u32 target) {
         common->mLockTarget = target;
     }
     common->mLockRef++;
-    common->mCmd->mResult = 0;
+    common->mCmd->mResult = ACCESS_RESULT_OK;
     OS_RestoreInterrupts(savedInterrupts);
 }
 
@@ -59,7 +59,7 @@ void CARDi_UnlockResource(u32 owner, u32 target) {
             OS_WakeupThread(&common->mLockQueue);
         }
     }
-    common->mCmd->mResult = 0;
+    common->mCmd->mResult = ACCESS_RESULT_OK;
     OS_RestoreInterrupts(savedInterrupts);
 }
 
@@ -83,7 +83,7 @@ void CARDi_InitCommon(void) {
     common->mLockQueue.mHead = common->mLockQueue.mTail;
     common->mBusyQ.mTail = NULL;
     common->mBusyQ.mHead = common->mBusyQ.mTail;
-    common->mPriority = 4;
+    common->mPriority = ACCESS_TASK_THREAD_PRIORITY;
     OS_CreateThread(&common->mThread, CARDi_TaskThread, NULL, &gRomBaseOffset, 0x400, common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(0xb, CARDi_OnFifoRecv);

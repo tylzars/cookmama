@@ -2,6 +2,20 @@
 
 #include "types.h"
 
+// OSThread.mPriority of the first thread and of the idle thread.
+enum {
+    THREAD_PRIORITY_LAUNCHER = 0x10,
+    THREAD_PRIORITY_IDLE = 0x20,
+};
+
+// OSThread.mState of a thread that has ended.
+#define THREAD_STATE_FINISHED 2
+
+// Words at the two ends of a thread stack, and the bit of OSThread.mCpsr that turns interrupts off.
+#define STACK_CHECK_BOTTOM 0xfddb597d
+#define STACK_CHECK_TOP 0x7bf9dd5b
+#define THREAD_CPSR_IRQ_DISABLE 0x80
+
 u32 OS_EnableScheduler(void);
 u32 OS_DisableScheduler(void);
 

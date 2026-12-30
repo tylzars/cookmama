@@ -17,12 +17,12 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBl
     backRegion.mStart = (u8 *) (size + (u32) mblock);
     frontRegion.mEnd = k;
     i = RemoveMBlock(&expHeap->mMbFreeList, freeBlock);
-    if ((u32) frontRegion.mEnd - (u32) frontRegion.mStart < 16) {
+    if ((u32) frontRegion.mEnd - (u32) frontRegion.mStart < EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
         frontRegion.mEnd = frontRegion.mStart;
     } else {
         i = InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&frontRegion, 0x4652), i);
     }
-    if ((u32) backRegion.mEnd - (u32) backRegion.mStart < 16) {
+    if ((u32) backRegion.mEnd - (u32) backRegion.mStart < EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
         backRegion.mStart = backRegion.mEnd;
     } else {
         InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&backRegion, 0x4652), i);

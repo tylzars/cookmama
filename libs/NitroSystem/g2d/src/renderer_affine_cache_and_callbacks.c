@@ -172,9 +172,9 @@ void OverwriteOamAndRunCallback(struct RendererOamView *view, s32 cell, s32 inde
         }
         if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_MOSAIC)) {
             if (gCurrentRenderer->mOverwriteMosaic != 0) {
-                oam->mAttr01 |= 0x1000;
+                oam->mAttr01 |= OAM_ATTR_MOSAIC;
             } else {
-                oam->mAttr01 &= ~0x1000;
+                oam->mAttr01 &= ~OAM_ATTR_MOSAIC;
             }
         }
         if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_OBJ_MODE)) {

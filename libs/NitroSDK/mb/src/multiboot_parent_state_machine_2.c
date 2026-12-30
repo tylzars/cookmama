@@ -43,7 +43,7 @@ s32 MBi_CommParentSendBlock(void) {
                           mbc->mFileInfo[mbc->mCurFileid].mCurrentb, &mbc->mFileInfo[mbc->mCurFileid]) == 0) {
         return 21;
     }
-    message.mType = 4;
+    message.mType = PARENT_MESSAGE_BEGIN_SEND;
     message.mFid = mbc->mCurFileid;
     message.mSeqno = mbc->mFileInfo[mbc->mCurFileid].mCurrentb;
     sendBlock = MBi_MakeParentSendBuffer(&message, (u8 *) mbc);
@@ -63,7 +63,7 @@ s32 MBi_CommParentSendBlock(void) {
                 range = rangeTable->mList;
                 lowestRange = NULL;
                 for (rangeIndex = 0; rangeIndex < 4; rangeIndex++) {
-                    if (range[rangeIndex].mState == 2) {
+                    if (range[rangeIndex].mState == MULTIBOOT_CACHE_LOADED) {
                         if (lowestRange == NULL || lowestRange->mSrc > range[rangeIndex].mSrc) {
                             lowestRange = &range[rangeIndex];
                         }
@@ -73,7 +73,7 @@ s32 MBi_CommParentSendBlock(void) {
                     OS_Terminate();
                 }
                 rangeTable->mLifetime = 2;
-                lowestRange->mState = 1;
+                lowestRange->mState = MULTIBOOT_CACHE_LOADING;
                 lowestRange->mSrc = readOffset & ~31;
                 loadJob->mDataRange = lowestRange;
                 loadJob->mDataRangeTable = rangeTable;

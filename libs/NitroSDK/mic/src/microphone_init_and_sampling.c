@@ -44,22 +44,22 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
         return 2;
     }
     switch (param->mType) {
-        case 0:
+        case MICROPHONE_SAMPLE_UNSIGNED_8BIT:
             typeFlags = 0;
             break;
-        case 1:
+        case MICROPHONE_SAMPLE_UNSIGNED_12BIT:
             typeFlags = 1;
             break;
-        case 2:
+        case MICROPHONE_SAMPLE_SIGNED_8BIT:
             typeFlags = 2;
             break;
-        case 3:
+        case MICROPHONE_SAMPLE_SIGNED_12BIT:
             typeFlags = 3;
             break;
-        case 4:
+        case MICROPHONE_SAMPLE_UNSIGNED_12BIT_UNFILTERED:
             typeFlags = 5;
             break;
-        case 5:
+        case MICROPHONE_SAMPLE_SIGNED_12BIT_UNFILTERED:
             typeFlags = 7;
             break;
         default:

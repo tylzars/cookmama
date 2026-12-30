@@ -9,7 +9,8 @@ void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, s32 fadeSteps) {
 
     seq = sSeqPlayer;
     for (i = 0; i < 0x10; i++) {
-        if (seq->mStatus != 0 && seq->mSeqType == 2 && seq->mSeqNo == seqArcNo && seq->mSeqArcIndex == index) {
+        if (seq->mStatus != 0 && seq->mSeqType == SOUND_SEQ_TYPE_ARCHIVE && seq->mSeqNo == seqArcNo &&
+            seq->mSeqArcIndex == index) {
             NNSi_SndPlayerStopSeq(seq, fadeSteps);
         }
         seq++;

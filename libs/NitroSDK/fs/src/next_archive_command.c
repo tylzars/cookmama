@@ -15,8 +15,8 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
     u32 first;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (archive->mFlag & 0x20) {
-        archive->mFlag &= ~0x20;
+    if (archive->mFlag & ARCHIVE_FLAG_CANCEL_PENDING) {
+        archive->mFlag &= ~ARCHIVE_FLAG_CANCEL_PENDING;
         file = archive->mList.mNext;
         if (file != NULL) {
             do {
@@ -34,13 +34,14 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
             } while (next != NULL);
         }
     }
-    if (!(archive->mFlag & 0x40) && ((archive->mFlag & 8) ? 1 : 0) == 0 && (file = archive->mList.mNext) != NULL) {
-        first = ((archive->mFlag & 0x10) ? 1 : 0) == 0;
+    if (!(archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED) &&
+        ((archive->mFlag & ARCHIVE_FLAG_SUSPENDED) ? 1 : 0) == 0 && (file = archive->mList.mNext) != NULL) {
+        first = ((archive->mFlag & ARCHIVE_FLAG_RUNNING) ? 1 : 0) == 0;
         if (first != 0) {
-            archive->mFlag |= 0x10;
+            archive->mFlag |= ARCHIVE_FLAG_RUNNING;
         }
         OS_RestoreInterrupts(savedInterrupts);
-        if (first != 0 && (archive->mProcFlag & 0x200)) {
+        if (first != 0 && (archive->mProcFlag & ARCHIVE_PROC_START_RUN)) {
             archive->mProc(file, ARCHIVE_COMMAND_INDEX_START_RUN);
         }
         savedInterrupts = OS_DisableInterrupts();
@@ -53,17 +54,17 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
         OS_RestoreInterrupts(savedInterrupts);
         return file;
     }
-    if (archive->mFlag & 0x10) {
-        archive->mFlag &= ~0x10;
-        if (archive->mProcFlag & 0x400) {
+    if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
+        archive->mFlag &= ~ARCHIVE_FLAG_RUNNING;
+        if (archive->mProcFlag & ARCHIVE_PROC_STOP_RUN) {
             FS_InitFile(&procFile);
             procFile.mArc = archive;
             archive->mProc(&procFile, ARCHIVE_COMMAND_INDEX_STOP_RUN);
         }
     }
-    if (archive->mFlag & 0x40) {
-        archive->mFlag &= ~0x40;
-        archive->mFlag |= 8;
+    if (archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED) {
+        archive->mFlag &= ~ARCHIVE_FLAG_SUSPEND_REQUESTED;
+        archive->mFlag |= ARCHIVE_FLAG_SUSPENDED;
         OS_WakeupThread(&archive->mStatQ);
     }
     OS_RestoreInterrupts(savedInterrupts);

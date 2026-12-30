@@ -22,23 +22,23 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     status = (u16) (data & 0xff);
     command = (u16) ((data & 0x7f00) >> 8);
     switch (status) {
-        case 0:
+        case MICROPHONE_REPLY_STATUS_SUCCESS:
             result = 0;
             break;
 
-        case 1:
+        case MICROPHONE_REPLY_STATUS_INVALID_COMMAND:
             result = 4;
             break;
 
-        case 2:
+        case MICROPHONE_REPLY_STATUS_ILLEGAL_PARAMETER:
             result = 2;
             break;
 
-        case 3:
+        case MICROPHONE_REPLY_STATUS_ILLEGAL_STATUS:
             result = 5;
             break;
 
-        case 4:
+        case MICROPHONE_REPLY_STATUS_BUSY:
             result = 1;
             break;
 

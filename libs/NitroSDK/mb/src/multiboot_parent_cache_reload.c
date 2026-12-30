@@ -21,11 +21,11 @@ void MBi_ReloadCache(DataRangeLoadJob *job) {
     if (FS_OpenFileDirect(&file, FS_FindArchive((char *) table->mArcName, table->mArcNameLen), offset,
                           offset + range->mLen, -1) != 0) {
         if (range->mLen == FS_ReadFile(&file, range->mPtr, range->mLen)) {
-            range->mState = 2;
+            range->mState = MULTIBOOT_CACHE_LOADED;
         }
         FS_CloseFile(&file);
     }
-    if (range->mState == 2) {
+    if (range->mState == MULTIBOOT_CACHE_LOADED) {
         return;
     }
     OS_Terminate();

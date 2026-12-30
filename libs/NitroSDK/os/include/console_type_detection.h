@@ -4,6 +4,9 @@
 #include "lock_word_and_bus_ownership.h"
 #include "thread_scheduler.h"
 
+// OSBootInfo.mBootType of a program another console sent.
+#define BOOT_TYPE_MULTIBOOT 2
+
 extern char HW_DTCM[];
 
 typedef struct ThreadSystem ThreadSystem;

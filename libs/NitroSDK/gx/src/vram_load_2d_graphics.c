@@ -82,18 +82,18 @@ void GX_BeginLoadBGExtPltt(void) {
 
     sBGExtPltt = bankMask;
     switch (bankMask) {
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             break;
-        case 16:
+        case VRAM_BANK_BIT_E:
             gBgExtPaletteLoadBase = HW_LCDC_VRAM_E;
             gBgExtPaletteLoadBaseOffset = 0;
             break;
-        case 64:
+        case VRAM_BANK_BIT_G:
             gBgExtPaletteLoadBase = HW_LCDC_VRAM_G;
             gBgExtPaletteLoadBaseOffset = 0x4000;
             break;
-        case 32:
-        case 96:
+        case VRAM_BANK_BIT_F:
+        case VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             gBgExtPaletteLoadBase = HW_LCDC_VRAM_F;
             gBgExtPaletteLoadBaseOffset = 0;
             break;
@@ -128,10 +128,10 @@ void GX_BeginLoadOBJExtPltt(void) {
         return;
     }
     switch (bankMask) {
-        case 32:
+        case VRAM_BANK_BIT_F:
             gObjExtPaletteLoadBase = HW_LCDC_VRAM_F;
             break;
-        case 64:
+        case VRAM_BANK_BIT_G:
             gObjExtPaletteLoadBase = HW_LCDC_VRAM_G;
             break;
     }

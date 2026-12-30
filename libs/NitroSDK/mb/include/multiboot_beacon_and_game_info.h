@@ -2,6 +2,20 @@
 
 #include "types.h"
 
+// Values of GameInfoList.mState, the step of the beacon sender.
+enum {
+    GAME_INFO_SEND_STATE_IDLE = 0,
+    GAME_INFO_SEND_STATE_PICK_ENTRY = 1,
+    GAME_INFO_SEND_STATE_INIT_FIXED = 2,
+    GAME_INFO_SEND_STATE_SEND_FIXED = 3,
+    GAME_INFO_SEND_STATE_INIT_VOLATILE = 4,
+    GAME_INFO_SEND_STATE_SEND_VOLATILE = 5,
+    GAME_INFO_SEND_STATE_NO_ACTION = 6,
+};
+
+// GameInfoBlock.mDataAttr of a block with the part that changes while the game runs.
+#define MULTIBOOT_DATA_ATTR_VOLATILE 2
+
 typedef struct MBUserInfo {
     /* 00 */ u8 mUnk_00 : 4;
     /* 00 */ u8 mChildNo : 4;

@@ -29,17 +29,17 @@ u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output) {
 
     *cursor++ = message->mType;
     switch (message->mType) {
-        case 4:
+        case PARENT_MESSAGE_BEGIN_SEND:
             *cursor++ = message->mFid;
             *cursor++ = (message->mFid & 0xff00) >> 8;
             *cursor++ = message->mSeqno;
             *cursor++ = (message->mSeqno & 0xff00) >> 8;
             break;
-        case 1:
-        case 2:
-        case 3:
-        case 5:
-        case 6:
+        case PARENT_MESSAGE_LISTENING:
+        case PARENT_MESSAGE_TURNED_DOWN:
+        case PARENT_MESSAGE_WELCOMED:
+        case PARENT_MESSAGE_SEND_FINISHED:
+        case PARENT_MESSAGE_GAVE_UP:
             break;
         default:
             return NULL;
@@ -52,7 +52,7 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, ChildMessage *message, s32 child) {
 
     message->mKind = bytes[0];
     switch (message->mKind) {
-        case 7:
+        case CHILD_MESSAGE_REQUEST:
             if (IsGetAllRequestData(child) != 0) {
                 return &req_buf->mDataBuf[child - 1];
             }
@@ -63,12 +63,12 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, ChildMessage *message, s32 child) {
             MI_CpuCopy8(bytes + 2, message->mPieceData, gPieceSizes.mPieceSize);
             result = MBi_ReceiveRequestDataPiece(message, child);
             break;
-        case 8:
+        case CHILD_MESSAGE_ACCEPT_ACK:
             result = bytes + 3;
             *(u16 *) &message->mPieceRequestByte = bytes[1] & 0xff;
             *(u16 *) &message->mPieceRequestByte = *(u16 *) &message->mPieceRequestByte | ((bytes[2] << 8) & 0xff00);
             break;
-        case 9:
+        case CHILD_MESSAGE_ACK_WITH_DATA:
             result = bytes + 3;
             *(u16 *) &message->mPieceRequestByte = bytes[1] & 0xff;
             *(u16 *) &message->mPieceRequestByte = *(u16 *) &message->mPieceRequestByte | ((bytes[2] << 8) & 0xff00);

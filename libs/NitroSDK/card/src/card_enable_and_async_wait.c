@@ -14,11 +14,11 @@ s32 CARDi_WaitAsync(void) {
 
     common = (CardCommonView *) (&gAccessState);
     enabled = OS_DisableInterrupts();
-    if ((common->mFlag & 4) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
         busyQ = &common->mBusyQ;
         do {
             OS_SleepThread(busyQ);
-        } while ((common->mFlag & 4) != 0);
+        } while ((common->mFlag & ACCESS_FLAG_BUSY) != 0);
     }
     OS_RestoreInterrupts(enabled);
     return *common->mCmd == 0;

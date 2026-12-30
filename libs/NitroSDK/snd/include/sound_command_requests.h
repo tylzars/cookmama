@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+// SNDCommand.mId of the command that hands over the shared work.
+#define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
+
 // A sound command: mNext, its id mId and four arguments mArg; the free list, the list waiting to be sent and the sent
 // lists are chained through mNext.
 typedef struct SNDCommand {

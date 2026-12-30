@@ -14,6 +14,7 @@
 #include "archive_register_load_and_async_end.h"
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
+#include "wireless_scan_end.h"
 
 // Sets up the system buffer for the DMA channel dmaNo and clears WMArm9Buf.mScanOnlyFlag.
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
@@ -86,7 +87,7 @@ s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
     fifoBuffer = fifoBuf;
     index = 0;
     do {
-        fifoBuffer->mCommand = 0x8000;
+        fifoBuffer->mCommand = WIRELESS_FREE_FLAG;
         DC_StoreRange(fifoBuffer, 2);
         OS_SendMessage(&bufMsgQ, (OSMessage) fifoBuffer, 1);
         index++;
@@ -124,7 +125,7 @@ CommandMessage *WmGetCommandBuffer4Arm7(void) {
         return NULL;
     }
     DC_InvalidateRange(buffer, 2);
-    if (buffer->mCommand & 0x8000) {
+    if (buffer->mCommand & WIRELESS_FREE_FLAG) {
         return buffer;
     }
     OS_JamMessage(&bufMsgQ, buffer, 1);
@@ -253,7 +254,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
     commandOrPort = message->mCommand;
     if (commandOrPort >= 0x2c) {
         if (commandOrPort == 0x80) {
-            if (message->mResultCode == 0x13) {
+            if (message->mResultCode == WIRELESS_RESULT_STORAGE_ERROR) {
                 OS_Terminate();
             }
             handler = work->mIndicationCallback;
@@ -268,13 +269,13 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
                 work->mPortCallbacks[message->mPort](message);
             }
         } else if (commandOrPort == 0x81) {
-            message->mCommand = 0xf;
+            message->mCommand = WIRELESS_REQUEST_ID_QUEUE_EXCHANGE_DATA;
             if (message->mArg != NULL) {
                 ((void (*)(void *)) message->mArg)(message);
             }
         }
     } else {
-        if (commandOrPort == 14) {
+        if (commandOrPort == WIRELESS_REQUEST_ID_BEGIN_EXCHANGE) {
             if ((u16) (message->mState + 0xfff5) <= 1) {
                 if (message->mResultCode == 0) {
                     DC_InvalidateRange(message->mRecvBuf, work->mStatusArea->mMpRecvBufSize);
@@ -319,15 +320,15 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
                 peerName = NULL;
                 peerAddress = (u8 *) &message->mLength;
             }
-            if (stateCode == 7 || stateCode == 9 || stateCode == 0x1a) {
-                if (stateCode == 7) {
+            if (stateCode == WIRELESS_STATE_LINKED || stateCode == WIRELESS_STATE_UNLINKED || stateCode == 0x1a) {
+                if (stateCode == WIRELESS_STATE_LINKED) {
                     work->mConnectedAidBitmap |= 1 << memberIndex;
                 } else {
                     work->mConnectedAidBitmap &= ~(1 << memberIndex);
                 }
                 work->mOwnAid = ownIndex;
                 MI_CpuFill8(&gPortCallbackEvent, 0, sizeof(struct WMPortRecvCallback));
-                gPortCallbackEvent.mCommand = 0x82;
+                gPortCallbackEvent.mCommand = WIRELESS_REQUEST_ID_PORT_DATA;
                 gPortCallbackEvent.mState = stateCode;
                 gPortCallbackEvent.mAid = memberIndex;
                 gPortCallbackEvent.mOwnIndex = ownIndex;
@@ -336,7 +337,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
                 gPortCallbackEvent.mData = 0;
                 gPortCallbackEvent.mLength = 0;
                 gPortCallbackEvent.mConnectedAids = work->mConnectedAidBitmap;
-                gPortCallbackEvent.mSeqNo = 0xffff;
+                gPortCallbackEvent.mSeqNo = WIRELESS_SEQ_NO_NONE;
                 gPortCallbackEvent.mUnk_3c = aidValue;
                 MI_CpuCopy8(peerAddress, gPortCallbackEvent.mPeerBytes, 6);
                 if (peerName != NULL) {
@@ -362,7 +363,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
     if (message == work->mMessageArea) {
         return;
     }
-    message->mCommand |= 0x8000;
+    message->mCommand |= WIRELESS_FREE_FLAG;
     DC_StoreRange(message, 0x100);
 }
 

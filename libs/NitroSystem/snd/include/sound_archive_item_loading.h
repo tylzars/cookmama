@@ -5,6 +5,9 @@
 #include "sound_stream_and_sequence_player_setup.h"
 #include "wave_loading_and_sound_heap_creation.h"
 
+// A bank entry wave archive slot that is not used.
+#define SOUND_BANK_NO_WAVE_SET 0xffff
+
 // Sequence file: the headers of the file and of the block, the offset of the data and the data.
 typedef struct NNSSndSeqData {
     /* 00 */ u8 mUnk_00[0x18];

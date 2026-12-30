@@ -30,7 +30,7 @@ void FSi_InitRom(u32 dmaNo) {
     CARD_Init();
     FS_InitArchive(&fsi_arc_rom);
     FS_RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
-    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT) {
         fsi_ovt9.mData = -1;
         fsi_ovt9.mSize = 0;
         fsi_ovt7.mData = -1;
@@ -40,7 +40,7 @@ void FSi_InitRom(u32 dmaNo) {
     } else {
         const CARDRomRegion *const fntRegion = GetNameTableRegion();
         const CARDRomRegion *const fatRegion = GetFileTableRegion();
-        FS_SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, 0x602);
+        FS_SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, ARCHIVE_PROC_START_RUN | ARCHIVE_PROC_STOP_RUN | 0x2);
         if (fntRegion->mOffset == -1 || fntRegion->mOffset == 0 || fatRegion->mOffset == -1 ||
             fatRegion->mOffset == 0) {
             return;

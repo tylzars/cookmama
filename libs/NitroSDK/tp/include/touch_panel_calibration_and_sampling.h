@@ -2,6 +2,27 @@
 
 #include "registers.h"
 
+// Status byte of a reply about the touch panel.
+enum {
+    TOUCH_REPLY_STATUS_SUCCESS = 0,
+    TOUCH_REPLY_STATUS_INVALID_PARAMETER = 2,
+    TOUCH_REPLY_STATUS_ILLEGAL_STATUS = 3,
+    TOUCH_REPLY_STATUS_EXCLUSIVE = 4,
+};
+
+// TouchPanelState.mState while automatic sampling runs, and the mErrorFlags and mBusyFlags bit of its start request.
+#define TOUCH_STATE_AUTO_SAMPLING 2
+#define TOUCH_FLAG_AUTO_ON (1 << TP_REQUEST_COMMAND_AUTO_ON)
+
+// Bits of TPData.mValidity: which coordinates are not to be trusted.
+#define TOUCH_VALIDITY_INVALID_X 1
+#define TOUCH_VALIDITY_INVALID_Y 2
+#define TOUCH_VALIDITY_INVALID 3
+
+// The last pixel of the touch screen.
+#define TOUCH_SCREEN_MAX_X 255
+#define TOUCH_SCREEN_MAX_Y 191
+
 typedef struct TPData {
     /* 00 */ u16 mX;
     /* 02 */ u16 mY;

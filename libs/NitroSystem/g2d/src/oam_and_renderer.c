@@ -38,15 +38,15 @@ static inline void MulVecMtx22_inline(const struct MtxFx22 *matrix, const struct
 static inline s32 GetOamEffect_inline(const struct PackedOam *oam) {
     s32 effect;
 
-    effect = oam->mAttr01 & 0x300;
-    if (effect == 0x100 || effect == 0x300) {
+    effect = oam->mAttr01 & OAM_ATTR_AFFINE_MASK;
+    if (effect == OAM_ATTR_AFFINE_ON || effect == OAM_ATTR_AFFINE_DOUBLE) {
         return effect;
     }
-    return effect | (oam->mAttr01 & 0x30000000);
+    return effect | (oam->mAttr01 & OAM_ATTR_FLIP_MASK);
 }
 
 static inline s32 GetOamShapeAndSize_inline(const struct PackedOam *oam) {
-    return oam->mAttr01 & 0xc000c000;
+    return oam->mAttr01 & OAM_ATTR_SHAPE_SIZE_MASK;
 }
 
 static inline void AdjustOamOrigin_inline(const struct MtxFx22 *matrix, s32 shapeSize, s32 effect, struct Vec2Fx *pos) {
@@ -61,7 +61,7 @@ static inline void AdjustOamOrigin_inline(const struct MtxFx22 *matrix, s32 shap
     offsetY = halfHeight << 0xc;
     pos->mX += -offsetX + matrix->mXx * halfWidth + matrix->mYx * halfHeight;
     pos->mY += -offsetY + matrix->mXy * halfWidth + matrix->mYy * halfHeight;
-    if ((u32) (effect == 0x300) != 0) {
+    if ((u32) (effect == OAM_ATTR_AFFINE_DOUBLE) != 0) {
         pos->mX -= offsetX;
         pos->mY -= offsetY;
     }
@@ -75,28 +75,29 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct PackedOam *oam, struct Vec
     s32 effect;
     struct Vec2Fx pos;
 
-    oamX = (u32) (oam->mAttr01 & 0x1ff0000) >> 0x10;
+    oamX = (u32) (oam->mAttr01 & OAM_ATTR_X_MASK) >> 0x10;
     if (oamX > 0xff) {
         oamX |= 0xff00;
     }
     pos.mX = oamX << 0xc;
-    oamY = oam->mAttr01 & 0xff;
+    oamY = oam->mAttr01 & OAM_ATTR_Y_MASK;
     if (oamY > 0x7f) {
         oamY |= 0xff00;
     }
     pos.mY = oamY << 0xc;
-    if (GetOamEffect_inline(oam) == 0x300) {
+    if (GetOamEffect_inline(oam) == OAM_ATTR_AFFINE_DOUBLE) {
         shapeSize = GetOamShapeAndSize_inline(oam);
         pos.mX += GetOamSizeX_inline(shapeSize) << 0xb;
         pos.mY += GetOamSizeY_inline(shapeSize) << 0xb;
     }
     MulVecMtx22_inline(matrix, &pos, &pos);
     if (gCurrentCellRenderer->mAffineMode != 0) {
-        effectBits = gCurrentCellRenderer->mAffineMode == 2 ? 0x300 : 0x100;
-        if (effectBits != 0x100) {
-            oam->mAttr01 = (oam->mAttr01 & 0xc1fffcff) | (u32) effectBits;
+        effectBits =
+            gCurrentCellRenderer->mAffineMode == RENDERER_AFFINE_DOUBLE ? OAM_ATTR_AFFINE_DOUBLE : OAM_ATTR_AFFINE_ON;
+        if (effectBits != OAM_ATTR_AFFINE_ON) {
+            oam->mAttr01 = (oam->mAttr01 & ~(OAM_ATTR_AFFINE_MASK | OAM_ATTR_AFFINE_INDEX_MASK)) | (u32) effectBits;
         } else {
-            oam->mAttr01 = (oam->mAttr01 & 0xc1fffcff) | effectBits;
+            oam->mAttr01 = (oam->mAttr01 & ~(OAM_ATTR_AFFINE_MASK | OAM_ATTR_AFFINE_INDEX_MASK)) | effectBits;
         }
     }
     effect = GetOamEffect_inline(oam);
@@ -104,7 +105,8 @@ void TransformOamByMtx(struct MtxFx22 *matrix, struct PackedOam *oam, struct Vec
     AdjustOamOrigin_inline(matrix, shapeSize, effect, &pos);
     pos.mX += origin->mX;
     pos.mY += origin->mY;
-    oam->mAttr01 = (oam->mAttr01 & 0xfe00ff00) | (pos.mY >> 0xc) & 0xff | (0x1ff & (pos.mX >> 0xc)) << 0x10;
+    oam->mAttr01 = (oam->mAttr01 & ~(OAM_ATTR_X_MASK | OAM_ATTR_Y_MASK)) | (pos.mY >> 0xc) & 0xff |
+                   (0x1ff & (pos.mX >> 0xc)) << 0x10;
 }
 
 void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
@@ -200,7 +202,7 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
             } else {
                 affineIndex = OAM_NO_AFFINE_INDEX;
                 if (gCurrentCellRenderer->mFlipFlags != 0) {
-                    shapeSize = oam->mAttr01 & 0xc000c000;
+                    shapeSize = oam->mAttr01 & OAM_ATTR_SHAPE_SIZE_MASK;
                     flipH = (u32) (oam->mAttr01 << 3) >> 0x1f;
                     flipH = IsRendererFlipH(gCurrentCellRenderer) ^ flipH;
                     flipV = (u32) (oam->mAttr01 << 2) >> 0x1f;
@@ -212,7 +214,7 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
                     if (IsRendererFlipH(gCurrentCellRenderer) != 0) {
                         attr01 = oam->mAttr01;
                         oam->mAttr01 =
-                            (attr01 & 0xfe00ffff) |
+                            (attr01 & ~OAM_ATTR_X_MASK) |
                             (-(gOamWidths[(shapeSize & 0xc000) >> 0xe].mSizes[(shapeSize & 0xc0000000) >> 0x1e] +
                                ((u32) (attr01 << 7) >> 0x17)) &
                              0x1ff)
@@ -270,7 +272,7 @@ void DrawFlippedOamQuad(s32 *oam) {
 
     G3_LoadMtx43(&gCurrentCellRenderer->mMtxXx);
     if (gCurrentCellRenderer->mFlipFlags != 0) {
-        shapeSize = *oam & 0xc000c000;
+        shapeSize = *oam & OAM_ATTR_SHAPE_SIZE_MASK;
         if (IsRendererFlipH(gCurrentCellRenderer) != 0) {
             posX = -(GetOamX_inline(oam) + GetOamSizeX_inline(shapeSize));
         } else {
@@ -326,7 +328,7 @@ void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) 
 void InitCellRenderer(struct CellRenderer *renderer) {
     MIi_CpuClear16(0, renderer, 0x70);
     renderer->mSurface = NULL;
-    renderer->mAffineMode = 2;
+    renderer->mAffineMode = RENDERER_AFFINE_DOUBLE;
     renderer->mImageProxy = NULL;
     renderer->mPaletteProxy = NULL;
     renderer->mFlipFlags = 0;
@@ -380,23 +382,23 @@ void SetRendererSurface(struct CellRenderer *renderer, struct RendererSurface *s
 }
 
 BOOL IsRendererFlipH(struct CellRenderer *renderer) {
-    return (renderer->mFlipFlags & 1) != 0;
+    return (renderer->mFlipFlags & RENDERER_FLIP_H) != 0;
 }
 
 BOOL IsRendererFlipV(struct CellRenderer *renderer) {
-    return (renderer->mFlipFlags & 2) != 0;
+    return (renderer->mFlipFlags & RENDERER_FLIP_V) != 0;
 }
 
 void SetRendererFlip(struct RendererFlipView *renderer, s32 flipH, s32 flipV) {
     if (flipH != 0) {
-        renderer->mFlipFlags = renderer->mFlipFlags | 1;
+        renderer->mFlipFlags = renderer->mFlipFlags | RENDERER_FLIP_H;
     } else {
-        renderer->mFlipFlags = renderer->mFlipFlags & ~1;
+        renderer->mFlipFlags = renderer->mFlipFlags & ~RENDERER_FLIP_H;
     }
     if (flipV != 0) {
-        renderer->mFlipFlags = renderer->mFlipFlags | 2;
+        renderer->mFlipFlags = renderer->mFlipFlags | RENDERER_FLIP_V;
     } else {
-        renderer->mFlipFlags = renderer->mFlipFlags & ~2;
+        renderer->mFlipFlags = renderer->mFlipFlags & ~RENDERER_FLIP_V;
     }
 }
 
@@ -419,7 +421,7 @@ void BeginCellRender(struct CellRenderer *renderer) {
 
     gCurrentCellRenderer = renderer;
     type = renderer->mSurface->mTarget;
-    if (type == 0) {
+    if (type == CELL_SURFACE_3D) {
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_PUSH = 0;
         surface = renderer->mSurface;
@@ -434,8 +436,8 @@ void BeginCellRender(struct CellRenderer *renderer) {
         return;
     }
     proxy = renderer->mImageProxy;
-    charName = HasImageProxyAddress(proxy, type) == 0
-                   ? 0
-                   : (u32) GetImageProxyAddress(proxy, type) >> ((proxy->mMapping & 0x700000) >> 0x14) + 5;
+    charName = HasImageProxyAddress(proxy, type) == 0 ? 0
+                                                      : (u32) GetImageProxyAddress(proxy, type) >>
+                                                            ((proxy->mMapping & OBJ_CHAR_BOUNDARY_MASK) >> 0x14) + 5;
     gCurrentCellRenderer->mCharNameBase = charName;
 }

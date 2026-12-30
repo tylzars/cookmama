@@ -11,6 +11,7 @@
 #include "background_setup_and_oam_quads.h"
 #include "oam_and_renderer.h"
 #include "background_size.h"
+#include "vram_bank_assign_matrix_load_and_blend.h"
 #include "registers.h"
 
 s32 gAffineBgAreaOver;
@@ -61,7 +62,7 @@ void EndCellRender(void) {
     struct CellRenderer *renderer;
 
     renderer = gCurrentCellRenderer;
-    if (renderer->mSurface->mTarget == 0) {
+    if (renderer->mSurface->mTarget == CELL_SURFACE_3D) {
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_POP = 1;
         reg_G3_MTX_MODE = 1;
@@ -93,14 +94,14 @@ void DrawCell(NNSG2dCellDataWithBR *cell) {
     if (gCurrentCellRenderer->mVisible != 0) {
         type = surface->mTarget;
         switch (type) {
-            case 0:
+            case CELL_SURFACE_3D:
                 DrawCellQuads(surface, cell);
                 break;
-            case 1:
-            case 2:
+            case CELL_SURFACE_MAIN_OAM:
+            case CELL_SURFACE_SUB_OAM:
                 DrawCellOam(surface, cell);
                 break;
-            case 3:
+            case CELL_SURFACE_NONE:
                 break;
         }
     }
@@ -138,14 +139,14 @@ void DrawCellWithTransfer(NNSG2dCellDataWithBR *cell, s32 transfer) {
         }
         drawType = surface->mTarget;
         switch (drawType) {
-            case 0:
+            case CELL_SURFACE_3D:
                 DrawCellQuads(surface, cell);
                 break;
-            case 1:
-            case 2:
+            case CELL_SURFACE_MAIN_OAM:
+            case CELL_SURFACE_SUB_OAM:
                 DrawCellOam(surface, cell);
                 break;
-            case 3:
+            case CELL_SURFACE_NONE:
                 break;
         }
     }
@@ -214,10 +215,10 @@ void UploadBgExtPltt(s32 bgIndex, struct PaletteDataView *pltt, struct PaletteSl
     }
     if (slots) {
         switch (pltt->mFmt) {
-            case 3:
+            case QUAD_TEX_PLTT16:
                 size = 0x20;
                 break;
-            case 4:
+            case QUAD_TEX_PLTT256:
                 size = 0x200;
                 break;
             default:
@@ -252,10 +253,10 @@ void UploadBgStdPltt(s32 bgIndex, struct PaletteDataView *pltt, struct PaletteSl
     address = bgIndex <= 3 ? 0x5000000 : 0x5000400;
     if (slots) {
         switch (pltt->mFmt) {
-            case 3:
+            case QUAD_TEX_PLTT16:
                 size = 0x20;
                 break;
-            case 4:
+            case QUAD_TEX_PLTT256:
                 size = 0x200;
                 break;
             default:
@@ -296,7 +297,7 @@ void SetTextBgControl(s32 bgIndex, s32 sizeCode, s32 colorMode, s32 screenBase, 
     extSlot = 0;
     if (bgIndex <= 3) {
         banks = GetBgExtPlttVramBanks();
-        if (banks != 0x20 && banks != 0x10 && banks != 0x60) {
+        if (banks != VRAM_BANK_BIT_F && banks != VRAM_BANK_BIT_E && banks != (VRAM_BANK_BIT_F | VRAM_BANK_BIT_G)) {
             extSlot = 1;
         }
         SetMainBgModeForType(&gTextBgModeTables[number]);
@@ -367,7 +368,7 @@ void UploadBgPalette(s32 bgIndex, struct PaletteDataView *pltt, struct ScreenDat
         UploadBgStdOrExtPltt(bgIndex, extEnabled, pltt, slots);
         return;
     }
-    extended = pltt->mFmt != 3 && format != 1;
+    extended = pltt->mFmt != QUAD_TEX_PLTT16 && format != 1;
     UploadBgStdOrExtPltt(bgIndex, extended, pltt, slots);
 }
 
@@ -395,7 +396,7 @@ void UploadBgChars(s32 bgIndex, struct CharsData *chars, struct CharPosition *po
     offset = 0;
     if (position) {
         s32 tiles = position->mUnk_02 * position->mUnk_04;
-        s32 tileBytes = chars->mTexFormat == 4 ? 0x40 : 0x20;
+        s32 tileBytes = chars->mTexFormat == QUAD_TEX_PLTT256 ? 0x40 : 0x20;
 
         offset = tiles * tileBytes;
     }
@@ -440,13 +441,13 @@ void UploadBgScreen(s32 bgIndex, struct ScreenData *screen) {
 
 void SetupBgControl(s32 bgIndex, s32 format, void *colorMode, s32 width, s32 height, s32 screenBase, s32 charBase) {
     switch (format) {
-        case 0:
+        case SCREEN_FORMAT_TEXT:
             SetupTextBg(bgIndex, colorMode, width, height, screenBase, charBase);
             break;
-        case 1:
+        case SCREEN_FORMAT_AFFINE:
             SetupAffineBg(bgIndex, width, height, screenBase, charBase);
             break;
-        case 2:
+        case SCREEN_FORMAT_AFFINE_EXT:
             SetupAffineExtBg(bgIndex, width, height, screenBase, charBase);
             break;
     }

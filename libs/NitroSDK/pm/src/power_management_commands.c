@@ -343,7 +343,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     reg_OS_IME;
     reg_OS_IME = 1;
     if (trigger & 8) {
-        if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
+        if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT) {
             trigger &= ~8;
         }
     }

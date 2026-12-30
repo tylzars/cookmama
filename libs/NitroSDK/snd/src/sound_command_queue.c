@@ -43,7 +43,7 @@ void SND_CommandInit(void) {
     if (command == NULL) {
         return;
     }
-    command->mId = 29;
+    command->mId = SOUND_COMMAND_ID_PASS_WORK_POINTER;
     command->mArg[0] = (u32) SNDi_SharedWork;
     SND_PushCommand(command);
     SND_FlushCommand(1);

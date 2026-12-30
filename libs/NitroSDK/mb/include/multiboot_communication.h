@@ -81,6 +81,54 @@ enum {
     MULTIBOOT_MODE_CHILD = 2,
 };
 
+// Values of MB_CommPWork.mPCommState.
+enum {
+    MULTIBOOT_PARENT_STARTED = 1,
+    MULTIBOOT_PARENT_CHILD_CONNECTED = 2,
+    MULTIBOOT_PARENT_CHILD_DISCONNECTED = 3,
+    MULTIBOOT_PARENT_CHILD_REFUSED = 4,
+    MULTIBOOT_PARENT_CHILD_ENTERED = 5,
+    MULTIBOOT_PARENT_DOWNLOAD_STARTED = 6,
+    MULTIBOOT_PARENT_DOWNLOAD_DONE = 7,
+    MULTIBOOT_PARENT_BOOT_ACKED = 8,
+    MULTIBOOT_PARENT_CHILD_BOOTED = 9,
+    MULTIBOOT_PARENT_CHILD_REQUESTED = 10,
+    MULTIBOOT_PARENT_ENTRY_FULL = 11,
+    MULTIBOOT_PARENT_CHILD_WAITING = 14,
+};
+
+// What the parent asks of one child (MB_CommPWork.mReq2child).
+enum {
+    MULTIBOOT_CHILD_REQUEST_DOWNLOAD = 2,
+    MULTIBOOT_CHILD_REQUEST_ACCEPT = 3,
+    MULTIBOOT_CHILD_REQUEST_REFUSE = 4,
+    MULTIBOOT_CHILD_REQUEST_BOOT = 5,
+};
+
+// The answers MB_CommResponseRequest takes.
+enum {
+    MULTIBOOT_RESPONSE_REFUSE = 0,
+    MULTIBOOT_RESPONSE_ACCEPT = 1,
+    MULTIBOOT_RESPONSE_SEND = 2,
+    MULTIBOOT_RESPONSE_BOOT = 3,
+};
+
+// Values of MBiCacheInfo.mState.
+enum {
+    MULTIBOOT_CACHE_LOADING = 1,
+    MULTIBOOT_CACHE_LOADED = 2,
+};
+
+// The segments of a downloaded program.
+enum {
+    MULTIBOOT_SEGMENT_MAIN_RAM = 0,
+    MULTIBOOT_SEGMENT_SUB_RAM = 1,
+    MULTIBOOT_SEGMENT_HEADER_AREA = 2,
+};
+
+// Where a child keeps the header of the program it was sent.
+#define MULTIBOOT_HEADER_AREA_ADDRESS 0x027ffe00
+
 typedef struct MBiCacheInfo {
     /* 00 */ u32 mSrc;
     /* 04 */ u32 mLen;

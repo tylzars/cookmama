@@ -5,6 +5,22 @@
 #include "screen_and_palette_unpack.h"
 #include "cell_data_unpack.h"
 #include "background_setup_and_oam_quads.h"
+
+// RendererSurface.mTarget: what the cells of a surface are drawn with.
+enum {
+    CELL_SURFACE_3D = 0,
+    CELL_SURFACE_MAIN_OAM = 1,
+    CELL_SURFACE_SUB_OAM = 2,
+    CELL_SURFACE_NONE = 3,
+};
+
+// CellRenderer.mAffineMode that draws affine sprites at double size.
+#define RENDERER_AFFINE_DOUBLE 2
+
+// Bits of CellRenderer.mFlipFlags, and the mModeBits bit that draws into the first surface only.
+#define RENDERER_FLIP_H 1
+#define RENDERER_FLIP_V 2
+#define RENDERER_MODE_SINGLE_SURFACE 2
 // Affine index of an entry or matrix that has no affine slot.
 #define OAM_NO_AFFINE_INDEX 0xfffe
 

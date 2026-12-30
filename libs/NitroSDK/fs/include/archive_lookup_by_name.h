@@ -3,6 +3,30 @@
 #include "types.h"
 #include "thread_scheduler.h"
 
+// Bits of FSArchive.mFlag.
+enum {
+    ARCHIVE_FLAG_LOADED = 0x2,
+    ARCHIVE_FLAG_TABLES_IN_MEMORY = 0x4,
+    ARCHIVE_FLAG_SUSPENDED = 0x8,
+    ARCHIVE_FLAG_RUNNING = 0x10,
+    ARCHIVE_FLAG_CANCEL_PENDING = 0x20,
+    ARCHIVE_FLAG_SUSPEND_REQUESTED = 0x40,
+    ARCHIVE_FLAG_UNLOADING = 0x80,
+    ARCHIVE_FLAG_ASYNC_COMMAND = 0x100,
+    ARCHIVE_FLAG_SYNC_COMMAND = 0x200,
+};
+
+// Bits of FSArchive.mProcFlag: the commands mProc also wants to see.
+enum {
+    ARCHIVE_PROC_START_RUN = 0x200,
+    ARCHIVE_PROC_STOP_RUN = 0x400,
+};
+
+// FSArchive.mName packs up to three characters; a directory word keeps the id of its parent in the low 12 bits.
+#define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff
+#define ARCHIVE_NAME_DOUBLE_CHAR_MAX 0xff00
+#define FILE_DIR_ID_MASK 0xfff
+
 typedef struct FSArchive FSArchive;
 
 typedef struct FSFileID {

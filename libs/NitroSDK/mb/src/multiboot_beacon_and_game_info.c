@@ -16,25 +16,25 @@ void MBi_ClearSendStatus(void) {
 void MB_SendGameInfoBeacon(s32 ggid, u16 tgid, s32 attr) {
     while (1) {
         switch (mbss.mState) {
-            case 0:
-            case 1:
+            case GAME_INFO_SEND_STATE_IDLE:
+            case GAME_INFO_SEND_STATE_PICK_ENTRY:
                 if (MBi_ReadyBeaconSendStatus() == 0) {
                     return;
                 }
                 break;
-            case 2:
+            case GAME_INFO_SEND_STATE_INIT_FIXED:
                 MBi_InitSendFixedBeacon();
                 break;
-            case 3:
+            case GAME_INFO_SEND_STATE_SEND_FIXED:
                 MBi_SendFixedBeacon(ggid, tgid, attr);
                 return;
-            case 4:
+            case GAME_INFO_SEND_STATE_INIT_VOLATILE:
                 MBi_InitSendVolatBeacon();
                 break;
-            case 5:
+            case GAME_INFO_SEND_STATE_SEND_VOLATILE:
                 MBi_SendVolatBeacon(ggid, tgid, attr);
                 return;
-            case 6:
+            case GAME_INFO_SEND_STATE_NO_ACTION:
                 continue;
             default:
                 break;
@@ -62,14 +62,14 @@ u32 MBi_ReadyBeaconSendStatus(void) {
     mbss.mCurrent = entry;
     MBi_ClearSendStatus();
     mbss.mUnk_0e = mbss.mCurrent->mSeqNoVolat;
-    mbss.mState = 2;
+    mbss.mState = GAME_INFO_SEND_STATE_INIT_FIXED;
     return TRUE;
 }
 
 void MBi_InitSendFixedBeacon(void) {
     GameInfoEntry *entry;
 
-    if (mbss.mState != 2) {
+    if (mbss.mState != GAME_INFO_SEND_STATE_INIT_FIXED) {
         return;
     }
     entry = mbss.mCurrent;
@@ -80,7 +80,7 @@ void MBi_InitSendFixedBeacon(void) {
         mbss.mFlagmentMaxNum = 4;
         mbss.mSrcp = entry->mParent;
     }
-    mbss.mState = 3;
+    mbss.mState = GAME_INFO_SEND_STATE_SEND_FIXED;
 }
 
 void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
@@ -111,7 +111,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     if (mbss.mFlagmentNo < mbss.mFlagmentMaxNum) {
         mbss.mSrcp += 0x62;
     } else {
-        mbss.mState = 4;
+        mbss.mState = GAME_INFO_SEND_STATE_INIT_VOLATILE;
     }
     WM_SetGameInfo(NULL, &gGameInfoBlock, 0x70, ggid, tgid, attr | 3);
 }
@@ -119,5 +119,5 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
 void MBi_InitSendVolatBeacon(void) {
     mbss.mCurrent->mBroadcastedPlayerFlag = 1;
     mbss.mUnk_0e = mbss.mCurrent->mSeqNoVolat;
-    mbss.mState = 5;
+    mbss.mState = GAME_INFO_SEND_STATE_SEND_VOLATILE;
 }

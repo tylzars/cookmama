@@ -3,6 +3,40 @@
 #include "types.h"
 #include "thread_scheduler.h"
 
+// Bits of CARDiCommon.mFlag.
+enum {
+    ACCESS_FLAG_INITIALIZED = 0x1,
+    ACCESS_FLAG_REQUEST_SETUP_STARTED = 0x2,
+    ACCESS_FLAG_BUSY = 0x4,
+    ACCESS_FLAG_TASK_PENDING = 0x8,
+    ACCESS_FLAG_WAKE_WORKER = 0x10,
+    ACCESS_FLAG_REQUEST_PENDING = 0x20,
+    ACCESS_FLAG_STOP_REQUESTED = 0x40,
+    ACCESS_FLAG_TRANSFER_MASK = ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING | ACCESS_FLAG_STOP_REQUESTED,
+};
+
+// Values of CardCommandArg.mResult.
+enum {
+    ACCESS_RESULT_OK = 0,
+    ROM_ACCESS_UNSUPPORTED_TYPE = 3,
+    ACCESS_RESULT_AGAIN = 4,
+    ACCESS_RESULT_STOPPED = 7,
+};
+
+// Sizes of the backup devices CARDi_IdentifyBackupCore accepts.
+enum {
+    BACKUP_DEVICE_SIZE_512B = 0x200,
+    BACKUP_DEVICE_SIZE_8KB = 0x2000,
+    BACKUP_DEVICE_SIZE_64KB = 0x10000,
+    BACKUP_DEVICE_SIZE_256KB = 0x40000,
+    BACKUP_DEVICE_SIZE_512KB = 0x80000,
+    BACKUP_DEVICE_SIZE_1MB = 0x100000,
+};
+
+// Priority of the card worker thread and the last DMA channel a ROM read may use.
+#define ACCESS_TASK_THREAD_PRIORITY 4
+#define ROM_CARD_LAST_DMA_CHANNEL 3
+
 typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
     /* 04 */ s32 mType;

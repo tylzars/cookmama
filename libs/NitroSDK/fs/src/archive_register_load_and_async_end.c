@@ -71,7 +71,7 @@ u32 FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fatSize, u32 fnt, 
     archive->mWrite = write;
     archive->mTable = archive->mRead;
     archive->mLoadMem = 0;
-    archive->mFlag = archive->mFlag | 2;
+    archive->mFlag = archive->mFlag | ARCHIVE_FLAG_LOADED;
     return 1;
 }
 
@@ -106,7 +106,7 @@ s32 FS_LoadArchiveTables(FSArchive *archive, s32 mem, u32 maxSize) {
         archive->mFnt = (u32) fntDst;
         archive->mLoadMem = mem;
         archive->mTable = FSi_ReadMemoryCore;
-        archive->mFlag = archive->mFlag | 4;
+        archive->mFlag = archive->mFlag | ARCHIVE_FLAG_TABLES_IN_MEMORY;
     }
     return totalSize;
 }
@@ -131,9 +131,9 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *archive, s32 result) {
     FSFile *syncFile;
     s32 savedInterrupts;
 
-    if ((archive->mFlag & 0x100) != 0) {
+    if ((archive->mFlag & ARCHIVE_FLAG_ASYNC_COMMAND) != 0) {
         file = archive->mList.mNext;
-        archive->mFlag = archive->mFlag & ~0x100;
+        archive->mFlag = archive->mFlag & ~ARCHIVE_FLAG_ASYNC_COMMAND;
         FSi_ReleaseCommand(file, result);
         next = FSi_NextCommand(archive);
         if (!next) {
@@ -145,7 +145,7 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *archive, s32 result) {
     syncFile = archive->mList.mNext;
     savedInterrupts = OS_DisableInterrupts();
     syncFile->mError = result;
-    archive->mFlag = archive->mFlag & ~0x200;
+    archive->mFlag = archive->mFlag & ~ARCHIVE_FLAG_SYNC_COMMAND;
     OS_WakeupThread(&archive->mSyncQ);
     OS_RestoreInterrupts(savedInterrupts);
 }

@@ -21,7 +21,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     if (mbss.mUnk_0e != mbss.mCurrent->mSeqNoVolat) {
         MBi_InitSendVolatBeacon();
     }
-    gGameInfoBlock.mDataAttr = 2;
+    gGameInfoBlock.mDataAttr = MULTIBOOT_DATA_ATTR_VOLATILE;
     gGameInfoBlock.mSeqNoFixed = mbss.mCurrent->mSeqNoFixed;
     gGameInfoBlock.mSeqNoVolat = mbss.mUnk_0e;
     gGameInfoBlock.mGgid = mbss.mCurrent->mGgid;
@@ -61,7 +61,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     gGameInfoBlock.mChecksum = 0;
     gGameInfoBlock.mChecksum = MBi_calc_cksum(&gGameInfoBlock.mChecksum, 0x68);
     if (mbss.mCurrent->mBroadcastedPlayerFlag == mbss.mCurrent->mNowPlayerFlag) {
-        mbss.mState = 1;
+        mbss.mState = GAME_INFO_SEND_STATE_PICK_ENTRY;
     }
     WM_SetGameInfo(NULL, &gGameInfoBlock, 0x70, ggid, tgid, attr | 3);
     if (sSendVolatCallbackTimming == 1 && sSendVolatCallback != NULL) {

@@ -22,7 +22,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     candidateFile = -1;
     MI_CpuFill8(requestCounts, 0, 16);
     for (aid = 1; aid <= 15; aid++) {
-        if (mbc->mPCommState[aid - 1] == 5) {
+        if (mbc->mPCommState[aid - 1] == MULTIBOOT_PARENT_CHILD_ENTERED) {
             requestCounts[mbc->mChildEntryIndex[aid - 1]]++;
         }
     }
@@ -41,13 +41,13 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     }
     prev_fid = candidateFile;
     for (aid = 1; aid <= 15; aid++) {
-        if (mbc->mPCommState[aid - 1] == 5) {
+        if (mbc->mPCommState[aid - 1] == MULTIBOOT_PARENT_CHILD_ENTERED) {
             if (candidateFile == mbc->mChildEntryIndex[aid - 1]) {
                 childMask = childMask | (1 << aid);
             }
         }
     }
-    message.mType = 3;
+    message.mType = PARENT_MESSAGE_WELCOMED;
     message.mFid = candidateFile;
     sendBlock = MBi_MakeParentSendBuffer(&message, (u8 *) mbc);
     if (sendBlock != NULL) {

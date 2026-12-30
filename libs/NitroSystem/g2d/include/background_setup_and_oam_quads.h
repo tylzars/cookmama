@@ -2,6 +2,20 @@
 
 #include "types.h"
 
+// Fields of an OAM entry read as one word, mAttr01.
+#define OAM_ATTR_Y_MASK 0xff
+#define OAM_ATTR_AFFINE_ON 0x100
+#define OAM_ATTR_AFFINE_DOUBLE 0x300
+#define OAM_ATTR_AFFINE_MASK 0x300
+#define OAM_ATTR_MOSAIC 0x1000
+#define OAM_ATTR_X_MASK 0x1ff0000
+#define OAM_ATTR_AFFINE_INDEX_MASK 0x3e000000
+#define OAM_ATTR_FLIP_MASK 0x30000000
+#define OAM_ATTR_SHAPE_SIZE_MASK 0xc000c000
+
+// The character mapping bits of ImageProxy.mMapping.
+#define OBJ_CHAR_BOUNDARY_MASK 0x700000
+
 struct PackedOam;
 struct TexImageInfo;
 struct TexRect;
@@ -43,6 +57,11 @@ struct TexRect {
     /* 10 */ s32 mWidth;
     /* 14 */ s32 mHeight;
 };
+
+// Values of ScreenData.mFormat.
+#define SCREEN_FORMAT_TEXT 0
+#define SCREEN_FORMAT_AFFINE 1
+#define SCREEN_FORMAT_AFFINE_EXT 2
 
 struct ScreenData {
     /* 0 */ u16 mWidth;

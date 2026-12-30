@@ -2,6 +2,25 @@
 
 #include "types.h"
 
+// MBCommParentBlockHeader.mType.
+enum {
+    PARENT_MESSAGE_LISTENING = 1,
+    PARENT_MESSAGE_TURNED_DOWN = 2,
+    PARENT_MESSAGE_WELCOMED = 3,
+    PARENT_MESSAGE_BEGIN_SEND = 4,
+    PARENT_MESSAGE_SEND_FINISHED = 5,
+    PARENT_MESSAGE_GAVE_UP = 6,
+};
+
+// ChildMessage.mKind.
+enum {
+    CHILD_MESSAGE_REQUEST = 7,
+    CHILD_MESSAGE_ACCEPT_ACK = 8,
+    CHILD_MESSAGE_ACK_WITH_DATA = 9,
+    CHILD_MESSAGE_START_ACK = 10,
+    CHILD_MESSAGE_DONE_ACK = 11,
+};
+
 typedef struct MBCommParentBlockHeader {
     /* 00 */ u8 mType;
     /* 01 */ u8 mPad1;

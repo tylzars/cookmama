@@ -129,7 +129,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *he
     }
     loadWave = loadFlag & 4;
     for (waveArcIndex = 0; waveArcIndex < 4; waveArcIndex++) {
-        if (bankEntry->mWaveArcNo[waveArcIndex] != 0xffff) {
+        if (bankEntry->mWaveArcNo[waveArcIndex] != SOUND_BANK_NO_WAVE_SET) {
             waveEntry = NNS_SndArcGetWaveArcInfo(bankEntry->mWaveArcNo[waveArcIndex]);
             if (waveEntry == NULL) {
                 return NNS_SND_ARC_LOAD_ERROR_INVALID_WAVEARC_NO;

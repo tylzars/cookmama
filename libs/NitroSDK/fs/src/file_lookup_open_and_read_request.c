@@ -14,7 +14,7 @@ void FS_InitFile(FSFile *file) {
     file->mQueue.mTail = NULL;
     file->mQueue.mHead = file->mQueue.mTail;
     file->mArc = NULL;
-    file->mCommand = 0xe;
+    file->mCommand = ARCHIVE_COMMAND_INDEX_UNSET;
     file->mStat = 0;
 }
 
@@ -42,7 +42,7 @@ u32 FSi_FindPath(FSFile *dir, const u8 *path, FileCommandData *fileID, FileComma
                 if (archive == NULL) {
                     return FALSE;
                 }
-                if (((archive->mFlag & 2) ? 1 : 0) == 0) {
+                if (((archive->mFlag & ARCHIVE_FLAG_LOADED) ? 1 : 0) == 0) {
                     return FALSE;
                 }
                 pos.h.mArc = archive;
@@ -115,8 +115,8 @@ BOOL FS_OpenFileDirect(FSFile *file, FSArchive *archive, s32 imageTop, s32 image
     if (FSi_SendCommand(file, 7) == 0) {
         return FALSE;
     }
-    file->mStat = file->mStat | 0x10;
-    file->mStat = file->mStat & ~0x20;
+    file->mStat = file->mStat | FILE_STATUS_BIT_IS_FILE;
+    file->mStat = file->mStat & ~FILE_STATUS_BIT_IS_DIRECTORY;
     return TRUE;
 }
 
@@ -129,7 +129,7 @@ u32 FS_OpenFileFast(FSFile *file, FSFileID fileID) {
     if (FSi_SendCommand(file, 6) == 0) {
         return FALSE;
     }
-    file->mStat |= 0x10;
-    file->mStat &= ~0x20;
+    file->mStat |= FILE_STATUS_BIT_IS_FILE;
+    file->mStat &= ~FILE_STATUS_BIT_IS_DIRECTORY;
     return TRUE;
 }

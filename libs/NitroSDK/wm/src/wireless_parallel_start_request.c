@@ -5,6 +5,7 @@
 #include "card_init_rom_read_and_backup_commands.h"
 #include "frame_heap_alloc_and_archive_files.h"
 #include "vram_load_2d_graphics.h"
+#include "wireless_scan_end.h"
 
 s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, void *sendBuf,
                               u16 sendBufSize, MpParameterBlock *parameterBlock) {
@@ -45,9 +46,9 @@ s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s
             return 6;
         }
     }
-    WMi_SetCallbackTable(14, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_BEGIN_EXCHANGE, callback);
     MIi_CpuClear32(0, &request, 0x30);
-    request.mRequestId = 14;
+    request.mRequestId = WIRELESS_REQUEST_ID_BEGIN_EXCHANGE;
     request.mRecvBuf = recvBuf;
     request.mRecvBufHalfSize = (u32) recvBufSize >> 1;
     request.mSendBuf = sendBuf;

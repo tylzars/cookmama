@@ -45,9 +45,9 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
         return;
     }
     switch (halfData & 0xff) {
-        case 0:
+        case TOUCH_REPLY_STATUS_SUCCESS:
             switch (command) {
-                case 0:
+                case TP_REQUEST_COMMAND_SAMPLING:
                     bufferedData.halfs[0] = SYSTEM_WORK_PTR->mTouchPanel[0];
                     bufferedData.halfs[1] = SYSTEM_WORK_PTR->mTouchPanel[1];
                     gTouchPanelState.mState = 0;
@@ -56,10 +56,10 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
                     gTouchPanelState.mRawSample.mTouch = (u8) bufferedData.e.mTouch;
                     gTouchPanelState.mRawSample.mValidity = (u8) bufferedData.e.mValidity;
                     break;
-                case 1:
-                    gTouchPanelState.mState = 2;
+                case TP_REQUEST_COMMAND_AUTO_ON:
+                    gTouchPanelState.mState = TOUCH_STATE_AUTO_SAMPLING;
                     break;
-                case 2:
+                case TP_REQUEST_COMMAND_AUTO_OFF:
                     gTouchPanelState.mState = 0;
                     break;
             }
@@ -68,13 +68,13 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
                 gTouchPanelState.mCallback(command, 0, 0);
             }
             break;
-        case 4:
+        case TOUCH_REPLY_STATUS_EXCLUSIVE:
             result = 3;
             goto reportError;
-        case 2:
+        case TOUCH_REPLY_STATUS_INVALID_PARAMETER:
             result = 1;
             goto reportError;
-        case 3:
+        case TOUCH_REPLY_STATUS_ILLEGAL_STATUS:
             result = 2;
         reportError:
             gTouchPanelState.mErrorFlags |= 1 << command;
@@ -207,13 +207,13 @@ void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplin
     }
     if ((u8) isSent == 0) {
         OS_RestoreInterrupts(enabled);
-        gTouchPanelState.mErrorFlags |= 2;
+        gTouchPanelState.mErrorFlags |= TOUCH_FLAG_AUTO_ON;
         if (gTouchPanelState.mCallback != 0) {
             gTouchPanelState.mCallback(1, 4, 0);
         }
     } else {
-        gTouchPanelState.mBusyFlags |= 2;
-        gTouchPanelState.mErrorFlags &= ~2;
+        gTouchPanelState.mBusyFlags |= TOUCH_FLAG_AUTO_ON;
+        gTouchPanelState.mErrorFlags &= ~TOUCH_FLAG_AUTO_ON;
         OS_RestoreInterrupts(enabled);
     }
 }
@@ -226,7 +226,7 @@ void GetLatestRawTouchSample(TPData *sample) {
     s32 pos;
     TPData *entry;
 
-    sample->mValidity = 3;
+    sample->mValidity = TOUCH_VALIDITY_INVALID;
     latest = gTouchPanelState.mAutoSampleIndex;
     if (gTouchPanelState.mFrequence == 1 || gTouchPanelState.mAutoSampleBufferCount == 1) {
         *sample = gTouchPanelState.mAutoSampleBuffer[latest];
@@ -242,16 +242,16 @@ void GetLatestRawTouchSample(TPData *sample) {
             *sample = *entry;
             return;
         }
-        if ((sample->mValidity & 1) != 0 && (entry->mValidity & 1) == 0) {
+        if ((sample->mValidity & TOUCH_VALIDITY_INVALID_X) != 0 && (entry->mValidity & TOUCH_VALIDITY_INVALID_X) == 0) {
             sample->mX = entry->mX;
             if (i != 0) {
-                sample->mValidity &= ~1;
+                sample->mValidity &= ~TOUCH_VALIDITY_INVALID_X;
             }
         }
-        if ((sample->mValidity & 2) != 0 && (entry->mValidity & 2) == 0) {
+        if ((sample->mValidity & TOUCH_VALIDITY_INVALID_Y) != 0 && (entry->mValidity & TOUCH_VALIDITY_INVALID_Y) == 0) {
             sample->mY = entry->mY;
             if (i != 0) {
-                sample->mValidity &= ~2;
+                sample->mValidity &= ~TOUCH_VALIDITY_INVALID_Y;
             }
         }
         if (sample->mValidity == 0) {

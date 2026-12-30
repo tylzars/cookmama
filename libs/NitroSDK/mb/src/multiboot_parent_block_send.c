@@ -17,31 +17,31 @@ s32 MBi_CommParentSendData(void) {
     work = mbc;
     for (childNo = 1; childNo <= 15; childNo++) {
         switch (work->mPCommState[childNo - 1]) {
-            case 2:
+            case MULTIBOOT_PARENT_CHILD_CONNECTED:
                 childMasks[0] |= 1 << childNo;
                 break;
-            case 5:
+            case MULTIBOOT_PARENT_CHILD_ENTERED:
                 childMasks[1] |= 1 << childNo;
                 break;
-            case 4:
+            case MULTIBOOT_PARENT_CHILD_REFUSED:
                 childMasks[2] |= 1 << childNo;
                 break;
-            case 8:
+            case MULTIBOOT_PARENT_BOOT_ACKED:
                 childMasks[3] |= 1 << childNo;
                 break;
-            case 11:
+            case MULTIBOOT_PARENT_ENTRY_FULL:
                 childMasks[4] |= 1 << childNo;
                 break;
         }
     }
     if (childMasks[3] != 0) {
-        result = MBi_CommParentSendMsg(5, childMasks[3]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_SEND_FINISHED, childMasks[3]);
     } else if (childMasks[0] != 0) {
-        result = MBi_CommParentSendMsg(1, childMasks[0]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_LISTENING, childMasks[0]);
     } else if (childMasks[4] != 0) {
-        result = MBi_CommParentSendMsg(6, childMasks[4]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_GAVE_UP, childMasks[4]);
     } else if (childMasks[2] != 0) {
-        result = MBi_CommParentSendMsg(2, childMasks[2]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_TURNED_DOWN, childMasks[2]);
     } else if (childMasks[1] != 0) {
         result = MBi_CommParentSendDLFileInfo();
     } else {

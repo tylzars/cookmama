@@ -5,10 +5,6 @@
 #include "cell_drawing_and_background_setup.h"
 #include "oam_size_tables.h"
 
-#define SCREEN_FORMAT_TEXT 0
-#define SCREEN_FORMAT_AFFINE 1
-#define SCREEN_FORMAT_AFFINE_EXT 2
-
 const s32 gTexFormatByColorMode[2] = {3, 4};
 const s32 gPowersOfTwo[8] = {1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80};
 const struct OamTexSizeRow gOamTexSizeS[3] = {{{0, 1, 2, 3}}, {{1, 2, 2, 3}}, {{0, 0, 1, 2}}};
@@ -113,7 +109,7 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
     u16 pltt;
     s32 format;
 
-    shapeSize = oam->mAttr01 & 0xc000c000;
+    shapeSize = oam->mAttr01 & OAM_ATTR_SHAPE_SIZE_MASK;
     size = (u32) (shapeSize & 0xc0000000) >> 0x1e;
     shape = (shapeSize & 0xc000) >> 0xe;
     character = (u16) ((u32) (oam->mAttr2 << 0x16) >> 0x16);
@@ -124,7 +120,7 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
         *(volatile s32 *) 0x40004a8 = (charAddr >> 3) | (image->mTexFormat << 0x1a) | 0x40000000 |
                                       (image->mSizeS << 0x14) | (image->mSizeT << 0x17) |
                                       (image->mColor0Transparent << 0x1d);
-        if (image->mTexFormat == 4) {
+        if (image->mTexFormat == QUAD_TEX_PLTT256) {
             character = (u16) (character >> 1);
         }
         rect->mLeft = (character & (gPowersOfTwo[image->mSizeS] - 1)) << 0xf;
@@ -133,9 +129,10 @@ void SetOamTexture(struct PackedOam *oam, struct TexImageInfo *image, u32 charAd
         shapeRow = shape;
         sizeColumn = size;
         *(volatile s32 *) 0x40004a8 =
-            (image->mTexFormat << 0x1a) | (u32) (charAddr + (character << ((mapping & 0x700000) >> 0x14) + 5)) >> 3 |
-            0x40000000 | (gOamTexSizeS[shapeRow].mSizes[sizeColumn] << 0x14) |
-            (gOamTexSizeT[shapeRow].mSizes[sizeColumn] << 0x17) | (image->mColor0Transparent << 0x1d);
+            (image->mTexFormat << 0x1a) |
+            (u32) (charAddr + (character << ((mapping & OBJ_CHAR_BOUNDARY_MASK) >> 0x14) + 5)) >> 3 | 0x40000000 |
+            (gOamTexSizeS[shapeRow].mSizes[sizeColumn] << 0x14) | (gOamTexSizeT[shapeRow].mSizes[sizeColumn] << 0x17) |
+            (image->mColor0Transparent << 0x1d);
         rect->mLeft = 0;
         rect->mTop = 0;
     }
@@ -185,12 +182,12 @@ s32 GetQuadDepthStep(void) {
 
 static inline s32 GetQuadOamEffect(s32 *attr) {
     s32 attr01 = *attr;
-    s32 effect = attr01 & 0x300;
+    s32 effect = attr01 & OAM_ATTR_AFFINE_MASK;
 
-    if (effect == 0x100 || effect == 0x300) {
+    if (effect == OAM_ATTR_AFFINE_ON || effect == OAM_ATTR_AFFINE_DOUBLE) {
         return effect;
     }
-    return effect | (attr01 & 0x30000000);
+    return effect | (attr01 & OAM_ATTR_FLIP_MASK);
 }
 
 static inline void SendQuadTexCoord(u32 coordT, u32 coordS) {
@@ -206,8 +203,8 @@ void DrawOamQuad(s32 x, s32 y, s32 z, void *oam, struct TexImageInfo *image, s32
 
     SetOamTexture(oam, image, charAddr, plttAddr, &rect);
     effect = GetQuadOamEffect(oam);
-    if (effect == 0x300) {
-        s32 attr = *(s32 *) oam & 0xc000c000;
+    if (effect == OAM_ATTR_AFFINE_DOUBLE) {
+        s32 attr = *(s32 *) oam & OAM_ATTR_SHAPE_SIZE_MASK;
         s32 size = (u32) (attr & 0xc0000000) >> 0x1e;
         s32 shape = (attr & 0xc000) >> 0xe;
         s32 halfWidth = gOamWidths[shape].mSizes[size] >> 1;

@@ -1,5 +1,7 @@
 #include "wireless_scan_start.h"
 #include "wireless_library_init_and_messaging.h"
+#include "wireless_scan_end.h"
+#include "wireless_power_and_parent_setup.h"
 
 s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
     StartScanRequest request;
@@ -15,11 +17,11 @@ s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
     if (param->mScanBuf == NULL) {
         return 6;
     }
-    if (param->mChannel < 1 || param->mChannel > 14) {
+    if (param->mChannel < 1 || param->mChannel > CHANNEL_NUMBER_LIMIT) {
         return 6;
     }
-    WMi_SetCallbackTable(10, callback);
-    request.mApiid = 10;
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_BEGIN_SEARCH, callback);
+    request.mApiid = WIRELESS_REQUEST_ID_BEGIN_SEARCH;
     request.mChannel = param->mChannel;
     request.mScanBuf = param->mScanBuf;
     request.mMaxChannelTime = param->mMaxChannelTime;

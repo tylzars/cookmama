@@ -8,7 +8,7 @@ s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSiz
                  s32 ignoreFatalError) {
     MpParameterBlock parameterBlock;
     MIi_CpuClear32(0, &parameterBlock, 28);
-    parameterBlock.mFlags = 0x1e03;
+    parameterBlock.mFlags = MP_PARAM_SET_FREQUENCIES | MP_PARAM_SET_OPTIONS;
     parameterBlock.mMpFreq = mpFreq;
     parameterBlock.mDefaultRetryCount = defaultRetryCount;
     parameterBlock.mMinPollBmpMode = minPollBmpMode;
@@ -16,7 +16,7 @@ s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSiz
     parameterBlock.mSinglePacketMode = singlePacketMode;
     parameterBlock.mIgnoreFatalError = ignoreFatalError;
     if (fixFreqMode != 0) {
-        parameterBlock.mFlags |= 4;
+        parameterBlock.mFlags |= MP_PARAM_SET_FIXED_FREQUENCY;
         parameterBlock.mFixedFreq = mpFreq;
     }
     return StartMpFromParameterBlock(callback, recvBuf, recvBufSize, sendBuf, (u32) sendBufSize, &parameterBlock);

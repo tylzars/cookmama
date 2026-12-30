@@ -46,16 +46,16 @@ void *OS_GetArenaLo(OSArenaId id) {
 
 void *OS_GetInitArenaHi(s32 arenaId) {
     switch (arenaId) {
-        case 0:
+        case ARENA_SLOT_MAIN_RAM:
             return (void *) 0x23e0000;
-        case 2:
+        case ARENA_SLOT_MAIN_RAM_EXTRA:
             if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return (void *) 0;
             }
             return (void *) 0x2700000;
-        case 3:
+        case ARENA_SLOT_ITCM:
             return (void *) 0x2000000;
-        case 4: {
+        case ARENA_SLOT_DTCM: {
             u32 irqStackBottom = (u32) &OSi_IrqThreadQueue + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
             s32 sysStackSize = (s32) SDK_SYS_STACKSIZE;
 
@@ -72,9 +72,9 @@ void *OS_GetInitArenaHi(s32 arenaId) {
             }
             return (void *) (irqStackBottom - sysStackSize);
         }
-        case 5:
+        case ARENA_SLOT_SHARED:
             return (void *) 0x27ff680;
-        case 6:
+        case ARENA_SLOT_WRAM:
             return (void *) 0x37f8000;
     }
     return (void *) 0;
@@ -82,20 +82,20 @@ void *OS_GetInitArenaHi(s32 arenaId) {
 
 void *OS_GetInitArenaLo(u32 id) {
     switch (id) {
-        case 0:
+        case ARENA_SLOT_MAIN_RAM:
             return (void *) 0x2117500;
-        case 2:
+        case ARENA_SLOT_MAIN_RAM_EXTRA:
             if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return (void *) 0;
             }
             return (void *) 0x23e0000;
-        case 3:
+        case ARENA_SLOT_ITCM:
             return (void *) 0x1ff8320;
-        case 4:
+        case ARENA_SLOT_DTCM:
             return (void *) 0x27e0060;
-        case 5:
+        case ARENA_SLOT_SHARED:
             return (void *) 0x27ff000;
-        case 6:
+        case ARENA_SLOT_WRAM:
             return (void *) 0x37f8000;
     }
     return (void *) 0;

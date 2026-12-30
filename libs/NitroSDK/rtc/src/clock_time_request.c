@@ -12,7 +12,7 @@ RTCResult RTC_GetTimeAsync(RTCTime *time, RTCCallback callback, void *arg) {
     }
     rtcWork.mLock = 1;
     OS_RestoreInterrupts(enabled);
-    rtcWork.mSequence = 1;
+    rtcWork.mSequence = CLOCK_REQUEST_READ_TIME;
     rtcWork.mIndex = 0;
     rtcWork.mBuffer[0] = time;
     rtcWork.mCallback = callback;

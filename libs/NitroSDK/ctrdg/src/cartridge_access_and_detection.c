@@ -27,7 +27,7 @@ BOOL CTRDG_IsExisting(void) {
 
     result = TRUE;
     moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-    if (moduleInfo->mIdHalfword == 0xffff) {
+    if (moduleInfo->mIdHalfword == CARTRIDGE_NO_ID_HALFWORD) {
         return FALSE;
     }
     if (moduleInfo->mDetectPullOut == 1) {
@@ -36,8 +36,10 @@ BOOL CTRDG_IsExisting(void) {
     CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
     cartridge = (CartridgeHeaderBuffer *) HW_CTRDG_ROM;
-    if ((cartridge->mIdSelector == 0x96 && moduleInfo->mIdHalfword != cartridge->mIdHalfword) ||
-        (cartridge->mIdSelector != 0x96 && moduleInfo->mIdHalfword != *(u16 *) (HW_CTRDG_ROM + 0x1fffe)) ||
+    if ((cartridge->mIdSelector == CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
+         moduleInfo->mIdHalfword != cartridge->mIdHalfword) ||
+        (cartridge->mIdSelector != CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
+         moduleInfo->mIdHalfword != *(u16 *) (HW_CTRDG_ROM + 0x1fffe)) ||
         (moduleInfo->mIdWord != cartridge->mIdWord && moduleInfo->mIsAgbCartridge != 0)) {
         result = FALSE;
         moduleInfo->mDetectPullOut = 1;

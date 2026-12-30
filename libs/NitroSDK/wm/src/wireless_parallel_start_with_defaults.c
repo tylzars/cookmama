@@ -7,7 +7,7 @@ s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recv
     MpParameterBlock parameterBlock;
 
     MIi_CpuClear32(0, &parameterBlock, 28);
-    parameterBlock.mFlags = 3;
+    parameterBlock.mFlags = MP_PARAM_SET_FREQUENCIES;
     parameterBlock.mMpFreq = mpFreq;
     parameterBlock.mMpFreqSecond = mpFreq;
     return StartMpFromParameterBlock(messageHandler, recvBuf, recvBufSize, sendBuf, sendBufSize, &parameterBlock);

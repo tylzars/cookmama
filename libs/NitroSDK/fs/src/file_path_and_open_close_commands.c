@@ -3,6 +3,7 @@
 #include "file_read_write_and_directory_commands.h"
 #include "archive_lookup_by_name.h"
 #include "file_lookup_open_and_read_request.h"
+#include "file_open_and_close.h"
 
 u8 gArchivePathDelimiter[4] = ":/";
 
@@ -24,7 +25,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
     arg = &file->mArg;
     FS_InitFile(&searchFile);
     searchFile.mArc = file->mArc;
-    isDirectory = (file->mStat & 0x20) != 0;
+    isDirectory = (file->mStat & FILE_STATUS_BIT_IS_DIRECTORY) != 0;
     if (isDirectory != 0) {
         dirId = file->mProp.h.mOwnId;
         fileIdOrByteCount = 0x10000;
@@ -61,9 +62,9 @@ s32 FSi_GetPathCommand(FSFile *file) {
     }
     if (arg->b.mTotalLen == 0) {
         u32 totalLen = 0;
-        if (archive->mName <= 0xff) {
+        if (archive->mName <= ARCHIVE_NAME_SINGLE_CHAR_MAX) {
             totalLen = totalLen + 1;
-        } else if (archive->mName <= 0xff00) {
+        } else if (archive->mName <= ARCHIVE_NAME_DOUBLE_CHAR_MAX) {
             totalLen = totalLen + 2;
         } else {
             totalLen = totalLen + 3;
@@ -104,9 +105,9 @@ s32 FSi_GetPathCommand(FSFile *file) {
     {
         u32 off = 0;
         u32 byteCount;
-        if (archive->mName <= 0xff) {
+        if (archive->mName <= ARCHIVE_NAME_SINGLE_CHAR_MAX) {
             byteCount = 1;
-        } else if (archive->mName <= 0xff00) {
+        } else if (archive->mName <= ARCHIVE_NAME_DOUBLE_CHAR_MAX) {
             byteCount = 2;
         } else {
             byteCount = 3;

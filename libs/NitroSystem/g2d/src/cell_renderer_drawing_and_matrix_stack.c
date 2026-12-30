@@ -12,6 +12,7 @@
 #include "registers.h"
 #include "fixed_divide_and_reciprocal.h"
 #include "fixed_arctangent.h"
+#include "cell_animation.h"
 
 s32 gDepthStack[32];
 
@@ -96,8 +97,8 @@ void DrawCellOnSurfaces(void *cell) {
 
     renderer = gCurrentRenderer;
     surface = renderer->mSurfaces;
-    if ((renderer->mModeBits & 2) != 0) {
-        if (surface->mTarget != 0) {
+    if ((renderer->mModeBits & RENDERER_MODE_SINGLE_SURFACE) != 0) {
+        if (surface->mTarget != CELL_SURFACE_3D) {
             DrawCellAffine(cell);
         } else {
             DrawCellMtx(renderer, cell);
@@ -106,7 +107,7 @@ void DrawCellOnSurfaces(void *cell) {
     }
     for (; surface != NULL; surface = surface->mNext) {
         if (surface->mEnabled != 0) {
-            if (surface->mTarget != 0) {
+            if (surface->mTarget != CELL_SURFACE_3D) {
                 current = gCurrentRenderer;
                 current->mCurrentSurface = surface;
                 SetRendererSurface(current, surface);
@@ -149,7 +150,7 @@ void DrawCellAnimFrame(NNSG2dCellAnimation *cellAnim) {
         return;
     }
     PushMtxStack();
-    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & 8) != 0) {
+    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & CELL_XFORM_SET_MOVE) != 0) {
         moveY = cellAnim->mSrtCtrl.mTransY;
         moveX = cellAnim->mSrtCtrl.mTransX;
         if (IsRendererFlipH(gCurrentRenderer) != 0) {
@@ -160,10 +161,10 @@ void DrawCellAnimFrame(NNSG2dCellAnimation *cellAnim) {
         }
         TranslateMtxStack(moveX << 0xc, moveY << 0xc, 0);
     }
-    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & 4) != 0) {
+    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & CELL_XFORM_SET_ROT_Z) != 0) {
         RotateMtxStack(FX_SinIdx(cellAnim->mSrtCtrl.mRotZ), FX_CosIdx(cellAnim->mSrtCtrl.mRotZ));
     }
-    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & 2) != 0) {
+    if ((cellAnim->mSrtCtrl.mSRTEnableFlag & CELL_XFORM_SET_SCALE) != 0) {
         ScaleMtxStack(cellAnim->mSrtCtrl.mScaleX, cellAnim->mSrtCtrl.mScaleY, 0x1000);
     }
     DrawCellWithHandle(cell, cellAnim->mCellTransferStateHandle);
@@ -209,7 +210,7 @@ void AddRendererSurface(struct CellRenderer *renderer, struct RendererSurface *s
 void InitRendererSurface(struct RendererSurface *surface) {
     MIi_CpuClear16(0, surface, 0x48);
     surface->mEnabled = TRUE;
-    surface->mTarget = 3;
+    surface->mTarget = CELL_SURFACE_NONE;
     surface->mBeforeCellCallback = RunBeforeCellCallbacks;
     surface->mAfterCellCallback = RunAfterCellCallback;
     surface->mBeforeOamCallback = OverwriteOamAndRunCallback;
@@ -253,7 +254,7 @@ void StopRendererDraw(void) {
         if ((flags & 1) != 0) {
             gTranslateOnly = FALSE;
         }
-        if ((flags & 2) != 0) {
+        if ((flags & RENDERER_MODE_SINGLE_SURFACE) != 0) {
             renderer->mCurrentSurface = NULL;
             EndCellRender();
         }

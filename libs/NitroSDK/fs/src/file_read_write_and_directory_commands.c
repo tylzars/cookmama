@@ -4,6 +4,8 @@
 #include "file_path_and_open_close_commands.h"
 #include "path_name_compare_ignoring_case.h"
 #include "archive_lookup_by_name.h"
+#include "file_open_and_close.h"
+#include "synchronous_archive_command.h"
 
 void FSi_ReadTable(FSiSyncReadParam *param, void *dst, s32 len) {
     FSArchive *archive;
@@ -12,20 +14,20 @@ void FSi_ReadTable(FSiSyncReadParam *param, void *dst, s32 len) {
     OSThreadQueue *syncQ;
 
     archive = param->mArc;
-    archive->mFlag = archive->mFlag | 0x200;
+    archive->mFlag = archive->mFlag | ARCHIVE_FLAG_SYNC_COMMAND;
     result = archive->mTable(archive, dst, param->mPos, len);
     switch (result) {
-        case 0:
-        case 1:
-            archive->mFlag = archive->mFlag & ~0x200;
+        case ARCHIVE_COMMAND_RESULT_SUCCESS:
+        case ARCHIVE_COMMAND_RESULT_FAILED:
+            archive->mFlag = archive->mFlag & ~ARCHIVE_FLAG_SYNC_COMMAND;
             break;
-        case 6:
+        case ARCHIVE_COMMAND_RESULT_RUNNING_IN_BACKGROUND:
             savedInterrupts = OS_DisableInterrupts();
-            if ((archive->mFlag & 0x200) != 0) {
+            if ((archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND) != 0) {
                 syncQ = &archive->mSyncQ;
                 do {
                     OS_SleepThread(syncQ);
-                } while ((archive->mFlag & 0x200) != 0);
+                } while ((archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND) != 0);
             }
             OS_RestoreInterrupts(savedInterrupts);
             break;
@@ -86,7 +88,7 @@ s32 FSi_SeekDirCommand(FSFile *dir) {
         dir->mProp.h.mIndex = tableEntry.mIndex;
         dir->mProp.h.mPos = archive->mFnt + tableEntry.mStart;
     }
-    dir->mParentId = tableEntry.mParent & 0xfff;
+    dir->mParentId = tableEntry.mParent & FILE_DIR_ID_MASK;
     return 0;
 }
 

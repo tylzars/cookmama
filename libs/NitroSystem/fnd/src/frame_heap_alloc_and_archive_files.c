@@ -1,4 +1,5 @@
 #include "frame_heap_alloc_and_archive_files.h"
+#include "heap_header_and_linked_list.h"
 
 void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
     u8 *block;
@@ -12,7 +13,7 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
         return 0;
     }
     usedSize = blockEnd - oldHead;
-    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
+    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
         MIi_CpuClear32(0, oldHead, usedSize);
     }
     frmHeap->mHeadAllocator = blockEnd;
@@ -29,7 +30,7 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
         return 0;
     }
     usedSize = oldTail - block;
-    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
+    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
         AllocFromTail__inline(0, block, usedSize);
     }
     frmHeap->mTailAllocator = block;

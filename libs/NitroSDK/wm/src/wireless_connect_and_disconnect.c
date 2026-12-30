@@ -4,6 +4,7 @@
 #include "card_init_rom_read_and_backup_commands.h"
 #include "card_rom_read_by_dma_or_cpu.h"
 #include "wireless_library_init_and_messaging.h"
+#include "wireless_scan_end.h"
 
 s32 WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
     s32 checkResult;
@@ -23,8 +24,8 @@ s32 WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, 
     work = WMi_GetSystemWork();
     work->mOwnAid = 0;
     work->mConnectedAidBitmap = 0;
-    WMi_SetCallbackTable(0xc, callback);
-    request.mApiid = 0xc;
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ENTER_HOST, callback);
+    request.mApiid = WIRELESS_REQUEST_ID_ENTER_HOST;
     request.mPInfo = pInfo;
     if (ssid != NULL) {
         MI_CpuCopy8(ssid, &requestTail, sizeof(requestTail.mSsid));
@@ -51,7 +52,7 @@ s32 WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
         return result;
     }
     status = work->mStatusArea;
-    if (status->mState == 7 || status->mState == 9) {
+    if (status->mState == WIRELESS_UNIT_PHASE_PARENT_STARTED || status->mState == WIRELESS_UNIT_PHASE_PARENT_WITH_MP) {
         if (aid < 1 || aid > 15) {
             return 6;
         }

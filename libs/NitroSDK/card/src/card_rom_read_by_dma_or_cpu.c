@@ -27,13 +27,13 @@ static inline void card_end_request(void) {
     s32 enabled;
 
     CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
-    common->mCmd->mResult = 0;
+    common->mCmd->mResult = ACCESS_RESULT_OK;
     callback = common->mCallback;
     callbackArg = common->mCallbackArg;
     enabled = OS_DisableInterrupts();
-    common->mFlag &= ~0x4c;
+    common->mFlag &= ~ACCESS_FLAG_TRANSFER_MASK;
     OS_WakeupThread(&common->mBusyQ);
-    if ((common->mFlag & 0x10) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect(&common->mThread);
     }
     OS_RestoreInterrupts(enabled);
@@ -67,7 +67,7 @@ s32 CARDi_TryReadCardDma(struct CARDRomStat *romStat) {
     s32 inTcm;
     u32 inItcmOrSaved;
 
-    if ((dst & 3) == 0 && common->mDma <= 3) {
+    if ((dst & 3) == 0 && common->mDma <= ROM_CARD_LAST_DMA_CHANNEL) {
         dtcm = OS_GetDTCMAddress();
         inTcm = 1;
         inItcmOrSaved = isAsync;

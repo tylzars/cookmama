@@ -74,8 +74,8 @@ s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThres
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(30, callback);
-    request.mApiid = 30;
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_MEASURE_CHANNEL, callback);
+    request.mApiid = WIRELESS_REQUEST_ID_MEASURE_CHANNEL;
     request.mCcaMode = ccaMode;
     request.mEdThreshold = edThreshold;
     request.mChannel = channel;

@@ -32,12 +32,6 @@ extern s32 gMultiBootAutoDownload;
 extern struct MultiBootParentHeader gMultiBootHeader;
 extern u8 gMultiBootWork[0xb100];
 
-// Answers to a multiboot child (MB_CommResponseRequest).
-#define MULTIBOOT_RESPONSE_SEND 2
-#define MULTIBOOT_RESPONSE_BOOT 3
-#define MULTIBOOT_RESPONSE_ACCEPT 1
-#define MULTIBOOT_RESPONSE_REFUSE 0
-
 // What GetMultiBootChildState returns.
 #define MULTIBOOT_CHILD_NONE 0
 #define MULTIBOOT_CHILD_CONNECTED 1
@@ -46,6 +40,7 @@ extern u8 gMultiBootWork[0xb100];
 #define MULTIBOOT_CHILD_DOWNLOADING 4
 #define MULTIBOOT_CHILD_SENT 5
 #define MULTIBOOT_CHILD_BOOTED 6
+
 void StopDownloadWireless(void);
 void BootMultiBootChild(s32 aid, s32 dropOthers);
 void StartMultiBootDownloads(void);

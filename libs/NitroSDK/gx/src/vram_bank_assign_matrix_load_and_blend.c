@@ -51,66 +51,66 @@ void GX_SetBankForBG(s32 bg) {
     gVramBankMasks.mLcdc = ~bg & (prevLcdc | prevBg);
     gVramBankMasks.mBg = bg;
     switch (bg) {
-        case 8:
+        case VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_D = 0x81;
             break;
-        case 12:
+        case VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_D = 0x89;
-        case 4:
+        case VRAM_BANK_BIT_C:
             reg_GX_VRAMCNT_C = 0x81;
             break;
-        case 14:
+        case VRAM_BANK_BIT_B | VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_D = 0x91;
-        case 6:
+        case VRAM_BANK_BIT_B | VRAM_BANK_BIT_C:
             reg_GX_VRAMCNT_C = 0x89;
-        case 2:
+        case VRAM_BANK_BIT_B:
             reg_GX_VRAMCNT_B = 0x81;
             break;
-        case 15:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B | VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_D = 0x99;
-        case 7:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B | VRAM_BANK_BIT_C:
             reg_GX_VRAMCNT_C = 0x91;
-        case 3:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B:
             reg_GX_VRAMCNT_B = 0x89;
-        case 1:
+        case VRAM_BANK_BIT_A:
             reg_GX_VRAMCNT_A = 0x81;
             break;
-        case 11:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_A = 0x81;
             reg_GX_VRAMCNT_B = 0x89;
             reg_GX_VRAMCNT_D = 0x91;
             break;
-        case 13:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_D = 0x91;
-        case 5:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_C:
             reg_GX_VRAMCNT_A = 0x81;
             reg_GX_VRAMCNT_C = 0x89;
             break;
-        case 9:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_A = 0x81;
             reg_GX_VRAMCNT_D = 0x89;
             break;
-        case 10:
+        case VRAM_BANK_BIT_B | VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_B = 0x81;
             reg_GX_VRAMCNT_D = 0x89;
             break;
-        case 112:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x99;
-        case 48:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x91;
-        case 16:
+        case VRAM_BANK_BIT_E:
             reg_GX_VRAMCNT_E = 0x81;
             break;
-        case 80:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x91;
             reg_GX_VRAMCNT_E = 0x81;
             break;
-        case 96:
+        case VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x89;
-        case 32:
+        case VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x81;
             break;
-        case 64:
+        case VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x81;
             break;
     }
@@ -121,33 +121,33 @@ void GX_SetBankForOBJ(s32 obj) {
     gVramBankMasks.mLcdc = ~obj & (gVramBankMasks.mLcdc | gVramBankMasks.mObj);
     gVramBankMasks.mObj = obj;
     switch (obj) {
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             break;
-        case 0x40:
+        case VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x82;
             break;
-        case 3:
+        case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B:
             reg_GX_VRAMCNT_B = 0x8a;
-        case 1:
+        case VRAM_BANK_BIT_A:
             reg_GX_VRAMCNT_A = 0x82;
             break;
-        case 2:
+        case VRAM_BANK_BIT_B:
             reg_GX_VRAMCNT_B = 0x82;
             break;
-        case 0x70:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x9a;
-        case 0x30:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x92;
-        case 0x10:
+        case VRAM_BANK_BIT_E:
             reg_GX_VRAMCNT_E = 0x82;
             break;
-        case 0x50:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x92;
             reg_GX_VRAMCNT_E = 0x82;
             break;
-        case 0x60:
+        case VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x8a;
-        case 0x20:
+        case VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x82;
             break;
     }
@@ -158,20 +158,20 @@ void GX_SetBankForBGExtPltt(s32 bgExtPltt) {
     gVramBankMasks.mLcdc = ~bgExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mBgExtPltt);
     gVramBankMasks.mBgExtPltt = bgExtPltt;
     switch (bgExtPltt) {
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             reg_GX_DISPCNT &= ~0x40000000;
             break;
-        case 0x10:
+        case VRAM_BANK_BIT_E:
             reg_GX_DISPCNT |= 0x40000000;
             reg_GX_VRAMCNT_E = 0x84;
             break;
-        case 0x40:
+        case VRAM_BANK_BIT_G:
             reg_GX_DISPCNT |= 0x40000000;
             reg_GX_VRAMCNT_G = 0x8c;
             break;
-        case 0x60:
+        case VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x8c;
-        case 0x20:
+        case VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x84;
             reg_GX_DISPCNT |= 0x40000000;
             break;
@@ -183,15 +183,15 @@ void GX_SetBankForOBJExtPltt(s32 objExtPltt) {
     gVramBankMasks.mLcdc = ~objExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mObjExtPltt);
     gVramBankMasks.mObjExtPltt = objExtPltt;
     switch (objExtPltt) {
-        case 0x20:
+        case VRAM_BANK_BIT_F:
             reg_GX_DISPCNT |= 0x80000000;
             reg_GX_VRAMCNT_F = 0x85;
             break;
-        case 0x40:
+        case VRAM_BANK_BIT_G:
             reg_GX_DISPCNT |= 0x80000000;
             reg_GX_VRAMCNT_G = 0x85;
             break;
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             reg_GX_DISPCNT &= ~0x80000000;
             break;
     }
@@ -206,50 +206,50 @@ void GX_SetBankForTex(s32 tex) {
     } else {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 1;
         switch (tex) {
-            case 5:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_C:
                 reg_GX_VRAMCNT_A = 0x83;
                 reg_GX_VRAMCNT_C = 0x8b;
                 break;
-            case 9:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_A = 0x83;
                 reg_GX_VRAMCNT_D = 0x8b;
                 break;
-            case 10:
+            case VRAM_BANK_BIT_B | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_B = 0x83;
                 reg_GX_VRAMCNT_D = 0x8b;
                 break;
-            case 11:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_A = 0x83;
                 reg_GX_VRAMCNT_B = 0x8b;
                 reg_GX_VRAMCNT_D = 0x93;
                 break;
-            case 13:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_A = 0x83;
                 reg_GX_VRAMCNT_C = 0x8b;
                 reg_GX_VRAMCNT_D = 0x93;
                 break;
-            case 8:
+            case VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_D = 0x83;
                 break;
-            case 12:
+            case VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_D = 0x8b;
-            case 4:
+            case VRAM_BANK_BIT_C:
                 reg_GX_VRAMCNT_C = 0x83;
                 break;
-            case 14:
+            case VRAM_BANK_BIT_B | VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_D = 0x93;
-            case 6:
+            case VRAM_BANK_BIT_B | VRAM_BANK_BIT_C:
                 reg_GX_VRAMCNT_C = 0x8b;
-            case 2:
+            case VRAM_BANK_BIT_B:
                 reg_GX_VRAMCNT_B = 0x83;
                 break;
-            case 15:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B | VRAM_BANK_BIT_C | VRAM_BANK_BIT_D:
                 reg_GX_VRAMCNT_D = 0x9b;
-            case 7:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B | VRAM_BANK_BIT_C:
                 reg_GX_VRAMCNT_C = 0x93;
-            case 3:
+            case VRAM_BANK_BIT_A | VRAM_BANK_BIT_B:
                 reg_GX_VRAMCNT_B = 0x8b;
-            case 1:
+            case VRAM_BANK_BIT_A:
                 reg_GX_VRAMCNT_A = 0x83;
                 break;
         }
@@ -261,22 +261,22 @@ void GX_SetBankForTexPltt(s32 texPltt) {
     gVramBankMasks.mLcdc = ~texPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mTexPltt);
     gVramBankMasks.mTexPltt = texPltt;
     switch (texPltt) {
-        case 0x40:
+        case VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x83;
             break;
-        case 0x60:
+        case VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x8b;
-        case 0x20:
+        case VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x83;
             break;
-        case 0x70:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_F | VRAM_BANK_BIT_G:
             reg_GX_VRAMCNT_G = 0x9b;
-        case 0x30:
+        case VRAM_BANK_BIT_E | VRAM_BANK_BIT_F:
             reg_GX_VRAMCNT_F = 0x93;
-        case 0x10:
+        case VRAM_BANK_BIT_E:
             reg_GX_VRAMCNT_E = 0x83;
             break;
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             break;
     }
     GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
@@ -291,14 +291,14 @@ void GX_SetBankForSubBG(s32 subBg) {
     gVramBankMasks.mLcdc = ~subBg & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBg);
     gVramBankMasks.mSubBg = subBg;
     switch (subBg) {
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             break;
-        case 4:
+        case VRAM_BANK_BIT_C:
             reg_GX_VRAMCNT_C = 0x84;
             break;
-        case 0x180:
+        case VRAM_BANK_BIT_H | VRAM_BANK_BIT_I:
             reg_GX_VRAMCNT_I = 0x81;
-        case 0x80:
+        case VRAM_BANK_BIT_H:
             reg_GX_VRAMCNT_H = 0x81;
             break;
     }
@@ -309,12 +309,12 @@ void GX_SetBankForSubOBJ(s32 subObj) {
     gVramBankMasks.mLcdc = ~subObj & (gVramBankMasks.mLcdc | gVramBankMasks.mSubObj);
     gVramBankMasks.mSubObj = subObj;
     switch (subObj) {
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             break;
-        case 0x100:
+        case VRAM_BANK_BIT_I:
             reg_GX_VRAMCNT_I = 0x82;
             break;
-        case 8:
+        case VRAM_BANK_BIT_D:
             reg_GX_VRAMCNT_D = 0x84;
             break;
     }
@@ -325,11 +325,11 @@ void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt) {
     gVramBankMasks.mLcdc = ~subBgExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBgExtPltt);
     gVramBankMasks.mSubBgExtPltt = subBgExtPltt;
     switch (subBgExtPltt) {
-        case 0x80:
+        case VRAM_BANK_BIT_H:
             reg_GXS_DB_DISPCNT |= 0x40000000;
             reg_GX_VRAMCNT_H = 0x82;
             break;
-        case 0:
+        case VRAM_BANK_BIT_NONE:
             reg_GXS_DB_DISPCNT &= ~0x40000000;
             break;
     }
@@ -340,7 +340,7 @@ void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt) {
     gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mSubObjExtPltt) & ~subObjExtPltt;
     gVramBankMasks.mSubObjExtPltt = subObjExtPltt;
     if (subObjExtPltt != 0) {
-        if (subObjExtPltt == 0x100) {
+        if (subObjExtPltt == VRAM_BANK_BIT_I) {
             reg_GXS_DB_DISPCNT |= 0x80000000;
             reg_GX_VRAMCNT_I = 0x83;
         }

@@ -15,7 +15,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
     u32 size;
 
     switch (*kindWord) {
-        case 0:
+        case MULTIBOOT_SEGMENT_MAIN_RAM:
             pair = source->mMainRamRange;
             if (pair[0] >= 0x02000000 && pair[0] < 0x022c0000 && pair[0] + pair[1] <= 0x022c0000) {
                 range->mSize = pair[1];
@@ -26,7 +26,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
             }
             OS_Terminate();
             return;
-        case 1:
+        case MULTIBOOT_SEGMENT_SUB_RAM:
             pair = source->mSubRamRange;
             address = pair[0];
             size = pair[1];
@@ -63,9 +63,9 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
             }
             range->mTarget = 1;
             return;
-        case 2:
+        case MULTIBOOT_SEGMENT_HEADER_AREA:
             range->mSize = 352;
-            range->mLoadAddr = 0x027ffe00;
+            range->mLoadAddr = MULTIBOOT_HEADER_AREA_ADDRESS;
             range->mRecvAddr = range->mLoadAddr;
             range->mTarget = 0;
             return;
@@ -145,17 +145,17 @@ BOOL MBi_get_blockinfo(MultibootBlockInfo *result, DownloadBlockTable *chunkTabl
 
 BOOL MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {
     switch (MBi_defaultLoadSegList[rangeIndex]) {
-        case 2:
+        case MULTIBOOT_SEGMENT_HEADER_AREA:
             if (address >= 0x027ffe00 && address + size <= 0x027fff60) {
                 return TRUE;
             }
             break;
-        case 0:
+        case MULTIBOOT_SEGMENT_MAIN_RAM:
             if (address >= 0x02000000 && address + size <= 0x022c0000) {
                 return TRUE;
             }
             break;
-        case 1:
+        case MULTIBOOT_SEGMENT_SUB_RAM:
             if (address >= 0x022c0000 && address + size <= 0x02300000) {
                 return TRUE;
             }
@@ -173,10 +173,10 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     u32 end;
 
     switch (MBi_defaultLoadSegList[rangeIndex]) {
-        case 0:
-        case 2:
+        case MULTIBOOT_SEGMENT_MAIN_RAM:
+        case MULTIBOOT_SEGMENT_HEADER_AREA:
             return MBi_IsAbleToRecv(rangeIndex, address, size);
-        case 1:
+        case MULTIBOOT_SEGMENT_SUB_RAM:
             if (address >= 0x02000000 && address < 0x023fe800) {
                 end = address + size;
                 if (address < 0x02300000) {
