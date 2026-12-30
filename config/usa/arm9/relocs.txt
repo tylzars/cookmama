@@ -10,7 +10,6 @@ from:0x020008ec kind:arm_call to:0x0201662c module:main
 from:0x020008fc kind:load to:0x027e0000 module:dtcm
 from:0x02000914 kind:load to:0x01ff8000 module:itcm
 from:0x02000918 kind:load to:0x02000b88 module:main
-from:0x02000b20 kind:load to:0x027e0021 module:dtcm
 from:0x02000b28 kind:load to:0x027e0000 module:dtcm
 from:0x02000b4c kind:load to:0x020c2ec0 module:main
 from:0x02000b50 kind:load to:0x020c2ed8 module:main
@@ -2000,11 +1999,6 @@ from:0x020152ec kind:load to:0x02015054 module:main
 from:0x020152f0 kind:load to:0x02014ff4 module:main
 from:0x020152f4 kind:load to:0x020c6180 module:main
 from:0x0201534c kind:arm_call to:0x02015378 module:main
-from:0x02015c2c kind:arm_branch to:0x02015bc0 module:main
-from:0x02015dd4 kind:arm_branch to:0x02015d54 module:main
-from:0x02015f7c kind:arm_branch to:0x02015efc module:main
-from:0x02016050 kind:arm_call to:0x0201643c module:main
-from:0x020160b4 kind:arm_call to:0x02016228 module:main
 from:0x02016658 kind:link_time_const(ARM9_CTOR_START)
 from:0x02016664 kind:arm_call to:0x0201801c module:main
 from:0x02016678 kind:arm_call to:0x02018004 module:main

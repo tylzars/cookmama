@@ -10,6 +10,11 @@ libs/NitroSDK/mi/src/asm_02000000.s:
     .text       start:0x02000000 end:0x02000800
 
 // provisional: file name and boundaries
+src/main/program_entry.s:
+    complete
+    .text       start:0x02000800 end:0x02000920
+
+// provisional: file name and boundaries
 src/main/asm_02000920.s:
     complete
     .text       start:0x02000920 end:0x02000934
