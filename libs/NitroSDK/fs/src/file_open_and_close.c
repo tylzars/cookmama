@@ -1,7 +1,6 @@
+#include "archive_init_and_command_send.h"
 #include "file_open_and_close.h"
 #include "file_lookup_open_and_read_request.h"
-
-u32 FSi_SendCommand(FSFile *file, u32 command);
 
 BOOL FS_OpenFile(FSFile *file, const char *path) {
     FSFileID fileID;

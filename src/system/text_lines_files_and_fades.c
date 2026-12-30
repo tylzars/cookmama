@@ -156,8 +156,8 @@ NNSG2dBinaryFileHeader *StartFileLoad(char *path, s32 fromEnd) {
         OS_Terminate();
     }
     MemsetWrapper(&gFileSlots[index], 0, 0x50);
-    FS_InitFile((FSFile *) &gFileSlots[index].mFile);
-    if (FS_OpenFile((FSFile *) &gFileSlots[index].mFile, (char *) fullPath) != 0) {
+    FS_InitFile(&gFileSlots[index].mFile);
+    if (FS_OpenFile(&gFileSlots[index].mFile, (char *) fullPath) != 0) {
         size = gFileSlots[index].mFile.mProp.p.mUnk_08 - gFileSlots[index].mFile.mProp.p.mUnk_04;
         if (fromEnd == 0) {
             gFileSlots[index].mData = AllocMemory(size, 0, 0x10);

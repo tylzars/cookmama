@@ -1,11 +1,10 @@
 #include "wireless_parallel_start.h"
 #include "wireless_parallel_start_with_defaults.h"
 #include "wireless_parallel_start_request.h"
+#include "frame_heap_alloc_and_archive_files.h"
 
-void MIi_CpuClear32(u32 data, void *destp, u32 size);
-
-s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, u32 sendBuf, u16 sendBufSize, u16 mpFreq,
-                 u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
+s32 WM_StartMPEx(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, void *sendBuf, u16 sendBufSize,
+                 u16 mpFreq, u16 defaultRetryCount, s32 minPollBmpMode, s32 singlePacketMode, s32 fixFreqMode,
                  s32 ignoreFatalError) {
     MpParameterBlock parameterBlock;
     MIi_CpuClear32(0, &parameterBlock, 28);

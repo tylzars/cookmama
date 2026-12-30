@@ -10,3 +10,8 @@
 void NNSi_SndPlayerInit(void);
 void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index);
 void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number);
+
+extern NNSFndList sPrioList;
+extern NNSFndList sFreeSeqPlayerList;
+extern NNSSndPlayer sPlayer[32];
+extern NNSSndSeqPlayer sSeqPlayer[16];

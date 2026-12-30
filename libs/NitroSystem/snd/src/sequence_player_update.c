@@ -1,14 +1,13 @@
+#include "sequence_prepare_and_start_commands.h"
+#include "sound_shared_work_status.h"
 #include "sequence_player_update.h"
 #include "sound_player_channel_and_data_commands.h"
 #include "sound_command_queue.h"
 #include "sound_system_init_and_update.h"
+#include "sequence_number_and_player_setup.h"
+#include "sound_archive_stream_player.h"
+#include "sound_fader_value.h"
 #include "heap_header_and_linked_list.h"
-
-extern NNSFndList sPrioList;
-s32 NNSi_SndFaderGet(NNSSndFader *fade);
-void SND_StartPreparedSeq(int playerNo);
-u32 SND_GetPlayerStatus(void);
-extern const s16 gVolumeDecibelTable[128];
 
 // Updates every busy sequence player: marks the started ones, shuts down the finished ones, steps the fader and
 // sets the player volume from the volume factors.

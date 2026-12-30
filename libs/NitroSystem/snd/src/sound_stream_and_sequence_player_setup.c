@@ -1,26 +1,16 @@
+#include "sound_player_channel_and_data_commands.h"
+#include "sound_command_queue.h"
+#include "sound_system_init_and_update.h"
+#include "sequence_number_and_player_setup.h"
 #include "sound_stream_and_sequence_player_setup.h"
+#include "wave_loading_and_sound_heap_creation.h"
+#include "heap_header_and_linked_list.h"
+#include "finished_command_and_player_status.h"
+#include "power_management_commands.h"
+#include "sound_heap_allocation_and_levels.h"
 
-void NNS_SndUnlockChannel(u32 channels);
-void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 NNSSndStrmChannel sStrmChannel[16];
-void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
-u16 SND_CalcChannelVolume(s32 dB);
-s32 SND_GetCurrentCommandTag(void);
-BOOL SND_FlushCommand(u32 flags);
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
-void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
-void SND_WaitForCommandProc(u32 tag);
 NNSFndList sStrmList;
-void NNS_SndFreeAlarm(s32 alarm);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-extern NNSSndPlayer sPlayer[32];
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 // Unlocks the channels of the stream.
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {

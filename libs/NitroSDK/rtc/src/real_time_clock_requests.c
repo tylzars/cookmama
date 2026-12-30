@@ -1,6 +1,5 @@
+#include "clock_init_and_status_write.h"
 #include "real_time_clock_requests.h"
-
-extern RTCWork rtcWork;
 
 u32 RtcBCD2HEX(u32 bcd) {
     u32 hex;

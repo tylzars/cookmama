@@ -196,7 +196,7 @@ void MBi_ParentCallback(WirelessMessage *result) {
                         }
                         MBi_CheckWmErrcode(0xe,
                                            WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mReceiveBuffer,
-                                                        p_mbi_param->mReceiveBufferSize, (u32) p_mbi_param->mSendBuffer,
+                                                        p_mbi_param->mReceiveBufferSize, p_mbi_param->mSendBuffer,
                                                         p_mbi_param->mSendBufferSize, flag, 0, 0, 0, 1, 1));
                         return;
                     }
@@ -475,7 +475,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                         return;
                     }
                     MBi_CheckWmErrcode(0xe, WM_StartMPEx(MBi_ChildCallback, work->mReceiveBuffer,
-                                                         work->mReceiveBufferSize, (u32) work->mSendBuffer,
+                                                         work->mReceiveBufferSize, work->mSendBuffer,
                                                          work->mSendBufferSize, work->mContSend == 0, 0, 0, 0, 1, 1));
                     return;
                 case 9:
@@ -718,7 +718,7 @@ s32 MBi_StartParentCore(u16 channel) {
     }
     mbc->mEntryCount = 0;
     MIi_CpuClear16(0, mbc->mFileInfo, 0x5d40);
-    MI_CpuFill8(mbc->mReq2child, 0, 0x1e);
+    MI_CpuFill8(mbc->mReq2child, 0, sizeof(mbc->mReq2child));
     p_mbi_param->mMode = 1;
     p_mbi_param->mCallback = (void (*)(s32, void *)) MBi_CommParentCallback;
     p_mbi_param->mCommandCallback = MBi_ParentCallback;
@@ -791,7 +791,7 @@ void MB_DisconnectChild(u32 childIndex) {
     s32 slotIndex;
     u16 childBmp;
     u32 pollBmp;
-    WM_Disconnect((WirelessMessageCallback) MBi_ParentCallback, childIndex);
+    WM_Disconnect(MBi_ParentCallback, childIndex);
     if (childIndex == 0) {
         return;
     }

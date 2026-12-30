@@ -51,6 +51,7 @@
 #define reg_GX_VRAMCNT_E (*(vu8 *) 0x04000244)
 #define reg_GX_VRAMCNT_F (*(vu8 *) 0x04000245)
 #define reg_GX_VRAMCNT_G (*(vu8 *) 0x04000246)
+#define reg_GX_VRAMCNT_WRAM (*(vu8 *) 0x04000247)
 #define reg_GX_VRAMCNT_H (*(vu8 *) 0x04000248)
 #define reg_GX_VRAM_HI_CNT (*(vu16 *) 0x04000248)
 #define reg_GX_VRAMCNT_I (*(vu8 *) 0x04000249)

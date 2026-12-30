@@ -1,9 +1,8 @@
+#include "archive_register_load_and_command_queue.h"
+#include "file_command_translation.h"
 #include "synchronous_archive_command.h"
-
-s32 FSi_TranslateCommand(FSFile *file, u32 command);
-FSFile *FSi_NextCommand(FSArchive *archive);
-void FSi_ExecuteAsyncCommand(FSFile *file);
-void FSi_ReleaseCommand(FSFile *file, FSResult result);
+#include "next_archive_command.h"
+#include "file_command_handlers.h"
 
 // Runs one command to completion, then runs the commands queued behind it; returns 1 when the command finished without
 // error.

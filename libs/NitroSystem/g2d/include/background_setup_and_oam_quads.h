@@ -84,5 +84,5 @@ void UploadBgData(s32 bgIndex, void *screen, struct CharsData *chars, struct Pal
                   struct CharPosition *position, struct PaletteSlotTable *slots);
 void CopyScreenRect16(s32 dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
                       s32 width, s32 height);
-void CopyScreenRect8(s32 dest, s32 screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth, s32 width,
-                     s32 height);
+void CopyScreenRect8(s32 dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
+                     s32 width, s32 height);

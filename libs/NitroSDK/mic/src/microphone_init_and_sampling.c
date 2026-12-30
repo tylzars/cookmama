@@ -1,22 +1,15 @@
+#include "arm_fifo_init.h"
+#include "arm_fifo_messaging.h"
 #include "microphone_init_and_sampling.h"
 #include "archive_lookup_by_name.h"
 #include "reset_owner_info_and_mac_address.h"
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
 #include "microphone_pxi_sampling_commands.h"
+#include "microphone_start_stop_and_sleep_callbacks.h"
 
-void MicCommonCallback(u32 tag, u32 data, u32 err);
-void PXI_Init(void);
-void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 u16 micInitialized;
 MICWork micWork;
-BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags);
-u32 OS_RestoreInterrupts(u32 enabled);
-u32 OS_DisableInterrupts(void);
-void MicWaitBusy(void);
-void MicGetResultCallback(u32 result, u32 arg);
-BOOL MicStopAutoSampling(void);
 
 void MIC_Init(void) {
     if (micInitialized != 0) {

@@ -1,24 +1,17 @@
+#include "sound_player_channel_and_data_commands.h"
+#include "wave_data_and_bank_access.h"
+#include "card_rom_read_by_dma_or_cpu.h"
+#include "sound_archive_info_and_file_access.h"
+#include "sound_heap_clear.h"
 #include "wave_loading_and_sound_heap_creation.h"
 #include "archive_lookup_by_name.h"
 #include "sound_stream_and_sequence_player_setup.h"
 #include "sound_capture_effect.h"
 #include "sound_heap_internal_sections.h"
-
-void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);
-void SND_DestroyWaveArc(SNDWaveArc *waveArc);
-void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address);
-void SND_InvalidateWaveData(const void *start, const void *end);
-void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index);
-s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
-u32 SND_GetWaveDataCount(SNDWaveArc *waveArc);
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
-void SND_GetFirstInstDataPos(SNDInstPos *pos);
-NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
-BOOL InitHeap(NNSSndHeap *heap, void *handle);
-void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *heap);
-void NNS_SndHeapClear(NNSSndHeap *heap);
+#include "frame_heap_destroy.h"
+#include "frame_heap_create_and_free_ends.h"
+#include "sound_archive_data_loading.h"
+#include "sound_heap_allocation_and_levels.h"
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

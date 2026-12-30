@@ -1,10 +1,9 @@
+#include "sound_player_channel_and_data_commands.h"
 #include "sound_system_init_and_update.h"
 
 u32 sChannelLock;
 u32 sCaptureLock;
 u32 sAlarmLock;
-
-void SND_UnlockChannel(u32 chBitMask, u32 flags);
 
 // Unlocks the channels in channels.
 void NNS_SndUnlockChannel(u32 channels) {

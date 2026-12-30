@@ -1,7 +1,6 @@
+#include "animation_controller_state_reset.h"
 #include "animation_controller_frame_playback.h"
 #include "memory_compare_and_absolute_value.h"
-
-void NNS_G2dResetAnimCtrlState(NNSG2dCellAnimation *pAnimCtrl);
 
 void SequenceEdgeHandle_(NNSG2dCellAnimation *pAnimCtrl) {
     u32 playMode;

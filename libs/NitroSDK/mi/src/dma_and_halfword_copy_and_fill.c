@@ -1,8 +1,6 @@
+#include "thread_scheduler.h"
+#include "terminate_by_endless_halt.h"
 #include "dma_and_halfword_copy_and_fill.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 enabled);
-void OS_Terminate(void);
 
 void MI_WaitDma(u32 dmaNo) {
     u32 enabled;

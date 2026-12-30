@@ -1,19 +1,14 @@
+#include "dma_and_halfword_copy_and_fill.h"
+#include "display_init_mode_and_brightness.h"
+#include "cartridge_lock_and_unlock.h"
+#include "arm_fifo_messaging.h"
 #include "cartridge_access_and_detection.h"
 #include "console_type_detection.h"
+#include "lock_id_and_cartridge_unlock.h"
 #include "lock_word_and_bus_ownership.h"
 #include "thread_scheduler.h"
 
 u16 CTRDGi_Work[2];
-
-s32 OS_GetLockID(void);
-void CpuSet(void *src, void *dest, u32 control);
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 enabled);
-void WaitByLoop(s32 count);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 OS_TryLockCartridge(u16 lockID);
-s32 OS_UnLockCartridge(u16 lockId);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
 void CTRDGi_InitCommon(void) {
     u32 zero;

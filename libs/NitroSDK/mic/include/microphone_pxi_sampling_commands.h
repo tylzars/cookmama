@@ -106,3 +106,5 @@ typedef struct MICWork {
 void MicGetResultCallback(u32 result, u32 arg);
 BOOL MicStopAutoSampling(void);
 BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags);
+
+extern MICWork micWork;

@@ -90,10 +90,11 @@ s32 MB_ReadSegment(FSFile *file, void *buffer, u32 bufferSize) {
             }
             openedHere = 1;
             FS_InitFile((FSFile *) &openedFile);
-            FS_OpenFileDirect((FSFile *) &openedFile, FS_FindArchive(gMultiBootRomArchiveLabel, 3), 0, seekOffset + 0x88, -1);
+            FS_OpenFileDirect((FSFile *) &openedFile, FS_FindArchive(gMultiBootRomArchiveLabel, 3), 0,
+                              seekOffset + 0x88, -1);
             file = &openedFile;
             basePosition = openedFile.mPosition - openedFile.mProp.w.mUnk_04;
-            MI_CpuCopy8(romHeader, header, 0x160);
+            MI_CpuCopy8(romHeader, header, sizeof(*header));
             header->mRomCtrl |= 0x406000;
         }
         if (remaining < 0x88) {
@@ -164,7 +165,7 @@ s32 MB_ReadSegment(FSFile *file, void *buffer, u32 bufferSize) {
                 MBi_ReadSegmentHeader(&segmentParams, 0x4000, 0x8000, TRUE);
                 for (; segmentPairs->mSize != 0; segmentPairs++) {
                     MBi_ReadSegmentHeader(&segmentParams, segmentPairs->mOffset,
-                                          segmentPairs->mOffset + *(s32 *) &segmentPairs->mSize, FALSE);
+                                          segmentPairs->mOffset + segmentPairs->mSize, FALSE);
                 }
                 patchPos = rangeTable->mList[1].mPtr;
                 patchPos += (s32) AutoloadCallback - header->mHead.mMainRamAddress;

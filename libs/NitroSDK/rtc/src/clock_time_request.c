@@ -1,9 +1,7 @@
+#include "thread_scheduler.h"
 #include "clock_time_request.h"
-
-extern RTCWork rtcWork;
-u32 OS_RestoreInterrupts(u32 enabled);
-u32 OS_DisableInterrupts(void);
-BOOL RTCi_ReadRawTimeAsync(void);
+#include "clock_init_and_status_write.h"
+#include "clock_raw_time_request.h"
 
 RTCResult RTC_GetTimeAsync(RTCTime *time, RTCCallback callback, void *arg) {
     u32 enabled = OS_DisableInterrupts();

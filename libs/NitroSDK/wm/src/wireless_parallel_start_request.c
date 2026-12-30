@@ -2,12 +2,11 @@
 #include "wireless_library_init_and_messaging.h"
 #include "wireless_parallel_receive_data.h"
 #include "wireless_link_control.h"
+#include "card_init_rom_read_and_backup_commands.h"
+#include "frame_heap_alloc_and_archive_files.h"
+#include "vram_load_2d_graphics.h"
 
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void MIi_CpuClear32(u32 data, void *destp, u32 size);
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-
-s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, u32 sendBuf,
+s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, void *sendBuf,
                               u16 sendBufSize, MpParameterBlock *parameterBlock) {
     WMArm9Buf *work;
     WMStatus *status;

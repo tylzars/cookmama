@@ -1,9 +1,8 @@
 #include "wireless_parallel_start_with_defaults.h"
 #include "wireless_parallel_start_request.h"
+#include "frame_heap_alloc_and_archive_files.h"
 
-void MIi_CpuClear32(u32 data, void *destp, u32 size);
-
-s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recvBuf, u16 recvBufSize, u32 sendBuf,
+s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recvBuf, u16 recvBufSize, void *sendBuf,
                               u16 sendBufSize, u16 mpFreq) {
     MpParameterBlock parameterBlock;
 

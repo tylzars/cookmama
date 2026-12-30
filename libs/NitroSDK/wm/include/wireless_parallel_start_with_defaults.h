@@ -16,5 +16,5 @@ typedef struct MpParameterBlock {
     /* 1b */ u8 mUnk_1b;
 } MpParameterBlock;
 
-s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recvBuf, u16 recvBufSize, u32 sendBuf,
+s32 StartMpWithDefaultOptions(WirelessMessageCallback messageHandler, void *recvBuf, u16 recvBufSize, void *sendBuf,
                               u16 sendBufSize, u16 mpFreq);

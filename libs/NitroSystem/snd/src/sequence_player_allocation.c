@@ -1,11 +1,8 @@
+#include "sound_system_init_and_update.h"
 #include "sequence_player_allocation.h"
-
-void ForceStopSeq(NNSSndSeqPlayer *seq);
-void NNS_SndHandleReleaseSeq(NNSSndSeqPlayer **handle);
-extern NNSSndPlayer sPlayer[32];
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
-NNSSndSeqPlayer *AllocSeqPlayer(int priority);
-void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
+#include "sequence_number_and_player_setup.h"
+#include "sound_handle_release.h"
+#include "heap_header_and_linked_list.h"
 
 // Attaches a sequence player of player index to handle after letting go of the one it held. A full player or a
 // full set of sequence players gives up its lowest priority sequence when priority is not lower than it. Returns 0

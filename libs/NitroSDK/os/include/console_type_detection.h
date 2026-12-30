@@ -9,6 +9,8 @@
 #define gBootInfo (&SYSTEM_WORK->mWmBootBuf)
 #define BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD 2
 #define OS_IRQ_MODE 0x12
+extern char HW_DTCM[];
+
 #define IRQ_STACK_BOTTOM (HW_DTCM + 0x3f80 - (u32) SDK_IRQ_STACKSIZE)
 
 typedef struct ThreadSystem ThreadSystem;

@@ -1,12 +1,7 @@
 #include "expanded_heap_create_allocate_and_free.h"
+#include "expanded_heap_setup.h"
+#include "heap_memory_block_list.h"
 #include "heap_expanded_allocator.h"
-
-NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
-                                       NNSiFndExpHeapMBlockHead *prev);
-NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
-NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature);
-NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
-void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block);
 
 // Takes size bytes from the start of a free block, aligned to alignment, and returns them or NULL. In the first-fit
 // allocation mode the first block that fits is used, otherwise the smallest one.

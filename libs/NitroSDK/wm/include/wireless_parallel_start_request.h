@@ -9,10 +9,10 @@ typedef struct MpStartRequest {
     /* 02 */ u8 mUnk_02[2];
     /* 04 */ void *mRecvBuf;
     /* 08 */ u32 mRecvBufHalfSize;
-    /* 0c */ u32 mSendBuf;
+    /* 0c */ void *mSendBuf;
     /* 10 */ u32 mSendBufSize;
     /* 14 */ MpParameterBlock mParameterBlock;
 } MpStartRequest;
 
-s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, u32 sendBuf,
+s32 StartMpFromParameterBlock(WirelessMessageCallback callback, void *recvBuf, s32 recvBufSize, void *sendBuf,
                               u16 sendBufSize, MpParameterBlock *parameterBlock);

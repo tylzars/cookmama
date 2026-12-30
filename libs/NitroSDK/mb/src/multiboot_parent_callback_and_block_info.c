@@ -1,12 +1,10 @@
+#include "thread_scheduler.h"
+#include "terminate_by_endless_halt.h"
+#include "file_path_and_open_close_commands.h"
+#include "child_id_validity_check.h"
+#include "multiboot_file_register_and_segment_copy.h"
+#include "integer_multiply_and_divide.h"
 #include "multiboot_parent_callback_and_block_info.h"
-
-void OS_Terminate(void);
-s32 _u32_div_f(s32 dividend, s32 divisor);
-extern u32 MBi_defaultLoadSegList[];
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
-u32 IsChildAidValid(u32 aid);
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 
 void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
     u32 *pair;

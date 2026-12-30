@@ -1,12 +1,10 @@
+#include "arm_fifo_init.h"
+#include "arm_fifo_messaging.h"
 #include "clock_init_and_status_write.h"
 #include "clock_chip_access_2.h"
 #include "reset_owner_info_and_mac_address.h"
 #include "real_time_clock_requests.h"
 
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
-void PXI_Init(void);
-void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 u16 gRtcInitialized;
 RTCWork rtcWork;
 

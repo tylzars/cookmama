@@ -159,7 +159,7 @@ u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer) {
     s32 sendStatus;
     s32 replyCode;
 
-    sendStatus = PMi_ReadRegisterAsync(registerAddr, buffer, (PMCallback) PMi_DummyCallback, &replyCode);
+    sendStatus = PMi_ReadRegisterAsync(registerAddr, buffer, PMi_DummyCallback, &replyCode);
     if (sendStatus != 0) {
         return sendStatus;
     }
@@ -182,7 +182,7 @@ u32 PMi_WriteRegister(u16 registerAddr, u16 data) {
     s32 sendStatus;
     s32 replyCode;
 
-    sendStatus = PMi_WriteRegisterAsync(registerAddr, data, (PMCallback) PMi_DummyCallback, &replyCode);
+    sendStatus = PMi_WriteRegisterAsync(registerAddr, data, PMi_DummyCallback, &replyCode);
     if (sendStatus != 0) {
         return sendStatus;
     }
@@ -261,7 +261,7 @@ u32 PM_SetBackLight(u32 target, u32 powerSwitch) {
     s32 sendStatus;
     s32 replyCode;
 
-    sendStatus = PM_SetBackLightAsync(target, powerSwitch, (PMCallback) PMi_DummyCallback, &replyCode);
+    sendStatus = PM_SetBackLightAsync(target, powerSwitch, PMi_DummyCallback, &replyCode);
     if (sendStatus != 0) {
         return sendStatus;
     }

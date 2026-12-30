@@ -1,3 +1,4 @@
+#include "thread_scheduler.h"
 #include "touch_panel_init_and_auto_sampling.h"
 #include "terminate_by_endless_halt.h"
 #include "arm_fifo_init.h"
@@ -137,9 +138,6 @@ BOOL TP_GetUserInfo(TPCalibrateParam *calibrate) {
     }
     return TRUE;
 }
-
-u32 OS_RestoreInterrupts(u32 enabled);
-u32 OS_DisableInterrupts(void);
 
 void TP_SetCalibrateParam(const TPCalibrateParam *param) {
     OSIntrMode enabled;

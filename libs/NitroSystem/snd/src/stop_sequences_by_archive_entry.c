@@ -1,8 +1,7 @@
+#include "sequence_player_stop_pause_and_heap.h"
+#include "sequence_number_and_player_setup.h"
 #include "stop_sequences_by_archive_entry.h"
 #include "sound_system_init_and_update.h"
-
-void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps);
-extern NNSSndSeqPlayer sSeqPlayer[16];
 
 void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, s32 fadeSteps) {
     s32 i;

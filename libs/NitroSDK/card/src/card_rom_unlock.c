@@ -1,7 +1,6 @@
+#include "card_bus_lock.h"
 #include "card_rom_unlock.h"
-
-void CARDi_UnlockResource(u32 lockId, u32 target);
-s32 OS_UnlockCard(u16 lockId);
+#include "card_common_init_and_resource_lock.h"
 
 void CARD_UnlockRom(u16 lockId) {
     OS_UnlockCard(lockId);

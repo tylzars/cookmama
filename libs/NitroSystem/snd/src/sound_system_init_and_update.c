@@ -1,25 +1,19 @@
+#include "sound_command_queue.h"
+#include "sound_sleep.h"
 #include "sound_system_init_and_update.h"
+#include "sequence_player_update.h"
+#include "sequence_number_and_player_setup.h"
+#include "sound_capture_effect.h"
+#include "sound_archive_stream_player.h"
 #include "power_management_commands.h"
 #include "sound_command_requests.h"
+#include "sound_lock_init_and_command_channel.h"
 
 s8 sCurDriverInfo;
 u32 sNnsSndInitialized;
 u32 sDriverInfoFirstFlag;
 PMSleepCallbackInfo sPostSleepCallback;
 PMSleepCallbackInfo sPreSleepCallback;
-
-void EndSleep(void);
-void InitCaptureState(void);
-void SND_Init(void);
-void NNSi_SndPlayerInit(void);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
-void BeginSleep(void *arg);
-const SNDCommand *SND_RecvCommandReply(u32 flags);
-BOOL SND_FlushCommand(u32 flags);
-void NNSi_SndPlayerMain(void);
-void NNSi_SndCaptureMain(void);
-void NNSi_SndArcStrmMain(void);
 
 // Sets up the sound driver, the sleep callbacks and the resource, capture and player state once.
 void NNS_SndInit(void) {
@@ -30,7 +24,7 @@ void NNS_SndInit(void) {
     SND_Init();
     sPreSleepCallback.mCallback = BeginSleep;
     sPreSleepCallback.mArg = NULL;
-    sPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
+    sPostSleepCallback.mCallback = EndSleep;
     sPostSleepCallback.mArg = NULL;
     PM_PrependPreSleepCallback(&sPreSleepCallback);
     PM_AppendPostSleepCallback(&sPostSleepCallback);

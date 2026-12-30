@@ -1,8 +1,8 @@
 #include "sound_shared_work_status.h"
 #include "sound_command_queue.h"
 #include "data_cache_flush.h"
+#include "card_init_rom_read_and_backup_commands.h"
 
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
 SNDSharedWork *SNDi_SharedWork;
 
 u32 SND_GetPlayerStatus(void) {

@@ -1,7 +1,10 @@
+#include "thread_scheduler.h"
+#include "emulator_detection.h"
 #include "sound_command_queue.h"
 #include "data_cache_flush.h"
 #include "arm_fifo_messaging.h"
 #include "sound_shared_work_status.h"
+#include "card_request_and_task_thread.h"
 
 u32 sFinishedTag;
 u32 sCurrentTag;
@@ -15,11 +18,6 @@ s32 sWaitingCommandListCount;
 SNDCommand *sWaitingCommandListQueueRead[9];
 SNDSharedWork sSharedWork __attribute__((aligned(32)));
 SNDCommand sCommandArray[256];
-
-extern SNDSharedWork *SNDi_SharedWork;
-void OS_SpinWait(u32 cycles);
-u32 OS_RestoreInterrupts(u32 enabled);
-u32 OS_DisableInterrupts(void);
 
 void SND_CommandInit(void) {
     SNDCommand *command;
@@ -318,8 +316,6 @@ SNDCommand *AllocCommand(void) {
     OS_RestoreInterrupts(enabled);
     return command;
 }
-
-u32 OS_IsRunOnEmulator(void);
 
 // Returns 1 unless the port at 0x04fff200 does not answer.
 BOOL IsCommandAvailable(void) {

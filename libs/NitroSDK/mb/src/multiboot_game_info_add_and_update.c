@@ -1,7 +1,6 @@
+#include "multiboot_volatile_beacon_send.h"
 #include "multiboot_game_info_add_and_update.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-
-extern GameInfoList mbss;
 
 void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u16 value) {
     s32 recordIndex;

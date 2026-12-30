@@ -1,3 +1,7 @@
+#include "arena_cache_init.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "terminate_by_endless_halt.h"
+#include "card_init_rom_read_and_backup_commands.h"
 #include "cartridge_slot_init_and_pullout.h"
 #include "arm_fifo_init.h"
 #include "arm_fifo_messaging.h"
@@ -8,18 +12,12 @@
 #include "thread_scheduler.h"
 #include "registers.h"
 #include "lock_word_and_bus_ownership.h"
+#include "vram_load_2d_graphics.h"
 
 s32 gCartridgeInfoLoaded;
 s32 (*CTRDG_UserCallback)(s32);
 s32 gCartridgeInitialized;
 CartridgeHeaderBuffer gCartridgeHeaderBuffer __attribute__((aligned(32)));
-
-void WaitByLoop(s32 count);
-extern u16 CTRDGi_Work[2];
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-void DC_FlushAll(void);
-void OS_Terminate(void);
 
 void CTRDG_Init(void) {
     if (gCartridgeInitialized != 0) {

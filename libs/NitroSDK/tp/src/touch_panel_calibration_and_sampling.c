@@ -1,9 +1,7 @@
+#include "thread_scheduler.h"
+#include "touch_panel_init_and_auto_sampling.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "archive_lookup_by_name.h"
-
-u32 OS_RestoreInterrupts(u32 enabled);
-u32 OS_DisableInterrupts(void);
-extern TouchPanelState gTouchPanelState;
 
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2) {

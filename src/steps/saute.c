@@ -160,8 +160,6 @@ void SauteUpdate(void) {
     }
 }
 
-void SauteRelease(void);
-
 void SauteExit(void) {
     ReleaseCaption();
     DeleteAllTexts();

@@ -1,9 +1,5 @@
+#include "thread_scheduler.h"
 #include "thread_sync_and_console_info_6.h"
-
-u32 OS_RestoreInterrupts(u32 state);
-u32 OS_DisableInterrupts(void);
-void OS_SleepThread(OSThreadQueue *queue);
-void OS_WakeupThread(OSThreadQueue *queue);
 
 void OS_InitMessageQueue(OSMessageQueue *queue, OSMessage *messages, s32 count) {
     queue->mFullWaiters.mTail = 0;

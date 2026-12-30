@@ -1,27 +1,18 @@
+#include "thread_scheduler.h"
+#include "file_path_and_open_close_commands.h"
+#include "archive_register_load_and_async_end.h"
+#include "card_common_init_and_resource_lock.h"
+#include "wireless_parallel_receive_data.h"
+#include "child_id_validity_check.h"
+#include "multiboot_parent_block_send.h"
 #include "multiboot_parent_events_and_receive.h"
 #include "multiboot_file_register_and_segment_copy.h"
+#include "multiboot_packet_send_and_checksum.h"
+#include "multiboot_game_info_add_and_update.h"
 #include "multiboot_beacon_and_game_info.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
-u32 IsChildAidValid(u32 aid);
-void MBi_ClearParentPieceBuffer(s32 child);
-s32 MBi_CommParentSendData(void);
-s32 MBi_GetGgid(void);
-void MI_CpuFill8(void *dstp, u32 data, u32 size);
-void MIi_CpuClearFast(u32 data, void *destp, u32 size);
-u16 MBi_GetTgid(void);
-void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u16 value);
-s32 MBi_CommCallParentError(u32 aid, u16 errcode);
-u8 MBi_GetAttribute(void);
-void MB_SendGameInfoBeacon(s32 ggid, u16 tgid, s32 attr);
-void *MBi_SetRecvBufferFromChild(u8 *bytes, ChildMessage *message, s32 child);
-extern u32 gNextSendBlockSetMask;
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-u32 MBi_calc_nextsendblock(u32 first, u32 second);
-WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
-s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data);
-u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
+#include "multiboot_communication.h"
+#include "multiboot_parent_state_machine.h"
+#include "multiboot_request_data_pieces.h"
 
 BOOL MB_CommResponseRequest(s32 child, s32 pairIndex) {
     s32 newValue;

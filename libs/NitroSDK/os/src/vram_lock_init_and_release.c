@@ -1,10 +1,9 @@
+#include "thread_scheduler.h"
+#include "leading_zero_bit_count.h"
 #include "vram_lock_init_and_release.h"
 
 u16 OSi_vramLockId[9];
 u32 gVramLockedBanks;
-u32 OS_DisableInterrupts(void);
-s32 OsCountZeroBits(u32 value);
-u32 OS_RestoreInterrupts(u32 state);
 
 void OSi_InitVramExclusive(void) {
     s32 bankIndex;

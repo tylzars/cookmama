@@ -1,16 +1,16 @@
+#include "display_init_mode_and_brightness.h"
+#include "archive_init_and_command_send.h"
+#include "dummy_rom_read_callback.h"
+#include "rom_archive_procedure.h"
+#include "dummy_rom_write_callback.h"
+#include "rom_archive_read_callback.h"
+#include "card_init_rom_read_and_backup_commands.h"
 #include "rom_archive_init_and_callbacks.h"
 #include "archive_register_load_and_async_end.h"
 
-FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 FSArchive fsi_arc_rom;
-void FS_InitArchive(FSArchive *arc);
-s32 OS_GetLockID(void);
 u32 fsi_default_dma_no;
-s32 FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len);
-s32 FSi_WriteDummyCallback(FSArchive *archive, const void *src, u32 dst, u32 len);
-void CARD_Init(void);
 u32 fsi_card_lock_id;
-FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 char gRomArchiveLabel[4] = "rom";
 OverlayTableImage fsi_ovt7;
 OverlayTableImage fsi_ovt9;

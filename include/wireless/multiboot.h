@@ -30,7 +30,7 @@ struct MultiBootParentHeader {
 extern const u8 gZeroBytes[];
 extern s32 gMultiBootAutoDownload;
 extern struct MultiBootParentHeader gMultiBootHeader;
-extern u8 gMultiBootWork[];
+extern u8 gMultiBootWork[0xb100];
 
 // Answers to a multiboot child (MB_CommResponseRequest).
 #define MULTIBOOT_RESPONSE_SEND 2

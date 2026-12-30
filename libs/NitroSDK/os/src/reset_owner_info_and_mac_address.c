@@ -1,15 +1,14 @@
 #include "reset_owner_info_and_mac_address.h"
+#include "terminate_by_endless_halt.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
+#include "arm_fifo_init.h"
+#include "arm_fifo_messaging.h"
+#include "file_path_and_open_close_commands.h"
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
-void PXI_Init(void);
 vu16 OSi_IsResetOccurred;
-void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 u16 OSi_IsInitReset;
-void OS_Terminate(void);
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {

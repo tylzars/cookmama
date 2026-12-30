@@ -39,12 +39,12 @@ void InitMic(void) {
     PM_SetAmp(1);
     PM_SetAmpGain(2);
     gMicSampleBuffer = AllocMemory(0x80, 0, 0x20);
-    gMicSleepCallbackInfo.mCallback = (PMSleepCallback) ResetMicWaitFrames;
+    gMicSleepCallbackInfo.mCallback = ResetMicWaitFrames;
     gMicSleepCallbackInfo.mArg = NULL;
     PM_AppendPostSleepCallback(&gMicSleepCallbackInfo);
 }
 
-void ResetMicWaitFrames(void) {
+void ResetMicWaitFrames(void *arg) {
     gMicWaitFrames = 0;
 }
 

@@ -1,12 +1,8 @@
+#include "sound_command_queue.h"
 #include "sound_heap_internal_sections.h"
-
-void NNS_FndInitList(NNSFndList *list, u16 offset);
-void InitHeapSection(NNSFndList *list);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
-s32 SND_GetCurrentCommandTag(void);
-BOOL SND_FlushCommand(u32 flags);
-void SND_WaitForCommandProc(u32 tag);
+#include "sound_heap_free_size_and_sections.h"
+#include "heap_header_and_linked_list.h"
+#include "heap_frame_allocator.h"
 
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);

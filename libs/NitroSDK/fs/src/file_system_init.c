@@ -1,7 +1,7 @@
 #include "file_system_init.h"
+#include "rom_archive_init_and_callbacks.h"
 
 u32 is_init;
-void FSi_InitRom(u32 dmaNo);
 
 void FS_Init(u32 dmaNo) {
     if (is_init != 0) {

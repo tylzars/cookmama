@@ -1,10 +1,10 @@
 #include "multiboot_parent_block_send.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
+#include "multiboot_download_file_info_send.h"
+#include "multiboot_parent_events_and_receive.h"
 #include "multiboot_communication.h"
+#include "multiboot_parent_state_machine_2.h"
 
-s32 MBi_CommParentSendDLFileInfo(void);
-s32 MBi_CommParentSendMsg(u32 messageKind, u16 childMask);
-s32 MBi_CommParentSendBlock(void);
 u32 gNextSendBlockSetMask;
 
 s32 MBi_CommParentSendData(void) {

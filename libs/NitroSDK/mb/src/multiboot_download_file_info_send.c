@@ -1,13 +1,12 @@
+#include "file_path_and_open_close_commands.h"
+#include "archive_register_load_and_async_end.h"
 #include "multiboot_download_file_info_send.h"
 #include "multiboot_parent_events_and_receive.h"
+#include "multiboot_packet_send_and_checksum.h"
 #include "multiboot_communication.h"
 #include "multiboot_request_data_pieces.h"
 
 u8 prev_fid = 0xff;
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
-s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data);
-void MI_CpuFill8(void *dstp, u32 data, u32 size);
 
 s32 MBi_CommParentSendDLFileInfo(void) {
     u8 requestCounts[16];

@@ -61,15 +61,15 @@ s32 SetWirelessState(s32 state);
 s32 StartWireless(s32 mode, s32 state);
 s32 GetNextTgid(void);
 void EndScanCallback(WirelessMessage *message);
-void StartConnectCallback(struct StartConnectMessage *message);
+void StartConnectCallback(WirelessMessage *received);
 void ClearScannedParents(void);
-void WirelessResetCallback(WirelessMessage *message, s32 unused);
-void PowerOffCallback(WirelessMessage *message, s32 unused);
+void WirelessResetCallback(WirelessMessage *message);
+void PowerOffCallback(WirelessMessage *message);
 void PowerOnCallback(WirelessMessage *message);
 void InitScanParam(void);
-void DisableCallback(WirelessMessage *message, s32 unused);
-void EnableCallback(WirelessMessage *message, s32 unused);
-void StartScanCallback(struct StartScanMessage *message);
+void DisableCallback(WirelessMessage *message);
+void EnableCallback(WirelessMessage *message);
+void StartScanCallback(WirelessMessage *received);
 
 #include "wireless_power_and_parent_setup.h"
 
@@ -139,11 +139,11 @@ s32 FindOrAddScannedParent(void);
 void AdvanceScanChannel(void);
 BOOL IsOwnGameParent(void);
 void SetParentParameterCallback(WirelessMessage *message);
-void StartParentCallback(struct StartParentMessage *message);
+void StartParentCallback(WirelessMessage *received);
 void PortReceiveCallback(struct PortReceiveMessage *message);
 void StoreAidData(u32 aid, s32 data, s32 size);
 void StartMpCallback(WirelessMessage *message);
-void MeasureChannelCallback(struct MeasureChannelMessage *message);
+void MeasureChannelCallback(WirelessMessage *received);
 void IndicationCallback(WirelessMessage *message);
 BOOL TryStartChannelMeasure(void);
 void InitParentParameter(s32 ggid);
@@ -160,7 +160,7 @@ extern u16 data_020c627c[];
 extern u16 data_020c628c[];
 extern struct WirelessWork gWirelessStorage;
 extern u8 gWmSystemBuffer[];
-extern void *gMultiBootFileBuffer;
+extern struct SegmentBuffer *gMultiBootFileBuffer;
 
 void FinishWireless(void);
 void InitWirelessWork(void);

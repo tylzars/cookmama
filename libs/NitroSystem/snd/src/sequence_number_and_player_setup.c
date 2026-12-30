@@ -1,8 +1,7 @@
 #include "sequence_number_and_player_setup.h"
+#include "heap_header_and_linked_list.h"
 
 NNSFndList sFreeSeqPlayerList;
-void NNS_FndInitList(NNSFndList *list, u16 offset);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
 NNSSndPlayer sPlayer[32];
 NNSSndSeqPlayer sSeqPlayer[16];
 NNSFndList sPrioList;

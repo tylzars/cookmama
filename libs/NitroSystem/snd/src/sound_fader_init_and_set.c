@@ -1,6 +1,5 @@
+#include "sound_fader_value.h"
 #include "sound_fader_init_and_set.h"
-
-s32 NNSi_SndFaderGet(NNSSndFader *fade);
 
 void NNSi_SndFaderInit(NNSSndFader *fader) {
     NNSSndFader *unusedFader = fader;

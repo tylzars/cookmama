@@ -1,13 +1,10 @@
+#include "sound_player_channel_and_data_commands.h"
+#include "sound_system_init_and_update.h"
 #include "sequence_player_stop_pause_and_heap.h"
-
-void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority);
-void ForceStopSeq(NNSSndSeqPlayer *seq);
-void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-void SND_PauseSeq(u32 playerNo, u32 pauseFlag);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-extern NNSSndPlayer sPlayer[32];
-void NNS_SndHeapClear(NNSSndHeap *heap);
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
+#include "sequence_number_and_player_setup.h"
+#include "sound_heap_clear.h"
+#include "sound_fader_init_and_set.h"
+#include "heap_header_and_linked_list.h"
 
 // Stops a playing sequence player at once for a fade of 0; otherwise starts the fade out and lowers its priority.
 void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps) {

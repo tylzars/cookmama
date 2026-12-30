@@ -1,8 +1,7 @@
+#include "display_init_mode_and_brightness.h"
+#include "frame_heap_alloc_and_archive_files.h"
 #include "geometry_render_state_2.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-
-extern u32 GXi_DmaId;
-void MIi_CpuClear32(u32 data, void *destp, u32 size);
 
 void G3X_InitTable(void) {
     s32 i;

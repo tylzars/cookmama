@@ -1,15 +1,9 @@
+#include "sound_player_channel_and_data_commands.h"
+#include "sequence_stop_command.h"
 #include "sound_system_init_and_update.h"
-
-void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
-extern NNSFndList sPrioList;
-void SND_StopSeq(int playerNo);
-void SND_SetPlayerVolume(int playerNo, int volume);
-extern NNSFndList sFreeSeqPlayerList;
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-extern NNSSndPlayer sPlayer[32];
-void NNS_SndHeapDestroy(NNSSndHeap *heap);
+#include "sequence_number_and_player_setup.h"
+#include "wave_loading_and_sound_heap_creation.h"
+#include "heap_header_and_linked_list.h"
 
 // Inserts seq into the sequence player list of player, ordered by priority.
 void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq) {

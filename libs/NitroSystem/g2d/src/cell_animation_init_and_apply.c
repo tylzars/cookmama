@@ -1,13 +1,8 @@
+#include "cell_animation.h"
+#include "cell_transfer_state.h"
+#include "animation_controller_frame_playback.h"
+#include "cell_animation_sequence_and_frame.h"
 #include "cell_animation_init_and_apply.h"
-
-void NNSi_G2dSrtcSetSRTRotZ(NNSG2dSRTControl *pCtrl, u16 rotZ);
-NNSG2dAnimDataSRT *NNS_G2dGetAnimCtrlCurrentElement(NNSG2dCellAnimation *pAnimCtrl);
-void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, s32 x, s32 y);
-void NNSi_G2dSrtcSetTrans(NNSG2dSRTControl *pCtrl, s16 x, s16 y);
-void NNSi_G2dSrtcInitControl(NNSG2dSRTControl *pCtrl, u32 type);
-void NNS_G2dSetCellTransferStateRequested(u32 handle, u32 srcOffset, u32 szByte);
-void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, NNSG2dAnimSequenceData *pAnimSeq);
-void NNS_G2dInitAnimCtrl(NNSG2dCellAnimation *pAnimCtrl);
 
 void ApplyCurrentAnimResult_(NNSG2dCellAnimation *pCellAnim) {
     NNSG2dAnimDataSRT *animResult;

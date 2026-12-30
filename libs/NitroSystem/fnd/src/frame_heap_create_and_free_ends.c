@@ -1,6 +1,5 @@
 #include "frame_heap_create_and_free_ends.h"
-
-NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag);
+#include "frame_heap_setup.h"
 
 void FreeHead(NNSiFndHeapHead *heap) {
     NNSiFndFrmHeapHead *frmHeap;

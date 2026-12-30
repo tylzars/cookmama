@@ -1,9 +1,8 @@
+#include "card_common_init_and_resource_lock.h"
+#include "multiboot_game_info_add_and_update.h"
+#include "multiboot_icon_info_read.h"
 #include "multiboot_game_info_build.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-
-s32 mystrlen(const u16 *string);
-u32 MBi_ReadIconInfo(const u8 *path, void *buffer, BOOL isLarge);
-void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 
 void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record) {
     u32 value;

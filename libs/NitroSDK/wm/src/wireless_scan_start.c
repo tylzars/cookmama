@@ -1,8 +1,6 @@
 #include "wireless_scan_start.h"
 #include "wireless_library_init_and_messaging.h"
 
-s32 WMi_SendCommandDirect(void *data, u32 length);
-
 s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
     StartScanRequest request;
     s32 result;

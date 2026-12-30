@@ -19,10 +19,6 @@ NNSFndList sFreeCommandList;
 struct StreamThread sStrmThread;
 NNSSndStrmPlayer sStrmPlayer[4];
 
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 state);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-
 void NNSi_SndArcStrmMain(void) {
     s32 playerIndex;
     s32 volume;

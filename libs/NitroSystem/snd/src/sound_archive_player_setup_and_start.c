@@ -1,26 +1,17 @@
+#include "sequence_player_stop_pause_and_heap.h"
+#include "sequence_player_start.h"
+#include "sequence_player_release.h"
+#include "sequence_player_allocation.h"
+#include "sequence_number_and_player_setup.h"
+#include "player_channel_priority_and_tempo.h"
+#include "sound_player_volume.h"
+#include "sound_stream_and_sequence_player_setup.h"
+#include "sound_archive_info_and_file_access.h"
+#include "sound_archive_item_loading.h"
 #include "sound_archive_player_setup_and_start.h"
 #include "shared_interrupt_callback.h"
 #include "sound_capture_effect.h"
-
-void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
-BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
-NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
-void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
-NNSSndArc *NNS_SndArcGetCurrent(void);
-NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
-void *NNS_SndArcGetFileAddress(u32 fileId);
-NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);
-NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
-void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
-void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number);
-NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, NNSSndSeqData **pData);
-void NNS_SndPlayerSetInitialVolume(NNSSndSeqPlayer **handle, int volume);
-NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndSeqPlayer **handle, int index, int priority);
-NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq);
-void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, SNDBankData *bank);
-void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, int priority);
-NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
-void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index);
+#include "sound_fader.h"
 
 // Sets each player's sequence count and channels and creates its heaps.
 BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {

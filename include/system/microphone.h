@@ -20,7 +20,7 @@ extern PMSleepCallbackInfo gMicSleepCallbackInfo;
 extern struct MicParamView gMicAutoParam;
 
 void InitMic(void);
-void ResetMicWaitFrames(void);
+void ResetMicWaitFrames(void *arg);
 void StartMicSampling(void);
 void StopMicSampling(void);
 void UpdateMicSample(void);

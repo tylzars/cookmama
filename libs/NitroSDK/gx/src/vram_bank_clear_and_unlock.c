@@ -1,7 +1,6 @@
+#include "display_init_mode_and_brightness.h"
 #include "vram_bank_clear_and_unlock.h"
-
-extern u16 gVramLockId;
-void OSi_UnlockVram(u16 bank, u16 lockId);
+#include "vram_lock_init_and_release.h"
 
 u32 disableBankForX_(u16 *group) {
     u32 banks;

@@ -1,8 +1,7 @@
+#include "vram_bank_disable.h"
 #include "vram_bank_assign_matrix_load_and_blend.h"
 #include "vram_bank_state_init.h"
-
-void GX_SendFifo48B(const void *pSrc, void *pDest);
-extern VramBankMasks gVramBankMasks;
+#include "geometry_fifo_block_send.h"
 
 // Sends the load 4x3 matrix command and the 12 words of mtx to the geometry FIFO.
 void G3_LoadMtx43(const void *mtx) {

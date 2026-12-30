@@ -18,12 +18,12 @@ void (*gOamTexCoordCallback)();
 s32 gQuadDepth;
 s32 gQuadDepthEnabled;
 
-void CopyScreenRect8(s32 dest, s32 screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth, s32 width,
-                     s32 height) {
-    s32 srcStride = (u32) * (u16 *) screen >> 3;
+void CopyScreenRect8(s32 dest, struct ScreenData *screen, s32 srcX, s32 srcY, s32 destX, s32 destY, s32 destWidth,
+                     s32 width, s32 height) {
+    s32 srcStride = (u32) screen->mWidth >> 3;
     s32 endY = srcY + height;
     s32 rowBytes = width * sizeof(u8);
-    u8 *src = (u8 *) screen + 0xc + (srcX + srcY * srcStride);
+    u8 *src = (u8 *) screen->mData + (srcX + srcY * srcStride);
     u8 *dst = (u8 *) dest + (destX + destY * destWidth);
     s32 row;
 
@@ -87,7 +87,7 @@ void CopyScreenRect(u16 *dest, struct ScreenData *screen, s32 srcX, s32 srcY, s3
             CopyTextScreenRect(dest, screen, srcX, srcY, destX, destY, destWidth, width, height);
             break;
         case SCREEN_FORMAT_AFFINE:
-            CopyScreenRect8((s32) dest, (s32) screen, srcX, srcY, destX, destY, destWidth, width, height);
+            CopyScreenRect8((s32) dest, screen, srcX, srcY, destX, destY, destWidth, width, height);
             break;
         case SCREEN_FORMAT_AFFINE_EXT:
             CopyScreenRect16((s32) dest, screen, srcX, srcY, destX, destY, destWidth, width, height);

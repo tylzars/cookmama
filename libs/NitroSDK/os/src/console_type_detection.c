@@ -1,12 +1,11 @@
+#include "display_init_mode_and_brightness.h"
+#include "thread_scheduler.h"
+#include "emulator_detection.h"
 #include "console_type_detection.h"
 #include "cartridge_lock_and_unlock.h"
+#include "lock_word_and_bus_ownership.h"
 
-u32 OS_IsRunOnEmulator(void);
 u32 OSi_ConsoleTypeCache = -1;
-s32 OS_GetLockID(void);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-u32 OS_RestoreInterrupts(u32 state);
-u32 OS_DisableInterrupts(void);
 
 u32 OS_GetConsoleType(void) {
     u32 deviceType;

@@ -1,7 +1,6 @@
+#include "heap_header_and_linked_list.h"
 #include "expanded_heap_setup.h"
-
-NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature);
-void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
+#include "heap_memory_block_list.h"
 
 NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) {
     NNSiFndHeapHead *heap;

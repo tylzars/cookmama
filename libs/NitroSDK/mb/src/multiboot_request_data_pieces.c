@@ -1,9 +1,9 @@
+#include "file_path_and_open_close_commands.h"
+#include "archive_register_load_and_async_end.h"
 #include "multiboot_request_data_pieces.h"
 
 PieceSizes gPieceSizes;
-void MI_CpuFill8(void *dstp, u32 data, u32 size);
 MbRequestPieceBuf *req_buf;
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 
 void MBi_SetChildMPMaxSize(s32 packetSize) {
     gPieceSizes.mPieceSize = packetSize - 2;

@@ -274,6 +274,8 @@ void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
     sCurrent->mFat->mFiles[fileId].mMem = address;
 }
 
-void InfoDisposeCallback(s32 mem, s32 size, NNSSndArc *data1) {
-    data1->mInfo = NULL;
+void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
+    NNSSndArc *arc = data1;
+
+    arc->mInfo = NULL;
 }

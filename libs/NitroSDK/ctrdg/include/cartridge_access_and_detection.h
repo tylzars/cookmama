@@ -39,3 +39,5 @@ void CTRDGi_InitCommon(void);
 void CTRDG_TerminateForPulledOut(void);
 void CTRDGi_PulledOutCallback(s32 tag, s32 data);
 void CTRDGi_CallbackForInitModuleInfo(u32 tag, u32 data);
+
+extern u16 CTRDGi_Work[2];

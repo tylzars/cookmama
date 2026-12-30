@@ -1,15 +1,13 @@
+#include "card_rom_read_by_dma_or_cpu.h"
 #include "wireless_beacon_wep_settings.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "wireless_library_init_and_messaging.h"
 #include "wireless_scan_end.h"
 
-s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 u8 tmpUserGameInfoBuf[128] __attribute__((aligned(32)));
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-WMArm9Buf *WMi_GetSystemWork(void);
-s32 WMi_SendCommandDirect(void *data, u32 length);
 
-s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid, u8 attr) {
+s32 WM_SetGameInfo(WirelessMessageCallback callback, void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid,
+                   u8 attr) {
     s32 result;
 
     result = WMi_CheckStateEx(2, 7, 9);
@@ -24,7 +22,7 @@ s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInf
     }
     MIi_CpuCopy16(userGameInfo, tmpUserGameInfoBuf, userGameInfoSize);
     DC_StoreRange(tmpUserGameInfoBuf, userGameInfoSize);
-    WMi_SetCallbackTable(24, (WirelessMessageCallback) callback);
+    WMi_SetCallbackTable(24, callback);
     result = WMi_SendCommand(24, 5, tmpUserGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
     if (result == 0) {
         result = 2;
@@ -42,7 +40,7 @@ int WM_SetBeaconIndication(WirelessMessageCallback callback, u16 flag) {
     if (flag != 0 && flag != 1) {
         return 6;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_WATCH_BEACONS, (WirelessMessageCallback) ((void (*)(void *))callback));
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_WATCH_BEACONS, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_ID_WATCH_BEACONS, 1, flag);
     if (result == 0) {
         result = 2;
@@ -59,7 +57,7 @@ int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLif
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_SET_TIMEOUT, (WirelessMessageCallback) ((void (*)(void *))callback));
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ID_SET_TIMEOUT, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_ID_SET_TIMEOUT, 4, tableNumber, camLifeTime, frameLifeTime, mpLifeTime);
     if (result == 0) {
         result = 2;
@@ -67,7 +65,7 @@ int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLif
     return result;
 }
 
-s32 WM_MeasureChannel(void (*callback)(void *), s32 ccaMode, s32 edThreshold, s32 channel, u16 measureTime) {
+s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThreshold, s32 channel, u16 measureTime) {
     MeasureChannelRequest request;
     s32 result;
 
@@ -76,7 +74,7 @@ s32 WM_MeasureChannel(void (*callback)(void *), s32 ccaMode, s32 edThreshold, s3
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(30, (WirelessMessageCallback) callback);
+    WMi_SetCallbackTable(30, callback);
     request.mApiid = 30;
     request.mCcaMode = ccaMode;
     request.mEdThreshold = edThreshold;

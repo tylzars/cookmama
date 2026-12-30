@@ -1,7 +1,6 @@
+#include "arm_fifo_messaging.h"
 #include "microphone_pxi_sampling_commands.h"
-
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
-extern MICWork micWork;
+#include "microphone_init_and_sampling.h"
 
 BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags) {
     if (PXI_SendWordByFifo(9, flags | 0x2004100, 0) < 0) {

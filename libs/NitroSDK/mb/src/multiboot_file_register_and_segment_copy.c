@@ -1,21 +1,16 @@
+#include "file_path_and_open_close_commands.h"
+#include "archive_register_load_and_async_end.h"
 #include "multiboot_file_register_and_segment_copy.h"
+#include "multiboot_game_info_add_and_update.h"
+#include "multiboot_game_info_build.h"
+#include "multiboot_task_thread_start.h"
 #include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_communication.h"
 #include "multiboot_task_info_and_state.h"
 #include "thread_scheduler.h"
 
-void MI_CpuFill8(void *dstp, u32 data, u32 size);
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-u32 OS_RestoreInterrupts(u32 state);
-void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record);
-s32 MBi_IsTaskAvailable(void);
-u32 OS_DisableInterrupts(void);
-void MBi_InitTaskThread(WorkerQueue *workerQueue, u32 totalSize);
 u8 gNextSeqNoFixed;
-void MBi_InitTaskInfo(void *taskInfo);
-void MB_AddGameInfo(GameInfoEntry *newEntry);
 const u32 MBi_defaultLoadSegList[3] = { 2, 0, 1 };
-void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress);
 
 void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, BOOL fillFlag) {
     if (offsetStart < 16384) {
@@ -120,5 +115,5 @@ void MBi_MakeDownloadFileInfo(DownloadFileEntry *record, SegmentBuffer *source) 
         range++;
         kinds++;
     }
-    MI_CpuCopy8(headerTail, record->mAuthCode, 136);
+    MI_CpuCopy8(headerTail, record->mAuthCode, sizeof(record->mAuthCode));
 }

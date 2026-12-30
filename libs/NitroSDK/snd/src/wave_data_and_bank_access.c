@@ -1,8 +1,6 @@
+#include "sound_library_mutex.h"
 #include "wave_data_and_bank_access.h"
-
-void SNDi_UnlockMutex(void);
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-void SNDi_LockMutex(void);
+#include "card_rom_read_by_dma_or_cpu.h"
 
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArc *oldArc;

@@ -1,8 +1,7 @@
+#include "reset_owner_info_and_mac_address.h"
 #include "wireless_beacon_and_scan_periods.h"
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
-
-void OS_GetMacAddress(void *macAddress);
 
 u16 WM_GetDispersionBeaconPeriod(void) {
     u8 address[6];

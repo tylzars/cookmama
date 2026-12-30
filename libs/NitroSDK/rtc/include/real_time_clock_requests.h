@@ -51,3 +51,5 @@ typedef struct RTCWork {
 
 void RtcGetResultCallback(RTCResult result, void *arg);
 u32 RtcBCD2HEX(u32 bcd);
+
+void RtcWaitBusy(void);

@@ -6,6 +6,7 @@
 #include "file_path_and_open_close_commands.h"
 #include "card_enable_and_async_wait.h"
 #include "card_request_and_task_thread.h"
+#include "console_type_detection.h"
 
 CARDiCommon gAccessState __attribute__((aligned(32)));
 
@@ -76,7 +77,7 @@ void CARDi_InitCommon(void) {
     MIi_CpuClearFast(0, commandArg, 0x60);
     DC_FlushRange(gRequestBlock, 0x60);
     if (*(vu16 *) 0x27ffc40 != 2) {
-        MI_CpuCopy8((void *) 0x27ffe00, (void *) 0x27ffa80, 0x160);
+        MI_CpuCopy8((void *) 0x27ffe00, (void *) 0x27ffa80, sizeof(CARDRomHeader));
     }
     common->mLockQueue.mTail = NULL;
     common->mLockQueue.mHead = common->mLockQueue.mTail;
@@ -85,7 +86,7 @@ void CARDi_InitCommon(void) {
     common->mPriority = 4;
     OS_CreateThread(&common->mThread, CARDi_TaskThread, NULL, &gRomBaseOffset, 0x400, common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
-    PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) CARDi_OnFifoRecv);
+    PXI_SetFifoRecvCallback(0xb, CARDi_OnFifoRecv);
     bootType = *(vu16 *) 0x27ffc40;
     if (bootType == 2) {
         return;

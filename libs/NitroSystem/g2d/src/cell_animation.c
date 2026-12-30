@@ -1,6 +1,5 @@
 #include "cell_animation.h"
-
-void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl);
+#include "image_and_palette_proxies.h"
 
 void NNSi_G2dSrtcSetTrans(NNSG2dSRTControl *pCtrl, s16 x, s16 y) {
     if (pCtrl->mType == 1) {

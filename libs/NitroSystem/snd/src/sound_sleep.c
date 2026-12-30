@@ -1,11 +1,8 @@
+#include "sound_player_channel_and_data_commands.h"
+#include "sound_command_queue.h"
 #include "sound_sleep.h"
 #include "types.h"
 #include "sound_capture_effect.h"
-
-BOOL SND_FlushCommand(u32 flags);
-s32 SND_GetCurrentCommandTag(void);
-void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void SND_WaitForCommandProc(u32 tag);
 
 // Sleep callback: stops the capture and the sound timers and waits for the sound commands to finish.
 void BeginSleep(void *arg) {
@@ -19,6 +16,6 @@ void BeginSleep(void *arg) {
 }
 
 // Sleep callback: starts the capture again.
-void EndSleep(void) {
+void EndSleep(void *arg) {
     NNSi_SndCaptureEndSleep();
 }

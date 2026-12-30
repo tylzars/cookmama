@@ -1,8 +1,7 @@
 #include "rom_archive_read_callback.h"
+#include "rom_read_done_callback.h"
 #include "card_init_rom_read_and_backup_commands.h"
-
-void FSi_OnRomReadDone(void *arg);
-extern u32 fsi_default_dma_no;
+#include "rom_archive_init_and_callbacks.h"
 
 // Archive read callback that reads from the card in the background.
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {

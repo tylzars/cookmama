@@ -23,7 +23,7 @@ BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     }
     if (heap != NULL) {
         arc->mInfo =
-            NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, (NNSSndHeapDisposeCallback) InfoDisposeCallback, arc, 0);
+            NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, InfoDisposeCallback, arc, 0);
         if (arc->mInfo == NULL) {
             return FALSE;
         }
@@ -34,8 +34,7 @@ BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
         if (bytesRead != arc->mHeader.mInfoSize) {
             return FALSE;
         }
-        arc->mFat =
-            NNS_SndHeapAlloc(heap, arc->mHeader.mFatSize, (NNSSndHeapDisposeCallback) FatDisposeCallback, arc, 0);
+        arc->mFat = NNS_SndHeapAlloc(heap, arc->mHeader.mFatSize, FatDisposeCallback, arc, 0);
         if (arc->mFat == NULL) {
             return FALSE;
         }
@@ -47,8 +46,7 @@ BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
             return FALSE;
         }
         if (symbolLoadFlag != 0 && arc->mHeader.mSymbolDataSize != 0) {
-            arc->mSymbol = NNS_SndHeapAlloc(heap, arc->mHeader.mSymbolDataSize,
-                                            (NNSSndHeapDisposeCallback) SymbolDisposeCallback, arc, 0);
+            arc->mSymbol = NNS_SndHeapAlloc(heap, arc->mHeader.mSymbolDataSize, SymbolDisposeCallback, arc, 0);
             if (arc->mSymbol == NULL) {
                 return FALSE;
             }

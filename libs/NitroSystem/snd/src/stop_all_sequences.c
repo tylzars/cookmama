@@ -1,7 +1,6 @@
+#include "sequence_number_and_player_setup.h"
 #include "stop_all_sequences.h"
 #include "sequence_player_stop_pause_and_heap.h"
-
-extern NNSSndSeqPlayer sSeqPlayer[16];
 
 // Stops every sequence player that is in use.
 void NNS_SndPlayerStopSeqAll(u32 fadeSteps) {

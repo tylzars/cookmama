@@ -73,8 +73,8 @@ void InitWirelessWork(void) {
     u16 i;
 
     gWireless = &gWirelessStorage;
-    MI_CpuFill8(&gWirelessStorage, 0, 0x1c);
-    MI_CpuFill8(gScannedParents, 0, 0xa0);
+    MI_CpuFill8(&gWirelessStorage, 0, sizeof(struct WirelessWork));
+    MI_CpuFill8(gScannedParents, 0, 4 * sizeof(struct ScannedParent));
     gWireless->mState = 0;
     gWireless->mUnk_08 = 0;
     gWireless->mChosenParentIndex = 0xffff;
@@ -153,7 +153,7 @@ s32 MeasureNextChannel(s32 first) {
             return 0xffff;
         }
     }
-    return (u16) WM_MeasureChannel((void (*)()) MeasureChannelCallback, 3, 0x11, channel, 0x1e);
+    return (u16) WM_MeasureChannel(MeasureChannelCallback, 3, 0x11, channel, 0x1e);
 }
 
 s32 PickRandomChannel(u16 mask) {
@@ -214,14 +214,14 @@ BOOL TryStartChannelMeasure(void) {
     result = MeasureNextChannel(1);
     if (result == 0xffff) {
         gWireless->mState = 4;
-        WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+        WM_Reset(WirelessResetCallback);
         return FALSE;
     }
     if (result == 2) {
         return TRUE;
     }
     gWireless->mState = 4;
-    WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+    WM_Reset(WirelessResetCallback);
     return FALSE;
 }
 
@@ -239,7 +239,8 @@ void IndicationCallback(WirelessMessage *message) {
     gWireless->mState = 4;
 }
 
-void MeasureChannelCallback(struct MeasureChannelMessage *message) {
+void MeasureChannelCallback(WirelessMessage *received) {
+    struct MeasureChannelMessage *message = (struct MeasureChannelMessage *) received;
     s32 result;
     s32 channel;
     u32 lowest;
@@ -249,7 +250,7 @@ void MeasureChannelCallback(struct MeasureChannelMessage *message) {
 
     if (message->mResultCode != 0) {
         gWireless->mState = 4;
-        WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+        WM_Reset(WirelessResetCallback);
         return;
     }
     ratio = message->mBusyRatio;
@@ -274,17 +275,16 @@ void MeasureChannelCallback(struct MeasureChannelMessage *message) {
             case 0xd:
                 if (WM_SetIndCallback((void (*)(void *)) IndicationCallback) != 0) {
                     gWireless->mState = 4;
-                    WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+                    WM_Reset(WirelessResetCallback);
                     return;
                 }
                 InitParentParameter(0x218);
-                if (WM_SetParentParameter((WirelessMessageCallback) SetParentParameterCallback, &gParentParameter) ==
-                    2) {
+                if (WM_SetParentParameter(SetParentParameterCallback, &gParentParameter) == 2) {
                     return;
                 }
                 gWireless->mMode = 1;
                 gWireless->mState = 5;
-                if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                if (WM_Reset(WirelessResetCallback) != 2) {
                     gWireless->mState = 4;
                 }
                 break;
@@ -294,7 +294,7 @@ void MeasureChannelCallback(struct MeasureChannelMessage *message) {
             return;
         }
         gWireless->mState = 4;
-        WM_Reset((WirelessMessageCallback) WirelessResetCallback);
+        WM_Reset(WirelessResetCallback);
     }
 }
 
@@ -312,7 +312,7 @@ void StartMpCallback(WirelessMessage *message) {
                     switch (gWireless->mMode) {
                         case 1:
                             gWireless->mState = 5;
-                            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                            if (WM_Reset(WirelessResetCallback) != 2) {
                                 gWireless->mState = 4;
                             }
                             break;
@@ -334,7 +334,7 @@ void StartMpCallback(WirelessMessage *message) {
         default:
             gWireless->mState = 5;
             gWireless->mMode = 1;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
@@ -374,7 +374,7 @@ void StoreAidData(u32 aid, s32 data, s32 size) {
         }
         work->mMode = 1;
         gWireless->mState = 5;
-        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        if (WM_Reset(WirelessResetCallback) != 2) {
             gWireless->mState = 4;
         }
         return;
@@ -423,11 +423,12 @@ void PortReceiveCallback(struct PortReceiveMessage *message) {
     StoreAidData(aid, data, message->mLength);
 }
 
-void StartParentCallback(struct StartParentMessage *message) {
+void StartParentCallback(WirelessMessage *received) {
+    struct StartParentMessage *message = (struct StartParentMessage *) received;
     if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
-        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        if (WM_Reset(WirelessResetCallback) != 2) {
             gWireless->mState = 4;
         }
         return;
@@ -440,18 +441,17 @@ void StartParentCallback(struct StartParentMessage *message) {
             }
             if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, NULL) != 0) {
                 gWireless->mMode = 1;
-                if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                if (WM_Reset(WirelessResetCallback) != 2) {
                     gWireless->mState = 4;
                 }
                 return;
             }
-            if (StartMpWithDefaultOptions((WirelessMessageCallback) StartMpCallback, gMpReceiveBuffer,
-                                          gWireless->mReceiveBufferSize, (u32) gMpSendBuffer,
-                                          gWireless->mSendBufferSize, 1) == 2) {
+            if (StartMpWithDefaultOptions(StartMpCallback, gMpReceiveBuffer, gWireless->mReceiveBufferSize,
+                                          gMpSendBuffer, gWireless->mSendBufferSize, 1) == 2) {
                 return;
             }
             gWireless->mMode = 1;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
@@ -468,7 +468,7 @@ void SetParentParameterCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
-        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        if (WM_Reset(WirelessResetCallback) != 2) {
             gWireless->mState = 4;
         }
         return;
@@ -476,12 +476,12 @@ void SetParentParameterCallback(WirelessMessage *message) {
     if (gWireless->mMode != 0xd && gWireless->mMode != 0xf) {
         return;
     }
-    if (WM_StartParent((WirelessMessageCallback) StartParentCallback) == 2) {
+    if (WM_StartParent(StartParentCallback) == 2) {
         return;
     }
     gWireless->mMode = 1;
     gWireless->mState = 5;
-    if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+    if (WM_Reset(WirelessResetCallback) != 2) {
         gWireless->mState = 4;
     }
 }
@@ -552,13 +552,14 @@ s32 FindOrAddScannedParent(void) {
 
 u16 gScannedParentUsed[4];
 
-void StartScanCallback(struct StartScanMessage *message) {
+void StartScanCallback(WirelessMessage *received) {
+    struct StartScanMessage *message = (struct StartScanMessage *) received;
     s32 slot;
 
     if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
-        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        if (WM_Reset(WirelessResetCallback) != 2) {
             gWireless->mState = 4;
         }
         return;
@@ -573,11 +574,11 @@ void StartScanCallback(struct StartScanMessage *message) {
                 slot = FindOrAddScannedParent();
                 if (gWireless->mChosenParentIndex == slot) {
                     gWireless->mChosenParentIndex = 0xffff;
-                    if (WM_EndScan((WirelessMessageCallback) EndScanCallback) == 2) {
+                    if (WM_EndScan(EndScanCallback) == 2) {
                         return;
                     }
                     gWireless->mMode = 1;
-                    if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                    if (WM_Reset(WirelessResetCallback) != 2) {
                         gWireless->mState = 4;
                     }
                     return;
@@ -585,26 +586,26 @@ void StartScanCallback(struct StartScanMessage *message) {
             }
         case 4:
             AdvanceScanChannel();
-            if (WM_StartScan((WirelessMessageCallback) StartScanCallback, (ScanParam *) (&gScanParam)) == 2) {
+            if (WM_StartScan(StartScanCallback, (ScanParam *) (&gScanParam)) == 2) {
                 return;
             }
             gWireless->mMode = 1;
             gWireless->mState = 5;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
         default:
             gWireless->mState = 5;
             gWireless->mMode = 1;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
     }
 }
 
-void EnableCallback(WirelessMessage *message, s32 unused) {
+void EnableCallback(WirelessMessage *message) {
     s32 modeOffset;
 
     if (message->mResultCode != 0) {
@@ -617,14 +618,14 @@ void EnableCallback(WirelessMessage *message, s32 unused) {
         case 1:
         case 2:
         case 3:
-            if (WM_PowerOn((WirelessMessageCallback) PowerOnCallback) != 2) {
+            if (WM_PowerOn(PowerOnCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
     }
 }
 
-void DisableCallback(WirelessMessage *message, s32 unused) {
+void DisableCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mState = 4;
         return;
@@ -661,13 +662,13 @@ void PowerOnCallback(WirelessMessage *message) {
                 return;
             }
             InitScanParam();
-            if (WM_StartScan((WirelessMessageCallback) StartScanCallback, (ScanParam *) (&gScanParam)) == 2) {
+            if (WM_StartScan(StartScanCallback, (ScanParam *) (&gScanParam)) == 2) {
                 gWireless->mState = 6;
                 return;
             }
             gWireless->mMode = 1;
             gWireless->mState = 5;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
@@ -681,30 +682,30 @@ void PowerOnCallback(WirelessMessage *message) {
             }
             gWireless->mMode = 1;
             gWireless->mState = 5;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
     }
 }
 
-void PowerOffCallback(WirelessMessage *message, s32 unused) {
+void PowerOffCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mState = 4;
         return;
     }
-    if (WM_Disable((WirelessMessageCallback) DisableCallback) != 2) {
+    if (WM_Disable(DisableCallback) != 2) {
         gWireless->mState = 4;
     }
 }
 
-void WirelessResetCallback(WirelessMessage *message, s32 unused) {
+void WirelessResetCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mState = 4;
         return;
     }
     gWireless->mUnk_08 = 0;
-    if (WM_PowerOff((WirelessMessageCallback) PowerOffCallback) != 2) {
+    if (WM_PowerOff(PowerOffCallback) != 2) {
         gWireless->mState = 4;
     }
 }
@@ -717,7 +718,7 @@ void ClearScannedParents(void) {
     index = 0;
     do {
         if (gScannedParentUsed[index] != FALSE) {
-            MI_CpuFill8(parent, 0, 0x28);
+            MI_CpuFill8(parent, 0, sizeof(struct ScannedParent));
             gScannedParentUsed[index] = FALSE;
         }
         index++;
@@ -725,14 +726,15 @@ void ClearScannedParents(void) {
     } while (index < 4);
 }
 
-void StartConnectCallback(struct StartConnectMessage *message) {
+void StartConnectCallback(WirelessMessage *received) {
+    struct StartConnectMessage *message = (struct StartConnectMessage *) received;
     struct WirelessWork *work;
     s32 state;
 
     if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
-        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        if (WM_Reset(WirelessResetCallback) != 2) {
             gWireless->mState = 4;
         }
         return;
@@ -754,20 +756,19 @@ void StartConnectCallback(struct StartConnectMessage *message) {
             if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, NULL) != 0) {
                 gWireless->mMode = 1;
                 gWireless->mState = 5;
-                if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+                if (WM_Reset(WirelessResetCallback) != 2) {
                     gWireless->mState = 4;
                 }
                 return;
             }
-            if (StartMpWithDefaultOptions((WirelessMessageCallback) StartMpCallback, gMpReceiveBuffer,
-                                          gWireless->mReceiveBufferSize, (u32) gMpSendBuffer,
-                                          gWireless->mSendBufferSize, 1) == 2) {
+            if (StartMpWithDefaultOptions(StartMpCallback, gMpReceiveBuffer, gWireless->mReceiveBufferSize,
+                                          gMpSendBuffer, gWireless->mSendBufferSize, 1) == 2) {
                 ClearScannedParents();
                 return;
             }
             gWireless->mMode = 1;
             gWireless->mState = 5;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
@@ -777,7 +778,7 @@ void StartConnectCallback(struct StartConnectMessage *message) {
                 return;
             }
             gWireless->mState = 5;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
@@ -787,7 +788,7 @@ void StartConnectCallback(struct StartConnectMessage *message) {
         default:
             gWireless->mState = 5;
             gWireless->mMode = 1;
-            if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+            if (WM_Reset(WirelessResetCallback) != 2) {
                 gWireless->mState = 4;
             }
             break;
@@ -798,7 +799,7 @@ void EndScanCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mMode = 1;
         gWireless->mState = 5;
-        if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+        if (WM_Reset(WirelessResetCallback) != 2) {
             gWireless->mState = 4;
         }
         return;
@@ -811,7 +812,7 @@ void EndScanCallback(WirelessMessage *message) {
     }
     gWireless->mMode = 1;
     gWireless->mState = 5;
-    if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+    if (WM_Reset(WirelessResetCallback) != 2) {
         gWireless->mState = 4;
     }
 }
@@ -842,7 +843,7 @@ s32 StartWireless(s32 mode, s32 state) {
     InitWirelessWork();
     gWireless->mState = state;
     gWireless->mMode = mode;
-    if (WM_Enable((WirelessMessageCallback) EnableCallback) != 2) {
+    if (WM_Enable(EnableCallback) != 2) {
         gWireless->mState = 4;
         return 1;
     }
@@ -879,7 +880,7 @@ void StopWireless(void) {
     }
     work->mState = 5;
     gWireless->mMode = 1;
-    if (WM_Reset((WirelessMessageCallback) WirelessResetCallback) != 2) {
+    if (WM_Reset(WirelessResetCallback) != 2) {
         gWireless->mState = 4;
     }
 }

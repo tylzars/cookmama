@@ -1,9 +1,8 @@
+#include "microphone_init_and_sampling.h"
 #include "microphone_start_stop_and_sleep_callbacks.h"
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
 #include "microphone_pxi_sampling_commands.h"
-
-extern MICWork micWork;
 
 void MicCommonCallback(u32 tag, u32 data, u32 err) {
     u32 command;

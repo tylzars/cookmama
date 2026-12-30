@@ -3,3 +3,5 @@
 #include "types.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
+
+void MicWaitBusy(void);

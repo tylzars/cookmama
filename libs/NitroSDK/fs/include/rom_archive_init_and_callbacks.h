@@ -23,3 +23,6 @@ static inline const CARDRomRegion *GetFileTableRegion(void) {
 
 void FSi_InitRom(u32 dmaNo);
 FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command);
+
+extern u32 fsi_card_lock_id;
+extern u32 fsi_default_dma_no;

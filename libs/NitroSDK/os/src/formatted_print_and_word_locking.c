@@ -1,13 +1,11 @@
+#include "dma_and_halfword_copy_and_fill.h"
 #include "formatted_print_and_word_locking.h"
 #include "try_lock_by_word.h"
+#include "formatted_text_to_buffer.h"
+#include "frame_heap_alloc_and_archive_files.h"
+#include "lock_by_word.h"
+#include "unlock_by_word.h"
 
-void string_put_char(dst_string *str, char character);
-void string_fill_char(dst_string *str, char character, int len);
-void string_put_string(dst_string *str, const char *src, int len);
-void WaitByLoop(s32 count);
-s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-void MIi_CpuClear32(u32 data, void *destp, u32 size);
 u32 gLockInitialized;
 
 int OS_SPrintf(char *dst, const char *fmt, ...) {

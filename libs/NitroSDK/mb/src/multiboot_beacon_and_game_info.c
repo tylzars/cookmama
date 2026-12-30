@@ -1,13 +1,9 @@
+#include "multiboot_packet_send_and_checksum.h"
+#include "multiboot_volatile_beacon_send.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-
-extern GameInfoList mbss;
-void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr);
-s32 MBi_GetGgid(void);
-extern GameInfoBlock gGameInfoBlock;
-u16 MBi_GetTgid(void);
-s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid, u8 attr);
-u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
+#include "multiboot_communication.h"
+#include "wireless_beacon_wep_settings.h"
 
 void MBi_ClearSendStatus(void) {
     mbss.mUnk_0d = 0;

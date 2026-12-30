@@ -181,8 +181,8 @@ void CoatPrintTitleAndPictures(void) {
 
     PrintStepTitle(&gCoatFiles[4]);
     for (i = 0; i < 8; i++) {
-        ((s32 *) &gCoatPictures)[i] = (s32) CreatePicture(PICTURE_KIND_SUB, &gCoatFiles[2], 4, -1, 0);
-        PlacePicture((struct Picture *) ((s32 *) &gCoatPictures)[i], -0x32, -0x50, 0);
+        gCoatPictures.mPictures[i] = CreatePicture(PICTURE_KIND_SUB, &gCoatFiles[2], 4, -1, 0);
+        PlacePicture(gCoatPictures.mPictures[i], -0x32, -0x50, 0);
     }
 }
 

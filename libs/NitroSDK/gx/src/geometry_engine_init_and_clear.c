@@ -1,9 +1,7 @@
 #include "geometry_engine_init_and_clear.h"
-
-void G3X_InitTable(void);
-void GXi_NopClearFifo128_(void *dest);
-s32 G3X_GetMtxStackLevelPV(s32 *level);
-s32 G3X_GetMtxStackLevelPJ(s32 *level);
+#include "geometry_engine_reset_and_state.h"
+#include "geometry_render_state.h"
+#include "geometry_render_state_2.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.

@@ -1,8 +1,6 @@
+#include "card_init_rom_read_and_backup_commands.h"
 #include "wireless_link_control.h"
 #include "wireless_library_init_and_messaging.h"
-
-void DC_InvalidateRange(void *startAddr, u32 nBytes);
-WMArm9Buf *WMi_GetSystemWork(void);
 
 s32 WM_GetMPSendBufferSize(void) {
     WMArm9Buf *work;

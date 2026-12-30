@@ -1,7 +1,6 @@
 #include "exception_handler_and_timer_setup.h"
 #include "console_type_detection.h"
 
-void OSi_ExceptionHandler(void);
 u32 OSi_UserExceptionHandler;
 u32 OSi_DebuggerHandler;
 u32 OSi_UserExceptionHandlerArg;

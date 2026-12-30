@@ -1,8 +1,7 @@
+#include "terminate_by_endless_halt.h"
 #include "card_enabled_check.h"
+#include "card_common_init_and_resource_lock.h"
 #include "types.h"
-
-s32 CARD_IsEnabled(void);
-void OS_Terminate(void);
 
 void CARD_CheckEnabled(void) {
     if (CARD_IsEnabled() != 0) {

@@ -1,9 +1,7 @@
+#include "thread_scheduler.h"
+#include "archive_register_load_and_async_end.h"
 #include "archive_lookup_by_name.h"
-
-u32 OS_DisableInterrupts(void);
-u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
-u32 OS_RestoreInterrupts(u32 enabled);
-extern FSArchive *arc_list;
+#include "packed_archive_name.h"
 
 FSArchive *FS_FindArchive(const char *name, s32 nameLen) {
     OSIntrMode enabled;

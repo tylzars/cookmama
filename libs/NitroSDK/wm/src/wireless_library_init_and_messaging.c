@@ -92,7 +92,7 @@ s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
         index++;
         fifoBuffer++;
     } while (index < 0xa);
-    PXI_SetFifoRecvCallback(0xa, (PXIFifoCallback) WmReceiveFifo);
+    PXI_SetFifoRecvCallback(0xa, WmReceiveFifo);
     return 0;
 }
 
@@ -326,7 +326,7 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
                     work->mConnectedAidBitmap &= ~(1 << memberIndex);
                 }
                 work->mOwnAid = ownIndex;
-                MI_CpuFill8(&gPortCallbackEvent, 0, 0x44);
+                MI_CpuFill8(&gPortCallbackEvent, 0, sizeof(struct WMPortRecvCallback));
                 gPortCallbackEvent.mCommand = 0x82;
                 gPortCallbackEvent.mState = stateCode;
                 gPortCallbackEvent.mAid = memberIndex;

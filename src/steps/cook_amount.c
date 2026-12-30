@@ -103,7 +103,7 @@ void CookAmountExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (i = 0; i < 0x20; i++) {
-        ((s32 *) gCookAmountPictures)[i] = 0;
+        gCookAmountPictures[i] = NULL;
     }
     CookAmountRelease();
 }

@@ -1,8 +1,7 @@
+#include "card_init_rom_read_and_backup_commands.h"
 #include "multiboot_packet_send_and_checksum.h"
 #include "multiboot_communication.h"
 #include "data_cache_flush.h"
-
-void DC_WaitWriteBufferEmpty(void);
 
 s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data) {
     DC_FlushRange(data, (size + 31) & ~31);

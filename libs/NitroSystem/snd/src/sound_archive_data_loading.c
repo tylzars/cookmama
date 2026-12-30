@@ -1,20 +1,16 @@
+#include "thread_scheduler.h"
+#include "sound_player_channel_and_data_commands.h"
+#include "file_path_and_open_close_commands.h"
+#include "archive_register_load_and_async_end.h"
+#include "card_rom_read_by_dma_or_cpu.h"
+#include "sound_archive_info_and_file_access.h"
+#include "current_sound_archive.h"
+#include "wave_loading_and_sound_heap_creation.h"
 #include "sound_archive_data_loading.h"
 #include "sound_stream_and_sequence_player_setup.h"
+#include "sound_heap_allocation_and_levels.h"
 
 SNDWaveArc sWaveArcHeader;
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-void *NNS_SndArcGetFileAddress(u32 fileId);
-s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
-void NNS_SndArcSetFileAddress(u32 fileId, void *address);
-void MI_CpuFill8(void *dstp, u32 data, u32 size);
-void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-NNSSndArc *NNS_SndArcGetCurrent(void);
-u32 OS_DisableInterrupts(void);
-NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
-u32 OS_RestoreInterrupts(u32 enabled);
-void SND_InvalidateSeqData(const void *start, const void *end);
 
 // Loads the wave archive header and tables; the waves load one by one.
 SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {

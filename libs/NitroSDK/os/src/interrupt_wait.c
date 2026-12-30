@@ -1,10 +1,7 @@
+#include "console_type_detection.h"
 #include "interrupt_wait.h"
+#include "thread_scheduler.h"
 #include "interrupt_dispatch_table.h"
-
-u32 OS_DisableInterrupts(void);
-extern char HW_DTCM[];
-u32 OS_RestoreInterrupts(u32 enabled);
-void OS_SleepThread(OSThreadQueue *queue);
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {
     u32 enabled = OS_DisableInterrupts();

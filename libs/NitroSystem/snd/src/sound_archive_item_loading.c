@@ -1,22 +1,11 @@
+#include "wave_data_and_bank_access.h"
+#include "card_rom_read_by_dma_or_cpu.h"
+#include "sound_archive_info_and_file_access.h"
+#include "wave_loading_and_sound_heap_creation.h"
+#include "sound_archive_file_loaders.h"
 #include "sound_archive_item_loading.h"
-
-NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo);
-void *NNS_SndArcGetFileAddress(u32 fileId);
-NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
-NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
-NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc);
-NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
-BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
-NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
-SNDBankData *LoadBank(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-SNDWaveArc *LoadWaveArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-u32 NNS_SndArcGetFileSize(u32 fileId);
-void DC_StoreRange(const void *startAddr, u32 nBytes);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
+#include "sound_archive_data_loading.h"
+#include "sound_heap_allocation_and_levels.h"
 
 BOOL NNS_SndArcLoadSeq(s32 seqNo, void *heap) {
     return NNSi_SndArcLoadSeq(seqNo, 0xff, heap, TRUE, NULL) == 0;

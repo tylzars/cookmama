@@ -1,13 +1,7 @@
+#include "card_rom_read_by_dma_or_cpu.h"
 #include "wireless_power_and_parent_setup.h"
 #include "wireless_scan_end.h"
-
-WMArm9Buf *WMi_GetSystemWork(void);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-s32 WMi_CheckStateEx(s32 paramNum, ...);
-s32 WM_Init(void *wmSysBuf, u16 dmaNo);
-s32 WMi_CheckIdle(void);
-void DC_StoreRange(const void *startAddr, u32 nBytes);
+#include "wireless_library_init_and_messaging.h"
 
 // Enables the wireless hardware (command 3). Needs state 0.
 s32 WM_Enable(WirelessMessageCallback callback) {

@@ -28,7 +28,7 @@ void InitVramPool(s32 pool, s32 count, s32 size) {
     if (gVramPools.mPools[pool]) {
         return;
     }
-    gVramPools.mPools[pool] = AllocMemory(count * 0x14, 0, 0x10);
+    gVramPools.mPools[pool] = AllocMemory(count * sizeof(struct VramBlock), 0, 0x10);
     gVramPools.mPools[pool]->mOffset = 0;
     gVramPools.mPools[pool]->mSize = size;
     gVramPoolBlockCounts[pool] = count;

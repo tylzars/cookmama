@@ -1,11 +1,7 @@
+#include "sound_heap_internal_sections.h"
+#include "heap_header_and_linked_list.h"
+#include "heap_frame_allocator.h"
 #include "sound_heap_allocation_and_levels.h"
-
-void *NNS_FndGetPrevListObject(NNSFndList *list, void *object);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
-BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);
-BOOL NewSection(NNSSndHeap *heap);
-BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName);
 
 // Allocates behind a 32-byte header holding the dispose callback.
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2) {

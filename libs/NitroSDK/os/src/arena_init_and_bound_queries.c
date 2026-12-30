@@ -1,6 +1,7 @@
 #include "arena_init_and_bound_queries.h"
 #include "interrupt_stack_checker_setup.h"
 #include "memory_arena_bounds_and_init.h"
+#include "memory_protection.h"
 
 s32 OSi_MainExArenaEnabled;
 u32 OSi_Initialized;
@@ -23,9 +24,6 @@ void OS_InitArena(void) {
     OS_SetArenaHi(6, OS_GetInitArenaHi(6));
     OS_SetArenaLo(6, OS_GetInitArenaLo(6));
 }
-
-void OS_SetProtectionRegion1(u32 region);
-void OS_SetProtectionRegion2(u32 region);
 
 void OS_InitArenaEx(void) {
     OS_SetArenaHi(2, OS_GetInitArenaHi(2));

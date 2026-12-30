@@ -88,7 +88,7 @@ char *strstr(char *haystack, char *needle) {
     while ((haystackChar = *cursor++) != 0) {
         if (haystackChar == needleFirst) {
             haystackScan = cursor;
-            needleScan = (u8 *) needle + 1;
+            needleScan = (u8 *) &needle[1];
             do {
                 needleChar = *needleScan++;
                 haystackChar = *haystackScan++;

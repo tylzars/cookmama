@@ -1,13 +1,13 @@
+#include "card_removal_handling.h"
+#include "terminate_by_endless_halt.h"
+#include "arm_fifo_init.h"
+#include "arm_fifo_messaging.h"
 #include "card_pulled_out_callbacks.h"
 #include "reset_owner_info_and_mac_address.h"
+#include "power_management_commands.h"
 
-void PXI_Init(void);
 CARDPulledOutCallback gRemovalCallback;
-void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
-void OS_Terminate(void);
 u32 gRemovalSeen;
-u32 PM_ForceToPowerOff(void);
-void CARDi_SendtoPxi(u32 data, u32 wait);
 
 // Installs CARDi_PulledOutCallback on tag 14 and clears the user callback.
 void CARD_InitPulledOutCallback(void) {

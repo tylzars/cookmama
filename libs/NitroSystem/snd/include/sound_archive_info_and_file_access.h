@@ -12,7 +12,7 @@ typedef struct NNSSndArcOffsetTable {
 
 extern NNSSndArc *sCurrent;
 
-void InfoDisposeCallback(s32 mem, s32 size, NNSSndArc *data1);
+void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void NNS_SndArcSetFileAddress(u32 fileId, void *address);
 void *NNS_SndArcGetFileAddress(u32 fileId);
 s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);

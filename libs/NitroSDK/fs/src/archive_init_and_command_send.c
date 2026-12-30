@@ -77,7 +77,7 @@ u32 FSi_SendCommand(FSFile *file, u32 command) {
 }
 
 void FS_InitArchive(FSArchive *archive) {
-    MI_CpuFill8(archive, 0, 0x5c);
+    MI_CpuFill8(archive, 0, sizeof(FSArchive));
     archive->mSyncQ.mTail = NULL;
     archive->mSyncQ.mHead = archive->mSyncQ.mTail;
     archive->mStatQ.mTail = NULL;

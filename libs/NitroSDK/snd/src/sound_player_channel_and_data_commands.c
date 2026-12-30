@@ -1,8 +1,6 @@
 #include "sound_player_channel_and_data_commands.h"
-
-void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);
-void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
-u32 SNDi_IncAlarmId(u32 alarmNo);
+#include "sound_command_queue.h"
+#include "sound_command_requests.h"
 
 void SND_PauseSeq(u32 playerNo, u32 pause) {
     PushCommand_impl(4, playerNo, pause, 0, 0);

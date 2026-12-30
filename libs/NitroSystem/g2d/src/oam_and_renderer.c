@@ -158,7 +158,7 @@ void DrawCellOam(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) {
         attrs = cell->mPOamAttrArray;
         attr = &attrs[index];
         *(u16 *) &oam->mAttr01 = attrs[index].mAttr0;
-        *(u16 *) ((u8 *) oam + 2) = attr->mAttr1;
+        ((u16 *) &oam->mAttr01)[1] = attr->mAttr1;
         *(u16 *) &oam->mAttr2 = attr->mAttr2;
         before = surface->mBeforeOamCallback;
         if (before != NULL) {
@@ -309,7 +309,7 @@ void DrawCellQuads(struct RendererSurface *surface, NNSG2dCellDataWithBR *cell) 
         gCurrentCellRenderer->mVisible = TRUE;
         source = &cell->mPOamAttrArray[index];
         *(u16 *) &oam->mAttr01 = source->mAttr0;
-        *(u16 *) ((u8 *) oam + 2) = source->mAttr1;
+        ((u16 *) &oam->mAttr01)[1] = source->mAttr1;
         *(u16 *) &oam->mAttr2 = source->mAttr2;
         if (surface->mBeforeOamCallback != NULL) {
             surface->mBeforeOamCallback(gCurrentCellRenderer, cell, index);

@@ -1,10 +1,6 @@
+#include "dma_transfer_start.h"
 #include "memory_interface_init_and_card_dma.h"
-
-void MI_SetWramBank(u32 bank);
-void MI_StopDma(u32 dmaNo);
-void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType);
-void StartDmaTransfer(u32 channelIndex, const void *source, u32 destination, u32 control);
-void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir);
+#include "dma_and_halfword_copy_and_fill.h"
 
 void MI_Init(void) {
     MI_SetWramBank(3);

@@ -127,7 +127,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             if (childUser == NULL) {
                 return;
             }
-            MI_CpuCopy8(childUser, &gMultiBootChildren[aid - 1], 0x16);
+            MI_CpuCopy8(childUser, &gMultiBootChildren[aid - 1], sizeof(MBUserInfo));
             return;
         case 0xe:
             gMultiBootHeader.mRequestedMask = gMultiBootHeader.mRequestedMask & ~(1 << aid);
@@ -216,7 +216,7 @@ u16 *gMultiBootMaskPointers[6] = {
     &gMultiBootHeader.mSendCompleteMask,
     &gMultiBootHeader.mBootedMask,
 };
-void *gMultiBootFileBuffer;
+SegmentBuffer *gMultiBootFileBuffer;
 
 static inline void clearChildBit(s32 aidBit) {
     u16 keepMask = ~aidBit;
@@ -246,7 +246,7 @@ s32 InitMultiBootParentComm(struct OwnerNickName *nickName, s32 nameLength, s32 
     userInfo.mChildNo = 0;
     MI_CpuCopy8(gZeroBytes, &gMultiBootHeader, 0xe);
     tgid = GetNextTgid();
-    MI_CpuFill8(gMultiBootWork, 0, 0xb100);
+    MI_CpuFill8(gMultiBootWork, 0, sizeof(gMultiBootWork));
     if (MB_Init((u32) gMultiBootWork, &userInfo, 0x218, tgid, 2) != 0) {
         return -1;
     }
@@ -258,7 +258,7 @@ s32 InitMultiBootParentComm(struct OwnerNickName *nickName, s32 nameLength, s32 
 
 BOOL RegisterMultiBootFile(u8 *registry) {
     s32 size;
-    u8 *buffer;
+    void *buffer;
     FSFile file;
 
     SetWirelessState(9);
@@ -284,7 +284,7 @@ BOOL RegisterMultiBootFile(u8 *registry) {
     if (MB_ReadSegment(&file, buffer, size) == 0) {
         FS_CloseFile(&file);
     }
-    if (MB_RegisterFile(registry, (SegmentBuffer *) gMultiBootFileBuffer) == 0) {
+    if (MB_RegisterFile(registry, gMultiBootFileBuffer) == 0) {
         FS_CloseFile(&file);
         SetWirelessState(4);
         return FALSE;

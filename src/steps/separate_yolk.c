@@ -87,7 +87,7 @@ void SeparateYolkExit(void) {
     DeleteAllTexts();
     FreeAllPictures();
     for (i = 0; i < 4; i++) {
-        ((s32 *) gSeparateYolkSprites)[i] = 0;
+        gSeparateYolkSprites[i] = NULL;
     }
     SeparateYolkRelease();
 }

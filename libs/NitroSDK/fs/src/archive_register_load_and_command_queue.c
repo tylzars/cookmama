@@ -1,12 +1,9 @@
 #include "archive_register_load_and_command_queue.h"
+#include "thread_scheduler.h"
+#include "file_command_translation.h"
 #include "synchronous_archive_command.h"
+#include "next_archive_command.h"
 #include "file_open_and_close.h"
-
-FSFile *FSi_NextCommand(FSArchive *archive);
-u32 OS_RestoreInterrupts(u32 enabled);
-u32 OS_DisableInterrupts(void);
-void OS_WakeupThread(OSThreadQueue *queue);
-s32 FSi_TranslateCommand(FSFile *file, u32 command);
 
 // Runs the given command and then the following queued ones, until one continues in the background or one has a thread
 // waiting for it (that thread is woken).

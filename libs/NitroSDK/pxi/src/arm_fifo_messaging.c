@@ -1,15 +1,11 @@
+#include "interrupt_handlers_and_enable_mask.h"
 #include "arm_fifo_messaging.h"
 #include "shared_interrupt_callback.h"
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
 
-OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
-void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32));
-u32 OS_RestoreInterrupts(u32 enabled);
 u16 FifoCtrlInit;
 PXIFifoCallback FifoRecvCallbackTable[32];
-u32 OS_DisableInterrupts(void);
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 
 void PXI_InitFifo(void) {
     u32 enabled;

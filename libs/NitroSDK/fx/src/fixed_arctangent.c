@@ -1,3 +1,4 @@
+#include "fixed_divide_and_reciprocal.h"
 #include "fixed_arctangent.h"
 
 const s16 FX_AtanIdxTable_[129] = {
@@ -9,7 +10,6 @@ const s16 FX_AtanIdxTable_[129] = {
     6660, 6712, 6764, 6815, 6867, 6917, 6968, 7018, 7068, 7117, 7166, 7214, 7262, 7310, 7358, 7405, 7451, 7498, 7544,
     7589, 7635, 7679, 7724, 7768, 7812, 7856, 7899, 7942, 7984, 8026, 8068, 8110, 8151, 8192,
 };
-s32 FX_Div(s32 numer, s32 denom);
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
     s32 numer;

@@ -1,3 +1,4 @@
+#include "interrupt_handlers_and_enable_mask.h"
 #include "tick_counter.h"
 #include "reserved_timer_flags.h"
 #include "shared_interrupt_callback.h"
@@ -5,10 +6,6 @@
 u16 OSi_UseTick;
 u32 OSi_NeedResetTimer;
 volatile u64 gTickCount;
-
-void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32));
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg);
 
 void OS_InitTick(void) {
     if (OSi_UseTick != 0) {

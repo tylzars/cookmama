@@ -134,7 +134,7 @@ void RemoveRequestedTasks(void) {
             if (exitCallback != NULL) {
                 exitCallback(task);
             }
-            MI_CpuFill8(task, 0, 0x9c);
+            MI_CpuFill8(task, 0, sizeof(struct Task));
             gFreeTaskTop--;
             gFreeTaskTop->mTask = task;
         }

@@ -78,9 +78,9 @@ void PeelEggInit(void) {
         random = GetRandomState();
         slot = i + 0x11;
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
-        ((s32 *) &gPeelEggSprites)[slot] = (s32) CreatePicture(PICTURE_KIND_3D_CELL, &gPeelEggFiles[0], -1,
-                                                               (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10), 0);
-        PlacePicture((struct Picture *) ((s32 *) &gPeelEggSprites)[slot], -0x32, 0, 7);
+        gPeelEggSprites.mSprites[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gPeelEggFiles[0], -1,
+                                                       (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10), 0);
+        PlacePicture(gPeelEggSprites.mSprites[slot], -0x32, 0, 7);
         gPeelEggCrumbs[i].mFalling = FALSE;
         i++;
     } while (i < 0x10);

@@ -1,11 +1,9 @@
+#include "clock_chip_access_2.h"
 #include "wireless_next_group_id.h"
 #include "wireless_library_init_and_messaging.h"
 #include "clock_init_and_status_write.h"
 
 u32 tgid_bak = 0x10000;
-s32 RTC_GetTime(void *time);
-s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
-extern WMArm9Buf *wm9buf;
 
 u16 WM_GetNextTgid(void) {
     u32 time[3];

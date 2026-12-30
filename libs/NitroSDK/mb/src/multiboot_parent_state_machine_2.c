@@ -1,3 +1,6 @@
+#include "terminate_by_endless_halt.h"
+#include "multiboot_parent_block_send.h"
+#include "multiboot_packet_send_and_checksum.h"
 #include "multiboot_parent_state_machine_2.h"
 #include "multiboot_parent_cache_reload.h"
 #include "multiboot_parent_events_and_receive.h"
@@ -7,12 +10,6 @@
 #include "multiboot_task_queue_and_shutdown.h"
 #include "multiboot_parent_callback_and_block_info.h"
 #include "multiboot_request_data_pieces.h"
-
-void OS_Terminate(void);
-u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
-s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data);
-void MBi_calc_sendblock(u32 entryIndex);
-u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 
 s32 MBi_CommParentSendBlock(void) {
     MBCommParentBlockHeader message;

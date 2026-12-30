@@ -1,7 +1,5 @@
 #include "dma_transfer_start.h"
-
-u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 enabled);
+#include "thread_scheduler.h"
 
 void StartDmaTransfer(u32 channelIndex, const void *source, u32 destination, u32 control) {
     u32 enabled;

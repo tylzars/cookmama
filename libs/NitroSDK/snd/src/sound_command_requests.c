@@ -1,7 +1,5 @@
+#include "sound_command_queue.h"
 #include "sound_command_requests.h"
-
-void SND_PushCommand(SNDCommand *command);
-SNDCommand *SND_AllocCommand(u32 flags);
 
 // Sets the output of the left and right mixer and of channels 1 and 3.
 void SND_SetOutputSelector(int left, int right, int channel1, int channel3) {

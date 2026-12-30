@@ -5,7 +5,7 @@
 #include "card_rom_read_by_dma_or_cpu.h"
 #include "wireless_library_init_and_messaging.h"
 
-s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
+s32 WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, s32 powerSave, u16 authMode) {
     s32 checkResult;
     WMArm9Buf *work;
     s32 result;
@@ -23,13 +23,13 @@ s32 WM_StartConnectEx(void (*callback)(), u16 *pInfo, void *ssid, s32 powerSave,
     work = WMi_GetSystemWork();
     work->mOwnAid = 0;
     work->mConnectedAidBitmap = 0;
-    WMi_SetCallbackTable(0xc, (WirelessMessageCallback) callback);
+    WMi_SetCallbackTable(0xc, callback);
     request.mApiid = 0xc;
     request.mPInfo = pInfo;
     if (ssid != NULL) {
-        MI_CpuCopy8(ssid, &requestTail, 0x18);
+        MI_CpuCopy8(ssid, &requestTail, sizeof(requestTail.mSsid));
     } else {
-        MI_CpuFill8(&requestTail, 0, 0x18);
+        MI_CpuFill8(&requestTail, 0, sizeof(requestTail.mSsid));
     }
     requestTail.mPowerSave = powerSave;
     requestTail.mAuthMode = authMode;

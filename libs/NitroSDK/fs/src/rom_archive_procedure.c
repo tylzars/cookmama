@@ -1,8 +1,7 @@
+#include "card_locks_init_and_backup_identify.h"
 #include "rom_archive_procedure.h"
-
-void CARD_LockRom(u16 lockId);
-void CARD_UnlockRom(u16 lockId);
-extern u32 fsi_card_lock_id;
+#include "card_rom_unlock.h"
+#include "rom_archive_init_and_callbacks.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {
     switch (command) {

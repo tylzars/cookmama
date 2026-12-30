@@ -28,7 +28,7 @@ s32 WM_SetPortCallback(s32 port, void (*callback)(), void *arg) {
     struct PortMessageTail messageTail;
 
     if (callback != NULL) {
-        MI_CpuFill8(&message, 0, 0x44);
+        MI_CpuFill8(&message, 0, sizeof(struct WMPortRecvCallback));
         message.mCommand = 0x82;
         message.mResultCode = 0;
         message.mState = 0x19;

@@ -1,3 +1,4 @@
+#include "card_enable_and_lock.h"
 #include "clock_chip_access_2.h"
 #include "real_time_clock_requests.h"
 #include "clock_time_request.h"
@@ -5,12 +6,8 @@
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
 
-extern RTCWork rtcWork;
-void RtcWaitBusy(void);
-s32 RTC_GetDayOfWeek(RTCDate *date);
-
 s32 RTC_GetTime(void *time) {
-    s32 result = RTC_GetTimeAsync(time, (RTCCallback) RtcGetResultCallback, (void *) 0);
+    s32 result = RTC_GetTimeAsync(time, RtcGetResultCallback, (void *) 0);
 
     rtcWork.mCommonResult = result;
     if (result == 0) {
