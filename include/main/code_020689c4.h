@@ -4,7 +4,7 @@
 #include "main/code_02067848.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 #define STUFF_VARIANT_PLAIN 0
 #define STUFF_VARIANT_PUSH_DOWN 1

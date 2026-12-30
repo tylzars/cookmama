@@ -5,7 +5,7 @@
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
 

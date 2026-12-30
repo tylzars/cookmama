@@ -6,7 +6,7 @@
 #include "code_0200a46c.h"
 #include "wireless/wireless_session.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"

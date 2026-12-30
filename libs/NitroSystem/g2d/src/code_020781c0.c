@@ -3,7 +3,7 @@
 #include "vram_load_3d_graphics.h"
 #include "code_020066a0.h"
 #include "code_0200c800.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_0201a04c.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "sprite_animation_control.h"

@@ -29,7 +29,7 @@
 #include "code_020015b0.h"
 #include "main/code_0203af04.h"
 #include "main/code_02020080.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "widgets/yaji.h"
 #include "widgets/button.h"
 #include "main/code_0206ed6c.h"
@@ -41,7 +41,7 @@
 #include "main/code_0201e130.h"
 #include "system/microphone.h"
 #include "system/keys.h"
-#include "main/code_0206df94.h"
+#include "cooking/stage_message.h"
 
 struct PlaceOnStickPiece gPlaceOnStickPieces[36];
 s16 gPlaceOnStickVariant;

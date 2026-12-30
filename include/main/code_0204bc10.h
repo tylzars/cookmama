@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_02048044.h"
 #include "main/code_0204953c.h"
 #include "main/code_02049e3c.h"

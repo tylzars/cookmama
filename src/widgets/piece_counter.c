@@ -6,7 +6,7 @@
 #include "code_02006440.h"
 #include "system/task_and_memory_block.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"

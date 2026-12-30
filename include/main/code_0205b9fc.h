@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02059b8c.h"
 #include "main/code_0205a2c4.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 #define CUT_SQUID_DRAG_IDLE 0
 #define CUT_SQUID_DRAG_ACTIVE 1

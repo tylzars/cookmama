@@ -4,7 +4,7 @@
 #include "main/code_020323fc.h"
 #include "code_020084c8.h"
 #include "system/task_and_memory_block.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_0201a04c.h"
 #include "wireless/multiboot.h"
 #include "graphics/picture.h"
@@ -37,7 +37,7 @@
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
 #include "system/microphone.h"
-#include "main/code_0206df94.h"
+#include "cooking/stage_message.h"
 
 s16 gPanFryRollEggNoteCells[6] = {0xb, 0xc, 0xd, 0x10, 0x11, 0};
 struct PanFryRollEggGrabRect gPanFryRollEggGrabRect = {0x60, -1, 0xa0, 0x27};

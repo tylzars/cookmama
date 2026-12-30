@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 #define STUFF_CABBAGE_DRAG_IDLE 0
 #define STUFF_CABBAGE_DRAG_ACTIVE 1

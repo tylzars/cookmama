@@ -2,7 +2,7 @@
 #include "fixed_arctangent.h"
 #include "widgets/yaji.h"
 #include "system/keys.h"
-#include "main/code_0206df94.h"
+#include "cooking/stage_message.h"
 #include "code_02006440.h"
 #include "code_020084c8.h"
 #include "code_0200af20.h"

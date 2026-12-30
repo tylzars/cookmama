@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 struct SauteTossWork;
 struct PictureFiles;

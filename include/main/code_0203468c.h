@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_020323fc.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 struct Picture;
 struct StageProgress;

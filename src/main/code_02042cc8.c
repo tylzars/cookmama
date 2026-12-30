@@ -27,7 +27,7 @@
 #include "widgets/piece_counter.h"
 #include "main/code_02020080.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
@@ -38,7 +38,7 @@
 #include "widgets/button.h"
 #include "system/microphone.h"
 #include "system/keys.h"
-#include "main/code_0206df94.h"
+#include "cooking/stage_message.h"
 
 void RollDoughInit(void) {
     struct SceneTask *task;

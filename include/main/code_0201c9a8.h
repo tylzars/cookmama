@@ -9,7 +9,7 @@ void AdvanceSteamPuff(void);
 void AdvanceSteamGrowPuff(void);
 struct SteamPuffWork *StopSteamGrowPuffs(void);
 
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 struct ResultEffectWork;
 struct ResultWork;

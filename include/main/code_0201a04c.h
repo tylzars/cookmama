@@ -4,7 +4,7 @@
 #include "animation_data_unpack.h"
 #include "cell_data_unpack.h"
 #include "sprite_animation_control.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 #define PICTURE_SCALED 1
 #define PICTURE_ROTATED 2

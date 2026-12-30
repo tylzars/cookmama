@@ -6,7 +6,7 @@
 #include "code_020066a0.h"
 #include "code_0200c800.h"
 #include "code_02078b2c.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "background_setup_and_oam_quads.h"
 #include "oam_and_renderer.h"

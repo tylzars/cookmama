@@ -19,7 +19,7 @@
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "system/memory_and_string_wrappers.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201c9a8.h"
 #include "main/code_0206ed6c.h"
@@ -28,7 +28,7 @@
 #include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
-#include "main/code_0206df94.h"
+#include "cooking/stage_message.h"
 
 void (*gInfoMenuSceneFuncs[4])() = {OpeningInit, 0, 0, InitInfoPages};
 s16 gSingleStepTable[81];

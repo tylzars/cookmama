@@ -151,7 +151,7 @@ s32 PickRandomChannel(u16 mask);
 s32 MeasureNextChannel(s32 first);
 
 #include "wireless/wireless_link_level_and_static_init.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 
 struct WirelessWork;
 

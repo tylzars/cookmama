@@ -5,7 +5,7 @@
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_02038668.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
 

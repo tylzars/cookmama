@@ -1177,7 +1177,7 @@ src/main/code_02018d50.c:
     .bss        start:0x020d3310 end:0x020d3314
 
 // provisional: file name and boundaries
-src/main/code_02018efc.c:
+src/cooking/recipes_and_cooking_progress.c:
     complete
     .text       start:0x02018efc end:0x0201a04c
     .data       start:0x02084fd8 end:0x020a9440
@@ -1238,7 +1238,7 @@ src/main/code_02020d60.c:
     .bss        start:0x020d4360 end:0x020d44a8
 
 // provisional: file name and boundaries
-src/main/code_02021928.c:
+src/cooking/step_result.c:
     complete
     .text       start:0x02021928 end:0x02021b44
     .rodata     start:0x02081298 end:0x020812e8
@@ -1246,7 +1246,7 @@ src/main/code_02021928.c:
     .bss        start:0x020d44a8 end:0x020d4578
 
 // provisional: file name and boundaries
-src/main/code_02021b44.c:
+src/cooking/step_result_advance.c:
     complete
     .text       start:0x02021b44 end:0x020222d8
 
@@ -1856,7 +1856,7 @@ src/widgets/yaji.c:
     .bss        start:0x02113844 end:0x021138d4
 
 // provisional: file name and boundaries
-src/main/code_0206df94.c:
+src/cooking/stage_message.c:
     complete
     .text       start:0x0206df94 end:0x0206e37c
     .rodata     start:0x02084a74 end:0x02084a9c

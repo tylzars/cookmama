@@ -12,7 +12,7 @@
 #include "code_020015b0.h"
 #include "main/code_02027e0c.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "main/code_02018efc.h"
+#include "cooking/recipes_and_cooking_progress.h"
 #include "wireless/multiboot.h"
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
@@ -23,7 +23,7 @@
 #include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
-#include "main/code_0206df94.h"
+#include "cooking/stage_message.h"
 
 s32 gOpeningOutcome;
 s32 gOpeningState;
