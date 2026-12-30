@@ -166,7 +166,7 @@ void AdvancePourPot(void) {
     GetCooking();
     state = work->mState;
     switch (state) {
-        case 0:
+        case POUR_POT_STATE_SETUP:
             CreatePourPotPictures(work);
             PrintStepTitle(&gPourPotFiles[4]);
             StartPourPotControl();
@@ -174,19 +174,19 @@ void AdvancePourPot(void) {
             SetClockFrameCount(0x384);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case POUR_POT_STATE_INTRO:
             if (IsIntroPlaying() != FALSE) {
                 return;
             }
             SetClockState(CLOCK_RUNNING);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case POUR_POT_STATE_PLAY:
             if (gPourPotRunning == FALSE) {
                 work->mState = state + 1;
             }
             break;
-        case 3:
+        case POUR_POT_STATE_GRADE:
             SetClockState(CLOCK_STOPPED);
             grade = 0;
             count = gPourMidPieceCount;
@@ -198,10 +198,10 @@ void AdvancePourPot(void) {
             RecordStepResult(grade);
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case POUR_POT_STATE_WAIT_END:
             if (GetStepStatus() == 3) {
                 gPourPotNextScene = AdvanceCooking;
-                work->mState = 0x63;
+                work->mState = POUR_POT_STATE_DONE;
             }
             break;
     }
@@ -245,7 +245,7 @@ void AdvancePourPotControl(void) {
     GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case POUR_POT_CONTROL_SETUP:
             work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, gPourPotFiles, 3, -1, 0x82);
             PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
             work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gPourPotFiles[2], -1, 0, 0);
@@ -261,22 +261,22 @@ void AdvancePourPotControl(void) {
             }
             work->mState++;
             break;
-        case 1:
+        case POUR_POT_CONTROL_INTRO:
             if (IsIntroPlaying() == FALSE) {
-                work->mState = 3;
+                work->mState = POUR_POT_CONTROL_WAIT_GRAB;
             }
             break;
-        case 3:
+        case POUR_POT_CONTROL_WAIT_GRAB:
             if (IsPicturePressed(work->mPictures[0], 0) != 0) {
                 work->mTouchStartX = touch->mX;
                 work->mTouchStartY = touch->mY;
                 work->mFlowFrames = 0;
                 work->mState++;
             } else if (GetClockState() == CLOCK_TIME_UP) {
-                work->mState = 99;
+                work->mState = POUR_POT_CONTROL_END;
             }
             break;
-        case 4:
+        case POUR_POT_CONTROL_POUR:
             if (touch->mTouch == 1 && touch->mY < 0x93) {
                 dragAngle = (touch->mY - work->mTouchStartY) * 0xb6;
                 if (dragAngle < -0x42d4) {
@@ -417,16 +417,16 @@ void AdvancePourPotControl(void) {
             } else {
                 StopSound(0x3a);
                 StopSound(0x39);
-                work->mState = 3;
+                work->mState = POUR_POT_CONTROL_WAIT_GRAB;
                 work->mPictures[0]->mAngle = 0;
                 SetPictureAnim(work->mPictures[1], 0);
                 SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
             if (gPourPotRemaining == 0 || GetClockState() == CLOCK_TIME_UP) {
-                work->mState = 99;
+                work->mState = POUR_POT_CONTROL_END;
             }
             break;
-        case 99:
+        case POUR_POT_CONTROL_END:
             gPourPotRunning = FALSE;
             work->mRemoveRequested = TRUE;
             break;

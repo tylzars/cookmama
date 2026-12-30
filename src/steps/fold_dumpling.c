@@ -248,7 +248,7 @@ void FoldDumplingPlay(void) {
 
     work = GetCurrentTask();
     gFoldDumplingStateFuncs[work->mState]();
-    if (work->mState == 6 || GetClockState() != CLOCK_TIME_UP) {
+    if (work->mState == FOLD_DUMPLING_STATE_SLIDE_OUT || GetClockState() != CLOCK_TIME_UP) {
         if (GetCooking()->mCookMode == 4) {
             return;
         }
@@ -308,7 +308,7 @@ void AdvanceFoldDumplingPlaceWrap(void) {
         work->mWrapTasks[work->mDoneCount]->mHideRequested = TRUE;
     }
     work->mWrapPicture->mAlpha = 0x1f;
-    work->mState = 1;
+    work->mState = FOLD_DUMPLING_STATE_ADD_FILLING;
 }
 
 void AdvanceFoldDumplingAddFilling(void) {
@@ -328,9 +328,9 @@ void AdvanceFoldDumplingAddFilling(void) {
     work->mFillingPicture->mAlpha = 0x1f;
     work->mGuideTask = (struct GuideWork *) AddTask(FoldDumplingGuideInit, 0x10);
     if (gFoldDumplingVariant != 2) {
-        work->mState = 2;
+        work->mState = FOLD_DUMPLING_STATE_FOLD_ROUND;
     } else {
-        work->mState = 3;
+        work->mState = FOLD_DUMPLING_STATE_FOLD_TRIANGLE;
     }
 }
 
@@ -354,25 +354,25 @@ void AdvanceFoldDumplingGuide(void) {
 
     work = GetCurrentTask();
     state = work->mState;
-    if (state > 0) {
-        if (state == 1) {
+    if (state > FOLD_DUMPLING_GUIDE_BLINK) {
+        if (state == FOLD_DUMPLING_GUIDE_HIDE) {
             work->mPicture->mAlpha = 0;
             work->mState = work->mState + 1;
             return;
         }
-        if (state == 3) {
+        if (state == FOLD_DUMPLING_GUIDE_SHOW) {
             work->mBlinkFrames = 0;
-            work->mState = 0;
+            work->mState = FOLD_DUMPLING_GUIDE_BLINK;
             return;
         }
-        if (state != 4) {
+        if (state != FOLD_DUMPLING_GUIDE_DRAG_UP) {
             return;
         }
         SetPictureCell(work->mPicture, 6);
         work->mPicture->mX = 0x80;
         work->mPicture->mY = 0x80;
         work->mBlinkFrames = 0;
-        work->mState = 0;
+        work->mState = FOLD_DUMPLING_GUIDE_BLINK;
         return;
     }
     work->mBlinkFrames = work->mBlinkFrames + 1;
@@ -420,7 +420,7 @@ void AdvanceFoldDumplingFoldRound(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     step = work->mStep;
-    if (step == 0) {
+    if (step == FOLD_DUMPLING_STEP_IDLE) {
         if (GetPressedTouch()->mPressed != 1) {
             return;
         }
@@ -441,17 +441,17 @@ void AdvanceFoldDumplingFoldRound(void) {
         startTrail = AddTask(FoldDumplingTrailInit, 0x10);
         startTrail->mUnk_28 = touch->mX;
         startTrail->mUnk_2c = (s32 *) touch->mY;
-        work->mStep = 1;
+        work->mStep = FOLD_DUMPLING_STEP_HELD;
         work->mPrevStrokeAngle = startAngle;
         work->mPrevTouchX = touch->mX;
         work->mPrevTouchY = touch->mY;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_HIDE;
         return;
     }
-    if (step == 1) {
+    if (step == FOLD_DUMPLING_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
-            work->mGuideTask->mState = 3;
+            work->mStep = FOLD_DUMPLING_STEP_IDLE;
+            work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
         } else {
             middleDx = touch->mX - 0x80;
             middleDy = touch->mY - 0x80;
@@ -459,11 +459,11 @@ void AdvanceFoldDumplingFoldRound(void) {
             if (distanceSquared <= 0xe10 && distanceSquared >= 0x400) {
                 angle = FX_Atan2Idx(middleDy, middleDx) + 0x8000;
                 if (angle < work->mPrevStrokeAngle - 0x400 || angle - work->mPrevStrokeAngle > 0x8000) {
-                    work->mStep = 0;
-                    work->mGuideTask->mState = 3;
+                    work->mStep = FOLD_DUMPLING_STEP_IDLE;
+                    work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
                 } else {
                     if (angle >= 0x7800 && angle <= 0x9000) {
-                        work->mStep = 2;
+                        work->mStep = FOLD_DUMPLING_STEP_DONE;
                     }
                     work->mPrevStrokeAngle = angle;
                     moveX = touch->mX - work->mPrevTouchX;
@@ -496,11 +496,11 @@ void AdvanceFoldDumplingFoldRound(void) {
                     work->mPrevTouchY = touch->mY;
                 }
             } else {
-                work->mStep = 0;
-                work->mGuideTask->mState = 3;
+                work->mStep = FOLD_DUMPLING_STEP_IDLE;
+                work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
             }
         }
-        if (work->mStep == 1) {
+        if (work->mStep == FOLD_DUMPLING_STEP_HELD) {
             return;
         }
         StopSound(0x1c);
@@ -511,9 +511,9 @@ void AdvanceFoldDumplingFoldRound(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
-    work->mGuideTask->mState = 4;
-    work->mState = 4;
+    work->mStep = FOLD_DUMPLING_STEP_IDLE;
+    work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_DRAG_UP;
+    work->mState = FOLD_DUMPLING_STATE_DRAG_UP;
 }
 
 void AdvanceFoldDumplingFoldTriangle(void) {
@@ -552,7 +552,7 @@ void AdvanceFoldDumplingFoldTriangle(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     step = work->mStep;
-    if (step == 0) {
+    if (step == FOLD_DUMPLING_STEP_IDLE) {
         if (GetPressedTouch()->mPressed != 1) {
             return;
         }
@@ -577,17 +577,17 @@ void AdvanceFoldDumplingFoldTriangle(void) {
         startTrail = AddTask(FoldDumplingTrailInit, 0x10);
         startTrail->mUnk_28 = touch->mX;
         startTrail->mUnk_2c = (s32 *) touch->mY;
-        work->mStep = 1;
+        work->mStep = FOLD_DUMPLING_STEP_HELD;
         work->mPrevStrokeAngle = startAngle;
         work->mPrevTouchX = touch->mX;
         work->mPrevTouchY = touch->mY;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_HIDE;
         return;
     }
-    if (step == 1) {
+    if (step == FOLD_DUMPLING_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
-            work->mGuideTask->mState = 3;
+            work->mStep = FOLD_DUMPLING_STEP_IDLE;
+            work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
         } else {
             middleDx = touch->mX - 0x80;
             middleDy = touch->mY - 0x80;
@@ -598,11 +598,11 @@ void AdvanceFoldDumplingFoldTriangle(void) {
                 minX = work->mPrevTouchX - 2;
                 touchX = touch->mX;
                 if (touchX < minX) {
-                    work->mStep = 0;
-                    work->mGuideTask->mState = 3;
+                    work->mStep = FOLD_DUMPLING_STEP_IDLE;
+                    work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
                 } else {
                     if (middleDx >= 0x28) {
-                        work->mStep = 2;
+                        work->mStep = FOLD_DUMPLING_STEP_DONE;
                     }
                     work->mPrevStrokeAngle = angle;
                     moveX = touch->mX - work->mPrevTouchX;
@@ -635,11 +635,11 @@ void AdvanceFoldDumplingFoldTriangle(void) {
                     work->mPrevTouchY = touch->mY;
                 }
             } else {
-                work->mStep = 0;
-                work->mGuideTask->mState = 3;
+                work->mStep = FOLD_DUMPLING_STEP_IDLE;
+                work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
             }
         }
-        if (work->mStep == 1) {
+        if (work->mStep == FOLD_DUMPLING_STEP_HELD) {
             return;
         }
         StopSound(0x1c);
@@ -650,9 +650,9 @@ void AdvanceFoldDumplingFoldTriangle(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
-    work->mGuideTask->mState = 4;
-    work->mState = 4;
+    work->mStep = FOLD_DUMPLING_STEP_IDLE;
+    work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_DRAG_UP;
+    work->mState = FOLD_DUMPLING_STATE_DRAG_UP;
 }
 
 void FoldDumplingTrailInit(void) {
@@ -696,7 +696,7 @@ void AdvanceFoldDumplingDragUp(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     step = work->mStep;
-    if (step == 0) {
+    if (step == FOLD_DUMPLING_STEP_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -714,21 +714,21 @@ void AdvanceFoldDumplingDragUp(void) {
         if (startY > 0xa0) {
             return;
         }
-        work->mGuideTask->mState = 1;
-        work->mStep = 1;
+        work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_HIDE;
+        work->mStep = FOLD_DUMPLING_STEP_HELD;
         work->mPrevTouchY = touch->mY;
         return;
     }
-    if (step == 1) {
+    if (step == FOLD_DUMPLING_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
-            work->mGuideTask->mState = 3;
+            work->mStep = FOLD_DUMPLING_STEP_IDLE;
+            work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
             return;
         }
         touchY = touch->mY;
         if (touchY > work->mPrevTouchY) {
-            work->mStep = 0;
-            work->mGuideTask->mState = 3;
+            work->mStep = FOLD_DUMPLING_STEP_IDLE;
+            work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
             return;
         }
         touchX = touch->mX;
@@ -737,20 +737,20 @@ void AdvanceFoldDumplingDragUp(void) {
                 PlaySoundEffect(0x21);
                 work->mFillingPicture->mAlpha = 0;
                 SetPictureCell(work->mWrapPicture, 2);
-                work->mStep = 2;
+                work->mStep = FOLD_DUMPLING_STEP_DONE;
             }
             work->mPrevTouchY = touch->mY;
             return;
         }
-        work->mStep = 0;
-        work->mGuideTask->mState = 3;
+        work->mStep = FOLD_DUMPLING_STEP_IDLE;
+        work->mGuideTask->mState = FOLD_DUMPLING_GUIDE_SHOW;
         return;
     }
     i = 0;
     work->mStep = i;
     work->mGuideTask->mRemoveRequested = TRUE;
     if (gFoldDumplingVariant != 2) {
-        work->mState = 5;
+        work->mState = FOLD_DUMPLING_STATE_PRESS_ARC;
         do {
             work->mArcTasks[i] = (struct FoldDumplingArcWork *) AddTask(FoldDumplingArcInit, 0x10);
             work->mArcTasks[i]->mIndex = i;
@@ -758,7 +758,7 @@ void AdvanceFoldDumplingDragUp(void) {
         } while (i < 8);
         return;
     }
-    work->mState = 6;
+    work->mState = FOLD_DUMPLING_STATE_SLIDE_OUT;
 }
 
 void FoldDumplingArcInit(void) {
@@ -811,7 +811,7 @@ void AdvanceFoldDumplingPressArc(void) {
         work->mArcTasks[next]->mPicture->mAlpha = 0x1f;
     } else {
         work->mStep = 0;
-        work->mState = 6;
+        work->mState = FOLD_DUMPLING_STATE_SLIDE_OUT;
     }
 }
 
@@ -851,10 +851,10 @@ void AdvanceFoldDumplingSlideOut(void) {
     }
     work->mDoneCount = work->mDoneCount + 1;
     if (work->mDoneCount < 5 || GetCooking()->mCookMode == 4) {
-        work->mState = 0;
+        work->mState = FOLD_DUMPLING_STATE_PLACE_WRAP;
         return;
     }
-    work->mState = 7;
+    work->mState = FOLD_DUMPLING_STATE_DONE;
 }
 
 void NopFoldDumplingState(void) {

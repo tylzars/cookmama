@@ -8,6 +8,15 @@
 struct PictureFiles;
 struct Picture;
 
+// Values of SpringRollWork.mState.
+#define SPRING_ROLL_STATE_PLACE_WRAP 0
+#define SPRING_ROLL_STATE_SLIDE_OUT 7
+
+// Values of SpringRollWork.mStep while a gesture is played.
+#define SPRING_ROLL_STEP_IDLE 0
+#define SPRING_ROLL_STEP_HELD 1
+#define SPRING_ROLL_STEP_DONE 2
+
 struct SpringRollTrailWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

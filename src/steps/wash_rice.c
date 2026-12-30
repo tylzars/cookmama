@@ -403,7 +403,7 @@ void WashRicePlay(void) {
             if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0 && work->mPrevTouchX == touch->mX &&
                 work->mPrevTouchY == touch->mY) {
                 FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
-                work->mFlags &= 0xfffb;
+                work->mFlags &= (0xffff & ~WASH_RICE_TOUCH_SHOWN);
             }
             if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
                 gWashRicePictures.mTouchPicture->mX = touch->mX;
@@ -633,7 +633,7 @@ void WashRicePlay(void) {
             work->mStirSpeed = work->mStirSpeed - 5 > 0 ? (s16) (work->mStirSpeed - 5) : 0;
         }
     } else {
-        work->mFlags &= 0xfff7;
+        work->mFlags &= (0xffff & ~WASH_RICE_TURNED);
     }
     if (work->mPrevStirSpeed == 0 && work->mStirSpeed == 0 && touch->mTouch != 1) {
         work->mIsStirring = FALSE;

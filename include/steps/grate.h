@@ -11,6 +11,11 @@ struct GratePileWork;
 struct GrateShavingWork;
 struct PictureFiles;
 
+// Values of GrateWork.mSoundDirection, the way the food last moved.
+#define GRATE_SOUND_NONE 0
+#define GRATE_SOUND_RIGHT 1
+#define GRATE_SOUND_LEFT 2
+
 struct GratePileWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[6];

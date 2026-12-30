@@ -7,6 +7,22 @@
 
 struct Picture;
 
+// Values of the mState of AdvanceSeparateSprouts.
+#define SEPARATE_SPROUTS_STATE_SETUP 0
+#define SEPARATE_SPROUTS_STATE_INTRO 1
+#define SEPARATE_SPROUTS_STATE_PLAY 2
+#define SEPARATE_SPROUTS_STATE_GRADE 3
+#define SEPARATE_SPROUTS_STATE_WAIT_END 4
+#define SEPARATE_SPROUTS_STATE_DONE 0x63
+
+// Values of the mState of AdvanceSeparateSproutsItem.
+#define SEPARATE_SPROUTS_ITEM_SETUP 0
+#define SEPARATE_SPROUTS_ITEM_INTRO 1
+#define SEPARATE_SPROUTS_ITEM_PULLED_OFF 2
+#define SEPARATE_SPROUTS_ITEM_WAIT_GRAB 3
+#define SEPARATE_SPROUTS_ITEM_PULL 4
+#define SEPARATE_SPROUTS_ITEM_DONE 0x63
+
 struct SeparateSproutsItemWork {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mStateFrames;

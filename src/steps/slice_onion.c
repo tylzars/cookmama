@@ -292,7 +292,7 @@ void SliceOnionPlayCut(void) {
         work->mPrevTouchY = pressed->mY;
     }
     kind = gSliceOnionLayout->mLineKinds[work->mCutCount % gSliceOnionLayout->mLineCount];
-    if (kind == 0) {
+    if (kind == SLICE_ONION_LINE_VERTICAL) {
         if (touch->mTouch == 1 && gSliceOnionCutBox.mLeft <= touch->mX && touch->mX <= gSliceOnionCutBox.mRight) {
             if (touch->mY < gSliceOnionCutBox.mTop + 0xa) {
                 work->mFlags |= SLICE_ONION_FLAG_LOW_END;
@@ -302,13 +302,13 @@ void SliceOnionPlayCut(void) {
             }
         } else {
             if ((work->mFlags & SLICE_ONION_FLAG_LOW_END) != 0) {
-                work->mFlags &= 0xfffb;
+                work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_LOW_END);
             }
             if ((work->mFlags & SLICE_ONION_FLAG_HIGH_END) != 0) {
-                work->mFlags &= 0xfff7;
+                work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_HIGH_END);
             }
         }
-    } else if (kind == 1) {
+    } else if (kind == SLICE_ONION_LINE_HORIZONTAL) {
         if (touch->mTouch == 1 && gSliceOnionCutBox.mTop <= touch->mY && touch->mY <= gSliceOnionCutBox.mBottom) {
             if (touch->mX < gSliceOnionCutBox.mLeft + 0xa) {
                 work->mFlags |= SLICE_ONION_FLAG_LOW_END;
@@ -318,10 +318,10 @@ void SliceOnionPlayCut(void) {
             }
         } else {
             if ((work->mFlags & SLICE_ONION_FLAG_LOW_END) != 0) {
-                work->mFlags &= 0xfffb;
+                work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_LOW_END);
             }
             if ((work->mFlags & SLICE_ONION_FLAG_HIGH_END) != 0) {
-                work->mFlags &= 0xfff7;
+                work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_HIGH_END);
             }
         }
     } else {
@@ -330,14 +330,17 @@ void SliceOnionPlayCut(void) {
             if (touch->mX == work->mPrevTouchX && touch->mY == work->mPrevTouchY) {
                 onStroke = TRUE;
             } else {
-                quadrant = (u16) (kind == 2 ? 0 : 1);
+                quadrant = (u16) (kind == SLICE_ONION_LINE_DOWN_RIGHT ? 0 : 1);
                 deltaX = touch->mX - work->mPrevTouchX;
                 deltaY = touch->mY - work->mPrevTouchY;
                 angle = FX_Atan2Idx((s16) deltaX, (s16) deltaY);
                 if (quadrant * 0xffff / 4 <= angle && angle <= (quadrant + 1) * 0xffff / 4) {
                     onStroke = TRUE;
                 } else {
-                    kind = gSliceOnionLayout->mLineKinds[work->mCutCount % gSliceOnionLayout->mLineCount] == 2 ? 2 : 3;
+                    kind = gSliceOnionLayout->mLineKinds[work->mCutCount % gSliceOnionLayout->mLineCount] ==
+                                   SLICE_ONION_LINE_DOWN_RIGHT
+                               ? 2
+                               : 3;
                     if (kind * 0xffff / 4 <= angle && angle <= (kind + 1) * 0xffff / 4) {
                         onStroke = TRUE;
                     }
@@ -348,10 +351,10 @@ void SliceOnionPlayCut(void) {
         }
         if (onStroke == FALSE) {
             if ((work->mFlags & SLICE_ONION_FLAG_LOW_END) != 0) {
-                work->mFlags &= 0xfffb;
+                work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_LOW_END);
             }
             if ((work->mFlags & SLICE_ONION_FLAG_HIGH_END) != 0) {
-                work->mFlags &= 0xfff7;
+                work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_HIGH_END);
             }
         } else {
             if (touch->mY < gSliceOnionCutBox.mTop + 0xa) {
@@ -370,8 +373,8 @@ void SliceOnionPlayCut(void) {
     SetPictureAnim(gSliceOnionPictures[slot],
                    gSliceOnionLayout->mLineKinds[work->mCutCount % gSliceOnionLayout->mLineCount] + 5);
     work->mCutCount++;
-    work->mFlags &= 0xfffb;
-    work->mFlags &= 0xfff7;
+    work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_LOW_END);
+    work->mFlags &= (0xffff & ~SLICE_ONION_FLAG_HIGH_END);
     work->mStateFrames = 0;
     if (work->mCutCount % gSliceOnionLayout->mLineCount == 0) {
         work->mFlags |= SLICE_ONION_FLAG_DONE;
@@ -463,13 +466,13 @@ void SliceOnionSetCutBox(s32 kind) {
 
     work = GetCurrentTask();
     slot = work->mCutCount % gSliceOnionLayout->mLineCount + 7;
-    if (kind == 1) {
+    if (kind == SLICE_ONION_LINE_HORIZONTAL) {
         line = gSliceOnionPictures[slot];
         gSliceOnionCutBox.mTop = line->mY - 8;
         gSliceOnionCutBox.mBottom = line->mY + 8;
         gSliceOnionCutBox.mLeft = line->mX - 0x20;
         gSliceOnionCutBox.mRight = line->mX + 0x20;
-    } else if (kind == 0) {
+    } else if (kind == SLICE_ONION_LINE_VERTICAL) {
         line = gSliceOnionPictures[slot];
         gSliceOnionCutBox.mTop = line->mY - 0x20;
         gSliceOnionCutBox.mBottom = line->mY + 0x20;

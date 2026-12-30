@@ -534,7 +534,7 @@ void DeepFryPlay(void) {
                     PlacePicture(gDeepFryPictures.mServeEffectPicture, 0x32, 0x78, 0x18);
                     work->mFlags |= DEEP_FRY_SERVE_EFFECT;
                 }
-                if (gDeepFryPieces[i].mDoneness == 2) {
+                if (gDeepFryPieces[i].mDoneness == DEEP_FRY_DONENESS_PERFECT) {
                     IncrementPieceCounter();
                 }
                 work->mServedCount++;
@@ -586,7 +586,7 @@ void DeepFryPlay(void) {
         gDeepFryPictures.mServeEffectPicture->mScaleX += 0x46;
         gDeepFryPictures.mServeEffectPicture->mScaleY += 0x32;
         if (gDeepFryPictures.mServeEffectPicture->mScaleX >= 0x1fa0) {
-            work->mFlags &= 0xfeff;
+            work->mFlags &= (0xffff & ~DEEP_FRY_SERVE_EFFECT);
         }
     }
     if (work->mDoneCount < work->mPieceCount) {
@@ -594,7 +594,7 @@ void DeepFryPlay(void) {
     }
     if (work->mServedCount >= work->mPieceCount) {
         for (i = 0; i < work->mPieceCount; i++) {
-            if (gDeepFryPieces[i].mDoneness != 2) {
+            if (gDeepFryPieces[i].mDoneness != DEEP_FRY_DONENESS_PERFECT) {
                 allPerfect = FALSE;
             }
         }
@@ -641,7 +641,7 @@ void DeepFryWaitEnd(void) {
         grownEffect = gDeepFryPictures.mServeEffectPicture;
         grownEffect->mScaleY = grownEffect->mScaleY + 0x28;
         if (gDeepFryPictures.mServeEffectPicture->mScaleX >= 0x1fa0) {
-            work->mFlags = work->mFlags & 0xfeff;
+            work->mFlags = work->mFlags & (0xffff & ~DEEP_FRY_SERVE_EFFECT);
         }
     }
     i = 0;

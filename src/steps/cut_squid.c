@@ -233,7 +233,7 @@ void AdvanceCutSquidPullRight(void) {
         work->mDragState = CUT_SQUID_DRAG_ACTIVE;
         work->mPrevTouchX = touch->mX;
         work->mPictures[1]->mX = 0x6c;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_HIDE;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_ACTIVE) {
@@ -247,7 +247,7 @@ void AdvanceCutSquidPullRight(void) {
         }
         work->mPictures[1]->mX = 0x68;
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_SHOW;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
@@ -261,7 +261,7 @@ void AdvanceCutSquidPullRight(void) {
     work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
-    work->mGuideTask->mState = 4;
+    work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_RISING;
 }
 
 void AdvanceCutSquidStrokeRising(void) {
@@ -312,7 +312,7 @@ void AdvanceCutSquidStrokeRising(void) {
         work->mPrevTouchX = work->mStartTouchX;
         work->mStartTouchY = touch->mY;
         work->mPrevTouchY = work->mStartTouchY;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_HIDE;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_ACTIVE) {
@@ -332,11 +332,11 @@ void AdvanceCutSquidStrokeRising(void) {
                 return;
             }
             work->mDragState = CUT_SQUID_DRAG_IDLE;
-            work->mGuideTask->mState = 4;
+            work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_RISING;
             return;
         }
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 4;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_RISING;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_REVERSE) {
@@ -356,11 +356,11 @@ void AdvanceCutSquidStrokeRising(void) {
                 return;
             }
             work->mDragState = CUT_SQUID_DRAG_IDLE;
-            work->mGuideTask->mState = 4;
+            work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_RISING;
             return;
         }
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 4;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_RISING;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
@@ -374,7 +374,7 @@ void AdvanceCutSquidStrokeRising(void) {
     work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
-    work->mGuideTask->mState = 5;
+    work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_FALLING;
 }
 
 void AdvanceCutSquidStrokeFalling(void) {
@@ -424,7 +424,7 @@ void AdvanceCutSquidStrokeFalling(void) {
         work->mPrevTouchX = work->mStartTouchX;
         work->mStartTouchY = touch->mY;
         work->mPrevTouchY = work->mStartTouchY;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_HIDE;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_ACTIVE) {
@@ -443,11 +443,11 @@ void AdvanceCutSquidStrokeFalling(void) {
                 return;
             }
             work->mDragState = CUT_SQUID_DRAG_IDLE;
-            work->mGuideTask->mState = 5;
+            work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_FALLING;
             return;
         }
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 5;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_FALLING;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_REVERSE) {
@@ -467,11 +467,11 @@ void AdvanceCutSquidStrokeFalling(void) {
                 return;
             }
             work->mDragState = CUT_SQUID_DRAG_IDLE;
-            work->mGuideTask->mState = 5;
+            work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_FALLING;
             return;
         }
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 5;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_FALLING;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
@@ -485,7 +485,7 @@ void AdvanceCutSquidStrokeFalling(void) {
     work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStateFrames = 0;
     work->mStrokeIndex = work->mStrokeIndex + 1;
-    work->mGuideTask->mState = 6;
+    work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_ACROSS;
 }
 
 void AdvanceCutSquidStrokeAcross(void) {
@@ -535,7 +535,7 @@ void AdvanceCutSquidStrokeAcross(void) {
         work->mPrevTouchX = work->mStartTouchX;
         work->mStartTouchY = touch->mY;
         work->mPrevTouchY = work->mStartTouchY;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_HIDE;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_ACTIVE) {
@@ -556,11 +556,11 @@ void AdvanceCutSquidStrokeAcross(void) {
                 return;
             }
             work->mDragState = CUT_SQUID_DRAG_IDLE;
-            work->mGuideTask->mState = 6;
+            work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_ACROSS;
             return;
         }
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 6;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_ACROSS;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_REVERSE) {
@@ -581,11 +581,11 @@ void AdvanceCutSquidStrokeAcross(void) {
                 return;
             }
             work->mDragState = CUT_SQUID_DRAG_IDLE;
-            work->mGuideTask->mState = 6;
+            work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_ACROSS;
             return;
         }
         work->mDragState = CUT_SQUID_DRAG_IDLE;
-        work->mGuideTask->mState = 6;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_STROKE_ACROSS;
         return;
     }
     if (IsPictureAnimFinished(work->mPictures[0]) == 0) {
@@ -597,7 +597,7 @@ void AdvanceCutSquidStrokeAcross(void) {
     }
     work->mDragState = CUT_SQUID_DRAG_IDLE;
     work->mStrokeIndex = work->mStrokeIndex + 1;
-    work->mGuideTask->mState = 7;
+    work->mGuideTask->mState = CUT_SQUID_GUIDE_FIRST_VERTICAL;
 }
 
 void AdvanceCutSquidStrokeVertical(void) {
@@ -651,7 +651,7 @@ void AdvanceCutSquidStrokeVertical(void) {
         work->mPrevTouchX = work->mStartTouchX;
         work->mStartTouchY = touch->mY;
         work->mPrevTouchY = work->mStartTouchY;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = CUT_SQUID_GUIDE_HIDE;
         return;
     }
     if (dragState == CUT_SQUID_DRAG_ACTIVE) {
@@ -752,45 +752,45 @@ void AdvanceCutSquidGuide(void) {
 
     guide = GetCurrentTask();
     state = guide->mState;
-    if (state > 0) {
-        if (state == 1) {
+    if (state > CUT_SQUID_GUIDE_BLINK) {
+        if (state == CUT_SQUID_GUIDE_HIDE) {
             guide->mPicture->mAlpha = 0;
             guide->mState = guide->mState + 1;
             return;
         }
-        if (state == 3) {
+        if (state == CUT_SQUID_GUIDE_SHOW) {
             guide->mBlinkFrames = 0;
-            guide->mState = 0;
+            guide->mState = CUT_SQUID_GUIDE_BLINK;
             return;
         }
-        if (state < 4) {
+        if (state < CUT_SQUID_GUIDE_STROKE_RISING) {
             return;
         }
         switch (state) {
-            case 4:
+            case CUT_SQUID_GUIDE_STROKE_RISING:
                 SetPictureAnim(guide->mPicture, 4);
                 guide->mPicture->mX = 0x30;
                 guide->mPicture->mY = 0x58;
                 break;
-            case 5:
+            case CUT_SQUID_GUIDE_STROKE_FALLING:
                 SetPictureAnim(guide->mPicture, 3);
                 guide->mPicture->mX = 0x30;
                 guide->mPicture->mY = 0x68;
                 break;
-            case 6:
+            case CUT_SQUID_GUIDE_STROKE_ACROSS:
                 SetPictureAnim(guide->mPicture, 1);
                 guide->mPicture->mX = 0x58;
                 guide->mPicture->mY = 0x60;
                 break;
             default:
                 SetPictureAnim(guide->mPicture, 2);
-                guide->mPicture->mX = 0x78 - (guide->mState - 7 << 4);
+                guide->mPicture->mX = 0x78 - (guide->mState - CUT_SQUID_GUIDE_FIRST_VERTICAL << 4);
                 guide->mPicture->mY = 0x60;
                 break;
         }
         guide->mPicture->mAlpha = 0x1f;
         guide->mBlinkFrames = 0;
-        guide->mState = 2;
+        guide->mState = CUT_SQUID_GUIDE_STILL;
         return;
     }
     guide->mBlinkFrames = guide->mBlinkFrames + 1;

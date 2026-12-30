@@ -549,7 +549,7 @@ void PanFryPlay(void) {
     if ((work->mFlags & PANFRY_FLAG_ADD_DUE) != 0 &&
         work->mButtonIds[work->mIngredientIndex] == GetAndClosePressedButton()) {
         work->mFlags |= PANFRY_FLAG_ADD_TAPPED;
-        work->mFlags &= 0xfbff;
+        work->mFlags &= (0xffff & ~PANFRY_FLAG_ADD_DUE);
     }
     pressTimer = work->mPressTimer;
     if (pressTimer > 0) {
@@ -589,7 +589,7 @@ void PanFryPlay(void) {
         if (isAdd == 1) {
             buttonId = FindFreeButtonSlot(isAdd);
             work->mButtonIds[work->mButtonCount] = buttonId;
-            if (gPanFryNoteList->mNotes[work->mSpawnedCount].mKind != 7) {
+            if (gPanFryNoteList->mNotes[work->mSpawnedCount].mKind != PANFRY_NOTE_ADD_ONTO_PAN) {
                 ShowDisabledButton(buttonId, &gPanFryFiles[3], 0xdc, (s16) ((buttonId << 5) + 0x14),
                                    work->mButtonCount);
             } else {
@@ -616,10 +616,10 @@ void PanFryPlay(void) {
                     work->mFlags |= PANFRY_FLAG_ADD_DUE;
                     EnableButton(work->mButtonIds[work->mIngredientIndex]);
                 }
-                if (gPanFryNoteList->mNotes[note].mKind == 4) {
+                if (gPanFryNoteList->mNotes[note].mKind == PANFRY_NOTE_TOSS) {
                     PlacePicture(gPanFryPictures.mTossGuidePicture, 0x94, 0x8f, 1);
                 }
-                if (gPanFryNoteList->mNotes[note].mKind == 3) {
+                if (gPanFryNoteList->mNotes[note].mKind == PANFRY_NOTE_PRESS_FOOD) {
                     ShowYajiAnim0(0x81, 0x3d);
                 }
             }
@@ -627,13 +627,13 @@ void PanFryPlay(void) {
                 if (((struct Picture **) &gPanFryPictures)[barSlot]->mX - halfLength - 2 <= 0x28 &&
                     halfLength + ((struct Picture **) &gPanFryPictures)[barSlot]->mX >= 0x28) {
                     switch (gPanFryNoteList->mNotes[note].mKind) {
-                        case 3:
+                        case PANFRY_NOTE_PRESS_FOOD:
                             if ((work->mFlags & PANFRY_FLAG_PRESSED) != 0) {
                                 SetYajiState(YAJI_STATE_HIDE2);
                                 isHit = 1;
                             }
                             break;
-                        case 4:
+                        case PANFRY_NOTE_TOSS:
                             if ((work->mFlags & PANFRY_FLAG_TOSSING) != 0) {
                                 SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 3);
                                 tossCount = work->mTossCount;
@@ -645,7 +645,7 @@ void PanFryPlay(void) {
                                 gPanFryPictures.mTossGuidePicture->mX = -0x32;
                             }
                             break;
-                        case 5:
+                        case PANFRY_NOTE_ADD_ONTO_FOOD:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
                                 gPanFryPictures.mFoodDropPicture =
                                     CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[3], 4, -1, 0);
@@ -659,7 +659,7 @@ void PanFryPlay(void) {
                                 work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
-                        case 7:
+                        case PANFRY_NOTE_ADD_ONTO_PAN:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
                                 panDropPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[3], 3, -1, 0);
                                 gPanFryPictures.mPanDropPicture = panDropPicture;
@@ -670,20 +670,21 @@ void PanFryPlay(void) {
                                 work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
-                        case 6:
-                        case 9:
-                        case 0xa:
-                        case 0xb:
+                        case PANFRY_NOTE_ADD_SPREAD:
+                        case PANFRY_NOTE_ADD_SPREAD_MISS_SETS_CELL:
+                        case PANFRY_NOTE_ADD_FADES:
+                        case PANFRY_NOTE_ADD_SPREAD_FOOD:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
                                 addedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[3], 4, -1,
                                                              PICTURE_SCALED | PICTURE_SUB_OBJ_MODE);
                                 gPanFryPictures.mAddedPicture = addedPicture;
                                 PlacePicture(addedPicture, 0x81, 0, 0xb);
                                 kind = gPanFryNoteList->mNotes[note].mKind;
-                                dropWork =
-                                    (struct PanFryDropWork *) (kind == 0xa   ? AddTask(AdvancePanFryFadeDrop, 0x15)
-                                                               : kind == 0xb ? AddTask(AdvancePanFrySpreadFood, 0x15)
-                                                                             : AddTask(AdvancePanFrySpread, 0x15));
+                                dropWork = (struct PanFryDropWork *) (kind == PANFRY_NOTE_ADD_FADES
+                                                                          ? AddTask(AdvancePanFryFadeDrop, 0x15)
+                                                                      : kind == PANFRY_NOTE_ADD_SPREAD_FOOD
+                                                                          ? AddTask(AdvancePanFrySpreadFood, 0x15)
+                                                                          : AddTask(AdvancePanFrySpread, 0x15));
                                 dropWork->mFlags = &work->mFlags;
                                 dropWork->mLandedFrames = 0;
                                 ShowCaption(
@@ -692,7 +693,7 @@ void PanFryPlay(void) {
                                 work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
-                        case 8:
+                        case PANFRY_NOTE_ADD_FOOD:
                             if ((work->mFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
                                 gPanFryPictures.mAddedPicture =
                                     CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[3], -1, 0, 0);
@@ -705,19 +706,19 @@ void PanFryPlay(void) {
                                 work->mIngredientIndex = work->mIngredientIndex + 1;
                             }
                             break;
-                        case 2:
+                        case PANFRY_NOTE_HEAT_ZERO:
                             if (work->mHeatLevel == 0) {
                                 isHit = 1;
                             }
                             work->mTargetHeatLevel = 0;
                             break;
-                        case 1:
+                        case PANFRY_NOTE_HEAT_ONE:
                             if (work->mHeatLevel == 1) {
                                 isHit = 1;
                             }
                             work->mTargetHeatLevel = 1;
                             break;
-                        case 0:
+                        case PANFRY_NOTE_HEAT_TWO:
                             if (work->mHeatLevel == 2) {
                                 isHit = 1;
                             }
@@ -730,14 +731,14 @@ void PanFryPlay(void) {
                         StopSound(8);
                         PlaySoundEffect(8);
                     }
-                    if ((u16) gPanFryNoteList->mNotes[note].mKind <= 2) {
+                    if ((u16) gPanFryNoteList->mNotes[note].mKind <= PANFRY_NOTE_HEAT_ZERO) {
                         sawHeatNote = 1;
                     }
                 }
             }
             if (halfLength + ((struct Picture **) &gPanFryPictures)[barSlot]->mX == 0x28) {
                 SetPictureCell(((struct Picture **) &gPanFryPictures)[barSlot], 9);
-                if (gPanFryNoteList->mNotes[note].mKind == 3) {
+                if (gPanFryNoteList->mNotes[note].mKind == PANFRY_NOTE_PRESS_FOOD) {
                     SetYajiState(YAJI_STATE_HIDE2);
                 }
             }
@@ -750,7 +751,7 @@ void PanFryPlay(void) {
                 StopSound(0xa);
                 PlaySoundEffect(0xa);
                 missedKind = gPanFryNoteList->mNotes[note].mKind;
-                if (missedKind == 4) {
+                if (missedKind == PANFRY_NOTE_TOSS) {
                     gPanFryStage->mOutcome = 1;
                     RecordStepResultWrapper(2);
                     SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 6);
@@ -760,7 +761,7 @@ void PanFryPlay(void) {
                 }
                 if (IsPanFryAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
                     gPanFryStage->mOutcome = 1;
-                    if (gPanFryNoteList->mNotes[note].mKind == 9) {
+                    if (gPanFryNoteList->mNotes[note].mKind == PANFRY_NOTE_ADD_SPREAD_MISS_SETS_CELL) {
                         SetPictureCell(gPanFryPictures.mFoodPicture, 9);
                     }
                     RecordStepResultWrapper(2);
@@ -812,11 +813,11 @@ void PanFryPlay(void) {
     }
     addFlags = work->mFlags;
     if ((addFlags & PANFRY_FLAG_ADD_TAPPED) != 0) {
-        work->mFlags = addFlags & 0xefff;
+        work->mFlags = addFlags & (0xffff & ~PANFRY_FLAG_ADD_TAPPED);
     }
     pressFlags = work->mFlags;
     if ((pressFlags & PANFRY_FLAG_PRESSED) != 0) {
-        work->mFlags = pressFlags & 0x7fff;
+        work->mFlags = pressFlags & (0xffff & ~PANFRY_FLAG_PRESSED);
     }
 }
 
@@ -859,13 +860,13 @@ void PanFryCheckToss(void) {
         gPanFryTossGrabY = gPanFryTossTopY = pressed->mY;
         grabFlags = work->mFlags;
         if ((grabFlags & PANFRY_FLAG_RAISED) != 0) {
-            work->mFlags = grabFlags & 0xfff7;
+            work->mFlags = grabFlags & (0xffff & ~PANFRY_FLAG_RAISED);
         }
         work->mFlags = work->mFlags | PANFRY_FLAG_GRABBED;
         return;
     }
     if (grabbed != 0 && (touch->mTouch == 0 || inColumn == 0) && grabbed != 0) {
-        work->mFlags = work->mFlags & 0xffef;
+        work->mFlags = work->mFlags & (0xffff & ~PANFRY_FLAG_GRABBED);
     }
     y = touch->mY;
     if (y <= gPanFryTossGrabY - 0x96 && (work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
@@ -900,11 +901,11 @@ void PanFryCheckToss(void) {
     work->mFlags = raisedFlags | PANFRY_FLAG_SHORT_TOSS;
     flagsPtr = &work->mFlags;
     if ((work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
-        *flagsPtr = *flagsPtr & 0xffef;
+        *flagsPtr = *flagsPtr & (0xffff & ~PANFRY_FLAG_GRABBED);
     }
     tossFlags = work->mFlags;
     if ((tossFlags & PANFRY_FLAG_RAISED) != 0) {
-        work->mFlags = tossFlags & 0xfff7;
+        work->mFlags = tossFlags & (0xffff & ~PANFRY_FLAG_RAISED);
     }
     gPanFryTossTopY = touch->mY;
     work->mFlags = work->mFlags | PANFRY_FLAG_TOSSING;
@@ -979,9 +980,9 @@ void AdvancePanFryToss(void) {
     }
     SetPictureAnim(gPanFryPictures.mFoodUnderPicture, 2);
     if ((*work->mFlags & PANFRY_FLAG_SHORT_TOSS) != 0) {
-        *work->mFlags &= 0xffdf;
+        *work->mFlags &= (0xffff & ~PANFRY_FLAG_SHORT_TOSS);
     }
-    *work->mFlags &= 0xfeff;
+    *work->mFlags &= (0xffff & ~PANFRY_FLAG_TOSSING);
     work->mRemoveRequested = TRUE;
 }
 
@@ -1291,5 +1292,5 @@ void AdvancePanFrySpreadFood(void) {
 }
 
 BOOL IsPanFryAddNote(s32 kind) {
-    return (u32) (kind - 5) <= 6;
+    return (u32) (kind - PANFRY_NOTE_ADD_ONTO_FOOD) <= PANFRY_NOTE_ADD_SPREAD_FOOD - PANFRY_NOTE_ADD_ONTO_FOOD;
 }

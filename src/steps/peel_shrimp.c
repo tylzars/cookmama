@@ -225,11 +225,11 @@ void PeelShrimpPlay(void) {
 
     work = GetCurrentTask();
     gPeelShrimpStateFuncs[work->mState]();
-    if (work->mState == 5) {
+    if (work->mState == PEEL_SHRIMP_STATE_SLIDE_OUT) {
         work->mUpdateCallback = AdvancePeelShrimpSlideOut;
         return;
     }
-    if (work->mStep >= 2) {
+    if (work->mStep >= PEEL_SHRIMP_STEP_OFF) {
         return;
     }
     if (GetClockState() != CLOCK_TIME_UP) {
@@ -267,7 +267,7 @@ void AdvancePeelShrimpSlideOut(void) {
     IncrementPieceCounter();
     work->mDoneCount = work->mDoneCount + 1;
     if (work->mDoneCount < work->mRoundCount || GetCooking()->mCookMode == 4) {
-        work->mState = 0;
+        work->mState = PEEL_SHRIMP_STATE_WIGGLE_OFF;
         work->mUpdateCallback = AdvancePeelShrimpSlideIn;
         return;
     }
@@ -329,17 +329,17 @@ void AdvancePeelShrimpWiggleOff(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     step = work->mStep;
-    if (step == 0) {
+    if (step == PEEL_SHRIMP_STEP_IDLE) {
         if (IsPictureDown(work->mPictures[1], 0) == 0) {
             return;
         }
-        work->mStep = 1;
+        work->mStep = PEEL_SHRIMP_STEP_HELD;
         work->mPrevAngle = PeelShrimpComputeAngle(touch->mX - 0x80, touch->mY - 0x60);
         work->mPictures[1]->mX = 0x7c;
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = PEEL_SHRIMP_GUIDE_HIDE;
         return;
     }
-    if (step == 1) {
+    if (step == PEEL_SHRIMP_STEP_HELD) {
         if (touch->mTouch == 1) {
             angle = PeelShrimpComputeAngle(touch->mX - 0x80, touch->mY - 0x60);
             work->mPictures[1]->mAngle = angle;
@@ -355,7 +355,7 @@ void AdvancePeelShrimpWiggleOff(void) {
             if (work->mAngleSum >= 0xa0000) {
                 work->mAngleSum = 0;
                 work->mPictures[1]->mAngle = 0;
-                work->mStep = 2;
+                work->mStep = PEEL_SHRIMP_STEP_OFF;
                 PlaySoundEffect(0x72);
                 if (gPeelShrimpVariant == 1) {
                     SetPictureCell(work->mPictures[1], 3);
@@ -376,8 +376,8 @@ void AdvancePeelShrimpWiggleOff(void) {
         }
         work->mPictures[1]->mX = 0x80;
         work->mPictures[1]->mAngle = 0;
-        work->mStep = 0;
-        work->mGuideTask->mState = 3;
+        work->mStep = PEEL_SHRIMP_STEP_IDLE;
+        work->mGuideTask->mState = PEEL_SHRIMP_GUIDE_SHOW;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
@@ -388,14 +388,14 @@ void AdvancePeelShrimpWiggleOff(void) {
     if (work->mStateFrames != 0x20) {
         return;
     }
-    work->mStep = 0;
+    work->mStep = PEEL_SHRIMP_STEP_IDLE;
     work->mStateFrames = 0;
     if (gPeelShrimpVariant != 0) {
-        work->mState = 5;
+        work->mState = PEEL_SHRIMP_STATE_SLIDE_OUT;
         return;
     }
     work->mState = work->mState + 1;
-    work->mGuideTask->mState = 4;
+    work->mGuideTask->mState = PEEL_SHRIMP_GUIDE_FIRST_PIECE;
 }
 
 s32 PeelShrimpComputeAngle(s32 x, s32 y) {
@@ -428,40 +428,40 @@ void AdvancePeelShrimpPullPiece(void) {
     state = work->mState;
     step = work->mStep;
     piece = state + 1;
-    if (step == 0) {
+    if (step == PEEL_SHRIMP_STEP_IDLE) {
         if (IsPicturePressed(work->mPictures[piece], 0) == 0) {
             return;
         }
-        work->mStep = 1;
+        work->mStep = PEEL_SHRIMP_STEP_HELD;
         work->mGrabY = touch->mY;
         if ((work->mState & 1) == 1) {
             work->mPictures[piece]->mY = 0x62;
         } else {
             work->mPictures[piece]->mY = 0x5c;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = PEEL_SHRIMP_GUIDE_HIDE;
         return;
     }
-    if (step == 1) {
+    if (step == PEEL_SHRIMP_STEP_HELD) {
         if (touch->mTouch == 1) {
             if ((state & 1) == 1) {
                 if (touch->mY - work->mGrabY <= 0x18) {
                     return;
                 }
                 PlaySoundEffect(0x72);
-                work->mStep = 2;
+                work->mStep = PEEL_SHRIMP_STEP_OFF;
                 return;
             }
             if (work->mGrabY - touch->mY <= 0x18) {
                 return;
             }
             PlaySoundEffect(0x72);
-            work->mStep = 2;
+            work->mStep = PEEL_SHRIMP_STEP_OFF;
             return;
         }
         work->mPictures[piece]->mY = 0x60;
-        work->mStep = 0;
-        work->mGuideTask->mState = 3;
+        work->mStep = PEEL_SHRIMP_STEP_IDLE;
+        work->mGuideTask->mState = PEEL_SHRIMP_GUIDE_SHOW;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
@@ -475,11 +475,11 @@ void AdvancePeelShrimpPullPiece(void) {
     if (work->mStateFrames != 0x20) {
         return;
     }
-    work->mStep = 0;
+    work->mStep = PEEL_SHRIMP_STEP_IDLE;
     work->mStateFrames = 0;
     work->mState = work->mState + 1;
     nextState = work->mState;
-    if (nextState != 5) {
+    if (nextState != PEEL_SHRIMP_STATE_SLIDE_OUT) {
         work->mGuideTask->mState = nextState + 3;
     }
 }
@@ -495,16 +495,16 @@ void AdvancePeelShrimpPullRight(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     step = work->mStep;
-    if (step == 0) {
+    if (step == PEEL_SHRIMP_STEP_IDLE) {
         if (IsPicturePressed(work->mPictures[6], 0) == 0) {
             return;
         }
-        work->mStep = 1;
+        work->mStep = PEEL_SHRIMP_STEP_HELD;
         work->mGrabX = touch->mX;
         work->mPictures[6]->mX = 0x84;
         return;
     }
-    if (step == 1) {
+    if (step == PEEL_SHRIMP_STEP_HELD) {
         if (touch->mTouch == 1) {
             angle = FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000;
             if (angle < 0x3800) {
@@ -522,25 +522,25 @@ void AdvancePeelShrimpPullRight(void) {
             }
             if (angle >= 0x3800 && angle <= 0x4800) {
                 work->mPictures[6]->mAngle = 0;
-                work->mStep = 2;
+                work->mStep = PEEL_SHRIMP_STEP_OFF;
                 return;
             }
             work->mPrevAngle = angle;
-            work->mStep = 3;
+            work->mStep = PEEL_SHRIMP_STEP_OFF_ANGLED;
             return;
         }
         work->mPictures[6]->mX = 0x80;
         work->mPictures[6]->mY = 0x60;
         work->mPictures[6]->mAngle = 0;
-        work->mStep = 0;
+        work->mStep = PEEL_SHRIMP_STEP_IDLE;
         return;
     }
-    if (step == 2) {
+    if (step == PEEL_SHRIMP_STEP_OFF) {
         work->mStateFrames++;
         work->mPictures[6]->mX += 2;
         fade = work->mStateFrames * 0x1f;
         work->mPictures[6]->mAlpha = 0x1f - fade / 0x20;
-    } else if (step == 3) {
+    } else if (step == PEEL_SHRIMP_STEP_OFF_ANGLED) {
         work->mStateFrames++;
         work->mPictures[6]->mX = work->mStateFrames * FX_SinIdx(work->mPrevAngle) * 2 / 0x1000 + 0x80;
         work->mPictures[6]->mY = work->mStateFrames * -FX_CosIdx(work->mPrevAngle) * 2 / 0x1000 + 0x60;
@@ -548,7 +548,7 @@ void AdvancePeelShrimpPullRight(void) {
         work->mPictures[6]->mAlpha = 0x1f - fade / 0x20;
     }
     if (work->mStateFrames == 0x20) {
-        work->mStep = 0;
+        work->mStep = PEEL_SHRIMP_STEP_IDLE;
         work->mStateFrames = 0;
     }
 }
@@ -573,18 +573,18 @@ void AdvancePeelShrimpGuide(void) {
 
     work = GetCurrentTask();
     state = work->mState;
-    if (state > 0) {
-        if (state == 1) {
+    if (state > PEEL_SHRIMP_GUIDE_BLINK) {
+        if (state == PEEL_SHRIMP_GUIDE_HIDE) {
             work->mPicture->mAlpha = 0;
             work->mState = work->mState + 1;
             return;
         }
-        if (state == 3) {
+        if (state == PEEL_SHRIMP_GUIDE_SHOW) {
             work->mBlinkFrames = 0;
-            work->mState = 0;
+            work->mState = PEEL_SHRIMP_GUIDE_BLINK;
             return;
         }
-        if (state < 4) {
+        if (state < PEEL_SHRIMP_GUIDE_FIRST_PIECE) {
             return;
         }
         if ((state & 1) == 0) {
@@ -596,13 +596,13 @@ void AdvancePeelShrimpGuide(void) {
             SetPictureCell(work->mPicture, 0);
             work->mPicture->mY = 0x48;
         }
-        if (work->mState < 6) {
+        if (work->mState < PEEL_SHRIMP_GUIDE_THIRD_PIECE) {
             work->mPicture->mX = 0x80;
         } else {
             work->mPicture->mX = 0x98;
         }
         work->mBlinkFrames = 0;
-        work->mState = 0;
+        work->mState = PEEL_SHRIMP_GUIDE_BLINK;
         return;
     }
     work->mBlinkFrames = work->mBlinkFrames + 1;

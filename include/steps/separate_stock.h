@@ -5,6 +5,21 @@
 
 struct Picture;
 
+// Values of the mState of AdvanceSeparateStock.
+#define SEPARATE_STOCK_STATE_SETUP 0
+#define SEPARATE_STOCK_STATE_INTRO 1
+#define SEPARATE_STOCK_STATE_PLAY 2
+#define SEPARATE_STOCK_STATE_GRADE 3
+#define SEPARATE_STOCK_STATE_WAIT_END 4
+#define SEPARATE_STOCK_STATE_DONE 0x63
+
+// Values of the mState of AdvanceSeparateStockControl.
+#define SEPARATE_STOCK_CONTROL_SETUP 0
+#define SEPARATE_STOCK_CONTROL_INTRO 1
+#define SEPARATE_STOCK_CONTROL_WAIT_GRAB 3
+#define SEPARATE_STOCK_CONTROL_POUR 4
+#define SEPARATE_STOCK_CONTROL_END 0x63
+
 struct SeparateStockControlWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;

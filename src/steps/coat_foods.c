@@ -441,7 +441,7 @@ void CoatFoodsPlaySwipe(void) {
         return;
     }
     if (touch->mTouch != 1) {
-        work->mFlags &= 0xfffd;
+        work->mFlags &= (0xffff & ~COAT_FOODS_DRAGGING);
         SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
@@ -450,7 +450,7 @@ void CoatFoodsPlaySwipe(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mFlags &= 0xfffd;
+    work->mFlags &= (0xffff & ~COAT_FOODS_DRAGGING);
     PlaySoundEffect(0x34);
     if (work->mRollDirection == 1) {
         SetPictureAnim(gCoatFoodsPictures[work->mPieceIndex + 6], (work->mFlags << 1) + 1);
@@ -521,7 +521,7 @@ void CoatFoodsPlayCircle(void) {
         return;
     }
     if (touch->mTouch != 1) {
-        work->mFlags = flags & 0xfffd;
+        work->mFlags = flags & (0xffff & ~COAT_FOODS_DRAGGING);
         SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }

@@ -29,6 +29,9 @@ struct DeepFryPiece;
 #define DEEP_FRY_SLOT_FIRST 1
 #define DEEP_FRY_SLOT_SECOND 2
 
+// The mDoneness of a fried piece that counts as a good one.
+#define DEEP_FRY_DONENESS_PERFECT 2
+
 struct DeepFryParams {
     /* 0 */ s16 mSp10Number;
     /* 2 */ s16 mPieceCount;

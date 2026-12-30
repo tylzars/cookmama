@@ -438,10 +438,10 @@ void PanFryEggPlay(void) {
             PlacePicture(gPanFryEggPictures.mPictures[work->mSpawnedCount + 0x18], 0xfa, 0xb4, 1);
             spawned = work->mSpawnedCount;
             gPanFryEggPictures.mPictures[spawned + 0x18]->mScaleX = gPanFryEggNoteList->mNotes[(s16) spawned].mLength;
-            if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == 3) {
+            if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == PANFRYEGG_NOTE_ADD_EGG) {
                 ShowDisabledButton(0, &gPanFryEggFiles[3], 0xdc, 0x14, 0);
             }
-            if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == 4) {
+            if (gPanFryEggNoteList->mNotes[work->mSpawnedCount].mKind == PANFRYEGG_NOTE_ADD_INGREDIENT) {
                 ShowDisabledButton(0, &gPanFryEggFiles[3], 0xdc, 0x14, 1);
             }
             work->mSpawnedCount = work->mSpawnedCount + 1;
@@ -459,14 +459,15 @@ void PanFryEggPlay(void) {
                 gPanFryEggPictures.mPictures[barSlot]->mX--;
                 if (gPanFryEggPictures.mPictures[barSlot]->mX - (shiftedScale >> 0x10) - 2 == 0x28) {
                     SetPictureCell(gPanFryEggPictures.mPictures[barSlot], 0xa);
-                    if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - 3) <= 1) {
+                    if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - PANFRYEGG_NOTE_ADD_EGG) <=
+                        PANFRYEGG_NOTE_ADD_INGREDIENT - PANFRYEGG_NOTE_ADD_EGG) {
                         EnableButton(0);
                         work->mFlags |= PANFRYEGG_FLAG_ADD_DUE;
                     }
-                    if (gPanFryEggNoteList->mNotes[note].mKind == 6) {
+                    if (gPanFryEggNoteList->mNotes[note].mKind == PANFRYEGG_NOTE_TOSS) {
                         PlacePicture(gPanFryEggPictures.mTossGuidePicture, 0x94, 0x8f, 1);
                     }
-                    if (gPanFryEggNoteList->mNotes[note].mKind == 7) {
+                    if (gPanFryEggNoteList->mNotes[note].mKind == PANFRYEGG_NOTE_PRESS_FOOD) {
                         ShowYajiAnim0(0x80, 0x47);
                     }
                 }
@@ -474,13 +475,13 @@ void PanFryEggPlay(void) {
                     if (gPanFryEggPictures.mPictures[barSlot]->mX - halfWidth - 2 <= 0x28 &&
                         halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX >= 0x28) {
                         switch (gPanFryEggNoteList->mNotes[note].mKind) {
-                            case 7:
+                            case PANFRYEGG_NOTE_PRESS_FOOD:
                                 if ((work->mPressFlags & PANFRYEGG_PRESS_FOOD) != 0) {
                                     SetYajiState(YAJI_STATE_HIDE2);
                                     isHit = TRUE;
                                 }
                                 break;
-                            case 6:
+                            case PANFRYEGG_NOTE_TOSS:
                                 if ((work->mFlags & PANFRYEGG_FLAG_TOSSING) != 0) {
                                     SetPictureAnim(gPanFryEggPictures.mPictures[0], 2);
                                     isHit = TRUE;
@@ -488,7 +489,7 @@ void PanFryEggPlay(void) {
                                     gPanFryEggPictures.mTossGuidePicture->mX = -0x32;
                                 }
                                 break;
-                            case 3:
+                            case PANFRYEGG_NOTE_ADD_EGG:
                                 if ((work->mPressFlags & PANFRYEGG_PRESS_ADD) != 0) {
                                     SetPictureCell(gPanFryEggPictures.mDropPicture, 3);
                                     eggPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryEggFiles[3], -1, 1, 0);
@@ -503,7 +504,7 @@ void PanFryEggPlay(void) {
                                     isHit = TRUE;
                                 }
                                 break;
-                            case 4:
+                            case PANFRYEGG_NOTE_ADD_INGREDIENT:
                                 if ((work->mPressFlags & PANFRYEGG_PRESS_ADD) != 0) {
                                     SetPictureCell(gPanFryEggPictures.mDropPicture, 0xd);
                                     ingredientPicture =
@@ -522,7 +523,7 @@ void PanFryEggPlay(void) {
                                     isHit = TRUE;
                                 }
                                 break;
-                            case 5:
+                            case PANFRYEGG_NOTE_DRAG_UP:
                                 if ((work->mFlags & PANFRYEGG_FLAG_DRAGS_ON) == 0) {
                                     PlacePicture(gPanFryEggPictures.mDragPicture, gPanFryEggPictures.mPictures[0]->mX,
                                                  (s16) (gPanFryEggPictures.mPictures[0]->mY - 0x1e),
@@ -533,19 +534,19 @@ void PanFryEggPlay(void) {
                                     isHit = TRUE;
                                 }
                                 break;
-                            case 2:
+                            case PANFRYEGG_NOTE_HEAT_ZERO:
                                 if (work->mHeatLevel == 0) {
                                     isHit = TRUE;
                                 }
                                 work->mTargetHeatLevel = 0;
                                 break;
-                            case 1:
+                            case PANFRYEGG_NOTE_HEAT_ONE:
                                 if (work->mHeatLevel == 1) {
                                     isHit = TRUE;
                                 }
                                 work->mTargetHeatLevel = 1;
                                 break;
-                            case 0:
+                            case PANFRYEGG_NOTE_HEAT_TWO:
                                 if (work->mHeatLevel == 2) {
                                     isHit = TRUE;
                                 }
@@ -557,18 +558,18 @@ void PanFryEggPlay(void) {
                             SetPictureAnim(gPanFryEggPictures.mJudgePicture, 1);
                             PlaySoundEffect(8);
                         }
-                        if ((u16) gPanFryEggNoteList->mNotes[note].mKind <= 2) {
+                        if ((u16) gPanFryEggNoteList->mNotes[note].mKind <= PANFRYEGG_NOTE_HEAT_ZERO) {
                             sawHeatNote = TRUE;
                         }
                     }
                 }
                 if (halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX == 0x28) {
                     SetPictureCell(gPanFryEggPictures.mPictures[barSlot], 9);
-                    if (gPanFryEggNoteList->mNotes[note].mKind == 7) {
+                    if (gPanFryEggNoteList->mNotes[note].mKind == PANFRYEGG_NOTE_PRESS_FOOD) {
                         SetYajiState(YAJI_STATE_HIDE2);
                     }
                     if ((work->mFlags & PANFRYEGG_FLAG_ADD_DUE) != 0) {
-                        work->mFlags &= 0xff7f;
+                        work->mFlags &= (0xffff & ~PANFRYEGG_FLAG_ADD_DUE);
                     }
                 }
                 if (gPanFryEggNoteStates[note] == 0 && halfWidth + gPanFryEggPictures.mPictures[barSlot]->mX < 0x28) {
@@ -577,7 +578,8 @@ void PanFryEggPlay(void) {
                     work->mFlags |= PANFRYEGG_FLAG_MISTAKE;
                     SetPictureAnim(gPanFryEggPictures.mJudgePicture, 2);
                     PlaySoundEffect(0xa);
-                    if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - 3) <= 3) {
+                    if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - PANFRYEGG_NOTE_ADD_EGG) <=
+                        PANFRYEGG_NOTE_TOSS - PANFRYEGG_NOTE_ADD_EGG) {
                         RecordStepResultWrapper(2);
                         work->mUpdateCallback = PanFryEggWaitEnd;
                         return;
@@ -654,13 +656,13 @@ void PanFryEggCheckToss(void) {
         gPanFryEggTossGrabY = work->mDragY;
         newFlags = work->mFlags;
         if ((newFlags & PANFRYEGG_FLAG_RAISED) != 0) {
-            work->mFlags = newFlags & 0xfff7;
+            work->mFlags = newFlags & (0xffff & ~PANFRYEGG_FLAG_RAISED);
         }
         work->mFlags = work->mFlags | PANFRYEGG_FLAG_GRABBED;
         return;
     }
     if (held != 0 && (touch->mTouch == 0 || inColumn == FALSE) && held != 0) {
-        work->mFlags = work->mFlags & 0xffef;
+        work->mFlags = work->mFlags & (0xffff & ~PANFRYEGG_FLAG_GRABBED);
     }
     touchY = touch->mY;
     if (touchY <= gPanFryEggTossGrabY - 0x96) {
@@ -697,11 +699,11 @@ void PanFryEggCheckToss(void) {
     work->mFlags = tossFlags | PANFRYEGG_FLAG_SHORT_TOSS;
     flagsPtr = &work->mFlags;
     if ((work->mFlags & PANFRYEGG_FLAG_GRABBED) != 0) {
-        *flagsPtr = *flagsPtr & 0xffef;
+        *flagsPtr = *flagsPtr & (0xffff & ~PANFRYEGG_FLAG_GRABBED);
     }
     endFlags = work->mFlags;
     if ((endFlags & PANFRYEGG_FLAG_RAISED) != 0) {
-        work->mFlags = endFlags & 0xfff7;
+        work->mFlags = endFlags & (0xffff & ~PANFRYEGG_FLAG_RAISED);
     }
     StopSound(0x2b);
     PlaySoundEffect(0x2b);
@@ -741,7 +743,7 @@ void PanFryEggCheckTwoDrags(void) {
     if (touch->mTouch != 1) {
         heldFlags = work->mFlags;
         if ((heldFlags & PANFRYEGG_FLAG_DRAG_HELD) != 0) {
-            work->mFlags = heldFlags & 0xfdff;
+            work->mFlags = heldFlags & (0xffff & ~PANFRYEGG_FLAG_DRAG_HELD);
         }
         return;
     }
@@ -773,7 +775,7 @@ void PanFryEggCheckTwoDrags(void) {
         work->mFlags = work->mFlags | PANFRYEGG_FLAG_DRAGGED_DOWN;
         gPanFryEggPictures.mDragPicture->mY = -0x32;
         gPanFryEggPictures.mDragPicture->mAngle = 0x7fff;
-        work->mFlags = work->mFlags & 0xfdff;
+        work->mFlags = work->mFlags & (0xffff & ~PANFRYEGG_FLAG_DRAG_HELD);
         return;
     }
     upY = touch->mY;
@@ -788,7 +790,7 @@ void PanFryEggCheckTwoDrags(void) {
     PlaySoundEffect(0x22);
     work->mFlags = work->mFlags | PANFRYEGG_FLAG_DRAGGED_UP;
     gPanFryEggPictures.mDragPicture->mY = -0x32;
-    work->mFlags = work->mFlags & 0xfdff;
+    work->mFlags = work->mFlags & (0xffff & ~PANFRYEGG_FLAG_DRAG_HELD);
 }
 
 void AdvancePanFryEggToss(void) {
@@ -849,10 +851,10 @@ void AdvancePanFryEggToss(void) {
     flagsPtr = toss->mFlags;
     lastFlags = *flagsPtr;
     if ((lastFlags & PANFRYEGG_FLAG_SHORT_TOSS) != 0) {
-        *flagsPtr = lastFlags & 0xffdf;
+        *flagsPtr = lastFlags & (0xffff & ~PANFRYEGG_FLAG_SHORT_TOSS);
     }
     endFlags = toss->mFlags;
-    *endFlags = *endFlags & 0xfeff;
+    *endFlags = *endFlags & (0xffff & ~PANFRYEGG_FLAG_TOSSING);
     toss->mRemoveRequested = TRUE;
 }
 

@@ -489,17 +489,17 @@ void SliceUpPlay(void) {
     }
     if (touch->mTouch != 1) {
         if ((work->mFlags & SLICE_UP_DRAGGING) != 0) {
-            work->mFlags &= 0xff7f;
+            work->mFlags &= (0xffff & ~SLICE_UP_DRAGGING);
         }
         if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
-            work->mFlags &= 0xfffb;
+            work->mFlags &= (0xffff & ~SLICE_UP_TOP_OR_LEFT_REACHED);
         }
         if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
-            work->mFlags &= 0xfff7;
+            work->mFlags &= (0xffff & ~SLICE_UP_BOTTOM_OR_RIGHT_REACHED);
         }
     } else {
         kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount];
-        if (kind == 0) {
+        if (kind == SLICE_UP_GUIDE_VERTICAL) {
             if (touch->mTouch == 1 && gSliceUpBox.mLeft <= touch->mX && touch->mX <= gSliceUpBox.mRight) {
                 if (touch->mY < gSliceUpBox.mTop + 0xa) {
                     work->mFlags |= SLICE_UP_TOP_OR_LEFT_REACHED;
@@ -509,13 +509,13 @@ void SliceUpPlay(void) {
                 }
             } else {
                 if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
-                    work->mFlags &= 0xfffb;
+                    work->mFlags &= (0xffff & ~SLICE_UP_TOP_OR_LEFT_REACHED);
                 }
                 if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
-                    work->mFlags &= 0xfff7;
+                    work->mFlags &= (0xffff & ~SLICE_UP_BOTTOM_OR_RIGHT_REACHED);
                 }
             }
-        } else if (kind == 1 || kind == 4) {
+        } else if (kind == SLICE_UP_GUIDE_HORIZONTAL || kind == SLICE_UP_GUIDE_HORIZONTAL_OWN_GUIDE_ANIM) {
             if (touch->mTouch == 1 && gSliceUpBox.mTop <= touch->mY && touch->mY <= gSliceUpBox.mBottom) {
                 if (touch->mX < gSliceUpBox.mLeft + 0xa) {
                     work->mFlags |= SLICE_UP_TOP_OR_LEFT_REACHED;
@@ -525,10 +525,10 @@ void SliceUpPlay(void) {
                 }
             } else {
                 if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
-                    work->mFlags &= 0xfffb;
+                    work->mFlags &= (0xffff & ~SLICE_UP_TOP_OR_LEFT_REACHED);
                 }
                 if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
-                    work->mFlags &= 0xfff7;
+                    work->mFlags &= (0xffff & ~SLICE_UP_BOTTOM_OR_RIGHT_REACHED);
                 }
             }
         } else {
@@ -536,12 +536,15 @@ void SliceUpPlay(void) {
                 if (touch->mX == work->mPrevTouchX && touch->mY == work->mPrevTouchY) {
                     followsGuide = TRUE;
                 } else {
-                    kind = kind == 2 ? 0 : 3;
+                    kind = kind == SLICE_UP_GUIDE_DOWN_RIGHT ? 0 : 3;
                     angle = FX_Atan2Idx((s16) (touch->mX - work->mPrevTouchX), (s16) (touch->mY - work->mPrevTouchY));
                     if ((kind - 1) * 0xffff / 8 <= angle && angle <= (kind + 1) * 0xffff / 8) {
                         followsGuide = TRUE;
                     } else {
-                        kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount] == 2 ? 4 : 7;
+                        kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount] ==
+                                       SLICE_UP_GUIDE_DOWN_RIGHT
+                                   ? 4
+                                   : 7;
                         if ((kind - 1) * 0xffff / 8 <= angle && angle <= (kind + 1) * 0xffff / 8) {
                             followsGuide = TRUE;
                         }
@@ -552,10 +555,10 @@ void SliceUpPlay(void) {
             }
             if (followsGuide == FALSE) {
                 if ((work->mFlags & SLICE_UP_TOP_OR_LEFT_REACHED) != 0) {
-                    work->mFlags &= 0xfffb;
+                    work->mFlags &= (0xffff & ~SLICE_UP_TOP_OR_LEFT_REACHED);
                 }
                 if ((work->mFlags & SLICE_UP_BOTTOM_OR_RIGHT_REACHED) != 0) {
-                    work->mFlags &= 0xfff7;
+                    work->mFlags &= (0xffff & ~SLICE_UP_BOTTOM_OR_RIGHT_REACHED);
                 }
             } else {
                 if (touch->mY < gSliceUpBox.mTop + 0xa) {
@@ -573,11 +576,11 @@ void SliceUpPlay(void) {
     PlaySoundEffect(gSliceUpItem->mSoundEffect);
     gSliceUpSprites[slot]->mAlpha = 0x1f;
     kind = gSliceUpPattern->mGuideKinds[work->mCutCount % gSliceUpPattern->mCutCount];
-    SetPictureAnim(gSliceUpSprites[slot], kind != 4 ? kind + 5 : 6);
+    SetPictureAnim(gSliceUpSprites[slot], kind != SLICE_UP_GUIDE_HORIZONTAL_OWN_GUIDE_ANIM ? kind + 5 : 6);
     work->mCutCount++;
-    work->mFlags &= 0xfffb;
-    work->mFlags &= 0xfff7;
-    work->mFlags &= 0xff7f;
+    work->mFlags &= (0xffff & ~SLICE_UP_TOP_OR_LEFT_REACHED);
+    work->mFlags &= (0xffff & ~SLICE_UP_BOTTOM_OR_RIGHT_REACHED);
+    work->mFlags &= (0xffff & ~SLICE_UP_DRAGGING);
     work->mStateFrames = 0;
     if (work->mCutCount % gSliceUpPattern->mCutCount == 0) {
         work->mUpdateCallback = SliceUpFinishPiece;
@@ -617,8 +620,8 @@ void SliceUpRecreateGuide(void) {
         FreePictureAndClearPointer((&gSliceUpSprites[slot]));
         gSliceUpSprites[slot] = CreatePicture(PICTURE_KIND_MAIN, &gSliceUpFiles[4], 0, -1, 0);
         kind = gSliceUpPattern->mGuideKinds[(work->mCutCount - 1) % gSliceUpPattern->mCutCount];
-        if (kind == 4) {
-            kind = 1;
+        if (kind == SLICE_UP_GUIDE_HORIZONTAL_OWN_GUIDE_ANIM) {
+            kind = SLICE_UP_GUIDE_HORIZONTAL;
         }
         SetPictureCell(gSliceUpSprites[slot], kind);
         PlacePicture(gSliceUpSprites[slot], x, y, 1);
@@ -798,13 +801,13 @@ void SliceUpShowGuideAndSetBox(s32 guideKind) {
     struct Picture *guide;
 
     index = ((struct SliceUpWork *) GetCurrentTask())->mCutCount % gSliceUpPattern->mCutCount + 2;
-    if (guideKind == 1 || guideKind == 4) {
+    if (guideKind == SLICE_UP_GUIDE_HORIZONTAL || guideKind == SLICE_UP_GUIDE_HORIZONTAL_OWN_GUIDE_ANIM) {
         guide = gSliceUpSprites[index];
         gSliceUpBox.mTop = guide->mY - 0xf;
         gSliceUpBox.mBottom = guide->mY + 0xf;
         gSliceUpBox.mLeft = guide->mX - 0x20;
         gSliceUpBox.mRight = guide->mX + 0x20;
-    } else if (guideKind == 0) {
+    } else if (guideKind == SLICE_UP_GUIDE_VERTICAL) {
         guide = gSliceUpSprites[index];
         gSliceUpBox.mTop = guide->mY - 0x20;
         gSliceUpBox.mBottom = guide->mY + 0x20;

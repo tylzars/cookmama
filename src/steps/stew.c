@@ -904,7 +904,7 @@ void StewPlay(void) {
             } while (i < (s16) work->mShownSetCount * 3);
         }
         if (IsPictureAnimFinished(gStewPictures[0x38]) != 0) {
-            work->mFlags &= 0xfeff;
+            work->mFlags &= (0xffff & ~STEW_FLAG_STIRRING);
         }
     }
     if (GetMicSample() > 0xa) {
@@ -952,7 +952,7 @@ void StewPlay(void) {
                     EnableButton(work->mButtonIds[work->mIngredientIndex]);
                 }
             }
-            if (gStewNoteList[note].mKind == 4) {
+            if (gStewNoteList[note].mKind == STEW_NOTE_BLOW) {
                 baseCell = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 3;
                 for (stage = 0; stage <= 1; stage++) {
                     if (gStewPictures[note + 0x16]->mX == 0x8c - stage * 0x32) {
@@ -969,25 +969,25 @@ void StewPlay(void) {
                 barX = gStewPictures[note + 0x16]->mX;
                 if (barX - halfLength - 2 <= 0x28 && halfLength + barX >= 0x28) {
                     switch (gStewNoteList[note].mKind) {
-                        case 2:
+                        case STEW_NOTE_HEAT_ZERO:
                             if (work->mHeatLevel == 0) {
                                 isHit = 1;
                             }
                             work->mTargetHeatLevel = 0;
                             break;
-                        case 1:
+                        case STEW_NOTE_HEAT_ONE:
                             if (work->mHeatLevel == 1) {
                                 isHit = 1;
                             }
                             work->mTargetHeatLevel = 1;
                             break;
-                        case 0:
+                        case STEW_NOTE_HEAT_TWO:
                             if (work->mHeatLevel == 2) {
                                 isHit = 1;
                             }
                             work->mTargetHeatLevel = 2;
                             break;
-                        case 4:
+                        case STEW_NOTE_BLOW:
                             if ((work->mFlags & STEW_FLAG_BLOWN) != 0) {
                                 isHit = 1;
                                 work->mBoilStage = work->mNextBoilStage;
@@ -996,24 +996,25 @@ void StewPlay(void) {
                                 SetPictureCell(gStewPictures[0x4e], blownCellBase + work->mBoilStage);
                             }
                             break;
-                        case 3:
+                        case STEW_NOTE_STIR:
                             if ((work->mFlags & STEW_FLAG_STIRRING) != 0) {
                                 isHit = 1;
                             }
                             break;
-                        case 5:
-                        case 6:
-                        case 7:
+                        case STEW_NOTE_ADD_SOUP:
+                        case STEW_NOTE_ADD:
+                        case STEW_NOTE_ADD_PIECES:
                             if ((work->mFlags & STEW_FLAG_ADD_TAPPED) != 0) {
                                 addedPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[1],
                                                              work->mIngredientIndex + 0xb, -1, 0);
                                 gStewPictures[0x51] = addedPicture;
                                 PlacePicture(addedPicture, 0x81, 0, 4);
                                 kind = gStewNoteList[note].mKind;
-                                dropWork =
-                                    (struct StewDropPiecesWork *) (kind == 5   ? AddTask(AdvanceStewDropSoup, 0x15)
-                                                                   : kind == 7 ? AddTask(AdvanceStewDropPieces, 0x15)
-                                                                               : AddTask(AdvanceStewDrop, 0x15));
+                                dropWork = (struct StewDropPiecesWork *) (kind == STEW_NOTE_ADD_SOUP
+                                                                              ? AddTask(AdvanceStewDropSoup, 0x15)
+                                                                          : kind == STEW_NOTE_ADD_PIECES
+                                                                              ? AddTask(AdvanceStewDropPieces, 0x15)
+                                                                              : AddTask(AdvanceStewDrop, 0x15));
                                 dropWork->mFlags = &work->mFlags;
                                 dropWork->mShownSetCount = &work->mShownSetCount;
                                 isHit = 1;
@@ -1028,7 +1029,7 @@ void StewPlay(void) {
                         SetPictureAnim(gStewPictures[0], 1);
                         PlaySoundEffect(8);
                     }
-                    if ((u32) (u16) gStewNoteList[note].mKind <= 2) {
+                    if ((u32) (u16) gStewNoteList[note].mKind <= STEW_NOTE_HEAT_ZERO) {
                         sawHeatNote = 1;
                     }
                 }
@@ -1038,7 +1039,7 @@ void StewPlay(void) {
                 SetPictureCell(bar, 9);
                 addFlags = work->mFlags;
                 if ((addFlags & STEW_FLAG_ADD_DUE) != 0) {
-                    work->mFlags = addFlags & 0xdfff;
+                    work->mFlags = addFlags & (0xffff & ~STEW_FLAG_ADD_DUE);
                 }
             }
             if (gStewNoteStates[note] == 0 && halfLength + gStewPictures[note + 0x16]->mX < 0x28) {
@@ -1048,10 +1049,10 @@ void StewPlay(void) {
                 SetPictureAnim(gStewPictures[0], 2);
                 PlaySoundEffect(0xa);
                 missedKind = gStewNoteList[note].mKind;
-                if (missedKind == 4 || IsStewAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
+                if (missedKind == STEW_NOTE_BLOW || IsStewAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
                     gStewStage->mOutcome = 1;
                     RecordStepResultWrapper(2);
-                    if (gStewNoteList[note].mKind == 4) {
+                    if (gStewNoteList[note].mKind == STEW_NOTE_BLOW) {
                         PlaySoundEffect(0x2f);
                         cellOrResult = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 2;
                         firstPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[1], -1, cellOrResult + 7, 0);
@@ -1091,7 +1092,7 @@ void StewPlay(void) {
         }
         blowFlags = work->mFlags;
         if ((blowFlags & STEW_FLAG_BLOWN) != 0) {
-            work->mFlags = blowFlags & 0xfdff;
+            work->mFlags = blowFlags & (0xffff & ~STEW_FLAG_BLOWN);
         }
     }
     if (stepCount <= 0) {
@@ -1115,7 +1116,7 @@ void StewPlay(void) {
     }
     tapFlags = work->mFlags;
     if ((tapFlags & STEW_FLAG_ADD_TAPPED) != 0) {
-        work->mFlags = tapFlags & 0xefff;
+        work->mFlags = tapFlags & (0xffff & ~STEW_FLAG_ADD_TAPPED);
     }
 }
 
@@ -1149,14 +1150,14 @@ void StewCheckStir(void) {
     }
     if (touch->mTouch != 1) {
         flagsPtr = &work->mFlags;
-        work->mFlags = flags & 0xffdf;
+        work->mFlags = flags & (0xffff & ~STEW_FLAG_STIR_HELD);
         if ((work->mFlags & STEW_FLAG_SWIPED) != 0) {
-            *flagsPtr = *flagsPtr & 0xfffd;
+            *flagsPtr = *flagsPtr & (0xffff & ~STEW_FLAG_SWIPED);
         }
         sideFlags = work->mFlags;
         sideBit = sideFlags & STEW_FLAG_SWIPED;
         if (sideBit != 0) {
-            sideBit = sideFlags & 0xfffd;
+            sideBit = sideFlags & (0xffff & ~STEW_FLAG_SWIPED);
             work->mFlags = sideBit;
         }
         return;
@@ -1179,9 +1180,9 @@ void StewCheckStir(void) {
     if (swiped == 0) {
         return;
     }
-    work->mFlags = newFlags & 0xffdf;
-    work->mFlags = work->mFlags & 0xfffd;
-    work->mFlags = work->mFlags & 0xfffd;
+    work->mFlags = newFlags & (0xffff & ~STEW_FLAG_STIR_HELD);
+    work->mFlags = work->mFlags & (0xffff & ~STEW_FLAG_SWIPED);
+    work->mFlags = work->mFlags & (0xffff & ~STEW_FLAG_SWIPED);
     work->mFlags = work->mFlags | STEW_FLAG_STIRRING;
     PlaySoundEffect(0x3c);
     SetPictureAnim((*(struct StewPictureSet *) gStewPictures).mStirPicture, 0);
@@ -1341,5 +1342,5 @@ void StewSortPieces(s32 count) {
 }
 
 BOOL IsStewAddNote(s32 kind) {
-    return (u32) (kind - 5) <= 2;
+    return (u32) (kind - STEW_NOTE_ADD_SOUP) <= STEW_NOTE_ADD_PIECES - STEW_NOTE_ADD_SOUP;
 }

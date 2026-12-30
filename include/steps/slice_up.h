@@ -13,6 +13,12 @@ struct PictureSource;
 struct PictureFiles;
 struct Picture;
 
+// Values of SliceUpPattern.mGuideKinds.
+#define SLICE_UP_GUIDE_VERTICAL 0
+#define SLICE_UP_GUIDE_HORIZONTAL 1
+#define SLICE_UP_GUIDE_DOWN_RIGHT 2
+#define SLICE_UP_GUIDE_HORIZONTAL_OWN_GUIDE_ANIM 4
+
 struct SliceUpWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

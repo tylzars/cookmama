@@ -351,7 +351,7 @@ void PlaceOnStickPlay(void) {
     }
     held = work->mHeldPieceIndex + 0xc;
     if (touch->mTouch != 1) {
-        work->mFlags &= 0xfffe;
+        work->mFlags &= (0xffff & ~PLACE_ON_STICK_DRAGGING);
         gPlaceOnStickPictures.mPictures[held]->mPriority = 2;
         return;
     }
@@ -420,7 +420,7 @@ void PlaceOnStickPlay(void) {
             work->mPlacedKinds[i][work->mStackCounts[i]] = gPlaceOnStickPieces[work->mHeldPieceIndex].mKind;
             work->mStackedCount++;
             work->mStackCounts[i]++;
-            work->mFlags &= 0xfffe;
+            work->mFlags &= (0xffff & ~PLACE_ON_STICK_DRAGGING);
             gPlaceOnStickPieces[work->mHeldPieceIndex].mSnapLatch = 1;
             gPlaceOnStickPieces[work->mHeldPieceIndex].mStacked = TRUE;
             if (work->mStackedCount >= work->mStickCount * 4) {
@@ -464,7 +464,7 @@ void PlaceOnStickPlay(void) {
     if (gPlaceOnStickPieces[work->mHeldPieceIndex].mStickIndex != -1) {
         return;
     }
-    work->mFlags &= 0xfffe;
+    work->mFlags &= (0xffff & ~PLACE_ON_STICK_DRAGGING);
     gPlaceOnStickPictures.mPictures[held]->mPriority = 1;
 }
 

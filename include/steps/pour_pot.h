@@ -9,6 +9,21 @@ struct Picture;
 struct PourWork;
 struct PictureFiles;
 
+// Values of the mState of AdvancePourPot.
+#define POUR_POT_STATE_SETUP 0
+#define POUR_POT_STATE_INTRO 1
+#define POUR_POT_STATE_PLAY 2
+#define POUR_POT_STATE_GRADE 3
+#define POUR_POT_STATE_WAIT_END 4
+#define POUR_POT_STATE_DONE 0x63
+
+// Values of the mState of AdvancePourPotControl.
+#define POUR_POT_CONTROL_SETUP 0
+#define POUR_POT_CONTROL_INTRO 1
+#define POUR_POT_CONTROL_WAIT_GRAB 3
+#define POUR_POT_CONTROL_POUR 4
+#define POUR_POT_CONTROL_END 0x63
+
 struct PourPotControlWork {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ BOOL mRemoveRequested;

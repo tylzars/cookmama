@@ -248,7 +248,7 @@ void SlicePlay(void) {
             }
             PlaySoundEffect(0x57);
             SetPictureAnim(gSliceSprites[work->mCutCount], 5);
-            work->mFlags = work->mFlags & 0xffb3;
+            work->mFlags = work->mFlags & (0xffff & ~(SLICE_TOP_REACHED | SLICE_BOTTOM_REACHED | SLICE_COLUMN_TOUCHED));
             task = AddTask(SliceRecreateGuide, 0x15);
             task->mUnk_24 = work->mCutCount;
             task->mUnk_20 = NULL;
@@ -271,11 +271,11 @@ void SlicePlay(void) {
     }
     topFlags = work->mFlags;
     if ((topFlags & SLICE_TOP_REACHED) != 0) {
-        work->mFlags = topFlags & 0xfffb;
+        work->mFlags = topFlags & (0xffff & ~SLICE_TOP_REACHED);
     }
     bottomFlags = work->mFlags;
     if ((bottomFlags & SLICE_BOTTOM_REACHED) != 0) {
-        work->mFlags = bottomFlags & 0xfff7;
+        work->mFlags = bottomFlags & (0xffff & ~SLICE_BOTTOM_REACHED);
     }
 }
 

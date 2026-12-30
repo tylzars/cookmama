@@ -284,7 +284,7 @@ void BeatEggPlay(void) {
     if ((work->mFlags & BEAT_EGG_DRAGGING) != 0) {
         if (touch->mTouch != 1) {
             SetYajiState(YAJI_STATE_START_BLINK);
-            work->mFlags &= 0xfffe;
+            work->mFlags &= (0xffff & ~BEAT_EGG_DRAGGING);
             work->mDirection = -1;
             return;
         }

@@ -211,10 +211,10 @@ void SpringRollPlay(void) {
 
     work = GetCurrentTask();
     gSpringRollStateFuncs[work->mState]();
-    if (work->mState == 7) {
+    if (work->mState == SPRING_ROLL_STATE_SLIDE_OUT) {
         return;
     }
-    if (work->mStep == 2) {
+    if (work->mStep == SPRING_ROLL_STEP_DONE) {
         return;
     }
     if (GetClockState() != CLOCK_TIME_UP && work->mDoneCount != 5) {
@@ -336,7 +336,7 @@ void AdvanceSpringRollFoldRight(void) {
         work->mStateFrames = 1;
     }
     step = work->mStep;
-    if (step == 0) {
+    if (step == SPRING_ROLL_STEP_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -355,19 +355,19 @@ void AdvanceSpringRollFoldRight(void) {
             return;
         }
         SetYajiState(YAJI_STATE_HIDE2);
-        work->mStep = 1;
+        work->mStep = SPRING_ROLL_STEP_HELD;
         work->mPrevTouchX = touch->mX;
         return;
     }
-    if (step == 1) {
+    if (step == SPRING_ROLL_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchX = touch->mX;
         if (touchX > work->mPrevTouchX) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
@@ -377,12 +377,12 @@ void AdvanceSpringRollFoldRight(void) {
                 SetPictureAnim(work->mWrapPicture, 0);
                 SetPictureAnim(work->mFillingPicture, 1);
                 PlaySoundEffect(0x21);
-                work->mStep = 2;
+                work->mStep = SPRING_ROLL_STEP_DONE;
             }
             work->mPrevTouchX = touch->mX;
             return;
         }
-        work->mStep = 0;
+        work->mStep = SPRING_ROLL_STEP_IDLE;
         SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
@@ -390,7 +390,7 @@ void AdvanceSpringRollFoldRight(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
+    work->mStep = SPRING_ROLL_STEP_IDLE;
     work->mState = work->mState + 1;
 }
 
@@ -410,7 +410,7 @@ void AdvanceSpringRollFoldTop(void) {
         work->mStateFrames = 1;
     }
     step = work->mStep;
-    if (step == 0) {
+    if (step == SPRING_ROLL_STEP_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -429,19 +429,19 @@ void AdvanceSpringRollFoldTop(void) {
             return;
         }
         SetYajiState(YAJI_STATE_HIDE2);
-        work->mStep = 1;
+        work->mStep = SPRING_ROLL_STEP_HELD;
         work->mPrevTouchY = touch->mY;
         return;
     }
-    if (step == 1) {
+    if (step == SPRING_ROLL_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchY = touch->mY;
         if (touchY < work->mPrevTouchY) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
@@ -450,12 +450,12 @@ void AdvanceSpringRollFoldTop(void) {
             if (touchY >= 0x88) {
                 SetPictureAnim(work->mWrapPicture, 2);
                 PlaySoundEffect(0x21);
-                work->mStep = 2;
+                work->mStep = SPRING_ROLL_STEP_DONE;
             }
             work->mPrevTouchY = touch->mY;
             return;
         }
-        work->mStep = 0;
+        work->mStep = SPRING_ROLL_STEP_IDLE;
         SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
@@ -463,7 +463,7 @@ void AdvanceSpringRollFoldTop(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
+    work->mStep = SPRING_ROLL_STEP_IDLE;
     work->mState = work->mState + 1;
 }
 
@@ -483,7 +483,7 @@ void AdvanceSpringRollFoldBottom(void) {
         work->mStateFrames = 1;
     }
     step = work->mStep;
-    if (step == 0) {
+    if (step == SPRING_ROLL_STEP_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -502,19 +502,19 @@ void AdvanceSpringRollFoldBottom(void) {
             return;
         }
         SetYajiState(YAJI_STATE_HIDE2);
-        work->mStep = 1;
+        work->mStep = SPRING_ROLL_STEP_HELD;
         work->mPrevTouchY = touch->mY;
         return;
     }
-    if (step == 1) {
+    if (step == SPRING_ROLL_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchY = touch->mY;
         if (touchY > work->mPrevTouchY) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
@@ -523,12 +523,12 @@ void AdvanceSpringRollFoldBottom(void) {
             if (touchY <= 0x88) {
                 SetPictureAnim(work->mWrapPicture, 3);
                 PlaySoundEffect(0x21);
-                work->mStep = 2;
+                work->mStep = SPRING_ROLL_STEP_DONE;
             }
             work->mPrevTouchY = touch->mY;
             return;
         }
-        work->mStep = 0;
+        work->mStep = SPRING_ROLL_STEP_IDLE;
         SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
@@ -536,7 +536,7 @@ void AdvanceSpringRollFoldBottom(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
+    work->mStep = SPRING_ROLL_STEP_IDLE;
     work->mState = work->mState + 1;
 }
 
@@ -559,7 +559,7 @@ void AdvanceSpringRollDrawLine(void) {
         work->mStateFrames = 1;
     }
     step = work->mStep;
-    if (step == 0) {
+    if (step == SPRING_ROLL_STEP_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -582,24 +582,24 @@ void AdvanceSpringRollDrawLine(void) {
         startMark->mX = 0x70;
         startMark->mY = touch->mY + 8;
         SetYajiState(YAJI_STATE_HIDE2);
-        work->mStep = 1;
+        work->mStep = SPRING_ROLL_STEP_HELD;
         work->mPrevTouchY = touch->mY;
         return;
     }
-    if (step == 1) {
+    if (step == SPRING_ROLL_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
         } else {
             touchY = touch->mY;
             if (touchY < work->mPrevTouchY) {
-                work->mStep = 0;
+                work->mStep = SPRING_ROLL_STEP_IDLE;
                 SetYajiState(YAJI_STATE_START_BLINK);
             } else {
                 touchX = touch->mX;
                 if (touchX >= 0x58 && touchX <= 0x88) {
                     if (touchY >= 0xa0) {
-                        work->mStep = 2;
+                        work->mStep = SPRING_ROLL_STEP_DONE;
                     }
                     if (touch->mY - work->mPrevTouchY >= 1) {
                         for (offset = 0;; offset += 2) {
@@ -616,12 +616,12 @@ void AdvanceSpringRollDrawLine(void) {
                     }
                     work->mPrevTouchY = touch->mY;
                 } else {
-                    work->mStep = 0;
+                    work->mStep = SPRING_ROLL_STEP_IDLE;
                     SetYajiState(YAJI_STATE_START_BLINK);
                 }
             }
         }
-        if (work->mStep == 1) {
+        if (work->mStep == SPRING_ROLL_STEP_HELD) {
             return;
         }
         StopSound(0x1c);
@@ -632,7 +632,7 @@ void AdvanceSpringRollDrawLine(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
+    work->mStep = SPRING_ROLL_STEP_IDLE;
     work->mState = work->mState + 1;
 }
 
@@ -652,7 +652,7 @@ void AdvanceSpringRollFoldOver(void) {
         work->mStateFrames = 1;
     }
     step = work->mStep;
-    if (step == 0) {
+    if (step == SPRING_ROLL_STEP_IDLE) {
         if (touch->mTouch != 1) {
             return;
         }
@@ -671,19 +671,19 @@ void AdvanceSpringRollFoldOver(void) {
             return;
         }
         SetYajiState(YAJI_STATE_HIDE2);
-        work->mStep = 1;
+        work->mStep = SPRING_ROLL_STEP_HELD;
         work->mPrevTouchX = touch->mX;
         return;
     }
-    if (step == 1) {
+    if (step == SPRING_ROLL_STEP_HELD) {
         if (touch->mTouch != 1) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
         touchX = touch->mX;
         if (touchX > work->mPrevTouchX) {
-            work->mStep = 0;
+            work->mStep = SPRING_ROLL_STEP_IDLE;
             SetYajiState(YAJI_STATE_START_BLINK);
             return;
         }
@@ -692,12 +692,12 @@ void AdvanceSpringRollFoldOver(void) {
             if (touchX <= 0x58) {
                 SetPictureAnim(work->mWrapPicture, 6);
                 PlaySoundEffect(0x21);
-                work->mStep = 2;
+                work->mStep = SPRING_ROLL_STEP_DONE;
             }
             work->mPrevTouchX = touch->mX;
             return;
         }
-        work->mStep = 0;
+        work->mStep = SPRING_ROLL_STEP_IDLE;
         SetYajiState(YAJI_STATE_START_BLINK);
         return;
     }
@@ -705,7 +705,7 @@ void AdvanceSpringRollFoldOver(void) {
         return;
     }
     work->mStateFrames = 0;
-    work->mStep = 0;
+    work->mStep = SPRING_ROLL_STEP_IDLE;
     work->mState = work->mState + 1;
 }
 
@@ -739,7 +739,7 @@ void AdvanceSpringRollSlideOut(void) {
     work->mFillingPicture->mAlpha = 0;
     work->mDoneCount = work->mDoneCount + 1;
     if (work->mDoneCount < 5) {
-        work->mState = 0;
+        work->mState = SPRING_ROLL_STATE_PLACE_WRAP;
     } else {
         work->mState = work->mState + 1;
     }

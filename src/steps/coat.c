@@ -272,7 +272,7 @@ void CoatPlay(void) {
         return;
     }
     if (touch->mTouch != 1) {
-        work->mFlags &= 0xfffb;
+        work->mFlags &= (0xffff & ~COAT_DRAGGING);
         return;
     }
     if (gCoatIngredients[work->mHeldIndex].mTurning != 0) {
@@ -286,7 +286,7 @@ void CoatPlay(void) {
             return;
         }
     }
-    work->mFlags &= 0xfffb;
+    work->mFlags &= (0xffff & ~COAT_DRAGGING);
     gCoatIngredients[work->mHeldIndex].mTurningLeft = touch->mX <= work->mDragStartX - 5 ? 1 : 0;
     held = work->mHeldIndex;
     base = held == 0 ? 0 : 8;

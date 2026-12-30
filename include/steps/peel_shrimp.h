@@ -9,6 +9,23 @@ struct GuideWork;
 struct PictureFiles;
 struct Picture;
 
+// Values of GuideWork.mState, the pieces after the first follow it in order.
+#define PEEL_SHRIMP_GUIDE_BLINK 0
+#define PEEL_SHRIMP_GUIDE_HIDE 1
+#define PEEL_SHRIMP_GUIDE_SHOW 3
+#define PEEL_SHRIMP_GUIDE_FIRST_PIECE 4
+#define PEEL_SHRIMP_GUIDE_THIRD_PIECE 6
+
+// Values of PeelShrimpWork.mState, the states between them pull one piece each.
+#define PEEL_SHRIMP_STATE_WIGGLE_OFF 0
+#define PEEL_SHRIMP_STATE_SLIDE_OUT 5
+
+// Values of PeelShrimpWork.mStep.
+#define PEEL_SHRIMP_STEP_IDLE 0
+#define PEEL_SHRIMP_STEP_HELD 1
+#define PEEL_SHRIMP_STEP_OFF 2
+#define PEEL_SHRIMP_STEP_OFF_ANGLED 3
+
 struct PeelShrimpWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

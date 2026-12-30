@@ -34,6 +34,16 @@ struct PanFryEggPictures;
 #define PANFRYEGG_NOTE_HIT 1
 #define PANFRYEGG_NOTE_PASSED 2
 
+// Values of PanFryEggNote.mKind.
+#define PANFRYEGG_NOTE_HEAT_TWO 0
+#define PANFRYEGG_NOTE_HEAT_ONE 1
+#define PANFRYEGG_NOTE_HEAT_ZERO 2
+#define PANFRYEGG_NOTE_ADD_EGG 3
+#define PANFRYEGG_NOTE_ADD_INGREDIENT 4
+#define PANFRYEGG_NOTE_DRAG_UP 5
+#define PANFRYEGG_NOTE_TOSS 6
+#define PANFRYEGG_NOTE_PRESS_FOOD 7
+
 struct PanFryEggTossWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;

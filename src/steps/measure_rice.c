@@ -296,7 +296,7 @@ void MeasureRicePlay(void) {
                 PlacePicture(levelPicture, 0xe2, 0x89, 0xc);
             } else {
                 PlacePicture(gMeasureRicePictures.mHintPicture, gMeasureRiceHintX, gMeasureRiceHintY, 0xc);
-                work->mFlags = work->mFlags & 0xffdf;
+                work->mFlags = work->mFlags & (0xffff & ~MEASURE_RICE_CUP_FREE);
                 if (work->mStateFrames >= MEASURE_RICE_OVERFLOW_FRAMES) {
                     PlacePicture(gMeasureRicePictures.mCupTopPicture, 0xe2, 0x89, 0xc);
                 }
@@ -343,7 +343,7 @@ void MeasureRicePlay(void) {
             }
             PlacePicture(gMeasureRicePictures.mHintPicture, 0xc9, 0x89, 0xa);
             work->mFlags = work->mFlags | MEASURE_RICE_CUP_FREE;
-            work->mFlags = work->mFlags & 0xffef;
+            work->mFlags = work->mFlags & (0xffff & ~MEASURE_RICE_FILLING);
         }
     }
     if ((work->mFlags & MEASURE_RICE_CUP_FREE) == 0) {
@@ -386,8 +386,8 @@ void MeasureRicePlay(void) {
     SetPictureAnim(gMeasureRicePictures.mCupPicture, 0);
     FreePictureAndClearPointer(&gMeasureRicePictures.mCupLevelPicture);
     gMeasureRicePictures.mCupTopPicture->mX = -0x14;
-    work->mFlags = work->mFlags & 0xffbf;
-    work->mFlags = work->mFlags & 0xffdf;
+    work->mFlags = work->mFlags & (0xffff & ~MEASURE_RICE_CUP_HELD);
+    work->mFlags = work->mFlags & (0xffff & ~MEASURE_RICE_CUP_FREE);
     gMeasureRicePictures.mCupPicture->mPriority = gMeasureRicePictures.mContentsPicture->mPriority - 2;
     work->mUpdateCallback = MeasureRicePour;
 }
@@ -485,9 +485,9 @@ void MeasureRicePour(void) {
     }
     if ((work->mFlags & MEASURE_RICE_LANDED) != 0) {
         work->mPouredAmount = work->mPouredAmount + (s16) (work->mCupLevel + 1);
-        work->mFlags = work->mFlags & 0xfffb;
+        work->mFlags = work->mFlags & (0xffff & ~MEASURE_RICE_LANDED);
     }
-    work->mFlags = work->mFlags & 0xfffd;
+    work->mFlags = work->mFlags & (0xffff & ~MEASURE_RICE_FALLING);
     work->mStateFrames = 0;
     gMeasureRicePictures.mSplashPicture->mX = -0x14;
     FreePictureAndClearPointer(&gMeasureRicePictures.mStreamPicture);

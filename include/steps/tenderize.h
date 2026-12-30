@@ -9,6 +9,9 @@ struct CookingState;
 struct PictureFiles;
 struct Picture;
 
+// Bits of TenderizeWork.mFlags.
+#define TENDERIZE_FLAG_YAJI_HIDDEN 2
+
 struct TenderizeHitWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mRemoveRequested;

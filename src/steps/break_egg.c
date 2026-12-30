@@ -249,11 +249,11 @@ void BreakEggPlay(void) {
             work->mFlags = work->mFlags | BREAK_EGG_OPENING;
         } else {
             work->mWaitFrames = 0;
-            work->mFlags = work->mFlags & 0xfffd;
+            work->mFlags = work->mFlags & (0xffff & ~BREAK_EGG_CRACKED);
             flags = &work->mFlags;
-            work->mFlags = work->mFlags & 0xfffb;
+            work->mFlags = work->mFlags & (0xffff & ~BREAK_EGG_OPENING);
             if ((work->mFlags & BREAK_EGG_HELD) != 0) {
-                *flags = *flags & 0xfffe;
+                *flags = *flags & (0xffff & ~BREAK_EGG_HELD);
             }
             gBreakEggPictures.mContentsPicture->mX = gBreakEggPictures.mEggPicture->mX;
             gBreakEggPictures.mContentsPicture->mY = gBreakEggPictures.mEggPicture->mY;
@@ -285,11 +285,11 @@ void BreakEggDragEgg(void) {
         return;
     }
     if (touch->mTouch != 1) {
-        work->mFlags = flags & 0xfffe;
+        work->mFlags = flags & (0xffff & ~BREAK_EGG_HELD);
         return;
     }
     if (touch->mX > 0x80 && (flags & BREAK_EGG_HIT_RIM) != 0) {
-        work->mFlags = flags & 0xffdf;
+        work->mFlags = flags & (0xffff & ~BREAK_EGG_HIT_RIM);
     }
     rimFlags = work->mFlags;
     if ((rimFlags & BREAK_EGG_CRACKED) == 0) {
@@ -313,7 +313,7 @@ void BreakEggDragEgg(void) {
     }
     endFlags = work->mFlags;
     if ((endFlags & BREAK_EGG_HELD) != 0) {
-        work->mFlags = endFlags & 0xfffe;
+        work->mFlags = endFlags & (0xffff & ~BREAK_EGG_HELD);
     }
 }
 
@@ -347,7 +347,7 @@ void BreakEggHitRim(void) {
         work->mMaxMoveSquared = 0;
         work->mWaitFrames = 0;
     }
-    work->mFlags = work->mFlags & 0xfffe;
+    work->mFlags = work->mFlags & (0xffff & ~BREAK_EGG_HELD);
 }
 
 void BreakEggTrackWeakHit(void) {
@@ -379,8 +379,8 @@ BOOL BreakEggCrackEgg(u32 moveSquared) {
         work->mWaitFrames = 0;
         work->mHitCount = 0;
         SetPictureCell(gBreakEggPictures.mEggPicture, 3);
-        work->mFlags = work->mFlags & 0xfffd;
-        work->mFlags = work->mFlags & 0xfffe;
+        work->mFlags = work->mFlags & (0xffff & ~BREAK_EGG_CRACKED);
+        work->mFlags = work->mFlags & (0xffff & ~BREAK_EGG_HELD);
         gBreakEggPictures.mContentsPicture->mX = gBreakEggPictures.mEggPicture->mX;
         gBreakEggPictures.mContentsPicture->mY = gBreakEggPictures.mEggPicture->mY;
         gBreakEggPictures.mContentsPicture->mAlpha = 0x1f;

@@ -372,11 +372,11 @@ void RiceBallPlayShape(void) {
     if (swiped == FALSE) {
         flagsAbove = work->mFlags;
         if ((flagsAbove & RICE_BALL_FLAG_ABOVE) != 0) {
-            work->mFlags = flagsAbove & 0xfffd;
+            work->mFlags = flagsAbove & (0xffff & ~RICE_BALL_FLAG_ABOVE);
         }
         flagsBelow = work->mFlags;
         if ((flagsBelow & RICE_BALL_FLAG_BELOW) != 0) {
-            work->mFlags = flagsBelow & 0xfffb;
+            work->mFlags = flagsBelow & (0xffff & ~RICE_BALL_FLAG_BELOW);
         }
     } else {
         aboveEdge = gRiceBallPictures.mBallPicture->mY - 4;
@@ -400,8 +400,8 @@ void RiceBallPlayShape(void) {
     SetPictureAnim(gRiceBallPictures.mBallPicture, (work->mArrowDirection << 1) + 6);
     SetPictureAnim(gRiceBallPictures.mUnk_04, (work->mArrowDirection << 1) + 7);
     PlaySoundEffect(0x7c);
-    work->mFlags = work->mFlags & 0xfffd;
-    work->mFlags = work->mFlags & 0xfffb;
+    work->mFlags = work->mFlags & (0xffff & ~RICE_BALL_FLAG_ABOVE);
+    work->mFlags = work->mFlags & (0xffff & ~RICE_BALL_FLAG_BELOW);
     gRiceBallPictures.mArrowPicture->mX = -0x32;
     work->mShapeCount = work->mShapeCount + 1;
     if (work->mShapeCount >= 3) {
@@ -457,10 +457,10 @@ void RiceBallPlayWrap(void) {
         }
     } else {
         if ((work->mFlags & RICE_BALL_FLAG_ABOVE) != 0) {
-            work->mFlags &= 0xfffd;
+            work->mFlags &= (0xffff & ~RICE_BALL_FLAG_ABOVE);
         }
         if ((work->mFlags & RICE_BALL_FLAG_BELOW) != 0) {
-            work->mFlags &= 0xfffb;
+            work->mFlags &= (0xffff & ~RICE_BALL_FLAG_BELOW);
         }
     }
     if ((work->mFlags & RICE_BALL_FLAG_ABOVE) == 0) {

@@ -14,6 +14,16 @@ struct GuideWork;
 struct PictureFiles;
 struct Picture;
 
+// Values of GuideWork.mState.
+#define CUT_SQUID_GUIDE_BLINK 0
+#define CUT_SQUID_GUIDE_HIDE 1
+#define CUT_SQUID_GUIDE_STILL 2
+#define CUT_SQUID_GUIDE_SHOW 3
+#define CUT_SQUID_GUIDE_STROKE_RISING 4
+#define CUT_SQUID_GUIDE_STROKE_FALLING 5
+#define CUT_SQUID_GUIDE_STROKE_ACROSS 6
+#define CUT_SQUID_GUIDE_FIRST_VERTICAL 7
+
 struct CutSquidWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

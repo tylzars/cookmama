@@ -295,10 +295,10 @@ void RemoveTendonPlay(void) {
                         }
                     } else {
                         if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_TOP_OR_LEFT_END) != 0) {
-                            gRemoveTendonTendons[i].mFlags &= 0xfffb;
+                            gRemoveTendonTendons[i].mFlags &= (0xffff & ~REMOVE_TENDON_TOP_OR_LEFT_END);
                         }
                         if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_BOTTOM_OR_RIGHT_END) != 0) {
-                            gRemoveTendonTendons[i].mFlags &= 0xfff7;
+                            gRemoveTendonTendons[i].mFlags &= (0xffff & ~REMOVE_TENDON_BOTTOM_OR_RIGHT_END);
                         }
                     }
                 } else {
@@ -312,10 +312,10 @@ void RemoveTendonPlay(void) {
                         }
                     } else {
                         if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_TOP_OR_LEFT_END) != 0) {
-                            gRemoveTendonTendons[i].mFlags &= 0xfffb;
+                            gRemoveTendonTendons[i].mFlags &= (0xffff & ~REMOVE_TENDON_TOP_OR_LEFT_END);
                         }
                         if ((gRemoveTendonTendons[i].mFlags & REMOVE_TENDON_BOTTOM_OR_RIGHT_END) != 0) {
-                            gRemoveTendonTendons[i].mFlags &= 0xfff7;
+                            gRemoveTendonTendons[i].mFlags &= (0xffff & ~REMOVE_TENDON_BOTTOM_OR_RIGHT_END);
                         }
                     }
                 }
@@ -337,7 +337,7 @@ void RemoveTendonPlay(void) {
             }
         }
     } else if (touch->mTouch != 1) {
-        work->mFlags &= 0xfffd;
+        work->mFlags &= (0xffff & ~REMOVE_TENDON_WAIT_RELEASE);
     }
     if (work->mCutCount != work->mTendonCount && GetClockState() != CLOCK_TIME_UP) {
         return;

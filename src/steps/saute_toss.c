@@ -353,7 +353,7 @@ void SauteTossWaitStart(void) {
     i = 0;
     y = 0x20;
     do {
-        if (gSauteTossRecipe->mAdds[i].mKind != 0) {
+        if (gSauteTossRecipe->mAdds[i].mKind != SAUTE_TOSS_ADD_NONE) {
             ShowDisabledButton(i, &gSauteTossFiles[1], 0xe0, y, i);
             work->mAddsRemaining++;
         }
@@ -586,7 +586,7 @@ void SauteTossAddInit(void) {
 
     work = GetCurrentTask();
     index = work->mIndex;
-    if (gSauteTossRecipe->mAdds[index].mKind == 2) {
+    if (gSauteTossRecipe->mAdds[index].mKind == SAUTE_TOSS_ADD_NO_FALL) {
         work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gSauteTossFiles[1], 0, 1, 0);
         work->mPicture->mX = 0x80;
         work->mPicture->mY = 0x48;
@@ -615,7 +615,7 @@ void AdvanceSauteTossAdd(void) {
     work->mStateFrames = work->mStateFrames + 1;
     frames = work->mStateFrames;
     if (frames <= 0x1e) {
-        if (gSauteTossRecipe->mAdds[work->mIndex].mKind == 2) {
+        if (gSauteTossRecipe->mAdds[work->mIndex].mKind == SAUTE_TOSS_ADD_NO_FALL) {
             return;
         }
         drop = FX_CosIdx((frames << 0xe) / 0x1e) * 0x58;
@@ -638,7 +638,7 @@ void AdvanceSauteTossAdd(void) {
         work->mWork->mFoodChanged = TRUE;
     }
     FreePictureAndClearPointer(&work->mPicture);
-    if (gSauteTossRecipe->mAdds[work->mIndex].mKind != 3) {
+    if (gSauteTossRecipe->mAdds[work->mIndex].mKind != SAUTE_TOSS_ADD_FADES) {
         work->mRemoveRequested = TRUE;
     } else {
         SauteTossCreateFadePicture();

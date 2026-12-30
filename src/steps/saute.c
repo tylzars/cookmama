@@ -396,7 +396,7 @@ void SautePlay(void) {
         if (button < gSauteIngredientCount) {
             work->mIngredientStates[button] = SAUTE_INGREDIENT_COOKING;
             work->mLastAddedHandle = button + 1;
-            work->mAddStep = 1;
+            work->mAddStep = SAUTE_ADD_NEW;
             work->mAddedCount = work->mAddedCount + 1;
             seasonings = gSauteSeasoningCount;
             if (seasonings != 0 && work->mAddedCount == gSauteIngredientCount) {
@@ -444,7 +444,8 @@ void SautePlay(void) {
     } else {
         work->mTouching = FALSE;
     }
-    if (gSauteRecipe->mPanKind == 0 && ((added = work->mAddedCount) > 1 || (added == 1 && work->mAddStep == 0))) {
+    if (gSauteRecipe->mPanKind == 0 &&
+        ((added = work->mAddedCount) > 1 || (added == 1 && work->mAddStep == SAUTE_ADD_NONE))) {
         if (work->mBobAngle == 0) {
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
@@ -459,7 +460,7 @@ void SautePlay(void) {
     }
     for (index = 0; index < gSauteIngredientCount; index++) {
         state = work->mIngredientStates[index];
-        if (state != 0) {
+        if (state != SAUTE_INGREDIENT_NONE) {
             if (state == SAUTE_INGREDIENT_COOKING) {
                 work->mCookFrames[index] = work->mCookFrames[index] + 1;
                 frames = work->mCookFrames[index];
@@ -627,9 +628,9 @@ void SautePieceAppear(void) {
         if (waiting->mLastAddedHandle - 1 != work->mIngredientIndex) {
             return;
         }
-        if (waiting->mAddStep == 1) {
+        if (waiting->mAddStep == SAUTE_ADD_NEW) {
             PlaySoundEffect(0x19);
-            work->mSauteWork->mAddStep = 2;
+            work->mSauteWork->mAddStep = SAUTE_ADD_SOUNDED;
         }
         work->mStateFrames = work->mStateFrames + 1;
         return;
@@ -645,13 +646,13 @@ void SautePieceAppear(void) {
         return;
     }
     parent = work->mSauteWork;
-    if (parent->mAddStep != 0) {
+    if (parent->mAddStep != SAUTE_ADD_NONE) {
         if (parent->mAddedCount == 1) {
             StopSound(0x35);
             PlaySoundEffect(0x27);
         }
         PlaySoundEffect(0x29);
-        work->mSauteWork->mAddStep = 0;
+        work->mSauteWork->mAddStep = SAUTE_ADD_NONE;
     }
     variant = gSauteRecipe->mVariant;
     if (variant == 0xa || (variant == 0x13 && work->mIngredientIndex == 0)) {

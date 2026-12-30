@@ -239,9 +239,9 @@ void TenderizePlay(void) {
     }
     for (i = 0; i < 0x1a; i++) {
         if (IsPicturePressed(gTenderizePictures.mPictures[i], 0) != 0 && work->mDropCount < 6) {
-            if ((work->mFlags & 2) == 0) {
+            if ((work->mFlags & TENDERIZE_FLAG_YAJI_HIDDEN) == 0) {
                 SetYajiState(YAJI_STATE_HIDE2);
-                work->mFlags = work->mFlags | 2;
+                work->mFlags = work->mFlags | TENDERIZE_FLAG_YAJI_HIDDEN;
             }
             gTenderizePictures.mPictures[work->mDropIndex + 0x32] =
                 CreatePicture(PICTURE_KIND_3D_CELL, &gTenderizeFiles[0], -1, 0, 0);

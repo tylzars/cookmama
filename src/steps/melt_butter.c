@@ -230,7 +230,7 @@ void MeltButterPlay(void) {
         work->mFlags |= MELT_BUTTER_DRAGGING;
     }
     if (touch->mTouch != 1 && (work->mFlags & MELT_BUTTER_DRAGGING) != 0) {
-        work->mFlags &= 0xfffe;
+        work->mFlags &= (0xffff & ~MELT_BUTTER_DRAGGING);
     }
     if (GetClockState() == CLOCK_TIME_UP) {
         for (i = 0; i < 0x50; i++) {

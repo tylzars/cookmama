@@ -143,7 +143,7 @@ void AdvanceSeparateSprouts(void) {
     GetCooking();
     state = work->mState;
     switch (state) {
-        case 0:
+        case SEPARATE_SPROUTS_STATE_SETUP:
             NopSeparateSprouts(work);
             PrintStepTitle(&gSeparateSproutsFiles[2]);
             AddSeparateSproutsTasks();
@@ -151,21 +151,21 @@ void AdvanceSeparateSprouts(void) {
             SetClockFrameCount(0x438);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case SEPARATE_SPROUTS_STATE_INTRO:
             if (IsIntroPlaying() != 0) {
                 return;
             }
             SetClockState(CLOCK_RUNNING);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case SEPARATE_SPROUTS_STATE_PLAY:
             if (gSeparateSproutsRemaining != 0 && GetClockState() != CLOCK_TIME_UP) {
                 return;
             }
             SetClockState(CLOCK_STOPPED);
             work->mState = work->mState + 1;
             break;
-        case 3:
+        case SEPARATE_SPROUTS_STATE_GRADE:
             SetClockState(CLOCK_STOPPED);
             done = gSeparateSproutsDoneCount;
             total = gSeparateSproutsCount;
@@ -181,10 +181,10 @@ void AdvanceSeparateSprouts(void) {
             RecordStepResult(result);
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case SEPARATE_SPROUTS_STATE_WAIT_END:
             if (GetStepStatus() == 3) {
                 gSeparateSproutsNextScene = AdvanceCooking;
-                work->mState = 0x63;
+                work->mState = SEPARATE_SPROUTS_STATE_DONE;
             }
             break;
     }
@@ -306,7 +306,7 @@ void AdvanceSeparateSproutsItem(void) {
     GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case SEPARATE_SPROUTS_ITEM_SETUP:
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
             roll = (u32) ((random->mValue >> 0x10) * 0x64) >> 0x10;
@@ -318,22 +318,22 @@ void AdvanceSeparateSproutsItem(void) {
             PlacePicture(work->mRootPicture, (s16) GetSeparateSproutsItemX(work), 0x60, 0xa);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case SEPARATE_SPROUTS_ITEM_INTRO:
             if (IsIntroPlaying() == 0) {
-                work->mState = 3;
+                work->mState = SEPARATE_SPROUTS_ITEM_WAIT_GRAB;
             }
             break;
-        case 2:
+        case SEPARATE_SPROUTS_ITEM_PULLED_OFF:
             work->mStateFrames = work->mStateFrames + 1;
             work->mRootPicture->mY += work->mStateFrames;
             if (work->mRootPicture->mY < 0x6a) {
                 return;
             }
-            work->mState = 0x63;
+            work->mState = SEPARATE_SPROUTS_ITEM_DONE;
             work->mStateFrames = 0;
             gSeparateSproutsRemaining = gSeparateSproutsRemaining - 1;
             break;
-        case 3:
+        case SEPARATE_SPROUTS_ITEM_WAIT_GRAB:
             if (IsPicturePressed(work->mRootPicture, 0) != 0) {
                 work->mPivotX = work->mRootPicture->mX;
                 work->mPivotY = work->mRootPicture->mY;
@@ -344,12 +344,12 @@ void AdvanceSeparateSproutsItem(void) {
                 return;
             }
             if (GetClockState() == CLOCK_TIME_UP) {
-                work->mState = 0x63;
+                work->mState = SEPARATE_SPROUTS_ITEM_DONE;
             }
             break;
-        case 4:
+        case SEPARATE_SPROUTS_ITEM_PULL:
             if (GetClockState() != CLOCK_RUNNING) {
-                work->mState = 0x63;
+                work->mState = SEPARATE_SPROUTS_ITEM_DONE;
                 return;
             }
             if (touch->mTouch == 1) {
@@ -410,14 +410,14 @@ void AdvanceSeparateSproutsItem(void) {
                     }
                     work->mProgressFrames = work->mProgressFrames + 1;
                     if (work->mProgressFrames > 0x3c || (work->mHardPullCount == 1 && work->mProgressFrames > 0x28)) {
-                        work->mState = 2;
+                        work->mState = SEPARATE_SPROUTS_ITEM_PULLED_OFF;
                         work->mOutcomePicture =
                             CreatePicture(PICTURE_KIND_3D_CELL, gSeparateSproutsFiles, -1, 0, PICTURE_FREE_AT_END);
                         PlacePicture(work->mOutcomePicture, work->mRootPicture->mX, 0x60, 0xa);
                         PlaySoundEffect(0x74);
                         gSeparateSproutsDoneCount = gSeparateSproutsDoneCount + 1;
                     } else if (work->mHardPullCount > 2) {
-                        work->mState = 2;
+                        work->mState = SEPARATE_SPROUTS_ITEM_PULLED_OFF;
                         work->mSproutPicture->mImageIndex += 2;
                         work->mRootPicture->mImageIndex += 2;
                         work->mOutcomePicture =
@@ -431,7 +431,7 @@ void AdvanceSeparateSproutsItem(void) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = SEPARATE_SPROUTS_ITEM_WAIT_GRAB;
             work->mRootPicture->mAngle = 0;
             break;
     }

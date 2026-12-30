@@ -7,6 +7,11 @@ struct SauteTossWork;
 struct PictureFiles;
 struct Picture;
 
+// Values of SauteTossAdd.mKind.
+#define SAUTE_TOSS_ADD_NONE 0
+#define SAUTE_TOSS_ADD_NO_FALL 2
+#define SAUTE_TOSS_ADD_FADES 3
+
 // mKind: 0 = no button, 2 = shows without falling, 3 = leaves a fading picture.
 struct SauteTossAdd {
     /* 0 */ u16 mChangesFood;

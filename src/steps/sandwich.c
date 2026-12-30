@@ -227,11 +227,11 @@ void SandwichPlay(void) {
     flags = work->mFlags;
     if ((flags & SANDWICH_FLAG_LANDED) != 0) {
         if (work->mLayerCount < SANDWICH_MAX_LAYERS) {
-            work->mFlags = flags & 0xfffb;
+            work->mFlags = flags & (0xffff & ~SANDWICH_FLAG_LANDED);
         } else {
             work->mLandedFrames = work->mLandedFrames + 1;
             if (work->mLandedFrames >= 0x1e) {
-                work->mFlags = work->mFlags & 0xfffb;
+                work->mFlags = work->mFlags & (0xffff & ~SANDWICH_FLAG_LANDED);
                 work->mLandedFrames = 0;
             }
         }

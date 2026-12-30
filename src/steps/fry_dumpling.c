@@ -301,7 +301,7 @@ void FryDumplingPlayPour(void) {
     }
     flags = work->mFlags;
     if ((flags & FRY_DUMPLING_FLAG_HELD) != 0) {
-        work->mFlags = flags & 0xfffe;
+        work->mFlags = flags & (0xffff & ~FRY_DUMPLING_FLAG_HELD);
     }
     SetPictureCell(gFryDumplingPictures[0x39], 8);
     jug = gFryDumplingPictures[0x39];
@@ -325,7 +325,7 @@ void FryDumplingPourNext(void) {
     work->mPourIndex = work->mPourIndex + 1;
     work->mStateFrames = 0;
     if ((work->mFlags & FRY_DUMPLING_FLAG_HELD) != 0) {
-        work->mFlags = work->mFlags & 0xfffe;
+        work->mFlags = work->mFlags & (0xffff & ~FRY_DUMPLING_FLAG_HELD);
     }
     if (work->mPourIndex >= 0xe) {
         for (i = 0; i < 0xe; i++) {
@@ -489,9 +489,9 @@ void FryDumplingCheckTurn(void) {
     if (touch->mTouch != 1 || touch->mX < gFryDumplingPictures[work->mHeldIndex + 0x2b]->mX - 0x14 ||
         gFryDumplingPictures[work->mHeldIndex + 0x2b]->mX + 0x14 < touch->mX) {
         flagsPtr = &work->mFlags;
-        work->mFlags = work->mFlags & 0xfffe;
+        work->mFlags = work->mFlags & (0xffff & ~FRY_DUMPLING_FLAG_HELD);
         if ((work->mFlags & FRY_DUMPLING_FLAG_RAISED) != 0) {
-            *flagsPtr = *flagsPtr & 0xfffd;
+            *flagsPtr = *flagsPtr & (0xffff & ~FRY_DUMPLING_FLAG_RAISED);
         }
         return;
     }
@@ -512,8 +512,8 @@ void FryDumplingCheckTurn(void) {
         return;
     }
     PlaySoundEffect(0x1a);
-    work->mFlags = work->mFlags & 0xfffe;
-    work->mFlags = work->mFlags & 0xfffd;
+    work->mFlags = work->mFlags & (0xffff & ~FRY_DUMPLING_FLAG_HELD);
+    work->mFlags = work->mFlags & (0xffff & ~FRY_DUMPLING_FLAG_RAISED);
     work->mDumplingStates[work->mHeldIndex] = FRY_DUMPLING_TURNED;
     FreePictureAndClearPointer(&(gFryDumplingPictures)[work->mHeldIndex + 0xf]);
     FreePictureAndClearPointer(&(gFryDumplingPictures)[work->mHeldIndex + 1]);

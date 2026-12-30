@@ -297,7 +297,7 @@ void RollCoatingPlay(void) {
         return;
     }
     if (touch->mTouch != 1) {
-        work->mFlags = flags & 0xfffe;
+        work->mFlags = flags & (0xffff & ~ROLL_COATING_PRESSED);
         return;
     }
     pressX = work->mPressX;
@@ -311,7 +311,7 @@ void RollCoatingPlay(void) {
         }
     }
     PlaySoundEffect(0x34);
-    work->mFlags = work->mFlags & 0xfffe;
+    work->mFlags = work->mFlags & (0xffff & ~ROLL_COATING_PRESSED);
     gRollCoatingPieces[(s16) work->mPieceIndex].mFlags |= ROLL_COATING_PIECE_ROLLING;
     endX = touch->mX;
     rightLimit = work->mPressX + 0xa;
@@ -396,7 +396,7 @@ void RollCoatingRollPiece(void) {
         return;
     }
     *work->mRollingCount = *work->mRollingCount - 1;
-    gRollCoatingPieces[(s16) work->mPieceIndex].mFlags &= 0xfff7;
+    gRollCoatingPieces[(s16) work->mPieceIndex].mFlags &= (0xffff & ~ROLL_COATING_PIECE_ROLLING);
     work->mRemoveRequested = TRUE;
 }
 

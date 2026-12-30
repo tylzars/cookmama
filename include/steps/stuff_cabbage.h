@@ -14,6 +14,21 @@ struct StuffCabbageLeafWork;
 struct PictureFiles;
 struct Picture;
 
+// Values of GuideWork.mState.
+#define STUFF_CABBAGE_GUIDE_BLINK 0
+#define STUFF_CABBAGE_GUIDE_HIDE 1
+#define STUFF_CABBAGE_GUIDE_HIDDEN 2
+#define STUFF_CABBAGE_GUIDE_SHOW 3
+#define STUFF_CABBAGE_GUIDE_DRAG_DOWN 5
+#define STUFF_CABBAGE_GUIDE_ROLL_UP 6
+#define STUFF_CABBAGE_GUIDE_ROLL_LEFT 7
+#define STUFF_CABBAGE_GUIDE_ROLL_RIGHT 8
+#define STUFF_CABBAGE_GUIDE_ROLL_DOWN 9
+
+// Values of StuffCabbageWork.mState.
+#define STUFF_CABBAGE_STATE_PLACE_LEAF 0
+#define STUFF_CABBAGE_STATE_SLIDE_OUT 8
+
 struct StuffCabbageWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

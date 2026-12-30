@@ -431,7 +431,7 @@ void AdvanceRollSushiPickFilling(void) {
     work->mStateFrames = 0;
     work->mPickedKind = ROLL_SUSHI_KIND_NONE;
     work->mWantedKind = work->mPickedKind;
-    work->mGuideTask->mState = 4;
+    work->mGuideTask->mState = ROLL_SUSHI_GUIDE_FOLD_LEFT;
     work->mState = work->mState + 1;
 }
 
@@ -465,7 +465,7 @@ void AdvanceRollSushiFoldLeft(void) {
         if (startY > 0x60) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = ROLL_SUSHI_GUIDE_HIDE;
         work->mFoldState = ROLL_SUSHI_FOLD_DRAGGING;
         work->mLastTouchX = touch->mX;
         return;
@@ -473,13 +473,13 @@ void AdvanceRollSushiFoldLeft(void) {
     if (foldState == ROLL_SUSHI_FOLD_DRAGGING) {
         if (touch->mTouch != 1) {
             work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = ROLL_SUSHI_GUIDE_SHOW;
             return;
         }
         dragX = touch->mX;
         if (dragX < work->mLastTouchX) {
             work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = ROLL_SUSHI_GUIDE_SHOW;
             return;
         }
         dragY = touch->mY;
@@ -495,7 +495,7 @@ void AdvanceRollSushiFoldLeft(void) {
             return;
         }
         work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = ROLL_SUSHI_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mRollPictures[0]) == 0) {
@@ -503,7 +503,7 @@ void AdvanceRollSushiFoldLeft(void) {
     }
     work->mStateFrames = 0;
     work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-    work->mGuideTask->mState = 5;
+    work->mGuideTask->mState = ROLL_SUSHI_GUIDE_FOLD_RIGHT;
     work->mState = work->mState + 1;
 }
 
@@ -537,7 +537,7 @@ void AdvanceRollSushiFoldRight(void) {
         if (startY > 0x60) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = ROLL_SUSHI_GUIDE_HIDE;
         work->mFoldState = ROLL_SUSHI_FOLD_DRAGGING;
         work->mLastTouchX = touch->mX;
         return;
@@ -545,13 +545,13 @@ void AdvanceRollSushiFoldRight(void) {
     if (foldState == ROLL_SUSHI_FOLD_DRAGGING) {
         if (touch->mTouch != 1) {
             work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = ROLL_SUSHI_GUIDE_SHOW;
             return;
         }
         dragX = touch->mX;
         if (dragX > work->mLastTouchX) {
             work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = ROLL_SUSHI_GUIDE_SHOW;
             return;
         }
         dragY = touch->mY;
@@ -567,7 +567,7 @@ void AdvanceRollSushiFoldRight(void) {
             return;
         }
         work->mFoldState = ROLL_SUSHI_FOLD_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = ROLL_SUSHI_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mRollPictures[1]) == 0) {
@@ -618,7 +618,7 @@ void RollSushiGuideInit(void) {
     work->mPicture->mX = 0x60;
     work->mPicture->mY = 0x48;
     work->mPicture->mAlpha = 0;
-    work->mState = 2;
+    work->mState = ROLL_SUSHI_GUIDE_HIDDEN;
     work->mExitCallback = RollSushiGuideExit;
     work->mUpdateCallback = AdvanceRollSushiGuide;
 }
@@ -631,33 +631,33 @@ void AdvanceRollSushiGuide(void) {
 
     work = GetCurrentTask();
     state = work->mState;
-    if (state != 0) {
-        if (state == 1) {
+    if (state != ROLL_SUSHI_GUIDE_BLINK) {
+        if (state == ROLL_SUSHI_GUIDE_HIDE) {
             work->mPicture->mAlpha = 0;
-            work->mState = 2;
+            work->mState = ROLL_SUSHI_GUIDE_HIDDEN;
             return;
         }
-        if (state == 3) {
+        if (state == ROLL_SUSHI_GUIDE_SHOW) {
             work->mBlinkFrames = 0;
-            work->mState = 0;
+            work->mState = ROLL_SUSHI_GUIDE_BLINK;
             return;
         }
-        if (state == 4) {
+        if (state == ROLL_SUSHI_GUIDE_FOLD_LEFT) {
             SetPictureCell(work->mPicture, 1);
             work->mPicture->mX = 0x60;
             work->mPicture->mY = 0x48;
             work->mBlinkFrames = 0;
-            work->mState = 0;
+            work->mState = ROLL_SUSHI_GUIDE_BLINK;
             return;
         }
-        if (state != 5) {
+        if (state != ROLL_SUSHI_GUIDE_FOLD_RIGHT) {
             return;
         }
         SetPictureCell(work->mPicture, 2);
         work->mPicture->mX = 0xa0;
         work->mPicture->mY = 0x48;
         work->mBlinkFrames = 0;
-        work->mState = 0;
+        work->mState = ROLL_SUSHI_GUIDE_BLINK;
         return;
     }
     work->mBlinkFrames = work->mBlinkFrames + 1;

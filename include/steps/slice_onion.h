@@ -21,6 +21,11 @@ struct SliceOnionCutMarkWork;
 #define SLICE_ONION_FLAG_HIGH_END 8
 #define SLICE_ONION_FLAG_DONE 0x80
 
+// Values of SliceOnionLayout.mLineKinds.
+#define SLICE_ONION_LINE_VERTICAL 0
+#define SLICE_ONION_LINE_HORIZONTAL 1
+#define SLICE_ONION_LINE_DOWN_RIGHT 2
+
 struct SliceOnionCutBox {
     /* 0 */ s16 mLeft;
     /* 2 */ s16 mTop;

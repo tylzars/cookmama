@@ -155,7 +155,7 @@ void AdvanceSeparateStock(void) {
     GetCooking();
     state = work->mState;
     switch (state) {
-        case 0:
+        case SEPARATE_STOCK_STATE_SETUP:
             MemsetWrapper(gSeparateStockPictureShown, 0, 0x28);
             CreateSeparateStockPictures(work);
             PrintStepTitle(&gSeparateStockFiles[4]);
@@ -164,19 +164,19 @@ void AdvanceSeparateStock(void) {
             SetClockFrameCount(0x474);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case SEPARATE_STOCK_STATE_INTRO:
             if (IsIntroPlaying() != FALSE) {
                 return;
             }
             SetClockState(CLOCK_RUNNING);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case SEPARATE_STOCK_STATE_PLAY:
             if (gSeparateStockRunning == FALSE) {
                 work->mState = state + 1;
             }
             break;
-        case 3:
+        case SEPARATE_STOCK_STATE_GRADE:
             SetClockState(CLOCK_STOPPED);
             grade = 0;
             score = gSeparateStockScore;
@@ -188,10 +188,10 @@ void AdvanceSeparateStock(void) {
             RecordStepResult(grade);
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case SEPARATE_STOCK_STATE_WAIT_END:
             if (GetStepStatus() == 3) {
                 gSeparateStockNextScene = AdvanceCooking;
-                work->mState = 0x63;
+                work->mState = SEPARATE_STOCK_STATE_DONE;
             }
             break;
     }
@@ -255,7 +255,7 @@ void AdvanceSeparateStockControl(void) {
     cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case SEPARATE_STOCK_CONTROL_SETUP:
             work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, gSeparateStockFiles, 3, -1, 0x82);
             PlacePicture(work->mPictures[0], 0x88, 0x38, 0x14);
             work->mPictures[1] = CreatePicture(PICTURE_KIND_3D_CELL, &gSeparateStockFiles[2], -1, 0, 0);
@@ -265,12 +265,12 @@ void AdvanceSeparateStockControl(void) {
             PlacePicture(work->mPictures[2], 0x80, 0x60, 0x16);
             work->mState++;
             break;
-        case 1:
+        case SEPARATE_STOCK_CONTROL_INTRO:
             if (IsIntroPlaying() == FALSE) {
-                work->mState = 3;
+                work->mState = SEPARATE_STOCK_CONTROL_WAIT_GRAB;
             }
             break;
-        case 3:
+        case SEPARATE_STOCK_CONTROL_WAIT_GRAB:
             if (IsPicturePressed(work->mPictures[0], 0) != 0) {
                 work->mTouchStartX = touch->mX;
                 work->mTouchStartY = touch->mY;
@@ -279,10 +279,10 @@ void AdvanceSeparateStockControl(void) {
                 return;
             }
             if (GetClockState() == CLOCK_TIME_UP) {
-                work->mState = 0x63;
+                work->mState = SEPARATE_STOCK_CONTROL_END;
             }
             break;
-        case 4:
+        case SEPARATE_STOCK_CONTROL_POUR:
             if (touch->mTouch == 1 && touch->mY < 0x93) {
                 value = (touch->mY - work->mTouchStartY) * 0xb6;
                 if (value < -0x42d4) {
@@ -374,16 +374,16 @@ void AdvanceSeparateStockControl(void) {
             } else {
                 StopSound(0x3a);
                 StopSound(0x39);
-                work->mState = 3;
+                work->mState = SEPARATE_STOCK_CONTROL_WAIT_GRAB;
                 work->mPictures[0]->mAngle = 0;
                 SetPictureAnim(work->mPictures[1], 0);
                 SetPictureAnim(work->mPictures[2], work->mPictures[1]->mImageIndex + 6);
             }
             if (gSeparateStockRemaining <= 0 || GetClockState() == CLOCK_TIME_UP) {
-                work->mState = 0x63;
+                work->mState = SEPARATE_STOCK_CONTROL_END;
             }
             break;
-        case 0x63:
+        case SEPARATE_STOCK_CONTROL_END:
             gSeparateStockRunning = FALSE;
             work->mRemoveRequested = TRUE;
             break;

@@ -20,6 +20,11 @@ struct StuffWork;
 struct PictureFiles;
 struct Picture;
 
+// Values of StuffWork.mStep while the garnish is added.
+#define STUFF_GARNISH_STEP_WAIT_WRAP 0
+#define STUFF_GARNISH_STEP_WAIT_TAP 1
+#define STUFF_GARNISH_STEP_DROP 2
+
 // mAngleSum: the turn summed round the piece, not wrapped.
 struct StuffPieceWork {
     /* 00 */ void (*mUpdateCallback)();

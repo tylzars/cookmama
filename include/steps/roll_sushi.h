@@ -15,6 +15,14 @@ struct GuideWork;
 struct Picture;
 struct PictureFiles;
 
+// Values of GuideWork.mState.
+#define ROLL_SUSHI_GUIDE_BLINK 0
+#define ROLL_SUSHI_GUIDE_HIDE 1
+#define ROLL_SUSHI_GUIDE_HIDDEN 2
+#define ROLL_SUSHI_GUIDE_SHOW 3
+#define ROLL_SUSHI_GUIDE_FOLD_LEFT 4
+#define ROLL_SUSHI_GUIDE_FOLD_RIGHT 5
+
 struct RollSushiWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

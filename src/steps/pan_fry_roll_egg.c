@@ -422,7 +422,7 @@ void PanFryRollEggPlay(void) {
                     PlaySoundEffect(0x28);
                 }
                 gPanFryRollEggPictures.mPictures[0]->mY = 0x37;
-                work->mFlags &= 0xfdff;
+                work->mFlags &= (0xffff & ~PAN_FRY_ROLL_EGG_FLAG_DROPPING);
                 work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_HAS_EGG;
                 gPanFryRollEggPictures.mPictures[0x40]->mY = -0x32;
             }
@@ -568,7 +568,7 @@ void PanFryRollEggPlay(void) {
                         SetPictureCell(passingBar, 9);
                         endFlags = work->mFlags;
                         if ((endFlags & PAN_FRY_ROLL_EGG_FLAG_ADD_DUE) != 0) {
-                            work->mFlags = endFlags & 0xf7ff;
+                            work->mFlags = endFlags & (0xffff & ~PAN_FRY_ROLL_EGG_FLAG_ADD_DUE);
                         }
                     }
                     if (gPanFryRollEggNoteStates[noteIndex] == 0 &&
@@ -578,7 +578,8 @@ void PanFryRollEggPlay(void) {
                         work->mFlags |= PAN_FRY_ROLL_EGG_FLAG_MISTAKE;
                         SetPictureAnim(gPanFryRollEggPictures.mPictures[2], 2);
                         PlaySoundEffect(0xa);
-                        if ((u16) (s16) (note->mKind - 3) <= 1) {
+                        if ((u16) (s16) (note->mKind - PAN_FRY_ROLL_EGG_NOTE_ADD_EGG) <=
+                            PAN_FRY_ROLL_EGG_NOTE_ROLL - PAN_FRY_ROLL_EGG_NOTE_ADD_EGG) {
                             RecordStepResultWrapper(2);
                             work->mUpdateCallback = PanFryRollEggWaitEnd;
                             return;
@@ -652,7 +653,7 @@ void PanFryRollEggCheckDrag(void) {
     }
     dragging = flags & PAN_FRY_ROLL_EGG_FLAG_DRAGGING;
     if (dragging != 0 && touch->mTouch != 1) {
-        work->mFlags = work->mFlags & 0xffef;
+        work->mFlags = work->mFlags & (0xffff & ~PAN_FRY_ROLL_EGG_FLAG_DRAGGING);
         return;
     }
     if (left <= touchX && touchX <= gPanFryRollEggGrabRect.mRight) {
@@ -669,7 +670,7 @@ void PanFryRollEggCheckDrag(void) {
         currentY = touch->mY;
         if (currentY >= thresholdY) {
             PlaySoundEffect(0x22);
-            work->mFlags = work->mFlags & 0xffef;
+            work->mFlags = work->mFlags & (0xffff & ~PAN_FRY_ROLL_EGG_FLAG_DRAGGING);
             work->mPressFlags = work->mPressFlags | PAN_FRY_ROLL_EGG_PRESS_ROLL;
             work->mDragY = touch->mY;
             return;

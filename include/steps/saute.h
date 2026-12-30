@@ -9,11 +9,17 @@
 #include "menu/step_select.h"
 #include "menu/result.h"
 
+#define SAUTE_INGREDIENT_NONE 0
 #define SAUTE_INGREDIENT_COOKING 1
 #define SAUTE_INGREDIENT_TOUCHED 2
 
 struct PictureFiles;
 struct Picture;
+
+// Values of SauteWork.mAddStep.
+#define SAUTE_ADD_NONE 0
+#define SAUTE_ADD_NEW 1
+#define SAUTE_ADD_SOUNDED 2
 
 struct SauteRecipe {
     /* 0 */ u16 mPanKind;

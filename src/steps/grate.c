@@ -237,7 +237,7 @@ void GrateDragFood(void) {
         }
         SetYajiStateEx(2, 0);
         work->mGrabOffsetX = touch->mX - work->mFoodPicture->mX;
-        work->mSoundDirection = 0;
+        work->mSoundDirection = GRATE_SOUND_NONE;
         return;
     }
     if (touch->mTouch == 1) {
@@ -275,12 +275,12 @@ void GrateDragFood(void) {
             work->mGratedAmount = goal;
         }
         if (amount != 0) {
-            if (moveX > 0 && work->mSoundDirection != 1) {
+            if (moveX > 0 && work->mSoundDirection != GRATE_SOUND_RIGHT) {
                 PlaySoundEffect(0x4c);
-                work->mSoundDirection = 1;
-            } else if (moveX < 0 && work->mSoundDirection != 2) {
+                work->mSoundDirection = GRATE_SOUND_RIGHT;
+            } else if (moveX < 0 && work->mSoundDirection != GRATE_SOUND_LEFT) {
                 PlaySoundEffect(0x4d);
-                work->mSoundDirection = 2;
+                work->mSoundDirection = GRATE_SOUND_LEFT;
             }
         }
         for (i = 0; i < amount; i++) {

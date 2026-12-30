@@ -332,7 +332,7 @@ void TossPanPlay(void) {
         dragFlags = work->mFlags;
         if ((dragFlags & TOSS_PAN_DRAGGING) != 0) {
             if (touch->mTouch != 1) {
-                work->mFlags = dragFlags & 0xdfff;
+                work->mFlags = dragFlags & (0xffff & ~TOSS_PAN_DRAGGING);
                 SetYajiState(YAJI_STATE_START_BLINK);
             } else {
                 gTossPanPictures.mFoodPicture->mY = touch->mY;
@@ -352,7 +352,7 @@ void TossPanPlay(void) {
                     if ((work->mFlags & TOSS_PAN_RAISED) != 0) {
                         PlaySoundEffect(0x2b);
                         work->mShakeCount = work->mShakeCount + 1;
-                        work->mFlags = work->mFlags & 0xefff;
+                        work->mFlags = work->mFlags & (0xffff & ~TOSS_PAN_RAISED);
                     }
                 }
                 for (i = 0; i < work->mPieceCount; i++) {
@@ -423,7 +423,7 @@ void TossPanPlay(void) {
         }
         work->mFlags = work->mFlags | TOSS_PAN_FRIED;
         if ((work->mFlags & TOSS_PAN_DRAGGING) != 0) {
-            work->mFlags = work->mFlags & 0xdfff;
+            work->mFlags = work->mFlags & (0xffff & ~TOSS_PAN_DRAGGING);
         }
         for (i = 0; i < work->mPieceCount; i++) {
             FreePictureAndClearPointer((&gTossPanPictures.mPictures[i]));
@@ -447,7 +447,7 @@ void TossPanPlay(void) {
     }
     if (touch->mTouch != 1) {
         PlaySoundEffect(0x19);
-        work->mFlags = work->mFlags & 0xdfff;
+        work->mFlags = work->mFlags & (0xffff & ~TOSS_PAN_DRAGGING);
         panX = gTossPanPictures.mPanPicture->mX;
         offset = panX - 0x38;
         if (offset >= -8 && offset <= 0x68) {

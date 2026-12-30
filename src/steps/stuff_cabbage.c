@@ -250,7 +250,7 @@ void StuffCabbagePlay(void) {
     work = GetCurrentTask();
     isOver = FALSE;
     gStuffCabbageStateFuncs[work->mState]();
-    if (work->mState == 8) {
+    if (work->mState == STUFF_CABBAGE_STATE_SLIDE_OUT) {
         return;
     }
     if (work->mDragState == STUFF_CABBAGE_DRAG_DONE) {
@@ -387,7 +387,7 @@ void AdvanceStuffCabbageDragLeft(void) {
         if (startY > 0xa0) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_HIDE;
         work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
         work->mPrevTouchX = touch->mX;
         return;
@@ -395,13 +395,13 @@ void AdvanceStuffCabbageDragLeft(void) {
     if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         touchX = touch->mX;
         if (touchX > work->mPrevTouchX) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         touchY = touch->mY;
@@ -416,7 +416,7 @@ void AdvanceStuffCabbageDragLeft(void) {
             return;
         }
         work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
@@ -424,7 +424,7 @@ void AdvanceStuffCabbageDragLeft(void) {
     }
     work->mStateFrames = 0;
     work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-    work->mGuideTask->mState = 5;
+    work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_DRAG_DOWN;
     work->mState = work->mState + 1;
 }
 
@@ -458,7 +458,7 @@ void AdvanceStuffCabbageDragDown(void) {
         if (startY < 0x50) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_HIDE;
         work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
         work->mPrevTouchY = touch->mY;
         return;
@@ -466,13 +466,13 @@ void AdvanceStuffCabbageDragDown(void) {
     if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         touchY = touch->mY;
         if (touchY < work->mPrevTouchY) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         touchX = touch->mX;
@@ -486,7 +486,7 @@ void AdvanceStuffCabbageDragDown(void) {
             return;
         }
         work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
@@ -494,7 +494,7 @@ void AdvanceStuffCabbageDragDown(void) {
     }
     work->mStateFrames = 0;
     work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-    work->mGuideTask->mState = 6;
+    work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_ROLL_UP;
     work->mState = work->mState + 1;
 }
 
@@ -528,7 +528,7 @@ void AdvanceStuffCabbageRollUp(void) {
         if (startY > 0xc0) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_HIDE;
         work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
         work->mPrevTouchY = touch->mY;
         return;
@@ -536,13 +536,13 @@ void AdvanceStuffCabbageRollUp(void) {
     if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         y = touch->mY;
         if (y > work->mPrevTouchY) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         x = touch->mX;
@@ -556,7 +556,7 @@ void AdvanceStuffCabbageRollUp(void) {
             return;
         }
         work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
@@ -564,7 +564,7 @@ void AdvanceStuffCabbageRollUp(void) {
     }
     work->mStateFrames = 0;
     work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-    work->mGuideTask->mState = 7;
+    work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_ROLL_LEFT;
     work->mState = work->mState + 1;
 }
 
@@ -598,7 +598,7 @@ void AdvanceStuffCabbageRollLeft(void) {
         if (startY > 0xa0) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_HIDE;
         work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
         work->mPrevTouchX = touch->mX;
         return;
@@ -606,13 +606,13 @@ void AdvanceStuffCabbageRollLeft(void) {
     if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         x = touch->mX;
         if (x > work->mPrevTouchX) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         y = touch->mY;
@@ -626,7 +626,7 @@ void AdvanceStuffCabbageRollLeft(void) {
             return;
         }
         work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
@@ -634,7 +634,7 @@ void AdvanceStuffCabbageRollLeft(void) {
     }
     work->mStateFrames = 0;
     work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-    work->mGuideTask->mState = 8;
+    work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_ROLL_RIGHT;
     work->mState = work->mState + 1;
 }
 
@@ -668,7 +668,7 @@ void AdvanceStuffCabbageRollRight(void) {
         if (startY > 0xa0) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_HIDE;
         work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
         work->mPrevTouchX = touch->mX;
         return;
@@ -676,13 +676,13 @@ void AdvanceStuffCabbageRollRight(void) {
     if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         x = touch->mX;
         if (x < work->mPrevTouchX) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         y = touch->mY;
@@ -696,7 +696,7 @@ void AdvanceStuffCabbageRollRight(void) {
             return;
         }
         work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
         return;
     }
     if (IsPictureAnimFinished(work->mLeafPicture) == 0) {
@@ -704,7 +704,7 @@ void AdvanceStuffCabbageRollRight(void) {
     }
     work->mStateFrames = 0;
     work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-    work->mGuideTask->mState = 9;
+    work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_ROLL_DOWN;
     work->mState = work->mState + 1;
 }
 
@@ -738,7 +738,7 @@ void AdvanceStuffCabbageRollDown(void) {
         if (startY < 0x68) {
             return;
         }
-        work->mGuideTask->mState = 1;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_HIDE;
         work->mDragState = STUFF_CABBAGE_DRAG_ACTIVE;
         work->mPrevTouchY = touch->mY;
         return;
@@ -746,13 +746,13 @@ void AdvanceStuffCabbageRollDown(void) {
     if (dragState == STUFF_CABBAGE_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         y = touch->mY;
         if (y < work->mPrevTouchY) {
             work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-            work->mGuideTask->mState = 3;
+            work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
             return;
         }
         x = touch->mX;
@@ -765,7 +765,7 @@ void AdvanceStuffCabbageRollDown(void) {
             return;
         }
         work->mDragState = STUFF_CABBAGE_DRAG_IDLE;
-        work->mGuideTask->mState = 3;
+        work->mGuideTask->mState = STUFF_CABBAGE_GUIDE_SHOW;
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;
@@ -811,7 +811,7 @@ void AdvanceStuffCabbageSlideOut(void) {
     work->mStuffingPicture->mAlpha = 0;
     work->mRollCount = work->mRollCount + 1;
     if (work->mRollCount < 5 || GetCooking()->mCookMode == 4) {
-        work->mState = 0;
+        work->mState = STUFF_CABBAGE_STATE_PLACE_LEAF;
         return;
     }
     work->mState = work->mState + 1;
@@ -829,7 +829,7 @@ void StuffCabbageGuideInit(void) {
     guide->mPicture->mX = 0xa0;
     guide->mPicture->mY = 0x88;
     guide->mPicture->mAlpha = 0;
-    guide->mState = 0;
+    guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
     guide->mExitCallback = StuffCabbageGuideExit;
     guide->mUpdateCallback = AdvanceStuffCabbageGuide;
 }
@@ -842,57 +842,57 @@ void AdvanceStuffCabbageGuide(void) {
 
     guide = GetCurrentTask();
     state = guide->mState;
-    if (state != 0) {
-        if (state == 1) {
+    if (state != STUFF_CABBAGE_GUIDE_BLINK) {
+        if (state == STUFF_CABBAGE_GUIDE_HIDE) {
             guide->mPicture->mAlpha = 0;
-            guide->mState = 2;
+            guide->mState = STUFF_CABBAGE_GUIDE_HIDDEN;
             return;
         }
-        if (state == 3) {
+        if (state == STUFF_CABBAGE_GUIDE_SHOW) {
             guide->mBlinkFrames = 0;
-            guide->mState = 0;
+            guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
             return;
         }
-        if (state == 5) {
+        if (state == STUFF_CABBAGE_GUIDE_DRAG_DOWN) {
             SetPictureCell(guide->mPicture, 0);
             guide->mPicture->mX = 0x88;
             guide->mPicture->mY = 0x70;
             guide->mBlinkFrames = 0;
-            guide->mState = 0;
+            guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
             return;
         }
-        if (state == 6) {
+        if (state == STUFF_CABBAGE_GUIDE_ROLL_UP) {
             SetPictureCell(guide->mPicture, 1);
             guide->mPicture->mX = 0x88;
             guide->mPicture->mY = 0xa0;
             guide->mBlinkFrames = 0;
-            guide->mState = 0;
+            guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
             return;
         }
-        if (state == 7) {
+        if (state == STUFF_CABBAGE_GUIDE_ROLL_LEFT) {
             SetPictureCell(guide->mPicture, 2);
             guide->mPicture->mX = 0x80;
             guide->mPicture->mY = 0x88;
             guide->mBlinkFrames = 0;
-            guide->mState = 0;
+            guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
             return;
         }
-        if (state == 8) {
+        if (state == STUFF_CABBAGE_GUIDE_ROLL_RIGHT) {
             SetPictureCell(guide->mPicture, 3);
             guide->mPicture->mX = 0x70;
             guide->mPicture->mY = 0x88;
             guide->mBlinkFrames = 0;
-            guide->mState = 0;
+            guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
             return;
         }
-        if (state != 9) {
+        if (state != STUFF_CABBAGE_GUIDE_ROLL_DOWN) {
             return;
         }
         SetPictureCell(guide->mPicture, 0);
         guide->mPicture->mX = 0x7e;
         guide->mPicture->mY = 0x88;
         guide->mBlinkFrames = 0;
-        guide->mState = 0;
+        guide->mState = STUFF_CABBAGE_GUIDE_BLINK;
         return;
     }
     guide->mBlinkFrames = guide->mBlinkFrames + 1;

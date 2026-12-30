@@ -251,7 +251,8 @@ void StuffPlay(void) {
         (GetClockState() == CLOCK_TIME_UP || work->mStuffedCount == 5 || work->mTakenCount == 0x3c)) {
         ended = TRUE;
     }
-    if ((u32) (work->mState - STUFF_STATE_PUSH_DOWN) <= 2 && GetClockState() == CLOCK_TIME_UP && work->mStep != 2) {
+    if ((u32) (work->mState - STUFF_STATE_PUSH_DOWN) <= 2 && GetClockState() == CLOCK_TIME_UP &&
+        work->mStep != STUFF_GARNISH_STEP_DROP) {
         ended = TRUE;
     }
     if (ended != TRUE) {
@@ -544,26 +545,26 @@ void AdvanceStuffAddGarnish(void) {
 
     work = GetCurrentTask();
     step = work->mStep;
-    if (step == 0) {
+    if (step == STUFF_GARNISH_STEP_WAIT_WRAP) {
         if (IsPictureAnimFinished(work->mWrapPicture) == 0) {
             return;
         }
         work->mTapGuidePicture->mX = 0x40;
         work->mTapGuidePicture->mY = 0x40;
         work->mTapGuidePicture->mAlpha = 0x1f;
-        work->mStep = 1;
+        work->mStep = STUFF_GARNISH_STEP_WAIT_TAP;
         return;
     }
-    if (step == 1) {
+    if (step == STUFF_GARNISH_STEP_WAIT_TAP) {
         if (IsPicturePressed(work->mGarnishSourcePicture, 0) == 0) {
             return;
         }
         PlaySoundEffect(0x19);
         work->mTapGuidePicture->mAlpha = 0;
-        work->mStep = 2;
+        work->mStep = STUFF_GARNISH_STEP_DROP;
         return;
     }
-    if (step != 2) {
+    if (step != STUFF_GARNISH_STEP_DROP) {
         return;
     }
     work->mStateFrames = work->mStateFrames + 1;

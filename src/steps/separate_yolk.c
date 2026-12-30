@@ -228,7 +228,7 @@ void SeparateYolkPlay(void) {
     }
     if (touch->mTouch != 1 && (work->mFlags & SEPARATE_YOLK_DRAGGING) != 0) {
         work->mStateFrames = 0;
-        work->mFlags = work->mFlags & 0xfffe;
+        work->mFlags = work->mFlags & (0xffff & ~SEPARATE_YOLK_DRAGGING);
         work->mUpdateCallback = SeparateYolkPour;
         PlaySoundEffect(0x1a);
         return;

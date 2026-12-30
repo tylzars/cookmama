@@ -423,21 +423,21 @@ BOOL AdvanceKneadStrokeDownRight(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     state = work->mDragState;
-    if (state == 0) {
+    if (state == KNEAD_DRAG_IDLE) {
         if (touch->mTouch == 1 &&
             (startAngle = (u16) (0x10000 - (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000))) >= 0x1000 &&
             startAngle <= 0x3000) {
-            work->mDragState = 1;
+            work->mDragState = KNEAD_DRAG_ACTIVE;
             work->mPrevTouchX = touch->mX;
             work->mTouchStartX = work->mPrevTouchX;
             work->mPrevTouchY = touch->mY;
             work->mTouchStartY = work->mPrevTouchY;
             SetYajiState(YAJI_STATE_HIDE2);
         }
-    } else if (state == 1) {
+    } else if (state == KNEAD_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             SetYajiState(YAJI_STATE_START_BLINK);
-            work->mDragState = 0;
+            work->mDragState = KNEAD_DRAG_IDLE;
         } else {
             moveAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX - 2)) + 0x4000;
             if (moveAngle >= 0x5000 && moveAngle <= 0x7000) {
@@ -446,14 +446,14 @@ BOOL AdvanceKneadStrokeDownRight(void) {
                 moveY = touch->mY - work->mTouchStartY;
                 moveX = touch->mX - work->mTouchStartX;
                 if (moveX * moveX + moveY * moveY >= 0x1e40) {
-                    work->mDragState = 2;
+                    work->mDragState = KNEAD_DRAG_DONE;
                 }
             } else {
                 SetYajiState(YAJI_STATE_START_BLINK);
-                work->mDragState = 0;
+                work->mDragState = KNEAD_DRAG_IDLE;
             }
         }
-    } else if (state == 2) {
+    } else if (state == KNEAD_DRAG_DONE) {
         if (work->mStateFrames == 0) {
             PlaySoundEffect(0x1d);
             SetPictureAnim(work->mPictures[1], 0);
@@ -500,7 +500,7 @@ BOOL AdvanceKneadStrokeDownRight(void) {
             }
         }
         if (work->mStateFrames == 0x16) {
-            work->mDragState = 0;
+            work->mDragState = KNEAD_DRAG_IDLE;
             work->mStateFrames = work->mDragState;
             return TRUE;
         }
@@ -538,21 +538,21 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     state = work->mDragState;
-    if (state == 0) {
+    if (state == KNEAD_DRAG_IDLE) {
         if (touch->mTouch == 1 &&
             (startAngle = (u16) (FX_Atan2Idx(touch->mY - 0x60, touch->mX - 0x80) + 0x4000)) >= 0x1000 &&
             startAngle <= 0x3000) {
-            work->mDragState = 1;
+            work->mDragState = KNEAD_DRAG_ACTIVE;
             work->mPrevTouchX = touch->mX;
             work->mTouchStartX = work->mPrevTouchX;
             work->mPrevTouchY = touch->mY;
             work->mTouchStartY = work->mPrevTouchY;
             SetYajiState(YAJI_STATE_HIDE2);
         }
-    } else if (state == 1) {
+    } else if (state == KNEAD_DRAG_ACTIVE) {
         if (touch->mTouch != 1) {
             SetYajiState(YAJI_STATE_START_BLINK);
-            work->mDragState = 0;
+            work->mDragState = KNEAD_DRAG_IDLE;
         } else {
             moveAngle = FX_Atan2Idx(touch->mY - (work->mPrevTouchY - 2), touch->mX - (work->mPrevTouchX + 2)) + 0x4000;
             if (moveAngle >= 0x9000 && moveAngle <= 0xb000) {
@@ -561,14 +561,14 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
                 moveY = touch->mY - work->mTouchStartY;
                 moveX = touch->mX - work->mTouchStartX;
                 if (moveX * moveX + moveY * moveY >= 0x1e40) {
-                    work->mDragState = 2;
+                    work->mDragState = KNEAD_DRAG_DONE;
                 }
             } else {
                 SetYajiState(YAJI_STATE_START_BLINK);
-                work->mDragState = 0;
+                work->mDragState = KNEAD_DRAG_IDLE;
             }
         }
-    } else if (state == 2) {
+    } else if (state == KNEAD_DRAG_DONE) {
         if (work->mStateFrames == 0) {
             PlaySoundEffect(0x1d);
             SetPictureAnim(work->mPictures[1], 0);
@@ -615,7 +615,7 @@ BOOL AdvanceKneadStrokeDownLeft(void) {
             }
         }
         if (work->mStateFrames == 0x16) {
-            work->mDragState = 0;
+            work->mDragState = KNEAD_DRAG_IDLE;
             work->mStateFrames = work->mDragState;
             return TRUE;
         }
@@ -630,7 +630,7 @@ BOOL AdvanceKneadLastStrokeWait(void) {
     work->mStateFrames = work->mStateFrames + 1;
     if (work->mStateFrames == 0x1e) {
         work->mStateFrames = 0;
-        work->mDragState = 0;
+        work->mDragState = KNEAD_DRAG_IDLE;
     }
     return FALSE;
 }

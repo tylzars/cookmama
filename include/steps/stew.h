@@ -21,6 +21,16 @@ struct PictureFiles;
 #define STEW_FLAG_ADD_TAPPED 0x1000
 #define STEW_FLAG_ADD_DUE 0x2000
 
+// Values of StewNote.mKind.
+#define STEW_NOTE_HEAT_TWO 0
+#define STEW_NOTE_HEAT_ONE 1
+#define STEW_NOTE_HEAT_ZERO 2
+#define STEW_NOTE_STIR 3
+#define STEW_NOTE_BLOW 4
+#define STEW_NOTE_ADD_SOUP 5
+#define STEW_NOTE_ADD 6
+#define STEW_NOTE_ADD_PIECES 7
+
 struct StewStirWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;

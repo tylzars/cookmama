@@ -10,6 +10,27 @@ struct Picture;
 struct FoldDumplingWrapWork;
 struct PictureFiles;
 
+// Values of GuideWork.mState.
+#define FOLD_DUMPLING_GUIDE_BLINK 0
+#define FOLD_DUMPLING_GUIDE_HIDE 1
+#define FOLD_DUMPLING_GUIDE_SHOW 3
+#define FOLD_DUMPLING_GUIDE_DRAG_UP 4
+
+// Values of FoldDumplingWork.mState.
+#define FOLD_DUMPLING_STATE_PLACE_WRAP 0
+#define FOLD_DUMPLING_STATE_ADD_FILLING 1
+#define FOLD_DUMPLING_STATE_FOLD_ROUND 2
+#define FOLD_DUMPLING_STATE_FOLD_TRIANGLE 3
+#define FOLD_DUMPLING_STATE_DRAG_UP 4
+#define FOLD_DUMPLING_STATE_PRESS_ARC 5
+#define FOLD_DUMPLING_STATE_SLIDE_OUT 6
+#define FOLD_DUMPLING_STATE_DONE 7
+
+// Values of FoldDumplingWork.mStep while a gesture is played.
+#define FOLD_DUMPLING_STEP_IDLE 0
+#define FOLD_DUMPLING_STEP_HELD 1
+#define FOLD_DUMPLING_STEP_DONE 2
+
 struct FoldDumplingArcWork {
     /* 00 */ void (*mUpdateCallback)();
     /* 04 */ s32 pad_04[3];

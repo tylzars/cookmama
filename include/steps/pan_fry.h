@@ -23,6 +23,20 @@ struct PictureFiles;
 #define PANFRY_FLAG_HAS_ADDED 0x4000
 #define PANFRY_FLAG_PRESSED 0x8000
 
+// Values of the mKind of a pan fry note.
+#define PANFRY_NOTE_HEAT_TWO 0
+#define PANFRY_NOTE_HEAT_ONE 1
+#define PANFRY_NOTE_HEAT_ZERO 2
+#define PANFRY_NOTE_PRESS_FOOD 3
+#define PANFRY_NOTE_TOSS 4
+#define PANFRY_NOTE_ADD_ONTO_FOOD 5
+#define PANFRY_NOTE_ADD_SPREAD 6
+#define PANFRY_NOTE_ADD_ONTO_PAN 7
+#define PANFRY_NOTE_ADD_FOOD 8
+#define PANFRY_NOTE_ADD_SPREAD_MISS_SETS_CELL 9
+#define PANFRY_NOTE_ADD_FADES 10
+#define PANFRY_NOTE_ADD_SPREAD_FOOD 11
+
 struct PanFryDropWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ BOOL mRemoveRequested;
