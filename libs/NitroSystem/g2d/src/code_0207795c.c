@@ -1,5 +1,5 @@
 #include "code_0207795c.h"
-#include "main/code_0207b7cc.h"
+#include "oam_and_renderer.h"
 #include "code_02000f2c.h"
 #include "vram_load_2d_graphics.h"
 #include "vram_load_3d_graphics.h"

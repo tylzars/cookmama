@@ -1,4 +1,4 @@
-#include "main/code_02000b44.h"
+#include "nitro_start_up.h"
 
 s32 NitroStartUp(s32 value) {
     return value;

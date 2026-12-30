@@ -77,18 +77,8 @@ PATH_COMPILERS = {
     # The C runtime is of the game's own build; the microphone code beside it is library code.
     "libs/msl/": "1.2/sp4",
     "libs/msl/src/code_0200ac70.c": "1.2/base",
-    # Library code in the main module's folder, below and above the game code (docs/compiler.md).
-    "src/main/code_0200": "1.2/base",
-    "src/main/code_02073": "1.2/base",
-    "src/main/code_02074": "1.2/base",
-    "src/main/code_02075": "1.2/base",
-    "src/main/code_02076": "1.2/base",
-    "src/main/code_02077": "1.2/base",
-    "src/main/code_02078": "1.2/base",
-    "src/main/code_02079": "1.2/base",
-    "src/main/code_0207a": "1.2/base",
-    "src/main/code_0207b": "1.2/base",
-    "src/main/code_0207c": "1.2/base",
+    # The entry point is built like the library code around it (docs/compiler.md).
+    "src/main/code_02000b88.c": "1.2/base",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

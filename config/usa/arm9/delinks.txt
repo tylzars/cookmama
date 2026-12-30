@@ -10,32 +10,32 @@ libs/NitroSDK/mi/src/asm_02000000.s:
     .text       start:0x02000000 end:0x02000800
 
 // provisional: file name and boundaries
-src/main/program_entry.s:
+libs/NitroSDK/init/src/program_entry.s:
     complete
     .text       start:0x02000800 end:0x02000920
 
 // provisional: file name and boundaries
-src/main/asm_02000920.s:
+libs/NitroSDK/init/src/cpu_clear_at_start.s:
     complete
     .text       start:0x02000920 end:0x02000934
 
 // provisional: file name and boundaries
-src/main/backward_decompress_and_autoload.s:
+libs/NitroSDK/init/src/backward_decompress_and_autoload.s:
     complete
     .text       start:0x02000934 end:0x02000a58
 
 // provisional: file name and boundaries
-src/main/code_02000a58.c:
+libs/NitroSDK/init/src/autoload_callback.c:
     complete
     .text       start:0x02000a58 end:0x02000a5c
 
 // provisional: file name and boundaries
-src/main/cp15_init.s:
+libs/NitroSDK/init/src/cp15_init.s:
     complete
     .text       start:0x02000a5c end:0x02000b44
 
 // provisional: file name and boundaries
-src/main/code_02000b44.c:
+libs/NitroSDK/init/src/nitro_start_up.c:
     complete
     .text       start:0x02000b44 end:0x02000b4c
 
@@ -2310,7 +2310,7 @@ libs/NitroSystem/g2d/src/cell_transfer_state.c:
     .bss        start:0x021174dc end:0x021174e0
 
 // provisional: file name and boundaries
-src/main/code_0207a3a8.c:
+libs/NitroSystem/g2d/src/background_setup_and_oam_quads.c:
     complete
     .text       start:0x0207a3a8 end:0x0207aba8
     .rodata     start:0x02084d24 end:0x02084dac
@@ -2318,20 +2318,20 @@ src/main/code_0207a3a8.c:
     .bss        start:0x021174e0 end:0x021174ec
 
 // provisional: file name and boundaries
-src/main/code_0207aba8.c:
+libs/NitroSystem/g2d/src/cell_drawing_and_background_setup.c:
     complete
     .text       start:0x0207aba8 end:0x0207b7cc
     .rodata     start:0x02084dac end:0x02084e44
     .bss        start:0x021174ec end:0x02117500
 
 // provisional: file name and boundaries
-src/main/code_0207b7cc.c:
+libs/NitroSystem/g2d/src/oam_and_renderer.c:
     complete
     .text       start:0x0207b7cc end:0x0207c4a0
     .rodata     start:0x02084e44 end:0x02084e5c
 
 // provisional: file name and boundaries
-src/main/code_0207c4a0.c:
+libs/NitroSystem/g2d/src/background_size.c:
     complete
     .text       start:0x0207c4a0 end:0x0207c53c
     .rodata     start:0x02084e5c end:0x02084e7c
@@ -2342,6 +2342,6 @@ libs/NitroSDK/fx/src/sin_cos_table.c:
     .rodata     start:0x0207c53c end:0x0208053c
 
 // provisional: file name and boundaries
-src/main/data_02084cf4.c:
+libs/NitroSystem/g2d/src/oam_size_tables.c:
     complete
     .rodata     start:0x02084cf4 end:0x02084d24

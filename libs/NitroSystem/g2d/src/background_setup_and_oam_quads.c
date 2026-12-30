@@ -1,9 +1,9 @@
-#include "main/code_0207a3a8.h"
+#include "background_setup_and_oam_quads.h"
 #include "code_020066a0.h"
 #include "code_020084c8.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_0207aba8.h"
-#include "main/data_02084cf4.h"
+#include "cell_drawing_and_background_setup.h"
+#include "oam_size_tables.h"
 
 #define SCREEN_FORMAT_TEXT 0
 #define SCREEN_FORMAT_AFFINE 1

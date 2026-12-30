@@ -35,7 +35,7 @@
 #include "main/code_0206ed6c.h"
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
-#include "main/code_0207a3a8.h"
+#include "background_setup_and_oam_quads.h"
 
 struct CellRenderer gRenderer3d;
 struct CellRenderer gRendererMain;

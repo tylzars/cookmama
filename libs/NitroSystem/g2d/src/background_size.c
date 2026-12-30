@@ -1,5 +1,5 @@
-#include "main/code_0207c4a0.h"
-#include "main/code_0207aba8.h"
+#include "background_size.h"
+#include "cell_drawing_and_background_setup.h"
 #include "registers.h"
 
 u16 *const gBgControlRegs[8] = {

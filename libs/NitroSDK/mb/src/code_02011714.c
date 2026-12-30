@@ -12,7 +12,7 @@
 #include "multiboot_communication.h"
 #include "code_02014594.h"
 #include "console_type_detection.h"
-#include "main/code_02000a58.h"
+#include "autoload_callback.h"
 
 const struct SegmentReadRange data_02080ab4[3] = {
     {0x4000, 0x1000},

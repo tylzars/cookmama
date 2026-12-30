@@ -4,7 +4,7 @@
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
 #include "cell_data_unpack.h"
-#include "main/code_0207a3a8.h"
+#include "background_setup_and_oam_quads.h"
 // Affine index of an entry or matrix that has no affine slot.
 #define OAM_NO_AFFINE_INDEX 0xfffe
 

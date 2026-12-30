@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0207a3a8.h"
+#include "background_setup_and_oam_quads.h"
 // Bits of gQuadDrawMask: which parts of the quad records are sent.
 #define QUAD_DRAW_ALPHA 1
 #define QUAD_DRAW_TEXTURE 2

@@ -1,4 +1,4 @@
-#include "main/data_02084cf4.h"
+#include "oam_size_tables.h"
 
 const struct OamSizeRow gOamHeights[3] = {{{8, 0x10, 0x20, 0x40}}, {{8, 8, 0x10, 0x20}}, {{0x10, 0x20, 0x20, 0x40}}};
 

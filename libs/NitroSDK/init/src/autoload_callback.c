@@ -1,3 +1,3 @@
-#include "main/code_02000a58.h"
+#include "autoload_callback.h"
 
 void AutoloadCallback(void) {}

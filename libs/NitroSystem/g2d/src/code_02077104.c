@@ -1,7 +1,7 @@
 #include "code_02077104.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0202ae20.h"
-#include "main/code_0207a3a8.h"
+#include "background_setup_and_oam_quads.h"
 #include "registers.h"
 #include "fixed_arctangent.h"
 

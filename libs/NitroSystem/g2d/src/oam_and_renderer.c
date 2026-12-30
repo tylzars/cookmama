@@ -1,14 +1,14 @@
-#include "main/code_0207b7cc.h"
+#include "oam_and_renderer.h"
 #include "code_020015b0.h"
 #include "code_020066a0.h"
 #include "code_020781c0.h"
 #include "code_02078b2c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_0207a3a8.h"
-#include "main/code_0207aba8.h"
+#include "background_setup_and_oam_quads.h"
+#include "cell_drawing_and_background_setup.h"
 #include "registers.h"
-#include "main/data_02084cf4.h"
+#include "oam_size_tables.h"
 
 const struct AffineTransform gIdentityAffine = {0x1000, 0, 0, 0x1000, 0, 0};
 

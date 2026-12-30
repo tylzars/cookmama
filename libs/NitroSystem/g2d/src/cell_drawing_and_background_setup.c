@@ -1,4 +1,4 @@
-#include "main/code_0207aba8.h"
+#include "cell_drawing_and_background_setup.h"
 #include "cell_transfer_state.h"
 #include "code_02000f2c.h"
 #include "code_02001230.h"
@@ -8,9 +8,9 @@
 #include "code_02078b2c.h"
 #include "main/code_02018efc.h"
 #include "main/code_0202dfd8.h"
-#include "main/code_0207a3a8.h"
-#include "main/code_0207b7cc.h"
-#include "main/code_0207c4a0.h"
+#include "background_setup_and_oam_quads.h"
+#include "oam_and_renderer.h"
+#include "background_size.h"
 #include "registers.h"
 
 s32 gAffineBgAreaOver;

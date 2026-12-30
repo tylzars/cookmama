@@ -14,7 +14,7 @@
 #include "code_0200db00.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "system/task_and_memory_block.h"
-#include "main/code_02000b44.h"
+#include "nitro_start_up.h"
 
 s32 data_020c5320;
 struct CARDRomStat data_020c5340 __attribute__((aligned(32)));
