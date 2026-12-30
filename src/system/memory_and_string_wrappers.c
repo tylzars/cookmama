@@ -1,8 +1,8 @@
 #include "system/memory_and_string_wrappers.h"
-#include "code_020152f8.h"
-#include "code_02015344.h"
-#include "code_02015358.h"
-#include "code_02015424.h"
+#include "memory_compare_and_absolute_value.h"
+#include "memory_fill.h"
+#include "memory_copy.h"
+#include "narrow_string_functions.h"
 #include "string_length_count.h"
 
 void MemcpyWrapper(void *dest, void *src, s32 size) {

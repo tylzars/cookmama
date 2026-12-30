@@ -24,7 +24,7 @@ name under `include/`.
 ## Libraries
 | Folder | Contents |
 | --- | --- |
-| `libs/NitroSDK/` | The console's system library, one folder per module: `card`, `cp`, `ctrdg`, `dc`, `dgt`, `fs`, `fx`, `gx`, `init`, `mb`, `mi`, `mic`, `os`, `pm`, `pxi`, `rtc`, `snd`, `tp`, `wbt`, `wm` |
+| `libs/NitroSDK/` | The console's system library, one folder per module: `card`, `cp`, `ctrdg`, `dc`, `fs`, `fx`, `gx`, `init`, `mb`, `mi`, `mic`, `os`, `pm`, `pxi`, `rtc`, `snd`, `tp`, `wbt`, `wm` |
 | `libs/NitroSystem/` | The layer above it: `fnd` (memory and lists), `g2d` and `g3d` (graphics), `snd` (sound) |
 | `libs/msl/`, `libs/mathlib/` | The C runtime and number conversions |
 | `libs/itcm/` | Library code that runs from fast memory |

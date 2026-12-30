@@ -74,9 +74,8 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
-    # The C runtime is of the game's own build; the microphone code beside it is library code.
+    # The C runtime is of the game's own build.
     "libs/msl/": "1.2/sp4",
-    "libs/NitroSDK/mic/src/microphone_pxi_sampling_commands.c": "1.2/base",
     # The entry point is built like the library code around it (docs/compiler.md).
     "src/system/main.c": "1.2/base",
 }

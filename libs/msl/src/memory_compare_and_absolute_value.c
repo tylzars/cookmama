@@ -1,4 +1,4 @@
-#include "code_020152f8.h"
+#include "memory_compare_and_absolute_value.h"
 
 s32 memcmp(void *left, void *right, s32 count) {
     u8 *leftBytes;

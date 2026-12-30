@@ -1,5 +1,5 @@
 #include "animation_controller_frame_playback.h"
-#include "code_020152f8.h"
+#include "memory_compare_and_absolute_value.h"
 
 void NNS_G2dResetAnimCtrlState(NNSG2dCellAnimation *pAnimCtrl);
 

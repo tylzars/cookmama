@@ -1070,17 +1070,17 @@ libs/NitroSDK/ctrdg/src/cartridge_slot_init_and_pullout.c:
     .bss        start:0x020c6178 end:0x020c6260
 
 // provisional: file name and boundaries
-libs/msl/src/code_020152f8.c:
+libs/msl/src/memory_compare_and_absolute_value.c:
     complete
     .text       start:0x020152f8 end:0x02015344
 
 // provisional: file name and boundaries
-libs/msl/src/code_02015344.c:
+libs/msl/src/memory_fill.c:
     complete
     .text       start:0x02015344 end:0x02015358
 
 // provisional: file name and boundaries
-libs/msl/src/code_02015358.c:
+libs/msl/src/memory_copy.c:
     complete
     .text       start:0x02015358 end:0x02015378
 
@@ -1090,7 +1090,7 @@ libs/msl/src/memory_copy_fill_and_search.c:
     .text       start:0x02015378 end:0x02015424
 
 // provisional: file name and boundaries
-libs/msl/src/code_02015424.c:
+libs/msl/src/narrow_string_functions.c:
     complete
     .text       start:0x02015424 end:0x020155f4
 
@@ -1110,22 +1110,22 @@ libs/msl/src/float_and_double_comparison.s:
     .text       start:0x0201568c end:0x02015a9c
 
 // provisional: file name and boundaries
-libs/msl/src/asm_02015a9c.s:
+libs/msl/src/double_equality_comparison.s:
     complete
     .text       start:0x02015a9c end:0x02015c30
 
 // provisional: file name and boundaries
-libs/msl/src/asm_02015c30.s:
+libs/msl/src/double_less_than_comparison.s:
     complete
     .text       start:0x02015c30 end:0x02015dd8
 
 // provisional: file name and boundaries
-libs/msl/src/asm_02015dd8.s:
+libs/msl/src/double_greater_than_comparison.s:
     complete
     .text       start:0x02015dd8 end:0x02015f80
 
 // provisional: file name and boundaries
-libs/msl/src/asm_02015f80.s:
+libs/msl/src/double_unordered_check.s:
     complete
     .text       start:0x02015f80 end:0x02016020
 
@@ -1135,7 +1135,7 @@ libs/msl/src/integer_multiply_and_divide.s:
     .text       start:0x02016020 end:0x02016618
 
 // provisional: file name and boundaries
-libs/msl/src/code_02016618.c:
+libs/msl/src/runtime_library_stubs.c:
     complete
     .text       start:0x02016618 end:0x02016624
 

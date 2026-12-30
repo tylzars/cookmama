@@ -1,4 +1,4 @@
-#include "code_02016618.h"
+#include "runtime_library_stubs.h"
 
 s32 NopAlwaysZeroUncalled(void) {
     return 0;

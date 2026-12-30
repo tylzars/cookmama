@@ -1,4 +1,4 @@
-#include "code_02015424.h"
+#include "narrow_string_functions.h"
 
 char *strcpy(char *dst, char *src) {
     u8 *cursor;
