@@ -1,5 +1,5 @@
 #include "fixed_arctangent.h"
-#include "main/code_0202ae20.h"
+#include "graphics/picture.h"
 #include "cell_data_unpack.h"
 #include "code_02006440.h"
 #include "code_02077104.h"
@@ -10,7 +10,7 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
 #include "main/code_02027e0c.h"
-#include "main/code_0202bb04.h"
+#include "graphics/shapes_display_and_picture_setup.h"
 #include "system/memory_and_string_wrappers.h"
 #include "sprite_animation_control.h"
 

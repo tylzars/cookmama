@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02008ea4.h"
 #include "code_02076fc8.h"
-#include "main/code_0202bb04.h"
+#include "graphics/shapes_display_and_picture_setup.h"
 
 #define FADE_SCREEN_MAIN 1
 #define FADE_SCREEN_SUB 2

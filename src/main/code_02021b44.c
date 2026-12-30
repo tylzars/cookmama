@@ -5,10 +5,10 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201e130.h"
-#include "main/code_0201f48c.h"
+#include "graphics/text_table.h"
 #include "main/code_02021928.h"
-#include "main/code_0202ae20.h"
-#include "main/code_0202d308.h"
+#include "graphics/picture.h"
+#include "graphics/text.h"
 #include "system/sound_playback.h"
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
@@ -20,7 +20,7 @@
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
-#include "main/code_0206eaec.h"
+#include "graphics/vram_pool.h"
 
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;

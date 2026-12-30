@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02008ea4.h"
 #include "code_02076fc8.h"
-#include "main/code_0202bb04.h"
+#include "graphics/shapes_display_and_picture_setup.h"
 
 void CreateTextLine(s32 pictureKind, s16 x, s16 y, s16 priority, void *font, u8 *text, s32 revealDelay, s32 charWidth,
                     s32 centered, s32 textIndex);

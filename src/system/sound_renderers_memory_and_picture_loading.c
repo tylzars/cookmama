@@ -22,10 +22,10 @@
 #include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
-#include "main/code_0202ae20.h"
-#include "main/code_0202c648.h"
+#include "graphics/picture.h"
+#include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
-#include "main/code_0202d308.h"
+#include "graphics/text.h"
 #include "system/sound_playback.h"
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
@@ -34,7 +34,7 @@
 #include "system/touch.h"
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
-#include "main/code_0206eaec.h"
+#include "graphics/vram_pool.h"
 #include "background_setup_and_oam_quads.h"
 
 struct CellRenderer gRenderer3d;

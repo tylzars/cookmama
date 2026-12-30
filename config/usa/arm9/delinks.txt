@@ -1208,7 +1208,7 @@ src/main/code_0201e130.c:
     .bss        start:0x020d3ae4 end:0x020d3f04
 
 // provisional: file name and boundaries
-src/main/code_0201f48c.c:
+src/graphics/text_table.c:
     complete
     .text       start:0x0201f48c end:0x0201f504
     .data       start:0x020aa450 end:0x020adcb8
@@ -1275,20 +1275,20 @@ src/main/code_02027e0c.c:
     .bss        start:0x020d4ee8 end:0x020d5290
 
 // provisional: file name and boundaries
-src/main/code_0202ae20.c:
+src/graphics/picture.c:
     complete
     .text       start:0x0202ae20 end:0x0202bb04
     .data       start:0x020afa44 end:0x020afa4c
     .bss        start:0x020d5290 end:0x020e82a0
 
 // provisional: file name and boundaries
-src/main/code_0202bb04.c:
+src/graphics/shapes_display_and_picture_setup.c:
     complete
     .text       start:0x0202bb04 end:0x0202c648
     .bss        start:0x020e82a0 end:0x020e82a4
 
 // provisional: file name and boundaries
-src/main/code_0202c648.c:
+src/graphics/shape_drawing.c:
     complete
     .text       start:0x0202c648 end:0x0202c950
     .bss        start:0x020e82a4 end:0x020e834c
@@ -1301,7 +1301,7 @@ src/system/text_lines_files_and_fades.c:
     .bss        start:0x020e834c end:0x021008bc
 
 // provisional: file name and boundaries
-src/main/code_0202d308.c:
+src/graphics/text.c:
     complete
     .text       start:0x0202d308 end:0x0202dfd8
     .rodata     start:0x02081994 end:0x020819c0
@@ -1890,7 +1890,7 @@ src/system/random_font_files_and_number_text.c:
     .bss        start:0x021139dc end:0x021139f8
 
 // provisional: file name and boundaries
-src/main/code_0206eaec.c:
+src/graphics/vram_pool.c:
     complete
     .text       start:0x0206eaec end:0x0206ed6c
     .bss        start:0x021139f8 end:0x02113a18

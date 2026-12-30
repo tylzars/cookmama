@@ -26,7 +26,7 @@
 #include "code_0200e5d4.h"
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
-#include "main/code_0206eaec.h"
+#include "graphics/vram_pool.h"
 
 u16 gLowestBusyChannelMask;
 struct AidDataBuffer gAidDataBuffers[5] __attribute__((aligned(32)));

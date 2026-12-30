@@ -1,4 +1,4 @@
-#include "main/code_0202d308.h"
+#include "graphics/text.h"
 #include "code_02076bd8.h"
 #include "code_02076e84.h"
 #include "code_02076fc8.h"
@@ -6,9 +6,9 @@
 #include "wireless/wireless_session.h"
 #include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"
-#include "main/code_0202ae20.h"
-#include "main/code_0202bb04.h"
-#include "main/code_0202c648.h"
+#include "graphics/picture.h"
+#include "graphics/shapes_display_and_picture_setup.h"
+#include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
 #include "system/sound_playback.h"
 #include "system/game_init_scene_change_and_save_data.h"
@@ -18,7 +18,7 @@
 #include "system/touch.h"
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
-#include "main/code_0206eaec.h"
+#include "graphics/vram_pool.h"
 
 #define TEXT_CHAR_BOUNCE_DONE 4
 

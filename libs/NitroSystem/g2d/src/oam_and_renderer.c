@@ -3,7 +3,7 @@
 #include "code_020066a0.h"
 #include "code_020781c0.h"
 #include "code_02078b2c.h"
-#include "main/code_0202ae20.h"
+#include "graphics/picture.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "background_setup_and_oam_quads.h"
 #include "cell_drawing_and_background_setup.h"

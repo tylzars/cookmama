@@ -4,9 +4,9 @@
 #include "main/code_02018d50.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"
-#include "main/code_0202ae20.h"
-#include "main/code_0202bb04.h"
-#include "main/code_0202d308.h"
+#include "graphics/picture.h"
+#include "graphics/shapes_display_and_picture_setup.h"
+#include "graphics/text.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "system/memory_and_string_wrappers.h"
 

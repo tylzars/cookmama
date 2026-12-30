@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_02076fc8.h"
-#include "main/code_0202c648.h"
+#include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
 
 struct TextParams;

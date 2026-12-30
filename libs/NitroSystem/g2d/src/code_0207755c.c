@@ -1,6 +1,6 @@
 #include "code_0207755c.h"
 #include "code_020775bc.h"
-#include "main/code_0202bb04.h"
+#include "graphics/shapes_display_and_picture_setup.h"
 #include "sprite_animation_control.h"
 
 void NNS_G2dResetAnimCtrlState(NNSG2dCellAnimation *pAnimCtrl) {

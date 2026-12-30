@@ -4,11 +4,11 @@
 #include "system/task_and_memory_block.h"
 #include "main/code_0201a04c.h"
 #include "main/code_02020d60.h"
-#include "main/code_0202ae20.h"
-#include "main/code_0202bb04.h"
-#include "main/code_0202c648.h"
+#include "graphics/picture.h"
+#include "graphics/shapes_display_and_picture_setup.h"
+#include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
-#include "main/code_0202d308.h"
+#include "graphics/text.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "system/sound_playback.h"
 #include "system/game_init_scene_change_and_save_data.h"
@@ -34,7 +34,7 @@
 #include "main/code_0206df94.h"
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
-#include "main/code_0206eaec.h"
+#include "graphics/vram_pool.h"
 
 struct SliceLayout gSliceLayouts[3] = {{160, 126, 10, 7}, {145, 126, 8, 5}, {158, 116, 9, 7}};
 struct Picture *gSliceSprites[9];

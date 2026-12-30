@@ -4,7 +4,7 @@
 #include "code_0200c800.h"
 #include "code_02079b5c.h"
 #include "main/code_0201a04c.h"
-#include "main/code_0202ae20.h"
+#include "graphics/picture.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "background_setup_and_oam_quads.h"
 #include "cell_drawing_and_background_setup.h"
