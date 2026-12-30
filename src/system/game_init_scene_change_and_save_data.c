@@ -1,4 +1,5 @@
 #include "system/game_init_scene_change_and_save_data.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "graphics/picture.h"
 #include "graphics/shape_drawing.h"

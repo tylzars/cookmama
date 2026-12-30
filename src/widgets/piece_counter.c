@@ -5,7 +5,7 @@
 #include "formatted_print_and_word_locking.h"
 #include "terminate_by_endless_halt.h"
 #include "system/task_and_memory_block.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"
 #include "menu/step_select.h"

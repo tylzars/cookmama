@@ -6,7 +6,7 @@
 #include "system/task_and_memory_block.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/step_select.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "graphics/shape_drawing.h"

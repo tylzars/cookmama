@@ -25,7 +25,7 @@
 #include "steps/pan_fry.h"
 #include "widgets/caption_and_heat_knob.h"
 #include "steps/pour_pot.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"
 #include "menu/result.h"

@@ -15,7 +15,7 @@
 #include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/text.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"
 #include "widgets/yaji.h"

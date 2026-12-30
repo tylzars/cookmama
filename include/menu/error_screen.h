@@ -3,6 +3,8 @@
 #include "multiboot_communication.h"
 #include "types.h"
 
+extern s32 gErrorMessageIndex;
+
 s32 InitErrorScreenDisplay(void);
 void LoadErrorMessageBg(void);
 void NopErrorScreenLoad(void);

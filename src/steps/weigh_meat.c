@@ -33,7 +33,7 @@
 #include "steps/separate_sprouts.h"
 #include "menu/clamp_press_helpers_and_info_menu.h"
 #include "system/memory_and_string_wrappers.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"
 #include "menu/result.h"

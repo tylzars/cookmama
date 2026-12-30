@@ -5,7 +5,19 @@
 #include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
 
-struct TextParams;
+struct TextParams {
+    /* 00 */ s32 mPictureKind;
+    /* 04 */ s16 mX;
+    /* 06 */ s16 mY;
+    /* 08 */ s16 mPriority;
+    /* 0a */ s16 mRevealDelay;
+    /* 0c */ s16 mCharWidth;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mCentered;
+    /* 14 */ s32 mBounces;
+    /* 18 */ char *mString;
+};
+
 struct TextBounceWork;
 struct TextClearWork;
 struct TextRevealWork;

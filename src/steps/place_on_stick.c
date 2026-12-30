@@ -35,7 +35,7 @@
 #include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "menu/error_screen.h"
 #include "menu/result.h"
 #include "menu/title_menu_and_step_intro.h"

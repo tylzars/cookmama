@@ -1,6 +1,7 @@
 #include "cooking/recipes_and_cooking_progress.h"
 #include "file_path_and_open_close_commands.h"
 #include "system/task_and_memory_block.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "wireless/multiboot.h"
 #include "menu/error_screen.h"
 #include "menu/step_select.h"

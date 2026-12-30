@@ -5,7 +5,7 @@
 #include "file_lookup_open_and_read_request.h"
 #include "sound_capture_effect.h"
 #include "system/task_and_memory_block.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 
 struct SaveData;
 void InitGame(void);

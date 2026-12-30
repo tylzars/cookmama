@@ -4,7 +4,7 @@
 #include "fixed_arctangent.h"
 #include "system/task_and_memory_block.h"
 #include "wireless/wireless_session.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "menu/step_select.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"

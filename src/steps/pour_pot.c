@@ -22,7 +22,7 @@
 #include "graphics/text.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "system/memory_and_string_wrappers.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "menu/error_screen.h"
 #include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"

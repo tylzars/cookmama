@@ -16,7 +16,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "widgets/piece_counter.h"
 #include "system/touch.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"
 #include "widgets/yaji.h"

@@ -3,7 +3,20 @@
 #include "multiboot_communication.h"
 #include "types.h"
 
-struct BackgroundFileNames;
+struct BackgroundSource {
+    /* 0 */ s32 mBg;
+    /* 4 */ char *mCharsName;
+    /* 8 */ char *mPaletteName;
+    /* c */ char *mScreenMapName;
+};
+
+struct BackgroundFileNames {
+    /* 00 */ struct BackgroundSource mSource;
+    /* 10 */ s32 mKeepFiles;
+    /* 14 */ s32 mScreenBase;
+    /* 18 */ s32 mCharBase;
+};
+
 s32 GetRecipeIdByOrder(s32 order);
 s32 GetUnlockedSingleStepCount(void);
 s32 GetSingleStepCount(void);
@@ -22,12 +35,15 @@ void SetNewRecipeId(s32 recipeId);
 #include "cell_data_unpack.h"
 #include "sound_system_init_and_update.h"
 #include "screen_and_palette_unpack.h"
-#include "wireless/multiboot.h"
+#include "cooking/cooking_state_and_save_data.h"
 #include "menu/error_screen.h"
 #include "background_setup_and_oam_quads.h"
 struct ImageProxy;
 struct CharsData;
 struct PaletteProxy;
+
+extern s32 gMixSkippedGameKinds[];
+extern s32 gNewRecipeId;
 
 struct SingleStep;
 struct VramBlock;
