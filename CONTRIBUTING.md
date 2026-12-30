@@ -13,7 +13,7 @@
 | `include/` | Shared headers (`types.h`, `registers.h`) and the game headers, mirroring `src/` |
 | `libs/<name>/` | Library code, each with `src/` and `include/` (an SDK has one folder per module) |
 | `tools/` | Build scripts and checks ([tools/README.md](tools/README.md)); `tools/project.py` has the game's settings |
-| `docs/` | Notes on the compiler and on decompiling |
+| `docs/` | [What is where](docs/codebase.md), notes on the compiler and on decompiling |
 | `progress/` | The progress graph and its history |
 | `extract/`, `build/` | Your ROM, its extracted files and the build output (never committed) |
 
