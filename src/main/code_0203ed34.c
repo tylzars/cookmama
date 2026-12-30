@@ -3,7 +3,7 @@
 #include "code_020084c8.h"
 #include "fixed_arctangent.h"
 #include "system/task_and_memory_block.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "graphics/shape_drawing.h"
@@ -25,7 +25,7 @@
 #include "registers.h"
 #include "wireless/wireless_session.h"
 #include "main/code_02020d60.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "main/code_0203ca80.h"
 #include "widgets/piece_counter.h"
 #include "main/code_02020080.h"
@@ -38,9 +38,9 @@
 #include "system/keys.h"
 #include "cooking/stage_message.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018d50.h"
-#include "main/code_0201c9a8.h"
-#include "main/code_0201e130.h"
+#include "menu/error_screen.h"
+#include "menu/result.h"
+#include "menu/title_menu_and_step_intro.h"
 
 // No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
 static s32 gTossPanUnused = 0;

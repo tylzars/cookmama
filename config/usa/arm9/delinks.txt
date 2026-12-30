@@ -1169,7 +1169,7 @@ src/wireless/multiboot.c:
     .bss        start:0x020c8180 end:0x020d3310
 
 // provisional: file name and boundaries
-src/main/code_02018d50.c:
+src/menu/error_screen.c:
     complete
     .text       start:0x02018d50 end:0x02018efc
     .rodata     start:0x02080adc end:0x02080b14
@@ -1184,7 +1184,7 @@ src/cooking/recipes_and_cooking_progress.c:
     .bss        start:0x020d3314 end:0x020d34a8
 
 // provisional: file name and boundaries
-src/main/code_0201a04c.c:
+src/menu/step_select.c:
     complete
     .text       start:0x0201a04c end:0x0201c9a8
     .rodata     start:0x02080b14 end:0x02080c80
@@ -1192,7 +1192,7 @@ src/main/code_0201a04c.c:
     .bss        start:0x020d34a8 end:0x020d379c
 
 // provisional: file name and boundaries
-src/main/code_0201c9a8.c:
+src/menu/result.c:
     complete
     .text       start:0x0201c9a8 end:0x0201e130
     .rodata     start:0x02080c80 end:0x02080e3c
@@ -1200,7 +1200,7 @@ src/main/code_0201c9a8.c:
     .bss        start:0x020d379c end:0x020d3ae4
 
 // provisional: file name and boundaries
-src/main/code_0201e130.c:
+src/menu/title_menu_and_step_intro.c:
     complete
     .text       start:0x0201e130 end:0x0201f48c
     .rodata     start:0x02080e3c end:0x02081020
@@ -1251,7 +1251,7 @@ src/cooking/step_result_advance.c:
     .text       start:0x02021b44 end:0x020222d8
 
 // provisional: file name and boundaries
-src/main/code_020222d8.c:
+src/menu/recipe_select_and_pause.c:
     complete
     .text       start:0x020222d8 end:0x020263d4
     .rodata     start:0x020812e8 end:0x020815a4
@@ -1259,7 +1259,7 @@ src/main/code_020222d8.c:
     .bss        start:0x020d4578 end:0x020d4c64
 
 // provisional: file name and boundaries
-src/main/code_020263d4.c:
+src/menu/opening.c:
     complete
     .text       start:0x020263d4 end:0x02027e0c
     .rodata     start:0x020815a4 end:0x02081774
@@ -1267,7 +1267,7 @@ src/main/code_020263d4.c:
     .bss        start:0x020d4c64 end:0x020d4ee8
 
 // provisional: file name and boundaries
-src/main/code_02027e0c.c:
+src/menu/clamp_press_helpers_and_info_menu.c:
     complete
     .text       start:0x02027e0c end:0x0202ae20
     .rodata     start:0x02081774 end:0x02081994
@@ -1343,7 +1343,7 @@ src/system/game_init_scene_change_and_save_data.c:
     .bss        start:0x0210adb0 end:0x0210aeb8
 
 // provisional: file name and boundaries
-src/main/code_0202f8e4.c:
+src/menu/info_pages.c:
     complete
     .text       start:0x0202f8e4 end:0x02030368
     .rodata     start:0x020819c8 end:0x02081b18

@@ -9,7 +9,7 @@
 #include "code_0200af30.h"
 #include "power_management_commands.h"
 #include "system/task_and_memory_block.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "graphics/shape_drawing.h"

@@ -1,11 +1,11 @@
 #include "wireless/download_host.h"
 #include "wireless/wireless_state.h"
 #include "wireless/wireless_session.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_0202f8e4.h"
+#include "menu/info_pages.h"
 
 const MBGameRegistry gDownloadRegistry = {
     "data/is/dl/Child_0.srl",

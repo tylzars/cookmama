@@ -3,9 +3,9 @@
 #include "types.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018d50.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/error_screen.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 void AdvanceIntroWait(void);
 void AdvanceIntro(void);
@@ -82,8 +82,8 @@ void StartTitleButtons(s32 buttonSet);
 void AdvanceTitleTopPictures(void);
 void AdvanceTitleMenu(void);
 
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 struct PictureFileNames;
 struct TextParams;

@@ -19,8 +19,8 @@ struct SeparateStockControlWork {
 
 void AdvanceSeparateStockControl(void);
 
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 struct PourWork;
 struct PictureFileNames;

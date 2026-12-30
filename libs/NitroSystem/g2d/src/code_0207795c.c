@@ -9,8 +9,8 @@
 #include "code_020781c0.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 void (*gOamCopyFuncs[5])(void *, s32, s32) = {
     CopyToMainOam,

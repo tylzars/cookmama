@@ -1,4 +1,4 @@
-#include "main/code_02018d50.h"
+#include "menu/error_screen.h"
 #include "wireless/multiboot.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "code_02006440.h"

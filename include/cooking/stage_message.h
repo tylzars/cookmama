@@ -3,8 +3,8 @@
 #include "types.h"
 #include "power_management_commands.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 struct StageMessageWork {
     /* 00 */ s32 pad_00[4];

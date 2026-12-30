@@ -9,7 +9,7 @@
 #include "code_0200c6f4.h"
 #include "code_0200c754.h"
 #include "code_0200ca98.h"
-#include "main/code_020222d8.h"
+#include "menu/recipe_select_and_pause.h"
 #include "graphics/picture.h"
 #include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"

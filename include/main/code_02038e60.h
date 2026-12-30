@@ -1,13 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_02038668.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 struct PictureSource;
 struct PictureFiles;

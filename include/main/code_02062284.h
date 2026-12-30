@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "cell_data_unpack.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "cooking/recipes_and_cooking_progress.h"
 
 #define PEEL_POTATO_STATE_PLACE 0

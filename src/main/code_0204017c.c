@@ -3,7 +3,7 @@
 #include "code_020084c8.h"
 #include "system/task_and_memory_block.h"
 #include "wireless/wireless_session.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "graphics/shape_drawing.h"
@@ -25,7 +25,7 @@
 #include "registers.h"
 #include "code_02003d08.h"
 #include "main/code_02020d60.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "main/code_0203468c.h"
 #include "fixed_arctangent.h"
 #include "main/code_0203e040.h"
@@ -33,7 +33,7 @@
 #include "system/memory_and_string_wrappers.h"
 #include "wireless/multiboot.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_02018d50.h"
+#include "menu/error_screen.h"
 #include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
@@ -41,8 +41,8 @@
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
-#include "main/code_0201c9a8.h"
-#include "main/code_0201e130.h"
+#include "menu/result.h"
+#include "menu/title_menu_and_step_intro.h"
 
 s32 gCookAmountPieceCounts[2] = {0xa, 5};
 

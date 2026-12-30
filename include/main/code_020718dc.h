@@ -4,8 +4,8 @@
 #include "main/code_0206ed6c.h"
 #include "main/code_0206fdf0.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 #define INGREDIENT_KIND_LIQUID 1
 #define INGREDIENT_KIND_SALT 2

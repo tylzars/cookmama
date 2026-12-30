@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 

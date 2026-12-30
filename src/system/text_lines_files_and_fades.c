@@ -6,7 +6,7 @@
 #include "code_020098f8.h"
 #include "code_02009cc0.h"
 #include "code_02009cfc.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/picture.h"
 #include "graphics/text.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201c9a8.h"
+#include "menu/result.h"
 
 struct GuideWork;
 struct PictureFiles;

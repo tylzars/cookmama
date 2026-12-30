@@ -4,11 +4,11 @@
 #include "code_020066a0.h"
 #include "code_0200c800.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "sprite_animation_control.h"
 #include "registers.h"
-#include "main/code_0201c9a8.h"
+#include "menu/result.h"
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
     MIi_CpuClear16(0, &pCtrl->mScaleX, 0x18);

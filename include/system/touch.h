@@ -4,8 +4,8 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "wireless/wireless_session.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
 

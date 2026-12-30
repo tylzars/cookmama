@@ -3,7 +3,7 @@
 #include "code_020084c8.h"
 #include "system/task_and_memory_block.h"
 #include "main/code_02020080.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "graphics/picture.h"
 #include "graphics/text.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
@@ -18,7 +18,7 @@
 #include "code_02003d08.h"
 #include "fixed_arctangent.h"
 #include "main/code_02020d60.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
@@ -30,8 +30,8 @@
 #include "registers.h"
 #include "wireless/multiboot.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_02018d50.h"
-#include "main/code_0201c9a8.h"
+#include "menu/error_screen.h"
+#include "menu/result.h"
 
 #define BUBBLE_SHOWN 4
 #define BUBBLE_HIDING 8

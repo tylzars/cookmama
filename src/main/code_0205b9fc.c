@@ -5,7 +5,7 @@
 #include "code_020084c8.h"
 #include "system/task_and_memory_block.h"
 #include "wireless/multiboot.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "graphics/shape_drawing.h"
@@ -37,10 +37,10 @@
 #include "widgets/meter.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201c9a8.h"
-#include "main/code_0201e130.h"
+#include "menu/result.h"
+#include "menu/title_menu_and_step_intro.h"
 #include "main/code_02038668.h"
 
 // The picture files of this step:

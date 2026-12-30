@@ -6,8 +6,8 @@
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 #define SAUTE_INGREDIENT_COOKING 1
 #define SAUTE_INGREDIENT_TOUCHED 2

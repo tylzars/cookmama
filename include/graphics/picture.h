@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "sprite_animation_control.h"
-#include "main/code_0201a04c.h"
+#include "menu/step_select.h"
 
 struct Rect;
 struct ImageQuad;

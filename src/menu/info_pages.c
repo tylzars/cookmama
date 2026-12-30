@@ -1,6 +1,6 @@
-#include "main/code_0202f8e4.h"
+#include "menu/info_pages.h"
 #include "code_020015b0.h"
-#include "main/code_02027e0c.h"
+#include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/picture.h"
 #include "system/text_lines_files_and_fades.h"
 #include "graphics/text.h"

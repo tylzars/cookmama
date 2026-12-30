@@ -23,7 +23,7 @@ void SetNewRecipeId(s32 recipeId);
 #include "code_020730bc.h"
 #include "code_02076fc8.h"
 #include "wireless/multiboot.h"
-#include "main/code_02018d50.h"
+#include "menu/error_screen.h"
 #include "background_setup_and_oam_quads.h"
 struct ImageProxy;
 struct CharsData;

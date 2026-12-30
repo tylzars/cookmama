@@ -5,8 +5,8 @@
 #include "main/code_02048044.h"
 #include "main/code_0204953c.h"
 #include "main/code_02049e3c.h"
-#include "main/code_0201a04c.h"
-#include "main/code_0201c9a8.h"
+#include "menu/step_select.h"
+#include "menu/result.h"
 
 struct SliceOnionInitWork;
 struct SliceOnionLayout;
