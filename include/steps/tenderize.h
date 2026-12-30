@@ -16,7 +16,8 @@ struct Picture;
 struct TenderizeHitWork {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mRemoveRequested;
-    /* 14 */ s32 pad_14[5];
+    /* 14 */ s32 pad_14[4];
+    /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mHitFrames;
     /* 2c */ s32 *mProgress;
     /* 30 */ s16 mDropIndex;

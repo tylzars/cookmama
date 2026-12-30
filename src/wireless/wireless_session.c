@@ -76,7 +76,7 @@ void InitWirelessWork(void) {
     MI_CpuFill8(&gWirelessStorage, 0, sizeof(struct WirelessWork));
     MI_CpuFill8(gScannedParents, 0, 4 * sizeof(struct ScannedParent));
     gWireless->mState = WIRELESS_SESSION_NONE;
-    gWireless->mUnk_08 = 0;
+    gWireless->mOwnAid = 0;
     gWireless->mChosenParentIndex = WIRELESS_NO_PARENT;
     gWireless->mMpStarted = FALSE;
     gWireless->mSendBufferSize = 0xe0;
@@ -435,7 +435,7 @@ void StartParentCallback(WirelessMessage *received) {
     }
     switch (message->mReplyState) {
         case WIRELESS_STATE_SESSION_START:
-            gWireless->mUnk_08 = 0;
+            gWireless->mOwnAid = 0;
             if (gWireless->mMode != WIRELESS_MODE_MP_PARENT && gWireless->mMode != WIRELESS_MODE_DOWNLOAD_PARENT) {
                 return;
             }
@@ -705,7 +705,7 @@ void WirelessResetCallback(WirelessMessage *message) {
         gWireless->mState = WIRELESS_SESSION_ERROR;
         return;
     }
-    gWireless->mUnk_08 = 0;
+    gWireless->mOwnAid = 0;
     if (WM_PowerOff(PowerOffCallback) != WIRELESS_RESULT_OCCUPIED) {
         gWireless->mState = WIRELESS_SESSION_ERROR;
     }
@@ -746,7 +746,7 @@ void StartConnectCallback(WirelessMessage *received) {
     }
     switch (message->mReplyState) {
         case WIRELESS_STATE_LINKED:
-            work->mUnk_08 = message->mOwnAid;
+            work->mOwnAid = message->mOwnAid;
             state = gWireless->mState;
             if (state == WIRELESS_MODE_SCAN_CHILD) {
                 return;

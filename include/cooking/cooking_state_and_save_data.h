@@ -27,7 +27,7 @@ struct SingleStepRecord {
 
 struct SaveData {
     /* 000 */ u16 mCrc;
-    /* 002 */ u8 mUnk_02[0x2];
+    /* 002 */ u8 mCrcStart[0x2];
     /* 004 */ s32 mMagic;
     /* 008 */ s32 pad_08[1];
     /* 00c */ struct RecipeRecord mRecipes[0x51];

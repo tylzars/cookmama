@@ -34,7 +34,7 @@ struct WirelessWork;
 struct WirelessWork {
     /* 00 */ s32 mState;
     /* 04 */ s32 mMode;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mOwnAid;
     /* 0a */ u16 mAidBits;
     /* 0c */ s32 mMpStarted;
     /* 10 */ s32 mSendBufferSize;

@@ -49,14 +49,14 @@ struct PanFryDropWork {
 struct PanFryPictureSet {
     /* 000 */ struct Picture *mFoodPicture;
     /* 004 */ struct Picture *mFoodFrontPicture;
-    /* 008 */ struct Picture *mPanFrontPicture;
+    /* 008 */ struct Picture *mPanBottomPicture;
     /* 00c */ struct Picture *mFoodUnderPicture;
     /* 010 */ struct Picture *mJudgePicture;
     /* 014 */ struct Picture *mTargetPicture;
     /* 018 */ struct Picture *mNoteIcons[20];
     /* 068 */ struct Picture *mNoteBars[20];
-    /* 0b8 */ struct Picture *mUnk_b8;
-    /* 0bc */ struct Picture *mUnk_bc;
+    /* 0b8 */ struct Picture *mGaugePicture;
+    /* 0bc */ struct Picture *mGaugeFramePicture;
     /* 0c0 */ struct Picture *mUnk_c0[6];
     /* 0d8 */ struct Picture *mPanPicture;
     /* 0dc */ struct Picture *mHeatLowerLeft;

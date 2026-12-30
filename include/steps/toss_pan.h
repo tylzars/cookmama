@@ -29,16 +29,16 @@ struct TossPanPictures {
     /* 58 */ struct Picture *mFryFadePicture;
     /* 5c */ struct Picture *mSwitchFrontPicture;
     /* 60 */ struct Picture *mFoodPicture;
-    /* 64 */ struct Picture *mUnk_64;
-    /* 68 */ struct Picture *mUnk_68;
-    /* 6c */ struct Picture *mUnk_6c;
-    /* 70 */ struct Picture *mUnk_70;
-    /* 74 */ struct Picture *mUnk_74;
-    /* 78 */ struct Picture *mUnk_78;
-    /* 7c */ struct Picture *mUnk_7c;
-    /* 80 */ struct Picture *mUnk_80;
-    /* 84 */ struct Picture *mUnk_84;
-    /* 88 */ struct Picture *mUnk_88;
+    /* 64 */ struct Picture *mHeatLowerLeft;
+    /* 68 */ struct Picture *mHeatLowerRight;
+    /* 6c */ struct Picture *mHeatOuterLeft;
+    /* 70 */ struct Picture *mHeatOuterRight;
+    /* 74 */ struct Picture *mHeatUpperLeft;
+    /* 78 */ struct Picture *mHeatUpperRight;
+    /* 7c */ struct Picture *mHeatMiddleLeft;
+    /* 80 */ struct Picture *mHeatMiddleRight;
+    /* 84 */ struct Picture *mBowlPicture;
+    /* 88 */ struct Picture *mBowlFrontPicture;
 };
 
 struct TossPanWork {

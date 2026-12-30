@@ -37,7 +37,7 @@ void CTRDG_Init(void) {
 
 void InitModuleInfo(void) {
     CTRDGLockByProc lock;
-    CTRDGLockByProc savedCycle;
+    CTRDGRomCycle savedCycle;
     u32 irq;
     s32 x;
     u16 ime;

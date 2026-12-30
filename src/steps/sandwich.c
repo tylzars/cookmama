@@ -183,7 +183,7 @@ void SandwichCreatePictures(void) {
 
     GetCurrentTask();
     base = CreatePicture(PICTURE_KIND_3D_CELL, &gSandwichFiles[0], 0, -1, 0);
-    gSandwichPictures.mUnk_50 = base;
+    gSandwichPictures.mPlatePicture = base;
     PlacePicture(base, 0x80, 0x60, 0x18);
     for (i = 1; i < SANDWICH_MAX_LAYERS; i++) {
         gSandwichPictures.mLayerPictures[i] = CreatePicture(PICTURE_KIND_3D_CELL, &gSandwichFiles[1], 7, -1, 0x2000);

@@ -397,7 +397,7 @@ void AdvanceFoldDumplingFoldRound(void) {
     s32 startDx;
     s32 startDistanceSquared;
     u16 startAngle;
-    struct Task *startTrail;
+    struct FoldDumplingTrailWork *startTrail;
     s32 middleDy;
     s32 middleDx;
     s32 distanceSquared;
@@ -416,7 +416,7 @@ void AdvanceFoldDumplingFoldRound(void) {
     s32 priority;
     u16 trailX;
     u16 trailY;
-    struct Task *trail;
+    struct FoldDumplingTrailWork *trail;
 
     work = GetCurrentTask();
     touch = GetTouch();
@@ -439,9 +439,9 @@ void AdvanceFoldDumplingFoldRound(void) {
             return;
         }
         PlaySoundEffect(0x1c);
-        startTrail = AddTask(FoldDumplingTrailInit, 0x10);
-        startTrail->mUnk_28 = touch->mX;
-        startTrail->mUnk_2c = (s32 *) touch->mY;
+        startTrail = (struct FoldDumplingTrailWork *) AddTask(FoldDumplingTrailInit, 0x10);
+        startTrail->mX = touch->mX;
+        startTrail->mY = touch->mY;
         work->mStep = FOLD_DUMPLING_STEP_HELD;
         work->mPrevStrokeAngle = startAngle;
         work->mPrevTouchX = touch->mX;
@@ -484,10 +484,10 @@ void AdvanceFoldDumplingFoldRound(void) {
                             do {
                                 trailX = work->mPrevTouchX + offsetX / 0x1000;
                                 trailY = work->mPrevTouchY + offsetY / 0x1000;
-                                trail = AddTask(FoldDumplingTrailInit, priority);
+                                trail = (struct FoldDumplingTrailWork *) AddTask(FoldDumplingTrailInit, priority);
                                 covered += 4;
-                                trail->mUnk_28 = trailX;
-                                trail->mUnk_2c = (s32 *) trailY;
+                                trail->mX = trailX;
+                                trail->mY = trailY;
                                 offsetX += stepX;
                                 offsetY += stepY;
                             } while (moveSquared > covered * covered);
@@ -526,7 +526,7 @@ void AdvanceFoldDumplingFoldTriangle(void) {
     s32 startAbsDx;
     s32 startEdge;
     u16 startAngle;
-    struct Task *startTrail;
+    struct FoldDumplingTrailWork *startTrail;
     s32 middleDx;
     s32 middleAbsDx;
     s32 middleDy;
@@ -548,7 +548,7 @@ void AdvanceFoldDumplingFoldTriangle(void) {
     s32 priority;
     u16 trailX;
     u16 trailY;
-    struct Task *trail;
+    struct FoldDumplingTrailWork *trail;
 
     work = GetCurrentTask();
     touch = GetTouch();
@@ -575,9 +575,9 @@ void AdvanceFoldDumplingFoldTriangle(void) {
             return;
         }
         PlaySoundEffect(0x1c);
-        startTrail = AddTask(FoldDumplingTrailInit, 0x10);
-        startTrail->mUnk_28 = touch->mX;
-        startTrail->mUnk_2c = (s32 *) touch->mY;
+        startTrail = (struct FoldDumplingTrailWork *) AddTask(FoldDumplingTrailInit, 0x10);
+        startTrail->mX = touch->mX;
+        startTrail->mY = touch->mY;
         work->mStep = FOLD_DUMPLING_STEP_HELD;
         work->mPrevStrokeAngle = startAngle;
         work->mPrevTouchX = touch->mX;
@@ -623,10 +623,10 @@ void AdvanceFoldDumplingFoldTriangle(void) {
                             do {
                                 trailX = work->mPrevTouchX + offsetX / 0x1000;
                                 trailY = work->mPrevTouchY + offsetY / 0x1000;
-                                trail = AddTask(FoldDumplingTrailInit, priority);
+                                trail = (struct FoldDumplingTrailWork *) AddTask(FoldDumplingTrailInit, priority);
                                 covered += 4;
-                                trail->mUnk_28 = trailX;
-                                trail->mUnk_2c = (s32 *) trailY;
+                                trail->mX = trailX;
+                                trail->mY = trailY;
                                 offsetX += stepX;
                                 offsetY += stepY;
                             } while (moveSquared > covered * covered);

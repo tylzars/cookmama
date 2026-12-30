@@ -388,10 +388,10 @@ void PanFryCreateNotePictures(void) {
     files = GetCookUFiles();
     PrintStepTitle(&gPanFryFiles[6]);
     back = CreatePicture(PICTURE_KIND_SUB, &gPanFryFiles[4], 0, -1, 0);
-    gPanFryPictures.mUnk_b8 = back;
+    gPanFryPictures.mGaugePicture = back;
     PlacePicture(back, 0x80, 0x60, 2);
     front = CreatePicture(PICTURE_KIND_SUB, &gPanFryFiles[4], 1, -1, 0);
-    gPanFryPictures.mUnk_bc = front;
+    gPanFryPictures.mGaugeFramePicture = front;
     PlacePicture(front, 0x80, 0x60, 0);
     target = CreatePicture(PICTURE_KIND_SUB, &gPanFryFiles[4], -1, 0, 0);
     gPanFryPictures.mTargetPicture = target;
@@ -421,8 +421,8 @@ void PanFryCreatePictures(void) {
     }
     gPanFryPictures.mPanPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 2, -1, 0);
     PlacePicture(gPanFryPictures.mPanPicture, 0x81, 0x47, 0x14);
-    gPanFryPictures.mPanFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 5, -1, 0);
-    PlacePicture(gPanFryPictures.mPanFrontPicture, 0x80, 0x47, 0x13);
+    gPanFryPictures.mPanBottomPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], 5, -1, 0);
+    PlacePicture(gPanFryPictures.mPanBottomPicture, 0x80, 0x47, 0x13);
     for (i = 0; i < 6; i++) {
         slot = i + 0x30;
         ((struct Picture **) &gPanFryPictures)[slot] = CreatePicture(PICTURE_KIND_3D_CELL, &gPanFryFiles[0], -1, 6, 0);
@@ -930,7 +930,7 @@ void AdvancePanFryToss(void) {
     if (work->mTossFrames < 5) {
         gPanFryPictures.mFoodPicture->mY -= 5;
         gPanFryPictures.mPanPicture->mY -= 5;
-        gPanFryPictures.mPanFrontPicture->mY -= 5;
+        gPanFryPictures.mPanBottomPicture->mY -= 5;
         gPanFryPictures.mFoodFrontPicture->mY -= 5;
         gPanFryPictures.mFoodUnderPicture->mY -= 5;
         if ((*work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
@@ -945,7 +945,7 @@ void AdvancePanFryToss(void) {
     } else if (gPanFryPictures.mPanPicture->mY < 0x47) {
         gPanFryPictures.mFoodPicture->mY += 5;
         gPanFryPictures.mPanPicture->mY += 5;
-        gPanFryPictures.mPanFrontPicture->mY += 5;
+        gPanFryPictures.mPanBottomPicture->mY += 5;
         gPanFryPictures.mFoodFrontPicture->mY += 5;
         gPanFryPictures.mFoodUnderPicture->mY += 5;
         if ((*work->mFlags & PANFRY_FLAG_HAS_FOOD_DROP) != 0) {
@@ -992,7 +992,7 @@ void PanFryThrowPan(void) {
     struct Picture *pan;
     s32 panY;
     struct Picture *foodOverlay;
-    struct Picture *panOverlay;
+    struct Picture *panBottom;
     struct Picture *addedPicture;
     struct Picture *food;
     s32 foodY;
@@ -1007,8 +1007,8 @@ void PanFryThrowPan(void) {
         pan->mY = panY - 5;
         foodOverlay = gPanFryPictures.mFoodFrontPicture;
         foodOverlay->mY = foodOverlay->mY - 5;
-        panOverlay = gPanFryPictures.mPanFrontPicture;
-        panOverlay->mY = panOverlay->mY - 5;
+        panBottom = gPanFryPictures.mPanBottomPicture;
+        panBottom->mY = panBottom->mY - 5;
         if ((work->mFlags & PANFRY_FLAG_HAS_ADDED) != 0) {
             addedPicture = gPanFryPictures.mAddedPicture;
             addedPicture->mY = addedPicture->mY - 5;

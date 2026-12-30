@@ -30,14 +30,14 @@ struct RiceBallWork {
 };
 
 struct RiceBallPictures {
-    /* 00 */ struct Picture *mBallPicture;
-    /* 04 */ struct Picture *mUnk_04;
-    /* 08 */ struct Picture *mUnk_08;
+    /* 00 */ struct Picture *mLowerHandPicture;
+    /* 04 */ struct Picture *mUpperHandPicture;
+    /* 08 */ struct Picture *mRicePicture;
     /* 0c */ u8 pad_0c[0x18];
     /* 24 */ struct Picture *mFillingPicture;
     /* 28 */ struct Picture *mArrowPicture;
     /* 2c */ struct Picture *mWrapPicture;
-    /* 30 */ struct Picture *mUnk_30;
+    /* 30 */ struct Picture *mBowlPicture;
     /* 34 */ u8 pad_34[0xc];
 };
 

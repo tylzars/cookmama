@@ -53,7 +53,7 @@ struct CoatWork {
 
 struct CoatPictures {
     /* 00 */ struct Picture *mPictures[14];
-    /* 38 */ struct Picture *mUnk_38;
+    /* 38 */ struct Picture *mCoatingPicture;
 };
 
 extern struct CoatVariant gCoatVariants[];

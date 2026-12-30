@@ -17,9 +17,9 @@ struct PourHotWaterPictures {
     /* 28 */ struct Picture *mStreamPicture;
     /* 2c */ struct Picture *mSurfacePicture;
     /* 30 */ struct Picture *mOverflowPicture;
-    /* 34 */ struct Picture *mUnk_34;
+    /* 34 */ struct Picture *mPotBodyPicture;
     /* 38 */ struct Picture *mHintPicture;
-    /* 3c */ struct Picture *mPotPicture;
+    /* 3c */ struct Picture *mButtonPicture;
 };
 
 struct PourHotWaterWork {

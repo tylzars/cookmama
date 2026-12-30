@@ -178,10 +178,10 @@ void RollDoughCreatePictures(void) {
     PlacePicture(gRollDoughPictures.mDoughPicture, 0x80, 0x60, 5);
     gRollDoughPictures.mDoughPicture->mScaleX = gRollDoughLayouts[gRollDoughVariant].mStartScaleX;
     gRollDoughPictures.mDoughPicture->mScaleY = gRollDoughLayouts[gRollDoughVariant].mStartScaleY;
-    gRollDoughPictures.mFramePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughFiles[0], 5, -1, 0);
-    PlacePicture(gRollDoughPictures.mFramePicture, 0x80, 0x60, 4);
-    gRollDoughPictures.mUnk_0c = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughFiles[0], 0, -1, 0);
-    PlacePicture(gRollDoughPictures.mUnk_0c, 0x80, 0x60, 4);
+    gRollDoughPictures.mArrowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughFiles[0], 5, -1, 0);
+    PlacePicture(gRollDoughPictures.mArrowPicture, 0x80, 0x60, 4);
+    gRollDoughPictures.mOutlinePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughFiles[0], 0, -1, 0);
+    PlacePicture(gRollDoughPictures.mOutlinePicture, 0x80, 0x60, 4);
     gRollDoughPictures.mPinPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRollDoughFiles[0], 0x14, -1, 0);
     PlacePicture(gRollDoughPictures.mPinPicture, -0xc8, 0x60, 3);
 }
@@ -238,9 +238,9 @@ void RollDoughPlay(void) {
     if (touchY <= grabY - 8 || grabY + 8 <= touchY) {
         heightLevel = work->mHeightLevel;
         if (heightLevel >= heightLevelCount) {
-            gRollDoughPictures.mFramePicture->mX = -0xc8;
+            gRollDoughPictures.mArrowPicture->mX = -0xc8;
         } else {
-            SetPictureCell(gRollDoughPictures.mFramePicture, heightLevel + 6);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, heightLevel + 6);
         }
         SetPictureCell(gRollDoughPictures.mPinPicture, work->mUpDownCellToggle + 0x14);
         gRollDoughPictures.mPinPicture->mX = 0x80;
@@ -255,9 +255,9 @@ void RollDoughPlay(void) {
     }
     widthLevel = work->mWidthLevel;
     if (widthLevel >= widthLevelCount) {
-        gRollDoughPictures.mFramePicture->mX = -0xc8;
+        gRollDoughPictures.mArrowPicture->mX = -0xc8;
     } else {
-        SetPictureCell(gRollDoughPictures.mFramePicture, widthLevel + 0xb);
+        SetPictureCell(gRollDoughPictures.mArrowPicture, widthLevel + 0xb);
     }
     SetPictureCell(gRollDoughPictures.mPinPicture, work->mSidewaysCellToggle + 0x12);
     gRollDoughPictures.mPinPicture->mX = touch->mX;
@@ -307,16 +307,16 @@ void RollDoughRollSideways(void) {
         gRollDoughPictures.mPinPicture->mX = -0xc8;
         widthLevel = work->mWidthLevel;
         if (widthLevel < widthLevelCount && work->mHeightLevel < heightLevelCount) {
-            SetPictureCell(gRollDoughPictures.mFramePicture, 5);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, 5);
         } else if (work->mHeightLevel < heightLevelCount) {
-            SetPictureCell(gRollDoughPictures.mFramePicture, 6);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, 6);
         } else if (widthLevel < widthLevelCount) {
-            SetPictureCell(gRollDoughPictures.mFramePicture, 0xb);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, 0xb);
         }
         if (work->mWidthLevel < widthLevelCount || work->mHeightLevel < heightLevelCount) {
-            gRollDoughPictures.mFramePicture->mX = 0x80;
+            gRollDoughPictures.mArrowPicture->mX = 0x80;
         } else {
-            gRollDoughPictures.mFramePicture->mX = -0xc8;
+            gRollDoughPictures.mArrowPicture->mX = -0xc8;
         }
         flags = work->mFlags;
         if ((flags & ROLL_DOUGH_FLAG_MIN_END) != 0) {
@@ -349,13 +349,13 @@ void RollDoughRollSideways(void) {
         if (level < widthLevelCount) {
             doubledWidth =
                 gRollDoughPictures.mDoughPicture->mScaleX * (gRollDoughLayouts[gRollDoughVariant].mHalfWidth << 1);
-            if ((u16) (doubledWidth / 0x1000) >= gRollDoughPictures.mFramePicture->mWidth) {
+            if ((u16) (doubledWidth / 0x1000) >= gRollDoughPictures.mArrowPicture->mWidth) {
                 work->mWidthLevel = level + 1;
                 nextLevel = work->mWidthLevel;
                 if (nextLevel >= widthLevelCount) {
-                    gRollDoughPictures.mFramePicture->mX = -0xc8;
+                    gRollDoughPictures.mArrowPicture->mX = -0xc8;
                 } else {
-                    SetPictureCell(gRollDoughPictures.mFramePicture, nextLevel + 0xb);
+                    SetPictureCell(gRollDoughPictures.mArrowPicture, nextLevel + 0xb);
                 }
             }
         }
@@ -412,16 +412,16 @@ void RollDoughRollUpDown(void) {
         gRollDoughPictures.mPinPicture->mX = -0xc8;
         widthLevel = work->mWidthLevel;
         if (widthLevel < widthLevelCount && work->mHeightLevel < heightLevelCount) {
-            SetPictureCell(gRollDoughPictures.mFramePicture, 5);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, 5);
         } else if (work->mHeightLevel < heightLevelCount) {
-            SetPictureCell(gRollDoughPictures.mFramePicture, 6);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, 6);
         } else if (widthLevel < widthLevelCount) {
-            SetPictureCell(gRollDoughPictures.mFramePicture, 0xb);
+            SetPictureCell(gRollDoughPictures.mArrowPicture, 0xb);
         }
         if (work->mWidthLevel < widthLevelCount || work->mHeightLevel < heightLevelCount) {
-            gRollDoughPictures.mFramePicture->mX = 0x80;
+            gRollDoughPictures.mArrowPicture->mX = 0x80;
         } else {
-            gRollDoughPictures.mFramePicture->mX = -0xc8;
+            gRollDoughPictures.mArrowPicture->mX = -0xc8;
         }
         flags = work->mFlags;
         if ((flags & ROLL_DOUGH_FLAG_MIN_END) != 0) {
@@ -454,13 +454,13 @@ void RollDoughRollUpDown(void) {
         if (level < heightLevelCount) {
             doubledHeight =
                 gRollDoughPictures.mDoughPicture->mScaleY * (gRollDoughLayouts[gRollDoughVariant].mHalfHeight << 1);
-            if ((u16) (doubledHeight / 0x1000) >= gRollDoughPictures.mFramePicture->mHeight) {
+            if ((u16) (doubledHeight / 0x1000) >= gRollDoughPictures.mArrowPicture->mHeight) {
                 work->mHeightLevel = level + 1;
                 nextLevel = work->mHeightLevel;
                 if (nextLevel >= heightLevelCount) {
-                    gRollDoughPictures.mFramePicture->mX = -0xc8;
+                    gRollDoughPictures.mArrowPicture->mX = -0xc8;
                 } else {
-                    SetPictureCell(gRollDoughPictures.mFramePicture, nextLevel + 6);
+                    SetPictureCell(gRollDoughPictures.mArrowPicture, nextLevel + 6);
                 }
             }
         }

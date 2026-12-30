@@ -69,8 +69,8 @@ struct PanFryEggPictures {
     /* 008 */ struct Picture *mJudgePicture;
     /* 00c */ struct Picture *mTargetPicture;
     /* 010 */ u8 pad_10[0xa0];
-    /* 0b0 */ struct Picture *mUnk_b0;
-    /* 0b4 */ struct Picture *mUnk_b4;
+    /* 0b0 */ struct Picture *mGaugePicture;
+    /* 0b4 */ struct Picture *mGaugeFramePicture;
     /* 0b8 */ u8 pad_b8[0x18];
     /* 0d0 */ struct Picture *mHandlePicture;
     /* 0d4 */ struct Picture *mHeatLowerLeft;

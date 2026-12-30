@@ -92,14 +92,14 @@ void CreateCookUPictures(s32 flags) {
     LoadPictureFiles(names, &gCookUFiles);
     LoadPictureFiles(&messNames, &gMess02Files);
     LoadPaletteRange(1, 2, 5, 3, "data/com/obj/cook_U_oj00.NCLR");
-    gCookUPictures.mUnk_00 = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, 0, -1, 0);
-    PlacePicture(gCookUPictures.mUnk_00, 0x80, 0x60, 1);
-    gCookUPictures.mUnk_08 = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 4, 0);
-    PlacePicture(gCookUPictures.mUnk_08, 0x80, 0x60, 1);
-    gCookUPictures.mUnk_0c = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 5, 0);
-    PlacePicture(gCookUPictures.mUnk_0c, 0x80, 0x60, 1);
-    gCookUPictures.mUnk_10 = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 3, PICTURE_KEEP_LOOK);
-    PlacePicture(gCookUPictures.mUnk_10, 0x80, 0x60, 2);
+    gCookUPictures.mClockPlateSprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, 0, -1, 0);
+    PlacePicture(gCookUPictures.mClockPlateSprite, 0x80, 0x60, 1);
+    gCookUPictures.mForkSprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 4, 0);
+    PlacePicture(gCookUPictures.mForkSprite, 0x80, 0x60, 1);
+    gCookUPictures.mKnifeSprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 5, 0);
+    PlacePicture(gCookUPictures.mKnifeSprite, 0x80, 0x60, 1);
+    gCookUPictures.mEyeSprite = CreatePicture(PICTURE_KIND_SUB, &gCookUFiles, -1, 3, PICTURE_KEEP_LOOK);
+    PlacePicture(gCookUPictures.mEyeSprite, 0x80, 0x60, 2);
     gCookUFlags = flags;
     AddTask(NopCookUTask, 0x15)->mExitCallback = ExitCookUTask;
 }
@@ -353,7 +353,7 @@ void ExitCookUTask(void) {
     struct Picture **sprite;
 
     i = 0;
-    sprite = &gCookUPictures.mUnk_00;
+    sprite = &gCookUPictures.mClockPlateSprite;
     gClockState = i;
     do {
         FreePictureAndClearPointer(sprite);
@@ -379,9 +379,9 @@ void FreeCookUPictures(void) {
         }
     }
     FreePictureAndClearPointer((struct Picture **) (&gCookUPictures));
-    FreePictureAndClearPointer(&gCookUPictures.mUnk_08);
-    FreePictureAndClearPointer(&gCookUPictures.mUnk_0c);
-    FreePictureAndClearPointer(&gCookUPictures.mUnk_10);
+    FreePictureAndClearPointer(&gCookUPictures.mForkSprite);
+    FreePictureAndClearPointer(&gCookUPictures.mKnifeSprite);
+    FreePictureAndClearPointer(&gCookUPictures.mEyeSprite);
 }
 
 void SetPictureFileNumber(struct PictureFileNames *names, s32 numberPos, s32 number) {

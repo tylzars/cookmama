@@ -395,7 +395,7 @@ void UploadBgChars(s32 bgIndex, struct CharsData *chars, struct CharPosition *po
 
     offset = 0;
     if (position) {
-        s32 tiles = position->mUnk_02 * position->mUnk_04;
+        s32 tiles = position->mRow * position->mCharsPerRow;
         s32 tileBytes = chars->mTexFormat == QUAD_TEX_PLTT256 ? 0x40 : 0x20;
 
         offset = tiles * tileBytes;

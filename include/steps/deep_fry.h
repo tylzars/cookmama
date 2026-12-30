@@ -59,23 +59,23 @@ struct DeepFryWork {
 
 struct DeepFryPictures {
     /* 00 */ struct Picture *mPictures[10];
-    /* 28 */ struct Picture *mUnk_28;
-    /* 2c */ struct Picture *mUnk_2c;
-    /* 30 */ struct Picture *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
-    /* 38 */ struct Picture *mUnk_38;
+    /* 28 */ struct Picture *mPanFrontPicture;
+    /* 2c */ struct Picture *mHeatLowerLeft;
+    /* 30 */ struct Picture *mHeatLowerRight;
+    /* 34 */ struct Picture *mHeatOuterLeft;
+    /* 38 */ struct Picture *mHeatOuterRight;
     /* 3c */ s32 pad_3c[20];
     /* 8c */ struct Picture *mPanPicture;
-    /* 90 */ struct Picture *mUnk_90;
-    /* 94 */ struct Picture *mUnk_94;
-    /* 98 */ struct Picture *mUnk_98;
+    /* 90 */ struct Picture *mLeftBubblesPicture;
+    /* 94 */ struct Picture *mRightBubblesPicture;
+    /* 98 */ struct Picture *mMiddleBubblesPicture;
     /* 9c */ struct Picture *mSplashPicture;
-    /* a0 */ struct Picture *mUnk_a0[2];
+    /* a0 */ struct Picture *mRackPictures[2];
     /* a8 */ struct Picture *mServeEffectPicture;
     /* ac */ s32 pad_ac[1];
     /* b0 */ struct Picture *mSupplyPicture;
     /* b4 */ struct Picture *mServePicture;
-    /* b8 */ struct Picture *mUnk_b8;
+    /* b8 */ struct Picture *mOilPicture;
     /* bc */ struct Picture *mSupplyCountPicture;
 };
 

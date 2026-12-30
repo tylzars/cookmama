@@ -7,7 +7,7 @@
 
 void MBi_ClearSendStatus(void) {
     mbss.mUnk_0d = 0;
-    mbss.mUnk_0e = 0;
+    mbss.mSeqNoVolat = 0;
     mbss.mFlagmentNo = 0;
     mbss.mFlagmentMaxNum = 0;
     mbss.mNextSequence = 0;
@@ -61,7 +61,7 @@ u32 MBi_ReadyBeaconSendStatus(void) {
     }
     mbss.mCurrent = entry;
     MBi_ClearSendStatus();
-    mbss.mUnk_0e = mbss.mCurrent->mSeqNoVolat;
+    mbss.mSeqNoVolat = mbss.mCurrent->mSeqNoVolat;
     mbss.mState = GAME_INFO_SEND_STATE_INIT_FIXED;
     return TRUE;
 }
@@ -101,7 +101,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     gGameInfoBlock.mFlagmentMaxNum = mbss.mFlagmentMaxNum;
     gGameInfoBlock.mDataAttr = mbss.mCurrent->mDataAttr;
     gGameInfoBlock.mSeqNoFixed = mbss.mCurrent->mSeqNoFixed;
-    gGameInfoBlock.mSeqNoVolat = mbss.mUnk_0e;
+    gGameInfoBlock.mSeqNoVolat = mbss.mSeqNoVolat;
     gGameInfoBlock.mGgid = mbss.mCurrent->mGgid;
     gGameInfoBlock.mFileNo = mbss.mCurrent->mFileNo;
     gGameInfoBlock.mSequence = mbss.mNextSequence++;
@@ -118,6 +118,6 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
 
 void MBi_InitSendVolatBeacon(void) {
     mbss.mCurrent->mBroadcastedPlayerFlag = 1;
-    mbss.mUnk_0e = mbss.mCurrent->mSeqNoVolat;
+    mbss.mSeqNoVolat = mbss.mCurrent->mSeqNoVolat;
     mbss.mState = GAME_INFO_SEND_STATE_SEND_VOLATILE;
 }

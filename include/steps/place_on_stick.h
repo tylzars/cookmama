@@ -14,7 +14,7 @@ struct PictureFiles;
 
 struct PlaceOnStickPictures {
     /* 000 */ struct Picture *mPictures[66];
-    /* 108 */ struct Picture *mUnk_108;
+    /* 108 */ struct Picture *mTrayPicture;
     /* 10c */ struct Picture *mPromptPicture;
 };
 

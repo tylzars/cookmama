@@ -383,7 +383,7 @@ s32 PrintResultRecipeName(void) {
 }
 
 void StartResultEffects(s32 score) {
-    struct Task *effectWork;
+    struct ResultEffectWork *effectWork;
     s32 effectIndex;
     s32 effectCount;
 
@@ -393,10 +393,10 @@ void StartResultEffects(s32 score) {
         return;
     }
     do {
-        effectWork = AddTask(AdvanceResultEffect, 0x10);
-        effectWork->mUnk_24 = effectIndex;
+        effectWork = (struct ResultEffectWork *) AddTask(AdvanceResultEffect, 0x10);
+        effectWork->mIndex = effectIndex;
         effectIndex++;
-        effectWork->mUnk_28 = effectCount;
+        effectWork->mCount = effectCount;
     } while (effectIndex < effectCount);
 }
 

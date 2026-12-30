@@ -64,10 +64,10 @@ struct StewPictureSet {
     /* 000 */ struct Picture *mJudgePicture;
     /* 004 */ struct Picture *mTargetPicture;
     /* 008 */ s32 pad_08[40];
-    /* 0a8 */ struct Picture *mUnk_a8;
-    /* 0ac */ struct Picture *mUnk_ac;
-    /* 0b0 */ struct Picture *mUnk_b0;
-    /* 0b4 */ struct Picture *mUnk_b4;
+    /* 0a8 */ struct Picture *mGaugePicture;
+    /* 0ac */ struct Picture *mGaugeFramePicture;
+    /* 0b0 */ struct Picture *mPotPicture;
+    /* 0b4 */ struct Picture *mPotBackPicture;
     /* 0b8 */ struct Picture *mHeatLowerLeft;
     /* 0bc */ struct Picture *mHeatLowerRight;
     /* 0c0 */ struct Picture *mHeatOuterLeft;

@@ -157,7 +157,7 @@ void RollSushiStart(void) {
 void RollSushiCreatePictures(void) {
     struct RollSushiWork *work;
     struct Picture *picture;
-    struct Task *item;
+    struct RollSushiItemWork *item;
     s32 i;
 
     work = GetCurrentTask();
@@ -202,18 +202,18 @@ void RollSushiCreatePictures(void) {
         work->mRollPictures[i + 6]->mAlpha = 0;
     }
     for (i = 0; i < 6; i++) {
-        item = AddTask(RollSushiItemInit, 0x11);
-        item->mUnk_20 = work;
-        item->mUnk_24 = i;
-        item->mUnk_28 = ROLL_SUSHI_KIND_SEAWEED;
-        item = AddTask(RollSushiItemInit, 0x11);
-        item->mUnk_20 = work;
-        item->mUnk_24 = i;
-        item->mUnk_28 = ROLL_SUSHI_KIND_FIRST_FILLING;
-        item = AddTask(RollSushiItemInit, 0x11);
-        item->mUnk_20 = work;
-        item->mUnk_24 = i;
-        item->mUnk_28 = ROLL_SUSHI_KIND_SECOND_FILLING;
+        item = (struct RollSushiItemWork *) AddTask(RollSushiItemInit, 0x11);
+        item->mRollWork = work;
+        item->mIndex = i;
+        item->mKind = ROLL_SUSHI_KIND_SEAWEED;
+        item = (struct RollSushiItemWork *) AddTask(RollSushiItemInit, 0x11);
+        item->mRollWork = work;
+        item->mIndex = i;
+        item->mKind = ROLL_SUSHI_KIND_FIRST_FILLING;
+        item = (struct RollSushiItemWork *) AddTask(RollSushiItemInit, 0x11);
+        item->mRollWork = work;
+        item->mIndex = i;
+        item->mKind = ROLL_SUSHI_KIND_SECOND_FILLING;
     }
 }
 

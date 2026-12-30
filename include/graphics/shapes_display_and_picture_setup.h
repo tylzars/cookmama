@@ -15,8 +15,8 @@ struct Shape {
     /* 0a */ s16 mRight;
     /* 0c */ s16 mBottom;
     /* 0e */ s16 mPolygonId;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 10 */ u16 mScaleX;
+    /* 12 */ u16 mScaleY;
     /* 14 */ s32 pad_14[2];
     /* 1c */ u16 mAlpha;
     /* 1e */ u16 mTopLeftColor;

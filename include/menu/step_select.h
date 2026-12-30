@@ -178,11 +178,11 @@ struct StepSelectWork {
     /* 24 */ void (*mNextSceneFunc)();
     /* 28 */ s32 pad_28[1];
     /* 2c */ struct Picture *mOpenClosePicture;
-    /* 30 */ struct Picture *mUnk_30;
-    /* 34 */ struct Picture *mUnk_34;
-    /* 38 */ struct Picture *mUnk_38;
+    /* 30 */ struct Picture *mLeftOpenClosePicture;
+    /* 34 */ struct Picture *mCounterPicture;
+    /* 38 */ struct Picture *mBoardPicture;
     /* 3c */ struct Picture *mRecipeChangePicture;
-    /* 40 */ struct Picture *mUnk_40;
+    /* 40 */ struct Picture *mEyePicture;
     /* 44 */ struct Picture *mIntroPicture;
     /* 48 */ struct Picture *mAfterIntroPicture;
 };

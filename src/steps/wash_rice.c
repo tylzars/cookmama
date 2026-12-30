@@ -68,7 +68,7 @@ void WashRiceInit(void) {
     AddTask(UpdateKeys, 5);
     AddCommonTasks(TRUE);
     RequestNextScene(NULL);
-    AddTask(WashRiceStart, 0x10)->mUnk_30 = work->mMode;
+    ((struct WashRiceWork *) AddTask(WashRiceStart, 0x10))->mMode = work->mMode;
     work->mUpdateCallback = UpdateSceneRequest;
     work->mExitCallback = WashRiceExit;
     SetDisplaysOn(1);
@@ -229,16 +229,16 @@ void WashRiceCreateUpperPictures(void) {
 
     PrintStepTitle(&gWashRiceFiles[4]);
     firstPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceFiles[2], 0, -1, 0);
-    gWashRicePictures.mUnk_44 = firstPicture;
+    gWashRicePictures.mGaugePicture = firstPicture;
     PlacePicture(firstPicture, 0x80, 0x60, 2);
     secondPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceFiles[2], 1, -1, 0);
-    gWashRicePictures.mUnk_70 = secondPicture;
+    gWashRicePictures.mGaugeFramePicture = secondPicture;
     PlacePicture(secondPicture, 0x80, 0x78, 1);
     indicatorPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceFiles[2], -1, 0, 0);
     gWashRicePictures.mIndicatorPicture = indicatorPicture;
     PlacePicture(indicatorPicture, 0x10, 0xb4, 0);
     lastPicture = CreatePicture(PICTURE_KIND_SUB, &gWashRiceFiles[2], 0x1c, -1, 0);
-    gWashRicePictures.mUnk_90 = lastPicture;
+    gWashRicePictures.mGaugeZonesPicture = lastPicture;
     PlacePicture(lastPicture, 0x80, 0x60, 1);
 }
 

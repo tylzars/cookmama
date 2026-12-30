@@ -653,7 +653,7 @@ void PeelPotatoAddPuffs(s32 signedIndex) {
         puff->mPriority = 0;
         puff->mScaleY = 0;
         puff->mScaleX = puff->mScaleY;
-        AddTask(AdvancePeelPotatoPuff, 0x11)->mUnk_1c = (s32 *) puff;
+        ((struct PeelPotatoPuffWork *) AddTask(AdvancePeelPotatoPuff, 0x11))->mPicture = puff;
         i++;
     } while (i < count);
 }

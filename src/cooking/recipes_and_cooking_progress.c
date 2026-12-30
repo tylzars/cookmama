@@ -5748,7 +5748,7 @@ struct CookingState *GetCooking(void) {
 struct Recipe *GetRecipe(s32 recipeId) {
     gRecipes[recipeId].mName = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mName;
     gRecipes[recipeId].mNameQuestion = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mNameQuestion;
-    gRecipes[recipeId].mUnk_0c = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mUnk_08;
+    gRecipes[recipeId].mAltName = gRecipeTexts[recipeId].mLanguages[GetLanguage()].mAltName;
     return &gRecipes[recipeId];
 }
 

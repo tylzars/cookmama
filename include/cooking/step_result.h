@@ -24,7 +24,7 @@ struct StepResultWork {
     /* 38 */ struct Picture *mOj01Picture;
     /* 3c */ struct Picture *mLeadInPicture;
     /* 40 */ struct Picture *mResultAnimPicture;
-    /* 44 */ struct Picture *mUnk_44;
+    /* 44 */ struct Picture *mSparklePicture;
     /* 48 */ struct Picture *mResultPicture;
 };
 

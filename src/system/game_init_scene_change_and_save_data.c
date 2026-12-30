@@ -23,7 +23,7 @@ void InitGame(void) {
 
 void FadeOutToNextScene(void) {
     struct SceneTask *work;
-    struct Task *task;
+    struct NextSceneTask *task;
 
     work = GetCurrentTask();
     if (IsFadingIn() != 0) {
@@ -37,10 +37,10 @@ void FadeOutToNextScene(void) {
     if (work->mNextSceneFunc == NULL) {
         return;
     }
-    task = AddTask(StartNextScene, 0xff02);
-    task->mUnk_20 = work->mNextSceneFunc;
+    task = (struct NextSceneTask *) AddTask(StartNextScene, 0xff02);
+    task->mNextSceneFunc = work->mNextSceneFunc;
     if (WriteChangedSaveData() != 0) {
-        task->mUnk_20 = SetupSaveWriteErrorScreen;
+        task->mNextSceneFunc = SetupSaveWriteErrorScreen;
     }
 }
 
@@ -75,7 +75,7 @@ BOOL IsSaveDataValid(void) {
     s32 crc;
 
     save = GetSaveData();
-    crc = GetCRC16(0, save->mUnk_02, GetSaveDataSize() - 2);
+    crc = GetCRC16(0, save->mCrcStart, GetSaveDataSize() - 2);
     if (GetSaveData()->mMagic == SAVE_DATA_MAGIC) {
         return crc == GetSaveData()->mCrc;
     }

@@ -222,7 +222,7 @@ void TenderizePlay(void) {
     struct TenderizeWork *work;
     struct TouchState *touch;
     s32 i;
-    struct Task *task;
+    struct TenderizeHitWork *task;
     struct CookingState *cooking;
     s32 stageIndex;
     s32 lastStage;
@@ -255,14 +255,14 @@ void TenderizePlay(void) {
                              (s16) (touch->mY - 0x28), (s16) (work->mDropIndex + 1));
                 PlaySoundEffect(0x33);
             }
-            task = AddTask(AdvanceTenderizeHit, 0x15);
+            task = (struct TenderizeHitWork *) AddTask(AdvanceTenderizeHit, 0x15);
             task->mUnk_24 = 0;
-            task->mUnk_28 = 0;
-            task->mUnk_30 = work->mDropIndex;
-            task->mUnk_2c = &work->mProgress;
-            task->mUnk_32 = i;
-            task->mUnk_34 = &work->mDropCount;
-            task->mUnk_38 = work->mGoal;
+            task->mHitFrames = 0;
+            task->mDropIndex = work->mDropIndex;
+            task->mProgress = &work->mProgress;
+            task->mSpotIndex = i;
+            task->mDropCount = &work->mDropCount;
+            task->mGoal = work->mGoal;
             work->mDropIndex = (work->mDropIndex + 1) % 6;
             work->mDropCount = work->mDropCount + 1;
             break;

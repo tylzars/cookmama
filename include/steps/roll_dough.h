@@ -30,8 +30,8 @@ struct RollDoughLayout {
 struct RollDoughPictures {
     /* 0 */ struct Picture *mDoughPicture;
     /* 4 */ struct Picture *mPinPicture;
-    /* 8 */ struct Picture *mFramePicture;
-    /* c */ struct Picture *mUnk_0c;
+    /* 8 */ struct Picture *mArrowPicture;
+    /* c */ struct Picture *mOutlinePicture;
 };
 
 struct RollDoughWork {

@@ -277,7 +277,7 @@ void AdvanceSushiRiceCircle(void) {
 
     work = GetCurrentTask();
     if (work->mStateFrames == 0) {
-        AddTask(AdvanceSushiRiceButtonShow, 0x11)->mUnk_20 = work;
+        ((struct SushiRiceButtonWork *) AddTask(AdvanceSushiRiceButtonShow, 0x11))->mRiceWork = work;
         work->mStateFrames = 1;
     }
     if (work->mStrokeCount != 0) {
@@ -602,7 +602,7 @@ void AdvanceSushiRiceButtonWait(void) {
         return;
     }
     PlaySoundEffect(0x40);
-    AddTask(SushiRiceCirclerInit, 0x11)->mUnk_20 = work->mRiceWork;
+    ((struct SushiRiceCirclerWork *) AddTask(SushiRiceCirclerInit, 0x11))->mRiceWork = work->mRiceWork;
     work->mRemoveRequested = TRUE;
 }
 

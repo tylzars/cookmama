@@ -200,7 +200,7 @@ typedef union RTCRawData {
 typedef struct OSSystemWork {
     /* 000 */ u32 mUnk_000;
     /* 004 */ u8 mUnk_004[0xc];
-    /* 010 */ u16 mUnk_010;
+    /* 010 */ u16 mDebuggerSwitch;
     /* 012 */ u8 mUnk_012[2];
     /* 014 */ u16 mUnk_014;
     /* 016 */ u8 mUnk_016[0xa];

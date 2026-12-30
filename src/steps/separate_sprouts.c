@@ -198,7 +198,7 @@ void AddSeparateSproutsTasks(void) {
     s32 i;
     struct CookingState *cooking;
     s32 count;
-    struct Task *item;
+    struct SeparateSproutsItemWork *item;
 
     cooking = GetCooking();
     gSeparateSproutsDoneCount = 0;
@@ -206,9 +206,9 @@ void AddSeparateSproutsTasks(void) {
     gSeparateSproutsRemaining = count;
     gSeparateSproutsCount = count;
     for (i = 0; i < gSeparateSproutsRemaining; i++) {
-        item = AddTask(AdvanceSeparateSproutsItem, 0x10);
-        item->mUnk_24 = i;
-        item->mUnk_28 = gSeparateSproutsRemaining;
+        item = (struct SeparateSproutsItemWork *) AddTask(AdvanceSeparateSproutsItem, 0x10);
+        item->mIndex = i;
+        item->mCount = gSeparateSproutsRemaining;
     }
     AddTask(AdvanceSeparateSproutsHint, 0x10);
 }

@@ -44,7 +44,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
             searchFile.mArg.e.mSkipString = TRUE;
             if (FSi_TranslateCommand(&searchFile, 3) == 0) {
                 do {
-                    if (entry.mIsDirectory == 0 && entry.mUnk_00.d.mId.mFileId == fileIdOrByteCount) {
+                    if (entry.mIsDirectory == 0 && entry.mId.d.mId.mFileId == fileIdOrByteCount) {
                         dirId = searchFile.mProp.h.mOwnId;
                         break;
                     }
@@ -82,7 +82,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
                 searchFile.mArg.e.mSkipString = TRUE;
                 if (FSi_TranslateCommand(&searchFile, 3) == 0) {
                     do {
-                        if (entry.mIsDirectory != 0 && entry.mUnk_00.h.mOwnId == parent) {
+                        if (entry.mIsDirectory != 0 && entry.mId.h.mOwnId == parent) {
                             totalLen = totalLen + (entry.mNameLength + 1);
                             break;
                         }
@@ -122,7 +122,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
         searchFile.mArg.e.mSkipString = FALSE;
         if (FSi_TranslateCommand(&searchFile, 3) == 0) {
             do {
-                if (entry.mIsDirectory == 0 && entry.mUnk_00.d.mId.mFileId == fileIdOrByteCount) {
+                if (entry.mIsDirectory == 0 && entry.mId.d.mId.mFileId == fileIdOrByteCount) {
                     break;
                 }
             } while (FSi_TranslateCommand(&searchFile, 3) == 0);
@@ -143,7 +143,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
             len = len - 1;
             if (FSi_TranslateCommand(&searchFile, 3) == 0) {
                 do {
-                    if (entry.mIsDirectory != 0 && entry.mUnk_00.h.mOwnId == dirId) {
+                    if (entry.mIsDirectory != 0 && entry.mId.h.mOwnId == dirId) {
                         u32 nameLength = entry.mNameLength;
                         MI_CpuCopy8(entry.mName, buf + len - nameLength, nameLength);
                         len = len - nameLength;

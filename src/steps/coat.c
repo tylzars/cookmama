@@ -199,7 +199,7 @@ void CoatCreatePictures(void) {
     s32 i;
 
     back = CreatePicture(PICTURE_KIND_3D_CELL, &gCoatFiles[0], 0, -1, 0);
-    gCoatPictures.mUnk_38 = back;
+    gCoatPictures.mCoatingPicture = back;
     PlacePicture(back, 0x80, 0x60, 0xa);
     for (i = 0; i < 6; i++) {
         slot = i + 8;

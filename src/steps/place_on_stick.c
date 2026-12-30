@@ -268,8 +268,8 @@ void PlaceOnStickCreatePictures(void) {
                          gPlaceOnStickPictures.mPictures[stick + 0x3c]->mX, (s16) (0x78 - i * 0x14), 1);
         }
     }
-    gPlaceOnStickPictures.mUnk_108 = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickFiles[0], 1, -1, 0);
-    PlacePicture(gPlaceOnStickPictures.mUnk_108, 0xf2, 0x60, 0x14);
+    gPlaceOnStickPictures.mTrayPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickFiles[0], 1, -1, 0);
+    PlacePicture(gPlaceOnStickPictures.mTrayPicture, 0xf2, 0x60, 0x14);
     gPlaceOnStickPictures.mPromptPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gPlaceOnStickFiles[0], 4, -1, 0);
     PlacePicture(gPlaceOnStickPictures.mPromptPicture, 0x80, 0xc8, 0xa);
 }

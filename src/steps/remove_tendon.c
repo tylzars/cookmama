@@ -333,7 +333,7 @@ void RemoveTendonPlay(void) {
                     gRemoveTendonTendons[i].mFlags |= REMOVE_TENDON_CUT;
                     work->mFlags |= REMOVE_TENDON_WAIT_RELEASE;
                     work->mCutCount++;
-                    AddTask(RemoveTendonCreateCutPicture, 0x15)->mUnk_24 = i;
+                    ((struct RemoveTendonCutWork *) AddTask(RemoveTendonCreateCutPicture, 0x15))->mTendonIndex = i;
                     break;
                 }
             }

@@ -20,14 +20,14 @@ struct InfoPagesWork {
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
     /* 24 */ s32 mPageIndex;
-    /* 28 */ struct Picture *mUnk_28;
+    /* 28 */ struct Picture *mValancePicture;
     /* 2c */ struct Picture *mTurnPicture;
     /* 30 */ struct Picture *mTurnPicture2;
     /* 34 */ struct Picture *mPagePicture;
     /* 38 */ s32 pad_38[4];
-    /* 48 */ struct Picture *mUnk_48;
-    /* 4c */ struct Picture *mUnk_4c;
-    /* 50 */ struct Picture *mUnk_50;
+    /* 48 */ struct Picture *mBannerPicture;
+    /* 4c */ struct Picture *mMamaPicture;
+    /* 50 */ struct Picture *mKitchenPicture;
 };
 
 struct LinkLevelIconWork {

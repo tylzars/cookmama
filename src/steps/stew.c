@@ -687,10 +687,10 @@ void StewCreateNotePictures(void) {
     files = GetCookUFiles();
     PrintStepTitle(&gStewFiles[5]);
     back = CreatePicture(PICTURE_KIND_SUB, &gStewFiles[3], 0, -1, 0);
-    (*(struct StewPictureSet *) gStewPictures).mUnk_a8 = back;
+    (*(struct StewPictureSet *) gStewPictures).mGaugePicture = back;
     PlacePicture(back, 0x80, 0x60, 2);
     front = CreatePicture(PICTURE_KIND_SUB, &gStewFiles[3], 1, -1, 0);
-    (*(struct StewPictureSet *) gStewPictures).mUnk_ac = front;
+    (*(struct StewPictureSet *) gStewPictures).mGaugeFramePicture = front;
     PlacePicture(front, 0x80, 0x60, 0);
     target = CreatePicture(PICTURE_KIND_SUB, &gStewFiles[3], -1, 0, 0);
     (*(struct StewPictureSet *) gStewPictures).mTargetPicture = target;
@@ -736,21 +736,21 @@ void StewCreatePictures(void) {
     offsetY = potKind != 2 ? 0 : 0x10;
     if (potKind == 0) {
         zeroFront = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[0], 4, -1, 0);
-        (*(struct StewPictureSet *) gStewPictures).mUnk_b0 = zeroFront;
+        (*(struct StewPictureSet *) gStewPictures).mPotPicture = zeroFront;
         PlacePicture(zeroFront, 0x81, 0x3f, 3);
         zeroBack = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[0], 3, -1, 0);
-        (*(struct StewPictureSet *) gStewPictures).mUnk_b4 = zeroBack;
+        (*(struct StewPictureSet *) gStewPictures).mPotBackPicture = zeroBack;
         PlacePicture(zeroBack, 0x81, 0x3f, 0x28);
     } else if (potKind == 1) {
         oneBack = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[0], 2, -1, 0);
-        (*(struct StewPictureSet *) gStewPictures).mUnk_b0 = oneBack;
+        (*(struct StewPictureSet *) gStewPictures).mPotPicture = oneBack;
         PlacePicture(oneBack, 0x81, 0x47, 0x28);
     } else {
         twoFront = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[2], 2, -1, 0);
-        (*(struct StewPictureSet *) gStewPictures).mUnk_b0 = twoFront;
+        (*(struct StewPictureSet *) gStewPictures).mPotPicture = twoFront;
         PlacePicture(twoFront, 0x81, 0x3f, 3);
         twoBack = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[2], 1, -1, 0);
-        (*(struct StewPictureSet *) gStewPictures).mUnk_b4 = twoBack;
+        (*(struct StewPictureSet *) gStewPictures).mPotBackPicture = twoBack;
         PlacePicture(twoBack, 0x81, 0x3f, 0x28);
     }
     track = CreatePicture(PICTURE_KIND_3D_CELL, &gStewFiles[0], 1, -1, 0);

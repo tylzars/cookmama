@@ -7,9 +7,15 @@
 #define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
 
 typedef struct CTRDGLockByProc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mLocked;
+    /* 04 */ u32 mIrq;
 } CTRDGLockByProc;
+
+// The access times of the slot while they are changed for a check.
+typedef struct CTRDGRomCycle {
+    /* 0 */ u32 mFirstAccess;
+    /* 4 */ u32 mSecondAccess;
+} CTRDGRomCycle;
 
 typedef union CartridgeHeaderBuffer {
     struct {
@@ -34,8 +40,8 @@ extern s32 (*CTRDG_UserCallback)(s32);
 void CTRDGi_SendtoPxi(u32 data);
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
-void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle);
-void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle);
+void CTRDGi_RestoreAccessCycle(CTRDGRomCycle *savedCycle);
+void CTRDGi_ChangeLatestAccessCycle(CTRDGRomCycle *savedCycle);
 BOOL CTRDG_IsExisting(void);
 void CTRDGi_InitCommon(void);
 void CTRDG_TerminateForPulledOut(void);

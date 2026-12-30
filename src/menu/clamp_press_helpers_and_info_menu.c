@@ -330,9 +330,9 @@ void AdvanceInfoMenu(void) {
             gInfoMenuState = INFO_SCREEN_OPENING;
             CreateInfoMenuPictures(task);
             AddTask(AdvanceInfoMenuPrompt, 0x10);
-            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = INFO_BUTTON_BACK;
-            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = INFO_BUTTON_YES;
-            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = INFO_BUTTON_NO;
+            ((struct MenuButtonWork *) AddTask(AdvanceInfoMenuButton, 0x10))->mKind = INFO_BUTTON_BACK;
+            ((struct MenuButtonWork *) AddTask(AdvanceInfoMenuButton, 0x10))->mKind = INFO_BUTTON_YES;
+            ((struct MenuButtonWork *) AddTask(AdvanceInfoMenuButton, 0x10))->mKind = INFO_BUTTON_NO;
             task->mState = task->mState + 1;
             break;
         case INFO_MENU_STATE_WAIT_FADE:
@@ -340,9 +340,9 @@ void AdvanceInfoMenu(void) {
                 return;
             }
             SetPictureAnimSpeed(task->mModePicture, 0x1000);
-            SetPictureAnimSpeed(task->mUnk_4c, 0x1000);
+            SetPictureAnimSpeed(task->mKitchenPicture, 0x1000);
             SetPictureAnimSpeed(task->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(task->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(task->mLeftOpenClosePicture, 0x2000);
             PlaySoundEffect(5);
             task->mState = task->mState + 1;
             break;
@@ -368,9 +368,9 @@ void AdvanceInfoMenu(void) {
             }
             gInfoMenuState = INFO_SCREEN_CLOSING;
             RestartPictureAnim(3, task->mOpenClosePicture);
-            RestartPictureAnim(3, task->mUnk_2c);
+            RestartPictureAnim(3, task->mLeftOpenClosePicture);
             SetPictureAnimSpeed(task->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(task->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(task->mLeftOpenClosePicture, 0x2000);
             task->mStateFrames = 0;
             task->mState = INFO_MENU_STATE_CLOSE;
             PlaySoundEffect(0x16);
@@ -394,7 +394,7 @@ void AdvanceInfoMenu(void) {
                     case INFO_MENU_PICK_SINGLE_STEP:
                         PlaySoundEffect(5);
                         RestartPictureAnim(1, task->mOpenClosePicture);
-                        RestartPictureAnim(1, task->mUnk_2c);
+                        RestartPictureAnim(1, task->mLeftOpenClosePicture);
                         gInfoMenuCloseRequested = FALSE;
                         if (gInfoMenuPick == INFO_MENU_PICK_SINGLE_STEP) {
                             AddTask(AdvanceSingleStepDetail, 0x10);
@@ -422,7 +422,7 @@ void AdvanceInfoMenu(void) {
             }
             PlaySoundEffect(5);
             RestartPictureAnim(1, task->mOpenClosePicture);
-            RestartPictureAnim(1, task->mUnk_2c);
+            RestartPictureAnim(1, task->mLeftOpenClosePicture);
             gInfoMenuCloseRequested = FALSE;
             gInfoMenuState = INFO_SCREEN_REOPENING;
             task->mState = INFO_MENU_STATE_OPEN;
@@ -431,14 +431,14 @@ void AdvanceInfoMenu(void) {
 }
 
 void CreateInfoMenuPictures(struct InfoMenuWork *task) {
-    task->mUnk_24 = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, 4, -1, 0);
-    PlacePicture(task->mUnk_24, 0x80, 0x60, 0x1d);
+    task->mValancePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, 4, -1, 0);
+    PlacePicture(task->mValancePicture, 0x80, 0x60, 0x1d);
     task->mOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 0, 0);
     PlacePicture(task->mOpenClosePicture, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(task->mOpenClosePicture, 0);
-    task->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 1, 0);
-    PlacePicture(task->mUnk_2c, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(task->mUnk_2c, 0);
+    task->mLeftOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 1, 0);
+    PlacePicture(task->mLeftOpenClosePicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(task->mLeftOpenClosePicture, 0);
     if (gInfoMenuMode == 0) {
         task->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 3, 0);
     } else {
@@ -447,10 +447,10 @@ void CreateInfoMenuPictures(struct InfoMenuWork *task) {
     PlacePicture(task->mModePicture, 0x80, 0x60, 2);
     task->mEyePicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[4], -1, 0, PICTURE_KEEP_LOOK);
     PlacePicture(task->mEyePicture, 0x80, 0x60, 0);
-    task->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 0, 0);
-    PlacePicture(task->mUnk_4c, 0x80, 0x60, 3);
+    task->mKitchenPicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], -1, 0, 0);
+    PlacePicture(task->mKitchenPicture, 0x80, 0x60, 3);
     SetPictureAnimSpeed(task->mModePicture, 0);
-    SetPictureAnimSpeed(task->mUnk_4c, 0);
+    SetPictureAnimSpeed(task->mKitchenPicture, 0);
 }
 
 void AddInfoMenuPageArrows(void) {
@@ -463,7 +463,7 @@ void AddInfoMenuPageArrows(void) {
         return;
     }
     for (i = 0; i < 2; i++) {
-        AddTask(AdvanceInfoMenuPageArrow, 0x20)->mUnk_24 = i;
+        ((struct IntroWork *) AddTask(AdvanceInfoMenuPageArrow, 0x20))->mImageIndex = i;
     }
 }
 
@@ -856,7 +856,7 @@ void AddInfoMenuEntries(s32 page) {
         return;
     }
     do {
-        AddTask(AdvanceInfoMenuEntry, 0x20)->mUnk_24 = i;
+        ((struct TitlePictureWork *) AddTask(AdvanceInfoMenuEntry, 0x20))->mRow = i;
         i++;
     } while (i < count);
 }

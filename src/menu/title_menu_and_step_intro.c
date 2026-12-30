@@ -277,34 +277,34 @@ void AdvanceTitleTopPictures(void) {
 
 void StartTitleButtons(s32 buttonSet) {
     s32 row;
-    struct Task *buttonWork;
+    struct TitlePictureWork *buttonWork;
     struct RandomState *buttonRandom;
-    struct Task *leftWork;
+    struct TitlePictureWork *leftWork;
     struct RandomState *leftRandom;
-    struct Task *rightWork;
+    struct TitlePictureWork *rightWork;
     struct RandomState *rightRandom;
 
     GetCooking();
     PlaySoundEffect(8);
     for (row = 0; row < 4; row++) {
-        buttonWork = AddTask(AdvanceTitleButton, 0x20);
-        buttonWork->mUnk_24 = row;
-        buttonWork->mUnk_28 = TITLE_SIDE_BUTTON;
+        buttonWork = (struct TitlePictureWork *) AddTask(AdvanceTitleButton, 0x20);
+        buttonWork->mRow = row;
+        buttonWork->mSide = TITLE_SIDE_BUTTON;
         buttonRandom = GetRandomState();
         buttonRandom->mValue = buttonRandom->mMultiplier * buttonRandom->mValue + buttonRandom->mIncrement;
-        buttonWork->mUnk_68 = (u16) ((u32) ((buttonRandom->mValue >> 0x10) * 6) >> 0x10);
-        leftWork = AddTask(AdvanceTitleSidePicture, 0x20);
-        leftWork->mUnk_24 = row;
-        leftWork->mUnk_28 = TITLE_SIDE_LEFT;
+        buttonWork->mDelayFrameCount = (u16) ((u32) ((buttonRandom->mValue >> 0x10) * 6) >> 0x10);
+        leftWork = (struct TitlePictureWork *) AddTask(AdvanceTitleSidePicture, 0x20);
+        leftWork->mRow = row;
+        leftWork->mSide = TITLE_SIDE_LEFT;
         leftRandom = GetRandomState();
         leftRandom->mValue = leftRandom->mMultiplier * leftRandom->mValue + leftRandom->mIncrement;
-        leftWork->mUnk_68 = (u16) ((u32) ((leftRandom->mValue >> 0x10) * 6) >> 0x10);
-        rightWork = AddTask(AdvanceTitleSidePicture, 0x20);
-        rightWork->mUnk_24 = row;
-        rightWork->mUnk_28 = TITLE_SIDE_RIGHT;
+        leftWork->mDelayFrameCount = (u16) ((u32) ((leftRandom->mValue >> 0x10) * 6) >> 0x10);
+        rightWork = (struct TitlePictureWork *) AddTask(AdvanceTitleSidePicture, 0x20);
+        rightWork->mRow = row;
+        rightWork->mSide = TITLE_SIDE_RIGHT;
         rightRandom = GetRandomState();
         rightRandom->mValue = rightRandom->mMultiplier * rightRandom->mValue + rightRandom->mIncrement;
-        rightWork->mUnk_68 = (u16) ((u32) ((rightRandom->mValue >> 0x10) * 6) >> 0x10);
+        rightWork->mDelayFrameCount = (u16) ((u32) ((rightRandom->mValue >> 0x10) * 6) >> 0x10);
     }
 }
 

@@ -8,7 +8,7 @@ void CARDi_CheckPulledOutCore(u32 id) {
     u32 savedInterrupts;
     u32 *idPtr;
 
-    if (SYSTEM_WORK_PTR->mUnk_010 == 0) {
+    if (SYSTEM_WORK_PTR->mDebuggerSwitch == 0) {
         idPtr = (u32 *) 0x027ff800;
     } else {
         idPtr = (u32 *) SYSTEM_WORK_PTR;

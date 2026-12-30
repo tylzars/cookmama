@@ -189,9 +189,9 @@ struct Task *CharcoalGrillCreatePictures(void) {
     struct Picture *picture;
     s32 foodSlotCount;
     s32 i;
-    struct Task *fanTask;
-    struct Task *foodTask;
-    struct Task *fireTask;
+    struct CharcoalGrillFanWork *fanTask;
+    struct CharcoalGrillFoodWork *foodTask;
+    struct CharcoalGrillFireWork *fireTask;
 
     work = GetCurrentTask();
     picture = CreatePicture(PICTURE_KIND_3D_CELL, &gCharcoalGrillFiles[0], 0, -1, 0);
@@ -201,18 +201,18 @@ struct Task *CharcoalGrillCreatePictures(void) {
     foodSlotCount = gCharcoalGrillVariant == 1 ? 2 : 4;
     for (i = 0; i < 4; i++) {
         if (i < foodSlotCount) {
-            fanTask = AddTask(CharcoalGrillFanInit, 0x10);
-            fanTask->mUnk_1c = work;
-            fanTask->mUnk_28 = i;
-            foodTask = AddTask(CharcoalGrillFoodInit, 0x10);
-            foodTask->mUnk_1c = work;
-            foodTask->mUnk_28 = i;
+            fanTask = (struct CharcoalGrillFanWork *) AddTask(CharcoalGrillFanInit, 0x10);
+            fanTask->mWork = work;
+            fanTask->mSlotIndex = i;
+            foodTask = (struct CharcoalGrillFoodWork *) AddTask(CharcoalGrillFoodInit, 0x10);
+            foodTask->mWork = work;
+            foodTask->mSlotIndex = i;
         }
-        fireTask = AddTask(CharcoalGrillFireInit, 0x10);
-        fireTask->mUnk_1c = work;
-        fireTask->mUnk_28 = i;
+        fireTask = (struct CharcoalGrillFireWork *) AddTask(CharcoalGrillFireInit, 0x10);
+        fireTask->mWork = work;
+        fireTask->mSpotIndex = i;
     }
-    return fireTask;
+    return (struct Task *) fireTask;
 }
 
 s32 gCharcoalGrillVariant;

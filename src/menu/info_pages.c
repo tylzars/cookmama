@@ -164,8 +164,8 @@ void UpdateInfoPagesSequence(void) {
             if (IsFadingIn() != 0) {
                 return;
             }
-            SetPictureAnimSpeed(work->mUnk_48, 0x1000);
-            SetPictureAnimSpeed(work->mUnk_50, 0x1000);
+            SetPictureAnimSpeed(work->mBannerPicture, 0x1000);
+            SetPictureAnimSpeed(work->mKitchenPicture, 0x1000);
             work->mStateFrames = 0;
             work->mState = INFO_PAGES_STATE_WAIT_TURN;
             break;
@@ -242,8 +242,8 @@ void UpdateInfoPagesSequence(void) {
 }
 
 void CreateInfoPagesSprites(struct InfoPagesWork *work) {
-    work->mUnk_28 = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesPictures, 4, -1, 0);
-    PlacePicture(work->mUnk_28, 0x80, 0x60, 0x1d);
+    work->mValancePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesPictures, 4, -1, 0);
+    PlacePicture(work->mValancePicture, 0x80, 0x60, 0x1d);
     work->mTurnPicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoPagesPictures, -1, 0, 0);
     PlacePicture(work->mTurnPicture, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mTurnPicture, 0);
@@ -253,26 +253,26 @@ void CreateInfoPagesSprites(struct InfoPagesWork *work) {
     work->mPageIndex = 0;
     work->mPagePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoPagesPictures[1], work->mPageIndex, -1, 0);
     PlacePicture(work->mPagePicture, 0x80, 0x60, 0x28);
-    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[3], -1, 5, 0);
-    PlacePicture(work->mUnk_48, 0x80, 0x60, 2);
-    work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[4], -1, 1, 0);
-    PlacePicture(work->mUnk_4c, 0x40, 0x60, 0);
-    work->mUnk_50 = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[3], -1, 0, 0);
-    PlacePicture(work->mUnk_50, 0x80, 0x60, 3);
-    SetPictureAnimSpeed(work->mUnk_48, 0);
-    SetPictureAnimSpeed(work->mUnk_50, 0);
+    work->mBannerPicture = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[3], -1, 5, 0);
+    PlacePicture(work->mBannerPicture, 0x80, 0x60, 2);
+    work->mMamaPicture = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[4], -1, 1, 0);
+    PlacePicture(work->mMamaPicture, 0x40, 0x60, 0);
+    work->mKitchenPicture = CreatePicture(PICTURE_KIND_SUB, &gInfoPagesPictures[3], -1, 0, 0);
+    PlacePicture(work->mKitchenPicture, 0x80, 0x60, 3);
+    SetPictureAnimSpeed(work->mBannerPicture, 0);
+    SetPictureAnimSpeed(work->mKitchenPicture, 0);
 }
 
 void AddColumnSpriteTasks(void) {
     s32 i;
-    struct Task *task;
+    struct ResultEffectWork *task;
 
     i = 0;
     do {
-        task = AddTask(UpdateColumnSprite, 0x10);
-        task->mUnk_24 = i;
+        task = (struct ResultEffectWork *) AddTask(UpdateColumnSprite, 0x10);
+        task->mIndex = i;
         i++;
-        task->mUnk_28 = 0xa;
+        task->mCount = 0xa;
     } while (i < 0xa);
 }
 

@@ -249,13 +249,13 @@ void DeepFryCreatePictures(void) {
 
     work = GetCurrentTask();
     topPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[0], 4, -1, 0);
-    gDeepFryPictures.mUnk_28 = topPicture;
+    gDeepFryPictures.mPanFrontPicture = topPicture;
     PlacePicture(topPicture, 0xcd, 0x3c, 3);
     pan = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[0], 3, -1, 0);
     gDeepFryPictures.mPanPicture = pan;
     PlacePicture(pan, 0xcd, 0x3c, 0x19);
     overPan = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[3], 1, -1, 0);
-    gDeepFryPictures.mUnk_b8 = overPan;
+    gDeepFryPictures.mOilPicture = overPan;
     PlacePicture(overPan, 0xcd, 0x3c, (s16) (gDeepFryPictures.mPanPicture->mPriority - 1));
     spot = 0;
     firstImage = 3;
@@ -278,7 +278,7 @@ void DeepFryCreatePictures(void) {
     } while (spot < 2);
     if (gDeepFryVariant == 0xc) {
         FreePictureAndClearPointer(&gDeepFryPictures.mSupplyPicture);
-        FreePictureAndClearPointer(gDeepFryPictures.mUnk_a0);
+        FreePictureAndClearPointer(gDeepFryPictures.mRackPictures);
         supply = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[4], 0, -1, 0);
         gDeepFryPictures.mSupplyPicture = supply;
         PlacePicture(supply, 0x32, 0x3c, 0x19);
@@ -312,25 +312,25 @@ void DeepFryCreatePictures(void) {
         } while (pieceIndex < work->mPieceCount);
     }
     leftPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[1], -1, 0x12, 0);
-    gDeepFryPictures.mUnk_90 = leftPicture;
+    gDeepFryPictures.mLeftBubblesPicture = leftPicture;
     PlacePicture(leftPicture, 0xad, 0x1e, (s16) (gDeepFryPictures.mPanPicture->mPriority - 2));
     rightPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[1], -1, 0x13, 0);
-    gDeepFryPictures.mUnk_94 = rightPicture;
+    gDeepFryPictures.mRightBubblesPicture = rightPicture;
     PlacePicture(rightPicture, 0xed, 0x1e, (s16) (gDeepFryPictures.mPanPicture->mPriority - 2));
     middlePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[1], -1, 0x14, 0);
-    gDeepFryPictures.mUnk_98 = middlePicture;
+    gDeepFryPictures.mMiddleBubblesPicture = middlePicture;
     PlacePicture(middlePicture, 0xcd, 0x19, (s16) (gDeepFryPictures.mPanPicture->mPriority - 2));
     leftLower = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[0], -1, 8, PICTURE_FLIP_X);
-    gDeepFryPictures.mUnk_2c = leftLower;
+    gDeepFryPictures.mHeatLowerLeft = leftLower;
     PlacePicture(leftLower, 0xbf, 0x77, 2);
     rightLower = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[0], -1, 8, 0);
-    gDeepFryPictures.mUnk_30 = rightLower;
+    gDeepFryPictures.mHeatLowerRight = rightLower;
     PlacePicture(rightLower, 0xd9, 0x77, 2);
     leftUpper = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[0], -1, 0xb, PICTURE_FLIP_X);
-    gDeepFryPictures.mUnk_34 = leftUpper;
+    gDeepFryPictures.mHeatOuterLeft = leftUpper;
     PlacePicture(leftUpper, 0xab, 0x63, 0xc);
     rightUpper = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[0], -1, 0xb, 0);
-    gDeepFryPictures.mUnk_38 = rightUpper;
+    gDeepFryPictures.mHeatOuterRight = rightUpper;
     PlacePicture(rightUpper, 0xed, 0x63, 0xc);
     splash = CreatePicture(PICTURE_KIND_3D_CELL, &gDeepFryFiles[3], -1, 0, 0);
     gDeepFryPictures.mSplashPicture = splash;

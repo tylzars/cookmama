@@ -132,8 +132,8 @@ void AdvanceStepResult(void) {
                     return;
                 }
             }
-            work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 2, 0);
-            PlacePicture(work->mUnk_44, 0x80, 0x60, 1);
+            work->mSparklePicture = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 2, 0);
+            PlacePicture(work->mSparklePicture, 0x80, 0x60, 1);
             if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
                 if (cooking->mStage.mOutcome == STAGE_OUTCOME_NEXT) {
                     work->mResultPicture = CreatePicture(

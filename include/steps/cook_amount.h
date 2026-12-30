@@ -36,16 +36,16 @@ struct CookAmountTextWork {
 struct CookAmountPictures {
     /* 00 */ struct Picture *mPictures[18];
     /* 48 */ struct Picture *mPanPicture;
-    /* 4c */ struct Picture *mUnk_4c;
-    /* 50 */ struct Picture *mUnk_50;
-    /* 54 */ struct Picture *mUnk_54;
-    /* 58 */ struct Picture *mUnk_58;
+    /* 4c */ struct Picture *mHeatLowerLeft;
+    /* 50 */ struct Picture *mHeatLowerRight;
+    /* 54 */ struct Picture *mHeatOuterLeft;
+    /* 58 */ struct Picture *mHeatOuterRight;
     /* 5c */ s32 pad_5c[3];
     /* 68 */ struct Picture *mLidPicture;
     /* 6c */ struct Picture *mSwitchPicture;
-    /* 70 */ struct Picture *mUnk_70;
+    /* 70 */ struct Picture *mTrayPicture;
     /* 74 */ s32 pad_74[2];
-    /* 7c */ struct Picture *mUnk_7c;
+    /* 7c */ struct Picture *mPanBottomPicture;
 };
 
 extern s32 gCookAmountPieceCounts[];

@@ -206,7 +206,7 @@ void AdvanceStepSelect(void) {
         case STEP_SELECT_STATE_OPEN:
             if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] < RECIPE_CHANGE_ID_BASE) {
                 SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
-                SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+                SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0x2000);
                 PlaySoundEffect(5);
             }
             work->mState++;
@@ -277,7 +277,7 @@ void AdvanceStepSelect(void) {
             }
             PlaySoundEffect(5);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0x2000);
             work->mState = STEP_SELECT_STATE_WAIT_OPEN;
             break;
         case STEP_SELECT_STATE_SHOWN:
@@ -289,9 +289,9 @@ void AdvanceStepSelect(void) {
                 return;
             }
             RestartPictureAnim(3, work->mOpenClosePicture);
-            RestartPictureAnim(3, work->mUnk_30);
+            RestartPictureAnim(3, work->mLeftOpenClosePicture);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0x2000);
             PlaySoundEffect(0x16);
             gStepCheerRequest = STEP_CHEER_NONE;
             work->mStateFrames = 0;
@@ -321,7 +321,7 @@ void AdvanceStepSelect(void) {
             PrintRecipeName();
             PlaySoundEffect(5);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_30, 0x2000);
+            SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0x2000);
             work->mState = STEP_SELECT_STATE_CHECK_CHANGE;
             break;
         case STEP_SELECT_STATE_CLOSE:
@@ -352,22 +352,22 @@ void CreateStepSelectPictures(struct StepSelectWork *work) {
     work->mOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 0, 0);
     PlacePicture(work->mOpenClosePicture, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mOpenClosePicture, 0);
-    work->mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 1, 0);
-    PlacePicture(work->mUnk_30, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(work->mUnk_30, 0);
-    work->mUnk_34 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 1, -1, 0);
-    PlacePicture(work->mUnk_34, 0x80, 0x60, 0x3c);
-    work->mUnk_38 = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0, -1, PICTURE_SCALED);
-    PlacePicture(work->mUnk_38, 0x80, 0x64, 0x3c);
-    work->mUnk_38->mScaleX = 0x1080;
-    work->mUnk_38->mScaleY = 0x1200;
+    work->mLeftOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 1, 0);
+    PlacePicture(work->mLeftOpenClosePicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0);
+    work->mCounterPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 1, -1, 0);
+    PlacePicture(work->mCounterPicture, 0x80, 0x60, 0x3c);
+    work->mBoardPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0, -1, PICTURE_SCALED);
+    PlacePicture(work->mBoardPicture, 0x80, 0x64, 0x3c);
+    work->mBoardPicture->mScaleX = 0x1080;
+    work->mBoardPicture->mScaleY = 0x1200;
     work->mRecipeChangePicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 4, -1, 0);
     PlacePicture(work->mRecipeChangePicture, 0x80, 0x60, 0x1d);
     work->mRecipeChangePicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 5, 0);
     PlacePicture(work->mRecipeChangePicture, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mRecipeChangePicture, 0x3000);
-    work->mUnk_40 = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[4], -1, 3, PICTURE_KEEP_LOOK);
-    PlacePicture(work->mUnk_40, 0x80, 0x60, 0);
+    work->mEyePicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[4], -1, 3, PICTURE_KEEP_LOOK);
+    PlacePicture(work->mEyePicture, 0x80, 0x60, 0);
     work->mIntroPicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[3], -1, 1, 0);
     PlacePicture(work->mIntroPicture, 0x80, 0x60, 2);
     SetPictureAnimSpeed(work->mIntroPicture, 0x3000);
@@ -389,7 +389,7 @@ void CreateStepArrows(void) {
 
     GetCooking();
     for (arrowIndex = 0; arrowIndex < 2; arrowIndex++) {
-        AddTask(AdvanceStepArrow, 0x10)->mUnk_24 = arrowIndex;
+        ((struct StepArrowWork *) AddTask(AdvanceStepArrow, 0x10))->mArrowIndex = arrowIndex;
     }
 }
 
@@ -571,7 +571,7 @@ void CreateStepCards(s32 first) {
         return;
     }
     do {
-        AddTask(AdvanceStepCard, 0x10)->mUnk_24 = i;
+        ((struct StepCardWork *) AddTask(AdvanceStepCard, 0x10))->mStepIndex = i;
         i++;
     } while (cooking->mSteps[i].mStepId != 0);
 }

@@ -296,10 +296,10 @@ void AdvanceRecipeSelect(void) {
             CreateRecipeSelectPictures(work);
             AddRecipeIcons(gRecipePage);
             AddTask(AdvanceRecipePrompt, 0x10);
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_BACK;
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_YES;
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_PRACTICE;
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_NO;
+            ((struct MenuButtonWork *) AddTask(AdvanceRecipeButton, 0x10))->mKind = RECIPE_BUTTON_BACK;
+            ((struct MenuButtonWork *) AddTask(AdvanceRecipeButton, 0x10))->mKind = RECIPE_BUTTON_YES;
+            ((struct MenuButtonWork *) AddTask(AdvanceRecipeButton, 0x10))->mKind = RECIPE_BUTTON_PRACTICE;
+            ((struct MenuButtonWork *) AddTask(AdvanceRecipeButton, 0x10))->mKind = RECIPE_BUTTON_NO;
             work->mState = work->mState + 1;
             break;
         case RECIPE_SELECT_STATE_WAIT_FADE:
@@ -307,14 +307,14 @@ void AdvanceRecipeSelect(void) {
                 return;
             }
             SetPictureAnimSpeed(work->mModePicture, 0x1000);
-            SetPictureAnimSpeed(work->mUnk_4c, 0x1000);
+            SetPictureAnimSpeed(work->mKitchenPicture, 0x1000);
             if (GetNewRecipeId() != 0) {
                 gNewRecipeShowing = TRUE;
                 work->mState = RECIPE_SELECT_STATE_NEW_RECIPE;
                 return;
             }
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0x2000);
             PlaySoundEffect(5);
             work->mState = work->mState + 1;
             break;
@@ -333,9 +333,9 @@ void AdvanceRecipeSelect(void) {
             }
             gRecipeSelectState = RECIPE_SCREEN_CLOSING;
             RestartPictureAnim(3, work->mOpenClosePicture);
-            RestartPictureAnim(3, work->mUnk_2c);
+            RestartPictureAnim(3, work->mLeftOpenClosePicture);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
-            SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
+            SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0x2000);
             work->mStateFrames = 0;
             work->mState = RECIPE_SELECT_STATE_CLOSE;
             PlaySoundEffect(0x16);
@@ -355,7 +355,7 @@ void AdvanceRecipeSelect(void) {
             if (work->mStateFrames > 8) {
                 PlaySoundEffect(5);
                 RestartPictureAnim(1, work->mOpenClosePicture);
-                RestartPictureAnim(1, work->mUnk_2c);
+                RestartPictureAnim(1, work->mLeftOpenClosePicture);
                 confirming = gConfirmingMix;
                 gRecipeCloseRequested = FALSE;
                 gRecipeSelectState = RECIPE_SCREEN_REOPENING;
@@ -404,14 +404,14 @@ void AdvanceRecipeSelect(void) {
 }
 
 void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
-    work->mUnk_24 = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 4, -1, 0);
-    PlacePicture(work->mUnk_24, 0x80, 0x60, 0x1d);
+    work->mValancePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 4, -1, 0);
+    PlacePicture(work->mValancePicture, 0x80, 0x60, 0x1d);
     work->mOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 0, 0);
     PlacePicture(work->mOpenClosePicture, 0x80, 0x60, 0x1e);
     SetPictureAnimSpeed(work->mOpenClosePicture, 0);
-    work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 1, 0);
-    PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x1e);
-    SetPictureAnimSpeed(work->mUnk_2c, 0);
+    work->mLeftOpenClosePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 1, 0);
+    PlacePicture(work->mLeftOpenClosePicture, 0x80, 0x60, 0x1e);
+    SetPictureAnimSpeed(work->mLeftOpenClosePicture, 0);
     work->mListFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xd, -1, 0);
     PlacePicture(work->mListFrontPicture, 0x80, 0x60, 0x28);
     work->mListBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xe, -1, 0);
@@ -422,12 +422,12 @@ void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
         work->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 1, 0);
     }
     PlacePicture(work->mModePicture, 0x80, 0x60, 2);
-    work->mUnk_48 = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[11], -1, 3, PICTURE_KEEP_LOOK);
-    PlacePicture(work->mUnk_48, 0x80, 0x60, 0);
-    work->mUnk_4c = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 0, 0);
-    PlacePicture(work->mUnk_4c, 0x80, 0x60, 3);
+    work->mEyePicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[11], -1, 3, PICTURE_KEEP_LOOK);
+    PlacePicture(work->mEyePicture, 0x80, 0x60, 0);
+    work->mKitchenPicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 0, 0);
+    PlacePicture(work->mKitchenPicture, 0x80, 0x60, 3);
     SetPictureAnimSpeed(work->mModePicture, 0);
-    SetPictureAnimSpeed(work->mUnk_4c, 0);
+    SetPictureAnimSpeed(work->mKitchenPicture, 0);
 }
 
 void RefreshRecipeListPictures(struct RecipeSelectWork *work) {
@@ -438,7 +438,7 @@ void RefreshRecipeListPictures(struct RecipeSelectWork *work) {
     i = 3;
     alpha = gConfirmingMix != FALSE ? 0 : 0x1f;
     do {
-        SetPictureAlpha((&work->mUnk_24)[i], alpha);
+        SetPictureAlpha((&work->mValancePicture)[i], alpha);
         i++;
     } while (i < 5);
 }
@@ -453,7 +453,7 @@ void AddRecipePageArrows(void) {
         return;
     }
     for (i = 0; i < 2; i++) {
-        AddTask(AdvanceRecipePageArrow, 0x20)->mUnk_24 = i;
+        ((struct IntroWork *) AddTask(AdvanceRecipePageArrow, 0x20))->mImageIndex = i;
     }
 }
 
@@ -708,8 +708,8 @@ void AdvanceMixPicture(void) {
             }
             work->mRecipePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 0, -1, 0);
             PlacePicture(work->mRecipePicture, 0x80, 0x60, 0x32);
-            work->mUnk_2c = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 1, -1, 0);
-            PlacePicture(work->mUnk_2c, 0x80, 0x60, 0x33);
+            work->mFoodPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 1, -1, 0);
+            PlacePicture(work->mFoodPicture, 0x80, 0x60, 0x33);
             work->mTranslucentPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeFoodFiles, 2, -1, 0);
             PlacePicture(work->mTranslucentPicture, 0x80, 0x60, 0x34);
             SetPictureAlpha(work->mTranslucentPicture, 0xf);
@@ -723,7 +723,7 @@ void AdvanceMixPicture(void) {
                 return;
             }
             SetPictureAlpha(work->mRecipePicture, 0x1f);
-            SetPictureAlpha(work->mUnk_2c, 0x1f);
+            SetPictureAlpha(work->mFoodPicture, 0x1f);
             work->mState = MIX_PICTURE_SHOWN;
             break;
         case MIX_PICTURE_POP_OUT:
@@ -763,7 +763,7 @@ void AdvanceMixPicture(void) {
                 return;
             }
             FreePictureAndClearPointer(&work->mRecipePicture);
-            FreePictureAndClearPointer(&work->mUnk_2c);
+            FreePictureAndClearPointer(&work->mFoodPicture);
             FreePictureAndClearPointer(&work->mTranslucentPicture);
             StopSteamGrowPuffs();
             ReleaseRecipeFoodFiles();
@@ -779,7 +779,7 @@ void AddRecipeIcons(s32 page) {
     s32 count;
     s32 total;
     s32 recipeIndex;
-    struct Task *iconTask;
+    struct RecipeIconWork *iconTask;
     struct CookingState *cooking;
 
     cooking = GetCooking();
@@ -802,10 +802,10 @@ void AddRecipeIcons(s32 page) {
     }
     recipeIndex = page * 0xa;
     do {
-        iconTask = AddTask(AdvanceRecipeIcon, 0x21);
-        iconTask->mUnk_24 = slot;
+        iconTask = (struct RecipeIconWork *) AddTask(AdvanceRecipeIcon, 0x21);
+        iconTask->mSlot = slot;
         slot++;
-        iconTask->mUnk_28 = gRecipeTable[recipeIndex];
+        iconTask->mRecipeId = gRecipeTable[recipeIndex];
         recipeIndex++;
     } while (slot < count);
 }

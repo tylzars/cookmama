@@ -17,7 +17,7 @@ enum {
 #define MULTIBOOT_DATA_ATTR_VOLATILE 2
 
 typedef struct MBUserInfo {
-    /* 00 */ u8 mUnk_00 : 4;
+    /* 00 */ u8 mFavoriteColor : 4;
     /* 00 */ u8 mChildNo : 4;
     /* 01 */ u8 mNameLength;
     /* 02 */ u16 mName[10];
@@ -96,7 +96,7 @@ typedef struct GameInfoList {
     /* 08 */ u8 *mSrcp;
     /* 0c */ u8 mState;
     /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
+    /* 0e */ u8 mSeqNoVolat;
     /* 0f */ u8 mFlagmentNo;
     /* 10 */ u8 mFlagmentMaxNum;
     /* 11 */ u8 mNextSequence;

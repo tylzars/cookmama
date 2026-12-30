@@ -26,11 +26,11 @@ struct BubbleWork {
 };
 
 struct CookUPictures {
-    /* 00 */ struct Picture *mUnk_00;
+    /* 00 */ struct Picture *mClockPlateSprite;
     /* 04 */ struct Picture *mClockSprite;
-    /* 08 */ struct Picture *mUnk_08;
-    /* 0c */ struct Picture *mUnk_0c;
-    /* 10 */ struct Picture *mUnk_10;
+    /* 08 */ struct Picture *mForkSprite;
+    /* 0c */ struct Picture *mKnifeSprite;
+    /* 10 */ struct Picture *mEyeSprite;
     /* 14 */ struct Picture *mBubbleSprite;
 };
 

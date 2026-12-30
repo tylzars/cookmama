@@ -79,7 +79,7 @@ struct LanguageStrings {
 struct RecipeText {
     /* 0 */ char *mName;
     /* 4 */ char *mNameQuestion;
-    /* 8 */ char *mUnk_08;
+    /* 8 */ char *mAltName;
 };
 
 struct RecipeTexts {
@@ -98,7 +98,7 @@ struct Recipe {
     /* 00 */ char *mNumber;
     /* 04 */ char *mName;
     /* 08 */ char *mNameQuestion;
-    /* 0c */ char *mUnk_0c;
+    /* 0c */ char *mAltName;
     /* 10 */ s8 mUnlockRecipeId;
     /* 11 */ s8 mMixGroup;
     /* 12 */ s8 mUnk_12;

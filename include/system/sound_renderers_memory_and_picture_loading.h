@@ -173,8 +173,8 @@ struct ImageProxyView {
 
 struct CharPosition {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 2 */ u16 mRow;
+    /* 4 */ u16 mCharsPerRow;
 };
 
 struct AffineTransform {

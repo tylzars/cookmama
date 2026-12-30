@@ -173,7 +173,7 @@ void PourHotWaterCreatePictures(void) {
 
     GetCurrentTask();
     potBack = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterFiles[0], 0, -1, 0);
-    gPourHotWaterPictures.mUnk_34 = potBack;
+    gPourHotWaterPictures.mPotBodyPicture = potBack;
     PlacePicture(potBack, 0xbc, 0x59, 0xc);
     cupPart = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterFiles[0], 2, -1, 0);
     gPourHotWaterPictures.mPictures[0] = cupPart;
@@ -188,7 +188,7 @@ void PourHotWaterCreatePictures(void) {
     gPourHotWaterPictures.mHintPicture = hint;
     PlacePicture(hint, 0x62, 0x19, 6);
     pot = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterFiles[0], 0xf, -1, PICTURE_CELL_BOUNDS);
-    gPourHotWaterPictures.mPotPicture = pot;
+    gPourHotWaterPictures.mButtonPicture = pot;
     PlacePicture(pot, 0xbc, 0x59, 5);
     stream = CreatePicture(PICTURE_KIND_3D_CELL, &gPourHotWaterFiles[1], 7, -1, PICTURE_SCALED);
     gPourHotWaterPictures.mStreamPicture = stream;
@@ -226,7 +226,7 @@ void PourHotWaterPlay(void) {
         return;
     }
     if ((work->mFlags & POUR_HOT_WATER_FLAG_POURING) == 0) {
-        if (IsNearPicturePressed(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == FALSE) {
+        if (IsNearPicturePressed(gPourHotWaterPictures.mButtonPicture, 0x10, 0x10) == FALSE) {
             return;
         }
         if (work->mPourFrames < 0xd2) {
@@ -234,7 +234,7 @@ void PourHotWaterPlay(void) {
         } else {
             PlaySoundEffect(0x41);
         }
-        SetPictureCell(gPourHotWaterPictures.mPotPicture, 0x10);
+        SetPictureCell(gPourHotWaterPictures.mButtonPicture, 0x10);
         level = work->mLevel;
         rise = level == 0 ? 0 : gPourHotWaterHeights[level - 1];
         streamY = 0xa0 - rise;
@@ -264,7 +264,7 @@ void PourHotWaterPlay(void) {
             PlacePicture(gPourHotWaterPictures.mOverflowPicture, 0x70, 0x54, 7);
         }
     }
-    if (IsNearPicturePressed(gPourHotWaterPictures.mPotPicture, 0x10, 0x10) == FALSE) {
+    if (IsNearPicturePressed(gPourHotWaterPictures.mButtonPicture, 0x10, 0x10) == FALSE) {
         return;
     }
     if (work->mPourFrames < 0xd2) {
@@ -273,7 +273,7 @@ void PourHotWaterPlay(void) {
         StopSound(0x41);
     }
     gPourHotWaterPictures.mStreamPicture->mX = -0x32;
-    SetPictureCell(gPourHotWaterPictures.mPotPicture, 0xf);
+    SetPictureCell(gPourHotWaterPictures.mButtonPicture, 0xf);
     gPourHotWaterPictures.mSurfacePicture->mX = -0x64;
     gPourHotWaterPictures.mOverflowPicture->mX = -0x64;
     PlacePicture(gPourHotWaterPictures.mHintPicture, 0x62, 0x19, 6);

@@ -173,12 +173,12 @@ void RiceBallCreatePictures(void) {
     struct RandomState *randomY;
     u16 randomX;
 
-    gRiceBallPictures.mBallPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[0], 0, -1, 0);
-    PlacePicture(gRiceBallPictures.mBallPicture, 0x78, 0x78, 0xa);
-    gRiceBallPictures.mUnk_04 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[0], 2, -1, 0);
-    PlacePicture(gRiceBallPictures.mUnk_04, 0xf0, 0x78, 5);
-    gRiceBallPictures.mUnk_08 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[1], 0, -1, 0);
-    PlacePicture(gRiceBallPictures.mUnk_08, -0x32, 0x78, 9);
+    gRiceBallPictures.mLowerHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[0], 0, -1, 0);
+    PlacePicture(gRiceBallPictures.mLowerHandPicture, 0x78, 0x78, 0xa);
+    gRiceBallPictures.mUpperHandPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[0], 2, -1, 0);
+    PlacePicture(gRiceBallPictures.mUpperHandPicture, 0xf0, 0x78, 5);
+    gRiceBallPictures.mRicePicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[1], 0, -1, 0);
+    PlacePicture(gRiceBallPictures.mRicePicture, -0x32, 0x78, 9);
     for (i = 0; i < 3; i++) {
         ((struct Picture **) &gRiceBallPictures)[i + 3] =
             CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[1], 6, -1, 0);
@@ -199,8 +199,8 @@ void RiceBallCreatePictures(void) {
     PlacePicture(gRiceBallPictures.mFillingPicture, -0x32, 0x32, 8);
     gRiceBallPictures.mArrowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[1], 9, -1, 0);
     PlacePicture(gRiceBallPictures.mArrowPicture, -0x32, 0x32, 3);
-    gRiceBallPictures.mUnk_30 = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[2], 0, -1, 0);
-    PlacePicture(gRiceBallPictures.mUnk_30, 0x82, 0x32, 0xd);
+    gRiceBallPictures.mBowlPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRiceBallFiles[2], 0, -1, 0);
+    PlacePicture(gRiceBallPictures.mBowlPicture, 0x82, 0x32, 0xd);
 }
 
 void RiceBallPlayPrepare(void) {
@@ -216,27 +216,27 @@ void RiceBallPlayPrepare(void) {
     work = GetCurrentTask();
     frames = work->mStateFrames;
     if (frames < 0x14) {
-        movedPicture = gRiceBallPictures.mUnk_04;
+        movedPicture = gRiceBallPictures.mUpperHandPicture;
         movedPicture->mX = movedPicture->mX - 5;
-        raisedPicture = gRiceBallPictures.mUnk_04;
+        raisedPicture = gRiceBallPictures.mUpperHandPicture;
         raisedPicture->mY = raisedPicture->mY - 3;
     } else if (frames == 0x14) {
-        SetPictureAnim(gRiceBallPictures.mUnk_04, 0);
+        SetPictureAnim(gRiceBallPictures.mUpperHandPicture, 0);
     } else if (frames >= 0x34) {
         if (frames < 0x44) {
             if (frames == 0x34 && gRiceBallCooking->mCookMode != COOK_MODE_SINGLE_STEP) {
                 ((struct Picture **) &gRiceBallPictures)[work->mBallCount + 3]->mX = -0x32;
                 ((struct Picture **) &gRiceBallPictures)[work->mBallCount + 6]->mX = -0x32;
             }
-            loweredPicture = gRiceBallPictures.mUnk_04;
+            loweredPicture = gRiceBallPictures.mUpperHandPicture;
             loweredPicture->mY = loweredPicture->mY + 4;
         } else if (frames == 0x44) {
-            PlacePicture(gRiceBallPictures.mUnk_08, 0x78, 0x78, 9);
-            gRiceBallPictures.mUnk_04->mX = 0x78;
-            gRiceBallPictures.mUnk_04->mY = 0x78;
+            PlacePicture(gRiceBallPictures.mRicePicture, 0x78, 0x78, 9);
+            gRiceBallPictures.mUpperHandPicture->mX = 0x78;
+            gRiceBallPictures.mUpperHandPicture->mY = 0x78;
         } else if (frames >= 0x44) {
             if (frames < 0x58) {
-                slidPicture = gRiceBallPictures.mUnk_04;
+                slidPicture = gRiceBallPictures.mUpperHandPicture;
                 slidPicture->mX = slidPicture->mX + 6;
             } else {
                 i = 0;
@@ -304,12 +304,12 @@ void RiceBallPlayAddFilling(void) {
         gRiceBallPictures.mFillingPicture->mY += 5;
         return;
     }
-    gRiceBallPictures.mUnk_04->mX -= 6;
-    if (gRiceBallPictures.mUnk_04->mX > 0x78) {
+    gRiceBallPictures.mUpperHandPicture->mX -= 6;
+    if (gRiceBallPictures.mUpperHandPicture->mX > 0x78) {
         return;
     }
-    SetPictureCell(gRiceBallPictures.mBallPicture, 6);
-    gRiceBallPictures.mUnk_08->mX = -0x32;
+    SetPictureCell(gRiceBallPictures.mLowerHandPicture, 6);
+    gRiceBallPictures.mRicePicture->mX = -0x32;
     gRiceBallPictures.mFillingPicture->mX = -0x32;
     PlacePicture(gRiceBallPictures.mArrowPicture, 0x78, 0x78, 3);
     work->mArrowDirection = RiceBallRandom(4);
@@ -352,7 +352,7 @@ void RiceBallPlayShape(void) {
         work->mPrevTouchX = pressed->mX;
         work->mPrevTouchY = pressed->mY;
     }
-    if (IsNearPictureDown(gRiceBallPictures.mBallPicture, 0x28, 0x28) != FALSE) {
+    if (IsNearPictureDown(gRiceBallPictures.mLowerHandPicture, 0x28, 0x28) != FALSE) {
         prevX = work->mPrevTouchX;
         touchX = touch->mX;
         if (touchX == prevX && touch->mY == work->mPrevTouchY) {
@@ -381,12 +381,12 @@ void RiceBallPlayShape(void) {
             work->mFlags = flagsBelow & (0xffff & ~RICE_BALL_FLAG_BELOW);
         }
     } else {
-        aboveEdge = gRiceBallPictures.mBallPicture->mY - 4;
+        aboveEdge = gRiceBallPictures.mLowerHandPicture->mY - 4;
         aboveY = touch->mY;
         if (aboveY < aboveEdge) {
             work->mFlags = work->mFlags | RICE_BALL_FLAG_ABOVE;
         }
-        belowEdge = gRiceBallPictures.mBallPicture->mY + 4;
+        belowEdge = gRiceBallPictures.mLowerHandPicture->mY + 4;
         belowY = touch->mY;
         if (belowY > belowEdge) {
             work->mFlags = work->mFlags | RICE_BALL_FLAG_BELOW;
@@ -399,16 +399,16 @@ void RiceBallPlayShape(void) {
     if ((flags & RICE_BALL_FLAG_BELOW) == 0) {
         return;
     }
-    SetPictureAnim(gRiceBallPictures.mBallPicture, (work->mArrowDirection << 1) + 6);
-    SetPictureAnim(gRiceBallPictures.mUnk_04, (work->mArrowDirection << 1) + 7);
+    SetPictureAnim(gRiceBallPictures.mLowerHandPicture, (work->mArrowDirection << 1) + 6);
+    SetPictureAnim(gRiceBallPictures.mUpperHandPicture, (work->mArrowDirection << 1) + 7);
     PlaySoundEffect(0x7c);
     work->mFlags = work->mFlags & (0xffff & ~RICE_BALL_FLAG_ABOVE);
     work->mFlags = work->mFlags & (0xffff & ~RICE_BALL_FLAG_BELOW);
     gRiceBallPictures.mArrowPicture->mX = -0x32;
     work->mShapeCount = work->mShapeCount + 1;
     if (work->mShapeCount >= 3) {
-        PlacePicture(gRiceBallPictures.mUnk_08, 0x78, 0x78, 6);
-        SetPictureCell(gRiceBallPictures.mUnk_08, 3);
+        PlacePicture(gRiceBallPictures.mRicePicture, 0x78, 0x78, 6);
+        SetPictureCell(gRiceBallPictures.mRicePicture, 3);
     }
     work->mStateFrames = 0;
     work->mUpdateCallback = RiceBallPlayWaitShape;
@@ -418,7 +418,7 @@ void RiceBallPlayWaitShape(void) {
     struct RiceBallWork *work;
 
     work = GetCurrentTask();
-    if (IsPictureAnimFinished(gRiceBallPictures.mBallPicture) == 0) {
+    if (IsPictureAnimFinished(gRiceBallPictures.mLowerHandPicture) == 0) {
         return;
     }
     if (work->mShapeCount < 3) {
@@ -428,8 +428,8 @@ void RiceBallPlayWaitShape(void) {
         work->mUpdateCallback = RiceBallPlayShape;
         return;
     }
-    gRiceBallPictures.mUnk_04->mX += 5;
-    if (gRiceBallPictures.mUnk_04->mX < 0xf0) {
+    gRiceBallPictures.mUpperHandPicture->mX += 5;
+    if (gRiceBallPictures.mUpperHandPicture->mX < 0xf0) {
         return;
     }
     PlacePicture(gRiceBallPictures.mArrowPicture, 0x78, 0x78, 3);
@@ -449,12 +449,12 @@ void RiceBallPlayWrap(void) {
         work->mPrevTouchX = pressed->mX;
         work->mPrevTouchY = pressed->mY;
     }
-    if (touch->mTouch == 1 && gRiceBallPictures.mBallPicture->mX - 0x14 <= touch->mX &&
-        touch->mX <= gRiceBallPictures.mBallPicture->mX + 0x14) {
-        if (touch->mY < gRiceBallPictures.mBallPicture->mY - 0x10) {
+    if (touch->mTouch == 1 && gRiceBallPictures.mLowerHandPicture->mX - 0x14 <= touch->mX &&
+        touch->mX <= gRiceBallPictures.mLowerHandPicture->mX + 0x14) {
+        if (touch->mY < gRiceBallPictures.mLowerHandPicture->mY - 0x10) {
             work->mFlags |= RICE_BALL_FLAG_ABOVE;
         }
-        if (touch->mY > gRiceBallPictures.mBallPicture->mY + 0x10 && (work->mFlags & RICE_BALL_FLAG_ABOVE) != 0) {
+        if (touch->mY > gRiceBallPictures.mLowerHandPicture->mY + 0x10 && (work->mFlags & RICE_BALL_FLAG_ABOVE) != 0) {
             work->mFlags |= RICE_BALL_FLAG_BELOW;
         }
     } else {
@@ -483,11 +483,11 @@ void RiceBallPlayFinishBall(void) {
     s32 wrapY;
     struct Picture *loweredWrap;
     s32 waited;
-    struct Picture *ball;
-    struct Picture *thirdPicture;
-    struct Picture *sheet;
+    struct Picture *hand;
+    struct Picture *rice;
+    struct Picture *wrapPicture;
     struct Picture *returning;
-    s32 ballX;
+    s32 handX;
 
     work = GetCurrentTask();
     wrap = gRiceBallPictures.mWrapPicture;
@@ -511,24 +511,24 @@ void RiceBallPlayFinishBall(void) {
         work->mStateFrames = waited + 1;
         return;
     }
-    if (gRiceBallPictures.mUnk_08->mX > -0x32) {
-        ball = gRiceBallPictures.mBallPicture;
-        ball->mX = ball->mX - 5;
-        thirdPicture = gRiceBallPictures.mUnk_08;
-        thirdPicture->mX = thirdPicture->mX - 5;
-        sheet = gRiceBallPictures.mWrapPicture;
-        sheet->mX = sheet->mX - 5;
+    if (gRiceBallPictures.mRicePicture->mX > -0x32) {
+        hand = gRiceBallPictures.mLowerHandPicture;
+        hand->mX = hand->mX - 5;
+        rice = gRiceBallPictures.mRicePicture;
+        rice->mX = rice->mX - 5;
+        wrapPicture = gRiceBallPictures.mWrapPicture;
+        wrapPicture->mX = wrapPicture->mX - 5;
         return;
     }
-    returning = gRiceBallPictures.mBallPicture;
-    ballX = returning->mX;
-    if (ballX < 0x78) {
-        returning->mX = ballX + 5;
+    returning = gRiceBallPictures.mLowerHandPicture;
+    handX = returning->mX;
+    if (handX < 0x78) {
+        returning->mX = handX + 5;
         return;
     }
     returning->mX = 0x78;
     work->mStateFrames = 0;
-    SetPictureCell(gRiceBallPictures.mUnk_08, 0);
+    SetPictureCell(gRiceBallPictures.mRicePicture, 0);
     FreePictureAndClearPointer(&gRiceBallPictures.mWrapPicture);
     IncrementPieceCounter();
     work->mBallCount = work->mBallCount + 1;

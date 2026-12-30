@@ -197,7 +197,7 @@ struct MixPictureWork {
     /* 20 */ s32 mState;
     /* 24 */ s32 pad_24[1];
     /* 28 */ struct Picture *mRecipePicture;
-    /* 2c */ struct Picture *mUnk_2c;
+    /* 2c */ struct Picture *mFoodPicture;
     /* 30 */ struct Picture *mTranslucentPicture;
 };
 
@@ -221,15 +221,15 @@ struct RecipeSelectWork {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
-    /* 24 */ struct Picture *mUnk_24;
+    /* 24 */ struct Picture *mValancePicture;
     /* 28 */ struct Picture *mOpenClosePicture;
-    /* 2c */ struct Picture *mUnk_2c;
+    /* 2c */ struct Picture *mLeftOpenClosePicture;
     /* 30 */ struct Picture *mListFrontPicture;
     /* 34 */ struct Picture *mListBackPicture;
     /* 38 */ s32 pad_38[3];
     /* 44 */ struct Picture *mModePicture;
-    /* 48 */ struct Picture *mUnk_48;
-    /* 4c */ struct Picture *mUnk_4c;
+    /* 48 */ struct Picture *mEyePicture;
+    /* 4c */ struct Picture *mKitchenPicture;
 };
 
 void AdvanceMixBanner(void);

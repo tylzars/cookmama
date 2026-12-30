@@ -18,12 +18,12 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     u32 bit;
     s32 i;
 
-    if (mbss.mUnk_0e != mbss.mCurrent->mSeqNoVolat) {
+    if (mbss.mSeqNoVolat != mbss.mCurrent->mSeqNoVolat) {
         MBi_InitSendVolatBeacon();
     }
     gGameInfoBlock.mDataAttr = MULTIBOOT_DATA_ATTR_VOLATILE;
     gGameInfoBlock.mSeqNoFixed = mbss.mCurrent->mSeqNoFixed;
-    gGameInfoBlock.mSeqNoVolat = mbss.mUnk_0e;
+    gGameInfoBlock.mSeqNoVolat = mbss.mSeqNoVolat;
     gGameInfoBlock.mGgid = mbss.mCurrent->mGgid;
     gGameInfoBlock.mFileNo = mbss.mCurrent->mFileNo;
     gGameInfoBlock.mSequence = mbss.mNextSequence++;

@@ -148,16 +148,16 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
         }
         if (reqMode == 0) {
             DC_InvalidateRange(common->mBackupCachePageBuf, len);
-            common->mCmd->mUnk_0c = (u8 *) common->mSrc;
-            common->mCmd->mUnk_10 = pageBuf;
+            common->mCmd->mSrc = (u8 *) common->mSrc;
+            common->mCmd->mDst = pageBuf;
         } else {
             u8 *writeBuf = common->mBackupCachePageBuf;
 
             MI_CpuCopy8((void *) common->mSrc, writeBuf, len);
             DC_FlushRange(common->mBackupCachePageBuf, len);
             DC_WaitWriteBufferEmpty();
-            common->mCmd->mUnk_0c = writeBuf;
-            common->mCmd->mUnk_10 = common->mDst;
+            common->mCmd->mSrc = writeBuf;
+            common->mCmd->mDst = common->mDst;
         }
         if (CARDi_Request(common, reqType, retryCount) != 0) {
             if (reqMode == 2) {
@@ -251,8 +251,8 @@ s32 CARD_IdentifyBackup(s32 type) {
     CARDi_IdentifyBackupCore(type);
     gAccessState.mCurTh = OSi_ThreadInfo.mCurrent;
     CARDi_Request(common, 2, 1);
-    common->mCmd->mUnk_0c = 0;
-    common->mCmd->mUnk_10 = common->mBackupCachePageBuf;
+    common->mCmd->mSrc = 0;
+    common->mCmd->mDst = common->mBackupCachePageBuf;
     common->mCmd->mLength = 1;
     CARDi_Request(common, 6, 1);
     callback = common->mCallback;
@@ -292,19 +292,19 @@ void CARDi_IdentifyBackupCore(s32 type) {
                 case BACKUP_DEVICE_SIZE_512B:
                     commandArg->mPageSize = 0x10;
                     commandArg->mAddrWidth = 1;
-                    commandArg->mUnk_28 = 5;
+                    commandArg->mProgramPage = 5;
                     commandArg->mUnk_40 = 0xf0;
                     break;
                 case BACKUP_DEVICE_SIZE_8KB:
                     commandArg->mPageSize = 0x20;
                     commandArg->mAddrWidth = 2;
-                    commandArg->mUnk_28 = 5;
+                    commandArg->mProgramPage = 5;
                     commandArg->mUnk_40 = 0;
                     break;
                 case BACKUP_DEVICE_SIZE_64KB:
                     commandArg->mPageSize = 0x80;
                     commandArg->mAddrWidth = 2;
-                    commandArg->mUnk_28 = 0xa;
+                    commandArg->mProgramPage = 0xa;
                     commandArg->mUnk_40 = 0;
                     break;
                 default:
@@ -315,16 +315,16 @@ void CARDi_IdentifyBackupCore(s32 type) {
         } else if (typeLow == 2) {
             switch (size) {
                 case BACKUP_DEVICE_SIZE_256KB:
-                    commandArg->mUnk_2c = 0x19;
-                    commandArg->mUnk_30 = 0x12c;
+                    commandArg->mWritePage = 0x19;
+                    commandArg->mWritePageTotal = 0x12c;
                     commandArg->mUnk_3c = 0x12c;
                     commandArg->mUnk_38 = 0x1388;
                     commandArg->mUnk_34 = 0x1388;
                     break;
                 case BACKUP_DEVICE_SIZE_512KB:
                 case BACKUP_DEVICE_SIZE_1MB:
-                    commandArg->mUnk_2c = 0x19;
-                    commandArg->mUnk_30 = 0x12c;
+                    commandArg->mWritePage = 0x19;
+                    commandArg->mWritePageTotal = 0x12c;
                     commandArg->mUnk_3c = 0x12c;
                     commandArg->mUnk_38 = 0x1388;
                     break;
@@ -334,7 +334,7 @@ void CARDi_IdentifyBackupCore(s32 type) {
             commandArg->mSectSize = 0x10000;
             commandArg->mPageSize = 0x100;
             commandArg->mAddrWidth = 3;
-            commandArg->mUnk_28 = 5;
+            commandArg->mProgramPage = 5;
             return;
         } else if (typeLow == 3 && (size == 0x2000 || size == 0x8000)) {
             commandArg->mPageSize = size;

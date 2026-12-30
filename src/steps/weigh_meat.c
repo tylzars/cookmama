@@ -179,7 +179,7 @@ void WeighMeatStart(void) {
         piece->mWork = work;
         piece->mPieceIndex = i;
     }
-    AddTask(WeighMeatDigitInit, 0x12)->mUnk_28 = (s32) work;
+    ((struct WeighMeatDigitWork *) AddTask(WeighMeatDigitInit, 0x12))->mWork = work;
     work->mUpdateCallback = WeighMeatWaitStart;
 }
 

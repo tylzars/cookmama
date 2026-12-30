@@ -40,7 +40,7 @@ BOOL IsShapeDrawable(struct Shape *shape) {
     if (shape->mAlpha == 0) {
         return FALSE;
     }
-    if (shape->mUnk_10 == 0 || shape->mUnk_12 == 0) {
+    if (shape->mScaleX == 0 || shape->mScaleY == 0) {
         return FALSE;
     }
     return TRUE;

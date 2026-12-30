@@ -14,7 +14,7 @@ BOOL WriteChangedSaveData(void) {
 
     error = 0;
     if (MemcmpWrapper(&gSaveData.mCrc, gSavedSaveData, SAVE_DATA_SIZE) != 0) {
-        gSaveData.mCrc = GetCRC16(error, ((struct SaveData *) &gSaveData)->mUnk_02, 0x106);
+        gSaveData.mCrc = GetCRC16(error, ((struct SaveData *) &gSaveData)->mCrcStart, 0x106);
         error = WriteSaveData();
         CopySaveData(&gSaveData, gSavedSaveData);
     }

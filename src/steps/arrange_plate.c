@@ -196,7 +196,7 @@ void ArrangePlateCreatePictures(void) {
 
     GetCurrentTask();
     backPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateFiles[0], 0, -1, 0x1000);
-    gArrangePlatePictures.mUnk_68 = backPicture;
+    gArrangePlatePictures.mPlatePicture = backPicture;
     PlacePicture(backPicture, 0x80, 0x60, 0x32);
     singlePiece = CreatePicture(PICTURE_KIND_3D_CELL, &gArrangePlateFiles[1], 0xb, -1, 0x2000);
     gArrangePlatePictures.mSinglePiecePicture = singlePiece;

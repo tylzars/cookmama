@@ -37,7 +37,7 @@ struct ArrangePlatePictures {
     /* 00 */ struct Picture *mFoodPictures[20];
     /* 50 */ struct Picture *mSinglePiecePicture;
     /* 54 */ u8 pad_54[0x14];
-    /* 68 */ struct Picture *mUnk_68;
+    /* 68 */ struct Picture *mPlatePicture;
     /* 6c */ struct Picture *mFinishPicture;
     /* 70 */ struct Picture *mRemoveModePicture;
 };

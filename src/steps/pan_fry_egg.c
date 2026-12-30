@@ -212,10 +212,10 @@ void PanFryEggPrintTitleAndPictures(void) {
     cookUFiles = GetCookUFiles();
     PrintStepTitle(&gPanFryEggFiles[6]);
     upper = CreatePicture(PICTURE_KIND_SUB, &gPanFryEggFiles[4], 0, -1, 0);
-    gPanFryEggPictures.mUnk_b0 = upper;
+    gPanFryEggPictures.mGaugePicture = upper;
     PlacePicture(upper, 0x80, 0x60, 2);
     upperFront = CreatePicture(PICTURE_KIND_SUB, &gPanFryEggFiles[4], 1, -1, 0);
-    gPanFryEggPictures.mUnk_b4 = upperFront;
+    gPanFryEggPictures.mGaugeFramePicture = upperFront;
     PlacePicture(upperFront, 0x80, 0x60, 0);
     target = CreatePicture(PICTURE_KIND_SUB, &gPanFryEggFiles[4], -1, 0, 0);
     gPanFryEggPictures.mTargetPicture = target;

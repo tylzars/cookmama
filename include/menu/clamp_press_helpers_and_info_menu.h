@@ -110,13 +110,13 @@ struct InfoMenuWork {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 mStateFrames;
     /* 20 */ s32 mState;
-    /* 24 */ struct Picture *mUnk_24;
+    /* 24 */ struct Picture *mValancePicture;
     /* 28 */ struct Picture *mOpenClosePicture;
-    /* 2c */ struct Picture *mUnk_2c;
+    /* 2c */ struct Picture *mLeftOpenClosePicture;
     /* 30 */ s32 pad_30[5];
     /* 44 */ struct Picture *mModePicture;
     /* 48 */ struct Picture *mEyePicture;
-    /* 4c */ struct Picture *mUnk_4c;
+    /* 4c */ struct Picture *mKitchenPicture;
 };
 
 struct Rect {

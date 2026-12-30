@@ -20,7 +20,7 @@ void CTRDGi_InitCommon(void) {
 
 BOOL CTRDG_IsExisting(void) {
     CTRDGLockByProc lock;
-    CTRDGLockByProc savedCycle;
+    CTRDGRomCycle savedCycle;
     s32 result;
     CartridgeHeaderBuffer *cartridge;
     CTRDGModuleInfo *moduleInfo;
@@ -49,38 +49,38 @@ BOOL CTRDG_IsExisting(void) {
     return result;
 }
 
-void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle) {
-    savedCycle->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
-    savedCycle->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
+void CTRDGi_ChangeLatestAccessCycle(CTRDGRomCycle *savedCycle) {
+    savedCycle->mFirstAccess = (reg_MI_EXMEMCNT & 12) >> 2;
+    savedCycle->mSecondAccess = (reg_MI_EXMEMCNT & 16) >> 4;
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
     reg_MI_EXMEMCNT &= ~16;
 }
 
-void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle) {
-    reg_MI_EXMEMCNT = (savedCycle->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
-    reg_MI_EXMEMCNT = (savedCycle->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
+void CTRDGi_RestoreAccessCycle(CTRDGRomCycle *savedCycle) {
+    reg_MI_EXMEMCNT = (savedCycle->mFirstAccess << 2) | (reg_MI_EXMEMCNT & ~12);
+    reg_MI_EXMEMCNT = (savedCycle->mSecondAccess << 4) | (reg_MI_EXMEMCNT & ~16);
 }
 
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
     while (1) {
-        info->mUnk_04 = OS_DisableInterrupts();
-        info->mUnk_00 = OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40;
-        if (info->mUnk_00 != 0) {
+        info->mIrq = OS_DisableInterrupts();
+        info->mLocked = OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40;
+        if (info->mLocked != 0) {
             return;
         }
         if (OS_TryLockCartridge(lockID) == 0) {
             return;
         }
-        OS_RestoreInterrupts(info->mUnk_04);
+        OS_RestoreInterrupts(info->mIrq);
         WaitByLoop(1);
     }
 }
 
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
-    if (info->mUnk_00 == 0) {
+    if (info->mLocked == 0) {
         OS_UnLockCartridge(lockID);
     }
-    OS_RestoreInterrupts(info->mUnk_04);
+    OS_RestoreInterrupts(info->mIrq);
 }
 
 void CTRDGi_SendtoPxi(u32 data) {

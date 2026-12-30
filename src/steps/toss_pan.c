@@ -203,34 +203,34 @@ void TossPanCreatePictures(void) {
         PlacePicture(gTossPanPictures.mPictures[effect], -0x32, 0x4c, 1);
     }
     picture0 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 8, PICTURE_FLIP_X);
-    gTossPanPictures.mUnk_64 = picture0;
+    gTossPanPictures.mHeatLowerLeft = picture0;
     PlacePicture(picture0, 0xb5, 0x77, 2);
     picture1 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 8, 0);
-    gTossPanPictures.mUnk_68 = picture1;
+    gTossPanPictures.mHeatLowerRight = picture1;
     PlacePicture(picture1, 0xcf, 0x77, 2);
     picture2 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 0xb, PICTURE_FLIP_X);
-    gTossPanPictures.mUnk_6c = picture2;
+    gTossPanPictures.mHeatOuterLeft = picture2;
     PlacePicture(picture2, 0xa1, 0x63, 0x16);
     picture3 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 0xb, 0);
-    gTossPanPictures.mUnk_70 = picture3;
+    gTossPanPictures.mHeatOuterRight = picture3;
     PlacePicture(picture3, 0xe3, 0x63, 0x16);
     picture4 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 8, PICTURE_FLIP_X);
-    gTossPanPictures.mUnk_74 = picture4;
+    gTossPanPictures.mHeatUpperLeft = picture4;
     PlacePicture(picture4, 0xb5, 0x54, 0x16);
     picture5 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 0xb, 0);
-    gTossPanPictures.mUnk_78 = picture5;
+    gTossPanPictures.mHeatUpperRight = picture5;
     PlacePicture(picture5, 0xcf, 0x54, 0x16);
     picture6 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 0xd, PICTURE_FLIP_X);
-    gTossPanPictures.mUnk_7c = picture6;
+    gTossPanPictures.mHeatMiddleLeft = picture6;
     PlacePicture(picture6, 0xb5, 0x6c, 0x16);
     picture7 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[0], -1, 0xd, 0);
-    gTossPanPictures.mUnk_80 = picture7;
+    gTossPanPictures.mHeatMiddleRight = picture7;
     PlacePicture(picture7, 0xcf, 0x6c, 0x16);
     middle = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[1], 5, -1, 0);
-    gTossPanPictures.mUnk_84 = middle;
+    gTossPanPictures.mBowlPicture = middle;
     PlacePicture(middle, 0x80, 0x60, 0x19);
     middle2 = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[1], 4, -1, 0);
-    gTossPanPictures.mUnk_88 = middle2;
+    gTossPanPictures.mBowlFrontPicture = middle2;
     PlacePicture(middle2, 0x80, 0x60, 0x16);
     pan = CreatePicture(PICTURE_KIND_3D_CELL, &gTossPanFiles[1], 0, -1, PICTURE_ROTATED);
     gTossPanPictures.mPanPicture = pan;
@@ -506,7 +506,7 @@ void TossPanServe(void) {
         gTossPanPictures.mPanPicture->mX += 4;
         work->mStateFrames += 1;
         if (work->mStateFrames == 0xa && (work->mFlags & TOSS_PAN_ON_TARGET) != 0) {
-            gTossPanPictures.mFoodPicture->mPriority = gTossPanPictures.mUnk_84->mPriority - 1;
+            gTossPanPictures.mFoodPicture->mPriority = gTossPanPictures.mBowlPicture->mPriority - 1;
         }
         if (work->mStateFrames >= 0xa && (work->mFlags & TOSS_PAN_MISSED) != 0) {
             gTossPanPictures.mFoodPicture->mAngle -= 0x1ff;

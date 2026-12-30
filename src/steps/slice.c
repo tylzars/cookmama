@@ -213,7 +213,7 @@ void SlicePlay(void) {
     s32 bottomEdge;
     s32 lowY;
     s32 flags;
-    struct Task *task;
+    struct SliceGuideWork *task;
     s32 nextIndex;
     s32 topFlags;
     s32 bottomFlags;
@@ -250,9 +250,9 @@ void SlicePlay(void) {
             PlaySoundEffect(0x57);
             SetPictureAnim(gSliceSprites[work->mCutCount], 5);
             work->mFlags = work->mFlags & (0xffff & ~(SLICE_TOP_REACHED | SLICE_BOTTOM_REACHED | SLICE_COLUMN_TOUCHED));
-            task = AddTask(SliceRecreateGuide, 0x15);
-            task->mUnk_24 = work->mCutCount;
-            task->mUnk_20 = NULL;
+            task = (struct SliceGuideWork *) AddTask(SliceRecreateGuide, 0x15);
+            task->mGuideIndex = work->mCutCount;
+            task->mStateFrames = 0;
             work->mCutCount = work->mCutCount + 1;
             nextIndex = work->mCutCount;
             if (nextIndex >= gSliceLayouts[gSliceVariant].mCutCount) {

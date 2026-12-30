@@ -119,13 +119,13 @@ s32 FSi_ReadDirCommand(FSFile *dir) {
     }
     if (entry->mIsDirectory != 0) {
         FSi_ReadTable(&readParam, &dirId, 2);
-        entry->mUnk_00.h.mArc = dir->mArc;
-        entry->mUnk_00.h.mOwnId = dirId & 0xfff;
-        entry->mUnk_00.h.mIndex = 0;
-        entry->mUnk_00.h.mPos = 0;
+        entry->mId.h.mArc = dir->mArc;
+        entry->mId.h.mOwnId = dirId & 0xfff;
+        entry->mId.h.mIndex = 0;
+        entry->mId.h.mPos = 0;
     } else {
-        entry->mUnk_00.d.mId.mArc = dir->mArc;
-        entry->mUnk_00.d.mId.mFileId = dir->mProp.h.mIndex;
+        entry->mId.d.mId.mArc = dir->mArc;
+        entry->mId.d.mId.mFileId = dir->mProp.h.mIndex;
         dir->mProp.h.mIndex = dir->mProp.h.mIndex + 1;
     }
     dir->mProp.h.mPos = readParam.mPos;
@@ -186,14 +186,14 @@ s32 FSi_FindPathCommand(FSFile *dir) {
         } while (isDirName != entry.mIsDirectory || nameLen != entry.mNameLength ||
                  FSi_StrNICmp(path, entry.mName, nameLen) != 0);
         if (isDirName != 0) {
-            dir->mArg = entry.mUnk_00;
+            dir->mArg = entry.mId;
             path = path + nameLen;
             FSi_TranslateCommand(dir, 2);
         } else {
             if (wantsDir != 0) {
                 return 1;
             }
-            dir->mResult->d.mId = entry.mUnk_00.d.mId;
+            dir->mResult->d.mId = entry.mId.d.mId;
             return 0;
         }
     next:

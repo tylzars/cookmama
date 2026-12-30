@@ -17,17 +17,7 @@ struct Task {
     /* 14 */ void (*mExitCallback)();
     /* 18 */ u16 mPriority;
     /* 1a */ u16 mPaused;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 *mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s16 *mUnk_34;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 pad_3a[0x2e];
-    /* 68 */ s32 mUnk_68;
+    /* 1c */ u8 pad_1c[0x50];
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;

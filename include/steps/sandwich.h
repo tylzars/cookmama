@@ -19,7 +19,7 @@ struct SandwichPictures;
 
 struct SandwichPictures {
     /* 00 */ struct Picture *mLayerPictures[20];
-    /* 50 */ struct Picture *mUnk_50;
+    /* 50 */ struct Picture *mPlatePicture;
     /* 54 */ struct Picture *mFinishPicture;
 };
 

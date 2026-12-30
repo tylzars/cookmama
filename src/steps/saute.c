@@ -372,7 +372,7 @@ void SautePlay(void) {
     s32 seasoning;
     s32 anim;
     struct Picture *picture;
-    struct Task *burst;
+    struct SautePuffBurstWork *burst;
     s32 isSecond;
     s32 offsetY;
     s32 offsetX;
@@ -417,9 +417,9 @@ void SautePlay(void) {
             picture->mY = 0x60;
             picture->mPriority = 0xa;
             if (gSauteRecipe->mIngredients[button] != 0x1f) {
-                burst = AddTask(SautePuffBurst, 0x11);
+                burst = (struct SautePuffBurstWork *) AddTask(SautePuffBurst, 0x11);
                 isSecond = gSauteRecipe->mIngredients[button] == 0x20;
-                burst->mUnk_24 = isSecond;
+                burst->mStep = isSecond;
             } else {
                 PlaySoundEffect(0x33);
             }

@@ -63,12 +63,12 @@ struct WashRicePictures {
     /* 0c */ struct Picture *mSecondLayerPictures[3];
     /* 18 */ struct Picture *mTouchPicture;
     /* 1c */ struct Picture *mSpotPictures[10];
-    /* 44 */ struct Picture *mUnk_44;
+    /* 44 */ struct Picture *mGaugePicture;
     /* 48 */ struct Picture *mScatterPictures[10];
-    /* 70 */ struct Picture *mUnk_70;
+    /* 70 */ struct Picture *mGaugeFramePicture;
     /* 74 */ struct Picture *mIndicatorPicture;
     /* 78 */ struct Picture *mExtraPictures[6];
-    /* 90 */ struct Picture *mUnk_90;
+    /* 90 */ struct Picture *mGaugeZonesPicture;
     /* 94 */ u8 pad_94[0x2c];
     /* c0 */ struct Picture *mVariantPicture;
 };

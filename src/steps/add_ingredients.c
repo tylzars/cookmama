@@ -362,7 +362,7 @@ void AddIngredientsStart(void) {
     struct AddIngredientsWork *work;
     struct CookingState *scene;
     s32 item;
-    struct Task *task;
+    struct AddIngredientsItemWork *task;
     u16 limit;
     s32 swap;
     struct RandomState *random;
@@ -380,9 +380,9 @@ void AddIngredientsStart(void) {
         if (gAddIngredientsRecipe->mOrder[item] == -1) {
             break;
         }
-        task = AddTask(AddIngredientsItemInit, 0x10);
-        task->mUnk_28 = item;
-        task->mUnk_1c = (s32 *) work;
+        task = (struct AddIngredientsItemWork *) AddTask(AddIngredientsItemInit, 0x10);
+        task->mIndex = item;
+        task->mAddIngredientsWork = work;
         work->mOrder[item] = item;
         gAddIngredientsCount = gAddIngredientsCount + 1;
     }
@@ -435,7 +435,8 @@ void AddIngredientsWaitStart(void) {
         return;
     }
     SetClockState(CLOCK_RUNNING);
-    AddTask(AddIngredientsPromptInit, 0x11)->mUnk_24 = (s32) handler;
+    ((struct AddIngredientsPromptWork *) AddTask(AddIngredientsPromptInit, 0x11))->mAddIngredientsWork =
+        (struct AddIngredientsWork *) handler;
     *handler = AddIngredientsPlay;
 }
 
