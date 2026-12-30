@@ -1,8 +1,8 @@
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 #include "formatted_print_and_word_locking.h"
 #include "try_lock_by_word.h"
-#include "formatted_text_to_buffer.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "text_buffer_writers.h"
+#include "frame_heap_head_and_tail_alloc.h"
 #include "lock_by_word.h"
 #include "unlock_by_word.h"
 

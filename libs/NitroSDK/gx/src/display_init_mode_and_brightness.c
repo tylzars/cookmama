@@ -2,7 +2,7 @@
 #include "vram_bank_state_init.h"
 #include "terminate_by_endless_halt.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "frame_heap_head_and_tail_alloc.h"
 
 u32 GXi_DmaId = 3;
 u16 gVramLockId;

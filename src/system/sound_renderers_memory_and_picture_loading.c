@@ -17,7 +17,7 @@
 #include "oam_manager_and_palette_upload.h"
 #include "image_and_palette_proxies.h"
 #include "cell_renderer_drawing_and_matrix_stack.h"
-#include "heap_list_common_head.h"
+#include "expanded_heap_block_size.h"
 #include "system/task_and_memory_block.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/step_select.h"

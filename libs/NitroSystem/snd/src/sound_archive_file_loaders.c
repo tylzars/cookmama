@@ -11,7 +11,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "sound_archive_data_loading.h"
+#include "wave_archive_table_load_and_dispose.h"
 
 NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
     NNSSndSeqData *buffer;

@@ -14,7 +14,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "steps/roll_sushi.h"
 #include "widgets/meter.h"
-#include "touch_panel_calibration_and_sampling.h"
+#include "touch_panel_calibration_and_status.h"
 
 #define TOUCH_MOVE_Y_MINUS 1
 #define TOUCH_MOVE_Y_PLUS 2

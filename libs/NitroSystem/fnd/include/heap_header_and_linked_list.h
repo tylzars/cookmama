@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "sound_fader.h"
+#include "sound_fader_update_and_sequence_info.h"
 #include "sound_heap_internal_sections.h"
 
 // Mask of the option flags in NNSiFndHeapHead.mAttribute; bit 0 makes the heap clear the memory it hands out.

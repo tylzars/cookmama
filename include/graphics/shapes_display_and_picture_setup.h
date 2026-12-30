@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "sprite_animation_control.h"
-#include "cell_data_unpack.h"
+#include "animation_controller_bind.h"
+#include "cell_data_lookup.h"
 
 struct Shape;
 struct Picture;

@@ -10,7 +10,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "sound_heap_allocation_and_save_state.h"
 
 BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     s32 bytesRead;
@@ -22,8 +22,7 @@ BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
         return FALSE;
     }
     if (heap != NULL) {
-        arc->mInfo =
-            NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, InfoDisposeCallback, arc, 0);
+        arc->mInfo = NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, InfoDisposeCallback, arc, 0);
         if (arc->mInfo == NULL) {
             return FALSE;
         }

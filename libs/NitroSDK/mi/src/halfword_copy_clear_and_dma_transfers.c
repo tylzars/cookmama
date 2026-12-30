@@ -1,7 +1,7 @@
 #include "dma_transfer_start.h"
 #include "thread_scheduler.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 #include "interrupt_handlers_and_enable_mask.h"
 
 // Copies size bytes from srcp to destp, a halfword at a time.

@@ -2,9 +2,9 @@
 
 #include "cooking/cooking_state_and_save_data.h"
 #include "types.h"
-#include "animation_data_unpack.h"
-#include "cell_data_unpack.h"
-#include "sprite_animation_control.h"
+#include "animation_sequence_lookup.h"
+#include "cell_data_lookup.h"
+#include "animation_controller_bind.h"
 #include "cooking/recipes_and_cooking_progress.h"
 
 #define PICTURE_SCALED 1

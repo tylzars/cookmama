@@ -1,10 +1,10 @@
 #include "archive_init_and_command_send.h"
-#include "archive_register_load_and_command_queue.h"
+#include "asynchronous_archive_command.h"
 #include "thread_scheduler.h"
 #include "archive_register_load_and_async_end.h"
 #include "archive_lookup_by_name.h"
 #include "synchronous_archive_command.h"
-#include "file_command_handlers.h"
+#include "file_command_release.h"
 #include "file_open_and_close.h"
 
 static inline u32 IsArchiveStopped(FSArchive *archive) {

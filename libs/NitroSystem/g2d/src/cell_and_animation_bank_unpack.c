@@ -1,9 +1,9 @@
 #include "cell_and_animation_bank_unpack.h"
-#include "cell_data_unpack.h"
+#include "cell_data_lookup.h"
 #include "cell_bank_file_unpack.h"
 #include "cell_oam_array_lookup.h"
 #include "screen_and_palette_unpack.h"
-#include "screen_data_unpack.h"
+#include "binary_file_block_lookup.h"
 #define BLOCK_TAG_ANIM_BANK 0x41424e4b
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {

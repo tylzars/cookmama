@@ -4,7 +4,7 @@
 #include "vram_bank_assign_matrix_load_and_blend.h"
 #include "vram_load_2d_graphics.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 
 const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 const TextureBlockRow gTextureBlockTable[16] = {

@@ -1,5 +1,5 @@
 #include "card_init_rom_read_and_backup_commands.h"
-#include "card_backup_identify_and_requests.h"
+#include "card_rom_id_read.h"
 #include "thread_scheduler.h"
 #include "terminate_by_endless_halt.h"
 #include "file_path_and_open_close_commands.h"
@@ -12,7 +12,7 @@
 #include "card_request_and_task_thread.h"
 #include "card_pulled_out_check.h"
 #include "card_pulled_out_callbacks.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 #include "system/task_and_memory_block.h"
 #include "nitro_start_up.h"
 

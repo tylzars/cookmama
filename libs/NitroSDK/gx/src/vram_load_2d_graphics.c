@@ -3,7 +3,7 @@
 #include "vram_bank_assignment_reset.h"
 #include "vram_bank_assign_matrix_load_and_blend.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 
 s32 sSubOBJExtPltt;
 s32 sSubBGExtPltt;

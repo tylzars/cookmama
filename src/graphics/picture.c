@@ -1,6 +1,6 @@
 #include "fixed_arctangent.h"
 #include "graphics/picture.h"
-#include "cell_data_unpack.h"
+#include "cell_data_lookup.h"
 #include "terminate_by_endless_halt.h"
 #include "textured_quad_drawing.h"
 #include "cell_animation_sequence_and_frame.h"
@@ -12,7 +12,7 @@
 #include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "system/memory_and_string_wrappers.h"
-#include "sprite_animation_control.h"
+#include "animation_controller_bind.h"
 #include "registers.h"
 
 NNSG2dCellAnimation **gFreeCellAnimTop = gFreeCellAnims;

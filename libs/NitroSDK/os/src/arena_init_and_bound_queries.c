@@ -1,6 +1,6 @@
 #include "arena_init_and_bound_queries.h"
 #include "interrupt_stack_checker_setup.h"
-#include "memory_arena_bounds_and_init.h"
+#include "arena_bound_setters.h"
 #include "memory_protection.h"
 
 s32 OSi_MainExArenaEnabled;

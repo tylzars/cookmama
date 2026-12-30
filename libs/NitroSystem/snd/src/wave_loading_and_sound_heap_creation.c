@@ -10,8 +10,8 @@
 #include "sound_heap_internal_sections.h"
 #include "frame_heap_destroy.h"
 #include "frame_heap_create_and_free_ends.h"
-#include "sound_archive_data_loading.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "wave_archive_table_load_and_dispose.h"
+#include "sound_heap_allocation_and_save_state.h"
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

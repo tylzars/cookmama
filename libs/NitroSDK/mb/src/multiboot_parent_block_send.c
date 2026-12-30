@@ -3,7 +3,7 @@
 #include "multiboot_download_file_info_send.h"
 #include "multiboot_parent_events_and_receive.h"
 #include "multiboot_communication.h"
-#include "multiboot_parent_state_machine_2.h"
+#include "multiboot_parent_next_block_send.h"
 
 u32 gNextSendBlockSetMask;
 

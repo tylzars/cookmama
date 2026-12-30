@@ -1,9 +1,9 @@
 #include "arm_fifo_init.h"
 #include "arm_fifo_messaging.h"
 #include "clock_init_and_status_write.h"
-#include "clock_chip_access_2.h"
+#include "clock_time_read_and_reply_handling.h"
 #include "reset_owner_info_and_mac_address.h"
-#include "real_time_clock_requests.h"
+#include "clock_bcd_convert_and_result_callback.h"
 
 u16 gRtcInitialized;
 RTCWork rtcWork;

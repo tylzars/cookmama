@@ -1,7 +1,7 @@
 #include "expanded_heap_create_allocate_and_free.h"
 #include "expanded_heap_setup.h"
 #include "heap_memory_block_list.h"
-#include "heap_expanded_allocator.h"
+#include "expanded_heap_block_split.h"
 
 // Takes size bytes from the start of a free block, aligned to alignment, and returns them or NULL. In the first-fit
 // allocation mode the first block that fits is used, otherwise the smallest one.

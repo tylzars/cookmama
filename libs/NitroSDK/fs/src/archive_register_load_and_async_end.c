@@ -1,5 +1,5 @@
 #include "archive_register_load_and_async_end.h"
-#include "archive_register_load_and_command_queue.h"
+#include "asynchronous_archive_command.h"
 #include "thread_scheduler.h"
 #include "file_command_translation.h"
 #include "archive_lookup_by_name.h"
@@ -10,7 +10,7 @@
 #include "file_read_and_seek.h"
 #include "file_open_and_close.h"
 #include "file_lookup_open_and_read_request.h"
-#include "file_command_handlers.h"
+#include "file_command_release.h"
 
 FileCommandData current_dir_pos;
 

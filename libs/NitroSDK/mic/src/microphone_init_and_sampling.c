@@ -6,7 +6,7 @@
 #include "console_type_detection.h"
 #include "thread_scheduler.h"
 #include "microphone_pxi_sampling_commands.h"
-#include "microphone_start_stop_and_sleep_callbacks.h"
+#include "microphone_reply_callback.h"
 
 u16 micInitialized;
 MICWork micWork;

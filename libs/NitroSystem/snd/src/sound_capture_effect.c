@@ -4,10 +4,10 @@
 #include "sound_command_queue.h"
 #include "sound_system_init_and_update.h"
 #include "sound_fader_value.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "frame_heap_head_and_tail_alloc.h"
 #include "sound_command_requests.h"
-#include "sound_fader.h"
-#include "thread_sync_and_console_info_6.h"
+#include "sound_fader_update_and_sequence_info.h"
+#include "message_queues.h"
 
 s32 sCaptureClearedWord;
 

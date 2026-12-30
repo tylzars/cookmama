@@ -6,7 +6,7 @@
 #include "archive_init_and_command_send.h"
 #include "file_read_and_seek.h"
 #include "file_open_and_close.h"
-#include "file_open_read_and_seek.h"
+#include "file_command_wait.h"
 
 void FS_InitFile(FSFile *file) {
     file->mLink.mPrev = NULL;

@@ -1,5 +1,5 @@
 #include "fixed_divide_and_reciprocal.h"
-#include "fixed_divide_and_square_root.h"
+#include "fixed_divide_async_and_result.h"
 
 s32 FX_Div(s32 numer, s32 denom) {
     FX_DivAsync(numer, denom);

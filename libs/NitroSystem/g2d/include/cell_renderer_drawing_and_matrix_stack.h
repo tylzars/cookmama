@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "sprite_animation_control.h"
+#include "animation_controller_bind.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "cell_data_unpack.h"
+#include "cell_data_lookup.h"
 // Value of gAffineStartLevel when no stack level has a scale or rotation.
 #define AFFINE_LEVEL_NONE 0xfffe
 // Affine index of a cache entry not yet sent to the OAM manager.

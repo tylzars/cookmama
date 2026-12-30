@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "multiboot_communication.h"
-#include "multiboot_request_data_pieces.h"
+#include "multiboot_message_headers_and_request_pieces.h"
 
 typedef struct ChildMessageBuffer {
     /* 00 */ u8 mKind;

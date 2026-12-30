@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "animation_data_unpack.h"
-#include "sprite_animation_control.h"
+#include "animation_sequence_lookup.h"
+#include "animation_controller_bind.h"
 
 // Whole number to fixed-point and back (12 fraction bits).
 #define TO_FIXED12(x) ((x) << 12)

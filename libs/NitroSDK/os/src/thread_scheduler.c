@@ -2,7 +2,7 @@
 #include "interrupt_stack_checker_setup.h"
 #include "interrupt_handlers_and_enable_mask.h"
 #include "console_type_detection.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "frame_heap_head_and_tail_alloc.h"
 #include "types.h"
 #include "thread_mutex.h"
 #include "terminate_by_endless_halt.h"

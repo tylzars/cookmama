@@ -1,8 +1,8 @@
 #include "cell_animation_sequence_and_frame.h"
-#include "animation_data_unpack.h"
+#include "animation_sequence_lookup.h"
 #include "animation_controller_frame_playback.h"
 #include "cell_animation_init_and_apply.h"
-#include "sprite_animation_control.h"
+#include "animation_controller_bind.h"
 
 void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, NNSG2dAnimSequenceData *pAnimSeq) {
     NNS_G2dBindAnimCtrl(pCellAnim, pAnimSeq);

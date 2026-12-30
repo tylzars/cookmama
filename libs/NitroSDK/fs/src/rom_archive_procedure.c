@@ -1,7 +1,7 @@
-#include "card_locks_init_and_backup_identify.h"
+#include "card_rom_lock.h"
 #include "rom_archive_procedure.h"
 #include "card_rom_unlock.h"
-#include "rom_archive_init_and_callbacks.h"
+#include "rom_archive_init.h"
 #include "file_open_and_close.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {

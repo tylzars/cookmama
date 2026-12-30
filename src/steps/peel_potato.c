@@ -32,7 +32,7 @@
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 #include "registers.h"
-#include "cell_data_unpack.h"
+#include "cell_data_lookup.h"
 #include "wireless/wireless_session.h"
 #include "steps/tear_leaf.h"
 #include "steps/rice_timer.h"

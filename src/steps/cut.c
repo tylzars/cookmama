@@ -31,7 +31,7 @@
 #include "registers.h"
 #include "terminate_by_endless_halt.h"
 #include "touch_panel_init_and_auto_sampling.h"
-#include "touch_panel_calibration_and_sampling.h"
+#include "touch_panel_calibration_and_status.h"
 #include "steps/pour_pot.h"
 #include "steps/separate_sprouts.h"
 #include "cooking/cooking_state_and_save_data.h"

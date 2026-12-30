@@ -11,7 +11,7 @@
 #include "sound_archive_player_setup_and_start.h"
 #include "shared_interrupt_callback.h"
 #include "sound_capture_effect.h"
-#include "sound_fader.h"
+#include "sound_fader_update_and_sequence_info.h"
 
 // Sets each player's sequence count and channels and creates its heaps.
 BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {

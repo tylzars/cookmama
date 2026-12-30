@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "cell_data_unpack.h"
+#include "cell_data_lookup.h"
 #include "screen_and_palette_unpack.h"
 #include "offset_table_relocation.h"
 

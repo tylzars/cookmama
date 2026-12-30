@@ -3,7 +3,7 @@
 #include "sound_heap_clear.h"
 #include "heap_header_and_linked_list.h"
 #include "heap_frame_allocator.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "sound_heap_allocation_and_save_state.h"
 
 // Frees the sections above level; level 0 clears the heap.
 void NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level) {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "touch_panel_calibration_and_sampling.h"
+#include "touch_panel_calibration_and_status.h"
 #include "types.h"
 #include "console_type_detection.h"
 

@@ -1,9 +1,9 @@
 #include "wireless_parallel_start_request.h"
 #include "wireless_library_init_and_messaging.h"
 #include "wireless_parallel_receive_data.h"
-#include "wireless_link_control.h"
+#include "wireless_mp_send_buffer_size.h"
 #include "card_init_rom_read_and_backup_commands.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "frame_heap_head_and_tail_alloc.h"
 #include "vram_load_2d_graphics.h"
 #include "wireless_scan_end.h"
 

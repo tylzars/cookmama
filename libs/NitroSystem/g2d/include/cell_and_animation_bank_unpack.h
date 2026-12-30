@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "animation_data_unpack.h"
-#include "cell_data_unpack.h"
+#include "animation_sequence_lookup.h"
+#include "cell_data_lookup.h"
 #include "screen_and_palette_unpack.h"
 
 typedef struct ExtendedAnimGroup {

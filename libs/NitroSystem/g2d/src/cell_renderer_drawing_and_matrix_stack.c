@@ -1,5 +1,5 @@
 #include "cell_renderer_drawing_and_matrix_stack.h"
-#include "cell_data_unpack.h"
+#include "cell_data_lookup.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "card_common_init_and_resource_lock.h"
 #include "renderer_affine_cache_and_callbacks.h"
@@ -12,7 +12,7 @@
 #include "registers.h"
 #include "fixed_divide_and_reciprocal.h"
 #include "fixed_arctangent.h"
-#include "cell_animation.h"
+#include "scale_rotate_translate_control.h"
 
 s32 gDepthStack[32];
 

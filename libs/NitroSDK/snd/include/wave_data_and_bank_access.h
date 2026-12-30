@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "sound_fader.h"
+#include "sound_fader_update_and_sequence_info.h"
 
 // Values of SNDInstData.mType. The five simple types share the InstSimple layout; the code does not tell them apart.
 enum {

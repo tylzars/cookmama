@@ -3,7 +3,7 @@
 #include "file_path_and_open_close_commands.h"
 #include "child_id_validity_check.h"
 #include "multiboot_file_register_and_segment_copy.h"
-#include "integer_multiply_and_divide.h"
+#include "integer_divide_and_remainder.h"
 #include "multiboot_parent_callback_and_block_info.h"
 
 void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {

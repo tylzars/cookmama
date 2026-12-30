@@ -1,6 +1,6 @@
 #pragma once
 
-#include "real_time_clock_requests.h"
+#include "clock_bcd_convert_and_result_callback.h"
 #include "types.h"
 
 void RTC_Init(void);

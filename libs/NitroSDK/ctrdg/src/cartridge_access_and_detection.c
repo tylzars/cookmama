@@ -1,4 +1,4 @@
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 #include "display_init_mode_and_brightness.h"
 #include "cartridge_lock_and_unlock.h"
 #include "arm_fifo_messaging.h"

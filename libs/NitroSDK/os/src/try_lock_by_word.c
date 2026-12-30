@@ -1,7 +1,7 @@
 #include "atomic_word_exchange.h"
 #include "try_lock_by_word.h"
 #include "thread_scheduler.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "interrupt_flags_mode_and_spin_wait.h"
 
 s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     u32 enabled;

@@ -1,5 +1,5 @@
 #include "file_system_init.h"
-#include "rom_archive_init_and_callbacks.h"
+#include "rom_archive_init.h"
 
 u32 is_init;
 

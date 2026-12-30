@@ -3,7 +3,7 @@
 #include "file_path_and_open_close_commands.h"
 #include "thread_scheduler.h"
 #include "archive_lookup_by_name.h"
-#include "file_command_handlers.h"
+#include "file_command_release.h"
 #include "file_open_and_close.h"
 #include "synchronous_archive_command.h"
 

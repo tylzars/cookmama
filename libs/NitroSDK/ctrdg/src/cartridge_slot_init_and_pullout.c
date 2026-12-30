@@ -1,5 +1,5 @@
-#include "arena_cache_init.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "whole_data_cache_flush.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 #include "terminate_by_endless_halt.h"
 #include "card_init_rom_read_and_backup_commands.h"
 #include "cartridge_slot_init_and_pullout.h"

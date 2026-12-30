@@ -1,6 +1,6 @@
 #include "character_data_unpack.h"
 #include "screen_and_palette_unpack.h"
-#include "screen_data_unpack.h"
+#include "binary_file_block_lookup.h"
 #define BLOCK_TAG_CHARS 0x43484152
 
 BOOL UnpackObjCharsFile(NNSG2dBinaryFileHeader *file, s32 *charData) {

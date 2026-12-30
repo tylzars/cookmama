@@ -1,6 +1,6 @@
 #include "graphics/shapes_display_and_picture_setup.h"
-#include "animation_data_unpack.h"
-#include "cell_data_unpack.h"
+#include "animation_sequence_lookup.h"
+#include "cell_data_lookup.h"
 #include "display_init_mode_and_brightness.h"
 #include "vram_bank_disable.h"
 #include "vram_bank_assign_matrix_load_and_blend.h"
@@ -30,8 +30,8 @@
 #include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
-#include "os_reset.h"
-#include "sprite_animation_control.h"
+#include "vblank_interrupt_wait.h"
+#include "animation_controller_bind.h"
 #include "registers.h"
 
 struct Shape *gShapesStart;

@@ -2,7 +2,7 @@
 #include "cell_and_animation_bank_unpack.h"
 #include "screen_and_palette_unpack.h"
 #include "offset_table_relocation.h"
-#include "screen_data_unpack.h"
+#include "binary_file_block_lookup.h"
 #define BLOCK_TAG_CELL_BANK 0x4345424b
 
 void RelocateExtendedCellBlock(struct ExtendedCellBlock *block) {

@@ -2,7 +2,7 @@
 #include "sequence_player_start.h"
 #include "sound_player_channel_and_data_commands.h"
 #include "sound_command_queue.h"
-#include "sound_sequence_players.h"
+#include "sequence_player_init.h"
 
 // Prepares the sequence at offset of data on the sequence player, restricts its tracks to the channels
 // of the player when it has any, and marks it as playing.

@@ -5,7 +5,7 @@
 #include "archive_lookup_by_name.h"
 #include "file_open_and_close.h"
 #include "file_lookup_open_and_read_request.h"
-#include "file_command_handlers.h"
+#include "file_command_release.h"
 
 FSFile *FSi_NextCommand(FSArchive *archive) {
     FSFile procFile;

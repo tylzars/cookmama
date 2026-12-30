@@ -9,7 +9,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "sound_fader.h"
+#include "sound_fader_update_and_sequence_info.h"
 #include "heap_header_and_linked_list.h"
 #include "shared_interrupt_callback.h"
 #include "sound_capture_effect.h"

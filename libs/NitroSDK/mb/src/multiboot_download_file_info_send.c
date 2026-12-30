@@ -4,7 +4,7 @@
 #include "multiboot_parent_events_and_receive.h"
 #include "multiboot_packet_send_and_checksum.h"
 #include "multiboot_communication.h"
-#include "multiboot_request_data_pieces.h"
+#include "multiboot_message_headers_and_request_pieces.h"
 
 u8 prev_fid = 0xff;
 

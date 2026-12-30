@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "sprite_animation_control.h"
+#include "animation_controller_bind.h"
 
 struct PaletteProxy;
 struct CharsData;

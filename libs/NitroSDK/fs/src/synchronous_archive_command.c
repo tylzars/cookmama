@@ -1,8 +1,8 @@
-#include "archive_register_load_and_command_queue.h"
+#include "asynchronous_archive_command.h"
 #include "file_command_translation.h"
 #include "synchronous_archive_command.h"
 #include "next_archive_command.h"
-#include "file_command_handlers.h"
+#include "file_command_release.h"
 
 // Runs one command to completion, then runs the commands queued behind it; returns 1 when the command finished without
 // error.

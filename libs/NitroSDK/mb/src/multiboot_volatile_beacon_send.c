@@ -2,7 +2,7 @@
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "multiboot_packet_send_and_checksum.h"
 #include "multiboot_beacon_and_game_info.h"
-#include "wireless_beacon_wep_settings.h"
+#include "wireless_beacon_lifetime_and_channel_measure.h"
 
 s32 sSendVolatCallbackTimming;
 

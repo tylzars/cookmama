@@ -1,5 +1,5 @@
 #include "card_rom_read_by_dma_or_cpu.h"
-#include "card_backup_identify_and_requests.h"
+#include "card_rom_id_read.h"
 #include "interrupt_handlers_and_enable_mask.h"
 #include "thread_scheduler.h"
 #include "memory_interface_init_and_card_dma.h"
@@ -8,7 +8,7 @@
 #include "card_rom_operation_register.h"
 #include "card_rom_read_from_cache.h"
 #include "card_pulled_out_check.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma_wait_stop_checks_and_wram_bank.h"
 
 void CARDi_SetCardDma(void) {
     CARDiCommon *const common = &gAccessState;

@@ -8,7 +8,7 @@
 #include "card_init_rom_read_and_backup_commands.h"
 #include "card_rom_read_by_dma_or_cpu.h"
 #include "wireless_callback_registration.h"
-#include "thread_sync_and_console_info_6.h"
+#include "message_queues.h"
 #include "terminate_by_endless_halt.h"
 #include "file_path_and_open_close_commands.h"
 #include "archive_register_load_and_async_end.h"

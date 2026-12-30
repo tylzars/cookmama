@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "real_time_clock_requests.h"
+#include "clock_bcd_convert_and_result_callback.h"
 
 // The time of day as plain numbers.
 typedef struct RTCTime {

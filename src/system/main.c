@@ -12,7 +12,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "menu/info_pages.h"
 #include "wireless/download_host.h"
-#include "os_reset.h"
+#include "vblank_interrupt_wait.h"
 #include "power_management_commands.h"
 #include "registers.h"
 

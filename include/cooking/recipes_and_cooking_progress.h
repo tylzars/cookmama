@@ -31,8 +31,8 @@ void ResetSaveData(void);
 s32 GetNewRecipeId(void);
 void SetNewRecipeId(s32 recipeId);
 
-#include "animation_data_unpack.h"
-#include "cell_data_unpack.h"
+#include "animation_sequence_lookup.h"
+#include "cell_data_lookup.h"
 #include "sound_system_init_and_update.h"
 #include "screen_and_palette_unpack.h"
 #include "cooking/cooking_state_and_save_data.h"

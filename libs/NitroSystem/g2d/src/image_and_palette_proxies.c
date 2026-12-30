@@ -6,7 +6,7 @@
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/step_select.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "sprite_animation_control.h"
+#include "animation_controller_bind.h"
 #include "registers.h"
 #include "menu/result.h"
 

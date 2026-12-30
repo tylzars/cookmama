@@ -5,9 +5,9 @@
 #include "sound_stream_and_sequence_player_setup.h"
 #include "wave_loading_and_sound_heap_creation.h"
 #include "heap_header_and_linked_list.h"
-#include "finished_command_and_player_status.h"
+#include "channel_volume_calculation.h"
 #include "power_management_commands.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "sound_heap_allocation_and_save_state.h"
 
 NNSSndStrmChannel sStrmChannel[16];
 NNSFndList sStrmList;

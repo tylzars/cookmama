@@ -4,7 +4,7 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "wireless_library_init_and_messaging.h"
 #include "wireless_power_and_parent_setup.h"
-#include "multiboot_request_data_pieces.h"
+#include "multiboot_message_headers_and_request_pieces.h"
 #include "wireless_scan_start.h"
 
 #define MULTIBOOT_PARENT_RECEIVE_DATA_SIZE 8

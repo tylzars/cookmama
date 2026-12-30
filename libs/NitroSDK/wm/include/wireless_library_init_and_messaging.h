@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "interrupt_table_init.h"
+#include "interrupt_wait_queue_init.h"
 
 // Values of WirelessMessage.mState and mReplyState.
 enum {

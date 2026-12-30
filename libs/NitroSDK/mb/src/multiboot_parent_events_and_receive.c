@@ -11,8 +11,8 @@
 #include "multiboot_game_info_add_and_update.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "multiboot_communication.h"
-#include "multiboot_parent_state_machine.h"
-#include "multiboot_request_data_pieces.h"
+#include "multiboot_parent_error_report.h"
+#include "multiboot_message_headers_and_request_pieces.h"
 #include "wireless_scan_end.h"
 
 BOOL MB_CommResponseRequest(s32 child, s32 pairIndex) {

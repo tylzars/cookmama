@@ -4,8 +4,8 @@
 #include "wave_loading_and_sound_heap_creation.h"
 #include "sound_archive_file_loaders.h"
 #include "sound_archive_item_loading.h"
-#include "sound_archive_data_loading.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "wave_archive_table_load_and_dispose.h"
+#include "sound_heap_allocation_and_save_state.h"
 
 BOOL NNS_SndArcLoadSeq(s32 seqNo, void *heap) {
     return NNSi_SndArcLoadSeq(seqNo, 0xff, heap, TRUE, NULL) == 0;

@@ -7,7 +7,7 @@
 #include "sound_archive_stream_player.h"
 #include "power_management_commands.h"
 #include "sound_command_requests.h"
-#include "sound_lock_init_and_command_channel.h"
+#include "sound_library_init.h"
 
 s8 sCurDriverInfo;
 u32 sNnsSndInitialized;

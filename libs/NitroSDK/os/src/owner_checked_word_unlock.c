@@ -1,6 +1,6 @@
 #include "owner_checked_word_unlock.h"
 #include "thread_scheduler.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "interrupt_flags_mode_and_spin_wait.h"
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     u32 savedIrqState;

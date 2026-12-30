@@ -29,7 +29,7 @@
 #include "multiboot_segment_read.h"
 #include "thread_scheduler.h"
 #include "wireless_callback_registration.h"
-#include "dma_busy_and_transfer_wait.h"
+#include "dma_busy_check.h"
 #include "wireless/wireless_link_level_and_static_init.h"
 #include "wireless_library_init_and_messaging.h"
 #include "wireless_next_group_id.h"

@@ -1,7 +1,7 @@
 #include "multiboot_communication.h"
 #include "wireless_port_data_send.h"
 #include "multiboot_cache_init.h"
-#include "wireless_link_level_and_channels.h"
+#include "wireless_allowed_channels.h"
 #include "wireless_library_init_and_messaging.h"
 #include "terminate_by_endless_halt.h"
 #include "card_request_and_task_thread.h"
@@ -9,7 +9,7 @@
 #include "wireless_parent_start_with_options.h"
 #include "wireless_power_and_parent_setup.h"
 #include "wireless_parallel_start.h"
-#include "wireless_beacon_wep_settings.h"
+#include "wireless_beacon_lifetime_and_channel_measure.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "card_init_rom_read_and_backup_commands.h"
 #include "wireless_connect_and_disconnect.h"
@@ -19,13 +19,13 @@
 #include "thread_scheduler.h"
 #include "file_path_and_open_close_commands.h"
 #include "wireless_next_group_id.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "frame_heap_head_and_tail_alloc.h"
 #include "arm_fifo_messaging.h"
 #include "archive_register_load_and_async_end.h"
 #include "multiboot_parent_events_and_receive.h"
 #include "multiboot_game_info_send_status.h"
 #include "multiboot_parent_callback_and_block_info.h"
-#include "multiboot_request_data_pieces.h"
+#include "multiboot_message_headers_and_request_pieces.h"
 #include "multiboot_task_queue_and_shutdown.h"
 #include "multiboot_task_info_and_state.h"
 #include "wireless_scan_end.h"
@@ -195,10 +195,9 @@ void MBi_ParentCallback(WirelessMessage *result) {
                         if (p_mbi_param->mContSend != 0) {
                             flag = 0;
                         }
-                        MBi_CheckWmErrcode(0xe,
-                                           WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mReceiveBuffer,
-                                                        p_mbi_param->mReceiveBufferSize, p_mbi_param->mSendBuffer,
-                                                        p_mbi_param->mSendBufferSize, flag, 0, 0, 0, 1, 1));
+                        MBi_CheckWmErrcode(0xe, WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mReceiveBuffer,
+                                                             p_mbi_param->mReceiveBufferSize, p_mbi_param->mSendBuffer,
+                                                             p_mbi_param->mSendBufferSize, flag, 0, 0, 0, 1, 1));
                         return;
                     }
                     if (MBi_IsSendEnabled() == 0) {

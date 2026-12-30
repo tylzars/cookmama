@@ -9,8 +9,8 @@
 #include "sound_heap_load_state.h"
 #include "sound_archive_group_loading.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "sound_heap_allocation_and_levels.h"
-#include "sound_player_control.h"
+#include "sound_heap_allocation_and_save_state.h"
+#include "sound_player_sequence_count.h"
 
 #define MUSIC_NONE 0x3e7
 

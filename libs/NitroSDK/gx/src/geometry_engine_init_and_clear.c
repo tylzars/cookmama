@@ -1,7 +1,7 @@
 #include "geometry_engine_init_and_clear.h"
-#include "geometry_engine_reset_and_state.h"
-#include "geometry_render_state.h"
-#include "geometry_render_state_2.h"
+#include "geometry_matrix_stack_level.h"
+#include "geometry_fifo_zero_fill.h"
+#include "geometry_table_registers_clear.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.

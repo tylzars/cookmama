@@ -1,6 +1,6 @@
 #include "screen_and_palette_unpack.h"
 #include "shared_interrupt_callback.h"
-#include "screen_data_unpack.h"
+#include "binary_file_block_lookup.h"
 
 u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, void *ppScrData) {
     NNSG2dBinaryBlockHeader **ppBlock = ppScrData;

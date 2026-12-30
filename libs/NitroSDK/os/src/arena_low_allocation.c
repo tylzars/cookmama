@@ -1,6 +1,6 @@
 #include "arena_low_allocation.h"
 #include "arena_init_and_bound_queries.h"
-#include "memory_arena_bounds_and_init.h"
+#include "arena_bound_setters.h"
 
 void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align) {
     u32 arenaLo = (u32) OS_GetArenaLo(id);

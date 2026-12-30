@@ -3,7 +3,7 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "multiboot_communication.h"
-#include "wireless_beacon_wep_settings.h"
+#include "wireless_beacon_lifetime_and_channel_measure.h"
 
 void MBi_ClearSendStatus(void) {
     mbss.mUnk_0d = 0;

@@ -2,7 +2,7 @@
 #include "timer_and_dma_interrupt_callbacks.h"
 #include "low_dma_channel_interrupts.h"
 #include "interrupt_stack_checker_setup.h"
-#include "interrupt_callbacks_and_enable_mask.h"
+#include "dma_channel_two_interrupt.h"
 
 #pragma explicit_zero_data on
 

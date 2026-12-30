@@ -1,5 +1,5 @@
 #include "textured_quad_drawing.h"
-#include "geometry_rotation_and_camera_matrices.h"
+#include "geometry_ortho_and_rotation_matrices.h"
 #include "graphics/picture.h"
 #include "background_setup_and_oam_quads.h"
 #include "registers.h"
