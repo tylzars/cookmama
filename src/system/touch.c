@@ -20,7 +20,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "system/memory_and_string_wrappers.h"
 #include "main/code_0206ba5c.h"
-#include "main/code_0206cb6c.h"
+#include "widgets/meter.h"
 #include "touch_panel_calibration_and_sampling.h"
 
 #define TOUCH_MOVE_Y_MINUS 1

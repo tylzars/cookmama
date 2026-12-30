@@ -13,10 +13,10 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_0203773c.h"
+#include "widgets/clock_bubble_and_picture_helpers.h"
 #include "main/code_02059084.h"
 #include "main/code_02059b8c.h"
-#include "main/code_0206da04.h"
+#include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
 #include "main/code_0206df94.h"
@@ -31,8 +31,8 @@
 #include "main/code_0203058c.h"
 #include "main/code_02060260.h"
 #include "main/code_02060f74.h"
-#include "main/code_0206ce88.h"
-#include "main/code_0206d580.h"
+#include "widgets/piece_counter.h"
+#include "widgets/button.h"
 #include "main/code_02020080.h"
 #include "main/code_02020d60.h"
 #include "main/code_02027e0c.h"
@@ -45,7 +45,7 @@
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_0203468c.h"
-#include "main/code_020340d0.h"
+#include "widgets/caption_and_heat_knob.h"
 
 s32 gSauteRecipeIndex = 1;
 struct SauteRecipe gSauteRecipes[24] = {

@@ -20,7 +20,7 @@
 #include "main/code_0206ed6c.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
-#include "main/code_0206da04.h"
+#include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
 #include "main/code_0206df94.h"

@@ -1,7 +1,7 @@
-#include "main/code_0206d580.h"
+#include "widgets/button.h"
 #include "fixed_arctangent.h"
-#include "main/code_0206ce88.h"
-#include "main/code_0206da04.h"
+#include "widgets/piece_counter.h"
+#include "widgets/yaji.h"
 #include "code_02003d08.h"
 #include "code_02006440.h"
 #include "system/task_and_memory_block.h"
@@ -15,7 +15,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_0203773c.h"
+#include "widgets/clock_bubble_and_picture_helpers.h"
 
 // ButtonWork.mStatus while the picture shrinks away
 #define BUTTON_CLOSING 1

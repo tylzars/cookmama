@@ -13,7 +13,7 @@
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
 #include "main/code_0206ba5c.h"
-#include "main/code_0206cb6c.h"
+#include "widgets/meter.h"
 #include "touch_panel_calibration_and_sampling.h"
 
 #define TOUCH_MOVE_Y_MINUS 1

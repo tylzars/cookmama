@@ -12,7 +12,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_0203773c.h"
+#include "widgets/clock_bubble_and_picture_helpers.h"
 #include "main/code_02038668.h"
 #include "system/keys.h"
 #include "system/touch.h"

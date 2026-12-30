@@ -20,7 +20,7 @@
 #include "wireless/multiboot.h"
 #include "main/code_02018efc.h"
 #include "main/code_02018d50.h"
-#include "main/code_0206da04.h"
+#include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
 #include "main/code_0206df94.h"
@@ -29,7 +29,7 @@
 #include "graphics/vram_pool.h"
 #include "main/code_02031a8c.h"
 #include "main/code_02036b74.h"
-#include "main/code_0203773c.h"
+#include "widgets/clock_bubble_and_picture_helpers.h"
 #include "main/code_02038668.h"
 #include "main/code_020323fc.h"
 

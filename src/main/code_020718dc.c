@@ -14,8 +14,8 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_0203773c.h"
-#include "main/code_0206da04.h"
+#include "widgets/clock_bubble_and_picture_helpers.h"
+#include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
 #include "main/code_0206df94.h"
@@ -43,7 +43,7 @@
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "main/code_0203468c.h"
-#include "main/code_020340d0.h"
+#include "widgets/caption_and_heat_knob.h"
 
 struct AddIngredientsRecipe gAddIngredientsRecipes[48] = {
     {0xe, {2, 1, 0, -1, -1, -1, -1, -1}},     {-1, {-1, -1, -1, -1, -1, -1, -1, -1}},

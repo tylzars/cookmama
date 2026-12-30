@@ -1383,7 +1383,7 @@ src/main/code_020323fc.c:
     .bss        start:0x0210b874 end:0x0210bc68
 
 // provisional: file name and boundaries
-src/main/code_020340d0.c:
+src/widgets/caption_and_heat_knob.c:
     complete
     .text       start:0x020340d0 end:0x0203468c
     .bss        start:0x0210bc68 end:0x0210bc74
@@ -1405,7 +1405,7 @@ src/main/code_02036b74.c:
     .bss        start:0x0210c0ac end:0x0210c8e4
 
 // provisional: file name and boundaries
-src/main/code_0203773c.c:
+src/widgets/clock_bubble_and_picture_helpers.c:
     complete
     .text       start:0x0203773c end:0x02038668
     .rodata     start:0x02082148 end:0x0208224c
@@ -1826,7 +1826,7 @@ src/main/code_0206ba5c.c:
     .bss        start:0x02113520 end:0x0211372c
 
 // provisional: file name and boundaries
-src/main/code_0206cb6c.c:
+src/widgets/meter.c:
     complete
     .text       start:0x0206cb6c end:0x0206ce88
     .rodata     start:0x020849d4 end:0x020849fc
@@ -1834,7 +1834,7 @@ src/main/code_0206cb6c.c:
     .bss        start:0x0211372c end:0x02113798
 
 // provisional: file name and boundaries
-src/main/code_0206ce88.c:
+src/widgets/piece_counter.c:
     complete
     .text       start:0x0206ce88 end:0x0206d580
     .rodata     start:0x020849fc end:0x02084a4c
@@ -1842,13 +1842,13 @@ src/main/code_0206ce88.c:
     .bss        start:0x02113798 end:0x02113804
 
 // provisional: file name and boundaries
-src/main/code_0206d580.c:
+src/widgets/button.c:
     complete
     .text       start:0x0206d580 end:0x0206da04
     .bss        start:0x02113804 end:0x02113844
 
 // provisional: file name and boundaries
-src/main/code_0206da04.c:
+src/widgets/yaji.c:
     complete
     .text       start:0x0206da04 end:0x0206df94
     .rodata     start:0x02084a4c end:0x02084a74
