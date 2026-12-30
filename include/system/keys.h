@@ -3,6 +3,11 @@
 #include "types.h"
 #include "power_management_commands.h"
 
+// Bits of the pressed keys; only the directions repeat while held.
+#define KEY_MASK_DIRECTIONS 0xf0
+#define KEY_MASK_BUTTONS 0x2f0f
+#define KEY_MASK_ALL (KEY_MASK_DIRECTIONS | KEY_MASK_BUTTONS)
+
 struct KeyState {
     /* 0 */ u16 mDown;
     /* 2 */ u16 mPressed;

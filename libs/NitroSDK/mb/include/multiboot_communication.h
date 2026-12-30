@@ -94,7 +94,15 @@ enum {
     MULTIBOOT_PARENT_CHILD_BOOTED = 9,
     MULTIBOOT_PARENT_CHILD_REQUESTED = 10,
     MULTIBOOT_PARENT_ENTRY_FULL = 11,
+    MULTIBOOT_PARENT_ENDED = 12,
+    MULTIBOOT_PARENT_ERROR = 13,
     MULTIBOOT_PARENT_CHILD_WAITING = 14,
+};
+
+// What MBi_CommCallParentError reports: the game goes on after the first and stops at the second.
+enum {
+    MULTIBOOT_ERROR_RECOVERABLE = 8,
+    MULTIBOOT_ERROR_FATAL = 9,
 };
 
 // What the parent asks of one child (MB_CommPWork.mReq2child).

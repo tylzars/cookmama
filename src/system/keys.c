@@ -32,10 +32,10 @@ struct KeyState gKeys;
 u16 gKeyHeldFrames[12];
 
 void UpdateKeys(void) {
-    gKeys.mDown = ((*(vu16 *) 0x4000130 | *(vu16 *) 0x27fffa8) ^ 0x2fff) & 0x2fff;
+    gKeys.mDown = ((reg_PAD_KEYINPUT | *HW_BUTTON_XY_BUF) ^ KEY_MASK_ALL) & KEY_MASK_ALL;
     UpdateKeyPressAndRepeat();
-    gKeys.mPressedOrRepeat = gKeys.mRepeat & 0xf0;
-    gKeys.mPressedOrRepeat = gKeys.mPressedOrRepeat | (u16) (gKeys.mPressed & 0x2f0f);
+    gKeys.mPressedOrRepeat = gKeys.mRepeat & KEY_MASK_DIRECTIONS;
+    gKeys.mPressedOrRepeat = gKeys.mPressedOrRepeat | (u16) (gKeys.mPressed & KEY_MASK_BUTTONS);
 }
 
 void UpdateKeyPressAndRepeat(void) {

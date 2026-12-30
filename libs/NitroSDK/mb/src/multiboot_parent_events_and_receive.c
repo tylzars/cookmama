@@ -145,7 +145,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                 case WIRELESS_RESULT_BAD_INPUT:
                 case WIRELESS_RESULT_PIPE_ERROR:
                 case WIRELESS_RESULT_NO_ANSWER:
-                    MBi_CommCallParentError(0, 9);
+                    MBi_CommCallParentError(0, MULTIBOOT_ERROR_FATAL);
                     break;
                 case WIRELESS_RESULT_SUCCEEDED:
                 case WIRELESS_RESULT_OCCUPIED:
@@ -158,7 +158,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                 case 14:
                 case WIRELESS_RESULT_TRANSMIT_ERROR:
                 default:
-                    MBi_CommCallParentError(0, 8);
+                    MBi_CommCallParentError(0, MULTIBOOT_ERROR_RECOVERABLE);
                     break;
             }
             break;
@@ -175,7 +175,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                 case WIRELESS_REQUEST_ID_BEGIN_KEY_SHARE:
                 case WIRELESS_REQUEST_ID_WATCH_BEACONS:
                 case WIRELESS_REQUEST_ID_SET_TIMEOUT:
-                    MBi_CommCallParentError(0, 9);
+                    MBi_CommCallParentError(0, MULTIBOOT_ERROR_FATAL);
                     break;
                 case WIRELESS_REQUEST_ID_RESTART:
                 case WIRELESS_REQUEST_ID_CLOSE_STACK:
@@ -197,17 +197,17 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                 case 27:
                 case 28:
                 default:
-                    MBi_CommCallParentError(0, 8);
+                    MBi_CommCallParentError(0, MULTIBOOT_ERROR_RECOVERABLE);
                     break;
             }
             break;
     }
-    if (eventCode == 17) {
+    if (eventCode == MULTIBOOT_PARENT_EVENT_ENDED) {
         callback = mbc->mParentCallback;
         MIi_CpuClearFast(0, mbc, 32000);
         mbc = NULL;
         if (callback != NULL) {
-            callback(0, 12, 0);
+            callback(0, MULTIBOOT_PARENT_ENDED, 0);
         }
     }
 }

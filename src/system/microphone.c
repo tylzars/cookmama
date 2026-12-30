@@ -49,7 +49,7 @@ void ResetMicWaitFrames(void *arg) {
 }
 
 void StartMicSampling(void) {
-    gMicAutoParam.mType = 2;
+    gMicAutoParam.mType = MICROPHONE_SAMPLE_SIGNED_8BIT;
     gMicAutoParam.mBuffer = gMicSampleBuffer;
     gMicAutoParam.mSize = 0x80;
     gMicAutoParam.mRate = 0x105d;

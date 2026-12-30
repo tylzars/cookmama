@@ -88,7 +88,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
     u16 errorKeepMask;
 
     switch (code) {
-        case 2:
+        case MULTIBOOT_PARENT_CHILD_CONNECTED:
             if (GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_ENTRY) {
                 return;
             }
@@ -101,7 +101,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             gMultiBootChildren[aid - 1].mMacAddress[5] = event->mMacAddress[5];
             gMultiBootChildren[aid - 1].mAid = aid;
             return;
-        case 3:
+        case MULTIBOOT_PARENT_CHILD_DISCONNECTED:
             if (GetMultiBootChildState(aid) == MULTIBOOT_CHILD_BOOTED) {
                 return;
             }
@@ -115,7 +115,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             gMultiBootHeader.mBootedMask &= keepMask;
             RestoreSavedInterrupts();
             return;
-        case 0xa:
+        case MULTIBOOT_PARENT_CHILD_REQUESTED:
             if (GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_ENTRY &&
                 GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_SENDING) {
                 RefuseMultiBootChild(aid);
@@ -130,7 +130,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             }
             MI_CpuCopy8(childUser, &gMultiBootChildren[aid - 1], sizeof(MBUserInfo));
             return;
-        case 0xe:
+        case MULTIBOOT_PARENT_CHILD_WAITING:
             gMultiBootHeader.mRequestedMask = gMultiBootHeader.mRequestedMask & ~(1 << aid);
             gMultiBootHeader.mDownloadPendingMask = gMultiBootHeader.mDownloadPendingMask | (1 << aid);
             if (gMultiBootAutoDownload != FALSE) {
@@ -142,16 +142,16 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             }
             StartMultiBootChildDownload(aid);
             return;
-        case 6:
+        case MULTIBOOT_PARENT_DOWNLOAD_STARTED:
             gMultiBootHeader.mDownloadPendingMask = gMultiBootHeader.mDownloadPendingMask & ~(1 << aid);
             gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask | (1 << aid);
             return;
-        case 7:
+        case MULTIBOOT_PARENT_DOWNLOAD_DONE:
             gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask & ~(1 << aid);
             gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask | (1 << aid);
             SetWirelessState(WIRELESS_SESSION_MULTIBOOT_ENTRY);
             return;
-        case 9:
+        case MULTIBOOT_PARENT_CHILD_BOOTED:
             gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask & ~(1 << aid);
             gMultiBootHeader.mBootedMask = gMultiBootHeader.mBootedMask | (1 << aid);
             if (gMultiBootHeader.mSendCompleteMask != 0) {
@@ -162,7 +162,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             }
             MB_EndToIdle();
             return;
-        case 0xc:
+        case MULTIBOOT_PARENT_ENDED:
             FreeMultiBootFileBuffer();
             if (GetWirelessState() == WIRELESS_SESSION_MULTIBOOT_BOOTING) {
                 SetWirelessState(WIRELESS_SESSION_MULTIBOOT_BOOTED);
@@ -170,9 +170,9 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             }
             SetWirelessState(WIRELESS_SESSION_NONE);
             return;
-        case 0xd:
+        case MULTIBOOT_PARENT_ERROR:
             switch (event->mErrorCode) {
-                case 8:
+                case MULTIBOOT_ERROR_RECOVERABLE:
                     if (GetWirelessState() == WIRELESS_SESSION_MULTIBOOT_SENDING) {
                         SetWirelessState(WIRELESS_SESSION_MULTIBOOT_ENTRY);
                     }
@@ -188,16 +188,16 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
                     break;
                 case 1:
                 case 2:
-                case 9:
+                case MULTIBOOT_ERROR_FATAL:
                     SetWirelessState(WIRELESS_SESSION_ERROR);
                     break;
             }
             return;
-        case 1:
-        case 4:
-        case 5:
-        case 8:
-        case 0xb:
+        case MULTIBOOT_PARENT_STARTED:
+        case MULTIBOOT_PARENT_CHILD_REFUSED:
+        case MULTIBOOT_PARENT_CHILD_ENTERED:
+        case MULTIBOOT_PARENT_BOOT_ACKED:
+        case MULTIBOOT_PARENT_ENTRY_FULL:
             break;
         default:
             OS_Terminate();
