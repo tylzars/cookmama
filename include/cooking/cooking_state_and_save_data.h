@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cooking/recipe_and_step_ids.h"
 #include "types.h"
 
 struct Recipe;
@@ -48,13 +49,8 @@ struct RecipeChange {
     /* 8 */ struct RecipeChangeOption mOptions[4];
 };
 
-// StepInfo.mGameKind
-#define GAME_KIND_DRAW_SAUCE 0xb
-#define GAME_KIND_ARRANGE_PLATE 0x38
-#define GAME_KIND_SANDWICH 0x43
-
 struct StepInfo {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mStepId;
     /* 04 */ s32 mGameKind;
     /* 08 */ void (*mSceneFunc)();
     /* 0c */ s16 mVariant;

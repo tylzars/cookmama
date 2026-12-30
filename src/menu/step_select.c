@@ -251,7 +251,7 @@ void AdvanceStepSelect(void) {
                 cooking->mStepCount = cooking->mStepIndex;
                 for (stepPos = cooking->mRecipeStepIndex;
                      (stepId = (recipe = cooking->mRecipe)->mStepIds[stepPos]) != 0; stepPos++) {
-                    if (stepId < 0x128) {
+                    if (stepId < STEP_ID_END) {
                         cooking->mSteps[cooking->mStepIndex + added].mStepId = recipe->mStepIds[stepPos];
                         added++;
                         cooking->mStepCount++;

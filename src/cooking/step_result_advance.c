@@ -143,7 +143,7 @@ void AdvanceStepResult(void) {
                     switch (cooking->mSteps[cooking->mStepIndex].mResult) {
                         case STEP_RESULT_GOOD:
                             cell = GetSingleStep(GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId))
-                                               ->mRecordKind == 0
+                                               ->mRecordKind == RECORD_KIND_STAGES
                                        ? 3
                                        : 4;
                             break;

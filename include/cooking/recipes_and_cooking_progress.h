@@ -57,6 +57,10 @@ struct PauseTextSlots;
 struct CookingState;
 struct PictureFiles;
 
+// SingleStep.mRecordKind: what the record counts, the stages cleared or the points made in the time limit.
+#define RECORD_KIND_STAGES 0
+#define RECORD_KIND_POINTS 1
+#define RECORD_KIND_END -1
 struct SingleStep {
     /* 0 */ s32 mRecordKind;
     /* 4 */ s32 mStepId;
@@ -90,6 +94,7 @@ struct RecipeTexts {
 #define RECIPE_CHANGE_ID_BASE 0x129
 
 // Recipe.mMixGroup: which pick of a mixed dish the recipe can be.
+#define MIX_GROUP_NONE 0
 #define MIX_GROUP_BASE 1
 #define MIX_GROUP_WITH 2
 

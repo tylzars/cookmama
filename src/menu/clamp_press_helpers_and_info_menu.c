@@ -937,8 +937,8 @@ void AdvanceInfoMenuEntry(void) {
                     singleStep = GetSingleStep(stepIndex);
                     record = records[stepIndex].mRecord;
                     goal = singleStep->mPointGoal;
-                    if ((record >= goal && singleStep->mRecordKind == 0) ||
-                        (record >= goal && singleStep->mRecordKind == 1)) {
+                    if ((record >= goal && singleStep->mRecordKind == RECORD_KIND_STAGES) ||
+                        (record >= goal && singleStep->mRecordKind == RECORD_KIND_POINTS)) {
                         work->mRecordPicture =
                             CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x22, -1, PICTURE_SCALED);
                     } else if (record == 0) {
@@ -1281,7 +1281,7 @@ void PrintInfoMenuPrompt(void) {
             CreateTextFromTable(singleStep->mRecordKind + 0x30, &gInfoMenuFiles[6]);
             params = SetupTextParams(0x32);
             StrncpyWrapper(params->mString + 1, digits[10], 1);
-            if (singleStep->mRecordKind != 0) {
+            if (singleStep->mRecordKind != RECORD_KIND_STAGES) {
                 params->mX = 0x2c;
             } else {
                 params->mX = 0x58;
@@ -1657,7 +1657,7 @@ s32 GetEntrySingleStepIndex(struct TitlePictureWork *work) {
     s32 i;
 
     singleSteps = GetSingleStep(0);
-    for (i = 0; singleSteps[i].mRecordKind != -1; i++) {
+    for (i = 0; singleSteps[i].mRecordKind != RECORD_KIND_END; i++) {
         if (singleSteps[i].mStepId == gSingleStepTable[work->mRow + (gSingleStepPage << 2)]) {
             return i;
         }
@@ -1671,13 +1671,13 @@ s32 GetInfoMenuSingleStepIndex(s32 stepId) {
 
     singleSteps = GetSingleStep(0);
     i = 0;
-    if (singleSteps[0].mRecordKind != -1) {
+    if (singleSteps[0].mRecordKind != RECORD_KIND_END) {
         do {
             if (stepId == singleSteps[i].mStepId) {
                 return i;
             }
             i++;
-        } while (singleSteps[i].mRecordKind != -1);
+        } while (singleSteps[i].mRecordKind != RECORD_KIND_END);
     }
     return 0;
 }

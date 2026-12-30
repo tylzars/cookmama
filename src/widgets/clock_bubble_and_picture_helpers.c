@@ -68,11 +68,13 @@ void LoadCookUBackgrounds(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     gameKind = cooking->mStepInfo->mGameKind;
-    if (gameKind == 0 || gameKind == 1 || gameKind == 4 || gameKind == 5 || gameKind == 0xc || gameKind == 0x13 ||
-        gameKind == 0x15 || gameKind == 0x17 || gameKind == 0x1c || gameKind == 0x25 || gameKind == 0x2b ||
-        gameKind == 0x3c || gameKind == 0x46) {
+    if (gameKind == GAME_KIND_CUT || gameKind == GAME_KIND_PAN_FRY || gameKind == GAME_KIND_STEW ||
+        gameKind == GAME_KIND_WASH_RICE || gameKind == GAME_KIND_KNEAD || gameKind == GAME_KIND_CHOP ||
+        gameKind == GAME_KIND_PAN_FRY_EGG || gameKind == GAME_KIND_PAN_FRY_ROLL_EGG ||
+        gameKind == GAME_KIND_SEPARATE_STOCK || gameKind == GAME_KIND_SEPARATE_YOLK ||
+        gameKind == GAME_KIND_TENDERIZE || gameKind == GAME_KIND_POUND_RICE || gameKind == GAME_KIND_ADD_FLAVORING) {
         LoadBackground(&backgrounds[2], NULL);
-    } else if (gameKind == 6) {
+    } else if (gameKind == GAME_KIND_ADD_INGREDIENTS) {
         LoadBackground(&backgrounds[4], NULL);
     } else {
         LoadBackground(&backgrounds[3], NULL);
