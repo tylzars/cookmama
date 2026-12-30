@@ -134,9 +134,9 @@ void MBi_OnInitializeDone(void) {
     s32 result;
 
     result = WM_SetIndCallback((void (*)(void *)) MBi_ParentCallback);
-    MBi_CheckWmErrcode(0x80, result);
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_EVENT_REPORT, result);
     result = WM_SetLifeTime(MBi_ParentCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp);
-    MBi_CheckWmErrcode(0x1d, result);
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_SET_TIMEOUT, result);
 }
 
 u32 mbi_power_save_mode = 1;
@@ -160,18 +160,20 @@ void MBi_ParentCallback(WirelessMessage *result) {
                 p_mbi_param->mCallback(MULTIBOOT_PARENT_EVENT_REQUEST_FAILED, result);
                 return;
             }
-            MBi_CheckWmErrcode(7, WM_SetParentParameter(MBi_ParentCallback, (ParentParameter *) p_mbi_param));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_CONFIGURE_HOST,
+                               WM_SetParentParameter(MBi_ParentCallback, (ParentParameter *) p_mbi_param));
             return;
         case WIRELESS_REQUEST_ID_CONFIGURE_HOST:
             p_mbi_param->mCallback(MULTIBOOT_PARENT_EVENT_PARENT_STARTED, result);
-            MBi_CheckWmErrcode(0x19, WM_SetBeaconIndication(MBi_ParentCallback, 1));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_WATCH_BEACONS, WM_SetBeaconIndication(MBi_ParentCallback, 1));
             return;
         case WIRELESS_REQUEST_ID_WATCH_BEACONS:
             if (result->mResultCode != 0) {
                 p_mbi_param->mCallback(MULTIBOOT_PARENT_EVENT_REQUEST_FAILED, result);
                 return;
             }
-            MBi_CheckWmErrcode(8, WMi_StartParentEx(MBi_ParentCallback, mbi_power_save_mode));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_OPEN_HOST,
+                               WMi_StartParentEx(MBi_ParentCallback, mbi_power_save_mode));
             return;
         case WIRELESS_REQUEST_ID_OPEN_HOST:
             if (result->mResultCode != 0) {
@@ -195,9 +197,10 @@ void MBi_ParentCallback(WirelessMessage *result) {
                         if (p_mbi_param->mContSend != 0) {
                             flag = 0;
                         }
-                        MBi_CheckWmErrcode(0xe, WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mReceiveBuffer,
-                                                             p_mbi_param->mReceiveBufferSize, p_mbi_param->mSendBuffer,
-                                                             p_mbi_param->mSendBufferSize, flag, 0, 0, 0, 1, 1));
+                        MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_BEGIN_EXCHANGE,
+                                           WM_StartMPEx(MBi_ParentCallback, p_mbi_param->mReceiveBuffer,
+                                                        p_mbi_param->mReceiveBufferSize, p_mbi_param->mSendBuffer,
+                                                        p_mbi_param->mSendBufferSize, flag, 0, 0, 0, 1, 1));
                         return;
                     }
                     if (MBi_IsSendEnabled() == 0) {
@@ -273,7 +276,7 @@ void MBi_ParentCallback(WirelessMessage *result) {
                 }
                 p_mbi_param->mConnectedAids = 0;
                 p_mbi_param->mMPStarted = 0;
-                MBi_CheckWmErrcode(2, WM_End(MBi_ParentCallback));
+                MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_CLOSE_STACK, WM_End(MBi_ParentCallback));
                 return;
             }
             WM_SetPortCallback(1, NULL, NULL);
@@ -384,7 +387,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
             gScanParams.mBssid5 = 0xff;
             work->mRepeatScan = TRUE;
             work->mScanChannelFlag = TRUE;
-            MBi_CheckWmErrcode(0xa, WM_StartScan(MBi_ChildCallback, &gScanParams));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_BEGIN_SEARCH, WM_StartScan(MBi_ChildCallback, &gScanParams));
             return;
         case WIRELESS_REQUEST_ID_BEGIN_SEARCH:
             if (result->mResultCode != 0) {
@@ -431,7 +434,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(0xa, WM_StartScan(MBi_ChildCallback, &gScanParams));
+                    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_BEGIN_SEARCH, WM_StartScan(MBi_ChildCallback, &gScanParams));
                     return;
                 case WIRELESS_STATE_SEARCH_EMPTY:
                     work->mCallback(5, result);
@@ -443,7 +446,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(0xa, WM_StartScan(MBi_ChildCallback, &gScanParams));
+                    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_BEGIN_SEARCH, WM_StartScan(MBi_ChildCallback, &gScanParams));
                     return;
                 default:
                     work->mCallback(0x100, result);
@@ -454,7 +457,8 @@ void MBi_ChildCallback(WirelessMessage *result) {
                 work->mCallback(0x100, result);
                 return;
             }
-            MBi_CheckWmErrcode(0xc, WM_StartConnectEx(MBi_ChildCallback, &work->mPInfo->mLength, NULL, 1, 0));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_ENTER_HOST,
+                               WM_StartConnectEx(MBi_ChildCallback, &work->mPInfo->mLength, NULL, 1, 0));
             return;
         case WIRELESS_REQUEST_ID_ENTER_HOST:
             if (result->mResultCode != 0) {
@@ -474,9 +478,10 @@ void MBi_ChildCallback(WirelessMessage *result) {
                     if (WM_SetPortCallback(1, MBi_ChildPortCallback, NULL) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(0xe, WM_StartMPEx(MBi_ChildCallback, work->mReceiveBuffer,
-                                                         work->mReceiveBufferSize, work->mSendBuffer,
-                                                         work->mSendBufferSize, work->mContSend == 0, 0, 0, 0, 1, 1));
+                    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_BEGIN_EXCHANGE,
+                                       WM_StartMPEx(MBi_ChildCallback, work->mReceiveBuffer, work->mReceiveBufferSize,
+                                                    work->mSendBuffer, work->mSendBufferSize, work->mContSend == 0, 0,
+                                                    0, 0, 1, 1));
                     return;
                 case WIRELESS_STATE_UNLINKED:
                     work->mCallback(0xa, result);
@@ -525,7 +530,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
             }
             work->mConnectedAids = 0;
             p_mbi_param->mMPStarted = 0;
-            MBi_CheckWmErrcode(2, WM_End(MBi_ChildCallback));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_CLOSE_STACK, WM_End(MBi_ChildCallback));
             return;
         case WIRELESS_REQUEST_ID_CLOSE_STACK:
             if (result->mResultCode != 0) {
@@ -742,7 +747,7 @@ s32 MBi_CallReset(void) {
     s32 result;
 
     result = WM_Reset(p_mbi_param->mCommandCallback);
-    MBi_CheckWmErrcode(1, result);
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_RESTART, result);
     if (result == 2) {
         result = 0;
     }
@@ -830,7 +835,7 @@ s32 MBi_SetMPData(WirelessMessageCallback callback, u32 data, u16 dataSize, u16 
     s32 result;
 
     result = WM_SetMPDataToPortEx((void (*)(void *)) callback, NULL, (void *) data, dataSize, childMask, 1, 3);
-    MBi_CheckWmErrcode(15, result);
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_ID_QUEUE_EXCHANGE_DATA, result);
     return result;
 }
 

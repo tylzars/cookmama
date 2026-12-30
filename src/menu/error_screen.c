@@ -31,7 +31,7 @@ s32 InitErrorScreenDisplay(void) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     ((vu16 *) HW_BG_PLTT)[0] = 0xffff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0xffff;
-    return 0x5000400;
+    return HW_DB_BG_PLTT;
 }
 
 void LoadErrorMessageBg(void) {

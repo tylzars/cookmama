@@ -97,7 +97,7 @@ s32 LoadInfoPagesBackgrounds(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
-    return 0x5000000;
+    return HW_BG_PLTT;
 }
 
 void LoadInfoPagesSprites(void) {

@@ -136,7 +136,7 @@ s32 TitleMenuLoadBg(void) {
     reg_G2S_DB_BG1OFS = 0x40000;
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
-    return 0x5000400;
+    return HW_DB_BG_PLTT;
 }
 
 void TitleMenuLoad(void) {
