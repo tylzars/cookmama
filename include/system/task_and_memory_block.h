@@ -1,0 +1,35 @@
+#pragma once
+
+#include "types.h"
+
+struct MemoryBlock {
+    /* 0 */ u8 pad_00[0x8];
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
+
+struct Task {
+    /* 00 */ void (*mUpdateCallback)();
+    /* 04 */ struct Task *mPrev;
+    /* 08 */ struct Task *mNext;
+    /* 0c */ s32 mArg;
+    /* 10 */ BOOL mRemoveRequested;
+    /* 14 */ void (*mExitCallback)();
+    /* 18 */ u16 mPriority;
+    /* 1a */ u16 mPaused;
+    /* 1c */ s32 *mUnk_1c;
+    /* 20 */ void *mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 *mUnk_2c;
+    /* 30 */ u16 mUnk_30;
+    /* 32 */ u16 mUnk_32;
+    /* 34 */ s16 *mUnk_34;
+    /* 38 */ u16 mUnk_38;
+    /* 3a */ u8 pad_3a[0x2e];
+    /* 68 */ s32 mUnk_68;
+    /* 6c */ s32 mUnk_6c;
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ s32 mUnk_74;
+    /* 78 */ u8 pad_78[0x24];
+};

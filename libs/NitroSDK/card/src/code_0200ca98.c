@@ -13,6 +13,7 @@
 #include "code_0200da90.h"
 #include "code_0200db00.h"
 #include "dma_and_halfword_copy_and_fill.h"
+#include "system/task_and_memory_block.h"
 #include "main/code_02000b44.h"
 
 s32 data_020c5320;

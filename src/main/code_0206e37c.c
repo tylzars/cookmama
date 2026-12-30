@@ -8,7 +8,7 @@
 #include "code_0200af20.h"
 #include "code_0200af30.h"
 #include "power_management_commands.h"
-#include "main/code_02000b44.h"
+#include "system/task_and_memory_block.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0202ae20.h"
 #include "main/code_0202bb04.h"

@@ -9,7 +9,7 @@
 #include "main/code_0202f000.h"
 #include "main/code_0203773c.h"
 #include "main/code_0206e6a4.h"
-#include "main/code_02000b44.h"
+#include "system/task_and_memory_block.h"
 #include "main/code_0201a04c.h"
 #include "main/code_02020d60.h"
 #include "main/code_02027e0c.h"

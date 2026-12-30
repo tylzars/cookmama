@@ -18,7 +18,7 @@
 #include "code_020781c0.h"
 #include "code_02078b2c.h"
 #include "heap_list_common_head.h"
-#include "main/code_02000b44.h"
+#include "system/task_and_memory_block.h"
 #include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201c9a8.h"

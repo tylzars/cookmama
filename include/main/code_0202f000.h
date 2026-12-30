@@ -4,7 +4,7 @@
 #include "code_02008ea4.h"
 #include "code_02009990.h"
 #include "code_02073e2c.h"
-#include "main/code_02000b44.h"
+#include "system/task_and_memory_block.h"
 
 struct Task;
 struct TextEntry;

@@ -3,7 +3,7 @@
 #include "main/code_02031a8c.h"
 #include "main/code_020323fc.h"
 #include "code_020084c8.h"
-#include "main/code_02000b44.h"
+#include "system/task_and_memory_block.h"
 #include "main/code_02018efc.h"
 #include "main/code_0201a04c.h"
 #include "main/code_0201803c.h"
