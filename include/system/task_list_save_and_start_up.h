@@ -3,7 +3,7 @@
 #include "types.h"
 #include "archive_register_load_and_async_end.h"
 #include "file_lookup_open_and_read_request.h"
-#include "code_02073e2c.h"
+#include "sound_capture_effect.h"
 #include "system/task_and_memory_block.h"
 
 struct Task;

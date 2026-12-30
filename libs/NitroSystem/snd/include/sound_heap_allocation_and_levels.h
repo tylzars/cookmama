@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_020730bc.h"
-#include "code_02073b70.h"
-#include "code_02074714.h"
+#include "sound_system_init_and_update.h"
+#include "sound_stream_and_sequence_player_setup.h"
+#include "sound_heap_internal_sections.h"
 
 // The header before each block NNS_SndHeapAlloc returns: its link, size, dispose callback and data.
 typedef struct NNSSndHeapBlock {

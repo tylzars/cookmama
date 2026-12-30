@@ -1,6 +1,6 @@
 #include "steps/cut_shape.h"
 #include "file_path_and_open_close_commands.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "menu/result.h"
 #include "menu/title_menu_and_step_intro.h"
 #include "menu/clamp_press_helpers_and_info_menu.h"

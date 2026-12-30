@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02076874.h"
+#include "heap_frame_allocator.h"
 
 void MIi_CpuClear32(u32 data, void *destp, u32 size);
 

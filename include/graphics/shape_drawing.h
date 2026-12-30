@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "archive_register_load_and_async_end.h"
-#include "code_02076fc8.h"
+#include "screen_and_palette_unpack.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 
 #define FADE_SCREEN_MAIN 1

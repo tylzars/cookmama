@@ -1,0 +1,172 @@
+#include "heap_header_and_linked_list.h"
+#include "shared_interrupt_callback.h"
+
+NNSFndList gHeapList;
+u32 gHeapListInitialized;
+
+// Returns the innermost heap in list whose memory contains memBlock, looking into the child lists first.
+NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {
+    NNSiFndHeapHead *candidate;
+    NNSiFndHeapHead *child;
+
+    candidate = NNS_FndGetNextListObject(list, 0);
+    while (candidate != 0) {
+        if (candidate->mHeapStart <= memBlock && memBlock < candidate->mHeapEnd) {
+            child = FindContainHeap(&candidate->mChildList, memBlock);
+            if (child == 0) {
+                child = candidate;
+            }
+            return child;
+        }
+        candidate = NNS_FndGetNextListObject(list, candidate);
+    }
+    return 0;
+}
+
+// Returns the child list of the heap that contains heap, or the root list.
+NNSFndList *FindListContainHeap(NNSiFndHeapHead *heap) {
+    NNSFndList *list;
+    NNSiFndHeapHead *container;
+
+    list = &gHeapList;
+    container = FindContainHeap(list, heap);
+    if (container != 0) {
+        list = &container->mChildList;
+    }
+    return list;
+}
+
+// Fills in the heap header and links the heap into the child list of the heap that contains it.
+void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag) {
+    heap->mSignature = signature;
+    heap->mHeapStart = heapStart;
+    heap->mHeapEnd = heapEnd;
+    heap->mAttribute = 0;
+    heap->mAttribute &= ~HEAP_OPTION_FLAG_MASK;
+    heap->mAttribute |= optFlag & HEAP_OPTION_FLAG_MASK;
+    NNS_FndInitList(&heap->mChildList, 4);
+    if (gHeapListInitialized == 0) {
+        NNS_FndInitList(&gHeapList, 4);
+        gHeapListInitialized = 1;
+    }
+    NNS_FndAppendListObject(FindListContainHeap(heap), heap);
+}
+
+// Removes the heap from the list of the heap that contains it.
+void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap) {
+    NNS_FndRemoveListObject(FindListContainHeap(heap), heap);
+}
+
+// Empties list and sets the offset of the links in its elements.
+void NNS_FndInitList(NNSFndList *list, u16 offset) {
+    list->mHead = 0;
+    list->mTail = 0;
+    list->mCount = 0;
+    list->mLinkOffset = offset;
+}
+
+// Makes object the only object of the empty list.
+void SetFirstObject(NNSFndList *list, void *object) {
+    NNSFndLink *links;
+
+    links = PTR_AT(NNSFndLink, object, list->mLinkOffset);
+    links->mNextObject = 0;
+    links->mPrevObject = 0;
+    list->mHead = object;
+    list->mTail = object;
+    list->mCount++;
+}
+
+// Adds object at the end of list; an empty list gets it as its only object.
+void NNS_FndAppendListObject(NNSFndList *list, void *object) {
+    NNSFndLink *links;
+
+    if (list->mHead == 0) {
+        SetFirstObject(list, object);
+        return;
+    }
+    links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
+    links->mPrevObject = list->mTail;
+    links->mNextObject = 0;
+    (OFFSET_PTR(NNSFndLink, list->mTail, list->mLinkOffset))->mNextObject = object;
+    list->mTail = object;
+    list->mCount++;
+}
+
+// Adds object at the start of list; an empty list gets it as its only object.
+void NNS_FndPrependListObject(NNSFndList *list, void *object) {
+    NNSFndLink *links;
+
+    if (list->mHead == 0) {
+        SetFirstObject(list, object);
+        return;
+    }
+    links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
+    links->mPrevObject = 0;
+    links->mNextObject = list->mHead;
+    (OFFSET_PTR(NNSFndLink, list->mHead, list->mLinkOffset))->mPrevObject = object;
+    list->mHead = object;
+    list->mCount++;
+}
+
+// Puts object in front of another entry of the list; with NULL for that entry it appends it at the end.
+void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object) {
+    u32 linkOffset;
+    NNSFndLink *links;
+    void *prevElement;
+
+    if (target == 0) {
+        NNS_FndAppendListObject(list, object);
+        return;
+    }
+    if (target == list->mHead) {
+        NNS_FndPrependListObject(list, object);
+        return;
+    }
+    linkOffset = list->mLinkOffset;
+    links = OFFSET_PTR(NNSFndLink, object, linkOffset);
+    prevElement = (OFFSET_PTR(NNSFndLink, target, linkOffset))->mPrevObject;
+    links->mPrevObject = prevElement;
+    links->mNextObject = target;
+    (OFFSET_PTR(NNSFndLink, prevElement, linkOffset))->mNextObject = object;
+    (OFFSET_PTR(NNSFndLink, target, list->mLinkOffset))->mPrevObject = object;
+    list->mCount++;
+}
+
+// Unlinks object from list and clears its links.
+void NNS_FndRemoveListObject(NNSFndList *list, void *object) {
+    NNSFndLink *links;
+    void *neighbor;
+
+    links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
+    neighbor = links->mPrevObject;
+    if (neighbor == 0) {
+        list->mHead = links->mNextObject;
+    } else {
+        (OFFSET_PTR(NNSFndLink, neighbor, list->mLinkOffset))->mNextObject = links->mNextObject;
+    }
+    neighbor = links->mNextObject;
+    if (neighbor == 0) {
+        list->mTail = links->mPrevObject;
+    } else {
+        (OFFSET_PTR(NNSFndLink, neighbor, list->mLinkOffset))->mPrevObject = links->mPrevObject;
+    }
+    links->mPrevObject = 0;
+    links->mNextObject = 0;
+    list->mCount--;
+}
+
+void *NNS_FndGetNextListObject(NNSFndList *list, void *object) {
+    if (object == 0) {
+        return list->mHead;
+    }
+    return (PTR_AT(NNSFndLink, object, list->mLinkOffset))->mNextObject;
+}
+
+// Returns the element before object, or the last element when object is NULL.
+void *NNS_FndGetPrevListObject(NNSFndList *list, void *object) {
+    if (object == 0) {
+        return list->mTail;
+    }
+    return (PTR_AT(NNSFndLink, object, list->mLinkOffset))->mPrevObject;
+}

@@ -33,7 +33,7 @@
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 #include "registers.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "wireless/multiboot.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"

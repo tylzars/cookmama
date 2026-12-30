@@ -1,5 +1,5 @@
 #include "heap_expanded_allocator.h"
-#include "code_020767c0.h"
+#include "heap_memory_block_list.h"
 
 void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
                                   u32 size, u16 direction) {

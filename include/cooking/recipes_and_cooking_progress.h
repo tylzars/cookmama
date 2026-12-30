@@ -20,8 +20,8 @@ void SetNewRecipeId(s32 recipeId);
 
 #include "animation_data_unpack.h"
 #include "cell_data_unpack.h"
-#include "code_020730bc.h"
-#include "code_02076fc8.h"
+#include "sound_system_init_and_update.h"
+#include "screen_and_palette_unpack.h"
 #include "wireless/multiboot.h"
 #include "menu/error_screen.h"
 #include "background_setup_and_oam_quads.h"

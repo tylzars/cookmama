@@ -1,7 +1,7 @@
 #include "steps/break_egg.h"
 #include "vram_bank_assign_matrix_load_and_blend.h"
 #include "file_path_and_open_close_commands.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "system/main.h"
 #include "menu/result.h"
 #include "menu/title_menu_and_step_intro.h"

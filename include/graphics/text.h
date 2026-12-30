@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02076fc8.h"
+#include "screen_and_palette_unpack.h"
 #include "graphics/shape_drawing.h"
 #include "system/text_lines_files_and_fades.h"
 

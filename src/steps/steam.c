@@ -1,6 +1,6 @@
 #include "steps/steam.h"
 #include "file_path_and_open_close_commands.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "system/main.h"
 #include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/picture.h"

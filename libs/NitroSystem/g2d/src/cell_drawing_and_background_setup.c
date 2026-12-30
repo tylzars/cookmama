@@ -5,7 +5,7 @@
 #include "vram_load_2d_graphics.h"
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "card_common_init_and_resource_lock.h"
-#include "code_02078b2c.h"
+#include "cell_renderer_drawing_and_matrix_stack.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "background_setup_and_oam_quads.h"

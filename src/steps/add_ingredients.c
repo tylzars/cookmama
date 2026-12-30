@@ -2,7 +2,7 @@
 #include "vram_bank_assign_matrix_load_and_blend.h"
 #include "formatted_print_and_word_locking.h"
 #include "file_path_and_open_close_commands.h"
-#include "code_02073e2c.h"
+#include "sound_capture_effect.h"
 #include "system/task_and_memory_block.h"
 #include "graphics/picture.h"
 #include "graphics/shapes_display_and_picture_setup.h"

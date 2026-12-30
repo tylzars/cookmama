@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207625c.h"
+#include "expanded_heap_create_allocate_and_free.h"
 
 void MIi_CpuClear32(u32 data, void *destp, u32 size);
 

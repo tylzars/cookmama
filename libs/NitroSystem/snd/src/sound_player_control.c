@@ -1,5 +1,5 @@
 #include "sound_player_control.h"
-#include "code_020730bc.h"
+#include "sound_system_init_and_update.h"
 
 extern NNSSndPlayer sPlayer[32];
 

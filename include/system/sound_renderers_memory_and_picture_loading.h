@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020730bc.h"
-#include "code_02076fc8.h"
+#include "sound_system_init_and_update.h"
+#include "screen_and_palette_unpack.h"
 #include "cell_data_unpack.h"
 #include "background_setup_and_oam_quads.h"
 // Affine index of an entry or matrix that has no affine slot.

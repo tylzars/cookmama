@@ -1,5 +1,5 @@
 #include "steps/deep_fry.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "system/main.h"
 #include "menu/clamp_press_helpers_and_info_menu.h"
 #include "graphics/picture.h"

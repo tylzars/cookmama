@@ -1,6 +1,6 @@
 #include "sound_sequence_players.h"
-#include "code_02075e94.h"
-#include "code_020738e4.h"
+#include "sound_fader_init_and_set.h"
+#include "sequence_number_and_player_setup.h"
 
 // Resets the state of seq for a new sequence and starts its fader at full volume.
 void InitPlayer(NNSSndSeqPlayer *seq) {

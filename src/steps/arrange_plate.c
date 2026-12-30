@@ -1,6 +1,6 @@
 #include "steps/arrange_plate.h"
 #include "file_path_and_open_close_commands.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "fixed_arctangent.h"
 #include "system/main.h"
 #include "menu/result.h"

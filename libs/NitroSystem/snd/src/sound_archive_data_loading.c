@@ -1,5 +1,5 @@
 #include "sound_archive_data_loading.h"
-#include "code_02073b70.h"
+#include "sound_stream_and_sequence_player_setup.h"
 
 SNDWaveArc sWaveArcHeader;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

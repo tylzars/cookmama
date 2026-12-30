@@ -1,5 +1,5 @@
 #include "steps/slice_onion.h"
-#include "code_020775bc.h"
+#include "animation_controller_frame_playback.h"
 #include "fixed_arctangent.h"
 #include "system/main.h"
 #include "menu/result.h"
