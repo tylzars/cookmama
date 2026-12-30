@@ -32,20 +32,20 @@ void UpdateDownloadHost(void) {
 
     state = GetWirelessState();
     switch (state) {
-        case WIRELESS_STATE_NONE:
+        case WIRELESS_SESSION_NONE:
             if (StartDownloadWireless(TRUE) == 1) {
                 return;
             }
             gDownloadState = DOWNLOAD_STATE_STARTING;
             data_0210b19c = 0;
             break;
-        case WIRELESS_STATE_IDLE:
+        case WIRELESS_SESSION_IDLE:
             if (StartMultiBootParent((u8 *) &gDownloadRegistry) != 0) {
                 return;
             }
             StartMultiBootDownloads();
             break;
-        case WIRELESS_STATE_MULTIBOOT_ENTRY:
+        case WIRELESS_SESSION_MULTIBOOT_ENTRY:
             gDownloadState = DOWNLOAD_STATE_SERVING;
             childMask = GetMultiBootChildMask(4);
             if (childMask == 0) {
@@ -58,7 +58,7 @@ void UpdateDownloadHost(void) {
 
 void StopDownloadHost(void) {
     gDownloadState = DOWNLOAD_STATE_STOPPED;
-    SetWirelessState(WIRELESS_STATE_NONE);
+    SetWirelessState(WIRELESS_SESSION_NONE);
     StopDownloadWireless();
 }
 
@@ -82,7 +82,7 @@ void UpdateLinkLevelIcon(void) {
             work->mState = work->mState + 1;
             break;
         case LINK_ICON_SHOWN:
-            if ((u16) GetWirelessState() != WIRELESS_STATE_NONE) {
+            if ((u16) GetWirelessState() != WIRELESS_SESSION_NONE) {
                 SetPictureAlpha(work->mPicture, 0x1f);
                 if (GetWirelessLinkLevel() < 4u) {
                     SetPictureCell(work->mPicture, GetWirelessLinkLevel());

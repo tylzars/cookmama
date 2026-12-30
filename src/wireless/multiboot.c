@@ -89,7 +89,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
 
     switch (code) {
         case 2:
-            if (GetWirelessState() != WIRELESS_STATE_MULTIBOOT_ENTRY) {
+            if (GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_ENTRY) {
                 return;
             }
             gMultiBootHeader.mMask = gMultiBootHeader.mMask | (1 << aid);
@@ -116,8 +116,8 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             RestoreSavedInterrupts();
             return;
         case 0xa:
-            if (GetWirelessState() != WIRELESS_STATE_MULTIBOOT_ENTRY &&
-                GetWirelessState() != WIRELESS_STATE_MULTIBOOT_SENDING) {
+            if (GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_ENTRY &&
+                GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_SENDING) {
                 RefuseMultiBootChild(aid);
                 return;
             }
@@ -137,7 +137,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
                 StartMultiBootChildDownload(aid);
                 return;
             }
-            if (GetWirelessState() != WIRELESS_STATE_MULTIBOOT_SENDING) {
+            if (GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_SENDING) {
                 return;
             }
             StartMultiBootChildDownload(aid);
@@ -149,7 +149,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
         case 7:
             gMultiBootHeader.mDownloadStartedMask = gMultiBootHeader.mDownloadStartedMask & ~(1 << aid);
             gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask | (1 << aid);
-            SetWirelessState(WIRELESS_STATE_MULTIBOOT_ENTRY);
+            SetWirelessState(WIRELESS_SESSION_MULTIBOOT_ENTRY);
             return;
         case 9:
             gMultiBootHeader.mSendCompleteMask = gMultiBootHeader.mSendCompleteMask & ~(1 << aid);
@@ -157,24 +157,24 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             if (gMultiBootHeader.mSendCompleteMask != 0) {
                 return;
             }
-            if (GetWirelessState() != WIRELESS_STATE_MULTIBOOT_BOOTING) {
+            if (GetWirelessState() != WIRELESS_SESSION_MULTIBOOT_BOOTING) {
                 return;
             }
             MB_EndToIdle();
             return;
         case 0xc:
             FreeMultiBootFileBuffer();
-            if (GetWirelessState() == WIRELESS_STATE_MULTIBOOT_BOOTING) {
-                SetWirelessState(WIRELESS_STATE_MULTIBOOT_BOOTED);
+            if (GetWirelessState() == WIRELESS_SESSION_MULTIBOOT_BOOTING) {
+                SetWirelessState(WIRELESS_SESSION_MULTIBOOT_BOOTED);
                 return;
             }
-            SetWirelessState(WIRELESS_STATE_NONE);
+            SetWirelessState(WIRELESS_SESSION_NONE);
             return;
         case 0xd:
             switch (event->mErrorCode) {
                 case 8:
-                    if (GetWirelessState() == WIRELESS_STATE_MULTIBOOT_SENDING) {
-                        SetWirelessState(WIRELESS_STATE_MULTIBOOT_ENTRY);
+                    if (GetWirelessState() == WIRELESS_SESSION_MULTIBOOT_SENDING) {
+                        SetWirelessState(WIRELESS_SESSION_MULTIBOOT_ENTRY);
                     }
                     errorKeepMask = ~(1 << aid);
                     SaveAndDisableInterrupts();
@@ -189,7 +189,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
                 case 1:
                 case 2:
                 case 9:
-                    SetWirelessState(WIRELESS_STATE_ERROR);
+                    SetWirelessState(WIRELESS_SESSION_ERROR);
                     break;
             }
             return;
@@ -253,7 +253,7 @@ s32 InitMultiBootParentComm(struct OwnerNickName *nickName, s32 nameLength, s32 
     }
     MB_SetParentCommParam(0x100, 4);
     MB_CommSetParentStateCallback((void (*)()) MultiBootParentStateCallback);
-    SetWirelessState(WIRELESS_STATE_IDLE);
+    SetWirelessState(WIRELESS_SESSION_IDLE);
     return 0;
 }
 
@@ -262,19 +262,19 @@ BOOL RegisterMultiBootFile(u8 *registry) {
     void *buffer;
     FSFile file;
 
-    SetWirelessState(WIRELESS_STATE_MULTIBOOT_ENTRY);
+    SetWirelessState(WIRELESS_SESSION_MULTIBOOT_ENTRY);
     if (*(s32 *) (registry) == 0) {
-        SetWirelessState(WIRELESS_STATE_ERROR);
+        SetWirelessState(WIRELESS_SESSION_ERROR);
         return FALSE;
     }
     FS_InitFile(&file);
     if (FS_OpenFile(&file, *(char **) registry) == 0) {
-        SetWirelessState(WIRELESS_STATE_ERROR);
+        SetWirelessState(WIRELESS_SESSION_ERROR);
         return FALSE;
     }
     size = MB_GetSegmentLength(&file);
     if (size == 0) {
-        SetWirelessState(WIRELESS_STATE_ERROR);
+        SetWirelessState(WIRELESS_SESSION_ERROR);
         return FALSE;
     }
     buffer = AllocMemory(size, 0, 0x10);
@@ -287,7 +287,7 @@ BOOL RegisterMultiBootFile(u8 *registry) {
     }
     if (MB_RegisterFile(registry, gMultiBootFileBuffer) == 0) {
         FS_CloseFile(&file);
-        SetWirelessState(WIRELESS_STATE_ERROR);
+        SetWirelessState(WIRELESS_SESSION_ERROR);
         return FALSE;
     }
     FS_CloseFile(&file);
@@ -325,7 +325,7 @@ void RefuseMultiBootChild(s32 aid) {
 
 s32 StartDownloadWireless(s32 autoDownload) {
     gMultiBootAutoDownload = autoDownload;
-    return StartWireless(WIRELESS_MODE_DOWNLOAD_PARENT, WIRELESS_STATE_STARTING);
+    return StartWireless(WIRELESS_MODE_DOWNLOAD_PARENT, WIRELESS_SESSION_STARTING);
 }
 
 void StartMultiBootChildDownload(s32 aid) {
@@ -380,7 +380,7 @@ void StartMultiBootDownloads(void) {
     if (started == 0) {
         return;
     }
-    SetWirelessState(WIRELESS_STATE_MULTIBOOT_SENDING);
+    SetWirelessState(WIRELESS_SESSION_MULTIBOOT_SENDING);
 }
 
 // Boots the child if its send is complete; dropOthers first disconnects the other children.
@@ -412,7 +412,7 @@ void BootMultiBootChild(s32 aid, s32 dropOthers) {
     if (dropOthers == FALSE) {
         return;
     }
-    SetWirelessState(WIRELESS_STATE_MULTIBOOT_BOOTING);
+    SetWirelessState(WIRELESS_SESSION_MULTIBOOT_BOOTING);
 }
 
 void StopDownloadWireless(void) {

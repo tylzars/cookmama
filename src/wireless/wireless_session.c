@@ -75,7 +75,7 @@ void InitWirelessWork(void) {
     gWireless = &gWirelessStorage;
     MI_CpuFill8(&gWirelessStorage, 0, sizeof(struct WirelessWork));
     MI_CpuFill8(gScannedParents, 0, 4 * sizeof(struct ScannedParent));
-    gWireless->mState = WIRELESS_STATE_NONE;
+    gWireless->mState = WIRELESS_SESSION_NONE;
     gWireless->mUnk_08 = 0;
     gWireless->mChosenParentIndex = WIRELESS_NO_PARENT;
     gWireless->mMpStarted = FALSE;
@@ -107,8 +107,8 @@ void FinishWireless(void) {
     WM_SetPortCallback(0xc, NULL, NULL);
     state = gWireless->mState;
     switch (state) {
-        case WIRELESS_STATE_IDLE:
-        case WIRELESS_STATE_ERROR:
+        case WIRELESS_SESSION_IDLE:
+        case WIRELESS_SESSION_ERROR:
             switch (WM_Finish()) {
                 case 0:
                     gWireless = NULL;
@@ -210,17 +210,17 @@ BOOL TryStartChannelMeasure(void) {
     gChannelRandomSeed = gChannelRandomSeed * 0x10dcd + 0x3039;
     gDecidedChannel = 0;
     gLowestBusyRatio = 0x65;
-    gWireless->mState = WIRELESS_STATE_BUSY;
+    gWireless->mState = WIRELESS_SESSION_BUSY;
     result = MeasureNextChannel(1);
     if (result == 0xffff) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         WM_Reset(WirelessResetCallback);
         return FALSE;
     }
     if (result == 2) {
         return TRUE;
     }
-    gWireless->mState = WIRELESS_STATE_ERROR;
+    gWireless->mState = WIRELESS_SESSION_ERROR;
     WM_Reset(WirelessResetCallback);
     return FALSE;
 }
@@ -236,7 +236,7 @@ void IndicationCallback(WirelessMessage *message) {
         return;
     }
     gWireless->mMode = WIRELESS_MODE_ERROR;
-    gWireless->mState = WIRELESS_STATE_ERROR;
+    gWireless->mState = WIRELESS_SESSION_ERROR;
 }
 
 void MeasureChannelCallback(WirelessMessage *received) {
@@ -249,7 +249,7 @@ void MeasureChannelCallback(WirelessMessage *received) {
     struct OwnerNickName nickName;
 
     if (message->mResultCode != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         WM_Reset(WirelessResetCallback);
         return;
     }
@@ -264,17 +264,17 @@ void MeasureChannelCallback(WirelessMessage *received) {
     }
     result = MeasureNextChannel((u16) (channel + 1));
     if (result == 0xffff) {
-        gWireless->mState = WIRELESS_STATE_CHANNEL_DECIDED;
+        gWireless->mState = WIRELESS_SESSION_CHANNEL_DECIDED;
         gDecidedChannel = PickRandomChannel(gLowestBusyChannelMask);
         switch (gWireless->mMode) {
             case WIRELESS_MODE_DOWNLOAD_PARENT:
-                gWireless->mState = WIRELESS_STATE_MULTIBOOT_INIT;
+                gWireless->mState = WIRELESS_SESSION_MULTIBOOT_INIT;
                 OS_GetOwnerInfo((OwnerInfo *) (&ownerStart));
                 InitMultiBootParentComm(&nickName, nickName.mNickNameLength & 0xff, ownerStart.mFavoriteColor);
                 break;
             case WIRELESS_MODE_MP_PARENT:
                 if (WM_SetIndCallback((void (*)(void *)) IndicationCallback) != 0) {
-                    gWireless->mState = WIRELESS_STATE_ERROR;
+                    gWireless->mState = WIRELESS_SESSION_ERROR;
                     WM_Reset(WirelessResetCallback);
                     return;
                 }
@@ -283,9 +283,9 @@ void MeasureChannelCallback(WirelessMessage *received) {
                     return;
                 }
                 gWireless->mMode = WIRELESS_MODE_STOP;
-                gWireless->mState = WIRELESS_STATE_BUSY;
+                gWireless->mState = WIRELESS_SESSION_BUSY;
                 if (WM_Reset(WirelessResetCallback) != 2) {
-                    gWireless->mState = WIRELESS_STATE_ERROR;
+                    gWireless->mState = WIRELESS_SESSION_ERROR;
                 }
                 break;
         }
@@ -293,7 +293,7 @@ void MeasureChannelCallback(WirelessMessage *received) {
         if (result == 2) {
             return;
         }
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         WM_Reset(WirelessResetCallback);
     }
 }
@@ -311,9 +311,9 @@ void StartMpCallback(WirelessMessage *message) {
                 case 0xa:
                     switch (gWireless->mMode) {
                         case WIRELESS_MODE_STOP:
-                            gWireless->mState = WIRELESS_STATE_BUSY;
+                            gWireless->mState = WIRELESS_SESSION_BUSY;
                             if (WM_Reset(WirelessResetCallback) != 2) {
-                                gWireless->mState = WIRELESS_STATE_ERROR;
+                                gWireless->mState = WIRELESS_SESSION_ERROR;
                             }
                             break;
                         case WIRELESS_MODE_MP_PARENT:
@@ -332,10 +332,10 @@ void StartMpCallback(WirelessMessage *message) {
             }
             break;
         default:
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             gWireless->mMode = WIRELESS_MODE_STOP;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
     }
@@ -373,9 +373,9 @@ void StoreAidData(u32 aid, s32 data, s32 size) {
             return;
         }
         work->mMode = WIRELESS_MODE_STOP;
-        gWireless->mState = WIRELESS_STATE_BUSY;
+        gWireless->mState = WIRELESS_SESSION_BUSY;
         if (WM_Reset(WirelessResetCallback) != 2) {
-            gWireless->mState = WIRELESS_STATE_ERROR;
+            gWireless->mState = WIRELESS_SESSION_ERROR;
         }
         return;
     }
@@ -427,9 +427,9 @@ void StartParentCallback(WirelessMessage *received) {
     struct StartParentMessage *message = (struct StartParentMessage *) received;
     if (message->mResultCode != 0) {
         gWireless->mMode = WIRELESS_MODE_STOP;
-        gWireless->mState = WIRELESS_STATE_BUSY;
+        gWireless->mState = WIRELESS_SESSION_BUSY;
         if (WM_Reset(WirelessResetCallback) != 2) {
-            gWireless->mState = WIRELESS_STATE_ERROR;
+            gWireless->mState = WIRELESS_SESSION_ERROR;
         }
         return;
     }
@@ -442,7 +442,7 @@ void StartParentCallback(WirelessMessage *received) {
             if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, NULL) != 0) {
                 gWireless->mMode = WIRELESS_MODE_STOP;
                 if (WM_Reset(WirelessResetCallback) != 2) {
-                    gWireless->mState = WIRELESS_STATE_ERROR;
+                    gWireless->mState = WIRELESS_SESSION_ERROR;
                 }
                 return;
             }
@@ -452,7 +452,7 @@ void StartParentCallback(WirelessMessage *received) {
             }
             gWireless->mMode = WIRELESS_MODE_STOP;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
         case 2:
@@ -467,9 +467,9 @@ void StartParentCallback(WirelessMessage *received) {
 void SetParentParameterCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mMode = WIRELESS_MODE_STOP;
-        gWireless->mState = WIRELESS_STATE_BUSY;
+        gWireless->mState = WIRELESS_SESSION_BUSY;
         if (WM_Reset(WirelessResetCallback) != 2) {
-            gWireless->mState = WIRELESS_STATE_ERROR;
+            gWireless->mState = WIRELESS_SESSION_ERROR;
         }
         return;
     }
@@ -480,9 +480,9 @@ void SetParentParameterCallback(WirelessMessage *message) {
         return;
     }
     gWireless->mMode = WIRELESS_MODE_STOP;
-    gWireless->mState = WIRELESS_STATE_BUSY;
+    gWireless->mState = WIRELESS_SESSION_BUSY;
     if (WM_Reset(WirelessResetCallback) != 2) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
     }
 }
 
@@ -558,9 +558,9 @@ void StartScanCallback(WirelessMessage *received) {
 
     if (message->mResultCode != 0) {
         gWireless->mMode = WIRELESS_MODE_STOP;
-        gWireless->mState = WIRELESS_STATE_BUSY;
+        gWireless->mState = WIRELESS_SESSION_BUSY;
         if (WM_Reset(WirelessResetCallback) != 2) {
-            gWireless->mState = WIRELESS_STATE_ERROR;
+            gWireless->mState = WIRELESS_SESSION_ERROR;
         }
         return;
     }
@@ -579,7 +579,7 @@ void StartScanCallback(WirelessMessage *received) {
                     }
                     gWireless->mMode = WIRELESS_MODE_STOP;
                     if (WM_Reset(WirelessResetCallback) != 2) {
-                        gWireless->mState = WIRELESS_STATE_ERROR;
+                        gWireless->mState = WIRELESS_SESSION_ERROR;
                     }
                     return;
                 }
@@ -590,16 +590,16 @@ void StartScanCallback(WirelessMessage *received) {
                 return;
             }
             gWireless->mMode = WIRELESS_MODE_STOP;
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
         default:
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             gWireless->mMode = WIRELESS_MODE_STOP;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
     }
@@ -609,7 +609,7 @@ void EnableCallback(WirelessMessage *message) {
     s32 modeOffset;
 
     if (message->mResultCode != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return;
     }
     modeOffset = gWireless->mMode - WIRELESS_MODE_MP_PARENT;
@@ -619,7 +619,7 @@ void EnableCallback(WirelessMessage *message) {
         case 2:
         case 3:
             if (WM_PowerOn(PowerOnCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
     }
@@ -627,10 +627,10 @@ void EnableCallback(WirelessMessage *message) {
 
 void DisableCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return;
     }
-    gWireless->mState = WIRELESS_STATE_IDLE;
+    gWireless->mState = WIRELESS_SESSION_IDLE;
     FinishWireless();
 }
 
@@ -648,7 +648,7 @@ void InitScanParam(void) {
 
 void PowerOnCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return;
     }
     switch (gWireless->mMode) {
@@ -658,32 +658,32 @@ void PowerOnCallback(WirelessMessage *message) {
             break;
         case WIRELESS_MODE_SCAN_CHILD:
             if (WM_SetIndCallback((void (*)(void *)) IndicationCallback) != 0) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
                 return;
             }
             InitScanParam();
             if (WM_StartScan(StartScanCallback, (ScanParam *) (&gScanParam)) == 2) {
-                gWireless->mState = WIRELESS_STATE_SCANNING;
+                gWireless->mState = WIRELESS_SESSION_SCANNING;
                 return;
             }
             gWireless->mMode = WIRELESS_MODE_STOP;
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
         case WIRELESS_MODE_CONNECT_CHILD:
             if (WM_SetIndCallback((void (*)(void *)) IndicationCallback) != 0) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
                 return;
             }
             if (WM_StartConnectEx(StartConnectCallback, (u16 *) (&gScanBssDesc), NULL, 1, 0) == 2) {
                 return;
             }
             gWireless->mMode = WIRELESS_MODE_STOP;
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
     }
@@ -691,22 +691,22 @@ void PowerOnCallback(WirelessMessage *message) {
 
 void PowerOffCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return;
     }
     if (WM_Disable(DisableCallback) != 2) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
     }
 }
 
 void WirelessResetCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return;
     }
     gWireless->mUnk_08 = 0;
     if (WM_PowerOff(PowerOffCallback) != 2) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
     }
 }
 
@@ -733,9 +733,9 @@ void StartConnectCallback(WirelessMessage *received) {
 
     if (message->mResultCode != 0) {
         gWireless->mMode = WIRELESS_MODE_STOP;
-        gWireless->mState = WIRELESS_STATE_BUSY;
+        gWireless->mState = WIRELESS_SESSION_BUSY;
         if (WM_Reset(WirelessResetCallback) != 2) {
-            gWireless->mState = WIRELESS_STATE_ERROR;
+            gWireless->mState = WIRELESS_SESSION_ERROR;
         }
         return;
     }
@@ -755,9 +755,9 @@ void StartConnectCallback(WirelessMessage *received) {
             }
             if (WM_SetPortCallback(0xc, (void (*)()) PortReceiveCallback, NULL) != 0) {
                 gWireless->mMode = WIRELESS_MODE_STOP;
-                gWireless->mState = WIRELESS_STATE_BUSY;
+                gWireless->mState = WIRELESS_SESSION_BUSY;
                 if (WM_Reset(WirelessResetCallback) != 2) {
-                    gWireless->mState = WIRELESS_STATE_ERROR;
+                    gWireless->mState = WIRELESS_SESSION_ERROR;
                 }
                 return;
             }
@@ -767,29 +767,29 @@ void StartConnectCallback(WirelessMessage *received) {
                 return;
             }
             gWireless->mMode = WIRELESS_MODE_STOP;
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
         case 9:
             work->mMode = WIRELESS_MODE_STOP;
-            if (gWireless->mState == WIRELESS_STATE_BUSY) {
+            if (gWireless->mState == WIRELESS_SESSION_BUSY) {
                 return;
             }
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
         case 6:
         case 8:
             break;
         default:
-            gWireless->mState = WIRELESS_STATE_BUSY;
+            gWireless->mState = WIRELESS_SESSION_BUSY;
             gWireless->mMode = WIRELESS_MODE_STOP;
             if (WM_Reset(WirelessResetCallback) != 2) {
-                gWireless->mState = WIRELESS_STATE_ERROR;
+                gWireless->mState = WIRELESS_SESSION_ERROR;
             }
             break;
     }
@@ -798,9 +798,9 @@ void StartConnectCallback(WirelessMessage *received) {
 void EndScanCallback(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         gWireless->mMode = WIRELESS_MODE_STOP;
-        gWireless->mState = WIRELESS_STATE_BUSY;
+        gWireless->mState = WIRELESS_SESSION_BUSY;
         if (WM_Reset(WirelessResetCallback) != 2) {
-            gWireless->mState = WIRELESS_STATE_ERROR;
+            gWireless->mState = WIRELESS_SESSION_ERROR;
         }
         return;
     }
@@ -811,9 +811,9 @@ void EndScanCallback(WirelessMessage *message) {
         return;
     }
     gWireless->mMode = WIRELESS_MODE_STOP;
-    gWireless->mState = WIRELESS_STATE_BUSY;
+    gWireless->mState = WIRELESS_SESSION_BUSY;
     if (WM_Reset(WirelessResetCallback) != 2) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
     }
 }
 
@@ -844,7 +844,7 @@ s32 StartWireless(s32 mode, s32 state) {
     gWireless->mState = state;
     gWireless->mMode = mode;
     if (WM_Enable(EnableCallback) != 2) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return 1;
     }
     return 0;
@@ -864,7 +864,7 @@ s32 StartMultiBootParent(u8 *registry) {
     s32 failed;
 
     if (MB_StartParentFromIdle(gDecidedChannel) != 0) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
         return -1;
     }
     failed = RegisterMultiBootFile(registry) == FALSE;
@@ -878,9 +878,9 @@ void StopWireless(void) {
     if (!work) {
         return;
     }
-    work->mState = WIRELESS_STATE_BUSY;
+    work->mState = WIRELESS_SESSION_BUSY;
     gWireless->mMode = WIRELESS_MODE_STOP;
     if (WM_Reset(WirelessResetCallback) != 2) {
-        gWireless->mState = WIRELESS_STATE_ERROR;
+        gWireless->mState = WIRELESS_SESSION_ERROR;
     }
 }
