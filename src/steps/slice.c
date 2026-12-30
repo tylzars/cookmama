@@ -105,8 +105,9 @@ s32 SliceLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_a00b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                     (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }
@@ -196,7 +197,7 @@ void SliceCreatePictures(void) {
     gSliceBox.mBottom = guide->mY + 0x20;
     gSliceBox.mLeft = guide->mX - 8;
     gSliceBox.mRight = guide->mX + 8;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
     windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
     reg_G2_WINOUT = windows | 0x2000;
     windows = (reg_G2_WINOUT & ~0x3f) | 0xd;

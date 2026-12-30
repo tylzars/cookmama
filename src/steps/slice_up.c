@@ -291,8 +291,9 @@ s32 SliceUpLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_a00b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                     (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }
@@ -411,7 +412,7 @@ void SliceUpCreateGuides(void) {
         gSliceUpSprites[slot]->mAlpha = 0;
     }
     if (gSliceUpVariant != 0xe) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
         windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
         reg_G2_WINOUT = windows | 0x2000;
         windows = (reg_G2_WINOUT & ~0x3f) | 0xd;
@@ -448,7 +449,7 @@ void SliceUpCreatePieces(void) {
         PlacePicture(gSliceUpSprites[i], 0x80 - spacing + i * spacing * 2, 0x5a, 2);
     }
     if (gSliceUpVariant != 0xe) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x8000;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
         windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
         reg_G2_WINOUT = windows | 0x2000;
         windows = (reg_G2_WINOUT & ~0x3f) | 0xd;
@@ -640,7 +641,7 @@ void SliceUpFinishPiece(void) {
 
     work = GetCurrentTask();
     if (gSliceUpVariant != 0xe) {
-        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+        reg_GX_DISPCNT = reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK;
         cutCount = gSliceUpPattern->mCutCount;
         piece = (work->mCutCount - 1) / cutCount;
         i = 0;
@@ -743,7 +744,7 @@ void SliceUpAdvancePiece(void) {
         return;
     }
     FreePictureAndClearPointer((&gSliceUpSprites[piece]));
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
     windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
     reg_G2_WINOUT = windows | 0x2000;
     windows = (reg_G2_WINOUT & ~0x3f) | 0xd;

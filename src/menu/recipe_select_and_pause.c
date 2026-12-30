@@ -30,6 +30,7 @@
 #include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
+#include "registers.h"
 
 s16 gRecipeTable[81];
 s32 gNewRecipeShowing;
@@ -136,10 +137,12 @@ void RecipeSelectExit(void) {
 void RecipeSelectInitDisplay(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1900;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GXS_DB_DISPCNT =
+        (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    reg_GX_POWCNT = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
 }
 
 void RecipeSelectLoadBg(s32 layout) {
@@ -170,19 +173,21 @@ void RecipeSelectLoadBg(s32 layout) {
             gMixBackgroundShown = FALSE;
             break;
         case RECIPE_BG_LIST:
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+            reg_GX_DISPCNT =
+                (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
             if (GetCooking()->mCookMode == COOK_MODE_MIX) {
                 LoadBackground(&backgrounds[0], NULL);
             } else {
                 LoadBackground(&backgrounds[1], NULL);
             }
-            *(volatile s32 *) 0x4000018 = 0;
+            reg_G2_BG2OFS = 0;
             gMixBackgroundShown = FALSE;
             break;
         case RECIPE_BG_MIX_CONFIRM:
             LoadMixRecipeBg();
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            *(volatile s32 *) 0x400001c = 0;
+            reg_GX_DISPCNT =
+                (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG3OFS = 0;
             gMixBackgroundShown = TRUE;
             break;
     }
@@ -260,12 +265,12 @@ void AdvanceRecipeSelectScroll(void) {
     work = GetCurrentTask();
     work->mScrollFrames = work->mScrollFrames + 1;
     subScroll = -work->mScrollFrames;
-    *(volatile s32 *) 0x400101c = 0x1ff & (subScroll / 4);
+    reg_G2S_DB_BG3OFS = 0x1ff & (subScroll / 4);
     if (gMixBackgroundShown != FALSE) {
         return;
     }
     mainScroll = work->mScrollFrames;
-    *(volatile s32 *) 0x400001c = 0x1ff & (mainScroll / 4);
+    reg_G2_BG3OFS = 0x1ff & (mainScroll / 4);
 }
 
 #define RECIPE_SELECT_STATE_SETUP 0

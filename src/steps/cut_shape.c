@@ -33,6 +33,7 @@
 #include "steps/melt_butter.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
+#include "registers.h"
 
 // [0] sp10
 // [1] oj00
@@ -84,8 +85,9 @@ s32 CutShapeLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/tonaki/bg/MG_bg54_a00b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                     (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }
@@ -165,7 +167,7 @@ void CutShapeCreatePictures(void) {
     SetPictureWindowMode(gCutShapePictures.mPictures[1]);
     gCutShapePictures.mCutterPicture = CreatePicture(PICTURE_KIND_MAIN, &gCutShapeFiles[1], 3, -1, 0);
     PlacePicture(gCutShapePictures.mCutterPicture, -0x32, 0x60, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
     windowBits = (reg_G2_WINOUT & ~0x3f00) | 0x1f00;
     reg_G2_WINOUT = windowBits | 0x2000;
     windowBits = (reg_G2_WINOUT & ~0x3f) | 0x1e;

@@ -13,6 +13,7 @@
 #include "graphics/shapes_display_and_picture_setup.h"
 #include "system/memory_and_string_wrappers.h"
 #include "sprite_animation_control.h"
+#include "registers.h"
 
 NNSG2dCellAnimation **gFreeCellAnimTop = gFreeCellAnims;
 struct ImageQuad **gFreeImageQuadTop = gFreeImageQuads;
@@ -168,8 +169,8 @@ void DrawPicture(s32 kind, struct CellRenderer *surface, struct Picture *picture
                     }
                     SetRendererFlipWrapper((struct RendererFlipView *) surface, flip.mX, flip.mY);
                     polygonId = picture->mPriority;
-                    *(volatile u32 *) 0x4000480 = picture->mColor;
-                    *(volatile u32 *) 0x40004a4 = (picture->mAlpha << 0x10) | ((polygonId << 0x18) | 0x80);
+                    reg_G3_COLOR = picture->mColor;
+                    reg_G3_POLYGON_ATTR = (picture->mAlpha << 0x10) | ((polygonId << 0x18) | 0x80);
                     picture3d = picture;
                     TranslateMtxStack(picture3d->mX << 0xc, picture3d->mY << 0xc, 0x3f - picture3d->mPriority << 0xc);
                     ApplyPictureTransform(picture);
@@ -262,9 +263,9 @@ void DrawImagePicture(struct Picture *picture) {
     picture->mQuad->mDepth = 0x3f - picture->mPriority;
     picture->mQuad->mAlpha = picture->mAlpha;
     quad = picture->mQuad;
-    *(volatile s32 *) 0x4000444 = 0;
+    reg_G3_MTX_PUSH = 0;
     DrawImageQuad(quad);
-    *(volatile s32 *) 0x4000448 = 1;
+    reg_G3_MTX_POP = 1;
 }
 
 void InitImagePicture(struct Picture *picture) {

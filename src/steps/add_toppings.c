@@ -24,6 +24,7 @@
 #include "system/keys.h"
 #include "system/touch.h"
 #include "system/random_font_files_and_number_text.h"
+#include "registers.h"
 
 // [0] sp10
 // [1] sp13
@@ -95,11 +96,14 @@ s32 AddToppingsLoadScreen(void) {
     }
     LoadCookUBackgrounds();
     if (gAddToppingsVariant == 0) {
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+        reg_GX_DISPCNT =
+            (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+            (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG1 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     } else {
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1b00;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                         (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG1 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     }
-    power = reg_GX_POWCNT & ~0x8000;
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }

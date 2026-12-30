@@ -129,9 +129,10 @@ s32 PeelEggLoadScreen(void) {
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
     LoadBackground(&background, NULL);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-    power = *(vu16 *) 0x4000304 & ~0x8000;
-    *(vu16 *) 0x4000304 = power;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
+    reg_GX_POWCNT = power;
     return power;
 }
 

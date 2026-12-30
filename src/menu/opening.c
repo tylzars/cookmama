@@ -24,6 +24,7 @@
 #include "system/microphone.h"
 #include "system/keys.h"
 #include "cooking/stage_message.h"
+#include "registers.h"
 
 s32 gOpeningOutcome;
 s32 gOpeningState;
@@ -112,10 +113,10 @@ s32 OpeningInitDisplay(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 7, 0xa);
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK;
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }
@@ -237,9 +238,9 @@ void AdvanceOpening(void) {
             gOpeningState = OPENING_PHASE_LOADING;
             OpeningLoadBg(2);
             OpeningLoadBg(1);
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
-            *(volatile s32 *) 0x400101c = 0;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | DISPLAY_PLANE_BG3;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | DISPLAY_PLANE_BG3;
+            reg_G2S_DB_BG3OFS = 0;
             work->mState = work->mState + 1;
             break;
         case OPENING_STATE_FIRST_FADE_IN + 3:
@@ -271,8 +272,8 @@ void AdvanceOpening(void) {
             }
             work->mStateFrames = 0;
             OpeningLoadBg(0);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
-            *(volatile s32 *) 0x400001c = 0;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | DISPLAY_PLANE_BG3;
+            reg_G2_BG3OFS = 0;
             work->mState = OPENING_STATE_SECOND_FADE_IN;
             break;
         case OPENING_STATE_SECOND_FADE_IN + 3:
@@ -322,13 +323,14 @@ void AdvanceOpening(void) {
             }
             OpeningLoadBg(6);
             OpeningLoadBg(7);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1b00;
-            *(volatile s32 *) 0x4000014 = 0x1ff0000 & (gOpeningScrollY << 0x10);
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                             (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG1 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG1OFS = 0x1ff0000 & (gOpeningScrollY << 0x10);
             halfScroll = gOpeningScrollY;
-            *(volatile s32 *) 0x400001c = 0x1ff0000 & (halfScroll / 2 << 0x10);
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1800;
+            reg_G2_BG3OFS = 0x1ff0000 & (halfScroll / 2 << 0x10);
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
             subScroll = gOpeningScrollY;
-            *(volatile s32 *) 0x400101c = 0x1ff0000 & (subScroll / 2 << 0x10);
+            reg_G2S_DB_BG3OFS = 0x1ff0000 & (subScroll / 2 << 0x10);
             work->mStateFrames = 0;
             work->mState = OPENING_STATE_TITLE_FADE_IN;
             AddTask(AdvanceOpeningPictures, 0x10);
@@ -359,11 +361,11 @@ void AdvanceOpening(void) {
         case OPENING_STATE_SCROLL + 3:
             scroll = gOpeningScrollY - 1;
             gOpeningScrollY = scroll;
-            *(volatile s32 *) 0x4000014 = 0x1ff0000 & (scroll << 0x10);
+            reg_G2_BG1OFS = 0x1ff0000 & (scroll << 0x10);
             nextHalf = gOpeningScrollY;
-            *(volatile s32 *) 0x400001c = 0x1ff0000 & (nextHalf / 2 << 0x10);
+            reg_G2_BG3OFS = 0x1ff0000 & (nextHalf / 2 << 0x10);
             nextSub = gOpeningScrollY;
-            *(volatile s32 *) 0x400101c = 0x1ff0000 & (nextSub / 2 << 0x10);
+            reg_G2S_DB_BG3OFS = 0x1ff0000 & (nextSub / 2 << 0x10);
             if (gOpeningScrollY > 0) {
                 return;
             }
@@ -376,8 +378,9 @@ void AdvanceOpening(void) {
                 return;
             }
             PlaySoundEffect(9);
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
-            *(volatile s32 *) 0x4001018 = 0x40000;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                                 (DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2S_DB_BG2OFS = 0x40000;
             gOpeningState = OPENING_PHASE_BUTTON;
             work->mStateFrames = 0;
             work->mState = OPENING_STATE_BUTTON_DELAY;

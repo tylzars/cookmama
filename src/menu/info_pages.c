@@ -11,6 +11,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/keys.h"
 #include "steps/cut.h"
+#include "registers.h"
 
 s32 gInfoPagesAdvance;
 void (*gInfoPagesNextScene)();
@@ -73,10 +74,12 @@ s32 InitInfoPagesDisplay(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x28, 0xc, 7);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1900;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GXS_DB_DISPCNT =
+        (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }
@@ -129,7 +132,7 @@ void ScrollInfoPagesBg(void) {
     work = GetCurrentTask();
     work->mScrollFrames = work->mScrollFrames + 1;
     offset = -work->mScrollFrames;
-    *(volatile s32 *) 0x400101c = 0x1ff & (offset / 4);
+    reg_G2S_DB_BG3OFS = 0x1ff & (offset / 4);
 }
 
 #define INFO_PAGES_STATE_SETUP 0

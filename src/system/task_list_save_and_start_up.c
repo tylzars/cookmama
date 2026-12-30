@@ -20,6 +20,7 @@
 #include "system/microphone.h"
 #include "system/touch.h"
 #include "system/random_font_files_and_number_text.h"
+#include "registers.h"
 
 struct TaskSlot *gFreeTaskTop = (struct TaskSlot *) gFreeTaskStack;
 
@@ -267,7 +268,7 @@ s32 InitOs(void) {
     OS_InitTick();
     CARD_Init();
     GX_DispOff();
-    dispCnt = reg_GXS_DB_DISPCNT & ~0x10000;
+    dispCnt = reg_GXS_DB_DISPCNT & ~DISPLAY_MODE_GRAPHICS;
     reg_GXS_DB_DISPCNT = dispCnt;
     return dispCnt;
 }

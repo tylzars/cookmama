@@ -10,6 +10,8 @@
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
 #define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
 #define reg_G2_BG0OFS (*(vu32 *) 0x04000010)
+#define reg_G2_BG1OFS (*(vu32 *) 0x04000014)
+#define reg_G2_BG2OFS (*(vu32 *) 0x04000018)
 #define reg_G2_BG3OFS (*(vu32 *) 0x0400001c)
 #define reg_G2_BG2PA (*(vu16 *) 0x04000020)
 #define reg_G2_BG2PD (*(vu16 *) 0x04000026)
@@ -82,10 +84,13 @@
 #define reg_G3_MTX_TRANS (*(vu32 *) 0x04000470)
 #define reg_G3_COLOR (*(vu32 *) 0x04000480)
 #define reg_G3_TEXCOORD (*(vu32 *) 0x04000488)
+#define reg_G3_VTX_16 (*(vu32 *) 0x0400048c)
 #define reg_G3_VTX_10 (*(vu32 *) 0x04000490)
 #define reg_G3_POLYGON_ATTR (*(vu32 *) 0x040004a4)
 #define reg_G3_TEXIMAGE_PARAM (*(vu32 *) 0x040004a8)
 #define reg_G3_TEXPLTT_BASE (*(vu32 *) 0x040004ac)
+#define reg_G3_DIF_AMB (*(vu32 *) 0x040004c0)
+#define reg_G3_SPE_EMI (*(vu32 *) 0x040004c4)
 #define reg_G3_SHININESS (*(vu32 *) 0x040004d0)
 #define reg_G3_BEGIN_VTXS (*(vu32 *) 0x04000500)
 #define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
@@ -97,6 +102,9 @@
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
 #define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define reg_G2S_DB_BG0OFS (*(vu32 *) 0x04001010)
+#define reg_G2S_DB_BG1OFS (*(vu32 *) 0x04001014)
+#define reg_G2S_DB_BG2OFS (*(vu32 *) 0x04001018)
 #define reg_G2S_DB_BG3OFS (*(vu32 *) 0x0400101c)
 #define reg_G2S_DB_BG2PA (*(vu16 *) 0x04001020)
 #define reg_G2S_DB_BG2PD (*(vu16 *) 0x04001026)
@@ -131,3 +139,17 @@
 #define REG_G3X_DISP3DCNT_GO_MASK 0x2000
 #define REG_G3X_DISP3DCNT_RO_MASK 0x1000
 #define REG_G3X_DISP3DCNT_THS_MASK 0x0002
+
+// What the display control registers show (reg_GX_DISPCNT and reg_GXS_DB_DISPCNT).
+#define DISPLAY_PLANE_BG0 0x100
+#define DISPLAY_PLANE_BG1 0x200
+#define DISPLAY_PLANE_BG2 0x400
+#define DISPLAY_PLANE_BG3 0x800
+#define DISPLAY_PLANE_OBJ 0x1000
+#define DISPLAY_PLANES_MASK 0x1f00
+#define DISPLAY_WINDOW_OBJ 0x8000
+#define DISPLAY_WINDOWS_MASK 0xe000
+#define DISPLAY_MODE_GRAPHICS 0x10000
+
+// Which screen the main engine draws to (reg_GX_POWCNT).
+#define POWER_MAIN_ENGINE_ON_TOP 0x8000

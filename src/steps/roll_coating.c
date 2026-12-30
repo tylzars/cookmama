@@ -32,6 +32,7 @@
 #include "steps/melt_butter.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
+#include "registers.h"
 
 // [0] sp00
 // [1] sp10
@@ -103,8 +104,9 @@ s32 RollCoatingLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg00_a01b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                     (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    powerControl = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = powerControl;
     return powerControl;
 }

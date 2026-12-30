@@ -27,6 +27,7 @@
 #include "graphics/vram_pool.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
+#include "registers.h"
 
 struct MashPotatoPosition gMashPotatoPiecePositions[16] = {
     {0x7f, 0x70}, {0x8b, 0x63}, {0x91, 0x78}, {0x7f, 0x85}, {0x6e, 0x7b}, {0x6b, 0x67}, {0x78, 0x59}, {0x9d, 0x68},
@@ -86,8 +87,9 @@ s32 MashPotatoLoadScreen(void) {
     LoadCookUBackgrounds();
     LoadBackground(&background, NULL);
     LoadPaletteRange(0, 1, 5, 5, "data/com/bg/MG_bg01_b00b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }

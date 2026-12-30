@@ -32,6 +32,7 @@
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
 #include "steps/stew.h"
+#include "registers.h"
 
 // No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
 static s32 gMeasureRiceUnused = 0;
@@ -100,8 +101,9 @@ s32 MeasureRiceLoadScreen(void) {
     InitDisplayAndVramPools();
     LoadBackground(&background, NULL);
     LoadCookUBackgrounds();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-    power = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }

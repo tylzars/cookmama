@@ -27,6 +27,7 @@
 #include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
+#include "registers.h"
 
 s32 gPourPotRunning;
 s32 gPourPotRemaining;
@@ -97,9 +98,10 @@ s32 PourPotInitDisplay(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    power = reg_GX_POWCNT & ~0x8000;
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }

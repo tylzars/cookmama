@@ -36,6 +36,7 @@
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
 #include "steps/slice_up.h"
+#include "registers.h"
 
 // [0] sp00
 // [1] sp11
@@ -107,8 +108,9 @@ s32 SliceOnionLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_a00b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                     (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    powerControl = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = powerControl;
     return powerControl;
 }
@@ -228,7 +230,7 @@ void SliceOnionPlayShowLines(void) {
             gSliceOnionPictures[slot]->mAlpha = alpha;
         } while (i < gSliceOnionLayout->mLineCount);
     }
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
     windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
     reg_G2_WINOUT = windows | 0x2000;
     windows = (reg_G2_WINOUT & ~0x3f) | 0xd;
@@ -257,7 +259,7 @@ void SliceOnionCreatePictures(void) {
         gSliceOnionPictures[i] = CreatePicture(PICTURE_KIND_MAIN, &gSliceOnionFiles[1], 4, -1, 0);
         PlacePicture(gSliceOnionPictures[i], 0x82 - offsetX + i * offsetX * 2, 0x50, 2);
     }
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
     windows = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
     reg_G2_WINOUT = windows | 0x2000;
     windows = (reg_G2_WINOUT & ~0x3f) | 0xd;
@@ -428,7 +430,7 @@ void SliceOnionPlayShowCut(void) {
     struct Picture *halves;
 
     updateSlot = GetCurrentTask();
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK;
     FreePictureAndClearPointer(&gSliceOnionPictures[7]);
     FreePictureAndClearPointer(gSliceOnionPictures);
     halves = CreatePicture(PICTURE_KIND_MAIN, &gSliceOnionFiles[1], -1, 0, 0);

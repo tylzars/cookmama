@@ -77,7 +77,8 @@ void LoadCookUBackgrounds(void) {
     } else {
         LoadBackground(&backgrounds[3], NULL);
     }
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1e00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                         (DISPLAY_PLANE_BG1 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
 }
 
 void CreateCookUPictures(s32 flags) {

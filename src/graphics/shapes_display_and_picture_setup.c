@@ -113,11 +113,11 @@ void InitDisplayAndVramPools(void) {
     GX_SetBankForOBJ(0x50);
     GX_SetBankForTexPltt(0x20);
     GX_SetGraphicsMode(1, 0, 1);
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & 0xffcfffef;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     GXS_SetGraphicsMode(0);
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & 0xffcfffef;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     ResetBgRegisters();
     InitVramPool(0, 0xb, 0x20000);
     InitVramPool(1, 0xb, 0x4000);
@@ -126,13 +126,13 @@ void InitDisplayAndVramPools(void) {
 }
 
 void ResetBgRegisters(void) {
-    *(volatile s32 *) 0x4000014 = 0;
-    *(volatile s32 *) 0x4000018 = 0;
-    *(volatile s32 *) 0x400001c = 0;
-    *(volatile s32 *) 0x4001010 = 0;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
-    *(volatile s32 *) 0x400101c = 0;
+    reg_G2_BG1OFS = 0;
+    reg_G2_BG2OFS = 0;
+    reg_G2_BG3OFS = 0;
+    reg_G2S_DB_BG0OFS = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
+    reg_G2S_DB_BG3OFS = 0;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
@@ -143,7 +143,7 @@ void ResetBgRegisters(void) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 0, 0, 0);
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK;
     reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f00;
     reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
 }
@@ -152,7 +152,7 @@ void InitScreens(void) {
     InitDisplayAndVramPools();
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
     SetupOrthoProjection();
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     SetBrightness(-0x10);
     SetBrightness(0x10);
 }
@@ -164,21 +164,21 @@ s32 SetDisplaysOn(s32 displaysOn) {
     OS_WaitVBlankIntr();
     if (displaysOn == 1) {
         GX_DispOn();
-        onValue = *(volatile s32 *) 0x4001000 | 0x10000;
-        *(volatile s32 *) 0x4001000 = onValue;
+        onValue = reg_GXS_DB_DISPCNT | DISPLAY_MODE_GRAPHICS;
+        reg_GXS_DB_DISPCNT = onValue;
         return onValue;
     }
     GX_DispOff();
-    offValue = *(volatile s32 *) 0x4001000 & ~0x10000;
-    *(volatile s32 *) 0x4001000 = offValue;
+    offValue = reg_GXS_DB_DISPCNT & ~DISPLAY_MODE_GRAPHICS;
+    reg_GXS_DB_DISPCNT = offValue;
     return offValue;
 }
 
 s32 InitState3d(void) {
     s32 control;
 
-    *(volatile s32 *) 0x40004c0 = 0x4210ffff;
-    *(volatile s32 *) 0x40004c4 = 0x4210;
+    reg_G3_DIF_AMB = 0x4210ffff;
+    reg_G3_SPE_EMI = 0x4210;
     control = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G3X_DISP3DCNT = control;
     return control;

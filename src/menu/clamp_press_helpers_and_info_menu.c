@@ -29,6 +29,7 @@
 #include "system/microphone.h"
 #include "system/keys.h"
 #include "cooking/stage_message.h"
+#include "registers.h"
 
 void (*gInfoMenuSceneFuncs[4])() = {OpeningInit, 0, 0, InitInfoPages};
 s16 gSingleStepTable[81];
@@ -223,10 +224,12 @@ s32 InitInfoMenuDisplay(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 8, 0, 0);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1900;
-    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GXS_DB_DISPCNT =
+        (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    powerControl = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = powerControl;
     return powerControl;
 }
@@ -301,9 +304,9 @@ void AdvanceInfoMenuScroll(void) {
     task = GetCurrentTask();
     task->mScrollFrames = task->mScrollFrames + 1;
     subScroll = -task->mScrollFrames;
-    *(volatile s32 *) 0x400101c = 0x1ff & (subScroll / 4);
+    reg_G2S_DB_BG3OFS = 0x1ff & (subScroll / 4);
     mainScroll = task->mScrollFrames;
-    *(volatile s32 *) 0x400001c = 0x1ff & (mainScroll / 4);
+    reg_G2_BG3OFS = 0x1ff & (mainScroll / 4);
 }
 
 #define INFO_MENU_STATE_SETUP 0
@@ -666,8 +669,9 @@ void AdvanceInitializeConfirm(void) {
     state = work->mState;
     switch (state) {
         case INIT_CONFIRM_SETUP:
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-            *(volatile s32 *) 0x4000018 = 0x1f00000;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                             (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG2OFS = 0x1f00000;
             if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 SetupTextParams(0x25);
                 CreateTextFromTable(0x25, &gInfoMenuFiles[2]);
@@ -698,9 +702,10 @@ void AdvanceInitializeConfirm(void) {
             break;
         case INIT_CONFIRM_REMOVE:
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+            reg_GX_DISPCNT =
+                (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
             freeIndex = 0;
-            *(volatile s32 *) 0x4000018 = freeIndex;
+            reg_G2_BG2OFS = freeIndex;
             slot = work->mPictures;
             do {
                 FreePictureAndClearPointer(slot);
@@ -737,8 +742,9 @@ void AdvanceSendDemo(void) {
     switch (state) {
         case SEND_DEMO_SETUP:
             AddTask(UpdateLinkLevelIcon, 0x10);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-            *(volatile s32 *) 0x4000018 = 0x1f00000;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                             (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG2OFS = 0x1f00000;
             SetupTextParams(0x25);
             CreateTextFromTable(0x25, &gInfoMenuFiles[2]);
             i = 0;
@@ -781,8 +787,9 @@ void AdvanceSendDemo(void) {
             break;
         case SEND_DEMO_REMOVE:
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            *(volatile s32 *) 0x4000018 = 0;
+            reg_GX_DISPCNT =
+                (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG2OFS = 0;
             for (i = 0; i < 0x10; i++) {
                 FreePictureAndClearPointer(&work->mPictures[i]);
             }
@@ -867,8 +874,9 @@ void AdvanceNoSingleStepsMessage(void) {
     state = work->mState;
     switch (state) {
         case NO_STEPS_SETUP:
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-            *(volatile s32 *) 0x4000018 = 0x1f00000;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                             (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG2OFS = 0x1f00000;
             SetupTextParams(0x2d);
             CreateTextFromTable(0x2d, &gInfoMenuFiles[2]);
             work->mState = work->mState + 1;
@@ -880,8 +888,9 @@ void AdvanceNoSingleStepsMessage(void) {
             break;
         case NO_STEPS_REMOVE:
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            *(volatile s32 *) 0x4000018 = 0;
+            reg_GX_DISPCNT =
+                (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+            reg_G2_BG2OFS = 0;
             work->mRemoveRequested = TRUE;
             break;
     }

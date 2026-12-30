@@ -71,8 +71,8 @@ void StageMessageExit(void) {
 s32 StageMessageInitDisplay(void) {
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1100;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_OBJ);
+    reg_GX_POWCNT = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     ((vu16 *) HW_BG_PLTT)[0] = 0xffff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0xffff;
     return 0x5000400;

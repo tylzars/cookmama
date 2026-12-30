@@ -21,6 +21,7 @@
 #include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
+#include "registers.h"
 
 #define RESULT_SCREEN_START 0
 #define RESULT_SCREEN_FADE (-1)
@@ -163,7 +164,7 @@ void AdvanceStepResult(void) {
             work->mResultPicture->mScaleY = 0;
             work->mState = RESULT_SCREEN_POP_IN;
             layers = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((layers & ~4) << 8);
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | ((layers & ~4) << 8);
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
             work->mOj01Picture = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles[1], -1, 0, 0);
             PlacePicture(work->mOj01Picture, 0x80, 0x60, 0);

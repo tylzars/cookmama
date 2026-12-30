@@ -30,6 +30,7 @@
 #include "steps/melt_butter.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
+#include "registers.h"
 
 struct RemoveTendonOffset gRemoveTendonOffsets[8] = {{-72, -16}, {-48, -32}, {0, -24}, {0x20, 0x10},
                                                      {0x38, 8},  {-56, 0},   {-8, 8},  {0x18, 8}};
@@ -91,8 +92,9 @@ s32 RemoveTendonLoadScreen(void) {
     LoadBackground(&backgrounds[0], NULL);
     LoadBackground(&backgrounds[1], NULL);
     LoadPaletteRange(0, 1, 5, 8, "data/com/bg/MG_bg01_b00b.NCLR");
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    powerControl = reg_GX_POWCNT & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) |
+                     (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG2 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    powerControl = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = powerControl;
     return powerControl;
 }
@@ -239,7 +241,7 @@ void RemoveTendonCreatePictures(void) {
     gRemoveTendonPictures.mPictures[1] = CreatePicture(PICTURE_KIND_MAIN, &gRemoveTendonFiles[2], 1, -1, 0);
     PlacePicture(gRemoveTendonPictures.mPictures[1], 0x80, 0x60, 0);
     SetPictureWindowMode(gRemoveTendonPictures.mPictures[1]);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~DISPLAY_WINDOWS_MASK) | DISPLAY_WINDOW_OBJ;
     winOut = (reg_G2_WINOUT & ~0x3f00) | 0x1700;
     reg_G2_WINOUT = winOut | 0x2000;
     winOut = (reg_G2_WINOUT & ~0x3f) | 0xd;

@@ -88,12 +88,14 @@ s32 TitleMenuInitDisplay(void) {
 
     ResetDisplayAndVramPools();
     InitDisplayAndVramPools();
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 0x20, 0xa, 7);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
+    reg_GXS_DB_DISPCNT =
+        (reg_GXS_DB_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG1 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xa, 7);
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 8, 0xd, 4);
-    power = reg_GX_POWCNT & ~0x8000;
+    power = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
     reg_GX_POWCNT = power;
     return power;
 }
@@ -131,7 +133,7 @@ s32 TitleMenuLoadBg(void) {
     LoadBackground(&backgrounds[1], NULL);
     LoadBackground(&backgrounds[2], NULL);
     LoadPaletteRange(0, 2, 0, 1, "data/is/menu/bg/info_D03_bg00.NCLR");
-    *(volatile s32 *) 0x4001014 = 0x40000;
+    reg_G2S_DB_BG1OFS = 0x40000;
     ((vu16 *) HW_BG_PLTT)[0] = 0x7fff;
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0x7fff;
     return 0x5000400;

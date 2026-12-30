@@ -33,6 +33,7 @@
 #include "steps/melt_butter.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
 #include "steps/slice.h"
+#include "registers.h"
 
 // [0] sp00
 // [1] sp10
@@ -87,9 +88,10 @@ s32 RiceBallLoadScreen(void) {
     InitDisplayAndVramPools();
     LoadCookUBackgrounds();
     LoadBackground(&backgrounds[0], NULL);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-    powerControl = *(vu16 *) 0x4000304 & ~0x8000;
-    *(vu16 *) 0x4000304 = powerControl;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~DISPLAY_PLANES_MASK) | (DISPLAY_PLANE_BG0 | DISPLAY_PLANE_BG3 | DISPLAY_PLANE_OBJ);
+    powerControl = reg_GX_POWCNT & ~POWER_MAIN_ENGINE_ON_TOP;
+    reg_GX_POWCNT = powerControl;
     return powerControl;
 }
 
