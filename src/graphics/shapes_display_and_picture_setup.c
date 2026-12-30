@@ -199,7 +199,7 @@ void InitPicture(s32 kind, struct Picture *picture, void *files, s32 cell, s32 a
     picture->mAlpha = 0x1f;
     SetPictureColor(picture, 0x1f, 0x1f, 0x1f);
     SetPictureFlags(picture, flags);
-    if (GetCooking()->mStepStatus != 1) {
+    if (GetCooking()->mStepStatus != STEP_STATUS_PLAYING) {
         return;
     }
     if (picture->mKind != PICTURE_KIND_SUB) {

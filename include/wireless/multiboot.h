@@ -37,6 +37,15 @@ extern u8 gMultiBootWork[0xb100];
 #define MULTIBOOT_RESPONSE_BOOT 3
 #define MULTIBOOT_RESPONSE_ACCEPT 1
 #define MULTIBOOT_RESPONSE_REFUSE 0
+
+// What GetMultiBootChildState returns.
+#define MULTIBOOT_CHILD_NONE 0
+#define MULTIBOOT_CHILD_CONNECTED 1
+#define MULTIBOOT_CHILD_REQUESTED 2
+#define MULTIBOOT_CHILD_DOWNLOAD_PENDING 3
+#define MULTIBOOT_CHILD_DOWNLOADING 4
+#define MULTIBOOT_CHILD_SENT 5
+#define MULTIBOOT_CHILD_BOOTED 6
 void StopDownloadWireless(void);
 void BootMultiBootChild(s32 aid, s32 dropOthers);
 void StartMultiBootDownloads(void);
@@ -75,6 +84,11 @@ struct MultiBootHeaderCopy {
     /* c */ u16 mBootedMask;
     /* e */ u8 pad_0e[0x2];
 };
+
+// How well a step went; the recipe score counts up from the worst.
+#define STEP_RESULT_GOOD 0
+#define STEP_RESULT_FAIR 1
+#define STEP_RESULT_POOR 2
 
 struct CookingStep {
     /* 0 */ s32 mStepId;
@@ -141,6 +155,11 @@ struct TextParams {
     /* 18 */ char *mString;
 };
 
+// StepInfo.mGameKind
+#define GAME_KIND_DRAW_SAUCE 0xb
+#define GAME_KIND_ARRANGE_PLATE 0x38
+#define GAME_KIND_SANDWICH 0x43
+
 struct StepInfo {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mGameKind;
@@ -157,6 +176,11 @@ struct MultiBootChildRecord {
     /* 1c */ u16 mAid;
 };
 
+// How a single step's run of stages stands.
+#define STAGE_OUTCOME_NEXT 0
+#define STAGE_OUTCOME_OVER 1
+#define STAGE_OUTCOME_CLEARED 2
+
 struct StageProgress {
     /* 0 */ u8 mStageIndex;
     /* 1 */ u8 mStageCount;
@@ -165,7 +189,17 @@ struct StageProgress {
     /* 4 */ u16 mOutcome;
 };
 
-// The cooking in progress: recipe, mode (1 recipe, 2 practice, 3 mix, 4 single step), step list and results.
+#define COOK_MODE_RECIPE 1
+#define COOK_MODE_PRACTICE 2
+#define COOK_MODE_MIX 3
+#define COOK_MODE_SINGLE_STEP 4
+
+#define STEP_STATUS_IDLE 0
+#define STEP_STATUS_PLAYING 1
+#define STEP_STATUS_SCORED 2
+#define STEP_STATUS_DONE 3
+
+// The cooking in progress: recipe, mode, step list and results.
 struct CookingState {
     /* 000 */ s32 mRecipeId;
     /* 004 */ s32 mMixRecipeId;

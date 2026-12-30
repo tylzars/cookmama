@@ -56,7 +56,7 @@ void WeighMeatInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gWeighMeatNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 3;
     }
     WeighMeatLoadScreen();
@@ -167,7 +167,7 @@ void WeighMeatStart(void) {
         work->mTargetWeight = (u16) (((highState->mValue >> 0x10) * 5) >> 0x10) * 0xa + work->mTargetWeight;
     }
     work->mWeight = 0x258;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         work->mTriesRemaining = 5 - (cooking->mStage.mStageIndex << 1);
     } else {
         work->mTriesRemaining = 5;
@@ -369,7 +369,7 @@ void WeighMeatWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             miss = work->mTargetWeight - work->mWeight;
             if (miss < 0) {
@@ -377,16 +377,16 @@ void WeighMeatWaitEnd(void) {
             }
             if (miss <= 0x14) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
                 if (miss == 0) {
-                    RecordStepResult(0);
+                    RecordStepResult(STEP_RESULT_GOOD);
                 } else {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 }
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             difference = work->mTargetWeight - work->mWeight;
@@ -394,16 +394,16 @@ void WeighMeatWaitEnd(void) {
                 difference = -difference;
             }
             if (difference == 0) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (difference <= 0x14) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gWeighMeatNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

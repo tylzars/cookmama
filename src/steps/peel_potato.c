@@ -62,7 +62,7 @@ void PeelPotatoInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gPeelPotatoNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 5;
     }
     PeelPotatoLoadScreen();
@@ -155,7 +155,7 @@ void PeelPotatoStart(void) {
     PrintStepTitle(&gPeelPotatoFiles[4]);
     AddTask(InitClock, 0x15);
     SetClockFrameCount(0x4b0);
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         gPeelPotatoStageFrameCount = stageFrames[cooking->mStage.mStageIndex];
     } else {
         gPeelPotatoStageFrameCount = 0x28;
@@ -239,7 +239,7 @@ void PeelPotatoPlay(void) {
         return;
     }
     if (GetClockState() != CLOCK_TIME_UP && work->mPeeledCount + work->mBurnedCount != 4) {
-        if (GetCooking()->mCookMode != 4) {
+        if (GetCooking()->mCookMode != COOK_MODE_SINGLE_STEP) {
             return;
         }
         if (work->mBurnedCount == 0) {
@@ -259,30 +259,30 @@ void PeelPotatoWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             if (work->mPeeledCount == 4) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             peeled = work->mPeeledCount;
             if (peeled == 4) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (peeled == 3) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gPeelPotatoNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

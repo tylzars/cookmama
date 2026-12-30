@@ -202,15 +202,15 @@ void CutSquidWaitEnd(void) {
     if (work->mStateFrames == 0) {
         count = work->mStrokeIndex;
         if (count == 0xa) {
-            RecordStepResult(0);
+            RecordStepResult(STEP_RESULT_GOOD);
         } else if (count >= 8) {
-            RecordStepResult(1);
+            RecordStepResult(STEP_RESULT_FAIR);
         } else {
-            RecordStepResult(2);
+            RecordStepResult(STEP_RESULT_POOR);
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gCutSquidNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

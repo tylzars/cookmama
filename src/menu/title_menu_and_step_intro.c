@@ -98,14 +98,14 @@ s32 TitleMenuInitDisplay(void) {
     return power;
 }
 struct TitleButton gTitleButtons[2][4] = {
-    {{1, {0}, 1, RecipeSelectInit},
-     {1, {0}, 3, RecipeSelectInit},
-     {1, {0}, 4, InitSingleStepMenu},
-     {1, {0}, 1, InitOptionsMenu}},
-    {{1, {0}, 1, RecipeSelectInit},
-     {1, {0}, 1, RecipeSelectInit},
-     {1, {0}, 1, RecipeSelectInit},
-     {1, {0}, 1, RecipeSelectInit}},
+    {{1, {0}, COOK_MODE_RECIPE, RecipeSelectInit},
+     {1, {0}, COOK_MODE_MIX, RecipeSelectInit},
+     {1, {0}, COOK_MODE_SINGLE_STEP, InitSingleStepMenu},
+     {1, {0}, COOK_MODE_RECIPE, InitOptionsMenu}},
+    {{1, {0}, COOK_MODE_RECIPE, RecipeSelectInit},
+     {1, {0}, COOK_MODE_RECIPE, RecipeSelectInit},
+     {1, {0}, COOK_MODE_RECIPE, RecipeSelectInit},
+     {1, {0}, COOK_MODE_RECIPE, RecipeSelectInit}},
 };
 
 s32 TitleMenuLoadBg(void) {
@@ -187,6 +187,10 @@ s32 gIntroPlaying;
 void (*gTitleMenuNextScene)();
 s32 data_020d3ae8;
 
+#define TITLE_MENU_SETUP 0
+#define TITLE_MENU_WAIT_FADE 1
+#define TITLE_MENU_SHOWN 0xa
+
 void AdvanceTitleMenu(void) {
     struct TitleMenuWork *work;
     struct CookingState *cooking;
@@ -197,22 +201,26 @@ void AdvanceTitleMenu(void) {
     cooking = GetCooking();
     state = work->mState;
     switch (state) {
-        case 0:
-            cooking->mStepStatus = 0;
+        case TITLE_MENU_SETUP:
+            cooking->mStepStatus = STEP_STATUS_IDLE;
             data_020d3ae8 = 1;
             AddTask(AdvanceTitleTopPictures, 0x10);
             StartTitleButtons(gTitleButtonSet);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case TITLE_MENU_WAIT_FADE:
             if (IsFadingIn() == 0) {
-                work->mState = 0xa;
+                work->mState = TITLE_MENU_SHOWN;
             }
             break;
-        case 0xa:
+        case TITLE_MENU_SHOWN:
             break;
     }
 }
+
+#define TITLE_TOP_SETUP 0
+#define TITLE_TOP_POP_IN 1
+#define TITLE_TOP_SHOWN 3
 
 void AdvanceTitleTopPictures(void) {
     struct TitleTopWork *work;
@@ -228,7 +236,7 @@ void AdvanceTitleTopPictures(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case TITLE_TOP_SETUP:
             work->mTopD00Picture = CreatePicture(PICTURE_KIND_3D_CELL, gTitleFiles, -1, 0, PICTURE_SCALED);
             PlacePicture(work->mTopD00Picture, 0x80, 0x14, 0x3c);
             work->mTopD00Picture->mScaleY = 0;
@@ -239,7 +247,7 @@ void AdvanceTitleTopPictures(void) {
             RandomizePictureAnimTime(work->mTopU01Picture);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case TITLE_TOP_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -260,7 +268,7 @@ void AdvanceTitleTopPictures(void) {
             full = work->mTopD00Picture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = TITLE_TOP_SHOWN;
             break;
     }
 }
@@ -298,6 +306,11 @@ void StartTitleButtons(s32 buttonSet) {
     }
 }
 
+#define TITLE_BUTTON_DELAY 0
+#define TITLE_BUTTON_POP_IN (-1)
+#define TITLE_BUTTON_SHOWN 1
+#define TITLE_BUTTON_PICKED 0x63
+
 void AdvanceTitleButton(void) {
     struct CookingState *cooking;
     struct TitlePictureWork *work;
@@ -312,7 +325,7 @@ void AdvanceTitleButton(void) {
     cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case TITLE_BUTTON_DELAY:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames < 0xa) {
                 return;
@@ -322,9 +335,9 @@ void AdvanceTitleButton(void) {
             work->mPicture->mScaleX = 0;
             work->mPicture->mScaleY = 0;
             work->mStateFrames = 0;
-            work->mState = -1;
+            work->mState = TITLE_BUTTON_POP_IN;
             break;
-        case -1:
+        case TITLE_BUTTON_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames - work->mDelayFrameCount;
             if (frames < 0) {
@@ -355,15 +368,15 @@ void AdvanceTitleButton(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = TITLE_BUTTON_SHOWN;
             break;
-        case 1:
+        case TITLE_BUTTON_SHOWN:
             if (IsPicturePressed(work->mPicture, cooking->mCookMode) != 0) {
                 FreePictureAnim(work->mPicture);
                 SetPictureCell(work->mPicture, work->mRow + 8);
                 PlaySoundEffect(2);
                 if (gTitleButtons[gTitleButtonSet][work->mRow].mEnabled == TRUE) {
-                    work->mState = 0x63;
+                    work->mState = TITLE_BUTTON_PICKED;
                     gTitleMenuNextScene = gTitleButtons[gTitleButtonSet][work->mRow].mNextSceneFunc;
                     MemsetWrapper(cooking, 0, 0x180);
                     cooking->mCookMode = gTitleButtons[gTitleButtonSet][work->mRow].mCookMode;
@@ -371,10 +384,15 @@ void AdvanceTitleButton(void) {
             }
             UpdateTitleWobble(work);
             break;
-        case 0x63:
+        case TITLE_BUTTON_PICKED:
             break;
     }
 }
+
+#define TITLE_PICTURE_DELAY 0
+#define TITLE_PICTURE_POP_IN (-1)
+#define TITLE_PICTURE_SHOWN 1
+#define TITLE_PICTURE_REMOVE 0x63
 
 void AdvanceTitleSidePicture(void) {
     struct TitlePictureWork *work;
@@ -393,7 +411,7 @@ void AdvanceTitleSidePicture(void) {
     GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case TITLE_PICTURE_DELAY:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames < 0x14) {
                 return;
@@ -411,9 +429,9 @@ void AdvanceTitleSidePicture(void) {
             flat = work->mPicture;
             flat->mScaleX = flat->mScaleY;
             work->mStateFrames = 0;
-            work->mState = -1;
+            work->mState = TITLE_PICTURE_POP_IN;
             break;
-        case -1:
+        case TITLE_PICTURE_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames - work->mDelayFrameCount;
             if (frames < 0) {
@@ -437,12 +455,12 @@ void AdvanceTitleSidePicture(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = TITLE_PICTURE_SHOWN;
             break;
-        case 1:
+        case TITLE_PICTURE_SHOWN:
             UpdateTitleWobble(work);
             break;
-        case 0x63:
+        case TITLE_PICTURE_REMOVE:
             FreePictureAndClearPointer((&work->mPicture));
             work->mRemoveRequested = TRUE;
             break;
@@ -637,6 +655,14 @@ void AdvanceIntroWait(void) {
     *task = AdvanceIntro;
 }
 
+#define INTRO_STATE_SETUP 0
+#define INTRO_STATE_WAIT_FADE 1
+#define INTRO_STATE_POP_IN 2
+#define INTRO_STATE_HOLD 3
+#define INTRO_STATE_POP_OUT 4
+#define INTRO_STATE_FINISH 5
+#define INTRO_STATE_DONE 0x63
+
 void AdvanceIntro(void) {
     struct CookingState *cooking;
     struct IntroWork *work;
@@ -660,7 +686,7 @@ void AdvanceIntro(void) {
     cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case INTRO_STATE_SETUP:
             StopMusic();
             SetPictureAnimsPaused(PICTURE_KIND_SUB, TRUE);
             SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, TRUE);
@@ -668,7 +694,7 @@ void AdvanceIntro(void) {
             work->mState = work->mState + 1;
             work->mImageIndex = 0;
             break;
-        case 1:
+        case INTRO_STATE_WAIT_FADE:
             if (IsFadingIn() != 0) {
                 return;
             }
@@ -680,7 +706,7 @@ void AdvanceIntro(void) {
             flat->mScaleX = flat->mScaleY;
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case INTRO_STATE_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -704,7 +730,7 @@ void AdvanceIntro(void) {
             work->mState = work->mState + 1;
             PlaySoundEffect(0xd);
             break;
-        case 3:
+        case INTRO_STATE_HOLD:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames < 9) {
                 return;
@@ -712,7 +738,7 @@ void AdvanceIntro(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case INTRO_STATE_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             hideFrames = work->mStateFrames;
             if (hideFrames <= 4) {
@@ -739,15 +765,15 @@ void AdvanceIntro(void) {
                 work->mState = work->mState + 1;
             } else {
                 work->mPicture->mImageIndex = image;
-                work->mState = 2;
+                work->mState = INTRO_STATE_POP_IN;
             }
             break;
-        case 5:
+        case INTRO_STATE_FINISH:
             FreePictureAndClearPointer((&work->mPicture));
             SetPictureAnimsPaused(PICTURE_KIND_SUB, FALSE);
             SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, FALSE);
             SetTasksPaused(FALSE);
-            if (cooking->mCookMode == 4) {
+            if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
                 PlayMusic(2);
             } else {
                 random = GetRandomState();
@@ -755,10 +781,10 @@ void AdvanceIntro(void) {
                 PlayMusic((u16) ((u16) ((u32) ((random->mValue >> 0x10) * 4) >> 0x10) + 3));
             }
             work->mRemoveRequested = TRUE;
-            work->mState = 0x63;
+            work->mState = INTRO_STATE_DONE;
             SetIntroPlaying(FALSE);
             break;
-        case 0x63:
+        case INTRO_STATE_DONE:
             break;
     }
 }

@@ -222,7 +222,7 @@ void RiceBallPlayPrepare(void) {
         SetPictureAnim(gRiceBallPictures.mUnk_04, 0);
     } else if (frames >= 0x34) {
         if (frames < 0x44) {
-            if (frames == 0x34 && gRiceBallCooking->mCookMode != 4) {
+            if (frames == 0x34 && gRiceBallCooking->mCookMode != COOK_MODE_SINGLE_STEP) {
                 ((struct Picture **) &gRiceBallPictures)[work->mBallCount + 3]->mX = -0x32;
                 ((struct Picture **) &gRiceBallPictures)[work->mBallCount + 6]->mX = -0x32;
             }
@@ -530,7 +530,7 @@ void RiceBallPlayFinishBall(void) {
     FreePictureAndClearPointer(&gRiceBallPictures.mWrapPicture);
     IncrementPieceCounter();
     work->mBallCount = work->mBallCount + 1;
-    if (work->mBallCount >= 3 && gRiceBallCooking->mCookMode != 4) {
+    if (work->mBallCount >= 3 && gRiceBallCooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         work->mUpdateCallback = RiceBallSetResult;
         return;
     }
@@ -545,11 +545,11 @@ void RiceBallSetResult(void) {
 
     work = GetCurrentTask();
     ballCount = work->mBallCount;
-    result = ballCount >= 3 ? 0 : ballCount >= 1 ? 1 : 2;
+    result = ballCount >= 3 ? STEP_RESULT_GOOD : ballCount >= 1 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
     cooking = gRiceBallCooking;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mPoints = ballCount;
-        gRiceBallCooking->mStage.mOutcome = 1;
+        gRiceBallCooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
     }
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
@@ -561,7 +561,7 @@ void RiceBallWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

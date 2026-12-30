@@ -149,7 +149,7 @@ void RemoveTendonStart(void) {
     cooking = GetCooking();
     gRemoveTendonStage = &cooking->mStage;
     gRemoveTendonStage->mStageCount = 3;
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         work->mExampleFrameCount = 0x12c;
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
@@ -194,7 +194,7 @@ void RemoveTendonWaitExample(void) {
     for (i = 0; i < work->mTendonCount; i++) {
         gRemoveTendonTendons[i].mPicture->mAlpha = 0;
     }
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount((s16) (work->mTendonCount * 0x5a));
     } else {
         SetClockFrameCount(gRemoveTendonExampleFrameCounts[gRemoveTendonStage->mStageIndex].mClockFrameCount);
@@ -384,15 +384,15 @@ void RemoveTendonSetResult(void) {
     if (cutCount == tendonCount) {
         stage = gRemoveTendonStage;
         if (stage->mStageCount - 1 <= stage->mStageIndex) {
-            stage->mOutcome = 2;
+            stage->mOutcome = STAGE_OUTCOME_CLEARED;
         }
-        result = 0;
+        result = STEP_RESULT_GOOD;
     } else if (cutCount >= tendonCount / 2) {
-        result = 1;
+        result = STEP_RESULT_FAIR;
         gRemoveTendonStage->mOutcome = result;
     } else {
-        result = 2;
-        gRemoveTendonStage->mOutcome = 1;
+        result = STEP_RESULT_POOR;
+        gRemoveTendonStage->mOutcome = STAGE_OUTCOME_OVER;
     }
     RecordStepResultWrapper(result);
     i = 0;
@@ -415,7 +415,7 @@ void RemoveTendonWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

@@ -61,7 +61,7 @@ void SushiRiceInit(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     gSushiRiceNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 5;
     }
     SushiRiceLoadScreen();
@@ -152,7 +152,7 @@ void SushiRiceStart(void) {
 
     PrintStepTitle(&gSushiRiceFiles[3]);
     AddTask(InitClock, 0x15);
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount((s16) (clockSeconds[cooking->mStage.mStageIndex] * 0x3c));
     } else {
         SetClockFrameCount(0xe10);
@@ -242,30 +242,30 @@ void SushiRiceWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             if (work->mRoundCount == 4) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             roundCount = work->mRoundCount;
             if (roundCount == 4) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (roundCount >= 3) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gSushiRiceNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

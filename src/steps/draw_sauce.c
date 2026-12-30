@@ -78,7 +78,7 @@ void DrawSauceExit(void) {
     cooking = GetCooking();
     FreeMemoryAndClearPointer((s32 *) (&gDrawSauceDots));
     DeleteAllTexts();
-    if (cooking->mCookMode == 1 && cooking->mStepVariant != 3) {
+    if (cooking->mCookMode == COOK_MODE_RECIPE && cooking->mStepVariant != 3) {
         FreePicturesWithoutFlags(DRAW_SAUCE_DOT_FLAG);
     } else {
         FreeAllPictures();
@@ -370,13 +370,13 @@ void DrawSauceWaitEnd(void) {
     work = GetCurrentTask();
     if (work->mResultRecorded == 0) {
         if (work->mDotCount != 0) {
-            RecordStepResult(0);
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
-            RecordStepResult(2);
+            RecordStepResult(STEP_RESULT_POOR);
         }
         work->mResultRecorded = work->mResultRecorded + 1;
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     gDrawSauceNextScene = AdvanceCooking;

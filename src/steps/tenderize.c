@@ -170,7 +170,7 @@ void TenderizeStart(void) {
     AddTask(InitClock, 0x15);
     SetClockState(CLOCK_STOPPED);
     cooking = gTenderizeCooking;
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         work->mGoal = 0x1f4;
         SetClockFrameCount(0x1f4);
     } else {
@@ -232,8 +232,8 @@ void TenderizePlay(void) {
         if (work->mDropCount > 0) {
             return;
         }
-        gTenderizeCooking->mStage.mOutcome = 1;
-        RecordStepResultWrapper(2);
+        gTenderizeCooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+        RecordStepResultWrapper(STEP_RESULT_POOR);
         work->mUpdateCallback = TenderizeWaitEnd;
         return;
     }
@@ -274,9 +274,9 @@ void TenderizePlay(void) {
     stageIndex = cooking->mStage.mStageIndex;
     lastStage = cooking->mStage.mStageCount - 1;
     if (lastStage <= stageIndex) {
-        cooking->mStage.mOutcome = 2;
+        cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
     }
-    RecordStepResultWrapper(0);
+    RecordStepResultWrapper(STEP_RESULT_GOOD);
     work->mUpdateCallback = TenderizeWaitEnd;
 }
 
@@ -341,7 +341,7 @@ void TenderizeWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

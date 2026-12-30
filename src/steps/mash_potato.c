@@ -205,15 +205,15 @@ void MashPotatoWaitEnd(void) {
     if (work->mEndFrames == 0) {
         mashCount = work->mMashCount;
         if (mashCount >= 0x30) {
-            RecordStepResult(0);
+            RecordStepResult(STEP_RESULT_GOOD);
         } else if (mashCount >= 0x26) {
-            RecordStepResult(1);
+            RecordStepResult(STEP_RESULT_FAIR);
         } else {
-            RecordStepResult(2);
+            RecordStepResult(STEP_RESULT_POOR);
         }
     }
     work->mEndFrames = work->mEndFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gMashPotatoNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

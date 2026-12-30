@@ -244,7 +244,7 @@ void SteamPlay(void) {
     touch = GetTouch();
     press = GetPressedTouch();
     if (GetClockState() == CLOCK_TIME_UP) {
-        RecordStepResultWrapper(2);
+        RecordStepResultWrapper(STEP_RESULT_POOR);
         SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = SteamWaitEnd;
         return;
@@ -300,7 +300,7 @@ void SteamPlay(void) {
         gSteamPictures.mPictures[0x12]->mX = -0x32;
     }
     PlaySoundEffect(0x38);
-    RecordStepResultWrapper((work->mFlags & STEAM_LID_ON) != 0 ? 0 : 2);
+    RecordStepResultWrapper((work->mFlags & STEAM_LID_ON) != 0 ? STEP_RESULT_GOOD : STEP_RESULT_POOR);
     SetClockState(CLOCK_STOPPED);
     work->mFlags |= STEAM_SWITCHED_ON;
     work->mUpdateCallback = SteamWaitEnd;
@@ -449,7 +449,7 @@ void SteamWaitEnd(void) {
             }
         }
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

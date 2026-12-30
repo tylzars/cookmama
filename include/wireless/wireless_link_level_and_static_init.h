@@ -4,6 +4,33 @@
 
 struct WirelessWork;
 
+// The game's group id on the air.
+#define WIRELESS_GGID 0x218
+// WirelessWork.mChosenParentIndex when no parent is picked.
+#define WIRELESS_NO_PARENT 0xffff
+
+// WirelessWork.mState
+#define WIRELESS_STATE_NONE 0
+#define WIRELESS_STATE_IDLE 1
+#define WIRELESS_STATE_CHANNEL_DECIDED 2
+#define WIRELESS_STATE_MULTIBOOT_INIT 3
+#define WIRELESS_STATE_ERROR 4
+#define WIRELESS_STATE_BUSY 5
+#define WIRELESS_STATE_SCANNING 6
+#define WIRELESS_STATE_STARTING 7
+#define WIRELESS_STATE_MULTIBOOT_ENTRY 9
+#define WIRELESS_STATE_MULTIBOOT_SENDING 0xa
+#define WIRELESS_STATE_MULTIBOOT_BOOTING 0xb
+#define WIRELESS_STATE_MULTIBOOT_BOOTED 0xc
+
+// WirelessWork.mMode; once communication has started the state takes the mode's value.
+#define WIRELESS_MODE_STOP 1
+#define WIRELESS_MODE_ERROR 4
+#define WIRELESS_MODE_MP_PARENT 0xd
+#define WIRELESS_MODE_SCAN_CHILD 0xe
+#define WIRELESS_MODE_DOWNLOAD_PARENT 0xf
+#define WIRELESS_MODE_CONNECT_CHILD 0x10
+
 struct WirelessWork {
     /* 00 */ s32 mState;
     /* 04 */ s32 mMode;

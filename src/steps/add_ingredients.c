@@ -245,7 +245,7 @@ void AddIngredientsInit(void) {
     s32 stageRecipes[5] = {37, 29, 10, 28, 26};
 
     gAddIngredientsNextScene = NULL;
-    if (scene->mCookMode == 4) {
+    if (scene->mCookMode == COOK_MODE_SINGLE_STEP) {
         scene->mStage.mStageCount = 5;
         recipe = stageRecipes[scene->mStage.mStageIndex];
     } else {
@@ -399,7 +399,7 @@ void AddIngredientsStart(void) {
         work->mOrder[0] = held;
     }
     AddTask(InitClock, 0x15);
-    if (scene->mCookMode == 4) {
+    if (scene->mCookMode == COOK_MODE_SINGLE_STEP) {
         saved = scene->mStage.mStageIndex * 0x3c;
         SetClockFrameCount((s16) (gAddIngredientsCount * (0xb4 - saved / 4)));
     } else {
@@ -461,31 +461,31 @@ void AddIngredientsWaitEnd(void) {
     work = GetCurrentTask();
     scene = GetCooking();
     if (work->mStateFrames == 0) {
-        if (scene->mCookMode == 4) {
+        if (scene->mCookMode == COOK_MODE_SINGLE_STEP) {
             scene->mStage.mPoints = scene->mStage.mStageIndex;
             if (work->mAddedCount == gAddIngredientsCount) {
                 if (scene->mStage.mStageIndex == scene->mStage.mStageCount - 1) {
-                    scene->mStage.mOutcome = 2;
+                    scene->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                scene->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                scene->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             added = work->mAddedCount;
             total = gAddIngredientsCount;
             if (added == total && work->mMissCount == 0) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (added == total) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gAddIngredientsNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

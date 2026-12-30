@@ -108,6 +108,21 @@ extern s32 gRecipePageTurning;
 extern s32 gRecipeCloseRequested;
 extern s32 gConfirmingMix;
 
+// The list screen's state, shared by its tasks.
+#define RECIPE_SCREEN_LIST 0
+#define RECIPE_SCREEN_OPENING 1
+#define RECIPE_SCREEN_RECIPE 2
+#define RECIPE_SCREEN_CLOSING 3
+#define RECIPE_SCREEN_SWITCHING 4
+#define RECIPE_SCREEN_REOPENING 5
+#define RECIPE_SCREEN_LEAVING 6
+
+// Which button a button task is.
+#define RECIPE_BUTTON_NO 0
+#define RECIPE_BUTTON_PRACTICE 1
+#define RECIPE_BUTTON_YES 2
+#define RECIPE_BUTTON_BACK 3
+
 void AdvanceRecipeButton(void);
 
 void PrintRecipePrompt(void);
@@ -231,8 +246,18 @@ void ReleaseRecipeFoodFiles(void);
 void LoadRecipeFoodFiles(void);
 void RecipeSelectLoad(void);
 void LoadMixRecipeBg(void);
+// What RecipeSelectLoadBg loads.
+#define RECIPE_BG_ALL 0
+#define RECIPE_BG_LIST 1
+#define RECIPE_BG_MIX_CONFIRM 2
+
 void RecipeSelectLoadBg(s32 layout);
 void RecipeSelectInitDisplay(void);
 void RecipeSelectExit(void);
 void RecipeSelectUpdate(void);
 void RecipeSelectInit(void);
+
+// What GetRecipeChangeStatus finds among a recipe's change entries.
+#define RECIPE_CHANGE_STATUS_NONE 0
+#define RECIPE_CHANGE_STATUS_ALL_UNLOCKED 1
+#define RECIPE_CHANGE_STATUS_HAS_LOCKED 2

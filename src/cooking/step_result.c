@@ -52,8 +52,8 @@ void StepResultLoad(void) {
     };
 
     result = cooking->mSteps[cooking->mStepIndex].mResult;
-    if (cooking->mCookMode == 4 && cooking->mStage.mOutcome == 0) {
-        result = 1;
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP && cooking->mStage.mOutcome == STAGE_OUTCOME_NEXT) {
+        result = STEP_RESULT_FAIR;
     }
     name = (char *) fileNames[1].mSource.mCharsName;
     digitIndex = StrlenWrapper(name) - 6;
@@ -80,10 +80,10 @@ void CreateStepResultPictures(struct StepResultWork *work) {
     work->mResultAnimPicture =
         CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, cooking->mSteps[cooking->mStepIndex].mResult + 3, 0);
     PlacePicture(work->mResultAnimPicture, 0x80, 0x60, 0);
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         return;
     }
-    if (cooking->mStage.mOutcome != 0) {
+    if (cooking->mStage.mOutcome != STAGE_OUTCOME_NEXT) {
         return;
     }
     SetPictureAlpha(work->mResultAnimPicture, 0);

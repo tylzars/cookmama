@@ -78,19 +78,19 @@ void RecipeSelectInit(void) {
     gSelectedRecipe = 0;
     gNewRecipeShowing = FALSE;
     gRecipeCloseRequested = FALSE;
-    gRecipeSelectState = 0;
-    if (cooking->mCookMode == 3) {
+    gRecipeSelectState = RECIPE_SCREEN_LIST;
+    if (cooking->mCookMode == COOK_MODE_MIX) {
         if (gFirstMixRecipe != 0) {
             BuildRecipeTable(RECIPE_TABLE_MIX_WITH);
         } else {
             BuildRecipeTable(RECIPE_TABLE_MIX_BASE);
         }
     } else {
-        cooking->mCookMode = 1;
+        cooking->mCookMode = COOK_MODE_RECIPE;
         BuildRecipeTable(RECIPE_TABLE_ALL);
     }
     RecipeSelectInitDisplay();
-    RecipeSelectLoadBg(0);
+    RecipeSelectLoadBg(RECIPE_BG_ALL);
     RecipeSelectLoad();
     AddTask(AdvanceFadeIn, 0xff01);
     AddTask(UpdateTouch, 5);
@@ -159,8 +159,8 @@ void RecipeSelectLoadBg(s32 layout) {
     };
 
     switch (layout) {
-        case 0:
-            if (GetCooking()->mCookMode == 3) {
+        case RECIPE_BG_ALL:
+            if (GetCooking()->mCookMode == COOK_MODE_MIX) {
                 LoadBackground(&backgrounds[0], NULL);
             } else {
                 LoadBackground(&backgrounds[1], NULL);
@@ -169,9 +169,9 @@ void RecipeSelectLoadBg(s32 layout) {
             LoadBackground(&backgrounds[3], NULL);
             gMixBackgroundShown = FALSE;
             break;
-        case 1:
+        case RECIPE_BG_LIST:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            if (GetCooking()->mCookMode == 3) {
+            if (GetCooking()->mCookMode == COOK_MODE_MIX) {
                 LoadBackground(&backgrounds[0], NULL);
             } else {
                 LoadBackground(&backgrounds[1], NULL);
@@ -179,7 +179,7 @@ void RecipeSelectLoadBg(s32 layout) {
             *(volatile s32 *) 0x4000018 = 0;
             gMixBackgroundShown = FALSE;
             break;
-        case 2:
+        case RECIPE_BG_MIX_CONFIRM:
             LoadMixRecipeBg();
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x400001c = 0;
@@ -268,6 +268,14 @@ void AdvanceRecipeSelectScroll(void) {
     *(volatile s32 *) 0x400001c = 0x1ff & (mainScroll / 4);
 }
 
+#define RECIPE_SELECT_STATE_SETUP 0
+#define RECIPE_SELECT_STATE_WAIT_FADE 1
+#define RECIPE_SELECT_STATE_OPEN 2
+#define RECIPE_SELECT_STATE_SHOWN 0xa
+#define RECIPE_SELECT_STATE_CLOSE 0x4d
+#define RECIPE_SELECT_STATE_NEW_RECIPE 0x58
+#define RECIPE_SELECT_STATE_WAIT_NEW_RECIPE 0x59
+
 void AdvanceRecipeSelect(void) {
     struct RecipeSelectWork *work;
     struct CookingState *cooking;
@@ -277,19 +285,19 @@ void AdvanceRecipeSelect(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     switch (work->mState) {
-        case 0:
-            cooking->mStepStatus = 0;
-            gRecipeSelectState = 1;
+        case RECIPE_SELECT_STATE_SETUP:
+            cooking->mStepStatus = STEP_STATUS_IDLE;
+            gRecipeSelectState = RECIPE_SCREEN_OPENING;
             CreateRecipeSelectPictures(work);
             AddRecipeIcons(gRecipePage);
             AddTask(AdvanceRecipePrompt, 0x10);
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = 3;
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = 2;
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = 1;
-            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = 0;
+            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_BACK;
+            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_YES;
+            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_PRACTICE;
+            AddTask(AdvanceRecipeButton, 0x10)->mUnk_24 = RECIPE_BUTTON_NO;
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case RECIPE_SELECT_STATE_WAIT_FADE:
             if (IsFadingIn() != 0) {
                 return;
             }
@@ -297,7 +305,7 @@ void AdvanceRecipeSelect(void) {
             SetPictureAnimSpeed(work->mUnk_4c, 0x1000);
             if (GetNewRecipeId() != 0) {
                 gNewRecipeShowing = TRUE;
-                work->mState = 0x58;
+                work->mState = RECIPE_SELECT_STATE_NEW_RECIPE;
                 return;
             }
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
@@ -305,34 +313,34 @@ void AdvanceRecipeSelect(void) {
             PlaySoundEffect(5);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case RECIPE_SELECT_STATE_OPEN:
             if (IsPictureAnimFinished(work->mOpenClosePicture) != TRUE) {
                 return;
             }
             PlaySoundEffect(0x15);
-            gRecipeSelectState = 0;
+            gRecipeSelectState = RECIPE_SCREEN_LIST;
             AddRecipePageArrows();
-            work->mState = 0xa;
+            work->mState = RECIPE_SELECT_STATE_SHOWN;
             break;
-        case 0xa:
+        case RECIPE_SELECT_STATE_SHOWN:
             if (gRecipeCloseRequested != TRUE) {
                 return;
             }
-            gRecipeSelectState = 3;
+            gRecipeSelectState = RECIPE_SCREEN_CLOSING;
             RestartPictureAnim(3, work->mOpenClosePicture);
             RestartPictureAnim(3, work->mUnk_2c);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_2c, 0x2000);
             work->mStateFrames = 0;
-            work->mState = 0x4d;
+            work->mState = RECIPE_SELECT_STATE_CLOSE;
             PlaySoundEffect(0x16);
             break;
-        case 0x4d:
+        case RECIPE_SELECT_STATE_CLOSE:
             if (GetPictureAnimFrame(work->mOpenClosePicture) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 work->mStateFrames = 1;
             }
-            if (gRecipeSelectState == 6) {
+            if (gRecipeSelectState == RECIPE_SCREEN_LEAVING) {
                 return;
             }
             if (IsPictureAnimFinished(work->mOpenClosePicture) != TRUE) {
@@ -345,9 +353,9 @@ void AdvanceRecipeSelect(void) {
                 RestartPictureAnim(1, work->mUnk_2c);
                 confirming = gConfirmingMix;
                 gRecipeCloseRequested = FALSE;
-                gRecipeSelectState = 5;
+                gRecipeSelectState = RECIPE_SCREEN_REOPENING;
                 if (confirming == 0) {
-                    if (cooking->mCookMode == 3) {
+                    if (cooking->mCookMode == COOK_MODE_MIX) {
                         if (gFirstMixRecipe != 0) {
                             BuildRecipeTable(RECIPE_TABLE_MIX_WITH);
                         } else {
@@ -360,31 +368,31 @@ void AdvanceRecipeSelect(void) {
                     AddTask(AdvanceMixPicture, 0x10);
                 }
                 RefreshRecipeListPictures(work);
-                work->mState = 2;
+                work->mState = RECIPE_SELECT_STATE_OPEN;
             } else {
-                gRecipeSelectState = 4;
+                gRecipeSelectState = RECIPE_SCREEN_SWITCHING;
             }
             if (work->mStateFrames != 3) {
                 return;
             }
             if (gConfirmingMix == FALSE) {
-                RecipeSelectLoadBg(1);
+                RecipeSelectLoadBg(RECIPE_BG_LIST);
                 return;
             }
-            RecipeSelectLoadBg(2);
+            RecipeSelectLoadBg(RECIPE_BG_MIX_CONFIRM);
             break;
-        case 0x58:
-            gRecipeSelectState = 0;
+        case RECIPE_SELECT_STATE_NEW_RECIPE:
+            gRecipeSelectState = RECIPE_SCREEN_LIST;
             AddTask(AdvanceNewRecipePopup, 0x10);
             work->mState = work->mState + 1;
             break;
-        case 0x59:
-            if (gRecipeSelectState != 3) {
+        case RECIPE_SELECT_STATE_WAIT_NEW_RECIPE:
+            if (gRecipeSelectState != RECIPE_SCREEN_CLOSING) {
                 return;
             }
             SetNewRecipeId(0);
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = RECIPE_SELECT_STATE_WAIT_FADE;
             gNewRecipeShowing = FALSE;
             break;
     }
@@ -403,7 +411,7 @@ void CreateRecipeSelectPictures(struct RecipeSelectWork *work) {
     PlacePicture(work->mListFrontPicture, 0x80, 0x60, 0x28);
     work->mListBackPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0xe, -1, 0);
     PlacePicture(work->mListBackPicture, 0x80, 0x60, 0x3c);
-    if (GetCooking()->mCookMode == 3) {
+    if (GetCooking()->mCookMode == COOK_MODE_MIX) {
         work->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 2, 0);
     } else {
         work->mModePicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], -1, 1, 0);
@@ -444,6 +452,12 @@ void AddRecipePageArrows(void) {
     }
 }
 
+#define RECIPE_ARROW_SETUP 0
+#define RECIPE_ARROW_POP_IN 1
+#define RECIPE_ARROW_POP_OUT 2
+#define RECIPE_ARROW_SHOWN 3
+#define RECIPE_ARROW_REMOVE 0x63
+
 void AdvanceRecipePageArrow(void) {
     struct IntroWork *work;
     s32 state;
@@ -467,7 +481,7 @@ void AdvanceRecipePageArrow(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case RECIPE_ARROW_SETUP:
             work->mPicture =
                 CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, work->mImageIndex + 0xa, PICTURE_SCALED);
             if (work->mImageIndex == 0) {
@@ -480,7 +494,7 @@ void AdvanceRecipePageArrow(void) {
             flatPicture->mScaleX = flatPicture->mScaleY;
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case RECIPE_ARROW_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -501,9 +515,9 @@ void AdvanceRecipePageArrow(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = RECIPE_ARROW_SHOWN;
             break;
-        case 2:
+        case RECIPE_ARROW_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outFrames = work->mStateFrames;
             if (outFrames <= 2) {
@@ -527,10 +541,10 @@ void AdvanceRecipePageArrow(void) {
                 gRecipeCloseRequested = TRUE;
             }
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = RECIPE_ARROW_REMOVE;
             gRecipePageTurning = FALSE;
             break;
-        case 3:
+        case RECIPE_ARROW_SHOWN:
             arrow = work->mPicture;
             if (IsPicturePressed(arrow, (arrow->mScaleX == 0) | gNewRecipeShowing) == 0 &&
                 gRecipeCloseRequested != TRUE && gConfirmingMix == FALSE) {
@@ -553,14 +567,20 @@ void AdvanceRecipePageArrow(void) {
                 PlaySoundEffect(7);
                 gRecipePageTurning = TRUE;
             }
-            work->mState = 2;
+            work->mState = RECIPE_ARROW_POP_OUT;
             break;
-        case 0x63:
+        case RECIPE_ARROW_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define MIX_BANNER_SETUP 0
+#define MIX_BANNER_POP_IN 1
+#define MIX_BANNER_POP_OUT 2
+#define MIX_BANNER_SHOWN 3
+#define MIX_BANNER_REMOVE 0x63
 
 void AdvanceMixBanner(void) {
     struct MixBannerWork *work;
@@ -582,7 +602,7 @@ void AdvanceMixBanner(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case MIX_BANNER_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0x10, -1, PICTURE_SCALED);
             SetPictureAlpha(work->mPicture, 0x1a);
             PlacePicture(work->mPicture, 0x80, 0x28, 0xa);
@@ -591,7 +611,7 @@ void AdvanceMixBanner(void) {
             flatPicture->mScaleX = flatPicture->mScaleY;
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case MIX_BANNER_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -616,9 +636,9 @@ void AdvanceMixBanner(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = MIX_BANNER_SHOWN;
             break;
-        case 2:
+        case MIX_BANNER_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outFrames = work->mStateFrames;
             if (outFrames <= 2) {
@@ -643,19 +663,25 @@ void AdvanceMixBanner(void) {
             gone = work->mPicture;
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = MIX_BANNER_REMOVE;
             break;
-        case 3:
+        case MIX_BANNER_SHOWN:
             if (gRecipeCloseRequested == TRUE) {
-                work->mState = 2;
+                work->mState = MIX_BANNER_POP_OUT;
             }
             break;
-        case 0x63:
+        case MIX_BANNER_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define MIX_PICTURE_SETUP 0
+#define MIX_PICTURE_FADE_IN 1
+#define MIX_PICTURE_POP_OUT 2
+#define MIX_PICTURE_SHOWN 3
+#define MIX_PICTURE_REMOVE 0x63
 
 void AdvanceMixPicture(void) {
     struct MixPictureWork *work;
@@ -670,7 +696,7 @@ void AdvanceMixPicture(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case MIX_PICTURE_SETUP:
             LoadRecipeFoodFiles();
             if (GetRecipe(gSelectedRecipe)->mSteamAreaIndex != STEAM_AREA_NONE) {
                 StartSteam(&gRecipeSelectFiles[7]);
@@ -683,9 +709,9 @@ void AdvanceMixPicture(void) {
             PlacePicture(work->mTranslucentPicture, 0x80, 0x60, 0x34);
             SetPictureAlpha(work->mTranslucentPicture, 0xf);
             work->mState = work->mState + 1;
-            work->mState = 3;
+            work->mState = MIX_PICTURE_SHOWN;
             break;
-        case 1:
+        case MIX_PICTURE_FADE_IN:
             work->mStateFrames = work->mStateFrames + 2;
             SetPictureAlpha(work->mRecipePicture, work->mStateFrames);
             if (work->mStateFrames < 0x1f) {
@@ -693,9 +719,9 @@ void AdvanceMixPicture(void) {
             }
             SetPictureAlpha(work->mRecipePicture, 0x1f);
             SetPictureAlpha(work->mUnk_2c, 0x1f);
-            work->mState = 3;
+            work->mState = MIX_PICTURE_SHOWN;
             break;
-        case 2:
+        case MIX_PICTURE_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 2) {
@@ -720,15 +746,15 @@ void AdvanceMixPicture(void) {
             gone = work->mRecipePicture;
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = MIX_PICTURE_REMOVE;
             break;
-        case 3:
+        case MIX_PICTURE_SHOWN:
             if (gRecipeCloseRequested == TRUE) {
-                work->mState = 0x63;
+                work->mState = MIX_PICTURE_REMOVE;
             }
             break;
-        case 0x63:
-            if (gRecipeSelectState != 5) {
+        case MIX_PICTURE_REMOVE:
+            if (gRecipeSelectState != RECIPE_SCREEN_REOPENING) {
                 return;
             }
             FreePictureAndClearPointer(&work->mRecipePicture);
@@ -760,7 +786,8 @@ void AddRecipeIcons(s32 page) {
         if (remainder != 0) {
             count = remainder;
         }
-        if ((cookMode == 1 || (cookMode == 3 && gFirstMixRecipe == 0)) && GetUnlockedRecipeCount() == 0x4c) {
+        if ((cookMode == COOK_MODE_RECIPE || (cookMode == COOK_MODE_MIX && gFirstMixRecipe == 0)) &&
+            GetUnlockedRecipeCount() == 0x4c) {
             AddTask(AdvanceFillerIcons, 0x21);
         }
     }
@@ -778,6 +805,10 @@ void AddRecipeIcons(s32 page) {
     } while (slot < count);
 }
 
+#define FILLER_ICONS_SETUP 0
+#define FILLER_ICONS_SHOWN 1
+#define FILLER_ICONS_REMOVE 0x63
+
 void AdvanceFillerIcons(void) {
     struct CookingState *cooking;
     s32 placed;
@@ -792,12 +823,12 @@ void AdvanceFillerIcons(void) {
 
     cooking = GetCooking();
     work = GetCurrentTask();
-    if (gRecipeSelectState == 4) {
-        work->mState = 0x63;
+    if (gRecipeSelectState == RECIPE_SCREEN_SWITCHING) {
+        work->mState = FILLER_ICONS_REMOVE;
     }
     state = work->mState;
     switch (state) {
-        case 0:
+        case FILLER_ICONS_SETUP:
             usedMask = 0;
             placed = 0;
             while (TRUE) {
@@ -825,21 +856,21 @@ void AdvanceFillerIcons(void) {
                 }
                 break;
             }
-            if (cooking->mCookMode == 3) {
+            if (cooking->mCookMode == COOK_MODE_MIX) {
                 work->mPictures[0]->mScaleY = 0;
                 first = work->mPictures[0];
                 first->mScaleX = first->mScaleY;
             }
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case FILLER_ICONS_SHOWN:
             for (i = 0; i < 4; i++) {
                 if (IsPicturePressed(work->mPictures[i], 0) != 0 && work->mPictures[i]->mScaleX != 0) {
                     PlaySoundEffect(0x73);
                 }
             }
             break;
-        case 0x63:
+        case FILLER_ICONS_REMOVE:
             FreePictureAndClearPointer(&work->mPictures[0]);
             FreePictureAndClearPointer(&work->mPictures[1]);
             FreePictureAndClearPointer(&work->mPictures[2]);
@@ -848,6 +879,13 @@ void AdvanceFillerIcons(void) {
             break;
     }
 }
+
+#define RECIPE_ICON_SETUP 0
+#define RECIPE_ICON_IDLE 1
+#define RECIPE_ICON_PICK 0x4d
+#define RECIPE_ICON_PICKED 0x4e
+#define RECIPE_ICON_UNPICK 0x4f
+#define RECIPE_ICON_REMOVE 0x63
 
 void AdvanceRecipeIcon(void) {
     struct RecipeIconWork *work;
@@ -902,17 +940,17 @@ void AdvanceRecipeIcon(void) {
     GetPressedTouch();
     cooking = GetCooking();
     work = GetCurrentTask();
-    if (gRecipeSelectState == 4) {
-        work->mState = 0x63;
+    if (gRecipeSelectState == RECIPE_SCREEN_SWITCHING) {
+        work->mState = RECIPE_ICON_REMOVE;
     }
     state = work->mState;
     switch (state) {
-        case 0:
+        case RECIPE_ICON_SETUP:
             recipeIndex = work->mRecipeId - 1;
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRecipeSelectFiles[recipeIndex / 0x10 + 1],
                                            recipeIndex % 0x10, -1, PICTURE_SCALED);
             PlaceRecipeIcon(work);
-            if (GetCooking()->mCookMode != 3) {
+            if (GetCooking()->mCookMode != COOK_MODE_MIX) {
                 work->mRankPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gRecipeSelectFiles[6], -1,
                                                    GetScoreRank(0, work->mRecipeId), PICTURE_SCALED);
                 RandomizePictureAnimTime(work->mRankPicture);
@@ -922,21 +960,21 @@ void AdvanceRecipeIcon(void) {
             }
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case RECIPE_ICON_IDLE:
             screenState = gRecipeSelectState;
-            if (screenState != 0 && screenState != 2) {
+            if (screenState != RECIPE_SCREEN_LIST && screenState != RECIPE_SCREEN_RECIPE) {
                 ignoreTouch = 1;
             }
-            if (screenState == 2) {
+            if (screenState == RECIPE_SCREEN_RECIPE) {
                 SetPictureColor(work->mPicture, 0x14, 0x14, 0x14);
-            } else if (screenState == 0) {
+            } else if (screenState == RECIPE_SCREEN_LIST) {
                 SetPictureColor(work->mPicture, 0x1f, 0x1f, 0x1f);
             }
             if (IsPicturePressed(work->mPicture, gRecipePageTurning | (ignoreTouch | gNewRecipeShowing)) != 0) {
                 SetPictureColor(work->mPicture, 0x1f, 0x1f, 0x1f);
-                gRecipeSelectState = 2;
+                gRecipeSelectState = RECIPE_SCREEN_RECIPE;
                 gSelectedRecipe = work->mRecipeId;
-                work->mState = 0x4d;
+                work->mState = RECIPE_ICON_PICK;
             }
             stretchPicture = work->mPicture;
             scaleAxis = work->mScaleAxis;
@@ -1031,7 +1069,7 @@ void AdvanceRecipeIcon(void) {
             }
             SetupRecipeIconWobble(work);
             break;
-        case 0x4d:
+        case RECIPE_ICON_PICK:
             PlaySoundEffect(1);
             work->mScaleAxis = 0;
             work->mPicture->mX = work->mHomeX;
@@ -1043,7 +1081,7 @@ void AdvanceRecipeIcon(void) {
             marker->mY = work->mPicture->mY;
             work->mState = work->mState + 1;
             break;
-        case 0x4e:
+        case RECIPE_ICON_PICKED:
             growStep = work->mScaleAxis;
             if (growStep == 0) {
                 growX = work->mPicture;
@@ -1070,10 +1108,10 @@ void AdvanceRecipeIcon(void) {
                 return;
             }
             selectState = gRecipeSelectState;
-            if (selectState == 6) {
+            if (selectState == RECIPE_SCREEN_LEAVING) {
                 return;
             }
-            if (selectState == 2 && gSelectedRecipe == work->mRecipeId) {
+            if (selectState == RECIPE_SCREEN_RECIPE && gSelectedRecipe == work->mRecipeId) {
                 return;
             }
             if (IsPicturePressed(work->mPicture, gNewRecipeShowing) != 0) {
@@ -1082,21 +1120,22 @@ void AdvanceRecipeIcon(void) {
             if (gSelectedRecipe == work->mRecipeId) {
                 oldSelectState = gRecipeSelectState;
                 gSelectedRecipe = 0;
-                if (oldSelectState == 2) {
-                    gRecipeSelectState = 0;
+                if (oldSelectState == RECIPE_SCREEN_RECIPE) {
+                    gRecipeSelectState = RECIPE_SCREEN_LIST;
                 }
             }
             work->mScaleAxis = 0;
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 0x4f:
+        case RECIPE_ICON_UNPICK:
             frames = work->mStateFrames;
             work->mStateFrames = frames + 1;
-            if (frames == 0 && (startState = gRecipeSelectState) != 0 && startState == 2) {
+            if (frames == 0 && (startState = gRecipeSelectState) != RECIPE_SCREEN_LIST &&
+                startState == RECIPE_SCREEN_RECIPE) {
                 SetPictureColor(work->mPicture, 0x14, 0x14, 0x14);
             }
-            if (gRecipeSelectState >= 3 && cooking->mRecipeId != 0) {
+            if (gRecipeSelectState >= RECIPE_SCREEN_CLOSING && cooking->mRecipeId != 0) {
                 return;
             }
             shrinkStep = work->mScaleAxis;
@@ -1135,9 +1174,9 @@ void AdvanceRecipeIcon(void) {
                 return;
             }
             SetupRecipeIconWobble(work);
-            work->mState = 1;
+            work->mState = RECIPE_ICON_IDLE;
             break;
-        case 0x63:
+        case RECIPE_ICON_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             FreePictureAndClearPointer(&work->mRankPicture);
             work->mRemoveRequested = TRUE;
@@ -1198,6 +1237,13 @@ void SetupRecipeIconWobble(struct RecipeIconWork *work) {
     work->mPicture->mScaleY = 0x1000;
 }
 
+#define RECIPE_PROMPT_SETUP 0
+#define RECIPE_PROMPT_WAIT_LIST (-1)
+#define RECIPE_PROMPT_POP_IN 1
+#define RECIPE_PROMPT_POP_OUT 2
+#define RECIPE_PROMPT_SHOWN 3
+#define RECIPE_PROMPT_REMOVE 0x63
+
 void AdvanceRecipePrompt(void) {
     struct PromptWork *work;
     struct Picture *flatPicture;
@@ -1217,25 +1263,25 @@ void AdvanceRecipePrompt(void) {
 
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case RECIPE_PROMPT_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gRecipeSelectFiles[10], 1, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 2);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
             flatPicture->mScaleX = flatPicture->mScaleY;
-            work->mState = -1;
+            work->mState = RECIPE_PROMPT_WAIT_LIST;
             break;
-        case -1:
-            if (gRecipeSelectState != 0) {
+        case RECIPE_PROMPT_WAIT_LIST:
+            if (gRecipeSelectState != RECIPE_SCREEN_LIST) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = RECIPE_PROMPT_POP_IN;
             work->mPrevScreenState = gRecipeSelectState;
             work->mPrevSelected = gSelectedRecipe;
             work->mPrevFirstMix = gFirstMixRecipe;
             break;
-        case 1:
+        case RECIPE_PROMPT_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -1260,9 +1306,9 @@ void AdvanceRecipePrompt(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = RECIPE_PROMPT_SHOWN;
             break;
-        case 2:
+        case RECIPE_PROMPT_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outFrames = work->mStateFrames;
             if (outFrames <= 2) {
@@ -1287,44 +1333,44 @@ void AdvanceRecipePrompt(void) {
             gone = work->mPicture;
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
-            if (work->mPrevScreenState == 3) {
-                work->mState = -1;
+            if (work->mPrevScreenState == RECIPE_SCREEN_CLOSING) {
+                work->mState = RECIPE_PROMPT_WAIT_LIST;
             } else {
-                work->mState = 1;
+                work->mState = RECIPE_PROMPT_POP_IN;
             }
             break;
-        case 3:
+        case RECIPE_PROMPT_SHOWN:
             selectState = gRecipeSelectState;
             if (work->mPrevScreenState == selectState && work->mPrevSelected == gSelectedRecipe &&
                 work->mPrevFirstMix == gFirstMixRecipe) {
                 return;
             }
-            if (selectState == 0) {
+            if (selectState == RECIPE_SCREEN_LIST) {
                 work->mPrevScreenState = selectState;
                 work->mPrevSelected = 0;
                 work->mPrevFirstMix = gFirstMixRecipe;
-                work->mState = 2;
+                work->mState = RECIPE_PROMPT_POP_OUT;
                 return;
             }
-            if (selectState == 2) {
+            if (selectState == RECIPE_SCREEN_RECIPE) {
                 if (work->mPrevSelected == gSelectedRecipe) {
                     return;
                 }
                 work->mPrevScreenState = selectState;
                 work->mPrevSelected = gSelectedRecipe;
                 work->mPrevFirstMix = gFirstMixRecipe;
-                work->mState = 2;
+                work->mState = RECIPE_PROMPT_POP_OUT;
                 return;
             }
-            if (selectState != 3) {
+            if (selectState != RECIPE_SCREEN_CLOSING) {
                 return;
             }
             work->mPrevScreenState = selectState;
             work->mPrevSelected = 0;
             work->mPrevFirstMix = gFirstMixRecipe;
-            work->mState = 2;
+            work->mState = RECIPE_PROMPT_POP_OUT;
             break;
-        case 0x63:
+        case RECIPE_PROMPT_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             work->mRemoveRequested = TRUE;
             break;
@@ -1382,7 +1428,7 @@ void PrintRecipePrompt(void) {
     }
     selected = gSelectedRecipe;
     if (selected == 0) {
-        if (cooking->mCookMode == 3) {
+        if (cooking->mCookMode == COOK_MODE_MIX) {
             firstMix = gFirstMixRecipe;
             if (firstMix != 0) {
                 firstRecipe = GetRecipe(firstMix);
@@ -1412,7 +1458,7 @@ void PrintRecipePrompt(void) {
         return;
     }
     recipe = GetRecipe(selected);
-    if (cooking->mCookMode == 3) {
+    if (cooking->mCookMode == COOK_MODE_MIX) {
         if (gFirstMixRecipe != 0) {
             pairParams = SetupTextParams(0x20);
             pairParams->mString = recipe->mNameQuestion;
@@ -1450,6 +1496,13 @@ void PrintRecipePrompt(void) {
     CreateTextFromTable(0x1b, &gRecipeSelectFiles[12]);
 }
 
+#define RECIPE_BUTTON_STATE_SETUP 0
+#define RECIPE_BUTTON_STATE_HIDDEN (-1)
+#define RECIPE_BUTTON_STATE_POP_IN 1
+#define RECIPE_BUTTON_STATE_POP_OUT 2
+#define RECIPE_BUTTON_STATE_SHOWN 3
+#define RECIPE_BUTTON_STATE_LEAVE_SCENE 0x63
+
 void AdvanceRecipeButton(void) {
     struct CookingState *cooking;
     struct MenuButtonWork *work;
@@ -1483,25 +1536,25 @@ void AdvanceRecipeButton(void) {
     cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case RECIPE_BUTTON_STATE_SETUP:
             kind = work->mKind;
             switch (kind) {
-                case 2:
+                case RECIPE_BUTTON_YES:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 9, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0xd0, 0xb4, 0x1f);
                     work->mDelayFrameCount = 0xa;
                     break;
-                case 1:
+                case RECIPE_BUTTON_PRACTICE:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 8, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x80, 0xb4, 0x1f);
                     work->mDelayFrameCount = 0;
                     break;
-                case 3:
+                case RECIPE_BUTTON_BACK:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 4, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
                     work->mDelayFrameCount = 5;
                     break;
-                case 0:
+                case RECIPE_BUTTON_NO:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 7, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
                     work->mDelayFrameCount = 5;
@@ -1511,29 +1564,29 @@ void AdvanceRecipeButton(void) {
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
             flatPicture->mScaleX = flatPicture->mScaleY;
-            work->mState = -1;
+            work->mState = RECIPE_BUTTON_STATE_HIDDEN;
             break;
-        case -1:
+        case RECIPE_BUTTON_STATE_HIDDEN:
             show = 0;
             selectState = gRecipeSelectState;
             switch (selectState) {
-                case 0:
+                case RECIPE_SCREEN_LIST:
                     if (gConfirmingMix == FALSE) {
-                        if (work->mKind == 3) {
+                        if (work->mKind == RECIPE_BUTTON_BACK) {
                             show = 1;
                         }
                     } else {
                         confirmKind = work->mKind;
-                        if (confirmKind == 0 || confirmKind == 2) {
+                        if (confirmKind == RECIPE_BUTTON_NO || confirmKind == RECIPE_BUTTON_YES) {
                             show = 1;
                         }
                     }
                     break;
-                case 2:
+                case RECIPE_SCREEN_RECIPE:
                     pickedKind = work->mKind;
-                    if (pickedKind == 0 || pickedKind == 2) {
+                    if (pickedKind == RECIPE_BUTTON_NO || pickedKind == RECIPE_BUTTON_YES) {
                         show = 1;
-                    } else if (pickedKind == 1 && cooking->mCookMode != 3) {
+                    } else if (pickedKind == RECIPE_BUTTON_PRACTICE && cooking->mCookMode != COOK_MODE_MIX) {
                         show = 1;
                     }
                     break;
@@ -1541,13 +1594,13 @@ void AdvanceRecipeButton(void) {
             if (show == 0) {
                 return;
             }
-            if (work->mKind == 0) {
+            if (work->mKind == RECIPE_BUTTON_NO) {
                 PlaySoundEffect(0x15);
             }
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = RECIPE_BUTTON_STATE_POP_IN;
             break;
-        case 1:
+        case RECIPE_BUTTON_STATE_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             delay = work->mDelayFrameCount;
             frames = work->mStateFrames;
@@ -1573,9 +1626,9 @@ void AdvanceRecipeButton(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = RECIPE_BUTTON_STATE_SHOWN;
             break;
-        case 2:
+        case RECIPE_BUTTON_STATE_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outDelay = work->mDelayFrameCount;
             outFrames = work->mStateFrames;
@@ -1591,7 +1644,7 @@ void AdvanceRecipeButton(void) {
                 return;
             }
             if (outElapsed <= 9) {
-                if (outElapsed == 4 && work->mKind == 0 && gRecipeSelectState == 0) {
+                if (outElapsed == 4 && work->mKind == RECIPE_BUTTON_NO && gRecipeSelectState == RECIPE_SCREEN_LIST) {
                     PlaySoundEffect(0x16);
                 }
                 shrinkX = work->mPicture;
@@ -1605,37 +1658,37 @@ void AdvanceRecipeButton(void) {
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
             goneKind = work->mKind;
-            if (goneKind == 0) {
+            if (goneKind == RECIPE_BUTTON_NO) {
                 SetPictureAnim(work->mPicture, 7);
-            } else if (goneKind == 2) {
+            } else if (goneKind == RECIPE_BUTTON_YES) {
                 rightButton = work->mPicture;
                 if (rightButton->mCellAnim == NULL) {
                     SetPictureAnim(rightButton, 9);
                 }
-            } else if (goneKind == 3) {
+            } else if (goneKind == RECIPE_BUTTON_BACK) {
                 backButton = work->mPicture;
                 if (backButton->mCellAnim == NULL) {
                     SetPictureAnim(backButton, 4);
                 }
             }
-            work->mState = -1;
+            work->mState = RECIPE_BUTTON_STATE_HIDDEN;
             if (work->mNextSceneFunc != NULL) {
-                work->mState = 0x63;
+                work->mState = RECIPE_BUTTON_STATE_LEAVE_SCENE;
             }
             break;
-        case 3:
+        case RECIPE_BUTTON_STATE_SHOWN:
             pressedKind = work->mKind;
             switch (pressedKind) {
-                case 0:
-                case 1:
-                case 2:
+                case RECIPE_BUTTON_NO:
+                case RECIPE_BUTTON_PRACTICE:
+                case RECIPE_BUTTON_YES:
                     if (gConfirmingMix == FALSE) {
-                        if (gRecipeSelectState != 2) {
-                            work->mState = 2;
+                        if (gRecipeSelectState != RECIPE_SCREEN_RECIPE) {
+                            work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                             return;
                         }
                     } else if (gRecipeCloseRequested != FALSE) {
-                        work->mState = 2;
+                        work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                         return;
                     }
                     work->mPicture->mHeight = 0x10;
@@ -1644,8 +1697,8 @@ void AdvanceRecipeButton(void) {
                     }
                     FreePictureAnim(work->mPicture);
                     SetPictureCell(work->mPicture, work->mKind + 9);
-                    if (work->mKind == 0) {
-                        gRecipeSelectState = 0;
+                    if (work->mKind == RECIPE_BUTTON_NO) {
+                        gRecipeSelectState = RECIPE_SCREEN_LIST;
                         PlaySoundEffect(3);
                         if (gConfirmingMix == FALSE) {
                             return;
@@ -1655,30 +1708,30 @@ void AdvanceRecipeButton(void) {
                         gConfirmingMix = FALSE;
                         return;
                     }
-                    if (cooking->mCookMode != 3) {
+                    if (cooking->mCookMode != COOK_MODE_MIX) {
                         MemsetWrapper(cooking, 0, 0x180);
-                        cooking->mCookMode = 1;
+                        cooking->mCookMode = COOK_MODE_RECIPE;
                         cooking->mRecipeId = gSelectedRecipe;
-                        cooking->mCookMode = 1;
-                        if (work->mKind == 1) {
-                            cooking->mCookMode = 2;
+                        cooking->mCookMode = COOK_MODE_RECIPE;
+                        if (work->mKind == RECIPE_BUTTON_PRACTICE) {
+                            cooking->mCookMode = COOK_MODE_PRACTICE;
                         }
                         work->mNextSceneFunc = AdvanceCooking;
                         gRecipeCloseRequested = TRUE;
-                        work->mState = 2;
+                        work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                     } else if (gFirstMixRecipe != 0) {
                         if (gConfirmingMix != FALSE) {
                             MemsetWrapper(cooking, 0, 0x180);
-                            cooking->mCookMode = 3;
+                            cooking->mCookMode = COOK_MODE_MIX;
                             cooking->mRecipeId = gSelectedRecipe;
                             cooking->mMixRecipeId = gFirstMixRecipe;
                             work->mNextSceneFunc = AdvanceCooking;
                             gRecipeCloseRequested = TRUE;
-                            work->mState = 2;
+                            work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                         } else {
                             gConfirmingMix = TRUE;
                             gRecipeCloseRequested = TRUE;
-                            work->mState = 2;
+                            work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                         }
                     } else {
                         gFirstMixRecipe = gSelectedRecipe;
@@ -1686,9 +1739,9 @@ void AdvanceRecipeButton(void) {
                     }
                     PlaySoundEffect(2);
                     break;
-                case 3:
-                    if (gRecipeSelectState != 0) {
-                        work->mState = 2;
+                case RECIPE_BUTTON_BACK:
+                    if (gRecipeSelectState != RECIPE_SCREEN_LIST) {
+                        work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                         return;
                     }
                     work->mPicture->mHeight = 0x10;
@@ -1697,7 +1750,7 @@ void AdvanceRecipeButton(void) {
                     }
                     FreePictureAnim(work->mPicture);
                     SetPictureCell(work->mPicture, 6);
-                    if (GetCooking()->mCookMode == 3 && gFirstMixRecipe != 0) {
+                    if (GetCooking()->mCookMode == COOK_MODE_MIX && gFirstMixRecipe != 0) {
                         if (gFirstMixRecipe == 0) {
                             return;
                         }
@@ -1705,7 +1758,7 @@ void AdvanceRecipeButton(void) {
                         gSelectedRecipe = 0;
                         gRecipeCloseRequested = TRUE;
                         PlaySoundEffect(3);
-                        work->mState = 2;
+                        work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                         return;
                     }
                     gFirstMixRecipe = 0;
@@ -1714,19 +1767,19 @@ void AdvanceRecipeButton(void) {
                     gRecipePageCount = 0;
                     gRecipeCount = 0;
                     gRecipePage = 0;
-                    gRecipeSelectState = 0;
+                    gRecipeSelectState = RECIPE_SCREEN_LIST;
                     work->mNextSceneFunc = TitleMenuInit;
                     PlaySoundEffect(3);
                     gRecipeCloseRequested = TRUE;
-                    work->mState = 2;
+                    work->mState = RECIPE_BUTTON_STATE_POP_OUT;
                     return;
             }
             break;
-        case 0x63:
+        case RECIPE_BUTTON_STATE_LEAVE_SCENE:
             if (work->mNextSceneFunc == NULL) {
                 return;
             }
-            gRecipeSelectState = 6;
+            gRecipeSelectState = RECIPE_SCREEN_LEAVING;
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0xa) {
                 gRecipeSelectNextScene = work->mNextSceneFunc;
@@ -1760,7 +1813,7 @@ void BuildRecipeTable(s32 filter) {
         case RECIPE_TABLE_MIX_BASE:
             gRecipeCount = 0;
             for (i = 0; i < unlockedCount; i++) {
-                if (recipes[GetRecipeIdByOrder(i + 1)].mMixGroup == 1) {
+                if (recipes[GetRecipeIdByOrder(i + 1)].mMixGroup == MIX_GROUP_BASE) {
                     gRecipeTable[gRecipeCount] = GetRecipeIdByOrder(i + 1);
                     gRecipeCount++;
                 }
@@ -1774,7 +1827,7 @@ void BuildRecipeTable(s32 filter) {
         case RECIPE_TABLE_MIX_WITH:
             gRecipeCount = 0;
             for (i = 0; i < unlockedCount; i++) {
-                if (recipes[GetRecipeIdByOrder(i + 1)].mMixGroup == 2) {
+                if (recipes[GetRecipeIdByOrder(i + 1)].mMixGroup == MIX_GROUP_WITH) {
                     gRecipeTable[gRecipeCount] = GetRecipeIdByOrder(i + 1);
                     gRecipeCount++;
                 }
@@ -1787,6 +1840,12 @@ void BuildRecipeTable(s32 filter) {
     }
 }
 
+#define NEW_RECIPE_POPUP_SETUP 0
+#define NEW_RECIPE_POPUP_POP_IN 1
+#define NEW_RECIPE_POPUP_POP_OUT 2
+#define NEW_RECIPE_POPUP_SHOWN 3
+#define NEW_RECIPE_POPUP_REMOVE 0x63
+
 void AdvanceNewRecipePopup(void) {
     struct TouchPoint *touch;
     struct NewRecipeWork *work;
@@ -1795,7 +1854,7 @@ void AdvanceNewRecipePopup(void) {
     touch = GetPressedTouch();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case NEW_RECIPE_POPUP_SETUP:
             work->mFramePicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, 0, -1, PICTURE_SCALED);
             PlacePicture(work->mFramePicture, 0x80, 0x6e, 9);
             work->mFramePicture->mScaleX = 0x340;
@@ -1808,7 +1867,7 @@ void AdvanceNewRecipePopup(void) {
             work->mRecipePicture->mScaleX = work->mFramePicture->mScaleY = 0;
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case NEW_RECIPE_POPUP_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 9) {
                 work->mFramePicture->mScaleX += 0x200;
@@ -1824,12 +1883,12 @@ void AdvanceNewRecipePopup(void) {
                 work->mFramePicture->mScaleX = 0x1340;
                 work->mFramePicture->mScaleY = 0x1100;
                 work->mStateFrames = 0;
-                work->mState = 3;
+                work->mState = NEW_RECIPE_POPUP_SHOWN;
             }
             work->mRecipePicture->mScaleY = work->mFramePicture->mScaleX - 0x340;
             work->mRecipePicture->mScaleX = work->mRecipePicture->mScaleY;
             break;
-        case 2:
+        case NEW_RECIPE_POPUP_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 2) {
                 work->mFramePicture->mScaleX += 0x100;
@@ -1845,26 +1904,26 @@ void AdvanceNewRecipePopup(void) {
                 work->mFramePicture->mScaleY = 0;
                 work->mFramePicture->mScaleX = work->mFramePicture->mScaleY;
                 work->mStateFrames = 0;
-                work->mState = 0x63;
+                work->mState = NEW_RECIPE_POPUP_REMOVE;
             }
             SetPictureAlpha(work->mRecipePicture, 0x1f - (work->mStateFrames << 1));
             work->mRecipePicture->mScaleY = work->mFramePicture->mScaleX;
             work->mRecipePicture->mScaleX = work->mRecipePicture->mScaleY;
             break;
-        case 3:
+        case NEW_RECIPE_POPUP_SHOWN:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0xf0) {
                 work->mStateFrames = 0;
-                work->mState = 2;
+                work->mState = NEW_RECIPE_POPUP_POP_OUT;
             } else if (work->mStateFrames > 0x78 && touch->mPressed == 1) {
                 work->mStateFrames = 0;
-                work->mState = 2;
+                work->mState = NEW_RECIPE_POPUP_POP_OUT;
             }
             break;
-        case 0x63:
+        case NEW_RECIPE_POPUP_REMOVE:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0xc) {
-                gRecipeSelectState = 3;
+                gRecipeSelectState = RECIPE_SCREEN_CLOSING;
                 FreePictureAndClearPointer(&work->mFramePicture);
                 FreePictureAndClearPointer(&work->mRecipePicture);
                 work->mRemoveRequested = TRUE;
@@ -1872,6 +1931,12 @@ void AdvanceNewRecipePopup(void) {
             break;
     }
 }
+
+#define RECIPE_MARKER_SETUP 0
+#define RECIPE_MARKER_APPEAR 1
+#define RECIPE_MARKER_FADE_OUT 2
+#define RECIPE_MARKER_SHOWN 3
+#define RECIPE_MARKER_REMOVE 0x63
 
 void AdvanceRecipeMarker(void) {
     struct RecipeMarkerWork *work;
@@ -1885,7 +1950,7 @@ void AdvanceRecipeMarker(void) {
 
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case RECIPE_MARKER_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gRecipeSelectFiles, -1, 0xc, PICTURE_ROTATED);
             PlacePicture(work->mPicture, work->mX, work->mY, 0x29);
             SetPictureAlpha(work->mPicture, 0x19);
@@ -1897,14 +1962,15 @@ void AdvanceRecipeMarker(void) {
             PlacePicture(work->mTailPicture, work->mX, work->mY, 0x2b);
             work->mTailPicture->mAngle = work->mTrailPicture->mAngle + 0xffffe002;
             SetPictureAlpha(work->mTailPicture, 0);
-            if (GetCooking()->mCookMode == 1 && GetRecipeChangeStatus(gSelectedRecipe) == 2) {
+            if (GetCooking()->mCookMode == COOK_MODE_RECIPE &&
+                GetRecipeChangeStatus(gSelectedRecipe) == RECIPE_CHANGE_STATUS_HAS_LOCKED) {
                 SetPictureColor(work->mPicture, 0x1a, 0x1b, 0x1e);
                 SetPictureColor(work->mTrailPicture, 0x18, 0x19, 0x1c);
                 SetPictureColor(work->mTailPicture, 0x18, 0x19, 0x1c);
             }
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case RECIPE_MARKER_APPEAR:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames % 6 == 0) {
@@ -1921,9 +1987,9 @@ void AdvanceRecipeMarker(void) {
             SetPictureAlpha(work->mTrailPicture, 0x13);
             SetPictureAlpha(work->mTailPicture, 0xd);
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = RECIPE_MARKER_SHOWN;
             break;
-        case 2:
+        case RECIPE_MARKER_FADE_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             fadeFrames = work->mStateFrames;
             if (fadeFrames % 6 == 0) {
@@ -1935,14 +2001,14 @@ void AdvanceRecipeMarker(void) {
             fadeStep = work->mStateFrames;
             if (0x1f - (fadeStep << 1) <= 0) {
                 work->mStateFrames = 0;
-                work->mState = 0x63;
+                work->mState = RECIPE_MARKER_REMOVE;
                 return;
             }
             SetPictureAlpha(work->mPicture, 0x1f - fadeStep);
             SetPictureAlpha(work->mTrailPicture, 0x1f - work->mStateFrames);
             SetPictureAlpha(work->mTailPicture, 0x1f - work->mStateFrames);
             break;
-        case 3:
+        case RECIPE_MARKER_SHOWN:
             work->mStateFrames = work->mStateFrames + 1;
             waitFrames = work->mStateFrames;
             if (waitFrames % 6 == 0) {
@@ -1951,13 +2017,13 @@ void AdvanceRecipeMarker(void) {
                 work->mTrailPicture->mAngle = work->mPicture->mAngle + 0xffffe002;
                 work->mTailPicture->mAngle = work->mTrailPicture->mAngle + 0xffffe002;
             }
-            if (work->mRecipeId == gSelectedRecipe && gRecipeSelectState != 3) {
+            if (work->mRecipeId == gSelectedRecipe && gRecipeSelectState != RECIPE_SCREEN_CLOSING) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mState = 2;
+            work->mState = RECIPE_MARKER_FADE_OUT;
             break;
-        case 0x63:
+        case RECIPE_MARKER_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             FreePictureAndClearPointer(&work->mTrailPicture);
             FreePictureAndClearPointer(&work->mTailPicture);
@@ -1980,7 +2046,7 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
     save = GetSaveData();
     if (useCurrent == 0) {
         cookMode = cooking->mCookMode;
-        if ((u16) (s16) (cookMode - 1) <= 1) {
+        if ((u16) (s16) (cookMode - COOK_MODE_RECIPE) <= COOK_MODE_PRACTICE - COOK_MODE_RECIPE) {
             best = save->mRecipes[recipeId].mBestScore;
             if (best == 0x64) {
                 rank = 0;
@@ -1991,7 +2057,7 @@ s32 GetScoreRank(s32 useCurrent, s32 recipeId) {
             } else if (best < 0 && save->mRecipes[recipeId].mUnlockOrder > 0xf) {
                 rank = 4;
             }
-        } else if (cookMode == 3) {
+        } else if (cookMode == COOK_MODE_MIX) {
             mixBest = save->mRecipes[recipeId].mBestScore;
             if (mixBest == 0x64) {
                 rank = 0;
@@ -2055,24 +2121,32 @@ s32 GetRecipeChangeStatus(s32 recipeId) {
     s32 j;
     s32 count;
 
-    status = 0;
+    status = RECIPE_CHANGE_STATUS_NONE;
     recipe = GetRecipe(recipeId);
     save = GetSaveData();
     for (i = 0; recipe->mStepIds[i] != 0; i++) {
         stepId = recipe->mStepIds[i];
-        if (stepId > 0x128) {
-            status = 1;
-            recipeChange = GetRecipeChange(stepId - 0x129);
+        if (stepId > RECIPE_CHANGE_ID_BASE - 1) {
+            status = RECIPE_CHANGE_STATUS_ALL_UNLOCKED;
+            recipeChange = GetRecipeChange(stepId - RECIPE_CHANGE_ID_BASE);
             count = recipeChange->mCount;
             for (j = 0; j < count; j++, recipeChange++) {
                 if (save->mRecipes[recipeChange->mRecipeId].mUnlockOrder == 0) {
-                    return 2;
+                    return RECIPE_CHANGE_STATUS_HAS_LOCKED;
                 }
             }
         }
     }
     return status;
 }
+
+#define PAUSE_STATE_SETUP 0
+#define PAUSE_STATE_FADE_IN (-1)
+#define PAUSE_STATE_WAIT_FRAME 1
+#define PAUSE_STATE_SHOWN 2
+#define PAUSE_STATE_FADE_OUT 3
+#define PAUSE_STATE_RESUME 4
+#define PAUSE_STATE_UNUSED 0x63
 
 void AdvancePauseWait(void) {
     struct PauseWaitWork *work;
@@ -2083,7 +2157,7 @@ void AdvancePauseWait(void) {
     if (GetKeys(1) != 8) {
         return;
     }
-    if (cooking->mStepStatus != 1) {
+    if (cooking->mStepStatus != STEP_STATUS_PLAYING) {
         return;
     }
     if (IsIntroPlaying() != 0) {
@@ -2092,7 +2166,7 @@ void AdvancePauseWait(void) {
     work->mSavedClockState = GetClockState();
     SetClockState(CLOCK_STOPPED);
     SetTasksPaused(TRUE);
-    work->mState = 0;
+    work->mState = PAUSE_STATE_SETUP;
     work->mUpdateCallback = AdvancePause;
 }
 
@@ -2103,18 +2177,18 @@ void AdvancePause(void) {
     GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case PAUSE_STATE_SETUP:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames == 0) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mState = -1;
+            work->mState = PAUSE_STATE_FADE_IN;
             SetPictureAnimsPaused(PICTURE_KIND_SUB, TRUE);
             SetPictureAnimsPaused(PICTURE_KIND_3D_CELL, TRUE);
             SetPicturesHiddenByFlags(0x8000, 1);
             break;
-        case -1:
+        case PAUSE_STATE_FADE_IN:
             work->mFirstWeight = 0xf - work->mStateFrames;
             ClampS32(&work->mFirstWeight, 1, 0xf);
             work->mSecondWeight = work->mStateFrames;
@@ -2129,16 +2203,16 @@ void AdvancePause(void) {
             }
             SetSubPicturesHidden(TRUE);
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = PAUSE_STATE_WAIT_FRAME;
             ShowPauseTexts();
             work->mPausePicture = CreatePicture(PICTURE_KIND_SUB, GetCookUFiles(), 4, -1, PICTURE_KEEP_LOOK);
             PlacePicture(work->mPausePicture, 0x80, 0x60, 1);
             SetMasterVolume(0);
             break;
-        case 1:
+        case PAUSE_STATE_WAIT_FRAME:
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case PAUSE_STATE_SHOWN:
             if (GetKeys(1) != 8) {
                 return;
             }
@@ -2148,7 +2222,7 @@ void AdvancePause(void) {
             SetSubPicturesHidden(FALSE);
             FreePictureAndClearPointer(&work->mPausePicture);
             break;
-        case 3:
+        case PAUSE_STATE_FADE_OUT:
             work->mFirstWeight = work->mStateFrames;
             ClampS32(&work->mFirstWeight, 0, 0xf);
             work->mSecondWeight = 0xf - work->mStateFrames;
@@ -2164,7 +2238,7 @@ void AdvancePause(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case PAUSE_STATE_RESUME:
             if (work->mSavedClockState != 0) {
                 SetClockState(CLOCK_RUNNING);
             }
@@ -2175,7 +2249,7 @@ void AdvancePause(void) {
             work->mUpdateCallback = AdvancePauseWait;
             SetTasksPaused(FALSE);
             break;
-        case 0x63:
+        case PAUSE_STATE_UNUSED:
             break;
     }
 }

@@ -283,7 +283,7 @@ void UpdateBubble(void) {
         if ((flags & BUBBLE_HAS_TEXT) != 0) {
             DeleteText(PICTURE_KIND_SUB, gBubbleTextIndex);
             bubble = gBubbleWork;
-            bubble->mFlags = bubble->mFlags & 0xffef;
+            bubble->mFlags = bubble->mFlags & (0xffff ^ BUBBLE_HAS_TEXT);
         }
         sprite = gCookUPictures.mBubbleSprite;
         scale = sprite->mScaleX - 0x199;
@@ -301,9 +301,9 @@ void UpdateBubble(void) {
         }
         shrunk->mAlpha = 0;
         hidden = gBubbleWork;
-        hidden->mFlags = hidden->mFlags & 0xfff7;
+        hidden->mFlags = hidden->mFlags & (0xffff ^ BUBBLE_HIDING);
         unshown = gBubbleWork;
-        unshown->mFlags = unshown->mFlags & 0xfffb;
+        unshown->mFlags = unshown->mFlags & (0xffff ^ BUBBLE_SHOWN);
         closed = gBubbleWork;
         closed->mFlags = closed->mFlags | BUBBLE_CLOSED;
         return;

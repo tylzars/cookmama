@@ -172,7 +172,7 @@ void InitRenderer3d(struct CellRenderer *renderer, struct RendererSurface *surfa
     surface->mAddOamCallback = NULL;
     surface->mAddAffineCallback = NULL;
     surface->mVisibilityCallback = IsCellRadiusVisible;
-    surface->mTarget = 0;
+    surface->mTarget = PICTURE_TARGET_3D;
     InitRenderer(renderer);
     AddRendererSurface(renderer, surface);
 }
@@ -193,7 +193,7 @@ void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *
     mainSurface->mAddOamCallback = AddOamMain;
     mainSurface->mAddAffineCallback = AddAffineMain;
     mainSurface->mVisibilityCallback = IsCellRectVisible;
-    mainSurface->mTarget = 1;
+    mainSurface->mTarget = PICTURE_TARGET_MAIN;
     subSurface->mOrigin = gSubSurfaceOrigin.mOrigin;
     subSurface->mWidth = 0x100000;
     subSurface->mHeight = 0xc0000;
@@ -201,7 +201,7 @@ void InitRenderers2d(struct CellRenderer *mainRenderer, struct RendererSurface *
     subSurface->mAddAffineCallback = AddAffineSub;
     subSurface->mVisibilityCallback = IsCellRectVisible;
     subSurface->mVisibilityCallback = NULL;
-    subSurface->mTarget = 2;
+    subSurface->mTarget = PICTURE_TARGET_SUB;
     InitRenderer(mainRenderer);
     AddRendererSurface(mainRenderer, mainSurface);
     InitRenderer(&gRendererSub);

@@ -59,7 +59,7 @@ void PeelShrimpInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gPeelShrimpNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 0xa;
         gPeelShrimpVariant = 0;
     } else {
@@ -157,7 +157,7 @@ void PeelShrimpStart(void) {
     work = GetCurrentTask();
     PrintStepTitle(&gPeelShrimpFiles[2]);
     AddTask(InitClock, 0x15);
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x834);
@@ -266,7 +266,7 @@ void AdvancePeelShrimpSlideOut(void) {
     work->mGuideTask->mRemoveRequested = TRUE;
     IncrementPieceCounter();
     work->mDoneCount = work->mDoneCount + 1;
-    if (work->mDoneCount < work->mRoundCount || GetCooking()->mCookMode == 4) {
+    if (work->mDoneCount < work->mRoundCount || GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         work->mState = PEEL_SHRIMP_STATE_WIGGLE_OFF;
         work->mUpdateCallback = AdvancePeelShrimpSlideIn;
         return;
@@ -288,27 +288,27 @@ void PeelShrimpWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mDoneCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             roundCount = work->mRoundCount;
             doneCount = work->mDoneCount;
             if (doneCount == roundCount) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
                 eightfold = roundCount << 3;
                 if (doneCount >= eightfold / 0xa) {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 } else {
-                    RecordStepResult(2);
+                    RecordStepResult(STEP_RESULT_POOR);
                 }
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gPeelShrimpNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

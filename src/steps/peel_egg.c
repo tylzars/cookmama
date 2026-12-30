@@ -223,7 +223,7 @@ void PeelEggPlay(void) {
     work = GetCurrentTask();
     GetTouch();
     if (GetClockState() == CLOCK_TIME_UP ||
-        (gPeelEggCooking->mCookMode != 4 && work->mDoneCount >= work->mRoundCount)) {
+        (gPeelEggCooking->mCookMode != COOK_MODE_SINGLE_STEP && work->mDoneCount >= work->mRoundCount)) {
         PeelEggSetResult();
         return;
     }
@@ -346,7 +346,7 @@ void PeelEggNextRound(void) {
     work->mDoneCount++;
     IncrementPieceCounter();
     NopPeelEggRound();
-    if (gPeelEggCooking->mCookMode == 4 || work->mDoneCount < work->mRoundCount) {
+    if (gPeelEggCooking->mCookMode == COOK_MODE_SINGLE_STEP || work->mDoneCount < work->mRoundCount) {
         PeelEggCreatePictures();
     }
     work->mUpdateCallback = PeelEggStartRound;
@@ -360,11 +360,11 @@ void PeelEggSetResult(void) {
 
     work = GetCurrentTask();
     doneCount = work->mDoneCount;
-    result = doneCount >= work->mRoundCount ? 0 : doneCount > 1 ? 1 : 2;
+    result = doneCount >= work->mRoundCount ? STEP_RESULT_GOOD : doneCount > 1 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
     cooking = gPeelEggCooking;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mPoints = doneCount;
-        gPeelEggCooking->mStage.mOutcome = 1;
+        gPeelEggCooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
     }
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
@@ -377,7 +377,7 @@ void PeelEggWaitEnd(void) {
     work = GetCurrentTask();
     GetPressedTouch();
     PeelEggUpdateCrumbs();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

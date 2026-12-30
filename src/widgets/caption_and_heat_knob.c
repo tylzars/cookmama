@@ -59,7 +59,7 @@ BOOL UpdateHeatKnob(struct Picture **pictures, s16 *level, s32 prevLevel, s32 he
                 trackX = pictures[trackIndex]->mX;
                 knobX = pictures[knobIndex]->mX;
                 if (knobX < trackX - 0xa) {
-                    *level = 2;
+                    *level = HEAT_KNOB_LEFT;
                     if (prevLevel != *level) {
                         SetPictureAnim(pictures[heatFirst], 8);
                         SetPictureAnim(pictures[heatFirst + 1], 8);
@@ -70,7 +70,7 @@ BOOL UpdateHeatKnob(struct Picture **pictures, s16 *level, s32 prevLevel, s32 he
                         return TRUE;
                     }
                 } else if (knobX < trackX + 0xc) {
-                    *level = 1;
+                    *level = HEAT_KNOB_MIDDLE;
                     if (prevLevel != *level) {
                         SetPictureAnim(pictures[heatFirst], 9);
                         SetPictureAnim(pictures[heatFirst + 1], 9);
@@ -81,7 +81,7 @@ BOOL UpdateHeatKnob(struct Picture **pictures, s16 *level, s32 prevLevel, s32 he
                         return TRUE;
                     }
                 } else {
-                    *level = 0;
+                    *level = HEAT_KNOB_RIGHT;
                     if (prevLevel != *level) {
                         SetPictureAnim(pictures[heatFirst], 0xa);
                         SetPictureAnim(pictures[heatFirst + 1], 0xa);

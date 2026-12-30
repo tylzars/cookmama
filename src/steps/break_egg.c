@@ -42,7 +42,7 @@ void BreakEggInit(void) {
     BreakEggLoad();
     cooking = GetCooking();
     gBreakEggCooking = cooking;
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 3;
     } else {
         cooking->mStage.mStageCount = 4;
@@ -418,7 +418,7 @@ void BreakEggDropContents(void) {
             gBreakEggPictures.mContentsPicture->mAlpha = 0;
             IncrementPieceCounter();
             work->mEggCount++;
-            if (work->mEggCount < 3 || gBreakEggCooking->mCookMode == 4) {
+            if (work->mEggCount < 3 || gBreakEggCooking->mCookMode == COOK_MODE_SINGLE_STEP) {
                 work->mWaitFrames = 0;
                 work->mUpdateCallback = BreakEggWaitNextEgg;
                 return;
@@ -490,11 +490,13 @@ void BreakEggSetResult(void) {
 
     work = GetCurrentTask();
     eggCount = work->mEggCount;
-    result = (eggCount >= 3 && (work->mFlags & BREAK_EGG_WASTED) == 0) ? 0 : eggCount >= 1 ? 1 : 2;
+    result = (eggCount >= 3 && (work->mFlags & BREAK_EGG_WASTED) == 0) ? STEP_RESULT_GOOD
+             : eggCount >= 1                                           ? STEP_RESULT_FAIR
+                                                                       : STEP_RESULT_POOR;
     cooking = gBreakEggCooking;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mPoints = eggCount;
-        gBreakEggCooking->mStage.mOutcome = 1;
+        gBreakEggCooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
     }
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
@@ -506,7 +508,7 @@ void BreakEggWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     data_02110b6c = 0;

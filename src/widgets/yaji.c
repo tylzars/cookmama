@@ -124,7 +124,7 @@ void ShowYajiAnimEx(s32 x, s32 y, s32 anim, s32 slot) {
     gYajiTasks[slot]->mPicture->mX = x;
     gYajiTasks[slot]->mPicture->mY = y;
     gYajiTasks[slot]->mPicture->mPriority = 0xa;
-    gYajiTasks[slot]->mState = 8;
+    gYajiTasks[slot]->mState = YAJI_STATE_SHOWN;
 }
 
 void SetYajiState(s32 state) {

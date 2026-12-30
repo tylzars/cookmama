@@ -63,7 +63,7 @@ void PeelInit(void) {
     cooking = GetCooking();
     variant = 0;
     gPeelNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 3;
         gPeelVariant = &gPeelVariants[0];
     } else {
@@ -386,7 +386,7 @@ void AdvancePeelSlideOut(void) {
     work->mStateFrames = 0;
     IncrementPieceCounter();
     work->mPeeledCount = work->mPeeledCount + 1;
-    if (work->mPeeledCount < work->mFoodCount || GetCooking()->mCookMode == 4) {
+    if (work->mPeeledCount < work->mFoodCount || GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         work->mUpdateCallback = AdvancePeelSlideIn;
         return;
     }
@@ -429,27 +429,27 @@ void PeelWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mPeeledCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             target = work->mFoodCount;
             peeled = work->mPeeledCount;
             if (peeled == target) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
                 scaled = target << 3;
                 if (peeled >= scaled / 0xa) {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 } else {
-                    RecordStepResult(2);
+                    RecordStepResult(STEP_RESULT_POOR);
                 }
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gPeelNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

@@ -61,7 +61,7 @@ void TearLeafInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gTearLeafNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 3;
     }
     TearLeafLoadScreen();
@@ -131,7 +131,7 @@ void TearLeafLoad(void) {
 
     cooking = GetCooking();
     variant = cooking->mStepVariant;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         variant = 0;
     } else if (variant >= 2) {
         variant = 0;
@@ -168,7 +168,7 @@ void TearLeafStart(void) {
     cooking = GetCooking();
     PrintStepTitle(&gTearLeafFiles[2]);
     AddTask(InitClock, 0x15);
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount((s16) ((0xf - cooking->mStage.mStageIndex * 5) * 0x3c));
     } else {
         SetClockFrameCount(0x384);
@@ -248,7 +248,7 @@ void TearLeafPlay(void) {
                 IncrementPieceCounter();
             } else {
                 PlaySoundEffect(0x5c);
-                if (GetCooking()->mCookMode == 4) {
+                if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
                     work->mRippedCount = work->mRippedCount + 1;
                 }
             }
@@ -284,30 +284,30 @@ void TearLeafWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0x3c) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             if (work->mGoodCount == 0xc) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             good = work->mGoodCount;
             if (good == 0xc) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (good >= 9) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gTearLeafNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

@@ -74,7 +74,7 @@ void ChopInit(void) {
     cooking = GetCooking();
     gChopNextScene = NULL;
     cooking->mHoldIntro = 1;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 5;
         gChopKind = gChopRoundKinds[cooking->mStage.mStageIndex];
         gChopParams = &gChopRoundParams[cooking->mStage.mStageIndex];
@@ -357,34 +357,34 @@ void ChopWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0x14) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             if (work->mCutCount == gChopParams->mCutCount) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             done = work->mCutCount;
             goal = gChopParams->mCutCount;
             if (done == goal && work->mQuickCutCount >= (goal << 3) / 0xa) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
                 scaledGoal = goal << 3;
                 if (done >= scaledGoal / 0xa) {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 } else {
-                    RecordStepResult(2);
+                    RecordStepResult(STEP_RESULT_POOR);
                 }
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gChopNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

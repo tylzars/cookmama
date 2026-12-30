@@ -537,7 +537,7 @@ void FryDumplingSetResult(void) {
             turnedCount++;
         }
     }
-    result = turnedCount >= 0xe ? 0 : turnedCount >= 7 ? 1 : 2;
+    result = turnedCount >= 0xe ? STEP_RESULT_GOOD : turnedCount >= 7 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
     RecordStepResultWrapper(result);
     work->mUpdateCallback = FryDumplingWaitEnd;
 }
@@ -547,7 +547,7 @@ void FryDumplingWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

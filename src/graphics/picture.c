@@ -194,7 +194,7 @@ void DrawPicture(s32 kind, struct CellRenderer *surface, struct Picture *picture
                 pausePicture = picture;
                 animFlags = pausePicture->mFlags;
                 if ((animFlags & PICTURE_ANIM_PAUSED) != 0) {
-                    if (kind == PICTURE_KIND_SUB && GetCooking()->mStepStatus != 0) {
+                    if (kind == PICTURE_KIND_SUB && GetCooking()->mStepStatus != STEP_STATUS_IDLE) {
                         SetPictureObjMode(picture, 1);
                     }
                 } else {

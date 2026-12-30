@@ -58,7 +58,7 @@ void FoldDumplingInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gFoldDumplingNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 0xa;
         gFoldDumplingVariant = 0;
     } else {
@@ -159,7 +159,7 @@ void FoldDumplingStart(void) {
     updateCallback = GetCurrentTask();
     PrintStepTitle(&gFoldDumplingFiles[2]);
     AddTask(InitClock, 0x15);
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x708);
@@ -249,7 +249,7 @@ void FoldDumplingPlay(void) {
     work = GetCurrentTask();
     gFoldDumplingStateFuncs[work->mState]();
     if (work->mState == FOLD_DUMPLING_STATE_SLIDE_OUT || GetClockState() != CLOCK_TIME_UP) {
-        if (GetCooking()->mCookMode == 4) {
+        if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
             return;
         }
         if (work->mDoneCount != 5) {
@@ -269,23 +269,23 @@ void FoldDumplingWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mDoneCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             doneCount = work->mDoneCount;
             if (doneCount == 5) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (doneCount >= 4) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gFoldDumplingNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
@@ -304,7 +304,7 @@ void AdvanceFoldDumplingPlaceWrap(void) {
     }
     PlaySoundEffect(0xb);
     work->mStateFrames = 0;
-    if (GetCooking()->mCookMode != 4) {
+    if (GetCooking()->mCookMode != COOK_MODE_SINGLE_STEP) {
         work->mWrapTasks[work->mDoneCount]->mHideRequested = TRUE;
     }
     work->mWrapPicture->mAlpha = 0x1f;
@@ -850,7 +850,7 @@ void AdvanceFoldDumplingSlideOut(void) {
         }
     }
     work->mDoneCount = work->mDoneCount + 1;
-    if (work->mDoneCount < 5 || GetCooking()->mCookMode == 4) {
+    if (work->mDoneCount < 5 || GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         work->mState = FOLD_DUMPLING_STATE_PLACE_WRAP;
         return;
     }

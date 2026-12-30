@@ -157,7 +157,7 @@ void SeparateYolkStart(void) {
     ShowMeter(&work->mAmount, work->mGoal);
     AddTask(InitClock, 0x15);
     SetClockState(CLOCK_STOPPED);
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0x5dc);
     } else {
         SetClockFrameCount(gSeparateYolkClockFrameCounts[gSeparateYolkStage->mStageIndex]);
@@ -391,7 +391,7 @@ void SeparateYolkWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);
@@ -409,21 +409,21 @@ void SeparateYolkSetResult(void) {
 
     work = GetCurrentTask();
     if ((work->mFlags & SEPARATE_YOLK_DROPPED) != 0) {
-        result = 2;
+        result = STEP_RESULT_POOR;
     } else {
         goal = work->mGoal;
         amount = work->mAmount;
-        result = amount >= goal ? 0 : amount >= goal / 2 ? 1 : 2;
+        result = amount >= goal ? STEP_RESULT_GOOD : amount >= goal / 2 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
     }
-    if (result == 0) {
+    if (result == STEP_RESULT_GOOD) {
         progress = gSeparateYolkStage;
         stageIndex = progress->mStageIndex;
         lastStage = progress->mStageCount - 1;
         if (lastStage <= stageIndex) {
-            progress->mOutcome = 2;
+            progress->mOutcome = STAGE_OUTCOME_CLEARED;
         }
     } else {
-        gSeparateYolkStage->mOutcome = 1;
+        gSeparateYolkStage->mOutcome = STAGE_OUTCOME_OVER;
     }
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);

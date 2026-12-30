@@ -131,6 +131,15 @@ void ScrollInfoPagesBg(void) {
     *(volatile s32 *) 0x400101c = 0x1ff & (offset / 4);
 }
 
+#define INFO_PAGES_STATE_SETUP 0
+#define INFO_PAGES_STATE_WAIT_FADE (-1)
+#define INFO_PAGES_STATE_WAIT_TURN 1
+#define INFO_PAGES_STATE_TURNING 2
+#define INFO_PAGES_STATE_READING 0xa
+#define INFO_PAGES_STATE_CLOSE 0x4d
+#define INFO_PAGES_STATE_NEXT_PAGE 0x4e
+#define INFO_PAGES_STATE_LEAVE_SCENE 0x63
+
 void UpdateInfoPagesSequence(void) {
     struct TouchPoint *press;
     struct InfoPagesWork *work;
@@ -140,23 +149,23 @@ void UpdateInfoPagesSequence(void) {
     work = GetCurrentTask();
     GetCooking();
     switch (work->mState) {
-        case 0:
+        case INFO_PAGES_STATE_SETUP:
             PlayMusic(0);
             SetMusicTempoRatio(0xe0);
             CreateInfoPagesSprites(work);
             AddColumnSpriteTasks(0);
-            work->mState = -1;
+            work->mState = INFO_PAGES_STATE_WAIT_FADE;
             break;
-        case -1:
+        case INFO_PAGES_STATE_WAIT_FADE:
             if (IsFadingIn() != 0) {
                 return;
             }
             SetPictureAnimSpeed(work->mUnk_48, 0x1000);
             SetPictureAnimSpeed(work->mUnk_50, 0x1000);
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = INFO_PAGES_STATE_WAIT_TURN;
             break;
-        case 1:
+        case INFO_PAGES_STATE_WAIT_TURN:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames >= 0x3c) {
                 SetPictureAnimSpeed(work->mTurnPicture, 0x1000);
@@ -164,13 +173,13 @@ void UpdateInfoPagesSequence(void) {
                 PlaySoundEffect(5);
                 work->mState = work->mState + 1;
             }
-        case 2:
+        case INFO_PAGES_STATE_TURNING:
             if (IsPictureAnimFinished(work->mTurnPicture) == TRUE) {
                 work->mStateFrames = 0;
-                work->mState = 0xa;
+                work->mState = INFO_PAGES_STATE_READING;
             }
             break;
-        case 0xa:
+        case INFO_PAGES_STATE_READING:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames >= 0x78) {
                 gInfoPagesAdvance = TRUE;
@@ -188,9 +197,9 @@ void UpdateInfoPagesSequence(void) {
             SetPictureAnimSpeed(work->mTurnPicture, 0x1000);
             SetPictureAnimSpeed(work->mTurnPicture2, 0x1000);
             work->mStateFrames = 0;
-            work->mState = 0x4d;
+            work->mState = INFO_PAGES_STATE_CLOSE;
             break;
-        case 0x4d:
+        case INFO_PAGES_STATE_CLOSE:
             if (GetPictureAnimFrame(work->mTurnPicture) != 6) {
                 return;
             }
@@ -201,7 +210,7 @@ void UpdateInfoPagesSequence(void) {
             }
             StopMusicEx(0x3c);
             break;
-        case 0x4e:
+        case INFO_PAGES_STATE_NEXT_PAGE:
             if (IsPictureAnimFinished(work->mTurnPicture) != TRUE) {
                 return;
             }
@@ -217,11 +226,11 @@ void UpdateInfoPagesSequence(void) {
                 RestartPictureAnim(1, work->mTurnPicture);
                 RestartPictureAnim(1, work->mTurnPicture2);
                 gInfoPagesAdvance = FALSE;
-                work->mState = 2;
+                work->mState = INFO_PAGES_STATE_TURNING;
                 return;
             }
             if (frames > 0x3c) {
-                work->mState = 0x63;
+                work->mState = INFO_PAGES_STATE_LEAVE_SCENE;
                 gInfoPagesNextScene = InitOptionsMenu;
             }
             break;
@@ -263,6 +272,11 @@ void AddColumnSpriteTasks(void) {
     } while (i < 0xa);
 }
 
+#define COLUMN_SPRITE_SETUP 0
+#define COLUMN_SPRITE_DELAY 1
+#define COLUMN_SPRITE_PLAYING 2
+#define COLUMN_SPRITE_PAUSE 3
+
 void UpdateColumnSprite(void) {
     struct ResultEffectWork *work;
     s32 state;
@@ -275,7 +289,7 @@ void UpdateColumnSprite(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case COLUMN_SPRITE_SETUP:
             delayBound = work->mCount * 0x1e;
             random = GetRandomState();
             random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
@@ -290,7 +304,7 @@ void UpdateColumnSprite(void) {
             work->mTimer = (u16) ((u32) ((secondRandom->mValue >> 0x10) * 0xf0) >> 0x10);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case COLUMN_SPRITE_DELAY:
             work->mTimer = work->mTimer - 1;
             if (work->mTimer >= 0) {
                 return;
@@ -300,7 +314,7 @@ void UpdateColumnSprite(void) {
             RandomizePictureAnimTime(work->mPictures[work->mIndex]);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case COLUMN_SPRITE_PLAYING:
             if (IsPictureAnimFinished(work->mPictures[work->mIndex]) != TRUE) {
                 return;
             }
@@ -309,7 +323,7 @@ void UpdateColumnSprite(void) {
             work->mTimer = (u16) ((u32) ((waitRandom->mValue >> 0x10) * 0xf0) >> 0x10);
             work->mState = work->mState + 1;
             break;
-        case 3:
+        case COLUMN_SPRITE_PAUSE:
             work->mTimer = work->mTimer - 1;
             if (work->mTimer >= 0) {
                 return;

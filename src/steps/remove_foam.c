@@ -142,7 +142,7 @@ void RemoveFoamStart(void) {
 
     updateCallback = GetCurrentTask();
     cooking = GetCooking();
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 5;
     }
     PrintStepTitle(&gRemoveFoamFiles[3]);
@@ -430,7 +430,7 @@ void RemoveFoamPlay(void) {
     }
     if (work->mFoamCount < 0xa && GetClockFrames() < 0x654) {
         work->mSpawnFrames++;
-        if (GetCooking()->mCookMode == 4) {
+        if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
             if (work->mSpawnFrames == gRemoveFoamSpawnFrameCounts[GetCooking()->mStage.mStageIndex]) {
                 isSpawnDue = TRUE;
             }
@@ -465,31 +465,31 @@ void RemoveFoamWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mSpawnFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             if (work->mFoamCount == 0) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             foamCount = work->mFoamCount;
             if (foamCount >= 0xa) {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             } else if (foamCount == 0) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (foamCount <= 3) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mSpawnFrames = work->mSpawnFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gRemoveFoamNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

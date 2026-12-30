@@ -169,20 +169,20 @@ void AdvanceSeparateSprouts(void) {
             SetClockState(CLOCK_STOPPED);
             done = gSeparateSproutsDoneCount;
             total = gSeparateSproutsCount;
-            result = 0;
+            result = STEP_RESULT_GOOD;
             percent = done * 0x64 / total;
             if (percent < 0x32) {
-                result = 2;
+                result = STEP_RESULT_POOR;
             } else if (percent < 0x50) {
-                result = 1;
+                result = STEP_RESULT_FAIR;
             } else if (done != total) {
-                result = 1;
+                result = STEP_RESULT_FAIR;
             }
             RecordStepResult(result);
             work->mState = work->mState + 1;
             break;
         case SEPARATE_SPROUTS_STATE_WAIT_END:
-            if (GetStepStatus() == 3) {
+            if (GetStepStatus() == STEP_STATUS_DONE) {
                 gSeparateSproutsNextScene = AdvanceCooking;
                 work->mState = SEPARATE_SPROUTS_STATE_DONE;
             }

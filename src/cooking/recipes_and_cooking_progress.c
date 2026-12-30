@@ -1480,7 +1480,7 @@ struct RecipeChange gRecipeChanges[23] = {
       {0, 0, {0}, {0, 0, 0, 0, 0}}}},
 };
 
-s32 gMixSkippedGameKinds[3] = {0xb, 0x38, -1};
+s32 gMixSkippedGameKinds[3] = {GAME_KIND_DRAW_SAUCE, GAME_KIND_ARRANGE_PLATE, -1};
 
 struct SingleStep gSingleSteps[29] = {
     {0, 1, 5,
@@ -5476,8 +5476,9 @@ void AdvanceCooking(void) {
     cooking = GetCooking();
     gCookingNextScene = StepSelectInit;
     if (cooking->mStarted == FALSE) {
-        if (cooking->mCookMode == 1 || cooking->mCookMode == 2 || cooking->mCookMode == 3) {
-            if (cooking->mCookMode == 3) {
+        if (cooking->mCookMode == COOK_MODE_RECIPE || cooking->mCookMode == COOK_MODE_PRACTICE ||
+            cooking->mCookMode == COOK_MODE_MIX) {
+            if (cooking->mCookMode == COOK_MODE_MIX) {
                 cooking->mBaseRecipeId = cooking->mRecipeId;
                 cooking->mRecipeId = cooking->mMixRecipeId;
             }
@@ -5490,7 +5491,7 @@ void AdvanceCooking(void) {
                     cooking->mStepCount++;
                 }
             }
-            if (cooking->mCookMode == 3) {
+            if (cooking->mCookMode == COOK_MODE_MIX) {
                 baseRecipe = GetRecipe(cooking->mBaseRecipeId);
                 for (i = 0, added = 0; baseRecipe->mStepIds[i] != 0; i++) {
                     if (baseRecipe->mStepIds[i] < 0x128 && IsStepKeptInMix(0, baseRecipe->mStepIds[i]) != FALSE) {
@@ -5502,19 +5503,19 @@ void AdvanceCooking(void) {
             }
             RefreshCurrentStep();
             cooking->mStarted = TRUE;
-        } else if (cooking->mCookMode == 4) {
+        } else if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mSteps[cooking->mStepIndex].mStepId = cooking->mStepId;
             RefreshCurrentStep();
             gCookingNextScene = cooking->mStepInfo->mSceneFunc;
             StopMusic();
             cooking->mStarted = TRUE;
-            cooking->mStepStatus = 1;
+            cooking->mStepStatus = STEP_STATUS_PLAYING;
         }
-    } else if (cooking->mCookMode == 1 || cooking->mCookMode == 3) {
+    } else if (cooking->mCookMode == COOK_MODE_RECIPE || cooking->mCookMode == COOK_MODE_MIX) {
         cooking->mRecipeStepIndex++;
         cooking->mStepIndex++;
-        if (cooking->mCookMode == 3) {
-            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] > 0x129) {
+        if (cooking->mCookMode == COOK_MODE_MIX) {
+            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] > RECIPE_CHANGE_ID_BASE) {
                 cooking->mRecipeStepIndex++;
             }
             if (IsStepKeptInMix(cooking->mRecipeStepIndex, 0) == FALSE) {
@@ -5523,7 +5524,7 @@ void AdvanceCooking(void) {
         }
         if (cooking->mRecipeStepIndex != 0) {
             if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] == 0) {
-                if (cooking->mCookMode == 3) {
+                if (cooking->mCookMode == COOK_MODE_MIX) {
                     if (cooking->mRecipeId == cooking->mMixRecipeId) {
                         cooking->mRecipeId = cooking->mBaseRecipeId;
                         cooking->mRecipe = GetRecipe(cooking->mRecipeId);
@@ -5557,13 +5558,13 @@ void AdvanceCooking(void) {
                 RefreshCurrentStep();
             }
         }
-    } else if (cooking->mCookMode == 4) {
+    } else if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageIndex++;
-        if (cooking->mStage.mOutcome != 0) {
+        if (cooking->mStage.mOutcome != STAGE_OUTCOME_NEXT) {
             gCookingNextScene = InitSingleStepMenu;
         } else {
             gCookingNextScene = StageMessageInit;
-            cooking->mStepStatus = 1;
+            cooking->mStepStatus = STEP_STATUS_PLAYING;
         }
     }
     *nextScene = gCookingNextScene;
@@ -5581,13 +5582,13 @@ s32 RefreshCurrentStep(void) {
     cooking->mStepInfo = GetStepInfo(cooking->mStepId);
     cooking->mStepVariant = cooking->mStepInfo->mVariant;
     mode = cooking->mCookMode;
-    if (mode != 1) {
+    if (mode != COOK_MODE_RECIPE) {
         return mode;
     }
-    changeIndex = 0x129;
+    changeIndex = RECIPE_CHANGE_ID_BASE;
     entry = cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex];
     if (entry > changeIndex) {
-        changeIndex = entry - 0x129;
+        changeIndex = entry - RECIPE_CHANGE_ID_BASE;
         cooking->mRecipeChangeIndex = changeIndex;
     }
     return changeIndex;
@@ -5627,7 +5628,7 @@ void ShowPauseTexts(void) {
     if (!cooking->mStepInfo) {
         return;
     }
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         gPauseTextSlots.mInstructionSlot = 0;
         gPauseTextSlots.mHeadingSlot = 0;
         singleHeadingParams = SetupTextParams(0xd);
@@ -5676,12 +5677,12 @@ void RecordStepResult(s32 result) {
     s32 goalRecordIndex;
 
     cooking = GetCooking();
-    cooking->mStepStatus = 2;
+    cooking->mStepStatus = STEP_STATUS_SCORED;
     if (cooking->mStepInfo == NULL) {
         return;
     }
-    if (cooking->mCookMode == 4) {
-        if (cooking->mStage.mOutcome != 0) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+        if (cooking->mStage.mOutcome != STAGE_OUTCOME_NEXT) {
             cooking->mGoalWithoutRecord = FALSE;
             records = (GetSaveData())->mSingleSteps;
             singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
@@ -5689,8 +5690,8 @@ void RecordStepResult(s32 result) {
             record = &records[singleIndex];
             record->mPlayed = TRUE;
             if (singleStep->mRecordKind == 0) {
-                if (cooking->mStage.mOutcome == 2) {
-                    cooking->mSteps[cooking->mStepIndex].mResult = 0;
+                if (cooking->mStage.mOutcome == STAGE_OUTCOME_CLEARED) {
+                    cooking->mSteps[cooking->mStepIndex].mResult = STEP_RESULT_GOOD;
                     record->mRecord = cooking->mStage.mStageIndex + 1;
                 } else {
                     recordBase = (s32) &records->mRecord;
@@ -5698,14 +5699,14 @@ void RecordStepResult(s32 result) {
                     recordAddress = recordBase + singleIndex * 3;
                     if (*(s8 *) ((u8 *) recordBase + singleIndex * 3) < stage) {
                         *((u8 *) recordAddress) = stage;
-                        cooking->mSteps[cooking->mStepIndex].mResult = 1;
+                        cooking->mSteps[cooking->mStepIndex].mResult = STEP_RESULT_FAIR;
                     } else {
-                        cooking->mSteps[cooking->mStepIndex].mResult = 2;
+                        cooking->mSteps[cooking->mStepIndex].mResult = STEP_RESULT_POOR;
                     }
                 }
             } else {
                 pointBase = (s32) &records->mRecord;
-                cooking->mSteps[cooking->mStepIndex].mResult = 2;
+                cooking->mSteps[cooking->mStepIndex].mResult = STEP_RESULT_POOR;
                 points = (s8) cooking->mStage.mPoints;
                 pointAddress = pointBase + singleIndex * 3;
                 if (*(s8 *) ((u8 *) pointBase + singleIndex * 3) < points) {
@@ -5782,7 +5783,7 @@ struct StepInfo *GetStepInfo(s32 stepId) {
     s32 singleIndex;
 
     cooking = GetCooking();
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         singleIndex = GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId);
         gStepInfos[stepId].mTitle = gSingleStepTitles[singleIndex].mLanguages[GetLanguage()];
     } else {
@@ -5936,11 +5937,11 @@ s32 RecordRecipeScore(s32 score) {
     cooking = GetCooking();
     save = (struct SaveData *) GetSaveData();
     mode = cooking->mCookMode;
-    if (mode == 1) {
+    if (mode == COOK_MODE_RECIPE) {
         if (save->mRecipes[cooking->mRecipeId].mBestScore < score) {
             save->mRecipes[cooking->mRecipeId].mBestScore = score;
         }
-    } else if (mode == 3) {
+    } else if (mode == COOK_MODE_MIX) {
         cooking->mMixScore = score;
     }
     return 0;
@@ -5978,7 +5979,7 @@ void UnlockRecipes(void) {
     order = GetUnlockedRecipeCount() + 1;
     cooking = GetCooking();
     save = GetSaveData();
-    if (cooking->mCookMode != 1) {
+    if (cooking->mCookMode != COOK_MODE_RECIPE) {
         return;
     }
     if (save->mRecipes[cooking->mRecipeId].mUnlockOrder == 0) {
@@ -6009,7 +6010,7 @@ void UnlockSingleSteps(void) {
     cooking = GetCooking();
     save = GetSaveData();
     singleSteps = GetSingleStep(0);
-    if (cooking->mCookMode != 1) {
+    if (cooking->mCookMode != COOK_MODE_RECIPE) {
         return;
     }
     for (i = 0; i < cooking->mStepCount; i++) {

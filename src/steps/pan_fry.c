@@ -223,7 +223,7 @@ void PanFryInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gPanFryStage = &cooking->mStage;
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         variant = cooking->mStepVariant;
         if (variant >= 0xc) {
             variant = 0xb;
@@ -347,7 +347,7 @@ void PanFryStart(void) {
     }
     work->mNoteFrames = 0;
     work->mCookFrames = 0;
-    work->mHeatLevel = 2;
+    work->mHeatLevel = HEAT_KNOB_LEFT;
     work->mTargetHeatLevel = work->mHeatLevel;
     work->mSpawnedCount = 0;
     work->mNoteCount = gPanFryRecipe->mNoteCount;
@@ -530,9 +530,9 @@ void PanFryPlay(void) {
         StopSound(0x27);
         StopSound(0x28);
         level = work->mHeatLevel;
-        if (level == 0) {
+        if (level == HEAT_KNOB_RIGHT) {
             PlaySoundEffect(0x26);
-        } else if (level == 1) {
+        } else if (level == HEAT_KNOB_MIDDLE) {
             PlaySoundEffect(0x27);
         } else {
             PlaySoundEffect(0x28);
@@ -707,22 +707,22 @@ void PanFryPlay(void) {
                             }
                             break;
                         case PANFRY_NOTE_HEAT_ZERO:
-                            if (work->mHeatLevel == 0) {
+                            if (work->mHeatLevel == HEAT_KNOB_RIGHT) {
                                 isHit = 1;
                             }
-                            work->mTargetHeatLevel = 0;
+                            work->mTargetHeatLevel = HEAT_KNOB_RIGHT;
                             break;
                         case PANFRY_NOTE_HEAT_ONE:
-                            if (work->mHeatLevel == 1) {
+                            if (work->mHeatLevel == HEAT_KNOB_MIDDLE) {
                                 isHit = 1;
                             }
-                            work->mTargetHeatLevel = 1;
+                            work->mTargetHeatLevel = HEAT_KNOB_MIDDLE;
                             break;
                         case PANFRY_NOTE_HEAT_TWO:
-                            if (work->mHeatLevel == 2) {
+                            if (work->mHeatLevel == HEAT_KNOB_LEFT) {
                                 isHit = 1;
                             }
-                            work->mTargetHeatLevel = 2;
+                            work->mTargetHeatLevel = HEAT_KNOB_LEFT;
                             break;
                     }
                     if (isHit == 1) {
@@ -752,19 +752,19 @@ void PanFryPlay(void) {
                 PlaySoundEffect(0xa);
                 missedKind = gPanFryNoteList->mNotes[note].mKind;
                 if (missedKind == PANFRY_NOTE_TOSS) {
-                    gPanFryStage->mOutcome = 1;
-                    RecordStepResultWrapper(2);
+                    gPanFryStage->mOutcome = STAGE_OUTCOME_OVER;
+                    RecordStepResultWrapper(STEP_RESULT_POOR);
                     SetPictureAnim(gPanFryPictures.mFoodPicture, work->mTossCount + 6);
                     SetPictureAnim(gPanFryPictures.mFoodUnderPicture, 1);
                     work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
-                if (IsPanFryAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
-                    gPanFryStage->mOutcome = 1;
+                if (IsPanFryAddNote(missedKind) == TRUE || cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+                    gPanFryStage->mOutcome = STAGE_OUTCOME_OVER;
                     if (gPanFryNoteList->mNotes[note].mKind == PANFRY_NOTE_ADD_SPREAD_MISS_SETS_CELL) {
                         SetPictureCell(gPanFryPictures.mFoodPicture, 9);
                     }
-                    RecordStepResultWrapper(2);
+                    RecordStepResultWrapper(STEP_RESULT_POOR);
                     work->mUpdateCallback = PanFryWaitEnd;
                     return;
                 }
@@ -775,13 +775,13 @@ void PanFryPlay(void) {
                 work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
                 if (work->mFirstNoteIndex >= work->mNoteCount) {
                     if ((work->mFlags & PANFRY_FLAG_MISTAKE) == 0) {
-                        result = 0;
+                        result = STEP_RESULT_GOOD;
                         progress = gPanFryStage;
                         if (progress->mStageCount - 1 <= progress->mStageIndex) {
-                            progress->mOutcome = 2;
+                            progress->mOutcome = STAGE_OUTCOME_CLEARED;
                         }
                     } else {
-                        result = 1;
+                        result = STEP_RESULT_FAIR;
                         gPanFryStage->mOutcome = result;
                     }
                     RecordStepResultWrapper(result);
@@ -802,9 +802,9 @@ void PanFryPlay(void) {
             PlaySoundEffect(0xa);
         }
         gPanFryPictures.mWrongHeatPicture->mX = 0xb4;
-        if (cooking->mCookMode == 4) {
-            gPanFryStage->mOutcome = 1;
-            RecordStepResultWrapper(2);
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+            gPanFryStage->mOutcome = STAGE_OUTCOME_OVER;
+            RecordStepResultWrapper(STEP_RESULT_POOR);
             work->mUpdateCallback = PanFryWaitEnd;
             return;
         }
@@ -870,8 +870,8 @@ void PanFryCheckToss(void) {
     }
     y = touch->mY;
     if (y <= gPanFryTossGrabY - 0x96 && (work->mFlags & PANFRY_FLAG_GRABBED) != 0) {
-        gPanFryStage->mOutcome = 1;
-        RecordStepResultWrapper(2);
+        gPanFryStage->mOutcome = STAGE_OUTCOME_OVER;
+        RecordStepResultWrapper(STEP_RESULT_POOR);
         FreePictureAndClearPointer(&gPanFryPictures.mFoodUnderPicture);
         work->mUpdateCallback = PanFryThrowPan;
         work->mFlags = work->mFlags | PANFRY_FLAG_THROWN;
@@ -1079,7 +1079,7 @@ void PanFryWaitEnd(void) {
             }
         }
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

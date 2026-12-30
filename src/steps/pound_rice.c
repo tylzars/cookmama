@@ -67,7 +67,7 @@ void PoundRiceInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gPoundRiceNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 5;
     }
     PoundRiceLoadScreen();
@@ -151,7 +151,7 @@ void PoundRiceStart(void) {
     PrintStepTitle(&gPoundRiceFiles[1]);
     ShowMeter(&work->mPoundCount, 0x1e);
     AddTask(InitClock, 0x15);
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(clockFrameCounts[cooking->mStage.mStageIndex]);
     } else {
         SetClockFrameCount(0xe10);
@@ -250,30 +250,30 @@ void PoundRiceWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mMalletFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             if (work->mPoundCount == 0x1e) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             poundCount = work->mPoundCount;
             if (poundCount == 0x1e && work->mHandHitCount == 0) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (poundCount >= 0x18) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mMalletFrames = work->mMalletFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gPoundRiceNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

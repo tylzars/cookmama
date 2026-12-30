@@ -233,15 +233,15 @@ void SpringRollWaitEnd(void) {
     if (work->mStateFrames == 0) {
         doneCount = work->mDoneCount;
         if (doneCount == 5) {
-            RecordStepResult(0);
+            RecordStepResult(STEP_RESULT_GOOD);
         } else if (doneCount >= 4) {
-            RecordStepResult(1);
+            RecordStepResult(STEP_RESULT_FAIR);
         } else {
-            RecordStepResult(2);
+            RecordStepResult(STEP_RESULT_POOR);
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gSpringRollNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

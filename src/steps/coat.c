@@ -248,11 +248,11 @@ void CoatPlay(void) {
             return;
         }
         if (work->mDoneCount == work->mDoneLimit) {
-            result = 0;
+            result = STEP_RESULT_GOOD;
         } else if (work->mDoneCount > 1) {
-            result = 1;
+            result = STEP_RESULT_FAIR;
         } else {
-            result = 2;
+            result = STEP_RESULT_POOR;
         }
         RecordStepResultWrapper(result);
         SetClockState(CLOCK_STOPPED);
@@ -399,7 +399,7 @@ void CoatWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

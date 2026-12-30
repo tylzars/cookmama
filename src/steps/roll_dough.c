@@ -500,11 +500,11 @@ void RollDoughSetResult(void) {
                  (u16) gRollDoughLayouts[gRollDoughVariant].mHeightLevelCount;
     level = work->mWidthLevel + work->mHeightLevel;
     if (level >= levelCount && excessWidth + excessHeight == 0) {
-        result = 0;
+        result = STEP_RESULT_GOOD;
     } else if (level >= levelCount / 2) {
-        result = 1;
+        result = STEP_RESULT_FAIR;
     } else {
-        result = 2;
+        result = STEP_RESULT_POOR;
     }
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
@@ -516,7 +516,7 @@ void RollDoughWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

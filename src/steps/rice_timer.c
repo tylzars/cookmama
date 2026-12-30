@@ -244,18 +244,18 @@ void RiceTimerWaitEnd(void) {
         goal = work->mGoalMinutes;
         minutes = work->mMinutes;
         if (minutes == goal && work->mIsConfirmed == TRUE) {
-            RecordStepResult(0);
+            RecordStepResult(STEP_RESULT_GOOD);
         } else if (minutes == goal) {
-            RecordStepResult(1);
+            RecordStepResult(STEP_RESULT_FAIR);
         } else {
-            RecordStepResult(2);
+            RecordStepResult(STEP_RESULT_POOR);
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
     if (work->mStateFrames == 8) {
         SetPictureCell(work->mConfirmPicture, 0x1f);
     }
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gRiceTimerNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

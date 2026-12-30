@@ -145,6 +145,25 @@ void StepSelectLoad(void) {
     LoadFontPalette(3);
 }
 
+#define STEP_SELECT_STATE_SETUP 0
+#define STEP_SELECT_STATE_WAIT_INTRO 1
+#define STEP_SELECT_STATE_OPEN 2
+#define STEP_SELECT_STATE_CHECK_CHANGE 3
+#define STEP_SELECT_STATE_WAIT_OPEN 4
+#define STEP_SELECT_STATE_WAIT_CHANGE_PICK 5
+#define STEP_SELECT_STATE_SHOWN 0xa
+#define STEP_SELECT_STATE_REOPEN_DELAY 0x42
+#define STEP_SELECT_STATE_WAIT_NAME_CHANGE 0x56
+#define STEP_SELECT_STATE_WAIT_NAME_HIDE 0x57
+#define STEP_SELECT_STATE_REBUILD_CARDS 0x58
+#define STEP_SELECT_STATE_CLOSE 0x63
+
+// gStepCheerRequest: what the cheer bubble is asked to comment on.
+#define STEP_CHEER_NONE 0
+#define STEP_CHEER_NEXT 1
+#define STEP_CHEER_CHANGED 2
+#define STEP_CHEER_KEPT 3
+
 void AdvanceStepSelect(void) {
     struct StepSelectWork *work;
     struct CookingState *cooking;
@@ -161,16 +180,16 @@ void AdvanceStepSelect(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     switch (work->mState) {
-        case 0:
-            cooking->mStepStatus = 0;
+        case STEP_SELECT_STATE_SETUP:
+            cooking->mStepStatus = STEP_STATUS_IDLE;
             CreateStepSelectPictures(work);
             CreateStepCards(0);
-            gStepCheerRequest = 1;
+            gStepCheerRequest = STEP_CHEER_NEXT;
             AddTask(AdvanceBackButton, 0x10);
             AddTask(AdvanceCheerBubble, 0x10);
             work->mState++;
             break;
-        case 1:
+        case STEP_SELECT_STATE_WAIT_INTRO:
             if (IsFadingIn() != 0) {
                 return;
             }
@@ -182,38 +201,38 @@ void AdvanceStepSelect(void) {
             PrintRecipeName();
             work->mState++;
             break;
-        case 2:
-            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] < 0x129) {
+        case STEP_SELECT_STATE_OPEN:
+            if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] < RECIPE_CHANGE_ID_BASE) {
                 SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
                 SetPictureAnimSpeed(work->mUnk_30, 0x2000);
                 PlaySoundEffect(5);
             }
             work->mState++;
             break;
-        case 3:
-            if (cooking->mCookMode == 1) {
-                if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] <= 0x129) {
-                    work->mState = 4;
+        case STEP_SELECT_STATE_CHECK_CHANGE:
+            if (cooking->mCookMode == COOK_MODE_RECIPE) {
+                if (cooking->mRecipe->mStepIds[cooking->mRecipeStepIndex] <= RECIPE_CHANGE_ID_BASE) {
+                    work->mState = STEP_SELECT_STATE_WAIT_OPEN;
                     return;
                 }
                 AddTask(AdvanceRecipeChangeMenu, 0x10);
-                work->mState = 5;
+                work->mState = STEP_SELECT_STATE_WAIT_CHANGE_PICK;
                 return;
             }
-            work->mState = 4;
+            work->mState = STEP_SELECT_STATE_WAIT_OPEN;
             break;
-        case 4:
+        case STEP_SELECT_STATE_WAIT_OPEN:
             if (GetPictureAnimFrame(work->mOpenClosePicture) < 3) {
                 return;
             }
             PrintStepInfo();
-            if (cooking->mCookMode == 2) {
+            if (cooking->mCookMode == COOK_MODE_PRACTICE) {
                 CreateStepArrows();
             }
             gStepSelectState = STEP_SELECT_READY;
-            work->mState = 0xa;
+            work->mState = STEP_SELECT_STATE_SHOWN;
             break;
-        case 5:
+        case STEP_SELECT_STATE_WAIT_CHANGE_PICK:
             pick = gRecipeChangePick;
             if (pick == -1) {
                 return;
@@ -238,18 +257,18 @@ void AdvanceStepSelect(void) {
                 }
                 RefreshCurrentStep();
                 gRebuildStepCards = TRUE;
-                work->mState = 0x58;
+                work->mState = STEP_SELECT_STATE_REBUILD_CARDS;
                 work->mStateFrames = 0;
-                gStepCheerRequest = 2;
+                gStepCheerRequest = STEP_CHEER_CHANGED;
             } else {
                 cooking->mRecipeStepIndex = cooking->mRecipeStepIndex + 1;
                 work->mStateFrames = 0xa;
-                work->mState = 0x42;
-                gStepCheerRequest = 3;
+                work->mState = STEP_SELECT_STATE_REOPEN_DELAY;
+                gStepCheerRequest = STEP_CHEER_KEPT;
             }
             gRecipeChangePick = 0;
             break;
-        case 0x42:
+        case STEP_SELECT_STATE_REOPEN_DELAY:
             work->mStateFrames--;
             if (work->mStateFrames >= 0) {
                 return;
@@ -257,9 +276,9 @@ void AdvanceStepSelect(void) {
             PlaySoundEffect(5);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
-            work->mState = 4;
+            work->mState = STEP_SELECT_STATE_WAIT_OPEN;
             break;
-        case 0xa:
+        case STEP_SELECT_STATE_SHOWN:
             if (work->mStateFrames == 0) {
                 PlaySoundEffect(0x15);
             }
@@ -272,11 +291,11 @@ void AdvanceStepSelect(void) {
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
             PlaySoundEffect(0x16);
-            gStepCheerRequest = 0;
+            gStepCheerRequest = STEP_CHEER_NONE;
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = STEP_SELECT_STATE_CLOSE;
             break;
-        case 0x58:
+        case STEP_SELECT_STATE_REBUILD_CARDS:
             CreateStepCards(cooking->mStepIndex);
             gRebuildStepCards = FALSE;
             RestartPictureAnim(3, work->mRecipeChangePicture);
@@ -284,7 +303,7 @@ void AdvanceStepSelect(void) {
             DeleteTextsOfKind(PICTURE_KIND_SUB);
             work->mState--;
             break;
-        case 0x57:
+        case STEP_SELECT_STATE_WAIT_NAME_HIDE:
             if (IsPictureAnimFinished(work->mRecipeChangePicture) != TRUE) {
                 return;
             }
@@ -293,7 +312,7 @@ void AdvanceStepSelect(void) {
             SetPictureAnimSpeed(work->mRecipeChangePicture, 0x4000);
             work->mState--;
             break;
-        case 0x56:
+        case STEP_SELECT_STATE_WAIT_NAME_CHANGE:
             if (IsPictureAnimFinished(work->mRecipeChangePicture) != TRUE) {
                 return;
             }
@@ -301,9 +320,9 @@ void AdvanceStepSelect(void) {
             PlaySoundEffect(5);
             SetPictureAnimSpeed(work->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(work->mUnk_30, 0x2000);
-            work->mState = 3;
+            work->mState = STEP_SELECT_STATE_CHECK_CHANGE;
             break;
-        case 0x63:
+        case STEP_SELECT_STATE_CLOSE:
             if (GetPictureAnimFrame(work->mOpenClosePicture) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 work->mStateFrames = 1;
@@ -372,6 +391,12 @@ void CreateStepArrows(void) {
     }
 }
 
+#define STEP_ARROW_SETUP 0
+#define STEP_ARROW_POP_IN 1
+#define STEP_ARROW_POP_OUT 2
+#define STEP_ARROW_SHOWN 3
+#define STEP_ARROW_REMOVE 0x63
+
 void AdvanceStepArrow(void) {
     struct CookingState *cooking;
     struct StepArrowWork *work;
@@ -401,7 +426,7 @@ void AdvanceStepArrow(void) {
     }
     state = work->mState;
     switch (state) {
-        case 0:
+        case STEP_ARROW_SETUP:
             gStepArrowBusy = FALSE;
             work->mPicture =
                 CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, work->mArrowIndex + 0xa, PICTURE_SCALED);
@@ -414,12 +439,12 @@ void AdvanceStepArrow(void) {
             newPicture = work->mPicture;
             newPicture->mScaleX = newPicture->mScaleY;
             if (CanStepArrowMove(work, cooking) == FALSE) {
-                work->mState = 3;
+                work->mState = STEP_ARROW_SHOWN;
             } else {
                 work->mState = work->mState + 1;
             }
             break;
-        case 1:
+        case STEP_ARROW_POP_IN:
             gStepArrowBusy = TRUE;
             work->mStateFrames = work->mStateFrames + 1;
             popFrame = work->mStateFrames;
@@ -442,12 +467,12 @@ void AdvanceStepArrow(void) {
             restingPicture->mScaleX = restingPicture->mScaleY;
             gStepArrowBusy = FALSE;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = STEP_ARROW_SHOWN;
             break;
-        case 2:
+        case STEP_ARROW_POP_OUT:
             gStepArrowBusy = TRUE;
             if (work->mPicture->mScaleX == 0) {
-                work->mState = 0x63;
+                work->mState = STEP_ARROW_REMOVE;
                 return;
             }
             work->mStateFrames = work->mStateFrames + 1;
@@ -471,15 +496,15 @@ void AdvanceStepArrow(void) {
             hiddenPicture->mScaleX = hiddenPicture->mScaleY;
             work->mStateFrames = 0;
             if (gStepSelectState != STEP_SELECT_READY) {
-                work->mState = 0x63;
+                work->mState = STEP_ARROW_REMOVE;
             } else {
-                work->mState = 3;
+                work->mState = STEP_ARROW_SHOWN;
             }
             gStepArrowBusy = FALSE;
             break;
-        case 3:
+        case STEP_ARROW_SHOWN:
             if (gStepSelectState != STEP_SELECT_READY) {
-                work->mState = 2;
+                work->mState = STEP_ARROW_POP_OUT;
                 return;
             }
             if (IsPicturePressed(work->mPicture, gStepArrowBusy) == 0 && gStepArrowMovedBits == 0) {
@@ -510,7 +535,7 @@ void AdvanceStepArrow(void) {
                 }
                 gStepArrowBusy = TRUE;
                 PlaySoundEffect(0x16);
-                work->mState = 2;
+                work->mState = STEP_ARROW_POP_OUT;
                 return;
             }
             if (work->mPicture->mScaleX != 0) {
@@ -518,7 +543,7 @@ void AdvanceStepArrow(void) {
             }
             gStepArrowBusy = TRUE;
             PlaySoundEffect(0x15);
-            work->mState = 1;
+            work->mState = STEP_ARROW_POP_IN;
             break;
     }
 }
@@ -548,6 +573,11 @@ void CreateStepCards(s32 first) {
         i++;
     } while (cooking->mSteps[i].mStepId != 0);
 }
+
+#define STEP_CARD_SETUP 0
+#define STEP_CARD_SHOWN 1
+#define STEP_CARD_REMOVE 0x63
+#define STEP_CARD_LEAVE_SCENE 0xc7
 
 void AdvanceStepCard(void) {
     s16 posX;
@@ -580,14 +610,14 @@ void AdvanceStepCard(void) {
     cooking = GetCooking();
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case STEP_CARD_SETUP:
             work->mPicture =
                 CreatePicture(PICTURE_KIND_3D_CELL, &gStepSelectFiles[1],
                               GetStepInfo(cooking->mSteps[work->mStepIndex].mStepId)->mGameKind, -1, PICTURE_SCALED);
             PlaceStepCard(work);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case STEP_CARD_SHOWN:
             selectState = gStepSelectState;
             if (selectState <= STEP_SELECT_READY) {
                 if (gStepArrowMovedBits != 0) {
@@ -595,7 +625,7 @@ void AdvanceStepCard(void) {
                     work->mWaitFrames = work->mWaitFrames + 1;
                 }
                 if (gRebuildStepCards != FALSE && cooking->mStepIndex <= work->mStepIndex) {
-                    work->mState = 0x63;
+                    work->mState = STEP_CARD_REMOVE;
                 }
                 if (work->mStepIndex - cooking->mStepIndex == 0 &&
                     IsPicturePressed(work->mPicture, gRecipeChangePick | gStepSelectState) != 0) {
@@ -605,7 +635,7 @@ void AdvanceStepCard(void) {
                     gStepSelectState = STEP_SELECT_PICKED;
                 }
             } else if (selectState == STEP_SELECT_LEAVING && work->mNextSceneFunc != NULL) {
-                work->mState = 0xc7;
+                work->mState = STEP_CARD_LEAVE_SCENE;
             }
             picture = work->mPicture;
             axis = work->mStretchAxis;
@@ -706,20 +736,20 @@ void AdvanceStepCard(void) {
             moveRandom->mValue = moveRandom->mMultiplier * moveRandom->mValue + moveRandom->mIncrement;
             work->mMoveAxis = (u16) ((u32) ((moveRandom->mValue >> 0x10) * 2) >> 0x10);
             break;
-        case 0x63:
+        case STEP_CARD_REMOVE:
             FreePictureAndClearPointer((&work->mPicture));
             work->mRemoveRequested = TRUE;
             break;
-        case 0xc7:
+        case STEP_CARD_LEAVE_SCENE:
             work->mWaitFrames = work->mWaitFrames + 1;
             if (work->mWaitFrames <= 0x14) {
                 return;
             }
             FreePictureAndClearPointer((&work->mPicture));
             work->mRemoveRequested = TRUE;
-            cooking->mSteps[cooking->mStepIndex].mResult = 2;
+            cooking->mSteps[cooking->mStepIndex].mResult = STEP_RESULT_POOR;
             gStepSelectNextScene = work->mNextSceneFunc;
-            cooking->mStepStatus = 1;
+            cooking->mStepStatus = STEP_STATUS_PLAYING;
             StopMusic();
             break;
     }
@@ -789,7 +819,7 @@ void PrintRecipeName(void) {
     struct TextParams *params;
 
     cooking = GetCooking();
-    if (cooking->mCookMode == 3) {
+    if (cooking->mCookMode == COOK_MODE_MIX) {
         params = SetupTextParams(7);
         StrcpyWrapper(params->mString, "%");
         StrcatWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
@@ -810,6 +840,13 @@ void PrintStepInfo(void) {
     SetupTextParams(6)->mString = cooking->mStepInfo->mInstructions;
     CreateTextFromTable(6, &gStepSelectFiles[2]);
 }
+
+#define CHANGE_MENU_SETUP 0
+#define CHANGE_MENU_POP_IN 1
+#define CHANGE_MENU_SHOWN 3
+#define CHANGE_MENU_PICKED 4
+#define CHANGE_MENU_POP_OUT 5
+#define CHANGE_MENU_REMOVE 0x63
 
 void AdvanceRecipeChangeMenu(void) {
     s32 count;
@@ -845,7 +882,7 @@ void AdvanceRecipeChangeMenu(void) {
     state = work->mState;
     count = cooking->mRecipeChange->mCount;
     switch (state) {
-        case 0:
+        case CHANGE_MENU_SETUP:
             gRecipeChangePick = -1;
             work->mPictures[count] = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 2, -1, PICTURE_SCALED);
             PlacePicture(work->mPictures[count], 0x80, 0x20, 6);
@@ -865,7 +902,7 @@ void AdvanceRecipeChangeMenu(void) {
             SetTextsVisible(PICTURE_KIND_MAIN, FALSE);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case CHANGE_MENU_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             for (i = 0; i < cooking->mRecipeChange->mCount + 1; i++) {
                 startFrame = work->mPopStarts[i];
@@ -909,13 +946,13 @@ void AdvanceRecipeChangeMenu(void) {
                         restingPicture->mScaleX = restingPicture->mScaleY;
                         if (i == cooking->mRecipeChange->mCount - 1) {
                             work->mStateFrames = 0;
-                            work->mState = 3;
+                            work->mState = CHANGE_MENU_SHOWN;
                         }
                     }
                 }
             }
             break;
-        case 3:
+        case CHANGE_MENU_SHOWN:
             for (i = 0; i < cooking->mRecipeChange->mCount; i++) {
                 if (IsPicturePressed(work->mPictures[i], 0) != 0) {
                     work->mPickedIndex = i;
@@ -931,7 +968,7 @@ void AdvanceRecipeChangeMenu(void) {
                 }
             }
             break;
-        case 4:
+        case CHANGE_MENU_PICKED:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 4) {
                 return;
@@ -942,7 +979,7 @@ void AdvanceRecipeChangeMenu(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 5:
+        case CHANGE_MENU_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             for (i = 0; i < cooking->mRecipeChange->mCount + 1; i++) {
                 leaveStart = work->mPopStarts[i];
@@ -974,13 +1011,13 @@ void AdvanceRecipeChangeMenu(void) {
                         hiddenPicture->mScaleX = hiddenPicture->mScaleY;
                         if (i == cooking->mRecipeChange->mCount) {
                             work->mStateFrames = 0;
-                            work->mState = 0x63;
+                            work->mState = CHANGE_MENU_REMOVE;
                         }
                     }
                 }
             }
             break;
-        case 0x63:
+        case CHANGE_MENU_REMOVE:
             for (i = 0; i < 5; i++) {
                 FreePictureAndClearPointer(&work->mPictures[i]);
             }
@@ -1001,6 +1038,13 @@ void AdvanceRecipeChangeMenu(void) {
 struct PictureFiles gStepSelectFiles[7];
 void (*gStepSelectNextScene)();
 s32 gStepArrowBusy;
+
+#define BACK_BUTTON_SETUP 0
+#define BACK_BUTTON_HIDDEN (-1)
+#define BACK_BUTTON_POP_IN 1
+#define BACK_BUTTON_POP_OUT 2
+#define BACK_BUTTON_SHOWN 3
+#define BACK_BUTTON_LEAVE_SCENE 0x63
 
 void AdvanceBackButton(void) {
     struct BackButtonWork *work;
@@ -1027,7 +1071,7 @@ void AdvanceBackButton(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case BACK_BUTTON_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, -1, 4, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
             work->mPopDelay = 5;
@@ -1035,15 +1079,15 @@ void AdvanceBackButton(void) {
             work->mPicture->mScaleY = 0;
             newPicture = work->mPicture;
             newPicture->mScaleX = newPicture->mScaleY;
-            work->mState = -1;
+            work->mState = BACK_BUTTON_HIDDEN;
             break;
-        case -1:
+        case BACK_BUTTON_HIDDEN:
             if (gStepSelectState == STEP_SELECT_READY) {
                 work->mStateFrames = 0;
-                work->mState = 1;
+                work->mState = BACK_BUTTON_POP_IN;
             }
             break;
-        case 1:
+        case BACK_BUTTON_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             delay = work->mPopDelay;
             frames = work->mStateFrames;
@@ -1069,9 +1113,9 @@ void AdvanceBackButton(void) {
             restingPicture = work->mPicture;
             restingPicture->mScaleX = restingPicture->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = BACK_BUTTON_SHOWN;
             break;
-        case 2:
+        case BACK_BUTTON_POP_OUT:
             if (work->mPicture->mScaleX == 0) {
                 return;
             }
@@ -1100,11 +1144,11 @@ void AdvanceBackButton(void) {
             hiddenPicture = work->mPicture;
             hiddenPicture->mScaleX = hiddenPicture->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = BACK_BUTTON_LEAVE_SCENE;
             break;
-        case 3:
+        case BACK_BUTTON_SHOWN:
             if (gStepSelectState != STEP_SELECT_READY) {
-                work->mState = 2;
+                work->mState = BACK_BUTTON_POP_OUT;
                 return;
             }
             if (IsPicturePressed(work->mPicture, 0) == 0) {
@@ -1115,9 +1159,9 @@ void AdvanceBackButton(void) {
             SetPictureCell(work->mPicture, 6);
             work->mNextSceneFunc = RecipeSelectInit;
             gStepSelectState = STEP_SELECT_PICKED;
-            work->mState = 2;
+            work->mState = BACK_BUTTON_POP_OUT;
             break;
-        case 0x63:
+        case BACK_BUTTON_LEAVE_SCENE:
             if (work->mNextSceneFunc == NULL) {
                 return;
             }
@@ -1129,6 +1173,13 @@ void AdvanceBackButton(void) {
             break;
     }
 }
+
+#define CHEER_BUBBLE_SETUP 0
+#define CHEER_BUBBLE_HIDDEN (-1)
+#define CHEER_BUBBLE_POP_IN 1
+#define CHEER_BUBBLE_POP_OUT 2
+#define CHEER_BUBBLE_SHOWN 3
+#define CHEER_BUBBLE_REMOVE 0x63
 
 void AdvanceCheerBubble(void) {
     struct CheerBubbleWork *work;
@@ -1151,16 +1202,16 @@ void AdvanceCheerBubble(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case CHEER_BUBBLE_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gStepSelectFiles[5], 9, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 1);
             work->mPicture->mScaleY = 0;
             newPicture = work->mPicture;
             newPicture->mScaleX = newPicture->mScaleY;
-            work->mState = -1;
+            work->mState = CHEER_BUBBLE_HIDDEN;
             break;
-        case -1:
-            if (gStepCheerRequest == 0) {
+        case CHEER_BUBBLE_HIDDEN:
+            if (gStepCheerRequest == STEP_CHEER_NONE) {
                 return;
             }
             if (gStepSelectState > STEP_SELECT_READY) {
@@ -1171,10 +1222,10 @@ void AdvanceCheerBubble(void) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = CHEER_BUBBLE_POP_IN;
             work->mShownCheerRequest = gStepCheerRequest;
             break;
-        case 1:
+        case CHEER_BUBBLE_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             popFrame = work->mStateFrames;
             if (popFrame <= 9) {
@@ -1199,9 +1250,9 @@ void AdvanceCheerBubble(void) {
             restingPicture = work->mPicture;
             restingPicture->mScaleX = restingPicture->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = CHEER_BUBBLE_SHOWN;
             break;
-        case 2:
+        case CHEER_BUBBLE_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             shrinkFrame = work->mStateFrames;
             if (shrinkFrame <= 2) {
@@ -1226,16 +1277,16 @@ void AdvanceCheerBubble(void) {
             hiddenPicture = work->mPicture;
             hiddenPicture->mScaleX = hiddenPicture->mScaleY;
             work->mStateFrames = 0;
-            work->mState = -1;
+            work->mState = CHEER_BUBBLE_HIDDEN;
             break;
-        case 3:
+        case CHEER_BUBBLE_SHOWN:
             request = gStepCheerRequest;
             if (work->mShownCheerRequest != request) {
                 work->mShownCheerRequest = request;
-                work->mState = 2;
+                work->mState = CHEER_BUBBLE_POP_OUT;
             }
             break;
-        case 0x63:
+        case CHEER_BUBBLE_REMOVE:
             FreePictureAndClearPointer((&work->mPicture));
             work->mRemoveRequested = TRUE;
             break;
@@ -1253,14 +1304,14 @@ void PrintStepCheer(struct CheerBubbleWork *work) {
     cooking = GetCooking();
     DeleteText(PICTURE_KIND_SUB, work->mTextSlot);
     mode = cooking->mCookMode;
-    if (mode == 2) {
+    if (mode == COOK_MODE_PRACTICE) {
         random = GetRandomState();
         random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
         textId = (u16) ((u32) ((random->mValue >> 0x10) * 2) >> 0x10) != 0 ? 0x39 : 0x40;
     } else {
         request = gStepCheerRequest;
-        if ((u32) (request - 2) <= 1) {
-            textId = request == 2 ? 0x39 : 0x3f;
+        if ((u32) (request - STEP_CHEER_CHANGED) <= STEP_CHEER_KEPT - STEP_CHEER_CHANGED) {
+            textId = request == STEP_CHEER_CHANGED ? 0x39 : 0x3f;
             if (cooking->mStepIndex == cooking->mStepCount - 1) {
                 textId = 0x3a;
             }
@@ -1270,12 +1321,12 @@ void PrintStepCheer(struct CheerBubbleWork *work) {
             stepIndex = cooking->mStepIndex;
             if (stepIndex == 0) {
                 textId = 0x39;
-                if (mode == 3 && cooking->mRecipeId == cooking->mBaseRecipeId) {
+                if (mode == COOK_MODE_MIX && cooking->mRecipeId == cooking->mBaseRecipeId) {
                     textId = cooking->mSteps[stepIndex - 1].mResult + 0x3b;
                 }
             } else if (stepIndex == cooking->mStepCount - 1) {
                 textId = 0x3a;
-                if (mode == 3 && cooking->mRecipeId == cooking->mMixRecipeId) {
+                if (mode == COOK_MODE_MIX && cooking->mRecipeId == cooking->mMixRecipeId) {
                     textId = cooking->mSteps[stepIndex - 1].mResult + 0x3b;
                 }
             } else {
@@ -1286,6 +1337,12 @@ void PrintStepCheer(struct CheerBubbleWork *work) {
     SetupTextParams(textId);
     work->mTextSlot = CreateTextFromTable(textId, &gStepSelectFiles[6]);
 }
+
+#define PICK_EFFECT_SETUP 0
+#define PICK_EFFECT_APPEAR 1
+#define PICK_EFFECT_FADE_OUT 2
+#define PICK_EFFECT_SHOWN 3
+#define PICK_EFFECT_REMOVE 0x63
 
 void AdvanceStepPickEffect(void) {
     struct StepPickEffectWork *work;
@@ -1301,7 +1358,7 @@ void AdvanceStepPickEffect(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case PICK_EFFECT_SETUP:
             work->mFrontPicture = CreatePicture(PICTURE_KIND_3D_CELL, gStepSelectFiles, 0x4b, -1, PICTURE_ROTATED);
             PlacePicture(work->mFrontPicture, 0x80, 0x98, 0x25);
             SetPictureAlpha(work->mFrontPicture, 0x1b);
@@ -1315,7 +1372,7 @@ void AdvanceStepPickEffect(void) {
             SetPictureAlpha(work->mBackPicture, 0);
             work->mState = (u32) work->mState + 1;
             break;
-        case 1:
+        case PICK_EFFECT_APPEAR:
             work->mStateFrames = work->mStateFrames + 1;
             turnFrames = work->mStateFrames;
             if (turnFrames % 3 == 0) {
@@ -1327,9 +1384,9 @@ void AdvanceStepPickEffect(void) {
             SetPictureAlpha(work->mMiddlePicture, 0x17);
             SetPictureAlpha(work->mBackPicture, 0x13);
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = PICK_EFFECT_SHOWN;
             break;
-        case 2:
+        case PICK_EFFECT_FADE_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             fadeFrames = work->mStateFrames;
             if (fadeFrames % 3 == 0) {
@@ -1341,14 +1398,14 @@ void AdvanceStepPickEffect(void) {
             alphaFrames = work->mStateFrames;
             if (0x1f - (alphaFrames << 1) <= 0) {
                 work->mStateFrames = 0;
-                work->mState = 0x63;
+                work->mState = PICK_EFFECT_REMOVE;
                 return;
             }
             SetPictureAlpha(work->mFrontPicture, 0x1f - alphaFrames);
             SetPictureAlpha(work->mMiddlePicture, 0x1f - work->mStateFrames);
             SetPictureAlpha(work->mBackPicture, 0x1f - work->mStateFrames);
             break;
-        case 3:
+        case PICK_EFFECT_SHOWN:
             work->mStateFrames = work->mStateFrames + 1;
             spinFrames = work->mStateFrames;
             if (spinFrames % 3 != 0) {
@@ -1359,7 +1416,7 @@ void AdvanceStepPickEffect(void) {
             work->mMiddlePicture->mAngle = work->mFrontPicture->mAngle + 0xffffe002;
             work->mBackPicture->mAngle = work->mMiddlePicture->mAngle + 0xffffe002;
             break;
-        case 0x63:
+        case PICK_EFFECT_REMOVE:
             FreePictureAndClearPointer((&work->mFrontPicture));
             FreePictureAndClearPointer((&work->mMiddlePicture));
             FreePictureAndClearPointer((&work->mBackPicture));

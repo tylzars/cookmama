@@ -409,7 +409,7 @@ void TossPanPlay(void) {
         }
         work->mShakeCount = 0;
         if (work->mNoShakeCount >= 9) {
-            RecordStepResultWrapper(2);
+            RecordStepResultWrapper(STEP_RESULT_POOR);
             SetPictureCell(gTossPanPictures.mFoodPicture, 3);
             work->mFlags = work->mFlags | TOSS_PAN_BURNT;
             work->mUpdateCallback = TossPanWaitEnd;
@@ -524,12 +524,12 @@ void TossPanServe(void) {
         AddTask(TossPanUpdateEffects, 0x15);
         gTossPanPictures.mFoodPicture->mY = 0x5c;
         gTossPanPictures.mFoodPicture->mAngle = 0;
-        RecordStepResultWrapper(0);
+        RecordStepResultWrapper(STEP_RESULT_GOOD);
         work->mUpdateCallback = TossPanWaitEnd;
         return;
     }
     AddTask(TossPanDropFood, 0x15);
-    RecordStepResultWrapper(2);
+    RecordStepResultWrapper(STEP_RESULT_POOR);
     work->mUpdateCallback = TossPanWaitEnd;
 }
 
@@ -593,7 +593,7 @@ void TossPanWaitEnd(void) {
             }
         }
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

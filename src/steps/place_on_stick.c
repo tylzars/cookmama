@@ -61,7 +61,7 @@ void PlaceOnStickInit(void) {
 
     task = GetCurrentTask();
     gPlaceOnStickCooking = GetCooking();
-    if (gPlaceOnStickCooking->mCookMode != 4) {
+    if (gPlaceOnStickCooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         gPlaceOnStickVariant = gPlaceOnStickCooking->mStepVariant >= 2 ? 1 : gPlaceOnStickCooking->mStepVariant;
     } else {
         gPlaceOnStickVariant = 0;
@@ -186,7 +186,7 @@ void PlaceOnStickStart(void) {
     work->mStackedCount = 0;
     work->mHeldPieceIndex = 0;
     work->mSpareUsedCount = 0;
-    if (gPlaceOnStickCooking->mCookMode == 4) {
+    if (gPlaceOnStickCooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         work->mStickCount = gPlaceOnStickCooking->mStage.mStageIndex + 1;
         if (gPlaceOnStickCooking->mStage.mStageIndex == 0) {
             work->mCorrectLimit = 7;
@@ -565,15 +565,15 @@ void PlaceOnStickSetResult(void) {
         stage = cooking->mStage.mStageIndex;
         lastStage = cooking->mStage.mStageCount - 1;
         if (lastStage <= stage) {
-            cooking->mStage.mOutcome = 2;
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
         }
-        result = 0;
+        result = STEP_RESULT_GOOD;
     } else if (correct >= 2) {
-        result = 1;
+        result = STEP_RESULT_FAIR;
         gPlaceOnStickCooking->mStage.mOutcome = result;
     } else {
-        result = 2;
-        gPlaceOnStickCooking->mStage.mOutcome = 1;
+        result = STEP_RESULT_POOR;
+        gPlaceOnStickCooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
     }
     RecordStepResultWrapper(result);
     work->mUpdateCallback = PlaceOnStickWaitEnd;
@@ -584,7 +584,7 @@ void PlaceOnStickWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

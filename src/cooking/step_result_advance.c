@@ -22,6 +22,15 @@
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 
+#define RESULT_SCREEN_START 0
+#define RESULT_SCREEN_FADE (-1)
+#define RESULT_SCREEN_CREATE 1
+#define RESULT_SCREEN_WAIT_LEAD_IN 2
+#define RESULT_SCREEN_POP_IN 3
+#define RESULT_SCREEN_HOLD 4
+#define RESULT_SCREEN_SHOWN 0x63
+#define RESULT_SCREEN_LEAVE 0xc7
+
 void AdvanceStepResult(void) {
     struct TouchPoint *touch;
     struct CookingState *cooking;
@@ -48,7 +57,7 @@ void AdvanceStepResult(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case RESULT_SCREEN_START:
             frame = work->mStateFrames;
             if (frame == 0) {
                 SetClockState(CLOCK_STOPPED);
@@ -67,10 +76,10 @@ void AdvanceStepResult(void) {
             SetMusicVolume(work->mMusicVolume);
             PauseMusic(TRUE);
             work->mStateFrames = 0;
-            work->mState = -1;
+            work->mState = RESULT_SCREEN_FADE;
             SetPictureAnimsPaused(PICTURE_KIND_SUB, TRUE);
             break;
-        case -1:
+        case RESULT_SCREEN_FADE:
             work->mFirstWeight = 0xf - work->mStateFrames;
             work->mSecondWeight = work->mStateFrames;
             ClampS32(&work->mFirstWeight, 0, 0xf);
@@ -86,14 +95,14 @@ void AdvanceStepResult(void) {
             SetSubPicturesHidden(TRUE);
             FreeCookUPictures();
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = RESULT_SCREEN_CREATE;
             break;
-        case 1:
+        case RESULT_SCREEN_CREATE:
             StepResultLoad();
             CreateStepResultPictures(work);
             work->mState++;
-            if (cooking->mCookMode == 4) {
-                if (cooking->mStage.mOutcome != 0) {
+            if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+                if (cooking->mStage.mOutcome != STAGE_OUTCOME_NEXT) {
                     if (cooking->mGoalWithoutRecord != 0) {
                         SetupTextParams(0x16);
                         CreateTextFromTable(0x16, GetFontFiles(PICTURE_TARGET_SUB));
@@ -113,34 +122,34 @@ void AdvanceStepResult(void) {
             }
             PlaySoundEffect(0x14 - cooking->mSteps[cooking->mStepIndex].mResult);
             break;
-        case 2:
+        case RESULT_SCREEN_WAIT_LEAD_IN:
             if (GetPictureAnimFrame(work->mLeadInPicture) < 0xa) {
-                if (cooking->mCookMode != 4) {
+                if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
                     return;
                 }
-                if (cooking->mStage.mOutcome != 0) {
+                if (cooking->mStage.mOutcome != STAGE_OUTCOME_NEXT) {
                     return;
                 }
             }
             work->mUnk_44 = CreatePicture(PICTURE_KIND_SUB, gStepResultFiles, -1, 2, 0);
             PlacePicture(work->mUnk_44, 0x80, 0x60, 1);
-            if (cooking->mCookMode == 4) {
-                if (cooking->mStage.mOutcome == 0) {
-                    work->mResultPicture =
-                        CreatePicture(PICTURE_KIND_SUB, gStepResultFiles,
-                                      cooking->mSteps[cooking->mStepIndex].mResult != 0, -1, PICTURE_SCALED);
+            if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+                if (cooking->mStage.mOutcome == STAGE_OUTCOME_NEXT) {
+                    work->mResultPicture = CreatePicture(
+                        PICTURE_KIND_SUB, gStepResultFiles,
+                        cooking->mSteps[cooking->mStepIndex].mResult != STEP_RESULT_GOOD, -1, PICTURE_SCALED);
                 } else {
                     switch (cooking->mSteps[cooking->mStepIndex].mResult) {
-                        case 0:
+                        case STEP_RESULT_GOOD:
                             cell = GetSingleStep(GetSingleStepIndex(cooking->mSteps[cooking->mStepIndex].mStepId))
                                                ->mRecordKind == 0
                                        ? 3
                                        : 4;
                             break;
-                        case 1:
+                        case STEP_RESULT_FAIR:
                             cell = cooking->mGoalWithoutRecord != 0 ? 1 : 5;
                             break;
-                        case 2:
+                        case STEP_RESULT_POOR:
                             cell = 6;
                             break;
                     }
@@ -152,14 +161,14 @@ void AdvanceStepResult(void) {
             }
             PlacePicture(work->mResultPicture, 0x80, 0x60, 1);
             work->mResultPicture->mScaleY = 0;
-            work->mState = 3;
+            work->mState = RESULT_SCREEN_POP_IN;
             layers = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((layers & ~4) << 8);
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
             work->mOj01Picture = CreatePicture(PICTURE_KIND_SUB, &gStepResultFiles[1], -1, 0, 0);
             PlacePicture(work->mOj01Picture, 0x80, 0x60, 0);
             break;
-        case 3:
+        case RESULT_SCREEN_POP_IN:
             work->mStateFrames++;
             popFrame = work->mStateFrames;
             if (popFrame <= 9) {
@@ -173,7 +182,7 @@ void AdvanceStepResult(void) {
                 fullPicture = work->mResultPicture;
                 fullPicture->mScaleX = fullPicture->mScaleY;
                 work->mStateFrames = 0;
-                work->mState = 0x63;
+                work->mState = RESULT_SCREEN_SHOWN;
                 cellPicture = work->mResultAnimPicture;
                 SetPictureAnim(cellPicture, cellPicture->mImageIndex + 3);
                 PauseMusic(FALSE);
@@ -183,30 +192,30 @@ void AdvanceStepResult(void) {
             }
             SetPictureAnim(work->mOj01Picture, 1);
             break;
-        case 4:
+        case RESULT_SCREEN_HOLD:
             work->mStateFrames++;
             if (work->mStateFrames >= 9) {
                 work->mStateFrames = 0;
-                work->mState = 0x63;
+                work->mState = RESULT_SCREEN_SHOWN;
             }
             if (IsPictureAnimFinished(work->mOj01Picture) == 0) {
                 return;
             }
             SetPictureAnim(work->mOj01Picture, 1);
             break;
-        case 0x63:
+        case RESULT_SCREEN_SHOWN:
             work->mMusicVolume += 4;
             ClampS32(&work->mMusicVolume, 0, 0x7f);
             SetMusicVolume(work->mMusicVolume);
             if (work->mStateFrames == 8) {
                 switch (cooking->mSteps[cooking->mStepIndex].mResult) {
-                    case 0:
+                    case STEP_RESULT_GOOD:
                         SetMusicTempoRatio(0x100);
                         break;
-                    case 1:
+                    case STEP_RESULT_FAIR:
                         SetMusicTempoRatio(0xc0);
                         break;
-                    case 2:
+                    case STEP_RESULT_POOR:
                         SetMusicTempoRatio(0x80);
                         break;
                 }
@@ -237,17 +246,17 @@ void AdvanceStepResult(void) {
             }
             work->mStateFrames++;
             if (work->mStateFrames >= 0x12c) {
-                cooking->mStepStatus = 3;
+                cooking->mStepStatus = STEP_STATUS_DONE;
             }
             if (touch->mPressed == 1 && work->mStateFrames >= 0x3c) {
-                cooking->mStepStatus = 3;
+                cooking->mStepStatus = STEP_STATUS_DONE;
             }
-            if (cooking->mStepStatus != 3) {
+            if (cooking->mStepStatus != STEP_STATUS_DONE) {
                 return;
             }
             SetMusicVolume(0x7f);
             cookMode = cooking->mCookMode;
-            if (cookMode == 1 || cookMode == 3) {
+            if (cookMode == COOK_MODE_RECIPE || cookMode == COOK_MODE_MIX) {
                 if (cooking->mStepIndex != cooking->mStepCount - 1) {
                     StopMusic();
                 }
@@ -255,7 +264,7 @@ void AdvanceStepResult(void) {
                 StopMusic();
             }
             PlaySoundEffect(2);
-            work->mState = 0xc7;
+            work->mState = RESULT_SCREEN_LEAVE;
             break;
     }
 }

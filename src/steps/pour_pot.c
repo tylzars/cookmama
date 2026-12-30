@@ -188,18 +188,18 @@ void AdvancePourPot(void) {
             break;
         case POUR_POT_STATE_GRADE:
             SetClockState(CLOCK_STOPPED);
-            grade = 0;
+            grade = STEP_RESULT_GOOD;
             count = gPourMidPieceCount;
             if (count < 2) {
-                grade = 2;
+                grade = STEP_RESULT_POOR;
             } else if (count < 5) {
-                grade = 1;
+                grade = STEP_RESULT_FAIR;
             }
             RecordStepResult(grade);
             work->mState = work->mState + 1;
             break;
         case POUR_POT_STATE_WAIT_END:
-            if (GetStepStatus() == 3) {
+            if (GetStepStatus() == STEP_STATUS_DONE) {
                 gPourPotNextScene = AdvanceCooking;
                 work->mState = POUR_POT_STATE_DONE;
             }

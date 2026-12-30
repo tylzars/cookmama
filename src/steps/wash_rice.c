@@ -360,11 +360,11 @@ void WashRicePlay(void) {
     if (GetClockState() == CLOCK_TIME_UP) {
         value = gWashRicePictures.mIndicatorPicture->mX;
         if (value >= 0xc8 && value <= 0xe0) {
-            result = 0;
+            result = STEP_RESULT_GOOD;
         } else if (value >= 0x70 && value <= 0xc8) {
-            result = 1;
+            result = STEP_RESULT_FAIR;
         } else {
-            result = 2;
+            result = STEP_RESULT_POOR;
         }
         RecordStepResultWrapper(result);
         if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
@@ -604,7 +604,7 @@ void WashRicePlay(void) {
                 }
             }
             PlaySoundEffect(gWashRiceVariants[gWashRiceVariant].mOverflowSound);
-            RecordStepResultWrapper(2);
+            RecordStepResultWrapper(STEP_RESULT_POOR);
             if ((work->mFlags & WASH_RICE_TOUCH_SHOWN) != 0) {
                 FreePictureAndClearPointer(&gWashRicePictures.mTouchPicture);
             }
@@ -756,7 +756,7 @@ void WashRiceWaitEnd(void) {
     if (work->mMode == 0) {
         WashRiceRespawnSpots();
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

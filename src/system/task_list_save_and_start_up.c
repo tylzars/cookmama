@@ -196,7 +196,7 @@ void AddCommonTasks(s32 withPauseTasks) {
     if (withPauseTasks == 0) {
         return;
     }
-    if (GetCooking()->mStepStatus != 1) {
+    if (GetCooking()->mStepStatus != STEP_STATUS_PLAYING) {
         return;
     }
     AddTask(AdvancePauseWait, 0x40);

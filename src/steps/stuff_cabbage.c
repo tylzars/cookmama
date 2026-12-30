@@ -61,7 +61,7 @@ void StuffCabbageInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gStuffCabbageNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 8;
     }
     StuffCabbageLoadScreen();
@@ -155,7 +155,7 @@ void StuffCabbageStart(void) {
     updateCallback = GetCurrentTask();
     PrintStepTitle(&gStuffCabbageFiles[3]);
     AddTask(InitClock, 0x15);
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x834);
@@ -259,7 +259,7 @@ void StuffCabbagePlay(void) {
     if (GetClockState() == CLOCK_TIME_UP) {
         isOver = TRUE;
     }
-    if (GetCooking()->mCookMode != 4 && work->mRollCount == 5) {
+    if (GetCooking()->mCookMode != COOK_MODE_SINGLE_STEP && work->mRollCount == 5) {
         isOver = TRUE;
     }
     if (isOver != TRUE) {
@@ -278,23 +278,23 @@ void StuffCabbageWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mRollCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             rolls = work->mRollCount;
             if (rolls == 5) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (rolls >= 4) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gStuffCabbageNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
@@ -315,7 +315,7 @@ void AdvanceStuffCabbagePlaceLeaf(void) {
     }
     PlaySoundEffect(0xb);
     work->mStateFrames = 0;
-    if (GetCooking()->mCookMode != 4) {
+    if (GetCooking()->mCookMode != COOK_MODE_SINGLE_STEP) {
         work->mLeafTasks[work->mRollCount]->mHideRequested = TRUE;
     }
     work->mLeafPicture->mAlpha = 0x1f;
@@ -810,7 +810,7 @@ void AdvanceStuffCabbageSlideOut(void) {
     SetPictureCell(work->mStuffingPicture, 4);
     work->mStuffingPicture->mAlpha = 0;
     work->mRollCount = work->mRollCount + 1;
-    if (work->mRollCount < 5 || GetCooking()->mCookMode == 4) {
+    if (work->mRollCount < 5 || GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         work->mState = STUFF_CABBAGE_STATE_PLACE_LEAF;
         return;
     }

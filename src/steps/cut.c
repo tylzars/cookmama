@@ -70,7 +70,7 @@ void CutInit(void) {
     scene = GetCooking();
     gCutNextScene = NULL;
     scene->mHoldIntro = 1;
-    if (scene->mCookMode == 4) {
+    if (scene->mCookMode == COOK_MODE_SINGLE_STEP) {
         scene->mStage.mStageCount = 5;
         gCutKind = gCutStageKinds[scene->mStage.mStageIndex];
         gCutParams = &gCutStageParams[scene->mStage.mStageIndex];
@@ -276,7 +276,7 @@ void CutWaitStart(void) {
     work->mStateFrames = 0;
     SetClockState(CLOCK_RUNNING);
     work->mDistanceLimit = gCutParams->mDistancePerCut;
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         if (gCutParams->mUseRandomDistance != 0) {
             stageRandom = GetRandomState();
             stageRandom->mValue = stageRandom->mMultiplier * stageRandom->mValue + stageRandom->mIncrement;
@@ -365,7 +365,7 @@ void CutPlay(void) {
                 if (work->mDragDistance >= work->mDistanceLimit) {
                     work->mDragDistance = 0;
                     work->mDistanceLimit = gCutParams->mDistancePerCut;
-                    if (GetCooking()->mCookMode == 4) {
+                    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
                         if (gCutParams->mUseRandomDistance != 0) {
                             stageRandom = GetRandomState();
                             stageRandom->mValue =
@@ -481,34 +481,34 @@ void CutWaitEnd(void) {
         return;
     }
     if (work->mStateFrames == 0xa) {
-        if (scene->mCookMode == 4) {
+        if (scene->mCookMode == COOK_MODE_SINGLE_STEP) {
             scene->mStage.mPoints = scene->mStage.mStageIndex;
             if (work->mCutCount == gCutParams->mCutLimit) {
                 if (scene->mStage.mStageIndex == scene->mStage.mStageCount - 1) {
-                    scene->mStage.mOutcome = 2;
+                    scene->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                scene->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                scene->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             cuts = work->mCutCount;
             limit = gCutParams->mCutLimit;
             if (cuts == limit) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
                 tenfold = limit << 3;
                 if (cuts >= tenfold / 0xa) {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 } else {
-                    RecordStepResult(2);
+                    RecordStepResult(STEP_RESULT_POOR);
                 }
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gCutNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

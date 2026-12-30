@@ -55,7 +55,7 @@ void RollCoatingInit(void) {
         variant = 5;
     }
     gRollCoatingVariant = variant;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         gRollCoatingVariant = 3;
     }
     stage = &cooking->mStage;
@@ -171,7 +171,7 @@ void RollCoatingStart(void) {
     work->mRollingCount = 0;
     AddTask(InitClock, 0x15);
     SetClockState(CLOCK_STOPPED);
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(gRollCoatingVariants[gRollCoatingVariant].mClockFrameCount);
     } else {
         SetClockFrameCount(0x1324);
@@ -245,24 +245,25 @@ void RollCoatingPlay(void) {
 
     work = GetCurrentTask();
     touch = GetTouch();
-    if (work->mDoneCount >= gRollCoatingVariants[gRollCoatingVariant].mGoal && gRollCoatingCooking->mCookMode != 4) {
-        RecordStepResultWrapper(0);
+    if (work->mDoneCount >= gRollCoatingVariants[gRollCoatingVariant].mGoal &&
+        gRollCoatingCooking->mCookMode != COOK_MODE_SINGLE_STEP) {
+        RecordStepResultWrapper(STEP_RESULT_GOOD);
         SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = RollCoatingWaitEnd;
         return;
     }
     if (work->mRollingCount == 0 && GetClockState() == CLOCK_TIME_UP) {
         cooking = gRollCoatingCooking;
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mDoneCount;
-            gRollCoatingCooking->mStage.mOutcome = 1;
-            RecordStepResultWrapper(0);
+            gRollCoatingCooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+            RecordStepResultWrapper(STEP_RESULT_GOOD);
         } else {
             goal = gRollCoatingVariants[gRollCoatingVariant].mGoal;
             if (work->mDoneCount >= goal / 2) {
-                RecordStepResultWrapper(1);
+                RecordStepResultWrapper(STEP_RESULT_FAIR);
             } else {
-                RecordStepResultWrapper(2);
+                RecordStepResultWrapper(STEP_RESULT_POOR);
             }
         }
         SetClockState(CLOCK_STOPPED);
@@ -427,7 +428,8 @@ void RollCoatingLiftPiece(void) {
     FreePictureAndClearPointer(&gRollCoatingPictures[work->mPieceIndex]);
     doneCount = work->mDoneCount;
     *doneCount = *doneCount + 1;
-    if (*work->mDoneCount < gRollCoatingVariants[gRollCoatingVariant].mGoal || gRollCoatingCooking->mCookMode == 4) {
+    if (*work->mDoneCount < gRollCoatingVariants[gRollCoatingVariant].mGoal ||
+        gRollCoatingCooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         gRollCoatingPictures[work->mPieceIndex + 8] =
             CreatePicture(PICTURE_KIND_3D_CELL, &gRollCoatingFiles[1], 0, -1, 0);
         newIndex = work->mPieceIndex;
@@ -455,7 +457,7 @@ void RollCoatingWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

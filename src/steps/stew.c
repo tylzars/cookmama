@@ -528,7 +528,7 @@ void StewInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gStewStage = &cooking->mStage;
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         variant = cooking->mStepVariant;
         if (variant >= 0x24) {
             variant = 0x23;
@@ -644,7 +644,7 @@ void StewStart(void) {
     work->mNoteFrames = 0;
     work->mUnk_2c = 0;
     work->mUnk_30 = 0;
-    work->mHeatLevel = 2;
+    work->mHeatLevel = HEAT_KNOB_LEFT;
     work->mTargetHeatLevel = work->mHeatLevel;
     work->mSpawnedCount = 0;
     work->mNoteCount = gStewRecipe->mNoteCount;
@@ -870,17 +870,17 @@ void StewPlay(void) {
         work->mFlags = STEW_FLAG_STARTED;
     }
     if (UpdateHeatKnob(gStewPictures, &work->mHeatLevel, prevLevel, 0x2e, 0x36, 0x37) == TRUE) {
-        if (prevLevel == 0) {
+        if (prevLevel == HEAT_KNOB_RIGHT) {
             StopSound(0x2c);
-        } else if (prevLevel == 1) {
+        } else if (prevLevel == HEAT_KNOB_MIDDLE) {
             StopSound(0x2d);
         } else {
             StopSound(0x2e);
         }
         level = work->mHeatLevel;
-        if (level == 0) {
+        if (level == HEAT_KNOB_RIGHT) {
             PlaySoundEffect(0x2c);
-        } else if (level == 1) {
+        } else if (level == HEAT_KNOB_MIDDLE) {
             PlaySoundEffect(0x2d);
         } else {
             PlaySoundEffect(0x2e);
@@ -970,22 +970,22 @@ void StewPlay(void) {
                 if (barX - halfLength - 2 <= 0x28 && halfLength + barX >= 0x28) {
                     switch (gStewNoteList[note].mKind) {
                         case STEW_NOTE_HEAT_ZERO:
-                            if (work->mHeatLevel == 0) {
+                            if (work->mHeatLevel == HEAT_KNOB_RIGHT) {
                                 isHit = 1;
                             }
-                            work->mTargetHeatLevel = 0;
+                            work->mTargetHeatLevel = HEAT_KNOB_RIGHT;
                             break;
                         case STEW_NOTE_HEAT_ONE:
-                            if (work->mHeatLevel == 1) {
+                            if (work->mHeatLevel == HEAT_KNOB_MIDDLE) {
                                 isHit = 1;
                             }
-                            work->mTargetHeatLevel = 1;
+                            work->mTargetHeatLevel = HEAT_KNOB_MIDDLE;
                             break;
                         case STEW_NOTE_HEAT_TWO:
-                            if (work->mHeatLevel == 2) {
+                            if (work->mHeatLevel == HEAT_KNOB_LEFT) {
                                 isHit = 1;
                             }
-                            work->mTargetHeatLevel = 2;
+                            work->mTargetHeatLevel = HEAT_KNOB_LEFT;
                             break;
                         case STEW_NOTE_BLOW:
                             if ((work->mFlags & STEW_FLAG_BLOWN) != 0) {
@@ -1049,9 +1049,10 @@ void StewPlay(void) {
                 SetPictureAnim(gStewPictures[0], 2);
                 PlaySoundEffect(0xa);
                 missedKind = gStewNoteList[note].mKind;
-                if (missedKind == STEW_NOTE_BLOW || IsStewAddNote(missedKind) == TRUE || cooking->mCookMode == 4) {
-                    gStewStage->mOutcome = 1;
-                    RecordStepResultWrapper(2);
+                if (missedKind == STEW_NOTE_BLOW || IsStewAddNote(missedKind) == TRUE ||
+                    cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+                    gStewStage->mOutcome = STAGE_OUTCOME_OVER;
+                    RecordStepResultWrapper(STEP_RESULT_POOR);
                     if (gStewNoteList[note].mKind == STEW_NOTE_BLOW) {
                         PlaySoundEffect(0x2f);
                         cellOrResult = (work->mFlags & STEW_FLAG_SOUP_CHANGED) != 0 ? 0 : 2;
@@ -1076,12 +1077,12 @@ void StewPlay(void) {
                     if ((work->mFlags & STEW_FLAG_MISTAKE) == 0) {
                         progress = gStewStage;
                         if (progress->mStageCount - 1 <= progress->mStageIndex) {
-                            progress->mOutcome = 2;
+                            progress->mOutcome = STAGE_OUTCOME_CLEARED;
                         }
-                        cellOrResult = 0;
+                        cellOrResult = STEP_RESULT_GOOD;
                     } else {
-                        gStewStage->mOutcome = 1;
-                        cellOrResult = 1;
+                        gStewStage->mOutcome = STAGE_OUTCOME_OVER;
+                        cellOrResult = STEP_RESULT_FAIR;
                     }
                     RecordStepResultWrapper(cellOrResult);
                     work->mUpdateCallback = StewWaitEnd;
@@ -1105,9 +1106,9 @@ void StewPlay(void) {
             PlaySoundEffect(0xa);
         }
         gStewPictures[0x52]->mX = 0xb4;
-        if (cooking->mCookMode == 4) {
-            gStewStage->mOutcome = 1;
-            RecordStepResultWrapper(2);
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
+            gStewStage->mOutcome = STAGE_OUTCOME_OVER;
+            RecordStepResultWrapper(STEP_RESULT_POOR);
             work->mUpdateCallback = StewWaitEnd;
             return;
         }
@@ -1314,11 +1315,11 @@ void StewStopHeatSound(void) {
     s32 level;
 
     level = ((struct StewWork *) GetCurrentTask())->mHeatLevel;
-    if (level == 0) {
+    if (level == HEAT_KNOB_RIGHT) {
         StopSound(0x2c);
         return;
     }
-    if (level == 1) {
+    if (level == HEAT_KNOB_MIDDLE) {
         StopSound(0x2d);
         return;
     }
@@ -1330,7 +1331,7 @@ void StewWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

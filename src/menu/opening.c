@@ -40,6 +40,26 @@ void (*gOpeningNextScene)();
 // 5: the font of the sub screen
 struct PictureFiles gOpeningFiles[6];
 
+// gOpeningState: how far the opening has got.
+#define OPENING_PHASE_LOADING 1
+#define OPENING_PHASE_SHOWN 2
+#define OPENING_PHASE_PICTURES_READY 3
+#define OPENING_PHASE_SCROLLING 4
+#define OPENING_PHASE_SCROLL_DONE 5
+#define OPENING_PHASE_LOGO_ANIM 6
+#define OPENING_PHASE_LOGO_SHOWN 7
+#define OPENING_PHASE_BUTTON 8
+#define OPENING_PHASE_ENDING 9
+
+// How the opening button left.
+#define OPENING_OUTCOME_TIMED_OUT (-1)
+#define OPENING_OUTCOME_NONE 0
+#define OPENING_OUTCOME_PRESSED 1
+
+// gCompletionFlags
+#define COMPLETION_ALL_RECIPES 1
+#define COMPLETION_ALL_SINGLE_STEPS 2
+
 void OpeningInit(void) {
     struct SceneTask *task;
 
@@ -172,6 +192,25 @@ void OpeningLoad(void) {
     LoadFontPalette(3);
 }
 
+#define OPENING_STATE_SETUP 0
+#define OPENING_STATE_FIRST_FADE_IN 1
+#define OPENING_STATE_SKIPPED_STEP 2
+#define OPENING_STATE_SKIPPED_FADE_IN 3
+#define OPENING_STATE_FIRST_HOLD (-3)
+#define OPENING_STATE_FIRST_FADE_OUT (-2)
+#define OPENING_STATE_SECOND_FADE_IN (-1)
+#define OPENING_STATE_SECOND_HOLD 4
+#define OPENING_STATE_LOAD_TITLE 5
+#define OPENING_STATE_TITLE_FADE_IN 6
+#define OPENING_STATE_WAIT_PICTURES 7
+#define OPENING_STATE_SCROLL 8
+#define OPENING_STATE_WAIT_LOGO 9
+#define OPENING_STATE_BUTTON_DELAY 0xa
+#define OPENING_STATE_WAIT_BUTTON 0xb
+#define OPENING_STATE_TIMEOUT_FADE_OUT 0xc
+#define OPENING_STATE_REPLAY_DELAY 0xd
+#define OPENING_STATE_LEAVE_SCENE 0x63
+
 void AdvanceOpening(void) {
     struct OpeningWork *work;
     s32 state;
@@ -194,8 +233,8 @@ void AdvanceOpening(void) {
     state = work->mState;
     caseNumber = state + 3;
     switch (caseNumber) {
-        case 3:
-            gOpeningState = 1;
+        case OPENING_STATE_SETUP + 3:
+            gOpeningState = OPENING_PHASE_LOADING;
             OpeningLoadBg(2);
             OpeningLoadBg(1);
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
@@ -203,7 +242,7 @@ void AdvanceOpening(void) {
             *(volatile s32 *) 0x400101c = 0;
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case OPENING_STATE_FIRST_FADE_IN + 3:
             work->mStateFrames = work->mStateFrames + 1;
             fadeFrames = work->mStateFrames;
             if (fadeFrames % 3 != 0) {
@@ -211,17 +250,17 @@ void AdvanceOpening(void) {
             }
             if (AdvanceScreenFadeIn(3) == 0) {
                 work->mStateFrames = 0;
-                work->mState = -3;
+                work->mState = OPENING_STATE_FIRST_HOLD;
             }
             break;
-        case 0:
+        case OPENING_STATE_FIRST_HOLD + 3:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0x3c) {
                 work->mStateFrames = 0;
-                work->mState = -2;
+                work->mState = OPENING_STATE_FIRST_FADE_OUT;
             }
             break;
-        case 1:
+        case OPENING_STATE_FIRST_FADE_OUT + 3:
             work->mStateFrames = work->mStateFrames + 1;
             fadeOutFrames = work->mStateFrames;
             if (fadeOutFrames % 4 != 0) {
@@ -234,9 +273,9 @@ void AdvanceOpening(void) {
             OpeningLoadBg(0);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x800;
             *(volatile s32 *) 0x400001c = 0;
-            work->mState = -1;
+            work->mState = OPENING_STATE_SECOND_FADE_IN;
             break;
-        case 2:
+        case OPENING_STATE_SECOND_FADE_IN + 3:
             work->mStateFrames = work->mStateFrames + 1;
             fadeInFrames = work->mStateFrames;
             if (fadeInFrames % 4 != 0) {
@@ -244,13 +283,13 @@ void AdvanceOpening(void) {
             }
             if (AdvanceScreenFadeIn(FADE_SCREEN_MAIN) == 0) {
                 work->mStateFrames = 0;
-                work->mState = 4;
+                work->mState = OPENING_STATE_SECOND_HOLD;
             }
             break;
-        case 5:
+        case OPENING_STATE_SKIPPED_STEP + 3:
             work->mState = state + 1;
             break;
-        case 6:
+        case OPENING_STATE_SKIPPED_FADE_IN + 3:
             work->mStateFrames = work->mStateFrames + 1;
             logoFrames = work->mStateFrames;
             if (logoFrames % 3 != 0) {
@@ -262,7 +301,7 @@ void AdvanceOpening(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 7:
+        case OPENING_STATE_SECOND_HOLD + 3:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 0x3c) {
                 return;
@@ -270,7 +309,7 @@ void AdvanceOpening(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 8:
+        case OPENING_STATE_LOAD_TITLE + 3:
             if (AdvanceFadeOut() != 0x10) {
                 return;
             }
@@ -291,12 +330,12 @@ void AdvanceOpening(void) {
             subScroll = gOpeningScrollY;
             *(volatile s32 *) 0x400101c = 0x1ff0000 & (subScroll / 2 << 0x10);
             work->mStateFrames = 0;
-            work->mState = 6;
+            work->mState = OPENING_STATE_TITLE_FADE_IN;
             AddTask(AdvanceOpeningPictures, 0x10);
             AddTask(AdvanceCompletionPictures, 0x10);
             PlayMusic(0);
             break;
-        case 9:
+        case OPENING_STATE_TITLE_FADE_IN + 3:
             work->mStateFrames = work->mStateFrames + 1;
             revealFrames = work->mStateFrames;
             if (revealFrames % 3 != 0) {
@@ -306,18 +345,18 @@ void AdvanceOpening(void) {
                 return;
             }
             work->mStateFrames = 0;
-            gOpeningState = 2;
+            gOpeningState = OPENING_PHASE_SHOWN;
             work->mState = work->mState + 1;
             break;
-        case 0xa:
-            if (gOpeningState != 3) {
+        case OPENING_STATE_WAIT_PICTURES + 3:
+            if (gOpeningState != OPENING_PHASE_PICTURES_READY) {
                 return;
             }
             work->mStateFrames = 0;
-            gOpeningState = 4;
+            gOpeningState = OPENING_PHASE_SCROLLING;
             work->mState = work->mState + 1;
             break;
-        case 0xb:
+        case OPENING_STATE_SCROLL + 3:
             scroll = gOpeningScrollY - 1;
             gOpeningScrollY = scroll;
             *(volatile s32 *) 0x4000014 = 0x1ff0000 & (scroll << 0x10);
@@ -329,21 +368,21 @@ void AdvanceOpening(void) {
                 return;
             }
             work->mStateFrames = 0;
-            gOpeningState = 5;
+            gOpeningState = OPENING_PHASE_SCROLL_DONE;
             work->mState = work->mState + 1;
             break;
-        case 0xc:
-            if (gOpeningState != 7) {
+        case OPENING_STATE_WAIT_LOGO + 3:
+            if (gOpeningState != OPENING_PHASE_LOGO_SHOWN) {
                 return;
             }
             PlaySoundEffect(9);
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
             *(volatile s32 *) 0x4001018 = 0x40000;
-            gOpeningState = 8;
+            gOpeningState = OPENING_PHASE_BUTTON;
             work->mStateFrames = 0;
-            work->mState = 0xa;
+            work->mState = OPENING_STATE_BUTTON_DELAY;
             break;
-        case 0xd:
+        case OPENING_STATE_BUTTON_DELAY + 3:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 0x3c) {
                 return;
@@ -351,25 +390,25 @@ void AdvanceOpening(void) {
             AddTask(AdvanceOpeningButton, 0xff01);
             AddTask(AdvanceOpeningFade, 0xff01);
             work->mStateFrames = 0;
-            work->mState = 0xb;
+            work->mState = OPENING_STATE_WAIT_BUTTON;
             break;
-        case 0xe:
+        case OPENING_STATE_WAIT_BUTTON + 3:
             outcome = gOpeningOutcome;
-            if (outcome == 0) {
+            if (outcome == OPENING_OUTCOME_NONE) {
                 return;
             }
-            if (outcome == 1) {
-                gOpeningOutcome = 0;
+            if (outcome == OPENING_OUTCOME_PRESSED) {
+                gOpeningOutcome = OPENING_OUTCOME_NONE;
                 gOpeningNextScene = TitleMenuInit;
-                work->mState = 0x63;
+                work->mState = OPENING_STATE_LEAVE_SCENE;
                 return;
             }
-            gOpeningOutcome = 0;
+            gOpeningOutcome = OPENING_OUTCOME_NONE;
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             StopMusicEx(0x78);
             break;
-        case 0xf:
+        case OPENING_STATE_TIMEOUT_FADE_OUT + 3:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 0x3c) {
                 return;
@@ -378,19 +417,29 @@ void AdvanceOpening(void) {
                 return;
             }
             FreeAllPictures();
-            gOpeningState = 9;
+            gOpeningState = OPENING_PHASE_ENDING;
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 0x10:
+        case OPENING_STATE_REPLAY_DELAY + 3:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0xb4) {
-                gOpeningState = 9;
-                work->mState = 0;
+                gOpeningState = OPENING_PHASE_ENDING;
+                work->mState = OPENING_STATE_SETUP;
             }
             break;
     }
 }
+
+#define OPENING_PICTURES_SETUP 0
+#define OPENING_PICTURES_WAIT_FADE 1
+#define OPENING_PICTURES_WAIT_BASE_ANIM 2
+#define OPENING_PICTURES_WAIT_OVERLAY_ANIM 3
+#define OPENING_PICTURES_SCROLLING 4
+#define OPENING_PICTURES_WAIT_LOGO_FRAME 5
+#define OPENING_PICTURES_BLEND_IN 6
+#define OPENING_PICTURES_SHOWN 7
+#define OPENING_PICTURES_REMOVE 0x63
 
 void AdvanceOpeningPictures(void) {
     s32 i;
@@ -404,7 +453,7 @@ void AdvanceOpeningPictures(void) {
 
     work = GetCurrentTask();
     switch (work->mState) {
-        case 0:
+        case OPENING_PICTURES_SETUP:
             work->mPictures[0] = CreatePicture(PICTURE_KIND_3D_CELL, gOpeningFiles, -1, 1, 0);
             PlacePicture(work->mPictures[0], 0x80, 0x60, 0x3a);
             SetPictureAnimSpeed(work->mPictures[0], 0);
@@ -448,15 +497,15 @@ void AdvanceOpeningPictures(void) {
             SetPictureAlpha(work->mPictures[16], 0xa);
             work->mState = work->mState + 1;
             break;
-        case 1:
-            if (gOpeningState != 2) {
+        case OPENING_PICTURES_WAIT_FADE:
+            if (gOpeningState != OPENING_PHASE_SHOWN) {
                 return;
             }
             SetPictureAnimSpeed(work->mPictures[0], 0x1000);
             SetPictureAnimSpeed(work->mPictures[1], 0x1000);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case OPENING_PICTURES_WAIT_BASE_ANIM:
             if (IsPictureAnimFinished(work->mPictures[1]) != TRUE) {
                 return;
             }
@@ -465,24 +514,24 @@ void AdvanceOpeningPictures(void) {
             SetPictureAnimSpeed(work->mPictures[2], 0x1000);
             work->mState = work->mState + 1;
             break;
-        case 3:
+        case OPENING_PICTURES_WAIT_OVERLAY_ANIM:
             if (IsPictureAnimFinished(work->mPictures[2]) != TRUE) {
                 return;
             }
             SetPictureAlpha(work->mPictures[2], 0);
-            gOpeningState = 3;
+            gOpeningState = OPENING_PHASE_PICTURES_READY;
             SetPictureAlpha(work->mPictures[3], 0x1f);
             SetPictureAnimSpeed(work->mPictures[3], 0x1000);
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case OPENING_PICTURES_SCROLLING:
             PlacePicture(work->mPictures[1], 0x80, (s16) (0x85 - gOpeningScrollY), 0x3c);
             PlacePicture(work->mPictures[3], 0x80, (s16) (0x85 - gOpeningScrollY), 0x3c);
             PlacePicture(work->mPictures[4], 0x80, (s16) (0x61 - gOpeningScrollY), 0x3c);
             for (i = 0; i < 4; i++) {
                 work->mPictures[i + 7]->mY = 0x89 - gOpeningScrollY;
             }
-            if (gOpeningState != 5) {
+            if (gOpeningState != OPENING_PHASE_SCROLL_DONE) {
                 return;
             }
             PlacePicture(work->mPictures[1], 0x80, (s16) (0x84 - gOpeningScrollY), 0x3c);
@@ -491,7 +540,7 @@ void AdvanceOpeningPictures(void) {
             for (i = 0; i < 4; i++) {
                 work->mPictures[i + 7]->mY = 0x88 - gOpeningScrollY;
             }
-            gOpeningState = 6;
+            gOpeningState = OPENING_PHASE_LOGO_ANIM;
             SetPictureAnimSpeed(work->mPictures[4], 0x1000);
             SetPictureAnimSpeed(work->mPictures[5], 0x1000);
             SetPictureAnimSpeed(work->mPictures[6], 0x1000);
@@ -499,7 +548,7 @@ void AdvanceOpeningPictures(void) {
             SetPictureAnimSpeed(work->mPictures[16], 0x1000);
             work->mState = work->mState + 1;
             break;
-        case 5:
+        case OPENING_PICTURES_WAIT_LOGO_FRAME:
             if (GetPictureAnimFrame(work->mPictures[16]) != 4) {
                 return;
             }
@@ -509,7 +558,7 @@ void AdvanceOpeningPictures(void) {
             SetPictureAlpha(work->mPictures[15], 0x1f);
             work->mState = work->mState + 1;
             break;
-        case 6:
+        case OPENING_PICTURES_BLEND_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames % 6 != 0) {
@@ -526,30 +575,40 @@ void AdvanceOpeningPictures(void) {
             FreePictureAnim(work->mPictures[15]);
             topPicture = work->mPictures[15];
             SetPictureAnim(topPicture, topPicture->mImageIndex);
-            gOpeningState = 7;
+            gOpeningState = OPENING_PHASE_LOGO_SHOWN;
             work->mState = work->mState + 1;
             break;
-        case 7:
+        case OPENING_PICTURES_SHOWN:
             for (i = 0; i < 4; i++) {
                 if (IsPicturePressed(work->mPictures[i + 7], 0) != 0) {
                     PlaySoundEffect(0x73);
                 }
             }
             openingState = gOpeningState;
-            if (openingState != 9 && openingState != 1) {
+            if (openingState != OPENING_PHASE_ENDING && openingState != OPENING_PHASE_LOADING) {
                 return;
             }
             StopSound(0x2e);
             for (i = 0; i < 0x14; i++) {
                 FreePictureAndClearPointer(&work->mPictures[i]);
             }
-            work->mState = 0x63;
+            work->mState = OPENING_PICTURES_REMOVE;
             break;
-        case 0x63:
+        case OPENING_PICTURES_REMOVE:
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define COMPLETION_PICTURES_SETUP 0
+#define COMPLETION_PICTURES_PASS_FADE 1
+#define COMPLETION_PICTURES_PASS_BASE_ANIM 2
+#define COMPLETION_PICTURES_PASS_OVERLAY_ANIM 3
+#define COMPLETION_PICTURES_SCROLLING 4
+#define COMPLETION_PICTURES_PASS_LOGO_FRAME 5
+#define COMPLETION_PICTURES_PASS_BLEND_IN 6
+#define COMPLETION_PICTURES_SHOWN 7
+#define COMPLETION_PICTURES_REMOVE 0x63
 
 void AdvanceCompletionPictures(void) {
     struct CompletionPicturesWork *work;
@@ -568,9 +627,9 @@ void AdvanceCompletionPictures(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case COMPLETION_PICTURES_SETUP:
             flags = gCompletionFlags;
-            if (flags == 1 || flags == 3) {
+            if (flags == COMPLETION_ALL_RECIPES || flags == (COMPLETION_ALL_RECIPES | COMPLETION_ALL_SINGLE_STEPS)) {
                 work->mPictures[0] = CreatePicture(PICTURE_KIND_MAIN, &gOpeningFiles[1], -1, 0, PICTURE_KEEP_LOOK);
                 PlacePicture(work->mPictures[0], 0x80, 0x60, 2);
                 work->mPictures[1] = CreatePicture(PICTURE_KIND_MAIN, &gOpeningFiles[1], -1, 1, 0);
@@ -582,7 +641,7 @@ void AdvanceCompletionPictures(void) {
                 SetPictureAlpha(work->mPictures[3], 5);
                 SetPictureObjMode(work->mPictures[3], 1);
             }
-            if ((u32) (gCompletionFlags - 2) <= 1) {
+            if ((u32) (gCompletionFlags - COMPLETION_ALL_SINGLE_STEPS) <= COMPLETION_ALL_RECIPES) {
                 work->mPictures[4] = CreatePicture(PICTURE_KIND_MAIN, &gOpeningFiles[1], -1, 3, PICTURE_KEEP_LOOK);
                 PlacePicture(work->mPictures[4], 0x80, 0x60, 2);
                 work->mPictures[5] = CreatePicture(PICTURE_KIND_MAIN, &gOpeningFiles[1], -1, 4, 0);
@@ -598,16 +657,16 @@ void AdvanceCompletionPictures(void) {
             }
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case COMPLETION_PICTURES_PASS_FADE:
             work->mState = state + 1;
             break;
-        case 2:
+        case COMPLETION_PICTURES_PASS_BASE_ANIM:
             work->mState = state + 1;
             break;
-        case 3:
+        case COMPLETION_PICTURES_PASS_OVERLAY_ANIM:
             work->mState = state + 1;
             break;
-        case 4:
+        case COMPLETION_PICTURES_SCROLLING:
             for (i = 0; i < 9; i++) {
                 picture = work->mPictures[i];
                 if (picture) {
@@ -615,7 +674,7 @@ void AdvanceCompletionPictures(void) {
                     PlacePicture(picture, 0x80, (s16) (0x61 - scroll / 2), picture->mPriority);
                 }
             }
-            if (gOpeningState != 5) {
+            if (gOpeningState != OPENING_PHASE_SCROLL_DONE) {
                 return;
             }
             for (j = 0; j < 9; j++) {
@@ -627,15 +686,15 @@ void AdvanceCompletionPictures(void) {
             }
             work->mState = work->mState + 1;
             break;
-        case 5:
+        case COMPLETION_PICTURES_PASS_LOGO_FRAME:
             work->mState = state + 1;
             break;
-        case 6:
+        case COMPLETION_PICTURES_PASS_BLEND_IN:
             work->mState = state + 1;
             break;
-        case 7:
+        case COMPLETION_PICTURES_SHOWN:
             openingState = gOpeningState;
-            if (openingState != 9 && openingState != 1) {
+            if (openingState != OPENING_PHASE_ENDING && openingState != OPENING_PHASE_LOADING) {
                 return;
             }
             slot = work->mPictures;
@@ -645,13 +704,19 @@ void AdvanceCompletionPictures(void) {
                 count++;
                 slot++;
             } while (count < 0x14);
-            work->mState = 0x63;
+            work->mState = COMPLETION_PICTURES_REMOVE;
             break;
-        case 0x63:
+        case COMPLETION_PICTURES_REMOVE:
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define OPENING_BUTTON_SETUP 0
+#define OPENING_BUTTON_POP_IN 1
+#define OPENING_BUTTON_POP_OUT 2
+#define OPENING_BUTTON_SHOWN 3
+#define OPENING_BUTTON_REMOVE 0x63
 
 void AdvanceOpeningButton(void) {
     struct OpeningButtonWork *work;
@@ -678,7 +743,7 @@ void AdvanceOpeningButton(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case OPENING_BUTTON_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gOpeningFiles, -1, 0, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 0x1f);
             work->mPicture->mScaleY = 0;
@@ -687,7 +752,7 @@ void AdvanceOpeningButton(void) {
             SetPictureAlpha(work->mPicture, 0x1a);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case OPENING_BUTTON_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             elapsed = work->mStateFrames - work->mDelayFrameCount;
             if (elapsed <= 9) {
@@ -712,9 +777,9 @@ void AdvanceOpeningButton(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = OPENING_BUTTON_SHOWN;
             break;
-        case 2:
+        case OPENING_BUTTON_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outElapsed = work->mStateFrames - work->mDelayFrameCount;
             if (outElapsed <= 2) {
@@ -739,22 +804,22 @@ void AdvanceOpeningButton(void) {
             gone = work->mPicture;
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = OPENING_BUTTON_REMOVE;
             break;
-        case 3:
+        case OPENING_BUTTON_SHOWN:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0x708) {
                 work->mStateFrames = 0;
-                work->mState = 2;
-                work->mOutcome = -1;
+                work->mState = OPENING_BUTTON_POP_OUT;
+                work->mOutcome = OPENING_OUTCOME_TIMED_OUT;
             }
             if (IsPicturePressed(work->mPicture, 0) != 0) {
                 FreePictureAnim(work->mPicture);
                 SetPictureCell(work->mPicture, 0x2b);
                 PlaySoundEffect(2);
                 work->mStateFrames = 0;
-                work->mState = 2;
-                work->mOutcome = 1;
+                work->mState = OPENING_BUTTON_POP_OUT;
+                work->mOutcome = OPENING_OUTCOME_PRESSED;
             }
             if (work->mShrinking == 0) {
                 pulseGrowX = work->mPicture;
@@ -778,13 +843,19 @@ void AdvanceOpeningButton(void) {
                 work->mShrinking = 0;
             }
             break;
-        case 0x63:
+        case OPENING_BUTTON_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             gOpeningOutcome = work->mOutcome;
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define OPENING_FADE_SETUP 0
+#define OPENING_FADE_FADE_IN 1
+#define OPENING_FADE_FADE_OUT 2
+#define OPENING_FADE_SHOWN 3
+#define OPENING_FADE_REMOVE 0x63
 
 void AdvanceOpeningFade(void) {
     struct OpeningFadeWork *work;
@@ -794,13 +865,13 @@ void AdvanceOpeningFade(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case OPENING_FADE_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gOpeningFiles, 1, -1, 0);
             PlacePicture(work->mPicture, 0x80, 0x60, 0x1f);
             SetPictureAlpha(work->mPicture, 0);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case OPENING_FADE_FADE_IN:
             work->mStateFrames = work->mStateFrames + 1;
             SetPictureAlpha(work->mPicture, work->mStateFrames);
             if (work->mStateFrames <= 0x20) {
@@ -808,9 +879,9 @@ void AdvanceOpeningFade(void) {
             }
             SetPictureAlpha(work->mPicture, 0x1f);
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = OPENING_FADE_SHOWN;
             break;
-        case 2:
+        case OPENING_FADE_FADE_OUT:
             work->mStateFrames = work->mStateFrames - 1;
             SetPictureAlpha(work->mPicture, work->mStateFrames << 1);
             if (work->mStateFrames <= 0x20) {
@@ -818,14 +889,14 @@ void AdvanceOpeningFade(void) {
             }
             SetPictureAlpha(work->mPicture, 0);
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = OPENING_FADE_REMOVE;
             break;
-        case 3:
-            if (gOpeningState == 1) {
-                work->mState = 0x63;
+        case OPENING_FADE_SHOWN:
+            if (gOpeningState == OPENING_PHASE_LOADING) {
+                work->mState = OPENING_FADE_REMOVE;
             }
             break;
-        case 0x63:
+        case OPENING_FADE_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             FreePictureAndClearPointer(&work->mUnk_3c);
             gOpeningOutcome = work->mOutcome;
@@ -845,11 +916,11 @@ s32 GetCompletionFlags(void) {
     GetSaveData();
     GetSingleStep(flags);
     if (GetUnlockedRecipeCount() == 0x4c) {
-        flags = 1;
+        flags = COMPLETION_ALL_RECIPES;
     }
     unlockedCount = GetUnlockedSingleStepCount();
     if (unlockedCount == GetSingleStepCount()) {
-        flags += 2;
+        flags += COMPLETION_ALL_SINGLE_STEPS;
     }
     return flags;
 }

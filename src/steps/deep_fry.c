@@ -599,14 +599,14 @@ void DeepFryPlay(void) {
             }
         }
         if (allPerfect == TRUE) {
-            result = 0;
+            result = STEP_RESULT_GOOD;
         } else {
-            result = 1;
+            result = STEP_RESULT_FAIR;
         }
     } else if (work->mPieceCount >= 2 && work->mServedCount >= work->mPieceCount / 2) {
-        result = 1;
+        result = STEP_RESULT_FAIR;
     } else {
-        result = 2;
+        result = STEP_RESULT_POOR;
     }
     RecordStepResultWrapper(result);
     work->mUpdateCallback = DeepFryWaitEnd;
@@ -697,7 +697,7 @@ void DeepFryWaitEnd(void) {
             i++;
         } while (i < work->mPieceCount);
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

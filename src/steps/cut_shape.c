@@ -227,7 +227,7 @@ void CutShapeSetResult(void) {
 
     work = GetCurrentTask();
     cleanCount = work->mCleanCount;
-    result = cleanCount >= 6 ? 0 : cleanCount >= 3 ? 1 : 2;
+    result = cleanCount >= 6 ? STEP_RESULT_GOOD : cleanCount >= 3 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = CutShapeWaitEnd;
@@ -238,7 +238,7 @@ void CutShapeWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

@@ -441,7 +441,7 @@ void SliceOnionWaitEnd(void) {
     struct SliceOnionWork *task;
 
     task = GetCurrentTask();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);
@@ -453,7 +453,7 @@ void SliceOnionSetResult(void) {
     s32 result;
 
     work = GetCurrentTask();
-    result = (work->mFlags & SLICE_ONION_FLAG_DONE) != 0 ? 0 : 2;
+    result = (work->mFlags & SLICE_ONION_FLAG_DONE) != 0 ? STEP_RESULT_GOOD : STEP_RESULT_POOR;
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SliceOnionWaitEnd;

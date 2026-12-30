@@ -731,7 +731,7 @@ void SliceUpAdvancePiece(void) {
                 work->mUpdateCallback = SliceUpWaitChoice;
                 return;
             }
-            RecordStepResultWrapper(0);
+            RecordStepResultWrapper(STEP_RESULT_GOOD);
             SetClockState(CLOCK_STOPPED);
             work->mUpdateCallback = SliceUpWaitEnd;
             return;
@@ -778,7 +778,7 @@ void SliceUpWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);
@@ -790,7 +790,7 @@ void SliceUpTimeUp(void) {
     s32 result;
 
     work = GetCurrentTask();
-    result = work->mDoneCount == 2 ? 1 : 2;
+    result = work->mDoneCount == 2 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = SliceUpWaitEnd;

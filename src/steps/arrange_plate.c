@@ -80,7 +80,7 @@ void ArrangePlateExit(void) {
 
     cooking = GetCooking();
     DeleteAllTexts();
-    if (cooking->mCookMode == 1) {
+    if (cooking->mCookMode == COOK_MODE_RECIPE) {
         FreePicturesOfKind(PICTURE_KIND_SUB);
         FreePicturesWithoutFlags(0x2000);
         files = gArrangePlateFiles;
@@ -235,7 +235,7 @@ void ArrangePlatePlay(void) {
     if (IsPicturePressed(gArrangePlatePictures.mFinishPicture, FALSE) != FALSE) {
         PlaySoundEffect(1);
         SetPictureCell(gArrangePlatePictures.mFinishPicture, 0x16);
-        result = (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) != 0 ? 0 : 2;
+        result = (work->mFlags & ARRANGE_PLATE_FLAG_SINGLE_PLACED) != 0 ? STEP_RESULT_GOOD : STEP_RESULT_POOR;
         RecordStepResultWrapper(result);
         work->mUpdateCallback = ArrangePlateWaitEnd;
         return;
@@ -531,7 +531,7 @@ void ArrangePlateWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

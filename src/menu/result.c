@@ -45,7 +45,7 @@ void ResultInit(void) {
     ResultInitDisplay();
     ResultLoadBg();
     ResultLoad();
-    if (GetCooking()->mCookMode == 3) {
+    if (GetCooking()->mCookMode == COOK_MODE_MIX) {
         ResultLoadFood();
     }
     AddTask(AdvanceFadeIn, 0xff01);
@@ -129,7 +129,7 @@ void ResultLoadBg(void) {
          1},
     };
 
-    if (GetCooking()->mCookMode == 1) {
+    if (GetCooking()->mCookMode == COOK_MODE_RECIPE) {
         SetRecipeBgFileNumber(&backgrounds[0]);
         LoadBackground(&backgrounds[0], NULL);
     } else {
@@ -184,6 +184,17 @@ struct SteamArea gSteamAreas[6] = {
     {0x30, 0xa0, 0x6e, 4}, {0x4a, 0x6a, 0x46, 2}, {0, 0, 0, 1},
 };
 
+#define RESULT_STATE_SETUP 0
+#define RESULT_STATE_WAIT_FADE (-1)
+#define RESULT_STATE_WAIT_INTRO_ANIM (-2)
+#define RESULT_STATE_REVEAL_SCORE 1
+#define RESULT_STATE_TENS_DIGIT 2
+#define RESULT_STATE_ONES_DIGIT 3
+#define RESULT_STATE_RANK 4
+#define RESULT_STATE_WAIT_TOUCH 5
+#define RESULT_STATE_CLOSE 0x63
+#define RESULT_STATE_WAIT_CLOSE 0x64
+
 void AdvanceResult(void) {
     struct TouchPoint *touch;
     struct CookingState *cooking;
@@ -197,9 +208,10 @@ void AdvanceResult(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     switch (work->mState) {
-        case 0:
-            if (cooking->mExitCallback != NULL && (GetStepInfo(cooking->mStepId)->mGameKind == 0x38 ||
-                                                   GetStepInfo(cooking->mStepId)->mGameKind == 0x43)) {
+        case RESULT_STATE_SETUP:
+            if (cooking->mExitCallback != NULL &&
+                (GetStepInfo(cooking->mStepId)->mGameKind == GAME_KIND_ARRANGE_PLATE ||
+                 GetStepInfo(cooking->mStepId)->mGameKind == GAME_KIND_SANDWICH)) {
                 ShiftPictures(0x2000, 0, 0x10);
             }
             CreateResultPictures(work);
@@ -210,7 +222,7 @@ void AdvanceResult(void) {
             work->mScore = ComputeRecipeScore();
             work->mState = work->mState - 1;
             break;
-        case -1:
+        case RESULT_STATE_WAIT_FADE:
             if (IsFadingIn() != 0) {
                 return;
             }
@@ -226,16 +238,16 @@ void AdvanceResult(void) {
             }
             work->mState = work->mState - 1;
             break;
-        case -2:
+        case RESULT_STATE_WAIT_INTRO_ANIM:
             if (IsPictureAnimFinished(work->mPictures[9]) != TRUE) {
                 return;
             }
             SetPictureAnimSpeed(work->mPictures[1], 0x2000);
             SetPictureAnimSpeed(work->mPictures[2], 0x2000);
             PlaySoundEffect(5);
-            work->mState = 1;
+            work->mState = RESULT_STATE_REVEAL_SCORE;
             break;
-        case 1:
+        case RESULT_STATE_REVEAL_SCORE:
             if (IsPictureAnimFinished(work->mPictures[1]) != TRUE) {
                 return;
             }
@@ -257,7 +269,7 @@ void AdvanceResult(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case RESULT_STATE_TENS_DIGIT:
             if (IsPictureAnimFinished(work->mPictures[10]) != TRUE) {
                 return;
             }
@@ -272,7 +284,7 @@ void AdvanceResult(void) {
             }
             work->mState = work->mState + 1;
             break;
-        case 3:
+        case RESULT_STATE_ONES_DIGIT:
             if (IsPictureAnimFinished(work->mPictures[11]) != TRUE) {
                 return;
             }
@@ -280,28 +292,28 @@ void AdvanceResult(void) {
             PlacePicture(work->mOnesDigitPicture, 0xb8, 0x78, 0x1e);
             work->mState = work->mState + 1;
             break;
-        case 4:
+        case RESULT_STATE_RANK:
             if (IsPictureAnimFinished(work->mOnesDigitPicture) != TRUE) {
                 return;
             }
             AddTask(AdvanceResultRank, 0x10);
             work->mState = work->mState + 1;
             break;
-        case 5:
+        case RESULT_STATE_WAIT_TOUCH:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames >= 0x474) {
                 PlaySoundEffect(2);
                 work->mNextSceneFunc = RecipeSelectInit;
-                work->mState = 0x63;
+                work->mState = RESULT_STATE_CLOSE;
             }
             if (touch->mPressed != 1) {
                 return;
             }
             PlaySoundEffect(2);
             work->mNextSceneFunc = RecipeSelectInit;
-            work->mState = 0x63;
+            work->mState = RESULT_STATE_CLOSE;
             break;
-        case 0x63:
+        case RESULT_STATE_CLOSE:
             RestartPictureAnim(3, work->mPictures[1]);
             RestartPictureAnim(3, work->mPictures[2]);
             SetPictureAnimSpeed(work->mPictures[1], 0x2000);
@@ -309,7 +321,7 @@ void AdvanceResult(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 0x64:
+        case RESULT_STATE_WAIT_CLOSE:
             if (GetPictureAnimFrame(work->mPictures[1]) == 6 && work->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 work->mStateFrames = 1;
@@ -342,7 +354,7 @@ void CreateResultPictures(struct ResultWork *work) {
     SetPictureAnimSpeed(work->mPictures[2], 0);
     work->mPictures[3] = CreatePicture(PICTURE_KIND_3D_CELL, gResultFiles, 4, -1, 0);
     PlacePicture(work->mPictures[3], 0x80, 0x60, 1);
-    if (GetCooking()->mCookMode != 3) {
+    if (GetCooking()->mCookMode != COOK_MODE_MIX) {
         return;
     }
     work->mPictures[4] = CreatePicture(PICTURE_KIND_3D_CELL, &gResultFoodFiles, 0, -1, 0);
@@ -360,7 +372,7 @@ s32 PrintResultRecipeName(void) {
 
     cooking = GetCooking();
     DeleteTextsOfKind(PICTURE_KIND_SUB);
-    if (cooking->mCookMode == 3) {
+    if (cooking->mCookMode == COOK_MODE_MIX) {
         params = SetupTextParams(0x18);
         StrcpyWrapper(params->mString, GetMixName(cooking->mMixRecipeId, cooking->mBaseRecipeId));
         return CreateTextFromTable(0x18, &gResultFiles[6]);
@@ -387,6 +399,11 @@ void StartResultEffects(s32 score) {
     } while (effectIndex < effectCount);
 }
 
+#define RESULT_EFFECT_SETUP 0
+#define RESULT_EFFECT_DELAY 1
+#define RESULT_EFFECT_PLAYING 2
+#define RESULT_EFFECT_PAUSE 3
+
 void AdvanceResultEffect(void) {
     struct ResultEffectWork *work;
     s32 state;
@@ -399,7 +416,7 @@ void AdvanceResultEffect(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case RESULT_EFFECT_SETUP:
             waitRange = work->mCount * 0x1e;
             waitRandom = GetRandomState();
             waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;
@@ -414,7 +431,7 @@ void AdvanceResultEffect(void) {
             work->mTimer = (u16) ((u32) ((delayRandom->mValue >> 0x10) * 0x78) >> 0x10);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case RESULT_EFFECT_DELAY:
             work->mTimer = work->mTimer - 1;
             if (work->mTimer >= 0) {
                 return;
@@ -424,7 +441,7 @@ void AdvanceResultEffect(void) {
             RandomizePictureAnimTime(work->mPictures[work->mIndex]);
             work->mState = work->mState + 1;
             break;
-        case 2:
+        case RESULT_EFFECT_PLAYING:
             if (IsPictureAnimFinished(work->mPictures[work->mIndex]) != TRUE) {
                 return;
             }
@@ -433,7 +450,7 @@ void AdvanceResultEffect(void) {
             work->mTimer = (u16) ((u32) ((replayRandom->mValue >> 0x10) * 0x78) >> 0x10);
             work->mState = work->mState + 1;
             break;
-        case 3:
+        case RESULT_EFFECT_PAUSE:
             work->mTimer = work->mTimer - 1;
             if (work->mTimer >= 0) {
                 return;
@@ -458,6 +475,13 @@ s32 ComputeResultEffectX(struct ResultEffectWork *work) {
     return left + work->mIndex * spacing;
 }
 
+#define RESULT_RANK_SETUP 0
+#define RESULT_RANK_POP_IN 1
+#define RESULT_RANK_POP_OUT 2
+#define RESULT_RANK_SHOWN 3
+#define RESULT_RANK_DONE 4
+#define RESULT_RANK_REMOVE 0x63
+
 void AdvanceResultRank(void) {
     struct ResultWork *work;
     s32 state;
@@ -481,11 +505,11 @@ void AdvanceResultRank(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case RESULT_RANK_SETUP:
             rank = GetScoreRank(1, GetCooking()->mRecipeId);
             if (rank > 2) {
                 PlaySoundEffect(0x12);
-                work->mState = 0x63;
+                work->mState = RESULT_RANK_REMOVE;
                 return;
             }
             work->mPictures[9] = CreatePicture(PICTURE_KIND_SUB, &gResultFiles[5], -1, rank + 3, PICTURE_SCALED);
@@ -503,7 +527,7 @@ void AdvanceResultRank(void) {
             }
             work->mState++;
             break;
-        case 1:
+        case RESULT_RANK_POP_IN:
             work->mStateFrames++;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -528,9 +552,9 @@ void AdvanceResultRank(void) {
             full = work->mPictures[9];
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = RESULT_RANK_SHOWN;
             break;
-        case 2:
+        case RESULT_RANK_POP_OUT:
             work->mStateFrames++;
             hideFrames = work->mStateFrames;
             if (hideFrames <= 2) {
@@ -551,9 +575,9 @@ void AdvanceResultRank(void) {
             gone = work->mPictures[9];
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = RESULT_RANK_REMOVE;
             break;
-        case 3:
+        case RESULT_RANK_SHOWN:
             if (IsPictureAnimFinished(work->mPictures[9]) != TRUE) {
                 return;
             }
@@ -565,9 +589,9 @@ void AdvanceResultRank(void) {
             work->mPictures[10]->mAlpha = 0xb;
             work->mState++;
             break;
-        case 4:
+        case RESULT_RANK_DONE:
             break;
-        case 0x63:
+        case RESULT_RANK_REMOVE:
             FreePictureAndClearPointer((&work->mPictures[9]));
             FreePictureAndClearPointer((&work->mPictures[10]));
             FreePictureAndClearPointer((&work->mPictures[11]));
@@ -587,7 +611,7 @@ void *StartSteam(struct PictureFiles *files) {
     struct Recipe *recipe;
 
     cooking = GetCooking();
-    if (GetCooking()->mCookMode == 1) {
+    if (GetCooking()->mCookMode == COOK_MODE_RECIPE) {
         recipe = cooking->mRecipe;
         kind = recipe->mSteamAreaIndex;
         if (kind == STEAM_AREA_NONE) {
@@ -601,7 +625,7 @@ void *StartSteam(struct PictureFiles *files) {
     puffIndex = 0;
     if (puffCount > 0) {
         do {
-            if (GetCooking()->mCookMode == 3) {
+            if (GetCooking()->mCookMode == COOK_MODE_MIX) {
                 puffWork = (struct SteamPuffWork *) AddTask(AdvanceSteamGrowPuff, 0x10);
             } else {
                 puffWork = (struct SteamPuffWork *) AddTask(AdvanceSteamPuff, 0x10);
@@ -614,6 +638,13 @@ void *StartSteam(struct PictureFiles *files) {
     }
     return &gSteamGrowPuffsEnabled;
 }
+
+#define STEAM_PUFF_SETUP 0
+#define STEAM_PUFF_FIRST_WAIT (-2)
+#define STEAM_PUFF_START (-1)
+#define STEAM_PUFF_PLAYING 1
+#define STEAM_PUFF_PAUSE 9
+#define STEAM_PUFF_REMOVE 0x63
 
 void AdvanceSteamPuff(void) {
     struct SteamPuffWork *work;
@@ -629,23 +660,23 @@ void AdvanceSteamPuff(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case STEAM_PUFF_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, work->mFiles, -1, 0, PICTURE_SCALED);
             work->mPicture->mPriority = 0xa;
             work->mPicture->mAlpha = 0x14;
             waitRandom = GetRandomState();
             waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;
             work->mWaitFrameCount = (u16) ((u32) ((waitRandom->mValue >> 0x10) * 0x10e) >> 0x10);
-            work->mState = -2;
+            work->mState = STEAM_PUFF_FIRST_WAIT;
             break;
-        case -2:
+        case STEAM_PUFF_FIRST_WAIT:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > work->mWaitFrameCount) {
                 work->mStateFrames = 0;
-                work->mState = -1;
+                work->mState = STEAM_PUFF_START;
             }
             break;
-        case -1:
+        case STEAM_PUFF_START:
             SetPictureAnimSpeed(work->mPicture, 0x800);
             xRange = gSteamAreas[work->mAreaIndex].mWidth;
             xRandom = GetRandomState();
@@ -661,10 +692,10 @@ void AdvanceSteamPuff(void) {
             yRandom->mValue = yRandom->mMultiplier * yRandom->mValue + yRandom->mIncrement;
             work->mPicture->mY =
                 gSteamAreas[work->mAreaIndex].mY - (u16) ((u32) ((yRandom->mValue >> 0x10) * 0x14) >> 0x10);
-            work->mState = 1;
+            work->mState = STEAM_PUFF_PLAYING;
             work->mStateFrames = 0;
             break;
-        case 1:
+        case STEAM_PUFF_PLAYING:
             work->mPicture->mAlpha = GetPictureAnimFrame(work->mPicture);
             if (IsPictureAnimFinished(work->mPicture) != TRUE) {
                 return;
@@ -673,22 +704,29 @@ void AdvanceSteamPuff(void) {
             endRandom->mValue = endRandom->mMultiplier * endRandom->mValue + endRandom->mIncrement;
             work->mWaitFrameCount = (u16) ((u32) ((endRandom->mValue >> 0x10) * 0x10e) >> 0x10);
             work->mStateFrames = 0;
-            work->mState = 9;
+            work->mState = STEAM_PUFF_PAUSE;
             break;
-        case 9:
+        case STEAM_PUFF_PAUSE:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= work->mWaitFrameCount) {
                 return;
             }
             RestartPictureAnim(1, work->mPicture);
-            work->mState = -1;
+            work->mState = STEAM_PUFF_START;
             break;
-        case 0x63:
+        case STEAM_PUFF_REMOVE:
             FreePictureAndClearPointer((&work->mPicture));
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define GROW_PUFF_SETUP 0
+#define GROW_PUFF_FIRST_WAIT (-2)
+#define GROW_PUFF_START (-1)
+#define GROW_PUFF_GROWING 1
+#define GROW_PUFF_PAUSE 9
+#define GROW_PUFF_REMOVE 0x63
 
 void AdvanceSteamGrowPuff(void) {
     struct SteamPuffWork *work;
@@ -705,27 +743,27 @@ void AdvanceSteamGrowPuff(void) {
 
     work = GetCurrentTask();
     if (gSteamGrowPuffsEnabled == FALSE) {
-        work->mState = 0x63;
+        work->mState = GROW_PUFF_REMOVE;
     }
     state = work->mState;
     switch (state) {
-        case 0:
+        case GROW_PUFF_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, work->mFiles, 0, -1, PICTURE_SCALED);
             work->mPicture->mPriority = 0x28;
             waitRandom = GetRandomState();
             waitRandom->mValue = waitRandom->mMultiplier * waitRandom->mValue + waitRandom->mIncrement;
             work->mWaitFrameCount = (u16) ((u32) ((waitRandom->mValue >> 0x10) * 0x168) >> 0x10);
             work->mPicture->mAlpha = 0;
-            work->mState = -2;
+            work->mState = GROW_PUFF_FIRST_WAIT;
             break;
-        case -2:
+        case GROW_PUFF_FIRST_WAIT:
             work->mStateFrames++;
             if (work->mStateFrames > work->mWaitFrameCount) {
                 work->mStateFrames = 0;
-                work->mState = -1;
+                work->mState = GROW_PUFF_START;
             }
             break;
-        case -1:
+        case GROW_PUFF_START:
             work->mPicture->mScaleX = 0;
             work->mPicture->mScaleY = 0;
             xRandom = GetRandomState();
@@ -736,10 +774,10 @@ void AdvanceSteamGrowPuff(void) {
             work->mPicture->mY = (u16) ((u32) ((yRandom->mValue >> 0x10) * 0x60) >> 0x10) + 0x30;
             work->mPicture->mAlpha = 0x1f;
             work->mPicture->mAlpha = 0x10;
-            work->mState = 1;
+            work->mState = GROW_PUFF_GROWING;
             work->mStateFrames = 0;
             break;
-        case 1:
+        case GROW_PUFF_GROWING:
             work->mStateFrames++;
             frames = work->mStateFrames;
             if (frames < 0x5a) {
@@ -758,15 +796,15 @@ void AdvanceSteamGrowPuff(void) {
             endRandom->mValue = endRandom->mMultiplier * endRandom->mValue + endRandom->mIncrement;
             work->mWaitFrameCount = (u16) ((u32) ((endRandom->mValue >> 0x10) * 0x10e) >> 0x10);
             work->mStateFrames = 0;
-            work->mState = 9;
+            work->mState = GROW_PUFF_PAUSE;
             break;
-        case 9:
+        case GROW_PUFF_PAUSE:
             work->mStateFrames++;
             if (work->mStateFrames > work->mWaitFrameCount) {
-                work->mState = -1;
+                work->mState = GROW_PUFF_START;
             }
             break;
-        case 0x63:
+        case GROW_PUFF_REMOVE:
             FreePictureAndClearPointer((&work->mPicture));
             work->mRemoveRequested = TRUE;
             break;

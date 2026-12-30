@@ -19,6 +19,11 @@ extern struct CaptionTask *gCaptionTask;
 extern struct Picture *gCaptionPicture;
 extern s32 gCaptionText;
 
+// Heat level, from where the knob sits on its track.
+#define HEAT_KNOB_RIGHT 0
+#define HEAT_KNOB_MIDDLE 1
+#define HEAT_KNOB_LEFT 2
+
 BOOL UpdateHeatKnob(struct Picture **pictures, s16 *level, s32 prevLevel, s32 heatFirst, s32 trackIndex, s32 knobIndex);
 struct CaptionTask *CreateCaption(void *files, void *fontFiles);
 void ShowCaption(u8 *text);

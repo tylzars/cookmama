@@ -253,13 +253,13 @@ void BeatEggPlay(void) {
     if (GetClockState() == CLOCK_TIME_UP || (work->mTurnCount >= 0x1f && work->mSplashCount == 0) ||
         work->mSplashCount >= 0x28) {
         if (work->mSplashCount >= 0x28) {
-            value = 2;
+            value = STEP_RESULT_POOR;
         } else if (work->mTurnCount >= 0x1f && work->mSplashCount == 0) {
-            value = 0;
+            value = STEP_RESULT_GOOD;
         } else if (work->mTurnCount >= 0x14) {
-            value = 1;
+            value = STEP_RESULT_FAIR;
         } else {
-            value = 2;
+            value = STEP_RESULT_POOR;
         }
         work->mFlags |= BEAT_EGG_ENDED;
         RecordStepResultWrapper(value);
@@ -436,7 +436,7 @@ void BeatEggWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

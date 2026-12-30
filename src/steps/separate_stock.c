@@ -178,18 +178,18 @@ void AdvanceSeparateStock(void) {
             break;
         case SEPARATE_STOCK_STATE_GRADE:
             SetClockState(CLOCK_STOPPED);
-            grade = 0;
+            grade = STEP_RESULT_GOOD;
             score = gSeparateStockScore;
             if (score < 7500.0) {
-                grade = 2;
+                grade = STEP_RESULT_POOR;
             } else if (score < 9500.0) {
-                grade = 1;
+                grade = STEP_RESULT_FAIR;
             }
             RecordStepResult(grade);
             work->mState = work->mState + 1;
             break;
         case SEPARATE_STOCK_STATE_WAIT_END:
-            if (GetStepStatus() == 3) {
+            if (GetStepStatus() == STEP_STATUS_DONE) {
                 gSeparateStockNextScene = AdvanceCooking;
                 work->mState = SEPARATE_STOCK_STATE_DONE;
             }

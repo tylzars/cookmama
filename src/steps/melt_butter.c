@@ -239,11 +239,11 @@ void MeltButterPlay(void) {
             }
         }
         if (coveredCount >= 0x4f) {
-            RecordStepResultWrapper(0);
+            RecordStepResultWrapper(STEP_RESULT_GOOD);
         } else if (coveredCount >= 0x28) {
-            RecordStepResultWrapper(1);
+            RecordStepResultWrapper(STEP_RESULT_FAIR);
         } else {
-            RecordStepResultWrapper(2);
+            RecordStepResultWrapper(STEP_RESULT_POOR);
         }
         SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = MeltButterWaitEnd;
@@ -304,11 +304,11 @@ void MeltButterPlay(void) {
             }
         }
         if (coveredCount >= 0x4f) {
-            RecordStepResultWrapper(0);
+            RecordStepResultWrapper(STEP_RESULT_GOOD);
         } else if (coveredCount >= 0x28) {
-            RecordStepResultWrapper(1);
+            RecordStepResultWrapper(STEP_RESULT_FAIR);
         } else {
-            RecordStepResultWrapper(2);
+            RecordStepResultWrapper(STEP_RESULT_POOR);
         }
         work->mFlags |= MELT_BUTTER_USED_UP;
         SetClockState(CLOCK_STOPPED);
@@ -339,7 +339,7 @@ void MeltButterWaitEnd(void) {
             shrunk->mScaleY = shrunk->mScaleX;
         }
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

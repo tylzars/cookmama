@@ -33,6 +33,21 @@ extern struct PictureFiles gInfoMenuFiles[7];
 #define INFO_MENU_PICK_SEND_DEMO 1
 #define INFO_MENU_PICK_INITIALIZE 2
 #define INFO_MENU_PICK_SINGLE_STEP 3
+// The list screen's state, shared by its tasks.
+#define INFO_SCREEN_LIST 0
+#define INFO_SCREEN_OPENING 1
+#define INFO_SCREEN_RECIPE 2
+#define INFO_SCREEN_CLOSING 3
+#define INFO_SCREEN_SWITCHING 4
+#define INFO_SCREEN_REOPENING 5
+#define INFO_SCREEN_LEAVING 6
+
+// Which button a button task is.
+#define INFO_BUTTON_NO 0
+#define INFO_BUTTON_PRACTICE 1
+#define INFO_BUTTON_YES 2
+#define INFO_BUTTON_BACK 3
+
 void AdvanceInfoMenuButton(void);
 
 void PrintInfoMenuPrompt(void);

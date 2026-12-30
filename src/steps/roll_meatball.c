@@ -57,7 +57,7 @@ void RollMeatballInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gRollMeatballNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 0x14;
     }
     RollMeatballLoadScreen();
@@ -146,7 +146,7 @@ void RollMeatballStart(void) {
     work = GetCurrentTask();
     PrintStepTitle(&gRollMeatballFiles[3]);
     AddTask(InitClock, 0x15);
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x708);
@@ -199,7 +199,7 @@ void RollMeatballPlay(void) {
     work = GetCurrentTask();
     gRollMeatballStateFuncs[work->mState]();
     if (GetClockState() != CLOCK_TIME_UP || work->mState != 0) {
-        if (GetCooking()->mCookMode == 4) {
+        if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
             return;
         }
         if (work->mDoneCount != 0xa) {
@@ -218,23 +218,23 @@ void RollMeatballWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mDoneCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             doneCount = work->mDoneCount;
             if (doneCount == 0xa) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (doneCount >= 8) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gRollMeatballNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
@@ -347,7 +347,7 @@ void AdvanceRollMeatballSlideOut(void) {
     work->mState = 0;
     work->mStateFrames = work->mState;
     work->mPieceHandle = work->mStateFrames;
-    if (GetCooking()->mCookMode != 4 && work->mDoneCount >= 0xa) {
+    if (GetCooking()->mCookMode != COOK_MODE_SINGLE_STEP && work->mDoneCount >= 0xa) {
         return;
     }
     ShowYajiAnim0(0xb8, 0x60);
@@ -406,7 +406,7 @@ void AdvanceRollMeatballPiece(void) {
     work->mWork->mPieceHandle = work->mIndex + 1;
     ShowYaji(0x40, 0x68, 4, -1);
     work->mWork->mBallPicture->mAlpha = 0x1f;
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         return;
     }
     work->mPicture->mAlpha = 0;

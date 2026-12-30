@@ -57,7 +57,7 @@ void MakeShapeInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gMakeShapeNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 0xf;
     }
     MakeShapeLoadScreen();
@@ -157,7 +157,7 @@ void MakeShapeStart(void) {
     work = GetCurrentTask();
     PrintStepTitle(&gMakeShapeFiles[3]);
     AddTask(InitClock, 0x15);
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x5dc);
@@ -292,7 +292,7 @@ void MakeShapePlay(void) {
         }
     } else if (state == MAKE_SHAPE_FINISH) {
         if (work->mStateFrames == 0) {
-            if (GetCooking()->mCookMode == 4) {
+            if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
                 SetPictureAnim(work->mRightHandPicture, 4);
                 work->mTossCount = 1;
             } else if (work->mShapeCount < 4) {
@@ -322,7 +322,7 @@ void MakeShapePlay(void) {
             ShowYaji(0xc0, 0x60, -2, -1);
         }
     }
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         if (GetClockState() == CLOCK_TIME_UP && work->mState < MAKE_SHAPE_THROW) {
             done = TRUE;
         }
@@ -351,23 +351,23 @@ void MakeShapeWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mShapeCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             shapes = work->mShapeCount;
             if (shapes == 5) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (shapes >= 4) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gMakeShapeNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
@@ -405,7 +405,7 @@ void AdvanceMakeShapePiece(void) {
     struct MakeShapePieceWork *work;
 
     work = GetCurrentTask();
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         return;
     }
     if (work->mWork->mShapeCount != work->mIndex) {

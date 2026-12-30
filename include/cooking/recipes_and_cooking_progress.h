@@ -70,7 +70,14 @@ struct RecipeTexts {
     /* 0 */ struct RecipeText mLanguages[5];
 };
 
-// A recipe. mStepIds ends with 0; an id above 0x129 is a recipe change entry (id - 0x129).
+// Recipe change entries of Recipe.mStepIds: the change index is the step id minus this.
+#define RECIPE_CHANGE_ID_BASE 0x129
+
+// Recipe.mMixGroup: which pick of a mixed dish the recipe can be.
+#define MIX_GROUP_BASE 1
+#define MIX_GROUP_WITH 2
+
+// A recipe. mStepIds ends with 0.
 struct Recipe {
     /* 00 */ char *mNumber;
     /* 04 */ char *mName;

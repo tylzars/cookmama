@@ -178,7 +178,7 @@ void PanFryEggStart(void) {
     work->mFlags = 0;
     work->mNoteFrames = 0;
     work->mPressTimer = 0;
-    work->mHeatLevel = 2;
+    work->mHeatLevel = HEAT_KNOB_LEFT;
     work->mTargetHeatLevel = work->mHeatLevel;
     work->mSpawnedCount = 0;
     work->mNoteCount = 0xb;
@@ -379,17 +379,17 @@ void PanFryEggPlay(void) {
         }
         if (UpdateHeatKnob(gPanFryEggPictures.mPictures, &work->mHeatLevel, oldHeatLevel, 0x35, 0x3e, 0x3f) == TRUE &&
             (work->mFlags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
-            if (oldHeatLevel == 0) {
+            if (oldHeatLevel == HEAT_KNOB_RIGHT) {
                 StopSound(0x26);
-            } else if (oldHeatLevel == 1) {
+            } else if (oldHeatLevel == HEAT_KNOB_MIDDLE) {
                 StopSound(0x27);
             } else {
                 StopSound(0x28);
             }
             heatLevel = work->mHeatLevel;
-            if (heatLevel == 0) {
+            if (heatLevel == HEAT_KNOB_RIGHT) {
                 PlaySoundEffect(0x26);
-            } else if (heatLevel == 1) {
+            } else if (heatLevel == HEAT_KNOB_MIDDLE) {
                 PlaySoundEffect(0x27);
             } else {
                 PlaySoundEffect(0x28);
@@ -535,22 +535,22 @@ void PanFryEggPlay(void) {
                                 }
                                 break;
                             case PANFRYEGG_NOTE_HEAT_ZERO:
-                                if (work->mHeatLevel == 0) {
+                                if (work->mHeatLevel == HEAT_KNOB_RIGHT) {
                                     isHit = TRUE;
                                 }
-                                work->mTargetHeatLevel = 0;
+                                work->mTargetHeatLevel = HEAT_KNOB_RIGHT;
                                 break;
                             case PANFRYEGG_NOTE_HEAT_ONE:
-                                if (work->mHeatLevel == 1) {
+                                if (work->mHeatLevel == HEAT_KNOB_MIDDLE) {
                                     isHit = TRUE;
                                 }
-                                work->mTargetHeatLevel = 1;
+                                work->mTargetHeatLevel = HEAT_KNOB_MIDDLE;
                                 break;
                             case PANFRYEGG_NOTE_HEAT_TWO:
-                                if (work->mHeatLevel == 2) {
+                                if (work->mHeatLevel == HEAT_KNOB_LEFT) {
                                     isHit = TRUE;
                                 }
-                                work->mTargetHeatLevel = 2;
+                                work->mTargetHeatLevel = HEAT_KNOB_LEFT;
                                 break;
                         }
                         if (isHit == TRUE) {
@@ -580,7 +580,7 @@ void PanFryEggPlay(void) {
                     PlaySoundEffect(0xa);
                     if ((u16) (s16) (gPanFryEggNoteList->mNotes[note].mKind - PANFRYEGG_NOTE_ADD_EGG) <=
                         PANFRYEGG_NOTE_TOSS - PANFRYEGG_NOTE_ADD_EGG) {
-                        RecordStepResultWrapper(2);
+                        RecordStepResultWrapper(STEP_RESULT_POOR);
                         work->mUpdateCallback = PanFryEggWaitEnd;
                         return;
                     }
@@ -590,7 +590,8 @@ void PanFryEggPlay(void) {
                     FreePictureAndClearPointer((struct Picture **) &gPanFryEggPictures.mPictures[barSlot]);
                     work->mFirstNoteIndex = work->mFirstNoteIndex + 1;
                     if (work->mFirstNoteIndex >= work->mNoteCount) {
-                        RecordStepResultWrapper((work->mFlags & PANFRYEGG_FLAG_MISTAKE) != 0 ? 1 : 0);
+                        RecordStepResultWrapper((work->mFlags & PANFRYEGG_FLAG_MISTAKE) != 0 ? STEP_RESULT_FAIR
+                                                                                             : STEP_RESULT_GOOD);
                         work->mFlags |= PANFRYEGG_FLAG_FINISHED;
                         work->mUpdateCallback = PanFryEggWaitEnd;
                         return;
@@ -668,7 +669,7 @@ void PanFryEggCheckToss(void) {
     if (touchY <= gPanFryEggTossGrabY - 0x96) {
         flags = work->mFlags;
         if ((flags & PANFRYEGG_FLAG_GRABBED) != 0 && (flags & PANFRYEGG_FLAG_HAS_FOOD) != 0) {
-            RecordStepResultWrapper(2);
+            RecordStepResultWrapper(STEP_RESULT_POOR);
             FreePictureAndClearPointer(&gPanFryEggPictures.mTossGuidePicture);
             work->mUpdateCallback = PanFryEggThrowPan;
             work->mFlags = work->mFlags | PANFRYEGG_FLAG_THROWN;
@@ -933,9 +934,9 @@ void AdvancePanFryEggDrop(void) {
             *flags = *flags | PANFRYEGG_FLAG_HAS_FOOD;
             gPanFryEggPictures.mDropPicture->mY = -0x32;
             heatLevel = *drop->mHeatLevel;
-            if (heatLevel == 0) {
+            if (heatLevel == HEAT_KNOB_RIGHT) {
                 PlaySoundEffect(0x26);
-            } else if (heatLevel == 1) {
+            } else if (heatLevel == HEAT_KNOB_MIDDLE) {
                 PlaySoundEffect(0x27);
             } else {
                 PlaySoundEffect(0x28);
@@ -1007,7 +1008,7 @@ void PanFryEggWaitEnd(void) {
             food->mY = foodY + 2;
         }
     }
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

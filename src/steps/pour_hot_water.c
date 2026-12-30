@@ -287,10 +287,10 @@ void PourHotWaterSetResult(void) {
     work = GetCurrentTask();
     level = work->mLevel;
     if (level >= 7) {
-        result = 2;
+        result = STEP_RESULT_POOR;
     } else {
         goal = work->mGoalLevel;
-        result = level <= goal - 4 || goal + 4 <= level ? 2 : level <= goal - 1 || goal + 1 <= level;
+        result = level <= goal - 4 || goal + 4 <= level ? STEP_RESULT_POOR : level <= goal - 1 || goal + 1 <= level;
     }
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
@@ -302,7 +302,7 @@ void PourHotWaterWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

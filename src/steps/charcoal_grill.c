@@ -56,7 +56,7 @@ void CharcoalGrillInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gCharcoalGrillNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 0x28;
         gCharcoalGrillVariant = 0;
     } else {
@@ -157,7 +157,7 @@ void CharcoalGrillStart(void) {
     work = GetCurrentTask();
     PrintStepTitle(&gCharcoalGrillFiles[3]);
     AddTask(InitClock, 0x15);
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         SetClockFrameCount(0xe10);
     } else {
         SetClockFrameCount(0x960);
@@ -490,7 +490,7 @@ void AdvanceCharcoalGrillLift(void) {
         }
         doneGrill = work->mWork;
         doneGrill->mFinishedCount = doneGrill->mFinishedCount + 1;
-        if (GetCooking()->mCookMode == 4) {
+        if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
             return;
         }
         nextGrill = work->mWork;
@@ -619,7 +619,7 @@ void CharcoalGrillPlay(void) {
     work = GetCurrentTask();
     GetTouch();
     isOver = FALSE;
-    if (GetCooking()->mCookMode != 4 && work->mFinishedCount == work->mFoodCount) {
+    if (GetCooking()->mCookMode != COOK_MODE_SINGLE_STEP && work->mFinishedCount == work->mFoodCount) {
         isOver = TRUE;
     }
     if (GetClockState() != CLOCK_TIME_UP && isOver != TRUE) {
@@ -639,27 +639,27 @@ void CharcoalGrillWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mStateFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = work->mGrilledCount;
-            cooking->mStage.mOutcome = 2;
-            RecordStepResult(0);
+            cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
+            RecordStepResult(STEP_RESULT_GOOD);
         } else {
             target = work->mFoodCount;
             grilled = work->mGrilledCount;
             if (grilled == target) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
                 scaled = target << 3;
                 if (grilled >= scaled / 0xa) {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 } else {
-                    RecordStepResult(2);
+                    RecordStepResult(STEP_RESULT_POOR);
                 }
             }
         }
     }
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gCharcoalGrillNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

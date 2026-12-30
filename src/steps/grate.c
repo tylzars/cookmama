@@ -42,7 +42,7 @@ void GrateInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gGrateNextScene = NULL;
-    if (cooking->mCookMode == 4) {
+    if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
         cooking->mStage.mStageCount = 3;
         gGrateVariant = 1;
     } else {
@@ -253,7 +253,7 @@ void GrateDragFood(void) {
         food->mX = foodX;
         moveX = foodX - prevX;
         if (work->mPileAmount != 0x200) {
-            if (cooking->mCookMode == 4) {
+            if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
                 stage = cooking->mStage.mStageIndex;
                 amount = (moveX < 0 ? -moveX : moveX) / (stage + 4);
                 work->mPileAmount = amount * (stage + 1) + work->mPileAmount;
@@ -321,34 +321,34 @@ void GrateWaitEnd(void) {
     work = GetCurrentTask();
     cooking = GetCooking();
     if (work->mEndFrames == 0) {
-        if (cooking->mCookMode == 4) {
+        if (cooking->mCookMode == COOK_MODE_SINGLE_STEP) {
             cooking->mStage.mPoints = cooking->mStage.mStageIndex;
             if (work->mGratedAmount >= work->mGoalAmount) {
                 if (cooking->mStage.mStageIndex == cooking->mStage.mStageCount - 1) {
-                    cooking->mStage.mOutcome = 2;
+                    cooking->mStage.mOutcome = STAGE_OUTCOME_CLEARED;
                 }
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
-                cooking->mStage.mOutcome = 1;
-                RecordStepResult(2);
+                cooking->mStage.mOutcome = STAGE_OUTCOME_OVER;
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
             goal = work->mGoalAmount;
             grated = work->mGratedAmount;
             if (grated == goal) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else {
                 scaledGoal = goal << 3;
                 if (grated >= scaledGoal / 0xa) {
-                    RecordStepResult(1);
+                    RecordStepResult(STEP_RESULT_FAIR);
                 } else {
-                    RecordStepResult(2);
+                    RecordStepResult(STEP_RESULT_POOR);
                 }
             }
         }
     }
     work->mEndFrames = work->mEndFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gGrateNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }

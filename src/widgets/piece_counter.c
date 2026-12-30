@@ -110,7 +110,7 @@ void CreatePieceCounterPictures(void) {
     picture->mX = 0x80;
     picture->mY = 0x60;
     picture->mPriority = 1;
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         picture = CreatePicture(PICTURE_KIND_SUB, &gPieceCounterFiles, 0, -1, 0);
         picture->mX = 0x28;
         picture->mY = 0x8c;
@@ -161,7 +161,7 @@ void IncrementPieceCounter(void) {
     if (gPieceCounterWork->mMode == PIECE_COUNTER_HIDDEN) {
         return;
     }
-    if (GetCooking()->mCookMode == 4) {
+    if (GetCooking()->mCookMode == COOK_MODE_SINGLE_STEP) {
         if (gPieceCounterWork->mCount < 0x63) {
             gPieceCounterWork->mCount++;
         }

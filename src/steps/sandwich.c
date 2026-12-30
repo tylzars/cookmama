@@ -69,7 +69,7 @@ void SandwichExit(void) {
 
     cooking = GetCooking();
     DeleteAllTexts();
-    if (cooking->mCookMode == 1) {
+    if (cooking->mCookMode == COOK_MODE_RECIPE) {
         FreePicturesOfKind(PICTURE_KIND_SUB);
         FreePicturesWithoutFlags(0x2000);
         releasedFiles = gSandwichFiles;
@@ -220,7 +220,7 @@ void SandwichPlay(void) {
     if (IsPicturePressed(gSandwichPictures.mFinishPicture, 0) != 0) {
         PlaySoundEffect(1);
         SetPictureCell(gSandwichPictures.mFinishPicture, 0xe);
-        RecordStepResultWrapper(work->mLayerCount >= 2 ? 0 : 2);
+        RecordStepResultWrapper(work->mLayerCount >= 2 ? STEP_RESULT_GOOD : STEP_RESULT_POOR);
         work->mUpdateCallback = SandwichWaitEnd;
         return;
     }
@@ -348,7 +348,7 @@ void SandwichWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

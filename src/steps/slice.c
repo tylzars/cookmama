@@ -220,7 +220,7 @@ void SlicePlay(void) {
     work = GetCurrentTask();
     touch = GetTouch();
     if (GetClockState() == CLOCK_TIME_UP) {
-        RecordStepResultWrapper(2);
+        RecordStepResultWrapper(STEP_RESULT_POOR);
         SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = SliceWaitEnd;
         return;
@@ -255,7 +255,7 @@ void SlicePlay(void) {
             work->mCutCount = work->mCutCount + 1;
             nextIndex = work->mCutCount;
             if (nextIndex >= gSliceLayouts[gSliceVariant].mCutCount) {
-                RecordStepResultWrapper(0);
+                RecordStepResultWrapper(STEP_RESULT_GOOD);
                 work->mUpdateCallback = SliceWaitEnd;
                 return;
             }
@@ -314,7 +314,7 @@ void SliceWaitEnd(void) {
     struct SliceWork *work;
 
     work = GetCurrentTask();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

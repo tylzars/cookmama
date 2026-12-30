@@ -205,7 +205,7 @@ void AddToppingsWaitCenterPicture(void) {
     work = GetCurrentTask();
     if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
         SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
-        RecordStepResultWrapper(2);
+        RecordStepResultWrapper(STEP_RESULT_POOR);
         *work = AddToppingsWaitEnd;
         return;
     }
@@ -228,7 +228,7 @@ void AddToppingsShowButtons(void) {
     work = GetCurrentTask();
     if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
         SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
-        RecordStepResultWrapper(2);
+        RecordStepResultWrapper(STEP_RESULT_POOR);
         work->mUpdateCallback = AddToppingsWaitEnd;
         return;
     }
@@ -266,7 +266,7 @@ void AddToppingsPlay(void) {
     if (IsPicturePressed(gAddToppingsPictures[0x1e], FALSE) != FALSE) {
         PlaySoundEffect(1);
         SetPictureCell(gAddToppingsPictures[0x1e], 0xf);
-        result = work->mPlacedCount > 0 ? 0 : 2;
+        result = work->mPlacedCount > 0 ? STEP_RESULT_GOOD : STEP_RESULT_POOR;
         RecordStepResultWrapper(result);
         work->mUpdateCallback = AddToppingsWaitEnd;
         return;
@@ -516,7 +516,7 @@ void AddToppingsWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

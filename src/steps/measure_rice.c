@@ -521,9 +521,9 @@ void MeasureRiceSetResult(void) {
     work = GetCurrentTask();
     poured = work->mPouredAmount;
     goal = work->mGoalAmount;
-    result = (goal == poured && (work->mFlags & MEASURE_RICE_MISSED) == 0) ? 0
-             : (goal - 2 <= poured && poured <= goal + 5)                  ? 1
-                                                                           : 2;
+    result = (goal == poured && (work->mFlags & MEASURE_RICE_MISSED) == 0) ? STEP_RESULT_GOOD
+             : (goal - 2 <= poured && poured <= goal + 5)                  ? STEP_RESULT_FAIR
+                                                                           : STEP_RESULT_POOR;
     RecordStepResultWrapper(result);
     SetClockState(CLOCK_STOPPED);
     work->mUpdateCallback = MeasureRiceWaitEnd;
@@ -534,7 +534,7 @@ void MeasureRiceWaitEnd(void) {
 
     work = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

@@ -173,7 +173,7 @@ void InitInfoMenu(void) {
     gInfoMenuPick = INFO_MENU_PICK_NONE;
     gInfoMenuSelectedRecipe = 0;
     gInfoMenuCloseRequested = FALSE;
-    gInfoMenuState = 0;
+    gInfoMenuState = INFO_SCREEN_LIST;
     BuildSingleStepTable();
     InitInfoMenuDisplay();
     LoadInfoMenuBackgrounds();
@@ -306,6 +306,13 @@ void AdvanceInfoMenuScroll(void) {
     *(volatile s32 *) 0x400001c = 0x1ff & (mainScroll / 4);
 }
 
+#define INFO_MENU_STATE_SETUP 0
+#define INFO_MENU_STATE_WAIT_FADE 1
+#define INFO_MENU_STATE_OPEN 2
+#define INFO_MENU_STATE_SHOWN 0xa
+#define INFO_MENU_STATE_CLOSE 0x4d
+#define INFO_MENU_STATE_SEND_DEMO 0x58
+
 void AdvanceInfoMenu(void) {
     struct InfoMenuWork *task;
     struct CookingState *cooking;
@@ -315,17 +322,17 @@ void AdvanceInfoMenu(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     switch (task->mState) {
-        case 0:
-            cooking->mStepStatus = 0;
-            gInfoMenuState = 1;
+        case INFO_MENU_STATE_SETUP:
+            cooking->mStepStatus = STEP_STATUS_IDLE;
+            gInfoMenuState = INFO_SCREEN_OPENING;
             CreateInfoMenuPictures(task);
             AddTask(AdvanceInfoMenuPrompt, 0x10);
-            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = 3;
-            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = 2;
-            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = 0;
+            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = INFO_BUTTON_BACK;
+            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = INFO_BUTTON_YES;
+            AddTask(AdvanceInfoMenuButton, 0x10)->mUnk_24 = INFO_BUTTON_NO;
             task->mState = task->mState + 1;
             break;
-        case 1:
+        case INFO_MENU_STATE_WAIT_FADE:
             if (IsFadingIn() != 0) {
                 return;
             }
@@ -336,7 +343,7 @@ void AdvanceInfoMenu(void) {
             PlaySoundEffect(5);
             task->mState = task->mState + 1;
             break;
-        case 2:
+        case INFO_MENU_STATE_OPEN:
             task->mStateFrames = task->mStateFrames + 1;
             if (task->mStateFrames == 1) {
                 AddInfoMenuEntries(gSingleStepPage);
@@ -346,31 +353,31 @@ void AdvanceInfoMenu(void) {
             }
             PlaySoundEffect(0x15);
             mode = gInfoMenuMode;
-            gInfoMenuState = 0;
+            gInfoMenuState = INFO_SCREEN_LIST;
             if (mode == 0 && gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 AddInfoMenuPageArrows();
             }
-            task->mState = 0xa;
+            task->mState = INFO_MENU_STATE_SHOWN;
             break;
-        case 0xa:
+        case INFO_MENU_STATE_SHOWN:
             if (gInfoMenuCloseRequested != TRUE) {
                 return;
             }
-            gInfoMenuState = 3;
+            gInfoMenuState = INFO_SCREEN_CLOSING;
             RestartPictureAnim(3, task->mOpenClosePicture);
             RestartPictureAnim(3, task->mUnk_2c);
             SetPictureAnimSpeed(task->mOpenClosePicture, 0x2000);
             SetPictureAnimSpeed(task->mUnk_2c, 0x2000);
             task->mStateFrames = 0;
-            task->mState = 0x4d;
+            task->mState = INFO_MENU_STATE_CLOSE;
             PlaySoundEffect(0x16);
             break;
-        case 0x4d:
+        case INFO_MENU_STATE_CLOSE:
             if (GetPictureAnimFrame(task->mOpenClosePicture) == 6 && task->mStateFrames == 0) {
                 PlaySoundEffect(6);
                 task->mStateFrames = 1;
             }
-            if (gInfoMenuState == 6) {
+            if (gInfoMenuState == INFO_SCREEN_LEAVING) {
                 return;
             }
             if (IsPictureAnimFinished(task->mOpenClosePicture) != TRUE) {
@@ -393,29 +400,29 @@ void AdvanceInfoMenu(void) {
                         } else {
                             AddInfoMenuEntries(gSingleStepPage);
                         }
-                        gInfoMenuState = 5;
-                        task->mState = 2;
+                        gInfoMenuState = INFO_SCREEN_REOPENING;
+                        task->mState = INFO_MENU_STATE_OPEN;
                         break;
                     case INFO_MENU_PICK_SEND_DEMO:
                         AddTask(AdvanceSendDemo, 0x10);
                         StopMusic();
-                        task->mState = 0x58;
+                        task->mState = INFO_MENU_STATE_SEND_DEMO;
                         break;
                 }
                 break;
             }
-            gInfoMenuState = 4;
+            gInfoMenuState = INFO_SCREEN_SWITCHING;
             break;
-        case 0x58:
-            if (GetDownloadState() == 1) {
+        case INFO_MENU_STATE_SEND_DEMO:
+            if (GetDownloadState() == DOWNLOAD_STATE_STARTING) {
                 return;
             }
             PlaySoundEffect(5);
             RestartPictureAnim(1, task->mOpenClosePicture);
             RestartPictureAnim(1, task->mUnk_2c);
             gInfoMenuCloseRequested = FALSE;
-            gInfoMenuState = 5;
-            task->mState = 2;
+            gInfoMenuState = INFO_SCREEN_REOPENING;
+            task->mState = INFO_MENU_STATE_OPEN;
             break;
     }
 }
@@ -457,6 +464,12 @@ void AddInfoMenuPageArrows(void) {
     }
 }
 
+#define INFO_ARROW_SETUP 0
+#define INFO_ARROW_POP_IN 1
+#define INFO_ARROW_POP_OUT 2
+#define INFO_ARROW_SHOWN 3
+#define INFO_ARROW_REMOVE 0x63
+
 void AdvanceInfoMenuPageArrow(void) {
     struct IntroWork *work;
     s32 state;
@@ -480,7 +493,7 @@ void AdvanceInfoMenuPageArrow(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case INFO_ARROW_SETUP:
             gSingleStepPageTurning = FALSE;
             work->mPicture =
                 CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, work->mImageIndex + 0xa, PICTURE_SCALED);
@@ -494,7 +507,7 @@ void AdvanceInfoMenuPageArrow(void) {
             flatPicture->mScaleX = flatPicture->mScaleY;
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case INFO_ARROW_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -515,9 +528,9 @@ void AdvanceInfoMenuPageArrow(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = INFO_ARROW_SHOWN;
             break;
-        case 2:
+        case INFO_ARROW_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outFrames = work->mStateFrames;
             if (outFrames <= 2) {
@@ -541,9 +554,9 @@ void AdvanceInfoMenuPageArrow(void) {
                 gInfoMenuCloseRequested = TRUE;
             }
             work->mStateFrames = 0;
-            work->mState = 0x63;
+            work->mState = INFO_ARROW_REMOVE;
             break;
-        case 3:
+        case INFO_ARROW_SHOWN:
             if (IsPicturePressed(work->mPicture, gSingleStepPageTurning) == 0 && gInfoMenuCloseRequested != TRUE &&
                 gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 return;
@@ -566,15 +579,20 @@ void AdvanceInfoMenuPageArrow(void) {
                 PlaySoundEffect(7);
             }
             gSingleStepPageTurning = TRUE;
-            work->mState = 2;
+            work->mState = INFO_ARROW_POP_OUT;
             break;
-        case 0x63:
+        case INFO_ARROW_REMOVE:
             gSingleStepPageTurning = FALSE;
             FreePictureAndClearPointer(&work->mPicture);
             work->mRemoveRequested = TRUE;
             break;
     }
 }
+
+#define STEP_DETAIL_SETUP 0
+#define STEP_DETAIL_WAIT_TEXT (-1)
+#define STEP_DETAIL_SHOWN 1
+#define STEP_DETAIL_REMOVE 0x63
 
 void AdvanceSingleStepDetail(void) {
     struct CookingState *cooking;
@@ -586,7 +604,7 @@ void AdvanceSingleStepDetail(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case STEP_DETAIL_SETUP:
             work->mFramePicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, 0x11, -1, 0);
             PlacePicture(work->mFramePicture, 0x80, 0x6c, 0x28);
             work->mRowPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x1e, -1, PICTURE_SCALED);
@@ -595,9 +613,9 @@ void AdvanceSingleStepDetail(void) {
                 CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1],
                               GetInfoMenuSingleStepIndex(cooking->mStepId) + 2, -1, PICTURE_SCALED);
             PlacePicture(work->mSingleStepPicture, 0x80, 0x26, 0x26);
-            work->mState = -1;
+            work->mState = STEP_DETAIL_WAIT_TEXT;
             break;
-        case -1:
+        case STEP_DETAIL_WAIT_TEXT:
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames <= 7) {
                 return;
@@ -606,21 +624,21 @@ void AdvanceSingleStepDetail(void) {
             params->mString = GetSingleStep(GetInfoMenuSingleStepIndex(cooking->mStepId))->mText;
             CreateTextFromTable(0x33, &gInfoMenuFiles[2]);
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = STEP_DETAIL_SHOWN;
             break;
-        case 1:
-            if (gInfoMenuState == 3 && gInfoMenuPick == INFO_MENU_PICK_NONE &&
+        case STEP_DETAIL_SHOWN:
+            if (gInfoMenuState == INFO_SCREEN_CLOSING && gInfoMenuPick == INFO_MENU_PICK_NONE &&
                 (work->mStateFrames = work->mStateFrames + 1) > 0x11) {
                 DeleteTextsOfKind(PICTURE_KIND_MAIN);
             }
-            if (gInfoMenuState != 5) {
+            if (gInfoMenuState != INFO_SCREEN_REOPENING) {
                 return;
             }
             if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
-                work->mState = 0x63;
+                work->mState = STEP_DETAIL_REMOVE;
             }
             break;
-        case 0x63:
+        case STEP_DETAIL_REMOVE:
             FreePictureAndClearPointer(&work->mFramePicture);
             FreePictureAndClearPointer(&work->mRowPicture);
             FreePictureAndClearPointer(&work->mSingleStepPicture);
@@ -628,6 +646,10 @@ void AdvanceSingleStepDetail(void) {
             break;
     }
 }
+
+#define INIT_CONFIRM_SETUP 0
+#define INIT_CONFIRM_SHOWN 1
+#define INIT_CONFIRM_REMOVE 0x63
 
 void AdvanceInitializeConfirm(void) {
     struct Picture **slot;
@@ -643,7 +665,7 @@ void AdvanceInitializeConfirm(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case INIT_CONFIRM_SETUP:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
@@ -666,15 +688,15 @@ void AdvanceInitializeConfirm(void) {
             }
             work->mState = work->mState + 1;
             break;
-        case 1:
-            if (gInfoMenuState != 5) {
+        case INIT_CONFIRM_SHOWN:
+            if (gInfoMenuState != INFO_SCREEN_REOPENING) {
                 return;
             }
             if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
-                work->mState = 0x63;
+                work->mState = INIT_CONFIRM_REMOVE;
             }
             break;
-        case 0x63:
+        case INIT_CONFIRM_REMOVE:
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             freeIndex = 0;
@@ -689,6 +711,12 @@ void AdvanceInitializeConfirm(void) {
             break;
     }
 }
+
+#define SEND_DEMO_SETUP 0
+#define SEND_DEMO_HOSTING 1
+#define SEND_DEMO_REMOVE 0x63
+#define SEND_DEMO_FINISH 0xc7
+#define SEND_DEMO_FINISHED 0xc8
 
 void AdvanceSendDemo(void) {
     s32 i;
@@ -707,7 +735,7 @@ void AdvanceSendDemo(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case SEND_DEMO_SETUP:
             AddTask(UpdateLinkLevelIcon, 0x10);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
@@ -733,12 +761,12 @@ void AdvanceSendDemo(void) {
             work->mState = work->mState + 1;
             work->mStateFrames = 0;
             break;
-        case 1:
-            if (gInfoMenuState == 5 && gInfoMenuPick == INFO_MENU_PICK_NONE) {
+        case SEND_DEMO_HOSTING:
+            if (gInfoMenuState == INFO_SCREEN_REOPENING && gInfoMenuPick == INFO_MENU_PICK_NONE) {
                 StopDownloadHost();
-                work->mState = 0x63;
-            } else if (GetDownloadState() == 3) {
-                work->mState = 0xc7;
+                work->mState = SEND_DEMO_REMOVE;
+            } else if (GetDownloadState() == DOWNLOAD_STATE_STOPPED) {
+                work->mState = SEND_DEMO_FINISH;
             }
             if (GetPictureAnimFrame(work->mPictures[2]) == 2 && work->mStateFrames > 0xa) {
                 work->mStateFrames = 0;
@@ -746,12 +774,12 @@ void AdvanceSendDemo(void) {
                     PlaySoundEffect(0x73);
                 }
             }
-            if (work->mState == 1) {
+            if (work->mState == SEND_DEMO_HOSTING) {
                 UpdateDownloadHost();
             }
             work->mStateFrames = work->mStateFrames + 1;
             break;
-        case 0x63:
+        case SEND_DEMO_REMOVE:
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
@@ -763,7 +791,7 @@ void AdvanceSendDemo(void) {
             InitSound();
             PlayMusic(1);
             break;
-        case 0xc7:
+        case SEND_DEMO_FINISH:
             DeleteAllTexts();
             for (j = 0; j < 3; j++) {
                 firstIndex = j + 1;
@@ -778,7 +806,7 @@ void AdvanceSendDemo(void) {
             work->mStateFrames = 0;
             work->mState = work->mState + 1;
             break;
-        case 0xc8:
+        case SEND_DEMO_FINISHED:
             waited = work->mStateFrames;
             work->mStateFrames = waited + 1;
             if (waited == 0) {
@@ -787,11 +815,11 @@ void AdvanceSendDemo(void) {
                 SetupTextParams(0x2b);
                 CreateTextFromTable(0x2b, &gInfoMenuFiles[6]);
             }
-            if (gInfoMenuState != 5) {
+            if (gInfoMenuState != INFO_SCREEN_REOPENING) {
                 return;
             }
             if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
-                work->mState = 0x63;
+                work->mState = SEND_DEMO_REMOVE;
             }
             break;
     }
@@ -826,6 +854,10 @@ void AddInfoMenuEntries(s32 page) {
     } while (i < count);
 }
 
+#define NO_STEPS_SETUP 0
+#define NO_STEPS_SHOWN 1
+#define NO_STEPS_REMOVE 0x63
+
 void AdvanceNoSingleStepsMessage(void) {
     struct NoSingleStepsWork *work;
     s32 state;
@@ -834,19 +866,19 @@ void AdvanceNoSingleStepsMessage(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case NO_STEPS_SETUP:
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             *(volatile s32 *) 0x4000018 = 0x1f00000;
             SetupTextParams(0x2d);
             CreateTextFromTable(0x2d, &gInfoMenuFiles[2]);
             work->mState = work->mState + 1;
             break;
-        case 1:
-            if (gInfoMenuState == 4) {
-                work->mState = 0x63;
+        case NO_STEPS_SHOWN:
+            if (gInfoMenuState == INFO_SCREEN_SWITCHING) {
+                work->mState = NO_STEPS_REMOVE;
             }
             break;
-        case 0x63:
+        case NO_STEPS_REMOVE:
             DeleteTextsOfKind(PICTURE_KIND_MAIN);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4000018 = 0;
@@ -854,6 +886,13 @@ void AdvanceNoSingleStepsMessage(void) {
             break;
     }
 }
+
+#define INFO_ENTRY_SETUP 0
+#define INFO_ENTRY_SHOWN 1
+#define INFO_ENTRY_REFUSED 0x58
+#define INFO_ENTRY_PICKED 0x62
+#define INFO_ENTRY_REMOVE 0x63
+#define INFO_ENTRY_LEAVE_SCENE 0xc7
 
 void AdvanceInfoMenuEntry(void) {
     struct CookingState *cooking;
@@ -877,7 +916,7 @@ void AdvanceInfoMenuEntry(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case INFO_ENTRY_SETUP:
             if (gInfoMenuMode == 0) {
                 work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, &gInfoMenuFiles[1], 0x1e, -1, 0);
                 stepIndex = GetEntrySingleStepIndex(work);
@@ -921,7 +960,7 @@ void AdvanceInfoMenuEntry(void) {
             PlaceInfoMenuEntry(work, 0);
             work->mState = work->mState + 1;
             break;
-        case 1:
+        case INFO_ENTRY_SHOWN:
             if (IsPicturePressed(work->mPicture, gSingleStepPageTurning | (gInfoMenuCloseRequested | gInfoMenuState)) !=
                 0) {
                 FreePictureAnim(work->mPicture);
@@ -929,16 +968,16 @@ void AdvanceInfoMenuEntry(void) {
                 if (gInfoMenuMode == 0) {
                     if (gSingleStepTable[work->mRow + (gSingleStepPage << 2)] == 0) {
                         PlaySoundEffect(4);
-                        work->mState = 0x58;
+                        work->mState = INFO_ENTRY_REFUSED;
                     } else {
                         PlaySoundEffect(2);
                         MemsetWrapper(cooking, 0, 0x180);
-                        cooking->mCookMode = 4;
+                        cooking->mCookMode = COOK_MODE_SINGLE_STEP;
                         cooking->mStepId = gSingleStepTable[work->mRow + (gSingleStepPage << 2)];
                         gInfoMenuPick = INFO_MENU_PICK_SINGLE_STEP;
                         gInfoMenuCloseRequested = TRUE;
-                        work->mState = 0xc7;
-                        work->mState = 0x62;
+                        work->mState = INFO_ENTRY_LEAVE_SCENE;
+                        work->mState = INFO_ENTRY_PICKED;
                     }
                 } else {
                     PlaySoundEffect(2);
@@ -946,7 +985,7 @@ void AdvanceInfoMenuEntry(void) {
                     if (sceneFunc != NULL) {
                         work->mNextSceneFunc = sceneFunc;
                         gInfoMenuCloseRequested = TRUE;
-                        work->mState = 0xc7;
+                        work->mState = INFO_ENTRY_LEAVE_SCENE;
                     } else {
                         gInfoMenuCloseRequested = TRUE;
                         row = work->mRow;
@@ -955,7 +994,7 @@ void AdvanceInfoMenuEntry(void) {
                         } else if (row == 1) {
                             gInfoMenuPick = INFO_MENU_PICK_INITIALIZE;
                         }
-                        work->mState = 0x62;
+                        work->mState = INFO_ENTRY_PICKED;
                     }
                 }
             }
@@ -964,11 +1003,11 @@ void AdvanceInfoMenuEntry(void) {
             PlacePicture(work->mLabelPicture, anchor->mX, anchor->mY, 0x26);
             anchorCopy = work->mPicture;
             PlacePicture(work->mRecordPicture, anchorCopy->mX, anchorCopy->mY, 0x24);
-            if (gInfoMenuState == 4) {
-                work->mState = 0x63;
+            if (gInfoMenuState == INFO_SCREEN_SWITCHING) {
+                work->mState = INFO_ENTRY_REMOVE;
             }
             break;
-        case 0x58:
+        case INFO_ENTRY_REFUSED:
             waited = work->mStateFrames;
             work->mStateFrames = waited + 1;
             if (waited <= 8) {
@@ -977,22 +1016,22 @@ void AdvanceInfoMenuEntry(void) {
             SetPictureAnim(work->mPicture, 0);
             work->mStateFrames = 0;
             break;
-        case 0x62:
-            if (gInfoMenuState == 4) {
-                work->mState = 0x63;
+        case INFO_ENTRY_PICKED:
+            if (gInfoMenuState == INFO_SCREEN_SWITCHING) {
+                work->mState = INFO_ENTRY_REMOVE;
             }
             break;
-        case 0x63:
+        case INFO_ENTRY_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             FreePictureAndClearPointer(&work->mLabelPicture);
             FreePictureAndClearPointer(&work->mRecordPicture);
             work->mRemoveRequested = TRUE;
             break;
-        case 0xc7:
+        case INFO_ENTRY_LEAVE_SCENE:
             if (work->mNextSceneFunc == NULL) {
                 return;
             }
-            gInfoMenuState = 6;
+            gInfoMenuState = INFO_SCREEN_LEAVING;
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0x1e) {
                 gInfoMenuNextScene = work->mNextSceneFunc;
@@ -1072,6 +1111,13 @@ void SetupInfoMenuWobble(struct TitlePictureWork *work, s32 centered) {
     work->mPicture->mScaleY = 0x1000;
 }
 
+#define INFO_PROMPT_SETUP 0
+#define INFO_PROMPT_WAIT_LIST (-1)
+#define INFO_PROMPT_POP_IN 1
+#define INFO_PROMPT_POP_OUT 2
+#define INFO_PROMPT_SHOWN 3
+#define INFO_PROMPT_REMOVE 0x63
+
 void AdvanceInfoMenuPrompt(void) {
     struct PromptWork *work;
     s32 state;
@@ -1093,25 +1139,25 @@ void AdvanceInfoMenuPrompt(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case INFO_PROMPT_SETUP:
             work->mPicture = CreatePicture(PICTURE_KIND_SUB, &gInfoMenuFiles[3], 1, -1, PICTURE_SCALED);
             PlacePicture(work->mPicture, 0x80, 0x60, 2);
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
             flatPicture->mScaleX = flatPicture->mScaleY;
-            work->mState = -1;
+            work->mState = INFO_PROMPT_WAIT_LIST;
             break;
-        case -1:
-            if (gInfoMenuState != 0) {
+        case INFO_PROMPT_WAIT_LIST:
+            if (gInfoMenuState != INFO_SCREEN_LIST) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mState = 1;
+            work->mState = INFO_PROMPT_POP_IN;
             work->mPrevScreenState = gInfoMenuState;
             work->mPrevSelected = gInfoMenuSelectedRecipe;
             work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
             break;
-        case 1:
+        case INFO_PROMPT_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             frames = work->mStateFrames;
             if (frames <= 9) {
@@ -1136,9 +1182,9 @@ void AdvanceInfoMenuPrompt(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = INFO_PROMPT_SHOWN;
             break;
-        case 2:
+        case INFO_PROMPT_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outFrames = work->mStateFrames;
             if (outFrames <= 2) {
@@ -1163,44 +1209,44 @@ void AdvanceInfoMenuPrompt(void) {
             gone = work->mPicture;
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
-            if (work->mPrevScreenState == 3) {
-                work->mState = -1;
+            if (work->mPrevScreenState == INFO_SCREEN_CLOSING) {
+                work->mState = INFO_PROMPT_WAIT_LIST;
             } else {
-                work->mState = 1;
+                work->mState = INFO_PROMPT_POP_IN;
             }
             break;
-        case 3:
+        case INFO_PROMPT_SHOWN:
             menuState = gInfoMenuState;
             if (work->mPrevScreenState == menuState && work->mPrevSelected == gInfoMenuSelectedRecipe &&
                 work->mPrevFirstMix == gInfoMenuFirstMixRecipe) {
                 return;
             }
-            if (menuState == 0) {
+            if (menuState == INFO_SCREEN_LIST) {
                 work->mPrevScreenState = menuState;
                 work->mPrevSelected = 0;
                 work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
-                work->mState = 2;
+                work->mState = INFO_PROMPT_POP_OUT;
                 return;
             }
-            if (menuState == 2) {
+            if (menuState == INFO_SCREEN_RECIPE) {
                 if (work->mPrevSelected == gInfoMenuSelectedRecipe) {
                     return;
                 }
                 work->mPrevScreenState = menuState;
                 work->mPrevSelected = gInfoMenuSelectedRecipe;
                 work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
-                work->mState = 2;
+                work->mState = INFO_PROMPT_POP_OUT;
                 return;
             }
-            if (menuState != 3) {
+            if (menuState != INFO_SCREEN_CLOSING) {
                 return;
             }
             work->mPrevScreenState = menuState;
             work->mPrevSelected = 0;
             work->mPrevFirstMix = gInfoMenuFirstMixRecipe;
-            work->mState = 2;
+            work->mState = INFO_PROMPT_POP_OUT;
             break;
-        case 0x63:
+        case INFO_PROMPT_REMOVE:
             FreePictureAndClearPointer(&work->mPicture);
             work->mRemoveRequested = TRUE;
             break;
@@ -1247,7 +1293,7 @@ void PrintInfoMenuPrompt(void) {
                 CreateTextFromTable(0x27, &gInfoMenuFiles[6]);
                 break;
             case INFO_MENU_PICK_SEND_DEMO:
-                if (GetDownloadState() != 3) {
+                if (GetDownloadState() != DOWNLOAD_STATE_STOPPED) {
                     SetupTextParams(0x28);
                     CreateTextFromTable(0x28, &gInfoMenuFiles[6]);
                 } else {
@@ -1262,6 +1308,13 @@ void PrintInfoMenuPrompt(void) {
         }
     }
 }
+
+#define INFO_BUTTON_STATE_SETUP 0
+#define INFO_BUTTON_STATE_HIDDEN (-1)
+#define INFO_BUTTON_STATE_POP_IN 1
+#define INFO_BUTTON_STATE_POP_OUT 2
+#define INFO_BUTTON_STATE_SHOWN 3
+#define INFO_BUTTON_STATE_LEAVE_SCENE 0x63
 
 void AdvanceInfoMenuButton(void) {
     struct CookingState *cooking;
@@ -1304,25 +1357,25 @@ void AdvanceInfoMenuButton(void) {
     work = GetCurrentTask();
     state = work->mState;
     switch (state) {
-        case 0:
+        case INFO_BUTTON_STATE_SETUP:
             kind = work->mKind;
             switch (kind) {
-                case 2:
+                case INFO_BUTTON_YES:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 5, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0xd0, 0xb4, 0x1f);
                     work->mDelayFrameCount = 0xa;
                     break;
-                case 1:
+                case INFO_BUTTON_PRACTICE:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 8, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x80, 0xb4, 0x1f);
                     work->mDelayFrameCount = 0;
                     break;
-                case 3:
+                case INFO_BUTTON_BACK:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 4, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
                     work->mDelayFrameCount = 5;
                     break;
-                case 0:
+                case INFO_BUTTON_NO:
                     work->mPicture = CreatePicture(PICTURE_KIND_3D_CELL, gInfoMenuFiles, -1, 7, PICTURE_SCALED);
                     PlacePicture(work->mPicture, 0x30, 0xb4, 0x1f);
                     work->mDelayFrameCount = 5;
@@ -1332,48 +1385,48 @@ void AdvanceInfoMenuButton(void) {
             work->mPicture->mScaleY = 0;
             flatPicture = work->mPicture;
             flatPicture->mScaleX = flatPicture->mScaleY;
-            work->mState = -1;
+            work->mState = INFO_BUTTON_STATE_HIDDEN;
             break;
-        case -1:
+        case INFO_BUTTON_STATE_HIDDEN:
             show = 0;
             menuState = gInfoMenuState;
             switch (menuState) {
-                case 0:
+                case INFO_SCREEN_LIST:
                     menuPick = gInfoMenuPick;
                     switch (menuPick) {
                         case INFO_MENU_PICK_NONE:
                         case INFO_MENU_PICK_SEND_DEMO:
-                            if (work->mKind == 3) {
+                            if (work->mKind == INFO_BUTTON_BACK) {
                                 show = 1;
                             }
                             break;
                         case INFO_MENU_PICK_INITIALIZE:
                         case INFO_MENU_PICK_SINGLE_STEP:
                             confirmKind = work->mKind;
-                            if (confirmKind == 2) {
+                            if (confirmKind == INFO_BUTTON_YES) {
                                 show = 1;
                             }
-                            if (confirmKind == 0) {
+                            if (confirmKind == INFO_BUTTON_NO) {
                                 show = 1;
                             }
                             break;
                     }
                     break;
-                case 2:
+                case INFO_SCREEN_RECIPE:
                     pickedKind = work->mKind;
-                    if (pickedKind == 0 || pickedKind == 2) {
+                    if (pickedKind == INFO_BUTTON_NO || pickedKind == INFO_BUTTON_YES) {
                         show = 1;
-                    } else if (pickedKind == 1 && cooking->mCookMode != 3) {
+                    } else if (pickedKind == INFO_BUTTON_PRACTICE && cooking->mCookMode != COOK_MODE_MIX) {
                         show = 1;
                     }
                     break;
             }
             if (show != 0) {
                 work->mStateFrames = 0;
-                work->mState = 1;
+                work->mState = INFO_BUTTON_STATE_POP_IN;
             }
             break;
-        case 1:
+        case INFO_BUTTON_STATE_POP_IN:
             work->mStateFrames = work->mStateFrames + 1;
             delay = work->mDelayFrameCount;
             frames = work->mStateFrames;
@@ -1399,9 +1452,9 @@ void AdvanceInfoMenuButton(void) {
             full = work->mPicture;
             full->mScaleX = full->mScaleY;
             work->mStateFrames = 0;
-            work->mState = 3;
+            work->mState = INFO_BUTTON_STATE_SHOWN;
             break;
-        case 2:
+        case INFO_BUTTON_STATE_POP_OUT:
             work->mStateFrames = work->mStateFrames + 1;
             outDelay = work->mDelayFrameCount;
             outFrames = work->mStateFrames;
@@ -1428,37 +1481,37 @@ void AdvanceInfoMenuButton(void) {
             gone->mScaleX = gone->mScaleY;
             work->mStateFrames = 0;
             goneKind = work->mKind;
-            if (goneKind == 0) {
+            if (goneKind == INFO_BUTTON_NO) {
                 SetPictureAnim(work->mPicture, 7);
-            } else if (goneKind == 2) {
+            } else if (goneKind == INFO_BUTTON_YES) {
                 rightButton = work->mPicture;
                 if (rightButton->mCellAnim == NULL) {
                     SetPictureAnim(rightButton, 9);
                 }
-            } else if (goneKind == 3) {
+            } else if (goneKind == INFO_BUTTON_BACK) {
                 backButton = work->mPicture;
                 if (backButton->mCellAnim == NULL) {
                     SetPictureAnim(backButton, 4);
                 }
             }
-            work->mState = -1;
+            work->mState = INFO_BUTTON_STATE_HIDDEN;
             if (work->mNextSceneFunc != NULL) {
-                work->mState = 0x63;
+                work->mState = INFO_BUTTON_STATE_LEAVE_SCENE;
             }
             break;
-        case 3:
+        case INFO_BUTTON_STATE_SHOWN:
             pressedKind = work->mKind;
             switch (pressedKind) {
-                case 0:
-                case 1:
-                case 2:
+                case INFO_BUTTON_NO:
+                case INFO_BUTTON_PRACTICE:
+                case INFO_BUTTON_YES:
                     if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
-                        if (gInfoMenuState != 2) {
-                            work->mState = 2;
+                        if (gInfoMenuState != INFO_SCREEN_RECIPE) {
+                            work->mState = INFO_BUTTON_STATE_POP_OUT;
                             return;
                         }
                     } else if (gInfoMenuCloseRequested != FALSE) {
-                        work->mState = 2;
+                        work->mState = INFO_BUTTON_STATE_POP_OUT;
                         return;
                     }
                     if (IsPicturePressed(work->mPicture, 0) == 0) {
@@ -1466,14 +1519,14 @@ void AdvanceInfoMenuButton(void) {
                     }
                     FreePictureAnim(work->mPicture);
                     cellKind = work->mKind;
-                    if (cellKind == 2) {
+                    if (cellKind == INFO_BUTTON_YES) {
                         SetPictureCell(work->mPicture, 7);
                     } else {
                         SetPictureCell(work->mPicture, cellKind + 9);
                     }
                     actionKind = work->mKind;
-                    if (actionKind == 0) {
-                        gInfoMenuState = 0;
+                    if (actionKind == INFO_BUTTON_NO) {
+                        gInfoMenuState = INFO_SCREEN_LIST;
                         PlaySoundEffect(3);
                         if (gInfoMenuPick == INFO_MENU_PICK_NONE) {
                             return;
@@ -1482,8 +1535,8 @@ void AdvanceInfoMenuButton(void) {
                         gInfoMenuCloseRequested = TRUE;
                         return;
                     }
-                    if (actionKind == 2) {
-                        gInfoMenuState = 0;
+                    if (actionKind == INFO_BUTTON_YES) {
+                        gInfoMenuState = INFO_SCREEN_LIST;
                         PlaySoundEffect(3);
                         confirmedPick = gInfoMenuPick;
                         if (confirmedPick == INFO_MENU_PICK_INITIALIZE) {
@@ -1494,33 +1547,33 @@ void AdvanceInfoMenuButton(void) {
                         }
                         gInfoMenuPick = INFO_MENU_PICK_NONE;
                         gInfoMenuCloseRequested = TRUE;
-                        work->mState = 2;
+                        work->mState = INFO_BUTTON_STATE_POP_OUT;
                         return;
                     }
-                    if (cooking->mCookMode != 3) {
+                    if (cooking->mCookMode != COOK_MODE_MIX) {
                         MemsetWrapper(cooking, 0, 0x180);
-                        cooking->mCookMode = 1;
+                        cooking->mCookMode = COOK_MODE_RECIPE;
                         cooking->mRecipeId = gInfoMenuSelectedRecipe;
-                        cooking->mCookMode = 1;
-                        if (work->mKind == 1) {
-                            cooking->mCookMode = 2;
+                        cooking->mCookMode = COOK_MODE_RECIPE;
+                        if (work->mKind == INFO_BUTTON_PRACTICE) {
+                            cooking->mCookMode = COOK_MODE_PRACTICE;
                         }
                         work->mNextSceneFunc = AdvanceCooking;
                         gInfoMenuCloseRequested = TRUE;
-                        work->mState = 2;
+                        work->mState = INFO_BUTTON_STATE_POP_OUT;
                     } else if (gInfoMenuFirstMixRecipe != 0) {
                         if (gInfoMenuPick != INFO_MENU_PICK_NONE) {
                             MemsetWrapper(cooking, 0, 0x180);
-                            cooking->mCookMode = 3;
+                            cooking->mCookMode = COOK_MODE_MIX;
                             cooking->mRecipeId = gInfoMenuSelectedRecipe;
                             cooking->mMixRecipeId = gInfoMenuFirstMixRecipe;
                             work->mNextSceneFunc = AdvanceCooking;
                             gInfoMenuCloseRequested = TRUE;
-                            work->mState = 2;
+                            work->mState = INFO_BUTTON_STATE_POP_OUT;
                         } else {
                             gInfoMenuPick = INFO_MENU_PICK_SEND_DEMO;
                             gInfoMenuCloseRequested = TRUE;
-                            work->mState = 2;
+                            work->mState = INFO_BUTTON_STATE_POP_OUT;
                         }
                     } else {
                         gInfoMenuFirstMixRecipe = gInfoMenuSelectedRecipe;
@@ -1528,9 +1581,9 @@ void AdvanceInfoMenuButton(void) {
                     }
                     PlaySoundEffect(2);
                     break;
-                case 3:
-                    if (gInfoMenuState != 0) {
-                        work->mState = 2;
+                case INFO_BUTTON_BACK:
+                    if (gInfoMenuState != INFO_SCREEN_LIST) {
+                        work->mState = INFO_BUTTON_STATE_POP_OUT;
                         return;
                     }
                     if (IsPicturePressed(work->mPicture, 0) == 0) {
@@ -1538,7 +1591,7 @@ void AdvanceInfoMenuButton(void) {
                     }
                     FreePictureAnim(work->mPicture);
                     SetPictureCell(work->mPicture, 6);
-                    if (GetCooking()->mCookMode == 3 && (firstMix = gInfoMenuFirstMixRecipe) != 0) {
+                    if (GetCooking()->mCookMode == COOK_MODE_MIX && (firstMix = gInfoMenuFirstMixRecipe) != 0) {
                         if (firstMix == 0) {
                             return;
                         }
@@ -1546,7 +1599,7 @@ void AdvanceInfoMenuButton(void) {
                         gInfoMenuSelectedRecipe = 0;
                         gInfoMenuCloseRequested = TRUE;
                         PlaySoundEffect(3);
-                        work->mState = 2;
+                        work->mState = INFO_BUTTON_STATE_POP_OUT;
                         return;
                     }
                     oldPick = gInfoMenuPick;
@@ -1556,7 +1609,7 @@ void AdvanceInfoMenuButton(void) {
                     gSingleStepPageCount = 0;
                     gSingleStepTableCount = 0;
                     gSingleStepPage = 0;
-                    gInfoMenuState = 0;
+                    gInfoMenuState = INFO_SCREEN_LIST;
                     switch (oldPick) {
                         default:
                             return;
@@ -1564,23 +1617,23 @@ void AdvanceInfoMenuButton(void) {
                             work->mNextSceneFunc = TitleMenuInit;
                             PlaySoundEffect(3);
                             gInfoMenuCloseRequested = TRUE;
-                            work->mState = 2;
+                            work->mState = INFO_BUTTON_STATE_POP_OUT;
                             return;
                         case INFO_MENU_PICK_SEND_DEMO:
                             gInfoMenuPick = INFO_MENU_PICK_NONE;
                             PlaySoundEffect(3);
                             gInfoMenuCloseRequested = TRUE;
-                            work->mState = 2;
+                            work->mState = INFO_BUTTON_STATE_POP_OUT;
                             return;
                     }
                     break;
             }
             break;
-        case 0x63:
+        case INFO_BUTTON_STATE_LEAVE_SCENE:
             if (work->mNextSceneFunc == NULL) {
                 return;
             }
-            gInfoMenuState = 6;
+            gInfoMenuState = INFO_SCREEN_LEAVING;
             work->mStateFrames = work->mStateFrames + 1;
             if (work->mStateFrames > 0xa) {
                 gInfoMenuNextScene = work->mNextSceneFunc;

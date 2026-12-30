@@ -74,7 +74,7 @@ void CookAmountInit(void) {
     task = GetCurrentTask();
     cooking = GetCooking();
     gCookAmountStage = &cooking->mStage;
-    if (cooking->mCookMode != 4) {
+    if (cooking->mCookMode != COOK_MODE_SINGLE_STEP) {
         variant = cooking->mStepVariant;
         if (variant >= 2) {
             variant = 1;
@@ -547,9 +547,9 @@ void CookAmountShowResult(void) {
         }
     }
     if (inPan == wanted) {
-        result = 0;
+        result = STEP_RESULT_GOOD;
         if (gCookAmountStage->mStageCount - 1 <= gCookAmountStage->mStageIndex) {
-            gCookAmountStage->mOutcome = 2;
+            gCookAmountStage->mOutcome = STAGE_OUTCOME_CLEARED;
         }
     } else {
         miss = inPan - wanted;
@@ -557,11 +557,11 @@ void CookAmountShowResult(void) {
             miss = -miss;
         }
         if (miss == 1) {
-            result = 1;
+            result = STEP_RESULT_FAIR;
             gCookAmountStage->mOutcome = result;
         } else {
-            result = 2;
-            gCookAmountStage->mOutcome = 1;
+            result = STEP_RESULT_POOR;
+            gCookAmountStage->mOutcome = STAGE_OUTCOME_OVER;
         }
     }
     gCookAmountPictures[0x1d] = CreatePicture(PICTURE_KIND_3D_CELL, &gCookAmountFiles[0], 7, -1, 0);
@@ -581,7 +581,7 @@ void CookAmountWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

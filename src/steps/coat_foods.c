@@ -261,7 +261,7 @@ void CoatFoodsPlay(void) {
     GetTouch();
     if (work->mDoneCount == 4 || GetClockState() == CLOCK_TIME_UP) {
         doneCount = work->mDoneCount;
-        result = doneCount == 4 ? 0 : doneCount > 1 ? 1 : 2;
+        result = doneCount == 4 ? STEP_RESULT_GOOD : doneCount > 1 ? STEP_RESULT_FAIR : STEP_RESULT_POOR;
         RecordStepResultWrapper(result);
         SetClockState(CLOCK_STOPPED);
         work->mUpdateCallback = CoatFoodsWaitEnd;
@@ -709,7 +709,7 @@ void CoatFoodsWaitEnd(void) {
 
     task = GetCurrentTask();
     GetPressedTouch();
-    if (GetStepStatus() != 3) {
+    if (GetStepStatus() != STEP_STATUS_DONE) {
         return;
     }
     RequestNextScene(AdvanceCooking);

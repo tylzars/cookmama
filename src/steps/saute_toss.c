@@ -507,20 +507,20 @@ void SauteTossWaitEnd(void) {
             cookFrames = work->mCookFrames;
             level = cookFrames / 0xf0;
             if (level == 1) {
-                RecordStepResult(0);
+                RecordStepResult(STEP_RESULT_GOOD);
             } else if (level != 3) {
-                RecordStepResult(1);
+                RecordStepResult(STEP_RESULT_FAIR);
             } else {
-                RecordStepResult(2);
+                RecordStepResult(STEP_RESULT_POOR);
             }
         } else {
-            RecordStepResult(2);
+            RecordStepResult(STEP_RESULT_POOR);
         }
     }
     endFrames = work->mCookFrames;
     SauteTossSpawnPuffs(endFrames / 0xf0);
     work->mStateFrames = work->mStateFrames + 1;
-    if (GetStepStatus() == 3) {
+    if (GetStepStatus() == STEP_STATUS_DONE) {
         gSauteTossNextScene = AdvanceCooking;
         work->mRemoveRequested = TRUE;
     }
