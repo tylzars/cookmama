@@ -163,3 +163,10 @@ alias data_021112e4 gDeepFryFiles 312
 alias data_0211134c gDeepFryFiles 416
 alias data_021113b4 gDeepFryFiles 520
 alias data_0211141c gDeepFryFiles 624
+alias data_0210e0e0 gCookAmountPictures 44
+alias data_0210e110 gCookAmountPictures 92
+alias data_0210e19c gCookAmountFiles 104
+alias data_0210e204 gCookAmountFiles 208
+alias data_0210e26c gCookAmountFiles 312
+alias data_0210e2d4 gCookAmountFiles 416
+alias data_0210e33c gCookAmountFiles 520

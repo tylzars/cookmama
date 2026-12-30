@@ -44,11 +44,20 @@
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
 
-char gCookAmountMamaText[32];
 s32 gCookAmountPieceCounts[2] = {0xa, 5};
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s16 gCookAmountUnused1[6] = {0};
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gCookAmountUnused2[5] = {0};
+
+char gCookAmountMamaText[32];
 struct StageProgress *gCookAmountStage;
 s16 gCookAmountPieceInPan[10];
-struct Picture *gCookAmountPictures[0x20];
+char gCookAmountNextText[32];
+s32 gCookAmountVariant;
+
 // 0: Ksp00
 // 1: Sp10
 // 2: Sp00
@@ -56,8 +65,6 @@ struct Picture *gCookAmountPictures[0x20];
 // 4: MainFont
 // 5: Font
 struct PictureFiles gCookAmountFiles[6];
-char gCookAmountNextText[32];
-s32 gCookAmountVariant;
 
 void CookAmountInit(void) {
     struct SceneTask *task;
@@ -149,6 +156,9 @@ void CookAmountLoad(void) {
     LoadFontPalette(3);
 }
 
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s16 gCookAmountUnused3[6] = {0};
+
 void CookAmountRelease(void) {
     s32 i;
     struct PictureFiles *files;
@@ -231,6 +241,8 @@ void CookAmountWaitStart(void) {
     }
     work->mUpdateCallback = CookAmountPlay;
 }
+
+struct Picture *gCookAmountPictures[0x20] = {0};
 
 s32 CookAmountPrintTitle(void) {
     GetCurrentTask();
