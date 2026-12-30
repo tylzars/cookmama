@@ -33,6 +33,9 @@
 #include "main/code_02038668.h"
 #include "main/code_020323fc.h"
 
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gMeasureRiceUnused = 0;
+
 struct MeasureRiceSp00Entry gMeasureRiceSp00Numbers[4] = {
     {0, 10, 4, 41}, {1, 11, 4, 41}, {2, 11, 0, 54}, {3, 11, 6, 46}};
 
@@ -42,6 +45,11 @@ struct MeasureRiceSp00Entry gMeasureRiceSp00Numbers[4] = {
 // [3] main font
 // [4] font
 struct PictureFiles gMeasureRiceFiles[5];
+
+struct MeasureRicePictures gMeasureRicePictures;
+s16 gMeasureRiceVariant;
+s16 gMeasureRiceHintX;
+s16 gMeasureRiceHintY;
 
 void MeasureRiceInit(void) {
     struct SceneTask *task;
@@ -245,12 +253,6 @@ void MeasureRiceCreatePictures(void) {
     gMeasureRicePictures.mCupTopPicture = cupTop;
     PlacePicture(cupTop, -0x32, 0x68, 0xb);
 }
-
-struct MeasureRicePictures gMeasureRicePictures;
-
-s16 gMeasureRiceHintY;
-s16 gMeasureRiceVariant;
-s16 gMeasureRiceHintX;
 
 // The switch fills the cup; once it is off the cup is carried with the touch.
 void MeasureRicePlay(void) {

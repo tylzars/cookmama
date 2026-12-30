@@ -36,13 +36,18 @@
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
 
+struct SliceLayout gSliceLayouts[3] = {{160, 126, 10, 7}, {145, 126, 8, 5}, {158, 116, 9, 7}};
 struct Picture *gSliceSprites[9];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gSliceUnused;
+
 // 0: Sp10
 // 1: Sp00
 // 2: MainFont
 // 3: Font
 struct PictureFiles gSliceFiles[4];
-struct SliceLayout gSliceLayouts[3] = {{160, 126, 10, 7}, {145, 126, 8, 5}, {158, 116, 9, 7}};
+
 s32 gSliceVariant;
 struct Rect gSliceBox;
 

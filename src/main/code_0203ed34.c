@@ -42,12 +42,16 @@
 #include "main/code_0201c9a8.h"
 #include "main/code_0201e130.h"
 
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gTossPanUnused = 0;
+
 // 0: Ksp00
 // 1: Sp00
 // 2: Sp10
 // 3: MainFont
 // 4: Font
 struct PictureFiles gTossPanFiles[5];
+
 struct TossPanPictures gTossPanPictures;
 s16 gTossPanPieceOffsetY[10];
 

@@ -39,6 +39,49 @@
 #include "main/code_0206e510.h"
 #include "main/code_0206df94.h"
 
+s16 gPanFryRollEggNoteCells[6] = {0xb, 0xc, 0xd, 0x10, 0x11, 0};
+struct PanFryRollEggGrabRect gPanFryRollEggGrabRect = {0x60, -1, 0xa0, 0x27};
+s16 gPanFryRollEggGrabOffsets[4] = {0x24, 0x1c, 0x10, 8};
+
+struct PanFryRollEggNote gPanFryRollEggNotes[20] = {
+    {PAN_FRY_ROLL_EGG_NOTE_ADD_EGG, 200, 0x1000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {PAN_FRY_ROLL_EGG_NOTE_HEAT_ONE, 200, 0x1000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {PAN_FRY_ROLL_EGG_NOTE_HEAT_TWO, 200, 0x1000},
+    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+    {0, 0, 0},
+};
+
+// 0: Ksp
+// 1: Sp10
+// 2: Sp00
+// 3: Up
+// 4: MainFont
+// 5: Font
+struct PictureFiles gPanFryRollEggFiles[6];
+
+s16 gPanFryRollEggNoteStates[20];
+struct PanFryRollEggPictures gPanFryRollEggPictures;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gPanFryRollEggUnused[8];
+
+s32 gPanFryRollEggDragFrames;
+
 void PanFryRollEggInit(void) {
     struct SceneTask *task;
 
@@ -573,42 +616,6 @@ void PanFryRollEggPlay(void) {
         work->mPressFlags = 0;
     }
 }
-
-// 0: Ksp
-// 1: Sp10
-// 2: Sp00
-// 3: Up
-// 4: MainFont
-// 5: Font
-struct PictureFiles gPanFryRollEggFiles[6];
-struct PanFryRollEggGrabRect gPanFryRollEggGrabRect = {0x60, -1, 0xa0, 0x27};
-s16 gPanFryRollEggNoteStates[20];
-s16 gPanFryRollEggGrabOffsets[4] = {0x24, 0x1c, 0x10, 8};
-s16 gPanFryRollEggNoteCells[6] = {0xb, 0xc, 0xd, 0x10, 0x11, 0};
-struct PanFryRollEggNote gPanFryRollEggNotes[20] = {
-    {PAN_FRY_ROLL_EGG_NOTE_ADD_EGG, 200, 0x1000},
-    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
-    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
-    {PAN_FRY_ROLL_EGG_NOTE_HEAT_ONE, 200, 0x1000},
-    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
-    {PAN_FRY_ROLL_EGG_NOTE_HEAT_TWO, 200, 0x1000},
-    {PAN_FRY_ROLL_EGG_NOTE_ROLL, 200, 0x2000},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-};
-struct PanFryRollEggPictures gPanFryRollEggPictures;
-s32 gPanFryRollEggDragFrames;
 
 void PanFryRollEggCheckDrag(void) {
     s32 isInsideX;

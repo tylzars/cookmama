@@ -37,35 +37,23 @@
 #include "main/code_02038668.h"
 #include "main/code_02038e60.h"
 
-struct SliceOnionLayout gSliceOnionLayoutData[21] = {
-    {2, {1}, {{0, -20}, {0, 25}}},
-    {1, {0}, {0}},
-    {1, {1}, {0}},
-    {3, {1, 1}, {{0, -12}, {0, 12}}},
-    {4, {1, 1, 1}, {{0, -24}, {0}, {0, 24}}},
-    {2, {0, 1}, {0}},
-    {3, {2, 3, 1}, {0}},
-    {8, {0, 0, 0, 0, 0, 0, 4, 4}, {{40}, {24}, {8}, {-8}, {-24}, {-40}, {0, -16}}},
-    {2, {0, 1}, {0}},
-    {1, {0}, {0}},
-    {2, {1, 1}, {{0}, {0, 24}}},
-    {2, {1, 1}, {{0}, {0, 12}}},
-    {1, {0}, {{-64}}},
-    {6, {0}, {{72}, {48}, {24}, {0}, {-24}, {-48}}},
-    {7, {2, 2, 2, 2, 2, 2, 2}, {{48}, {32}, {16}, {0}, {-16}, {-32}, {-48}}},
-    {9, {0}, {{66}, {50}, {35}, {20}, {3}, {-10}, {-28}, {-44}, {-60}}},
-    {2, {1, 1}, {{0, -24}, {0, 8}}},
-    {10, {0}, {{-16, -16}, {16, -8}, {-20}, {20}, {-25, -8}, {23, 8}, {-20, 20}, {20, 20}, {-16, 24}, {12, 24}}},
-    {4, {0, 0, 0, 4}, {{40}, {0}, {-40}}},
-    {4, {0}, {{32}, {8}, {-16}, {-40}}},
-    {5, {0, 0, 0, 0, 4}, {{48}, {16}, {-16}, {-48}}},
-};
-
 // [0] sp00
 // [1] sp11
 // [2] main font
 // [3] font
 struct PictureFiles gSliceOnionFiles[4];
+
+struct SliceOnionLayout *gSliceOnionLayout;
+struct SliceOnionCutBox gSliceOnionCutBox;
+struct Picture *gSliceOnionPictures[22];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gSliceOnionUnused2;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gSliceOnionUnused1;
+
+s32 gSliceOnionTextIndex;
 
 void SliceOnionInit(void) {
     struct SliceOnionInitWork *work;
@@ -125,6 +113,30 @@ s32 SliceOnionLoadScreen(void) {
     return powerControl;
 }
 
+struct SliceOnionLayout gSliceOnionLayoutData[21] = {
+    {2, {1}, {{0, -20}, {0, 25}}},
+    {1, {0}, {0}},
+    {1, {1}, {0}},
+    {3, {1, 1}, {{0, -12}, {0, 12}}},
+    {4, {1, 1, 1}, {{0, -24}, {0}, {0, 24}}},
+    {2, {0, 1}, {0}},
+    {3, {2, 3, 1}, {0}},
+    {8, {0, 0, 0, 0, 0, 0, 4, 4}, {{40}, {24}, {8}, {-8}, {-24}, {-40}, {0, -16}}},
+    {2, {0, 1}, {0}},
+    {1, {0}, {0}},
+    {2, {1, 1}, {{0}, {0, 24}}},
+    {2, {1, 1}, {{0}, {0, 12}}},
+    {1, {0}, {{-64}}},
+    {6, {0}, {{72}, {48}, {24}, {0}, {-24}, {-48}}},
+    {7, {2, 2, 2, 2, 2, 2, 2}, {{48}, {32}, {16}, {0}, {-16}, {-32}, {-48}}},
+    {9, {0}, {{66}, {50}, {35}, {20}, {3}, {-10}, {-28}, {-44}, {-60}}},
+    {2, {1, 1}, {{0, -24}, {0, 8}}},
+    {10, {0}, {{-16, -16}, {16, -8}, {-20}, {20}, {-25, -8}, {23, 8}, {-20, 20}, {20, 20}, {-16, 24}, {12, 24}}},
+    {4, {0, 0, 0, 4}, {{40}, {0}, {-40}}},
+    {4, {0}, {{32}, {8}, {-16}, {-40}}},
+    {5, {0, 0, 0, 0, 4}, {{48}, {16}, {-16}, {-48}}},
+};
+
 void SliceOnionLoad(void) {
     struct PictureFileNames pictureNames[4] = {
         {{0, 0, "data/tonaki/obj/MG014_sp00.NCBR", "data/tonaki/obj/MG014_sp00.NCER", "data/tonaki/obj/MG014_sp00.NANR",
@@ -155,12 +167,6 @@ void SliceOnionRelease(void) {
         files++;
     } while (i < 4);
 }
-
-struct SliceOnionLayout *gSliceOnionLayout;
-struct Picture *gSliceOnionPictures[22];
-
-s32 gSliceOnionTextIndex;
-struct SliceOnionCutBox gSliceOnionCutBox;
 
 void SliceOnionStart(void) {
     struct SliceOnionWork *work;

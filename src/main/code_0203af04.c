@@ -46,7 +46,15 @@
 // 2: MainFont
 // 3: Font
 struct PictureFiles gBeatEggFiles[4];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gBeatEggUnused2;
+
 struct BeatEggPiece gBeatEggPieces[4];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gBeatEggUnused1[8];
+
 struct Picture *gBeatEggSprites[0x2b];
 
 void BeatEggInit(void) {

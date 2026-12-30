@@ -46,10 +46,14 @@
 struct MeltButterFileNumbers gMeltButterFileNumbers[3] = {{0, 0}, {0, 1}, {4, 0}};
 struct MeltButterSprites gMeltButterSprites;
 struct Picture *gMeltButterMarkSprites[0x12];
-s16 gMeltButterCells[0x50];
-struct Picture *gMeltButterTrailSprites[0x168];
 s32 gMeltButterVariant;
 struct PictureFiles gMeltButterFiles[4];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gMeltButterUnused;
+
+s16 gMeltButterCells[0x50];
+struct Picture *gMeltButterTrailSprites[0x168];
 
 void MeltButterInit(void) {
     struct SceneTask *task;

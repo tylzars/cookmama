@@ -35,9 +35,13 @@
 
 struct SteamRect gSteamFlapRects[4] = {
     {0x88, 0x27, 0xb8, 0x97}, {0x24, 0x83, 0x94, 0xb3}, {8, 0x27, 0x38, 0x97}, {0x24, 0xf, 0x94, 0x3f}};
-struct SteamPictures gSteamPictures;
 
+struct SteamPictures gSteamPictures;
 s32 gSteamVariant;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gSteamUnused;
+
 // [0] sp01
 // [1] sp02
 // [2] sp10

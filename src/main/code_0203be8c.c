@@ -44,12 +44,18 @@
 #include "main/code_0206eaec.h"
 
 s16 gSeparateYolkClockFrameCounts[6] = {0x5dc, 0x3e8, 0x2bc, 0x1c2, 0x168, 0};
+
 // 0: Sp00
 // 1: Up00
 // 2: MainFont
 // 3: Font
 struct PictureFiles gSeparateYolkFiles[4];
+
 struct Picture *gSeparateYolkSprites[4];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gSeparateYolkUnused;
+
 struct StageProgress *gSeparateYolkStage;
 
 void SeparateYolkInit(void) {

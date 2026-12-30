@@ -35,6 +35,9 @@
 #include "main/code_020340d0.h"
 #include "main/code_02038668.h"
 
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s16 gPanFryEggUnused[6] = {0};
+
 struct PanFryEggNoteList gPanFryEggNotes[2] = {
     {{{3, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {0, 0xc8, 0x1000}, {1, 0xc8, 0x1000}, {2, 0xc8, 0x1000},
       {5, 0xc8, 0x2000}, {0, 0xc8, 0x2000}, {6, 0xc8, 0x2000}, {7, 0xc8, 0x800},  {1, 0xc8, 0x1000},
@@ -44,6 +47,24 @@ struct PanFryEggNoteList gPanFryEggNotes[2] = {
       {5, 0xc8, 0x2000}, {2, 0xc8, 0x1000}, {6, 0xc8, 0x2000}, {7, 0xc8, 0x800},  {1, 0xc8, 0x1000},
       {7, 0xc8, 0x800},  {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},
       {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0},         {0, 0, 0}}}};
+
+s16 gPanFryEggNoteCells[8] = {0xb, 0xc, 0xd, 0x10, 0x10, 0x13, 0xf, 0xe};
+
+// [0] ksp00
+// [1] sp10
+// [2] mg001 sp00
+// [3] sp00
+// [4] up00
+// [5] main font
+// [6] font
+struct PictureFiles gPanFryEggFiles[7];
+
+s16 gPanFryEggVariant;
+struct PanFryEggNoteList *gPanFryEggNoteList;
+struct PanFryEggPictures gPanFryEggPictures;
+s16 gPanFryEggNoteStates[20];
+s32 gPanFryEggTossFrames;
+s32 gPanFryEggTossGrabY;
 
 void PanFryEggInit(void) {
     struct SceneTask *task;
@@ -103,15 +124,6 @@ s32 PanFryEggLoadScreen(void) {
     reg_GX_POWCNT = powerControl;
     return powerControl;
 }
-
-// [0] ksp00
-// [1] sp10
-// [2] mg001 sp00
-// [3] sp00
-// [4] up00
-// [5] main font
-// [6] font
-struct PictureFiles gPanFryEggFiles[7];
 
 void PanFryEggLoad(void) {
     struct PictureFileNames fileNames[7] = {
@@ -295,13 +307,6 @@ void PanFryEggCreatePictures(void) {
     gPanFryEggPictures.mTossGuidePicture = tossGuide;
     tossGuide->mX = -0x32;
 }
-
-s16 gPanFryEggVariant;
-struct PanFryEggNoteList *gPanFryEggNoteList;
-
-s16 gPanFryEggNoteStates[20];
-
-s16 gPanFryEggNoteCells[8] = {0xb, 0xc, 0xd, 0x10, 0x10, 0x13, 0xf, 0xe};
 
 void PanFryEggPlay(void) {
     struct PanFryEggWork *work;
@@ -607,11 +612,6 @@ void PanFryEggPlay(void) {
         work->mPressFlags = 0;
     }
 }
-
-struct PanFryEggPictures gPanFryEggPictures;
-
-s32 gPanFryEggTossFrames;
-s32 gPanFryEggTossGrabY;
 
 void PanFryEggCheckToss(void) {
     struct PanFryEggWork *work;

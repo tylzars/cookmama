@@ -34,11 +34,18 @@
 #include "main/code_0203af04.h"
 #include "main/code_0203be8c.h"
 
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gPourHotWaterUnused = 0;
+
+s16 gPourHotWaterHeights[8] = {0xc, 0x1a, 0x29, 0x35, 0x3c, 0x43, 0x45, 0};
+
 // [0] sp00
 // [1] sp10
 // [2] main font
 // [3] font
 struct PictureFiles gPourHotWaterFiles[4];
+
+struct PourHotWaterPictures gPourHotWaterPictures;
 
 void PourHotWaterInit(void) {
     struct SceneTask *task;
@@ -201,10 +208,6 @@ void PourHotWaterCreatePictures(void) {
     gPourHotWaterPictures.mOverflowPicture = overflow;
     PlacePicture(overflow, 0x70, 0x190, 7);
 }
-
-struct PourHotWaterPictures gPourHotWaterPictures;
-
-s16 gPourHotWaterHeights[8] = {0xc, 0x1a, 0x29, 0x35, 0x3c, 0x43, 0x45, 0};
 
 void PourHotWaterPlay(void) {
     struct PourHotWaterWork *work;

@@ -32,7 +32,7 @@
 #include "main/code_0206eaec.h"
 
 s16 gRecipeTable[81];
-s32 gFirstMixRecipe;
+s32 gNewRecipeShowing;
 
 // The files of each element:
 // 0: info_D00_oj00*
@@ -49,18 +49,23 @@ s32 gFirstMixRecipe;
 // 11: cook_U_oj00
 // 12: the font of the prompt
 struct PictureFiles gRecipeSelectFiles[13];
+
 struct PictureFiles gRecipeFoodFiles[2];
-void (*gRecipeSelectNextScene)();
+s32 gFirstMixRecipe;
 s32 gSelectedRecipe;
-s32 gRecipeSelectState;
-s32 gRecipePage;
-s32 gConfirmingMix;
-s32 gMixBackgroundShown;
-s32 gNewRecipeShowing;
-s32 gRecipePageTurning;
-s32 gRecipeCount;
-s32 gRecipePageCount;
 s32 gRecipeCloseRequested;
+s32 gRecipeSelectState;
+s32 gRecipePageCount;
+s32 gRecipePageTurning;
+s32 gMixBackgroundShown;
+s32 gRecipePage;
+s32 gRecipeCount;
+void (*gRecipeSelectNextScene)();
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gRecipeSelectUnused;
+
+s32 gConfirmingMix;
 
 void RecipeSelectInit(void) {
     struct SceneTask *task;

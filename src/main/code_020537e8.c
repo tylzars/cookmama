@@ -34,6 +34,15 @@
 #include "main/code_020323fc.h"
 #include "main/code_02038668.h"
 
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gDeepFryUnused = 0;
+
+struct DeepFryParams gDeepFryParams[13] = {
+    {10, 4, 1, {250, 100}}, {11, 8, 0, {200}},     {12, 5, 1, {250, 100}}, {13, 10, 0, {200}}, {14, 6, 1, {200, 50}},
+    {15, 6, 1, {200, 50}},  {16, 6, 0, {200}},     {17, 10, 1, {200, 50}}, {18, 10, 0, {200}}, {12, 5, 1, {200, 50}},
+    {20, 8, 1, {200, 50}},  {21, 8, 1, {200, 50}}, {22, 4, 1, {200, 50}},
+};
+
 // [0] ksp00
 // [1] sp10
 // [2] ksp01
@@ -42,6 +51,11 @@
 // [5] main font
 // [6] font
 struct PictureFiles gDeepFryFiles[7];
+
+struct DeepFryPictures gDeepFryPictures;
+s32 gDeepFryVariant;
+struct DeepFryPiece gDeepFryPieces[10];
+struct Rect gDeepFryServeRect;
 
 void DeepFryInit(void) {
     struct SceneTask *task;
@@ -326,10 +340,6 @@ void DeepFryCreatePictures(void) {
     gDeepFryServeRect.mBottom = servePicture->mY + ((u32) servePicture->mHeight >> 1);
 }
 
-struct DeepFryPiece gDeepFryPieces[10];
-
-struct Rect gDeepFryServeRect;
-
 // Pieces are dropped into the pan, fried, and dragged out to the serve rect.
 void DeepFryPlay(void) {
     struct DeepFryWork *work;
@@ -601,16 +611,6 @@ void DeepFryPlay(void) {
     RecordStepResultWrapper(result);
     work->mUpdateCallback = DeepFryWaitEnd;
 }
-
-struct DeepFryPictures gDeepFryPictures;
-
-s32 gDeepFryVariant;
-
-struct DeepFryParams gDeepFryParams[13] = {
-    {10, 4, 1, {250, 100}}, {11, 8, 0, {200}},     {12, 5, 1, {250, 100}}, {13, 10, 0, {200}}, {14, 6, 1, {200, 50}},
-    {15, 6, 1, {200, 50}},  {16, 6, 0, {200}},     {17, 10, 1, {200, 50}}, {18, 10, 0, {200}}, {12, 5, 1, {200, 50}},
-    {20, 8, 1, {200, 50}},  {21, 8, 1, {200, 50}}, {22, 4, 1, {200, 50}},
-};
 
 // Keeps the serve effect and fallen pieces animating while it waits for the step to end.
 void DeepFryWaitEnd(void) {

@@ -37,23 +37,6 @@
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
 
-struct SliceUpPosition gSliceUpButtonPositions[3] = {{0xf0, 0x10}, {0xf0, 0x2e}, {0xf0, 0x4c}};
-struct SliceUpChoiceSet gSliceUpChoiceTable[17] = {
-    {1, {6, 0, 0}},    {3, {0, 3, 7}},    {3, {3, 9, 7}},    {1, {0xb, 0, 0}},  {2, {0xd, 0xc, 0}}, {1, {7, 0, 0}},
-    {1, {3, 0, 0}},    {1, {0xe, 0, 0}},  {3, {0, 9, 7}},    {3, {0, 9, 7}},    {1, {0xf, 0, 0}},   {1, {0x10, 0, 0}},
-    {1, {0x11, 0, 0}}, {1, {0x13, 0, 0}}, {1, {0x12, 0, 0}}, {1, {0x14, 0, 0}}, {1, {0x15, 0, 0}}};
-struct SliceUpItem gSliceUpItems[22] = {
-    {0x2d0, 2, {1, 4}, {4, 4}, {1, 2}, 0x18, {0, 0}, 0x54},  {0x258, 2, {1, 3}, {4, 4}, {1, 2}, 0x10, {0, 0}, 0x54},
-    {0x1e0, 2, {1, 5}, {4, 4}, {1, 2}, 0x10, {0, 0}, 0x54},  {0x294, 2, {1, 6}, {4, 4}, {1, 2}, 0x20, {0, 0}, 0x54},
-    {0x1e0, 2, {1, 5}, {4, 4}, {1, 2}, 0x20, {0, 0}, 0x54},  {0x1a4, 2, {1, 2}, {4, 4}, {1, 2}, 0x20, {0, 0}, 0x54},
-    {0x21c, 1, {7, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},     {0xb4, 1, {8, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x57},
-    {0x64, 1, {9, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x57},      {0x168, 2, {0, 0xa}, {4, 7}, {1, 1}, 0, {0, 0}, 0x59},
-    {0x168, 2, {0, 0xb}, {4, 7}, {1, 1}, 0, {0, 0}, 0x59},   {0x118, 1, {1, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x58},
-    {0x212, 2, {0xc, 0xd}, {4, 6}, {1, 1}, 0, {0, 0}, 0x63}, {0x64, 1, {2, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},
-    {0x1e0, 1, {0xe, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x56},   {0x118, 1, {1, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},
-    {0x258, 1, {0xf, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},   {0x12c, 1, {0x10, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},
-    {0x320, 1, {0x11, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x5a},  {0x1e0, 1, {0x12, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},
-    {0x168, 1, {0x13, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},  {0x1e0, 1, {0x14, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54}};
 struct SliceUpPattern gSliceUpPatterns[21] = {
     {2,
      {1},
@@ -168,18 +151,47 @@ struct SliceUpPattern gSliceUpPatterns[21] = {
      {{0x30, 0}},
      {0x10, 0, 0, 0, 0xf0, 0xff, 0, 0, 0xd0, 0xff, 0, 0, 0, 0, 0, 0, 0, 0,
       0,    0, 0, 0, 0,    0,    0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0}}};
+
+struct SliceUpItem gSliceUpItems[22] = {
+    {0x2d0, 2, {1, 4}, {4, 4}, {1, 2}, 0x18, {0, 0}, 0x54},  {0x258, 2, {1, 3}, {4, 4}, {1, 2}, 0x10, {0, 0}, 0x54},
+    {0x1e0, 2, {1, 5}, {4, 4}, {1, 2}, 0x10, {0, 0}, 0x54},  {0x294, 2, {1, 6}, {4, 4}, {1, 2}, 0x20, {0, 0}, 0x54},
+    {0x1e0, 2, {1, 5}, {4, 4}, {1, 2}, 0x20, {0, 0}, 0x54},  {0x1a4, 2, {1, 2}, {4, 4}, {1, 2}, 0x20, {0, 0}, 0x54},
+    {0x21c, 1, {7, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},     {0xb4, 1, {8, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x57},
+    {0x64, 1, {9, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x57},      {0x168, 2, {0, 0xa}, {4, 7}, {1, 1}, 0, {0, 0}, 0x59},
+    {0x168, 2, {0, 0xb}, {4, 7}, {1, 1}, 0, {0, 0}, 0x59},   {0x118, 1, {1, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x58},
+    {0x212, 2, {0xc, 0xd}, {4, 6}, {1, 1}, 0, {0, 0}, 0x63}, {0x64, 1, {2, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},
+    {0x1e0, 1, {0xe, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x56},   {0x118, 1, {1, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},
+    {0x258, 1, {0xf, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x55},   {0x12c, 1, {0x10, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},
+    {0x320, 1, {0x11, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x5a},  {0x1e0, 1, {0x12, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},
+    {0x168, 1, {0x13, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54},  {0x1e0, 1, {0x14, 0}, {4, 0}, {1, 0}, 0, {0, 0}, 0x54}};
+
+struct SliceUpChoiceSet gSliceUpChoiceTable[17] = {
+    {1, {6, 0, 0}},    {3, {0, 3, 7}},    {3, {3, 9, 7}},    {1, {0xb, 0, 0}},  {2, {0xd, 0xc, 0}}, {1, {7, 0, 0}},
+    {1, {3, 0, 0}},    {1, {0xe, 0, 0}},  {3, {0, 9, 7}},    {3, {0, 9, 7}},    {1, {0xf, 0, 0}},   {1, {0x10, 0, 0}},
+    {1, {0x11, 0, 0}}, {1, {0x13, 0, 0}}, {1, {0x12, 0, 0}}, {1, {0x14, 0, 0}}, {1, {0x15, 0, 0}}};
+
+struct SliceUpPosition gSliceUpButtonPositions[3] = {{0xf0, 0x10}, {0xf0, 0x2e}, {0xf0, 0x4c}};
+
 // 0: Sp00
 // 1: Ic00
 // 2: MainFont
 // 3: Font
 // 4: Sp12
 struct PictureFiles gSliceUpFiles[5];
-struct SliceUpChoiceSet gSliceUpChoices;
-struct SliceUpItem *gSliceUpItem;
-struct SliceUpPattern *gSliceUpPattern;
-s32 gSliceUpVariant;
+
 struct Rect gSliceUpBox;
 struct Picture *gSliceUpSprites[0x1b];
+struct SliceUpItem *gSliceUpItem;
+s32 gSliceUpVariant;
+struct SliceUpPattern *gSliceUpPattern;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s16 gSliceUpUnused2;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s16 gSliceUpUnused1;
+
+struct SliceUpChoiceSet gSliceUpChoices;
 
 static inline u16 SliceUpRandomBelow(u16 limit) {
     struct RandomState *random;

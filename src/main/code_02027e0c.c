@@ -43,6 +43,7 @@ s32 gInfoMenuSelectedRecipe;
 // 5: the level icons
 // 6: the font of the prompt
 struct PictureFiles gInfoMenuFiles[7];
+
 s32 gInfoMenuState;
 s32 gSingleStepPage;
 s32 gInfoMenuMode;
@@ -52,6 +53,10 @@ s32 gInfoMenuPick;
 void (*gInfoMenuNextScene)();
 s32 gSingleStepPageTurning;
 s32 gSingleStepTableCount;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gInfoMenuUnused;
+
 s32 gSingleStepPageCount;
 
 BOOL DoRectsOverlap(struct Rect *first, struct Rect *second) {

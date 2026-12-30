@@ -40,13 +40,20 @@
 #include "main/code_0206e94c.h"
 #include "main/code_0206eaec.h"
 
-struct TenderizePictures gTenderizePictures;
-struct TenderizeGoal gTenderizeGoals[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
 struct TenderizeVariantInfo gTenderizeVariants[3] = {{10, 0, 1}, {11, 1, 0}, {12, 1, 0}};
+struct TenderizeGoal gTenderizeGoals[5] = {{800, 500}, {1200, 1000}, {1000, 1200}, {1000, 1500}, {1500, 2000}};
 struct CookingState *gTenderizeCooking;
-struct PictureFiles gTenderizeFiles[5];
-s32 gTenderizeVariant;
+struct TenderizePictures gTenderizePictures;
 s16 gTenderizeTimers[26];
+struct PictureFiles gTenderizeFiles[5];
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gTenderizeUnused2;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gTenderizeUnused1;
+
+s32 gTenderizeVariant;
 
 void TenderizeInit(void) {
     struct SceneTask *task;

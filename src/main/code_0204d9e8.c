@@ -39,6 +39,10 @@
 // [4] font
 struct PictureFiles gWashRiceFiles[5];
 
+s32 gWashRiceVariant;
+struct WashRicePictures gWashRicePictures;
+struct WashRiceSwirlTable gWashRiceSwirlPieces;
+
 void WashRiceInit(void) {
     struct WashRiceInitWork *work;
     struct CookingState *cooking;
@@ -152,6 +156,17 @@ void WashRiceLoad(void) {
     CreateCookUPictures(0);
     LoadFontPalette(3);
 }
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static s32 gWashRiceUnused1 = 0;
+
+// No code reads it and the link drops it: only the order of this file's data shows it. Name and type are a guess.
+static char gWashRiceUnused2[29] = {0};
+
+struct WashRiceVariant gWashRiceVariants[13] = {
+    {0, 73, 36}, {0, 30, 37}, {0, 60, 36}, {0, 60, 37}, {0, 60, 36}, {1, 74, 37}, {0, 60, 36},
+    {0, 74, 37}, {1, 30, 37}, {0, 30, 37}, {0, 30, 36}, {0, 30, 37}, {0, 74, 37},
+};
 
 void WashRiceRelease(void) {
     s32 i;
@@ -625,15 +640,6 @@ void WashRicePlay(void) {
     }
     work->mPrevStirSpeed = work->mStirSpeed;
 }
-
-struct WashRiceVariant gWashRiceVariants[13] = {
-    {0, 73, 36}, {0, 30, 37}, {0, 60, 36}, {0, 60, 37}, {0, 60, 36}, {1, 74, 37}, {0, 60, 36},
-    {0, 74, 37}, {1, 30, 37}, {0, 30, 37}, {0, 30, 36}, {0, 30, 37}, {0, 74, 37},
-};
-
-s32 gWashRiceVariant;
-struct WashRiceSwirlTable gWashRiceSwirlPieces;
-struct WashRicePictures gWashRicePictures;
 
 void WashRiceFadeLayer(void) {
     struct WashRiceFadeWork *work;
