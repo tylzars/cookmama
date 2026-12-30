@@ -7,7 +7,8 @@ name under `include/`.
 - `src/system/main.c` starts the game, reads the save data and runs the task list once per frame. Everything on screen is a task: a function
   called each frame until it asks to be removed.
 - A scene has an `Init`, an `Update` and an `Exit` function. Scenes change through `FadeOutToNextScene`, which also saves changed data.
-- `src/cooking/recipes_and_cooking_progress.c` holds the recipes, their steps and `AdvanceCooking`, which picks the next scene. Each step
+- `include/cooking/recipe_tables.h` holds the recipes and their steps,
+  `src/cooking/recipes_and_cooking_progress.c` the code that reads them and `AdvanceCooking`, which picks the next scene. Each step
   names the `Init` function of a file in `src/steps/`.
 
 ## Game Code
