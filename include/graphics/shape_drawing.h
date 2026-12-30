@@ -12,7 +12,6 @@ struct Shape;
 struct FadeInWork;
 struct MemoryBlock;
 struct FileSlot;
-struct Unk020e8fe6B;
 
 struct FadeInWork {
     /* 00 */ s32 pad_00[4];
@@ -30,14 +29,9 @@ struct FileSlot {
     /* 08 */ FSFile mFile;
 };
 
-struct Unk020e8fe6B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x96a];
-};
-
 extern char gLanguageMark[];
-extern struct Shape *data_020e82a4;
-extern s8 *data_020e82a8;
+extern struct Shape *gShapesPointer;
+extern s8 *gMainBrightnessPointer;
 extern struct Shape gShapes[];
 extern s8 gMainBrightness;
 extern s8 gSubBrightness;

@@ -53,23 +53,23 @@ const u8 VolumeTable[724] = {
 };
 
 u16 SND_CalcChannelVolume(s32 dB) {
-    u32 b;
-    u32 h;
+    u32 volume;
+    u32 volumeShift;
 
     if (dB < -723) {
         dB = -723;
     } else if (dB > 0) {
         dB = 0;
     }
-    b = VolumeTable[dB + 723];
+    volume = VolumeTable[dB + 723];
     if (dB < -240) {
-        h = 3;
+        volumeShift = 3;
     } else if (dB < -120) {
-        h = 2;
+        volumeShift = 2;
     } else if (dB < -60) {
-        h = 1;
+        volumeShift = 1;
     } else {
-        h = 0;
+        volumeShift = 0;
     }
-    return b | (h << 8);
+    return volume | (volumeShift << 8);
 }

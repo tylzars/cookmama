@@ -5,9 +5,9 @@
 
 void MIi_CpuClear32(u32 data, void *destp, u32 size);
 
-static inline void AllocUsedBlockFromFreeBlock_inline(NNSiFndHeapHead *a, void *j, u32 l) {
-    if ((u16) (a->mAttribute & 0xff) & 1) {
-        MIi_CpuClear32(0, j, l);
+static inline void AllocUsedBlockFromFreeBlock_inline(NNSiFndHeapHead *heap, void *start, u32 size) {
+    if ((u16) (heap->mAttribute & 0xff) & 1) {
+        MIi_CpuClear32(0, start, size);
     }
 }
 

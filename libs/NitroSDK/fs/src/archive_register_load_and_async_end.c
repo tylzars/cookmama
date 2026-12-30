@@ -12,7 +12,7 @@
 #include "file_lookup_open_and_read_request.h"
 #include "file_command_handlers.h"
 
-FileCommandData data_020c4b2c;
+FileCommandData current_dir_pos;
 
 FSArchive *arc_list;
 
@@ -28,10 +28,10 @@ u32 FS_RegisterArchiveName(FSArchive *archive, const char *name, s32 nameLen) {
         tail = arc_list;
         if (!tail) {
             arc_list = archive;
-            data_020c4b2c.h.mArc = archive;
-            data_020c4b2c.h.mPos = 0;
-            data_020c4b2c.h.mIndex = 0;
-            data_020c4b2c.h.mOwnId = 0;
+            current_dir_pos.h.mArc = archive;
+            current_dir_pos.h.mPos = 0;
+            current_dir_pos.h.mIndex = 0;
+            current_dir_pos.h.mOwnId = 0;
         } else {
             for (next = tail->mNext; next; next = next->mNext) {
                 tail = next;

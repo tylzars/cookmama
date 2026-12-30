@@ -3,8 +3,8 @@
 #include "types.h"
 #include "data_cache_flush.h"
 
-extern u8 data_020c4ca0[];
-extern s32 data_020c5320;
+extern u8 gRequestBlock[];
+extern s32 gRomBaseOffset;
 void MIi_CpuClearFast(u32, void *, u32);
 
 s32 CARD_IsEnabled(void);

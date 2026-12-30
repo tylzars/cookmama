@@ -37,8 +37,8 @@ struct StackAffineState {
 struct RendererOam {
     /* 0 */ s32 mAttr01;
     /* 4 */ union {
-        u32 w;
-        u16 h;
+        u32 word;
+        u16 half;
         struct {
             u32 mUnk_00 : 10;
             u32 mPriority : 2;

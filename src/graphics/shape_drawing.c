@@ -7,15 +7,15 @@
 #define SHAPE_LINE 1
 #define SHAPE_RECT 2
 
-s8 *data_020e82a8;
-struct Shape *data_020e82a4;
+s8 *gMainBrightnessPointer;
+struct Shape *gShapesPointer;
 
 struct Shape gShapes[4];
 
 void InitShapePointers(void) {
-    data_020e82a4 = gShapes;
+    gShapesPointer = gShapes;
     gShapesStart = gShapes;
-    data_020e82a8 = &gMainBrightness;
+    gMainBrightnessPointer = &gMainBrightness;
 }
 
 void DrawAllShapes(void) {

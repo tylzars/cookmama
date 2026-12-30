@@ -25,13 +25,13 @@ struct FlippedAffine {
 
 struct OamAttr01Bits {
     /* 0 */ u32 mY : 8;
-    u32 mUnk_00_8 : 6;
-    u32 mUnk_00_14 : 2;
+    u32 pad_00_8 : 6;
+    u32 pad_00_14 : 2;
     u32 mX : 9;
-    u32 mUnk_00_25 : 3;
+    u32 pad_00_25 : 3;
     u32 mFlipH : 1;
     u32 mFlipV : 1;
-    u32 mUnk_00_30 : 2;
+    u32 pad_00_30 : 2;
 };
 
 extern const struct AffineTransform gIdentityAffine;

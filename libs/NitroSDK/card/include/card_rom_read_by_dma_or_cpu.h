@@ -6,7 +6,7 @@ struct CARDRomStat;
 
 s32 IC_InvalidateRange(s32 startAddr, s32 nBytes);
 s32 OS_GetDTCMAddress(void);
-s32 OS_IrqHandler(s32 a0);
+s32 OS_IrqHandler(s32 value);
 void DC_StoreRange(const void *, u32);
 
 void CARDi_ReadCard(struct CARDRomStat *romStat);

@@ -16,28 +16,28 @@
 #include "system/task_and_memory_block.h"
 #include "nitro_start_up.h"
 
-s32 data_020c5320;
-struct CARDRomStat data_020c5340 __attribute__((aligned(32)));
+s32 gRomBaseOffset;
+struct CARDRomStat rom_stat __attribute__((aligned(32)));
 
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     struct CARDRomStat *romStat;
-    struct Unk0200d250Z *common;
+    CardCommonView *common;
     s32 (*callback)();
     s32 callbackArg;
     s32 savedInterrupts;
 
-    romStat = &data_020c5340;
+    romStat = &rom_stat;
     if (CARDi_ReadFromCache(romStat) != 0) {
         romStat->mReadFunc(romStat);
     }
-    common = (struct Unk0200d250Z *) (&gAccessState);
+    common = (CardCommonView *) (&gAccessState);
     CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
     *common->mCmd = 0;
-    callback = common->mCallback;
+    callback = (s32(*)()) common->mCallback;
     callbackArg = common->mCallbackArg;
     savedInterrupts = OS_DisableInterrupts();
     common->mFlag = common->mFlag & ~0x4c;
-    OS_WakeupThread((OSThreadQueue *) common->mBusyQ);
+    OS_WakeupThread(&common->mBusyQ);
     if ((common->mFlag & 0x10) != 0) {
         OS_WakeupThreadDirect((OSThread *) common->mThread);
     }
@@ -50,7 +50,7 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
 
 void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
     CARDiCommon *const common = &gAccessState;
-    struct CARDRomStat *const romStat = &data_020c5340;
+    struct CARDRomStat *const romStat = &rom_stat;
     s32 savedInterrupts;
     OSThreadQueue *busyQ;
 
@@ -67,7 +67,7 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
     common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(savedInterrupts);
     common->mDma = dma;
-    common->mSrc = src + data_020c5320;
+    common->mSrc = src + gRomBaseOffset;
     common->mDst = dst;
     common->mLen = len;
     if (dma <= 3) {
@@ -102,9 +102,9 @@ void CARD_Init(void) {
     common->mDma = -1;
     common->mCallback = NULL;
     common->mCallbackArg = NULL;
-    data_020c5320 = 0;
+    gRomBaseOffset = 0;
     CARDi_InitCommon();
-    data_020c5340.mReadFunc = (void (*)(struct CARDRomStat *)) CARDi_GetRomAccessor();
+    rom_stat.mReadFunc = (void (*)(struct CARDRomStat *)) CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }
 
@@ -191,17 +191,17 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
 
 BOOL CARDi_RequestStreamCommand(u16 *src, u16 *dst, s32 len, s32 callback, s32 callbackArg, s32 isAsync, s32 reqType,
                                 s32 reqRetry, s32 reqMode) {
-    struct Unk0200cddcY *common;
+    CardCommonView *common;
     s32 enabled;
-    struct Unk0200cddcZ *busyQ;
+    OSThreadQueue *busyQ;
 
-    common = (struct Unk0200cddcY *) (&gAccessState);
+    common = (CardCommonView *) (&gAccessState);
     OSi_ReferSymbol(0x2000b70);
     enabled = OS_DisableInterrupts();
     if ((common->mFlag & 4) != 0) {
         busyQ = &common->mBusyQ;
         do {
-            OS_SleepThread((OSThreadQueue *) busyQ);
+            OS_SleepThread(busyQ);
         } while ((common->mFlag & 4) != 0);
     }
     common->mFlag = common->mFlag | 4;

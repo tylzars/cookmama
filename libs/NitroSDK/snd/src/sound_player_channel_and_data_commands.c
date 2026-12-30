@@ -4,8 +4,8 @@ void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fou
 void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
 u32 SNDi_IncAlarmId(u32 alarmNo);
 
-void SND_PauseSeq(u32 a, u32 b) {
-    PushCommand_impl(4, a, b, 0, 0);
+void SND_PauseSeq(u32 playerNo, u32 pause) {
+    PushCommand_impl(4, playerNo, pause, 0, 0);
 }
 
 // Sets the tempo ratio of the player (a 2-byte value at offset 0x1a of its record).

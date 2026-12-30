@@ -12,8 +12,8 @@ s32 MBi_IsTaskAvailable(void);
 u32 OS_DisableInterrupts(void);
 void MBi_InitTaskThread(WorkerQueue *workerQueue, u32 totalSize);
 u8 gNextSeqNoFixed;
-void MBi_InitTaskInfo(void *a);
-void MB_AddGameInfo(GameInfoEntry *a);
+void MBi_InitTaskInfo(void *taskInfo);
+void MB_AddGameInfo(GameInfoEntry *newEntry);
 const u32 MBi_defaultLoadSegList[3] = { 2, 0, 1 };
 void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress);
 

@@ -14,14 +14,14 @@
 #include "console_type_detection.h"
 #include "autoload_callback.h"
 
-const struct SegmentReadRange data_02080ab4[3] = {
+const struct SegmentReadRange gSegmentReadRangeTable[3] = {
     {0x4000, 0x1000},
     {0x7000, 0x1000},
     {0, 0},
 };
 
-const struct SegmentReadRange *data_02084eac = data_02080ab4;
-char data_02084eb0[4] = "rom";
+const struct SegmentReadRange *mbi_seg_header = gSegmentReadRangeTable;
+char gMultiBootRomArchiveLabel[4] = "rom";
 
 s32 MB_GetSegmentLength(FSFile *file) {
     RomHeaderStart *headerPtr;
@@ -90,7 +90,7 @@ s32 MB_ReadSegment(FSFile *file, void *buffer, u32 bufferSize) {
             }
             openedHere = 1;
             FS_InitFile((FSFile *) &openedFile);
-            FS_OpenFileDirect((FSFile *) &openedFile, FS_FindArchive(data_02084eb0, 3), 0, seekOffset + 0x88, -1);
+            FS_OpenFileDirect((FSFile *) &openedFile, FS_FindArchive(gMultiBootRomArchiveLabel, 3), 0, seekOffset + 0x88, -1);
             file = &openedFile;
             basePosition = openedFile.mPosition - openedFile.mProp.w.mUnk_04;
             MI_CpuCopy8(romHeader, header, 0x160);
@@ -156,7 +156,7 @@ s32 MB_ReadSegment(FSFile *file, void *buffer, u32 bufferSize) {
         if (openedHere != 0) {
             FS_CloseFile(&openedFile);
             if (result != 0) {
-                segmentPairs = data_02084eac;
+                segmentPairs = mbi_seg_header;
                 segmentParams.mRomSrc = header->mHead.mMainRomOffset;
                 segmentParams.mMemSrc = (u8 *) (header->mHead.mMainRamAddress - header->mHead.mMainRomOffset);
                 segmentParams.mMemDst = (u8 *) ((s32) rangeTable->mList[1].mPtr - header->mHead.mMainRomOffset);

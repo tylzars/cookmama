@@ -28,15 +28,20 @@ struct MainHeapView;
 struct AffineCacheEntry;
 
 enum RendererOverwrite {
-    UNK0202E848_84_0 = 0,
-    UNK0202E848_84_1 = 1,
-    UNK0202E848_84_2 = 2,
-    UNK0202E848_84_4 = 4,
-    UNK0202E848_84_8 = 8,
-    UNK0202E848_84_10 = 0x10
+    RENDERER_OVERWRITE_NONE = 0,
+    RENDERER_OVERWRITE_PRIORITY = 1,
+    RENDERER_OVERWRITE_PALETTE = 2,
+    RENDERER_OVERWRITE_MOSAIC = 4,
+    RENDERER_OVERWRITE_OBJ_MODE = 8,
+    RENDERER_OVERWRITE_PALETTE_OFFSET = 0x10
 };
 
-enum RendererObjMode { UNK0202E848_8C_0 = 0, UNK0202E848_8C_1 = 1, UNK0202E848_8C_2 = 2, UNK0202E848_8C_3 = 3 };
+enum RendererObjMode {
+    RENDERER_OBJ_NORMAL = 0,
+    RENDERER_OBJ_TRANSLUCENT = 1,
+    RENDERER_OBJ_WINDOW = 2,
+    RENDERER_OBJ_BITMAP = 3
+};
 
 struct CellRenderer {
     /* 00 */ struct RendererSurface *mSurface;
@@ -127,7 +132,7 @@ struct CellRectView {
     /* 8 */ struct CellRect mRect;
 };
 
-enum OamScreen { UNK_02077E54_0 = 0, UNK_02077E54_1 = 1 };
+enum OamScreen { OAM_SCREEN_MAIN = 0, OAM_SCREEN_SUB = 1 };
 
 struct OamSlotRange {
     /* 0 */ u16 mFirst;

@@ -45,7 +45,7 @@ typedef struct CARDiCommon {
     /* 02c */ u32 mReqType;
     /* 030 */ u32 mReqRetry;
     /* 034 */ u32 mReqMode;
-    /* 038 */ void (*mCallback)(void *a);
+    /* 038 */ void (*mCallback)(void *arg);
     /* 03c */ void *mCallbackArg;
     /* 040 */ void (*mTaskFunc)(void *common);
     /* 044 */ OSThread mThread;
@@ -57,6 +57,27 @@ typedef struct CARDiCommon {
     /* 120 */ u8 mBackupCachePageBuf[0x100];
     /* 220 */ u8 mUnk_220[0x400];
 } CARDiCommon;
+
+// CARDiCommon with mFlag declared without volatile
+typedef struct CardCommonView {
+    /* 000 */ s32 *mCmd;
+    /* 004 */ s32 pad_04[6];
+    /* 01c */ u16 *mSrc;
+    /* 020 */ u16 *mDst;
+    /* 024 */ s32 mLen;
+    /* 028 */ s32 pad_28[1];
+    /* 02c */ s32 mReqType;
+    /* 030 */ s32 mReqRetry;
+    /* 034 */ s32 mReqMode;
+    /* 038 */ s32 mCallback;
+    /* 03c */ s32 mCallbackArg;
+    /* 040 */ s32 pad_40[1];
+    /* 044 */ u8 mThread[0xc0];
+    /* 104 */ s32 mCurTh;
+    /* 108 */ s32 pad_108[1];
+    /* 10c */ OSThreadQueue mBusyQ;
+    /* 114 */ s32 mFlag;
+} CardCommonView;
 
 typedef enum CARDResult {
     BACKUP_RESULT_SUCCESS = 0

@@ -7,16 +7,16 @@
 #include "thread_mutex.h"
 #include "terminate_by_endless_halt.h"
 
-OSThread **data_020c2c0c;
+OSThread **OSi_CurrentThreadPtr;
 OSThreadInfo OSi_ThreadInfo;
 OSThread OSi_IdleThread;
 u32 OSi_ThreadIdCount;
-OSThread data_020c2ce4;
-u32 data_020c2da4[0x32];
-s32 data_020c2c10;
+OSThread OSi_LauncherThread;
+u32 OSi_IdleThreadStack[0x32];
+s32 OSi_IsThreadInitialized;
 u8 *OSi_StackForDestructor;
 u32 OSi_RescheduleCount;
-s32 (*data_020c2c08)();
+s32 (*OSi_SystemCallbackInSwitchThread)();
 
 // Adds 1 to the thread id counter and returns the new value.
 u32 OSi_GetUnusedThreadId(void) {
@@ -160,35 +160,35 @@ void OSi_RemoveThreadFromList(OSThread *thread) {
 void OS_InitThread(void) {
     u8 *stackTop;
 
-    if (data_020c2c10 != 0) {
+    if (OSi_IsThreadInitialized != 0) {
         return;
     }
-    data_020c2c10 = 1;
-    data_020c2c0c = &OSi_ThreadInfo.mCurrent;
-    data_020c2ce4.mPriority = 0x10;
-    data_020c2ce4.mId = 0;
-    data_020c2ce4.mState = 1;
-    data_020c2ce4.mNext = NULL;
-    data_020c2ce4.mProfiler = 0;
-    OSi_ThreadInfo.mList = &data_020c2ce4;
-    OSi_ThreadInfo.mCurrent = &data_020c2ce4;
+    OSi_IsThreadInitialized = 1;
+    OSi_CurrentThreadPtr = &OSi_ThreadInfo.mCurrent;
+    OSi_LauncherThread.mPriority = 0x10;
+    OSi_LauncherThread.mId = 0;
+    OSi_LauncherThread.mState = 1;
+    OSi_LauncherThread.mNext = NULL;
+    OSi_LauncherThread.mProfiler = 0;
+    OSi_ThreadInfo.mList = &OSi_LauncherThread;
+    OSi_ThreadInfo.mCurrent = &OSi_LauncherThread;
     if ((s32) SDK_SYS_STACKSIZE <= 0) {
         stackTop = (u8 *) 0x27e0060 - (s32) SDK_SYS_STACKSIZE;
     } else {
         stackTop = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE - (s32) SDK_SYS_STACKSIZE;
     }
-    data_020c2ce4.mStackBottom = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
-    data_020c2ce4.mStackTop = stackTop;
-    data_020c2ce4.mStackWarningOffset = 0;
-    *(u32 *) (data_020c2ce4.mStackBottom - 4) = 0xfddb597d;
-    *(u32 *) data_020c2ce4.mStackTop = 0x7bf9dd5b;
-    data_020c2ce4.mExitQueue.mTail = NULL;
-    data_020c2ce4.mExitQueue.mHead = NULL;
+    OSi_LauncherThread.mStackBottom = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
+    OSi_LauncherThread.mStackTop = stackTop;
+    OSi_LauncherThread.mStackWarningOffset = 0;
+    *(u32 *) (OSi_LauncherThread.mStackBottom - 4) = 0xfddb597d;
+    *(u32 *) OSi_LauncherThread.mStackTop = 0x7bf9dd5b;
+    OSi_LauncherThread.mExitQueue.mTail = NULL;
+    OSi_LauncherThread.mExitQueue.mHead = NULL;
     OSi_ThreadInfo.mIsNeedRescheduling = 0;
     OSi_ThreadInfo.mIrqDepth = 0;
     SYSTEM_WORK_PTR->mThreadSystem = (struct ThreadSystem *) &OSi_ThreadInfo;
     OS_SetSwitchThreadCallback(NULL);
-    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, NULL, data_020c2da4 + 0x32, 0xc8, 0x1f);
+    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, NULL, OSi_IdleThreadStack + 0x32, 0xc8, 0x1f);
     OSi_IdleThread.mPriority = 0x20;
     OSi_IdleThread.mState = 1;
 }
@@ -250,7 +250,7 @@ void OSi_ExitThread(u32 arg) {
     OSThread *current;
     void (*destructor)();
 
-    current = *data_020c2c0c;
+    current = *OSi_CurrentThreadPtr;
     destructor = current->mDestructor;
     if (destructor != NULL) {
         current->mDestructor = NULL;
@@ -264,7 +264,7 @@ void OSi_ExitThread_Destroy(void) {
     OSThread *current;
     OSThreadQueue *queue;
 
-    current = *data_020c2c0c;
+    current = *OSi_CurrentThreadPtr;
     OS_DisableScheduler();
     OSi_UnlockAllMutex(current);
     queue = current->mQueue;
@@ -284,7 +284,7 @@ void OS_SleepThread(OSThreadQueue *queue) {
     OSThread *current;
 
     enabled = OS_DisableInterrupts();
-    current = *data_020c2c0c;
+    current = *OSi_CurrentThreadPtr;
     if (queue != NULL) {
         current->mQueue = queue;
         OSi_InsertLinkToQueue(queue, current);
@@ -346,7 +346,7 @@ void OSi_RescheduleThread(void) {
         system->mIsNeedRescheduling = 1;
         return;
     }
-    current = *data_020c2c0c;
+    current = *OSi_CurrentThreadPtr;
     next = OS_SelectThread();
     if (current == next) {
         return;
@@ -357,7 +357,7 @@ void OSi_RescheduleThread(void) {
     if (current->mState != 2 && OS_SaveContext(current)) {
         return;
     }
-    systemCallback = data_020c2c08;
+    systemCallback = OSi_SystemCallbackInSwitchThread;
     if (systemCallback != NULL) {
         systemCallback(current, next);
     }

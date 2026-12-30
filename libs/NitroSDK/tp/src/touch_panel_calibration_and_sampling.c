@@ -1,7 +1,7 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "archive_lookup_by_name.h"
 
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 extern TouchPanelState gTouchPanelState;
 

@@ -52,8 +52,8 @@ void PMi_CallCallbackAndUnlock(u32 result) {
 PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 
 volatile s32 PMi_SleepEndFlag;
-OSMutex data_020c4c34;
-u16 data_020c4c0c;
+OSMutex PMi_Mutex;
+u16 PMi_IsInit;
 PMiWork PMi_Work;
 
 volatile s32 PMi_SyncFlag;
@@ -62,10 +62,10 @@ PMSleepCallbackInfo *PMi_PostSleepCallbackList;
 void PM_Init(void) {
     s32 slotIndex;
 
-    if (data_020c4c0c != 0) {
+    if (PMi_IsInit != 0) {
         return;
     }
-    data_020c4c0c = TRUE;
+    PMi_IsInit = TRUE;
     PMi_Work.mLock = 0;
     PMi_Work.mCallback = NULL;
     PXI_Init();
@@ -75,7 +75,7 @@ void PM_Init(void) {
     for (slotIndex = 0; slotIndex < 5; slotIndex++) {
         PMi_RegisterBuffer[slotIndex].mFlag = 0;
     }
-    OS_InitMutex(&data_020c4c34);
+    OS_InitMutex(&PMi_Mutex);
     PMi_LCDCount = *PM_SHARED_FRAME_COUNT;
 }
 

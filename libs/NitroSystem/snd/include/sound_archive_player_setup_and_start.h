@@ -47,7 +47,7 @@ typedef struct NNSSndStrmPlayer {
     /* 110 */ s32 mSkipPending : 1;
     /* 110 */ s32 mEndFlag : 1;
     /* 110 */ s32 mMonoFlag : 1;
-    /* 110 */ s32 mUnk_110_7 : 25;
+    /* 110 */ s32 pad_110_7 : 25;
     /* 114 */ s32 mFinishCounter;
     /* 118 */ s32 mPrepareFlag;
     /* 11c */ s32 mCommandCount;

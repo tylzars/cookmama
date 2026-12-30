@@ -92,8 +92,8 @@ s32 OS_GetProcMode(void);
 OSThread *OS_SaveContext(OSThread *thread);
 extern u32 OSi_RescheduleCount;
 extern OSThreadInfo OSi_ThreadInfo;
-extern s32 (*data_020c2c08)();
-extern OSThread **data_020c2c0c;
+extern s32 (*OSi_SystemCallbackInSwitchThread)();
+extern OSThread **OSi_CurrentThreadPtr;
 void OS_LoadContext(u8 *);
 
 void OSi_RescheduleThread(void);
@@ -117,8 +117,8 @@ void OS_ExitThread(void);
 extern char SDK_IRQ_STACKSIZE[];
 extern char SDK_SYS_STACKSIZE[];
 extern OSThread OSi_IdleThread;
-extern s32 data_020c2c10;
-extern OSThread data_020c2ce4;
+extern s32 OSi_IsThreadInitialized;
+extern OSThread OSi_LauncherThread;
 void ThreadInitContext(OSThread *, void (*)(u32), u8 *);
 
 void OS_CreateThread(OSThread *thread, void (*func)(), void *arg, void *stack, u32 stackSize, u32 prio);

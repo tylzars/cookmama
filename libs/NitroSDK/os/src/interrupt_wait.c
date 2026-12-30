@@ -3,7 +3,7 @@
 
 u32 OS_DisableInterrupts(void);
 extern char HW_DTCM[];
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 void OS_SleepThread(OSThreadQueue *queue);
 
 void OS_WaitIrq(s32 clear, s32 irqFlags) {

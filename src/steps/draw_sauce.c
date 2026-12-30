@@ -255,7 +255,7 @@ void DrawSaucePlay(void) {
         } else {
             if (!(work->mPrevTouchY < touch->mY + 4 && work->mPrevTouchY > touch->mY - 4 &&
                   work->mPrevTouchX < touch->mX + 4 && work->mPrevTouchX > touch->mX - 4)) {
-                s32 t;
+                s32 distance;
                 s32 stepY = touch->mY - work->mPrevTouchY;
                 s32 stepX = touch->mX - work->mPrevTouchX;
                 s32 lengthSquared = stepX * stepX + stepY * stepY;
@@ -263,14 +263,14 @@ void DrawSaucePlay(void) {
                 u16 x;
                 u16 y;
 
-                t = 0;
+                distance = 0;
                 if (lengthSquared > 0) {
                     s16 cosine = FX_CosIdx(angle);
                     s16 sine = FX_SinIdx(angle);
 
                     do {
-                        x = work->mPrevTouchX + t * cosine / 0x1000;
-                        y = work->mPrevTouchY + t * sine / 0x1000;
+                        x = work->mPrevTouchX + distance * cosine / 0x1000;
+                        y = work->mPrevTouchY + distance * sine / 0x1000;
                         if (DrawSauceIsSpotBlocked(x, y) == 1) {
                             StopSound(0x50);
                             work->mSoundFrames = 0;
@@ -289,8 +289,8 @@ void DrawSaucePlay(void) {
                                 break;
                             }
                         }
-                        t += 4;
-                    } while (lengthSquared > t * t);
+                        distance += 4;
+                    } while (lengthSquared > distance * distance);
                 }
                 work->mPrevTouchX = touch->mX;
                 work->mPrevTouchY = touch->mY;

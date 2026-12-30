@@ -26,9 +26,9 @@ struct OamEntry {
 struct OamAffineBits {
     /* 0 */ u32 mY : 8;
     /* 1 */ u32 mAffineMode : 2;
-    /* 1 */ u32 mUnk_00_10 : 15;
+    /* 1 */ u32 pad_00_10 : 15;
     /* 3 */ u32 mAffineIndex : 5;
-    /* 3 */ u32 mUnk_00_30 : 2;
+    /* 3 */ u32 pad_00_30 : 2;
 };
 
 struct OamAffineSlot {

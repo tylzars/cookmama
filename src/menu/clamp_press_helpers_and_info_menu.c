@@ -152,12 +152,12 @@ BOOL IsPicturePressed(void *picture, s32 blocked) {
     return FALSE;
 }
 
-void InitInfoMenuMode0(void) {
+void InitSingleStepMenu(void) {
     gInfoMenuMode = 0;
     InitInfoMenu();
 }
 
-void InitInfoMenuMode1(void) {
+void InitOptionsMenu(void) {
     gInfoMenuMode = 1;
     InitInfoMenu();
 }

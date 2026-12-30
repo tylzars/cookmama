@@ -9,9 +9,9 @@
         char *sy = (y);                                                                                                \
         char *sx = (x);                                                                                                \
         for (; k != 0; k--) {                                                                                          \
-            char t = *sx;                                                                                              \
+            char swapByte = *sx;                                                                                       \
             *sx++ = *sy;                                                                                               \
-            *sy++ = t;                                                                                                 \
+            *sy++ = swapByte;                                                                                          \
         }                                                                                                              \
     } while (0)
 #define XB ((unsigned char *) &x)

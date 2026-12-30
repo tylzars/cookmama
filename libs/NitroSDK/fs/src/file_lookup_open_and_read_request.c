@@ -25,13 +25,13 @@ u32 FSi_FindPath(FSFile *dir, const u8 *path, FileCommandData *fileID, FileComma
     u32 character;
 
     if (*path == '/' || *path == '\\') {
-        pos.h.mArc = data_020c4b2c.h.mArc;
+        pos.h.mArc = current_dir_pos.h.mArc;
         pos.h.mOwnId = 0;
         pos.h.mPos = 0;
         pos.h.mIndex = 0;
         path++;
     } else {
-        pos = data_020c4b2c;
+        pos = current_dir_pos;
         for (i = 0; i <= 3; i++) {
             character = path[i];
             if (character == 0 || character == '/' || character == '\\') {

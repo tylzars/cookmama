@@ -18,9 +18,9 @@ struct SegmentReadRange {
     /* 04 */ s32 mSize;
 };
 
-extern const struct SegmentReadRange data_02080ab4[3];
-extern const struct SegmentReadRange *data_02084eac;
-extern char data_02084eb0[];
+extern const struct SegmentReadRange gSegmentReadRangeTable[3];
+extern const struct SegmentReadRange *mbi_seg_header;
+extern char gMultiBootRomArchiveLabel[];
 
 s32 MB_ReadSegment(FSFile *file, void *buffer, u32 bufferSize);
 s32 MB_GetSegmentLength(FSFile *file);

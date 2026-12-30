@@ -2,7 +2,7 @@
 #include "synchronous_archive_command.h"
 #include "file_open_and_close.h"
 
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 void OS_SleepThread(OSThreadQueue *queue);
 u32 OS_DisableInterrupts(void);
 

@@ -9,7 +9,7 @@
 
 CARDiCommon gAccessState __attribute__((aligned(32)));
 
-u8 data_020c4ca0[96] __attribute__((aligned(32)));
+u8 gRequestBlock[96] __attribute__((aligned(32)));
 
 void CARDi_SetTask(void (*task)()) {
     CARDiCommon *const common = &gAccessState;
@@ -68,13 +68,13 @@ void CARDi_InitCommon(void) {
     s32 bootType;
 
     common = &gAccessState;
-    commandArg = data_020c4ca0;
+    commandArg = gRequestBlock;
     common->mLockOwner = -3;
     common->mLockRef = 0;
     common->mLockTarget = 0;
     common->mCmd = (CardCommandArg *) commandArg;
     MIi_CpuClearFast(0, commandArg, 0x60);
-    DC_FlushRange(data_020c4ca0, 0x60);
+    DC_FlushRange(gRequestBlock, 0x60);
     if (*(vu16 *) 0x27ffc40 != 2) {
         MI_CpuCopy8((void *) 0x27ffe00, (void *) 0x27ffa80, 0x160);
     }
@@ -83,7 +83,7 @@ void CARDi_InitCommon(void) {
     common->mBusyQ.mTail = NULL;
     common->mBusyQ.mHead = common->mBusyQ.mTail;
     common->mPriority = 4;
-    OS_CreateThread(&common->mThread, CARDi_TaskThread, NULL, &data_020c5320, 0x400, common->mPriority);
+    OS_CreateThread(&common->mThread, CARDi_TaskThread, NULL, &gRomBaseOffset, 0x400, common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) CARDi_OnFifoRecv);
     bootType = *(vu16 *) 0x27ffc40;
@@ -94,5 +94,5 @@ void CARDi_InitCommon(void) {
 }
 
 s32 CARD_IsEnabled(void) {
-    return data_020c4c9c;
+    return CARDi_EnableFlag;
 }

@@ -105,8 +105,8 @@ extern PMData16 PMi_RegisterBuffer[5];
 extern volatile s32 PMi_SleepEndFlag;
 extern volatile s32 PMi_SyncFlag;
 extern PMiWork PMi_Work;
-extern u16 data_020c4c0c;
-extern OSMutex data_020c4c34;
+extern u16 PMi_IsInit;
+extern OSMutex PMi_Mutex;
 
 void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
 void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);

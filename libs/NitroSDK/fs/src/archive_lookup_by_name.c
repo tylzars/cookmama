@@ -2,7 +2,7 @@
 
 u32 OS_DisableInterrupts(void);
 u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 extern FSArchive *arc_list;
 
 FSArchive *FS_FindArchive(const char *name, s32 nameLen) {

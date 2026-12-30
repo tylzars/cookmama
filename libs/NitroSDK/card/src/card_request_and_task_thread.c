@@ -12,7 +12,7 @@ void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err) {
     if (err == 0) {
         return;
     }
-    (*(struct Unk0200d9dcZ *) &gAccessState).mFlag = (*(struct Unk0200d9dcZ *) &gAccessState).mFlag & ~0x20;
+    (*(CardCommonView *) &gAccessState).mFlag = (*(CardCommonView *) &gAccessState).mFlag & ~0x20;
     OS_WakeupThreadDirect(gAccessState.mCurTh);
 }
 

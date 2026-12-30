@@ -18,12 +18,12 @@ static inline s32 GetOverwriteBits(const struct CellRenderer *renderer, enum Ren
 }
 
 static inline s32 GetOamPaletteNumber(const struct RendererOam *oam) {
-    return (oam->mAttr2.h & 0xf000) >> 0xc;
+    return (oam->mAttr2.half & 0xf000) >> 0xc;
 }
 
 static inline void SetOamModeAndPalette(struct RendererOam *oam, enum RendererObjMode mode, s32 palette) {
     oam->mAttr01 = (oam->mAttr01 & ~0xc00) | (mode << 0xa);
-    oam->mAttr2.h = (oam->mAttr2.h & ~0xf000) | (palette << 0xc);
+    oam->mAttr2.half = (oam->mAttr2.half & ~0xf000) | (palette << 0xc);
 }
 
 void ConcatAffineMtx(const struct AffineTransform *left, const struct AffineTransform *right,
@@ -160,24 +160,24 @@ void OverwriteOamAndRunCallback(struct RendererOamView *view, s32 cell, s32 inde
     if (table != NULL) {
         oam->mAttr2.b.mPaletteNumber = LookupPaletteNumber(table, (u16) GetOamPaletteNumber(oam));
     }
-    if (gCurrentRenderer->mOverwriteBits != UNK0202E848_84_0) {
-        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_1)) {
+    if (gCurrentRenderer->mOverwriteBits != RENDERER_OVERWRITE_NONE) {
+        if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_PRIORITY)) {
             oam->mAttr2.b.mPriority = gCurrentRenderer->mOverwritePriority;
         }
-        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_2)) {
+        if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_PALETTE)) {
             oam->mAttr2.b.mPaletteNumber = gCurrentRenderer->mOverwritePalette;
         }
-        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_10)) {
+        if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_PALETTE_OFFSET)) {
             oam->mAttr2.b.mPaletteNumber = (oam->mAttr2.b.mPaletteNumber + gCurrentRenderer->mPaletteOffset) & 0xf;
         }
-        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_4)) {
+        if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_MOSAIC)) {
             if (gCurrentRenderer->mOverwriteMosaic != 0) {
                 oam->mAttr01 |= 0x1000;
             } else {
                 oam->mAttr01 &= ~0x1000;
             }
         }
-        if (GetOverwriteBits(gCurrentRenderer, UNK0202E848_84_8)) {
+        if (GetOverwriteBits(gCurrentRenderer, RENDERER_OVERWRITE_OBJ_MODE)) {
             SetOamModeAndPalette(oam, gCurrentRenderer->mOverwriteObjMode, GetOamPaletteNumber(oam));
         }
     }

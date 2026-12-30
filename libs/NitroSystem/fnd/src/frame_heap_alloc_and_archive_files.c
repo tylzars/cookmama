@@ -1,37 +1,37 @@
 #include "frame_heap_alloc_and_archive_files.h"
 
-void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
-    u8 *d;
-    u8 *e;
-    u8 *f;
-    u32 g;
-    f = a->mHeadAllocator;
-    d = (u8 *) (~(c - 1) & c - 1 + (u32) f);
-    e = (u8 *) (b + (u32) d);
-    if (e > a->mTailAllocator) {
+void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
+    u8 *block;
+    u8 *blockEnd;
+    u8 *oldHead;
+    u32 usedSize;
+    oldHead = frmHeap->mHeadAllocator;
+    block = (u8 *) (~(alignment - 1) & alignment - 1 + (u32) oldHead);
+    blockEnd = (u8 *) (size + (u32) block);
+    if (blockEnd > frmHeap->mTailAllocator) {
         return 0;
     }
-    g = e - f;
-    if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        MIi_CpuClear32(0, f, g);
+    usedSize = blockEnd - oldHead;
+    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
+        MIi_CpuClear32(0, oldHead, usedSize);
     }
-    a->mHeadAllocator = e;
-    return d;
+    frmHeap->mHeadAllocator = blockEnd;
+    return block;
 }
 
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
-    u8 *d;
-    u8 *e;
-    s32 f;
-    e = frmHeap->mTailAllocator;
-    d = (u8 *) ((u32) e - size & ~(alignment - 1));
-    if (d < frmHeap->mHeadAllocator) {
+    u8 *block;
+    u8 *oldTail;
+    s32 usedSize;
+    oldTail = frmHeap->mTailAllocator;
+    block = (u8 *) ((u32) oldTail - size & ~(alignment - 1));
+    if (block < frmHeap->mHeadAllocator) {
         return 0;
     }
-    f = e - d;
+    usedSize = oldTail - block;
     if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
-        AllocFromTail__inline(0, d, f);
+        AllocFromTail__inline(0, block, usedSize);
     }
-    frmHeap->mTailAllocator = d;
-    return d;
+    frmHeap->mTailAllocator = block;
+    return block;
 }

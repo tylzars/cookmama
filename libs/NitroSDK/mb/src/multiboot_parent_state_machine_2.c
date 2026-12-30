@@ -10,8 +10,8 @@
 
 void OS_Terminate(void);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
-s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
-void MBi_calc_sendblock(u32 a);
+s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data);
+void MBi_calc_sendblock(u32 entryIndex);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 
 s32 MBi_CommParentSendBlock(void) {

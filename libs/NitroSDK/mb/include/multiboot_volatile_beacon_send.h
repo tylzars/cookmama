@@ -3,8 +3,8 @@
 #include "types.h"
 #include "multiboot_beacon_and_game_info.h"
 
-extern s32 data_020c6088;
-extern s32 (*data_020c608c)();
+extern s32 sSendVolatCallbackTimming;
+extern s32 (*sSendVolatCallback)();
 extern GameInfoBlock gGameInfoBlock;
 extern GameInfoList mbss;
 

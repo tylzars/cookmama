@@ -1,7 +1,7 @@
 #include "clock_time_request.h"
 
 extern RTCWork rtcWork;
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 BOOL RTCi_ReadRawTimeAsync(void);
 

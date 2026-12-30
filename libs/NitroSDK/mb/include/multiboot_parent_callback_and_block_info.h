@@ -13,8 +13,8 @@ typedef struct MultibootBlockInfo {
     /* 0c */ u8 mSegmentNo;
 } MultibootBlockInfo;
 
-static inline u32 GetChildUser_inline(MB_CommPWork *g) {
-    return g->mBlockSizeMax;
+static inline u32 GetChildUser_inline(MB_CommPWork *work) {
+    return work->mBlockSizeMax;
 }
 
 u8 *MB_CommGetChildUser(s32 child);

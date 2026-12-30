@@ -17,7 +17,7 @@ void CARDi_SetCardDma(void) {
     MIi_CardDmaCopy32(common->mDma, (void *) 0x4100010, common->mDst, 0x200);
     src = common->mSrc;
     CARDi_SetRomOp((src >> 8) | 0xb7000000, src << 0x18);
-    *(volatile s32 *) 0x40001a4 = data_020c5340.mCtrl;
+    *(volatile s32 *) 0x40001a4 = rom_stat.mCtrl;
 }
 
 static inline void card_end_request(void) {

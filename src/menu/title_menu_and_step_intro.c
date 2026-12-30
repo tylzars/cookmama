@@ -100,8 +100,8 @@ s32 TitleMenuInitDisplay(void) {
 struct TitleButton gTitleButtons[2][4] = {
     {{1, {0}, 1, RecipeSelectInit},
      {1, {0}, 3, RecipeSelectInit},
-     {1, {0}, 4, InitInfoMenuMode0},
-     {1, {0}, 1, InitInfoMenuMode1}},
+     {1, {0}, 4, InitSingleStepMenu},
+     {1, {0}, 1, InitOptionsMenu}},
     {{1, {0}, 1, RecipeSelectInit},
      {1, {0}, 1, RecipeSelectInit},
      {1, {0}, 1, RecipeSelectInit},

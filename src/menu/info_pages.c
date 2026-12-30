@@ -222,7 +222,7 @@ void UpdateInfoPagesSequence(void) {
             }
             if (frames > 0x3c) {
                 work->mState = 0x63;
-                gInfoPagesNextScene = InitInfoMenuMode1;
+                gInfoPagesNextScene = InitOptionsMenu;
             }
             break;
     }

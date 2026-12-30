@@ -10,8 +10,8 @@
 #include "lock_word_and_bus_ownership.h"
 
 s32 gCartridgeInfoLoaded;
-s32 (*data_020c6180)(s32);
-s32 data_020c617c;
+s32 (*CTRDG_UserCallback)(s32);
+s32 gCartridgeInitialized;
 CartridgeHeaderBuffer gCartridgeHeaderBuffer __attribute__((aligned(32)));
 
 void WaitByLoop(s32 count);
@@ -22,10 +22,10 @@ void DC_FlushAll(void);
 void OS_Terminate(void);
 
 void CTRDG_Init(void) {
-    if (data_020c617c != 0) {
+    if (gCartridgeInitialized != 0) {
         return;
     }
-    data_020c617c = 1;
+    gCartridgeInitialized = 1;
     CTRDGi_InitCommon();
     PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
@@ -34,7 +34,7 @@ void CTRDG_Init(void) {
     InitModuleInfo();
     PXI_SetFifoRecvCallback(13, 0);
     PXI_SetFifoRecvCallback(13, CTRDGi_PulledOutCallback);
-    data_020c6180 = 0;
+    CTRDG_UserCallback = 0;
 }
 
 void InitModuleInfo(void) {
@@ -98,8 +98,8 @@ void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
 
     if ((data & 0x3f) == 0x11) {
         terminateNow = 0;
-        if (data_020c6180 != 0) {
-            terminateNow = data_020c6180(terminateNow);
+        if (CTRDG_UserCallback != 0) {
+            terminateNow = CTRDG_UserCallback(terminateNow);
         }
         if (terminateNow != 0) {
             CTRDG_TerminateForPulledOut();

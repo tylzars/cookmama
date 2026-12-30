@@ -13,46 +13,7 @@ struct CARDRomStat {
     /* 20 */ u32 mCacheBuf[128];
 };
 
-struct Unk0200cddcZ;
-struct Unk0200cddcY;
-struct Unk0200d250Z;
-
-struct Unk0200cddcZ {
-    /* 0 */ s32 pad_00[1];
-};
-
-struct Unk0200cddcY {
-    /* 000 */ s32 *mCmd;
-    /* 004 */ s32 pad_04[6];
-    /* 01c */ u16 *mSrc;
-    /* 020 */ u16 *mDst;
-    /* 024 */ s32 mLen;
-    /* 028 */ s32 pad_28[1];
-    /* 02c */ s32 mReqType;
-    /* 030 */ s32 mReqRetry;
-    /* 034 */ s32 mReqMode;
-    /* 038 */ s32 mCallback;
-    /* 03c */ s32 mCallbackArg;
-    /* 040 */ s32 pad_40[49];
-    /* 104 */ s32 mCurTh;
-    /* 108 */ s32 pad_108[1];
-    /* 10c */ struct Unk0200cddcZ mBusyQ;
-    /* 110 */ s32 pad_110[1];
-    /* 114 */ s32 mFlag;
-};
-
-struct Unk0200d250Z {
-    /* 000 */ s32 *mCmd;
-    /* 004 */ s32 pad_04[13];
-    /* 038 */ s32 (*mCallback)();
-    /* 03c */ s32 mCallbackArg;
-    /* 040 */ s32 pad_40[1];
-    /* 044 */ u8 mThread[0xc8];
-    /* 10c */ u8 mBusyQ[0x8];
-    /* 114 */ s32 mFlag;
-};
-
-extern struct CARDRomStat data_020c5340;
+extern struct CARDRomStat rom_stat;
 void DC_InvalidateRange(void *, u32);
 void DC_WaitWriteBufferEmpty(void);
 

@@ -6,7 +6,7 @@
 u8 prev_fid = 0xff;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
-s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
+s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 
 s32 MBi_CommParentSendDLFileInfo(void) {

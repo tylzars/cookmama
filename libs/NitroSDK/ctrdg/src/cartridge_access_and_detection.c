@@ -8,11 +8,11 @@ u16 CTRDGi_Work[2];
 s32 OS_GetLockID(void);
 void CpuSet(void *src, void *dest, u32 control);
 u32 OS_DisableInterrupts(void);
-u32 OS_RestoreInterrupts(u32 a);
-void WaitByLoop(s32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
+void WaitByLoop(s32 count);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 OS_TryLockCartridge(u16 lockID);
-s32 OS_UnLockCartridge(u16 a);
+s32 OS_UnLockCartridge(u16 lockId);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
 void CTRDGi_InitCommon(void) {

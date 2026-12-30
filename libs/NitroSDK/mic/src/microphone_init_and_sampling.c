@@ -12,7 +12,7 @@ BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 u16 micInitialized;
 MICWork micWork;
 BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 void MicWaitBusy(void);
 void MicGetResultCallback(u32 result, u32 arg);

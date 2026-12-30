@@ -56,7 +56,7 @@ void NNS_G2dUnpackNAN(AnimBank *bank) {
     NNSG2dAnimFrameData *frames;
     NNSG2dAnimDataSRT *contents;
     u32 k;
-    u32 l;
+    u32 entryIndex;
     ExtendedAnimTable *table;
     ExtendedAnimGroup *group;
 
@@ -81,8 +81,8 @@ void NNS_G2dUnpackNAN(AnimBank *bank) {
             group = &table->mGroups[k];
             group->mUnk_04 = (u32 *) ((u8 *) group->mUnk_04 + (u32) table);
             group->mEntries = (u32 *) ((u8 *) group->mEntries + (u32) table);
-            for (l = 0; l < group->mCount; l++) {
-                *(u32 *) ((u8 *) group->mEntries + l * 4) += (u32) table;
+            for (entryIndex = 0; entryIndex < group->mCount; entryIndex++) {
+                *(u32 *) ((u8 *) group->mEntries + entryIndex * 4) += (u32) table;
             }
         }
     }

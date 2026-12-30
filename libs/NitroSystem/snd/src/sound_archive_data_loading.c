@@ -2,7 +2,7 @@
 #include "sound_stream_and_sequence_player_setup.h"
 
 SNDWaveArc sWaveArcHeader;
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 void *NNS_SndArcGetFileAddress(u32 fileId);
 s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 void NNS_SndArcSetFileAddress(u32 fileId, void *address);
@@ -13,7 +13,7 @@ void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback cal
 NNSSndArc *NNS_SndArcGetCurrent(void);
 u32 OS_DisableInterrupts(void);
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 void SND_InvalidateSeqData(const void *start, const void *end);
 
 // Loads the wave archive header and tables; the waves load one by one.

@@ -6,6 +6,6 @@ void MB_InitSendGameInfoStatus(void) {
     mbss.mFirst = NULL;
     mbss.mCurrent = NULL;
     mbss.mState = 1;
-    data_020c608c = NULL;
+    sSendVolatCallback = NULL;
     MBi_ClearSendStatus();
 }

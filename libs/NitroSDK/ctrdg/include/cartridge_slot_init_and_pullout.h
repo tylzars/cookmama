@@ -4,6 +4,6 @@ void InitModuleInfo(void);
 
 #include "types.h"
 
-extern s32 data_020c617c;
+extern s32 gCartridgeInitialized;
 
 void CTRDG_Init(void);

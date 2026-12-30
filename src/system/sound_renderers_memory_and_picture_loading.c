@@ -305,12 +305,12 @@ struct VramBlock *ReleasePictureFiles(struct PictureFiles *files) {
 
 void LoadBackground(void *names, void *keepOut) {
     struct PictureFileNames *record;
-    enum { UNK0202E4C4_0 } fromEnd;
+    enum { ALLOCATE_FROM_START } fromEnd;
     struct PictureFiles files;
 
     record = names;
     MemsetWrapper(&files, 0, 0x68);
-    fromEnd = UNK0202E4C4_0;
+    fromEnd = ALLOCATE_FROM_START;
     if (record->mSource.mCellsName != NULL) {
         files.mScreenMapFile = (s32) LoadScreenMapFile(record->mSource.mCellsName, &files.mScreenMap, fromEnd);
         if (files.mScreenMapFile == 0) {

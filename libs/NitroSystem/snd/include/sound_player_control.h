@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a);
+u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 playerNo);

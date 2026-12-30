@@ -312,10 +312,10 @@ void WeighMeatPlay(void) {
                 touchX = touch->mX;
                 trailX = work->mTrailX;
                 if (trailX >= touchX + 2 || trailX <= touchX - 2) {
-                    goto l103;
+                    goto strokeMoved;
                 }
             } else {
-            l103:;
+            strokeMoved:;
                 deltaY = touchY - trailY;
                 deltaX = touch->mX - work->mTrailX;
                 distanceSquared = deltaX * deltaX + deltaY * deltaY;

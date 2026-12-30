@@ -93,7 +93,7 @@ typedef struct WMArm9Buf {
     /* 014 */ u16 mDmaNo;
     /* 016 */ u16 mScanOnlyFlag;
     /* 018 */ WirelessMessageCallback mCommandCallbacks[0x2c];
-    /* 0c8 */ void (*mIndicationCallback)(void *a);
+    /* 0c8 */ void (*mIndicationCallback)(void *message);
     /* 0cc */ WirelessPortCallback mPortCallbacks[16];
     /* 10c */ void *mPortCallbackArgs[16];
     /* 14c */ u32 mConnectedAidBitmap;
@@ -122,8 +122,8 @@ typedef struct UserGameDetails {
     /* 07 */ union {
         u8 mUnk_07;
         struct {
-            u8 mUnk_07_0 : 1;
-            u8 mUnk_07_1 : 6;
+            u8 pad_07_0 : 1;
+            u8 pad_07_1 : 6;
         };
     };
     /* 08 */ u8 mUnk_08[2];
@@ -143,10 +143,10 @@ typedef struct UserGameInfo {
             /* 0e */ UserGameDetails mGameInfoPart;
         };
         struct {
-            /* 00 */ u16 mUnk_00_h;
-            /* 02 */ u16 mUnk_02_h;
-            /* 04 */ u32 mUnk_04_w;
-            /* 08 */ u8 mUnk_08_b[0x68];
+            /* 00 */ u16 pad_00_h;
+            /* 02 */ u16 pad_02_h;
+            /* 04 */ u32 pad_04_w;
+            /* 08 */ u8 pad_08_b[0x68];
         };
     };
 } UserGameInfo;
@@ -186,7 +186,7 @@ struct WirelessMessage {
             u16 mUnk_0c;
         };
         struct {
-            u8 mUnk_08_b[2];
+            u8 pad_08_b[2];
             u8 mMacAddress[6];
         };
     };
@@ -244,11 +244,11 @@ struct CommandBuffer {
 };
 
 extern WMArm9Buf *wm9buf;
-extern struct WMPortRecvCallback data_020c55b8;
+extern struct WMPortRecvCallback gPortCallbackEvent;
 extern u16 wmInitialized;
 extern OSMessageQueue bufMsgQ;
-extern u8 data_020c5590[];
-extern struct CommandBuffer data_020c5600[10];
+extern u8 bufMsg[];
+extern struct CommandBuffer fifoBuf[10];
 
 s32 WM_GetConnectedAIDs(void);
 s32 WM_GetAID(void);

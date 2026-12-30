@@ -33,9 +33,9 @@ void RtcCommonCallback(s32 tag, u32 data, s32 err) {
             rtcWork.mLock = 0;
         }
         if (rtcWork.mCallback) {
-            RTCCallback f = rtcWork.mCallback;
+            RTCCallback callback = rtcWork.mCallback;
             rtcWork.mCallback = NULL;
-            f(RTC_RESULT_FATAL_ERROR, rtcWork.mCallbackArg);
+            callback(RTC_RESULT_FATAL_ERROR, rtcWork.mCallbackArg);
         }
         return;
     }
@@ -195,9 +195,9 @@ void RtcCommonCallback(s32 tag, u32 data, s32 err) {
             rtcWork.mLock = 0;
         }
         if (rtcWork.mCallback) {
-            RTCCallback f = rtcWork.mCallback;
+            RTCCallback callback = rtcWork.mCallback;
             rtcWork.mCallback = NULL;
-            f(result, rtcWork.mCallbackArg);
+            callback(result, rtcWork.mCallbackArg);
         }
     }
 }

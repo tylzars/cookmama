@@ -29,8 +29,8 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
 OSMessageQueue bufMsgQ;
 
 u16 wmInitialized;
-u8 data_020c5590[40];
-struct CommandBuffer data_020c5600[10] __attribute__((aligned(32)));
+u8 bufMsg[40];
+struct CommandBuffer fifoBuf[10] __attribute__((aligned(32)));
 
 s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
     s32 index;
@@ -82,8 +82,8 @@ s32 WmInitCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 bufSize) {
         WM_SetPortCallback((u16) port, NULL, NULL);
         port++;
     } while (port < 0x10);
-    OS_InitMessageQueue(&bufMsgQ, (OSMessage *) data_020c5590, 0xa);
-    fifoBuffer = data_020c5600;
+    OS_InitMessageQueue(&bufMsgQ, (OSMessage *) bufMsg, 0xa);
+    fifoBuffer = fifoBuf;
     index = 0;
     do {
         fifoBuffer->mCommand = 0x8000;
@@ -224,7 +224,7 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
     return result;
 }
 
-struct WMPortRecvCallback data_020c55b8;
+struct WMPortRecvCallback gPortCallbackEvent;
 
 void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
     u32 secondValue;
@@ -326,32 +326,32 @@ void WmReceiveFifo(u32 tag, WirelessMessage *message, s32 err) {
                     work->mConnectedAidBitmap &= ~(1 << memberIndex);
                 }
                 work->mOwnAid = ownIndex;
-                MI_CpuFill8(&data_020c55b8, 0, 0x44);
-                data_020c55b8.mCommand = 0x82;
-                data_020c55b8.mState = stateCode;
-                data_020c55b8.mAid = memberIndex;
-                data_020c55b8.mOwnIndex = ownIndex;
-                data_020c55b8.mResultCode = 0;
-                data_020c55b8.mRecvBuf = 0;
-                data_020c55b8.mData = 0;
-                data_020c55b8.mLength = 0;
-                data_020c55b8.mConnectedAids = work->mConnectedAidBitmap;
-                data_020c55b8.mSeqNo = 0xffff;
-                data_020c55b8.mUnk_3c = aidValue;
-                MI_CpuCopy8(peerAddress, data_020c55b8.mPeerBytes, 6);
+                MI_CpuFill8(&gPortCallbackEvent, 0, 0x44);
+                gPortCallbackEvent.mCommand = 0x82;
+                gPortCallbackEvent.mState = stateCode;
+                gPortCallbackEvent.mAid = memberIndex;
+                gPortCallbackEvent.mOwnIndex = ownIndex;
+                gPortCallbackEvent.mResultCode = 0;
+                gPortCallbackEvent.mRecvBuf = 0;
+                gPortCallbackEvent.mData = 0;
+                gPortCallbackEvent.mLength = 0;
+                gPortCallbackEvent.mConnectedAids = work->mConnectedAidBitmap;
+                gPortCallbackEvent.mSeqNo = 0xffff;
+                gPortCallbackEvent.mUnk_3c = aidValue;
+                MI_CpuCopy8(peerAddress, gPortCallbackEvent.mPeerBytes, 6);
                 if (peerName != NULL) {
-                    MIi_CpuCopy16(peerName, data_020c55b8.mSsid, 24);
+                    MIi_CpuCopy16(peerName, gPortCallbackEvent.mSsid, 24);
                 } else {
-                    MIi_CpuClear16(0, data_020c55b8.mSsid, 24);
+                    MIi_CpuClear16(0, gPortCallbackEvent.mSsid, 24);
                 }
-                data_020c55b8.mUnk_40 = ownIndex == 0 ? firstValue : secondValue;
-                data_020c55b8.mUnk_42 = ownIndex == 0 ? secondValue : firstValue;
-                portEvent = &data_020c55b8;
+                gPortCallbackEvent.mUnk_40 = ownIndex == 0 ? firstValue : secondValue;
+                gPortCallbackEvent.mUnk_42 = ownIndex == 0 ? secondValue : firstValue;
+                portEvent = &gPortCallbackEvent;
                 for (commandOrPort = 0; commandOrPort < 16; commandOrPort++) {
                     portEvent->mPort = commandOrPort;
                     if (work->mPortCallbacks[commandOrPort] != NULL) {
                         portEvent->mArg = work->mPortCallbackArgs[commandOrPort];
-                        work->mPortCallbacks[commandOrPort](&data_020c55b8);
+                        work->mPortCallbacks[commandOrPort](&gPortCallbackEvent);
                     }
                 }
             }

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-typedef struct Unk020c2e80 {
+typedef struct ExceptionContext {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -19,6 +19,6 @@ typedef struct Unk020c2e80 {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-} Unk020c2e80;
+} ExceptionContext;
 
-extern Unk020c2e80 OSi_ExContext;
+extern ExceptionContext OSi_ExContext;

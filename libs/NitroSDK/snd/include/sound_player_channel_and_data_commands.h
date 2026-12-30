@@ -13,4 +13,4 @@ void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMas
 void SND_SetPlayerChannelPriority(int playerNo, int prio);
 void SND_SetPlayerVolume(int playerNo, int volume);
 void SND_SetPlayerTempoRatio(int playerNo, int ratio);
-void SND_PauseSeq(u32 a, u32 b);
+void SND_PauseSeq(u32 playerNo, u32 pause);

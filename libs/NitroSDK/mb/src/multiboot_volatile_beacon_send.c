@@ -4,9 +4,9 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "wireless_beacon_wep_settings.h"
 
-s32 data_020c6088;
+s32 sSendVolatCallbackTimming;
 
-s32 (*data_020c608c)();
+s32 (*sSendVolatCallback)();
 GameInfoList mbss;
 GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 
@@ -30,8 +30,8 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     gGameInfoBlock.mFlagmentNoOrPlayerNum = mbss.mCurrent->mNowPlayerNum;
     gGameInfoBlock.mSizeOrPlayerFlag.mH = mbss.mCurrent->mNowPlayerFlag;
     gGameInfoBlock.mDataOrChangeFlag = mbss.mCurrent->mChangePlayerFlag;
-    if (data_020c6088 == 0 && data_020c608c != NULL) {
-        data_020c608c(mbss.mCurrent->mGgid);
+    if (sSendVolatCallbackTimming == 0 && sSendVolatCallback != NULL) {
+        sSendVolatCallback(mbss.mCurrent->mGgid);
     }
     for (i = 0; i < 8; i++) {
         gGameInfoBlock.mUserVolatData[i] = mbss.mCurrent->mUserVolatData[i];
@@ -64,7 +64,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
         mbss.mState = 1;
     }
     WM_SetGameInfo(NULL, &gGameInfoBlock, 0x70, ggid, tgid, attr | 3);
-    if (data_020c6088 == 1 && data_020c608c != NULL) {
-        data_020c608c(mbss.mCurrent->mGgid);
+    if (sSendVolatCallbackTimming == 1 && sSendVolatCallback != NULL) {
+        sSendVolatCallback(mbss.mCurrent->mGgid);
     }
 }

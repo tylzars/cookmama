@@ -5,7 +5,7 @@
 #include "archive_lookup_by_name.h"
 #include "file_command_handlers.h"
 
-s32 (*const data_02080a84[9])() = {
+s32 (*const fsi_default_command[9])() = {
     (s32(*)()) FSi_ReadFileCommand,     (s32(*)()) FSi_WriteFileCommand,      (s32(*)()) FSi_SeekDirCommand,
     (s32(*)()) FSi_ReadDirCommand,      (s32(*)()) FSi_FindPathCommand,       (s32(*)()) FSi_GetPathCommand,
     (s32(*)()) FSi_OpenFileFastCommand, (s32(*)()) FSi_OpenFileDirectCommand, (s32(*)()) FSi_CloseFileCommand,
@@ -43,7 +43,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command) {
         result = 7;
     }
     if (result == 7) {
-        result = data_02080a84[command](file);
+        result = fsi_default_command[command](file);
     }
     if (result == 6) {
         if (IsSync(file)) {

@@ -5,21 +5,21 @@
 
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32));
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u16 FifoCtrlInit;
 PXIFifoCallback FifoRecvCallbackTable[32];
 u32 OS_DisableInterrupts(void);
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 
 void PXI_InitFifo(void) {
-    u32 s;
+    u32 enabled;
     s32 i;
-    s32 n;
+    s32 retriesLeft;
     u32 k;
     s32 j;
     OSSystemWork *work = SYSTEM_WORK_PTR;
 
-    s = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (FifoCtrlInit == 0) {
         FifoCtrlInit = 1;
         work->mPxiHandleChecker[0] = 0;
@@ -37,22 +37,22 @@ void PXI_InitFifo(void) {
             if (k == 0 && j > 4) {
                 break;
             }
-            n = 1000;
+            retriesLeft = 1000;
             while ((reg_PXI_SUBPINTF & 15) == k) {
-                if (n <= 0) {
+                if (retriesLeft <= 0) {
                     j = 0;
                     break;
                 }
-                n--;
+                retriesLeft--;
             }
             j++;
         }
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback) {
-    u32 s = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
     OSSystemWork *work = SYSTEM_WORK_PTR;
 
     FifoRecvCallbackTable[fifotag] = callback;
@@ -61,7 +61,7 @@ void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback) {
     } else {
         work->mPxiHandleChecker[0] &= ~(1 << fifotag);
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(enabled);
 }
 
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc) {

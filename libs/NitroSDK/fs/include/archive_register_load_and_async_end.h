@@ -5,7 +5,7 @@
 #include "archive_lookup_by_name.h"
 
 extern FSArchive *arc_list;
-extern FileCommandData data_020c4b2c;
+extern FileCommandData current_dir_pos;
 void MI_CpuFill8(void *, u32, u32);
 
 void FS_NotifyArchiveAsyncEnd(FSArchive *archive, s32 result);

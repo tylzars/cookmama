@@ -7,15 +7,15 @@
     .type MicWaitBusy, @function
 MicWaitBusy:
     // ip = the word's address
-    ldr ip, func_0200ac58_word
-func_0200ac58_loop:
+    ldr ip, MicWaitBusy_word_address
+MicWaitBusy_loop:
     // read it again as long as it is 1
     ldr r0, [ip]
     cmp r0, #1
-    beq func_0200ac58_loop
+    beq MicWaitBusy_loop
     // the word changed: return
     bx lr
-func_0200ac58_word:
+MicWaitBusy_word_address:
     // the word watched
     .word micWork
     .size MicWaitBusy, . - MicWaitBusy

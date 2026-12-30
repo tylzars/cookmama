@@ -3,7 +3,7 @@
 #include "file_open_and_close.h"
 
 FSFile *FSi_NextCommand(FSArchive *archive);
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 void OS_WakeupThread(OSThreadQueue *queue);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);

@@ -5,8 +5,8 @@
 #include "halfword_copy_clear_and_dma_transfers.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
-s32 data_020c2b7c;
-s32 data_020c2b64;
+s32 sSubOBJExtPltt;
+s32 sSubBGExtPltt;
 u32 gObjExtPaletteLoadBase;
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
@@ -166,7 +166,7 @@ void GX_EndLoadOBJExtPltt(void) {
 }
 
 void GXS_BeginLoadBGExtPltt(void) {
-    data_020c2b64 = GX_ResetBankForSubBGExtPltt();
+    sSubBGExtPltt = GX_ResetBankForSubBGExtPltt();
 }
 
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
@@ -186,12 +186,12 @@ void GXS_EndLoadBGExtPltt(void) {
     if (dmaId != -1) {
         MI_WaitDma(dmaId);
     }
-    GX_SetBankForSubBGExtPltt(data_020c2b64);
-    data_020c2b64 = 0;
+    GX_SetBankForSubBGExtPltt(sSubBGExtPltt);
+    sSubBGExtPltt = 0;
 }
 
 void GXS_BeginLoadOBJExtPltt(void) {
-    data_020c2b7c = GX_ResetBankForSubOBJExtPltt();
+    sSubOBJExtPltt = GX_ResetBankForSubOBJExtPltt();
 }
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
@@ -211,6 +211,6 @@ void GXS_EndLoadOBJExtPltt(void) {
     if (dmaId != -1) {
         MI_WaitDma(dmaId);
     }
-    GX_SetBankForSubOBJExtPltt(data_020c2b7c);
-    data_020c2b7c = 0;
+    GX_SetBankForSubOBJExtPltt(sSubOBJExtPltt);
+    sSubOBJExtPltt = 0;
 }

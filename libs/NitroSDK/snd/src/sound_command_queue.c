@@ -17,8 +17,8 @@ SNDSharedWork sSharedWork __attribute__((aligned(32)));
 SNDCommand sCommandArray[256];
 
 extern SNDSharedWork *SNDi_SharedWork;
-void OS_SpinWait(u32 a);
-u32 OS_RestoreInterrupts(u32 a);
+void OS_SpinWait(u32 cycles);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 
 void SND_CommandInit(void) {

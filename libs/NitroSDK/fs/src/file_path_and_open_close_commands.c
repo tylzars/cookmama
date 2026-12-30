@@ -4,7 +4,7 @@
 #include "archive_lookup_by_name.h"
 #include "file_lookup_open_and_read_request.h"
 
-u8 data_02084e9c[4] = ":/";
+u8 gArchivePathDelimiter[4] = ":/";
 
 s32 FSi_GetPathCommand(FSFile *file) {
     FSArchive *archive;
@@ -113,7 +113,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
         }
         MI_CpuCopy8(&archive->mName, buf + off, byteCount);
         off += byteCount;
-        MI_CpuCopy8(data_02084e9c, buf + off, 2);
+        MI_CpuCopy8(gArchivePathDelimiter, buf + off, 2);
     }
     FSi_SeekDirDirect(&searchFile, dirId);
     if (fileIdOrByteCount != 0x10000) {

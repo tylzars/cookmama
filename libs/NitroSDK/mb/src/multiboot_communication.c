@@ -138,7 +138,7 @@ void MBi_OnInitializeDone(void) {
     MBi_CheckWmErrcode(0x1d, result);
 }
 
-u32 data_02084ec8 = 1;
+u32 mbi_power_save_mode = 1;
 
 void MBi_ParentCallback(WirelessMessage *result) {
     u32 nonZeroCount;
@@ -170,7 +170,7 @@ void MBi_ParentCallback(WirelessMessage *result) {
                 p_mbi_param->mCallback(0x100, result);
                 return;
             }
-            MBi_CheckWmErrcode(8, WMi_StartParentEx(MBi_ParentCallback, data_02084ec8));
+            MBi_CheckWmErrcode(8, WMi_StartParentEx(MBi_ParentCallback, mbi_power_save_mode));
             return;
         case 8:
             if (result->mResultCode != 0) {
@@ -407,7 +407,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                             entries[entryIndex].mMessage.mGameInfo = result->mGameInfo;
                             entry = &work->mScanEntries[entryIndex];
                             DC_InvalidateRange(entry, 0xc0);
-                            MI_DmaCopy16(data_020c6130, work->mScanBuffer, entry, 0xc0);
+                            MI_DmaCopy16(gDmaNo, work->mScanBuffer, entry, 0xc0);
                             work->mLastScanEntry = entryIndex;
                             goto done;
                         }
@@ -418,7 +418,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                         MIi_CpuCopy16(result, &entry->mMessage, 0xb8);
                         entry = &work->mScanEntries[entryIndex];
                         DC_InvalidateRange(entry, 0xc0);
-                        MI_DmaCopy16(data_020c6130, work->mScanBuffer, entry, 0xc0);
+                        MI_DmaCopy16(gDmaNo, work->mScanBuffer, entry, 0xc0);
                         work->mLastScanEntry = entryIndex;
                     }
                 done:
@@ -573,7 +573,7 @@ u32 MBi_GetBeaconPeriodDispersion(void) {
     return byteSum % 20;
 }
 
-u16 *data_02084ec4 = (u16 *) L"multiboot";
+u16 *gMultiBootGameNameCursor = (u16 *) L"multiboot";
 
 s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     MBiParam *wirelessWork;
@@ -592,7 +592,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
         tgid = WM_GetNextTgid();
     }
     savedInterrupts = OS_DisableInterrupts();
-    data_020c6130 = dmaNo;
+    gDmaNo = dmaNo;
     p_mbi_param = wirelessWork;
     mbc = parentWork;
     MIi_CpuClear32(0, wirelessWork, 0x1e00);
@@ -604,10 +604,10 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
 
     gameNameCursor = wirelessWork->mGname;
     for (index = 0; index < 16; index++) {
-        if (*data_02084ec4 == 0) {
+        if (*gMultiBootGameNameCursor == 0) {
             break;
         }
-        *(gameNameCursor++) = *(data_02084ec4++);
+        *(gameNameCursor++) = *(gMultiBootGameNameCursor++);
     }
 
     MI_CpuCopy8(user, &parentWork->mUser, 22);
@@ -666,8 +666,8 @@ u32 MB_SetParentCommParam(u32 sendDataSize, u32 maxChildren) {
     return TRUE;
 }
 
-u16 data_020c6130;
-void *data_020c6134;
+u16 gDmaNo;
+void *wmBuf;
 MB_CommPWork *mbc;
 
 MBiParam *p_mbi_param;
@@ -682,7 +682,7 @@ s32 MBi_StartCommon(void) {
     MBi_SetMaxScanTime(0xa);
     if (mbc->mIsStartedEx == 0) {
         do {
-            result = WM_Initialize(data_020c6134, p_mbi_param->mCommandCallback, data_020c6130);
+            result = WM_Initialize(wmBuf, p_mbi_param->mCommandCallback, gDmaNo);
         } while (result == 4);
         if (result != 2) {
             return 8;
@@ -705,7 +705,7 @@ s32 MBi_StartParentCore(u16 channel) {
 
     savedInterrupts = OS_DisableInterrupts();
     p_mbi_param->mChannel = channel;
-    data_020c6134 = (void *) (((u32) mbc + 0x7d1f) & ~0x1f);
+    wmBuf = (void *) (((u32) mbc + 0x7d1f) & ~0x1f);
     callback = mbc->mParentCallback;
     MIi_CpuClear16(0, mbc->mChildUser, 0x69c0);
     MB_CommSetParentStateCallback(callback);

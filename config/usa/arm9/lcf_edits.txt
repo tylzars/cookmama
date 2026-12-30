@@ -18,7 +18,7 @@ alias data_020c2ba0 OSi_IrqCallbackInfo 8
 alias data_020c2bc8 OSi_IrqCallbackInfo 48
 alias data_020c2bcc OSi_IrqCallbackInfo 52
 alias data_020c2bd0 OSi_IrqCallbackInfo 56
-alias data_027e0021 data_027e0008 25
+alias data_027e0021 OS_IRQTable 25
 alias data_020c2ec0 OSi_ExContext 64
 alias data_020c2ed8 OSi_ExContext 88
 alias data_021166e4 gMtxStack 16

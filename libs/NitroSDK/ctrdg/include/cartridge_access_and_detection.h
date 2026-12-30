@@ -16,7 +16,7 @@ typedef union CartridgeHeaderBuffer {
         /* 04 */ u8 mBiosBytes[0x9c];
     };
     struct {
-        /* 00 */ u8 mUnk_00_b[0x80];
+        /* 00 */ u8 pad_00_b[0x80];
         /* 80 */ u8 mUnk_80[0x2c];
         /* ac */ u32 mIdWord;
         /* b0 */ u16 mMakerCode;
@@ -27,7 +27,7 @@ typedef union CartridgeHeaderBuffer {
     };
 } CartridgeHeaderBuffer;
 
-extern s32 (*data_020c6180)(s32);
+extern s32 (*CTRDG_UserCallback)(s32);
 
 void CTRDGi_SendtoPxi(u32 data);
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);

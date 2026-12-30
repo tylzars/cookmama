@@ -1,19 +1,19 @@
 #include "card_enable_and_lock.h"
 
 s32 RTC_GetDayOfWeek(RTCDate *date) {
-    s32 b = date->mYear + 2000;
-    s32 c = date->mMonth - 2;
-    s32 g = date->mDay;
-    s32 d;
-    s32 e;
-    s32 f;
+    s32 year = date->mYear + 2000;
+    s32 shiftedMonth = date->mMonth - 2;
+    s32 day = date->mDay;
+    s32 century;
+    s32 yearInCentury;
+    s32 total;
 
-    if (c < 1) {
-        b--;
-        c += 12;
+    if (shiftedMonth < 1) {
+        year--;
+        shiftedMonth += 12;
     }
-    d = b / 100;
-    e = b % 100;
-    f = g + (26 * c - 2) / 10 + e + e / 4 + d / 4 + d * 5;
-    return f % 7;
+    century = year / 100;
+    yearInCentury = year % 100;
+    total = day + (26 * shiftedMonth - 2) / 10 + yearInCentury + yearInCentury / 4 + century / 4 + century * 5;
+    return total % 7;
 }

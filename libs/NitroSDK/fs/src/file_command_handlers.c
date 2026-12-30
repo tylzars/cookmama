@@ -1,7 +1,7 @@
 #include "file_command_handlers.h"
 #include "file_open_and_close.h"
 
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 void OS_WakeupThread(OSThreadQueue *queue);
 

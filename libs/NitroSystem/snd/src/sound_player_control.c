@@ -3,6 +3,6 @@
 
 extern NNSSndPlayer sPlayer[32];
 
-u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a) {
-    return sPlayer[a].mPlayerList.mCount;
+u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 playerNo) {
+    return sPlayer[playerNo].mPlayerList.mCount;
 }

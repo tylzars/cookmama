@@ -7,11 +7,11 @@
 INITi_CpuClear32:
     // ip = end address
     add ip, r1, r2
-func_02000920_loop:
+INITi_CpuClear32_loop:
     // below the end: store the word, step 4 bytes, go round
     cmp r1, ip
     stmltia r1!, {r0}
-    blt func_02000920_loop
+    blt INITi_CpuClear32_loop
     // the end is reached: return
     bx lr
     .size INITi_CpuClear32, . - INITi_CpuClear32

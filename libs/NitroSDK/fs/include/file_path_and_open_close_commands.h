@@ -10,7 +10,7 @@ struct FSArchiveFAT {
     /* 4 */ u32 mBottom;
 };
 
-extern u8 data_02084e9c[];
+extern u8 gArchivePathDelimiter[];
 void MI_CpuCopy8(const void *, void *, u32);
 
 s32 FSi_CloseFileCommand(void);

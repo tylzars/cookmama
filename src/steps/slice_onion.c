@@ -238,8 +238,8 @@ void SliceOnionPlayShowLines(void) {
     work->mUpdateCallback = SliceOnionPlayCut;
 }
 
-s32 NopSliceOnion(s32 a0) {
-    return a0;
+s32 NopSliceOnion(s32 value) {
+    return value;
 }
 
 void SliceOnionCreatePictures(void) {

@@ -26,7 +26,7 @@ static inline void SendTextureParam(enum QuadTexFormat format, s32 topBits, s32 
 }
 
 static inline void SendPaletteBase(u32 address, enum QuadTexFormat format) {
-    reg_G3_TEXPLTT_BASE = address >> (4 - (format == UNK020771B8D_08_2));
+    reg_G3_TEXPLTT_BASE = address >> (4 - (format == QUAD_TEX_PLTT4));
 }
 
 static inline void SendTexCoord(u16 coordS, u16 coordT) {

@@ -358,10 +358,10 @@ void AdvanceStuffCircle(void) {
             touchX = touch->mX;
             lastX = work->mLastTouchX;
             if (lastX >= touchX + 2 || lastX <= touchX - 2) {
-                goto l100;
+                goto strokeMoved;
             }
         } else {
-        l100:;
+        strokeMoved:;
             deltaY = touchY - lastY;
             deltaX = touch->mX - work->mLastTouchX;
             distanceSquared = deltaX * deltaX + deltaY * deltaY;

@@ -5560,7 +5560,7 @@ void AdvanceCooking(void) {
     } else if (cooking->mCookMode == 4) {
         cooking->mStage.mStageIndex++;
         if (cooking->mStage.mOutcome != 0) {
-            gCookingNextScene = InitInfoMenuMode0;
+            gCookingNextScene = InitSingleStepMenu;
         } else {
             gCookingNextScene = StageMessageInit;
             cooking->mStepStatus = 1;

@@ -69,13 +69,13 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
             break;
         case 4:
             result = 3;
-            goto L1;
+            goto reportError;
         case 2:
             result = 1;
-            goto L1;
+            goto reportError;
         case 3:
             result = 2;
-        L1:
+        reportError:
             gTouchPanelState.mErrorFlags |= 1 << command;
             gTouchPanelState.mBusyFlags &= ~(1 << command);
             if (gTouchPanelState.mCallback != 0) {
@@ -138,7 +138,7 @@ BOOL TP_GetUserInfo(TPCalibrateParam *calibrate) {
     return TRUE;
 }
 
-u32 OS_RestoreInterrupts(u32 a);
+u32 OS_RestoreInterrupts(u32 enabled);
 u32 OS_DisableInterrupts(void);
 
 void TP_SetCalibrateParam(const TPCalibrateParam *param) {

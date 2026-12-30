@@ -3,8 +3,8 @@
 #include "types.h"
 #include "registers.h"
 
-extern s32 data_020c2b7c;
-extern s32 data_020c2b64;
+extern s32 sSubOBJExtPltt;
+extern s32 sSubBGExtPltt;
 extern u32 gObjExtPaletteLoadBase;
 extern u32 sOBJExtPltt;
 extern u32 gBgExtPaletteLoadBaseOffset;

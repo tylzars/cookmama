@@ -187,7 +187,7 @@ typedef struct MB_CommPWork {
     /* 1340 */ MBUserInfo mChildUser[15];
     /* 148a */ u16 mChildversion[15];
     /* 14a8 */ u32 mChildggid[15];
-    /* 14e4 */ void (*mParentCallback)(s32 a, s32 b, s32 c);
+    /* 14e4 */ void (*mParentCallback)(s32 child, s32 value, s32 data);
     /* 14e8 */ s32 mPCommState[15];
     /* 1524 */ u8 mEntryCount;
     /* 1525 */ u8 mCurFileid;
@@ -207,10 +207,10 @@ typedef struct MB_CommPWork {
 extern MB_CommPWork *mbc;
 extern ScanParam gScanParams;
 extern MBiParam *p_mbi_param;
-extern u16 data_020c6130;
-extern void *data_020c6134;
-extern u16 *data_02084ec4;
-extern u32 data_02084ec8;
+extern u16 gDmaNo;
+extern void *wmBuf;
+extern u16 *gMultiBootGameNameCursor;
+extern u32 mbi_power_save_mode;
 extern u16 mbi_life_table_no;
 extern u16 mbi_life_mp;
 extern u16 mbi_life_frame;
@@ -245,6 +245,6 @@ u32 changeScanChannel(ScanParam *scanParams);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, u32 value);
 
-static inline s32 SetMPData_inline(s32 d) {
-    return (u8) d;
+static inline s32 SetMPData_inline(s32 value) {
+    return (u8) value;
 }

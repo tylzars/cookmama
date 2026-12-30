@@ -7,11 +7,11 @@
 MIi_CpuClear32:
     // ip = end address
     add ip, r1, r2
-func_020069d8_loop:
+MIi_CpuClear32_loop:
     // below the end: store the word, step 4 bytes, go round
     cmp r1, ip
     stmltia r1!, {r0}
-    blt func_020069d8_loop
+    blt MIi_CpuClear32_loop
     // the end is reached: return
     bx lr
     .size MIi_CpuClear32, . - MIi_CpuClear32

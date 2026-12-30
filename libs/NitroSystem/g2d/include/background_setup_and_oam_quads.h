@@ -19,11 +19,11 @@ struct PackedOam {
 };
 
 enum QuadTexFormat {
-    UNK020771B8D_08_0,
-    UNK020771B8D_08_1,
-    UNK020771B8D_08_2,
-    UNK020771B8D_08_3,
-    UNK020771B8D_08_4,
+    QUAD_TEX_NONE,
+    QUAD_TEX_A3I5,
+    QUAD_TEX_PLTT4,
+    QUAD_TEX_PLTT16,
+    QUAD_TEX_PLTT256,
 };
 
 struct TexImageInfo {

@@ -20,7 +20,7 @@ extern u32 gNextSendBlockSetMask;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 u32 MBi_calc_nextsendblock(u32 first, u32 second);
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
-s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
+s32 MBi_BlockHeaderEnd(s32 size, u16 childMask, void *data);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
 
 BOOL MB_CommResponseRequest(s32 child, s32 pairIndex) {
@@ -82,7 +82,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
     s32 aid;
     s32 aidIndex;
     s8 childEntryIndex;
-    void (*callback)(s32 eventCode, s32 eventData, s32 c);
+    void (*callback)(s32 eventCode, s32 eventData, s32 data);
 
     switch (eventCode) {
         case 21:
