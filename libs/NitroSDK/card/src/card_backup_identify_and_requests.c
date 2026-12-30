@@ -1,7 +1,7 @@
 #include "card_backup_identify_and_requests.h"
-#include "code_0200d6f4.h"
+#include "card_rom_operation_register.h"
 #include "console_type_detection.h"
-#include "code_02004850.h"
+#include "thread_scheduler.h"
 
 u32 CARDi_ReadRomIDCore(void) {
     CARDi_SetRomOp(0xb8000000, 0);

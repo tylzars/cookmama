@@ -1,5 +1,5 @@
 #include "multiboot_beacon_and_game_info.h"
-#include "code_020066a0.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
 
 extern GameInfoList mbss;
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr);

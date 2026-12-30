@@ -1,6 +1,6 @@
 #include "file_open_read_and_seek.h"
-#include "code_020093ec.h"
-#include "code_020098f8.h"
+#include "synchronous_archive_command.h"
+#include "file_open_and_close.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 void OS_SleepThread(OSThreadQueue *queue);

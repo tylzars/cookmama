@@ -1,5 +1,5 @@
 #include "wireless/wireless_link_level_and_static_init.h"
-#include "code_0200e794.h"
+#include "wireless_link_level.h"
 #include "wireless/wireless_session.h"
 #include "wireless/multiboot.h"
 

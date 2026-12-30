@@ -1,6 +1,6 @@
 #include "background_setup_and_oam_quads.h"
-#include "code_020066a0.h"
-#include "code_020084c8.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
+#include "file_path_and_open_close_commands.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
 #include "cell_drawing_and_background_setup.h"
 #include "oam_size_tables.h"

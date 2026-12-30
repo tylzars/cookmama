@@ -1,7 +1,7 @@
 #include "code_02078b2c.h"
 #include "cell_data_unpack.h"
-#include "code_020066a0.h"
-#include "code_0200c800.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
+#include "card_common_init_and_resource_lock.h"
 #include "code_02079b5c.h"
 #include "menu/step_select.h"
 #include "graphics/picture.h"
@@ -10,7 +10,7 @@
 #include "cell_drawing_and_background_setup.h"
 #include "oam_and_renderer.h"
 #include "registers.h"
-#include "code_02000d1c.h"
+#include "fixed_divide_and_reciprocal.h"
 #include "fixed_arctangent.h"
 
 s32 gDepthStack[32];

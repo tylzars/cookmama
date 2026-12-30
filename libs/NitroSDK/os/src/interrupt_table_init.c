@@ -1,5 +1,5 @@
 #include "interrupt_table_init.h"
-#include "code_027e0000.h"
+#include "interrupt_dispatch_table.h"
 
 // Empties the queue of threads waiting for an interrupt.
 void OS_InitIrqTable(void) {

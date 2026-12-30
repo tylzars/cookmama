@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0200ee24.h"
+#include "wireless_scan_start.h"
 #include "wireless_library_init_and_messaging.h"
 
 struct StartConnectMessage;
@@ -71,7 +71,7 @@ void DisableCallback(WirelessMessage *message, s32 unused);
 void EnableCallback(WirelessMessage *message, s32 unused);
 void StartScanCallback(struct StartScanMessage *message);
 
-#include "code_0200efa4.h"
+#include "wireless_power_and_parent_setup.h"
 
 struct StartParentMessage;
 struct PortReceiveMessage;

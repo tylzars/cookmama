@@ -1,7 +1,7 @@
 #include "microphone_start_stop_and_sleep_callbacks.h"
 #include "console_type_detection.h"
-#include "code_02004850.h"
-#include "code_0200ac70.h"
+#include "thread_scheduler.h"
+#include "microphone_pxi_sampling_commands.h"
 
 extern MICWork micWork;
 

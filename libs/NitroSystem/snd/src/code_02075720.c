@@ -1,5 +1,5 @@
 #include "code_02075720.h"
-#include "code_02003798.h"
+#include "shared_interrupt_callback.h"
 #include "code_02073e2c.h"
 
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);

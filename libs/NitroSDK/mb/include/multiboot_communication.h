@@ -3,9 +3,9 @@
 #include "types.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "wireless_library_init_and_messaging.h"
-#include "code_0200efa4.h"
+#include "wireless_power_and_parent_setup.h"
 #include "multiboot_request_data_pieces.h"
-#include "code_0200ee24.h"
+#include "wireless_scan_start.h"
 
 #define MULTIBOOT_PARENT_SEND_DATA_SIZE 0x100
 #define MULTIBOOT_MAX_CHILDREN 0xf

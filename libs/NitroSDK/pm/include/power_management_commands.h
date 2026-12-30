@@ -3,7 +3,7 @@
 #include "types.h"
 #include "registers.h"
 #include "console_type_detection.h"
-#include "code_02004850.h"
+#include "thread_scheduler.h"
 
 #define PM_PXI_TAG 8
 #define PM_SHARED_FRAME_COUNT ((vu32 *) 0x027ffc3c)

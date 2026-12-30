@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02003d08.h"
+#include "formatted_print_and_word_locking.h"
 
 void string_put_string(dst_string *str, const char *src, int len);
 void string_fill_char(dst_string *str, char character, int len);

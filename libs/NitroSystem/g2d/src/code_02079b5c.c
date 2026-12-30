@@ -1,5 +1,5 @@
 #include "code_02079b5c.h"
-#include "code_0200c800.h"
+#include "card_common_init_and_resource_lock.h"
 #include "code_0207795c.h"
 #include "code_02078b2c.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"

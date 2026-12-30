@@ -1,6 +1,6 @@
 #include "oam_and_renderer.h"
-#include "code_020015b0.h"
-#include "code_020066a0.h"
+#include "vram_bank_assign_matrix_load_and_blend.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
 #include "code_020781c0.h"
 #include "code_02078b2c.h"
 #include "graphics/picture.h"

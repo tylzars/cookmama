@@ -1,6 +1,6 @@
 #include "steps/add_toppings.h"
-#include "code_02003d08.h"
-#include "code_020084c8.h"
+#include "formatted_print_and_word_locking.h"
+#include "file_path_and_open_close_commands.h"
 #include "code_020775bc.h"
 #include "fixed_arctangent.h"
 #include "system/main.h"

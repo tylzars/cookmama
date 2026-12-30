@@ -1,6 +1,6 @@
 #include "code_02073770.h"
-#include "code_02006db8.h"
-#include "code_020070e8.h"
+#include "sound_player_channel_and_data_commands.h"
+#include "sound_command_queue.h"
 #include "code_020730bc.h"
 #include "code_02075ee4.h"
 

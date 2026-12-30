@@ -1,6 +1,6 @@
 #include "code_02074d70.h"
-#include "code_02006db8.h"
-#include "code_02007b1c.h"
+#include "sound_player_channel_and_data_commands.h"
+#include "wave_data_and_bank_access.h"
 #include "code_02073e2c.h"
 #include "code_02074a7c.h"
 #include "sound_archive_data_loading.h"

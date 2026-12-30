@@ -1,5 +1,5 @@
 #include "code_020739e0.h"
-#include "code_02006db8.h"
+#include "sound_player_channel_and_data_commands.h"
 #include "code_020730bc.h"
 #include "system/sound_playback.h"
 #include "system/game_init_scene_change_and_save_data.h"

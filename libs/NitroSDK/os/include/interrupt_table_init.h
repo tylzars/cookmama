@@ -1,5 +1,5 @@
 #pragma once
 
-#include "code_02004850.h"
+#include "thread_scheduler.h"
 
 void OS_InitIrqTable(void);

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020091a8.h"
+#include "archive_lookup_by_name.h"
 #include "code_020730bc.h"
 #include "code_02073b70.h"
 #include "code_020751ac.h"

@@ -1,6 +1,6 @@
 #include "sound_lock_init_and_command_channel.h"
 #include "types.h"
-#include "code_02004850.h"
+#include "thread_scheduler.h"
 
 u32 sSndInitialized;
 void SND_CommandInit(void);

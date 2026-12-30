@@ -1,5 +1,5 @@
 #include "cooking/step_result_advance.h"
-#include "code_020015b0.h"
+#include "vram_bank_assign_matrix_load_and_blend.h"
 #include "wireless/multiboot.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"

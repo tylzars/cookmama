@@ -1,5 +1,5 @@
 #include "steps/wash_rice.h"
-#include "code_02003d08.h"
+#include "formatted_print_and_word_locking.h"
 #include "code_020775bc.h"
 #include "fixed_arctangent.h"
 #include "system/main.h"

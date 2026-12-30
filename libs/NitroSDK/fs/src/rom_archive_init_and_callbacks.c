@@ -1,5 +1,5 @@
 #include "rom_archive_init_and_callbacks.h"
-#include "code_02008ea4.h"
+#include "archive_register_load_and_async_end.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 FSArchive fsi_arc_rom;

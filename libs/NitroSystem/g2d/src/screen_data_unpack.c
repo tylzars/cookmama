@@ -1,5 +1,5 @@
 #include "screen_data_unpack.h"
-#include "code_02003798.h"
+#include "shared_interrupt_callback.h"
 
 NNSG2dBinaryBlockHeader *FindPartByTag(NNSG2dBinaryFileHeader *file, u32 tag) {
     u16 blockIndex;

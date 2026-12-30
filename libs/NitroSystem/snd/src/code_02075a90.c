@@ -1,6 +1,6 @@
 #include "code_02075a90.h"
-#include "code_02004850.h"
-#include "code_0200563c.h"
+#include "thread_scheduler.h"
+#include "thread_mutex.h"
 #include "code_020730bc.h"
 #include "code_02073b70.h"
 #include "code_02075720.h"
@@ -11,7 +11,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "sound_fader.h"
 #include "code_02075ee4.h"
-#include "code_02003798.h"
+#include "shared_interrupt_callback.h"
 #include "code_02073e2c.h"
 
 struct StreamThread *sPrepareThread;

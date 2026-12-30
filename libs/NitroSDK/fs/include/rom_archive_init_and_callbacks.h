@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020091a8.h"
+#include "archive_lookup_by_name.h"
 #include "console_type_detection.h"
 
 #define FS_MODE_NO_TABLES 2

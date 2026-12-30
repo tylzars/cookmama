@@ -1,9 +1,9 @@
 #include "clock_chip_access_2.h"
 #include "real_time_clock_requests.h"
-#include "code_0200c4c4.h"
-#include "code_0200c540.h"
+#include "clock_time_request.h"
+#include "clock_init_and_status_write.h"
 #include "console_type_detection.h"
-#include "code_02004850.h"
+#include "thread_scheduler.h"
 
 extern RTCWork rtcWork;
 void RtcWaitBusy(void);

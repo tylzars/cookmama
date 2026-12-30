@@ -1,5 +1,5 @@
 #include "geometry_render_state_2.h"
-#include "code_020066a0.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
 
 extern u32 GXi_DmaId;
 void MIi_CpuClear32(u32 data, void *destp, u32 size);

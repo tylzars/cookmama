@@ -1,11 +1,11 @@
 #include "arena_cache_init_2.h"
-#include "code_0200599c.h"
-#include "code_02005fd0.h"
-#include "code_02006110.h"
-#include "code_02005fec.h"
-#include "code_0200622c.h"
-#include "code_02006c1c.h"
-#include "code_02014fd4.h"
+#include "arena_init_and_bound_queries.h"
+#include "reserved_timer_flags.h"
+#include "vblank_alarm_init.h"
+#include "tick_counter.h"
+#include "reset_owner_info_and_mac_address.h"
+#include "memory_interface_init_and_card_dma.h"
+#include "cartridge_slot_init_and_pullout.h"
 #include "vram_lock_init_and_release.h"
 
 void OS_InitLock(void);

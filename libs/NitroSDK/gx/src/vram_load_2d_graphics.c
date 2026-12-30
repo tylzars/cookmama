@@ -1,8 +1,8 @@
 #include "vram_load_2d_graphics.h"
-#include "code_02000f2c.h"
-#include "code_020014f0.h"
-#include "code_020015b0.h"
-#include "code_020066a0.h"
+#include "display_init_mode_and_brightness.h"
+#include "vram_bank_assignment_reset.h"
+#include "vram_bank_assign_matrix_load_and_blend.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
 s32 data_020c2b7c;

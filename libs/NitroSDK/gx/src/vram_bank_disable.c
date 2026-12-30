@@ -1,0 +1,59 @@
+#include "vram_bank_disable.h"
+#include "vram_bank_clear_and_unlock.h"
+#include "registers.h"
+
+s32 GX_DisableBankForBG(void) {
+    return disableBankForX_(&gVramBankMasks.mBg);
+}
+
+s32 GX_DisableBankForOBJ(void) {
+    return disableBankForX_(&gVramBankMasks.mObj);
+}
+
+s32 GX_DisableBankForBGExtPltt(void) {
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
+    return disableBankForX_(&gVramBankMasks.mBgExtPltt);
+}
+
+s32 GX_DisableBankForOBJExtPltt(void) {
+    reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
+    return disableBankForX_(&gVramBankMasks.mObjExtPltt);
+}
+
+s32 GX_DisableBankForTex(void) {
+    return disableBankForX_(&gVramBankMasks.mTex);
+}
+
+s32 GX_DisableBankForTexPltt(void) {
+    return disableBankForX_(&gVramBankMasks.mTexPltt);
+}
+
+s32 GX_DisableBankForClearImage(void) {
+    return disableBankForX_(&gVramBankMasks.mClearImage);
+}
+
+s32 GX_DisableBankForARM7(void) {
+    return disableBankForX_(&gVramBankMasks.mArm7);
+}
+
+s32 GX_DisableBankForLCDC(void) {
+    return disableBankForX_(&gVramBankMasks.mLcdc);
+}
+
+s32 GX_DisableBankForSubBG(void) {
+    return disableBankForX_(&gVramBankMasks.mSubBg);
+}
+
+s32 GX_DisableBankForSubOBJ(void) {
+    return disableBankForX_(&gVramBankMasks.mSubObj);
+}
+
+s32 GX_DisableBankForSubBGExtPltt(void) {
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
+    return disableBankForX_(&gVramBankMasks.mSubBgExtPltt);
+}
+
+s32 GX_DisableBankForSubOBJExtPltt(void) {
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
+    return disableBankForX_(&gVramBankMasks.mSubObjExtPltt);
+}

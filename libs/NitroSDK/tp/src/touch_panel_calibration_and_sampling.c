@@ -1,5 +1,5 @@
 #include "touch_panel_calibration_and_sampling.h"
-#include "code_020091a8.h"
+#include "archive_lookup_by_name.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

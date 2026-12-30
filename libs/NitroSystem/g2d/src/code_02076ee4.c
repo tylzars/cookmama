@@ -1,5 +1,5 @@
 #include "code_02076ee4.h"
-#include "code_02003798.h"
+#include "shared_interrupt_callback.h"
 
 NNSG2dCellOAMAttrData *GetPtrOamArrayHead_(NNSG2dCellDataBank *bank) {
     if (bank->mCellBankAttr & 1) {

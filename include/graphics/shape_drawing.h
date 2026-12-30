@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02008ea4.h"
+#include "archive_register_load_and_async_end.h"
 #include "code_02076fc8.h"
 #include "graphics/shapes_display_and_picture_setup.h"
 

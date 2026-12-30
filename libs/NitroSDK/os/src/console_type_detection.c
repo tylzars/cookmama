@@ -1,5 +1,5 @@
 #include "console_type_detection.h"
-#include "code_02003b98.h"
+#include "cartridge_lock_and_unlock.h"
 
 u32 OS_IsRunOnEmulator(void);
 u32 OSi_ConsoleTypeCache = -1;

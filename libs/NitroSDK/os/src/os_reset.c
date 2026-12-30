@@ -1,5 +1,5 @@
 #include "os_reset.h"
-#include "code_02003698.h"
+#include "interrupt_wait.h"
 
 void WaitByLoop(s32 count);
 

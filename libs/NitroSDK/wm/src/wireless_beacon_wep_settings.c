@@ -1,7 +1,7 @@
 #include "wireless_beacon_wep_settings.h"
-#include "code_020066a0.h"
+#include "halfword_copy_clear_and_dma_transfers.h"
 #include "wireless_library_init_and_messaging.h"
-#include "code_0200eddc.h"
+#include "wireless_scan_end.h"
 
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 u8 tmpUserGameInfoBuf[128] __attribute__((aligned(32)));

@@ -1,6 +1,6 @@
 #include "code_02074fbc.h"
-#include "code_02008ea4.h"
-#include "code_02009990.h"
+#include "archive_register_load_and_async_end.h"
+#include "file_lookup_open_and_read_request.h"
 #include "code_020730bc.h"
 #include "code_02073b70.h"
 #include "code_020740f4.h"

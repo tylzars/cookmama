@@ -1,6 +1,6 @@
 #include "menu/recipe_select_and_pause.h"
-#include "code_020084c8.h"
-#include "code_020015b0.h"
+#include "file_path_and_open_close_commands.h"
+#include "vram_bank_assign_matrix_load_and_blend.h"
 #include "wireless/multiboot.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/error_screen.h"

@@ -1,6 +1,6 @@
 #include "archive_register_load_and_command_queue.h"
-#include "code_020093ec.h"
-#include "code_020098f8.h"
+#include "synchronous_archive_command.h"
+#include "file_open_and_close.h"
 
 FSFile *FSi_NextCommand(FSArchive *archive);
 u32 OS_RestoreInterrupts(u32 a);

@@ -76,7 +76,7 @@ PATH_COMPILERS = {
     "libs/": "1.2/base",
     # The C runtime is of the game's own build; the microphone code beside it is library code.
     "libs/msl/": "1.2/sp4",
-    "libs/msl/src/code_0200ac70.c": "1.2/base",
+    "libs/NitroSDK/mic/src/microphone_pxi_sampling_commands.c": "1.2/base",
     # The entry point is built like the library code around it (docs/compiler.md).
     "src/system/main.c": "1.2/base",
 }

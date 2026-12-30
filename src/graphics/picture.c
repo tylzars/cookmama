@@ -1,7 +1,7 @@
 #include "fixed_arctangent.h"
 #include "graphics/picture.h"
 #include "cell_data_unpack.h"
-#include "code_02006440.h"
+#include "terminate_by_endless_halt.h"
 #include "code_02077104.h"
 #include "code_02078964.h"
 #include "code_02078b2c.h"

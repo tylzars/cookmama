@@ -1,6 +1,6 @@
 #include "steps/grate.h"
-#include "code_020015b0.h"
-#include "code_020084c8.h"
+#include "vram_bank_assign_matrix_load_and_blend.h"
+#include "file_path_and_open_close_commands.h"
 #include "code_020775bc.h"
 #include "menu/result.h"
 #include "menu/title_menu_and_step_intro.h"

@@ -1,5 +1,5 @@
 #include "code_02075ee4.h"
-#include "code_02003798.h"
+#include "shared_interrupt_callback.h"
 
 NNSFndList gHeapList;
 u32 gHeapListInitialized;
