@@ -4,22 +4,6 @@
 #include "sound_fader.h"
 #include "sound_heap_internal_sections.h"
 
-#define ARCHIVE_HEADER_SIGNATURE 0x4352414e
-#define ARCHIVE_HEADER_BYTE_ORDER 0xfffe
-#define ARCHIVE_HEADER_VERSION 0x100
-#define BIG_NUMBER_STRUCT_ALLOCATED 1
-#define BIG_NUMBER_WORDS_FIXED 2
-#define BIG_NUMBER_FREED 0x8000
-#define BIG_NUMBER_POOL_ALLOCATED 1
-#define BIG_NUMBER_POOL_ABORT 0x4000
-#define ARCHIVE_SIGNATURE 0x4352414e
-#define ARCHIVE_BYTE_ORDER 0xfffe
-#define ARCHIVE_VERSION 0x100
-#define ARCHIVE_BLOCK_FAT 0x46415442
-#define ARCHIVE_BLOCK_FNT 0x464e5442
-#define ARCHIVE_BLOCK_IMAGE 0x46494d47
-#define ARCHIVE_BLOCK_HEADER_SIZE 8
-
 // Mask of the option flags in NNSiFndHeapHead.mAttribute; bit 0 makes the heap clear the memory it hands out.
 #define HEAP_OPTION_FLAG_MASK 0xff
 

@@ -3,14 +3,6 @@
 #include "types.h"
 #include "thread_scheduler.h"
 
-#define ROM_READ_PAGE_SIZE 0x200
-#define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
-#define ACCESS_TASK_THREAD_PRIORITY 4
-#define ROM_CARD_LAST_DMA_CHANNEL 3
-#define CARD_ROMCNT_BUSY 0x80000000
-#define CARD_ROMCNT_DATA_READY 0x800000
-#define CARD_ROMDATA_ADDR 0x4100010
-
 typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
     /* 04 */ s32 mType;

@@ -16,12 +16,6 @@ extern SNDCommand *sReserveList;
 s32 SND_CountReservedCommand(void);
 s32 SND_CountFreeCommand(void);
 
-#define SND_FIFO_TAG 7
-#define SND_PXI_PROC 1
-#define SND_COMMAND_POOL_SIZE 256
-#define SND_COMMAND_RING_SIZE 9
-#define SND_COMMAND_MAX_IN_FLIGHT 8
-
 BOOL SND_IsFinishedCommandTag(u32 tag);
 s32 SND_GetCurrentCommandTag(void);
 void SND_WaitForCommandProc(u32 tag);

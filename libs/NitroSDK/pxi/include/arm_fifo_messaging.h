@@ -3,15 +3,6 @@
 #include "registers.h"
 #include "reset_owner_info_and_mac_address.h"
 
-#define IPCFIFOCNT_SEND_FULL 0x0002
-#define IPCFIFOCNT_SEND_CLEAR 0x0008
-#define IPCFIFOCNT_RECV_EMPTY 0x0100
-#define IPCFIFOCNT_RECV_NOT_EMPTY_IRQ 0x0400
-#define IPCFIFOCNT_ERROR 0x4000
-#define IPCFIFOCNT_ENABLE 0x8000
-#define IRQ_MASK_IPC_RECV_FIFO_NOT_EMPTY 0x40000
-#define PXI_TAG_COUNT 32
-
 // The word sent through the FIFO: tag, err flag and data.
 typedef union PxiWord {
     struct {

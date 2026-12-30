@@ -4,9 +4,6 @@
 #include "power_management_commands.h"
 #include "sound_system_init_and_update.h"
 
-#define STRM_STATUS_SETUP 0
-#define STRM_STATUS_INTERRUPT 1
-
 // Called with the memory of a block, its size and the two values given to NNS_SndHeapAlloc when the heap frees it.
 typedef void (*NNSSndHeapDisposeCallback)(void *mem, u32 size, void *data1, u32 data2);
 

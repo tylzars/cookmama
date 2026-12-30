@@ -3,9 +3,6 @@
 #include "types.h"
 #include "multiboot_communication.h"
 
-#define MULTIBOOT_HEADER_AREA_ADDRESS 0x027ffe00
-#define MULTIBOOT_HEADER_AREA_SIZE 0x160
-
 typedef struct MultibootBlockInfo {
     /* 00 */ u32 mChildAddress;
     /* 04 */ u32 mSize;

@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-#define MULTIBOOT_CHILD_PIECE_BUFFER_SIZE 0x1e
-
 typedef struct MBCommParentBlockHeader {
     /* 00 */ u8 mType;
     /* 01 */ u8 mPad1;

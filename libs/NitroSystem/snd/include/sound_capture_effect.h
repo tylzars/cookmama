@@ -4,9 +4,6 @@
 #include "archive_lookup_by_name.h"
 #include "sound_system_init_and_update.h"
 
-#define SOUND_CAPTURE_CHANNEL_BITS 0xa
-#define SOUND_CAPTURE_UNIT_BITS 0x3
-
 // File table entry: offset and size in the archive file, and the address it is loaded at.
 typedef struct NNSSndArcFileInfo {
     /* 00 */ u32 mOffset;
