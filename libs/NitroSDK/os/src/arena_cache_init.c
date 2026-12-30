@@ -1,6 +1,6 @@
 #include "arena_cache_init.h"
 
-// Assembly: C has no way to write a coprocessor 15 register (mcr).
+// Cleans and invalidates the whole data cache, line by line.
 asm void DC_FlushAll(void) {
     mov ip, #0x0
     mov r1, #0x0

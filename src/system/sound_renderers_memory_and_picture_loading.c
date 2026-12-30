@@ -330,7 +330,7 @@ void LoadBackground(void *names, void *keepOut) {
         }
     }
     SetupBg(record->mSource.mTarget, files.mScreenMap, files.mChars, (struct PaletteDataView *) files.mPalette, NULL,
-            NULL, (s32) record->mSource.mPaletteName, record->mSource.pad_18[0]);
+            NULL, (s32) record->mSource.mPaletteName, record->mSource.mCharBase);
     if (record->mSource.mCellAnimsName == NULL || keepOut == NULL) {
         ReleasePictureFiles(&files);
         return;

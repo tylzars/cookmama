@@ -1,7 +1,6 @@
 #include "double_int_convert.h"
 
 // Converts the unsigned integer r0 to a double in r1:r0 (always exact).
-// Kept as asm: it counts leading zeros with clz and builds the constant 0x41e with mov and add.
 asm u64 _dfltu(u32 value) {
     // Zero gives 0. Shift the leading one to bit 31 and lower the exponent 0x41e by the shift.
     cmp r0, #0
@@ -24,7 +23,6 @@ u_normalised:
 }
 
 // Converts the signed integer r0 to a double in r1:r0 (always exact).
-// Kept as asm: clz and the mov/add constant, as in _dfltu.
 asm u64 _dflt(s32 value) {
     // r2 = the sign; work on the magnitude. Zero gives 0.
     ands r2, r0, #0x80000000

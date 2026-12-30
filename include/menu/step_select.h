@@ -244,7 +244,7 @@ struct PictureSource {
     /* 0c */ char *mCellsName;
     /* 10 */ char *mCellAnimsName;
     /* 14 */ char *mPaletteName;
-    /* 18 */ s32 pad_18[1];
+    /* 18 */ s32 mCharBase;
     /* 1c */ s32 mCharsAddress;
     /* 20 */ s32 mPaletteAddress;
     /* 24 */ s32 pad_24[1];

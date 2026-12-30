@@ -17,7 +17,8 @@ typedef union CartridgeHeaderBuffer {
         /* 80 */ u8 mUnk_80[0x2c];
         /* ac */ u32 mIdWord;
         /* b0 */ u16 mMakerCode;
-        /* b2 */ u8 mUnk_b2[3];
+        /* b2 */ u8 mIdSelector;
+        /* b3 */ u8 pad_b3[0x2];
         /* b5 */ u8 mExLsiId[3];
         /* b8 */ u8 mUnk_b8[6];
         /* be */ u16 mIdHalfword;
