@@ -4,7 +4,10 @@
 | Path | Contents |
 | --- | --- |
 | `config/usa/` | `dsd` configuration per module: symbols, relocations and file boundaries (`delinks.txt`) |
-| `src/main/` | Game code from the main ARM9 binary |
+| `src/steps/` | One file per cooking step |
+| `src/cooking/`, `src/menu/` | The recipes and the flow of a dish; the title, recipe and result screens |
+| `src/widgets/`, `src/graphics/` | Parts shared by the steps (clock, meters, notes); pictures, shapes and text |
+| `src/wireless/`, `src/system/` | Local multiplayer; start-up, tasks, files, sound and save data |
 | `src/itcm/`, `src/autoload_N/` | Game code and data of the blocks the start code copies into place |
 | `src/ovNNN/` | Game code from overlay `NNN` |
 | `include/` | Shared headers (`types.h`, `registers.h`) and the game headers, mirroring `src/` |
