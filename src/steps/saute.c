@@ -198,15 +198,15 @@ void SauteLoad(void) {
         {{0, 0, "data/com/obj/MG_b_ksp00.NCBR", "data/com/obj/MG_b_ksp00.NCER", 0, "data/com/obj/MG_b_ksp00.NCLR"}}};
 
     if (gSauteRecipe->mPanKind == 1) {
-        names[0].mSource.mNcbrName[0x16] = 0x34;
-        names[0].mSource.mCellsName[0x16] = 0x34;
-        names[0].mSource.mCellAnimsName[0x16] = 0x34;
-        names[0].mSource.mPaletteName[0x16] = 0x34;
+        names[0].mSource.mNcbrName[0x16] = '4';
+        names[0].mSource.mCellsName[0x16] = '4';
+        names[0].mSource.mCellAnimsName[0x16] = '4';
+        names[0].mSource.mPaletteName[0x16] = '4';
     } else {
-        names[0].mSource.mNcbrName[0x16] = 0x30;
-        names[0].mSource.mCellsName[0x16] = 0x30;
-        names[0].mSource.mCellAnimsName[0x16] = 0x30;
-        names[0].mSource.mPaletteName[0x16] = 0x30;
+        names[0].mSource.mNcbrName[0x16] = '0';
+        names[0].mSource.mCellsName[0x16] = '0';
+        names[0].mSource.mCellAnimsName[0x16] = '0';
+        names[0].mSource.mPaletteName[0x16] = '0';
     }
     OS_SPrintf((char *) (names[1].mSource.mNcbrName + 0x15), "%02d.NCBR", gSauteRecipe->mFileNumber);
     OS_SPrintf((char *) (names[1].mSource.mCellsName + 0x15), "%02d.NCER", gSauteRecipe->mFileNumber);
