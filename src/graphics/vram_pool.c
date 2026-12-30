@@ -1,7 +1,7 @@
 #include "graphics/vram_pool.h"
 #include "system/random_font_files_and_number_text.h"
 #include "system/touch.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "code_02006440.h"
 #include "code_0200a46c.h"
 #include "wireless/wireless_session.h"
@@ -12,7 +12,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_0206ba5c.h"
+#include "steps/roll_sushi.h"
 #include "widgets/meter.h"
 #include "touch_panel_calibration_and_sampling.h"
 

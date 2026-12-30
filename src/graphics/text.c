@@ -16,7 +16,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "system/memory_and_string_wrappers.h"
 #include "system/touch.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 

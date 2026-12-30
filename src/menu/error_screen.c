@@ -16,7 +16,7 @@
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
-#include "main/code_020537e8.h"
+#include "steps/deep_fry.h"
 #include "system/touch.h"
 #include "multiboot_parent_callback_and_block_info.h"
 #include "registers.h"

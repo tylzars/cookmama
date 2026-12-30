@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02031a8c.h"
-#include "main/code_020323fc.h"
+#include "steps/tenderize.h"
+#include "steps/stew.h"
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/step_select.h"
 #include "menu/result.h"

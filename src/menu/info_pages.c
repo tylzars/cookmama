@@ -9,7 +9,7 @@
 #include "system/task_list_save_and_start_up.h"
 #include "system/game_init_scene_change_and_save_data.h"
 #include "system/keys.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 
 s32 gInfoPagesAdvance;
 void (*gInfoPagesNextScene)();

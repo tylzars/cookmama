@@ -20,8 +20,8 @@
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
-#include "main/code_02038668.h"
-#include "main/code_02042cc8.h"
+#include "steps/slice.h"
+#include "steps/roll_dough.h"
 
 // ButtonWork.mStatus while the picture shrinks away
 #define BUTTON_CLOSING 1

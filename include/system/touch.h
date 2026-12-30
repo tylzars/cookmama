@@ -6,8 +6,8 @@
 #include "cooking/recipes_and_cooking_progress.h"
 #include "menu/step_select.h"
 #include "menu/result.h"
-#include "main/code_02020080.h"
-#include "main/code_02020d60.h"
+#include "steps/pour_pot.h"
+#include "steps/separate_sprouts.h"
 
 struct TouchState;
 struct TouchPoint;

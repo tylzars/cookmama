@@ -24,7 +24,7 @@
 #include "code_0200ee24.h"
 #include "system/touch.h"
 #include "code_0200e5d4.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 

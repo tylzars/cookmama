@@ -23,7 +23,7 @@
 #include "widgets/piece_counter.h"
 #include "widgets/button.h"
 #include "system/touch.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 #include "registers.h"
@@ -34,7 +34,7 @@
 #include "menu/result.h"
 #include "menu/title_menu_and_step_intro.h"
 #include "graphics/text_table.h"
-#include "main/code_02038668.h"
+#include "steps/slice.h"
 
 // Yaji: the MG_yaji00 pictures, up to ten shown in numbered slots.
 void LoadYaji(void) {

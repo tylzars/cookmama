@@ -17,7 +17,7 @@
 #include "menu/error_screen.h"
 #include "menu/step_select.h"
 #include "menu/result.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 #include "widgets/yaji.h"

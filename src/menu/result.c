@@ -25,15 +25,15 @@
 #include "system/touch.h"
 #include "registers.h"
 #include "graphics/text_table.h"
-#include "main/code_020537e8.h"
+#include "steps/deep_fry.h"
 #include "system/memory_and_string_wrappers.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 #include "widgets/yaji.h"
 #include "system/microphone.h"
 #include "system/keys.h"
-#include "main/code_02038668.h"
+#include "steps/slice.h"
 
 void (*gResultNextScene)();
 

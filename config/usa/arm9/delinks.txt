@@ -1214,7 +1214,7 @@ src/graphics/text_table.c:
     .data       start:0x020aa450 end:0x020adcb8
 
 // provisional: file name and boundaries
-src/main/code_0201f504.c:
+src/steps/separate_stock.c:
     complete
     .text       start:0x0201f504 end:0x02020080
     .rodata     start:0x02081020 end:0x02081104
@@ -1222,7 +1222,7 @@ src/main/code_0201f504.c:
     .bss        start:0x020d3f04 end:0x020d4144
 
 // provisional: file name and boundaries
-src/main/code_02020080.c:
+src/steps/pour_pot.c:
     complete
     .text       start:0x02020080 end:0x02020d60
     .rodata     start:0x02081104 end:0x020811e8
@@ -1230,7 +1230,7 @@ src/main/code_02020080.c:
     .bss        start:0x020d4144 end:0x020d4360
 
 // provisional: file name and boundaries
-src/main/code_02020d60.c:
+src/steps/separate_sprouts.c:
     complete
     .text       start:0x02020d60 end:0x02021928
     .rodata     start:0x020811e8 end:0x02081298
@@ -1359,7 +1359,7 @@ src/wireless/download_host.c:
     .bss        start:0x0210b198 end:0x0210b1a0
 
 // provisional: file name and boundaries
-src/main/code_0203058c.c:
+src/steps/pan_fry_roll_egg.c:
     complete
     .text       start:0x0203058c end:0x02031a8c
     .rodata     start:0x02081b54 end:0x02081c90
@@ -1367,7 +1367,7 @@ src/main/code_0203058c.c:
     .bss        start:0x0210b1a0 end:0x0210b548
 
 // provisional: file name and boundaries
-src/main/code_02031a8c.c:
+src/steps/tenderize.c:
     complete
     .text       start:0x02031a8c end:0x020323fc
     .rodata     start:0x02081c90 end:0x02081df8
@@ -1375,7 +1375,7 @@ src/main/code_02031a8c.c:
     .bss        start:0x0210b548 end:0x0210b874
 
 // provisional: file name and boundaries
-src/main/code_020323fc.c:
+src/steps/stew.c:
     complete
     .text       start:0x020323fc end:0x020340d0
     .rodata     start:0x02081df8 end:0x02081f20
@@ -1389,7 +1389,7 @@ src/widgets/caption_and_heat_knob.c:
     .bss        start:0x0210bc68 end:0x0210bc74
 
 // provisional: file name and boundaries
-src/main/code_0203468c.c:
+src/steps/pan_fry.c:
     complete
     .text       start:0x0203468c end:0x02036b74
     .rodata     start:0x02081f20 end:0x02082070
@@ -1397,7 +1397,7 @@ src/main/code_0203468c.c:
     .bss        start:0x0210bc74 end:0x0210c0ac
 
 // provisional: file name and boundaries
-src/main/code_02036b74.c:
+src/steps/melt_butter.c:
     complete
     .text       start:0x02036b74 end:0x0203773c
     .rodata     start:0x02082070 end:0x02082148
@@ -1413,7 +1413,7 @@ src/widgets/clock_bubble_and_picture_helpers.c:
     .bss        start:0x0210c8e4 end:0x0210ca50
 
 // provisional: file name and boundaries
-src/main/code_02038668.c:
+src/steps/slice.c:
     complete
     .text       start:0x02038668 end:0x02038e60
     .rodata     start:0x0208224c end:0x02082324
@@ -1421,7 +1421,7 @@ src/main/code_02038668.c:
     .bss        start:0x0210ca50 end:0x0210cc20
 
 // provisional: file name and boundaries
-src/main/code_02038e60.c:
+src/steps/slice_up.c:
     complete
     .text       start:0x02038e60 end:0x0203a474
     .rodata     start:0x02082324 end:0x02082424
@@ -1429,7 +1429,7 @@ src/main/code_02038e60.c:
     .bss        start:0x0210cc20 end:0x0210ceb0
 
 // provisional: file name and boundaries
-src/main/code_0203a474.c:
+src/steps/peel_egg.c:
     complete
     .text       start:0x0203a474 end:0x0203af04
     .rodata     start:0x02082424 end:0x020824b8
@@ -1437,7 +1437,7 @@ src/main/code_0203a474.c:
     .bss        start:0x0210ceb0 end:0x0210d0f4
 
 // provisional: file name and boundaries
-src/main/code_0203af04.c:
+src/steps/beat_egg.c:
     complete
     .text       start:0x0203af04 end:0x0203be8c
     .rodata     start:0x020824b8 end:0x02082574
@@ -1445,7 +1445,7 @@ src/main/code_0203af04.c:
     .bss        start:0x0210d0f4 end:0x0210d360
 
 // provisional: file name and boundaries
-src/main/code_0203be8c.c:
+src/steps/separate_yolk.c:
     complete
     .text       start:0x0203be8c end:0x0203ca80
     .rodata     start:0x02082574 end:0x02082630
@@ -1453,7 +1453,7 @@ src/main/code_0203be8c.c:
     .bss        start:0x0210d360 end:0x0210d514
 
 // provisional: file name and boundaries
-src/main/code_0203ca80.c:
+src/steps/place_on_stick.c:
     complete
     .text       start:0x0203ca80 end:0x0203e040
     .rodata     start:0x02082630 end:0x02082708
@@ -1461,7 +1461,7 @@ src/main/code_0203ca80.c:
     .bss        start:0x0210d514 end:0x0210db50
 
 // provisional: file name and boundaries
-src/main/code_0203e040.c:
+src/steps/coat.c:
     complete
     .text       start:0x0203e040 end:0x0203ed34
     .rodata     start:0x02082708 end:0x02082808
@@ -1469,7 +1469,7 @@ src/main/code_0203e040.c:
     .bss        start:0x0210db50 end:0x0210ddb0
 
 // provisional: file name and boundaries
-src/main/code_0203ed34.c:
+src/steps/toss_pan.c:
     complete
     .text       start:0x0203ed34 end:0x0204017c
     .rodata     start:0x02082808 end:0x02082908
@@ -1477,7 +1477,7 @@ src/main/code_0203ed34.c:
     .bss        start:0x0210ddb0 end:0x0210e058
 
 // provisional: file name and boundaries
-src/main/code_0204017c.c:
+src/steps/cook_amount.c:
     complete
     .text       start:0x0204017c end:0x02041620
     .rodata     start:0x02082908 end:0x02082ae4
@@ -1485,7 +1485,7 @@ src/main/code_0204017c.c:
     .bss        start:0x0210e058 end:0x0210e3a4
 
 // provisional: file name and boundaries
-src/main/code_02041620.c:
+src/steps/coat_foods.c:
     complete
     .text       start:0x02041620 end:0x02042cc8
     .rodata     start:0x02082ae4 end:0x02082bf0
@@ -1493,7 +1493,7 @@ src/main/code_02041620.c:
     .bss        start:0x0210e3a4 end:0x0210e688
 
 // provisional: file name and boundaries
-src/main/code_02042cc8.c:
+src/steps/roll_dough.c:
     complete
     .text       start:0x02042cc8 end:0x02043ba4
     .rodata     start:0x02082bf0 end:0x02082ca0
@@ -1501,7 +1501,7 @@ src/main/code_02042cc8.c:
     .bss        start:0x0210e688 end:0x0210e7d4
 
 // provisional: file name and boundaries
-src/main/code_02043ba4.c:
+src/steps/add_toppings.c:
     complete
     .text       start:0x02043ba4 end:0x02044c4c
     .rodata     start:0x02082ca0 end:0x02082d94
@@ -1509,7 +1509,7 @@ src/main/code_02043ba4.c:
     .bss        start:0x0210e7d4 end:0x0210eac4
 
 // provisional: file name and boundaries
-src/main/code_02044c4c.c:
+src/steps/cut_shape.c:
     complete
     .text       start:0x02044c4c end:0x020453e0
     .rodata     start:0x02082d94 end:0x02082e58
@@ -1517,7 +1517,7 @@ src/main/code_02044c4c.c:
     .bss        start:0x0210eac4 end:0x0210ef28
 
 // provisional: file name and boundaries
-src/main/code_020453e0.c:
+src/steps/arrange_plate.c:
     complete
     .text       start:0x020453e0 end:0x02046818
     .rodata     start:0x02082e58 end:0x02082f14
@@ -1525,7 +1525,7 @@ src/main/code_020453e0.c:
     .bss        start:0x0210ef28 end:0x0210f174
 
 // provisional: file name and boundaries
-src/main/code_02046818.c:
+src/steps/pour_hot_water.c:
     complete
     .text       start:0x02046818 end:0x020470ac
     .rodata     start:0x02082f14 end:0x02082fd0
@@ -1533,7 +1533,7 @@ src/main/code_02046818.c:
     .bss        start:0x0210f174 end:0x0210f354
 
 // provisional: file name and boundaries
-src/main/code_020470ac.c:
+src/steps/rice_ball.c:
     complete
     .text       start:0x020470ac end:0x02048044
     .rodata     start:0x02082fd0 end:0x020830dc
@@ -1541,7 +1541,7 @@ src/main/code_020470ac.c:
     .bss        start:0x0210f354 end:0x0210f608
 
 // provisional: file name and boundaries
-src/main/code_02048044.c:
+src/steps/fry_dumpling.c:
     complete
     .text       start:0x02048044 end:0x0204953c
     .rodata     start:0x020830dc end:0x02083198
@@ -1549,7 +1549,7 @@ src/main/code_02048044.c:
     .bss        start:0x0210f608 end:0x0210f8a8
 
 // provisional: file name and boundaries
-src/main/code_0204953c.c:
+src/steps/sandwich.c:
     complete
     .text       start:0x0204953c end:0x02049e3c
     .rodata     start:0x02083198 end:0x02083254
@@ -1557,7 +1557,7 @@ src/main/code_0204953c.c:
     .bss        start:0x0210f8a8 end:0x0210faa0
 
 // provisional: file name and boundaries
-src/main/code_02049e3c.c:
+src/steps/pan_fry_egg.c:
     complete
     .text       start:0x02049e3c end:0x0204bc10
     .rodata     start:0x02083254 end:0x020833e0
@@ -1565,7 +1565,7 @@ src/main/code_02049e3c.c:
     .bss        start:0x0210faa0 end:0x0210fec0
 
 // provisional: file name and boundaries
-src/main/code_0204bc10.c:
+src/steps/slice_onion.c:
     complete
     .text       start:0x0204bc10 end:0x0204c9b8
     .rodata     start:0x020833e0 end:0x020834b8
@@ -1573,7 +1573,7 @@ src/main/code_0204bc10.c:
     .bss        start:0x0210fec0 end:0x021100c8
 
 // provisional: file name and boundaries
-src/main/code_0204c9b8.c:
+src/steps/roll_coating.c:
     complete
     .text       start:0x0204c9b8 end:0x0204d9e8
     .rodata     start:0x020834b8 end:0x02083590
@@ -1581,7 +1581,7 @@ src/main/code_0204c9b8.c:
     .bss        start:0x021100c8 end:0x021102c8
 
 // provisional: file name and boundaries
-src/main/code_0204d9e8.c:
+src/steps/wash_rice.c:
     complete
     .text       start:0x0204d9e8 end:0x0204f804
     .rodata     start:0x02083590 end:0x020836ac
@@ -1589,7 +1589,7 @@ src/main/code_0204d9e8.c:
     .bss        start:0x021102c8 end:0x021105e8
 
 // provisional: file name and boundaries
-src/main/code_0204f804.c:
+src/steps/steam.c:
     complete
     .text       start:0x0204f804 end:0x02050918
     .rodata     start:0x020836ac end:0x020837d4
@@ -1597,7 +1597,7 @@ src/main/code_0204f804.c:
     .bss        start:0x021105e8 end:0x021108b8
 
 // provisional: file name and boundaries
-src/main/code_02050918.c:
+src/steps/remove_tendon.c:
     complete
     .text       start:0x02050918 end:0x020515d4
     .rodata     start:0x020837d4 end:0x020838e8
@@ -1605,7 +1605,7 @@ src/main/code_02050918.c:
     .bss        start:0x021108b8 end:0x02110b6c
 
 // provisional: file name and boundaries
-src/main/code_020515d4.c:
+src/steps/break_egg.c:
     complete
     .text       start:0x020515d4 end:0x020525ac
     .rodata     start:0x020838e8 end:0x020839cc
@@ -1613,7 +1613,7 @@ src/main/code_020515d4.c:
     .bss        start:0x02110b6c end:0x02110da4
 
 // provisional: file name and boundaries
-src/main/code_020525ac.c:
+src/steps/measure_rice.c:
     complete
     .text       start:0x020525ac end:0x02053788
     .rodata     start:0x020839cc end:0x02083ab0
@@ -1626,7 +1626,7 @@ src/system/memory_and_string_wrappers.c:
     .text       start:0x02053788 end:0x020537e8
 
 // provisional: file name and boundaries
-src/main/code_020537e8.c:
+src/steps/deep_fry.c:
     complete
     .text       start:0x020537e8 end:0x020550dc
     .rodata     start:0x02083ab0 end:0x02083c00
@@ -1634,7 +1634,7 @@ src/main/code_020537e8.c:
     .bss        start:0x02110ff0 end:0x02111484
 
 // provisional: file name and boundaries
-src/main/code_020550dc.c:
+src/steps/mash_potato.c:
     complete
     .text       start:0x020550dc end:0x020556d0
     .rodata     start:0x02083c00 end:0x02083c6c
@@ -1642,7 +1642,7 @@ src/main/code_020550dc.c:
     .bss        start:0x02111484 end:0x021115c0
 
 // provisional: file name and boundaries
-src/main/code_020556d0.c:
+src/steps/grate.c:
     complete
     .text       start:0x020556d0 end:0x020562d8
     .rodata     start:0x02083c6c end:0x02083cb0
@@ -1650,7 +1650,7 @@ src/main/code_020556d0.c:
     .bss        start:0x021115c0 end:0x02111698
 
 // provisional: file name and boundaries
-src/main/code_020562d8.c:
+src/steps/make_shape.c:
     complete
     .text       start:0x020562d8 end:0x02056f88
     .rodata     start:0x02083cb0 end:0x02083d44
@@ -1658,7 +1658,7 @@ src/main/code_020562d8.c:
     .bss        start:0x02111698 end:0x0211183c
 
 // provisional: file name and boundaries
-src/main/code_02056f88.c:
+src/steps/draw_sauce.c:
     complete
     .text       start:0x02056f88 end:0x02057ae0
     .rodata     start:0x02083d44 end:0x02083dc0
@@ -1666,7 +1666,7 @@ src/main/code_02056f88.c:
     .bss        start:0x0211183c end:0x02111914
 
 // provisional: file name and boundaries
-src/main/code_02057ae0.c:
+src/steps/knead.c:
     complete
     .text       start:0x02057ae0 end:0x02059084
     .rodata     start:0x02083dc0 end:0x02083e54
@@ -1674,7 +1674,7 @@ src/main/code_02057ae0.c:
     .bss        start:0x02111914 end:0x02111ab8
 
 // provisional: file name and boundaries
-src/main/code_02059084.c:
+src/steps/tear_leaf.c:
     complete
     .text       start:0x02059084 end:0x02059b8c
     .rodata     start:0x02083e54 end:0x02083edc
@@ -1682,7 +1682,7 @@ src/main/code_02059084.c:
     .bss        start:0x02111ab8 end:0x02111bf4
 
 // provisional: file name and boundaries
-src/main/code_02059b8c.c:
+src/steps/rice_timer.c:
     complete
     .text       start:0x02059b8c end:0x0205a2c4
     .rodata     start:0x02083edc end:0x02083f34
@@ -1690,7 +1690,7 @@ src/main/code_02059b8c.c:
     .bss        start:0x02111bf4 end:0x02111ce8
 
 // provisional: file name and boundaries
-src/main/code_0205a2c4.c:
+src/steps/chop.c:
     complete
     .text       start:0x0205a2c4 end:0x0205b9fc
     .rodata     start:0x02083f34 end:0x02083fbc
@@ -1698,7 +1698,7 @@ src/main/code_0205a2c4.c:
     .bss        start:0x02111ce8 end:0x02111e2c
 
 // provisional: file name and boundaries
-src/main/code_0205b9fc.c:
+src/steps/cut_squid.c:
     complete
     .text       start:0x0205b9fc end:0x0205cf14
     .rodata     start:0x02083fbc end:0x02084070
@@ -1706,7 +1706,7 @@ src/main/code_0205b9fc.c:
     .bss        start:0x02111e2c end:0x02111f68
 
 // provisional: file name and boundaries
-src/main/code_0205cf14.c:
+src/steps/stuff_cabbage.c:
     complete
     .text       start:0x0205cf14 end:0x0205e40c
     .rodata     start:0x02084070 end:0x02084104
@@ -1714,7 +1714,7 @@ src/main/code_0205cf14.c:
     .bss        start:0x02111f68 end:0x0211210c
 
 // provisional: file name and boundaries
-src/main/code_0205e40c.c:
+src/steps/peel.c:
     complete
     .text       start:0x0205e40c end:0x0205f0e4
     .rodata     start:0x02084104 end:0x0208418c
@@ -1722,7 +1722,7 @@ src/main/code_0205e40c.c:
     .bss        start:0x0211210c end:0x0211224c
 
 // provisional: file name and boundaries
-src/main/code_0205f0e4.c:
+src/steps/charcoal_grill.c:
     complete
     .text       start:0x0205f0e4 end:0x02060260
     .rodata     start:0x0208418c end:0x02084230
@@ -1730,7 +1730,7 @@ src/main/code_0205f0e4.c:
     .bss        start:0x0211224c end:0x021123f4
 
 // provisional: file name and boundaries
-src/main/code_02060260.c:
+src/steps/remove_foam.c:
     complete
     .text       start:0x02060260 end:0x02060f74
     .rodata     start:0x02084230 end:0x020842e0
@@ -1738,7 +1738,7 @@ src/main/code_02060260.c:
     .bss        start:0x021123f4 end:0x02112598
 
 // provisional: file name and boundaries
-src/main/code_02060f74.c:
+src/steps/weigh_meat.c:
     complete
     .text       start:0x02060f74 end:0x02062284
     .rodata     start:0x020842e0 end:0x020843b0
@@ -1746,7 +1746,7 @@ src/main/code_02060f74.c:
     .bss        start:0x02112598 end:0x0211277c
 
 // provisional: file name and boundaries
-src/main/code_02062284.c:
+src/steps/peel_potato.c:
     complete
     .text       start:0x02062284 end:0x02063650
     .rodata     start:0x020843b0 end:0x02084490
@@ -1754,7 +1754,7 @@ src/main/code_02062284.c:
     .bss        start:0x0211277c end:0x0211298c
 
 // provisional: file name and boundaries
-src/main/code_02063650.c:
+src/steps/fold_dumpling.c:
     complete
     .text       start:0x02063650 end:0x02064b7c
     .rodata     start:0x02084490 end:0x020844fc
@@ -1762,7 +1762,7 @@ src/main/code_02063650.c:
     .bss        start:0x0211298c end:0x02112acc
 
 // provisional: file name and boundaries
-src/main/code_02064b7c.c:
+src/steps/peel_shrimp.c:
     complete
     .text       start:0x02064b7c end:0x02065ca4
     .rodata     start:0x020844fc end:0x02084594
@@ -1770,7 +1770,7 @@ src/main/code_02064b7c.c:
     .bss        start:0x02112acc end:0x02112c0c
 
 // provisional: file name and boundaries
-src/main/code_02065ca4.c:
+src/steps/spring_roll.c:
     complete
     .text       start:0x02065ca4 end:0x02066de0
     .rodata     start:0x02084594 end:0x02084600
@@ -1778,7 +1778,7 @@ src/main/code_02065ca4.c:
     .bss        start:0x02112c0c end:0x02112d48
 
 // provisional: file name and boundaries
-src/main/code_02066de0.c:
+src/steps/roll_meatball.c:
     complete
     .text       start:0x02066de0 end:0x02067848
     .rodata     start:0x02084600 end:0x02084694
@@ -1786,7 +1786,7 @@ src/main/code_02066de0.c:
     .bss        start:0x02112d48 end:0x02112eec
 
 // provisional: file name and boundaries
-src/main/code_02067848.c:
+src/steps/saute_toss.c:
     complete
     .text       start:0x02067848 end:0x020689c4
     .rodata     start:0x02084694 end:0x02084760
@@ -1794,7 +1794,7 @@ src/main/code_02067848.c:
     .bss        start:0x02112eec end:0x02113100
 
 // provisional: file name and boundaries
-src/main/code_020689c4.c:
+src/steps/stuff.c:
     complete
     .text       start:0x020689c4 end:0x02069d40
     .rodata     start:0x02084760 end:0x0208481c
@@ -1802,7 +1802,7 @@ src/main/code_020689c4.c:
     .bss        start:0x02113100 end:0x021132a8
 
 // provisional: file name and boundaries
-src/main/code_02069d40.c:
+src/steps/pound_rice.c:
     complete
     .text       start:0x02069d40 end:0x0206aa8c
     .rodata     start:0x0208481c end:0x0208486c
@@ -1810,7 +1810,7 @@ src/main/code_02069d40.c:
     .bss        start:0x021132a8 end:0x0211337c
 
 // provisional: file name and boundaries
-src/main/code_0206aa8c.c:
+src/steps/sushi_rice.c:
     complete
     .text       start:0x0206aa8c end:0x0206ba5c
     .rodata     start:0x0208486c end:0x0208490c
@@ -1818,7 +1818,7 @@ src/main/code_0206aa8c.c:
     .bss        start:0x0211337c end:0x02113520
 
 // provisional: file name and boundaries
-src/main/code_0206ba5c.c:
+src/steps/roll_sushi.c:
     complete
     .text       start:0x0206ba5c end:0x0206cb6c
     .rodata     start:0x0208490c end:0x020849d4
@@ -1896,7 +1896,7 @@ src/graphics/vram_pool.c:
     .bss        start:0x021139f8 end:0x02113a18
 
 // provisional: file name and boundaries
-src/main/code_0206ed6c.c:
+src/steps/cut.c:
     complete
     .text       start:0x0206ed6c end:0x0206fdf0
     .rodata     start:0x02084ac4 end:0x02084b4c
@@ -1904,7 +1904,7 @@ src/main/code_0206ed6c.c:
     .bss        start:0x02113a18 end:0x02113b5c
 
 // provisional: file name and boundaries
-src/main/code_0206fdf0.c:
+src/steps/saute.c:
     complete
     .text       start:0x0206fdf0 end:0x020718dc
     .rodata     start:0x02084b4c end:0x02084c24
@@ -1912,7 +1912,7 @@ src/main/code_0206fdf0.c:
     .bss        start:0x02113b5c end:0x02113ddc
 
 // provisional: file name and boundaries
-src/main/code_020718dc.c:
+src/steps/add_ingredients.c:
     complete
     .text       start:0x020718dc end:0x02073068
     .rodata     start:0x02084c24 end:0x02084cf4

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "cooking/recipes_and_cooking_progress.h"
-#include "main/code_02031a8c.h"
+#include "steps/tenderize.h"
 
 void MemcpyWrapper(void *dest, void *src, s32 size);
 s32 MemcmpWrapper(u16 *first, u8 *second, s32 size);

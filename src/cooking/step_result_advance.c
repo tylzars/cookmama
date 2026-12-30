@@ -14,11 +14,11 @@
 #include "system/changed_save_write_and_language.h"
 #include "system/task_list_save_and_start_up.h"
 #include "widgets/clock_bubble_and_picture_helpers.h"
-#include "main/code_02038668.h"
+#include "steps/slice.h"
 #include "system/touch.h"
 #include "menu/clamp_press_helpers_and_info_menu.h"
 #include "system/sound_renderers_memory_and_picture_loading.h"
-#include "main/code_0206ed6c.h"
+#include "steps/cut.h"
 #include "system/random_font_files_and_number_text.h"
 #include "graphics/vram_pool.h"
 
